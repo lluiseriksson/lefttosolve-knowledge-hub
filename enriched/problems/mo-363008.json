@@ -1,0 +1,36 @@
+{
+  "id": "mo-363008",
+  "title": "A new theorem (discovered in 2013) equivalent to Brianchon theorem (the old theorem) discovered in XIX century?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363008",
+  "module": "OMAStatements.S_mo_363008",
+  "file": "statements/mo-363008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 2013, I found a new problem as follows: Let six points $A_1$, $A_2$, ...$A_6$ lie on a circle $(O_1)$, and the six points $B_1$, $B_2$,...,$B_6$ lie on another circle $(O_2)$. If the quadruples $A_i$, $A_{i+1}$, $B_{i+1}$, $B_i$ lie on a circles with centers $C_i$ for $i=1,2,...,5$ then $A_6$, $A_1$, $B_1$, $B_6$ lie on a circle (namely center of the new circle is $C_6$) and $C_1C_4$, $C_2C_5$, $C_3C_6$ are concurrent.\n\nThe proof [3][4] show that the hexagon $C_1C_2C_3C_4C_5C_6$ circumscribed around a conic section with two Focus are $O_1$, $O_2$\n\nThe Theorem was re-discovered by Szilasis in 2017 (see [5])\n\nConverse of theorem: Let a hexagon $C_1C_2C_3C_4C_5C_6$ which $C_1C_4, C_2C_5, C_3C_6$ are concurrent then exist many configuration of eight circles as figuration above.\n\nIf the converse theorem is true, so the theorem is equivalent with an old theorem due to Brianchon\n\nSpecial case: Let a hexagon $C_1C_2C_3C_4C_5C_6$ circumscribed a conic with two focus $O_1$, $O_2$. Draw six circles $(C_1)$, $(C_2)$,....,$(C_6)$ with centers $C_1$, $C_2$,...$C_6$ and radii $C_1O_1$, $C_2O_1$, ...., $C_6O_1$ respectively. Let circles $(C_i)$ meets circle $(C_{i+1})$ again at $A_i$ then six …",
+  "lean": "theorem main : ∀ (O₁ O₂ : EuclideanSpace ℝ (Fin 2)) (a : ℝ) (C A B : ZMod 6 → EuclideanSpace ℝ (Fin 2)),\n    dist O₁ O₂ < 2 * a → (∀ i, C i ≠ C (i + 1)) →\n    (∀ i, ∃! p, p ∈ line[ℝ, C i, C (i + 1)] ∧ dist p O₁ + dist p O₂ = 2 * a) →\n    (∀ i, A i ≠ O₁ ∧ dist (C i) (A i) = dist (C i) O₁ ∧ dist (C (i + 1)) (A i) = dist (C (i + 1)) O₁) →\n    (∀ i, B i ≠ O₂ ∧ dist (C i) (B i) = dist (C i) O₂ ∧ dist (C (i + 1)) (B i) = dist (C (i + 1)) O₂) →\n    ∃ X Y R, ∀ i, dist (A i) X = R ∧ dist (B i) Y = R",
+  "solution": {
+    "problem_id": "mo-363008",
+    "handle": "LordMike",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143863",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:02:24.893796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:45Z"
+}

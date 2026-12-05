@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2012.15851",
+  "title": "On the critical-subcritical moments of moments of random characteristic polynomials: a GMC perspective",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2012.15851",
+  "module": "OMAStatements.S_arxiv_2012_15851",
+  "file": "statements/arxiv-2012.15851.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2012.15851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our result correctly describes the behaviour of analogous moments of moments of random matrices, or more generally structures which are asymptotically Gaussian and log-correlated in the entire mesoscopic scale.\n\nWe study the 'critical moments' of subcritical Gaussian multiplicative chaos (GMCs) in dimensions $d \\leq 2$. In particular, we establish a fully explicit formula for the leading order asymptotics, which is closely related to large deviation results for GMCs and demonstrates a similar universality feature. We conjecture that our result correctly describes the behaviour of analogous moments of moments of random matrices, or more generally structures which are asymptotically Gaussian and log-correlated in the entire mesoscopic scale. This is verified for an integer case in the setting of circular unitary ensemble, extending and strengthening the results of Claeys et al. and Fahs to higher-order moments.",
+  "lean": "theorem main :\n    ∀ μ : (n : ℕ) → Measure (Matrix.orthogonalGroup (Fin n) ℝ),\n      (∀ n, IsProbabilityMeasure (μ n)) →\n      (∀ n, (μ n).IsMulLeftInvariant) →\n      ∀ k : ℝ, 1 < k →\n        Tendsto (fun n : ℕ =>\n          (∫ A, (circleAverage (fun θ =>\n            charModulus A θ ^ (2 / Real.sqrt k))) ^ k ∂(μ n)) /\n              ((n : ℝ) * Real.log n)) atTop (𝓝 (constant k))",
+  "solution": {
+    "problem_id": "arxiv-2012.15851",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199037",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:30Z"
+}

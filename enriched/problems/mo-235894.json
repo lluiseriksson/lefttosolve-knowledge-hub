@@ -1,0 +1,37 @@
+{
+  "id": "mo-235894",
+  "title": "Fast Fourier Transforms for non-trigonometric bases",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/235894",
+  "module": "OMAStatements.S_mo_235894",
+  "file": "statements/mo-235894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The fast Fourier transform allows decomposition into a sin/cos basis in $N \\log(N)$ complexity. Can one generalize the algorithm (or the ideas used) to other bases, e.g. orthogonal polynomial bases such as Hermite, Legendre, Chebyshev,...? I have a special interest in Zernike polynomials as well.\nIf so, how?\nIf not, what is special about the sin/cos that separates it from the other cases?\n\nAlso asked previously on: https://math.stackexchange.com/questions/647613/fast-fourier-transform-for-non-trigoniometric-bases/1730645#1730645\nnot having quite a satisfying answer yet. \n\nAlso, in a related question here on MO (here), I see pointing to this document on why the FFT would be fast. How could I use this principle on general orthogonal bases?",
+  "lean": "theorem main : ∀ (n : ℕ) (a : ℕ → ℝ) (θ : ℝ),\n    (∑ k ∈ Finset.range n, C (a k) * T ℝ (k : ℤ)).eval (Real.cos θ) =\n      ∑ k ∈ Finset.range n, a k * Real.cos ((k : ℝ) * θ)",
+  "solution": {
+    "problem_id": "mo-235894",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200202",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T21:09:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:32Z"
+}

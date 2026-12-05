@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T21:01:06Z` (Cycle #255).
+Updated `2026-12-05T21:12:07Z` (Cycle #256).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,16 +67,17 @@ Updated `2026-12-05T21:01:06Z` (Cycle #255).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `375` steps solved in last 24h (`3919` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `96` steps solved in last 24h (`1004` total solved steps)
-- **`Erdos396.erdos_396`**: `92` steps solved in last 24h (`991` total solved steps)
+- **`Erdos1052.erdos_1052`**: `374` steps solved in last 24h (`3920` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `96` steps solved in last 24h (`1005` total solved steps)
+- **`Erdos396.erdos_396`**: `94` steps solved in last 24h (`993` total solved steps)
 - **`Erdos101.erdos_101`**: `65` steps solved in last 24h (`1239` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `27` steps solved in last 24h (`332` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `19` steps solved in last 24h (`129` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `13` steps solved in last 24h (`14` total solved steps)
-- **`oeis-a263979`**: `10` steps solved in last 24h (`35` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `8` steps solved in last 24h (`131` total solved steps)
+- **`oeis-a263979`**: `11` steps solved in last 24h (`36` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`132` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`45` total solved steps)
+- **`riemannZeta.distinct_prop_lt`**: `7` steps solved in last 24h (`16` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `6` steps solved in last 24h (`43` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `6` steps solved in last 24h (`41` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `6` steps solved in last 24h (`18` total solved steps)
@@ -86,6 +87,7 @@ Updated `2026-12-05T21:01:06Z` (Cycle #255).
 - **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`31` total solved steps)
 - **`Green14.W_3_19`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`99` total solved steps)
+- **`Erdos159.erdos_159`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`ChowlaLiouvilleConjecture.chowla_liouville_conjecture`**: `4` steps solved in last 24h (`5` total solved steps)
 - **`OeisA232616.conjecture_3`**: `4` steps solved in last 24h (`5` total solved steps)
 - **`Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound`**: `4` steps solved in last 24h (`13` total solved steps)
@@ -95,5 +97,3 @@ Updated `2026-12-05T21:01:06Z` (Cycle #255).
 - **`AlspachConjecture.alspach_conjecture`**: `4` steps solved in last 24h (`75` total solved steps)
 - **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`Erdos19.erdos_19`**: `4` steps solved in last 24h (`10` total solved steps)
-- **`EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`**: `4` steps solved in last 24h (`11` total solved steps)
-- **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)

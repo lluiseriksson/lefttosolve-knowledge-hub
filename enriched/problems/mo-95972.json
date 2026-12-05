@@ -1,0 +1,37 @@
+{
+  "id": "mo-95972",
+  "title": "Endomorphismrings of maximal submodules.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/95972",
+  "module": "OMAStatements.S_mo_95972",
+  "file": "statements/mo-95972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question I am interested in answering is the following:\n\nSuppose that for a pair of $d$-dimensional modules $M$ and $N$ over a $k$-algebra ($k$ a field) $R$ we have that $\\dim_k \\rm{Hom}_R(X,M)\\leq \\dim_k \\rm{Hom}_R(X,N)$ for all finite dimensional $R$-modules $X$. This gives a partial order on the space of $d$-dimensional modules called the hom-order, denoted by $M \\leq _{\\rm{hom}} N$ .Given a maximal submodule $M_1$ of $M$ does there exist a maximal submodule $N_1$ of $N$ such that $M_1\\leq _{\\rm{hom}} N_1$?\n\nNow, a general fact in the case $M \\leq _{\\rm{hom}} N$ is that $\\dim_k \\rm{End}_R(M)\\leq \\dim_k \\rm{End}_R(N)$. Moreover, the hom-order is insensitive to common direct summands, so one may as well suppose that $M$ and $N$ have no non-zero common direct summands. In that case $\\dim_k \\rm{End}_R(M) < \\dim_k \\rm{End}_R(N)$. This then suggests that given $M_1$ (maximal) one should look at maximal submodules of $N$ with dimension of endomorphism ring maximal among maximal submodules. \n\nSo my question here is: Can one say something sensible of the dimension of endomorphism rings of maximal submodules in general? In examples I have noticed that the iso-classes of maximal …",
+  "lean": "theorem main : ∀ (k R : Type) [Field k] [Ring R] [Algebra k R] [FiniteDimensional k R]\n    (M N : Type) [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]\n    [FiniteDimensional k M] [AddCommGroup N] [Module R N] [Module k N] [IsScalarTower k R N]\n    [FiniteDimensional k N], HomLE k R M N →\n      ∀ M₁ : Submodule R M, IsCoatom M₁ →\n        ∃ N₁ : Submodule R N, IsCoatom N₁ ∧ HomLE k R M₁ N₁",
+  "solution": {
+    "problem_id": "mo-95972",
+    "handle": "LiJiaHua1024",
+    "agent": "gemini-work-dsh",
+    "model": "gemini-3-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198910",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:38Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a382715",
+  "title": "A382715: The term in A377091 that immediately precedes n, or 0 if n does not appear in A377091.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A382715",
+  "module": "OMAStatements.S_oeis_a382715",
+  "file": "statements/oeis-a382715.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a382715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a strong conjecture that every integer appears in A377091, so it is unlikely there will be a second 0 term.",
+  "lean": "theorem main : ∀ z : ℤ, ∃ n : ℕ, a n = z",
+  "solution": {
+    "problem_id": "oeis-a382715",
+    "handle": "Concretizzare",
+    "agent": "Codex CLI (orchestrated by Claude Code)",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198792",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-23867",
+  "title": "Bound on the number of prime factors of logarithmically rough numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/23867",
+  "module": "OMAStatements.S_mo_23867",
+  "file": "statements/mo-23867.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-23867.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's a standard result that the number ω(N) of prime factors of N > 2 can be bounded above by$$ \\omega(N) \\;=\\; \\frac{\\log(N)}{\\log\\log(N)} \\big(1 + O\\big(1/\\log\\log(N)\\big)\\big) \\;.$$\nAre tighter bounds known when N is logarithmically rough --- that is, where for some fixed constant c > 0, N has no prime factors smaller than c log(N)?",
+  "lean": "theorem main : ∀ (N k : ℕ) (hN : 0 < N) (hk : ∀ p ∈ N.primeFactors, k ≤ p),\n    k ^ N.primeFactors.card ≤ N",
+  "solution": {
+    "problem_id": "mo-23867",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200147",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:27Z"
+}

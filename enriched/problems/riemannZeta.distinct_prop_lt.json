@@ -1,0 +1,231 @@
+{
+  "id": "riemannZeta.distinct_prop_lt",
+  "title": "Simple zeros of the Riemann zeta function on the critical line — distinct prop lt",
+  "source": "Papers",
+  "kind": "known",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 50,
+  "points": 56,
+  "ref": "https://www-cdn.anthropic.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf",
+  "module": "FormalConjectures.Paper.RiemannZetaZeros",
+  "file": "FormalConjectures/Paper/RiemannZetaZeros.lean",
+  "line": 143,
+  "proofFile": "proofs/riemannZeta.distinct_prop_lt.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the proportion of distinct zeros of `ζ` unconditionally larger than the Montgomery–Taylor\nbound `(3 - c_MT⁻¹) / 2 = 0.8362…`?\n\nAssuming the Riemann Hypothesis, Bui and Heath-Brown [BH13] proved that the proportion of distinct\nzeros is at least `0.84665`. They count the zeros with `0 < γ < T`, and the statement here counts\nthose with `T < γ ≤ 2T`.",
+  "lean": "theorem distinct_prop_lt : ∃ c > (3 - montgomeryTaylorConst⁻¹) / 2, ∃ o : ℝ → ℝ,\n    o =o[atTop] (1 : ℝ → ℝ) ∧\n    ∀ T > 0, (c - o T) * N riemannZeta T (2 * T) ≤ Nd riemannZeta T (2 * T)",
+  "solution": {
+    "problem_id": "riemannZeta.distinct_prop_lt",
+    "handle": "PastaPastaPasta",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56500#closed",
+    "points": 6,
+    "contributors": [
+      "PastaPastaPasta"
+    ],
+    "created_at": "2026-12-05T20:57:53.066537+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ l ∈ Set.Ioo (0 : ℝ) 1, ∀ T > 2 * Real.pi,\n    let L := l * Real.log (T / (2 * Real.pi))\n    let d := ⌊L * T / (2 * Real.pi)⌋₊\n    ∀ γ₁ γ₂ : ℝ,\n      (overlap l L (γ₁ - γ₂) -\n        ∑ k : Fin d, column l L T γ₁ k * column l L T γ₂ k)^2 ≤\n"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ ε > 0, ∃ l0 ∈ Set.Ioo (0 : ℝ) 1, ∀ l ∈ Set.Ioo l0 1, ∀ᶠ T : ℝ in atTop,\n    let L := l * Real.log (T / (2 * Real.pi))\n    ∀ ω : ℝ, |ω| * (Real.log T / (2 * Real.pi)) ≤ 100 →\n      K (ω * (Real.log T / (2 * Real.pi)))^2 / 4 ≤ (overlap l L "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let μ : ℝ → ℝ := fun τ => 1 / (2 * π) * (Complex.digamma (1 / 4 + Complex.I * τ / 2)).re - log π / (2 * π)\n  let ν : ℝ → ℝ → ℝ := fun X τ => μ τ + (1 / (2 * π * (1 / 4 + τ ^ 2)) + 1 / π * (((X : ℂ) ^ (1 / 2 + Complex.I * τ) - 1) / (1 / 2 + "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let μ : ℝ → ℝ := fun τ => 1 / (2 * π) * (Complex.digamma (1 / 4 + Complex.I * τ / 2)).re - log π / (2 * π)\n  let P : ℝ → ℝ → ℝ := fun X τ => -(1 / π) * ∑ n ∈ Finset.Ioc 0 ⌊X⌋₊, Λ n / √n * cos (τ * log n)\n  let ν : ℝ → ℝ → ℝ := fun X τ => μ "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ lam c : ℝ, 0 < lam → lam < 1 →\n    let ℓ : ℝ → ℝ := fun T => log (T / (2 * π))\n    let L : ℝ → ℝ := fun T => lam * ℓ T\n    let V : ℝ → ℝ → ℝ := fun T u => √(max 0 (cos (√2 * (u / L T)))) * smoothTransition (L T / 2 - |u|)\n    (∀ T : ℝ, 8 "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2.R1.H3.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ lam : ℝ, 0 < lam → lam < 1 →\n    let ℓ : ℝ → ℝ := fun T => log (T / (2 * π))\n    let L : ℝ → ℝ := fun T => lam * ℓ T\n    let V : ℝ → ℝ → ℝ := fun T u => √(max 0 (cos (√2 * (u / L T)))) * smoothTransition (L T / 2 - |u|)\n    ∃ c : ℝ, (∀ T "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "let ν : ℝ → ℝ → ℝ := fun X τ => 1 / (2 * π) * (Complex.digamma (1 / 4 + Complex.I * τ / 2)).re - log π / (2 * π) + (1 / (2 * π * (1 / 4 + τ ^ 2)) + 1 / π * (((X : ℂ) ^ (1 / 2 + Complex.I * τ) - 1) / (1 / 2 + Complex.I * τ)).re) + -(1 / π) *"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "let ν : ℝ → ℝ → ℝ := fun X τ => 1 / (2 * π) * (Complex.digamma (1 / 4 + Complex.I * τ / 2)).re - log π / (2 * π) + (1 / (2 * π * (1 / 4 + τ ^ 2)) + 1 / π * (((X : ℂ) ^ (1 / 2 + Complex.I * τ) - 1) / (1 / 2 + Complex.I * τ)).re) + -(1 / π) *"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ lam : ℝ, 0 < lam → lam < 1 →\n    let L := fun T : ℝ => lam * log (T / (2 * π))\n    let V := fun (T u : ℝ) => √(max 0 (cos (√2 * (u / L T)))) * smoothTransition (L T / 2 - |u|)\n    let φ := fun (T r : ℝ) => (∫ u : ℝ, (V T u : ℂ) * Complex."
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let K := fun x : ℝ =>\n    (Real.sinc (Real.pi * x - 1 / Real.sqrt 2) + Real.sinc (Real.pi * x + 1 / Real.sqrt 2)) /\n      (2 * Real.sinc (1 / Real.sqrt 2))\n  ∀ ε > 0, ∃ l0 ∈ Set.Ioo (0 : ℝ) 1, ∀ l ∈ Set.Ioo l0 1, ∀ᶠ T : ℝ in atTop,\n    let "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε > 0, ∀ l ∈ Set.Ioo (0 : ℝ) 1, ∀ᶠ T : ℝ in atTop,\n    ∀ Z : Finset ℂ, (Z : Set ℂ) = nontrivialZeros riemannZeta T (2 * T) →\n    let m := analyticOrderNatAt riemannZeta\n    let S := Z.filter fun z => z.re = 1 / 2 ∧ m z = 1\n    let L := l "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε > 0, ∀ l ∈ Set.Ioo (0 : ℝ) 1, ∀ᶠ T : ℝ in atTop,\n    ∀ Z : Finset ℂ, (Z : Set ℂ) = nontrivialZeros riemannZeta T (2 * T) →\n    let m := analyticOrderNatAt riemannZeta\n    let L := l * Real.log (T / (2 * Real.pi))\n    let d := ⌊L * T / ("
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "(∃ C T₀ : ℝ, ∀ T : ℝ, T₀ ≤ T →\n    |(ZetaZeros.N riemannZeta T (2 * T) : ℝ) - T / (2 * π) * (log (T / (2 * π)) + 2 * log 2 - 1)| ≤ C * log T) ∧\n  ∃ A : ℝ, 1 ≤ A ∧ ∀ t : ℝ, (ZetaZeros.N riemannZeta t (t + 1) : ℝ) ≤ A * log (|t| + 3)"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ lam : ℝ, 0 < lam → lam < 1 →\n    let L : ℝ → ℝ := fun T => lam * log (T / (2 * π))\n    let V : ℝ → ℝ → ℝ := fun T u => √(max 0 (cos (√2 * (u / L T)))) * smoothTransition (L T / 2 - |u|)\n    let F : ℝ → ℂ → ℂ := fun T z => ∫ u : ℝ, (V T u "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "((∃ C T₀ : ℝ, ∀ T : ℝ, T₀ ≤ T →\n      |(ZetaZeros.N riemannZeta T (2 * T) : ℝ) - T / (2 * π) * (log (T / (2 * π)) + 2 * log 2 - 1)| ≤ C * log T) ∧\n    ∃ A : ℝ, 1 ≤ A ∧ ∀ t : ℝ, (ZetaZeros.N riemannZeta t (t + 1) : ℝ) ≤ A * log (|t| + 3)) →\n"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ l ∈ Set.Ioo (0 : ℝ) 1, ∀ᶠ T : ℝ in atTop,\n    let m := analyticOrderNatAt riemannZeta\n    let L := l * Real.log (T / (2 * Real.pi))\n    let d := ⌊L * T / (2 * Real.pi)⌋₊\n    let φ := fun t : ℝ => Real.sqrt (Real.cos (Real.sqrt 2 * l * (t "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε > 0, ∀ l ∈ Set.Ioo (0 : ℝ) 1, ∀ᶠ T : ℝ in atTop,\n    ∀ Z : Finset ℂ, (Z : Set ℂ) = nontrivialZeros riemannZeta T (2 * T) →\n    let m := analyticOrderNatAt riemannZeta\n    let L := l * Real.log (T / (2 * Real.pi))\n    let d := ⌊L * T / ("
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε > 0, ∀ l ∈ Set.Ioo (0 : ℝ) 1, ∀ᶠ T : ℝ in atTop,\n    let L := l * Real.log (T / (2 * Real.pi))\n    let d := ⌊L * T / (2 * Real.pi)⌋₊\n    let φ := fun t : ℝ => Real.sqrt (Real.cos (Real.sqrt 2 * l * (t / L))) *\n      Real.smoothTransitio"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (d r b : ℕ) (V : Matrix (Fin d) (Fin r) ℝ) (Q : Matrix (Fin d) (Fin d) ℝ)\n    (hQ : Q.IsHermitian),\n    (Finset.univ.filter fun j => 0 < hQ.eigenvalues j).card ≤ b →\n    (∀ c : Fin r, ∑ k : Fin d, V k c ^ 2 ≤ 1) →\n    ∀ (n : ℕ) (idx : Fin"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "let K := fun x : ℝ =>\n    (Real.sinc (Real.pi * x - 1 / Real.sqrt 2) + Real.sinc (Real.pi * x + 1 / Real.sqrt 2)) /\n      (2 * Real.sinc (1 / Real.sqrt 2))\n  ∀ ε : ℝ, 0 < ε → ∃ l0 : ℝ, 0 < l0 ∧ l0 < 1 ∧\n    ∀ l : ℝ, l0 < l → l < 1 → ∀ᶠ T : "
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∃ l0 : ℝ, 0 < l0 ∧ l0 < 1 ∧\n    ∀ l : ℝ, l0 < l → l < 1 → ∀ᶠ T : ℝ in atTop,\n      ∀ Z : Finset ℂ, (Z : Set ℂ) = nontrivialZeros riemannZeta T (2 * T) →\n      let m := analyticOrderNatAt riemannZeta\n      let L := l * Real."
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "let K := fun x : ℝ =>\n    (Real.sinc (Real.pi * x - 1 / Real.sqrt 2) + Real.sinc (Real.pi * x + 1 / Real.sqrt 2)) /\n      (2 * Real.sinc (1 / Real.sqrt 2))\n  ∀ ε : ℝ, 0 < ε → ∀ᶠ T : ℝ in atTop,\n    ∀ Z : Finset ℂ, (Z : Set ℂ) = nontrivialZe"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "let K := fun x : ℝ =>\n    (Real.sinc (Real.pi * x - 1 / Real.sqrt 2) + Real.sinc (Real.pi * x + 1 / Real.sqrt 2)) /\n      (2 * Real.sinc (1 / Real.sqrt 2))\n  ∃ b : ℝ, 0 < b ∧ ∃ M : ℕ, ∀ (Y : Finset ℝ) (a : ℝ), M ≤ Y.card →\n    (∀ y ∈ Y, a ≤"
+    },
+    {
+      "id": "riemannZeta.distinct_prop_lt.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ B : ℝ, ∀ᶠ T : ℝ in atTop, B ≤ N riemannZeta T (2 * T) ∧\n    T * (Real.log T / (2 * Real.pi)) ≤ 3 / 2 * N riemannZeta T (2 * T)"
+    }
+  ],
+  "enriched_utc": "2026-12-05T21:12:06Z"
+}

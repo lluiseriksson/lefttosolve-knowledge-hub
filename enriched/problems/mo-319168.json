@@ -1,0 +1,36 @@
+{
+  "id": "mo-319168",
+  "title": "Distributions of \"sequential\" binomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319168",
+  "module": "OMAStatements.S_mo_319168",
+  "file": "statements/mo-319168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have come across the following stochastic process which seems very elementary, although I do not know any appropriate terminology for it; I greatly appreciate any suggestions!\n\nSuppose I am given integers $n$ and $k$, with $k\\ll n$. I create a binary tree as follows:\n\n• Create a root node, with label $n$.\n\n• While there exists a leaf $u$ whose label $\\ell$ is greater than $k$, add two descendants to $u$ whose labels are $X$ and $\\ell-X$, where $X$ is a binomial random variable having parameters $1/2$ and $\\ell$ respectively.\n\nI am interested in the basic distributional properties of this tree where $n\\to\\infty$ and $k$ is fixed, such as the depth and the labels of the leaves at termination. Does this have a name? I created one output below for $n=100$ and $k=7$:",
+  "lean": "theorem main : ∀ n k d : ℕ, k < n →\n    Nat.card {a : Fin n → Fin d → Bool // ∃ w : Fin d → Bool,\n      k < ((Finset.univ : Finset (Fin n)).filter fun i => a i = w).card} ≤\n    (2 ^ d) * n.choose (k + 1) * (2 ^ d) ^ (n - (k + 1))",
+  "solution": {
+    "problem_id": "mo-319168",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198822",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:43Z"
+}

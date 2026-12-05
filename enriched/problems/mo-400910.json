@@ -1,0 +1,36 @@
+{
+  "id": "mo-400910",
+  "title": "Projective objects in the category of simplicial objects in an abelian category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/400910",
+  "module": "OMAStatements.S_mo_400910",
+  "file": "statements/mo-400910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S\\mathcal{A}$ be the category of simplicial objects in an abelian category $\\mathcal{A}$. In exercise 8.4.5 in Weibel's An Introduction to Homological algebra, it is said that $P \\in S\\mathcal{A}$ is projective if each $P_i$ is projective and $P$ is null-homotopic.\n\nBy Dold-Kan correspondence we can pass to the category of chain complex $C\\mathcal{A}_{\\ge0}$. Consider $P_{\\cdot}$ s.t. $P_0$ is projective and $P_i=0$ for $i\\neq 0$. Consider $B_\\cdot \\rightarrow A_\\cdot$ which is surjective and $P_\\cdot \\rightarrow A_\\cdot$. Obviously $B_0 \\rightarrow A_0$ is surjective and we can lift $P_0 \\rightarrow A_0$ to $P_0\\rightarrow B_0$. This gives $P_\\cdot \\rightarrow B_\\cdot$ which is a lifting. So such $P_\\cdot$ is projective but not null-homotopic.\n\nAm I wrong or Weibel? If Weibel is wrong, what is the proper characterisation of projective simplicial objects?",
+  "lean": "theorem main :\n    ∀ (A : Type 1) [Category.{0} A] [Abelian A] (P : SimplicialObject A),\n      Projective P ↔ ((∀ n : ℕ, Projective (P _⦋n⦌)) ∧ IsNullHomotopic P)",
+  "solution": {
+    "problem_id": "mo-400910",
+    "handle": "cochinescu",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182569#proofs/mo-400910.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:53:07.57046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:43Z"
+}

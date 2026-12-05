@@ -1,0 +1,36 @@
+{
+  "id": "mo-445678",
+  "title": "Relative version of \"On a Noetherian scheme, every quasi-coherent module is the filtered colimit of its coherent submodules\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/445678",
+  "module": "OMAStatements.S_mo_445678",
+  "file": "statements/mo-445678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Also on MSE.\n\nOn a Noetherian scheme, every quasi-coherent module is the filtered colimit of its coherent submodules (See Stacks Project). I want to consider the following generalization.\n\nLet $f:X\\to S$ be a (projective flat) morphism of Noetherian schemes. Let $\\mathcal F$ be a quasi-coherent $\\mathcal O_X$-module. Assume $\\mathcal F$ is flat over $S$. Then $\\mathcal F$ is the filtered colimit of its coherent $\\mathcal O_X$-submodules which are flat over $S$.\n\nIndeed I am interested in the following conjecture, which naturally generalizes to the above.\n\nLet $X$ be a projective scheme over a field $\\Bbbk$. Let $A$ be an Artinian local $\\Bbbk$-algebra with residue field $\\Bbbk$. Denote $X_A:=X\\times_\\Bbbk\\operatorname{Spec}(A)$. Let $\\mathcal F$ be quasi-coherent on $X_A$, flat over $A$. Then $\\mathcal F$ is the filtered colimit of its coherent submodules that are flat over $A$.\n\nAre there any references?",
+  "lean": "theorem main :\n    (∀ {X S : Scheme.{u}} [IsNoetherian X] [IsNoetherian S] (f : X ⟶ S)\n        (M : X.Modules),\n      M.IsQuasicoherent →\n        IsFlatOver f M →\n          IsFilteredColimitOfCoherentFlatSubs f M) ∧\n      (∀ (k : Type u) [Field k] (X : Scheme.{u}) (π : X ⟶ Spec (.of k))\n          (A : Type u) [CommRing A] [IsLocalRing A] [IsArtinianRing A] [Algebra k A]\n          (_ : IsLocalRing.ResidueField A ≃+* k),\n        let XA := Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k A)))\n        ∀ (M : XA.Modules),\n          M.IsQuasicoherent →\n            IsFlatOver (Limits.pullback.snd π _) M →\n              IsFilteredColimitOfCoherentFlatSubs (Limits.pullback.snd π _) M)",
+  "solution": {
+    "problem_id": "mo-445678",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/13571#proofs/mo-445678.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:59:21.412275+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-470136",
+  "title": "Generalization of the triangle inequality to complex exponents: What is $P\\left(\\left| x^{a+bi} + y^{a+bi} \\right| \\ge \\left|z^{a+bi}\\right|\\right)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470136",
+  "module": "OMAStatements.S_mo_470136",
+  "file": "statements/mo-470136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x \\le y \\le z$ be the length of the sides of a triangle whose vertices are uniformly random on the circumference of a circle. In this question, it was proved that if $a \\ge 1$, then the probability\n\n$$\nP\\left(x^a + y^a \\ge z^a\\right) = \\frac{1}{a^2}\n$$\n\nThis is a followup / generalization to this question to complex exponents. Let $a+bi$ be a complex number, $a \\ge 1, b \\ge 0$. What is the probability\n\n$$\nP\\left(\\left| x^{a+bi} + y^{a+bi} \\right| \\ge \\left|z^{a+bi}\\right|\\right).\n$$\n\nExperimental data show that if $b > 0$ then $\\displaystyle P\\left(\\left| x^{a+bi} + y^{a+bi} \\right| \\ge \\left|z^{a+bi}\\right |\\right) < \\frac{1}{a^2}$ and as $b \\to \\infty$ the probability converges to a which depends only on $a$.",
+  "lean": "theorem main : ∀ a b : ℝ, 1 ≤ a → 0 < b → prob a b < 1 / a ^ 2",
+  "solution": {
+    "problem_id": "mo-470136",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167767",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:02:20.858447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:39Z"
+}

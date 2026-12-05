@@ -1,0 +1,36 @@
+{
+  "id": "mo-466606",
+  "title": "(MK) universal class = von Neumann universe?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466606",
+  "module": "OMAStatements.S_mo_466606",
+  "file": "statements/mo-466606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying MK set theory. By the axiom schema of class comprehension, which roughly states that\n\nGiven a monadic predicate $\\phi$ of MK, then there is a class $C = \\{x: \\phi(x)\\}$,\n\nthe universal class $U = \\{x: \\exists y\\; (x \\in y)\\}$ is definable in MK. It is the class of all sets.\n\nI have a feeling that $U = V$ where $V$ denotes the von Neumann universe. But how can I prove it? Or, is it provable in MK?",
+  "lean": "theorem main :\n    ({x : ZFSet.{u} | ∃ y : ZFSet.{u}, x ∈ y} : Class.{u}) =\n    {x : ZFSet.{u} | ∃ o : Ordinal.{u}, x ∈ ZFSet.vonNeumann o}",
+  "solution": {
+    "problem_id": "mo-466606",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200200",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:09:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:24Z"
+}

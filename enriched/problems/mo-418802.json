@@ -1,0 +1,37 @@
+{
+  "id": "mo-418802",
+  "title": "Surreal numbers and the ultrafilter lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/418802",
+  "module": "OMAStatements.S_mo_418802",
+  "file": "statements/mo-418802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, I asked how to interpret a historical claim made by Conway regarding the potential, if not ideal, use of the surreal numbers for nonstandard analysis. In the comments and answers it was noted that the surreals are isomorphic to the proper class-sized hyperreals, as shown in this paper by Philip Ehrlich. Sam Sanders then mentioned the following in his answer:\n\n\"Transfer is only available for the surreals via isomorphism at class level with the hyperreals (constructed via a limit ultrapower).\"\n\nThis claim has also been made before, e.g. in this answer by Mikhail Katz:\n\n\"Namely, there is no transfer principle in the surreals other than the one transfered from the hyperreals.\"\n\nThe first question is, is this claim to be interpreted in some rigorous way as an absolute truth, e.g. is there some kind of theorem we have showing this? Or does it simply means that nobody knows how to do it otherwise as of 2022?\n\nThe second question is, assuming that it is true, we can then ask how strong of a set theory we need to prove that some kind of undefinable surreal transfer principle is even capable of existing to begin with. That is, the surreals exist in many set theories in …",
+  "lean": "theorem main : ∀ (α : Type) (F : Filter α), F.NeBot → ∃ U : Ultrafilter α, (U : Filter α) ≤ F",
+  "solution": {
+    "problem_id": "mo-418802",
+    "handle": "User0000003",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199035",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:44Z"
+}

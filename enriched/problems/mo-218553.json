@@ -1,0 +1,36 @@
+{
+  "id": "mo-218553",
+  "title": "Is any operator from $l_{p}$ to a quotient of $l_{r}$($1\\leq r<p<\\infty$) compact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218553",
+  "module": "OMAStatements.S_mo_218553",
+  "file": "statements/mo-218553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $1\\leq r<p<\\infty$. Let $T$ be an operator from $l_{p}$ to a quotient of $l_{r}$. Is $T$ compact?",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (r p : ℝ≥0∞) [Fact (1 ≤ r)] [Fact (1 ≤ p)],\n      r < p → p < ⊤ →\n      ∀ (Y : Type) [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]\n        (q : Seq 𝕜 r →L[𝕜] Y), Function.Surjective q →\n        ∀ T : Seq 𝕜 p →L[𝕜] Y,\n          IsCompact (closure (T '' Metric.closedBall 0 1))",
+  "solution": {
+    "problem_id": "mo-218553",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199016",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:29Z"
+}

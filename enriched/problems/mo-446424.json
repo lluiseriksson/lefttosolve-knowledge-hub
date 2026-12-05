@@ -1,0 +1,36 @@
+{
+  "id": "mo-446424",
+  "title": "Distribution of square roots (mod m) on small intervals (with respect to m)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446424",
+  "module": "OMAStatements.S_mo_446424",
+  "file": "statements/mo-446424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a large positive integer $m$. Let $A$ be small positive number typically $\\sim m^{1/3}$. Suppose $S(A, m)$ be set of solutions (normalized by dividing by $m$) to the quadratic congruences $x^2 = a \\mod{m}$ such that $0 < x < m$ as $a$ runs from $1$ to $A$. What is known about the distribution of $S(A, m)$ on $[0, 1)$? Does it show any form of equidistribution? If yes then what error terms does it give?",
+  "lean": "theorem main : (Finset.Icc 1 100 |>.filter\n    (fun x : ℕ => x^2 % 101 ∈ Finset.Icc 1 4)) =\n      ({1, 2, 99, 100} : Finset ℕ)",
+  "solution": {
+    "problem_id": "mo-446424",
+    "handle": "User0000003",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199040",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:06:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:38Z"
+}

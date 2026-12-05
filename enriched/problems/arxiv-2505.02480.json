@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2505.02480",
+  "title": "Convergence of Schrödinger operators on domains with scaled resonant potentials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2505.02480",
+  "module": "OMAStatements.S_arxiv_2505_02480",
+  "file": "statements/arxiv-2505.02480.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2505.02480.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that we can drop this additional assumption in the non-resonant case.\n\nWe consider Schrödinger operators on a bounded, smooth domain of dimension $d \\ge 2$ with Dirichlet boundary conditions and a properly scaled potential, which depends only on the distance to the boundary of the domain. Our aim is to analyse the convergence of these operators as the scaling parameter tends to zero. If the scaled potential is resonant, the limit in strong resolvent sense is a Robin Laplacian with boundary coefficient expressed in terms of the mean curvature of the boundary. A counterexample shows that norm resolvent convergence cannot hold in general in this setting. If the scaled potential is non-resonant and satisfies an explicit assumption on the smallness of the negative part, the limit in strong resolvent sense is the Dirichlet Laplacian. We conjecture that we can drop this additional assumption in the non-resonant case.",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 2 ≤ d → ∀ (D : SmoothDomain d) (V : NonresonantPotential)\n      (R₀ : D.L2 × D.L2 → D.L2 × D.L2) (R : ℝ → D.L2 × D.L2 → D.L2 × D.L2),\n      DirichletResolvent (dirichletGraph D 0) R₀ →\n      (∀ ε > 0, DirichletResolvent (dirichletGraph D (scaledPotential D V ε)) (R ε)) →\n      ∀ f, Tendsto (fun ε => R ε f) (𝓝[>] 0) (𝓝 (R₀ f))",
+  "solution": {
+    "problem_id": "arxiv-2505.02480",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "v9-v13eurekalive-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16177#proofs/arxiv-2505.02480.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T20:57:34.561372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:34Z"
+}

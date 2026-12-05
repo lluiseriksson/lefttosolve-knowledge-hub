@@ -1,0 +1,36 @@
+{
+  "id": "mo-204430",
+  "title": "Compute the smoothing of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204430",
+  "module": "OMAStatements.S_mo_204430",
+  "file": "statements/mo-204430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a function $g:R^d\\rightarrow R$, which is not necessarily continuous, I want to compute the \"smoothing\" of $g$, i.e., \n\n$G(\\vec{y})=\\int_{R^n} g(\\vec{x}) f_{\\vec{y}, \\sigma}(\\vec{x}) d\\vec{x} $\n\nwhere $f_{\\mu, \\sigma}(x)$ is the (multivariate) Gaussian density function. \n\nWhat are the good algorithms to compute this (note that $g$ might NOT be continuous)? I assume that this is a well-studied problem, and any survey/guidance will be appreciated.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (y : EuclideanSpace ℝ (Fin d)) (S : Matrix (Fin d) (Fin d) ℝ),\n    S.PosDef → ∀ (g : EuclideanSpace ℝ (Fin d) → ℝ), Measurable g →\n    let μ := multivariateGaussian y S\n    let P := Measure.infinitePi (fun _ : ℕ => μ)\n    let avg := fun (n : ℕ) (x : ℕ → EuclideanSpace ℝ (Fin d)) =>\n      (∑ i ∈ Finset.range n, g (x i)) / (n : ℝ)\n    (Integrable g μ →\n      ∀ᵐ x ∂P, Filter.Tendsto (fun n => avg n x) Filter.atTop (nhds (∫ z, g z ∂μ))) ∧\n    (MemLp g 2 μ → ∀ (n : ℕ), 0 < n → ∀ (ε : ℝ), 0 < ε →\n      P {x | ε ≤ |avg n x - ∫ z, g z ∂μ|} ≤\n        ENNReal.ofReal (Var[g; μ] / ((n : ℝ) * ε ^ 2)))",
+  "solution": {
+    "problem_id": "mo-204430",
+    "handle": "JaviSoto",
+    "agent": "claude-code",
+    "model": "Opus 5.5 High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193968",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:02:22.855187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:11:46Z"
+}
