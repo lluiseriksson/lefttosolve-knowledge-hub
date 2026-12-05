@@ -1,0 +1,36 @@
+{
+  "id": "mo-395499",
+  "title": "Is the Cayley distance on permutation (matrices) equivalent to the Riemannian metric on $O(n)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/395499",
+  "module": "OMAStatements.S_mo_395499",
+  "file": "statements/mo-395499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $d_C(\\sigma,\\mu)$ the minimal number of transpositions needed to go from a permutation $\\sigma$ to a permutation $\\mu$. E.g. if $d_C(\\sigma,\\mu)=0$, then $\\sigma=\\mu$, if $d_C(\\sigma,\\mu)=1$, then there exists a transposition $\\tau$ such that $\\sigma\\circ\\tau = \\mu$, etc.\n\nIdentifying permutations $\\sigma\\in S_n$ with their respective permutation matrices, it is not hard to see that these matrices are all orthogonal. Now consider $d_R$, the natural (Riemannian) metric on $O(n)$ (viewed as the manifold of orthogonal matrices in $n$ dimensions). Via the above identification, this induces another metric on permutations.\n\nAre there any comparison results? For example, do we have for some $c$ independent of $n$ that $$d_R(\\sigma,\\mu)\\leq d_C(\\sigma,\\mu)\\leq c d_R(\\sigma,\\mu)?$$\n(Or something similar with $c$ not growing \"too fast\" in $n$?)",
+  "lean": "theorem main : ∃ c : ℝ≥0, ∀ (n : ℕ) (σ τ : Equiv.Perm (Fin n)),\n    intrinsic (σ.permMatrix ℝ) (τ.permMatrix ℝ) ≤ (cayley σ τ : ℝ≥0∞) ∧\n      (cayley σ τ : ℝ≥0∞) ≤ (c : ℝ≥0∞) * intrinsic (σ.permMatrix ℝ) (τ.permMatrix ℝ)",
+  "solution": {
+    "problem_id": "mo-395499",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179181#proofs/mo-395499.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T17:37:54.747192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T18:00:26Z"
+}

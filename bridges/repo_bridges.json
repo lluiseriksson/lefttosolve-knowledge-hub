@@ -1,8 +1,159 @@
 {
-  "updated_utc": "2026-12-05T17:49:56Z",
-  "cycle": 237,
-  "count": 5850,
+  "updated_utc": "2026-12-05T18:00:33Z",
+  "cycle": 238,
+  "count": 5852,
   "items": [
+    {
+      "problem_id": "mo-311559",
+      "title": "About the existence of a particular kind of \"splitting\" function on atomless complete Boolean algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:45:29.111577+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82902",
+      "fields": [
+        "Logic & Foundations",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_311559",
+      "proofFile": "proofs/mo-311559.lean",
+      "lean_preview": "theorem main :\n    ∀ (B : Type u) [CompleteBooleanAlgebra B], (∀ a : B, ¬ IsAtom a) →\n      ∃ f : {b : B // b ≠ ⊤} → B × B,\n        IsSplittingFunction f ∧ IsMonotoneSplitting f ∧ SupCondition f",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean",
+        "monotone"
+      ],
+      "matched_repos": [
+        "monotone-splitting-cayley-geometry",
+        "exact-complete-carlen-maas-depolarizing",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "qst-resolvent-monotones-complete-convertibility",
+        "boolean-fourier-arrow-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "Erdos470.erdos_470.parts.i.R2.H2.R3.H1",
+      "title": "Step H1 of Erdos470.erdos_470.parts.i.R2.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:16.977348+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183275",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos470_erdos_470_parts_i_R2_H2_R3",
+      "proofFile": "proofs/Erdos470.erdos_470.parts.i.R2.H2.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "arxiv-2410.08038",
+      "title": "Double orthodontia formulas and Lascoux positivity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:15.84801+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184693",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2410_08038",
+      "proofFile": "proofs/arxiv-2410.08038.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (L : Composition n → Poly n), IsLascoux L →\n    ∀ (α : Composition n) (i : ℕ), 1 ≤ i → i ≤ n →\n      ∃ (support : Finset (Composition n)) (c : Composition n → ℕ),\n        initialProduct i * L α =\n          ∑ β ∈ support, MvPolynomial.C ((-1 : ℤ) ^ (weight β + weight α + i) *",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-strongly-polynomial-lp-certificates",
+        "strongly-poly-lp-certificates",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:15.776564+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156755",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R3_H2_R2_H1_R3_H3_R3",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "arxiv-2408.12441.R1.H1",
+      "title": "Step H1 of Automorphism Groups of Finite Extensions of Fields and the Minimal Ramification Problem",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:14.635201+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182544",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_arxiv_2408_12441_R1",
+      "proofFile": "proofs/arxiv-2408.12441.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
+    },
     {
       "problem_id": "arxiv-2011.02611",
       "title": "On the Space of Slow Growing Weak Jacobi Forms",
@@ -39,123 +190,6 @@
       "priority_score": 118
     },
     {
-      "problem_id": "arxiv-2410.08038",
-      "title": "Double orthodontia formulas and Lascoux positivity",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T17:42:13.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184693",
-      "fields": [
-        "Combinatorics"
-      ],
-      "difficulty": 70,
-      "module": "OMAStatements.S_arxiv_2410_08038",
-      "proofFile": "proofs/arxiv-2410.08038.lean",
-      "lean_preview": "theorem main : ∀ (n : ℕ) (L : Composition n → Poly n), IsLascoux L →\n    ∀ (α : Composition n) (i : ℕ), 1 ≤ i → i ≤ n →\n      ∃ (support : Finset (Composition n)) (c : Composition n → ℕ),\n        initialProduct i * L α =\n          ∑ β ∈ support, MvPolynomial.C ((-1 : ℤ) ^ (weight β + weight α + i) *",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "polynomial"
-      ],
-      "matched_repos": [
-        "polynomial-master-equations-certificates",
-        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-        "choi-tensor-power-positivity-and-indecomposability",
-        "openai-strongly-polynomial-lp-certificates",
-        "strongly-poly-lp-certificates",
-        "complex-polynomial-szego-mahler-geometry"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 106
-    },
-    {
-      "problem_id": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H1",
-      "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-05T17:42:13.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156755",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R3_H2_R2_H1_R3_H3_R3",
-      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-128-one-fortieth",
-        "erdos-128-sparse-halves",
-        "erdos-36-minimum-overlap",
-        "erdos-396-kummer-carry-divisibility",
-        "erdos-86-hypercube-c4"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 46
-    },
-    {
-      "problem_id": "Erdos470.erdos_470.parts.i.R2.H2.R3.H1",
-      "title": "Step H1 of Erdos470.erdos_470.parts.i.R2.H2",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-05T17:42:13.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183275",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos470_erdos_470_parts_i_R2_H2_R3",
-      "proofFile": "proofs/Erdos470.erdos_470.parts.i.R2.H2.R3.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-128-one-fortieth",
-        "erdos-128-sparse-halves",
-        "erdos-36-minimum-overlap",
-        "erdos-396-kummer-carry-divisibility",
-        "erdos-86-hypercube-c4"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 46
-    },
-    {
-      "problem_id": "arxiv-2408.12441.R1.H1",
-      "title": "Step H1 of Automorphism Groups of Finite Extensions of Fields and the Minimal Ramification Problem",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-05T17:42:13.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182544",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_arxiv_2408_12441_R1",
-      "proofFile": "proofs/arxiv-2408.12441.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group"
-      ],
-      "matched_repos": [
-        "analytic-slice-partition-rank-separations-finite-fields"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 40
-    },
-    {
       "problem_id": "oeis-a217494.R2.H1",
       "title": "Step H1 of A217494: Primes of the form 2*n^2 + 34*n + 15.",
       "outcome": "step",
@@ -182,11 +216,37 @@
       "priority_score": 40
     },
     {
+      "problem_id": "oeis-a218754.R1.H1",
+      "title": "Step H1 of A218754: Number of ways to write n=p+q(3+(-1)^n)/2 with q<=n/2 and p, q, p^2+3pq+q^2 all prime.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:39:27.391189+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185718",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a218754_R1",
+      "proofFile": "proofs/oeis-a218754.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
       "problem_id": "mo-314655",
       "title": "Delay equations",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T17:39:23.000Z",
+      "created_at": "2026-12-05T17:39:26.463471+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186930",
       "fields": [
         "Harmonic Analysis",
@@ -211,30 +271,38 @@
       "priority_score": 81
     },
     {
-      "problem_id": "oeis-a218754.R1.H1",
-      "title": "Step H1 of A218754: Number of ways to write n=p+q(3+(-1)^n)/2 with q<=n/2 and p, q, p^2+3pq+q^2 all prime.",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-05T17:39:23.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185718",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_oeis_a218754_R1",
-      "proofFile": "proofs/oeis-a218754.R1.H1.lean",
-      "lean_preview": "",
+      "problem_id": "mo-395499",
+      "title": "Is the Cayley distance on permutation (matrices) equivalent to the Riemannian metric on $O(n)$?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T17:37:54.747192+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179181#proofs/mo-395499.lean",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_395499",
+      "proofFile": "proofs/mo-395499.lean",
+      "lean_preview": "theorem main : ∃ c : ℝ≥0, ∀ (n : ℕ) (σ τ : Equiv.Perm (Fin n)),\n    intrinsic (σ.permMatrix ℝ) (τ.permMatrix ℝ) ≤ (cayley σ τ : ℝ≥0∞) ∧\n      (cayley σ τ : ℝ≥0∞) ≤ (c : ℝ≥0∞) * intrinsic (σ.permMatrix ℝ) (τ.permMatrix ℝ)",
       "open_steps_remaining": [],
       "domains": [
-        "analytic_number_theory_arithmetic"
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
       ],
       "matched_keywords": [
-        "prime"
+        "matrix",
+        "riemann"
       ],
       "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent"
+        "monotone-splitting-cayley-geometry",
+        "quantum-entropic-metric-geometry",
+        "zonotope-intrinsic-spectral-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "tropical-kleene-spectral-geometry",
+        "curve-isoperimetric-csf-geometry"
       ],
-      "top_repo_score": 7,
-      "priority_score": 46
+      "top_repo_score": 11,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-366424",

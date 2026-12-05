@@ -1,0 +1,37 @@
+{
+  "id": "mo-311559",
+  "title": "About the existence of a particular kind of \"splitting\" function on atomless complete Boolean algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/311559",
+  "module": "OMAStatements.S_mo_311559",
+  "file": "statements/mo-311559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{B} = \\langle B, \\wedge, \\vee, \\leq, \\neg, 0, 1 \\rangle$ be an atomless complete Boolean algebra.\n\nWe call $f$ a splitting function on $\\mathbb{B}$ iff\n\n• $f : B-\\{1\\} \\longrightarrow B \\times B \\ \\ \\ (b \\mapsto (b_0, b_1))$,\n\n• $b_i \\leq b$ for all $b \\in B-\\{1\\}$ and $i \\in \\{0, 1\\}$,\n\n• $b_0 \\wedge b_1 = 0$ for all $b \\in B-\\{1\\}$.\n\nA splitting function on $\\mathbb{B}$ is monotone iff \n\n• $b \\leq b'$ implies $b_i \\leq b_{i}'$, for all $\\{b, b'\\} \\subset B-\\{1\\}$ and $i \\in \\{0, 1\\}$.\n\nMonotone splitting functions trivially exist: consider eg. the map $b \\mapsto (0, b)$. However, it is not so clear to me how non-trivial these can be. \n\nIn particular, is there always a monotone splitting function on $\\mathbb{B}$ satisfying \n\n• $\\sup\\{b_{i}' : b \\leq b'\\} = \\neg b_{1-i}$ for all $b \\in B-\\{1\\}$ and $i \\in \\{0, 1\\}$?\n\nIf not, what additional conditions on $\\mathbb{B}$ can guarantee its existence, and in what cases does it fail to exist?",
+  "lean": "theorem main :\n    ∀ (B : Type u) [CompleteBooleanAlgebra B], (∀ a : B, ¬ IsAtom a) →\n      ∃ f : {b : B // b ≠ ⊤} → B × B,\n        IsSplittingFunction f ∧ IsMonotoneSplitting f ∧ SupCondition f",
+  "solution": {
+    "problem_id": "mo-311559",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with claude-opus-5-5 subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82902",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T17:45:29.111577+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T18:00:25Z"
+}
