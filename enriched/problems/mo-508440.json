@@ -1,0 +1,36 @@
+{
+  "id": "mo-508440",
+  "title": "Closing gap between lower and upper bounds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508440",
+  "module": "OMAStatements.S_mo_508440",
+  "file": "statements/mo-508440.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are two sets of nodes $S$ and $V$. Each element $s\\in S$ has value $\\pi_s\\geq 0$ and a parameter $\\alpha_s\\in [0,1]$. There is a bipartite graph $G=(S,V,E)$, in which an edge $(s,v)\\in E$ indicates that $v$ node allocates some value $\\sigma_v^s\\geq 0$ to a node $s$.\n$N_G(s)$ denotes the neighborhood of $s$ in bipartite graph $G$, i.e. the set of nodes in $V$ that allocate values to $s$.\nWe say service $s$ can be attacked by a subset of $A\\subseteq N_G(s)$, when they own more than $\\alpha_s$ share of the total allocation in $N_G(s)$, i.e., $\\frac{\\sum_{v\\in A}\\sigma_v^s}{\\sum_{v\\in N_G(s)}\\sigma_v^s}\\geq \\alpha_s$.\nWe say that an attack is profitable if the total allocation in $A$ is lower than the value $\\pi_s$, $\\sum_{v\\in A}\\sigma_v^s<\\pi_s$.\nNode $s$ is secure if there is no profitable attack to it. Assume all elements in $S$ are secure.\n\nNext, assume all elements in $V$ aggregate their allocations into one value, $\\sigma_v:=\\sum_{s\\in N_G(v)}\\sigma^s_v$. We extend the security definition of one node to the aggregate graph. The graph is secure if there is no subset of $V$ that can profitably attack any subset of $S$. The profit of attacking a subset $M\\subseteq S$ is a …",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ ε : ℝ, 0 < ε → ∃ g : Game Bool (Option (Fin n)), original g ∧ (∃ s, g.N s = univ) ∧ (0 < ∑ v, stake g v) ∧ ∀ w, (∀ v, stake g v ≤ w v) → secure g w → ((n:ℝ) - ε) * (∑ v, stake g v) ≤ ∑ v, (w v - stake g v)",
+  "solution": {
+    "problem_id": "mo-508440",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-508440.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:11:21.43813+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:45Z"
+}

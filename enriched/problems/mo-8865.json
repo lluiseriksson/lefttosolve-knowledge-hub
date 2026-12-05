@@ -1,0 +1,36 @@
+{
+  "id": "mo-8865",
+  "title": "When is the essential extension commutes with colimits(or push forward)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/8865",
+  "module": "OMAStatements.S_mo_8865",
+  "file": "statements/mo-8865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-8865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an $R$-module,where $R$ is a hereditary (or cohomological dimension less or equal to 1).Take $E(R)$ to be injective hull of $R$, then we have the essential extension \n$i:R^I\\rightarrowtail E(R)^I$ (product $I$ times)\nand we also have $p:R^I\\twoheadrightarrow M$ is epimorpshim. Then I take the push forward of these two morphisms $i$ and $p$, denote the push out by $(N,f,g)$, where $f:M\\to N$ and $g:E(R)^I\\twoheadrightarrow N$.\n\nIt is clear that $N$ is an injective module (because it is image of $E(R)^I$ and $R$ is hereditary) and $f:M\\to N$ is injective morphism. However, $N$ is not necessarily injective hull of $M$ because in general, essential extension does not commutes with colimit. \n\nMy question is: can we give some conditions to $R$ or other extra conditions to make N is injective hull of $M$?\n\nIn general, I know it is not true, but it seems that it gives a approximation of \"functor\" $M \\to E(M)$",
+  "lean": "theorem main : ∀ (R : Type u) [CommRing R] (I E M N : Type u) [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (j : R →ₗ[R] E) (p : (I → R) →ₗ[R] M) (f : M →ₗ[R] N) (g : (I → E) →ₗ[R] N), Hered R → Inj R E → Ess j → Function.Surjective p → Function.Surjective g → Function.Injective f → (∀ a, g (prodMap j I a) = f (p a)) → (∀ x, g x = 0 → ∃ a, p a = 0 ∧ prodMap j I a = x) → ∀ t : R, Function.Injective (fun x : E => t • x) → (∀ a, p a = 0 → ∃ b, t • b = a) → (∀ x : I → E, ∃ k : ℕ, t ^ k • x ∈ LinearMap.range (prodMap j I)) → Inj R N ∧ Ess f",
+  "solution": {
+    "problem_id": "mo-8865",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-8865.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:11:36.525792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:45Z"
+}

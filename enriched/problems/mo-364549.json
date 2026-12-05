@@ -1,0 +1,36 @@
+{
+  "id": "mo-364549",
+  "title": "Is linear combination of dependent exponential family random variables(multinomial, normal) in exponential family?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364549",
+  "module": "OMAStatements.S_mo_364549",
+  "file": "statements/mo-364549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As well known to us, multinomial distribution and normal distribution belong to exponential family. Define\n$$\nZ = \\sum_{i=1}^{n}a_{i}(X_{i} - b_{i}) + \\sum_{j=1}^{m}c_{j}Y_{j},\n$$\nwhere $X_{i}$ is multinomial random variable, $Y_{j}$ is normal random variable, $a_{i}, b_{i}, c_{j}$ are constants. Additionally, $X_{i}, Y_{j} (i = 1,2,\\cdots,n, j = 1,2,\\cdots,m)$ are dependent.\n\nQuestion: does the distribution of random variable $Z$ belong to exponential family?\n\nFurthermore, in general, does the distribution of linear combination of exponential family random variables belong to exponential family?\n\nIf yes, can you provide a rigorous proof or a reference? Otherwise, can you provide a counterexample?",
+  "lean": "theorem main : ¬ IsExponentialFamily sumLaw",
+  "solution": {
+    "problem_id": "mo-364549",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193490",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:13.733371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:42Z"
+}

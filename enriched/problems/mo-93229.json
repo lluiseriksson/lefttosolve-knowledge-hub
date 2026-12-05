@@ -1,0 +1,37 @@
+{
+  "id": "mo-93229",
+  "title": "Cell decomposition for a variety not necessarily complete?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/93229",
+  "module": "OMAStatements.S_mo_93229",
+  "file": "statements/mo-93229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an algebraic variety with a $\\mathbb C^*$ action such that the fixpoints set is finite. By theorem 4.3 in the paper of Bialynicki-Birula \"Some theorems on actions of algebraic groups\", there exist the ($+$) and the ($-$)-decomposition if $X$ is complete.\n\nIs there such a decomposition in the case the variety is not complete? Or more precisely, having an algebraic variety $X$ (not necessarily complete) with a $\\mathbb C^*$ action such that the fixpoints set is finite, is $X$ known to have a Bialynicki-Birula cell decomposition as well? If not, is there any other cell decomposition that is known for this case? Any suggestions for references? Thanks.",
+  "lean": "theorem main : (∀ p, act 1 p = p) ∧ (∀ s t p, act (s*t) p = act s (act t p)) ∧\n  fixed = {(0,0)} ∧ ∀ neg, (⋃ q ∈ fixed, basin neg q) ≠ Set.univ",
+  "solution": {
+    "problem_id": "mo-93229",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-93229.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:11:40.911277+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:44Z"
+}

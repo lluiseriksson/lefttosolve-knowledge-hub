@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.01961",
+  "title": "On strongly inflexible manifolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.01961",
+  "module": "OMAStatements.S_arxiv_2101_01961",
+  "file": "statements/arxiv-2101.01961.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.01961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the existence of simply-connected strongly inflexible manifolds is still an open question.\n\nAn oriented closed connected N-manifold M is inflexible if it does not admit self-maps of unbounded degree. In addition, if all the maps from any other oriented closed connected N-manifold have bounded degree, then M is said to be strongly inflexible. The existence of simply-connected inflexible manifolds was established by Arkowitz and Lupton. However, the existence of simply-connected strongly inflexible manifolds is still an open question. We provide an algorithm relying on Sullivan models that allow us to prove that all, but one, of the known examples of simply-connected inflexible manifolds are not strongly inflexible.",
+  "lean": "theorem main : ¬ ∃ (r : R) (v : R × R × R), z = r • gamma + x₂ ^ 12 • v",
+  "solution": {
+    "problem_id": "arxiv-2101.01961",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193508",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:14.37328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:40Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-458292",
+  "title": "Topologies on diffeomorphisms groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/458292",
+  "module": "OMAStatements.S_mo_458292",
+  "file": "statements/mo-458292.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458292.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $M$ is a finite-dimensional $C^{\\infty}$-manifold, and let $\\mathrm{Diff}\\left(M\\right)$ be the group of $C^{\\infty}$-diffeomorphisms from $M$ to itself. When $M$ is compact, the usual compact-open (Whitney) topology turns $\\mathrm{Diff}\\left(M\\right)$ into a Polish group (topological group whose topology is separable and completely-metrizable).\n\nWhen $M$ is merely $\\sigma$-compact, the phrase \"diffeomorphism groups\" commonly refers to the group $\\mathrm{Diff}_{c}\\left(M\\right)$ of compactly-supported diffeomorphisms from $M$ to itself. It is now the question of what topology is appropriate here. When taking the local-compact-open topology (weak Whitney, uniform convergence on each compact set), it does not control the behaviour at infinity. On the other hand, the universal-compact-open topology (strong Whitney, uniform convergence everywhere) is non-metrizable. Thus, the working-topology is \"specified\" by the following notion of convergence:\n\n$\\left(\\ast\\right)$ $f_{n}\\to f$ if all of $f,f_{1},f_{2},...$ are supported on the same compact set and, on this compact set, $f_{n}$ with their derivatives converge uniformly to $f$.\n\nFor instance, this seems to be the …",
+  "lean": "theorem main : ∃ t : TopologicalSpace G, @PolishSpace G t ∧\n    ∀ f g, Tendsto f atTop (@nhds G t g) ↔ Conv f g",
+  "solution": {
+    "problem_id": "mo-458292",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-458292.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:28.713578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:50Z"
+}

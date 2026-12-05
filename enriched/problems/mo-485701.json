@@ -1,0 +1,36 @@
+{
+  "id": "mo-485701",
+  "title": "Equivalent definitions of the simple $\\ell$-roots $A_{i,a}$ of quantum affine algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/485701",
+  "module": "OMAStatements.S_mo_485701",
+  "file": "statements/mo-485701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U_q(\\widehat{\\mathfrak g})$ be the quantum affine algebra over a simple Lie algebra $\\mathfrak g$. I am trying to understand and compare the so called simple $\\ell$-roots $A_{i,a}$ seen in both Hernandez and Jimbo's paper arXiv:1104.1891 and Young's paper arXiv:1206.6657.\n\nLet $I$ be an index set for the Dynkin diagram of $\\mathfrak g$ and let $B$ be a symmetric matrix so that $B= DC$, where $C$ is the Cartan matrix of $\\mathfrak g$ and $D = \\operatorname{diag}(d_i)$ is a diagonal matrix of integers. For $q$ not a root of unity, we set $q_i = q^{d_i}$ (cf. page 4 arXiv:1104.1891 for a refresher on these conventions).\n\nOn page 14 of Hernandez and Jimbo's paper arxiv:1104.1891, the $\\ell$-root $A_{i,a}$ is defined as follows:\n\nFor $i\\in I, a \\in \\mathbb C^\\times$, one can define an $I$-tuple of rational functions $Y_{i,a}$ by $(Y_{i,a})_i(z) = q_i\\frac{1-q_i^{-1}az}{1-q_iaz} $ and $(Y_{i,a})_j(z) = 1$ for $j\\neq i$. Then the simple $\\ell$-root $A_{i,a}$ is defined as the monomial\n\n$$A_{i,a} = Y_{i,aq_i}Y_{i,aq_i^{-1}}\\prod_{j: C_{ji} = -1} Y^{-1}_{j,a}\\prod_{j: C_{ji} = -2} Y^{-1}_{j,aq}Y^{-1}_{j,aq^{-1}} \\prod_{j: C_{ji} = -3} Y^{-1}_{j,aq^2}Y^{-1}_{j,a}Y^{-1}_{j,aq^{-2}}. …",
+  "lean": "theorem main : ∀ (I : Type) [Fintype I] [Nonempty I] [DecidableEq I]\n    (C : Matrix I I ℤ) (d : I → ℕ), (∀ i, 0 < d i) → (∀ i, C i i = 2) →\n    (∀ i j, i ≠ j → C j i ∈ ({0,-1,-2,-3} : Finset ℤ)) →\n    (∀ i j, C j i ≤ -2 → d j = 1) →\n    (∀ i j, (d i : ℤ)*C i j = (d j : ℤ)*C j i) →\n    ∀ (q a z : ℂ), q ≠ 0 → (∀ n : ℕ, 0 < n → q^n ≠ 1) → a ≠ 0 →\n    (∀ k : ℤ, 1-a*z*q^k ≠ 0) → ∀ i j,\n    hj (j=i) (C j i) (q^(d j)) q a z =\n    let b := (d i : ℤ)*C i j\n    q^b * (1-a*z/q^b)/(1-a*z*q^b)",
+  "solution": {
+    "problem_id": "mo-485701",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-485701.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:59.799592+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:47Z"
+}

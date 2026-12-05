@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 207,
-  "last_cycle_utc": "2026-12-05T12:25:15Z",
-  "last_total_solved": 38771,
+  "cycles_run": 208,
+  "last_cycle_utc": "2026-12-05T12:36:00Z",
+  "last_total_solved": 38772,
   "last_by_outcome": {
     "open": 2693,
     "pending": 10140,
     "misstated": 1918,
     "known": 7952,
     "warmup": 82,
-    "step": 15986
+    "step": 15987
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -38873,6 +38873,7 @@
     "wpc-crouzeix-conjecture",
     "wpc-dixmier-unitarizability",
     "wpc-entropy-influence-conjecture.R1.H1",
+    "wpc-entropy-influence-conjecture.R3.H1",
     "wpc-graph-isomorphism-in-p.R1.H1",
     "wpc-hilbert-twelfth-problem",
     "wpc-illumination-conjecture.R1.H1",
@@ -38912,21 +38913,6 @@
     "wpc-vp-vs-vnp.R1.H2.R1.H2.R1.H2.R1.H1"
   ],
   "cycle_history": [
-    {
-      "cycle": 108,
-      "utc": "2026-12-04T13:54:56Z",
-      "total_solved": 34253,
-      "new_absorbed": 0,
-      "enriched_now": 15,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7726,
-        "misstated": 1918,
-        "known": 7816,
-        "warmup": 82,
-        "step": 14018
-      }
-    },
     {
       "cycle": 109,
       "utc": "2026-12-04T14:05:34Z",
@@ -40410,6 +40396,21 @@
         "known": 7952,
         "warmup": 82,
         "step": 15986
+      }
+    },
+    {
+      "cycle": 208,
+      "utc": "2026-12-05T12:36:00Z",
+      "total_solved": 38772,
+      "new_absorbed": 1,
+      "enriched_now": 16,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 10140,
+        "misstated": 1918,
+        "known": 7952,
+        "warmup": 82,
+        "step": 15987
       }
     }
   ]

@@ -1,0 +1,36 @@
+{
+  "id": "mo-354741",
+  "title": "Comprehension factorization for locally small categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/354741",
+  "module": "OMAStatements.S_mo_354741",
+  "file": "statements/mo-354741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that there is an orthogonal factorization system on Cat (the category of small categories and functors) where the final functors are left-orthogonal to the discrete fibrations. This factorization is called \"comprehensive\" in the original paper by Street and Walters.\n\nHowever, in that paper the authors do not address any size issue. \nCan this factorization system be extended to the category of locally small categories?",
+  "lean": "theorem main :\n    (∀ (C T : Type 1) [LargeCategory.{0} C] [LargeCategory.{0} T] (F : C ⥤ T),\n      ∃ (D : Type 1) (_ : LargeCategory.{0} D) (J : C ⥤ D) (P : D ⥤ T),\n        J.Final ∧ IsDiscreteFibration P ∧ J ⋙ P = F) ∧\n    (∀ (A B E D : Type 1) [LargeCategory.{0} A] [LargeCategory.{0} B]\n        [LargeCategory.{0} E] [LargeCategory.{0} D]\n        (L : A ⥤ B) (R : E ⥤ D) (H : A ⥤ E) (G : B ⥤ D),\n        L.Final → IsDiscreteFibration R → L ⋙ G = H ⋙ R →\n        ∃! (K : B ⥤ E), L ⋙ K = H ∧ K ⋙ R = G)",
+  "solution": {
+    "problem_id": "mo-354741",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193489",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:12.557909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:43Z"
+}

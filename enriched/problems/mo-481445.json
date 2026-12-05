@@ -1,0 +1,36 @@
+{
+  "id": "mo-481445",
+  "title": "Maximally \"unexpected\" binary time series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481445",
+  "module": "OMAStatements.S_mo_481445",
+  "file": "statements/mo-481445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm sure this idea isn't new. Suppose a computer program has to predict\na binary time series by calculating the most probable continuation\n(this is a widely known \"joke\" if you want to show a human the inability\nof generating a random sequence). You like to troll the computer,\ncompute the most \"probable\" continuation beforehand and say the opposite bit.\nUnfortunately I'm not even remotely expert on entropy measurements of binary time series (algorithmic compressibility is the key here).\n\nIllustration: Assume you take a very primitive measure $m$ - number of pre-period\nbits plus bit length of period. $10$ ($m=2$) is more random than $11$ ($m=1$). But $100$ and $101$ both have $m=2$. Which is more random?\n\nAssuming some decent algorithmic complexity measure instead, what sequence is generated?",
+  "lean": "theorem main : ∀ p : List Bool → Bool, ∃ s : ℕ → Bool,\n    (∀ n, s n = !p (List.ofFn (fun i : Fin n => s i))) ∧\n    (Computable p → Computable s)",
+  "solution": {
+    "problem_id": "mo-481445",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-481445.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:48.602672+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:49Z"
+}

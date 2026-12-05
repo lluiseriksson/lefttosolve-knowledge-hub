@@ -1,0 +1,36 @@
+{
+  "id": "mo-507734",
+  "title": "Universal Hopf symmetry of an algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507734",
+  "module": "OMAStatements.S_mo_507734",
+  "file": "statements/mo-507734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an algebra and $H$ be a Hopf algebra. We say that $H$ is a Hopf symmetry of $A$ if $A$ is an $H$-module algebra, i.e., if $H$ has an action on $A$ that respects the multiplication and unit of $A$:\n\\begin{eqnarray}\nh.(ab)&=&(h_{(1)}.a)(h_{(2)}.b),\\\\\nh.1&=&\\varepsilon(h)1,\n\\end{eqnarray}\nfor $a,b\\in A, h\\in H$, where we use Sweedler notation $\\Delta(h)=h_{(1)}\\otimes h_{(2)}$ for the comultiplication of $H$. In addition, we say that $H$ is a universal Hopf symmetry of $A$, denoted by $H=\\mathrm{HopfSym}(A)$, if for any Hopf symmetry $H'$ of $A$ (with action $\\rhd: H'\\times A\\to A$), there exists a unique Hopf algebra homomorphism $\\varphi: H'\\to H$ such that\n$$h'\\rhd a=\\varphi(h').a,\\quad \\forall h'\\in H'.$$\nCategorically, the universal Hopf symmetry of $A$ is the terminal object in the category of Hopf algebras acting on $A$.\n\nThe above definition is a Hopf algebraic generalization of the familiar fact that $\\mathrm{Aut}(A)$ (the group of automorphisms of $A$) is the \"universal symmetry group\" of $A$, because in that case a group $G$ acting on $A$ is equivalent to a group homomorphism $G\\to\\mathrm{Aut}(A)$.\n\nNote that universal Hopf symmetry of a given algebra does not …",
+  "lean": "theorem main : ∀ (R K : Type*) [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K], ∃ u : ModuleAlgAction R R K, ∀ (H : Type*) [Ring H] [HopfAlgebra R H] (v : ModuleAlgAction R H K), ∃! f : H →ₐc[R] R, ∀ h a, v.rep h a = u.rep (f h) a",
+  "solution": {
+    "problem_id": "mo-507734",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-507734.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:11:17.371343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:45Z"
+}

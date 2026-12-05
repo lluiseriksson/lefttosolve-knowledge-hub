@@ -1,0 +1,37 @@
+{
+  "id": "mo-378205",
+  "title": "Which groups have undetectable third U(1)-cohomology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/378205",
+  "module": "OMAStatements.S_mo_378205",
+  "file": "statements/mo-378205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group. A categorical Schur detector for $G$ is a set $\\mathcal{S}$ of proper subgroups $S \\subsetneq G$ such that the total restriction map\n$$ \\mathrm{rest}_{\\mathcal{S}} : \\mathrm{H}^3(G; \\mathrm{U}(1)) \\to \\prod_{S \\in \\mathcal{S}} \\mathrm{H}^3(S; \\mathrm{U}(1)) $$\nis an injection. The name is a riff on the suggestion of Epa and Ganter to call $\\mathrm{H}_3(G;\\mathbb{Z})$ the categorical Schur multiplier of $G$ (Platonic and alternating 2-groups, Higher Structures 1(1):122–146, 2017).\n\nI know of two classes of groups which do not admit categorical Schur detectors: the cyclic and the binary dihedral (aka dicyclic) groups of prime power order. (Of course, a binary dihedral group of prime power order is necessarily of order $2^n$.) This follows from the fact that for any finite subgroup $G \\subset \\mathrm{SU}(2)$, there is an isomorphism $\\mathrm{H}^3(G;\\mathrm{U}(1)) \\cong \\mathbb{Z}/\\lvert G\\rvert$.\n\nQuestion: Are there any other finite groups which do not admit categorical Schur detectors?\n\nOf course, one could ask the same question about cohomology of other degrees, or with other coefficients. $\\mathrm{H}^3(-;\\mathrm{U}(1))$ is of particular interest in …",
+  "lean": "theorem main : ∃ (G : Type) (grp : Group G), letI := grp\n    Finite G ∧\n    ¬ (IsPrimePow (Nat.card G) ∧\n      (IsCyclic G ∨ ∃ n : ℕ, 0 < n ∧ Nonempty (G ≃* QuaternionGroup n))) ∧\n    ∃ c : G → G → G → UnitAddCircle, IsCocycle c ∧\n      (¬ ∃ b : G → G → UnitAddCircle, ∀ x y z, coboundary b x y z = c x y z) ∧\n      ∀ S : Subgroup G, S ≠ ⊤ → ∃ b : S → S → UnitAddCircle,\n        ∀ x y z : S, coboundary b x y z = c x y z",
+  "solution": {
+    "problem_id": "mo-378205",
+    "handle": "thijsmissiaen",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193517",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:11.862953+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:44Z"
+}

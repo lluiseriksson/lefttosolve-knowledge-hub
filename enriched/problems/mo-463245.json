@@ -1,0 +1,37 @@
+{
+  "id": "mo-463245",
+  "title": "Classification of bundles with fixed total space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463245",
+  "module": "OMAStatements.S_mo_463245",
+  "file": "statements/mo-463245.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am aware of classification theorems for principal bundles, vector bundles, and covering spaces $\\pi:E\\to B$ over a fixed base space $B$. Principal and vector bundles over $B$ are classified by homotopy classes of maps from $B$ into the base space of suitable universal bundles, while covering spaces over $B$ are classified by (conjugacy classes of) subgroups of the fundamental group of $B$.\n\nRather than taking $B$ to be fixed, suppose we take the total space $E$ to be fixed.\n\nQuestion: are there classifications of principal bundles, and/or vector bundles, and/or covering spaces having a fixed total space $E$?",
+  "lean": "theorem main : (∀ a : Act G E, (∃ P : BundleData G E, P.act = a) ↔ Charts a (Quotient.mk (Orb a))) ∧\n  (∀ (P Q : BundleData G E) (h : E ≃ₜ E), Conj P.act Q.act h ↔ Conj P.act Q.act h ∧ ∃ k : @Homeomorph P.B Q.B P.top Q.top, ∀ x, k (P.p x) = Q.p (h x))",
+  "solution": {
+    "problem_id": "mo-463245",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-463245.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:37.163364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:35:50Z"
+}
