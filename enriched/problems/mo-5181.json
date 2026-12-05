@@ -1,0 +1,37 @@
+{
+  "id": "mo-5181",
+  "title": "Are smooth functions on an uncountable sum continuous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/5181",
+  "module": "OMAStatements.S_mo_5181",
+  "file": "statements/mo-5181.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-5181.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the linear space $\\sum_{\\mathbb{R}} \\mathbb{R}$. As in the Frolicher-Kriegl-Michor view, we make this into a Frolicher space as follows.\n\n• Equip it with the locally convex topology of the colimit. Specifically, it is given the finest locally convex topology so that all of the inclusions of finite summands are continuous. What is important is that a linear functions $\\phi \\colon \\sum_{\\mathbb{R}} \\mathbb{R} \\to \\mathbb{R}$ is continuous if and only if its restriction to any finite summand is continuous. Thus all linear functionals $\\sum_{\\mathbb{R}} \\mathbb{R} \\to \\mathbb{R}$ are continuous. Technical note: with this topology, it is complete.\n\n• Now define the family of smooth curves to be those curves $c \\colon \\mathbb{R} \\to \\sum_{\\mathbb{R}} \\mathbb{R}$ with the property that $\\psi \\circ c \\colon \\mathbb{R} \\to \\mathbb{R}$ is smooth for all $\\psi \\in \\prod_{\\mathbb{R}} \\mathbb{R}$ (that is, for all continuous, linear maps $\\psi : \\sum_{\\mathbb{R}} \\mathbb{R} \\to \\mathbb{R}$). Note that curves are not assumed to be continuous (though they will be).\n\n• Now define the family of smooth functions to be those $f \\colon \\sum_{\\mathbb{R}} \\mathbb{R} \\to \\mathbb{R}$ for which …",
+  "lean": "theorem main :\n    ∀ f : (ℝ →₀ ℝ) → ℝ,\n      (∀ c : ℝ → (ℝ →₀ ℝ),\n        (∀ ψ : (ℝ →₀ ℝ) →ₗ[ℝ] ℝ, ContDiff ℝ ∞ fun t : ℝ => ψ (c t)) →\n        ContDiff ℝ ∞ fun t : ℝ => f (c t)) →\n      ∀ x : ℝ →₀ ℝ, ∀ ε : ℝ, 0 < ε →\n        ∃ p : Seminorm ℝ (ℝ →₀ ℝ), ∀ y : ℝ →₀ ℝ, p (y - x) < 1 → |f y - f x| < ε",
+  "solution": {
+    "problem_id": "mo-5181",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-5181.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:57.766899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:32Z"
+}

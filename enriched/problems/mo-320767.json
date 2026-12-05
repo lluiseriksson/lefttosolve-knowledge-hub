@@ -1,0 +1,36 @@
+{
+  "id": "mo-320767",
+  "title": "How sensitive are Neural Networks to weight change?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/320767",
+  "module": "OMAStatements.S_mo_320767",
+  "file": "statements/mo-320767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's consider the space of feedforward neural networks with a given structure: $L$ layers, $m$ neurons per layer, ReLu activation, input dimension $d$, output dimension $k$.\n\nWhich means I'm considering the map $F: \\mathcal{W}_1 \\times \\mathcal{W}_2 \\times \\dots \\times \\mathcal{W}_L \\times \\mathbb{R}^d \\to \\mathbb{R}^k$, where $\\mathcal{W}_i$ is the space of possible weights for layer $i$. We also assume, per simplicity, that every weight matrix has norm bounded by a constant $M$.\nLet's now fix the parameters so that we obtain $v = F(W_1, \\dots, W_L, x^*) \\in \\mathbb{R}^k$ (note that $x^*$ is fixed as well).\n\nImage now that I inject some random noise $\\eta \\in \\mathbb{R}^{m \\times m} $ in a weight matrix $W_i$, where the norm of the noise is 10% the norm of the matrix, e.g. $\\|\\eta\\| = \\|W_i\\|/10$ . How does it affect my final output?\n\nwhich means, what's the expected value of $\\|v - v_*\\|$, where $v_*$ is the output of the network obtained after the small change in the weights describer before?",
+  "lean": "theorem main : ∃ (W η₁ η₂ : Weight) (x : Input),\n    ‖W‖ = 1 ∧ ‖x‖ = 1 ∧ ‖η₁‖ = ‖W‖ / 10 ∧ ‖η₂‖ = ‖W‖ / 10 ∧\n      symmetricError W η₁ x = 1 / 10 ∧ symmetricError W η₂ x = 0",
+  "solution": {
+    "problem_id": "mo-320767",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-320767.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:30.570801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:29Z"
+}

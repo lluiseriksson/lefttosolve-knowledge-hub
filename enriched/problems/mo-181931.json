@@ -1,0 +1,37 @@
+{
+  "id": "mo-181931",
+  "title": "On a property of the Grothendieck group of a smooth projective curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181931",
+  "module": "OMAStatements.S_mo_181931",
+  "file": "statements/mo-181931.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181931.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a complete DVR of characteristic $0$, $X$ a smooth projective curve over $K$. Denote by $K^0(X)$ the Grothendieck group of locally free sheaves on $X$ and by $\\mbox{det}$ the natural group homomorphism from $K^0(X)$ to $\\mbox{Pic}(X)$. Suppose that for some $L \\in \\mbox{Pic}(X)$, there exists $[V] \\in K^0(X)$ such that\n$\\mbox{det}([V])=L$. Let $L'$ be another line bundle on $X$ of the same degree as $L$. The question is, does there exist $[V'] \\in K^0(X)$ such that $V'$ is of the same rank and degree as $V$ and $\\mbox{det}([V'])=L'$? If not true in general, is there any known condition/example of $K$ (other than algebraic closedness in which case the answer is known to be true via twisting $V$ by a suitable line bundle), for example if $K$ is a $C_1$-field under which we have a positive answer to the question?",
+  "lean": "theorem main : ∀ {K P : Type*} [AddCommGroup K] [AddCommGroup P] (rank : K →+ ℤ) (det : K →+ P) (degree : P →+ ℤ) (line : P → K) (hr : ∀ p, rank (line p) = 1) (hd : ∀ p, det (line p) = p) (v : K) (target : P) (hdeg : degree target = degree (det v)),\n    ∃ v' : K, rank v' = rank v ∧ det v' = target ∧\n      degree (det v') = degree (det v)",
+  "solution": {
+    "problem_id": "mo-181931",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200402",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:36:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:15Z"
+}

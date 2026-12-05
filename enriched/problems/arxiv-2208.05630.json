@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2208.05630",
+  "title": "Travelling waves and heteroclinic networks in models of spatially-extended cyclic competition",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2208.05630",
+  "module": "OMAStatements.S_arxiv_2208_05630",
+  "file": "statements/arxiv-2208.05630.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2208.05630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We further describe the structure of the heteroclitic network for any number of species, and we conjecture how these results may generalise to systems of any arbitrary number of species in cyclic competition.\n\nDynamical systems containing heteroclinic cycles and networks can be invoked as models of intransitive competition between three or more species. When populations are assumed to be well-mixed, a system of ordinary differential equations (ODEs) describes the interaction model. Spatially extending these equations with diffusion terms creates a system of partial differential equations which captures both the spatial distribution and mobility of species. In one spatial dimension, travelling wave solutions can be observed, which correspond to periodic orbits in ODEs that describe the system in a steady-state travelling frame of reference. These new ODEs also contain a heteroclinic structure. For three species in cyclic competition, the topology of the heteroclinic cycle in the well-mixed model is preserved in the steady-state travelling frame of reference. We demonstrate that with four species, the heteroclinic cycle which exists in the well-mixed system becomes a heteroclinic network in the travelling frame of reference, with additional heteroclinic orbits connecting equilibria not connected in the original cycle. We find new …",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    Nat.card (SymmetricSubcycle n) = ∑ step : Fin (n - 2), Nat.gcd (step.val + 1) n",
+  "solution": {
+    "problem_id": "arxiv-2208.05630",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145191",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:47.010565+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "opg-order-invariant-queries",
+  "title": "Order-invariant queries",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 89,
+  "ref": "https://www.openproblemgarden.org/op/order_invariant_queries",
+  "module": "OMAStatements.S_opg_order_invariant_queries",
+  "file": "statements/opg-order-invariant-queries.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-order-invariant-queries.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ (colors k : ℕ) (φ : (OrderedGraphLanguage colors).Sentence),\n      IsOrderInvariant φ →\n      ∃ ψ : (GraphLanguage colors).Sentence,\n        ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (labels : Fin colors → Set (Fin n)),\n          HasTreewidthAtMost G k → ∀ order : LinearOrder (Fin n),\n            HoldsInOrderedGraph G labels order φ ↔ HoldsInGraph G labels ψ",
+  "solution": {
+    "problem_id": "opg-order-invariant-queries",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173404",
+    "points": 89,
+    "contributors": null,
+    "created_at": "2026-12-05T02:49:43.643051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:36Z"
+}

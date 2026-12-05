@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a190918",
+  "title": "A190918: Number of permutations of n copies of 1..4 introduced in order 1..4 with no element equal to another within a distance of 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A190918",
+  "module": "OMAStatements.S_oeis_a190918",
+  "file": "statements/oeis-a190918.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a190918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: n^3 *(n-1) *(2*n+1) *(5*n-7) *a(n) -2*(n-1) *(415*n^5 -1026*n^4 +727*n^3 -90*n^2 -98*n +36)*a(n-1) +(1630*n^4 -6387*n^3 +7388*n^2 +111*n -3510) *(n-2)^2 *a(n-2) -162*(3+5*n) *(n-2)^2 *(n-3)^3 *a(n-3)=0.",
+  "lean": "theorem main : ∀ n : ℕ, 4 ≤ n →\n    (n : ℤ) ^ 3 * (n - 1) * (2 * n + 1) * (5 * n - 7) * a n\n      - 2 * ((n : ℤ) - 1) * (415 * n ^ 5 - 1026 * n ^ 4 + 727 * n ^ 3 - 90 * n ^ 2 - 98 * n + 36)\n        * a (n - 1)\n      + (1630 * (n : ℤ) ^ 4 - 6387 * n ^ 3 + 7388 * n ^ 2 + 111 * n - 3510) * ((n : ℤ) - 2) ^ 2\n        * a (n - 2)\n      - 162 * (3 + 5 * (n : ℤ)) * ((n : ℤ) - 2) ^ 2 * ((n : ℤ) - 3) ^ 3 * a (n - 3) = 0",
+  "solution": {
+    "problem_id": "oeis-a190918",
+    "handle": "FrancoisCharroin",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80237",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T06:51:03.065704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:23Z"
+}

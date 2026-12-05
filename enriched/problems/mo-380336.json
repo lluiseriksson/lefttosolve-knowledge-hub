@@ -1,0 +1,37 @@
+{
+  "id": "mo-380336",
+  "title": "The list reaping number?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380336",
+  "module": "OMAStatements.S_mo_380336",
+  "file": "statements/mo-380336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is inspired by a question of Dominic van der Zypen. Let $[\\omega]^\\omega$ denote the set of all infinite subsets of $\\omega$.\n\nThe reaping number, denoted by $\\mathfrak r$, is the minimum cardinality of a set $E\\subseteq[\\omega]^\\omega$ such that the hypergraph $(\\omega,E)$ is not $2$-colorable, i.e., every function $f:\\omega\\to\\{0,1\\}$ is constant on some element of $E$.\n\nThe list reaping number, herein denoted by $\\mathfrak l$, is the minimum cardinality of a set $E\\subseteq[\\omega]^\\omega$ such that the hypergraph $(\\omega,E)$ is not $2$-list-colorable, i.e., there is a sequence $\\langle L_n:n\\in\\omega\\rangle$ of $2$-element sets such that every function $f\\in\\prod_{n\\in\\omega}L_n$ is constant on some element of $E$. (I hope the letter $\\mathfrak l$ is not already reserved for some other cardinal.)\n\nPlainly $\\aleph_1\\le\\mathfrak l\\le\\mathfrak r\\le\\mathfrak c$.\n\nMy question: Is $\\mathfrak l\\lt\\mathfrak r$ consistent with ZFC?\n\nMy thoughts: I have none. I'm sure the question is too hard for me (though it may be quite easy for experts in set theory) and I have no idea other than to post it here as a question and wait for someone to answer.",
+  "lean": "theorem main :\n    (completeBipartiteGraph (Fin 3) (Fin 3)).Colorable 2 ∧ (∀ v, (L v).card = 2) ∧\n      ¬ ∃ c : Fin 3 ⊕ Fin 3 → ℕ, (∀ v, c v ∈ L v) ∧\n        ∀ u v, (completeBipartiteGraph (Fin 3) (Fin 3)).Adj u v → c u ≠ c v",
+  "solution": {
+    "problem_id": "mo-380336",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-380336.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:57.161243+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:28Z"
+}

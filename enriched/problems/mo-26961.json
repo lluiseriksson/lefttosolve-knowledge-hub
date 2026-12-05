@@ -1,0 +1,36 @@
+{
+  "id": "mo-26961",
+  "title": "Finding jump probabilities from mean-occupancy values for positions on a one-dimensional random walk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/26961",
+  "module": "OMAStatements.S_mo_26961",
+  "file": "statements/mo-26961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-26961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please imagine a discrete random walk on a one-dimensional lattice. The lattice consists of a set of $L$ positions, $(x_0, x_1, ..., x_L) \\in L$, where $x_0$ is the initial position of the walk (as well as a reflecting boundary), and $x_L$ is absorbing. \n\nFor each position in the walk, one of $N$ jump probabilities ($N \\leq L$) is assigned (forward - $p_k$, backward - $(1-p_k)$) from a set $P$, where $(p_1, p_2, ..., p_N) \\in P$. However, we do not have knowledge about these assignments. All we are provided with is a set $M$, $(m_1, m_2, ..., m_L) \\in M$, of mean occupancy values for each position in the one-dimensional lattice, $(x_0, x_1, ..., x_L) \\in L$. \n\nNow, provided access to $M$, to what extent can we find the values for the set of jump probabilities, $(p_1, p_2, ..., p_N) \\in P$ (as defined above), for each position in the lattice, $x_k$? Can we guarantee a unique solution by placing certain restrictions on the finite set of jump probabilities $P$?\n\n(Note - This is the reverse formulation of an earlier question I asked about computing mean occupancy for sites in the one-dimensional random walk from assigned jump probabilities. See below for the earlier question.)\n\nPlease …",
+  "lean": "theorem main : ∀ (L : ℕ) (p m : ℕ → ℝ),\n    (∀ j < L, 0 < p j ∧ p j ≤ 1) →\n    (∀ j, Filter.Tendsto (fun n => visits L p n j) Filter.atTop (nhds (m j))) →\n    ∀ j < L, p j = (1 + (1 - p (j+1)) * m (j+1)) / m j",
+  "solution": {
+    "problem_id": "mo-26961",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-26961.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:31.915334+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:35Z"
+}

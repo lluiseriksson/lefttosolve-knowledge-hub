@@ -1,0 +1,37 @@
+{
+  "id": "mo-334729",
+  "title": "Structure of the variety of $n$-tuples of $m \\times m$ matrices with zero product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/334729",
+  "module": "OMAStatements.S_mo_334729",
+  "file": "statements/mo-334729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the functor sending a commutative ring $R$ to $\\{(A_1,\\dots,A_n) \\in ( M_m(R) )^n | A_1 \\dots A_n =0 \\}$ which defines a scheme over $\\mathbb Z$, let $X$ be its base change to $\\mathbb C$.\n\nWhen $m=1$, it's easy to see $X$ is not irreducible but reduced. In general, is $X$ reduced? Can we describe the irreducible components and smooth locus?\n\nThe main question is about the computation of cohomology groups. As $X$ is a cone (so is contractible topologically), we know higher etale cohomology is trivial (by comparison theorem with singular cohomology). \n\n What is the compactly supported cohomology group $H^i_{et, c}(X,\n \\mathbb Z_l)$?\n\nNote $X$ may not be (rationally) smooth, so Poincare duality may fail. The approach through counting over finite fields is also very complicated. \n\nThere is a natural conjugacy action of $GL_m$ on $X$ (and action of $(\\mathbb G_m)^n$ by scaling). If one wants to use this to compute the compactly supported cohomology, how to describe the orbits?\n\nEdit: a motivation for such consideration is the nilpotent cone, which is rationally smooth and the number of points over a finite field has a very simple expression.",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] [Finite F] (m : ℕ),\n      Nat.card {p : Matrix (Fin m) (Fin m) F × Matrix (Fin m) (Fin m) F // p.1 * p.2 = 0} =\n        ∑ k ∈ Finset.range (m + 1),\n          (Nat.card F) ^ ((m - k) * k) * (qbinom (Nat.card F) m k) ^ 2 *\n            glOrder (Nat.card F) k",
+  "solution": {
+    "problem_id": "mo-334729",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200448",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T21:40:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:17Z"
+}

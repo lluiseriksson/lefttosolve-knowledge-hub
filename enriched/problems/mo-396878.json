@@ -1,0 +1,37 @@
+{
+  "id": "mo-396878",
+  "title": "Bézout theorem for complex solutions of systems of homogeneous quaternionic polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396878",
+  "module": "OMAStatements.S_mo_396878",
+  "file": "statements/mo-396878.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396878.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that I have a system of $n$ homogeneous polynomials in $n+1$ variables $p_{1},\\dots,p_{n}\\in\\mathbb{H}[x_{0},\\dots,x_{n}]$ with coefficients at both sides in $\\mathbb{H}.$ I want to know if there is an equivalent of the Bézout's theorem for determining if there exists a complex solution (that is, with $x_{0},\\dots,x_{n}\\in\\mathbb{C}$) for the system that these polynomials form. An example of these polynomials with two sided quaternionic coefficients could be $p(x)=jx_{1}j-x_{1}x_{0}+ix_{0}i+kx_{0}$ and I am searching for criteria guaranteeing solutions of the form $a+bi\\in\\mathbb{C}$ (that is, with $a,b\\in\\mathbb{R}$).",
+  "lean": "theorem main : (∀ x y : H, qmul x y = x*y) ∧ ∀ a b c d : ℝ,\n  examplePoly (cplx a b) (cplx c d) = 0 ↔ a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0",
+  "solution": {
+    "problem_id": "mo-396878",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200390",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:33:05.036828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:22Z"
+}

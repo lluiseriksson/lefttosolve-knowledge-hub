@@ -1,0 +1,37 @@
+{
+  "id": "mo-79854",
+  "title": "Random distance matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/79854",
+  "module": "OMAStatements.S_mo_79854",
+  "file": "statements/mo-79854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is motivated by the following recent paper:\n\nGadgil, Siddhartha; Krishnapur, Manjunath, Lipschitz correspondence between metric measure spaces and random distance matrices, Int. Math. Res. Not. 2013, No. 24, 5623-5644 (2013), arXiv:1110.6333, MR3144175, Zbl 1292.60005.\n\nAssume you have a metric space $(X,d)$ equipped with a Borel probability measure $\\mu$. We can further assume that $X$ is a manifold, if necessary. Let $\\{x_{k}\\}$ be a sequence of point randomly chosen according to the measure $\\mu$. Let us consider $M_{n}$ to be the corresponding distance matrix. More precisely,\n$$\nM_{n}(i,j):=d(x_{i},x_{j})\n$$\nfor $1\\leq i,j\\leq n$.\n\nLet $\\mu_n$ be the distribution of eigenvalues of the (empirical) random matrix $M_{n}$. This is a probability measure on the real line.\n\nI have the following questions:\n\n• To what extent can we distinguish two manifolds by looking at the measures $\\mu_{n}$? Is it possible for two non-isomorphic manifolds to have the same measures $\\mu_{n}$ for all values of $n$.\n\n• Can we compute the limit eigenvalue distribution of $M_{n}$ as $n\\to\\infty$ with the appropriate normalization? For instance, let $X_{n}:=M_{n}/n$ can we …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\r\n    (sample : Ω → ℕ → X) {D : ℝ} (hD : 0 ≤ D) (diam : ∀ a b : X, dist a b ≤ D)\r\n    (p : ℕ)\r\n    (_hint : ∀ n : ℕ, Integrable (fun ω ↦\r\n      ((scaled (sample ω) (n+1))^(p+1)).trace / (n+1 : ℕ)) μ),\r\n    Tendsto (fun n : ℕ ↦ ∫ ω, ((scaled (sample ω) (n+1))^(p+1)).trace /\r\n      (n+1 : ℕ) ∂μ) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-79854",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-79854.lean",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-05T04:06:14.39607+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:44:31Z"
+}
