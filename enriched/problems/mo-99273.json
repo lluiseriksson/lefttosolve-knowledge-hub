@@ -1,0 +1,37 @@
+{
+  "id": "mo-99273",
+  "title": "What information can one recover from the induced map on homology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/99273",
+  "module": "OMAStatements.S_mo_99273",
+  "file": "statements/mo-99273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-99273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question came up while constructing delay embeddings of time series data.\n\nConsider an unknown topological space $X$ and an unknown continuous function $f:X \\to X$. We are given a combinatorial representation $S_X$ of $X$ via a finite simplicial complex and an unknown isomorphism $\\gamma_* $ from the simplicial homology $\\text{H}^\\Delta_*(S_X)$ (which is computable) to the singular homology $\\text{H}_*(X)$. \n\nSimilarly, instead of any direct knowledge of $f$, we have a simplicial map $\\phi:S_X \\to S_X$ and the commuting relation \n\n$$f_* \\circ \\gamma_* \\equiv \\gamma_* \\circ \\phi_*$$\n\nwhere the star subscripts indicate maps induced on homology groups.\n\nSo from the matrix representations of $\\phi_*$ one can deduce how $f$ maps cycles in $X$. Perhaps more non-trivially, one could compute the Lefschetz number of $f$ via the alternating sum of traces formula and deduce the existence of fixed points. Here's my question:\n\n What else can one infer about $f$ from the $\\phi_*$ matrices?\n\nDo the determinants, characteristic polynomials and other matrix invariants of the $\\phi_*$'s also carry useful information about $f$?\n\nUpdate: Since a clarification has been requested, here …",
+  "lean": "theorem main : ∀ (X : TopCat.{0}) (f : End X) (F : TopCat.{0} ⥤ ModuleCat.{0} ℚ)\n    (d : ℕ) (γ : (Fin d → ℚ) ≃ₗ[ℚ] F.obj X) (A : Matrix (Fin d) (Fin d) ℚ),\n    (∀ v, F.map f (γ v) = γ (A.mulVec v)) →\n    ∀ k : ℕ, 0 < k → f ^ k = 1 → A.det ^ k = 1",
+  "solution": {
+    "problem_id": "mo-99273",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-99273.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:41:40.096198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:34Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-448423",
+  "title": "Making a continuous function into embedding by adding additional dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448423",
+  "module": "OMAStatements.S_mo_448423",
+  "file": "statements/mo-448423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While doing my researches, I encountered the following problem.\n\nLet $f:[0,1]^n\\rightarrow \\mathbb{R}^{n+k}$ be an arbitrary continuous function.\n\nI want to make this function an embedding by perturbing it, and the perturbation function should be continuous and with additional coordinates: if possible I want to be able to choose its structure, particularly the additional coordinates.\n\nThe problem can be formulated as follows.\n\nLet $p_{d_1,d_2}:\\mathbb{R}^{d_1}\\rightarrow \\mathbb{R}^{d_2}$ be a projection to the first $d_2$ coordinates.\n\nThen, a number $l$ may satisfy the following condition:\nfor a continuous function $f:[0,1]^n\\rightarrow \\mathbb{R}^{n+k}$ and a positive value $\\epsilon$, there exists an embedding $F:\\mathbb{R}^n\\rightarrow \\mathbb{R}^{n+k+l}$ such that:\n$$ \\|f-p_{n+k+l, n+k} \\circ F\\|_{\\infty}<\\epsilon.$$\nThe minimum value $l_{min}$ of $l$ obviously depends on $n$ and $k$ and I want to determine it.\n\nI have found that this problem shares similarities with the Whitney Embedding Theorem.\n\nIf $n+k \\geq 2n+1$, then it is possible to achieve injectivity solely through perturbation, without the need for additional dimensions.\n\nIn other words, if $k>n$, then …",
+  "lean": "theorem main : ∃ f : X → Y, ContDiff ℝ ∞ f ∧ (∀ p, Function.Injective (fderiv ℝ f p)) ∧\n  (∀ p q, f p = f q ↔ p = q ∨ locus p ∧ q = antip p) ∧\n  (∀ g : X → ℝ, Continuous g → ¬ Function.Injective (fun p => (f p, g p)))",
+  "solution": {
+    "problem_id": "mo-448423",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-448423.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:38:57.560145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:55Z"
+}

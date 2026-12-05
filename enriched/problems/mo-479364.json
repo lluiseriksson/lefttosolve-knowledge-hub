@@ -1,0 +1,36 @@
+{
+  "id": "mo-479364",
+  "title": "Algebraic groups and formal group laws in characteristic p",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/479364",
+  "module": "OMAStatements.S_mo_479364",
+  "file": "statements/mo-479364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In characteristic zero, there is a well-known equivalence between Lie groups, formal group laws and Lie algebras.\n\nLet $p$ be a prime. The equivalence between Lie groups and Lie algebras has an analogue in characteristic $p$, namely the Lazard correspondence between $p$-groups of nilpotency class $<p$ and $p$-Lie rings of nilpotency class $<p$ (we can even replace the nilpotency class condition by a condition of every $3$-generated subgroup) where the group law is defined from the Lie bracket (and conversely) via the Baker-Campbell-Hausdorff (BCH) formula (resp. by its inverse). In particular, such a $p$-group always \"extends to\" (i.e. is the group of $\\mathbb{F}_p$-points of) an algebraic group over $\\mathbb{F}_p$ (consider the corresponding $p$-Lie ring $L$ and define the algebraic group whose functor of points maps a ring $R$ of characteristic $p$ to the group $G(R)$ obtained by equipping the Lie ring $L \\otimes_{\\mathbb{F}_p} R$ with the BCH-law).\nThat algebraic group, moreover, satisfies the following form of \"Hilbert 90\": for any field $K$ of characteristic $p$, the set of nonabelian group cohomology $H^1(\\mathrm{Gal}(K^{\\text{sep}}|K), G(K^{\\text{sep}}))$ is a singleton, as …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], ¬ ∃ (a b : (ZMod p)[X])\n    (n : Polynomial ((ZMod p)[X])), a.eval 0 ≠ 0 ∧ b.eval 0 ≠ 0 ∧\n    (1 - C X - X) * n = C a * b.map C",
+  "solution": {
+    "problem_id": "mo-479364",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-479364.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:40:11.999041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:38Z"
+}

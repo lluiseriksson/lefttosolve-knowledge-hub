@@ -1,0 +1,36 @@
+{
+  "id": "mo-495994",
+  "title": "What is the \"correct\" definition of a local deformation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495994",
+  "module": "OMAStatements.S_mo_495994",
+  "file": "statements/mo-495994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short version:\n\nIf a local deformation of $X$ is any flat morphism $\\pi$ into the spectrum of a local ring together with an isomorphism of the special fiber and $X$, there is no bound on how \"bad\" the generic fiber can be, no matter how \"nice\" $X$ is. What additional assumptions about $\\pi$ should be made in order to have a \"good\" definition of local deformations?\n\nLong version:\n\nIn Edoardo Sernesi's Deformations of algebraic schemes, ( Grundlehren der Mathematischen Wissenschaften 334, Berlin: Springer, ISBN 3-540-30608-0/hbk, pp. xi+339 (2006), MR2247603, Zbl 1102.14001), a local deformation of a $k$-scheme $X$ is defined as a cartesian diagram\n$$\\require{AMScd}\n\\begin{CD}\nX @>>> \\mathcal{X}\\\\\n@VVV @V{\\pi}VV \\\\\n\\text{Spec }k @>{s}>> \\text{Spec }A;\n\\end{CD},$$\nwhere $A$ is a local $k$-algebra and $\\pi$ is flat and surjective. While you usually also consider the isomorphism $X\\cong \\text{Spec }k\\times\\mathcal{X}$ to be part of the datum, that is not my problem with this definition.\n\nThis definition allows for the following construction:\nLet X be a k-scheme, let $A=k[[t]]$ and let $Y$ be a scheme over $k((t))$. Then the disjoint union\n$$(X\\times_k \\text{Spec } k[[t]]) \\coprod …",
+  "lean": "theorem main : ∀ (R : CommRingCat) [IsLocalRing R] (X : Scheme) [CompactSpace X] (f : X ⟶ Spec R) [Flat f], Function.Surjective f →\n ((∀ x : X, ∃ y : X, x ⤳ y ∧ f y = IsLocalRing.closedPoint R) ↔ (∀ z : X, IsClosed ({z} : Set X) → f z = IsLocalRing.closedPoint R))",
+  "solution": {
+    "problem_id": "mo-495994",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-495994.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:40:50.613419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:48Z"
+}

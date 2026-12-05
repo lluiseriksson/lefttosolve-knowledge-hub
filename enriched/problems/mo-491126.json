@@ -1,0 +1,37 @@
+{
+  "id": "mo-491126",
+  "title": "Notion of infinite distance in information geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491126",
+  "module": "OMAStatements.S_mo_491126",
+  "file": "statements/mo-491126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am considering a manifold parameterized by some parameters $\\lambda^i$ of probability distributions over some abstract space (with measure $\\mu(z)$). Now I want to study the distance between two probability distributions $p(z; \\lambda)$ and $q(z; \\lambda)$. The standard way is to use the Fisher Information Metric:\n$$G_{ij}(\\lambda) = \\int d \\mu(z) q(z) \\frac{\\partial q}{\\partial \\lambda^i} \\frac{\\partial p}{\\partial \\lambda^j} $$\nwhich can be shown to be a Riemannian metric, and the geodesic distance is defined as\n$$ d(p, q) = \\int_{\\gamma} \\sqrt{d \\lambda^i d\\lambda^j G_{ij}(\\lambda)} $$\nwhere $\\gamma$ is a geodesic between $p, q$ obtained by solving the geodesic equation using $G_{ij}$.\n\nAnother characterization of the proximity of $p$ and $q$ is defined by the KL divergence\n$$D_{KL}(p||q) = \\int d \\mu(z) p(z) \\log\\left(\\frac{p(z)}{q(z)}\\right)$$\nThis quantity is certainly not a metric, but one can show that\n$$D_{KL}(p||q) \\approx \\frac{1}{2} G_{ij}\\lambda^i \\lambda^j $$\nwhen the parameters $\\lambda$ are small, so locally the KL divergence gives a notion of proximity.\n\nI want to ask globally (so not necessarily small $\\lambda$), do the Fisher information metric and KL …",
+  "lean": "theorem main : ∃ a : ℝ, 0 < a ∧ a < Real.pi/2 ∧ 0 < prob a ∧ prob a < 1 ∧\n    (∀ t ∈ Set.Ioo 0 a, speed t = 2) ∧ IntervalIntegrable speed MeasureTheory.volume 0 a ∧\n    kl (prob a) (prob 0) = ∞",
+  "solution": {
+    "problem_id": "mo-491126",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-491126.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:40:45.922498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:32Z"
+}

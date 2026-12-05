@@ -1,0 +1,37 @@
+{
+  "id": "mo-349309",
+  "title": "Completeness results for Categorical Quantum Mechanics restricted to one $\\dagger$-Frobenius Algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349309",
+  "module": "OMAStatements.S_mo_349309",
+  "file": "statements/mo-349309.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've seen the various completeness results for Categorical Quantum Mechanics (CQM) axiom systems involving two interacting Frobenius algebras with various restrictions of phase-nodes. For example, the ZX-calculus is complete for pure qubit stabilizer quantum mechanics: https://arxiv.org/abs/1307.7025. \n\nI've also seen that the restriction of the the ZX calculus to a single Frobenius algebra (call it, say, the Z-calculus) seems to capture at least some of the category of Stochastic matrices, Stoch: https://arxiv.org/pdf/0904.1997.pdf, but I'm curious if there are any completeness results floating around for this fragment? Can we show that we can capture exactly Stoch, or is it possible the axiomitization misses something?",
+  "lean": "theorem main : ∀ (C : Type) (H : C → C → Type) (dag : ∀ {X Y}, H X Y → H Y X),\n    (∀ {X Y} (f : H X Y), dag (dag f) = f) →\n    ¬ ∃ (obj : C → ℕ), Function.Surjective obj ∧\n      Nonempty (∀ X Y, H X Y ≃ Stoch (obj X) (obj Y))",
+  "solution": {
+    "problem_id": "mo-349309",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-349309.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:36:13.253942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:37Z"
+}

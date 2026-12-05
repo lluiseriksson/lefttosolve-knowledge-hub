@@ -1,0 +1,37 @@
+{
+  "id": "mo-430893",
+  "title": "Topology types in families of real or complex varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430893",
+  "module": "OMAStatements.S_mo_430893",
+  "file": "statements/mo-430893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In René Thom, \"Structural Stability and Morphogenesis\" on p. 21ff there is the following statement: Let\n\n$$P_j(x_i,s_k) = 0$$\n\nbe a set of polynomial equations over the real or complex numbers, where the $x_i$ are coordinates in $X = \\mathbf{A}^n_F$ and the $s_k$ coordinates in $S = \\mathbf{A}^m_F$ ($F = \\mathbb{R}$ or $F = \\mathbb{C}$).\n\nIf one defines $E_s$ for a certain choice of $s=(s_k^0) \\in S$ as the common zeros of $P_j(x_i,s_k^0) = 0$ in $X$ then there is a proper algebraic subset $K \\subsetneq S$ (this means $K = V((g_\\nu(s_1,\\ldots,s_m))_\\nu)$ for polynomials $g_\\nu$ probably), such that if $s, t$ are in the same connected component of $S - K$, then $E_s$ and $E_t$ are homeomorphic.\n\nIn a sense this can be seen as a very strong generalization of the discriminant $\\mathrm{disc}_x(P)$ for a single polynomial $P(x,s_k) = x^m + s_1 x^{m-1} + \\cdots + s_m$.\n\nFirst question: Has anyone found (and implemented?) an algorithm to compute explicit equations (called $g_\\nu$ above) for the set $K$ given a finite number of $P_j(x_i,s_k)$?\n\nSecond question: Can one generalize to the statement, that there is a finite partition of $S$ into disjoint constructible subsets $S_\\alpha …",
+  "lean": "theorem main : ∀ (n m r : ℕ), 0 < n → 0 < m → 0 < r → ∀ P : Fin r → MvPolynomial (Fin n ⊕ Fin m) ℝ,\n  ∃ (k : ℕ) (A : Fin k → Set (Fin m → ℝ)), (∀ i, Construct (A i)) ∧\n    (∀ s, ∃! i, s ∈ A i) ∧ ∀ i s, s ∈ A i → ∀ t, t ∈ A i → Nonempty (fiber P s ≃ₜ fiber P t)",
+  "solution": {
+    "problem_id": "mo-430893",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-430893.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:38:12.881942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:56:00Z"
+}

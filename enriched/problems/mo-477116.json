@@ -1,0 +1,36 @@
+{
+  "id": "mo-477116",
+  "title": "Why a $O$-monoidal functor between $O$-monoidal $\\infty$-categories $C^{\\otimes}$ and $D^{\\otimes}$ is a relative right Kan extension along $C$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477116",
+  "module": "OMAStatements.S_mo_477116",
+  "file": "statements/mo-477116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $O^{\\otimes}$ be an $\\infty$-operad.\nAn $O$-monoidal category is a coCartesian fibration $C^{\\otimes}\\rightarrow O^{\\otimes}$. A $O$-monoidal functor between $O$-monoidal categories $p:C^{\\otimes}\\rightarrow O^{\\otimes}$ and $q:D^{\\otimes}\\rightarrow O^{\\otimes}$ is a functor $F:C^{\\otimes}\\rightarrow D^{\\otimes}$ sending $p$-coCartesian arrows to $q$-coCartesian arrows.\n\nNow I wonder whether or not $F$ is a $q$-right Kan extension of $F|_C$ along $C\\subseteq C^{\\otimes}$. I met this when reading HA.Example.2.1.3.5 and HA.Remark.2.1.3.8.\n\nThanks for your help.",
+  "lean": "theorem main : ∀ a : Label, UnaryNatural a →\n    ∃ t : (n : ℕ) → Fin n → Label, OverNatural t ∧ t 1 0 = a",
+  "solution": {
+    "problem_id": "mo-477116",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-477116.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:39:54.137178+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:34Z"
+}

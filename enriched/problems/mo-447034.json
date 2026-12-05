@@ -1,0 +1,36 @@
+{
+  "id": "mo-447034",
+  "title": "When is the ground model $[\\kappa]^\\lambda$ cofinal in $[\\kappa]^\\lambda$ in a forcing extension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447034",
+  "module": "OMAStatements.S_mo_447034",
+  "file": "statements/mo-447034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\lambda\\leq\\kappa$ are infinite cardinals. Say that a notion of forcing $\\mathbb{P}$ is $[\\kappa]^\\lambda$-bounding if, whenever $G\\subseteq\\mathbb{P}$ is $V$-generic,\n$$V[G]\\vDash(\\forall X\\in[\\kappa]^\\lambda)(\\exists Y\\in[\\kappa]^\\lambda\\cap V)X\\subseteq Y.$$\nIs the condition of being $[\\kappa]^\\lambda$-bounding classifiable among forcings? I'm happy to assume that we preserve cardinals up to and including $\\kappa$, since otherwise the definition has a lot of ambiguity.\n\nWe have that this holds (e.g.) whenever $\\kappa=\\lambda$, whenever $\\mathbb{P}$ adds no new subsets to $\\kappa$, and whenever $\\kappa=\\lambda^+$ (since $Y=\\sup(X)$ works).",
+  "lean": "theorem main : ∀ (B I K : Type) [CompleteBooleanAlgebra B] [Nontrivial B],\n  Cardinal.aleph0 ≤ Cardinal.mk I → Cardinal.mk I ≤ Cardinal.mk K →\n  (Bounding B I K ↔ ∀ a : I → K → B, Name a → ∀ p : B, p ≠ ⊥ →\n    ∃ q : B, q ≠ ⊥ ∧ q ≤ p ∧ Cardinal.mk {k : K | ∃ i, ¬ Disjoint q (a i k)} ≤ Cardinal.mk I)",
+  "solution": {
+    "problem_id": "mo-447034",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-447034.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:38:51.741648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:57Z"
+}

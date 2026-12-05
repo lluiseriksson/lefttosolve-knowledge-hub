@@ -1,0 +1,37 @@
+{
+  "id": "mo-460043",
+  "title": "Conformal Killing vector fields on manifolds that are not asymptotically flat",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460043",
+  "module": "OMAStatements.S_mo_460043",
+  "file": "statements/mo-460043.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460043.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M = [1,\\infty) \\times S^2$.\nEquip $M$ with the metric $g = dr^2 + r^2 (\\gamma + h)$ where $\\gamma$ is a metric on $S^2$ and $h$ is a $(0,2)$ tensor on $M$ that satisfies\n$$h = O(1/r),\\quad \\partial h = O(1/r^2), \\quad \\partial \\partial h = O(1/r^3) $$\n\nIn other words, the metric $g$ is asymptotic to $dr^2 + r^2 \\gamma$.\n\nIt is clear that $g$ is an asymptotically flat metric on $M$ (or $\\mathbb{R}^3 \\setminus B_1$) if and only if $\\gamma$ is of constant curvature 1.\n\nOtherwise, in cartesian coordinates, the metric $g$ satisfies\n\n$$g_{ij} = \\delta_{ij} + O(1)$$\n\nWhat I wish to know is if there exists any nontrivial conformal Killing vector field on $M$ that goes to $0$ as $r$ goes to $\\infty$.\n\nIt is well known that if $g$ is asymptotically flat, i.e. if $\\gamma$ is of constant curvature 1, then the answer is in the negative. This is because any nontrivial conformal Killing field on $M$ will asymptote to a conformal Killing field on Euclidean space, which we know grows like $r$. (Check York's paper titled \"Conformal decomposition of symmetric tensors in the theory of gravitation\").\n\nBut if $\\gamma$ is not the round metric on $S^2$, how do I show that there is no nontrivial …",
+  "lean": "theorem main :\n    (∀ (r : ℝ) (p U V : E) (a b : ℝ), 1 ≤ r → ‖p‖ = 1 → ⟪p,U⟫_ℝ = 0 → ⟪p,V⟫_ℝ = 0 →\n      g (polar r p) (dp r a p U) (dp r b p V) = a*b + r^2 * (⟪U,V⟫_ℝ / 4)) ∧\n    ∀ e : E, ‖e‖ = 1 → ∃ X : E → E, (∀ n : ℕ, ContDiff ℝ n X) ∧ (∀ y, X y ≠ 0) ∧\n      (∀ y : E, 1 ≤ ‖y‖ → ∃ c : ℝ, ∀ u v,\n        HasDerivAt (fun t : ℝ => g (y + t • X y) (u + t • (fderiv ℝ X y) u) (v + t • (fderiv ℝ X y) v)) (c * g y u v) 0) ∧\n      Filter.Tendsto (fun r : ℝ => ⨆ p : Metric.sphere (0 : E) 1, Real.sqrt (g (polar r p.val) (X (polar r p.val)) (X (polar r p.val)))) Filter.atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-460043",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-460043.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:39:16.749808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:54Z"
+}

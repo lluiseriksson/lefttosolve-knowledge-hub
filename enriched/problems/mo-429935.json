@@ -1,0 +1,36 @@
+{
+  "id": "mo-429935",
+  "title": "Integrable modules of the affine Lie algebra $\\mathfrak{su}(2)_k$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429935",
+  "module": "OMAStatements.S_mo_429935",
+  "file": "statements/mo-429935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a physicist studying conformal field theory (CFT), so what I state can be not precise.\n\nIn physics literature, the affine Lie algebra $\\mathfrak{su}(2)_k$ (here $k$ is the level) has only finitely many integrable representation, which can be labelled as $0, 1/2, \\ldots, k$. I want to verify this statement by the general mathematical theory of the integrable representation.\n\nThe following is what I know (or heard) about the general theory of integrable representation:\n\n• Let $\\mathfrak g$ be a simple Lie algebra. Then, we define the affine Lie algebra $\\tilde{\\mathfrak g} = \\mathfrak g \\otimes \\mathbb C(t) \\oplus \\mathbb Cc \\oplus \\mathbb Cd$, where $\\mathbb C(t)$ is an algebra of Laurent polynomials, $c$ is as an element comes from the central extension, and $d$ can be though of the derivation. We have a triangular decomposition\n$$\\tilde{\\mathfrak g} = \\tilde{\\mathfrak n}_+ \\oplus \\tilde{\\mathfrak h} \\oplus \\tilde{\\mathfrak n}_-.$$\n\n• Let $\\alpha_1, \\ldots, \\alpha_r$ be the simple roots of $\\mathfrak g$. Then, the simple roots of $\\tilde{\\mathfrak g}$ is $\\alpha_1, \\ldots, \\alpha_r$ together with $\\alpha_0= \\delta-\\theta$, where $\\delta\\in \\mathfrak{\\tilde h}^*$ is defined …",
+  "lean": "theorem main : (∀ u, represents (fun v => delta v - alpha v) u ↔ u = (-1,1,0)) ∧\n    (∀ u, represents alpha u ↔ u = (1,0,0)) ∧\n    (∀ (k : ℕ) (w : Cartan →ₗ[ℂ] ℂ), w (0,1,0) = k →\n      w (-1,1,0) = k - w (1,0,0) ∧\n      ((naturalLabel (w (-1,1,0)) ∧ naturalLabel (w (1,0,0))) ↔\n        ∃ j : Fin (k+1), w (1,0,0) = (j.val : ℂ))) ∧\n    ∀ (k : ℕ) (j : Fin (k+1)) (q : ℂ), ∃ w : Cartan →ₗ[ℂ] ℂ,\n      w (0,1,0) = k ∧ w (1,0,0) = (j.val : ℂ) ∧ w (0,0,1) = q",
+  "solution": {
+    "problem_id": "mo-429935",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-429935.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:38:08.914795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-62665",
+  "title": "Group cohomology and TFTs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/62665",
+  "module": "OMAStatements.S_mo_62665",
+  "file": "statements/mo-62665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ok, so I am still trying to make my way through the paper by Dijkgraaf and Witten \"Group Cohomology and Topological Actions\", and I have a question (what's new). The authors start by showing how one can define the action over an arbitrary 3-manifold $M$ as $n\\cdot S = \\frac{k}{8\\pi^2}\\int_B \\langle F\\wedge F\\rangle$ $(\\mathrm{mod}\\ 1)$. From here they say that they need to get rid of the $n$-fold ambiguity in the definition of the action. So, to do this they add $-\\langle \\gamma^*(\\omega),B\\rangle$ to the action, where $\\gamma:B\\rightarrow BG$, and $B$ is a 4-manifold which has $n$ copies of $M$ as its boundary. Does anyone know how they arrived at this being the correct term to add (cf. equation 3.4 - 3.5)? Thanks.",
+  "lean": "theorem main : ∀ (C D U : Type) [AddCommGroup C] [AddCommGroup D] [AddCommGroup U]\n    (d : C →+ D) (γ : C →+ U) (ω : U →+ ℤ) (I : C →+ ℝ),\n    (∀ z, d z = 0 → I z = (ω (γ z) : ℝ)) →\n    ∀ (M : D) (n m : ℕ) (B B' : C), 0 < n → 0 < m → d B = n • M → d B' = m • M →\n    (I B - (ω (γ B) : ℝ)) / n = (I B' - (ω (γ B') : ℝ)) / m ∧\n    n • (((I B - (ω (γ B) : ℝ)) / n : ℝ) : AddCircle (1 : ℝ)) = (I B : AddCircle (1 : ℝ))",
+  "solution": {
+    "problem_id": "mo-62665",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-62665.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:41:13.29782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:46Z"
+}

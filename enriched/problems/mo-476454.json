@@ -1,0 +1,37 @@
+{
+  "id": "mo-476454",
+  "title": "Conformally mapping between the upper half complex plane, and the plane with a tree on spatial points removed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476454",
+  "module": "OMAStatements.S_mo_476454",
+  "file": "statements/mo-476454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A stochastic process such as SLE$_{\\kappa}$ can be defined by taking the scaling limit of a curve in the upper half complex plane: put simply, one removes a line segment, then another, $n$ times, each time conformally mapping the upper half complex plane to the upper half complex plane with this curve removed. Directly from T. Kennedy's paper (J. Stat. Phys. 137, No. 5-6, 839-856, 2009, MR2570752, Zbl 1192.60093):\n\nThis nice diagram from that paper is helpful in getting the idea of what happens when many of these maps are composed:\n\nThe scaling limit as $\\rho \\to 0$ then looks a bit like Brownian motion, but can be used to address many fundamental probabilistic objects using tools from complex analysis.\n\nWhat I am thinking about: is it possible to do the same with a tree, rather than a non-intersecting curve? So one would define a spatial tree such as the Euclidean minimal spanning tree on a set of points in the upper half complex plane, in the same way. This might give some complex analysis tools access to studying Euclidean spanning trees, and by implication, networks.\n\nFrom what I can see, one can think of applying Kruskal's algorithm (for finding the minimum spanning tree), …",
+  "lean": "theorem main : ∀ (K : Set ℂ) (c : ℂ) (r : ℝ), IsClosed K → c ∈ K → 0 < r → r < c.im → K ⊆ Metric.ball c r →\n ¬ ∃ f g : ℂ → ℂ, DifferentiableOn ℂ f H ∧ DifferentiableOn ℂ g (H \\ K) ∧ Set.MapsTo f H (H \\ K) ∧ Set.MapsTo g (H \\ K) H ∧ Set.RightInvOn g f (H \\ K)",
+  "solution": {
+    "problem_id": "mo-476454",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-476454.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:39:49.06179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:41Z"
+}

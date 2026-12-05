@@ -1,0 +1,37 @@
+{
+  "id": "mo-418429",
+  "title": "Problems arising from a paper on the radial symmetry of the global solution of semilinear PDE $\\Delta u+f(u)=0$ in $\\Bbb{R}^{n}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418429",
+  "module": "OMAStatements.S_mo_418429",
+  "file": "statements/mo-418429.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418429.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the paper [1] by Congming Li.\n\nI want to talk about the typical case that the author gives as follows ([1], §1, pp. 590-):\n\nIn this section, we study positive solutions of the following second order elliptic equation\n$$\n\\begin{cases}\\Delta u+f(u)=0 & \\text { in } \\Re^{n} \\\\ u(x) \\longrightarrow 0 & \\text { as }|x| \\longrightarrow \\infty\\end{cases}\\label{1}\\tag{11}\n$$\nwhere $f$ is a $C^{1}$ function with $f^{\\prime}(0)<0$.\n\nWe show that:\n\nTheorem 1.1 Any $C^{2}$ positive solution $u$ of (11) is spherically symmetric about some point in $\\Re^{n}$, and $u_{r}<0$ for $r>0$, where $r$ is the radial coordinate about that point.\n\nTo prove the above theorem, it is sufficient to prove that $u$ is symmetric in any direction after a suitable shift in that direction and has only one crest in that direction. We do it in the $x_{1}$ direction. We use the moving planes method.\n\nWe first define the following domain\n$$\n\\Sigma(\\lambda)=\\left\\{\\left(x_{1}, y\\right) \\in R_{n} \\mid x_{1}<\\lambda\\right\\}\n$$\nbe the part of $\\Re^{n}$ that located in the left side of the plane $x_{1}=\\lambda$ with parameter $\\lambda$, and define the following functions on it:\n$$\n\\begin{aligned}\n&v(x, …",
+  "lean": "theorem main : ∀ (d : ℕ) (x : ℕ → EuclideanSpace ℝ (Fin (d+1))) (l : ℕ → ℝ) (μ : ℝ),\n    Tendsto l atTop (𝓝 μ) → (∀ k, x k 0 < l k) →\n    ¬ Tendsto (fun k => ‖x k‖) atTop atTop →\n    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ z : EuclideanSpace ℝ (Fin (d+1)),\n      z 0 ≤ μ ∧ Tendsto (x ∘ φ) atTop (𝓝 z)",
+  "solution": {
+    "problem_id": "mo-418429",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-418429.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:37:59.979641+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:56:01Z"
+}

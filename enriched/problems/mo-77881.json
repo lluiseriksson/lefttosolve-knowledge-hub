@@ -1,0 +1,36 @@
+{
+  "id": "mo-77881",
+  "title": "Can we obtain cotriples from certain simplicial objects?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/77881",
+  "module": "OMAStatements.S_mo_77881",
+  "file": "statements/mo-77881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'll be rather general here, but I do not think the question is imprecise.\n\nIt is known that given a cotriple $\\bot:\\mathcal{C}\\to\\mathcal{C}$ we can construct a canonical simplicial object of $\\mathcal{C}$. In general, are there qualities of a simplicial object that indicate that it is in fact the one associated to some cotriple? Or more concretely, given a simplicial object, are there properties that it can satisfy so that we can construct a comonad, or is all of the necessary information lost in the construction of such an object?\n\n-------------------------(EDIT)------------------------------\n\nOkay this edit is made months later, because I realized that my question is perhaps not exactly well posed. What I really want to know, and still haven't made time to actually investigate (because I don't think it'd be hard to play with, from a homological algebra point of view), is an answer to the question: Given a a functor $F:C\\to S(C)$ when is it induced by a comonad (where by $S(C)$ I just mean simplicial objects in $C$)? We have one direction of a correspondence that takes comonads to simplicial functors on a category (perhaps with some restriction of the domain of the functor). Is …",
+  "lean": "theorem main : ∀ (F : C ⥤ SimplicialObject C),\n    (∃ T : Comonad C, Nonempty (Coordinates F T.toFunctor T.ε T.δ)) ↔\n    ∃ (G : C ⥤ C) (e : G ⟶ 𝟭 C) (d : G ⟶ G ⋙ G), Nonempty (Coordinates F G e d)",
+  "solution": {
+    "problem_id": "mo-77881",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-77881.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:41:29.844256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:45Z"
+}

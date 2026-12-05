@@ -1,0 +1,36 @@
+{
+  "id": "mo-474248",
+  "title": "Increase of self-intersection of the canonical divisor on complex smooth projective surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/474248",
+  "module": "OMAStatements.S_mo_474248",
+  "file": "statements/mo-474248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could anybody tell me where can I find a formula for the increase of the self-intersection of the canonical divisor when, in a smooth complex projective surface, a configuration of curves with negative-defined self-intersection matrix is collapsed to a normal point? Or could anybody provide me with such a formula?\n\nThank you very much in advance for your help!",
+  "lean": "theorem main : ∀ {V : Type} [AddCommGroup V] [Module ℚ V] {n : ℕ}, 0 < n →\n    ∀ (I : V →ₗ[ℚ] V →ₗ[ℚ] ℚ), (∀ x y, I x y = I y x) →\n    ∀ (K : V) (E : Fin n → V),\n    let M : Matrix (Fin n) (Fin n) ℚ := fun i j => I (E i) (E j)\n    let b := fun i => I (E i) K\n    (∀ x : Fin n → ℚ, x ≠ 0 → dotProduct x (M.mulVec x) < 0) →\n    ∃! a : Fin n → ℚ,\n      (∀ i, I (E i) (K - ∑ j, a j • E j) = 0) ∧\n      I (K - ∑ j, a j • E j) (K - ∑ j, a j • E j) - I K K =\n        - dotProduct b (M⁻¹.mulVec b)",
+  "solution": {
+    "problem_id": "mo-474248",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-474248.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:39:44.989167+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:53Z"
+}

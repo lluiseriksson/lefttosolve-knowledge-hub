@@ -1,0 +1,37 @@
+{
+  "id": "mo-483269",
+  "title": "Projection behavior under the automorphism $\\Phi$ on a diffuse semi-finite von Neumann algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/483269",
+  "module": "OMAStatements.S_mo_483269",
+  "file": "statements/mo-483269.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{M}$ be a diffuse semi-finite von Neumann algebra acting on a Hilbert space $\\mathcal{H}$, equipped with a faithful normal semi-finite trace $\\varphi$. Let $\\Phi : \\mathcal{M} \\to \\mathcal{M}$ be a $*$-automorphism of $\\mathcal{M}$ satisfying the following conditions:\n\n• The set of non-zero projections $p \\in \\mathcal{M}$ for which $\\Phi(p) = p$ is $\\{1\\}$, i.e., the only projection fixed by $\\Phi$ is the identity projection.\n\n• For every non-zero projection $p \\in \\mathcal{M}$, there exists some $k \\geq 1$ such that\n$$\n\\Phi^k(p) \\mathcal{H} \\cap p \\mathcal{H} \\neq \\{0\\}.\n$$\n\n• The automorphism $\\Phi$ preserves the trace, i.e.,\n$$\n\\varphi \\circ \\Phi(x) = \\varphi(x) \\quad \\text{for all} \\quad x \\in \\mathcal{M}.\n$$\n\nQuestion: Is there a non-zero projection $q \\in \\mathcal{M}$ such that\n$$\n\\Phi(q)\\mathcal{H} \\cap q^\\perp \\mathcal{H} \\neq \\{0\\}?\n$$\n\nLet $\\mathcal{K}_q = \\Phi(q)\\mathcal{H} \\cap q^\\perp \\mathcal{H}$ for a non-zero projection $q \\in \\mathcal{M}$, and let $r_q$ denote the projection from $\\mathcal{H}$ onto $\\mathcal{K}_q$.\n\nWe aim to show that $r_q = 0$ for all non-zero projections $q$ in $\\mathcal{M}$.\n\nHowever, the following question arises: Is it possible …",
+  "lean": "theorem main : ∃ a : C, let T := fun x : C => a + x\n    MeasurePreserving T volume volume ∧\n    (∀ s : Set C, NullMeasurableSet s volume → volume s ≠ 0 → T ⁻¹' s =ᵐ[volume] s → volume sᶜ = 0) ∧\n    (∀ s : Set C, NullMeasurableSet s volume → volume s ≠ 0 → ∃ k : ℕ, 0 < k ∧ volume (s ∩ T^[k] ⁻¹' s) ≠ 0) ∧\n    ∃ q : Set C, MeasurableSet q ∧ volume q ≠ 0 ∧ volume ((T ⁻¹' q) \\ q) ≠ 0",
+  "solution": {
+    "problem_id": "mo-483269",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-483269.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:40:17.75579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:48Z"
+}

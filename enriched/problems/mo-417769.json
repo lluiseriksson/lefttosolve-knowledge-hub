@@ -1,0 +1,36 @@
+{
+  "id": "mo-417769",
+  "title": "Ends of a metric space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/417769",
+  "module": "OMAStatements.S_mo_417769",
+  "file": "statements/mo-417769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a definition of “ends” of a metric space that is well-defined even for non geodesic or locally finite metric spaces, invariant under quasi-isometries (or more generally coarse isometries), and that subsumes the usual definition for graphs.\nA good “test” for such a definition would be whether it satisfies the Hopf-Freudenthal result that the number of ends of a transitive graph is either of $0,1,2,\\infty$.\nI would like such a definition to be as “native” to coarse geometry as possible: reducing to graphs feels a bit cheaty.\n\nA typical procedure would be to look at the ends of increasing Rips complexes on the space, but I'm not sure this is well-defined (or rather, behaves well), since the Rips complexes wouldn't necessarily yield connected graphs, and the path metric on the Rips complex wouldn't have much similarity with the original metric on the space.\n\nSo, let me propose the following, until a better definition comes along:\n\nLet $(X,d)$ be a metric space. A subset $A$ of $X$ is $r$-connected ($r>0$) if any two points $x,y \\in A$ of this subset can be connected by a sequence $x=z_0,\\dots,z_n=y$ with $z_i \\in A$ and $d(z_i,z_{i+1}) \\leq r$.\n\nThe $r$-ends of $X$ are …",
+  "lean": "theorem main : ¬ ∃ E : (V : Type) → SimpleGraph V → Prop,\n    (∀ V (G : SimpleGraph V), G.Connected → (E V G ↔ HasRay G)) ∧\n    (∀ V W (G : SimpleGraph V) (H : SimpleGraph W), G.Connected → H.Connected →\n      ∀ f : V ≃ W, (∃ C : ℕ, ∀ x y,\n        G.dist x y ≤ H.dist (f x) (f y) + C ∧ H.dist (f x) (f y) ≤ G.dist x y + C) →\n      (E V G ↔ E W H))",
+  "solution": {
+    "problem_id": "mo-417769",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-417769.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:37:54.66113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:56:01Z"
+}

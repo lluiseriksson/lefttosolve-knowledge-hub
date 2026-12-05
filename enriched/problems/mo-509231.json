@@ -1,0 +1,37 @@
+{
+  "id": "mo-509231",
+  "title": "Definability of the AP-rich ideal in $\\beta \\mathbb{N}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509231",
+  "module": "OMAStatements.S_mo_509231",
+  "file": "statements/mo-509231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As some background, recall that Hindman's theorem claims any finite partition of $\\mathbb{N}$ contains one part, $C$, such that there is a sequence $(x_n)_{n\\in\\mathbb{N}}$ with all finite sums of $x_i$ (without repetition) are present in $C$. A set containing such a sequence is said to be an \"IP set\".\n\nPerhaps one of the most notable features of this theorem is that it has a very elementary proof through $\\beta \\mathbb{N}$, the Stone-Cech compactification of the naturals, which boils down to observing that any idempotent $p\\in \\beta\\mathbb{N}$ must consist entirely of IP sets, and by virtue of compactness, $\\beta\\mathbb{N}$ must contain an idempotent.\n\nUpon reading this proof, one may desire a concrete description of all ultrafilters consisting of only IP sets. Thankfully we can provide one:\n$$\\Gamma = \\mathrm{cl}\\{p\\in \\beta\\mathbb{N}\\mid p+p=p\\}$$\n\nThis characterization is done entirely within the topological and algebraic structure of $\\beta\\mathbb{N}$, and does not rely on the actual ultrafilter structure of $p$. In a more model-theoretic language we might say that $\\Gamma$ is the closure of a definable set.\n\nMy question then is whether or not there is a similar …",
+  "lean": "theorem main : {p : Ultrafilter ℕ | ∀ A ∈ p, APRich A} =\n    ⋂ k : ℕ, {p : Ultrafilter ℕ | (fun _ : Fin k => p) ∈ closure (tuples k)}",
+  "solution": {
+    "problem_id": "mo-509231",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-509231.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:41:10.778188+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:47Z"
+}

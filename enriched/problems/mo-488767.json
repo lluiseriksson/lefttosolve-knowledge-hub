@@ -1,0 +1,37 @@
+{
+  "id": "mo-488767",
+  "title": "Bracket map on image of Johnson homomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488767",
+  "module": "OMAStatements.S_mo_488767",
+  "file": "statements/mo-488767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\operatorname{Mod}_g^1(k)$ be the Johson filtration of the mapping class group of a surface with one boundary component. $k=1$ gives all of $\\operatorname{Mod}_g^1$, $k=2$ is the Torelli group, etc. The the Johnson homomorphisms $\\tau_k$ are defined on $\\operatorname{Mod}_g^1(k)$, and their images $$\\oplus_{k \\geq 2} \\operatorname{im}(\\tau_k)$$ have a \"natural\" Lie group structure with a Lie bracket that I believe is first introduced in Abelian Quotients of Subgroups of the Mapping Class Group of Surfaces. I see this bracket map often (see for example papers by Levine in which he introduces tools to easily compute it), but have struggled to follow what's it's really doing. Is there a simple way to describe what it's doing?\n\nThis was my first guess: Take $v \\in \\operatorname{im}(\\tau_k)$ and $w \\in \\operatorname{im}(\\tau_{\\ell})$. If we find preimages $f \\in \\operatorname{Mod}_g^1(k)$ and $g \\in \\operatorname{Mod}_g^1(\\ell)$, then maybe $$[v,w] =? \\; \\tau_{k+ \\ell}(fgf^{-1}g^{-1}). $$\n\nHowever, this requires choices and it is wrong because Prop 4.1 in Morita paper linked above says $[f,g] \\subset \\operatorname{Mod}_g^1(k + \\ell -1)$, not $\\operatorname{Mod}_g^1(k + \\ell)$ as …",
+  "lean": "theorem main : ∀ {G : Type u} [Group G] (D : Filtration G) (k l : ℕ) (hk : 2 ≤ k) (hl : 2 ≤ l),\n  ∃! B : image D k → image D l → image D (k+l-1), ∀ (x : D.F k) (y : D.F l),\n    B (tau D k x) (tau D l y) = tau D _ ⟨x.val*y.val*x.val⁻¹*y.val⁻¹,D.estimate k l hk hl _ x.property _ y.property⟩",
+  "solution": {
+    "problem_id": "mo-488767",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-488767.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:40:40.982124+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:38Z"
+}

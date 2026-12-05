@@ -1,0 +1,36 @@
+{
+  "id": "mo-143298",
+  "title": "Is there a known generalization of the Schmidt decomposition based on a maximal set of \"locally orthogonal\" vectors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/143298",
+  "module": "OMAStatements.S_mo_143298",
+  "file": "statements/mo-143298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across the following unusual generalization of the Schmidt decomposition in my work, which I describe below. I would like to know if this structure has been studied before so I can read more about it. I try to use mostly math terminology, but there are some physics (quantum info) implications that are important, which I discuss.\n\nSuppose we are given a normalized vector $v$ from a vector space composed of $N$ smaller spaces ('subsystems') that are tensored together:\n\n$v \\in V = V^{(1)} \\otimes \\cdots \\otimes V^{(N)}$.\n\nNow I am looking for a preferred decomposition \n\n$v = \\sum_i \\sqrt{p_i} v_i$\n\nof $v$ expressed as a sum (weighted by the positive values $\\sqrt{p_i}$) of orthonormal vectors $v_i$ such that the $v_i$ live on orthogonal subspaces of each subsystem. More precisely, we require\n\n$v_i \\in \\bigotimes_n V^{(n)}_i$\n\nwhere\n\n$V^{(n)} = \\bigoplus_i V^{(n)}_i$\n\nfor every $n$ (with $1 \\le n \\le N$).\n\nThis is interesting for quantum mechanics because it means that the $i$-conditional reduced density matrices of any subsystem $V^{(n)}$,\n\n$\\rho^{(n)}_i = \\mathrm{Tr}_{\\overline{V^{(n)}}} \\left[ v_i v_i^\\star \\right]$\n\nare restricted to the same orthogonal subspaces: …",
+  "lean": "theorem main :\n    (∀ (A B C : Type) [Fintype A] [Fintype B] [Fintype C]\n      [DecidableEq A] [DecidableEq B] [DecidableEq C] (u v : Tensor A B C),\n      reducedAB u = reducedAB v → reducedAC u = reducedAC v →\n      (∀ P Q R, Agrees u P Q R ↔ Agrees v P Q R) ∧\n      (∀ P, reducedAB (actA P u) = reducedAB (actA P v) ∧\n        reducedAC (actA P u) = reducedAC (actA P v) ∧\n        branchWeight u P = branchWeight v P) ∧\n      (∀ (K : Type) [Fintype K] (P : K → Matrix A A ℂ) (Q : K → Matrix B B ℂ)\n        (R : K → Matrix C C ℂ), LocalRecords u P Q R ↔ LocalRecords v P Q R)) ∧\n    (∀ (A B C : Type) [Fintype A] [Fintype B] [Fintype C]\n      [DecidableEq A] [DecidableEq B] [Nonempty A] [Nonempty B] (u : Tensor A B C),\n      IsUnit (reducedAB u) → ∀ (P : Matrix A A ℂ) (Q : Matrix B B ℂ),\n        actA P u = actB Q u → P * P = P → (P = 0 ∧ Q = 0) ∨ (P = 1 ∧ Q = 1))",
+  "solution": {
+    "problem_id": "mo-143298",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176707#proofs/mo-143298.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:43:00.544852+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:44Z"
+}

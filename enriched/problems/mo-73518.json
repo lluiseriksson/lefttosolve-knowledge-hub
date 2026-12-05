@@ -1,0 +1,36 @@
+{
+  "id": "mo-73518",
+  "title": "Do simplicial toric varieties have \"lots\" of base point free linear systems?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/73518",
+  "module": "OMAStatements.S_mo_73518",
+  "file": "statements/mo-73518.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73518.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Let $n$ be a positive integer and let $X$ be a simplicial toric variety. Does every coset of $n\\cdot Pic(X)\\subseteq Pic(X)$ contain a base point free linear system?\n\nIf $X$ is not simplicial, the answer is definitely no, since there exist proper toric varieties with no non-trivial line bundles (for example, Example 4.2.13 of Cox, Little, and Schenck).\n\nObviously, if $X$ is quasi-projective, every coset of $n\\cdot Pic(X)$ contains a very ample (so base point free) line bundle. So the question is only interesting for non-quasi-projective $X$.\n\nI'll rephrase the question in terms of fans. Given a rational ray $\\rho$, let $v_\\rho$ denote the first lattice point along $\\rho$.\n\n Rephrasing: Let $n$ be a positive integer and let $\\Sigma$ be a simplicial fan on a lattice $N$. Let $\\{a_\\rho\\}_{\\rho\\in \\Sigma(1)}$ be integers† associated to the rays of $\\Sigma$. Do there exist integers† $\\{b_\\rho\\}_{\\rho\\in \\Sigma(1)}$ so that for every $\\rho$, there is a point $\\chi\\in N^*$ so that $\\chi(v_\\rho) + a_\\rho+nb_\\rho=0$ and $\\chi(v_{\\rho'})+a_{\\rho'}+nb_{\\rho'}\\ge 0$ for every $\\rho'\\in \\Sigma(1)$?\n\n † These sets of integers are assumed to be induced by integer-valued piecewise …",
+  "lean": "theorem main : ∀ (d r n : ℕ), 0 < n → ∀ (v : Fin r → Fin d → ℤ) (C : Finset (Fin r) → Prop), FanOK v C → ∀ a, Cartier v C a → ∃ b, Cartier v C b ∧ ∀ s, C s → ∃ m : Fin d → ℤ, (∀ i ∈ s, (∑ k, m k * v i k) + a i + n * b i = 0) ∧ ∀ i, 0 ≤ (∑ k, m k * v i k) + a i + n * b i",
+  "solution": {
+    "problem_id": "mo-73518",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-73518.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:41:24.497787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:41Z"
+}

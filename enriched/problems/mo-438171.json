@@ -1,0 +1,36 @@
+{
+  "id": "mo-438171",
+  "title": "When is a smooth point of a projective, simplicial, toric variety $ X_{\\Sigma} $ compatibly $ F $-split?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438171",
+  "module": "OMAStatements.S_mo_438171",
+  "file": "statements/mo-438171.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438171.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A variety $ X $ is $ F $-split if there exists an $ \\mathcal{O}_{X} $-linear map $ \\phi: F_{\\ast}(\\mathcal{O}_{X}) \\to \\mathcal{O}_{X} $ such that $ \\phi \\circ F^{\\sharp} = \\operatorname{id}_{\\mathcal{O}_{X}} $. Such a map $ \\phi $ is called a splitting. A closed sub-scheme $ Y $ of $ X $ is compatibly split if there exists a splitting $ \\phi $ such that $ \\phi(F_{\\ast}(\\mathcal{I}_{Y})) \\subseteq \\mathcal{I}_{Y} $. Note that $ \\mathcal{I}_{Y} \\subseteq \\phi(F_{\\ast}(\\mathcal{I}_{Y})) $ already.\n\nIf $ X $ is a normal variety, then $ X $ if $ F $-regular if for all effective Weil divisors $ D $ there is an $ e \\in \\mathbb{N} $ such that $ \\mathcal{O}_{X} \\to F^{e}_{\\ast}(\\mathcal{O}_{X}) \\to F^{e}_{\\ast}(\\mathcal{O}_{X}(D)) $ splits.\n\nAll toric varieties are $ F $-regular. Suppose that $ X_{\\Sigma} $ is a simplicial, projective, toric variety and that $ Y $ is equal to $ \\operatorname{Bl}_{e}(X_{\\Sigma}) $ where $ e $ is a smooth point of the torus (we may take it to be the identity of the torus). If $ e $ splits compatibly with $ X_{\\Sigma} $, then it follows that $ \\operatorname{Bl}_{e}(X_{\\Sigma}) $ should be $ F $-regular. When is a smooth point of a simplicial, projective, …",
+  "lean": "theorem main : ∀ (n p : ℕ), 0 < n → p.Prime → ∀ (k : Type*) [Field k] [CharP k p] [PerfectRing k p] (fan : Set (Set (M n →+ ℤ))),\n    compatible (p := p) fan k ↔ ∀ m : M n, ∃ b : M n, ∀ a C, C ∈ fan → regular C (m + p • a) → regular C (b + a)",
+  "solution": {
+    "problem_id": "mo-438171",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-438171.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:38:35.314292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:58Z"
+}

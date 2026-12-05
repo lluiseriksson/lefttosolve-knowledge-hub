@@ -1,0 +1,36 @@
+{
+  "id": "mo-479068",
+  "title": "Maximal uniserial modules in local algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479068",
+  "module": "OMAStatements.S_mo_479068",
+  "file": "statements/mo-479068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite dimensional $K$-algebra (we can assume that is local and commutative if that helps).\n\nQuestion 1: What is the maximal vector space dimension of an uniserial $A$-module? Is there a good bound or even a way to get such a maximal uniserial module?\n\nFor example for $A=K[x,y]/(x^n,y^n)$ I think one such maximal uniserial module is the regular module of $K[x]/(x^n)$ as an $A$-module when viewing $A$ as the enveloping algebra of $K[x]/(x^n)$.\n\nQuestion 2: What are the algebras with only finitely many uniserial modules? This is stated as an open problem in the 1994 book by Auslander-Reiten-Smalo. Is there any progress?",
+  "lean": "theorem main : ∀ (K A M : Type*) [Field K] [Ring A] [Algebra K A]\n    [Module.Finite K A] [AddCommGroup M] [Module K M] [Module A M]\n    [IsScalarTower K A M], (∀ P Q : Submodule A M, P ≤ Q ∨ Q ≤ P) →\n    Module.Finite K M ∧ Module.finrank K M ≤ Module.finrank K A",
+  "solution": {
+    "problem_id": "mo-479068",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-479068.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:40:08.653744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:49Z"
+}

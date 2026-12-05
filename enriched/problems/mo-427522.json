@@ -1,0 +1,36 @@
+{
+  "id": "mo-427522",
+  "title": "When is $\\operatorname{Out}(G)$ isomorphic to the symmetries of the character table of $G$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427522",
+  "module": "OMAStatements.S_mo_427522",
+  "file": "statements/mo-427522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Out{Out}\\DeclareMathOperator\\CTS{CTS}$The outer automorphism group $\\Out(G)$ of a finite group $G$ act on the character table by permuting columns (conjugacy classes) and rows (representations). As a result, there is an homomorphism $\\psi:\\Out(G)\\rightarrow \\CTS(G)$, where $\\textrm{CTS}(G)$ is the symmetry group of the character table of $G$ (see Proposition 3.8.12 of Schedler - Group representation theory, lecture notes for reference). When is this homomorphism $\\psi$ surjective or injective?\n\nMore specifically, given $\\sigma\\in\\CTS(G)$, are there conditions involving properties of the conjugacy classes and representations that are being permuted by $\\sigma$, that allows one to know that there exists $\\alpha\\in\\Out(G)$ such that $\\psi\\cdot\\alpha=\\sigma$? For example, one can show that the centralizer of the conjugacy classes that are permuted by an outer automorphism are isomorphic; is the converse true? This is consistent with some few cases that I considered, in particular with $Q_8$ and $D_4$, that share the same character table but for which $\\Out(Q_4)=S_3$ and $\\Out(D_4)=\\mathbb{Z}_2$.",
+  "lean": "theorem main :\n    ¬ ∀ (G : Type) [Group G] [Finite G] (σ : Equiv.Perm (ConjClasses G)),\n      IsTableSymmetry G σ →\n      (∀ g h : G, σ (ConjClasses.mk g) = ConjClasses.mk h →\n        Nonempty (Subgroup.centralizer {g} ≃* Subgroup.centralizer {h})) →\n      ∃ α : MulAut G, ∀ g : G, σ (ConjClasses.mk g) = ConjClasses.mk (α g)",
+  "solution": {
+    "problem_id": "mo-427522",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176923#proofs/mo-427522.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:44:18.487484+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:42Z"
+}

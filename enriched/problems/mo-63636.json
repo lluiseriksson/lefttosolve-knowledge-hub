@@ -1,0 +1,36 @@
+{
+  "id": "mo-63636",
+  "title": "What groups are Lie groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/63636",
+  "module": "OMAStatements.S_mo_63636",
+  "file": "statements/mo-63636.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63636.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know how to tell if a topological group is a Lie group: this was famously asked by Hilbert and answered gloriously by Gleason, Montgomery and Zippin in the 50s (a locally compact topological group can be turned into a Lie group iff there is one neighborhood of 1 which does not contain a non-trivial subgroup)\n\n Can one tell when an abstract group is in some way a Lie group?\n\nA natural follow up questions is, of course: if a group is Lie-sable (urgh), is it in a unique way? For comparison, a topological group which can made into a Lie group can be made in exactly one way.",
+  "lean": "theorem main : ∀ (E F G H : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    [AddGroup G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n    [ChartedSpace E G] [LieAddGroup 𝓘(ℝ, E) ∞ G]\n    [AddGroup H] [TopologicalSpace H] [T2Space H] [SecondCountableTopology H]\n    [ChartedSpace F H] [LieAddGroup 𝓘(ℝ, F) ∞ H],\n    Nonempty (G ≃+ H) → ∃ e : G ≃+ H, Continuous e ∧ Continuous e.symm",
+  "solution": {
+    "problem_id": "mo-63636",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-63636.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:41:16.00979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:31Z"
+}

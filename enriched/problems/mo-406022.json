@@ -1,0 +1,37 @@
+{
+  "id": "mo-406022",
+  "title": "Trying to understand morphisms in category of ternary $C^*$-rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/406022",
+  "module": "OMAStatements.S_mo_406022",
+  "file": "statements/mo-406022.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406022.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a ternary $C^*$-ring is a complex Banach space $X$, equipped with a associative ternary product $[.,.,.]:X^3 \\to X$ which is linear in outer variables and conjugate linear in middle variable, $\\|[a,a,a]\\|= \\|a\\|^3$ and $\\|[a,b,c]\\| \\leq \\| a \\| \\| b\\|\\| c\\|$.\n\n$3.2$ Proposition of this paper assigns a $C^*$-algebra corresponding to ternary $C^*$-ring. The construction given in paper goes as follows:\n\nFor $y,z \\in X$, consider the bounded linear map $D_{y,z}: X \\to X$ defined as $D_{y,z}(x)= [x,y,z]$. Let $V=$ span $\\{D_{y,z}: y,z \\in X \\} \\subset L(X)$. After defining like this, the author shows that $V$ is pre $ C^*$-algebra with involution $D_{y,z}^*=D_{z,y}$ Finally, author considers the opposite algebra of the norm closure of $V$ to construct the required $C^*$-algebra. We denote this $C^*$-algebra by $A(X)$.\n\nLet $X$ and $Y$ be two ternary $C^*$-rings and $\\pi: X \\to Y$ be a ternary morphism. Given $\\pi$ we get a $*$-morphism $A(\\pi): A(X) \\to A(Y)$. Is something known about the converse?\n\nUnder what conditions, every $*$-morphism from $A(X)$ to $A(Y)$ is of the form $A(\\pi)$? What happens if $Y=B(H,K)$?\n\nAny references or ideas?",
+  "lean": "theorem main : ∀ (A : Type*) [CStarAlgebra A] [Nontrivial A]\n    (H K : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H]\n    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]\n    (v : H →ₗᵢ[ℂ] K) (φ : A →ₗ[ℂ] (H →L[ℂ] H))\n    (hm : ∀ a b, φ (a*b) = φ a * φ b) (hs : ∀ a, φ (star a) = star (φ a)),\n    ∃ π : A →ₗ[ℂ] (H →L[ℂ] K),\n      (∀ a b c, π (a * star b * c) = (π a).comp ((adjoint (π b)).comp (π c))) ∧\n      ∀ b c, φ (star b * c) = (adjoint (π b)).comp (π c)",
+  "solution": {
+    "problem_id": "mo-406022",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-406022.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:37:33.418785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-65931",
+  "title": "Renewal process: domination by product measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/65931",
+  "module": "OMAStatements.S_mo_65931",
+  "file": "statements/mo-65931.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65931.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a stationary process $(X(i), i\\in\\mathbb{Z})\\in \\{0,1 \\}^\\mathbb{Z}$ with the following structure; runs of 0s alternate with runs of 1s, with the length of all runs independent, and with each run of 0s having geometric distribution with parameter $\\alpha$, and each run of 1s having geometric distribution with parameter $\\beta$.\n\nPut more straightforwardly, this is just a Markov chain on $\\{0,1\\}$ with transition matrix \n$p_{00}=1-p_{01}=\\alpha$, $p_{11}=1-p_{10}=\\beta$. This chain can be dominated by a process $(Y(i), i\\in\\mathbb{Z})$ with independent entries, in which each $Y(i)$ is 1 with probability $p$ and 0 with probability $1-p$; we may take $p$ to be $\\max(1-\\alpha, \\beta)$. Here \"domination\" means we could couple $X$ and $Y$ with $X(i)\\leq Y(i)$ for all $i$.\n\nThe domination is easy to see -- for example, notice that conditional on any configuration $(X(i), i < k)$, the probability that $X(k)=1$ is no larger than $p$, so the coupling could be built up one site at a time from left to right.\n\nNow alter the process $X$ by changing the distribution of the runs of 1s. Now it is not geometric with parameter $\\beta$, but it is stochastically bounded above by the geometric …",
+  "lean": "theorem main :\n    (∀ (gap : ℕ → ℝ) (hg : Summable gap) (hNonneg : ∀ i, 0 ≤ gap i)\n        (hSum : (∑' i, gap i) = 1) (_hUnit : 0 < gap 0) (hTail : Summable (gapTail gap)),\n      let k := countdownKernel gap hg hNonneg hSum\n      HasExponentialReturn k (density gap) → BernoulliThinning k (equilibrium gap hTail)) ∧\n    (∀ (α β : ℝ) (ones : ℕ → ℝ), 0 < α → α ≤ 1 → 0 ≤ β → β < 1 →\n      Summable ones → (∀ i, 0 ≤ ones i) → (∑' i, ones i) = 1 → (∀ i, gapTail ones i ≤ β ^ i) →\n      Summable (runsGap α ones) ∧ (∀ i, 0 ≤ runsGap α ones i) ∧\n      (∑' i, runsGap α ones i) = 1 ∧ 0 < runsGap α ones 0 ∧ Summable (gapTail (runsGap α ones))) ∧\n    (∀ (joint : (Bool × Bool) → (Bool × Bool) → ℝ) (δ : ℝ), 0 < δ →\n      (∀ x y, 0 ≤ joint x y) →\n      (∀ x y, ¬ ((y.1 = true → x.1 = true) ∧ (y.2 = true → x.2 = true)) → joint x y = 0) →\n      (∑ y : Bool × Bool, joint (true, true) y) = 0 →\n      (∑ x : Bool × Bool, joint x (true, true)) ≠ δ ^ 2)",
+  "solution": {
+    "problem_id": "mo-65931",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176707#proofs/mo-65931.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:43:03.541698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:43Z"
+}

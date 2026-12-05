@@ -1,0 +1,36 @@
+{
+  "id": "mo-478309",
+  "title": "Property of parallel translation in Green and Wu, \"On the subharmonicity and plurisubharmonicity of geodesically convex functions\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478309",
+  "module": "OMAStatements.S_mo_478309",
+  "file": "statements/mo-478309.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the mentionned paper, I am having difficulties in understanding the proof of lemma 2.\nRoughly, this lemma says that given any separation $\\eta$ for the $C^\\infty$ topology of smooth paths from $[-1,1]$ to the manifold $M$ (we assume a metric as been chosen, as this is metrizable), given any point $x\\in M$ and a compact neighborhood $K$ of it, we can find a radius $\\epsilon$ for the tangent spaces in $K$ such that any unit speed geodesic starting from $K$ and some kind of parallel curve (not necessarily geodesic) to it made of a vector of length small than $\\epsilon$ will stay within an $\\eta$ distance of the geodesic.\n\nTo put things in context, and adapting the notations, we have the following :\n\nGiven a unit tangent vector $v$, let $\\gamma_v$ be the geodesic starting with velocity $v$. Given a small enough tangent vector $w$ at the same point as $v$, we can define a curve which I denote $\\gamma_{v\\parallel w}$ on a small time interval as follows : parallel translate $w$ along $\\gamma_v$ for a time t, then exponentiate this vector.\n\nLemma 1 says that given a positive number $\\eta$ and $v$ unit speed, we can find an $\\epsilon$ (depending on $v$) such that the \"parallels\" (in the …",
+  "lean": "theorem main : ∀ {A B P : Type*} [TopologicalSpace A] [CompactSpace A]\n    [TopologicalSpace B] [CompactSpace B] [PseudoMetricSpace P]\n    (F : A × B × ℝ → P) (g : A → P), Continuous F → Continuous g →\n    (∀ a b, F (a,b,0) = g a) → ∀ η : ℝ, 0 < η →\n    (∃ ε : ℝ, 0 < ε ∧ ∀ a b s, |s| ≤ ε → dist (F (a,b,s)) (g a) < η) ∧\n    (∀ a : A, ∀ r : ℝ, 0 < r →\n      (∀ b s, |s| ≤ r → dist (F (a,b,s)) (g a) < η) →\n      ∀ᶠ a' in 𝓝 a, ∀ b s, |s| ≤ r/2 → dist (F (a',b,s)) (g a') < η)",
+  "solution": {
+    "problem_id": "mo-478309",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-478309.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:40:04.476228+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:53Z"
+}

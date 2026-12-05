@@ -1,0 +1,36 @@
+{
+  "id": "mo-446665",
+  "title": "How to determine speed (rate) in large deviation principle for geometric Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446665",
+  "module": "OMAStatements.S_mo_446665",
+  "file": "statements/mo-446665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By reading Asymptotics for volatility derivatives in multi-factor rough\nvolatility models by Lacombe, Muguruza and Stone, I am not familiar with the way they deduce the speed (or rate) when showing that certain functions satisfy the large deviations principle. In particular for the geometric Brownian motion, i.e. in the Black-Scholes model. When proving Corollary 3.8 they state the following result:\n\nIn the Black-Scholes model, i.e. a geometric Brownian motion with $S_0=RV(v)(0)$ with constant volatility $\\xi$, we have the following small-time implied volatility behaviour:\n$$\n\\lim_{t_\\downarrow 0} \\xi^2 t \\log \\mathbb{P} (RV(v)(0) \\geq \\mathrm{e}^k) = - \\frac{k^2}{2}.\n$$\nHere, $k=\\log \\frac{K}{RV(v)(0)}$ is log-moneyness for some stike price $K$.\n\nI suppose Schilder's theorem is used here, but I am not able to deduce how they determine the rate or speed for the large deviations principle.\n\nThe link to the paper: https://link.springer.com/article/10.1007/s11579-020-00288-5",
+  "lean": "theorem main : ∀ (s K ξ b : ℝ), 0 < s → s < K → 0 < ξ →\n Tendsto (fun t : ℝ => ξ^2*t * Real.log (tail ((Real.log (K/s) - b*t)/(ξ*Real.sqrt t)))) (𝓝[>] 0) (𝓝 (-(Real.log (K/s))^2/2))",
+  "solution": {
+    "problem_id": "mo-446665",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-446665.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:38:46.163369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:55:58Z"
+}
