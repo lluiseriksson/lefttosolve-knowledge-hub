@@ -1,0 +1,36 @@
+{
+  "id": "mo-346628",
+  "title": "How many balls should we throw into $m$ bins so that at least $k$ bins get at least $r$ balls, with probability $1-\\delta$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346628",
+  "module": "OMAStatements.S_mo_346628",
+  "file": "statements/mo-346628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $m,k,r\\in\\mathbb N$ and $\\delta\\in(0,1)$, such that $k\\le m$.\n\nSuppose that we throw balls uniformly and independently into $m$ bins.\n\nI am looking for an upper bound $N_{m,k,r,\\delta}$ on the number of balls that we need to throw to get at least $k$ bins with at least $r$ balls in each with probability at least $1-\\delta$.\n\nIf $r=1$, this becomes a partial Coupon Collector process, and we can use a simple Chernoff bound to get a bound of \n$$N_{m,k,1,\\delta}= m\\ln \\psi^{-1}+\\psi^{-1}\\ln\\delta^{-1}+\\sqrt{2m\\psi^{-1}\\ln\\psi^{-1}\\ln\\delta^{-1}}\\ ,$$\nwhere $\\psi=\\frac{m-k}{m}$ is the fraction of in that is still empty.\n\nSimilarly, if $k=m$ (i.e., we want all bins to have at least $r$ balls), the problem is called the Double Dixie Cup, and using the Chernoff bound yields:\n$$\nN_{m,m,r,\\delta}= 2m\\cdot\\left(r-1 + \\ln(m/\\delta)\\right).\n$$\n\nHowever, getting a bound for the general case (where $k<m$ and $r>1$) seems more challenging.\n\nAny ideas on how to derive such a bound?\n\nSome thoughts:\n\nWe can mark by $p_N=\\sum_{i=r}^N{N\\choose i}(1/m)^i(1-1/m)^{N-i}$ the probability that a specific bin gets at least $r$ balls when we throw $N$.\n\nThen the expected number of bins with at least $r$ …",
+  "lean": "theorem main : ∀ (m k r : ℕ) (δ : ℝ), 0 < m → k ≤ m → 0 < δ → δ < 1 →\n    ∀ N : ℕ, sufficientThrows m k r δ ≤ N → 1 - δ ≤ successProbability m k r N",
+  "solution": {
+    "problem_id": "mo-346628",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141756",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:43:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:59Z"
+}

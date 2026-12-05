@@ -1,0 +1,37 @@
+{
+  "id": "mo-437070",
+  "title": "Structure theorem for finitely generated profinite abelian groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437070",
+  "module": "OMAStatements.S_mo_437070",
+  "file": "statements/mo-437070.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a structure theorem for finitely generated profinite abelian group like a structure theorem of f.g. abelian group?",
+  "lean": "theorem main : ∀ (G : Type) [AddCommGroup G] [AddGroup.FG G],\n    ∃ (n : ℕ) (ι : Type) (_ : Fintype ι) (p : ι → ℕ) (_ : ∀ i, (p i).Prime) (e : ι → ℕ),\n      Nonempty (G ≃+ (Fin n →₀ ℤ) × DirectSum ι fun i => ZMod (p i ^ e i))",
+  "solution": {
+    "problem_id": "mo-437070",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199990",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:47:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:53Z"
+}

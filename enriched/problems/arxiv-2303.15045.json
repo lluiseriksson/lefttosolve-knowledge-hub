@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2303.15045",
+  "title": "Consequences of Vopěnka's Principle over weak set theories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2303.15045",
+  "module": "OMAStatements.S_arxiv_2303_15045",
+  "file": "statements/arxiv-2303.15045.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2303.15045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is open whether the Axiom of Choice is independent from ${\\rm ZF+VP}$.\n\nIt is shown that Vopěnka's Principle (VP) can restore almost the entire ZF over a weak fragment of it. Namely, if EST is the theory consisting of the axioms of Extensionality, Empty Set, Pairing, Union, Cartesian Product, $Δ_0$-Separation and Induction along $ω$, then ${\\rm EST+VP}$ proves the axioms of Infinity, Replacement (thus also Separation) and Powerset. The result was motivated by previous results in \\cite{Tz14}, as well as by H. Friedman's \\cite{Fr05}, where a distinction is made among various forms of VP. As a corollary, ${\\rm EST}+$Foundation$+{\\rm VP}$=${\\rm ZF+VP}$, and ${\\rm EST}+$Foundation$+{\\rm AC+VP}={\\rm ZFC+VP}$. Also it is shown that the Foundation axiom is independent from ZF--\\{Foundation\\}+${\\rm VP}$. It is open whether the Axiom of Choice is independent from ${\\rm ZF+VP}$. A very weak form of choice follows from VP and some similar other forms of choice are introduced.",
+  "lean": "theorem main : ∀ {A : Type*} (X : Set (Formula A)),\n    X ⊆ {φ | formed φ} →\n    (∀ a, Formula.atom a ∈ X) →\n    (∀ φ ∈ X, Formula.neg φ ∈ X) →\n    (∀ φ ∈ X, ∀ ψ ∈ X, Formula.conj φ ψ ∈ X) →\n    (∀ m φ, φ ∈ X → Formula.ex m φ ∈ X) →\n    X = {φ | formed φ}",
+  "solution": {
+    "problem_id": "arxiv-2303.15045",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187532",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T20:47:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-128108",
+  "title": "A hypersurface in the Grassmannian of endomorphisms.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/128108",
+  "module": "OMAStatements.S_mo_128108",
+  "file": "statements/mo-128108.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be complex vector space of dimension $n$, let ${\\frak s\\frak l }(V)$ denote the traceless endomorphisms, and let $G(k,W)$ denote the Grassmannian. \nLet $E\\in G(2q,{\\frak s\\frak l} (V))$ and take\na basis $X_1,...,X_{2q}$ of $E$. The polynomial $E\\mapsto det_{2qn}([X_i,X_j])$, where $[X_i,X_j]$ is the commutator and the size $2qn$ matrix consists of\nsize $n$ blocks indexed by pairs $(i,j)$, is well defined up to scale. I would like a geometric interpretation of the hypersuface it determines in $G(2q,{\\frak s\\frak l} (V))$, ideally in terms of representation theory. (I only know it is well defined indirectly, because it comes from a generalization of Strassen's equations on tensors.)",
+  "lean": "theorem main : ∀ {K A : Type*} [CommRing K] [Ring A] [Algebra K A] (a b c d : K) (x y : A),\n    (a • x + b • y) * (c • x + d • y) -\n      (c • x + d • y) * (a • x + b • y) =\n      (a*d - b*c) • (x*y - y*x)",
+  "solution": {
+    "problem_id": "mo-128108",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199972",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:43:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:48Z"
+}

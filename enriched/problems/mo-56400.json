@@ -1,0 +1,36 @@
+{
+  "id": "mo-56400",
+  "title": "Finite element method inverse estimate",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/56400",
+  "module": "OMAStatements.S_mo_56400",
+  "file": "statements/mo-56400.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56400.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\diam{diam}$Looking for a proof in the literature of the following lemma:\n\nLet $K\\subset\\mathbb{R}^d$ be a bounded domain. Let $P_X$ be a finite dimensional subspace of $\\mathcal{H}^k(K)$ then\n\n$$\\left\\|v\\right\\|_{\\mathcal{H}^k(K)} \\leq C \\diam(K)^{-k} \\left\\|v\\right\\|_{L_2(K)}$$\n\nfor all $v\\in P_X$ and where the constant $C$ does not depend on $\\diam(K)$.\n\nThere is a proof in The mathematical theory of finite element method by Susanne C. Brenner, L. Ridgway Scott (p111), but they do not check if the constant $C$ is independent of $\\diam(K)$.",
+  "lean": "theorem main : ∀ C : ℝ, 0 ≤ C → ∃ L : ℝ, 0 < L ∧\n    (∫ x in (0:ℝ)..L, (1:ℝ)) = L ∧\n    Real.sqrt L > (C / L) * Real.sqrt L",
+  "solution": {
+    "problem_id": "mo-56400",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199984",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:43:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:59Z"
+}

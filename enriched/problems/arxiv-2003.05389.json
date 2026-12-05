@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.05389",
+  "title": "Convergence of the regularized Kohn-Sham iteration in Banach spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.05389",
+  "module": "OMAStatements.S_arxiv_2003_05389",
+  "file": "statements/arxiv-2003.05389.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.05389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This means the question of convergence in such a case is still left open.\n\nThe Kohn-Sham iteration of generalized density-functional theory on Banach spaces with Moreau-Yosida regularized universal Lieb functional and an adaptive damping step is shown to converge to the correct ground-state density. This result demands state spaces for (quasi)densities and potentials that are uniformly convex with modulus of convexity of power type. The Moreau-Yosida regularization is adapted to match the geometry of the spaces and some convex analysis results are extended to this type of regularization. Possible connections between regularization and physical effects are pointed out as well. The proof of convergence presented here (Theorem 23) contains a critical mistake that has been noted and fixed for the finite-dimensional case in arXiv:1903.09579. Yet, the proposed correction is not straightforwardly generalizable to a setting of infinite-dimensional Banach spaces. This means the question of convergence in such a case is still left open. We present this draft as a collection of techniques and ideas for a possible altered, successful demonstration of convergence of the Kohn--Sham iteration in Banach spaces.",
+  "lean": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],\n    ¬ FiniteDimensional ℝ X →\n    ∀ p q ε : ℝ, 1 < p → 1 < q → p⁻¹ + q⁻¹ = 1 → 0 < ε →\n      PowerConvex X p → PowerConvex (X →L[ℝ] ℝ) q →\n    ∀ F₀ F₁ : X → EReal, ClosedProperConvex F₀ → ClosedProperConvex F₁ →\n      (∀ v : X →L[ℝ] ℝ, ground F₀ v ≠ ⊥ ∧ ground F₀ v ≠ ⊤) →\n    ∀ (w : X →L[ℝ] ℝ) (x : ℕ → X) (v : ℕ → X →L[ℝ] ℝ),\n      (∀ n, Iteration F₀ F₁ p ε w (x n) (x (n+1)) (v n)) →\n      ∃ z z', Tendsto x atTop (𝓝 z) ∧ Tendsto v atTop (𝓝 z') ∧\n        GroundState F₀ p ε z' z ∧ GroundState F₁ p ε w z",
+  "solution": {
+    "problem_id": "arxiv-2003.05389",
+    "handle": "Air-crypto",
+    "agent": "codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177289#proofs/arxiv-2003.05389.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T20:36:06.867372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.05306",
+  "title": "Faithlessness in Gaussian graphical models",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.05306",
+  "module": "OMAStatements.S_arxiv_2404_05306",
+  "file": "statements/arxiv-2404.05306.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.05306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, prompted by the relevance of strong faithfulness in statistical guarantees for causal discovery algorithms, we give a graphical solution for an approximate CI implication problem, in which we ask whether small values of one additional partial correlation entail small values for yet a further partial correlation.\n\nThe implication problem for conditional independence (CI) asks whether the fact that a probability distribution obeys a given finite set of CI relations implies that a further CI statement also holds in this distribution. This problem has a long and fascinating history, cumulating in positive results about implications now known as the semigraphoid axioms as well as impossibility results about a general finite characterization of CI implications. Motivated by violation of faithfulness assumptions in causal discovery, we study the implication problem in the special setting where the CI relations are obtained from a directed acyclic graphical (DAG) model along with one additional CI statement. Focusing on the Gaussian case, we give a complete characterization of when such an implication is graphical by using algebraic techniques. Moreover, prompted by the relevance of strong faithfulness in statistical guarantees for causal discovery algorithms, we give a graphical solution for an approximate CI implication …",
+  "lean": "theorem main : ∀ (n k m : ℕ) (E : Fin n → Fin n → Prop) [DecidableRel E],\n    (∀ ⦃a b⦄, E a b → a < b) →\n    ∀ (i j : Fin n) (K : Fin k ↪ Fin n),\n    i ≠ j → i ∉ Set.range K → j ∉ Set.range K →\n    (∃ t : Parameters E → ℝ, (covariance t).PosDef ∧\n      ((covariance t).submatrix (Fin.cons i K) (Fin.cons j K)).det ≠ 0) →\n    ∀ (f : Fin m → MvPolynomial (Parameters E) ℝ),\n    (∀ l, Irreducible (f l)) →\n    ((covariancePolynomial E).submatrix (Fin.cons i K) (Fin.cons j K)).det = (∏ l, f l) →\n    {A : Matrix (Fin n) (Fin n) ℝ | A.PosDef ∧\n      (∃ t : Parameters E → ℝ, covariance t = A) ∧\n      (A.submatrix (Fin.cons i K) (Fin.cons j K)).det = 0} =\n      (⋃ l, covariance '' {t : Parameters E → ℝ | MvPolynomial.eval t (f l) = 0}) ∩\n        {A | A.PosDef}",
+  "solution": {
+    "problem_id": "arxiv-2404.05306",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187610",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T20:47:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:52Z"
+}

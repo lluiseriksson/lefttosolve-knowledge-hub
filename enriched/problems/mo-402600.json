@@ -1,0 +1,37 @@
+{
+  "id": "mo-402600",
+  "title": "Efficient computation of \"higher order\" Jacobi symbols",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402600",
+  "module": "OMAStatements.S_mo_402600",
+  "file": "statements/mo-402600.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402600.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N> 1$, and suppose $a \\in (\\mathbb{Z}/N\\mathbb{Z})^{\\times}$. There are efficient algorithms to compute the Jacobi symbol $\\left(\\frac{a}{N}\\right)$ using quadratic reciprocity. Fix $k \\geq 1$. I would like an efficient algorithm to compute the \"higher-order\" Jacobi symbol, which measures whether $a$ is $2^k$-power mod $N$. When $N$ is prime, the algorithm should output 1 if there exists an integer $x$ such that $x^{2^k} \\equiv a \\pmod{N}$ and should output $-1$ otherwise; when $N$ is composite, this symbol should be extended in the same way the Legendre symbol is extended to the Jacobi symbol.\n\nI think the following algorithm works in the special case when $N$ is prime: we first check if $a$ is a quadratic residue mod $N$ by computing the Legendre symbol $\\left(\\frac{a}{N}\\right)$. If not, we know it cannot be a $2^k$ power. If so, we recursively check whether $\\pm a^{1/2}$ is a $2^{k-1}$ power. Note that since there are two square roots, this algorithm may involve exponentially many recursive calls; I suspect there is a way to make this algorithm run in polynomial time. I'm not sure how to approach this problem when $N$ is a composite integer with unknown factorization - …",
+  "lean": "theorem main : ∀ a b : ℕ, Odd a → Odd b →\n    jacobiSym (a : ℤ) b = (-1) ^ (a / 2 * (b / 2)) * jacobiSym (b : ℤ) a",
+  "solution": {
+    "problem_id": "mo-402600",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199883",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:42:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:49:54Z"
+}
