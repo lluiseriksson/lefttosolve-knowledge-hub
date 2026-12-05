@@ -1,0 +1,37 @@
+{
+  "id": "mo-233306",
+  "title": "kernel of the mod $2$ Bockstein on the first cohomology group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/233306",
+  "module": "OMAStatements.S_mo_233306",
+  "file": "statements/mo-233306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a path-connected finite $CW$-complex. Suppose the first integral homology group is $H_1(M;\\mathbb{Z})= \\mathbb{Z}_2^{\\oplus r}\\oplus A$ where $r\\geq 1$ and $A$ is a finite abelian group of odd order. Does $M$ necessarily satisfy the property\n\n(1)\n\nFor any nonzero element $x\\in H^1(M;\\mathbb{Z}_2)$, $x^2\\neq 0$?\n\nMy attempt: I notice that for any nonzero element $x\\in H^1(M;\\mathbb{Z}_2)$, $x^2=Sq^1 x=\\beta x$ where $\\beta$ is the Bockstein homomorphism associated with the coefficient sequence $$\n0\\to \\mathbb{Z}/2\\mathbb{Z}\\to\\mathbb{Z}/4\\mathbb{Z} \\to \\mathbb{Z}/2\\mathbb{Z}\\to 0.$$\nI want to use these formulas and prove\n$$\n \\text{Ker} \\beta=0.\n$$\nBy the universal coefficient theorem,\n$$\nH^1(M;\\mathbb{Z}_4)=Hom(H_1(M;\\mathbb{Z});\\mathbb{Z}_4) \n=Hom(\\mathbb{Z}_2^{\\oplus r};\\mathbb{Z}_4) \n=\\mathbb{Z}_2^{\\oplus r},$$\n\n$$\nH^1(M;\\mathbb{Z}_2)=Hom(H_1(M;\\mathbb{Z});\\mathbb{Z}_2) \n=Hom(\\mathbb{Z}_2^{\\oplus r};\\mathbb{Z}_2) \n=\\mathbb{Z}_2^{\\oplus r}.$$\nBy the construction of Bockstein homomorphism, we have an exact sequence\n$$\nH^1(M;\\mathbb{Z}_4)\\overset{f}{\\longrightarrow} H^1(M;\\mathbb{Z}_2)\\overset{\\beta}{\\longrightarrow }H^2(M;\\mathbb{Z}_2).$$\n\nQuestion: Why …",
+  "lean": "theorem main : ∀ (r : ℕ), 1 ≤ r → ∀ (A H K : Type*) [AddCommGroup A] [Fintype A]\n    [AddCommGroup H] [Fintype H] [AddCommGroup K], Odd (Fintype.card A) →\n    (H ≃+ ((Fin r → ZMod 2) × A)) →\n    ∀ (β : (H →+ ZMod 2) →+ K) (square : (H →+ ZMod 2) → K),\n    (∀ x, β x = 0 ↔ ∃ y : H →+ ZMod 4, red.comp y = x) →\n    (∀ x, square x = β x) → ∀ x, x ≠ 0 → square x ≠ 0",
+  "solution": {
+    "problem_id": "mo-233306",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-233306.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:08.905205+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:55Z"
+}

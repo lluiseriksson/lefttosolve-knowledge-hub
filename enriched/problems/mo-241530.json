@@ -1,0 +1,36 @@
+{
+  "id": "mo-241530",
+  "title": "Relationship between Gaussian and bisectional curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/241530",
+  "module": "OMAStatements.S_mo_241530",
+  "file": "statements/mo-241530.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb CP^1\\to X$ be an smooth embedding which its image is the curve $C$ where $X$ is a Kähler manifold. Do we have that $$\\sup_{\\mathbb CP^1}K(f^*\\omega)<\\sup_C K(\\omega),$$where $K(f^*\\omega)$ denotes the Gaussian curvature of pullback of metric and $K(\\omega)$ is the bisectional curvature?",
+  "lean": "theorem main : sSup (Set.range gaussian) <\n    sSup {k : ℝ | ∃ p v w : Plane, 0 < g p v v ∧ 0 < g p w w ∧ k = bisec p v w}",
+  "solution": {
+    "problem_id": "mo-241530",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-241530.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:17.703204+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:52Z"
+}

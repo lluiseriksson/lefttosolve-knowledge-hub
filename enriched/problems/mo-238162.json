@@ -1,0 +1,37 @@
+{
+  "id": "mo-238162",
+  "title": "Hilbert Transform and multiplier in $\\mathbb{C}(X)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238162",
+  "module": "OMAStatements.S_mo_238162",
+  "file": "statements/mo-238162.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238162.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I found myself trying to solve an equation of that kind : \n\n$$\nH f= R f,\n$$\nwhere $f$ has to be found in $L^2(\\mathbb{R})$, $H$ is the Hilbert transform and $R$ is a rational function having no poles on $\\mathbb{R}$, and such that $|R(X)|\\rightarrow +\\infty$ as $|X|\\rightarrow +\\infty$. Since $H$ is an isometry on $L^2(\\mathbb{R})$, I thought I could extract a necessary condition on the growth of $f$, but I am starting to think that evrything could happen for $f$. Are they any ideas or reference for these kind of equations ? \n\nThanks in advance !\n\nAyman",
+  "lean": "theorem main : ∀ (P Q : Polynomial ℂ) (_ : ∀ x : ℝ, Q.eval (x : ℂ) ≠ 0),\n    let R := fun x : ℝ => P.eval (x : ℂ) / Q.eval (x : ℂ)\n    (∀ A : ℝ, ∃ B : ℝ, ∀ x : ℝ, B ≤ |x| → A ≤ ‖R x‖) →\n    ∀ f g : L2, (∀ᵐ ξ : ℝ, (𝓕 g : L2) ξ = symbol ξ * (𝓕 f : L2) ξ) →\n    (∀ᵐ x : ℝ, g x = R x * f x) →\n    ∀ A : ℝ, 0 < A → ∃ B : ℝ, (∀ x : ℝ, B ≤ |x| → A ≤ ‖R x‖) ∧\n      ∀ b : ℝ, (∀ x : ℝ, b ≤ |x| → A ≤ ‖R x‖) →\n      ENNReal.ofReal A * eLpNorm ({x : ℝ | b ≤ |x|}.indicator (fun x => f x)) 2 volume ≤ ‖f‖ₑ",
+  "solution": {
+    "problem_id": "mo-238162",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-238162.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:13.400126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:53Z"
+}

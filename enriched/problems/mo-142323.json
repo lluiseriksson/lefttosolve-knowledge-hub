@@ -1,0 +1,37 @@
+{
+  "id": "mo-142323",
+  "title": "Regarding Ricci curvature of Markov chains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/142323",
+  "module": "OMAStatements.S_mo_142323",
+  "file": "statements/mo-142323.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Ricci curvature of Markov chains on metric spaces Yann Ollivier, defines a coarse Ricci curvature for a Markov chain with transition kernels $\\{m_x\\}$ defined on a metric space $(X,d)$ as follows: The curvature along $(xy)$ is \n$$\n\\kappa(x,y) := 1 - \\frac{W_1(m_x,m_y)}{d(x,y)},\n$$\nwhere $W_1$ is the $\\ell_1$ transportation distance between $m_x$ and $m_y$ with transportation cost $d$. The space is positively curved if $\\kappa(x,y) \\ge \\kappa > 0$. Then, it follows that the Markov chain shows contraction (in $W_1$ metric) to a unique invariant distribution, at a geometric rate (at least like $(1-\\kappa)^n$). This is Corollary 21 in the paper. \n\nMy question is what happens if we only have $\\kappa(x,y) \\ge \\kappa > 0$ for $d(x,y) \\ge M$ for $M$ large enoguh. That is, the space is positively curved if $x$ and $y$ are far apart (and maybe negatively curved if they are close.) Can we still show a contraction from any (or a subset) of starting distributions? If not what else is needed to get such a result.",
+  "lean": "theorem main :\n    ∀ M κ : ℝ, 0 < M → 0 < κ → κ < 1 →\n      ∃ m : ℝ → Measure ℝ,\n        (∀ x : ℝ, IsProbabilityMeasure (m x)) ∧\n        (∀ x y : ℝ, M ≤ dist x y → κ ≤ 1 - W1 (m x) (m y) / dist x y) ∧\n        ∃ μ₁ μ₂ : Measure ℝ,\n          IsProbabilityMeasure μ₁ ∧ IsProbabilityMeasure μ₂ ∧\n          IsInvariant m μ₁ ∧ IsInvariant m μ₂ ∧\n          μ₁ ≠ μ₂ ∧ 0 < W1 μ₁ μ₂",
+  "solution": {
+    "problem_id": "mo-142323",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179223",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T09:08:41.497122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:42Z"
+}

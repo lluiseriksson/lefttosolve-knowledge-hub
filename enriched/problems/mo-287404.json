@@ -1,0 +1,36 @@
+{
+  "id": "mo-287404",
+  "title": "When can one choose a fibration of a product manifold such that a given vector field is vertical?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287404",
+  "module": "OMAStatements.S_mo_287404",
+  "file": "statements/mo-287404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M,N$ be two differentiable manifolds, and let $V$ be a vector field on $M\\times N$. What conditions on $V$ enable the existence of a fibration $\\pi:M\\times N\\to M$ such that $V$ is tangent to the fibres?",
+  "lean": "theorem main : ∀ (V : (p : M × N) → TangentSpace (I.prod J) p)\n    (A : ℝ × M → M) (h : N → ℝ),\n    ContMDiff ((𝓘(ℝ, ℝ)).prod I) I ∞ A → ContMDiff J 𝓘(ℝ, ℝ) ∞ h →\n    (∀ x, A (0,x) = x) → (∀ s t x, A (s,A (t,x)) = A (s+t,x)) →\n    (∀ p : M × N, ∃ w : TangentSpace J p.2,\n      V p = mfderiv J (I.prod J) (fun y => (A (h y - h p.2,p.1),y)) p.2 w) →\n    ∃ (π : M × N → M) (e : (M × N) ≃ (M × N)),\n      ContMDiff (I.prod J) I ∞ π ∧ ContMDiff (I.prod J) (I.prod J) ∞ e ∧\n      ContMDiff (I.prod J) (I.prod J) ∞ e.symm ∧\n      (∀ p, (e p).1 = π p) ∧ (∀ p, mfderiv (I.prod J) I π p (V p) = 0)",
+  "solution": {
+    "problem_id": "mo-287404",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-287404.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:03:03.095116+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:51Z"
+}

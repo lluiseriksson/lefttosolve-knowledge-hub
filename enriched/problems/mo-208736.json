@@ -1,0 +1,36 @@
+{
+  "id": "mo-208736",
+  "title": "Improving concentration estimates by controlling sums on subsets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208736",
+  "module": "OMAStatements.S_mo_208736",
+  "file": "statements/mo-208736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_1, \\dots, X_N$ be uniform random variables (r.v.) in $[-1, 1]$, and let $S_N$ be their sum $S_N = \\sum_{i=1}^N X_i$.\n\nIf the r.v. are taken independent, then the CLT suggests that $S_N$ is typically of order $N^{1/2}$, and Hoeffding's inequality shows that in fact $S_N$ is of order at most $N$ except with probability $\\leq \\exp(-N)$.\n\nNow let us assume that the independent r.v. are conditioned so that the following holds: there exists $k_0$ (depending on $N$) so that for any $k \\geq k_0$, if $P$ is any subset of $\\{1, \\dots, N\\}$ of size $k$ we have\n$$ \n\\left|\\sum_{i \\in P} X_i\\right| \\leq f(k) \n$$\nwith $f$ sub-linear. Interesting examples would be $f(k) = k^{1- \\alpha}$ or $f(k) = (Nk)^{\\alpha}$ with $0 < \\alpha < 1$ (in the latter case the inequality is useful only if $k_0$ is chosen larger than $N^{\\frac{\\alpha}{1-\\alpha}}$).\n\nI would expect $S_N$ to be of lower order than given by the CLT, and/or the concentration estimates to be also better than Hoeffding's bound (e.g. with the functions $f$ as above, we would have $S_N = O(N^{1- \\epsilon})$ with probability $1 - \\exp(-N)$, for some $\\epsilon > 0$ small enough depending on the choice of $\\alpha$).\n\nAre such constraints …",
+  "lean": "theorem main : ∀ (n k : ℕ) (f : ℕ → ℝ) (a : ℝ), 0 < k → k ≤ n → 0 < a → a ≤ 1 → f n = n*a → (∀ j, k ≤ j → j ≤ n → j*a ≤ f j) → 0 < volume (region n k f) → ENNReal.ofReal ((2/5 : ℝ)^n) * volume (region n k f) ≤ volume {x ∈ region n k f | f n / 5 ≤ ∑ i, x i}",
+  "solution": {
+    "problem_id": "mo-208736",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-208736.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:01:43.061989+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:55Z"
+}

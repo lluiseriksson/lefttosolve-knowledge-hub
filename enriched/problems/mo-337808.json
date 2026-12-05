@@ -1,0 +1,36 @@
+{
+  "id": "mo-337808",
+  "title": "What about series involving strong primes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337808",
+  "module": "OMAStatements.S_mo_337808",
+  "file": "statements/mo-337808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know about the importance in analytic number theory of the sutdy of series involving prime numbers or constellations of prime numbers, for example, if I am not wrong, major theorems are Mertens' theorems or Brun's theorem. On the other hand I know from an informative point of view that are in the literature other statements and/or conjectures more complicated about the convergence of series involving prime numbers, see for example the first paragraph of section E7 from [1].\n\nMotivation (Edited, thanks for the comments). I am going to ask just for the following prime constellation with the goal that my question isn't too broad, but I think that to focus the attention about the sequence of strong primes is interesting itself, the definition is the definition in number theory of Wikipedia Strong prime. That is the sequence A051634 from The On-Line Encyclopedia of Integer Sequences. Also I would like to know your good intuition/reasoning to get statements or conjectures of this kind.\n\n Question (Edited). A) What can be interesting series involving the sequences of strong primes? I am asking about statements or conjectures concerning convergent or divergent series involving strong …",
+  "lean": "theorem main : Summable (fun n : {n : ℕ // StrongPrimeIndex n} =>\n    let p : ℝ := Nat.nth Nat.Prime (n.val + 1)\n    1 / p + 1 / (p + 2))",
+  "solution": {
+    "problem_id": "mo-337808",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179306",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:12:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:40Z"
+}

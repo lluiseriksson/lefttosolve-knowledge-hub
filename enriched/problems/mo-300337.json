@@ -1,0 +1,36 @@
+{
+  "id": "mo-300337",
+  "title": "Flatness from the relation of dimensions of fibers at closed points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300337",
+  "module": "OMAStatements.S_mo_300337",
+  "file": "statements/mo-300337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that if X is Cohen–Macaulay, and Y is regular, and there is a morphism $f : X \\to Y$, such that for any point $x \\in X$ and $y = f(x)$:\n\n$\\text{dim}_x \\, X = \\text{dim}_y Y + \\text{dim}_x \\; f^{-1}(y)$\n\nthen $f$ is flat. \n\nIf we know the relation above only for closed points $x \\in X$, when is it still true that $f$ is a flat morphism?",
+  "lean": "theorem main : ∀ (R S : Type) [CommRing R] [IsDedekindDomain R] [CommRing S]\n    [IsDedekindDomain S] [Algebra R S],\n    (∀ (p : Ideal R) [p.IsMaximal], ringKrullDim (Localization.AtPrime p) = 1) →\n    (∀ (m : Ideal S) [m.IsMaximal], ringKrullDim (Localization.AtPrime m) = 1) →\n    (∀ (m : Ideal S) [m.IsMaximal],\n      let p := m.comap (algebraMap R S)\n      ringKrullDim (Localization.AtPrime m) = ringKrullDim (Localization.AtPrime p) +\n        ringKrullDim (Localization.AtPrime m ⧸ (p.map (algebraMap R (Localization.AtPrime m))))) →\n    Module.Flat R S",
+  "solution": {
+    "problem_id": "mo-300337",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-300337.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:03:08.807048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:50Z"
+}

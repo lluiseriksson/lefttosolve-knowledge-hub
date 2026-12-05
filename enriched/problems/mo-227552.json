@@ -1,0 +1,36 @@
+{
+  "id": "mo-227552",
+  "title": "Confusion regarding Riesz Function Definition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227552",
+  "module": "OMAStatements.S_mo_227552",
+  "file": "statements/mo-227552.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227552.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to wikipedia: \n\n'In mathematics, the Riesz function is an entire function defined by Marcel Riesz in connection with the Riemann hypothesis, by means of the power series\n\n$$\n{\\rm {Riesz}}(x)=-\\sum _{k=1}^{\\infty }{\\frac {(-x)^{k}}{(k-1)!\\zeta (2k)}}.\n$$ \n\nIt can be shown that\n\n$$\n\\operatorname {Riesz} (x)=O(x^{e})\\qquad ({\\text{as }}x\\to \\infty )\n$$\n\nRiesz showed that the Riemann hypothesis is equivalent to the claim that the above is true for any e larger than 1/4.'\n\nQuery1 : As i understand K is a positive Integer. The doubt is regarding the input 'x'. Is the domain of 'x' - positive real numbers ? Or it is complex numbers too?\n\nQuery2 : If real numbers, proving Riemann is equivalent to proving that for all real values of 'x', the Big O limit of 1/4 holds true?",
+  "lean": "theorem main : (∀ x : ℂ, Summable (term x)) ∧ Differentiable ℂ Riesz",
+  "solution": {
+    "problem_id": "mo-227552",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179169",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:08:39.391247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:57Z"
+}

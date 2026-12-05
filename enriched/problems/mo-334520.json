@@ -1,0 +1,36 @@
+{
+  "id": "mo-334520",
+  "title": "Global Taylor Expansion of a Function on a Manifold with Boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334520",
+  "module": "OMAStatements.S_mo_334520",
+  "file": "statements/mo-334520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a compact Riemannian manifold with boundary and let $f:M\\rightarrow \\mathbb{R}$ be a smooth function. Let $r:M\\rightarrow \\mathbb{R}$ denote the distance to the boundary $d(\\cdot, \\partial M)$.Let $N\\varepsilon = \\{ x\\in M : r(x)<\\varepsilon\\}$. It is well known that for small enough $\\varepsilon$ we can form boundary normal coordinates.\n\nI was interested in Taylor expanding an integral operator of $f$ near the boundary in terms of $r$. We can write $f$ in boundary geodesic coordinates $(x^1,...x^n)$ on a neighborhood $U$. Where $x^1$ is equal to the distance from the boundary and $(x^2,...,x^n)$ are normal coordinates in a neighborhood $U_\\partial$ of $\\partial M$. We then have:\n$$\n\\int_{U} f(x^1,...,x^n) \\sqrt{|g|}dx^1,...,dx^n = \\int_{U} f(0,x^2,...,x^n) + \\frac{\\partial f}{\\partial x^1}\\Big|_{(0,x^2,...x^n)}x^1 +\\frac{\\partial^2 f}{\\partial (x^1 )^2}\\Big|_{(0,\\zeta)}(x^1)^2\\sqrt{|g|}dx^1,...,dx^n.\n$$\n\nWe then can separate out the terms involving $x^1$ to obtain:\n$$\n\\int_{U} f(x^1,...,x^n) \\sqrt{|g|}dx^1,...,dx^n = \\int_{0}^\\varepsilon dx^1 \\int_{U_\\partial} f(0,x^2,...,x^n) \\sqrt{|g|_\\partial}dx^2...dx^n + \\int_{0}^\\varepsilon x^1 dx^1 …",
+  "lean": "theorem main : ∀ R : ℝ, 0 < R → ∀ F : ℝ → ℝ, ContDiff ℝ ⊤ F →\n    (∃ a : ℝ, 0 < a ∧ a < R ∧ ∀ t ∈ Set.Icc a R, F t = F R) →\n    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧ δ ≤ R ∧ ∀ ε ∈ Set.Ioo 0 δ,\n      |(∫ t in (0:ℝ)..ε, 2 * Real.pi * (R-t) * F t) -\n        2 * Real.pi * R * (ε * F 0 + ε^2 / 2 * deriv F 0)| ≤ C * ε^3",
+  "solution": {
+    "problem_id": "mo-334520",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-334520.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:31.916783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:48Z"
+}

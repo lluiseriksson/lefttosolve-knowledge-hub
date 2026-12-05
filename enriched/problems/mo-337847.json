@@ -1,0 +1,36 @@
+{
+  "id": "mo-337847",
+  "title": "Is there a density theorem for Banach measure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/337847",
+  "module": "OMAStatements.S_mo_337847",
+  "file": "statements/mo-337847.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337847.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a finitely additive measure $\\mu$ on $\\mathbb R^2$ that is consistent with the Lebesgue measure. Does Lebesgue's density theorem hold for such a $\\mu$, i.e., is it true that for every $A$ we have $\\lim_{\\epsilon} \\frac{\\mu(B_\\epsilon\\cap A)}{\\mu(B_\\epsilon)}=0$ or $1$ $\\mu$-almost everywhere?",
+  "lean": "theorem main :\n    ∀ μ : Set (EuclideanSpace ℝ (Fin 2)) → ENNReal,\n      IsBanachMeasure μ →\n      ∀ A : Set (EuclideanSpace ℝ (Fin 2)),\n        μ {x | ¬ (HasDensity μ A x 0 ∨ HasDensity μ A x 1)} = 0",
+  "solution": {
+    "problem_id": "mo-337847",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179272",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T09:08:41.724626+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:43Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-312671",
+  "title": "Bézout and products in algebraic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312671",
+  "module": "OMAStatements.S_mo_312671",
+  "file": "statements/mo-312671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a linear algebraic group -- be it a Lie group or a group of Lie type. Let $V$, $W$ be subvarieties of $G$. Of course, $V\\cap W$ is also a variety (not necessarily irreducible) and $V\\cdot W^{-1}$ is a constructible set. It is easy to see that $\\dim(\\overline{V\\cdot W^{-1}}) = \\dim(V)+\\dim(W)-\\dim(V\\cap a W)$ for $a\\in V\\cap W$ generic. By Bézout, we know that the degree $\\deg(V\\cap a W)$ of $V\\cap a W$ (meaning the sum of the degrees of its components) is at most $\\deg(V)\\cdot \\deg(W)$.\n\nIs it always the case that $\\deg(V \\cap a W) \\cdot \\deg(\\overline{V\\cdot W^{-1}}) \\leq \\deg(V)\\cdot \\deg(W)$, for $a\\in \\overline{V\\cdot W^{-1}}$ generic?\n\nIf not, is that the case under some sort of generic conditions, or, say, for $W = g V g^{-1}$ and $g\\in G$ generic?\n\nReason why such a thing might be plausible: if $\\dim(V) + \\dim(W)\\geq \\dim(G)$, then, generically, $\\overline{V\\cdot W}$ is the entire group, and, while $\\deg(G)$ is not in general $1$ for $G$ seen as a subvariety of $M(n)\\sim \\mathbb{A}^{n^2}$, the degree of $G$ \"relative\" to itself is in some sense $1$ (of course we would need to formalise that notion; the point is that that's how it works out in further applications …",
+  "lean": "theorem main : ∀ a b c d e f : ℂ, b ≠ 0 → let g := ut a b c d e f; let k := b*c-e+d;\n    (∀ t, g * v t = w b k t * g) ∧ (∀ t, w b k t * w b k (-t) = 1) ∧\n    Function.Injective (fun p : ℂ × ℂ × ℂ => chart b k p.1 p.2.1 p.2.2) ∧\n    {m | ∃ s t, v s * w b k (-t) = m} = {m | ∃ x y z : ℂ, MvPolynomial.eval ![x,y,z] eqn = 0 ∧ chart b k x y z = m} ∧\n    (∀ x y, Set.range v ∩ (fun h => chart b k x y (x*y) * h) '' Set.range (w b k) = {v x}) ∧\n    ¬ (1 * eqn.totalDegree ≤ 1 * 1)",
+  "solution": {
+    "problem_id": "mo-312671",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-312671.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:03:55.638563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:50Z"
+}

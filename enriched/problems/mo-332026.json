@@ -1,0 +1,36 @@
+{
+  "id": "mo-332026",
+  "title": "Existence of $1$-Lipschitz map between triangles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332026",
+  "module": "OMAStatements.S_mo_332026",
+  "file": "statements/mo-332026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Crosspost from math.SE\n\nConsider two (Euclidean) triangles $T$ and $T'$.\nLet's say that $T$ majorizes $T'$ if there exists a 1-Lipschitz map that sends\nvertices to vertices and sides to sides (for some labeling of the vertices).\n\nMy question is, what are necessary and sufficient conditions for $T$ to majorize $T'$ ?\n\nI know a sufficient condition.\nLet's say that the lengths $(l_1, l_2, l_3)$ of $T$ and $(l_1', l_2', l_3')$\nof $T'$ satisfy the strong triangle inequalities if\n$l_i + l_j - l_k \\ge l_i' + l_j' - l_k'$ for all pairwise distinct $i,j,k$.\nThen if $T$ and $T'$ satisfy the strong triangle inequalities, then $T$ majorizes $T'$. But this condition is not necessary (see the answer on math.se).",
+  "lean": "theorem main :\n    (∃ f : E → E, LipschitzWith 1 f ∧ f A = A' ∧ f B = B' ∧ f C = C' ∧\n      f '' segment ℝ A B = segment ℝ A' B' ∧\n      f '' segment ℝ B C = segment ℝ B' C' ∧\n      f '' segment ℝ C A = segment ℝ C' A') ∧\n    ∀ σ : Equiv.Perm (Fin 3), ∃ i j k : Fin 3, i ≠ j ∧ j ≠ k ∧ i ≠ k ∧\n      l i + l j - l k < l' (σ i) + l' (σ j) - l' (σ k)",
+  "solution": {
+    "problem_id": "mo-332026",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179229",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:08:44.84879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:45Z"
+}

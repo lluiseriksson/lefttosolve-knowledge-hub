@@ -1,0 +1,36 @@
+{
+  "id": "mo-281844",
+  "title": "Complete proof of Homotopy invariance of a numerable fiber bundle based on CHP",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/281844",
+  "module": "OMAStatements.S_mo_281844",
+  "file": "statements/mo-281844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Homotopy invariance of numerable fiber bundle: let $\\xi = (E,π,B)$ (i.e. $\\pi : E \\to B$) a numerable topological fiber bundle, $X$ a topological space, and $f,\\,g : X \\to B$ two continuous applications. If $f$ and $g$ are homotopic, then the pullback fiber bundles $f^* \\xi$ and $g^* \\xi$ are $X$-isomorphic.\n\nNB : A space $B$ is \"numerable\" if it has an open covering with a (locally finite) partition of unity (weaker property than $B$ paracompact), and the fiber bundle $\\xi$ is \"numerable\" if $B$ has a trivializing open covering with also has a subordinate partition of unity (see Dold in \"Partitions of unity in the theory of fibration\"). \n\nThe usual theorem of homotopy invariance of fiber bundle assumes that the space $X$ is paracompact but no restriction on the fiber bundle which is pulled back. Here there is no restriction on $X$ but the bundle is numerable.\nThis theorem is the corollary 7.10 of Dold's paper, but I can't fill what looks like a gap for me in the proof.\n\nI admit that numerable fiber bundles possess the CHP (Homotopy lifting property ) i.e.\nif $\\xi =(E,π,B)$, $\\xi' =(E',π',B')$ are two numerable topological fiber bundles, $(\\tilde{f},\\,f):\\xi \\to \\xi'$ a morphism …",
+  "lean": "theorem main : ∀ (X B : Type) [TopologicalSpace X] [TopologicalSpace B] [Nonempty X]\n    (f g : C(X,B)) (H : C(X × unitInterval,B)),\n    (∀ x, H (x,0) = f x) → (∀ x, H (x,1) = g x) →\n    ∀ (L : C(PB f × unitInterval,B × ℝ)),\n    (∀ z : PB f, L (z,0) = z.val.2) →\n    ∀ h : ∀ z : PB f × unitInterval, (L z).1 = H (z.1.val.1,z.2),\n    ∃ e : PB f × unitInterval ≃ₜ PB H, ∀ z, e z = theta L h z",
+  "solution": {
+    "problem_id": "mo-281844",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-281844.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:59.530049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:51Z"
+}

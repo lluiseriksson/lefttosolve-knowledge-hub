@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2004.01679",
+  "title": "Nonconvex interactions in mean-field spin glasses",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2004.01679",
+  "module": "OMAStatements.S_arxiv_2004_01679",
+  "file": "statements/arxiv-2004.01679.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2004.01679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture for the limit of mean-field spin glasses with a bipartite structure, and show that the conjectured limit is an upper bound.\n\nWe propose a conjecture for the limit of mean-field spin glasses with a bipartite structure, and show that the conjectured limit is an upper bound. The conjectured limit is described in terms of the solution of an infinite-dimensional Hamilton-Jacobi equation. A fundamental difficulty of the problem is that the nonlinearity in this equation is not convex. We also question the possibility to characterize this conjectured limit in terms of a saddle-point problem.",
+  "lean": "theorem main : ∀ K D : ℕ,\n    UbarDual K D = {x | ∀ k : Fin K, 0 ≤ ∑ ℓ ∈ Finset.Ici k, x ℓ} ∧\n    Ubar K D = {v | ∀ x ∈ UbarDual K D, 0 ≤ dot x v}",
+  "solution": {
+    "problem_id": "arxiv-2004.01679",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179226",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T09:08:39.528075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:47Z"
+}

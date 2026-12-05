@@ -1,0 +1,37 @@
+{
+  "id": "mo-429645",
+  "title": "The highest degree of a polynomial on a finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429645",
+  "module": "OMAStatements.S_mo_429645",
+  "file": "statements/mo-429645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by the comments and the answer to this MO-question.\n\nFirst let us recall some definitions.\n\nA function $f:X\\to X$ on a group $X$ is called a polynomial if there exists $n\\in\\mathbb N=\\{1,2,\\dots\\}$ and elements $a_0,a_1,\\dots,a_n\\in X$ such that $f(x)=a_0xa_1\\cdots xa_n$ for all $x\\in X$. The smallest possible number $n$ in such a representation is called the degree of the polynomial $f$ and denoted by $\\deg(f)$.\n\nFor a finite abelian group $X$, any polynomial is of the form $f(x)=ax^n$, so the degree of $f$ does not exceed the exponent $\\exp(X)=\\min\\{n\\in\\mathbb N:\\forall x\\in X\\;\\;(x^n=1)\\}$ of $X$.\n\nIn particular, any constant function on an finite abelian group is a polynomial of degree $\\exp(X)$.\n\nOn the other hand, the constant function $f:X\\to\\{1\\}\\subseteq X$ on any dihendral group $X=D_{2n}$ is a polynomial of degree $\\le 4$ as $f(x)=bxxbxx$ where $b$ is a non-central element of order $2$ in $D_{2n}$.\n\nPeter Taylor in his comment to this MO-question observed that the group $A_4$ has exponent $\\exp(A_4)=6$ but possesses a polynomial of degree 8, see here for more information on his calculations.\n\nEmil Jeřábek in his comment to @YCor's answer …",
+  "lean": "theorem main : ∀ (a0 : DihedralGroup 3) (as : List (DihedralGroup 3)), as ≠ [] →\n    ∃ (b0 : DihedralGroup 3) (bs : List (DihedralGroup 3)),\n      1 ≤ bs.length ∧ bs.length ≤ Fintype.card (DihedralGroup 3) ∧\n        ∀ x, polyEval a0 as x = polyEval b0 bs x",
+  "solution": {
+    "problem_id": "mo-429645",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179261",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:08:42.618336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-156573",
+  "title": "Symmetric product of global sections on a curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/156573",
+  "module": "OMAStatements.S_mo_156573",
+  "file": "statements/mo-156573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a complete curve defined over complex number, $D$ a effective divisor on $C$, and\n$V\\subseteq H^0(D)$ a subspace. Assume that $V$ is base-point-free, which means that the zero of the sections in $V$ do not have common point. Consider the canonical map $V\\otimes V \\to H^0(2D)$ and denote the image by $W$. It is known that the dimension $\\dim\\, W \\geq 2\\dim\\,V-1$.\n\nMy question is that, can we characterize when the equality holds. I think that if it should be in this way (we assume that $\\dim\\, V \\geq 4$): $\\dim\\, W = 2\\dim\\,V-1$ if and only if the image of the map defined by $V$ is a rational curve, i.e., $\\varphi_V(C)$ is rational;\nand $\\dim\\, W = 2\\dim\\,V$ if and only if the image of the map defined by $V$ is either a rational curve or an elliptic curve.",
+  "lean": "theorem main : ∃ (d : ℕ) (s : Fin 4 → ℂ[X]), 0 < d ∧\n    (∀ i, (s i).natDegree ≤ d) ∧ (∀ z : ℂ, ∃ i, (s i).eval z ≠ 0) ∧\n    (∃ i, (s i).coeff d ≠ 0) ∧ LinearIndependent ℂ s ∧\n    s 0 = 1 ∧ s 1 = X ∧\n    2 * 4 < Module.finrank ℂ (products s)",
+  "solution": {
+    "problem_id": "mo-156573",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-156573.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:01:03.28457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:56Z"
+}

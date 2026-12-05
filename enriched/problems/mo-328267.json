@@ -1,0 +1,37 @@
+{
+  "id": "mo-328267",
+  "title": "Covariant derivative of the Monge-Ampere equation on Kähler manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328267",
+  "module": "OMAStatements.S_mo_328267",
+  "file": "statements/mo-328267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading D. Joyce book \"Compact manifolds with special holonomy\" and I have some problems of understanding some computation on page 111, the first line in the proof of Proposition 5.4.6. More specific the following: \n\nLet $(M,\\omega, J)$ be a compact Kähler manifold with Kähler form $\\omega$ and complex structure $J$. In holomorphic coordinates $\\omega$ is of the form $\\omega = ig_{\\alpha \\overline{\\beta}}dz^{\\alpha} \\wedge d\\overline{z}^{\\beta}$. Associated to the above data we have the Riemannian metric $g$ which may be written in holomorphic coordinates as $g=g_{\\alpha \\overline{\\beta}}(dz^{\\alpha}\\otimes d\\overline{z}^{\\beta} + d\\overline{z}^{\\beta} \\otimes dz^{\\alpha})$. Associated to $g$ let $\\nabla$ be the Levi-Civita connection which also defines a covariant derivative on tensors. For a function $\\phi$ on $M$ one may compute $\\nabla^{k}\\phi$. For example $\\nabla \\phi = (\\nabla_{\\lambda}\\phi)dz^{\\lambda} + (\\nabla_{\\overline{\\lambda}}\\phi)d\\overline{z}^{\\lambda}=(\\partial_{\\lambda}\\phi)dz^{\\lambda} + (\\partial_{\\overline{\\lambda}}\\phi)d\\overline{z}^{\\lambda}$ (once applied on functions is as the usual $d$) and $\\nabla_{\\alpha \\beta}\\phi = \\partial_{\\alpha \\beta} \\phi - …",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n] (G H dG dH C : Matrix (Fin n) (Fin n) ℂ) (df : ℂ),\n    IsUnit G.det → IsUnit (G + H).det → dG = G * C →\n    df = ((G + H)⁻¹ * (dG + dH)).trace - (G⁻¹ * dG).trace →\n    df = ((G + H)⁻¹ * (dH - H * C)).trace",
+  "solution": {
+    "problem_id": "mo-328267",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-328267.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:26.803277+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:49Z"
+}

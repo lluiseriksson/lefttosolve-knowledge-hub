@@ -1,0 +1,36 @@
+{
+  "id": "mo-269702",
+  "title": "Geometric and holomorphic structure of $\\mathbb{C} \\rtimes \\mathbb{C} \\setminus \\{ 0 \\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269702",
+  "module": "OMAStatements.S_mo_269702",
+  "file": "statements/mo-269702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Put $G= \\mathbb{C} \\rtimes_{\\phi} \\mathbb{C} \\setminus \\{0\\}$ where $\\phi_{a} (z)= az$ for $a \\in \\mathbb{C} \\setminus \\{0\\}$.\n$G$ is a real $4$ dimensional Lie group; then it has a unique left invariant metric which restricts to the standard Euclidean metric at the neutral element. Let $I(G)$ be the group of isometries of $G$ with respect to this invariant metric.\n\nOn the other hand $G$ is an open subset of the complex Euclidean space. The group of holomorphic automorphisms of $G$ is denoted by $Aut(G)$.\n\n We constructed $G$ as an obvious generalization of the $2$ dimensional Lie group $H= \\mathbb{R} \\rtimes \\mathbb{R} \\setminus \\{0\\}$, the Poincare upper half plane.\n We know that the group of holomorphic automorphisms of $H$ preserves the left invariant metric of $H$.\n\n Now a natural question is: What is the structure of $Aut(G)$? What geometric structure on $G$ is preserved by $Aut(G)$?\n\nAre there any relations between $I(G)$ and $Aut(G)$?\n\nIs there a precise description for these two groups?\n\n Considering $G$ as an open set in $\\mathbb{C}^2$, is it true to say that all geodesics are either closed or perpendicular to the boundary? (Perpendicular with respect to the usual …",
+  "lean": "theorem main : ∃ p : Path, Geodesic p ∧ (∀ t, (p t).1 = 0) ∧\n    (¬ ∃ T : ℝ, 0 < T ∧ Function.Periodic p T) ∧\n    Filter.Tendsto p Filter.atTop (nhds (0,0)) ∧\n    ¬ ∃ u : ℂ, Filter.Tendsto (fun t => ((p t).2 / (‖(p t).2‖ : ℂ)) ^ 2)\n      Filter.atTop (nhds u)",
+  "solution": {
+    "problem_id": "mo-269702",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-269702.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:54.635768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:52Z"
+}

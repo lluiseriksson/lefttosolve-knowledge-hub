@@ -1,0 +1,37 @@
+{
+  "id": "mo-202455",
+  "title": "Does integral closure commute with pushforward",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/202455",
+  "module": "OMAStatements.S_mo_202455",
+  "file": "statements/mo-202455.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\pi : Y \\to X$ is a proper birational morphism between normal varieties (schemes, whatever). Suppose that $I$ is an ideal sheaf on $Y$. \n\nOne can form $\\pi_* I$ and construct an ideal sheaf on $X$. If $\\overline{\\bullet}$ denotes integral closure of ideals, then my question is compactly stated as:\n\nQuestion: Is $\\pi_* \\overline{I} = \\overline{\\pi_* I}$?\n\nLet me mention that one containment is obvious, indeed $\\pi_* \\overline{I}$ is integrally closed and contains $\\pi_* I$, so certainly $\\pi_* \\overline{I} \\supseteq \\overline{\\pi_* I}$. \n\nHowever, I don't quite see how to get the other containment. Let me run through the obvious attempt (which also gives the containment above) just for the record.\n\nLet $f : Y' \\to Y$ be the normalized blowup of both $I$ and $\\pi_* I \\cdot \\mathcal{O}_Y$ and let $h : Y' \\to X$ be the composition. Write $I \\cdot \\mathcal{O}_{Y'} = \\mathcal{O}_{Y'}(-E)$ and $\\pi_* I \\cdot \\mathcal{O}_{Y'} = \\mathcal{O}_{Y'}(-D)$. Since certainly $\\pi_* I \\cdot \\mathcal{O}_Y \\subseteq I$, we have that $ \\mathcal{O}_{Y'}(-D) \\subseteq \\mathcal{O}_{Y'}(-E)$. Now observe that\n\n$$\n\\overline{\\pi_* I} = h_* \\mathcal{O}_{Y'}(-D) \\subseteq h_* …",
+  "lean": "theorem main : ∀ J : Ideal R, (∃ k : ℕ, (C X : R)^k ∈ J) → ∀ z : R,\n  dep J (pull z) ↔ dep (J.comap pull) z",
+  "solution": {
+    "problem_id": "mo-202455",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-202455.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:01:38.299578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:17:56Z"
+}
