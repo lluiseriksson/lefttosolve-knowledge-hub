@@ -1,0 +1,36 @@
+{
+  "id": "mo-145776",
+  "title": "When is it possible to split a non-linear operator into a composition of a linear and local one?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145776",
+  "module": "OMAStatements.S_mo_145776",
+  "file": "statements/mo-145776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A: L^2(R^n)\\to L^2(R^n)$ be a non-linear operator. Is it known when it's possible to split $A$ into a composition of a linear operator $B: L^2(R^n)\\to (L^2(R^n))^k$ and a local operator $C: (L^2(R^n))^k\\to L^2(R^n)$? Are there any techniques to do so? \n\nEdit: \n\nPerhaps I should explain what I am really looking for and why. The question arose from the need to efficiently compute certain functions in $R^2\\to R$, based on the input $R^2\\to R$ and certain operators. There are basically two approaches to do that in the industry: if the operator is local or has very small support radius then compute locally; if the operator is linear then do FFT (Fourier transform), compute locally, and do inverse FFT.\n\nThe question is basically about operators that can be split into a composition something local and spacial domain and something local in the frequency domain.\n\nSometimes operators are not local at all and not quite linear either, but it is still possible to compute them efficiently. A typical example: compute the slope of the signal given by transmission matrix $f: R^2\\to R$ and a linear operator $K: L^2(R^2)\\to L^2(R^2)$. Let $g=K\\star f$. Although $f\\to g$ is linear, and $f\\to …",
+  "lean": "theorem main : ∀ (n k : ℕ), 0 < n → 0 < k → ∀ (A : H n → H n) (B : H n →ₗ[ℝ] (Fin k → H n)),\n (∃ C : (Fin k → H n) → H n, Local C ∧ ∀ f, C (B f) = A f) ↔ ∀ u, ∃ y, Fits A B u y",
+  "solution": {
+    "problem_id": "mo-145776",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-145776.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:29:28.532826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:31Z"
+}

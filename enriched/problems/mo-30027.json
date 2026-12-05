@@ -1,0 +1,36 @@
+{
+  "id": "mo-30027",
+  "title": "About Tarski's axioms A and A' (4): ZFC + Tarski-Grothendieck axiom",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/30027",
+  "module": "OMAStatements.S_mo_30027",
+  "file": "statements/mo-30027.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-30027.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "4-(suite): axiom A (or equivalently axiom TG) have powerfull consequences.\n(i) It is easy to see that A1 and A2 prove the power-set axiom, by separation, because P(x is included inside the set y;\n(ii)from A1 and iterations of A2, we also can derive the axiom of infinity. In fact all sets P(n,x), with P(0)=x, P(1,x)=P(x) and P(n+1, x)=P(P(n,x)) must be member elements of the set y and so are forming a set z by separation. But, by iteration of the Cantor's theorem, no injection from P(n+m,x) into P(n,x) is possible for m>0; so that all sets P(n,x) are distinct sets. We then have an injection from z into the class of finite ordinals, and by replacement this class must be a set, so that we prove the axiom of infinity.\n(iii) It is also possible, but this is much more difficult and uses essentially the regularity axiom, to prove thecaxiom of choice from axiom A.\nThe three preceding proofs can be built so that we can prove that the theory \"ZFC + Axiom A\" (or equivalently the theory \"ZFC + \"There exists a proper class of inaccessible cardinals\"\") is equivalent to the theory having as axioms: Replacement, Extensionality, Pair, Union and Regularity [and the axiom asserting the existence of …",
+  "lean": "theorem main : ∀ (V : Type u) [Nonempty V] (E : V → V → Prop), Bound E → SwitchReplacement E → (∀ a, (∃ t, E t a) → ∃ t, E t a ∧ ¬ ∃ s, E s a ∧ E s t) → Pairing E",
+  "solution": {
+    "problem_id": "mo-30027",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-30027.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:34:20.615382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:58Z"
+}

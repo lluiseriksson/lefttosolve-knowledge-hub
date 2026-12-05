@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a217626",
+  "title": "A217626: First differences of A215940, or first differences of permutations of (0,1,2,...,m-1) reading them as decimal numbers, divided by ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A217626",
+  "module": "OMAStatements.S_oeis_a217626",
+  "file": "statements/oeis-a217626.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a217626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From R. J. Cano, Apr 04 2016: Conjecture 1: Given 1<n<=M two positive integers, the first n!-1 terms of this sequence are inserted (M-n+1)! times with (anti)symmetric distribution among the first M!-1 terms of this sequence. The described count and alternating pattern of symmetry is conserved whenever it is possible (i.e., when having enough terms) through successive differences and for the corresponding sequences (i.e., the first differences of A217626 and so on). Lemma: Let P be an arbitrary set consisting of m integers; let x[i] be an element in P (with 1<=i<=m); let y[j] = x[j+1] - x[j] (with 1 <= j <= m-1) be the 1st differences of P. These differences are symmetric if y[j]=y[m-j] which for P implies the condition x[j]+x[m-j+1]=x[j+1]+x[m-j]; Consequence: When m=n! and P is a set with all the permutations for the letters 0..n-1, the preceding lemma implies P has associated at least ",
+  "lean": "theorem main : Statement",
+  "solution": {
+    "problem_id": "oeis-a217626",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76928",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:48.163809+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:45Z"
+}

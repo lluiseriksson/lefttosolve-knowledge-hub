@@ -1,0 +1,36 @@
+{
+  "id": "mo-275907",
+  "title": "A criterion for a differential equation to be realized as an Euler-Lagrange equation on the infinite dimensional space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/275907",
+  "module": "OMAStatements.S_mo_275907",
+  "file": "statements/mo-275907.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I study PDEs that arise in fluid dynamics in an infinite dimensional Riemannian geometric perspective. For example, Ebin-Marsden(1970) showed that the group of volume preserving diffeomorphisms has an infinite dimensional Banach manifold structure, and the solution of Euler equations for perfect fluid can be described as a geodesic equation. In this perspective, the Euler equations can be realized as a stationary point of the energy functional, i.e. an Euler-Lagrangian equation.\n\nNow, there is another infinite dimensional space that I'm interested in studying, which is Met(M), the space of Riemannian metrics on M. Many people already worked on this space and it has an infinite dimensional manifold structure as well.\n\nFrom the Exterior Differential System(EDS), we know that a given PDE is an Euler-Lagrange equation if and only if it satisfy the Helmholtz condition. This is a criterion on the finite dimenisonal setting. So my question is, is there is an infinite dimensional analogue of the Helmholtz condition to test whether a given PDE is an Euler-Lagrange equation or not? Thanks in advance!",
+  "lean": "theorem main : ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (U : Set E) (a : E), IsOpen U → a ∈ U → StarConvex ℝ a U → ∀ (A : E → E →L[ℝ] ℝ), ContinuousOn A U → ((∃ S : E → ℝ, ∀ x ∈ U, HasFDerivAt S (A x) x) ↔ ∀ x ∈ U, ∀ y ∈ U, segment ℝ x y ⊆ U → work A a x + work A x y = work A a y)",
+  "solution": {
+    "problem_id": "mo-275907",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-275907.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:32:58.51972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:39Z"
+}

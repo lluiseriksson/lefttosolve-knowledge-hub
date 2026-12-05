@@ -1,0 +1,37 @@
+{
+  "id": "mo-431998",
+  "title": "Differential invariants and Lie symmetries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431998",
+  "module": "OMAStatements.S_mo_431998",
+  "file": "statements/mo-431998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following question:\n\n• Does differential invariants have the same Lie symmetries?\n\n• I want to know about the relation of differential invariants of an action and their symmetry properties. Does differential invariants of a group action have isomorphic Lie symmetry group?\n\nIn [1], the authors considered the differential invariants of a fifth-order KdV types of equation (Kawaha KdV equation). Here is the Lie symmetries of the equation:\n\n$$ X_1=\\frac{\\partial}{\\partial x},\\qquad X_2=\\frac{\\partial}{\\partial t},\\qquad X_3=at\\frac{\\partial}{\\partial x}+\\frac{\\partial}{\\partial u}$$\n\nThe third-order prolongation of the operator $X$ has the form\n\n$$X^{(3)}=(c_3 at + c_1)\\frac{\\partial}{\\partial x} + c_2 \\frac{\\partial}{\\partial t}+c_3\\frac{\\partial}{\\partial u}-c_3 au_x\\frac{\\partial}{\\partial u_t}-c_3 a u_{xx}\\frac{\\partial}{\\partial u_{xt}}-2c_3 a u_{xt} \\frac{\\partial}{\\partial u_{tt}}-c_3 a u_{xxx}\\frac{\\partial}{\\partial u_{xxt}}-2c_3 a u_{xxt}\\frac{\\partial}{\\partial u_{xtt}}-3c_3 a u_{xtt} \\frac{\\partial}{\\partial u_{ttt}}$$\n\nIn the paper a set of generating differential invariants is found. For instance $u_{xxx}$ is a differential invariant of Kawaha KdV.\n\nMaking …",
+  "lean": "theorem main : (∀ b, Sym (shift b)) ∧ ¬ ∃ φ : ℝ → P → P,\n  (∀ b, Sym (φ b)) ∧ (∀ a b, φ (a+b) = φ a ∘ φ b) ∧ (∀ F, Sym F → ∃ b, φ b = F)",
+  "solution": {
+    "problem_id": "mo-431998",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-431998.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T23:12:55.415631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-242355",
+  "title": "Density of convolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/242355",
+  "module": "OMAStatements.S_mo_242355",
+  "file": "statements/mo-242355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{X_i\\}$ be i.i.d random variables uniform on a measurable, symmetric set $A$ contained in $[-1,1]$. Let $g_{n}$ be density of $X_1+\\ldots + X_n$.\n\nQuestion (general): Is there any non-trivial bound from below on $g_n(0)$ in terms of the Lebesgue measure of $A$. \n\nLet us consider an example, say sets with $|A|=1/4$. It is easy to find an example of $A$ such that $g_1(0)=g_3(0)=0$. One checks also that $g_2(0)=1/|A|$. \n\nQuestion (specific): What about $g_4(0)$?",
+  "lean": "theorem main :\n    (∀ (A : Set ℝ), MeasurableSet A → A ⊆ Set.Icc (-1 : ℝ) 1 →\n      (∀ x, x ∈ A → -x ∈ A) → 0 < (volume A).toReal →\n      density A 2 0 = (volume A).toReal⁻¹ ∧\n      (∀ k : ℕ, 1 ≤ k → (1 : ℝ) / (2 * k) ≤ density A (2 * k) 0)) ∧\n    (∃ A : Set ℝ, MeasurableSet A ∧ A ⊆ Set.Icc (-1 : ℝ) 1 ∧\n      (∀ x, x ∈ A → -x ∈ A) ∧ (volume A).toReal = 1 / 4 ∧\n      density A 1 0 = 0 ∧ density A 3 0 = 0)",
+  "solution": {
+    "problem_id": "mo-242355",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-242355.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:28:43.655398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:53Z"
+}

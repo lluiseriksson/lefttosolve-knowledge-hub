@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1803.02492",
+  "title": "Combinatorics of $\\mathcal{X}$-variables in finite type cluster algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1803.02492",
+  "module": "OMAStatements.S_arxiv_1803_02492",
+  "file": "statements/arxiv-1803.02492.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1803.02492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that similar results hold for cluster algebras from arbitrary marked surfaces, and obtain corollaries regarding the structure of finite type cluster algebras of geometric type.\n\nWe compute the number of $\\mathcal{X}$-variables (also called coefficients) of a cluster algebra of finite type when the underlying semifield is the universal semifield. For classical types, these numbers arise from a bijection between coefficients and quadrilaterals (with a choice of diagonal) appearing in triangulations of certain marked surfaces. We conjecture that similar results hold for cluster algebras from arbitrary marked surfaces, and obtain corollaries regarding the structure of finite type cluster algebras of geometric type.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    ((Q₁ n).card : ℚ) = (((2 * n + 2).choose 4 : ℕ) - ((n + 1).choose 2 : ℕ) : ℚ) / 2",
+  "solution": {
+    "problem_id": "arxiv-1803.02492",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1803.02492.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T23:03:16.093443+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:43Z"
+}

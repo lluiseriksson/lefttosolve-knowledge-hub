@@ -1,0 +1,36 @@
+{
+  "id": "mo-288981",
+  "title": "Existence of $G$-map between finite $G$-simplicial complex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288981",
+  "module": "OMAStatements.S_mo_288981",
+  "file": "statements/mo-288981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X, Y$ be finite free $G$- simplicial complex. What kind of properties are necessary for existence a $G$-map,i.e, a continuous map which preserves $G$-action, from $X$ to $Y$? Does existence of such a map gives any information on Homotopy or Homology groups of $X$ and $Y$? For example, Dold's theorem says $Conn (X)+1\\leq\\dim (Y)$ where $conn(X)$ is the maximum $k$ such that all homotopy groups of $X$ vanish up to $k$.\n\nI just want to add, it is very simple to see that the inverse of Dold's Theorem is not true! For example, one can consider $X=\\mathbb{S}^2$ by the antipodal $\\mathbb{Z}_2$-action, i.e, $x\\to -x$, and $Y=\\mathbb{S}^1\\times\\mathbb{S}^1$ with the same $\\mathbb{Z}_2$-action, $(x,y)\\to (-x, -y)$. We have $conn(X)=1$, and $\\dim(Y)=2$. But, there is no $\\mathbb{Z}_2$-map from $\\mathbb{S}^2\\to\\mathbb{S}^1\\times\\mathbb{S}^1$. Since otherwise we have $\\mathbb{Z}_2$-map from $\\mathbb{S}^2\\to\\mathbb{S}^1$, as the projection on the first entry give a $\\mathbb{Z}_2$-map from $\\mathbb{S}^1\\times\\mathbb{S}^1$ to $\\mathbb{S}^1$. This contradicts the Borsuck-Ulam theorem.",
+  "lean": "theorem main : ∀ (G X Y : Type*) [Group G] [TopologicalSpace X] [TopologicalSpace Y]\n    [MulAction G X] [MulAction G Y] [ContinuousConstSMul G X] [ContinuousConstSMul G Y]\n    [SimplyConnectedSpace X] (f : C(X,Y)), (∀ (g : G) (x : X), f (g • x) = g • f x) →\n    ∀ x : X, ∃ p : ∀ g : G, Path (f x) (g • f x),\n      (p 1).Homotopic ((Path.refl (f x)).cast rfl (one_smul G (f x))) ∧\n      ∀ g h, (orbitProduct p g h).Homotopic (p (g*h))",
+  "solution": {
+    "problem_id": "mo-288981",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-288981.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:33:50.777091+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:37Z"
+}

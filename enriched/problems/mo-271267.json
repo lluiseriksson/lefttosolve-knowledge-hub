@@ -1,0 +1,36 @@
+{
+  "id": "mo-271267",
+  "title": "Deciding equality in free models of a (generalized) Lawvere theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/271267",
+  "module": "OMAStatements.S_mo_271267",
+  "file": "statements/mo-271267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F : \\mathcal{C} \\rightarrow \\mathcal{D}$ be functor of Lawvere theories $\\mathcal{C}, \\mathcal{D}$ (i.e. cartesian categories where every object is isomorphic to some power of a chosen object) that preserves finite limits and the chosen object. Precomposition $- \\circ F$ turns every $\\mathcal{D}$-model $A : \\mathcal{D} \\rightarrow \\underline{\\text{Set}}$ into a $\\mathcal{D}$-model $A \\circ F : \\mathcal{C} \\rightarrow \\underline{\\text{Set}}$ in a functorial way. This functor preserves limits and directed colimits (because they are computed componentwise---use the fact that directed colimits commute with finite limits in $\\underline{\\text{Set}}$ for the latter). From Adamek and Rosicky's book on locally presentable categories, we know that\n\n • Every Lawvere theory's category of set-theoretic models is locally presentable. (Thm. 1.46)\n\n • A functor between locally presentable categories is right adjoint iff it preserves $\\lambda$-directed colimits for some regular cardinal $\\lambda$. (Thm. 1.66)\n\nTherefore, the above-mentioned functor $- \\circ F$ admits a left adjoint $G$. Now suppose that we have a model $A : \\mathcal{C} \\rightarrow \\underline{\\text{Set}}$ and a way to decide …",
+  "lean": "theorem main : ∀ (M : Type) [CancelCommMonoid M] [DecidableEq M],\n    ∀ a b c d : M, Localization.mk a (⟨b, by simp⟩ : (⊤ : Submonoid M)) =\n      Localization.mk c (⟨d, by simp⟩ : (⊤ : Submonoid M)) ↔\n      decide (a * d = c * b) = true",
+  "solution": {
+    "problem_id": "mo-271267",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-271267.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:32:54.098711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:39Z"
+}

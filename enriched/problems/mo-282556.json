@@ -1,0 +1,37 @@
+{
+  "id": "mo-282556",
+  "title": "Representations of the intersections of two algebraic subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282556",
+  "module": "OMAStatements.S_mo_282556",
+  "file": "statements/mo-282556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an algebraic group over a field $k$ (say of characteristic $0$) and let $H,H'$ be two closed subgroups. I would like to understand the category $Rep_k(H \\cap H')$ of finite dimensional representations of $H \\cap H'$.\n\nHere was my thought : by the tannakian formalism I think that, since $H \\cap H' = H \\times_G H'$ that $Rep_k(H\\cap H')$ should be $Rep_k(H)\\coprod_{Rep_k(G)} Rep_k(H')$ the pushout of $Rep_k(H)$ and $Rep_k(H')$ over $Rep_k(G)$ in the category of neutral tannakian categories with a fixed fiber functor.\n\nAnd my first guess to describe this category would be that the objects would be elements of either $Rep_k(H)$ or $Rep_k(H')$ modulo the equivalence relation $V \\sim V'$ if there exists $V_0 \\in Rep_k(G)$ such that $V_{0|H} = V$ and $V_{0|H'} = V'$.\n\nBut that seems weird and probably false. Does anyone know the answer ?",
+  "lean": "theorem main : ∀ (G H K : Type) [Group G] [Group H] [Group K] [Finite G] [Finite H] [Finite K] (i : H →* G) (j : K →* G), Function.Injective i → Function.Injective j → ∀ (a : Char H) (b : Char K), (∀ h k, i h = j k → a h = b k) → Relation.EqvGen (Edge i j) (.inl a) (.inr b)",
+  "solution": {
+    "problem_id": "mo-282556",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-282556.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:33:33.753068+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:32Z"
+}

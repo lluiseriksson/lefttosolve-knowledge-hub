@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a218103",
+  "title": "A218103: Number of transitive reflexive early confluent binary relations R on n+3 labeled elements with max_{x}(|{y : xRy}|) = n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A218103",
+  "module": "OMAStatements.S_oeis_a218103",
+  "file": "statements/oeis-a218103.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a218103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For fixed k>=0, A135313(n+k,n) ~ n! * n^(2*k) / (2^(k+1) * k! * log(2)^(n+k+1)).",
+  "lean": "theorem main : ∀ k : ℕ,\n    Asymptotics.IsEquivalent Filter.atTop\n      (fun n : ℕ => (T (n + k) n : ℝ))\n      (fun n : ℕ => (n.factorial : ℝ) * (n : ℝ) ^ (2 * k) /\n        (2 ^ (k + 1) * (k.factorial : ℝ) * Real.log 2 ^ (n + k + 1)))",
+  "solution": {
+    "problem_id": "oeis-a218103",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76260",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T19:48:13.082793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:48Z"
+}

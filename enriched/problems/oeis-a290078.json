@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a290078",
+  "title": "A290078: Where the ratio A235027(n)/n obtains record values.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A290078",
+  "module": "OMAStatements.S_oeis_a290078",
+  "file": "statements/oeis-a290078.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a290078.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Because A056539(n)/n < 2 for all n, and already for the tenth term of this sequence 1349 we have A235027(1349)/1349 = 2.094... it follows that the only primes present are terms a(2) .. a(7): 11, 19, 67, 71, 263, 271. Conjecture: every term after that is a product of some of those six primes. For example: 781 = 11*71, 1273 = 19*67, 1349 = 19*71, 2981 = 11*271, 4757 = 67*71, 5041 = 71*71.",
+  "lean": "theorem main : ∀ k : ℕ, 8 ≤ k →\n    a k ∈ Submonoid.closure ({11, 19, 67, 71, 263, 271} : Set ℕ)",
+  "solution": {
+    "problem_id": "oeis-a290078",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75635",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T15:30:43.294372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:49Z"
+}

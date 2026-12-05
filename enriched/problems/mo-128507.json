@@ -1,0 +1,36 @@
+{
+  "id": "mo-128507",
+  "title": "a free topological product of topological semigroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/128507",
+  "module": "OMAStatements.S_mo_128507",
+  "file": "statements/mo-128507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Much work has be done on describing the topology of free products of topological groups (Graev, Morris, Katz, etc). Could anybody hint me any results on free topological products of topological (inverse) semigroups?",
+  "lean": "theorem main : ∀ (A B : Type) [Semigroup A] [TopologicalSpace A] [ContinuousMul A] [Semigroup B] [TopologicalSpace B] [ContinuousMul B], ∃ (P : Type) (_ : Semigroup P) (_ : TopologicalSpace P) (_ : ContinuousMul P) (i : A →ₙ* P) (j : B →ₙ* P), Continuous i ∧ Continuous j ∧ ∀ (X : Type) [Semigroup X] [TopologicalSpace X] [ContinuousMul X] (f : A →ₙ* X) (g : B →ₙ* X), Continuous f → Continuous g → ∃! h : P →ₙ* X, Continuous h ∧ h.comp i = f ∧ h.comp j = g",
+  "solution": {
+    "problem_id": "mo-128507",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-128507.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:29:23.831245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:31Z"
+}

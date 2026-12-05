@@ -1,0 +1,36 @@
+{
+  "id": "mo-165473",
+  "title": "Gradient elliptic estimate",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/165473",
+  "module": "OMAStatements.S_mo_165473",
+  "file": "statements/mo-165473.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the half space $\\Omega=\\{x=(x_1,...,x_N)\\in\\mathbb{R}^N:x_N>0\\}$. Let $u\\in C^2(\\Omega)\\cap C(\\overline{\\Omega})$ a positive bounded solution of\n$$\n\\begin{eqnarray*}\n\\Delta u+f(x_N,u)=0, & \\mbox{in} & \\Omega\\\\\nu=0, & \\mbox{on} & \\partial\\Omega\n\\end{eqnarray*}\n$$\nHere $f:[0,\\infty]\\times[0,M]\\rightarrow\\mathbb{R}$, $M=\\sup_{\\Omega}u$, for any t-finite interval $f$ is Lipschitz in $u$ on $[0,M]$ and\n$$\nf(x_N,u)\\leq f(\\infty,u)<0, \\ \\ \\mbox{in} \\ \\ \\Omega.\n$$\nThen\n$$\n|\\nabla u|\\leq C,\n$$\nwhere $C$ depends only on $\\max f(x_N,u)$. How can I obtain this estimate? Thank you.",
+  "lean": "theorem main : ∃ C : ℝ → ℝ, ∀ (n : ℕ) (u : E n → ℝ) (f : ℝ → ℝ → ℝ) (g : ℝ → ℝ) (M : ℝ), M = sSup (u '' {x | 0 < t x}) → (∀ x, 0 < t x → 0 < u x ∧ u x ≤ M) → ContDiffOn ℝ 2 u {x | 0 < t x} → ContinuousOn u {x | 0 ≤ t x} → (∀ x, t x = 0 → u x = 0) → (∀ T : ℝ, 0 ≤ T → ∃ K : NNReal, ∀ s ∈ Set.Icc 0 T, LipschitzOnWith K (f s) (Set.Icc 0 M)) → (∀ x, 0 < t x → f (t x) (u x) ≤ g (u x) ∧ g (u x) < 0) → (∀ x, 0 < t x → Filter.Tendsto (diff u x) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-f (t x) (u x)))) → ∀ x, 0 < t x → Real.sqrt (∑ i, (deriv (fun h => u (shift x i h)) 0)^2) ≤ C (sSup ((fun y => f (t y) (u y)) '' {y | 0 < t y}))",
+  "solution": {
+    "problem_id": "mo-165473",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-165473.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:31:19.964311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:37Z"
+}

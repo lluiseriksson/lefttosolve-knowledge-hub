@@ -1,0 +1,36 @@
+{
+  "id": "mo-136063",
+  "title": "A Convolution Integral Equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/136063",
+  "module": "OMAStatements.S_mo_136063",
+  "file": "statements/mo-136063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any close-form solution for a function $f(t)$ satisfied the below equation:\n$f(t)=g(t)+\\frac{1}{t^2}(h(t)*f(t))$. Operator $*$ is convolution integral, and $g(t)$ and $h(t)$ are known functions.",
+  "lean": "theorem main : (∃ g h : ℝ → ℝ, ¬ ∃ f, Solves g h f) ∧\n    (∃ g h f₁ f₂ : ℝ → ℝ, Continuous g ∧ Continuous h ∧ Continuous f₁ ∧ Continuous f₂ ∧\n      Solves g h f₁ ∧ Solves g h f₂ ∧ ∃ t > 0, f₁ t ≠ f₂ t)",
+  "solution": {
+    "problem_id": "mo-136063",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-136063.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:05.450533+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-268417",
+  "title": "Compactness modulo symmetries of critical NLS solution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/268417",
+  "module": "OMAStatements.S_mo_268417",
+  "file": "statements/mo-268417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was referred to the paper C. Kenig and F. Merle, \"Global well-posedness, scattering, and blow-up for the energy critical, focusing non-linear Schrodinger equation in the radial case\", in which one of the propositions (Proposition 4.2) concerns compactness modulo symmetries of the flow of a certain critical element to the energy-critical NLS\n\n$$\\begin{cases}iu_{t}+\\Delta u \\pm |u|^{\\frac{4}{N-2}}u=0 & {(x,t)\\in\\mathbb{R}^{N}\\times\\mathbb{R}}\\\\ u|_{t=0}=u_{0}\\in\\dot{H}^{1}(\\mathbb{R}^{N}) & {}\\end{cases} \\tag{CP}$$\n\nProposition 4.1, which I have omitted because I do not think it essential for my question, gives the existence of a critical initial datum $u_{0,C}\\in\\dot{H}^{1}$ with corresponding solution $u_{C}$ to the Cauchy problem, such that $u_{C}$ has maximal time interval of existence $I$ containing the origin, and $\\|u_{C}\\|_{S(I)}=+\\infty$, where $S(I)$ is a certain space-time norm.\n\n Proposition 4.2 Assume $u_{C}$ is as in Proposition 4.1 and that $\\|u_{C}\\|_{S(I_{+})}=+\\infty$, where $I_{+}=(0,+\\infty)\\cap I$. Then there exists $x(t)\\in \\mathbb{R}^{N}$ and $\\lambda(t)\\in\\mathbb{R}^{+}$, for $t\\in I_{+}$, such that\n $$K = \\{v(x,t) : v(x,t) = …",
+  "lean": "theorem main : ∀ (X G T : Type*) [MetricSpace X] [CompleteSpace X] [Group G]\n    [MulAction G X] [IsIsometricSMul G X] (u : T → X),\n    (∀ t, IsClosed (range fun g : G => g • u t)) →\n    (¬ ∃ a : T → G, IsCompact (closure (range fun t => a t • u t))) →\n    ∃ ε > (0:ℝ), ∃ t : ℕ → T, ∀ m n, m ≠ n → ∀ g : G,\n      ε ≤ dist (g • u (t m)) (u (t n))",
+  "solution": {
+    "problem_id": "mo-268417",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-268417.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:32:48.641+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:40Z"
+}

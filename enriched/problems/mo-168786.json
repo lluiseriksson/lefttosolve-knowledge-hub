@@ -1,0 +1,36 @@
+{
+  "id": "mo-168786",
+  "title": "Question about lower homology class of cobordism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/168786",
+  "module": "OMAStatements.S_mo_168786",
+  "file": "statements/mo-168786.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume there are three differential oriented manifold $M_0$, $M_1$, $W$ with $\\partial W= M_0 \\coprod -M_1$. Denote dim $M_0$=dim $M_1$=n, and dim W=n+1.\n\nWe know that for the highest homology class, we have $\\partial [W]= [M_0] -[M_1]$.\n\nMy question is can we say somethings about the lower homology class?\n\nFor example, (1)For given a homology cycle $[x_0]\\in H_k(M_0;R)$(For $k\\leq n$), does there exist a class $[x_1]\\in H_k(M_1;R)$ and a complex $Y \\subset W$ such that $\\partial Y= [x_0]-[x_1]$ ?\n\n(2)Assume dim $H_k(M_0;R)=l_0$, dim $H_k(M_1;R)=l_1$.For $M_0$ take $\\phi_1,\\phi_2,...\\phi_{l_0}$ to be the generator of $H_k(M_0;R)$, take $[\\alpha]=[\\phi_1]+[\\phi_2]+...+[\\phi_{l_0}]$. Do the same for $M_1$, take $[\\beta]= [\\psi_1]+[\\psi_2]+...[\\psi_{l_1}]$, $\\psi_1,\\psi_2,...,\\psi_{l_1} \\in H_k(M_1;R)$ are generator. Does there exist a complex $Y \\subset W$ such that $\\partial Y= [\\alpha]-[\\beta]$ ?\n\nThank you very much for looking at this problem.",
+  "lean": "theorem main : (∀ c : Bool → ℝ, ∃ d : Bool → ℝ, ∃ Y, boundary Y = incl false c - incl true d) ∨\n  (∃ Y, boundary Y = incl false (fun _ => 1) - incl true (fun _ => 1))",
+  "solution": {
+    "problem_id": "mo-168786",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-168786.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:31:32.057018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:42Z"
+}

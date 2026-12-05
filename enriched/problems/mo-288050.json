@@ -1,0 +1,37 @@
+{
+  "id": "mo-288050",
+  "title": "Singularity of the solution of a PDE whose coefficients have zeros",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288050",
+  "module": "OMAStatements.S_mo_288050",
+  "file": "statements/mo-288050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following PDE arises in a problem of finding the stationary measure of a 2d system of stochastic differential equations (see this math.stackexchange post):\n\n$$\\mathcal{A}p=0, \\quad p\\in C^2(\\mathbb{R}\\times[0,1]) \\tag1$$\n\nwhere\n$$\\mathcal{A}=-x\\partial_y[y(1-y)\\cdot]+\\frac12 x^2\\partial^2_y[y^2(1-y)^2\\cdot]+x\\partial_x+\\frac12\\partial^2_x+q(x)\\partial_x. \\tag2 $$\n\nHere, $q(x)=\\partial_x\\log p_1(x)$, where $p_1(x)\\propto e^{-x^2}$.\n\nThe role of $p_1(x)$ is that it is the stationary density of the first component of the process. And $p_1(x)p(x,y)$, where $p$ is the solution to the above PDE, is supposed to be the joint stationary density (if a solution exists). Therefore we may ask the following questions:\n\n• How can we show that there is no nontrivial solution to (1) such that $p_1\\cdot p$ is in the class of integrable functions on $\\mathbb{R}\\times[0,1]$?\n\n• How can we show that there is a weak/generalized solution to (1) consisting of the linear combination of Dirac measures at $y=0$ and $y=1$?\n\n• What can be said more generally about the singularity of elliptic PDEs that have zeros in their coefficients? What are necessary and sufficient conditions such that the solution …",
+  "lean": "theorem main : ∀ (a b : ℝ) (f : ℝ × ℝ → ℝ), ContDiff ℝ 2 f → HasCompactSupport f →\n  a * (∫ x : ℝ, adj f x 0) + b * (∫ x : ℝ, adj f x 1) = 0",
+  "solution": {
+    "problem_id": "mo-288050",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-288050.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:33:47.963594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:38Z"
+}

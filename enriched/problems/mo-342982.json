@@ -1,0 +1,36 @@
+{
+  "id": "mo-342982",
+  "title": "The total Wronskian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/342982",
+  "module": "OMAStatements.S_mo_342982",
+  "file": "statements/mo-342982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sequence of function, $$F=\\{f_1(x,t),f_2(x,t),f_3(x,t),\\cdots,f_m(x,t)\\},$$\nwe define the total Wronski determinant of this set of functions as\n$$W(F)=\\det\\begin{vmatrix}F\\\\D_xF\\\\D_tF\\\\\\vdots\\\\D_JF\n\\end{vmatrix},$$\nwhere the order of the determinant is $m$, which equals the number of all possible derivatives with $ord\\leq n$. That is to say, $m$ is cann't take all the number in $\\mathbb{N}$.\n\nFor example, when $n=2$, $m=1+2+3=6$. We can take $F=\\{f_1,f_2,\\cdots,f_6\\}$ and \n$$W(F)=\\det\\begin{vmatrix}F\\\\D_xF\\\\D_tF\\\\D_{xx}F\\\\D_{tt}F\\\\D_{xt}F\n\\end{vmatrix}.$$\n\n My question is: Suppose that $f(x,t)$ is an analytic function, and $f_xf_t\\neq 0$, then whether the determinant $W(\\{f,f^2,\\cdots,f^m\\})$ is not identically zero? \n\nPs: There is a concept of generalized wronskian, and it is related to the linear independence of $F$. But it is not what I need.\nhttps://en.wikipedia.org/wiki/Wronskian#Generalized_Wronskians",
+  "lean": "theorem main : ∀ f : ℝ × ℝ → ℝ, AnalyticOnNhd ℝ f Set.univ → (∀ p, px f p * pt f p ≠ 0) →\n    ∀ (n : ℕ) (e : Fin (dim n) ≃ MI n), ∃ p, W f n e p ≠ 0",
+  "solution": {
+    "problem_id": "mo-342982",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74806",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T09:51:28.92237+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:49Z"
+}

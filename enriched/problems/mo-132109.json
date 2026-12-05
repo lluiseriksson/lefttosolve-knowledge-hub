@@ -1,0 +1,37 @@
+{
+  "id": "mo-132109",
+  "title": "Model structure on the category of chain complexes in an abelian category gives rise to the derived category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/132109",
+  "module": "OMAStatements.S_mo_132109",
+  "file": "statements/mo-132109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal A$ be an abelian category with enough projectives. Consider a morphism $f \\colon X^\\bullet \\longrightarrow Y^\\bullet$ in the category $C(\\cal A)$ of chain complexes in $\\mathcal A$. \n\nIs it true that $f$ is a quasi-isomorphism if and only if $\\mathcal A(P, f ) \\colon \\mathcal A (P,X^\\bullet) \\longrightarrow \\mathcal A(P,Y^\\bullet)$ is a quasi-isomorphism in $C (\\mathsf{Ab})$ for every projective object $P$?\n\nThe reason I ask is because in an abelian category $\\cal A$ with enough projectives, there is a projective class $(\\mathcal P, \\mathcal E)$ where $\\mathcal P$ is the class of projectives and $\\mathcal E$ is the class of epimorphisms, and under a few other assumptions the category of chain complexes $C( \\mathcal A)$ becomes a model category whose weak equivalences are precisely those morphisms $f$ such that $\\mathcal A(P,f)$ is a quasi-isomorphism for all $P \\in \\cal P$. See here for a reference.\n\nTaking the localisation of $C(\\mathcal A)$ at these weak equivalences should be the standard derived category $D(\\mathcal A)$. However this is the localisation of $C(\\mathcal A)$ at all quasi-isomorphisms, so ideally these two collections should be the same thing.",
+  "lean": "theorem main :\n    ∀ (A : Type) [Category.{0} A] [Abelian A] [EnoughProjectives A] (ι : Type)\n      (c : ComplexShape ι) (X Y : HomologicalComplex A c) (f : X ⟶ Y),\n      QuasiIso f ↔ ∀ (P : A), Projective P →\n        QuasiIso (((preadditiveCoyoneda.obj (Opposite.op P)).mapHomologicalComplex c).map f)",
+  "solution": {
+    "problem_id": "mo-132109",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (some files: gpt-6.2-sol)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177667#proofs/mo-132109.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:54:42.206799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:44Z"
+}

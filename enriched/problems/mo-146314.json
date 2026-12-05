@@ -1,0 +1,36 @@
+{
+  "id": "mo-146314",
+  "title": "Complex interpolation of a Banach space and its antidual when the space has a basis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146314",
+  "module": "OMAStatements.S_mo_146314",
+  "file": "statements/mo-146314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a complex Banach space $X$ and its antidual $\\hat X^*$, it is possible in some cases to apply the complex interpolation method, and get as $(X,\\hat X^*)_{1/2}$ a Hilbert space. See [F. Watbled, Complex interpolation of a Banach space and its dual, Math. Scand. 87 (2000), 200-210]. \n\nI am trying to understand the case when $X$ has a Schauder basis, in which $X$ and $\\hat X^*$ can be seen as spaces of complex sequences. Following Watbled's paper, the key to get $(X,\\hat X^*)_{1/2}=\\ell_2$ is to show that the spaces satisfy the following property:\n\n(H)$\\quad$ $\\ell_2$ is continuously embedded in $X+\\hat X^*$.\n\nI would like to know under which conditions the space $X$ satisfies (H); in particular if it does when the basis is unconditional.",
+  "lean": "theorem main : ∀ (X S : Type) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]\n    [NormedAddCommGroup S] [NormedSpace ℂ S] [CompleteSpace S]\n    (e : ℕ → X) (c : ℕ → X →L[ℂ] ℂ) (K : ℝ)\n    (i : X →L[ℂ] S) (j : (X →L⋆[ℂ] ℂ) →L[ℂ] S) (q : ℕ → S →L[ℂ] ℂ),\n    (∀ n m, c n (e m) = if n = m then 1 else 0) →\n    (∀ x, Tendsto (fun N => ∑ n ∈ Finset.range N, c n x • e n) atTop (𝓝 x)) →\n    (∀ N x, ‖∑ n ∈ Finset.range N, c n x • e n‖ ≤ K * ‖x‖) →\n    (∀ x n, q n (i x) = c n x) → (∀ f n, q n (j f) = f (e n)) →\n    Function.Injective (fun s n => q n s) → (∀ s, ∃ x f, s = i x + j f) →\n    ∃ C : ℝ, ∀ a : ℕ → ℂ, Summable (fun n => ‖a n‖ ^ 2) →\n      ∃ s : S, (∀ n, q n s = a n) ∧ ‖s‖ ≤ C * Real.sqrt (∑' n, ‖a n‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-146314",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-146314.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:29:55.705782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:36Z"
+}

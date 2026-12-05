@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1801.03351",
+  "title": "A triple comparison between anticipating stochastic integrals in financial modeling",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1801.03351",
+  "module": "OMAStatements.S_arxiv_1801_03351",
+  "file": "statements/arxiv-1801.03351.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1801.03351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture the explicit solution of an Ayed-Kuo stochastic differential equation that possesses discontinuous sample paths with finite probability.\n\nWe consider a simplified version of the problem of insider trading in a financial market. We approach it by means of anticipating stochastic calculus and compare the use of the Hitsuda-Skorokhod, the Ayed-Kuo, and the Russo-Vallois forward integrals within this context. Our results give some indication that, while the forward integral yields results with a suitable financial meaning, the Hitsuda-Skorokhod and the Ayed-Kuo integrals do not provide an appropriate formulation of this problem. Further results regarding the use of the Ayed-Kuo integral in this context are also provided, including the proof of the fact that the expectation of a Russo-Vallois solution is strictly greater than that of an Ayed-Kuo solution. Finally, we conjecture the explicit solution of an Ayed-Kuo stochastic differential equation that possesses discontinuous sample paths with finite probability.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (B_T : Ω → ℝ)\n      (M μ ρ σ T : ℝ), 0 < M → 0 < σ → 0 < ρ → ρ < μ → 0 < T →\n      P.map B_T = gaussianReal 0 T.toNNReal →\n      let S₀ : Ω → ℝ := fun ω =>\n        M * (σ ^ 2 * T / 2 - σ * B_T ω) / (2 * (μ - ρ) * T) * Real.exp (ρ * T)\n      let S₁RV : Ω → ℝ := fun ω =>\n        M * (1 + (σ * B_T ω - σ ^ 2 * T / 2) / (2 * (μ - ρ) * T)) *\n          Real.exp ((μ - σ ^ 2 / 2) * T + σ * B_T ω)\n      let S₁AK : Ω → ℝ := fun ω =>\n        M * (1 + (σ * B_T ω - σ ^ 2 * T - σ ^ 2 * T / 2) / (2 * (μ - ρ) * T)) *\n          Real.exp ((μ - σ ^ 2 / 2) * T + σ * B_T ω)\n      (∫ ω, S₀ ω + S₁RV ω ∂P = M * (σ ^ 2 / (4 * (μ - ρ)) * Real.exp (ρ * T) +\n          (1 + σ ^ 2 / (4 * (μ - ρ))) * Real.exp (μ * T))) ∧\n      (∫ ω, S₀ ω + S₁AK ω ∂P = M * (σ ^ 2 / (4 * (μ - ρ)) * Real.exp (ρ * T) +\n          (1 - σ ^ 2 / (4 * (μ - ρ))) * Real.exp (μ * T))) ∧\n      ∫ ω, S₀ ω + S₁AK ω ∂P < M * Real.exp (μ * T) ∧\n      M * Real.exp (μ * T) < ∫ ω, S₀ ω + S₁RV ω ∂P",
+  "solution": {
+    "problem_id": "arxiv-1801.03351",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1801.03351.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T23:03:14.009567+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:44Z"
+}

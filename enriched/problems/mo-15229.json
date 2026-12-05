@@ -1,0 +1,37 @@
+{
+  "id": "mo-15229",
+  "title": "In what way do exact sequences of Lie ideals integrate to the category of groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/15229",
+  "module": "OMAStatements.S_mo_15229",
+  "file": "statements/mo-15229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-15229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please excuse, very naive question:\n\nSuppose $g$ is a topological Lie algebra over Q and $G$ = $exp(g)$ the associated group\n\n(take free group on formal symbols $exp(X)$, X $\\in$ $G$, and impose all relations\nformally coming from the BCH-formula).\n\nSuppose I have a short exact sequence\n\n$0\\longrightarrow b_{1}\\cap b_{2}\\longrightarrow b_{1}\\oplus b_{2}\\longrightarrow g\\longrightarrow 0$\n\nof g-modules, but special in the sense that\n\n• $g$ is the full Lie algebra,\n\n• $b_1$, $b_2$ (and then their intersection) are supposed to be proper Lie ideals (and not just any kind of g-module)\n\n• and $b_1 + b_2 = g$ ; this can happen if $g$ is weird enough\n\nIt seems to me (in some cases)/(always)/(never? ;-) such a sequence should induce\nsomething like an exact sequence\n\n1 -> A -> B -> G -> 1\n\n(exact in the obvious classical sense, clearly groups are not an abelian category...)\n\nwhere B could be something like the coproduct/free product of the normal\nsubgroups associated to the Lie ideals b1, b2; and A the subgroup associated\nto the intersection of b1 and b2.\n\nIs that true or is it complete nonsense? Is it trivially totally ridiculously false?\n\n[please note, even though it may sound so, I do not …",
+  "lean": "theorem main : ∀ (B : Type) [Group B] (i j : QG →* B),\n    (∀ (H : Type) [Group H] (u v : QG →* H), ∃ f : B →* H,\n      f.comp i = u ∧ f.comp j = v) →\n    ∀ p : B →* QG × QG, (∀ a, p (i a) = (a,1)) →\n      (∀ a, p (j a) = (1,a)) → ¬ Function.Injective p",
+  "solution": {
+    "problem_id": "mo-15229",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-15229.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:31:11.013681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:35Z"
+}

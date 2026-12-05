@@ -1,0 +1,36 @@
+{
+  "id": "mo-177983",
+  "title": "Components of a Fiber Product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/177983",
+  "module": "OMAStatements.S_mo_177983",
+  "file": "statements/mo-177983.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177983.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$, $Y$, and $Z$ are smooth irreducible schemes [EDIT: of finite type over an algebraically closed field of characteristic zero], and $X \\to Z$ and $Y \\to Z$ are dominant maps.\n\nI have a certain point $(x, y)$ in the fiber product $X \\times_Z Y$; and I'd like to know that it lies in some component of the fiber product which dominates $Z$.\n\nWhat condition on the differentials $df|_x : T_x X \\to T_z Z$ and $df|_y : T_y Y \\to T_z Z$ will allow me to verify this?\n\nIt's fairly easy to see that the surjectivity of $df|_x$ (or $dg|_y$) alone is enough to guarantee the desired conclusion --- I'm hoping here for something weaker that would still suffice. I'd by happy if the surjectivity of $df|_x + dg|_y$ suffices, for example; but if it does not, I would be interested in any other weaker condition too.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [IsAlgClosed K] [CharZero K],\n  dominant (@f K _) ∧ dominant (@g K _) ∧ f (0:K) 0 = g 0 0 ∧\n  (∀ s t : K, ∃ a b c d : K,\n    f (TrivSqZeroExt.inr a : TrivSqZeroExt K K) (.inr b) + g (.inr c) (.inr d) = (.inr s, .inr t)) ∧\n  (let a : MvPolynomial (Fin 4) K := X 0; let b := (X 1 : MvPolynomial (Fin 4) K); let c := (X 2 : MvPolynomial (Fin 4) K); let d := (X 3 : MvPolynomial (Fin 4) K);\n   ∀ P : Ideal (MvPolynomial (Fin 4) K), P.IsPrime → (f a b).1 - (g c d).1 ∈ P → (f a b).2 - (g c d).2 ∈ P → P ≤ RingHom.ker (eval (fun _ => (0:K))) → (f a b).1 ∈ P ∧ (f a b).2 ∈ P)",
+  "solution": {
+    "problem_id": "mo-177983",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-177983.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:31:38.472233+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:44:41Z"
+}
