@@ -1,8 +1,189 @@
 {
-  "updated_utc": "2026-12-05T19:34:27Z",
-  "cycle": 247,
-  "count": 5863,
+  "updated_utc": "2026-12-05T19:45:08Z",
+  "cycle": 248,
+  "count": 5869,
   "items": [
+    {
+      "problem_id": "mo-437727.R1.H1",
+      "title": "Step H1 of primes concatenation sequence",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:33:24.50761+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191486",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_437727_R1",
+      "proofFile": "proofs/mo-437727.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "arxiv-2607.06808",
+      "title": "Talagrand compacta, 2DCP, and pointwise quotients",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:30:17.385791+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188332",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2607_06808",
+      "proofFile": "proofs/arxiv-2607.06808.lean",
+      "lean_preview": "theorem main : ∀ (X : Type*) [TopologicalSpace X] [CompactSpace X] [T2Space X],\n    (∀ (u : ℕ → X) (x : X), Function.Injective u → ¬ Tendsto u atTop (𝓝 x)) →\n    (∀ A B : Set X, IsClosed A → IsClosed B → Disjoint A B →\n      ¬ MetrizableSpace A → ¬ MetrizableSpace B → IsEmpty (A ≃ₜ B)) →\n    ¬ HasTw",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "green52-cubelike-subspaces",
+        "hitting-time-index-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 109
+    },
+    {
+      "problem_id": "arxiv-2301.06318",
+      "title": "Mott's law for the v.r.h. random resistor network and for Mott's random walk",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:30:05.84094+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144827",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2301_06318",
+      "proofFile": "proofs/arxiv-2301.06318.lean",
+      "lean_preview": "theorem main : ∀ {V : Type*} {d : ℕ} (x : V → EuclideanSpace ℝ (Fin d))\n    (_distinctSites : Function.Injective x) (E : V → ℝ)\n    {ζ β : ℝ} (hζ : 0 < ζ) (hβ : 0 < β),\n    (∀ u v, adjacent x E ζ β u v → |E u| ≤ ζ / β ∧ |E v| ≤ ζ / β) ∧\n    (∀ u v, |E u| ≤ ζ / β → |E v| ≤ ζ / β →\n      (adjacent x E",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "kneser-xor-power-cliques",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-fft-logarithmic-exponent-certificates",
+        "paper151-sharp-low-degree-spectral-tests",
+        "queueing-network-entropic-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
+    },
+    {
+      "problem_id": "oeis-a379404.R1.H1",
+      "title": "Step H1 of A379404: Rectangular array, by descending antidiagonals: the Type 2 runlength index array of A039702 (primes mod 4); see Comments.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:30:04.986819+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188868",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a379404_R1",
+      "proofFile": "proofs/oeis-a379404.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "cartier-laurent-residue-certificates-v2",
+        "border-vp-vnp-residue-certificates",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-441049",
+      "title": "A possible invariant associated to a compact group",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:30:04.558936+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186838",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_441049",
+      "proofFile": "proofs/mo-441049.lean",
+      "lean_preview": "theorem main :\n    (¬ ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [CompactSpace G] [T2Space G], admitsAction G) ∧\n    (∀ n, fullAverageZero n) ∧\n    ∀ n, finiteIdeal n = Ideal.span {p | ∃ i j : Fin n, p = X i * X j}",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "haar measure",
+        "ideal",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "lean-rooted-tree-polymer-expansion",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a192823",
+      "title": "A192823: 5-Ramanujan primes; the interval (x/2,x] has at least n 4-Ramanujan primes for x >= a(n) but not for x = a(n)-1.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:23:51.027621+00:00",
+      "pr_url": "https://lefttosolve.com/r/18638#proofs/oeis-a192823.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a192823",
+      "proofFile": "proofs/oeis-a192823.lean",
+      "lean_preview": "theorem main : ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ m : ℕ, IsLeast (Thresholds (level 4) n) m ∧ Nat.primeCounting m < 50 * n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "ramanujan-fp-nullity-isogeny",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "heisenberg-large-davenport"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 109
+    },
     {
       "problem_id": "mo-409299",
       "title": "Does absolute retract imply convex structure?",

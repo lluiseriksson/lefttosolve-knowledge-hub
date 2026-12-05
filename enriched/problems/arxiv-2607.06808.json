@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.06808",
+  "title": "Talagrand compacta, 2DCP, and pointwise quotients",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.06808",
+  "module": "OMAStatements.S_arxiv_2607_06808",
+  "file": "statements/arxiv-2607.06808.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.06808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The full metrisable quotient problem for these $C_{\\operatorname{p}}$-spaces remains open.\n\nWe revisit Talagrand's CH compactum as a test object for the two-disjoint-copies property and for pointwise quotient questions. The two-disjoint-copies property, or 2DCP, is a topological sufficient condition for the existence of infinite-dimensional metrisable quotients of spaces $C_{\\operatorname{p}}(X)$; recent work asks whether Talagrand's compactum has this property. Assuming $\\diamondsuit(S)$ for a stationary co-stationary $S\\subseteqω_1$, we carry out Talagrand's inverse-limit construction with additional diagonalisation. The resulting compactum $T$ keeps Talagrand's conclusions: $C(T)$ is Grothendieck, the weak-star compact ball $M_1(T)$ contains no copy of $βω$, and $T$ has no non-trivial convergent sequences. At the same time, no two disjoint non-metrisable closed subspaces of $T$ are homeomorphic; hence $T$ has no 2DCP and is not locally homogeneous. We also give a ZFC example of a perfect compact space with 2DCP which is not locally homogeneous and contains neither $βω$ nor $2^ω$. Finally, we isolate a general locally convex observation, in the spirit of the Banakh--Gabriyelyan theory of the Josefson--Nissenzweig property, showing that pointwise quotients onto $(\\ell_p)_{\\operatorname{p}}$, $1\\leqslant p<\\infty$, force the …",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X] [CompactSpace X] [T2Space X],\n    (∀ (u : ℕ → X) (x : X), Function.Injective u → ¬ Tendsto u atTop (𝓝 x)) →\n    (∀ A B : Set X, IsClosed A → IsClosed B → Disjoint A B →\n      ¬ MetrizableSpace A → ¬ MetrizableSpace B → IsEmpty (A ≃ₜ B)) →\n    ¬ HasTwoDisjointCopies X",
+  "solution": {
+    "problem_id": "arxiv-2607.06808",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188332",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T19:30:17.385791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T19:45:00Z"
+}

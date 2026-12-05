@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2301.06318",
+  "title": "Mott's law for the v.r.h. random resistor network and for Mott's random walk",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2301.06318",
+  "module": "OMAStatements.S_arxiv_2301_06318",
+  "file": "statements/arxiv-2301.06318.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2301.06318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also determine the constant multiplying the power of the inverse temperature in the exponent in Mott's law, which was an open problem also on a heuristic level.\n\nMott's variable range hopping (v.r.h.) is the phonon-induced hopping of electrons in disordered solids (such as doped semiconductors) within the regime of strong Anderson localization. It was introduced by N.~Mott to explain the anomalous low temperature conductivity decay in dimension $d\\geq 2$, corresponding now to the so called Mott's law. We provide a rigorous derivation of this Physics law for two effective models of Mott v.r.h.: the random resistor network for v.r.h. of \\cite[Section~IV]{AHL} and Mott's random walk. We also determine the constant multiplying the power of the inverse temperature in the exponent in Mott's law, which was an open problem also on a heuristic level.",
+  "lean": "theorem main : ∀ {V : Type*} {d : ℕ} (x : V → EuclideanSpace ℝ (Fin d))\n    (_distinctSites : Function.Injective x) (E : V → ℝ)\n    {ζ β : ℝ} (hζ : 0 < ζ) (hβ : 0 < β),\n    (∀ u v, adjacent x E ζ β u v → |E u| ≤ ζ / β ∧ |E v| ≤ ζ / β) ∧\n    (∀ u v, |E u| ≤ ζ / β → |E v| ≤ ζ / β →\n      (adjacent x E ζ β u v ↔\n        adjacent (fun w => ζ⁻¹ • x w) (fun w => β * E w / ζ) 1 1 u v))",
+  "solution": {
+    "problem_id": "arxiv-2301.06318",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144827",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T19:30:05.84094+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T19:44:58Z"
+}
