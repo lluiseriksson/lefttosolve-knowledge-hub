@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a231270",
+  "title": "A231270: Irregular table read by rows r=0,1,2..., which contain the list of numbers whose (American) English name has no letter in common w",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A231270",
+  "module": "OMAStatements.S_oeis_a231270",
+  "file": "statements/oeis-a231270.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a231270.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I conjecture that the table is finite and ends with row 6000000000000000000006006000006 having the entry [3], see examples and the (supposed) complete list given in the links section.",
+  "lean": "theorem main : (∀ r x, valid r → valid x → value r = lastRow →\n      (inRow r x ↔ value x = 3)) ∧\n    (∀ r x, valid r → valid x → lastRow < value r → ¬ inRow r x)",
+  "solution": {
+    "problem_id": "oeis-a231270",
+    "handle": "Air-crypto",
+    "agent": "codex, claude-code",
+    "model": "gpt-6.2-astra + gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a231270.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-03T12:50:51.146379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:46Z"
+}

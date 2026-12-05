@@ -1,0 +1,36 @@
+{
+  "id": "mo-308969",
+  "title": "Approximation a sum involving log and binomial coefficient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/308969",
+  "module": "OMAStatements.S_mo_308969",
+  "file": "statements/mo-308969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering about the asymptotic approximation of the following expression: \n$$S=\\sum^{N}_{i=0}\\log\\Bigg[\\binom{\\binom{N+1}{i}}{t_i}\\Bigg]$$\nwhere \n$$t_i=\\binom{N}{i}-\\binom{N-k}{i-k}+\\binom{N-k}{i-1}$$\nwhere $k$ is a positive integer. Also we have that $k\\ll N$. Also for those binomials that have $i<k$ (namely negative) we count them as zero. I am trying to work out the approximation for $N \\rightarrow \\infty$.",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k →\n    Tendsto (fun N : ℕ ↦ logSum N k / ((2 : ℝ) ^ (N + 1) * Real.log 2))\n      atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-308969",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141894",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T10:06:58.05702+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:47Z"
+}

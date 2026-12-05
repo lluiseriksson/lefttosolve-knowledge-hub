@@ -1,0 +1,36 @@
+{
+  "id": "mo-369287",
+  "title": "What are the John ellipsoids for a pair of (9- and 15-dimensional) convex sets of $4 \\times 4$ positive-definite matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369287",
+  "module": "OMAStatements.S_mo_369287",
+  "file": "statements/mo-369287.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What are the John ellipsoids (JohnEllipsoid) for the 9- and 15-dimensional convex sets ($A,B$) of $4 \\times 4$ positive-definite, trace-1 symmetric (Hermitian) matrices (in quantum-information parlance, the sets of “two-rebit” and “two-qubit” “density matrices” [DensityMatrices], respectively)? (Are these bodies \"centrally-symmetric\", in the sense of one aspect of the underlying theorem JohnTheorem?)\n\nFurther, what is the relation (intersections, …) of these ellipsoids to the important convex subsets of $A$ and $B$ composed of those matrices that remain positive-definite under the (not completely positive) operation of partial transposition—by which the four $2 \\times 2$ blocks of the $4 \\times 4$ matrices are transposed in place? (It has been established [MasterLovasAndai] that the fractions of Euclidean volume occupied by these \"PPT\" [positive-partial-transpose/separable/nonentangled] convex subsets are $\\frac{29}{64}$ for $A$ and $\\frac{8}{33}$ for $B$.)\n\nAlso, what is the further relation of these ellipsoids to the \"inspheres\" (the maximal balls inscribed in $A$ and $B$ [SBZ])?\nThe inspheres also lie within the PPT sets.\nMight the John ellipsoids and inspheres simply …",
+  "lean": "theorem main : JohnEqInsphere ℝ ∧ JohnEqInsphere ℂ",
+  "solution": {
+    "problem_id": "mo-369287",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199622",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:14:42.224515+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:40Z"
+}

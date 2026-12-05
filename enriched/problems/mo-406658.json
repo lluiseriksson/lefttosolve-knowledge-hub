@@ -1,0 +1,37 @@
+{
+  "id": "mo-406658",
+  "title": "Existence of orthonormal basis for $L^2(G)$ in $C_c(G)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/406658",
+  "module": "OMAStatements.S_mo_406658",
+  "file": "statements/mo-406658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Remark: I cross-posted this question on MSE and added a bounty to it.\n\nSuppose that $G$ is a locally compact (Hausdorff) group endowed with the Haar measure. It is well-known that the compactly supported functions $C_c(G)$ are dense in $L^2(G)$. In the book\n\n\"Operator algebras, theory of $C^{*}$-algebras and von Neumann algebras\"\n\nwritten by Bruce Blackadar it is claimed (without proof) that $L^2(G)$ admits an orthonormal basis contained in $C_c(G)$.\n\nI didn't immediately see why this is true. So I started to look for an argument and encountered an MSE-post, which shows that it is not always possible to find an orthonormal basis for a non-separable Hilbert space in a given dense subspace.\n\nI know that Blackadar's claim is true in the following cases:\n\n• If $G$ is second countable, then $L^{2}(G)$ is separable. So one can use the Gram-Schmidt procedure to find an orthonormal basis in $C_{c}(G)$.\n\n• If $G$ is compact and abelian, then $\\widehat{G}$ (= Pontryagin dual) is an orthonormal basis for $L^{2}(G)$. Note that $\\widehat{G}$ can be viewed as a subset of $C_{c}(G)$ in this case.\n\nBut does anyone know why Blackadar's claim is true (or false) for general $G$? Or does anyone know …",
+  "lean": "theorem main :\n    ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]\n      (μ : Measure G) [μ.IsMulLeftInvariant] [μ.IsOpenPosMeasure] [μ.Regular],\n      ∃ (ι : Type u) (basis : HilbertBasis ι ℂ (Lp ℂ 2 μ)),\n        ∀ i, ∃ f : ContinuousMap G ℂ,\n          HasCompactSupport f ∧ (basis i : G → ℂ) =ᵐ[μ] f",
+  "solution": {
+    "problem_id": "mo-406658",
+    "handle": "RiverMint78",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84854",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T22:07:53.352966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:42Z"
+}

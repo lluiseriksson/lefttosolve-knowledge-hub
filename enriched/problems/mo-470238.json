@@ -1,0 +1,36 @@
+{
+  "id": "mo-470238",
+  "title": "A partial order on conjugacy classes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470238",
+  "module": "OMAStatements.S_mo_470238",
+  "file": "statements/mo-470238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My esteemed colleague Nathan Bowler has drawn my attention to the\nfollowing partial order. Let $G$ be a group of permutations of an\ninfinite set $X$. If $\\sigma$ and $\\tau$ are elements of $G$ we say\nthat an injection $\\pi:X \\to X$ is an embedding of $\\sigma$ into\n$\\tau$ if $\\pi\\sigma = \\tau\\pi$. Let us write $\\sigma \\leq \\tau$ if there is an embedding of $\\sigma$ into $\\tau$; then $\\leq$ is a preorder on $G$. There is a Cantor–Bernstein-like theorem for $\\leq$ that says that if $\\sigma \\leq \\tau \\leq \\sigma$ then $\\sigma$ and $\\tau$ are conjugate (at least if $G$ contains all permutations of $X$) or at any rate have the same cycle type.\n\nHas this preorder (or partial order on conjugacy classes) manifested itself in the literature anywhere?",
+  "lean": "theorem main :\n    ∀ (X : Type*) (σ τ : Equiv.Perm X),\n      PermEmbed σ τ → PermEmbed τ σ → ∃ h : Equiv.Perm X, h * σ * h⁻¹ = τ",
+  "solution": {
+    "problem_id": "mo-470238",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-470238.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:18:01.432065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:45Z"
+}

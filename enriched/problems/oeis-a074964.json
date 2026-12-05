@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a074964",
+  "title": "A074964: Numbers k such that Max ( sigma(x*y) : 1 <= x <= k, 1 <= y <= k ) = sigma(k^2).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A074964",
+  "module": "OMAStatements.S_oeis_a074964",
+  "file": "statements/oeis-a074964.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a074964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: subsequence of A066522, implying finiteness.",
+  "lean": "theorem main : ∀ k : ℕ, InA074964 k → InA066522 k",
+  "solution": {
+    "problem_id": "oeis-a074964",
+    "handle": "PrimordialAA",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134579",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-02T11:45:32.833364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-145576",
+  "title": "Scaling-Invariant Orbits of Semisimple Group Representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/145576",
+  "module": "OMAStatements.S_mo_145576",
+  "file": "statements/mo-145576.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145576.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected, simply-connected complex semisimple linear algebraic group, and let $V$ be a finite-dimensional complex $G$-module. Note that if $V$ is the adjoint representation of $G$, then nilpotent $G$-orbits are invariant under the scaling action of $\\mathbb{C}^*$. For arbitrary $V$, is there some kind of description of $\\mathbb{C}^*$-invariant $G$-orbits? Certainly, a necessary condition is that $0$ lie in the closure of such an orbit.",
+  "lean": "theorem main : ∀ (G V : Type) [Group G] [AddCommGroup V] [Module ℂ V]\n    (ρ : Representation ℂ G V) (v : V),\n    ∃ (H : Subgroup G) (χ : H →* ℂˣ),\n      (∀ g, g ∈ H ↔ ∃ c : ℂˣ, ρ g v = (c : ℂ) • v) ∧\n      (∀ h : H, ρ h.1 v = (χ h : ℂ) • v) ∧\n      ((∀ (c : ℂˣ) (w : V), w ∈ Set.range (fun g => ρ g v) →\n          (c : ℂ) • w ∈ Set.range (fun g => ρ g v)) ↔\n        v = 0 ∨ Function.Surjective χ)",
+  "solution": {
+    "problem_id": "mo-145576",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200687",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:13:39.075569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:35Z"
+}

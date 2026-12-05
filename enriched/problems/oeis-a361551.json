@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a361551",
+  "title": "A361551: Expansion of g.f. A(x) satisfying A(x) = Sum_{n>=0} d^n/dx^n (x^(5*n) * A(x)^n) / n!.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A361551",
+  "module": "OMAStatements.S_oeis_a361551",
+  "file": "statements/oeis-a361551.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a361551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: If r>=2 and s>=1 and A(x) = Sum_{n>=0} d^n/dx^n x^(r*n) * A(x)^(s*n) / n!, then a(n) ~ c(r,s) * n! * n^alpha(r,s) * ((r-1)/LambertW(1/s))^n, where alpha(r,s) = ((2*s+1)*LambertW(1/s) + 1 + 1/(1 + LambertW(1/s))) * r/(2*(r-1)) - 1 and c(r,s) is a constant independent on n.",
+  "lean": "theorem main : (∃ A B : PowerSeries ℚ, IsSol A B) ∧\n    ∀ A B : PowerSeries ℚ, IsSol A B → ∀ w : ℝ, w * Real.exp w = 1 →\n      ∃ c : ℝ, Asymptotics.IsEquivalent Filter.atTop\n        (fun n : ℕ => ((A.coeff (4 * n) : ℚ) : ℝ))\n        (fun n : ℕ => c * (n.factorial : ℝ) *\n          (n : ℝ) ^ ((3 * w + 1 + 1 / (1 + w)) * 5 / (2 * 4) - 1) * (4 / w) ^ n)",
+  "solution": {
+    "problem_id": "oeis-a361551",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173092#proofs/oeis-a361551.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T17:04:23.562028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:51Z"
+}

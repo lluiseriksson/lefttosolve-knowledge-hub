@@ -1,0 +1,36 @@
+{
+  "id": "mo-223869",
+  "title": "max-min optimization problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/223869",
+  "module": "OMAStatements.S_mo_223869",
+  "file": "statements/mo-223869.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm curious if there is any nice way to approach solving the following kind of optimization problem. Given a $n \\times m$ matrix $A = (a_{ij})$, I want to solve\n\\begin{align*}\n& \\max_{c}\\min_{1 \\leq i \\leq n} \\left|\\sum_{j=1}^{m}c_{j}a_{ij}\\right|\\\\\n& \\textrm{ s.t. } \\sum_{j=1}^{m}c_{j} = 1, \\quad c_{j} \\geq 0.\n\\end{align*}\n\nOn a related note, if instead we have a vector of smooth scalar functions $\\mathbf{f}(x) = [f_{1}(x), \\ldots, f_{m}(x)]$ with each defined on some compact set $X \\subset \\mathbb{R}^{d}$, is there a nice way to solve\n\\begin{align*}\n& \\max_{c} \\min_{x \\in X} \\left|\\sum_{j=1}^{m}c_{j}f_{j}(x) \\right|\\\\\n& \\textrm{ s.t. } \\sum_{j=1}^{m}c_{j} = 1, \\quad c_{j} \\geq 0.\n\\end{align*}",
+  "lean": "theorem main :\n    (∀ (n m : ℕ) [NeZero n] [NeZero m] (A : Matrix (Fin n) (Fin m) ℝ),\n      ∃ (c : Weights m) (i : Fin n), ∀ t : ℝ,\n        (t ≤ |mix c (A i)| ↔ signLP A t) ∧\n        (t ≤ |mix c (A i)| ↔ ∀ k, t ≤ |mix c (A k)|)) ∧\n    (∀ (d m : ℕ) [NeZero m] (X : Set (Fin d → ℝ)), IsCompact X → X.Nonempty →\n      ∀ f : Fin m → (Fin d → ℝ) → ℝ, (∀ j, ContDiffOn ℝ (⊤ : ℕ∞) (f j) X) →\n      ∃ (c : Weights m) (x₀ : X), ∀ t : ℝ,\n        (t ≤ |mix c (fun j => f j x₀)| ↔\n          ∀ F : Finset X, signLP (fun k : F => fun j => f j k.val.val) t) ∧\n        (t ≤ |mix c (fun j => f j x₀)| ↔ ∀ x : X, t ≤ |mix c (fun j => f j x)|))",
+  "solution": {
+    "problem_id": "mo-223869",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140082",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T03:04:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:19:49Z"
+}

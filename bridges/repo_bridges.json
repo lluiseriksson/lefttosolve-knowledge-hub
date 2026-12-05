@@ -1,8 +1,283 @@
 {
-  "updated_utc": "2026-12-05T22:09:16Z",
-  "cycle": 261,
-  "count": 6118,
+  "updated_utc": "2026-12-05T22:20:10Z",
+  "cycle": 262,
+  "count": 6138,
   "items": [
+    {
+      "problem_id": "mo-369287",
+      "title": "What are the John ellipsoids for a pair of (9- and 15-dimensional) convex sets of $4 \\times 4$ positive-definite matrices?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:14:42.224515+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199622",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_369287",
+      "proofFile": "proofs/mo-369287.lean",
+      "lean_preview": "theorem main : JohnEqInsphere ℝ ∧ JohnEqInsphere ℂ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information",
+        "trace"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "quantum-entropic-metric-geometry",
+        "quantum-modular-divergence-geometry",
+        "convex-variational-ball-geometry",
+        "quantum-baudoin-garofalo-hypocoercivity",
+        "cartan-symmetric-space-synchronization"
+      ],
+      "top_repo_score": 17,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a181147.R1.H2",
+      "title": "Step H2 of A181147: a(n) = Sum_{k=0..n-1} (105k+44)*C(2k,k)^2*T(k)*(-1)^(n-1-k)/(2n*C(2n,n)), where T(k) (k=0,1,2,...) are central trinomial coefficie",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:14:25.890545+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199341",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a181147_R1",
+      "proofFile": "proofs/oeis-a181147.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a068494.R1.H3.R1.H1",
+      "title": "Step H1 of oeis-a068494.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:14:11.362704+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198566",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a068494_R1_H3_R1",
+      "proofFile": "proofs/oeis-a068494.R1.H3.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "number-theory-explicit-envelopes"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a254576.R1.H2.R1.H1.R1.H1",
+      "title": "Step H1 of oeis-a254576.R1.H2.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:13:53.682146+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198625",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a254576_R1_H2_R1_H1_R1",
+      "proofFile": "proofs/oeis-a254576.R1.H2.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "number-theory-explicit-envelopes"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-145576",
+      "title": "Scaling-Invariant Orbits of Semisimple Group Representations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:13:39.075569+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200687",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_145576",
+      "proofFile": "proofs/mo-145576.lean",
+      "lean_preview": "theorem main : ∀ (G V : Type) [Group G] [AddCommGroup V] [Module ℂ V]\n    (ρ : Representation ℂ G V) (v : V),\n    ∃ (H : Subgroup G) (χ : H →* ℂˣ),\n      (∀ g, g ∈ H ↔ ∃ c : ℂˣ, ρ g v = (c : ℂ) • v) ∧\n      (∀ h : H, ρ h.1 v = (χ h : ℂ) • v) ∧\n      ((∀ (c : ℂˣ) (w : V), w ∈ Set.range (fun g => ρ g ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "lie-algebra-trainability-certificates",
+        "classical-lie-gauge-matching-chasm",
+        "coding-discrete-information-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-372476",
+      "title": "Van der Pol's identity for the sum of divisors and a quartic polynomial equation for odd perfect numbers",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T22:08:25.548701+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84869",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_372476",
+      "proofFile": "proofs/mo-372476.lean",
+      "lean_preview": "theorem main : ∀ m : ℕ, Odd m → 1 < m → 0 < f m m",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "mo-406658",
+      "title": "Existence of orthonormal basis for $L^2(G)$ in $C_c(G)$",
+      "outcome": "open",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:07:53.352966+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84854",
+      "fields": [
+        "Harmonic Analysis",
+        "Operator Theory"
+      ],
+      "difficulty": 56,
+      "module": "OMAStatements.S_mo_406658",
+      "proofFile": "proofs/mo-406658.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]\n      (μ : Measure G) [μ.IsMulLeftInvariant] [μ.IsOpenPosMeasure] [μ.Regular],\n      ∃ (ι : Type u) (basis : HilbertBasis ι ℂ (Lp ℂ 2 μ",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "haar measure",
+        "hilbert",
+        "np",
+        "operator",
+        "von neumann"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "hausdorff-certificates",
+        "primal-dual-2ecss-certificates",
+        "dense-clustering-dyadic-gap-v3",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 151
+    },
+    {
+      "problem_id": "oeis-a382815",
+      "title": "A382815: Positive numbers k such that abs((sin(k))^k) sets a new record.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:07:29.689843+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84849",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a382815",
+      "proofFile": "proofs/oeis-a382815.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℕ, IsRecord k →\n      ∃ m j : ℕ, 1 ≤ j ∧ j ≤ c m ∧ k = P m + j * P (m + 1) ∧ Odd (Q m + j * Q (m + 1))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a309012",
+      "title": "A309012: Number of ordered pairs (i,j) with 0 < i < j < prime(n)/2 such that (i^16 mod prime(n)) > (j^16 mod prime(n)).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:06:51.473417+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84819",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a309012",
+      "proofFile": "proofs/oeis-a309012.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → p ≠ 2 →\n    (p % 16 = 1 → N p % 2 = 0) ∧\n      (p % 16 = 9 → N p % 2 = R p % 2) ∧\n      (p % 8 = 3 ∨ p % 8 = 5 → N p % 2 = ((p - 3) / 8) % 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "legendre-symbol-determinants-certificates",
+        "paper144-pythagorean-hl-pairs",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 106
+    },
     {
       "problem_id": "mo-217402",
       "title": "How can I include irreducibility in a Groebner basis calculation?",
@@ -141832,6 +142107,34 @@
       "priority_score": 87
     },
     {
+      "problem_id": "mo-358035",
+      "title": "Alternating binomial sum asymptotics",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:30:01.069252+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-358035.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_358035",
+      "proofFile": "proofs/mo-358035.lean",
+      "lean_preview": "theorem main :\n    ∀ α : ℝ, 0 < α → α < 1 / 2 →\n      c α < 1 + Real.log α ∧\n      (∀ᶠ m : ℕ in Filter.atTop, 0 < S α m) ∧\n      Filter.Tendsto\n        (fun m : ℕ => Real.log (S α m) / (2 * (m : ℝ)) - Real.log (2 * (m : ℝ)))\n        Filter.atTop (nhds (c α))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "direct-sum-spectral-fanout-memory-v2",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-355150",
       "title": "Is every generator of $Z({\\rm Spin}_n^{\\epsilon}(q))$ a square element in ${\\rm Spin}_n^{\\epsilon}(q)$?",
       "outcome": "pending",
@@ -143175,6 +143478,36 @@
       ],
       "top_repo_score": 12,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-470238",
+      "title": "A partial order on conjugacy classes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:18:01.432065+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-470238.lean",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_470238",
+      "proofFile": "proofs/mo-470238.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type*) (σ τ : Equiv.Perm X),\n      PermEmbed σ τ → PermEmbed τ σ → ∃ h : Equiv.Perm X, h * σ * h⁻¹ = τ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "approximation-bernstein-minimax-quadrature",
+        "reflection-positivity-forgotten-order-v2",
+        "reinhardt-quantitative-stability-and-bernstein-audit",
+        "signed-perm-maximality-f4-bridge"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-456246",
@@ -147647,6 +147980,31 @@
       "priority_score": 108
     },
     {
+      "problem_id": "oeis-a231270",
+      "title": "A231270: Irregular table read by rows r=0,1,2..., which contain the list of numbers whose (American) English name has no letter in common w",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T12:50:51.146379+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a231270.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a231270",
+      "proofFile": "proofs/oeis-a231270.lean",
+      "lean_preview": "theorem main : (∀ r x, valid r → valid x → value r = lastRow →\n      (inRow r x ↔ value x = 3)) ∧\n    (∀ r x, valid r → valid x → lastRow < value r → ¬ inRow r x)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "exact-complete-carlen-maas-depolarizing",
+        "jsp-000656-list-chromatic-random",
+        "qst-resolvent-monotones-complete-convertibility"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "Green84.green_84.variants.littlewood",
       "title": "Ben Green's Open Problem 84 — littlewood",
       "outcome": "pending",
@@ -148425,6 +148783,38 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-308969",
+      "title": "Approximation a sum involving log and binomial coefficient",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T10:06:58.05702+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141894",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_308969",
+      "proofFile": "proofs/mo-308969.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 0 < k →\n    Tendsto (fun N : ℕ ↦ logSum N k / ((2 : ℝ) ^ (N + 1) * Real.log 2))\n      atTop (𝓝 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "constructive-approximation-extremals",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "unary-tracker-t-count-lower-bounds",
+        "direct-sum-spectral-fanout-memory-v2",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-306306",
@@ -149675,6 +150065,38 @@
       "priority_score": 89
     },
     {
+      "problem_id": "mo-223869",
+      "title": "max-min optimization problem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T03:04:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140082",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_223869",
+      "proofFile": "proofs/mo-223869.lean",
+      "lean_preview": "theorem main :\n    (∀ (n m : ℕ) [NeZero n] [NeZero m] (A : Matrix (Fin n) (Fin m) ℝ),\n      ∃ (c : Weights m) (i : Fin n), ∀ t : ℝ,\n        (t ≤ |mix c (A i)| ↔ signLP A t) ∧\n        (t ≤ |mix c (A i)| ↔ ∀ k, t ≤ |mix c (A k)|)) ∧\n    (∀ (d m : ℕ) [NeZero m] (X : Set (Fin d → ℝ)), IsCompact X → X.No",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "oeis-a323831",
       "title": "A323831: a(0) = 5; thereafter a(n) is obtained by doubling a(n-1) and repeatedly deleting any string of identical digits.",
       "outcome": "pending",
@@ -150016,6 +150438,29 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a393879",
+      "title": "A393879: G.f. satisfies Sum_{n>=0} (-1)^n * A(x)^(n^2) = 1 - x - x^2 - x^3.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:49:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139366",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a393879",
+      "proofFile": "proofs/oeis-a393879.lean",
+      "lean_preview": "theorem main : Filter.Tendsto (fun n : ℕ => ((a n : ℝ)) ^ ((1 : ℝ) / (n : ℝ))) Filter.atTop\n    (nhds ((2 + (53 - 3 * Real.sqrt 201) ^ ((1 : ℝ) / 3)\n      + (53 + 3 * Real.sqrt 201) ^ ((1 : ℝ) / 3)) / 3))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "oeis-a203484",
@@ -151056,6 +151501,29 @@
       "priority_score": 76
     },
     {
+      "problem_id": "oeis-a361551",
+      "title": "A361551: Expansion of g.f. A(x) satisfying A(x) = Sum_{n>=0} d^n/dx^n (x^(5*n) * A(x)^n) / n!.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T17:04:23.562028+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173092#proofs/oeis-a361551.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a361551",
+      "proofFile": "proofs/oeis-a361551.lean",
+      "lean_preview": "theorem main : (∃ A B : PowerSeries ℚ, IsSol A B) ∧\n    ∀ A B : PowerSeries ℚ, IsSol A B → ∀ w : ℝ, w * Real.exp w = 1 →\n      ∃ c : ℝ, Asymptotics.IsEquivalent Filter.atTop\n        (fun n : ℕ => ((A.coeff (4 * n) : ℚ) : ℝ))\n        (fun n : ℕ => c * (n.factorial : ℝ) *\n          (n : ℝ) ^ ((3 * w +",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "mo-427165",
       "title": "Is there a hereditarily disconnected space which is not the union of countably many totally disconnected subspaces?",
       "outcome": "pending",
@@ -151664,6 +152132,32 @@
       ],
       "top_repo_score": 6,
       "priority_score": 96
+    },
+    {
+      "problem_id": "oeis-a025358",
+      "title": "A025358: Numbers that are the sum of 4 nonzero squares in exactly 2 ways.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T15:27:20.222561+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136861",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a025358",
+      "proofFile": "proofs/oeis-a025358.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ,\n    ways4 n = 2 → Even n →\n      (∃ m : ℕ, 1 ≤ m ∧ (n = 9 * 4 ^ m ∨ n = 17 * 4 ^ m ∨ n = 29 * 4 ^ m)) ∨\n      (∃ m : ℕ, n = 34 * 4 ^ m ∨ n = 50 * 4 ^ m ∨ n = 54 * 4 ^ m ∨\n        n = 74 * 4 ^ m ∨ n = 86 * 4 ^ m ∨ n = 94 * 4 ^ m)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "turan-even-mod3"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "oeis-a305024",
@@ -153115,6 +153609,35 @@
       "priority_score": 138
     },
     {
+      "problem_id": "oeis-a013937",
+      "title": "A013937: a(n) = Sum_{k=1..n} floor(n/k^3).",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T11:57:24.976779+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134887",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a013937",
+      "proofFile": "proofs/oeis-a013937.lean",
+      "lean_preview": "theorem main :\n    (∀ ε : ℝ, 0 < ε → E =O[atTop] (fun n : ℕ => (n : ℝ) ^ ((1 : ℝ) / 4 + ε))) ∧\n      ∀ θ : ℝ, θ < 1 / 4 → ¬ E =O[atTop] (fun n : ℕ => (n : ℝ) ^ θ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "zeta"
+      ],
+      "matched_repos": [
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "direct-sum-spectral-fanout-memory-v2",
+        "openai-tensor-asymptotic-spectrum-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
       "problem_id": "mo-412631",
       "title": "Non-emptiness of spectrum $\\sigma(a)$ in non-Archimedean Banach algebras",
       "outcome": "pending",
@@ -153210,6 +153733,29 @@
       ],
       "top_repo_score": 16,
       "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a074964",
+      "title": "A074964: Numbers k such that Max ( sigma(x*y) : 1 <= x <= k, 1 <= y <= k ) = sigma(k^2).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T11:45:32.833364+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134579",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a074964",
+      "proofFile": "proofs/oeis-a074964.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, InA074964 k → InA066522 k",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000419-random-poly-max"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "oeis-a358631",
@@ -154338,6 +154884,33 @@
       "priority_score": 106
     },
     {
+      "problem_id": "oeis-a342158",
+      "title": "A342158: Dividing a(n) by the first digit of the next term leaves the next digit as remainder.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:47:54.253012+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133643",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a342158",
+      "proofFile": "proofs/oeis-a342158.lean",
+      "lean_preview": "theorem main : ∃! a : ℕ → ℕ, Earliest a ∧\n    ∀ x : ℕ, (∃ n, a n = x) ↔ Allowed x",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "kneser-xor-power-cliques",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 82
+    },
+    {
       "problem_id": "mo-466781",
       "title": "Isomorphic objects have the same dimension (pivotal categories)",
       "outcome": "pending",
@@ -155074,6 +155647,38 @@
       ],
       "top_repo_score": 11,
       "priority_score": 93
+    },
+    {
+      "problem_id": "oeis-a374883",
+      "title": "A374883: Decimal expansion of phi*(2*phi + 1) (i.e., (7 + 3*sqrt(5))/2), where phi is the golden ratio.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T09:13:01.882233+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133014",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a374883",
+      "proofFile": "proofs/oeis-a374883.lean",
+      "lean_preview": "theorem main :\n    IsLeast {v : ℝ | ∃ p : Circuit, IsShortest p ∧ boxVolume p = v}\n      ((7 + 3 * Real.sqrt 5) / 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "circuit"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "openai-permanent-hamiltonian-circuit-certificates",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
     },
     {
       "problem_id": "mo-375301",
@@ -184773,30 +185378,6 @@
       ],
       "top_repo_score": 5,
       "priority_score": 93
-    },
-    {
-      "problem_id": "oeis-a382815",
-      "title": "A382815: Positive numbers k such that abs((sin(k))^k) sets a new record.",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-01T12:15:26.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84849",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a382815",
-      "proofFile": "proofs/oeis-a382815.lean",
-      "lean_preview": "theorem main :\n    ∀ k : ℕ, IsRecord k →\n      ∃ m j : ℕ, 1 ≤ j ∧ j ≤ c m ∧ k = P m + j * P (m + 1) ∧ Odd (Q m + j * Q (m + 1))",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "positive-grassmannian-plucker-chasm",
-        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 76
     },
     {
       "problem_id": "mo-314606",
