@@ -1,0 +1,36 @@
+{
+  "id": "mo-481875",
+  "title": "Solving the Bring quintic using the Ramanujan $g$- and $G$-functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481875",
+  "module": "OMAStatements.S_mo_481875",
+  "file": "statements/mo-481875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ramanujan defined two functions now called the Ramanujan g- and G-functions. One of the more well-known values is,\n\n$$g_{58} = \\sqrt{\\tfrac{5+\\sqrt{29}}2}$$\n\nIf we let,\n\n$$2^6\\big(g_{58}^{12}+g_{58}^{-12}\\big)^2 = 396^4$$\n\nthen this appears in his famous formula,\n\n$$\\frac1{\\pi} = \\frac{32\\sqrt{2}}{396^2} \\sum_{k=0}^\\infty \\frac{(4k)!}{(k!)^4}\\frac{(58\\times455k+1103)}{\\color{blue}{396^{4k}}}$$\n\nIt turns out we can also use the Ramanujan g- and G-functions to solve the Bring quintic.\n\nI. Definitions\n\nGiven the complete elliptic integral of the first kind $K(k)$, the elliptic modulus $k = \\dfrac{\\vartheta_2^2(0,q)}{\\vartheta_3^2(0,q)},\\,$ nome $q=e^{\\pi i \\tau}$, and Dedekind eta function $\\eta(\\tau)$. Ramanujan preferred $G_n$ for odd $n$ while $g_n$ for even $n$, but we may define them more generally with argument $\\tau,$\n\n\\begin{align}\nG(\\tau) &= q^{-\\frac{1}{24}}\\prod_{n=1}(1+q^{2n-1}) =2^{-1/4}\\,\\frac{\\eta^2(\\tau)}{\\eta\\big(\\tfrac{\\tau}{2}\\big)\\eta(2\\tau)}\\\\[5pt]\ng(\\tau) &= q^{-\\frac{1}{24}}\\prod_{n=1}(1-q^{2n-1}) = 2^{-1/4}\\,\\frac{\\eta\\big(\\tfrac{\\tau}{2}\\big)}{\\eta(\\tau)}\n\\end{align}\n\nThe example was just $g(\\sqrt{-10})=\\sqrt{\\tfrac{5+\\sqrt{29}}2}$. Note that these are …",
+  "lean": "theorem main :\n    2 ^ 6 * (Real.sqrt ((5 + Real.sqrt 29) / 2) ^ (12 : ℤ) +\n      Real.sqrt ((5 + Real.sqrt 29) / 2) ^ (-12 : ℤ)) ^ 2 = (396 : ℝ) ^ 4",
+  "solution": {
+    "problem_id": "mo-481875",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-481875.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:51.145403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-476756",
+  "title": "Matrix with elementary symmetric polynomials as entries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476756",
+  "module": "OMAStatements.S_mo_476756",
+  "file": "statements/mo-476756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n\\geq 1$, and for each $j=1,\\ldots, n+1$ let $\\mathbf{X}_{j}=(X_{j1},\\ldots, X_{jn})$ be $n$ variables. Let $M$ be the $(n+1)\\times (n+1)$ matrix whose $(i,j)$-th entry is $$M_{ij}=(-1)^i e_{i-1}(\\mathbf{X}_j),$$ where $e_{i-1}(\\mathbf{X}_j)$ is the $(i-1)$-th symmetric polynomial on variables $\\mathbf{X}_j$, i.e. $e_{i}(\\mathbf{X}_j) = \\sum_{1\\leq k_1 < \\ldots < k_{i}\\leq n} X_{k_1} \\cdots X_{k_{i}}$ when $i\\geq 1$ and $e_0(\\mathbf{X}_j) = 1$.\n\nLet $\\mathbb{F}$ be a finite field and let $H$ be a multiplicative subgroup of $\\mathbb{F}\\setminus \\{0\\}$. What is an as-sharp-as-possible upper bound for the number of distinct $n+1$ subsets $S_1,\\ldots, S_{n+1}$ of $H$, each of size $n$, so that $M$ has zero determinant after replacing each tuple of variables $\\mathbf{X}_j$ by $S_{j}$ (using any ordering of $S_{j}$), for $j=1,\\ldots, n+1$?\n\n(In general I would appreciate any insight on sufficient or necessary conditions for sets $S_1,\\ldots, S_{n+1}$ making $M$ have nonzero determinant after replacing $\\mathbf{X}_j$ by $S_j$ for all $j$)",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (n : ℕ) (S : Fin (n+1) → Finset K),\n      (∀ j, (S j).card = n) →\n      (∀ j : Fin (n+1), j ≠ 0 → ∃ a : K, a ∉ S j ∧ ∀ i < j, a ∈ S i) →\n      (Matrix.of (fun i j : Fin (n+1) => (polynomial (S j)).coeff i)).det ≠ 0",
+  "solution": {
+    "problem_id": "mo-476756",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-476756.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:47.721309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:49Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-407866",
+  "title": "Positivity of an operator on a compact subset of a manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407866",
+  "module": "OMAStatements.S_mo_407866",
+  "file": "statements/mo-407866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ and $F$ be two vector bundles over manifold $X$. Let $P:\\Gamma(E)\\to \\Gamma(F)$ be a self-adjoint differential operator over $X$. Define inner product on the spaces $\\Gamma(E)$ of smooth sections over $X$ by the following pointwise inner product:\n\n$$(s_1,s_2):=\\int_X <s_1(x),s_2(x)>,\\quad s_1,s_2\\in\\Gamma(E)$$\n\nMy question is how to prove that there exists a constant $k>0$ such that\n\n$$P+k\\ Id\\geq 0$$ holds on a compact subset $K\\subset X$. That is,\n\n$$((P+k\\ Id) s,s)\\geq 0, \\quad s\\in\\Gamma(E).$$ holds on a compact subset $K\\subset X$.\n\nI'm a little confused to prove the inequality. Could you please give me some help with the details? Thanks!",
+  "lean": "theorem main :\n    (∀ f g, sectionOnCircle f → sectionOnCircle g → pairing (P f) g = pairing f (P g)) ∧\n    ¬ (∃ k : ℝ, 0 < k ∧ ∀ f, sectionOnCircle f →\n      0 ≤ pairing (fun x => P f x + k * f x) f)",
+  "solution": {
+    "problem_id": "mo-407866",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-407866.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:58.639806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:30:00Z"
+}

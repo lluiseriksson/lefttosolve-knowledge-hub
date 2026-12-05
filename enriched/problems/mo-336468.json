@@ -1,0 +1,36 @@
+{
+  "id": "mo-336468",
+  "title": "What arithmetic information is determined by the $j$-invariant of an elliptic curve?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/336468",
+  "module": "OMAStatements.S_mo_336468",
+  "file": "statements/mo-336468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that the complex isomorphism class of an elliptic curve $E/\\mathbb{C}$ is uniquely determined by its $j$-invariant. One way to define it algebraically for a curve\n\n$$\\displaystyle E : y^2 = x^3 + Ax + B, A,B \\in \\mathbb{C}$$ \n\nis by \n\n$$j(E) = 1728 \\cdot \\frac{4A^3}{4A^3 + 27B^2}.$$\n\nOf course $j$ is also a modular function, and can be expressed as $j(\\tau)$, where $\\tau$ is a complex number such that $E/\\mathbb{C} \\cong \\mathbb{C}/\\langle 1, \\tau \\rangle$. By reduction theory, we can further assume that $\\tau$ is in the Gauss fundamental domain in the upper half-plane: that is, we may assume that $|\\Re(\\tau)| \\leq 1/2$ and $\\Im(\\tau) \\geq 1$. \n\nIf we assume that $A,B \\in \\mathbb{Z}$ (or more generally, simply algebraic integers), then we can attach a modular height to the elliptic curve by simply evaluating the Weil height (as an algebraic number) of the $j$-invariant of $E$, say $h(j(E))$. \n\nWhen $\\gcd(A,B) = 1$, then $h(j(E))$ is typically close to the so-called naive height of $E$, namely $H(E_{A,B}) = \\max\\{4|A|^3, 27B^2\\}$. However, there are cases when the two heights differ significantly. \n\nAnother way to measure the size of $j(E)$ with $E$ defined over …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (W : WeierstrassCurve K) [W.IsElliptic]\n    (C : WeierstrassCurve.VariableChange K), (C • W).j = W.j",
+  "solution": {
+    "problem_id": "mo-336468",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-336468.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:28.46412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:50Z"
+}

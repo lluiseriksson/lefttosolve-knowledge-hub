@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.05527",
+  "title": "Tight Lower Bounds under Matched High-Order Hölder Smoothness and Uniform Convexity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.05527",
+  "module": "OMAStatements.S_arxiv_2611_05527",
+  "file": "statements/arxiv-2611.05527.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.05527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our result resolves the matched case left open by existing lower bounds for the two asymmetric regimes.\n\nIn this paper, we provide tight lower bounds for minimizing high-order Hölder-smooth and uniformly convex functions when their orders match. Specifically, we consider functions whose $p^{th}$-order derivatives are Hölder continuous with degree $ν$ and parameter $H$, and that are uniformly convex with degree $q$ and parameter $σ$. When these orders match, namely, $q = p + ν$, we show that any deterministic algorithm with access to derivatives up to order $p$ requires $Ω\\left(\\left(\\frac{H}σ\\right)^{\\frac{2}{3(p+ν)-2}}\\log\\frac{Δ_0}ε\\right)$ oracle calls to reduce an initial optimality gap of $Δ_0$ to $ε$. This matches the corresponding upper bound and establishes a higher-order uniformly convex counterpart to Nesterov's classical first-order lower bound for strongly convex functions. Rather than directly generalizing Nesterov's classical quadratic-chain construction, we develop a multiscale phase-wise construction that preserves previous oracle responses while maintaining global Hölder smoothness and uniform convexity. Our result resolves the matched case left open by existing lower bounds for the two asymmetric regimes.",
+  "lean": "theorem main : ∀ (d : ℕ) (F G : EuclideanSpace ℝ (Fin d) → ℝ)\n    (L : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ) (c : ℝ),\n    Differentiable ℝ F → Differentiable ℝ G → ConvexOn ℝ Set.univ G →\n    ∀ x y,\n      let H := fun z => F z + G z + (L z + c)\n      divergence H y x = divergence F y x + divergence G y x ∧\n        divergence F y x ≤ divergence H y x",
+  "solution": {
+    "problem_id": "arxiv-2611.05527",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2611.05527.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:18.339971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:30:11Z"
+}

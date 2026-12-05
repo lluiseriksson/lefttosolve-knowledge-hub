@@ -1,0 +1,37 @@
+{
+  "id": "mo-48705",
+  "title": "Galois theory: Generalization of Abel's Theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/48705",
+  "module": "OMAStatements.S_mo_48705",
+  "file": "statements/mo-48705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ stand for the field obtained by adjoining to \n${\\Bbb Q}$ all roots of all polynomials of the\nform $x^n+ax+b$, $a,b\\in {\\Bbb Q}$. \n\nWhat polynomials $p$ don't split over $L$? In particular, how low\ncan one make the degree of such a $p$?\n\nClassically, $S_n$ occurs as a Galois group for\ncertain $x^n+ax+b$, $n\\geq 5$. That means that\nobstructions for $p$ splitting over such $L$\nmust reflect information beyond the Galois group\nof $p$. So absent a full answer to my question,\nwhat candidates does one have for such an obstruction?\nFor example, does the form of the polynomial single\nout particular representations of $S_n$? \n\nAgain, absent\na full answer, does the literature contain theorems about\npolynomials not splitting over similar large extension of ${\\Bbb Q}$?",
+  "lean": "theorem main : ∀ a b : ZMod 7, ¬ Irreducible (X ^ 6 + C a * X + C b)",
+  "solution": {
+    "problem_id": "mo-48705",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-48705.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:53.806505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:58Z"
+}

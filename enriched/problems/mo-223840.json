@@ -1,0 +1,36 @@
+{
+  "id": "mo-223840",
+  "title": "Integer-matrix representation of a commutative ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/223840",
+  "module": "OMAStatements.S_mo_223840",
+  "file": "statements/mo-223840.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223840.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a commutative ring $x_ix_j = N_{ij}^k x_k$, where $N_{ij}^k \\in\\{0,1,2,3,\\cdots\\}$, and $\\{x_i\\}$ is a finite set. (This is actually a fusion ring and $x_i$ are simple objects.)\n\nHow to find the irreducible integer-matrix representations of the above ring?\n(ie what is the algorithm to find the irreducible representations given $N_{ij}^k$.)\n\n(Given a group multiplication table of a finite group, there is a way to construct a (reducible) canonical integer-matrix representations\nby considering a vector space whose basis vectors are labelled by the group elements. Since such reducible representation contain all the irreducible representations, so we can try to decompose the canonical representations to find all the irreducible representations. Do we have similar results for integer-matrix representation of rings?)",
+  "lean": "theorem main : ∀ (n : ℕ) (N : Fin n → Fin n → Fin n → ℤ) (ha : ∀ i j l m, (∑ k, N i j k * N k l m) = ∑ k, N j l k * N i k m),\n    let M : Fin n → Matrix (Fin n) (Fin n) ℤ := fun i row col => N i col row\n    ∀ i j, M i * M j = ∑ k, N i j k • M k",
+  "solution": {
+    "problem_id": "mo-223840",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4-carbon-medium",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194721",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:15:30.154851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:47Z"
+}

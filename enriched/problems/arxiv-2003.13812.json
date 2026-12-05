@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.13812",
+  "title": "Invertible braided tensor categories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.13812",
+  "module": "OMAStatements.S_arxiv_2003_13812",
+  "file": "statements/arxiv-2003.13812.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.13812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More generally, we characterize invertibility for E_1- and E_2-algebras in an arbitrary symmetric monoidal oo-category, and we conjecture a similar characterization of invertible E_n-algebras for any n.\n\nWe prove that a finite braided tensor category A is invertible in the Morita 4-category BrTens of braided tensor categories if, and only if, it is non-degenerate. This includes the case of semisimple modular tensor categories, but also non-semisimple examples such as categories of representations of the small quantum group at good roots of unity. Via the cobordism hypothesis, we obtain new invertible 4-dimensional framed topological field theories, which we regard as a non-semisimple framed version of the Crane-Yetter-Kauffman invariants, after Freed--Teleman and Walker's construction in the semisimple case. More generally, we characterize invertibility for E_1- and E_2-algebras in an arbitrary symmetric monoidal oo-category, and we conjecture a similar characterization of invertible E_n-algebras for any n. Finally, we propose the Picard group of BrTens as a generalization of the Witt group of non-degenerate braided fusion categories, and pose a number of open questions about it.",
+  "lean": "theorem main : ∀ {B : Type u} [Bicategory.{w, v} B] {x y : B} (f : x ⟶ y),\n    (∃ g : y ⟶ x, Nonempty (𝟙 x ≅ f ≫ g) ∧ Nonempty (g ≫ f ≅ 𝟙 y)) ↔\n      (∃ (g : y ⟶ x) (adj : Bicategory.Adjunction f g),\n        IsIso adj.unit ∧ IsIso adj.counit)",
+  "solution": {
+    "problem_id": "arxiv-2003.13812",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2003.13812.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:31.507317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:30:06Z"
+}

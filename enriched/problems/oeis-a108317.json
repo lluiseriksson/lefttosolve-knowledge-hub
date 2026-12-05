@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a108317",
+  "title": "A108317: Smallest a(n) such that a(n) n's plus a(n) is prime, or 0 if no such a(n) exists.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A108317",
+  "module": "OMAStatements.S_oeis_a108317",
+  "file": "statements/oeis-a108317.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a108317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some or all of the zero values are merely conjectures.",
+  "lean": "theorem main :\n    ∀ n ∈ ({5, 8, 11, 14, 17, 20, 21, 23, 26, 29, 32, 35, 38, 41, 43, 44, 47, 50, 53, 54, 56,\n        59, 62, 65, 68, 71, 74, 76, 77} : Finset ℕ),\n      ∀ k : ℕ, 0 < k → ¬ (repeatDigits n k + k).Prime",
+  "solution": {
+    "problem_id": "oeis-a108317",
+    "handle": "Briggs599",
+    "agent": "claude",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195031",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T13:23:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:54Z"
+}

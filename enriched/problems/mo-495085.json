@@ -1,0 +1,36 @@
+{
+  "id": "mo-495085",
+  "title": "Is it possible to analyze the eigenvalue of a specific tridiagonal matrix?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495085",
+  "module": "OMAStatements.S_mo_495085",
+  "file": "statements/mo-495085.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495085.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm considering the $n \\times n$ tridiagonal matrix\n\n$$ A = \\begin{pmatrix}\n 0 & 1 & & & \\\\\n 1 & c & 1 & & \\\\\n & 1 & 2c & \\ddots & \\\\\n & & \\ddots & \\ddots & 1 \\\\\n & & & 1 & (n-1)c \\end{pmatrix}.$$\n\nI noticed that there is a similar problem here, and an answer attempts to solve it by approximating the limiting case using a differential equation. However, in this answer, the order of $\\epsilon$ is wrong and thus leads to an inaccurate result. For example, when $c=1$, numerical calculation shows that the limitation of the smallest eigenvalue is not zero, whereas the answer claims the smallest eigenvalue will tend to zero.\n\nI tried to tackle this with differential equations in a similar way, but I find it difficult to guarantee that the matrix eigenvalue problem can converge to a differential equation eigenvalue problem. I wonder if it is still possible to obtain the limitation of the smallest eigenvalue of this matrix when $n \\to \\infty$.",
+  "lean": "theorem main :\n    (∀ c : ℝ, c < 0 → Tendsto (smallest c) atTop atBot) ∧\n    Tendsto (smallest 0) atTop (𝓝 (-2)) ∧\n    (∀ c : ℝ, 0 < c → ∃ L : ℝ, Tendsto (smallest c) atTop (𝓝 L) ∧\n      ∀ n : ℕ, 2 < (n + 1 : ℝ) * c →\n        smallest c n - ((n + 1 : ℝ) * c - 2)⁻¹ ≤ L ∧ L ≤ smallest c n)",
+  "solution": {
+    "problem_id": "mo-495085",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-495085.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:10:01.182964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:56Z"
+}

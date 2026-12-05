@@ -1,0 +1,36 @@
+{
+  "id": "mo-495084",
+  "title": "Concentration bound for the number of full-rank matrices in a random subspace of matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495084",
+  "module": "OMAStatements.S_mo_495084",
+  "file": "statements/mo-495084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{M}_{n,m}(\\mathbb{F_q})$ be the set of $n$ by $m$ matrices over the finite field of order $q$, with $n \\geq m$.\n\nFor a (non-trivial) subspace $V \\subset \\mathcal{M}_{n,m}(\\mathbb{F_q})$, we denote by $f(V) := \\frac{|\\{M \\in V \\, \\setminus \\, \\{0\\} \\, : \\, M \\text{ does not have full rank} \\}|}{|V \\, \\setminus \\, {0}|}$ the fraction of non-zero matrices in $V$ which does not have full rank.\n\nFor $V$ chosen uniformly at random of dimension $d$, the average of $f(V)$ is equal to $f(\\mathcal{M}_{n,m}(\\mathbb{F_q})) \\approx q^{m-n-1}$, because all nonzero matrices have the same probability of being included in $V$.\n\nI'm looking for a concentration bound for $f(V)$, saying that with very high probability over the choice of $V$ we have that $f(V)$ is not much higher than $f(\\mathcal{M}_{n,m}(\\mathbb{F_q}))$.\n\nAny help is greatly appreciated!",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] [Finite F] (n m d : ℕ) (hm : 0 < m) (hmn : m ≤ n)\n    (hd : 0 < d) (hle : d ≤ n*m),\n    let p := fraction (⊤ : Submodule F (Mat F n m))\n    let v := variance F n m d\n    p = ((Nat.card F^(n*m) - 1 - ∏ j : Fin m, (Nat.card F^n - Nat.card F^j.val) : ℕ) : ℝ) /\n      (Nat.card F^(n*m)-1 : ℕ) ∧\n    expectation (fun W : Space F n m d => fraction W.1) = p ∧\n    expectation (fun W : Space F n m d => (fraction W.1-p)^2) = v ∧\n    (∀ s : ℝ, 0 < s → tail F n m d (p+s) ≤ v/(v+s^2)) ∧\n    (let N : ℝ := GrassmannDesign.blockSize F (n*m)\n     let K : ℝ := GrassmannDesign.blockSize F d\n     (1 < n*m → K*p - K*(K-1)/2*p*(N*p-1)/(N-1) ≤ hit F n m d ∧ hit F n m d ≤ K*p) ∧\n     (0 < p → p^2/(v+p^2) ≤ hit F n m d))",
+  "solution": {
+    "problem_id": "mo-495084",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-495084.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:57.716337+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:30:11Z"
+}

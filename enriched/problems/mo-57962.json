@@ -1,0 +1,36 @@
+{
+  "id": "mo-57962",
+  "title": "Matrix normalization for constant row and column sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/57962",
+  "module": "OMAStatements.S_mo_57962",
+  "file": "statements/mo-57962.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57962.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From a mxn matrix M with only strictly positive elements, I want to multiply each row and each column by real values in order to obtain a matrix N whose row sums are all 1/m and column sums are all 1/n.\n\nFor instance if n=m=2\n\n$M=\\begin{pmatrix} a&b \\\\\\ c&d \\end{pmatrix}$\n\nthen\n\n$N=\\begin{pmatrix} \\lambda \\alpha a & \\lambda \\beta b \\\\\\ \\mu \\alpha c & \\mu \\beta d \\end{pmatrix}$\n\nand we want that $\\lambda \\alpha a + \\lambda \\beta b = \\mu \\alpha c + \\mu \\beta d = \\lambda \\alpha a + \\mu \\alpha c = \\lambda \\beta b + \\mu \\beta d = 0.5$\n\nIn general, We see that we have m+n variables with m+n-1 non-linear equations. (the equations over rows give the sum of all elements of the matrix as the equations over columns). So we can set the value of one of the coefficient (eg : $\\lambda=1$ in the previous example)\n\nI can easily find the result for m=n=2 and I imagine that the resolution practicly feasible but I would like to find a general formula whatever would be m or n.\n\nAny help would be welcome.",
+  "lean": "theorem main :\n    ∀ a b c d : ℝ, 0 < a → 0 < b → 0 < c → 0 < d →\n      (∃ l m α β : ℝ, 0 < l ∧ 0 < m ∧ 0 < α ∧ 0 < β ∧ Balanced a b c d l m α β) ∧\n      ∀ l m α β : ℝ, 0 < l → 0 < m → 0 < α → 0 < β → Balanced a b c d l m α β →\n        l * α * a = 1 / (2 * (1 + Real.sqrt (b * c / (d * a)))) ∧\n          l * β * b = m * α * c ∧ l * α * a = m * β * d",
+  "solution": {
+    "problem_id": "mo-57962",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-57962.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:10:10.332788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-468958",
+  "title": "When does sum of algebraically independent polynomial become dependent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468958",
+  "module": "OMAStatements.S_mo_468958",
+  "file": "statements/mo-468958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $f_1,...,f_n \\in \\mathbb{F}[x_1,...,x_n]$ where $f_n = g + h$. Suppose the sets $\\{ f_1,...,f_{n-1},g \\}$ and $\\{ f_1,...,f_{n-1},h \\}$ are algebraically independent then is there a characterisation of when $\\{f_1,...,f_n\\}$ is algebraically independent. Ideally, I want to know if an efficient algorithm exists to test this. An example where algebraic independence is not preserved is :\n\n$f_1 = x_1 + x_2^2$\n\n$f_2 = x_1^2 + x_2^4$\n\nwhen $\\mathbb{F} = \\mathbb{F}_2$ and $g = x_1^2$ and $h = x_2^4$.",
+  "lean": "theorem main :\n    AlgebraicIndependent (ZMod 2) ![f1, g] ∧ AlgebraicIndependent (ZMod 2) ![f1, h] ∧\n      ¬ AlgebraicIndependent (ZMod 2) ![f1, f2]",
+  "solution": {
+    "problem_id": "mo-468958",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-468958.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:43.072656+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:59Z"
+}

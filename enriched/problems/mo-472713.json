@@ -1,0 +1,36 @@
+{
+  "id": "mo-472713",
+  "title": "Elliptic curve with rank at least $6$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472713",
+  "module": "OMAStatements.S_mo_472713",
+  "file": "statements/mo-472713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was going through a research paper which proves the existence of an infinite family of rank $6$ elliptic curves over $\\mathbb{Q}$ with invariant equal to $0$.\nLet $k$ be a field of characteristic zero. Let $p \\in k[X]$ be a unit polynomial of degree $6$. Then there exists a unique unit polynomial $g \\in k[X]$, of degree $2$, such that the polynomial $r = p-g^3$ is of degree $\\leq 3$. Suppose the roots $x_1,\\dotsc ,x_6$ of $p$ are in $k$. The curve $E$ with equation $r(x) + y^3 = 0$ contains the $6$ $k$-rational points $P_i = (r(x_i),g(x_i))$, $1\\leq i\\leq 6$. In the paper the author claims that an elliptic curve $E$, defined on $k(t)$, provided with $6$ $k(t)$-rational points. This curve is $k(t)$ isomorphic to the curve $y^2 = x^3 - 16D$, where $D$ is the discriminant of the polynomial $r$.\n\nReference of the paper: Mestre - Rang de courbes elliptiques d'invariant donne.\n\nMy question: Is the curve isomorphic to the curve $y^2 = x^3 - 16D$ or it should be the curve $y^2 = x^3 + 16D$ ?\n\nI tried to convert this cubic equation $y^3+r(x)=0$ into Weierstrass form and want to show that the Weierstrass form is same as $y^2 = x^3 - 16D$.\n\nI tried to convert this in sage:\n\nInput in …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [CharZero K] (p : K[X]), p.Monic → p.natDegree = 6 →\n    ∃! g : K[X], g.Monic ∧ g.natDegree = 2 ∧ (p - g ^ 3).natDegree ≤ 3",
+  "solution": {
+    "problem_id": "mo-472713",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-472713.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:46.710274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:30:07Z"
+}

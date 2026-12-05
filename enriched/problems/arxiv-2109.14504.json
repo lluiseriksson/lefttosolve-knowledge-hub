@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2109.14504",
+  "title": "Random sections of $\\ell_p$-ellipsoids, optimal recovery and Gelfand numbers of diagonal operators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2109.14504",
+  "module": "OMAStatements.S_arxiv_2109_14504",
+  "file": "statements/arxiv-2109.14504.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2109.14504.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the case where the semiaxes decay polynomially and $1\\le p\\le \\infty$, we conjecture that, as the amount of information increases, the radius of random information either decays like the radius of optimal information or is bounded from below by a constant, depending on whether the exponent of decay is larger than the critical value $1-\\frac{1}{p}$ or not.\n\nWe study the circumradius of a random section of an $\\ell_p$-ellipsoid, $0<p\\le \\infty$, and compare it with the minimal circumradius over all sections with subspaces of the same codimension. Our main result is an upper bound for random sections, which we prove using techniques from asymptotic geometric analysis if $1\\leq p \\leq \\infty$ and compressed sensing if $0<p \\leq 1$. This can be interpreted as a bound on the quality of random (Gaussian) information for the recovery of vectors from an $\\ell_p$-ellipsoid for which the radius of optimal information is given by the Gelfand numbers of a diagonal operator. In the case where the semiaxes decay polynomially and $1\\le p\\le \\infty$, we conjecture that, as the amount of information increases, the radius of random information either decays like the radius of optimal information or is bounded from below by a constant, depending on whether the exponent of decay is larger than the critical value $1-\\frac{1}{p}$ or not. If $1\\leq …",
+  "lean": "theorem main : ∀ (m n : ℕ) (K : Set (V m)) (N : V m →ₗ[ℝ] V n)\n    (q : V m → ℝ≥0) (CK CX : ℝ≥0),\n    2 ≤ CK → 0 < CX →\n    (∀ x ∈ K, -x ∈ K) →\n    (∀ x ∈ K, ∀ y ∈ K, ∃ z ∈ K, x + y = (CK : ℝ) • z) →\n    (∀ x, q x = 0 ↔ x = 0) →\n    (∀ (a : ℝ) x, q (a • x) = ‖a‖₊ * q x) →\n    (∀ x y, q (x + y) ≤ CX * (q x + q y)) →\n    (CX : ℝ≥0∞)⁻¹ * sectionRadius K N q ≤ recoveryError K N q ∧\n      recoveryError K N q ≤ (CK : ℝ≥0∞) * sectionRadius K N q",
+  "solution": {
+    "problem_id": "arxiv-2109.14504",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2109.14504.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:36.380234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:30:04Z"
+}

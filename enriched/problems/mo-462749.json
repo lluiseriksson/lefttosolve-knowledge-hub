@@ -1,0 +1,37 @@
+{
+  "id": "mo-462749",
+  "title": "Instances of c-concavity outside of optimal transport?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/462749",
+  "module": "OMAStatements.S_mo_462749",
+  "file": "statements/mo-462749.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462749.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be metric spaces, and let $c:X\\times Y\\rightarrow \\mathbb{R}$ be a nonnegative function which we refer to as a cost. For any $\\phi:X\\rightarrow \\mathbb{R}$ and $\\psi:Y\\rightarrow \\mathbb{R}$, we may define the $c$-transforms of $\\phi$ and $\\psi$ as:\n\n$$\\phi^c(y)=\\inf_{x\\in X}c(x,y)-\\phi(x)$$\n$$\\psi^{c}(x)=\\inf_{y\\in Y}c(x,y)-\\psi(y)$$\n\nIf $\\phi(x)=\\psi^{c}(x)$ for some $\\psi:Y\\rightarrow \\mathbb{R}$, we say that $\\phi$ is $c$-concave.\n\n$c$-concavity naturally appears in the field of optimal transport for the following reasons:\n\nLet $OT_c(\\mu,\\nu)$ be the optimal transport cost with cost function $c$ between $\\mu\\in P(X)$ and $\\nu\\in P(Y)$. Then (under mild conditions on $c$, $\\mu$ and $\\nu$) we have the dual formulation $OT_c(\\mu,\\nu)=\\max_{f(x)+g(y)\\leq c(x,y)}\\int f d\\mu+\\int gd\\nu$. The maximizers $(f^*,g^*)$ are necessarily $c$-concave, and furthermore $(f^*)^c=g^*$. Furthermore, let $\\gamma$ be a coupling of $\\mu$ and $\\nu$, i.e. a joint probability measure on $X\\times Y$ such that $[\\pi_1]_{\\#}(\\gamma)=\\mu$ and $[\\pi_2]_{\\#}(\\gamma)=\\nu$. Then $\\gamma$ is optimal (w.r.t. $OT_c$) iff $\\gamma$ is supported on a $c$-cyclically monotone set, i.e. a set of the …",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] (A : Set X) (_ : A.Nonempty)\n    (f : A → ℝ) (_ : ∀ a b, |f a - f b| ≤ dist a b),\n    ∃ F : X → ℝ, (∀ x, F x = ⨅ a : A, dist x (a : X) - (-f a)) ∧\n      (∀ a : A, F a = f a) ∧ (∀ x y, |F x - F y| ≤ dist x y) ∧\n      ∀ G : X → ℝ, (∀ a : A, G a = f a) → (∀ x y, |G x - G y| ≤ dist x y) → ∀ x, G x ≤ F x",
+  "solution": {
+    "problem_id": "mo-462749",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194664",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:15:28.793049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:52Z"
+}

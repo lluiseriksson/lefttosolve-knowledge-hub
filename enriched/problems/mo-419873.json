@@ -1,0 +1,37 @@
+{
+  "id": "mo-419873",
+  "title": "Can there be non-isomorphic fundamental groups of equivalent Galois categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419873",
+  "module": "OMAStatements.S_mo_419873",
+  "file": "statements/mo-419873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that if $(C, F)$ is a Galois category then there exists an equivalence $C \\cong \\pi_1(C, F)-FinSets$ between $C$ and the category of finite sets with continuous actions of $\\pi_1(C, F) := Aut(F)$. At the same time, it is also known that if $G$ is a topological group and $oblv_G: G-FinSets \\to FinSets$ is the forgetful functor from the category of (discrete) finite sets acted on continuously by $G$ to that of finite sets, then $Aut(oblv_G)$ is the profinite completion of $G$ (cf. https://stacks.math.columbia.edu/tag/0BMU). Furthermore, if $G$ is a topological group and $F: G-FinSets \\to FinSets$ is an exact functor, then it is necessarily isomorphic to the forgetful functor $oblv_G$ from before (cf. https://stacks.math.columbia.edu/tag/0BMV)\n\nWith all the above in mind, consider $\\Gamma_{\\mathbb{Q}} := Gal(\\bar{\\mathbb{Q}}/\\mathbb{Q})$, which is known to not be isomorphic to its profinite completion (as it has non-open subgroups of finite indices, such as $Gal(\\bar{\\mathbb{Q}}/K)$ with $K/\\mathbb{Q}$ being an infinite algebraic extension) along with the Galois category $(Sch_{/Spec \\mathbb{Q}})_{fet}$ of schemes finite étale over $Spec \\mathbb{Q}$, which we equip with …",
+  "lean": "theorem main :\n    (∀ (C : Type u) (D : Type u') [Category.{v} C] [Category.{v'} D]\n      [GaloisCategory C] [GaloisCategory D] (F : C ⥤ FintypeCat.{w})\n      (G : D ⥤ FintypeCat.{w}) [FiberFunctor F] [FiberFunctor G]\n      (e : C ≌ D) (_ : e.functor ⋙ G ≅ F), Nonempty (Aut G ≃ₜ* Aut F)) ∧\n    IsIso (ProfiniteGrp.toLimit (absoluteGroup ℚ))",
+  "solution": {
+    "problem_id": "mo-419873",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-419873.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:09.942326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:50Z"
+}

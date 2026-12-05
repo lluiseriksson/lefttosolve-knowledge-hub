@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.01151",
+  "title": "Phase Synchronization in Random Geometric Graphs on the 2D Sphere",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.01151",
+  "module": "OMAStatements.S_arxiv_2504_01151",
+  "file": "statements/arxiv-2504.01151.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.01151.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a similar behavior for more general simply-connected closed Riemannian manifolds but we expect global synchronization to fail if the manifold is not simply-connected, as was shown in [11] and suggested in [9].\n\nThe Kuramoto model is a classical nonlinear ODE system designed to study synchronization phenomena. Each equation represents the phase of an oscillator and the coupling between them is determined by a graph. There is an increasing interest in understanding the relation between the graph topology and the spontaneous synchronization of the oscillators. Abdalla, Bandeira and Invernizzi considered random geometric graphs on the $d$-dimensional sphere and proved that the system synchronizes with high probability as long as the mean number of neighbors and the dimension $d$ go to infinity. They posed the question about the behavior when $d$ is small. In this paper, we prove that synchronization holds for random geometric graphs on the two-dimensional sphere, with high probability as the number of nodes goes to infinity, as long as the initial conditions converge to a smooth function. We conjecture a similar behavior for more general simply-connected closed Riemannian manifolds but we expect global synchronization to fail if the manifold is not simply-connected, as was shown in [11] and suggested in [9].",
+  "lean": "theorem main : ∀ f : C(S2, Circle),\n    ∃ phase : C(S2, ℝ), ∀ x, f x = Circle.exp (2 * Real.pi * phase x)",
+  "solution": {
+    "problem_id": "arxiv-2504.01151",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2504.01151.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:04.054203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:29:53Z"
+}
