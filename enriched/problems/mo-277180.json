@@ -1,0 +1,36 @@
+{
+  "id": "mo-277180",
+  "title": "Proving convergence of modified ALS for non-negative matrix factorization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/277180",
+  "module": "OMAStatements.S_mo_277180",
+  "file": "statements/mo-277180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The general Non-Negative Matrix Factorization (NMF) problem asks that for given a matrix $X \\in \\mathbb R^{m,n}_{0+}$ (with this notation meaning a matrix containing real numbers greater than or equal to 0 of size $[m,n]$) and a positive integer $k$ we find matrices $T$ and $P$ such that $T \\in \\mathbb R^{m,k}_{0+}$, $P \\in \\mathbb R^{n,k}_{0+}$, and $||X-TP^{T}||^{2}_{F}$ is minimized. There are several other variants of the cost function (dividing by the frobienius norm of $X$, using the Kullback-Leibler divergence instead of the frobenius norm, etc), but the general structure of the problem is unchanged.\n\nThis problem is known to be NP-Complete, though there are several approximation algorithms that have been analyzed and seem to have nice properties (Lee and Seung provide one of the more famous ones based on multiplicative updates). One method that is used commonly in industry that seems to be much faster in practice is modified version of the alternating least squares (ALS) algorithm. The obvious implementation of this solves the non-negative least squares problem (NNLS) at each iteration, ensuring that the intermediate solutions are viable solutions to the original problem. …",
+  "lean": "theorem main : ∀ (m n k : ℕ), 0 < m → 0 < n → 0 < k → ∀ (X : M m n) (T : ℕ → M m k) (Q : ℕ → M n k) (R : ℕ → M m k), Nonneg X → Nonneg (T 0) → (∀ s, LS X (T s) (Q s) ∧ LS X.transpose (clip (Q s)) (R s) ∧ T (s+1) = clip (R s)) → (∃ s, Nonneg (Q s) ∨ Nonneg (R s)) ∨ ∃ A B, Filter.Tendsto T Filter.atTop (nhds A) ∧ Filter.Tendsto (fun s => clip (Q s)) Filter.atTop (nhds B) ∧ critical X A B ∧ critical X.transpose B A",
+  "solution": {
+    "problem_id": "mo-277180",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-277180.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:07:01.834064+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:00Z"
+}

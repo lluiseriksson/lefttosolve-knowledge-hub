@@ -1,0 +1,37 @@
+{
+  "id": "mo-48164",
+  "title": "Riemann Existence Theorem for Real Curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/48164",
+  "module": "OMAStatements.S_mo_48164",
+  "file": "statements/mo-48164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By real curve, we mean a Riemann surface $X$ together with an anti-holomorphic involution\n$\\sigma : X\\rightarrow X$. Let $S$ be a finite subset of $X$. For each point $x\\in S$, we associate a positive integer $m_x\\geq 2$. Then by Riemann existence theorem, there exists a universal covering $\\pi : Y\\rightarrow X$ such that $S$ is the branch locus of $\\pi$ and $m_x$ is ramification index of $\\pi$ over $x\\in S$.\n\nQuestion:- Is it true that the involution $\\sigma$ can be lift to $Y$ making it real curve?",
+  "lean": "theorem main : Function.Involutive sigma ∧ Differentiable ℂ (fun z : ℂ => sigma (star z)) ∧\n    SimplyConnectedSpace ℂ ∧ Differentiable ℂ proj ∧ Function.Surjective proj ∧\n    (∀ z, proj z = z ^ 2) ∧ (∀ z, deriv proj z = 0 ↔ z = 0) ∧\n    IsCoveringMap (fun z : {w : ℂ // w ≠ 0} => (⟨proj z, pow_ne_zero 2 z.property⟩ : {w : ℂ // w ≠ 0})) ∧\n    ¬ ∃ t : ℂ → ℂ, Function.Involutive t ∧ Differentiable ℂ (fun z : ℂ => t (star z)) ∧\n      ∀ z, proj (t z) = sigma (proj z)",
+  "solution": {
+    "problem_id": "mo-48164",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-48164.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:53.337985+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:58Z"
+}

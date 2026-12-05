@@ -1,0 +1,36 @@
+{
+  "id": "mo-279706",
+  "title": "Matching on a circle: First and second moments of the distance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/279706",
+  "module": "OMAStatements.S_mo_279706",
+  "file": "statements/mo-279706.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279706.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a circle of unit circumference. Suppose that there are r equidistant red points on the circle. We will drop b>r blue points on the circle. The location of each blue point is iid and uniformly distributed on the circle. \n\nWe will match red and blue points so that each red point is matched to exactly one blue point, and each blue point is matched to at most one red. Consider one of the following matching processes:\n\n• Pick a red point uniformly at random and match it to the closest blue point. Remove the matched points. Iterate until all red points are matched.\n\n• Match blue and red points such that the total distance achieved by the matching is minimized.\n\nLet $X_i$ denote the distance between the $i$th red point, and the blue point it is matched to. What are $\\mathbb{E}[X_i]$ and $\\mathbb{E}[X_i^2]$? How do they scale with $b$ and $r$?\n\nFinally, suppose that as opposed to unit circle, we have unit disc or square. How do these quantities change?\n\nEDIT: If it simplifies analysis, in matching process 1, it is fine to assume that each red point is matched to the blue point that is closest, in the clock-wise direction.",
+  "lean": "theorem main : ∀ {r b : ℕ} (hr : 0 < r) (hb : 0 < b)\n    (f : (Fin b → Circle) → Fin r → Fin b)\n    (valid : ∀ ω, IsOptimal (equallySpaced r) ω (f ω) ∨\n      IsSerialGreedy (equallySpaced r) ω (f ω))\n    (i : Fin r) (meas : Measurable fun ω : Fin b → Circle =>\n      dist (ω (f ω i)) (equallySpaced r i)),\n    0 ≤ (∫ ω, dist (ω (f ω i)) (equallySpaced r i) ∂samples b) - 1/(2*((b:ℝ)+1)) ∧\n    (∫ ω, dist (ω (f ω i)) (equallySpaced r i) ∂samples b) - 1/(2*((b:ℝ)+1)) ≤\n      (r:ℝ)/2*(1-1/(r:ℝ))^b ∧\n    0 ≤ (∫ ω, (dist (ω (f ω i)) (equallySpaced r i))^2 ∂samples b) -\n        1/(2*((b:ℝ)+1)*((b:ℝ)+2)) ∧\n    (∫ ω, (dist (ω (f ω i)) (equallySpaced r i))^2 ∂samples b) -\n        1/(2*((b:ℝ)+1)*((b:ℝ)+2)) ≤ (r:ℝ)/4*(1-1/(r:ℝ))^b",
+  "solution": {
+    "problem_id": "mo-279706",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176299#proofs/mo-279706.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:14:25.142109+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:07Z"
+}

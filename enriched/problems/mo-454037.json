@@ -1,0 +1,36 @@
+{
+  "id": "mo-454037",
+  "title": "Adjoint action on orthogonal complement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/454037",
+  "module": "OMAStatements.S_mo_454037",
+  "file": "statements/mo-454037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a compact Lie algebra $\\mathfrak{g} \\subset \\mathfrak{u}(n)$ and its associated connected, compact Lie group $G$. Let $\\mathfrak{g}^{\\perp}$ denote $\\mathfrak{g}$'s orthogonal complement (as a vector space) in $\\mathfrak{u}(n)$. Due to invertibility, conjugation by $G$ preserves both $\\mathfrak{g}$ and $\\mathfrak{g}^{\\perp}$, and $\\mathfrak{g}^{\\perp}$ decomposes into a direct sum of irreducible representations of $G$.\n\nAre there any known results as to whether any of the irreducible $G$-invariant subspaces of $\\mathfrak{g}^{\\perp}$ can be isomorphic (as $G$-modules) to a simple ideal of $\\mathfrak{g}$, in general? Or can such statements only be made when branching rules are available?",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (G : Subgroup (Matrix.unitaryGroup (Fin n) ℂ))\n      (g : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ)),\n      g ≤ unitaryLieAlgebra n ∧\n      IsLieSubalgebra g ∧\n      IsConnected (G : Set (Matrix.unitaryGroup (Fin n) ℂ)) ∧\n      IsCompact (G : Set (Matrix.unitaryGroup (Fin n) ℂ)) ∧\n      (∀ X : Matrix (Fin n) (Fin n) ℂ, X ∈ g ↔\n        X ∈ unitaryLieAlgebra n ∧\n        ∀ t : ℝ, NormedSpace.exp (t • X) ∈\n          (Subtype.val '' (G : Set (Matrix.unitaryGroup (Fin n) ℂ)))) ∧\n      ∃ (I W : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ)),\n        IsSimpleIdeal g I ∧\n        IsGInvariant G I ∧\n        W ≤ orthoComplement g ∧\n        IsGInvariant G W ∧\n        W ≠ ⊥ ∧\n        (∀ V : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ), V ≤ W →\n          IsGInvariant G V → V = ⊥ ∨ V = W) ∧\n        ∃ φ : I ≃ₗ[ℝ] W,\n          ∀ U ∈ G, ∀ (X Y : I),\n            Y.1 = U.1 * X.1 * U.1ᴴ → (φ Y).1 = U.1 * (φ X).1 * U.1ᴴ",
+  "solution": {
+    "problem_id": "mo-454037",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193526",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:16:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:05Z"
+}

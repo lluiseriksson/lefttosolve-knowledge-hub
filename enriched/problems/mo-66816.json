@@ -1,0 +1,36 @@
+{
+  "id": "mo-66816",
+  "title": "Primes of the form $x^2+ny^2$ such that when you swap x and y you get another prime",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/66816",
+  "module": "OMAStatements.S_mo_66816",
+  "file": "statements/mo-66816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello, Im looking at primes of the form $x^2+ny^2$ for $n>1$ where we can swap $x$ and $y$ and get another prime, I have found many such pairs for many values of n, and i wanted to know if there are any known results about these prime pairs and also if it is known whether there are infinitely many of these pairs (which seems to be the case), or if this follows from a known conjecture.\n\nNow if i call $q$ a 'friend' of $p$ if $p=x^2+ny^2$ and $q=y^2+nx^2$ (with $x,y,n$ the same) and they are both primes, then i also found 'friends' for $p$ with different values of $n$\n\ni.e I can also write $p=w^2+dz^2$ and $q'=z^2+dw^2$ and q' is again a prime \n\nSo for example $61=7^2+3\\times2^2$ and $151=2^2+3\\times7^2$, so id call 151 a 'friend' of 61 but also i have $61=5^2+4\\times3^2$ and $109=3^2+4\\times5^2$ so 109 is also a 'friend' of 61, hence 61 has 2 friends, now i know this is a long shot but i bet that there exist primes with arbitrarily large amounts of 'friends', i wanted to know if there are any results or conjectures to do with this.\nThe prime with most friends ive found is 12541 which has a friend for $n=3,4,5,7,9,13,15,20,45,57,69,100,165,220,245$\nThank you",
+  "lean": "theorem main : H → (∀ n : ℕ, 1 < n → ∀ B : ℕ, ∃ p q, B < p ∧ Friends p q n) ∧ (∀ k : ℕ, ∃ p : ℕ, Nat.Prime p ∧ ∃ q n : Fin k → ℕ, Function.Injective q ∧ Function.Injective n ∧ ∀ i, Friends p (q i) (n i))",
+  "solution": {
+    "problem_id": "mo-66816",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-66816.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:11:23.403048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-455942",
+  "title": "Simplicial resolution for commutative group scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455942",
+  "module": "OMAStatements.S_mo_455942",
+  "file": "statements/mo-455942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a quasi-projective $k$-variety. In this case the symmetric power $S^d(X)$ is well-defined. If $S^\\bullet(X)=\\bigsqcup_{n>0}S^d(X)$, where we suppose $S^0(X)=\\operatorname{spec}(k)$, then $S^\\bullet(X)$ is the universal monoidal $k$-scheme. Now if $G$ is a commutative quasi-projective $k$-group, then $S^\\bullet(G)$ is defined and, moreover, there is a map of algebraic groups $S^d(G)\\to G$ given by $d$-fold summation map $G^d\\to G$.\n\nIf $\\mathcal{C}$ is the category of quasi-protective $k$-varieties and $\\mathcal{D}$ is the category of monoidal quasi-projective $k$-varieties, then\n$S^\\bullet$ is left adjoint to a forgetful functor $U$. This defines a comonad on $\\mathcal{D}$ by taking $\\bot=(S^\\bullet\\circ U)\\colon\\mathcal{D}\\to \\mathcal{D}$. Thus one has an augmented simplicial monoidal (commutative) $k$-scheme $\\bot_*(G)\\to G$ such that $U(\\bot_*(G))\\to U(G)$ is contractible (Proposition 8.6.10 of Weibel's book). This gives extra degeneracies for simplicial scheme $S^\\bullet_*(G)\\to G$, its right part is given by $S^\\bullet(S^\\bullet(G))\\rightrightarrows S^\\bullet(G)\\to G$. Here by $S^\\bullet_n(G)$ I mean applying $S^\\bullet(-)$ to $G$ iteratively $n$ times.\n\nIf $V$ is …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [IsAlgClosed k] [CharZero k],\n    ¬ ∃ s : k →+ Multiset k, ∀ x : k, (s x).sum = x",
+  "solution": {
+    "problem_id": "mo-455942",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-455942.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:12.834169+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:02Z"
+}

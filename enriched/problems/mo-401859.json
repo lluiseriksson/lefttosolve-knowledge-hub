@@ -1,0 +1,37 @@
+{
+  "id": "mo-401859",
+  "title": "L-theory of additive category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/401859",
+  "module": "OMAStatements.S_mo_401859",
+  "file": "statements/mo-401859.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Reading some articles in the field, I found the following statement:\n\nProposition:\nLet $\\mathcal{B}$ be an additive category and $\\mathcal{A}$ a full additive subcategory of\n$\\mathcal{B}$. If $\\mathcal{A}\\subset \\mathcal{B}$ induces an isomorphism in $K$-theory\n$$K_{n}(\\mathcal{A})\\rightarrow_{\\cong}K_{n}(\\mathcal{B}) $$ for all $n\\in \\mathbf{Z}$,\nthen $$L_{n}(\\mathcal{A})\\rightarrow_{\\cong}L_{n}(\\mathcal{B}) $$\nfor all $n\\in \\mathbf{Z}$.\n\nIs there a proof of such statement?\n\nThe proposition in question is lemma 4.17 of the article:\n\nin their proof the authors say that under the hypothesis of lemma 4.17, any chain complex in $\\mathcal{B}$ is homotopy equivalent to a chain complex in $\\mathcal{A}$! My question is why it is true?\n\nHere is the exact statement of the lemma:\n\nLemma 4.17. Let $\\mathcal{B}$ be an additive category. If $\\mathcal{A}$ is a full subcategory, inducing isomorphism\non $K_{0}$, then\n$L(\\mathcal{A}) \\rightarrow L(\\mathcal{B})$\nis a weak homotopy equivalence (any decoration on the $L$-theory).\n\nProof. We need to show the map induces isomorphism on homotopy groups, but any chain complex in $\\mathcal{B}$ is homotopy equivalent\nto a chain complex in $\\mathcal{A}$, so …",
+  "lean": "theorem main :\n    ∃ (A B : Type) (_ : SmallCategory A) (_ : SmallCategory B)\n      (_ : Preadditive A) (_ : Preadditive B)\n      (_ : HasZeroObject A) (_ : HasZeroObject B)\n      (_ : HasBinaryBiproducts A) (_ : HasBinaryBiproducts B)\n      (_ : HasFiniteBiproducts A) (_ : HasFiniteBiproducts B)\n      (F : A ⥤ B) (_ : F.Full) (_ : F.Faithful) (_ : F.Additive),\n      Function.Bijective (K0Map F) ∧\n      ∃ C : ChainComplex B ℤ,\n        ∀ D : ChainComplex A ℤ,\n          IsEmpty (HomotopyEquiv C ((F.mapHomologicalComplex _).obj D))",
+  "solution": {
+    "problem_id": "mo-401859",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193565",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:16:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:07Z"
+}

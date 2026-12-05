@@ -1,0 +1,36 @@
+{
+  "id": "mo-436715",
+  "title": "Extrapolated Integral operator (compactness)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436715",
+  "module": "OMAStatements.S_mo_436715",
+  "file": "statements/mo-436715.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying the compactness of some convolution operators. Let the convolution with extrapolation\n$$ \\Gamma: X\\longrightarrow X; x\\mapsto\\int_0^t T_{-1}(t-s)B(s)x\\mathrm{d}s. $$\nHere $T(\\cdot)$ is a $C_0$-semigroup on some Banach space $X$.\n\n${\\bf B(s)\\in \\mathcal{L}(X,\\mathbb{F}_{-1})}$ is a compact operator for all $s\\in[0,t]$ and $t \\ge 0$ and ${\\bf B(s)x\\in L^1(0,t; \\mathbb{F}_{-1})}$ (so that the convolution makes sense),\n\n$T_{-1}$ is the extrapolated semigroup and $\\mathbb{F}_{-1}$ is the associated Favard space.\n\nDo we still recover the compactness (or weak-compactness) of $\\Gamma$?\n\n(see Compact convolution for the case without extrapolation)\n\nMany thanks.",
+  "lean": "theorem main : ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n    (t : ℝ) (_ : 0 < t) (B : ℝ → X →L[ℝ] X),\n    (∀ s ∈ Icc 0 t, IsCompactOperator (B s)) →\n    (∀ x, IntegrableOn (fun s => B s x) (Ioc 0 t)) →\n    ∃ K : Set (WeakSpace ℝ X), IsCompact K ∧\n      ∀ x : X, ‖x‖ ≤ 1 → (∫ s in Ioc 0 t, B s x) ∈ K",
+  "solution": {
+    "problem_id": "mo-436715",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-436715.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:09:57.69319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:59Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-379035",
+  "title": "Rational cohomology cohomology of $p$-adic analytic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379035",
+  "module": "OMAStatements.S_mo_379035",
+  "file": "statements/mo-379035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a result of Lazard that given $G$ a compact $p$-adic analytic group then we have an isomorphism\n\\begin{equation} H^*(G; \\mathbb{Q}_p) \\cong H^*(T_eG; \\mathbb{Q}_p) \\end{equation}\nwhere $T_eG$ is the tangent space of $G$ at $e$, which is isomorphic to the space of left-invariant vector spaces so it is a Lie algebra and the term on the right hand side refers to Lie algebra cohomology.\n\nThe most modern account I can think of this fact is the paper \"Cohomology of $p$-adic Analytic Groups\" by Symonds and Weigel. Here this appears in far greater generality as Theorem 5.2.4. The proof consists in direct manipulation of projective resolutions used to compute the cohomology groups present to find a chain of quasi isomorphisms between the cochain complexes involved.\n\nIn their paper Symonds and Weigel develop a comprehensive theory of continuous cohomology for such groups as derived functors of exact functors between exact categories (not necessarily abelian!). Instead I am skipping on these homological foundations and I am considering for $M$ a continuous $G$-module the groups $H^*(G;M)$ just to be the cohomology of the cochain complex associated to the cosimplicial abelian group $k …",
+  "lean": "theorem main : Nonempty (cycles ≃ₗ[ℚ_[3]] (ℚ_[3] →ₗ[ℚ_[3]] ℚ_[3]))",
+  "solution": {
+    "problem_id": "mo-379035",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-379035.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:09:06.504009+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:59Z"
+}

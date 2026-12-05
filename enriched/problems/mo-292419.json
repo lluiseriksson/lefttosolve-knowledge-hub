@@ -1,0 +1,36 @@
+{
+  "id": "mo-292419",
+  "title": "Theory of random walks / spectral analysis of non-symmetric Markov chains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/292419",
+  "module": "OMAStatements.S_mo_292419",
+  "file": "statements/mo-292419.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading about markov chains and how to analyze and bound their hitting / mixing times. However many of the useful results seem to require that the analyzed markov chain be symmetric. For reference, I am using the text \"Markov Chains and Mixing Times\", as viewed here:\nhttp://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf\n\nSome of the relevant techniques are:\n\n• the Commute Time Identity, which relates the hitting time and commute times of nodes to effective resistance properties of the underlying network. However this assumes that the underlying network is undirected.\n\n• Spectral methods which relate the mixing time of a random walk to the eigenvalues of the underlying adjacency / transition matrix. However these assume that the matrix is symmetric and that all of the eigenvalues are real. \n\nI'm having a hard time finding relevant techniques for directed / non symmetric random walks (but still aperiodic with no absorbing states). My questions are:\n\n• Are there parallels of the above techniques on markov chains which do not have symmetric transition properties? In particular, do any of the spectral methods apply when the transition matrix has complex eigenvalues?\n\n• Are they …",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 1 < n) (P : Matrix (Fin n) (Fin n) ℝ) (π : Fin n → ℝ),\n (∀ i j, 0 ≤ P i j) → (∀ i, ∑ j, P i j = 1) → (∀ i, P i i < 1) → (∀ i j, ∃ t : ℕ, 0 < (P^t) i j) → (∀ i, ∃ N : ℕ, ∀ t ≥ N, 0 < (P^t) i i) → (∀ i, 0 < π i) → (∑ i, π i) = 1 → (∀ j, ∑ i, π i * P i j = π j) →\n let Q := rev P π * P\n (∀ i j, 0 ≤ Q i j) ∧ (∀ i, ∑ j, Q i j = 1) ∧ (∀ i j, π i * Q i j = π j * Q j i) ∧\n ∀ r : ℝ, 0 ≤ r → r < 1 → (∀ f, (∑ i, π i * f i) = 0 → energy π f (Q.mulVec f) ≤ r * energy π f f) →\n ∀ (s : Finset (Fin n)) (i : Fin n) (t : ℕ), π i * ((∑ j ∈ s, (P^t) i j) - ∑ j ∈ s, π j)^2 ≤ r^t",
+  "solution": {
+    "problem_id": "mo-292419",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-292419.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:07:30.71499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:53Z"
+}

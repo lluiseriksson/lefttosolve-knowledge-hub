@@ -1,0 +1,36 @@
+{
+  "id": "mo-365809",
+  "title": "Polynomial objects in any concrete category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/365809",
+  "module": "OMAStatements.S_mo_365809",
+  "file": "statements/mo-365809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT: The original question had a trivial answer: it's just a coproduct. New question below\nNew Question: As shown below, in the category of commutative unital rings, the coproduct of a ring $R$ with $\\mathbb Z\\left[x\\right]$ (which represents the forgetful functor to sets) is the polynomial ring $R\\left[x\\right]$. In what other concrete categories does the coproduct of an object $A$ with the object $Z$ ($Z$ is the object that represents the forgetful functor) give a useful construction.\n\nReformulating the question: When does the free object on the point in the co-slice category of maps $A\\to B$ give a useful construction? (from giuseppe's comment below this question)\n\nGiven a ring (commutative, unital) $R$, the polynomial ring $R\\left[x\\right]$ is the initial pointed $R$-algebra, in the sense that given any other $R$-algebra $R\\to A$ and a point $a\\in A$ we have a unique $R$-algebra homomorphism $p\\colon R\\left[x\\right]\\to A$ such that $p\\left(x\\right)=a$.\n\nSince the forgetful functor $\\mathrm{CRing}\\to\\mathrm{Sets}$ is $\\mathrm{Hom_{CRing}}\\left(\\mathbb Z\\left[x\\right],-\\right)$ we can equivalenty think of $R\\left[x\\right]$ to be initial ring that is both an $R$-algebra and a …",
+  "lean": "theorem main :\n    (∀ (A B : Type) [Group A] [Group B] (f : A →* B) (b : B),\n      ∃! lift : Monoid.Coprod A (Multiplicative ℤ) →* B,\n        lift.comp Monoid.Coprod.inl = f ∧ lift (Monoid.Coprod.inr (Multiplicative.ofAdd 1)) = b) ∧\n    (∀ (R A B : Type) [Ring R] [AddCommGroup A] [AddCommGroup B]\n      [Module R A] [Module R B] (f : A →ₗ[R] B) (b : B),\n      ∃! lift : A × R →ₗ[R] B,\n        lift.comp (LinearMap.inl R A R) = f ∧ lift (0, 1) = b)",
+  "solution": {
+    "problem_id": "mo-365809",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193455",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:15.594051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:57Z"
+}

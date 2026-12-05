@@ -1,0 +1,37 @@
+{
+  "id": "mo-316655",
+  "title": "Immersions of locally ringed spaces and locally closed image",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316655",
+  "module": "OMAStatements.S_mo_316655",
+  "file": "statements/mo-316655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\to Y$ be a morphism of locally ringed spaces. In this MSE answer, the first definition below is suggested.\n\n• Say $f:X\\to Y$ is an $R$-immersion of locally ringed spaces if it's a topological embedding and for all $x\\in X$, the canonical homomorphism $O_{Y, f(x)}\\to O_{X,x}$ is surjective.\n\n• Görtz & Wedhorn define $f$ to be an immersion (of schemes, but still) if it's a topological embedding with locally closed image and for all $x\\in X$, the canonical homomorphism $O_{Y, f(x)}\\to O_{X,x}$ is surjective.\n\n• Stacks defines $f$ to be an immersion if it's locally closed, i.e a closed immersion followed by an open immersion.\n\nFollowing the stacks project's definition of immersion (3), the linked answer, this comment, and this comment, make the following assertions.\n\n• An $R$-immersion is an immersion iff it's locally of finite type.\n\n• $R$-immersions are stable under base change.\n\n• An $R$-immersion is an immersion iff its image is locally closed.\n\nQuestion. How to prove assertion 3?\n\nI ask because in the $C^p$ category, the fact $C^p$ embeddings have locally closed image is a consequence of the local structure of constant rank maps, and for nice schemes I think this follows …",
+  "lean": "theorem main : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsPreimmersion f →\n    ((∃ (Z : Scheme.{u}) (i : X ⟶ Z) (j : Z ⟶ Y),\n      IsClosedImmersion i ∧ IsOpenImmersion j ∧ i ≫ j = f) ↔\n      IsLocallyClosed (Set.range f))",
+  "solution": {
+    "problem_id": "mo-316655",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193485",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:15.074958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:01Z"
+}

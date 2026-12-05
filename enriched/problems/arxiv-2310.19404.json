@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.19404",
+  "title": "The Morse index of quartic minimal hypersurfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.19404",
+  "module": "OMAStatements.S_arxiv_2310_19404",
+  "file": "statements/arxiv-2310.19404.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.19404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While the Morse index and nullity have been calculated for all such hypersurfaces having $g = 1,2,3$, it has remained an open problem to compute these quantities for any of those with $g = 4$ or $6$.\n\nThe homogeneous minimal hypersurfaces in $S^n$ have $g = 1,2,3,4$, or $6$ distinct (constant) principal curvatures. While the Morse index and nullity have been calculated for all such hypersurfaces having $g = 1,2,3$, it has remained an open problem to compute these quantities for any of those with $g = 4$ or $6$. In this paper, we calculate the Morse index and nullity of two homogeneous minimal hypersurfaces in $S^n$ with $g = 4$. Moreover, we observe that their Laplace spectra contain irrational eigenvalues that are not expressible in radicals.",
+  "lean": "theorem main : ∀ k : ℕ,\n    LinearIndependent ℝ (fun (j : Fin (k + 1)) (t : ℝ) =>\n      Real.sin t ^ (j : ℕ) * Real.cos t ^ (k - (j : ℕ)))",
+  "solution": {
+    "problem_id": "arxiv-2310.19404",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193400",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:13.769236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:04Z"
+}

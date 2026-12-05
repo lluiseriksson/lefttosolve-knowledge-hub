@@ -1,0 +1,37 @@
+{
+  "id": "mo-472038",
+  "title": "How wild is the maximal ideal space of the Fourier-Stieltjes algebra of the real line?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472038",
+  "module": "OMAStatements.S_mo_472038",
+  "file": "statements/mo-472038.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Fourier-Stieltjes algebra of $\\mathbb R$ is the set of all sufficiently nice measures on $\\mathbb R$. The vector product is convolution of measures. By identifying each measure with its Fourier transform we can treat the algebra as the space $F$ of functions of the form\n\n$$x \\mapsto \\int e^{-i \\lambda x} d \\mu(\\lambda)$$\n\nas $\\mu$ ranges over the set of allowed measures.\n\nThe maximal ideal space is the set of all multiplicative linear functionals $F \\to \\mathbb C$. One simple class of functionals are obtained by taking a homomorphism $\\phi: \\mathbb R \\to \\mathbb C$ and sending\n\n$$\\int e^{-i \\lambda x} d \\mu(\\lambda) \\mapsto \\int \\phi(-\\lambda) d \\mu (\\lambda)$$\n\nIt is straightforward to see this functional is linear. It is well-defined because the Fourier transform is invertible. To see the function is multiplicative we must check\n\n$$\\left ( \\int e^{-i \\lambda x} d \\mu(\\lambda)\\right) \\left( \\int e^{-i \\lambda' x} d \\nu(\\lambda')\\right) $$ $$ = \\int \\int e^{-i (\\lambda+\\lambda') x} d \\mu(\\lambda) d \\nu(\\lambda') $$\n\n$$ = \\int e^{-i \\lambda x} d (\\mu*\\nu)(\\lambda) \\mapsto \\int \\phi(-\\lambda) d (\\mu*\\nu)(\\lambda) $$\n\n$$ = \\int \\int \\phi(-(\\lambda+\\lambda')) d \\mu(\\lambda) d \\nu …",
+  "lean": "theorem main : ∀ U : Ultrafilter ℝ, (U : Filter ℝ) ≤ cocompact ℝ → ∃ L : F →ₐ[ℂ] ℂ, (∀ f : F, Tendsto (f : ℝ → ℂ) U (𝓝 (L f))) ∧ (∀ (f : F) (g : ℝ → ℂ), (∀ w, f.val w = ∫ v, Real.fourierChar (-(v*w)) • g v) → L f = 0)",
+  "solution": {
+    "problem_id": "mo-472038",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-472038.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:42.668793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:59Z"
+}

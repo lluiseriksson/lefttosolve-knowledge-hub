@@ -1,0 +1,37 @@
+{
+  "id": "mo-307402",
+  "title": "Is there any efficient solution of the matrix equation AXB + (AXB)' + cX = D",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/307402",
+  "module": "OMAStatements.S_mo_307402",
+  "file": "statements/mo-307402.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307402.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to find the symmetric solution $X\\in \\mathbb{R}^{p\\times p}$ of following matrix equation: \n\n$AXB + (AXB)^T + cX = D$\n\nwhere $A,B\\in \\mathbb{R}^{p\\times p}$ are symmetric positive definite matrix, and $D\\in \\mathbb{R}^{p\\times p}$ will also be symmetric.\n\ne.g. \n\n• if $c=0$ and one of $A$ or $B$ equals identity matrix $I$, we call this equation Sylvester Equation, and have closed form solution using SVD.\n\n• The existence and uniqueness of the solution can be proved under the condition that $\\beta_i\\alpha_j + \\alpha_i\\beta_j + c \\neq 0$ for all $i,j=1,\\cdots ,p$ where $\\alpha_i$ and $\\beta_i$ are eigenvalue of $A,B$ respectively.\n\nCurrently, I can't find closed form solution of this equation when $A,B,D$ are arbitrary matrix. It seems like the only way to solve it is transforming this equation into linear equation using kronecker product \n\n$(B\\otimes A + A\\otimes B + cI)Vec(X) = Vec(D)$\n\nand solve this problem using conjugate gradient descent naively. \nbut it's computational unafforfable when the size $p$ is relative large, since we need to solve a $p^2 \\times p^2$ problem.\n\nWhat if we take advantage of the special structure of the matrix? e.g. $X$ is a symmetric matrix …",
+  "lean": "theorem main : forall (n : Nat) (A B D X0 : Mat n) (a alpha b beta c : Real),\n    0 < a -> a <= alpha -> 0 < b -> b <= beta -> bounds n A a alpha ->\n    bounds n B b beta -> symm n D -> symm n X0 -> 0 < 2*a*b+c ->\n    let mu := 2*a*b+c\n    let M := 2*alpha*beta+c\n    exists X : Mat n, symm n X /\\ op n A B c X = D /\\\n      (forall Y : Mat n, symm n Y -> op n A B c Y = D -> Y = X) /\\\n      forall t : Nat, symm n (iterate n A B D X0 c (2/(mu+M)) t) /\\\n        frob n (iterate n A B D X0 c (2/(mu+M)) t - X) <=\n          ((M-mu)/(M+mu))^t * frob n (X0-X)",
+  "solution": {
+    "problem_id": "mo-307402",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193554",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:16:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:54Z"
+}

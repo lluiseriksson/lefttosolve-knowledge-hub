@@ -1,0 +1,36 @@
+{
+  "id": "mo-342521",
+  "title": "Local complete intersection on a smooth variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/342521",
+  "module": "OMAStatements.S_mo_342521",
+  "file": "statements/mo-342521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth variety and let $x_{1},\\ldots,x_{k}$ be general points. Let $T:=<T_{x_{1}}X,\\ldots,T_{x_{k}}X>$ be the join of the tangent spaces at the points $x_{1},\\ldots,x_{k}$. If we know that $T\\cap X$ has only isolated singularities in an open neighborhood of $x_{1},\\ldots,x_{k}$, is it true that $T\\cap X$ is a local complete intersection?",
+  "lean": "theorem main : ∀ f : Fin 3 → R,\n  (∀ p q : Fin 2 → ℂ, (∀ i, eval q (rems f p i) = 0) → q = p) →\n  ∃ (p : Fin 2 → ℂ) (d : R) (A : Matrix (Fin 3) (Fin 2) R) (B : Matrix (Fin 2) (Fin 3) R),\n    eval p d ≠ 0 ∧ ∀ i, d * rems f p i = ∑ j, (A * B) i j * rems f p j",
+  "solution": {
+    "problem_id": "mo-342521",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-342521.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:08:32.643036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:04Z"
+}

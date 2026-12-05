@@ -1,0 +1,37 @@
+{
+  "id": "mo-292280",
+  "title": "Prove a certain function maps to upper half plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292280",
+  "module": "OMAStatements.S_mo_292280",
+  "file": "statements/mo-292280.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292280.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $M$ is a bounded self-adjoint operator on space of complex valued functions on the real line $S_1=L^2(\\mathbb{R},a(x)dx)$, where $a(x)$ is a nice real positive analytical function ( I have in mind a decaying exponential weight). All inner products written below are taken to be on $S_1$.\n\nAlso consider the space of real valued functions on the real line $S_2=L^2_{\\mathbb{R}}(\\mathbb{R},a(x)dx)$\n\nLet $R(\\lambda)=(M-\\lambda I)^{-1}$.\n\nIt is standard fact that for any $f$ in $S_1$ (and hence, also for any $f$ in $S_2$), we have the \n\n$A(\\lambda)=\\langle R(\\lambda)f,f\\rangle$ maps $\\lambda$ from upper half plane to upper half plane.\n\nMy question is:\n\n1). SPECIFIC CASE: Suppose $f$ is taken to be in $S_2$. Then under what conditions can we claim that :\n\n$B(\\lambda)=\\langle R(\\lambda)f,f^3\\rangle$ also maps $\\lambda$ from upper half plane to upper half plane.\n\nThe motivation is that I find numerically the spectrum of a perturbed operator to be real. If I do a expansion for eigenvalues in terms of the resolvent $R$, I get the term like B. If one can prove B has the desired properties, it can be used to prove the spectrum is real.\n\n2). GENERAL CASE: Now suppose we have two …",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (M P : H →L[ℂ] H), IsSelfAdjoint M → Commute P M →\n      ∀ (f g : H), g = P.adjoint (P f) → P f ≠ 0 →\n      ∀ z : ℂ, 0 < z.im →\n        let u := (-resolvent M z) f\n        (M - z • (1 : H →L[ℂ] H)) u = f ∧\n          (⟪g, u⟫_ℂ).im = z.im * ‖P u‖ ^ 2 ∧\n          0 < (⟪g, u⟫_ℂ).im",
+  "solution": {
+    "problem_id": "mo-292280",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193563",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:16:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:06Z"
+}

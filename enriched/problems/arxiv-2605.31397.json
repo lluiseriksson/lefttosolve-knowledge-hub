@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.31397",
+  "title": "Constant mean curvature surfaces in the sub-Lorentzian Heisenberg group",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.31397",
+  "module": "OMAStatements.S_arxiv_2605_31397",
+  "file": "statements/arxiv-2605.31397.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.31397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Written as a two-sheeted graph over the exterior of a future hyperbola, this family is a natural sub-Lorentzian analogue of the Pansu bubbles and leads us to conjecture that it gives the isoperimetric maximisers in the sub-Lorentzian Heisenberg group.\n\nWe study constant horizontal mean curvature surfaces in the sub-Lorentzian Heisenberg group. We derive the first-variation formula for horizontal area under volume-preserving radial variations and show that smooth isoperimetric candidates have constant horizontal mean curvature away from the characteristic set. We then give a complete classification of smooth boost-symmetric constant mean curvature surfaces: their characteristic sets, causal behaviour, and ambient sub-Lorentzian isometry classes. From this classification, we single out a family of smooth, acausal, boost-symmetric surfaces with nonzero constant mean curvature. Written as a two-sheeted graph over the exterior of a future hyperbola, this family is a natural sub-Lorentzian analogue of the Pansu bubbles and leads us to conjecture that it gives the isoperimetric maximisers in the sub-Lorentzian Heisenberg group.",
+  "lean": "theorem main : ∀ c d v : ℝ,\n    timedRotation v '' Set.range (surface c d) = Set.range (surface c (-d))",
+  "solution": {
+    "problem_id": "arxiv-2605.31397",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193429",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T12:13:15.039462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-254784",
+  "title": "Does a \"symbolically elliptic\" sequence of operators have an analytic index?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/254784",
+  "module": "OMAStatements.S_mo_254784",
+  "file": "statements/mo-254784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does a symbolically elliptic sequence of differential operators have an analytic index? cohomology? For example, is there any concrete meaning of the Todd genus of an almost complex manifold in terms of the Dolbeault operator?\n\nConsider a smooth manifold $M$ with vectors bundles $E_0$, $E_1$ and a linear differential operator $D\\colon C^\\infty(E_0)\\to C^\\infty(E_1)$ on their sections. The (principal) symbol $\\sigma(D)$ of the degree $n$ operator is the leading term, ie, considered modulo operators of lower degrees. It can be interpreted as a vector bundle map from $E_0$ to $E_1$, not on $M$, but on its cotangent bundle, $\\sigma(D)\\in\\Gamma(T^*M; Hom(E_0,E_1))$. Varying over the cotangent space at a particular point of $M$, it is homogeneous of degree $n$. Thus the symbol is zero along the zero section $M\\subset T^*M$. The operator $D$ is elliptic if the symbol is an isomorphism of bundles away from the zero section.\n\nAn elliptic operator on a closed manifold is Fredholm, with finite dimensional kernel and cokernel. The index of a Fredholm operator is the difference between the dimensions of the kernel and cokernel. The index is a robust invariant. The index of a continuous family …",
+  "lean": "theorem main :\n    (∀ ξ : ℝ, ξ ≠ 0 → Function.Injective (fun z : ℂ => ((ξ : ℂ)*z,(0 : ℂ))) ∧\n      (∀ u v : ℂ, (ξ : ℂ)*v = 0 ↔ ∃ z : ℂ, (u,v) = ((ξ : ℂ)*z,0)) ∧ Function.Surjective (fun p : ℂ × ℂ => (ξ : ℂ)*p.2)) ∧\n    (∃ f g, Null 0 f g ∧ f ≠ 0) ∧ (∀ f g, Null (1/2) f g → f = 0 ∧ g = 0)",
+  "solution": {
+    "problem_id": "mo-254784",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-254784.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:06:32.553395+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:48Z"
+}

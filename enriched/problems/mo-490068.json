@@ -1,0 +1,36 @@
+{
+  "id": "mo-490068",
+  "title": "Adjunction with a degree structure a la Galois correspondence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/490068",
+  "module": "OMAStatements.S_mo_490068",
+  "file": "statements/mo-490068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In classical Galois theory one studies Galois correspondence $(G_\\bullet(E),\\mathrm{Fix})$ between intermediate extensions of certains field extension $K \\le E$ and subgroups of the Galois group $G_K(E)$. This is a structure, which is slightly richer then usual Galois connection, in the sense that it has a degree operators $[\\bullet:\\bullet]$ with an image in extended natural numbers, defined both for fields and groups. The key property of the degree operator is:\n\n• functoriality: If $F \\le F' \\le F''$ then $[F:F''] = [F:F'][F':F'']$\n\n• Degree Bound : $[F:F'] \\ge [G_{F'}(E) : G_F(E)]$\n\n• Reflection of isomorphism: $[F:F'] = 1$ iff $F = F'$\n\nand the same properties for groups. Here I prefer to view extended natural numbers $\\mathbb{N}_+ = \\mathbb{N} \\cup \\{\\infty\\}$ as a monoid category with one object, elements themselves as 1-morphisms, multiplication as composition of 1-morphisms and the order relation gives rise to 2-morphism.\n\nMain question: It is a well known fact, that any Galois Connection is just an adjunction of posets. So, I'm wondering, if there is a meaningful way to generalize the concept of degree described above to an arbitrary adjunction $\\mathcal{D} \\leftarrow …",
+  "lean": "theorem main : ∀ {C D : Type*} [Category C] [Category D] {F : C ⥤ D} {G : D ⥤ C}\n    (A : F ⊣ G) (I : Degree C) (J : Degree D),\n    (∀ {X Y : C} (f : X ⟶ Y), J.val (F.map f) ≤ I.val f) →\n    (∀ {X Y : D} (f : X ⟶ Y), I.val (G.map f) ≤ J.val f) →\n    (∀ {X Y : C} (f : X ⟶ Y), IsIso (A.unit.app X) → IsIso (A.unit.app Y) →\n      J.val (F.map f) = I.val f) ∧\n    (∀ {X Y : D} (f : X ⟶ Y), IsIso (A.counit.app X) → IsIso (A.counit.app Y) →\n      I.val (G.map f) = J.val f)",
+  "solution": {
+    "problem_id": "mo-490068",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-490068.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:11:04.137104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:58Z"
+}

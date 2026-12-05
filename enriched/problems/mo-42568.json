@@ -1,0 +1,36 @@
+{
+  "id": "mo-42568",
+  "title": "localization at central maximal ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/42568",
+  "module": "OMAStatements.S_mo_42568",
+  "file": "statements/mo-42568.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If M is a maximal ideal of Z(R), the center of a ring with identity R, and R_M, the localization of R at M, is a commutative field, what can we say about R?\n\nMy guess is that we can's say that much because even for a commutative ring R, the only thing I can say is that for every x in M there exists some y in R\\M such that xy = 0. \n\nLet me put a condition on R: suppose that R is von Neumann regular, that is for every r in R there exists some s in R such that r = rsr. If R_M is a commutative field for some maximal ideal M of Z(R), what can we say about R?",
+  "lean": "theorem main : (∀ {R K : Type} [Ring R] [Field K] (S : Submonoid R) [OreLocalization.OreSet S],\n    Nonempty (OreLocalization S R ≃+* K) →\n      ∀ a b : R, ∃ s : S, (s : R) * (a * b - b * a) = 0) ∧\n(∃ (m : Ideal (Subring.center (ℝ × ℍ[ℝ]))) (j : (ℝ × ℍ[ℝ]) →+* ℝ),\n    m.IsMaximal ∧ CentralLocalization m j ∧\n    (∀ r : ℝ × ℍ[ℝ], ∃ s : ℝ × ℍ[ℝ], r * s * r = r) ∧\n    ∃ a b : ℝ × ℍ[ℝ], a * b ≠ b * a)",
+  "solution": {
+    "problem_id": "mo-42568",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193564",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:16:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:25:06Z"
+}

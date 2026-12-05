@@ -1,0 +1,36 @@
+{
+  "id": "mo-67131",
+  "title": "Dimension of Lie group embedding",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67131",
+  "module": "OMAStatements.S_mo_67131",
+  "file": "statements/mo-67131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact Lie group of dimension $n$. Then we can embed $G$ (topologically) into a connected compact Lie group $H$. (One may choose $H=U(m)$, the unitary group, for example.)\n\nThe question is: Are there are any (non trivial) lower bounds on the dimensions of possible groups $H$? (In the case $H=U(m)$, how compares a minimal $m$ to $n$?)\n\nIf for arbitrary compact Lie groups $G$ such an answer seems not possible, are there subclasses of the class of compact Lie groups, where one can obtain lower bounds in the above sense? (The class of connected groups excluded...)\n\nI imagine some bounds, which for example may utilize the number of components, the rank of $G$, or other Lie group data. But as I am not so experienced with Lie groups my imagination might prove unrealistic.",
+  "lean": "theorem main : ∀ (r m : ℕ) (f : (Fin r → Equiv.Perm (Fin 3)) →* Matrix.unitaryGroup (Fin m) ℂ), Function.Injective f → r ≤ m * m",
+  "solution": {
+    "problem_id": "mo-67131",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-67131.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:11:27.8716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:24:46Z"
+}
