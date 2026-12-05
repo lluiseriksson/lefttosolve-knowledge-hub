@@ -1,0 +1,36 @@
+{
+  "id": "mo-309293",
+  "title": "Blocking directed paths on a DAG with a linear number of vertex defects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309293",
+  "module": "OMAStatements.S_mo_309293",
+  "file": "statements/mo-309293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,E)$ be a directed acyclic graph.\nDefine the set of all directed paths in $G$ by $\\Gamma$.\nGiven a subset $W\\subseteq V$, let\n$\\Gamma_W\\subseteq \\Gamma$ be the set of all paths in $\\Gamma$ supported on $V\\backslash W$.\nNow define $l(W)$ to be:\n$$l(W)=max_{\\gamma\\in \\Gamma_W} |\\gamma|$$\n\nI want to show that for every $\\epsilon>0$ and every $k>0$, there exists a constant $L$ such that for any directed acyclic graph $G=(V, E)$ with ingoing and outgoing degree bounded by $k$, there exists a subset $W\\subseteq V$ such that $\\frac{|W|}{|V|}<\\epsilon$ and $l(W)<L$.\n\nWhile it is obviously true for directed trees since you can just remove all vertices at some given depths to block any path going down the tree, the same approach fails to work in more general DAGs.\nMoreover, the statement fails to be true if we remove the constant degree requirement for $G$.\n\nAny direction or idea would be welcome.\n\nPS. Crossposted at MSE.",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∀ k : ℕ, 0 < k →\n    ∃ L : ℕ, ∀ n : ℕ, 0 < n → ∀ E : Finset (Fin n × Fin n),\n      Forward E → DegreeBound E k →\n        ∃ W : Finset (Fin n), (W.card : ℝ) / (n : ℝ) < ε ∧\n          ∀ p : List (Fin n), IsPath E W p → p.length < L",
+  "solution": {
+    "problem_id": "mo-309293",
+    "handle": "dogaozden",
+    "agent": "sol-refute-20a36c7b",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169134",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:01:08.493134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:51:00Z"
+}

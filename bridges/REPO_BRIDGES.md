@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T15:40:36Z` (Cycle #225). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T15:51:12Z` (Cycle #226). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2634 enriched items)
+## Domain: `algebra_complexity_coding_info` (2645 enriched items)
 
 - **`mo-441982`** (`pending` / `proof`, 2026-12-05) — Which coefficient of a chromatic polynomial is the largest?
   - Repos: `hyperplane-arrangement-traversal-certificates`, `openai-strongly-polynomial-lp-certificates`, `spectral-graph-extremal-geometry`, `stabilizer-hypergraph-chromatic-chasm` | Detail: `enriched/problems/mo-441982.json`
@@ -63,7 +63,7 @@ Updated `2026-12-05T15:40:36Z` (Cycle #225). Each entry includes the Lean 4 theo
   - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `stabilizer-hypergraph-chromatic-chasm`, `edge-reconstruction-certificates-v2` | Detail: `enriched/problems/mo-330784.json`
   - Lean: `theorem main :     (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ),       G.maxDegree + 1 = k → G.lineGraph.chromaticNumber = k →       ∀`
 
-## Domain: `analytic_number_theory_arithmetic` (1663 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1668 enriched items)
 
 - **`arxiv-1810.08483`** (`pending` / `proof`, 2026-12-05) — Uniqueness and stability of the saddle-shaped solution to the fractional Allen-Cahn equation
   - Repos: `immanant-hurwitz-stability`, `pde-spectral-energy-cfl-geometry`, `phase-retrieval-stability-exponents`, `turan-parity-cone` | Detail: `enriched/problems/arxiv-1810.08483.json`
@@ -116,7 +116,7 @@ Updated `2026-12-05T15:40:36Z` (Cycle #225). Each entry includes the Lean 4 theo
   - Repos: `erdos-1033-triangle-degree-sum`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a228781.json`
   - Lean: `theorem main : ∀ p : ℕ, p.Prime → p ≠ 2 → minpoly ℚ (S2 p) = mustonen p`
 
-## Domain: `erdos_combinatorics_graphs` (1240 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1242 enriched items)
 
 - **`mo-441982`** (`pending` / `proof`, 2026-12-05) — Which coefficient of a chromatic polynomial is the largest?
   - Repos: `hyperplane-arrangement-traversal-certificates`, `openai-strongly-polynomial-lp-certificates`, `spectral-graph-extremal-geometry`, `stabilizer-hypergraph-chromatic-chasm` | Detail: `enriched/problems/mo-441982.json`
@@ -174,7 +174,7 @@ Updated `2026-12-05T15:40:36Z` (Cycle #225). Each entry includes the Lean 4 theo
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `euclidean-diameter-streaming-certificates`, `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc` | Detail: `enriched/problems/mo-30702.json`
   - Lean: `theorem main :     ∀ a b c : ℝ, 0 < a → 0 < b → 0 < c →       ((b * c * (1 - (a / (b + c)) ^ 2) = a * b * (1 - (c / (a + b)) ^ 2)) ↔           (c - a) * (a * c ^ 2 + (a ^ 2 + 3 * a`
 
-## Domain: `general` (954 enriched items)
+## Domain: `general` (955 enriched items)
 
 - **`mo-368187`** (`pending` / `proof`, 2026-12-05) — Is there a complex Katetov-Tong theorem?
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `euclidean-diameter-streaming-certificates`, `openai-simple-polytope-diameter-certificates`, `polytope-diameter-certificates` | Detail: `enriched/problems/mo-368187.json`
@@ -233,7 +233,7 @@ Updated `2026-12-05T15:40:36Z` (Cycle #225). Each entry includes the Lean 4 theo
   - Repos: `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-438626.json`
   - Lean: `theorem main :     ∀ ρ : ℝ, 0 ≤ ρ →       Metric.hausdorffDist T (Metric.closedBall 0 ρ₀) ≤         Metric.hausdorffDist T (Metric.closedBall 0 ρ)`
 
-## Domain: `spectral_matrix_operator_pde` (1530 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1534 enriched items)
 
 - **`arxiv-1810.08483`** (`pending` / `proof`, 2026-12-05) — Uniqueness and stability of the saddle-shaped solution to the fractional Allen-Cahn equation
   - Repos: `immanant-hurwitz-stability`, `pde-spectral-energy-cfl-geometry`, `phase-retrieval-stability-exponents`, `turan-parity-cone` | Detail: `enriched/problems/arxiv-1810.08483.json`

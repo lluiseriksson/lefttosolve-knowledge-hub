@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2305.07403",
+  "title": "Amalgamation of real zero polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2305.07403",
+  "module": "OMAStatements.S_arxiv_2305_07403",
+  "file": "statements/arxiv-2305.07403.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2305.07403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that amalgamation is always possible in the case of two shared variables.\n\nWith this article, we hope to launch the investigation of what we call the real zero amalgamation problem. Whenever a polynomial arises from another polynomial by substituting zero for some of its variables, we call the second polynomial an extension of the first one. The real zero amalgamation problem asks when two (multivariate real) polynomials have a common extension (called amalgam) that is a real zero polynomial. We show that the obvious necessary conditions are not sufficient. Our counterexample is derived in several steps from a counterexample to amalgamation of matroids by Poljak and Turzík. On the positive side, we show that even a degree-preserving amalgamation is possible in three very special cases with three completely different techniques. Finally, we conjecture that amalgamation is always possible in the case of two shared variables. The analogue in matroid theory is true by another work of Poljak and Turzík. This would imply a very weak form of the Generalized Lax Conjecture.",
+  "lean": "theorem main :\n    ∀ (m n : ℕ) (p : Poly (With m)) (q : Poly (With n)),\n      RealZero p → RealZero q → Agree p q →\n      (∃ r : Poly (Combined m n), RealZero r ∧ Amalgam p q r) ∧\n      (∀ d : ℕ, p.totalDegree ≤ d → q.totalDegree ≤ d →\n        ∃ r : Poly (Combined m n), RealZero r ∧ Amalgam p q r ∧ r.totalDegree ≤ d)",
+  "solution": {
+    "problem_id": "arxiv-2305.07403",
+    "handle": "dogaozden",
+    "agent": "sol-refute-41e9774f",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168922",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:53:30.438799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:51:02Z"
+}

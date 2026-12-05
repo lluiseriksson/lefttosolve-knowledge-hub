@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-05T15:40:36Z",
-  "cycle": 225,
-  "count": 5625,
+  "updated_utc": "2026-12-05T15:51:12Z",
+  "cycle": 226,
+  "count": 5640,
   "items": [
     {
       "problem_id": "arxiv-1810.08483",
@@ -63817,6 +63817,40 @@
       "priority_score": 132
     },
     {
+      "problem_id": "mo-478653",
+      "title": "Exponential sums over a linear subspace",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:31:53.006725+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-478653.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_478653",
+      "proofFile": "proofs/mo-478653.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (S : Submodule (ZMod 2) (Fin n → ZMod 2))\n      (q : QuadraticForm (ZMod 2) (Fin n → ZMod 2)),\n      quadraticSum (q.comp S.subtype) ^ 2 =\n        (Nat.card S : ℤ) * radicalSum (q.comp S.subtype)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "openai-strongly-polynomial-lp-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-459060",
       "title": "Max-cut from Laplacian",
       "outcome": "pending",
@@ -63852,6 +63886,39 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-392878",
+      "title": "Hurwitz–Radon problem for $ \\mathbb{Q} ^{n} $",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:31:50.126793+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-392878.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_392878",
+      "proofFile": "proofs/mo-392878.lean",
+      "lean_preview": "theorem main : IsGreatest HRSet 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "jacobi-christoffel-toda-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "immanant-hurwitz-stability"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-297680",
       "title": "A question on direct limits of rings, and descent of ideals",
       "outcome": "pending",
@@ -63884,6 +63951,46 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2605.29186",
+      "title": "Modal-Rectification-Based Directional Edge Diffusion for Cartesian Convection--Diffusion Problems",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T00:31:40.597412+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/arxiv-2605.29186.lean",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2605_29186",
+      "proofFile": "proofs/arxiv-2605.29186.lean",
+      "lean_preview": "theorem main : ∀ (m : ℕ), 2 ≤ m → ∀ (p : Parameters),\n    0 < p.diffusion → 0 < p.delta → 0 ≤ p.gammaMin →\n    p.gammaMin ≤ p.gammaMax → 1 ≤ p.kappa →\n    ∀ (s : ℝ → ℝ), MonotoneOn s (Set.Ici 0) → (∃ L, LipschitzOnWith L s (Set.Ici 0)) → s 0 = 0 →\n    (∀ t ≥ 0, s t ∈ Set.Icc 0 1) →\n    ∀ (f u v : Gr",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "fourier",
+        "ideal",
+        "lipschitz",
+        "monotone",
+        "operator",
+        "positive semidefinite"
+      ],
+      "matched_repos": [
+        "paper151-sharp-low-degree-spectral-tests",
+        "immanant-hurwitz-stability",
+        "quantum-hedetniemi-operator-calculus",
+        "constructive-approximation-extremals",
+        "higher-dim-sparse-rulers",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 142
     },
     {
       "problem_id": "arxiv-2007.01660",
@@ -63921,6 +64028,37 @@
       ],
       "top_repo_score": 12,
       "priority_score": 127
+    },
+    {
+      "problem_id": "mo-433260",
+      "title": "Baer involutions fixing the same plane",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:29:44.369548+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180715#proofs/mo-433260.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_433260",
+      "proofFile": "proofs/mo-433260.lean",
+      "lean_preview": "theorem main :\n    ∃ q : ℕ, 2 ≤ q ∧\n      ∃ (big : Inc (size (q^2))) (small : Inc (size q))\n        (points lines : Fin (size q) → Fin (size (q^2)))\n        (σ α : Equiv.Perm (Fin (size (q^2)))),\n        isPlane big ∧ isPlane small ∧ Function.Injective points ∧ Function.Injective lines ∧\n        (∀ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "dense-sidon-projective-barriers",
+        "equiangular-lines-dim18-20-certificates",
+        "mathlib-plane-tree-catalan",
+        "real-equiangular-lines-18-20-certificates",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-304295",
@@ -64012,6 +64150,96 @@
       "priority_score": 78
     },
     {
+      "problem_id": "mo-144892",
+      "title": "Product of Topological Measure Spaces",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T00:07:49.465788+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169398",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_144892",
+      "proofFile": "proofs/mo-144892.lean",
+      "lean_preview": "theorem main : ∀ (A : Type) (X : A → Type) [∀ a, TopologicalSpace (X a)]\n    [∀ a, CompactSpace (X a)] [∀ a, T2Space (X a)] [∀ a, MeasurableSpace (X a)]\n    [∀ a, BorelSpace (X a)] (μ : ∀ a, Measure (X a)),\n    (∀ a, IsProbabilityMeasure (μ a) ∧ (μ a).Regular ∧ UnifRegular (μ a)) →\n    letI : Measur",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "hausdorff-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "respaldo-hausdorff-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "oeis-a324274",
+      "title": "A324274: a(n) is the number of squares visited by a single pawn move for an even square and a double pawn move for an odd square on a diago",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:07:47.842213+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169358",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a324274",
+      "proofFile": "proofs/oeis-a324274.lean",
+      "lean_preview": "theorem main : Infinite (1, 0) ∧\n    ∀ p : Square, Infinite p →\n      ∃ t : ℕ, squareAt p t = some (1, 0) ∧\n        (∀ n < t, ∀ x : ℕ, squareAt p n ≠ some (x, 0)) ∧\n        ∀ n, squareAt p (t + n) = squareAt (1, 0) n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "turan-even-mod3"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
+    },
+    {
+      "problem_id": "mo-433894",
+      "title": "Epimorphisms and quotients in Sch versus $\\mathrm{Sh}(\\mathrm{Ring}^{\\mathrm{op}},\\mathrm{Zar})$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:07:45.960639+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169340",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_433894",
+      "proofFile": "proofs/mo-433894.lean",
+      "lean_preview": "theorem main :\n    ∃ (X Y : Scheme.{0}) (f : X ⟶ Y), Epi f ∧\n      ¬ (∀ T : Scheme.{0}, IsAffine T →\n        ∀ (g : T ⟶ Y) (t : T),\n          ∃ (U : Scheme.{0}) (j : U ⟶ T) (u : U) (s : U ⟶ X),\n            IsAffine U ∧ IsOpenImmersion j ∧ j u = t ∧ s ≫ f = j ≫ g)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "arxiv-1902.00612",
       "title": "Gallai-Ramsey numbers for rainbow paths",
       "outcome": "pending",
@@ -64047,6 +64275,69 @@
       ],
       "top_repo_score": 8,
       "priority_score": 121
+    },
+    {
+      "problem_id": "oeis-a306759",
+      "title": "A306759: Decimal expansion of the sum of reciprocals of Brazilian primes, also called the Brazilian primes constant.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:01:08.727429+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169187",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a306759",
+      "proofFile": "proofs/oeis-a306759.lean",
+      "lean_preview": "theorem main :\n    (GoormaghtighConjecture →\n      (∀ p : ℕ, (p.Prime ∧ IsTwiceBrazilian p) ↔ p = 31 ∨ p = 8191) ∧\n      Nat.digits 5 31 = List.replicate 3 1 ∧\n      Nat.digits 2 31 = List.replicate 5 1 ∧\n      Nat.digits 90 8191 = List.replicate 3 1 ∧\n      Nat.digits 2 8191 = List.replicate 13 1) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-309293",
+      "title": "Blocking directed paths on a DAG with a linear number of vertex defects",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T00:01:08.493134+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169134",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_309293",
+      "proofFile": "proofs/mo-309293.lean",
+      "lean_preview": "theorem main : ∀ ε : ℝ, 0 < ε → ∀ k : ℕ, 0 < k →\n    ∃ L : ℕ, ∀ n : ℕ, 0 < n → ∀ E : Finset (Fin n × Fin n),\n      Forward E → DegreeBound E k →\n        ∃ W : Finset (Fin n), (W.card : ℝ) / (n : ℝ) < ε ∧\n          ∀ p : List (Fin n), IsPath E W p → p.length < L",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "hypercube-vertex-q3",
+        "hypercube-vertex-q4-q5",
+        "spectral-graph-extremal-geometry",
+        "biased-graph-lorentzian-wall-chasm",
+        "curved-gauge-trickling-down"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "arxiv-2503.23286",
@@ -64114,6 +64405,41 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-157451",
+      "title": "How fast does the Heat equation with boundary condition $\\frac{\\partial u}{\\partial \\vec{n}}=u^2$ decay?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:56:38.975337+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168970",
+      "fields": [
+        "Probability",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_157451",
+      "proofFile": "proofs/mo-157451.lean",
+      "lean_preview": "theorem main : ∀ (X : Type u) [MeasurableSpace X] (μ σ : Measure X)\n    [IsFiniteMeasure μ] [IsFiniteMeasure σ] (u q : ℝ → X → ℝ),\n    HeatFlow μ σ u q →\n    (∃ a > 0, ∃ S : Set X, MeasurableSet S ∧ 0 < μ.real S ∧\n      ∀ x ∈ S, a ≤ u 0 x) →\n    ¬ ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ t ≥ 0, ∀ x, u t x ≤ C *",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "polynomial-heat-collapse",
+        "pde-semigroup-robin-blowup-timestepping",
+        "complex-polynomial-szego-mahler-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-326843",
       "title": "Calculation of Dynkin operator on free Lie rings",
       "outcome": "pending",
@@ -64148,6 +64474,136 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-336050",
+      "title": "Triangle $X'\\to X\\to X''\\to\\Sigma X'$ splits if $X\\simeq X'\\oplus X''$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:53:31.244572+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168927",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_336050",
+      "proofFile": "proofs/mo-336050.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] [HasDerivedCategory (ModuleCat.{0} R)]\n      (T : Triangle (DerivedModules R)), T ∈ distTriang (DerivedModules R) →\n      IsPerfect T.obj₁ → IsPerfect T.obj₂ → IsPerfect T.obj₃ →\n      Nonempty (T.obj₂ ≅ T.obj₁ ⊞ T.obj₃) → T.mor₃ = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "higher-dim-sparse-rulers",
+        "coding-discrete-information-geometry",
+        "extension-complexity-cartesian-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "null-cone-gravity-sharp-resummation-tauberian"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2305.07403",
+      "title": "Amalgamation of real zero polynomials",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T23:53:30.438799+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168922",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2305_07403",
+      "proofFile": "proofs/arxiv-2305.07403.lean",
+      "lean_preview": "theorem main :\n    ∀ (m n : ℕ) (p : Poly (With m)) (q : Poly (With n)),\n      RealZero p → RealZero q → Agree p q →\n      (∃ r : Poly (Combined m n), RealZero r ∧ Amalgam p q r) ∧\n      (∀ d : ℕ, p.totalDegree ≤ d → q.totalDegree ≤ d →\n        ∃ r : Poly (Combined m n), RealZero r ∧ Amalgam p q r ∧ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matroid",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "polynomial-master-equations-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "mo-487221",
+      "title": "Comparison between two infinite sums",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:53:23.287788+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77882",
+      "fields": [
+        "Harmonic Analysis",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_487221",
+      "proofFile": "proofs/mo-487221.lean",
+      "lean_preview": "theorem main : ∀ x : ℝ, 2 < x → ∃ y : ℝ, 0 < y ∧ B x y + 1 / 2 < A x y",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "vinogradov-two-source-extractors-certificates",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-479037",
+      "title": "Algorithm for main diagonal of integer coefficients associated with Schroeder numbers",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:53:16.72776+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77874",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_479037",
+      "proofFile": "proofs/mo-479037.lean",
+      "lean_preview": "theorem main :\n    ∀ q : ℤ, q ≠ 0 → ∀ m n : ℕ, 1 ≤ n → n ≤ m →\n      tvec q m (m - 1) n = (T q (n - 1) (n - 1) : ℚ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "rack"
+      ],
+      "matched_repos": [
+        "parity-entropy-code-tensorization-v3",
+        "paper145-double-bracket-flows",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-83940",
@@ -64315,6 +64771,37 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
+    },
+    {
+      "problem_id": "mo-337609",
+      "title": "Regularity of locally finite Borel measure",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T23:42:50.061234+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167329",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_337609",
+      "proofFile": "proofs/mo-337609.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) [MetricSpace X] [MeasurableSpace X] [BorelSpace X]\n    (μ : MeasureTheory.Measure X) [MeasureTheory.IsLocallyFiniteMeasure μ],\n    μ.OuterRegular ∧ μ.InnerRegularWRT IsClosed MeasurableSet",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nevo-peeva-gapfree-regularity-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-281675",

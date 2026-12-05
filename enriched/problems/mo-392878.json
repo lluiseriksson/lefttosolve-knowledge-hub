@@ -1,0 +1,37 @@
+{
+  "id": "mo-392878",
+  "title": "Hurwitz–Radon problem for $ \\mathbb{Q} ^{n} $",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392878",
+  "module": "OMAStatements.S_mo_392878",
+  "file": "statements/mo-392878.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392878.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the maximal number of orthogonal operators $ A _{1} , \\dotsc, A _ {m} $ in $ \\mathbb{Q}^{ n } $ satisfying the relations $ A_{i}^{2} = - I $ and $ A_{i}A_{j} + A_{j}A_{i} = 0 $ for $ i \\neq j $ ? We can consider $ n= 6 $ .\n\nIf we take $ \\mathbb{R} ^{n} $ instead of $ \\mathbb{Q} ^{n} $ then the answer of the Hurwitz–Radon problem is $ \\rho(n) - 1 $ where if $ n = (2a + 1 ) 2^{c+4d} $ where $ 0 \\leq c \\leq 3 $ then $ \\rho(n) = 2^{c} + 8d $.",
+  "lean": "theorem main : IsGreatest HRSet 1",
+  "solution": {
+    "problem_id": "mo-392878",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-392878.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:50.126793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:50:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a306759",
+  "title": "A306759: Decimal expansion of the sum of reciprocals of Brazilian primes, also called the Brazilian primes constant.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A306759",
+  "module": "OMAStatements.S_oeis_a306759",
+  "file": "statements/oeis-a306759.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a306759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to the Goormaghtigh conjecture, there are only two Brazilian primes which are twice Brazilian: 31 = (111)5 = (11111)2 and 8191 = (111)90 = (1111111111111)2. The reciprocals of these two numbers are counted only once in the sum.",
+  "lean": "theorem main :\n    (GoormaghtighConjecture →\n      (∀ p : ℕ, (p.Prime ∧ IsTwiceBrazilian p) ↔ p = 31 ∨ p = 8191) ∧\n      Nat.digits 5 31 = List.replicate 3 1 ∧\n      Nat.digits 2 31 = List.replicate 5 1 ∧\n      Nat.digits 90 8191 = List.replicate 3 1 ∧\n      Nat.digits 2 8191 = List.replicate 13 1) ∧\n    brazilianPrimeConstant = 1 / 31 + 1 / 8191 +\n      (∑' p : ℕ, if p = 31 ∨ p = 8191 then 0 else reciprocalTerm p)",
+  "solution": {
+    "problem_id": "oeis-a306759",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169187",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T00:01:08.727429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:50:59Z"
+}

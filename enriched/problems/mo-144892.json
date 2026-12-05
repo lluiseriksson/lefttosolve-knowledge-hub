@@ -1,0 +1,37 @@
+{
+  "id": "mo-144892",
+  "title": "Product of Topological Measure Spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/144892",
+  "module": "OMAStatements.S_mo_144892",
+  "file": "statements/mo-144892.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Def. A Radon measure $\\mu$ on a compact Hausdorff space $X$ is uniformly regular if there is a countable family $\\mathcal{A}$ of compact $G_\\delta$-subsets of $X$ such that for every open set $U\\subseteq X$, $\\mu(U)$ = sup$\\{\\mu(A): A\\in\\mathcal{A}$ and $A\\subseteq U\\}$.\n\nMy question is: To what extent the following result will be true?\n\n Q: Let $\\{X_\\alpha:a\\in A\\}$ be a family of compact Hausdorff space with uniformly regular Radon measure $\\mu_\\alpha$. The product $X=\\prod_{\\alpha\\in A}X_\\alpha$ is uniformly regular.\n\nI think Q is true when $A$ is countable, but I need a sketch of the prove. The most important case when $A$ is uncountable.\n\nPlease share your ideas.",
+  "lean": "theorem main : ∀ (A : Type) (X : A → Type) [∀ a, TopologicalSpace (X a)]\n    [∀ a, CompactSpace (X a)] [∀ a, T2Space (X a)] [∀ a, MeasurableSpace (X a)]\n    [∀ a, BorelSpace (X a)] (μ : ∀ a, Measure (X a)),\n    (∀ a, IsProbabilityMeasure (μ a) ∧ (μ a).Regular ∧ UnifRegular (μ a)) →\n    letI : MeasurableSpace (∀ a, X a) := borel (∀ a, X a)\n    ∀ ν : Measure (∀ a, X a), IsProbabilityMeasure ν → ν.Regular → IsProductMeasure μ ν →\n      UnifRegular ν",
+  "solution": {
+    "problem_id": "mo-144892",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169398",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:07:49.465788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:50:57Z"
+}

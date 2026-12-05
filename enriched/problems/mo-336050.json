@@ -1,0 +1,37 @@
+{
+  "id": "mo-336050",
+  "title": "Triangle $X'\\to X\\to X''\\to\\Sigma X'$ splits if $X\\simeq X'\\oplus X''$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/336050",
+  "module": "OMAStatements.S_mo_336050",
+  "file": "statements/mo-336050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a commutative ring $R$ and a distinguished triangle $X'\\to X\\to X''\\xrightarrow e\\Sigma X'$ in the derived category $D(R)$, where $X',X,X''$ are perfect complexes. If we have an equivalence $X\\simeq X'\\oplus X''$ in $D(R)$, is it true that the distinguished triangle is equivalent to the canonical split distinguished triangle $X'\\to X'\\oplus X''\\to X''\\xrightarrow0\\Sigma X'$? Or equivalently, is it true that the extension map $e\\colon X''\\to\\Sigma X$ is null-homotopic?\n\nMaybe we can weaken the perfectness to almost-perfectness (in the literature, almost perfect complexes are sometimes also called pseudo-coherent complexes). I would like to refer to Lurie's Higher Algebra section 7.2.4 for the terminology.\n\nI also wonder whether there are similar results for non-commutative rings, or ring spectra.\n\nThis is related to an old MSE post. In the case that $X',X,X''$ are discrete, there are several studies in the literature. For example, Guralnick showed that this is the case when $X',X,X''$ are finitely presented $R$-modules. On the other hand, a finiteness condition is necessary.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [HasDerivedCategory (ModuleCat.{0} R)]\n      (T : Triangle (DerivedModules R)), T ∈ distTriang (DerivedModules R) →\n      IsPerfect T.obj₁ → IsPerfect T.obj₂ → IsPerfect T.obj₃ →\n      Nonempty (T.obj₂ ≅ T.obj₁ ⊞ T.obj₃) → T.mor₃ = 0",
+  "solution": {
+    "problem_id": "mo-336050",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168927",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:53:31.244572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:51:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-433894",
+  "title": "Epimorphisms and quotients in Sch versus $\\mathrm{Sh}(\\mathrm{Ring}^{\\mathrm{op}},\\mathrm{Zar})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/433894",
+  "module": "OMAStatements.S_mo_433894",
+  "file": "statements/mo-433894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Ring{Ring}\\DeclareMathOperator\\Aff{Aff}\\DeclareMathOperator\\op{op}\\DeclareMathOperator\\Sch{Sch}\\DeclareMathOperator\\Zar{Zar}$The category of schemes sits, fully faithfully, in various categories of sheaves on $\\Ring^{\\op} =\\Aff$ (for the Zariski topology, etale topology, etc.) Are there epimorphisms in $\\Sch$ which are not epimorphisms in the larger category of sheaves on $\\Ring^{\\op}$ for a given topology? Are there useful criterions which tell me that a epimorphism in $\\Sch$ is also a sheaf-epimorphism of the associated functor of points?\n\nMore specifically, are there categorical quotients of a scheme $X$ by an internal equivalence relation $R$ on $X$ such that the quotient map $p:X\\to X/R$ is a quotient in $\\Sch$ but not in for example the big Zariski topos?\n\nNote that the categorical quotient $p:X\\to X/R$ in $\\Zar$ always exist (because it is a topos). If $X/R$ happens to be a scheme, then $p$ is also a quotient in the category $\\Sch$. But if $X/R$ is not a scheme, then there might still be a different map $X\\to Y$ which satisfies the weaker universal property in $\\Sch$ but not in $\\Zar$. Does this happen and do such quotients show up in practice?",
+  "lean": "theorem main :\n    ∃ (X Y : Scheme.{0}) (f : X ⟶ Y), Epi f ∧\n      ¬ (∀ T : Scheme.{0}, IsAffine T →\n        ∀ (g : T ⟶ Y) (t : T),\n          ∃ (U : Scheme.{0}) (j : U ⟶ T) (u : U) (s : U ⟶ X),\n            IsAffine U ∧ IsOpenImmersion j ∧ j u = t ∧ s ≫ f = j ≫ g)",
+  "solution": {
+    "problem_id": "mo-433894",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169340",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:07:45.960639+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:50:59Z"
+}

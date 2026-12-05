@@ -1,0 +1,36 @@
+{
+  "id": "mo-337609",
+  "title": "Regularity of locally finite Borel measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337609",
+  "module": "OMAStatements.S_mo_337609",
+  "file": "statements/mo-337609.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337609.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Do you know any proof that locally finite Borel measure on metric space is regular ? I found many proofs only for finite Borel measure, but it's not satisfies me. Or maybe do you know any books or websites where I can find that proof ?\n\nAuthor of the article \"Sobolev spaces on metric-measure spaces\" considers that kind of problem on the 69 page, but he assumes \"without lose of generality\" that measure of whole space is finite, but I can't understand that \"without lose\"...",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X] [MeasurableSpace X] [BorelSpace X]\n    (μ : MeasureTheory.Measure X) [MeasureTheory.IsLocallyFiniteMeasure μ],\n    μ.OuterRegular ∧ μ.InnerRegularWRT IsClosed MeasurableSet",
+  "solution": {
+    "problem_id": "mo-337609",
+    "handle": "rongou",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167329",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:42:50.061234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:51:05Z"
+}

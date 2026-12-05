@@ -1,0 +1,37 @@
+{
+  "id": "mo-479037",
+  "title": "Algorithm for main diagonal of integer coefficients associated with Schroeder numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479037",
+  "module": "OMAStatements.S_mo_479037",
+  "file": "statements/mo-479037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Let $T_q(n, k)$ be an integer table such that\n$$T_q(n, k) = \\begin{cases}\n1 & \\textrm{if } n = 0 \\vee k = 0 \\\\\nqT_q(n-1, n-1) + T_q(n, n-1) & \\textrm{if } n = k > 0 \\\\\nT_q(n, k-1) + T_q(n-1, k) + T_q(n-1, k-1) & \\textrm{otherwise}\n\\end{cases}$$\n\n• Start with vector $\\nu$ of fixed length $2m$ with elements $\\nu_i=1$ (that is, $\\nu=\\{1,1,\\dotsc,1\\}$) and vector $t$ of fixed length $m$ with elements $t_i=[i=1]$ and for $i$ from $1$ to $m-1$ and for $j$ from $i+1$ to $2m-i$ apply $\\nu_j := \\frac{1}{q}\\nu_{j+(j-i) \\bmod 2} + \\nu_{j-1}$ and $t_{i+1} = q^i \\nu_{i+1}$ (after ending each cycle for $j$).\n\nHere square bracket denotes Iverson bracket.\n\nI conjecture that after the whole transform we have\n$$\nt_{n} = T_q(n-1, n-1).\n$$\n\nHere is the PARI/GP program to check it numerically:\n\n [code] \nIs there a way to prove it? Is there a similar integer coefficients (say, $R_q(n,k)$) for the case where $\\nu$ has length $3m$, cycle for $j$ is from $i+1$ to $3m-2i$ and where we change $\\nu_{j+(j-i) \\bmod 2}$ to $\\nu_{j+(j-i) \\bmod 3}$?",
+  "lean": "theorem main :\n    ∀ q : ℤ, q ≠ 0 → ∀ m n : ℕ, 1 ≤ n → n ≤ m →\n      tvec q m (m - 1) n = (T q (n - 1) (n - 1) : ℚ)",
+  "solution": {
+    "problem_id": "mo-479037",
+    "handle": "chambersmason",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77874",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:53:16.72776+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:51:04Z"
+}

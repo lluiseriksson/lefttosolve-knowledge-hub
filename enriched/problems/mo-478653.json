@@ -1,0 +1,36 @@
+{
+  "id": "mo-478653",
+  "title": "Exponential sums over a linear subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478653",
+  "module": "OMAStatements.S_mo_478653",
+  "file": "statements/mo-478653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking into certain type of exponential sums, which are summed over a linear subspace, and I couldn't find a good reference for that.\n\nThe (simplified) setting is the following. Let $p$ be a prime, and consider a homogeneous polynomial $f:\\mathbb{Z}_p^n\\rightarrow \\mathbb{Z}_p$. I'm interested in sums of the form:\n$$\n\\sum_{x\\in \\mathcal{S}}\\omega^{f(x)}\n$$\nwhere $\\omega=e^{2\\pi i/p}$, and $\\mathcal{S}\\subseteq \\mathbb{Z}_p^n$ is defined to be the set of solutions to the linear system of equations $\\langle y_i , x \\rangle=0$ for linearly independent $y_1,...,y_k\\in \\mathbb{Z}_p^n$ (assume $k<n$).\n\nAny reference related to that would be useful (even possibly easier cases, e.g. $p=2, d=2$, would be very helpful).\n\nThanks!",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (S : Submodule (ZMod 2) (Fin n → ZMod 2))\n      (q : QuadraticForm (ZMod 2) (Fin n → ZMod 2)),\n      quadraticSum (q.comp S.subtype) ^ 2 =\n        (Nat.card S : ℤ) * radicalSum (q.comp S.subtype)",
+  "solution": {
+    "problem_id": "mo-478653",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-478653.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:53.006725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:50:53Z"
+}
