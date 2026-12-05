@@ -1,0 +1,37 @@
+{
+  "id": "mo-232601",
+  "title": "Are prime ideals of finite height in the powers series ring in infinitely variables finitely generated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/232601",
+  "module": "OMAStatements.S_mo_232601",
+  "file": "statements/mo-232601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A:= {\\mathbb F}_p[[X_1,...,X_∞]]$ be the infinitely many variables formal power series ring over ${\\mathbb F}_p$, which is UFD.\n\nConsider an arbitrary prime ideal $P$ of $A$ such that the height of $P$ is finite.\n\nQuestion: Is P finitely generated?\n\nIf this is true, my previous question is solved in the affirmative. That is, for an arbitrary ideal $I$ of $A$ such that the height of $I$ is equal to $d$, there are only finitely many prime ideals $P_i$ such that $I \\subseteq P_i$ and that the height of $P_i$ is equal to $d$. This follows from a Theorem by D.D.Anderson. \n\nActually, there is a Krull domain $R$ a certain height $1$ prime ideal $P$ of which is infinitely generated.",
+  "lean": "theorem main : ∀ (p : ℕ), p.Prime →\n    ∀ (P : Ideal (MvPowerSeries ℕ (ZMod p))), P.IsPrime →\n      P.height < ⊤ → P.FG",
+  "solution": {
+    "problem_id": "mo-232601",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176983",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:56:54Z"
+}

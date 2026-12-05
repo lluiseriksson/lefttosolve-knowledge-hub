@@ -1,0 +1,36 @@
+{
+  "id": "mo-129312",
+  "title": "Quadratic optimization with parameter in constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/129312",
+  "module": "OMAStatements.S_mo_129312",
+  "file": "statements/mo-129312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclaimer: I posted the same question on math.stackexchange. However, the FAQ suggests to post research-level questions in this forum.\n\nQuestion: Given a function $q: \\mathbb R^{N\\times N}\\mapsto \\mathbb R$,\n\n$$\nq(\\Omega) = \\vec r^T\\vec r - \\vec w^T\\vec r\\quad\\quad\\text{s.t.}\\quad\\quad \\|\\Omega\\|_2^2 =1\n$$\nwhere $\\vec r$ is the fixed point of the dynamics\n$$\n\\dot{\\vec r} = \\vec w - (\\Omega + \\lambda I)\\vec r\\quad\\quad\\text{s.t.}\\quad\\quad\\vec r > 0.\n$$\nHere $\\Omega\\in\\mathbb R^{N\\times N}, \\vec r, \\vec w\\in\\mathbb R^{N}$ and $I\\in R^{N\\times N}$ is the identity matrix. What is the \"gradient\" $\\partial q$ that minimizes $q(\\Omega)$?\n\nFirst attempt: My current hope is to minimize $q$ using subgradient calculus. In a slightly related problem, the function\n\n$$\nq(\\lambda) = \\inf_x \\left(f(x) + \\lambda g(x)\\right)\n$$\n\ncan be shown to be minimized by the subgradient $\\partial q = g(x)$ (and convergence can be proofed). However, in my problem the argument of $q$ is in the constraint. For parameters in the constraint an approach like multi-parametric quadratic constrained optimization might go in the right direction. However, they rely on branch-and-cut algorithms whereas I want a …",
+  "lean": "theorem main :\n    ∀ {N : ℕ} (lam : ℝ) (w : Fin N → ℝ) (Ω : Fin N → Fin N → ℝ),\n    (sysMat lam Ω).det ≠ 0 →\n    flow lam w Ω (fixedPt lam w Ω) = 0 ∧\n    DifferentiableAt ℝ (q lam w) Ω ∧\n    ∀ H : Fin N → Fin N → ℝ,\n      fderiv ℝ (q lam w) Ω H = ∑ i, ∑ j, gradQ lam w Ω i j * H i j",
+  "solution": {
+    "problem_id": "mo-129312",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176998",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:28Z"
+}

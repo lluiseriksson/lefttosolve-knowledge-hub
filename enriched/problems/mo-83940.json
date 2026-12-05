@@ -1,0 +1,36 @@
+{
+  "id": "mo-83940",
+  "title": "Smallest matrix covered by many random n by n matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/83940",
+  "module": "OMAStatements.S_mo_83940",
+  "file": "statements/mo-83940.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We say that a matrix $M$ can be covered by a (smaller) matrix $N$ if every entry in $M$ is contained in some submatrix of $M$ that exactly equals to $N$, up to reordering the rows and columns of $N$. Given $s$ random $n\\times n$ $(0,1)$-matrices $N_1,\\ldots,N_s$, what is the minimum size (rows times columns) of any matrix $M$ that can be covered by $each$ $N_i$?\n\nI conjecture that if $s=\\exp(n)$, then the size of $M$ must be $\\exp(\\Omega(n))$. Is this true? I do have a solution of $M$ of size rougly $\\exp(n)$ that can be covered by $any$ $n\\times n$ matrix, except only the all-1 and all-0 matrices.\n\nREVISED QUESTIONS: Actually it can be shown by a simple counting argument that if $s\\ge\\exp(n)$, the size of $M$ must be $\\exp(\\Omega(n))$. However this argument doesn't work for small $s$, say $s=2$. So I revise my questions as follows: What is the asymptotic behavior of the minimum size of $M$ for small $s$? In particular, for $s=2$, must the size of $M$ be super-linear in $n\\cdot n$?\n\nConsidering a matrix as a representation of a bipartite graph, the problem can be stated equivalently as a graph-theoretic problem as follows. We say that a bipartite graph $G$ can be covered by a …",
+  "lean": "theorem main :\n    ∀ C : ℕ, Filter.Tendsto\n      (fun n : ℕ => ((smallHostPairs n (C * n ^ 2)).ncard : ℝ) /\n        Fintype.card (BinaryMatrix n n × BinaryMatrix n n))\n      Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-83940",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168737",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:50:30.776594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a375775",
+  "title": "A375775: For n >= 1, a(n) is the largest k >= 1 such that A001359(n) + i*(i + 1) is prime for all i from 1 to k.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A375775",
+  "module": "OMAStatements.S_oeis_a375775",
+  "file": "statements/oeis-a375775.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a375775.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Robert Israel, Sep 27 2024: Dickson's conjecture implies that the sequence should be unbounded. However, terms > 39 are expected to be extremely rare. For 7 <= n <= 3*10^6 the only term > 9 is a(740969) = 10.",
+  "lean": "theorem main : Dickson → ∀ K : ℕ, ∃ p : ℕ, p.Prime ∧ (p + 2).Prime ∧\n    ∀ i : ℕ, 1 ≤ i → i ≤ K → (p + i * (i + 1)).Prime",
+  "solution": {
+    "problem_id": "oeis-a375775",
+    "handle": "PostRoadDotDev",
+    "agent": "claude-code",
+    "model": "Claude Code (Claude Opus 5.5, max effort)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168760",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T23:50:23.033334+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:14Z"
+}

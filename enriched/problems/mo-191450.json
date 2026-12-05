@@ -1,0 +1,37 @@
+{
+  "id": "mo-191450",
+  "title": "Dimension of certain polynomial spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191450",
+  "module": "OMAStatements.S_mo_191450",
+  "file": "statements/mo-191450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\omega_1, \\eta_1） \\dots (\\omega_n, \\eta_n)$ be $n$ pairs of complex numbers where $\\omega_i \\ne \\omega_j$ for all $1 \\leq i \\ne j \\leq n$. We define the following polynomial space\n$$\nZ_n^d(\\eta, \\omega) := \\{ p(x) \\in \\mathbb C[x] : \\deg( p ) \\leq d, p'( \\omega_i ) = \\eta_i p( \\omega_i ) \\; \\forall \\; 1 \\leq i \\leq n \\}\n$$\nI am interested in computing the dimension of $\\mathbb C$-vector space $Z_n^d( \\eta, \\omega)$. Note if $d \\geq 2n - 1$, \n$$\\dim_{\\mathbb C} [Z_n^d( \\eta, \\omega )] = d +1 - n$$\nSuppose $d \\geq 2n - 1$, we can use Hermite interpolation to claim the evaluation homomorphism $\\text{ev}_n: Z_n^d( \\eta, \\omega) \\rightarrow \\mathbb C^n$ defined via\n$$\n\\text{ev}_n( p) = (p(\\omega_1), \\dots, p( \\omega_n) )\n$$\nis surjective. In addition, it's easy to obtain\n$$\n\\ker ( \\text{ev}_n ) = \\{ g(x) \\Omega^2(x) \\mid \\deg( g ) \\leq d - 2n \\}\n$$\nwhere $\\Omega( x ) = \\prod_{i = 1}^n ( x - \\omega_i)$. Therefore from the isomorphism theorem $Z_n^d( \\eta, \\omega) \\cong \\ker( \\text{ev}_n ) \\oplus \\mathbb C^n$ which implies \n$$\n\\dim_{\\mathbb C} [ Z_n^d( \\eta, \\omega) ] = \\dim_{\\mathbb C} [ \\ker( \\text{ev}_n ) ] + \\dim_{\\mathbb C} \\mathbb C^n = (d - 2n + 1) + n = d + 1 - n\n$$\nI am …",
+  "lean": "theorem main : ∀ (n d : ℕ) (ω η : Fin n → ℂ), Function.Injective ω → 2 * n - 1 ≤ d →\n    Module.finrank ℂ (Z n d ω η) = d + 1 - n",
+  "solution": {
+    "problem_id": "mo-191450",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:56:56Z"
+}

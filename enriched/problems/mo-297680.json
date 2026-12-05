@@ -1,0 +1,37 @@
+{
+  "id": "mo-297680",
+  "title": "A question on direct limits of rings, and descent of ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/297680",
+  "module": "OMAStatements.S_mo_297680",
+  "file": "statements/mo-297680.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297680.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by an étale cohomology calculation I am going to do, here is a question that should have positive and not too hard answer.\n\nLet $A$ be a ring, $A_0$ a ring such that $A_0$ is equipped with an endomorphism $f : A_0\\to A_0$, and such that $A$ is the direct limit:\n\n$$A = \\varinjlim_{f^n : A_0\\to A_0, n\\ge 0} A_0.$$\n\nLet $I\\subset A$ be an ideal. Does there exist an ideal $I_0\\subset A_0$ such that $I = \\varinjlim f^{n}(I_0)$?\n\nMy guess is $$I_0 := \\{x\\in A_0\\mid f^n(x)\\in I\\ \\text{for some}\\ n\\}.$$",
+  "lean": "theorem main : ∀ (A₀ : Type) [CommRing A₀] (f : A₀ →+* A₀) (I : Ideal (Lim A₀ f)),\n    ∃ I₀ : Ideal A₀,\n      I = Ideal.span\n        (⋃ n : ℕ, Ring.DirectLimit.of _ (trans A₀ f) n '' (⇑(f ^ n) '' (I₀ : Set A₀)))",
+  "solution": {
+    "problem_id": "mo-297680",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-297680.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:46.351152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:06Z"
+}

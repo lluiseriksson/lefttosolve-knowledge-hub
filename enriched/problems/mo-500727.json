@@ -1,0 +1,36 @@
+{
+  "id": "mo-500727",
+  "title": "Weighted blow-ups: graph closure vs. toric definition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500727",
+  "module": "OMAStatements.S_mo_500727",
+  "file": "statements/mo-500727.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500727.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question regarding weighted blow-ups, and I would be grateful for clarification from the community.\n\nThe usual blow-up of $\\mathbb{C}^n$ can be described as the closure of the graph of the quotient map\n$\n\\mathbb{C}^n\\backslash\\{0\\} \\longrightarrow \\mathbb{P}^{n-1}.\n$\nI would like to mimic this construction in the weighted case.\n\nLet $w:\\{1,\\cdots,n \\} \\to \\mathbb{N}^*$, and let $\\Gamma$ be the graph of the map\n$\n\\mathbb{C}^n\\backslash\\{0\\} \\longrightarrow \\mathbb{P}(w),\n$\nwhere $\\mathbb{P}(w)$ denotes the weighted projective space associated to $w$. We want to compute the equations of\n$\n\\overline{\\Gamma} \\subset \\mathbb{C}^n \\times \\mathbb{P}(w).\n$\nRecall that in $\\mathbb{P}(w)$, we have $[a]=[b]$ if and only if there exists $\\lambda\\in\\mathbb{C}^*$ such that $a_i = \\lambda^{w_i} b_i$ for all $i$. This yields the relations\n$$\n\\forall i,j,\\qquad \\left(\\tfrac{a_i}{b_i}\\right)^{w_j}\n= \\lambda^{w_iw_j}\n= \\left(\\tfrac{a_j}{b_j}\\right)^{w_i}.\n$$\nHence we obtain the following description of the weighted blow-up of the origin in $\\mathbb{C}^n$ with weights $w$:\n$$\n\\overline{\\Gamma} = \\operatorname{WBl}_0 \\mathbb{C}^n(w) =\n\\Bigl\\{ …",
+  "lean": "theorem main : (∀ (n : ℕ) (_ : 0 < n) (w : Fin n → ℕ), (∀ j, 0 < w j) →\n    ∀ (i : Fin n) (m : Fin n → ℤ), m ∈ toricChart w i ↔\n      ∃ k : ℕ, 0 < k ∧ k • m ∈ graphChart w i) ∧\n    (let w : Fin 2 → ℕ := ![2,3]; graphChart w 0 ≠ toricChart w 0)",
+  "solution": {
+    "problem_id": "mo-500727",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-500727.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:46:00.528416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:00Z"
+}

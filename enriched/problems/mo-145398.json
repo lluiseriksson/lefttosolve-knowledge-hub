@@ -1,0 +1,36 @@
+{
+  "id": "mo-145398",
+  "title": "Characterising sets on which two probability measures coincide",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145398",
+  "module": "OMAStatements.S_mo_145398",
+  "file": "statements/mo-145398.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\mathcal{B})$ be a measurable space and let $\\mu$ and $\\nu$ be two probability measures on this space. It is well known that $\\mathcal{A} = \\{A\\in \\mathcal{B} \\enspace | \\enspace \\mu (A) = \\nu (A) \\}$ is a Dynkin-system. However given a Dynkin system $\\mathcal{D}$ on $\\Omega$, with $\\mathcal{D} \\subset \\mathcal{B}$, in general there do not exist two probability measures which agree exactly on $\\mathcal{D}$. For example let $\\Omega = \\{1,2,3,4 \\}$ and let $\\mathcal{B} = 2^{\\Omega}$. Let $\\mathcal{D} =\\{\\phi, \\Omega,\\mbox{ all sets containing exactly 2 elements}\\}$. It is clear that $\\mathcal{D}$ is a Dynkin system, but any two probability measures which agree on $\\mathcal{D}$ are equal. \n\nSo my question is what is the characterization of sets on which two probability measures coincide? In particular, I would be very happy if anyone could give an answer for the case when $\\mathcal{B}$ is countably generated.",
+  "lean": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ ν : MeasureTheory.Measure Ω)\n        [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],\n        ∃ D : MeasurableSpace.DynkinSystem Ω, ∀ A, D.Has A ↔ (MeasurableSet A ∧ μ A = ν A)) ∧\n    (∀ (μ ν : MeasureTheory.Measure (Fin 4))\n        [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],\n        (∀ A : Set (Fin 4), (A = ∅ ∨ A = Set.univ ∨ A.ncard = 2) → μ A = ν A) → μ = ν)",
+  "solution": {
+    "problem_id": "mo-145398",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176934",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:19Z"
+}

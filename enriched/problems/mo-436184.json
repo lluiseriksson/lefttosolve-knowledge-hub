@@ -1,0 +1,36 @@
+{
+  "id": "mo-436184",
+  "title": "A variation of Zuk's isoperimetric inequality for groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436184",
+  "module": "OMAStatements.S_mo_436184",
+  "file": "statements/mo-436184.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436184.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\diam{diam}\\DeclareMathOperator\\inrad{inrad}$There is a isoperimetric inequality (conjectured by Sikorav and proven by Żuk (Topology 39 (2000) 947–956) which holds in every Cayley graph of a group (with modest assumptions, such as countability of the group and finiteness of the generating set $S$), namely:\n$$\n|A| \\leq \\diam(A) |\\partial A|\n$$\nHere $\\partial A$ is the boundary of the set $A$ (the vertices which are adjacent to an element of $A$ but are not in $A$).\n\nErschler (Geometriae Dedicata 100: 157–171, 2003) proved that there are even groups where a stronger inequality holds:\n$$\n|A| \\leq K \\; \\diam(A)^k |\\partial A|\n$$\nwhere $K>0$ and $k\\in {]0,1[}$.\n\nMy question regards a different strengthening of this inequality:\ngiven a [Cayley graph of a] group and a set $A$ whose complement has no finite connected components, are there $K,k >0$ so that\n$$\n(?) \\qquad |A| \\leq K \\; \\inrad(A)^k |\\partial A| ?\n$$\nwhere $\\inrad$ denotes the inradius, i.e. $\\inrad(A) = \\max \\lbrace r \\in \\mathbb{N} \\mid \\exists a \\in A$ so that $ B_r(a) \\subset A \\rbrace$ ; $B_r(a)$ being the ball of radius $r$ around $a$.\n\nRemarks:\n\n• $(?)$ holds for any non-amenable group, since, for …",
+  "lean": "theorem main :\n    ∀ (Γ : Type u) [Group Γ] [Infinite Γ] (S : Finset Γ),\n      Subgroup.closure (S : Set Γ) = ⊤ →\n      ∃ K k : ℝ, 0 < K ∧ 0 < k ∧\n        ∀ A : Finset Γ, A.Nonempty → InfiniteComplementComponents (cayley S) A →\n          (A.card : ℝ) ≤\n            K * (inradius (cayley S) A : ℝ) ^ k * ((outerBoundary (cayley S) A).ncard : ℝ)",
+  "solution": {
+    "problem_id": "mo-436184",
+    "handle": "mahdip72",
+    "agent": "codex",
+    "model": "GPT-6 (proof), gpt-6.1-terra (validation and submission)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167357",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:42:50.100934+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:15Z"
+}

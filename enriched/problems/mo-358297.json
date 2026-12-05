@@ -1,0 +1,36 @@
+{
+  "id": "mo-358297",
+  "title": "Turan numbers of r-partite hypergraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/358297",
+  "module": "OMAStatements.S_mo_358297",
+  "file": "statements/mo-358297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a balanced $r$-partite $r$-uniform hypergraph with $nr$ vertices. (Each part of this hypergraph consists of $n$ vertices; every hyperedge has exactly one vertex in each part.) Denote a complete balanced $r$-partite $r$-uniform hypergraph with $nr$ vertices as $K_{n}^r$.\n\nQuestion: What is the maximum number of hyperedges in a hypergraph $H$, if it doesn't contain a copy of $K_{l}^r$?\n\nI know that there is a theorem by Erdős (\"On extremal problems of graphs and generalized graphs\", 1964), which states that if an $r$-uniform hypergraph doesn't contain a copy of $K_{l}^r$, then it can't have more than $n^{r-1/l^{r-1}}$ hyperedges. This theorem gives a good bound for the case $l^{r-1}=o(\\log n)$. But I'm interested in a bound for $l=n^{\\varepsilon}$. This bound should probably have a form $n^{r}-f(n, r, l)$, where $f(n, r, l)=o(n^r)$.",
+  "lean": "theorem main : (∀ e : Fin 2 → Fin 2 → Bool,\n    (∃ i j, e i j = false) → edgeCount e ≤ 3) ∧\n    (∃ e : Fin 2 → Fin 2 → Bool, (∃ i j, e i j = false) ∧ edgeCount e = 3)",
+  "solution": {
+    "problem_id": "mo-358297",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "stmt4-snipe-gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170047",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:53:00.68542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:56:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-82448",
+  "title": "Birational parameterization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/82448",
+  "module": "OMAStatements.S_mo_82448",
+  "file": "statements/mo-82448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By inspection, I could find a parameterization for a surface $f(x_1,x_2,x_3)$ in $\\mathbb{A}_{C}^3$. Such parameterization is of the form $x_i=\\frac{\\phi_i(s,t)}{\\psi_i(s,t)}$ where $\\phi_i(s,t)$ and $\\psi_i(s,t)$ are polynomials in the variables $s$ and $t$. My question is: is there any criterion to prove that this parameterization is birational or not? A jacobian, a determinant, something like that?\n\nI tried use MAGMA, via the command IsInvertible. The answer was no: that is not a birational parameterization. However, MAGMA works on $\\mathbb{A}_{Q}^3$, and I don't know how to extend the field to complex numbers.\n\nThe explicit equation of the surface is,\n\n$f(x_1,x_2,x_3)=2x_1^2x_2 - 2x_3 - 5x_1x_2x_3 + 2x_2x_3^2=0$\n\nOne possible parameterization is obtained by solving $f(x_1,x_2,x_3)=0$ for $x_2$, since the variable $x_2$ is linear , and by setting $x_1=s$ and $x_3=t$. Such parameterization is clearly birational, with inverse map $s=x_1$ and $t=x_3$. Explicitly,\n\n$x_1 = s$\n\n$x_2 = \\frac{2t}{2s^2-5st+2t^2}$\n\n$x_3 = t$\n\nAnother possible parameterization is given by,\n\n$x_1 = \\frac{s(-1 + 4t^2)}{3t}$\n\n$x_2 = \\frac{2(-1 + t^2)}{3st}$\n\n$x_3 = \\frac{2s(-1 + t^2)}{3t}$\n\nIn this case, I …",
+  "lean": "theorem main : (∀ s t : ℂ, s ≠ 0 → t ≠ 0 → f (φ s t) = 0) ∧\n    ∀ h : MvPolynomial (Fin 2) ℂ, h ≠ 0 → ¬ ∃ g : ℂ × ℂ × ℂ → ℂ × ℂ,\n      ∀ s t : ℂ, s ≠ 0 → t ≠ 0 → MvPolynomial.eval ![s, t] h ≠ 0 → g (φ s t) = (s, t)",
+  "solution": {
+    "problem_id": "mo-82448",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176953",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:27Z"
+}

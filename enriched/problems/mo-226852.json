@@ -1,0 +1,36 @@
+{
+  "id": "mo-226852",
+  "title": "numerical stability of root identification via Newton-Raphson iteration of Stieltjes residue sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/226852",
+  "module": "OMAStatements.S_mo_226852",
+  "file": "statements/mo-226852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked several questions on math.SE in order to compute numerically the poles of high-degree Padé approximations for $e^{-x}$, because a computation directly from the polynomial coefficients has poor numerical stability. I finally blundered upon an approach alluded to a paper by Campos and Calderón and a related item mentioned in a paper by Grünbaum which states that for polynomials with simple roots\n\n If \n $$P(x)=(x-x_1)(x-x_2)\\ldots (x-x_n)$$\n then at any root $x_k$ of $P$ we have\n $$P''(x_k) = 2P'(x_k)\\sum\\limits_{j \\neq k}\\frac{1}{x_k-x_j}$$\n\nIn other words,\n\n$$\\frac{P''(x_k)}{2P'(x_k)} = \\sum\\limits_{j \\neq k}\\frac{1}{x_k-x_j}$$\n\n(I called this a \"Stieltjes residue sum\" in the title since it seems like his name pops up in this arena, and Grünbaum's article cites some work he did in electrostatics applications with these sorts of sums. If there's a more accurate name, please correct me + I'll change the title.)\n\nFor certain polynomials $P(x)$ satisfying a nonlinear second-order differential equation, the left side becomes very simple. For example, for the Bessel polynomials $y_n(x)$ and $\\theta_n(x)$ with roots $y_k$ and $z_k$, …",
+  "lean": "theorem main : ∀ (n : ℕ) (x : Fin n → ℂ), Function.Injective x → ∀ k : Fin n,\n    (derivative (derivative (∏ j, (X - C (x j))))).eval (x k) =\n      2 * (derivative (∏ j, (X - C (x j)))).eval (x k) *\n        ∑ j ∈ Finset.univ.erase k, 1 / (x k - x j)",
+  "solution": {
+    "problem_id": "mo-226852",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176936",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:15Z"
+}

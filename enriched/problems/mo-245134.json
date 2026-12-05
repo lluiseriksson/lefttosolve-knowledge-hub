@@ -1,0 +1,37 @@
+{
+  "id": "mo-245134",
+  "title": "C$^*$-algebras in which the spectral radius is comparable to the norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/245134",
+  "module": "OMAStatements.S_mo_245134",
+  "file": "statements/mo-245134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For every commutative C$^*$-algebra the spectral radius is equal to the norm. My question is:\n\n For which C$^*$-algebras $\\mathcal A$ does there exist a constant $C>0$ such that $$C\\|a\\| \\leq r(a), \\ \\ \\forall a\\in \\mathcal A?$$",
+  "lean": "theorem main :\n    ∀ (A : Type) [CStarAlgebra A],\n      (∃ C : ℝ, 0 < C ∧ ∀ a : A, ENNReal.ofReal (C * ‖a‖) ≤ spectralRadius ℂ a) ↔\n        ∀ x y : A, x * y = y * x",
+  "solution": {
+    "problem_id": "mo-245134",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168862",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:50:26.60582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:12Z"
+}

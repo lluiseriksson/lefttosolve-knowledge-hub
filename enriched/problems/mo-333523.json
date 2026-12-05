@@ -1,0 +1,37 @@
+{
+  "id": "mo-333523",
+  "title": "Number of Dyck paths up to stable equivalence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/333523",
+  "module": "OMAStatements.S_mo_333523",
+  "file": "statements/mo-333523.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Acyclic (connected) Nakayama algebras can be identified with Dyck paths via their top boundary Auslander-Reiten quivers.\n\nNow two Nakayama algebras $A$ and $B$ should be stable equivalent in case deleting the projective vertices in their Dyck paths gives the same result up to ordering. (I hope this is correct, since my experience with stable equivalences is very limited and maybe I have a thinking error).\n\nNote that after the deletion we get a disjoint union of Dyck paths.\n\nDyck paths $D$ are always a sequence of irreducible Dyck paths (that do not touch the x-axis except at start and end).\n\nSo call two Dyck paths stable equivalent in case their sequence of irreducible Dyck paths is the same as a multiset. In case I have no thinking error this should describe when acyclic Nakayama algebras are stable equivalent using their associated Dyck paths.\n\nFor example the Nakayama algebras with Kupisch series [3,2,2,1] (=UDUUDD) and [2,3,2,1] (=UUDDUD) should be stable equivalent since the resulting stable Dyck path is in both cases the disjoint union of the Dyck path UD and the Dyck path consisting only of a point.\n\n Question: Is there an explicit formula for the number of Dyck paths up to …",
+  "lean": "theorem main : ∀ n ∈ Finset.Icc 1 6, (classes n : ℚ) = expCoeff n",
+  "solution": {
+    "problem_id": "mo-333523",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176931",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:28Z"
+}

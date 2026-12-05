@@ -1,0 +1,36 @@
+{
+  "id": "mo-302181",
+  "title": "Lacunary fully reducible polynomial over a finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302181",
+  "module": "OMAStatements.S_mo_302181",
+  "file": "statements/mo-302181.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302181.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following problem is motivated by this MO question on rich directions determined by a set of a finite plane.\n\n Problem Does there exist a constant $C$ such that for all odd primes $p$ there is a polynomial $f(x)=x^{2p}+g(x)x^p+h(x)\\in\\mathbb F_p[x]$ satisfying \n\n • $deg(g)<\\tfrac p 3 +C$;\n\n • $deg(h)<\\tfrac {2p} 3 +C$;\n\n • $f(x)$ is fully reducible (it factors completely, as a product linear factors, over $\\mathbb F_p$);\n\n • $f(x)$ is not of the form $f(x)=(x^p-x)^2$ or $f(x)=(x-t)^p(x-s)^p$ or $f(x)=(x^p-x)(x-t)^p$?\n\nHere is an example of a similarly lacunary fully reducible polynomial, but satisfying $deg(g),deg(h)<\\tfrac {p} 2 +C$ instead:\n$$f(x)=(x^{(p+1)/2}-x)^2(x^{p-1}-1).$$\n\nI also add an approach that does not work. One might search for a polynomial of the form $f(x)=(x^p+a(x))(x^p+b(x))$ with $deg(a),deg(b)<\\tfrac p 3 +C$. Unfortunately by a result of Rédei such polynomials are fully reducible only if $a(x),b(x)$ are constant or equal to $-x$.",
+  "lean": "theorem main : ∃ C : ℕ, ∀ p : ℕ, p.Prime → p ≠ 2 →\n    ∃ g h : (ZMod p)[X],\n      3 * g.natDegree < p + 3 * C ∧\n      3 * h.natDegree < 2 * p + 3 * C ∧\n      (X ^ (2 * p) + g * X ^ p + h).Splits ∧\n      X ^ (2 * p) + g * X ^ p + h ≠ (X ^ p - X) ^ 2 ∧\n      (∀ t s : ZMod p, X ^ (2 * p) + g * X ^ p + h ≠ (X - Polynomial.C t) ^ p * (X - Polynomial.C s) ^ p) ∧\n      (∀ t : ZMod p, X ^ (2 * p) + g * X ^ p + h ≠ (X ^ p - X) * (X - Polynomial.C t) ^ p)",
+  "solution": {
+    "problem_id": "mo-302181",
+    "handle": "eoin-or",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169034",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:56:39.131942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:10Z"
+}

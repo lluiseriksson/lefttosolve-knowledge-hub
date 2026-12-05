@@ -1,0 +1,36 @@
+{
+  "id": "mo-415792",
+  "title": "Power law correction factor in tree enumeration via naïve division",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/415792",
+  "module": "OMAStatements.S_mo_415792",
+  "file": "statements/mo-415792.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a theorem of Otter, building on fundamental work of Pólya, that the number of unlabeled trees on $n$ vertices is $\\approx C \\alpha^{n} n^{-5/2}$, where $C = 0.534\\ldots$ and $\\alpha = 2.955\\ldots$ (see https://en.wikipedia.org/wiki/Tree_(graph_theory)#Unlabeled_trees).\n\nA naïve way to count unlabeled trees on $n$ vertices would be to take Cayley's formula for the number of labeled trees, $n^{n-2}$, and divide by $n!$ (this would be like assuming that every tree has a trivial automorphism group, which is of course not true). By Stirling's approximation, $n^{n-2}/n! \\approx \\frac{1}{\\sqrt{2\\pi}}e^{n}n^{-5/2}$, so we definitely do not get even approximately the right answer this way. However, the \"power law correction\" factor of $n^{-5/2}$ is still oddly correct.\n\nQuestion: Is there a high level explanation for why this naïve division gives the \"correct\" factor of $n^{-5/2}$?\n\nEDIT: The same factor of $n^{-5/2}$ apparently arises in the related enumeration of unlabeled outerplanar graphs (see https://doi.org/10.37236/984). I would be interested in some discussion of if this factor is a \"universal power law correction\" (as in e.g. self-avoiding walks in a given dimension - see …",
+  "lean": "theorem main : Asymptotics.IsEquivalent Filter.atTop\n    (fun n : ℕ => (n : ℝ) ^ (n - 2) / (n.factorial : ℝ))\n    (fun n : ℕ => 1 / Real.sqrt (2 * Real.pi) * Real.exp n * (n : ℝ) ^ (-(5 / 2 : ℝ)))",
+  "solution": {
+    "problem_id": "mo-415792",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176994",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:20Z"
+}

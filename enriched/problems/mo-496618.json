@@ -1,0 +1,36 @@
+{
+  "id": "mo-496618",
+  "title": "Does there exist an irregular simply-connected cover of a space with pathological local properties?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496618",
+  "module": "OMAStatements.S_mo_496618",
+  "file": "statements/mo-496618.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about covers of spaces with pathological local properties.\n\nLet $(X,x_0)$ be a pointed path-connected space. Assume that there is a pointed covering space $p\\colon (Y,y_0) \\rightarrow (X,x_0)$ such that $Y$ is path-connected and $\\pi_1(Y,y_0) = 1$. This implies that $X$ is semilocally simply-connected. If $X$ was locally path-connected, then this would necessarily be a regular cover, i.e., its deck group would act transitively on the fibers and be isomorphic to $\\pi_1(X,x_0)$.\n\nHowever, I don't see how to prove this without assuming that $X$ is locally path-connected. Does anyone know an example of such a $p\\colon (Y,y_0) \\rightarrow (X,x_0)$ that is not a regular cover?",
+  "lean": "theorem main :\n    ∃ (X Y : Type) (topX : TopologicalSpace X) (topY : TopologicalSpace Y),\n      letI := topX\n      letI := topY\n      PathConnectedSpace X ∧ SimplyConnectedSpace Y ∧\n        ∃ p : Y → X, Function.Surjective p ∧ IsCoveringMap p ∧ IsIrregular p",
+  "solution": {
+    "problem_id": "mo-496618",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177020",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:21Z"
+}

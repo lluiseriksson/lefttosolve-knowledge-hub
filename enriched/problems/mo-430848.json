@@ -1,0 +1,37 @@
+{
+  "id": "mo-430848",
+  "title": "Is Spec of a ring monoidal or anti-monoidal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/430848",
+  "module": "OMAStatements.S_mo_430848",
+  "file": "statements/mo-430848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be rings. A very senior mathematician impressed on me the importance of writing\n$$\n\\operatorname{Spec}{A \\otimes B} = \\operatorname{Spec}{B} \\times \\operatorname{Spec}{A}\n$$\nOne can find this, for example, in 4.0.5 of Brown - Integral points on curves, the unit equation, and motivic periods.\n\nOn the other hand, most mathematicians write\n$$\n\\operatorname{Spec}{A \\otimes B} = \\operatorname{Spec}{A} \\times \\operatorname{Spec}{B},\n$$\nas in 6.3.5 of Vakil's notes Foundations of algebraic geometry, the proof of Theorem II.3.3 in Hartshorne, or 3.2.2, p. 104, of EGA I.\n\nWhich one is correct? More specifically, what are the benefits and downsides of each? Does something go wrong if one writes things in the latter manner?",
+  "lean": "theorem main : ∀ (A B : CommRingCat.{u}),\n    ∃ (e : Spec (.of (A ⊗[ℤ] B)) ≅ (Spec A ⨯ Spec B))\n      (eSwap : Spec (.of (A ⊗[ℤ] B)) ≅ (Spec B ⨯ Spec A)),\n      e.hom ≫ prod.fst = Spec.map (CommRingCat.coproductCocone A B).inl ∧\n      e.hom ≫ prod.snd = Spec.map (CommRingCat.coproductCocone A B).inr ∧\n      eSwap = e ≪≫ prod.braiding (Spec A) (Spec B)",
+  "solution": {
+    "problem_id": "mo-430848",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176946",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:22Z"
+}

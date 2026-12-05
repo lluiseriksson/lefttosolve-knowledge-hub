@@ -1,0 +1,36 @@
+{
+  "id": "mo-210206",
+  "title": "Determining Nullspace Basis such that only one column is deleted or added as row is added or deleted, and remaining columns of basis stay the same",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/210206",
+  "module": "OMAStatements.S_mo_210206",
+  "file": "statements/mo-210206.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to compute, in MATLAB, the basis Z for the nullspace of an m by n matrix A, such that if one row of A is added (resulting in A_a), the basis for A_a is n-m-1 of the n-m columns of Z, i.e., is obtained by deleting one column from Z. Similarly, if one row of A is deleted (resulting in A_d), the basis for A_d will be Z plus one new column. I am willing to compute the Z from scratch each time a row of A is added or deleted, or use an updating method, as long as I achieve the properties stated. You can assume m <= n and A is always of full row rank, i.e., rank(A) = m.\n\nI am not worried about finding the most computationally efficient way of doing this (but all else equal, computational efficiency is good). Note that use of the MATLAB null(A), which is based on SVD, does not achieve this. Picking the last n-m columns of Q in the QR factorization of A' also does not achieve this, even though both of these methods produce a valid nullspace basis Z.\n\nIt is doable. How do I know? Because it was figured out more than 40 years ago, and is used in various optimization software. See, for instance, section 5, and in particular, section 5.2 of …",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (V : Type) [AddCommGroup V] [Module ℝ V]\n      (b : Module.Basis (Fin (d+2)) ℝ V),\n      ∃ r : V →ₗ[ℝ] ℝ, ∀ i, r (b i) = 1) ∧\n    (∀ (V : Type) [AddCommGroup V] [Module ℝ V] (r : V →ₗ[ℝ] ℝ),\n      r ≠ 0 → ∃ w : V, r w = 1 ∧\n        ∀ x : V, ∃! z : LinearMap.ker r, x = (z : V) + r x • w)",
+  "solution": {
+    "problem_id": "mo-210206",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176993",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:47:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:25Z"
+}

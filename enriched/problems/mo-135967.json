@@ -1,0 +1,36 @@
+{
+  "id": "mo-135967",
+  "title": "Copositivity in matrix pencils",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/135967",
+  "module": "OMAStatements.S_mo_135967",
+  "file": "statements/mo-135967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two square symmetric matrices $A,B$ of the same order, the matrix pencil $P(A,B)$ is the set of linear combinations of $A$ and $B$. Finsler's theorem gives an elegant criterion for $P(A,B)$ to contain a positive definite matrix (the quadratic hypersurfaces of $A$ and $B$ have trivial intersection).\n\nHas work been done on characterizing the cases when $P(A,B)$ contains a copositive matrix?\n\nUPDATE:\nUhlig's paper A recurring theorem about pairs of quadratic forms and extensions: a survey is a convenient reference.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (a b : Matrix (Fin n) (Fin n) ℝ),\n      let joint := fun x : {x : Fin n → ℝ // ∀ i, 0 ≤ x i} =>\n        (form a x.val, form b x.val)\n      let s := Submodule.span ℝ (range joint)\n      let jointInSpan := fun x => (⟨joint x, Submodule.subset_span (mem_range_self x)⟩ : s)\n      (∃ c d : ℝ, (∀ x, 0 ≤ c * (joint x).1 + d * (joint x).2) ∧\n        ∃ x, c * (joint x).1 + d * (joint x).2 ≠ 0) ↔\n      (0 : s) ∉ interior (convexHull ℝ (range jointInSpan))",
+  "solution": {
+    "problem_id": "mo-135967",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-135967.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:24.325759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:56:58Z"
+}

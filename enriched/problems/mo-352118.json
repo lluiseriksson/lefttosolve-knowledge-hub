@@ -1,0 +1,36 @@
+{
+  "id": "mo-352118",
+  "title": "To understand the description of relative group homology $H_{*}(G,H;\\mathbb{Z})$ in terms of free $G$-resolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352118",
+  "module": "OMAStatements.S_mo_352118",
+  "file": "statements/mo-352118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group and $H$ its subgroup ($H$ need not to be normal). Consider a chain complex $(C_{*}(G), \\partial)$ where $C_n(G)$ is the free abelian group generated over the set $G^{n+1}$ and $\\partial = \\sum_i (-1)^{i} \\partial_i$, here $\\partial((g_0,g_1, \\ldots, g_n))=(g_0,g_1,\\ldots, g_{i-1},g_{i+1},\\ldots,g_n).$ Now we define relative homology groups $H_{*}(G,H;\\mathbb{Z})$ to be the homology groups of the chain complex $(D_{*}, \\tilde \\partial)$ where\n\n$D_n:= C_{n-1}(H) \\oplus C_{n}(G) $\nand\n$\\tilde \\partial= \\begin{bmatrix} \\partial & 0 \\\\ i_* & -\\partial \\end{bmatrix}.$\n\nIn the paper The Volume and Chern-Simons Invariant of a Representation it is proved in Theorem$2.1$ that the relative homology can be described in terms of free $G$-resolutions over $K$ which is the kernel of the augmentation map $\\epsilon:C_0(G/H) \\to \\mathbb{Z}.$\n\nTo prove this, they first constructed a chain complex $(F_{*}, \\delta)$ of free $G$-modules and proved that $H_{*}(F_{*} \\otimes_{\\mathbb{Z}[G]} \\mathbb{Z})=H_{*+1}(G,H).$\n\nThe construction of $\\{F_i\\}_{i=0} ^{\\infty}$ is as follows:\nTake $F_i= D_{i+1} \\otimes_{\\mathbb{Z}} \\mathbb{Z}[G]$ for $i \\geq 1$ and $F_0=\\ker(D_1 \\to D_0) \\otimes …",
+  "lean": "theorem main : ∀ {G : Type u} [Group G] (H : Subgroup G), (delta H).range = (boundary H).ker",
+  "solution": {
+    "problem_id": "mo-352118",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-352118.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:44:53.875161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:57:01Z"
+}
