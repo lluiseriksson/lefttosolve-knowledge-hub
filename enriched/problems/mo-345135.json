@@ -1,0 +1,36 @@
+{
+  "id": "mo-345135",
+  "title": "Rational torus invariants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345135",
+  "module": "OMAStatements.S_mo_345135",
+  "file": "statements/mo-345135.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T=(\\mathbb{C}^{\\times})^n$ be the $n$-dimensional torus acting on the polynomial algebra $\\mathbb{C}[x_1,x_2, \\ldots,x_n]$ diagonally, i.e.\n$$\ndiag(t^{a_1},t^{a_2},\\ldots,t^{a_n})x_i=t^{a_i}x_i, a_i \\in \\mathbb{Z},\n$$\nfor $diag(t^{a_1},t^{a_2},\\ldots,t^{a_n}) \\in T.$\n\nThe algebra of polynomial $T$-invariants $\\mathbb{C}[x_1,x_2, \\ldots,x_n]^T$ is finitelly generated monomial albera and its minimal generating set consists of elements of the form $x_1^{k_1},x_2^{k_2},\\ldots,x_n^{k_n}$ where $(k_1,k_2,\\ldots, k_n)$ runs over Hilbert basis of non-negative solutions of the equation $ a_1 k_1+a_2k_2+\\cdots+a_n k_n=0.$ See for example the book [Stanley, R. , Combinatorics and commutative algebra].\n\nFor example, for $n=3$ let us consider the torus \n$T=diag(t,t,t^{-2})$. We get the equation $k_1+k_2-2k_3=0$ and its Hilbert basis consists of solutions $(1,1,1),(2,0,1),(0,2,1)$. Thus $$\\mathbb{C}[x_1,x_2, x_3]^T=\\mathbb{C}[x_1 x_2 x_3,x_1^2x_3,x_2^2x_3].$$\n\nQuestion 1. What is the algebra of rational invariants $\\mathbb{C}(x_1,x_2, x_3)^T$ for $T=diag(t,t,t^{-2})$ as in the example above?\n\nQuestion 2. What we know about a (minimal) generating set of the algebra of rational torus …",
+  "lean": "theorem main :\n    (∀ k ∈ S, ∃ a b c : ℕ, k = (a + 2 * b, a + 2 * c, a + b + c)) ∧\n      ∀ k ∈ S, (Irreducible' k ↔ k ∈ ({(1, 1, 1), (2, 0, 1), (0, 2, 1)} : Set (ℕ × ℕ × ℕ)))",
+  "solution": {
+    "problem_id": "mo-345135",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-345135.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:50.536282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:55Z"
+}

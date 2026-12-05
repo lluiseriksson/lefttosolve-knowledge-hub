@@ -1,0 +1,36 @@
+{
+  "id": "mo-345726",
+  "title": "Quadratic fields with moderately large fundamental units",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345726",
+  "module": "OMAStatements.S_mo_345726",
+  "file": "statements/mo-345726.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345726.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d > 1$ be a fundamental discriminant, and let $K_d = \\mathbb{Q}(\\sqrt{d})$. Denote by $\\varepsilon_d$ the fundamental unit of $\\mathcal{O}_{K_d}$, namely the smallest algebraic integer $\\varepsilon_d = u_d + v_d \\sqrt{d}$ with both $u_d, v_d > 0$ such that $u_d^2 - d v_d^2 = \\pm 1$. What do we know about the counting function\n\n$$\\displaystyle \\# \\left\\{d \\leq X : d < \\varepsilon_d < d^2 \\right\\}?$$\n\nNote that we have the trivial lower bound $\\varepsilon_d > \\sqrt{d}$, and the upper bound $\\varepsilon_d \\ll \\exp(\\sqrt{d})$. Indeed, it is believed that for most $d$ the fundamental unit is of the same order of magnitude as the upper bound.",
+  "lean": "theorem main :\n    ∃ u : ℝ, (∃ a b : ℚ, u = a + b * Real.sqrt 5) ∧ IsIntegral ℤ u ∧ IsIntegral ℤ u⁻¹ ∧\n      1 < u ∧ u < Real.sqrt 5",
+  "solution": {
+    "problem_id": "mo-345726",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-345726.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:54.535572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:54Z"
+}

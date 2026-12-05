@@ -1,0 +1,36 @@
+{
+  "id": "mo-359065",
+  "title": "Convergence of the expectation of a random variable when conditioned on its sum with another, independent but not identically distributed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359065",
+  "module": "OMAStatements.S_mo_359065",
+  "file": "statements/mo-359065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that for all $n \\in \\mathbf{N}$, $X_n$ and $Y_n$ are independent random variables with\n$$X_n \\sim \\mathtt{Binomial}(n,1-q),$$\nand\n$$Y_n \\sim \\mathtt{Poisson}(n(q+\\epsilon_n)),$$\nwhere $q \\in (0,1)$, and $(\\epsilon_n)$ is a deterministic sequence such that $\\epsilon_n \\to 0$ as $n \\to \\infty$. \n\nAim:\n\nI am looking for a way to solve the following \"signal extraction/estimation\" problem, namely:\n\nFor a sequence $s_n \\geq 0$ with $n s_n \\in \\mathbf{N}$ and $s_n \\to 1$ as $n\\to\\infty$, show that as $n \\to \\infty$,\n\n$$\\frac{\\mathbf{E} [ X_n \\mid X_n + Y_n = n s_n ]}{n} = 1 - q + O(|s_n - 1|) + O(\\epsilon_n).$$\n\nHeuristic:\n\nHere is why I believe it to be true. We know that $n^{-1} X_n$ and $n^{-1} Y_n$ are both approximately Gaussian and furthermore, if $Z_1, Z_2$ are independent Gaussians with means $\\mu_1$ and $\\mu_2$, and variances $\\sigma_1^2$ and $\\sigma_2^2$ respectively, then $Z_1 \\mid Z_1 + Z_2 = s$ is also Gaussian and \n$$\\mathbf{E}[Z_1 \\mid Z_1 + Z_2 = s] = \\mu_1 + \\frac{\\sigma_1^2}{\\sigma_1^2 + \\sigma_2^2} ( s - \\mu_1 - \\mu_2),$$\nie, one apportions the difference between the expectation of the sum and the observed statistic according to the ratio of the variances.\n\nIf …",
+  "lean": "theorem main : ∀ (q : ℝ), 0 < q → q < 1 → ∀ (ε : ℕ → ℝ) (m : ℕ → ℕ),\n    (∀ n, 0 ≤ q + ε n) → Tendsto ε atTop (𝓝 0) →\n    Tendsto (fun n : ℕ => (m n : ℝ) / n) atTop (𝓝 1) →\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n : ℕ in atTop,\n      |mean n (m n) q (ε n) / n - (1-q)| ≤\n        C * (|(m n : ℝ)/n - 1| + |ε n|)",
+  "solution": {
+    "problem_id": "mo-359065",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-359065.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:17.841036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:50Z"
+}

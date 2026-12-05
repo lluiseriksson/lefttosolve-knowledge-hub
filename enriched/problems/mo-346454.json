@@ -1,0 +1,36 @@
+{
+  "id": "mo-346454",
+  "title": "Comparing an integral to zero, by slicing and stacking",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346454",
+  "module": "OMAStatements.S_mo_346454",
+  "file": "statements/mo-346454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f \\colon [0,1] \\rightarrow {\\mathbb R}$ be a nice function -- real-analytic, or maybe definable in some o-minimal structure, let's say. Let $0 < \\alpha_1 < \\cdots < \\alpha_n < 1$ be its roots in the open interval $(0,1)$. Define $\\alpha_0 = 0$ and $\\alpha_{n+1} = 1$ for convenience. For $0 \\leq j \\leq n$, let $w_j = \\alpha_{j+1} - \\alpha_j$. So $sgn(f(x))$ is constant on the intervals $(\\alpha_j, \\alpha_{j+1})$, which have widths $w_j \\leq 1$. \n\nFor all $0 \\leq j \\leq n$, define a new function $f_j \\colon [0,1] \\rightarrow {\\mathbb R}$ by the formula\n$$f_j(x) = w_j \\cdot f( w_j x + \\alpha_j),$$\nor \n$$f_j(x) = w_j \\cdot f( \\alpha_{j+1} - w_j x),$$\naccording to whether $j$ is even or odd.\n\nThese are cooked up so that\n$$\\int_0^1 f_j(x) dx = \\int_{\\alpha_j}^{\\alpha_{j+1}} f(x) dx.$$\n(The whole parity dependence is cooked up so that some pointy bits line up in the end.)\n\nDefine $\\Xi f(x) = \\sum_{j=0}^n f_j(x)$, because the letter $\\Xi$ looks like a bunch of slices. Thus\n$$\\int_0^1 f(x) dx = \\int_0^1 \\Xi f(x) dx.$$\n\nIt seems, from a few experiments, that repeating this process eventually (typically quickly) leads to a function $F(x) = \\Xi^k f(x)$ for which $F(x) \\geq 0$ for all $x …",
+  "lean": "theorem main : ∃ B : ℕ → ℕ → ℕ, ∀ (p q : Polynomial ℤ),\n    (∀ x ∈ Set.Icc (0:ℝ) 1, q.eval₂ (Int.castRingHom ℝ) x ≠ 0) →\n    ∀ orbit : ℕ → ℝ → ℝ,\n    (∀ x ∈ Set.Icc (0:ℝ) 1, orbit 0 x = p.eval₂ (Int.castRingHom ℝ) x /\n      q.eval₂ (Int.castRingHom ℝ) x) → (∀ n, Step (orbit n) (orbit (n+1))) →\n    ∀ n ≥ B (max p.natDegree q.natDegree) (max (height p) (height q)),\n      (∀ x ∈ Set.Icc (0:ℝ) 1, 0 ≤ orbit n x) ∨\n      (∀ x ∈ Set.Icc (0:ℝ) 1, orbit n x ≤ 0)",
+  "solution": {
+    "problem_id": "mo-346454",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-346454.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:55.94643+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:53Z"
+}

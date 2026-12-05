@@ -1,0 +1,36 @@
+{
+  "id": "mo-330703",
+  "title": "How to project a vector on a set defined by linear inequality constraints through KKT conditions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330703",
+  "module": "OMAStatements.S_mo_330703",
+  "file": "statements/mo-330703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to find the projection $x \\in \\mathbb{R}^{k}$ of a vector $z \\in \\mathbb{R}^{k}$ on the set defined by $Y \\cdot x \\geq 0$ where $Y$ is a (given but no specific property) matrix of size $m \\cdot k$.\n\nI first build the Lagrangian as follows :\n\n$$L=\\frac{1}{2} ||x-z||^2 -\\sum_{i=1}^m \\lambda_i Y(i,:)x$$ and set its gradient w.r.t. $x$ to $0$ which leads to $$x=z+\\sum_{i=1}^m \\lambda_i Y(i,:)^T$$\n\nThe inequality constraints add an additional KKT condition :\n\n$$\\lambda_i \\cdot Y(i,:)x=0 \\; \\forall i=1,...,m$$\n\nReplacing $x$ inside gives $$\\lambda_i \\cdot Y(i,:)[z+\\sum_{i=1}^m \\lambda_i Y(i,:)^T]=0 \\; \\forall i=1,...,m$$\n\nIt is where it becomes harder for me. I guess that either $\\lambda_i$ or $Y(i,:)[z+\\sum_{i=1}^m \\lambda_i Y(i,:)^T]$ should be equal to $0$ but then I am stuck. Indeed, the second condition is a scalar product linking all the $\\lambda_i$ and I don't know how to deal with it properly. \n\nAny help appreciated",
+  "lean": "theorem main : ∀ (m n : ℕ) (Y : Fin m → V n →L[ℝ] ℝ) (z : V n),\n    ∃ s : Finset (Fin m), (∀ i, 0 ≤ Y i (candidate Y z s)) ∧\n      ∀ x : V n, (∀ i, 0 ≤ Y i x) → dist z (candidate Y z s) ≤ dist z x",
+  "solution": {
+    "problem_id": "mo-330703",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-330703.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:16.341634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:57Z"
+}

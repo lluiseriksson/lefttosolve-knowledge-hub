@@ -1,0 +1,36 @@
+{
+  "id": "mo-330816",
+  "title": "Is the category of abstract $\\sigma$-algebras the pro-category of countable discrete spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330816",
+  "module": "OMAStatements.S_mo_330816",
+  "file": "statements/mo-330816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if the category of abstract $\\sigma$-algebras is contravariantly equivalent to the pro-category of the category of countable sets.\n\nNote: I have tweaked this question a little. Now it is asking something which is different, but which I think is correct.\n\nTo make this precise, I set these definitions:\n\n Definition: An abstract $\\sigma$-algebra is a boolean algebra with countable meets and joins. A map of abstract $\\sigma$-algebras $f : A \\rightarrow B$ is a map of boolean algebras which preserves countable meets and joins.\n\nThe class of abstract $\\sigma$-algebras, along with the class of maps of abstract $\\sigma$-algebras, form a category, which I call $\\sigma$-alg.\n\nLet $\\sigma \\text{-set}$ be the pro-category of the full subcategory of set whose objects are countable sets. My question is whether there an equivalence of categories between the pro category $Pro(\\sigma \\text{-set})$ and $\\sigma \\text{-alg}$.\n\nLet $\\text{Hom}_{\\sigma \\text{-set}}(-, \\mathbb{F}_2) : \\sigma \\text{-set} \\rightarrow \\sigma \\text{-alg}$ be the functor sending a countable set $X$ to the $\\sigma$-algebra of $\\text{Hom}_{\\sigma \\text{-set}}(X, \\mathbb{F}_2)$ of set-maps from $X$ to …",
+  "lean": "theorem main : ∀ (X Y : Type) [Countable X] [Countable Y],\n    (∀ f : X → Y, IsSigmaHom (fun S : Set Y => f ⁻¹' S)) ∧\n    (∀ φ : Set Y → Set X, IsSigmaHom φ → ∃! f : X → Y, ∀ S : Set Y, φ S = f ⁻¹' S)",
+  "solution": {
+    "problem_id": "mo-330816",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-330816.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:17.91149+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:57Z"
+}

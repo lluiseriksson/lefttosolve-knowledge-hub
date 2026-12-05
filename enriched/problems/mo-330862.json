@@ -1,0 +1,36 @@
+{
+  "id": "mo-330862",
+  "title": "A factorization game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330862",
+  "module": "OMAStatements.S_mo_330862",
+  "file": "statements/mo-330862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a toy version of a problem I have posted recently.\n\nImagine playing the following game. You choose a polynomial $B$ over a finite field $\\mathbb F_p$, of degree $\\deg B\\le p-1$ (where $p$ is a large prime). I can modify your polynomial any way I wish, except that I am not allowed to add or change monomials of degree exceeding $0.9p$. My goal is to make the resulting polynomial split completely into linear factors; if I fail to do so, you win.\n\n• What polynomial $B$ will you start the game with to win? \n\n• Is there a comprehensible classification of all winning (for the first player) polynomials?\n\nAs an illustration, if I can change only monomials of degree smaller than $(p-10)/4$, then you win by choosing $B(x):=x^{p-1}-nx^{p-3}$, where $n$ is a quadratic non-residue modulo $p$. To see this, suppose that $R$ is a polynomial of degree $d$ such that $Q(x):=x^{p-1}-nx^{p-3}+R(x)$ splits into linear factors, and show that $d\\ge(p-10)/4$. Writing $D(x):=(Q(x),x^{p-1}-1)$, we have\n\\begin{align*}\n D(x) \n &= (nx^{p-3}-R(x)+1,x^{p-1}-1) \\\\\n &= (nx^{p-1}-x^2R(x)+x^2,x^{p-1}-1) \\\\\n &= (x^2R(x)-x^2-n,x^{p-1}-1),\n\\end{align*}\nso that $\\deg D\\le d+2$. On the other hand, since $Q(x)$ …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → ∀ n : ZMod p, ¬ IsSquare n → ∀ R : (ZMod p)[X],\n    (X ^ (p - 1) - C n * X ^ (p - 3) + R).Splits → p ≤ 4 * R.natDegree + 10",
+  "solution": {
+    "problem_id": "mo-330862",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-330862.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:19.24603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:56Z"
+}

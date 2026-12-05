@@ -1,0 +1,37 @@
+{
+  "id": "mo-351608",
+  "title": "Partitioning the set of Pauli words into abelian pieces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351608",
+  "module": "OMAStatements.S_mo_351608",
+  "file": "statements/mo-351608.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351608.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma_x,\\sigma_y,\\sigma_z$ be the Pauli matrices. A Pauli word of length $n$ is defined as the tensor product $\\otimes_{i=1}^n\\sigma_i$ of operators $\\sigma_1,\\dots,\\sigma_n\\in\\{\\mathbf 1,\\sigma_x,\\sigma_y,\\sigma_z\\}$. The set $PW_n$ of Pauli words of length $n$ has cardinality $4^n$. A subset $A\\subset PW_n$ is called abelian if $u\\circ v=v\\circ u$ for any $u,v\\in A$.\n\n Question. What is the number of partitions of the set $PW_n\\setminus \\{\\otimes_{i=1}^n\\mathbf 1\\}$ into $2^n+1$ abelian subsets $A_{1},\\dots,A_{2^n+1}$ of cardinality $|A_i|=2^n-1$? \n\nThis problem was posed in December 2019 by a Francis Drake (probably, a pseudo) on page 41 of Volume 3 of the Lviv Scottish Book.",
+  "lean": "theorem main : X * Y ≠ Y * X ∧ X * Z ≠ Z * X ∧ Y * Z ≠ Z * Y",
+  "solution": {
+    "problem_id": "mo-351608",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-351608.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:01.053764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-326335",
+  "title": "theta function with a low bound in the sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326335",
+  "module": "OMAStatements.S_mo_326335",
+  "file": "statements/mo-326335.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326335.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I encounter a sum similar to the Jacobi Theta function except there is a lower bound $-J$ with $J\\geq 0$:\n\\begin{equation}\nf(q,x)=\\sum_{n=-J}^\\infty q^{n^2}x^n.\n\\end{equation}\nMy question is whether the sum has any simple relation to a well studied function (like theta functions). Secondly although the modular property of Theta function seems to be partially broken by the lower bound $-J$, does $f(q,x)$ still have any relation to modular forms? \n\nThanks in advance for answering my question.",
+  "lean": "theorem main : ∀ (J : ℕ) (z τ : ℂ), 0 < τ.im →\n    truncated J z τ = truncated 0 z τ + correction J z τ ∧\n    truncated J z τ + truncated J (-z) τ - 1 -\n        (correction J z τ + correction J (-z) τ) = jacobiTheta₂ z τ",
+  "solution": {
+    "problem_id": "mo-326335",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-326335.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:05.784504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:12:59Z"
+}
