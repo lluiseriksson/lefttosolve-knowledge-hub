@@ -1,0 +1,37 @@
+{
+  "id": "mo-450256",
+  "title": "Semiring axioms which almost implement inverse, searching for domains other than lambda calculus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/450256",
+  "module": "OMAStatements.S_mo_450256",
+  "file": "statements/mo-450256.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450256.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working with an idempotent semiring which contains elements $C_i, \\hat{C_i}$ with the following properties:\n\n$$ {C}_i \\hat{C_j} = 0 \\quad\\text{where}\\quad i \\neq j \\quad\\quad\\quad\\quad(\\beta_0)$$\n$$ {C}_i \\hat{C_i} = 1 \\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\;\\;\\;(\\beta_1)$$\n$$ \\sum_i \\hat{C_i} {C}_i = 1 \\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad(\\eta) $$\n\nAs we see $\\hat{C_i}$ is close to but not quite an inverse $C_i^{-1}$.\n\nQuestion: What are the other fields of math where such or similar equations hold?\n\nWider context.\n\nA more complete set of equations would be:\n\n$$ {C}^v_i \\hat{C_j^v} = 0 \\quad\\text{where}\\quad i \\neq j \\quad\\quad\\quad\\quad(\\beta_0)$$\n$$ {C}^v_i \\hat{C_i^v} = 1 \\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\;\\;\\;(\\beta_1)$$\n$$ \\sum_i \\hat{C_i^v} {C}^v_i = 1 \\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad(\\eta) $$\n$$ {C}^v_i \\hat{C_j^w} = \\hat{C_j^w} {C}^v_i \\quad\\text{where}\\quad v \\neq w \\quad \\quad (\\text{mpx})$$\n\nIn my case this semi-ring values and equations are related to lambda calculus where $v$ is a type and $i$ is (part of) a constructor and destructor. First and second equality corresponds to $\\beta-$reduction and the third one …",
+  "lean": "theorem main : ∀ (m : ℕ) (arity : Fin m → ℕ), (∀ v, 0 < arity v) →\n    ∃ (C D : (v : Fin m) → Fin (arity v) → SetRel (State m) (State m)),\n      (∀ v i j, i ≠ j → (C v i).comp (D v j) = ∅) ∧\n      (∀ v i, (C v i).comp (D v i) = SetRel.id) ∧\n      (∀ v, (⋃ i, (D v i).comp (C v i)) = SetRel.id) ∧\n      ∀ v w, v ≠ w → ∀ i j, (C v i).comp (D w j) = (D w j).comp (C v i)",
+  "solution": {
+    "problem_id": "mo-450256",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178988",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:00:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:31Z"
+}

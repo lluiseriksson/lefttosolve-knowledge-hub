@@ -1,0 +1,36 @@
+{
+  "id": "mo-248757",
+  "title": "Volume difference in random approximation of polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248757",
+  "module": "OMAStatements.S_mo_248757",
+  "file": "statements/mo-248757.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following easily stated problem has arisen in my research. However, it's outside my field, and I'm unfamiliar with the literature. I would greatly appreciate any references. \n\nLet $K\\subset \\mathbb{R}^d$ be a convex polytope, and let $f=f(v)$ be a probability mass function on $K$'s vertices. Assume I draw $n$ vertices $v_1,\\dots,v_n$ randomly according to $f$, and let $K_n$ be the convex hull of $\\{v_1,\\dots,v_n\\}$. Note $K_n$ is a random convex polytope that is a subset of $K$.\n\nI would like to estimate or bound the expectation of the volume difference \n$$\n\\mathbb{E}\\left[\\frac{\\text{vol}(K \\backslash K_n)}{\\text{vol}(K)}\\right],\n$$\nor estimate the probability\n$$\n\\text{Prob}\\left[\\,\\frac{\\text{vol}(K \\backslash K_n)}{\\text{vol}(K)}\\;\\geq\\; t\\,\\right].\n$$\nAssume, of course, that $f(v)>0$ for all vertices.\n\nI found a survey, Random Polytopes, Convex Bodies, and Approximation, by Bárány that seems closely related, but the problem set up is slightly different. I suspect this problem has been studied before.",
+  "lean": "theorem main : ∀ (d m n : ℕ) (v : Fin m → Fin d → ℝ) (p : Fin m → ℝ),\n    Function.Injective v →\n    Set.range v = Set.extremePoints ℝ (convexHull ℝ (Set.range v)) →\n    0 < volume (convexHull ℝ (Set.range v)) →\n    (∀ i, 0 < p i) →\n    (∑ i, p i) = 1 →\n    (∑ a : Fin n → Fin m, (∏ j, p (a j)) * missingFraction v a) ≤\n      ∑ i, (1 - p i) ^ n",
+  "solution": {
+    "problem_id": "mo-248757",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178887",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:51:15.762198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:47Z"
+}

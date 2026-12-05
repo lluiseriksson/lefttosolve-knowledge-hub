@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2402.00648",
+  "title": "Metric Multiview Geometry---a Catalogue in Low Dimensions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2402.00648",
+  "module": "OMAStatements.S_arxiv_2402_00648",
+  "file": "statements/arxiv-2402.00648.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.00648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we propose conjectures for the Euclidean distance degrees of all varieties appearing in our comprehensive compilation.\n\nWe systematically compile an exhaustive catalogue of multiview varieties and anchored multiview varieties arising from projections of points, lines, and planes in 1, 2, and 3-dimensional projective spaces. We say that two such varieties are ED-equivalent if there is a linear isomorphism between them that preserves ED-critical points. This gives rise to fourteen representatives, at most two of which are equivalent, and we determine various properties---dimension, set-theoretic equations, and multidegrees---for all varieties featured in our catalogue. In the case of points, we also present a complementary study of resectioning varieties and their singular loci. Finally, we propose conjectures for the Euclidean distance degrees of all varieties appearing in our comprehensive compilation.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 4 ≤ n →\n      ∃ p : MvPolynomial (Fin n ⊕ Fin n) ℝ, p ≠ 0 ∧\n        ∀ X y : Fin n → ℝ, p.eval (Sum.elim X y) ≠ 0 → Function.Injective X →\n          Nonempty ({m : Fin 4 → ℂ // IsCritical X y m} ≃ Fin (3 * n - 8))",
+  "solution": {
+    "problem_id": "arxiv-2402.00648",
+    "handle": "tharunekam",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11273#proofs/arxiv-2402.00648.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T08:52:54.318741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:37Z"
+}

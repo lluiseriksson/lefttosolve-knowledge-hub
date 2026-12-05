@@ -1,0 +1,36 @@
+{
+  "id": "mo-208345",
+  "title": "Convolution of measures - entropy growth",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208345",
+  "module": "OMAStatements.S_mo_208345",
+  "file": "statements/mo-208345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine you have two shift-invariant measures $\\mu, \\nu$ in the Bernoulli space $\\{0,1\\}^{\\mathbb{N}}$ with positive entropy and both are not the Bernoulli measure $(\\frac{1}{2},\\frac{1}{2})$. I know that:\n\n$$ H( \\mu \\ast \\nu) \\geq \\max(H( \\mu ),H( \\nu)) $$\n\nQuestion. How can I prove this result with $>$ instead of $\\geq$?\n\nThanks for your attention.",
+  "lean": "theorem main :\n    ∀ (μ ν : Measure (ℕ → Bool)), IsProbabilityMeasure μ → IsProbabilityMeasure ν →\n      μ.map shift = μ → ν.map shift = ν →\n      0 < entropy μ → 0 < entropy ν →\n      ¬ IsUniformBernoulli μ → ¬ IsUniformBernoulli ν →\n      max (entropy μ) (entropy ν) < entropy (conv μ ν)",
+  "solution": {
+    "problem_id": "mo-208345",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178956",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:54:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:33Z"
+}

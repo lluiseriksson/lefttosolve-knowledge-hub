@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2108.04120",
+  "title": "Eisenstein Metrics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2108.04120",
+  "module": "OMAStatements.S_arxiv_2108_04120",
+  "file": "statements/arxiv-2108.04120.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2108.04120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The analysis of the corresponding Eisenstein metrics, and the location of their rightmost pole, is an open question whose resolution depends on the asymptotics of matrix-valued Kloosterman sums.\n\nWe study families of metrics on automorphic vector bundles associated to representations of the modular group. These metrics are defined using an Eisenstein series construction. We show that in certain cases, the residue of these Eisenstein metrics at their rightmost pole is a harmonic metric for the underlying representation of the modular group. The last section of the paper considers the case of a family of representations that are indecomposable but not irreducible. The analysis of the corresponding Eisenstein metrics, and the location of their rightmost pole, is an open question whose resolution depends on the asymptotics of matrix-valued Kloosterman sums.",
+  "lean": "theorem main : ∀ (d : ℕ)\n    (ρ : Matrix.SpecialLinearGroup (Fin 2) ℤ →* Matrix.GeneralLinearGroup (Fin d) ℂ)\n    (L : Matrix (Fin d) (Fin d) ℂ),\n    L.IsHermitian → (∀ i j, (L i j).im = 0) → L.IsDiag →\n    (ρ T : Matrix (Fin d) (Fin d) ℂ).IsDiag →\n    (ρ T : Matrix (Fin d) (Fin d) ℂ) = e L →\n    ∀ h ∈ Pos ρ, ∀ z : ℂ, e (-(z • L)) * h * e (z • L) = h",
+  "solution": {
+    "problem_id": "arxiv-2108.04120",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178990",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T09:00:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:50Z"
+}

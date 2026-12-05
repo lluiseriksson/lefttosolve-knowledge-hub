@@ -1,0 +1,36 @@
+{
+  "id": "mo-83982",
+  "title": "finitely many orbits of integer solutions module unimodular groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/83982",
+  "module": "OMAStatements.S_mo_83982",
+  "file": "statements/mo-83982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q$ be the Lorentzian matrix, that is $Q=\\mathrm{diag}(I_n,-1)$, where $I_n$ denotes de $n\\times n$ identity matrix. Let $\\mathcal R$ the set of integer solutions $x\\in\\mathbb Z^{n+1}$ of \n$$\nQ[x]:=x^tQx=x_1^2+\\dots+x_{n}^2-x_{n+1}^2=-1.\n$$\nThe set $\\Gamma=\\mathrm{O}(n,1)\\cap \\mathrm{M}(n+1,\\mathbb Z)$ acts by left multiplication on $\\mathcal R$. It's known that there are finitely many $\\Gamma$-orbits.\n\nI think (but I'm not completely sure) that $\\Gamma\\backslash \\mathcal R$ has only one class if $2\\leq n\\leq 7$, and two if $n=8$ (since $(0,0,0,0,0,0,0,0,1)$ and $(1,1,1,1,1,1,1,1,3)$ leaves in different $\\Gamma$-orbits).\n\nWhat happens in the hermitian case?\n\nMore precisely, let $\\Gamma=\\mathrm{U}(n,1)\\cap\\mathrm M(n+1,\\mathcal O)$ with $\\mathcal O$ the ring of integer of a quadratic imaginary extension of $\\mathbb Q$, and let $\\mathcal R$ be the set of \"integer\" solutions $x\\in\\mathcal O^{n+1}$ of \n$$\nQ[x]=x^*Qx=|x_1|^2+\\dots+|x_{n}|^2-|x_{n+1}|^2=-1.\n$$\n\nHow many $\\Gamma$-orbits are there in the set $\\mathcal R$? \n\n[Edit: It's enough for $n=2,3$ and some particular ring $\\mathcal O$, like $\\mathbb Z[\\sqrt{-1}]$.]\n\nThank you in advance.-.",
+  "lean": "theorem main :\n    u ⬝ᵥ (Q.mulVec u) = -1 ∧ v ⬝ᵥ (Q.mulVec v) = -1 ∧\n    ¬ ∃ g : Matrix (Fin 9) (Fin 9) ℤ,\n        g.transpose * Q * g = Q ∧ (g.mulVec u = v ∨ g.mulVec v = u)",
+  "solution": {
+    "problem_id": "mo-83982",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:03:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:34Z"
+}

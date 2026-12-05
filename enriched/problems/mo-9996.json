@@ -1,0 +1,36 @@
+{
+  "id": "mo-9996",
+  "title": "\"Embedding\" functions in groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/9996",
+  "module": "OMAStatements.S_mo_9996",
+  "file": "statements/mo-9996.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-9996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all, I am looking for some help with the following question. Take a discrete bivariate function $f(x,y)$ (i.e., $x$,$y$ take values in some finite sets). Is there a way to quantify how \"embeddable\" this function is in Abelian groups. For example, if $x,y$ are binary and f(x,y) = x XOR y, then f is clearly embeddable in $Z_2$ (the cyclic group on 2 elements). But if f(x,y) = x AND y, f's action can only be mimicked in $Z_3$. (i.e., treat $x$ and $y$ as elements of $Z_3$, add them in $Z_3$ and map the outputs as {0,1}->0, 2->1 to mimic the AND function). Is there a formal way to characterize the smallest Abelian group in which a given f(x,y) can be embedded? I would greatly appreciate any help/reference/pointers.\n\nThanks,\nDinesh.\n\nMore precisely, let $S$ be a finite set and let $f : S \\times S \\to S$ be a function. How do we determine the smallest abelian group $(G, +)$ for which there exist functions $g : S \\to G$ and $h : G \\to S$ such that $f(x, y) = h(g(x) + g(y))$?",
+  "lean": "theorem main :\n    ∀ (S : Type) [Fintype S] [DecidableEq S] [Nonempty S] (f : S → S → S),\n    (∃ (G : Type) (_ : AddCommGroup G) (_ : Finite G) (g : S → G) (h : G → S),\n        ∀ x y, f x y = h (g x + g y)) ↔\n      ∀ x y, f x y = f y x",
+  "solution": {
+    "problem_id": "mo-9996",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178915",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:51:17.044603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-242803",
+  "title": "When do pushouts along epis preserve products?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242803",
+  "module": "OMAStatements.S_mo_242803",
+  "file": "statements/mo-242803.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242803.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A pushout diagram in a category $\\mathcal{C}$ is a commutative square with a certain universal property; as usual, say that the pushout diagram is along an epi if at least one of the two arrows out of its source object is an epi.\n\nAssuming $\\mathcal{C}$ has products, then given two pushout diagrams $D_1,D_2$, their product is a commutative square, but not generally a pushout diagram. What if we additionally assume that $D_1$ and $D_2$ are each along an epi?\n\nOf course, we do not expect the result to be a pushout diagram in an arbitrary $\\mathcal{C}$, but are there nice cases where we do expect this?\n\nQuestion: Is there any well-known sort of category $\\mathcal{C}$ for which pushout-along-epis commutes with finite products?\n\nA special case of the above question was considered in this MO question, where Todd Trimble showed that it holds.",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [HasZeroMorphisms C] [HasFiniteBiproducts C]\n    (J : Type w) [Finite J] (S X Y P : J → C)\n    (f : ∀ j, S j ⟶ X j) (g : ∀ j, S j ⟶ Y j)\n    (a : ∀ j, X j ⟶ P j) (b : ∀ j, Y j ⟶ P j),\n    (∀ j, Epi (f j) ∨ Epi (g j)) →\n    (∀ j, IsPushout (f j) (g j) (a j) (b j)) →\n    IsPushout (biproduct.map f) (biproduct.map g) (biproduct.map a) (biproduct.map b)",
+  "solution": {
+    "problem_id": "mo-242803",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178951",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:54:28.213713+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:52Z"
+}

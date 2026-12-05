@@ -1,0 +1,36 @@
+{
+  "id": "mo-489476",
+  "title": "Finding the minimal representation of polynomials as a linear combination of shifted monomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489476",
+  "module": "OMAStatements.S_mo_489476",
+  "file": "statements/mo-489476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question:\n\nwhat is known about calculating from the real-valued coefficients of polynomial $P(x)$ in monomial form, i.e. $P(x)=\\sum\\limits_{i=0}^n c_ix^i$ the polynomial $Q(x)=\\sum\\limits_{i=0}^nd_i(x-h_i)^i:\\ P(x)-Q(x)\\equiv 0$\n\nwith the least number of non-zero coefficients $d_i$\n\nAn example makes things clear: given\n$P(x) =3 x^6 - 36 x^5 + 180 x^4 - 480 x^3 + 719 x^2 - 586 x + 167$, how can\n\n$Q(x)=3 (x - 2)^6 - (x + 5)^2$ be calculated from $P(x)$",
+  "lean": "theorem main :\n    (3 * X ^ 6 - 36 * X ^ 5 + 180 * X ^ 4 - 480 * X ^ 3 + 719 * X ^ 2 - 586 * X + 167 : ℝ[X]) =\n      3 * (X - 2) ^ 6 - (X + 5) ^ 2 ∧\n    ∀ P : ℝ[X], ∃ L : List (ℝ × ℝ × ℕ), L.length ≤ (P.natDegree + 2) / 2 ∧\n      P = (L.map (fun t => C t.1 * (X - C t.2.1) ^ t.2.2)).sum",
+  "solution": {
+    "problem_id": "mo-489476",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178872",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:51:14.845294+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:39Z"
+}

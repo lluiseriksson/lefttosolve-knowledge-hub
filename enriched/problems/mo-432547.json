@@ -1,0 +1,36 @@
+{
+  "id": "mo-432547",
+  "title": "Asymptotically nilpotent Lie sets of matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/432547",
+  "module": "OMAStatements.S_mo_432547",
+  "file": "statements/mo-432547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A matrix $A\\in\\textbf{Mat}_n(\\mathbb{R})$ is called asymptotically nilpotent if for each vector $v$, ${\\lim}_{k\\to\\infty}A^k(v) = 0$.\n\nQuestion 1. Assume that $\\mathcal{A}$ is the subset of $\\textbf{Mat}_n(\\mathbb{R})$ with only asymptotically nilpotent matrices and which is closed under the Lie bracket operation (i.e. $[X, Y] = XY - YX\\in \\mathcal{A},\\forall X, Y\\in\\mathcal{A}$). Is it true that for some $P\\in\\text{GL}_n(\\mathbb{R})$, $P\\mathcal{A}P^{-1}$\nis a subset of all matrices with coefficients of\nabsolute value $<1$ on and below the diagonal?\n\nA set $S\\subseteq \\textbf{Mat}_n(\\mathbb{R})$ is called asymptotically nilpotent if for each sequence $A_1, A_2, A_3,\\ldots\\in S$ and each vector $v$, $\\lim_{k\\to\\infty}A_kA_{k - 1}\\ldots A_2A_1(v) = 0$.\n\nQuestion 2. Assume that $S$ is an asymptotically nilpotent set of matrices. Is it true that for some $P\\in\\text{GL}_n(\\mathbb{R})$, $PSP^{-1}$\nis a subset of all matrices with coefficients of\nabsolute value $<1$ on and below the diagonal?\n\nQuestion 3. Let $\\mathbf{Q}_p$ be the field of $p$-adic numbers. Assume that $S\\subset \\text{Mat}_n(\\mathbf{Q}_p)$ is an asymptotically nilpotent finite set of matrices. Is it true that for some …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), ∀ S : Set (Matrix (Fin n) (Fin n) ℝ),\n      (∀ A ∈ S, ∀ v : Fin n → ℝ,\n        Tendsto (fun k : ℕ => (A ^ k).mulVec v) atTop (nhds 0)) →\n      (∀ A ∈ S, ∀ B ∈ S, A * B - B * A ∈ S) →\n      ∃ P : (Matrix (Fin n) (Fin n) ℝ)ˣ, ∀ A ∈ S, ∀ i j : Fin n, j ≤ i →\n        abs (((↑P : Matrix (Fin n) (Fin n) ℝ) * A *\n          (↑(P⁻¹) : Matrix (Fin n) (Fin n) ℝ)) i j) < 1",
+  "solution": {
+    "problem_id": "mo-432547",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179027",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:00:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:52Z"
+}

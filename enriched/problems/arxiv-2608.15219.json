@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.15219",
+  "title": "Algebraic geometric framework of Rogers--Ramanujan identities",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.15219",
+  "module": "OMAStatements.S_arxiv_2608_15219",
+  "file": "statements/arxiv-2608.15219.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.15219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Huang, Jiang, and Oblomkov have proposed a source of a new kind: to each pair of coprime integers $a,b>1$ they attach an infinite-rank $q$-series $Z_{a,b}(q)$, assembled from counts of commuting nilpotent matrix pairs $(A,B)$ with $A^a=B^b$ over finite fields, and they conjecture that it equals an explicit product of $(a-1)(b-1)/2$ modular units of level $a+b$. Our proofs pass through a finer sum-to-sum identity, which we conjecture for all $b$ coprime to $3$ and establish for all $b$ when $q=1$.\n\nThe Rogers--Ramanujan identities equate a $q$-series whose exponents are governed by a quadratic form with an infinite product supported on two residue classes modulo~$5$. Identities of this shape are scarce, and a central problem is to identify the structures that produce them in families. Huang, Jiang, and Oblomkov have proposed a source of a new kind: to each pair of coprime integers $a,b>1$ they attach an infinite-rank $q$-series $Z_{a,b}(q)$, assembled from counts of commuting nilpotent matrix pairs $(A,B)$ with $A^a=B^b$ over finite fields, and they conjecture that it equals an explicit product of $(a-1)(b-1)/2$ modular units of level $a+b$. The $a=2$ cases are the Andrews--Gordon identities; no case with $a>2$ was known. We prove the conjecture for $(a,b)=(3,4)$, $(3,5)$, $(3,7)$, and $(3,8)$. Our proofs pass through a finer …",
+  "lean": "theorem main : ∀ q : ℂ, ‖q‖ < 1 → ∀ r : ℕ,\n    ∑ n1 ∈ Finset.range (r + 1), ∑ n2 ∈ Finset.range (r + 1),\n      q ^ ((n1 : ℤ) ^ 2 + (n2 : ℤ) ^ 2 + (r : ℤ) ^ 2 + n1 * n2 - n1 * r) *\n        qbinom q r n1 * qbinom q r n2 =\n    ∑ m ∈ Finset.range (2 * r + 1),\n      q ^ ((r : ℤ) ^ 2 - r * m + (m : ℤ) ^ 2) * qbinom q (2 * r) m",
+  "solution": {
+    "problem_id": "arxiv-2608.15219",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179160",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T09:03:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:33Z"
+}

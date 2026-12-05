@@ -1,0 +1,36 @@
+{
+  "id": "mo-34657",
+  "title": "Universal functors according to Cohn.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/34657",
+  "module": "OMAStatements.S_mo_34657",
+  "file": "statements/mo-34657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-34657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In section III.1 of P.M. Cohn's Universal Algebra a notion of universal functor ${\\cal L} \\rightarrow {\\cal K}$ is defined for a representation of one category in another given by a (covariant) functor $F: {\\cal L}^{\\mbox{opp}} \\times {\\cal K} \\rightarrow \\mbox{Set}$. The objects part of the functor is specified by a universal property and Cohn states and proves a proposition (1.1) stating that if this exists, then it is indeed the objects part of a functor $U$ and that a certain mapping $\\rho$ is a natural transformation from $I$ to $U$.\n\nCohn writes $\\rho$ as $\\rho(A) : A \\rightarrow U(A)$ where $A \\in \\mbox{Ob} {\\cal L}$. But as $A$ and $U(A)$ are objects in different categories, even given his convention of omitting certain \"obvious\" functors, I can make no sense of this in the general case, where the representation is not given by a forgetful functor. (To make things \"type correct\", $\\rho(A)$ has to be an element of the set $F(A, U(A))$).\n\nI can see how to define the morphisms part of the functor $U$ using the universal property and how to prove that $U$ is then a functor by a diagram chase in $\\mbox{Set}$, but this is nothing like Cohn's proof which appears to compose …",
+  "lean": "theorem main :\n    ∀ {L K : Type u} [Category.{u} L] [Category.{u} K]\n      (F : Lᵒᵖ × K ⥤ Type u)\n      (U₀ : L → K)\n      (ρ : ∀ A : L, F.obj (Opposite.op A, U₀ A)),\n      (∀ (A : L) (B : K) (x : F.obj (Opposite.op A, B)),\n        ∃! h : U₀ A ⟶ B,\n          F.map (X := (Opposite.op A, U₀ A)) (Y := (Opposite.op A, B))\n            (𝟙 (Opposite.op A), h) (ρ A) = x) →\n      ∃! map : ∀ {A A' : L}, (A ⟶ A') → (U₀ A ⟶ U₀ A'),\n        (∀ A : L, map (𝟙 A) = 𝟙 (U₀ A)) ∧\n        (∀ {A B C : L} (f : A ⟶ B) (g : B ⟶ C), map (f ≫ g) = map f ≫ map g) ∧\n        (∀ {A A' : L} (f : A ⟶ A'),\n          F.map (X := (Opposite.op A, U₀ A)) (Y := (Opposite.op A, U₀ A'))\n            (𝟙 (Opposite.op A), map f) (ρ A) =\n          F.map (X := (Opposite.op A', U₀ A')) (Y := (Opposite.op A, U₀ A'))\n            (f.op, 𝟙 (U₀ A')) (ρ A')) ∧\n        (∀ {A A' : L} {B B' : K} (f : A ⟶ A') (g : B ⟶ B') (h : U₀ A' ⟶ B),\n          F.map (X := (Opposite.op A', B)) (Y := (Opposite.op A, B')) (f.op, g)\n            (F.map (X := (Opposite.op A', U₀ A')) (Y := (Opposite.op A', B))\n              (𝟙 (Opposite.op A'), h) (ρ A')) =\n          F.map (X := (Opposite.op A, U₀ A)) (Y := (Opposite.op A, B'))\n            (𝟙 (Opposite.op A), map f ≫ h ≫ g) (ρ A))",
+  "solution": {
+    "problem_id": "mo-34657",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179056",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T09:00:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:45Z"
+}

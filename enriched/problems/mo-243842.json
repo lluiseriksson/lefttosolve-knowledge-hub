@@ -1,0 +1,37 @@
+{
+  "id": "mo-243842",
+  "title": "Reversing the arrows-dual theorems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243842",
+  "module": "OMAStatements.S_mo_243842",
+  "file": "statements/mo-243842.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243842.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When one studies homological algebra one learns some basic stuff-diagram chasing, long exact sequences associated to short exact sequence of complexes and so on. Usually one works out the details with the one direction of arrows (homology) and the dual results are \"left to the reader\" and are quite analogous. However I met one result which striked me: it is easy that each module is an image of projective module (in fact free module) however it is surprisingly not so easy to prove that each module can be embedded in an injective module despite the fact, that the definition of injective module is literally dual to projective. I would like to know more such examples, where there is some result which is true and easy but the (honestly) dual result is more difficult to prove/not analogous in proof/no longer true.",
+  "lean": "theorem main :\n    ∀ (R M : Type) [Ring R] [AddCommGroup M] [Module R M],\n      (∃ (ι : Type) (f : (ι →₀ R) →ₗ[R] M), Function.Surjective f) ∧\n      (∃ (I : Type) (_ : AddCommGroup I) (_ : Module R I), Module.Injective R I ∧\n        ∃ f : M →ₗ[R] I, Function.Injective f)",
+  "solution": {
+    "problem_id": "mo-243842",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179051",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:03:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:06:39Z"
+}
