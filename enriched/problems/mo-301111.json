@@ -1,0 +1,37 @@
+{
+  "id": "mo-301111",
+  "title": "Natural permutation representations of the orthogonal group of a lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301111",
+  "module": "OMAStatements.S_mo_301111",
+  "file": "statements/mo-301111.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\in M_n(\\Bbb Z)$ be a positive definite matrix so it gives a metric on $\\Bbb Z^n$. Let $G=O(q,\\Bbb Z^n)$ be the subgroup of $GL_n(\\Bbb Z)$ preserving the metric. For every positive integer $d$, $G$ acts on $X_d=\\{x\\in\\Bbb Z^n |\\langle x,x\\rangle =d\\}$, which gives a complex reprensentation $\\rho_d$ of $G$. \n\n$G$ is a finite group as $A>0$, let $\\rho_d=\\bigoplus_{} m_d(V)V$ where $V$ runs through all irreducible representations of $G$. My interest lies in understanding those multiplicities when $d$ grows.\n\nQ1. For any $V$, does there exist (infinitely many?) $d$ such that $m_d(V)>0$?\n\nQ2. For which $V$, $\\text{sup}_{d>0} m_d(V)=+\\infty$?\n\nQ3. If we don't require $A>0$, then is $G$ finitely generated? can we still talk about $m_d(V)$ ?\n\nExample: $q(x,y)=x^2+y^2$ then $G\\cong D_4$, by computation one could show that $m_d(V)=\\frac{\\#X_d}{r\\operatorname{dim} V}+O(1)$ where $r$ is the number of irreducible representations of $G$.\n\nMotivation: for $g \\in G$, $Tr_{\\rho_d}(g)=\\# X_d \\cap \\operatorname{Ker}(g-id)$ can be regard as intersection number of $X_d$ and a linear subspace.\n\nEdit: For example, what about the action on the $E_8$ lattice?",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (A : Matrix (Fin n) (Fin n) ℤ),\n    A.PosDef → ∀ (V : Type*) [AddCommGroup V] [Module ℂ V] [Nontrivial V]\n    (ρ : Representation ℂ (orthGroup A) V)\n    [ρ.IsIrreducible],\n    ∀ D : ℕ, ∃ d : ℕ, D < d ∧\n      ∃ F : V →ₗ[ℂ] (shell A d → ℂ), Function.Injective F ∧\n        ∀ (g : orthGroup A) (v : V) (x : shell A d),\n          F (ρ g v) (shellAction g x) = F v x",
+  "solution": {
+    "problem_id": "mo-301111",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176376",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:18:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:23:55Z"
+}

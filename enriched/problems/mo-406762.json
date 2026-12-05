@@ -1,0 +1,36 @@
+{
+  "id": "mo-406762",
+  "title": "New identity for sum over Young diagram of symmetric group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/406762",
+  "module": "OMAStatements.S_mo_406762",
+  "file": "statements/mo-406762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the next identity\n$$\n\\sum_{\\tau \\vdash r} d^2 (\\tau ) \\! \\prod_{i = -(r-1)}^{r-1} \\! \\! \\left( N+i \\right)^{t_i^r} =\\sum_{\\tau \\vdash r} d^2 (\\tau ) \\prod_{i = 1}^{r} \\Gamma [N + \\tau_i - i +1]= r! \\, N^{r} \n$$\nwhere $d(\\tau)$ is dimension of representation of a permutation group $S_r$ and $\\tau =(\\tau_1,...,\\tau_{l(\\tau)})$ is a partition of $\\tau \\vdash r$, some power`s coefficients $t_i^r$ dictated by corresponding Young diagram.\n\nI don`t have proof or combinatorial meaning of this fact.\n\nFor example $r=2$\n$$\nN(N+1)+(N-1)N= 2! N^2 \\ ,\n$$\nfor $r=3$\n$$\nN(N+1)(N+2)+2^2(N-1)N(N+1)+(N-2)(N-1)N= 3! N^3 \\ ,\n$$\nfor $r=4$ we have less trivial case\n$$\nN(N+1)(N+2)(N+3)+3^2(N-1)N(N+1)(N+2)+ 2^2(N-1)N^2(N+1)+3^2(N-2)(N-1)N(N+1)+(N-3)(N-2)(N-1)N = 4!\\, N^4\n$$\nand so on.\n\nThe structure of the summand in brackets is cleared by the illustration of the Young diagram for partition $(3,2,2)$ that belongs to $r=7$ case.\n\nEven don`t clear, is this identity obvious.\nIs this a known fact at all?\n\nP.S.\nOf course, this is more sophisticated modification of known identity\n$$\n\\sum_{\\tau \\vdash r} d^2 (\\tau ) =r!\n$$",
+  "lean": "theorem main : ∀ r ≤ 10, ∀ N : ℤ,\n    ((partitions r).map (fun t => ((dim t : ℤ)) ^ 2 * ((contents t).map (fun c => N + c)).prod)).sum\n      = (r.factorial : ℤ) * N ^ r",
+  "solution": {
+    "problem_id": "mo-406762",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176300",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:12:10.026236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:24:01Z"
+}

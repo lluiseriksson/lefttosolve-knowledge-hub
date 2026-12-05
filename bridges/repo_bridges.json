@@ -1,8 +1,1137 @@
 {
-  "updated_utc": "2026-12-05T05:13:28Z",
-  "cycle": 168,
-  "count": 3918,
+  "updated_utc": "2026-12-05T05:24:18Z",
+  "cycle": 169,
+  "count": 3953,
   "items": [
+    {
+      "problem_id": "erdos-336",
+      "title": "Erdős Problem 336",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:19:00.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176399",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 60,
+      "module": "OMAStatements.S_erdos_336",
+      "proofFile": "proofs/erdos-336.lean",
+      "lean_preview": "theorem main : Tendsto (fun r : ℕ => (h r : ℝ) / (r : ℝ) ^ 2) atTop (𝓝 (1 / 3))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 101
+    },
+    {
+      "problem_id": "Erdos12.erdos_12.parts.iii",
+      "title": "Erdős Problem 12 — iii",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:19:00.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176396",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 61,
+      "module": "FormalConjectures.ErdosProblems.«12»",
+      "proofFile": "proofs/Erdos12.erdos_12.parts.iii.lean",
+      "lean_preview": "theorem erdos_12.parts.iii :\n    ∀ (A : Set ℕ), IsGood A → Summable (fun (n : A) ↦ (1 / n : ℝ))",
+      "open_steps_remaining": [
+        "Erdos12.erdos_12.parts.iii.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 101
+    },
+    {
+      "problem_id": "mo-301111",
+      "title": "Natural permutation representations of the orthogonal group of a lattice",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176376",
+      "fields": [
+        "Number Theory",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_301111",
+      "proofFile": "proofs/mo-301111.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (A : Matrix (Fin n) (Fin n) ℤ),\n    A.PosDef → ∀ (V : Type*) [AddCommGroup V] [Module ℂ V] [Nontrivial V]\n    (ρ : Representation ℂ (orthGroup A) V)\n    [ρ.IsIrreducible],\n    ∀ D : ℕ, ∃ d : ℕ, D < d ∧\n      ∃ F : V →ₗ[ℂ] (shell A d → ℂ), Function.Injective F ∧\n  ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "orth-matrix-rep-phase-transition",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "positive-grassmannian-plucker-chasm",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1.R1.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176415",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H2_R1_H1_R2_H1_R1",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-1052-unitary-perfect-obstructions"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-358902",
+      "title": "If all 2-faces of a polytope are $2n$-gons, is the edge-graph bipartite?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176377",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_358902",
+      "proofFile": "proofs/mo-358902.lean",
+      "lean_preview": "theorem main :\n    ∀ (V F : Type) [Fintype V] [DecidableEq V] [Fintype F]\n      (G : SimpleGraph V) (faceBase : F → V)\n      (faceCycle : ∀ f : F, G.Walk (faceBase f) (faceBase f)),\n      (∀ f : F, (faceCycle f).IsCycle) →\n      (∀ c : V → V → ℤ, IsOneChain G c → (∀ v, bdry1 c v = 0) →\n        ∃ α :",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "submodular-base-polytope-geometry",
+        "turan-parity-cone",
+        "coding-theory-delsarte-ml-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-507561",
+      "title": "Solutions for the diophantine chain $a^8+b^8+c^4=d^4+e^8+f^8=g^8+h^8+j^4$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176418",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_507561",
+      "proofFile": "proofs/mo-507561.lean",
+      "lean_preview": "theorem main : (187 ^ 8 + 755 ^ 8 + 604994 ^ 4 = 485 ^ 8 + 659 ^ 8 + 669506 ^ 4 ∧\n      485 ^ 8 + 659 ^ 8 + 669506 ^ 4 = 767 ^ 8 + 1 ^ 8 + 588290 ^ 4) ∧\n    1937 ^ 8 + 1118 ^ 8 + 2502045 ^ 4 = 1846 ^ 8 + 455 ^ 8 + 3200691 ^ 4",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "diophantine",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "heisenberg-large-davenport",
+        "local-certification-phase-boundary",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-strongly-polynomial-lp-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-282938",
+      "title": "Short exact sequence in nonabelian group cohomology and finitness condition",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176417",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_282938",
+      "proofFile": "proofs/mo-282938.lean",
+      "lean_preview": "theorem main :\n    ∃ (G : Type) (_ : Group G) (_ : Finite G)\n      (A B C : Type) (_ : Group A) (_ : Group B) (_ : Group C)\n      (_ : MulDistribMulAction G A) (_ : MulDistribMulAction G B) (_ : MulDistribMulAction G C)\n      (i : A →* B) (p : B →* C),\n      (∀ (g : G) (a : A), i (g • a) = g • i a) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group"
+      ],
+      "matched_repos": [
+        "radical-turnpike-galois-barriers-and-sdp",
+        "nonabelian-su2-ade-ricci-curvature-chasms",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nonabelian-hypercube-plaquette-curvature",
+        "turan-k5-4minus"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-373082",
+      "title": "Measuring the randomness of texts",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176380",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_373082",
+      "proofFile": "proofs/mo-373082.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 1 ≤ k → ∃ L : ℝ, Tendsto (fun n => expRho k n) atTop (𝓝 L)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "alphabet-lens-lab-registry",
+        "alphabet-lens",
+        "alphabet-lens-lab",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "SquarePacking.least_fifteen_circle_packing_in_circle",
+      "title": "Packing — least fifteen circle packing in circle",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176398",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 59,
+      "module": "FormalConjectures.Wikipedia.SquarePacking",
+      "proofFile": "proofs/SquarePacking.least_fifteen_circle_packing_in_circle.lean",
+      "lean_preview": "theorem least_fifteen_circle_packing_in_circle :\n    IsLeast {r : ℝ≥0 | Nonempty (Packing 15 UnitCircle (Circle r))}\n      least_fifteen_circle_packing_in_circle.answer",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "optimal-transport-sinkhorn-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "convex-variational-ball-geometry",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 94
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H4.R1.H2.R1.H3.R3.H2",
+      "title": "Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H4.R1.H2.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176407",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H3_R1_H1_R2_H4_R1_H2_R1_H3_R3",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H4.R1.H2.R1.H3.R3.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "Erdos102.erdos_102.variants.five.R1.H1.R1.H2",
+      "title": "Step H2 of Erdos102.erdos_102.variants.five.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176429",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos102_erdos_102_variants_five_R1_H1_R1",
+      "proofFile": "proofs/Erdos102.erdos_102.variants.five.R1.H1.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "envy-free-five-agent-certificates",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Erdos852.erdos_852.parts.ii.R2.H1",
+      "title": "Step H1 of Erdős Problem 852 — ii",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176430",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos852_erdos_852_parts_ii_R2",
+      "proofFile": "proofs/Erdos852.erdos_852.parts.ii.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a081391.R1.H2",
+      "title": "Step H2 of A081391: Numbers k such that the central binomial coefficient C(2*k,k) has only one prime divisor whose exponent exceeds one.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176411",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a081391_R1",
+      "proofFile": "proofs/oeis-a081391.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "openai-fft-logarithmic-exponent-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a227036.R1.H2",
+      "title": "Step H2 of A227036: Expansion of 2*(1+x^2)/((1-x)*(1-x-2*x^3)).",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176388",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a227036_R1",
+      "proofFile": "proofs/oeis-a227036.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "trace"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a359628.R1.H1",
+      "title": "Step H1 of A359628: Triangle read by rows: T(n,k) is the maximum number of connected endofunctions that are spanning subgraphs of a semi-regular loopl",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:18:56.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176427",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a359628_R1",
+      "proofFile": "proofs/oeis-a359628.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-288056",
+      "title": "Random Up-walk on Young's Lattice",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:17:58.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176245",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_288056",
+      "proofFile": "proofs/mo-288056.lean",
+      "lean_preview": "theorem main :\n    walkProb 0 [] = 1 ∧\n    walkProb 1 [1] = 1 ∧\n    walkProb 2 [2] = 1 / 2 ∧ walkProb 2 [1, 1] = 1 / 2 ∧\n    walkProb 3 [3] = 1 / 4 ∧ walkProb 3 [2, 1] = 1 / 2 ∧ walkProb 3 [1, 1, 1] = 1 / 4 ∧\n    walkProb 4 [4] = 3 / 24 ∧ walkProb 4 [3, 1] = 7 / 24 ∧ walkProb 4 [2, 2] = 4 / 24 ∧\n   ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "graph",
+        "information"
+      ],
+      "matched_repos": [
+        "hypergraph-sre-orbit-phase-transition",
+        "coding-discrete-information-geometry",
+        "edge-reconstruction-certificates-v2",
+        "hypercube-edge-c6-q4",
+        "parity-entropy-code-tensorization-v3",
+        "quantum-cmlsi-reverse-kl"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-78626",
+      "title": "Small primes attract large primes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:17:35.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176230",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_78626",
+      "proofFile": "proofs/mo-78626.lean",
+      "lean_preview": "theorem main :\n    (∀ p < 31, Nat.Prime p → ∃ n ∈ Finset.Icc 1100 1106, n ≠ 1103 ∧ p ∣ n) ∧\n    Nat.Prime 1103 ∧\n    (31 ∣ 1085 ∧ 31 ∣ 1116 ∧ ∀ n ∈ Finset.Ioo 1085 1116, ¬ 31 ∣ n)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "riemann-prime-resolvent",
+        "abundant-factoring-sharp-exponents-and-endpoint",
+        "cogentic-deterministic-factoring-certificates",
+        "heisenberg-large-davenport",
+        "respaldo-p-vs-np-research-front",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a120299.R1.H1",
+      "title": "Step H1 of A120299: Largest prime factor of Stirling numbers of first kind s(n,2) = A000254(n).",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:17:01.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176308",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a120299_R1",
+      "proofFile": "proofs/oeis-a120299.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "jordan-spin-factor-and-lie-border-rank"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-284241",
+      "title": "How many compatible linear orders exist on the classical Laver tables?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:16:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176235",
+      "fields": [
+        "Logic & Foundations",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_284241",
+      "proofFile": "proofs/mo-284241.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (op : Fin (2 ^ n) → Fin (2 ^ n) → Fin (2 ^ n)), n ≤ 5 →\n      (∀ k : Fin (2 ^ n), ((op k ⟨0, Nat.two_pow_pos n⟩ : Fin (2 ^ n)) : ℕ) =\n        ((k : ℕ) + 1) % 2 ^ n) →\n      (∀ x y z : Fin (2 ^ n), op x (op y z) = op (op x y) (op x z)) →\n      numCompatible n op = [1, 2, ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "unary-tracker-t-count-lower-bounds",
+        "vinogradov-two-source-extractors-certificates",
+        "grh-lean-linear-window-sharp-bounds",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-385173",
+      "title": "Are all linear vector fields geodesible vector fields?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T05:16:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176259",
+      "fields": [
+        "Differential Geometry",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_385173",
+      "proofFile": "proofs/mo-385173.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (A : Matrix (Fin n) (Fin n) ℝ),\n      A.det ≠ 0 →\n      IsGeodesibleLinearField A",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "quantum-entropic-metric-geometry",
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "coding-theory-delsarte-ml-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "mo-365164",
+      "title": "Proving the exponential decay of Green's function for the lattice $-\\Delta+p$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:16:20.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176233",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_365164",
+      "proofFile": "proofs/mo-365164.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (p : ℝ), 0 < p → ∃ K α : ℝ, 0 < K ∧ 0 < α ∧\n    ∀ x y : Fin d → ℤ,\n      (G d p (x - y)).im = 0 ∧\n      ‖G d p (x - y)‖ ≤ K * Real.exp (-α * ‖x - y‖) ∧\n      ‖G d p (x - y)‖ ≤ K * Real.exp (α * ‖x - y‖)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "artin",
+        "operator"
+      ],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm",
+        "quantum-hedetniemi-operator-calculus",
+        "universal-extraction-sharp-constants",
+        "functional-operator-fredholm-geometry",
+        "coding-discrete-information-geometry",
+        "green-problem-22-certified-ramsey-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a176268.R1.H2",
+      "title": "Step H2 of A176268: Primes of a Generalized Cunningham chain of length 9 by the function f(p) = 2 * p + 13.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:15:07.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176331",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a176268_R1",
+      "proofFile": "proofs/oeis-a176268.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "hypercube-generalized-turan-q4",
+        "xy-chain-cmc-neel-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a081391.R1.H3",
+      "title": "Step H3 of A081391: Numbers k such that the central binomial coefficient C(2*k,k) has only one prime divisor whose exponent exceeds one.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:15:03.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176325",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a081391_R1",
+      "proofFile": "proofs/oeis-a081391.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "openai-fft-logarithmic-exponent-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-60418",
+      "title": "Missing mass estimate",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T05:15:00.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176285",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_60418",
+      "proofFile": "proofs/mo-60418.lean",
+      "lean_preview": "theorem main :\n    ∀ (S : Type) [Fintype S] [DecidableEq S] (P : S → ℝ),\n      (∀ s, 0 ≤ P s) → ∑ s, P s = 1 → ∀ (i : ℕ) (t : ℝ),\n        (∑ ω : Fin i → S,\n          (if t < (∑ s : S, (if ∀ j, ω j ≠ s then P s else 0))\n            then (∏ j : Fin i, P (ω j)) else 0)) ≤\n        (∑ ω : Fin i → S,\n    ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "extremal",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
+        "extremal-spectral-graph-envelopes",
+        "ternary-cap-set-growth-certificates",
+        "equiangular-lines-dim18-20-certificates",
+        "real-equiangular-lines-18-20-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-195995.R1.H1",
+      "title": "Step H1 of Word complexity of primes mod 4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:12:41.801539+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176296",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_195995_R1",
+      "proofFile": "proofs/mo-195995.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "prime"
+      ],
+      "matched_repos": [
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-147326",
+      "title": "Unique domino tiling",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:12:31.732786+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176302",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_147326",
+      "proofFile": "proofs/mo-147326.lean",
+      "lean_preview": "theorem main : ∀ n ∈ Finset.Icc 1 10,\n    ((partitions (2 * n)).filter (fun t => tilings t = 1)).length = 2 * (partitions n).length",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "graph",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "erdos128-matching-intersection",
+        "curve-isoperimetric-csf-geometry",
+        "hypercube-vertex-q4-q5"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-385374",
+      "title": "Two majs for standard Young tableaux?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:12:15.14976+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176304",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_385374",
+      "proofFile": "proofs/mo-385374.lean",
+      "lean_preview": "theorem main : ∀ n ≤ 8, ∀ lam ∈ partitions n,\n    List.Perm ((syt lam).map comajS) ((syt lam).map (fun w => comajN w + bStat lam))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "schur"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "erdos-1033-triangle-degree-sum",
+        "paper150-higher-dim-partitions",
+        "ternary-cap-set-growth-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-406762",
+      "title": "New identity for sum over Young diagram of symmetric group?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:12:10.026236+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176300",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_406762",
+      "proofFile": "proofs/mo-406762.lean",
+      "lean_preview": "theorem main : ∀ r ≤ 10, ∀ N : ℤ,\n    ((partitions r).map (fun t => ((dim t : ℤ)) ^ 2 * ((contents t).map (fun c => N + c)).prod)).sum\n      = (r.factorial : ℤ) * N ^ r",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "rack"
+      ],
+      "matched_repos": [
+        "paper150-higher-dim-partitions",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "grid-nogo-combinatorial-certificates-v2",
+        "higher-dim-sparse-rulers",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-461362",
+      "title": "Parametrizing \"ternary cubic equals a square\"",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:11:59.244453+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176282",
+      "fields": [
+        "Algebraic Geometry",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_461362",
+      "proofFile": "proofs/mo-461362.lean",
+      "lean_preview": "theorem main :\n    (∀ (K : Type*) [CommRing K] (c : Fin 10 → K) (u v w : K),\n      let h := cubic c u v w\n      (h^2)^2 = cubic c (h*u) (h*v) (h*w)) ∧\n    (∀ (K : Type*) [CommRing K] (c : Fin 10 → K) (u v t : K),\n      let P := chart c u v t\n      P.2.2.2^2 = cubic c P.1 P.2.1 P.2.2.1) ∧\n    (∀ (K :",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-80753",
+      "title": "Automorphisms of local fields",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:11:56.999954+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176225",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_80753",
+      "proofFile": "proofs/mo-80753.lean",
+      "lean_preview": "theorem main : (∀ σ : ℝ ≃+* ℝ, ∀ x : ℝ, σ x = x) ∧\n    ∀ (p : ℕ) [Fact p.Prime], ∀ σ : ℚ_[p] ≃+* ℚ_[p], ∀ x : ℚ_[p], σ x = x",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "vinogradov-two-source-extractors-certificates",
+        "bosonic-coincidence-chasm",
+        "riemann-prime-resolvent",
+        "local-certification-phase-boundary",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-221131",
+      "title": "Product of Partial Orders",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:11:49.333494+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176239",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_221131",
+      "proofFile": "proofs/mo-221131.lean",
+      "lean_preview": "theorem main : ∀ (S : Type) [PartialOrder S] (v w x y : S), v ≤ w → x ≤ y →\n    (((v, OrderDual.toDual w) : S × Sᵒᵈ) ≤ (x, OrderDual.toDual y) ↔ Set.Icc x y ⊆ Set.Icc v w)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "det-matrix-product-verification-certificates",
+        "paper144-pythagorean-hl-pairs",
+        "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
+        "aqft-split-inclusion-series",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-86546",
+      "title": "Generating function related to 2-residues of partitions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:11:46.285812+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176305",
+      "fields": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_86546",
+      "proofFile": "proofs/mo-86546.lean",
+      "lean_preview": "theorem main : ∀ a b : ℕ, a + b ≤ 12 →\n    ((((partitions (a + b)).filter (fun t => cRes 0 t = a ∧ cRes 1 t = b)).map a0).sum : ℤ)\n      = rhsCoeff a b",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "paper150-higher-dim-partitions",
+        "ternary-cap-set-growth-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "aqft-split-inclusion-series",
+        "border-vp-vnp-residue-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-343671",
+      "title": "Alternating series of arithmetic function values",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:11:18.292966+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176364",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_343671",
+      "proofFile": "proofs/mo-343671.lean",
+      "lean_preview": "theorem main : ∀ x : ℝ, A (4 * x) = -S (4 * x) + 6 * S (2 * x) - 4 * S x",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "euler",
+        "zeta"
+      ],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "erdos-1033-triangle-degree-sum",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "hitting-time-index-certificates",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-60401",
+      "title": "Group of local complementation as a coxeter group",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:11:17.976292+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176363",
+      "fields": [
+        "Group Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_60401",
+      "proofFile": "proofs/mo-60401.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, ∀ i j : Fin n, ∃ m ∈ ({2, 3, 6} : Finset ℕ),\n    ∀ G : SimpleGraph (Fin n), (lc i ∘ lc j)^[m] G = G",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "orth-matrix-rep-phase-transition",
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "respaldo-lean-transfer-matrix",
+        "spectral-graph-extremal-geometry",
+        "det-matrix-product-verification-certificates",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-484626",
+      "title": "Implications on Farey distance from Diophantine approximation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T05:11:14.696263+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176356",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_484626",
+      "proofFile": "proofs/mo-484626.lean",
+      "lean_preview": "theorem main : ∀ x ∈ Set.Ioo (0:ℝ) 1, Liouville x → ∀ α : ℝ, 2 < α →\n    ¬ ∃ C : ℝ, 0 < C ∧ {q : ℚ | q ∈ Set.Ioo 0 1 ∧\n      fareyDist x q ≤ C/(q.den:ℝ)^α}.Infinite",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "diophantine",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "constructive-approximation-extremals",
+        "paper148-huffman-distance-barriers",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "euclidean-diameter-streaming-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
     {
       "problem_id": "oeis-a259788.R1.H1",
       "title": "Step H1 of A259788: Greatest prime factor of phi(binomial(2*n,n)).",

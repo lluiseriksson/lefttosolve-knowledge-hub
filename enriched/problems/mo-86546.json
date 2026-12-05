@@ -1,0 +1,37 @@
+{
+  "id": "mo-86546",
+  "title": "Generating function related to 2-residues of partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/86546",
+  "module": "OMAStatements.S_mo_86546",
+  "file": "statements/mo-86546.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86546.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\nExpress the following power series in two commuting variables $x,y$ as an infinite product, or a short sum of infinite products:\n$$\n\\frac{P(xy)^2}{(1-x)}\\sum_{k=-\\infty}^\\infty(2k+1)x^{k^2}y^{k^2+k}.\n$$\nHere $P(x)=\\prod_{i=1}^\\infty(1-x^i)^{-1}$ is the partition generating function.\n\nDoes it have any special properties e.g. automorphic form?\n\nMotivation\n\nThe $2$-residue of an integer node $(n,m)$ in the plane is $m-n$ mod $2$. So the $2$-residues alternate as $0,1$ in a checkerboard pattern. The Young diagram $[\\lambda]$ of a partition $\\lambda$ is a set of nodes in the plane. An addable node of $\\lambda$ does not belong to $[\\lambda]$, but can be adjoined to give the Young diagram of a partition (of $|\\lambda|+1$).\n\nNow define, for $i=0,1$:\n$c_i(\\lambda)$ is the number of nodes in $[\\lambda]$ with $2$-residue $i$.\n$a_i(\\lambda)$ is the number of addable nodes of $\\lambda$ with $2$-residue $i$.\n\nThen my power series is the generating function of\n$$\n\\sum_\\lambda a_0(\\lambda)x^{c_0(\\lambda)}y^{c_1(\\lambda)}\n$$\nHere $\\lambda$ ranges over all partitions. I'll leave it as an exercise to work out the corresponding identity for the other generating function $\\sum_\\lambda …",
+  "lean": "theorem main : ∀ a b : ℕ, a + b ≤ 12 →\n    ((((partitions (a + b)).filter (fun t => cRes 0 t = a ∧ cRes 1 t = b)).map a0).sum : ℤ)\n      = rhsCoeff a b",
+  "solution": {
+    "problem_id": "mo-86546",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176305",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T05:11:46.285812+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:23:58Z"
+}

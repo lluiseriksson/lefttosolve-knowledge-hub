@@ -1,0 +1,37 @@
+{
+  "id": "mo-461362",
+  "title": "Parametrizing \"ternary cubic equals a square\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461362",
+  "module": "OMAStatements.S_mo_461362",
+  "file": "statements/mo-461362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in an equation of the form\n\n$$\\displaystyle y^2 = f(x_1, x_2, x_3),$$\n\nwhere $f \\in \\mathbb{Z}[x_1, x_2, x_3]$ is a ternary cubic form. In particular, I am looking for an analogue of the 2-variable case, namely an equation of the form\n\n$$\\displaystyle y^2 = f(x_1, x_2), f \\in \\mathbb{Z}[x_1, x_2]$$\n\na binary cubic form. In the latter case, there are well-known syzygies that parametrize the equation. For instance, when $f$ is monic, we can rewrite $f(x_1, x_2) = x_1^3 - Ax_1 x_2^2 - Bx_2^3$ after a translation. Thus the above equation can be parametrized by a finite number of binary quartic forms, where $A,B$ are given by the $I,J$-invariants of the form.\n\nWhich objects parametrize the first equation, involving a ternary cubic? In other words, what is a \"canonical\" way of finding polynomials $R, Q_1, Q_2, Q_3$ which satisfy the syzygy induced by the first equation?",
+  "lean": "theorem main :\n    (∀ (K : Type*) [CommRing K] (c : Fin 10 → K) (u v w : K),\n      let h := cubic c u v w\n      (h^2)^2 = cubic c (h*u) (h*v) (h*w)) ∧\n    (∀ (K : Type*) [CommRing K] (c : Fin 10 → K) (u v t : K),\n      let P := chart c u v t\n      P.2.2.2^2 = cubic c P.1 P.2.1 P.2.2.1) ∧\n    (∀ (K : Type*) [Field K] (c : Fin 10 → K) (x y z w : K),\n      z ≠ 0 → w ≠ 0 → w^2 = cubic c x y z →\n      chart c (x/z) (y/z) (z^2/w) = (x,y,z,w)) ∧\n    (∀ (K : Type*) [Field K] (c : Fin 10 → K) (u v t : K),\n      t ≠ 0 → cubic c u v 1 ≠ 0 →\n      let P := chart c u v t\n      (P.1/P.2.2.1, P.2.1/P.2.2.1, P.2.2.1^2/P.2.2.2) = (u,v,t))",
+  "solution": {
+    "problem_id": "mo-461362",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176282",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:11:59.244453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:24:02Z"
+}

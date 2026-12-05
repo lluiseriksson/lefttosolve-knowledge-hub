@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T05:13:28Z` (Cycle #168).
+Updated `2026-12-05T05:24:19Z` (Cycle #169).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -32,6 +32,8 @@ Updated `2026-12-05T05:13:28Z` (Cycle #168).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
+- **`Erdos12.erdos_12.parts.iii`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
+  - Open step: `Erdos12.erdos_12.parts.iii.R1.H2`
 - **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos881.erdos_881.R1.H2`
 - **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, unitary-multiplicative-finite-free-info, erdos-142-ap-free-behrend-barriers)
@@ -62,14 +64,12 @@ Updated `2026-12-05T05:13:28Z` (Cycle #168).
   - Open step: `oeis-a377236.R1.H2`
 - **`Erdos643.erdos_643.variants.exact_t_ge_four`** (1 open steps remaining; repos: erdos-128-one-fortieth, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2`
-- **`Green97.green_97.variants.eberhard_manners_mrazovic`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, unary-tracker-t-count-lower-bounds, green-problem-22-certified-ramsey-v2, green-problem-37-certified-v2, toroidal-complex-elliptope-doc-ppt2, turan-even-mod3)
-  - Open step: `Green97.green_97.variants.eberhard_manners_mrazovic.R2.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `567` steps solved in last 24h (`3876` total solved steps)
+- **`Erdos1052.erdos_1052`**: `569` steps solved in last 24h (`3878` total solved steps)
 - **`Erdos101.erdos_101`**: `149` steps solved in last 24h (`1241` total solved steps)
-- **`Erdos396.erdos_396`**: `119` steps solved in last 24h (`970` total solved steps)
+- **`Erdos396.erdos_396`**: `116` steps solved in last 24h (`970` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `111` steps solved in last 24h (`984` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `23` steps solved in last 24h (`124` total solved steps)
 - **`Green14.W_3_15`**: `15` steps solved in last 24h (`48` total solved steps)
@@ -86,14 +86,14 @@ Updated `2026-12-05T05:13:28Z` (Cycle #168).
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`99` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `5` steps solved in last 24h (`202` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `5` steps solved in last 24h (`75` total solved steps)
+- **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`**: `4` steps solved in last 24h (`11` total solved steps)
 - **`Erdos704.erdos_704.variants.davies_lower`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`Erdos1135.erdos_1135`**: `4` steps solved in last 24h (`30` total solved steps)
 - **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)
+- **`Erdos104.erdos_104`**: `3` steps solved in last 24h (`6` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `3` steps solved in last 24h (`14` total solved steps)
 - **`Erdos23.erdos_23.variants.n5`**: `3` steps solved in last 24h (`19` total solved steps)
 - **`wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Erdos59.erdos_59.variants.big_o`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Erdos556.erdos_556.variants.benevides_skokan_large_even`**: `3` steps solved in last 24h (`18` total solved steps)
-- **`Erdos7.erdos_7`**: `3` steps solved in last 24h (`8` total solved steps)
-- **`mo-94765`**: `3` steps solved in last 24h (`7` total solved steps)

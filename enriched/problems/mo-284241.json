@@ -1,0 +1,37 @@
+{
+  "id": "mo-284241",
+  "title": "How many compatible linear orders exist on the classical Laver tables?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/284241",
+  "module": "OMAStatements.S_mo_284241",
+  "file": "statements/mo-284241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_{n}$ be the unique algebra $(\\{1,\\dots,2^{n}\\},*_{n})$ such that\n$x*_{n}1=x+1\\mod 2^{n}$ and\n$x*_{n}(y*_{n}z)=(x*_{n}y)*_{n}(x*_{n}z)$ for all $x,y,z$. We say that a linear ordering $\\preceq$ on $\\{1,\\dots,2^{n}\\}$ is compatible with $A_{n}$ if $y\\preceq z\\Rightarrow x*_{n}y\\preceq x*_{n}z$.\n\nWhat are some lower bounds and upper bounds of the value $t_{n}$? I am more interested in lower bounds than in upper bounds. Since large cardinals may be used to produce compatible linear orderings on the classical Laver tables, it seems like large cardinals may be used to produce lower bounds on the number of linear orderings on the classical Laver tables.\n\nUnverified statement: $(t_{0},\\dots,t_{5})=(1, 2, 4, 8, 64, 128)$.\n\nSo from a compatible linear ordering $\\preceq$ on $A_{n}$, one obtains a compatible linear ordering $\\preceq'$ on $A_{n-1}$ defined by\n$x\\preceq'y$ iff $x+2^{n-1}\\preceq y+2^{n-1}$. Furthermore, the mapping $\\preceq\\mapsto\\preceq'$ seems to satisfy a sort of Lagrange's theorem (this observation is also unverified): if $\\preceq_{1},\\preceq_{2}$ are compatible linear orderings on $A_{n-1}$ then there seems to be an equal number of compatible linear orderings …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (op : Fin (2 ^ n) → Fin (2 ^ n) → Fin (2 ^ n)), n ≤ 5 →\n      (∀ k : Fin (2 ^ n), ((op k ⟨0, Nat.two_pow_pos n⟩ : Fin (2 ^ n)) : ℕ) =\n        ((k : ℕ) + 1) % 2 ^ n) →\n      (∀ x y z : Fin (2 ^ n), op x (op y z) = op (op x y) (op x z)) →\n      numCompatible n op = [1, 2, 4, 8, 64, 128].getD n 0",
+  "solution": {
+    "problem_id": "mo-284241",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176235",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:16:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:23:59Z"
+}

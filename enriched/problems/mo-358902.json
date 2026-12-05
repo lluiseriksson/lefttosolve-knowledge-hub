@@ -1,0 +1,37 @@
+{
+  "id": "mo-358902",
+  "title": "If all 2-faces of a polytope are $2n$-gons, is the edge-graph bipartite?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/358902",
+  "module": "OMAStatements.S_mo_358902",
+  "file": "statements/mo-358902.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358902.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question on MSE has not received a satisfying answer. It can be summarized as follows:\n\n Question: Is is true that the edge-graph of a (convex) polytope is bipartite if and only if all 2-faces are $2n$-gons?\n\nThis is motivated by the fact that a graph is bipartite if and only if all its cycles are of even length.\nThe hope is then that for polytopes it suffices to check the facial cycles instead of all cycles.\n\nI would like to ask this question more generally for polytopal complexes.\n\n Question: Is is true that a simply connected polytopal complex has a bipartite edge-graph if and only if all its 2-faces are $2n$-gons?\n\nSimply connected is necessary, because there are counterexamples otherwise (see the image below; this one was already mentioned in the original post on MSE).\n\nEven more general, I have the feeling this might be true for all polytopal complexes with a trivial first homology group.\nThe idea is as follows:\n\n• Fix a vertex $v$ of the complex.\n\n• For a vertex $w$, consider two paths $P_1$ and $P_2$ from $v$ to $w$.\n\n• Somehow use the fact that the union of these paths is a boundary (by trivial first homology group) to show that the paths have the same parity (that …",
+  "lean": "theorem main :\n    ∀ (V F : Type) [Fintype V] [DecidableEq V] [Fintype F]\n      (G : SimpleGraph V) (faceBase : F → V)\n      (faceCycle : ∀ f : F, G.Walk (faceBase f) (faceBase f)),\n      (∀ f : F, (faceCycle f).IsCycle) →\n      (∀ c : V → V → ℤ, IsOneChain G c → (∀ v, bdry1 c v = 0) →\n        ∃ α : F → ℤ, ∀ u v, c u v = ∑ f : F, α f * walkChain (faceCycle f) u v) →\n      (G.Colorable 2 ↔ ∀ f : F, Even (faceCycle f).length)",
+  "solution": {
+    "problem_id": "mo-358902",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176377",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:18:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:23:51Z"
+}

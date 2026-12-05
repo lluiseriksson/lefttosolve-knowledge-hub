@@ -1,0 +1,36 @@
+{
+  "id": "mo-507561",
+  "title": "Solutions for the diophantine chain $a^8+b^8+c^4=d^4+e^8+f^8=g^8+h^8+j^4$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507561",
+  "module": "OMAStatements.S_mo_507561",
+  "file": "statements/mo-507561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the second nontrivial solution for this diophantine equation? (1)$$A^8+B^8+C^4=D^4+E^8+F^8=G^8+H^8+J^4 $$\nWith the help of a powerful computer search, I found an example:\n$$187^8+755^8+604994^4=485^8+659^8+669506^4=767^8+1^8+588290^4$$\nIt can be noted that this solution has a correspondence of 1,2,4 degrees\n$a^k+b^k+(-a-b)^k=c^k+d^k+(-c-d)^k$ if k=2,4\n$$a^2+ab+b^2=c^2+d^2+cd$$\ntransform for equation (2)\n$$a^4+a^2b^2+b^4=c^4+c^2d^2+d^4=f^4+f^2g^2+g^4$$\n\n$$A^8+B^8+C^4=D^4+E^8+F^8$$\n\nUsing the method of restoring polynomial functions, I obtained polynomials specifying a large number of points of one condition for the equation. I get local family\n$A=2 (4 t^7 - 3 t^6 + 198 t^5 + 195 t^4 - 120 t^3 + 195 t^2 + 46 t - 3) $\n$B=6 t^7 + 92 t^6 - 390 t^5 - 240 t^4 - 390 t^3 + 396 t^2 + 6 t + 8$\n$C=28 t^{14} - 1200 t^{13} + 2588 t^{12} + 76128 t^{11} + 45036 t^{10}+ 197808 t^9 - 475924 t^8 + 240960 t^7 + 475924 t^6 + 197808 t^5 - 45036 t^4 + 76128 t^3 - 2588 t^2 - 1200 t - 28$\n$D=-28 t^{14} - 1200 t^{13} - 2588 t^{12} + 76128 t^{11} - 45036 t^{10} + 197976 t^9 + 474892 t^8 + 241032 t^7 - 477724 t^6 + 190248 t^5 + 35604 t^4 + 77304 t^3 + 2564 t^2 - 1200 t + 28$\n$E=-6 t^7 + 92 t^6 + 390 …",
+  "lean": "theorem main : (187 ^ 8 + 755 ^ 8 + 604994 ^ 4 = 485 ^ 8 + 659 ^ 8 + 669506 ^ 4 ∧\n      485 ^ 8 + 659 ^ 8 + 669506 ^ 4 = 767 ^ 8 + 1 ^ 8 + 588290 ^ 4) ∧\n    1937 ^ 8 + 1118 ^ 8 + 2502045 ^ 4 = 1846 ^ 8 + 455 ^ 8 + 3200691 ^ 4",
+  "solution": {
+    "problem_id": "mo-507561",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176418",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:18:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:23:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "SquarePacking.least_fifteen_circle_packing_in_circle",
+  "title": "Packing — least fifteen circle packing in circle",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 85,
+  "points": 54,
+  "ref": "https://en.wikipedia.org/wiki/Square_packing",
+  "module": "FormalConjectures.Wikipedia.SquarePacking",
+  "file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+  "line": 229,
+  "proofFile": "proofs/SquarePacking.least_fifteen_circle_packing_in_circle.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the smallest circle that can contain 15 unit circles?\n\nReference:\nGraham RL, Lubachevsky BD, Nurmela KJ, Ostergard PRJ.\nDense packings of congruent circles in a circle. Discrete Math 1998;181:139–154.\n[Pirl (1969)](https://doi.org/10.1002/mana.19690400110) conjectured this configuration to be optimal.",
+  "lean": "theorem least_fifteen_circle_packing_in_circle :\n    IsLeast {r : ℝ≥0 | Nonempty (Packing 15 UnitCircle (Circle r))}\n      least_fifteen_circle_packing_in_circle.answer",
+  "solution": {
+    "problem_id": "SquarePacking.least_fifteen_circle_packing_in_circle",
+    "handle": "ChimdinduDenalexOrakwue",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176398",
+    "points": 54,
+    "contributors": null,
+    "created_at": "2026-12-05T05:18:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:24:05Z"
+}

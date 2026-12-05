@@ -1,0 +1,36 @@
+{
+  "id": "mo-365164",
+  "title": "Proving the exponential decay of Green's function for the lattice $-\\Delta+p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365164",
+  "module": "OMAStatements.S_mo_365164",
+  "file": "statements/mo-365164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Green function $G(x,y) =G(x-y)$ of the discrete Klein-Gordon operator $-\\Delta+p$ on $\\mathbb{Z}^{d}$ is given by:\n\\begin{eqnarray}\nG(x-y) = \\int_{[-\\pi,\\pi]^{d}}\\frac{d^{d}k}{(2\\pi)^{d}}\\frac{e^{ik\\cdot (x-y)}}{\\gamma(k)+p} \\quad (x,y \\in \\mathbb{Z}^{d}) \\label{1}\\tag{1}\n\\end{eqnarray}\nwhere $p>0$, $k\\cdot (x-y) := k_{1}(x_{1}-y_{1}) +\\cdots+k_{d}(x_{d}-y_{d})$ and:\n$$\\gamma(k) := 2\\sum_{j=1}^{d}(1-\\cos(k_{j})). $$\n\nNow, I think I've read somewhere (I don't seem to recall what was the article, sadly) that this function has exponential decay, i.e:\n\\begin{eqnarray}\nG(x-y) \\le Ke^{\\alpha ||x-y||_{\\infty}} \\tag{2}\\label{2}\n\\end{eqnarray}\nwhere $\\alpha$ and $K$ are positive constants and $||x-y||_{\\infty} := \\text{max}\\{|x_{1}-y_{1}|,...,|x_{d}-y_{d}|\\}$. I'm trying by myself to prove this result (and I don't think it is very difficult) but my first couple attempts were unsuccessfull. I've tried math stack and nobody helped me either, so I'm starting to doubt my memory and I don't know if this estimate holds. So my question is: does (\\ref{2}) hold and, if so, how can I prove it?",
+  "lean": "theorem main : ∀ (d : ℕ) (p : ℝ), 0 < p → ∃ K α : ℝ, 0 < K ∧ 0 < α ∧\n    ∀ x y : Fin d → ℤ,\n      (G d p (x - y)).im = 0 ∧\n      ‖G d p (x - y)‖ ≤ K * Real.exp (-α * ‖x - y‖) ∧\n      ‖G d p (x - y)‖ ≤ K * Real.exp (α * ‖x - y‖)",
+  "solution": {
+    "problem_id": "mo-365164",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:16:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:24:00Z"
+}

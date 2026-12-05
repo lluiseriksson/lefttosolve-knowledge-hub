@@ -1,0 +1,36 @@
+{
+  "id": "mo-385374",
+  "title": "Two majs for standard Young tableaux?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385374",
+  "module": "OMAStatements.S_mo_385374",
+  "file": "statements/mo-385374.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385374.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\lambda$ be a partition of $n$, and consider its set of standard Young tableaux (SYTs): bijective fillings of the Young diagram of $\\lambda$, written in English notation, with the numbers $1$ through $n$ that strictly increase in rows and columns.\n\nI am interested in two different but closely related notions of descents and major indices (or more precisely comajor indices) for these SYTs.\n\nLet $T$ be such an SYT. A Schur descent of $T$ is an $i$ such that $i+1$ appears in a lower row than $i$. Let $D_S(T)$ denote the set of Schur descents of $T$. Define $\\mathrm{comaj}_S(T) := \\sum_{i \\in D_S(T)}(n-i)$.\n\nThis is the usual notion of descents for SYT and we have\n$$ \\sum_{T} q^{\\mathrm{comaj}_S(T)} = q^{b(\\lambda)} \\frac{(1-q^n)(1-q^{n-1})\\cdots(1-q)}{\\prod_{u \\in \\lambda} (1-q^{h(u)})}$$\nwhere $b(\\lambda) := \\sum_{i}(i-1)\\lambda_i$ and $h(u)$ is the hook length of box $u$.\n\nNote. This is more commonly written\n$$ \\sum_{T} q^{\\mathrm{maj}_S(T)} = q^{b(\\lambda)} \\frac{(1-q^n)(1-q^{n-1})\\cdots(1-q)}{\\prod_{u \\in \\lambda} (1-q^{h(u)})}$$\nwhere $\\mathrm{maj}(T) := \\sum_{i\\in D_S(T)}i$ (see Corollary 7.21.5 of Stanley's EC2). But we have $\\sum_{T} q^{\\mathrm{comaj}_S(T)}=\\sum_{T} …",
+  "lean": "theorem main : ∀ n ≤ 8, ∀ lam ∈ partitions n,\n    List.Perm ((syt lam).map comajS) ((syt lam).map (fun w => comajN w + bStat lam))",
+  "solution": {
+    "problem_id": "mo-385374",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176304",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:12:15.14976+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:24:01Z"
+}

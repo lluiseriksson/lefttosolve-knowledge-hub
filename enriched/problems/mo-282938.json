@@ -1,0 +1,37 @@
+{
+  "id": "mo-282938",
+  "title": "Short exact sequence in nonabelian group cohomology and finitness condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282938",
+  "module": "OMAStatements.S_mo_282938",
+  "file": "statements/mo-282938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $1\\to A\\to B\\to C\\to 1$ be an exact sequence of (nonabelian) $G$-groups. Then there is a well-known exact sequence of pointed sets\n\n$\n1\\to A^G\\to B^G\\to C^G\\to H^1(G,A)\\to H^1(G,B)\\to H^1(G,C)\n$\n\nIn Serre's \"Galois cohomology\" it is claimed (Sec. 5.5) that in order to $H^1(G,B)$ being finite it is sufficient that $H^1(G,C)$ is finite and $Im(H^1(G,A_b)\\to H^1(G,B_b))$ are finite for all $b\\in Z^1(G,B)$, where $A_b$ is the twisted $G$-group $A$ (defined by the new action $g*a=b_gg\\cdot ab_g^{-1})$.\n\nSo, my question is: can one show an example when the condition that $H^1(G,A)$ and $H^1(G,C)$ are finite is not sufficient for $H^1(G,B)$ being finite?",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G) (_ : Finite G)\n      (A B C : Type) (_ : Group A) (_ : Group B) (_ : Group C)\n      (_ : MulDistribMulAction G A) (_ : MulDistribMulAction G B) (_ : MulDistribMulAction G C)\n      (i : A →* B) (p : B →* C),\n      (∀ (g : G) (a : A), i (g • a) = g • i a) ∧\n      (∀ (g : G) (b : B), p (g • b) = g • p b) ∧\n      Function.Injective i ∧ i.range = p.ker ∧ Function.Surjective p ∧\n      Finite (H1 G A) ∧ Finite (H1 G C) ∧ Infinite (H1 G B)",
+  "solution": {
+    "problem_id": "mo-282938",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176417",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:18:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:23:53Z"
+}

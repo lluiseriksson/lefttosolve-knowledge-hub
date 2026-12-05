@@ -1,0 +1,37 @@
+{
+  "id": "mo-385173",
+  "title": "Are all linear vector fields geodesible vector fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385173",
+  "module": "OMAStatements.S_mo_385173",
+  "file": "statements/mo-385173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I had already asked this question in MSE then I ask here at MO.\n\nAssume that $A\\in M_n(\\mathbb{R})$ is a non singular matrix.\n\nIs the flow of the linear vector field $X'=AX$ a geodesible flow on $\\mathbb{R}^n \\setminus \\{0\\}$? Namely, is there a Riemannian metric on $\\mathbb{R}^n \\setminus \\{0\\}$\nsuch that the trajectories of the linear vector field are unparametrized geodesics?\n\nRemark: For $n=2$ the answer is affirmative, as we explain below:\n\nFact: A linear vector field associated to a non singular $2 \\times 2$ real matrix is a geodesible vector field on the punctured plane.\n\nProof:\n\nLet $A$ be an invertible matrix. We denote by $X$ the linear vector field associated to $A$.\n\nWe consider two cases:\n\n• $A^2$ has no real eigenvalue.\n\n• $A^2$ has a real eigenvalue.\n\nCase 1) In this case the linear vector field $Y$ associated to the matrix $A^{-1}$ is transverse to $X$ on the punctured plane and satisfies $[X,Y]=0$. This obviously implies that $X$ is a geodesible vector field.\n\nCase 2) If $A^2$ has a real eigenvalue then $A$ is similar to one of the following matrices:\n\n$$\\begin{pmatrix} a&0\\\\ 0& b \\end{pmatrix};\\; \\begin{pmatrix} a&\\epsilon\\\\ 0& a \\end{pmatrix} ;\\;\\begin{pmatrix} …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (A : Matrix (Fin n) (Fin n) ℝ),\n      A.det ≠ 0 →\n      IsGeodesibleLinearField A",
+  "solution": {
+    "problem_id": "mo-385173",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176259",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:16:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:24:00Z"
+}

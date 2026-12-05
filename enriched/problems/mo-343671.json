@@ -1,0 +1,36 @@
+{
+  "id": "mo-343671",
+  "title": "Alternating series of arithmetic function values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/343671",
+  "module": "OMAStatements.S_mo_343671",
+  "file": "statements/mo-343671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some time ago I asked about alternating sums like\n$\\sum_{n\\leq x}(-1)^n \\phi(n)$ where $\\phi(n)$ is Euler's totient\nand the similar sum involving $\\sigma(n)$ where $\\sigma(n)=\\sum_{d|n}d.$ \nCertain sums of this form are of some interest e.g. \nA.Ivic (1) and M.Jutila (2,3) show the importance of the alternating sum $$\\sum_{n\\leq x}(-1)^n d(n)$$ \nin connection with the relation between the error term in the mean value formula for $|\\zeta(\\frac{1}{2}+it)|^2$ \nand the error $\\Delta(x)$ in Dirichlet's formula for the average order of the divisor-function $d(n)$. \nUsing $\\sigma(2n)=\\sigma(2)\\sigma(n)-\\sigma(n/2)$ (n even) and $\\sigma(2n)=\\sigma(2)\\sigma(n)$ (n odd) we get \n$$\\sum_{n\\leq 4x}(-1)^n \\sigma(n)= -\\sum_{n\\leq 4x}\\sigma(n)+6\\sum_{n\\leq 2x}\\sigma(n)-4\\sum_{n\\leq x}\\sigma(n).$$\nDenoting $\\sum_{n\\leq x}\\sigma(n)$ by $S(x)$ then $$S(x)=\\zeta(2)x^2/2+xR(x),\\quad R(x) =O(\\log^{2/3}x).$$\nSo if our sum is denoted by $A(x)$, $$A(4x)=-S(4x)+6S(2x)-4S(x)\\mbox{ so } A(x)=\\zeta(2)x^2/8+xR'(x)$$ \nwhere $$R'(x)=-(R(x)-3R(x/2)+R(x/4))/4=O(\\log^{2/3}x) (=O(\\log x)).$$\nIs it possible that a better result holds ?\n\nWhat about $\\Omega$-results ? \nWe know $R(x)=\\Omega(\\log\\log x)$. Doesn't a …",
+  "lean": "theorem main : ∀ x : ℝ, A (4 * x) = -S (4 * x) + 6 * S (2 * x) - 4 * S x",
+  "solution": {
+    "problem_id": "mo-343671",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176364",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:11:18.292966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:24:04Z"
+}
