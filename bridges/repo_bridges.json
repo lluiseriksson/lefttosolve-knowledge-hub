@@ -1,8 +1,153 @@
 {
-  "updated_utc": "2026-12-05T17:17:54Z",
-  "cycle": 234,
-  "count": 5832,
+  "updated_utc": "2026-12-05T17:28:25Z",
+  "cycle": 235,
+  "count": 5837,
   "items": [
+    {
+      "problem_id": "mo-62498",
+      "title": "Probability that a low weight polynomial has a irreducible factor of bounded degree",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:21:36.065524+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-62498.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_62498",
+      "proofFile": "proofs/mo-62498.lean",
+      "lean_preview": "theorem main :\n    ∀ (lo hi d w : ℕ) (F : Finset BinaryPoly),\n      (∀ p, p ∈ F ↔ Irreducible p ∧ lo ≤ p.natDegree ∧ p.natDegree ≤ hi) →\n      let M := ∏ p ∈ F, p\n      let powers : List BinaryPoly := (List.range d).map (fun i => X^i)\n      let choices := samples powers w (X^d)\n      choices.length ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "paper151-sharp-low-degree-spectral-tests",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "coding-theory-delsarte-ml-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-474314",
+      "title": "Is the chromatic number of every 7-connected 1-planar graph at most 5?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T17:15:08.946618+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179021#proofs/mo-474314.lean",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_474314",
+      "proofFile": "proofs/mo-474314.lean",
+      "lean_preview": "theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    IsOnePlanar G → (SevenConnected G ∨ G.minDegree = 7) → G.Colorable 5",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "biased-graph-lorentzian-wall-chasm",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-36-minimum-overlap",
+        "graph-slepian-area-laws",
+        "heisenberg-large-davenport"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mse-511808.R1.H3",
+      "title": "Step H3 of Using the Brun Sieve to show very weak approximation to twin prime conjecture",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:14:32.407329+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179003#proofs/mse-511808.R1.H3.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mse_511808_R1",
+      "proofFile": "proofs/mse-511808.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime",
+        "sieve"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "weak-bsd-elliptic-descent-selmer"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-297137",
+      "title": "Sets of points avoiding small angles",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:14:29.830391+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179003#proofs/mo-297137.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_297137",
+      "proofFile": "proofs/mo-297137.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    IsGreatest\n      {θ : ℝ | ∃ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n ∧ θ = smallestAngle S}\n      (Real.pi / n) ∧\n    ∀ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n →\n      smallestAngle S = Real.pi / n → IsRegularPolygon n S",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "optimal-transport-sinkhorn-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "OeisA160324.conjecture1.R2.H1",
+      "title": "Step H1 of Number of ways to express $n$ as sum of square, pentagonal, and hexagonal numbers — conjecture1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:11:25.838759+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182371#proofs/OeisA160324.conjecture1.R2.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_OeisA160324_conjecture1_R2",
+      "proofFile": "proofs/OeisA160324.conjecture1.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
     {
       "problem_id": "mo-260690",
       "title": "Given a primitive finite set $A\\subseteq\\bf N$ with $0\\in A$, find two more primitive sets $B,C\\subseteq\\bf N$ with $B\\ne C$ and $A+B=A+C$",

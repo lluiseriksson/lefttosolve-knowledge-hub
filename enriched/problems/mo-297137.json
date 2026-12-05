@@ -1,0 +1,36 @@
+{
+  "id": "mo-297137",
+  "title": "Sets of points avoiding small angles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297137",
+  "module": "OMAStatements.S_mo_297137",
+  "file": "statements/mo-297137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(1) $\\mathbb{R}^2$.\n\nI'd like to place $n$ points in the plane so that the smallest angle they\ndetermine is as large as possible.\nIn a sense, such a point set is in very general position, not only\navoiding three points collinear, but also avoiding near collinearities.\n\nDefine the smallest angle of a set $S$ of points to the be smallest angle\nof any triangle formed by three points in $S$. So the $n=4$ and $n=5$ point\nsets shown below have smallest angles $45^\\circ$ and $36^\\circ$ respectively.\n\n Q1. What is the maximum of the smallest angle determined by any set $S$ of $n$ points, the maximum over all $S$? Is $S$ the vertices of a regular $n$-gon?\n\nUpdate. Answered Yes by fedja with a nice proof in the comments.\n\n(2) $\\mathbb{R}^3$ (Added).\n\nIn 3D, the optimal arrangement seems to be akin to \npacking points on a sphere, e.g., the \nTammes problem or the Thompson problem.\nBelow shows the smallest angle\nrealized by the $12$ vertices of the icosahedron.\n\nSmallest angle $\\approx 31.7^\\circ$.\n\n Q2. The same question in $\\mathbb{R}^3$, and in $\\mathbb{R}^d$, $d>3$.\n\nLikely this question has been\nstudied, in which case pointers to the literature would be appreciated.",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    IsGreatest\n      {θ : ℝ | ∃ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n ∧ θ = smallestAngle S}\n      (Real.pi / n) ∧\n    ∀ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n →\n      smallestAngle S = Real.pi / n → IsRegularPolygon n S",
+  "solution": {
+    "problem_id": "mo-297137",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179003#proofs/mo-297137.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T17:14:29.830391+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:28:15Z"
+}

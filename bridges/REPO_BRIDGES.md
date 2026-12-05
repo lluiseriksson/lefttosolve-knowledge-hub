@@ -1,9 +1,15 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T17:17:55Z` (Cycle #234). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T17:28:25Z` (Cycle #235). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2741 enriched items)
+## Domain: `algebra_complexity_coding_info` (2743 enriched items)
 
+- **`mo-62498`** (`pending` / `proof`, 2026-12-05) — Probability that a low weight polynomial has a irreducible factor of bounded degree
+  - Repos: `paper151-sharp-low-degree-spectral-tests`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-62498.json`
+  - Lean: `theorem main :     ∀ (lo hi d w : ℕ) (F : Finset BinaryPoly),       (∀ p, p ∈ F ↔ Irreducible p ∧ lo ≤ p.natDegree ∧ p.natDegree ≤ hi) →       let M := ∏ p ∈ F, p       let powers `
+- **`mo-474314`** (`pending` / `disproof`, 2026-12-05) — Is the chromatic number of every 7-connected 1-planar graph at most 5?
+  - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `erdos-1033-triangle-degree-sum`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/mo-474314.json`
+  - Lean: `theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],     IsOnePlanar G → (SevenConnected G ∨ G.minDegree = 7) → G.Colorable 5`
 - **`mo-260690`** (`pending` / `proof`, 2026-12-05) — Given a primitive finite set $A\subseteq\bf N$ with $0\in A$, find two more primitive sets $B,C\subseteq\bf N$ with $B\ne C$ and $A+B=A+C$
   - Repos: `choi-tensor-power-positivity-and-indecomposability`, `vinogradov-two-source-extractors-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `analytic-slice-partition-rank-separations-finite-fields` | Detail: `enriched/problems/mo-260690.json`
   - Lean: `theorem main :     (∀ A : Finset ℕ, IsPrimitive A →         ∃ B C : Finset ℕ, IsPrimitive B ∧ IsPrimitive C ∧ B ≠ C ∧ A + B = A + C) ∧       ¬ (∀ A : Finset ℕ, IsPrimitive A →     `
@@ -58,15 +64,11 @@ Updated `2026-12-05T17:17:55Z` (Cycle #234). Each entry includes the Lean 4 theo
 - **`mo-63636`** (`pending` / `disproof`, 2026-12-05) — What groups are Lie groups?
   - Repos: `classical-lie-gauge-matching-chasm`, `non-tracial-kms-ancilla-collapse-ricci`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-63636.json`
   - Lean: `theorem main : ∀ (E F G H : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]     [AddGrou`
-- **`mo-62665`** (`pending` / `proof`, 2026-12-05) — Group cohomology and TFTs
-  - Repos: `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates`, `openai-omega-nine-fourths-lower-bound-certificates`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/mo-62665.json`
-  - Lean: `theorem main : ∀ (C D U : Type) [AddCommGroup C] [AddCommGroup D] [AddCommGroup U]     (d : C →+ D) (γ : C →+ U) (ω : U →+ ℤ) (I : C →+ ℝ),     (∀ z, d z = 0 → I z = (ω (γ z) : ℝ))`
-- **`mo-509231`** (`pending` / `proof`, 2026-12-05) — Definability of the AP-rich ideal in $\beta \mathbb{N}$
-  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `analytic-slice-partition-rank-separations-finite-fields`, `curved-gauge-trickling-down`, `erdos-128-one-fortieth` | Detail: `enriched/problems/mo-509231.json`
-  - Lean: `theorem main : {p : Ultrafilter ℕ | ∀ A ∈ p, APRich A} =     ⋂ k : ℕ, {p : Ultrafilter ℕ | (fun _ : Fin k => p) ∈ closure (tuples k)}`
 
-## Domain: `analytic_number_theory_arithmetic` (1710 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1711 enriched items)
 
+- **`mse-511808.R1.H3`** (`step` / `proof`, 2026-12-05) — Step H3 of Using the Brun Sieve to show very weak approximation to twin prime conjecture
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `analytic-multiplicative-sieve-diophantine-geometry`, `weak-bsd-elliptic-descent-selmer` | Detail: `enriched/problems/mse-511808.R1.H3.json`
 - **`mo-260690`** (`pending` / `proof`, 2026-12-05) — Given a primitive finite set $A\subseteq\bf N$ with $0\in A$, find two more primitive sets $B,C\subseteq\bf N$ with $B\ne C$ and $A+B=A+C$
   - Repos: `choi-tensor-power-positivity-and-indecomposability`, `vinogradov-two-source-extractors-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `analytic-slice-partition-rank-separations-finite-fields` | Detail: `enriched/problems/mo-260690.json`
   - Lean: `theorem main :     (∀ A : Finset ℕ, IsPrimitive A →         ∃ B C : Finset ℕ, IsPrimitive B ∧ IsPrimitive C ∧ B ≠ C ∧ A + B = A + C) ∧       ¬ (∀ A : Finset ℕ, IsPrimitive A →     `
@@ -123,12 +125,12 @@ Updated `2026-12-05T17:17:55Z` (Cycle #234). Each entry includes the Lean 4 theo
 - **`mo-204151`** (`pending` / `disproof`, 2026-12-05) — Hess-Schrader-Uhlenbrock inequality for non-symmetric operators
   - Repos: `differential-spectral-isoperimetric-geometry`, `pde-spectral-energy-cfl-geometry`, `spectral-graph-extremal-geometry`, `tropical-kleene-spectral-geometry` | Detail: `enriched/problems/mo-204151.json`
   - Lean: `theorem main : ∃ v : ℝ, ∀ t : ℝ, 0 < t → ∀ x y : ℝ,     Real.exp (Real.cos (Real.pi*y) - Real.cos (Real.pi*x)) * heat t x y ≤ Real.exp (t*v) * heat t x y`
-- **`mo-202150`** (`pending` / `proof`, 2026-12-05) — Pro-p topology on free group
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `sunflower-base-certificates`, `unitary-multiplicative-finite-free-info` | Detail: `enriched/problems/mo-202150.json`
-  - Lean: `theorem main : ∀ (p : ℕ) [Fact p.Prime] (A Q M : Type) [Monoid M] [Finite M] [Finite Q] (C : Core A Q M) (H : Subgroup (FreeGroup A)), H.FG → (∀ x, x ∈ H ↔ ∃ w, val w = x ∧ C.app (`
 
-## Domain: `erdos_combinatorics_graphs` (1258 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1259 enriched items)
 
+- **`mo-474314`** (`pending` / `disproof`, 2026-12-05) — Is the chromatic number of every 7-connected 1-planar graph at most 5?
+  - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `erdos-1033-triangle-degree-sum`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/mo-474314.json`
+  - Lean: `theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],     IsOnePlanar G → (SevenConnected G ∨ G.minDegree = 7) → G.Colorable 5`
 - **`mo-219703`** (`pending` / `proof`, 2026-12-05) — maximize non-convex composite function
   - Repos: `erdos-1033-triangle-degree-sum`, `pde-spectral-energy-cfl-geometry`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-219703.json`
   - Lean: `theorem main :     (∀ (V E : Type*) [DecidableEq V] [Fintype V] (G : EdgeData V E) (k : ℝ), 0 ≤ k →       (laplacian G).PosSemidef ∧ (∀ i : V, (coordinateMatrix i).PosSemidef) ∧   `
@@ -181,12 +183,14 @@ Updated `2026-12-05T17:17:55Z` (Cycle #234). Each entry includes the Lean 4 theo
 - **`mo-471538`** (`pending` / `proof`, 2026-12-05) — Should a neural network architecture change after a pass in gradient descent?
   - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `openai-simple-polytope-diameter-certificates`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-471538.json`
   - Lean: `theorem main : ∀ {n : ℕ} (σ : ℝ → ℝ) (x y : Fin n → Fin 2 → ℝ)     (W : Matrix (Fin 2) (Fin 2) ℝ) (η : ℝ),     (∀ r i, DifferentiableAt ℝ σ (∑ j, W i j * x r j)) →     ∀ z i, netwo`
-- **`mo-350503`** (`pending` / `disproof`, 2026-12-05) — Does Farjoun's "fiberwise localization" have a universal property?
-  - Repos: `matrix-logdet-means-resolvent-perron`, `vinogradov-two-source-extractors-certificates`, `local-certification-phase-boundary`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-350503.json`
-  - Lean: `theorem main :     ∀ (E B X Y : Type) [Groupoid.{0} E] [Groupoid.{0} B] [Groupoid.{0} X] [Groupoid.{0} Y]       (u : E ⥤ X) (v : E ⥤ Y) (p : X ⥤ B) (q : Y ⥤ B),       Nonempty (u ⋙`
 
-## Domain: `general` (1004 enriched items)
+## Domain: `general` (1006 enriched items)
 
+- **`mo-297137`** (`pending` / `proof`, 2026-12-05) — Sets of points avoiding small angles
+  - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `optimal-transport-sinkhorn-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-297137.json`
+  - Lean: `theorem main : ∀ n : ℕ, 3 ≤ n →     IsGreatest       {θ : ℝ | ∃ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n ∧ θ = smallestAngle S}       (Real.pi / n) ∧     ∀ S : Finset (Euc`
+- **`OeisA160324.conjecture1.R2.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Number of ways to express $n$ as sum of square, pentagonal, and hexagonal numbers — conjecture1
+  - Repos: none | Detail: `enriched/problems/OeisA160324.conjecture1.R2.H1.json`
 - **`arxiv-2112.08886`** (`pending` / `proof`, 2026-12-05) — Dualities for non-Euclidean smoothness and strong convexity under the light of generalized conjugacy
   - Repos: `euclidean-diameter-streaming-certificates`, `number-theory-explicit-envelopes`, `primal-dual-2ecss-certificates`, `torus-acc0-approximation-certificates` | Detail: `enriched/problems/arxiv-2112.08886.json`
   - Lean: `theorem main :     ∀ {X Y : Type} [Nonempty X] [Nonempty Y] (Φ : X → Y → ℝ) (f : X → EReal),       (leftConvex Φ f ↔ rightConj Φ (leftConj Φ f) = f) ∧         (rightConj Φ (leftCon`
@@ -239,12 +243,6 @@ Updated `2026-12-05T17:17:55Z` (Cycle #234). Each entry includes the Lean 4 theo
 - **`mo-60443`** (`pending` / `disproof`, 2026-12-05) — Bounding linear combination of exponentially decaying functions.
   - Repos: `grh-lean-linear-window-sharp-bounds`, `harmonic-uncertainty-frame-geometry`, `curved-gauge-trickling-down`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds` | Detail: `enriched/problems/mo-60443.json`
   - Lean: `theorem main : ∀ a > (0 : ℝ), ∀ r > (0 : ℝ), ∃ C > (0 : ℝ),     ∀ (n : ℕ) (α x : Fin n → ℝ), StrictMono x → (∀ i, -r < x i ∧ x i < r) →       ∫ t, (∑ i, α i * Real.exp (-a * |t - x`
-- **`mo-368187`** (`pending` / `proof`, 2026-12-05) — Is there a complex Katetov-Tong theorem?
-  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `euclidean-diameter-streaming-certificates`, `openai-simple-polytope-diameter-certificates`, `polytope-diameter-certificates` | Detail: `enriched/problems/mo-368187.json`
-  - Lean: `theorem main :     ∀ (X : Type*) [TopologicalSpace X] [NormalSpace X] (f : X → ℂ),       Bornology.IsBounded (Set.range f) →         ∃ g : X → ℂ, Continuous g ∧           (⨆ x : X,`
-- **`arxiv-2308.07404`** (`pending` / `proof`, 2026-12-05) — Benford Behavior of a Higher-Dimensional Fragmentation Process
-  - Repos: `higher-dim-sparse-rulers`, `hitting-time-index-certificates`, `paper150-higher-dim-partitions`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/arxiv-2308.07404.json`
-  - Lean: `theorem main :     ∀ (m d : ℕ), 0 < d → d < m →     ∀ (x : Sides m), (∀ i, 0 < x i) →     ∀ s : ℝ, 1 ≤ s → s < 10 →       Tendsto (fun n => mean (observation d s) n x) atTop (𝓝 0) `
 
 ## Domain: `spectral_matrix_operator_pde` (1595 enriched items)
 

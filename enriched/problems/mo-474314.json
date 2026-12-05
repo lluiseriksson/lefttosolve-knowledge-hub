@@ -1,0 +1,37 @@
+{
+  "id": "mo-474314",
+  "title": "Is the chromatic number of every 7-connected 1-planar graph at most 5?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474314",
+  "module": "OMAStatements.S_mo_474314",
+  "file": "statements/mo-474314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "1-planar graphs were first studied by Ringel (1965), who showed that they can be colored with at most seven colors. Later, the precise number of colors needed to color these graphs, in the worst case, was shown to be six.\n\nI have constructed a large class of 1-planar graphs with connectivity 6 and chromatic number 6. However, when the connectivity increases to 7, so far, I have not seen a 1-planar graph with connectivity 7 that has chromatic number exactly equal to 6. Even when considering 1-planar graphs with minimum degree 7, I have not found such examples. Note that there is a large class of 7-connected 1-planar graphs with chromatic numbers of 4 or 5.\n\nThus, the following question puzzles me: Is it possible to construct a 1-planar graph with connectivity 7 or minimum degree 7 that has chromatic number 6?",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    IsOnePlanar G → (SevenConnected G ∨ G.minDegree = 7) → G.Colorable 5",
+  "solution": {
+    "problem_id": "mo-474314",
+    "handle": "kent234535",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179021#proofs/mo-474314.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T17:15:08.946618+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:28:14Z"
+}
