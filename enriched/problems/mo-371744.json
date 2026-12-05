@@ -1,0 +1,36 @@
+{
+  "id": "mo-371744",
+  "title": "Poset of antichains of given cardinality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/371744",
+  "module": "OMAStatements.S_mo_371744",
+  "file": "statements/mo-371744.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371744.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Throughout all posets will be finite.\n\nLet $P$ be a poset, and let $\\mathcal{A}(P)$ denote the set of antichains of $P$. We give $\\mathcal{A}(P)$ a partial order whereby $A \\leq A'$ iff for all $x \\in A$ there exists $y\\in A'$ such that $x\\leq y$. It's easy to see that $\\mathcal{A}(P)$ is isomorphic to the distributive lattice of order ideals of $P$ via the map that associates an antichain to the order ideal it generates. Hence by Birkhoff's Fundamental Theorem of (Finite) Distributive Lattices, all (finite) distributive lattices arise as $\\mathcal{A}(P)$ in this way.\n\nNow for $k\\in\\mathbb{N}$, let $\\mathcal{A}_k(P) := \\{A \\in\\mathcal{A}(P)\\colon \\#A=k\\}\\subseteq \\mathcal{A}(P)$, with its induced poset structure.\n\nNote that $\\mathcal{A}_1(P)\\simeq P$; hence $\\{\\mathcal{A}_1(P)\\colon \\textrm{$P$ a poset}\\}=\\{\\textrm{all posets $P$}\\}$. Even more trivially we have $\\{\\mathcal{A}_0(P)\\colon \\textrm{$P$ a poset}\\}=\\{\\textrm{the $1$ element poset}\\}$.\n\nOn the other hand, let $m_P:=\\mathrm{max}\\{m\\colon m=\\#A \\textrm{ for some $A\\in\\mathcal{A}(P)$}\\}$. Then $\\mathcal{A}_{m_P}(P)$ is always a distributive lattice, and in fact $\\{\\mathcal{A}_{m_P}(P)\\colon \\textrm{$P$ a …",
+  "lean": "theorem main : ∀ (P : Type) [PartialOrder P] [Finite P],\n    ∃ e : {A : Set P // IsAntichain (· ≤ ·) A} ≃ LowerSet P,\n      (∀ A, e A = lowerClosure A.1) ∧\n      ∀ A B, e A ≤ e B ↔ ∀ x ∈ A.1, ∃ y ∈ B.1, x ≤ y",
+  "solution": {
+    "problem_id": "mo-371744",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176093",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:57:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:17Z"
+}

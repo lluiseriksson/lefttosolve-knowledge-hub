@@ -1,0 +1,37 @@
+{
+  "id": "mo-204320",
+  "title": "Approximating a max-cut's intersection with other cuts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/204320",
+  "module": "OMAStatements.S_mo_204320",
+  "file": "statements/mo-204320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This is a cross-post from the Theoretical Computer Science Stack Exchange.)\n\nFor the purposes of this question, a cut in a graph $G$ is the edge-set $\\delta (S)\\subseteq E(G)$ between some vertex-set $S$ and its complement. A max cut is one with at least as many edges as any other cut. Finding a max cut is NP-hard, but a greedy algorithm (e.g.) can approximate a max cut, finding a cut with at least half as many edges as possible.\n\nEquivalently, a cut $\\delta (S)\\subseteq E(G)$ is a max cut if and only if\n$$| \\delta (S)\\cap \\delta (T) |\\geq \\frac{1}{2}|\\delta (T)| \\qquad \\forall\\text{ cuts } \\delta (T)\\subseteq E(G).$$\nProof: It should be clear that the standard definition implies this one. To show that these inequalities imply $\\delta (S)$ is at least as big as any other cut $\\delta (S')$, observe that $$|\\delta (S)| - |\\delta (S')| = |\\delta (S) \\cap \\delta (S\\Delta S')| - |\\delta (S') \\cap \\delta (S\\Delta S')|.$$ Because the two edge-sets appearing in the right-hand side partition the edges of the cut $\\delta (S\\Delta S')$, applying the above inequality with $S\\Delta S'$ in the role of $T$ gives $|\\delta (S)|-|\\delta (S')|\\geq 0$. $\\square$\n\nI'd like to know whether max cuts …",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (S : Finset V),\n    (∀ S' : Finset V, (cut G S').card ≤ (cut G S).card) ↔\n      ∀ T : Finset V, (cut G T).card ≤ 2 * (cut G S ∩ cut G T).card",
+  "solution": {
+    "problem_id": "mo-204320",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:57:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:06Z"
+}

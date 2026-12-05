@@ -1,0 +1,36 @@
+{
+  "id": "mo-97254",
+  "title": "A question about measures on groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/97254",
+  "module": "OMAStatements.S_mo_97254",
+  "file": "statements/mo-97254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely generated (in my case also amenable) group and $f:G\\to[0,1]$. Suppose that there is a finitely additive probability measure $\\mu$ on $G\\times G$ and a real number $L$ such that $\\int f(xsy)d\\mu(x,y)\\geq L$, for all $s\\in G$.\n\n Question: Does there exist a finitely additive probability measure on $G$, say $\\nu$, such that $\\int f(xs)d\\nu(x)\\geq L$, for all $s\\in G$?\n\nIf the group is abelian, the answer is positive: approximate $\\mu$ in the weak* topology with countably additive measures $\\mu_\\alpha$; define $\\nu_\\alpha(x)=\\sum_y\\mu_\\alpha(xy^{-1},y)$ and take $\\nu$ to be a weak* limit point of $\\nu_\\alpha$. It works basically because I can put the $s$ after the $y$, by commutativity.\n\nOne more datum that may help is that I know something about $\\mu$. Precisely, it is an iterated integral w.r.t two f.a. measures on $G$, $\\sigma$ and $\\lambda$, where $\\lambda$ is left-invariant (this explains why in my hypotheses, $\\mu$ is only centrally invariant and actually that integral is equal to $L$, for all $s$). Adding this datum, one easily sees that my question has positive answer for all amenable groups such that every left-invariant mean is also right-invariant, …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G], Group.FG G → Amenable G →\n      ∀ (f : G → ℝ), (∀ g, 0 ≤ f g ∧ f g ≤ 1) →\n      ∀ (μ : FinitelyAdditiveProb (G × G)) (L : ℝ),\n        (∀ s : G, L ≤ faIntegral μ (fun p => f (p.1 * s * p.2))) →\n        ∃ ν : FinitelyAdditiveProb G,\n          ∀ s : G, L ≤ faIntegral ν (fun x => f (x * s))",
+  "solution": {
+    "problem_id": "mo-97254",
+    "handle": "LewisCrabtree",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (Extra High)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176056",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:45.369424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-510652",
+  "title": "Is Laurent's formula for $\\pi(n)$ useful for anything?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510652",
+  "module": "OMAStatements.S_mo_510652",
+  "file": "statements/mo-510652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Once upon a time as a student I imagined that the holy grail of number theory must be a \"formula\" for the $n$th prime number, or maybe for the prime counting function $\\pi(n).$\n\nIt turns out that there is a nice simple formula for $\\pi(n),$ but it's apparently useless. For $n>5$ we have\n$$\n\\pi(n) = 2+\\sum_{k=5}^n \\frac{\\exp(2\\pi i (k-1)!/k)-1}{\\exp(-2\\pi i/k)-1}.\n$$\nThis was proved by P.M.H. Laurent way back in 1898 [L]. So far as I understand, the result is related to Wilson's theorem.\n\nI don't think it's obvious from this formula that $\\pi(n)$ is even real, let alone that it has some less trivial property. The various explicit formulas are much more insightful, even though they refer to $\\pi(n)$ less directly.\n\nQuestion: Is Laurent's formula ever useful? I am not necessarily looking for some result for which the only known proof, or the simplest known proof, uses the formula, but whether it can be used for anything at all.\n\nReferences:\n\n[L] P.M.H. Laurent. Sur la théorie des nombres premiers. C.R. Acad. Sci. Paris, 126 (1898) 809-810.",
+  "lean": "theorem main : ∀ n : ℕ, 5 < n →\n    (Nat.primeCounting n : ℂ) = 2 + ∑ k ∈ Finset.Icc 5 n,\n      (Complex.exp (2 * Real.pi * Complex.I * ((k - 1).factorial : ℂ) / k) - 1) /\n        (Complex.exp (-2 * Real.pi * Complex.I / k) - 1)",
+  "solution": {
+    "problem_id": "mo-510652",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176127",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:07Z"
+}

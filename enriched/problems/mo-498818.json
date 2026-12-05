@@ -1,0 +1,36 @@
+{
+  "id": "mo-498818",
+  "title": "Strange metrics on finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/498818",
+  "module": "OMAStatements.S_mo_498818",
+  "file": "statements/mo-498818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, and fix a prime $p$. For conjugate elements $a,b\\in G$, define:\n$$d_c(a,b)=\\min\\{\\nu_p(|H|)\\mid H\\triangleleft G,\\text{ there is }h\\in H\\text{ such that }a^h=b\\}$$\nwhere, as usual, $\\nu_p(n)$ is the exponent of the largest power of $p$ dividing $n$. \"$H\\triangleleft G$\" means \"$H$ is a normal subgroup of $G$\".\n\nIf $a$ and $b$ are non-conjugate, define $d_c(a,b)=\\infty$.\n\nThen:\n\n• $d_c(a,a)=0$. If $\\mathbf{O}_{p'}(G)=1$, then $d_c(a,b)=0$ if and only if $a=b$. ($\\mathbf{O}_{p'}(G)$ is the unique largest normal subgroup of $G$ whose order is not divisible by $p$.)\n\n• $d_c(a,b)=d_c(b,a)$\n\n• $d_c(a,c)\\leq d_c(a,b)+d_c(b,c)$.\n\n• $d_c(a^x, b^x)=d_c(a,b)$\n\nProof of triangle inequality (3): If $a$ and $b$ are conjugate with respect to $K\\triangleleft G$, and $b$ and $c$ are conjugate with respect to $L\\triangleleft G$, then $a$ and $c$ are conjugate with respect to $KL\\triangleleft G$. Since $|KL|$ divides $|K||L|$, we have $\\nu_p(|KL|)\\leq \\nu_p(|K|)+\\nu_p(|L|)$.\n\nDefine:\n$$d_t(a,b)=\\min\\{\\nu_p(|H|)\\mid H\\triangleleft G, ab^{-1}\\in H\\}$$\nThen again, $d_t$ has properties (1)-(4). Evidently, $d_t(a,b)\\leq d_c(a,b)$ for every pair $a,b\\in G$.\n\n$d_c$ is not …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (p : ℕ), p.Prime → ∀ a b c : G,\n    dc p a c ≤ dc p a b + dc p b c ∧ dt p a c ≤ dt p a b + dt p b c",
+  "solution": {
+    "problem_id": "mo-498818",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176040",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:43.785011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:12Z"
+}

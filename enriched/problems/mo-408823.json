@@ -1,0 +1,36 @@
+{
+  "id": "mo-408823",
+  "title": "Absolute summability of multiplication operators on $\\ell_p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/408823",
+  "module": "OMAStatements.S_mo_408823",
+  "file": "statements/mo-408823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A linear bounded operator $T:X\\to Y$ between Banach spaces is called absolutely summing if for every unconditionally convergent series $\\sum_{i\\in\\omega}x_i$ in $X$ the series $\\sum_{i\\in\\omega}\\|T(x_i)\\|$ converges.\n\nBy a famous result of Grothendieck, every operator from $\\ell_1$ to $\\ell_2$ is absolutely summing.\n\nI am interested in the absolute summability of the operator of coordinatewise multiplication\n$$M_z:\\ell_p\\to\\ell_{p'},\\quad M_z:x\\mapsto zx,$$where $p,p'\\in(1,\\infty)$, $\\frac1p+\\frac1{p'}=1$ and $z\\in\\ell_{p'}$. The absolute summability of the identity operator $\\ell_1\\to\\ell_2$ implies that for every $p\\in[1,2]$ and $z\\in\\ell_{p'}$ the multiplication operator $M_z:\\ell_p\\to\\ell_{p'}$ is absolutely summing.\n\nProblem. Let $p\\in(2,\\infty)$ and $z\\in\\ell_{p'}$. Is the multiplication operator $M_z:\\ell_p\\to\\ell_{p'}$ absolutely summing?",
+  "lean": "theorem main :\n    ∀ (p q : ENNReal) [Fact (1 ≤ p)] [Fact (1 ≤ q)],\n      2 < p → p < ⊤ → 1 < q → q < ⊤ → 1 / p.toReal + 1 / q.toReal = 1 →\n      ∀ (z : lp (fun _ : ℕ => ℝ) q), IsAbsolutelySumming (mulOp p q z)",
+  "solution": {
+    "problem_id": "mo-408823",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176144",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:01:47Z"
+}

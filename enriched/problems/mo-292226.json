@@ -1,0 +1,37 @@
+{
+  "id": "mo-292226",
+  "title": "Percolation in torus under threshold rule",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292226",
+  "module": "OMAStatements.S_mo_292226",
+  "file": "statements/mo-292226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As part of my graduate research I am currently studying the last section in the paper \"Random Majority Percolation\" by Balister, Bollobas et al. The paper itself is very complicated but the last two pages are self-contained and treat an extremal question about small percolating sets (dynamic monopolies). I am wondering whether there is an obvious mistake in their last Theorem 27 or whether I am missing a detail.\n\nLet me first present the general setup.\nThe $d-$dimensional torus $T_n^d$ corresponds to the finite lattice $(Z/nZ)^d$, where two vertices are adjacent if and only if their \"coordinates\" differ by one (mod $n$). To the vertices we associate a configuration $\\omega$ from a binary state space $\\{0,1\\}^{n^d}$, i.e. every vertex is either $1$ (active) or $0$ (inactive). Given an initial configuration $\\omega$, the states of the vertices are then changed simultaneously in discrete time steps according to some rule $f$. The model is known also in the context of cellular automata.\n\nThe big question is:\n\n How many active vertices do we need in the initial configuration so that after repeated application of the rule $f$, eventually every vertex becomes active?\n\nThis is known in …",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d → ∀ r : ℕ, (r = d ∨ r = d + 1) →\n    ∃ C : ℝ, 0 ≤ C ∧ ∃ M : ℕ, ∀ m ≥ M, ∃ A : Finset (Site d m),\n      (∃ t : ℕ, (step r)^[t] A = Finset.univ) ∧\n      |(A.card : ℝ) - (1 - (d : ℝ) / r) * (m + 3 : ℝ)^d| ≤ C * (m + 3 : ℝ)^(d - 1)",
+  "solution": {
+    "problem_id": "mo-292226",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174871#proofs/mo-292226.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:45:10.265556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:15Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-474166",
+  "title": "Another (unique) algorithm for the A329369",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474166",
+  "module": "OMAStatements.S_mo_474166",
+  "file": "statements/mo-474166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Let $a(n)$ be A329369 (i.e, number of permutations of ${1,2,...,m}$ with excedance set constructed by taking $m-i$ ($0 < i < m$) if $b(i-1) = 1$ where $b(k)b(k-1)\\cdots b(1)b(0)$ ($0 \\leqslant k < m-1$) is the binary expansion of $n$). Here\n\n$$\na(2^m(2k+1)) = \\sum\\limits_{j=0}^{m}\\binom{m+1}{j}a(2^jk), \\\\\na(0) = 1\n$$\n\n• Let $\\nu_2(n)$ be A007814 (i.e., number of trailing zeros in the binary expansion of $n$). Here\n\n$$\n\\nu_2(2n+1)=0, \\\\\n\\nu_2(2n) = \\nu_2(n) + 1\n$$\n\n• Here is the conjectured algorithm to calculate $a(2n)$ without using binomial coefficients.\n\n• Start with $A=2n, B, i=1$ and reserve $5$ vectors $t_1, t_2, t_3, t_4, t_5$.\n\n• Then while $A>0$ apply $B:=\\nu_2(A)$, $t_{1, i} = B$, $A:=2^B\\left\\lfloor\\frac{A}{2^{B+1}}\\right\\rfloor$, $i:=i+1$. Also, let $\\#t_i$ be a length of vector $t_i$.\n\n• After that for $i$ from $1$ to $\\#t_1$ apply $A:=t_{1,i}$, $t_2$ is a vector of length $A+1$ with elements $t_{2,j}=0$. Also, if $i=1$, then $t_3$ is a vector of length $A+1$ with elements $t_{3,j}=1$. After that, for all $i$ we have $t_4 = t_3$.\n\n• After that (and staying in the cycle for $i$) for $j$ from $2$ to $A+1$ and for $k$ from $1$ to $2$ apply $t_{2,k} := t_{3,j+k-2}$. …",
+  "lean": "theorem main :\n    ∀ a : ℕ → ℕ, a 0 = 1 →\n      (∀ m k : ℕ, a (2 ^ m * (2 * k + 1)) =\n        ∑ j ∈ Finset.range (m + 1), (m + 1).choose j * a (2 ^ j * k)) →\n      ∀ n : ℕ, a n = a1 n",
+  "solution": {
+    "problem_id": "mo-474166",
+    "handle": "bdolan02",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176001",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:51.202588+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:17Z"
+}

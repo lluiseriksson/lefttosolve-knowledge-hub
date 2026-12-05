@@ -1,0 +1,37 @@
+{
+  "id": "mo-204500",
+  "title": "Rate of convergence of Riemann sum of quasi-regular functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/204500",
+  "module": "OMAStatements.S_mo_204500",
+  "file": "statements/mo-204500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following result is well-known (I consider the 3-dimensional case only):\n\nTheorem: if $f \\in H^s(\\mathbb{R}^3)$ with $ s > 3/2$ is compactly supported, then\n$$\n\\left| \\int_{\\mathbb{R}^3} f - \\frac{1}{N^3} \\sum_{k \\in \\mathbb{Z}^3} f \\left (\\frac{k}{N}\\right)\\right| \\le C_s \\dfrac{\\| f \\|_{H^s}}{N^s}.\n$$\nRecall that $H^{3/2}(\\mathbb{R}^3) \\hookrightarrow C^0(\\mathbb{R}^3)$ so that the point-wise estimates make sense.\n\nNow, I consider the following function. Let $\\Psi$ be a $C^\\infty(\\mathbb{R}^3)$ radial cut-off function with $\\Psi(0) = 1$ and $\\Psi(x) = 0$ if $| x | > 1$, and let\n$$\nf(x) = \\frac{(x_1)^4}{| x |^4} \\Psi(x).\n$$\nI also set $f(0) = 0$ to simplify the notation. Note that $f$ is not continuous at the origin (hence $f \\notin H^{3/2}(\\mathbb{R}^3)$).\n\nThe question is: what is the best constant $s$ so that\n$$\n\\left| \\int_{\\mathbb{R}^3} f - \\frac{1}{N^3} \\sum_{k \\in \\mathbb{Z}^3} f \\left (\\frac{k}{N}\\right)\\right| \\le C_s N^{-s} \\quad ?\n$$\nNumerically, I observe $s = 3$ (with no doubt possible). I even observe that there exists a constant $C$ such that\n$$\n\\forall N, \\quad \\left| \\int_{\\mathbb{R}^3} f - \\frac{1}{N^3} \\sum_{k \\in \\mathbb{Z}^3} f \\left (\\frac{k}{N}\\right) - …",
+  "lean": "theorem main :\n    ∀ Ψ : (Fin 3 → ℝ) → ℝ, ContDiff ℝ ∞ Ψ → (∀ x y, nsq x = nsq y → Ψ x = Ψ y) →\n      Ψ 0 = 1 → (∀ x, 1 < nsq x → Ψ x = 0) →\n      (∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → |err Ψ N| ≤ K / (N : ℝ) ^ 3) ∧\n      ∀ s : ℝ, 3 < s → ¬ ∃ K : ℝ, ∀ N : ℕ, 1 ≤ N → |err Ψ N| ≤ K / (N : ℝ) ^ s",
+  "solution": {
+    "problem_id": "mo-204500",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176017",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:49:26.683784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:01:50Z"
+}

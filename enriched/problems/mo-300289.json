@@ -1,0 +1,37 @@
+{
+  "id": "mo-300289",
+  "title": "Smoothing properties of convolutions of $P^1(\\mathbb{R})$ by $SL(2,\\mathbb{R})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300289",
+  "module": "OMAStatements.S_mo_300289",
+  "file": "statements/mo-300289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the action of $SL_2(\\mathbb R)$ on real projective space $P^1(\\mathbb R)$; given $A \\in SL_2(\\mathbb R)$ and $\\alpha \\in P^1(\\mathbb R)$ we write $A . \\alpha \\in P^1(\\mathbb R)$ for this action. Let $\\mu$ be a probability measure on $SL_2(\\mathbb R)$ and $\\nu$ a probability on $P^1(\\mathbb R)$. The convolution $\\mu * \\nu$ is then defined. \n\nLet us call $\\mu$ smoothing if it has the property that for any $\\alpha \\in P^1(\\mathbb R)$, we have that $\\mu * \\delta_\\alpha$ is absolutely continuous w.r.t. Lebesgue measure on $P^1(\\mathbb R)$ (here, $\\delta_\\alpha$ is the unit Dirac mass at $\\alpha$). Clearly, if $\\mu$ is absolutely continuous on $SL_2(\\mathbb R)$ then $\\mu$ is smoothing. However, the converse is not true: for instance, take $\\mu$ to be the law of rotation matrices by an angle $\\theta$ chosen uniformly from $[0,2 \\pi)$.\n\nGiven $\\mu$, let us write $\\bar \\mu$ for the law of $A^{-1}$ when $A$ is distributed with law $\\mu$.\n\nQuestion: If $\\mu$ is smoothing, does it follow that $\\bar \\mu$ is also smoothing?\n\nEdit (5-17-2018): I thought of a possible direction and would be happy to hear comments about it. \n\nParametrizing $P^1(\\mathbb R)$ by the extended real line $\\bar …",
+  "lean": "theorem main :\n    ∀ (μ : Measure SL2R) [IsProbabilityMeasure μ],\n      IsSmoothing μ → IsSmoothing (invMeasure μ)",
+  "solution": {
+    "problem_id": "mo-300289",
+    "handle": "LewisCrabtree",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (Extra High)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176063",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:45.230122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:18Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-52355",
+  "title": "Notion of positivity in $\\mathbb{Q}(q)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/52355",
+  "module": "OMAStatements.S_mo_52355",
+  "file": "statements/mo-52355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-52355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When dealing with an element $P \\in \\mathbb{Z}[q]$, a natural combinatorial question is to ask whether $P$ has non-negative coefficients. For instance, this is true if $P$ is a Kazhdan-Lusztig polynomial. I have recently been looking at certain elements of the field $\\mathbb{Q}(q)$ that have a similar flavor to Kazhdan-Lusztig polynomials and have observed some positivity properties.\n\n What is the correct definition of non-negativity in this ring?\n\nAt first I thought a natural candidate would be to say that $f \\in \\mathbb{Q}(q)$ is non-negative if $f = P/Q$, $P, Q \\in \\mathbb{Z}[q]$, $P$ and $Q$ have no common factors, and $P$ and $Q$ have non-negative coefficients. However, this is not a good definition because then the set of non-negative elements is not a semiring. For example, $[2],[3],$ and $\\frac{1}{[6]}$ are all non-negative by this definition, but $\\frac{[2][3]}{[6]} = \\frac{q^2}{1-q^2+q^4}$ is not, where $[k] = \\frac{q^k - q^{-k}}{q - q^{-1}}$.\n\nAnother possible definition of non-negativity would be $f \\in \\mathbb{Q}(q)$ is non-negative if $f(a)$ is non-negative for all non-negative real $a$. With this definition, the set of non-negative rational functions is a semiring. …",
+  "lean": "theorem main : ∀ q : ℝ, q ≠ 0 → q ≠ 1 → q ≠ -1 →\n    qint 2 q * qint 3 q / qint 6 q = q ^ 2 / (1 - q ^ 2 + q ^ 4)",
+  "solution": {
+    "problem_id": "mo-52355",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176138",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:10Z"
+}

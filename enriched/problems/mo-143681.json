@@ -1,0 +1,36 @@
+{
+  "id": "mo-143681",
+  "title": "Graphs with many positive eigenvalues of their distance matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143681",
+  "module": "OMAStatements.S_mo_143681",
+  "file": "statements/mo-143681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a simple connected graph $D(G)$ its distance matrix and $n_{+}(G), n_{-}(G)$ the number of positive and negative eigenvalues of $D(G)$ respectively.\n\nWe call a graph $G$ optimistic if $n_{+}(G) > n_{-}(G).$ The notion being motivated by a remark of Graham and Lovász saying that is not known if such graphs exists. \n\nA computer search indicates that there is no optimistic graph on up to 11 vertices. Yet it can be easily seen that the Paley graphs of order $n > 13$ have this property. More generally every conference graph does and there are many other examples of optimistic graphs as well.\n\nThe question that remains is\n\n Is there any optimistic graph of order $12$? If not is the Paley graph of order $13$ the unique smallest optimistic graph?\n\nMy computational resources are just slightly too low to tackle this by a computer program while my intellect is way out to be able to reduce the search space or construct an example by hand.\n\nHence I leave it here in case anyone can run a computer program or suggest some reductions on the search space.\n\nEdit 1. The distance matrix $D = (d_{i,j})$ of a connected graph with vertex set $_1,\\ldots,v_n$ is the matrix whose entries are …",
+  "lean": "theorem main :\n    (∀ G : SimpleGraph (Fin 12), ¬ IsOptimistic G) ∧\n    (∀ G : SimpleGraph (Fin 13), IsOptimistic G → Nonempty (G ≃g paley13))",
+  "solution": {
+    "problem_id": "mo-143681",
+    "handle": "LewisCrabtree",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (Extra High)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176061",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:45.304631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:01:41Z"
+}

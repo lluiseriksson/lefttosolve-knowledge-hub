@@ -1,0 +1,36 @@
+{
+  "id": "mo-376879",
+  "title": "Tensor product of modules over twisted differential operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376879",
+  "module": "OMAStatements.S_mo_376879",
+  "file": "statements/mo-376879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an algebra over complex numbers. Let $N$ be a module over $R$. We can define the algebra $D(N)$ of differential operators $N \\rightarrow N$ using Grothendieck’s approach as follows: we define it inductively saying that $D_{-1}(N)=\\{0\\}$ and $D_n(N) \\subset \\operatorname{End}(N)$ consist of maps $d\\colon N \\rightarrow N$ such that $[d,f] \\in D_{n-1}(N)$ for every $f \\in R$.\n\nNow assume that we are given two $R$-modules $N_1,\\, N_2$ and also let $M_1,\\, M_2$ be modules over $D(N_1),\\, D(N_2)$ respectively.\n\nQuestion: is it true (in this generality) that the tensor product $M_1 \\otimes_R M_2$ is a module over $D(N_1 \\otimes_R N_2)$?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [Algebra ℂ R]\n      (N₁ : Type) [AddCommGroup N₁] [Module ℂ N₁] [Module R N₁] [IsScalarTower ℂ R N₁]\n      (N₂ : Type) [AddCommGroup N₂] [Module ℂ N₂] [Module R N₂] [IsScalarTower ℂ R N₂]\n      (M₁ : Type) [AddCommGroup M₁] [Module ℂ M₁] [Module R M₁] [IsScalarTower ℂ R M₁]\n      [Module (diffOp R N₁) M₁] [IsScalarTower ℂ (diffOp R N₁) M₁]\n      (_hM₁ : ∀ (r : R) (m : M₁), r • m = toDiffOp R N₁ r • m)\n      (M₂ : Type) [AddCommGroup M₂] [Module ℂ M₂] [Module R M₂] [IsScalarTower ℂ R M₂]\n      [Module (diffOp R N₂) M₂] [IsScalarTower ℂ (diffOp R N₂) M₂]\n      (_hM₂ : ∀ (r : R) (m : M₂), r • m = toDiffOp R N₂ r • m),\n      ∃ (inst : Module (diffOp R (N₁ ⊗[R] N₂)) (M₁ ⊗[R] M₂)),\n        @IsScalarTower ℂ (diffOp R (N₁ ⊗[R] N₂)) (M₁ ⊗[R] M₂) _ inst.toSMul _",
+  "solution": {
+    "problem_id": "mo-376879",
+    "handle": "LewisCrabtree",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (Extra High)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176059",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:47.245003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:01:42Z"
+}

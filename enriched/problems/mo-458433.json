@@ -1,0 +1,36 @@
+{
+  "id": "mo-458433",
+  "title": "Distribution of waiting time conditioned on a fixed time length",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458433",
+  "module": "OMAStatements.S_mo_458433",
+  "file": "statements/mo-458433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "FYI, this question is a duplicate from math stack exchange\nI ask here again because I got no response.\n\nSuppose, I work in a factory production line. The time for me to finish wrapping product $A$ (or $B$) is exponentially distributed with parameter $\\lambda_1$ (or $\\lambda_2$), i.e., $X\\sim\\exp(\\lambda_1)$, $Y\\sim\\exp(\\lambda_2)$. My routine is to take turns wrapping product $A$ and $B$. I start with $A$, which takes $X_1$ time, then $B$, which takes $Y_1$ time, and so on. When I finish wrapping $A$, no time is lapsed before I start wrapping $B$. When my legal daily working hour $T$ is reached, I stop working immediately. I am interested in how many $A$ and $B$ I have wrapped during this $T$ time period. I want to know the distribution of numbers of product $A$ or $B$, expectation and variance. Also I want to know the conditioning on $T$, the distribution of time $X_1$, $X_2$ and so on.\n\nLet $$f_X(x)=\\lambda_1\\exp(-\\lambda_1x)$$\n$$f_Y(y)=\\lambda_2\\exp(-\\lambda_2y)$$\nLet $N(A)$ (or $N(B)$) to represent the number of product $A$ (or $B$) I have wrapped during the time period $T$. Then,\n$$P(N(A)\\ge n)=\\int_0^T f_X\\star f_Y\\star \\cdots\\star f_X(x) dx$$\nwhere $\\star$ denotes …",
+  "lean": "theorem main :\n    (∀ (R rate T : ℝ), R ≠ 0 →\n      (∑' n : ℕ, poissonMass R T n * (1 - rate / R) ^ n) = Real.exp (-(rate * T))) ∧\n    (∀ (pA pB : ℝ) (n : ℕ) (isA : Bool),\n      (∑ c ∈ Finset.range (n + 1), tickMass pA pB n isA c) = 1) ∧\n    (∀ (rateA rateB T : ℝ) (a b : ℕ), 0 < rateA → 0 < rateB → 0 ≤ T →\n      let R := rateA + rateB\n      Summable (jointTerm rateA rateB T a b) ∧\n      (∑' n : ℕ, jointTerm rateA rateB T a b n) =\n        if a = b ∨ a = b + 1 then\n          ∑' n : ℕ, if a + b ≤ n then\n            poissonMass R T n * runMass (rateA / R) (rateB / R) (a + b) true (n - (a + b))\n          else 0\n        else 0)",
+  "solution": {
+    "problem_id": "mo-458433",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174793#proofs/mo-458433.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:44:30.554311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:16Z"
+}

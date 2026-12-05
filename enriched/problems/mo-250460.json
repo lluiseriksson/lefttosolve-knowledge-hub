@@ -1,0 +1,36 @@
+{
+  "id": "mo-250460",
+  "title": "Uniqueness of Schur covering groups for non-perfect groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250460",
+  "module": "OMAStatements.S_mo_250460",
+  "file": "statements/mo-250460.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250460.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Perfect group are known to have a unique (up to isomorphism) Schur covering group. But so can some non-perfect groups, the alternating group $A_4$ being an example. Is there a condition weaker than perfectness (perhaps even a criterion) that guarantees uniqueness of the Schur covering group?\n\nIn particular, is the following true:\n\nConjecture. Let $G$ be a finite group such that $|M(G)|$ is coprime to $|G/G'|$. Then the Schur covering group of $G$ is unique.\n\nRemark. $M(G)$ is the Schur multiplier of $G$.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G]\n      (E₁ : Type) [Group E₁] [Finite E₁] (π₁ : E₁ →* G)\n      (E₂ : Type) [Group E₂] [Finite E₂] (π₂ : E₂ →* G),\n      IsSchurCover π₁ → IsSchurCover π₂ →\n      Nat.Coprime (Nat.card π₁.ker) (Nat.card (G ⧸ commutator G)) →\n      Nonempty (E₁ ≃* E₂)",
+  "solution": {
+    "problem_id": "mo-250460",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176048",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:44.991787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:01:45Z"
+}

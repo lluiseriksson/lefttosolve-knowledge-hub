@@ -1,0 +1,37 @@
+{
+  "id": "mo-145331",
+  "title": "generator of Dirichlet form coincide with the absolute part of the \"Laplacian\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/145331",
+  "module": "OMAStatements.S_mo_145331",
+  "file": "statements/mo-145331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let M be an Riemannian manifold with the Dirichlet form $$\\varepsilon (u,v) =-\\int_M \\langle \\nabla u,\\nabla v \\rangle$$ for $u,v \\in W^{1,2}_0(M)$. Let $\\Delta^M:D(\\Delta^M) \\to L^2(M)$ denote the generator induced from $(\\varepsilon, W^{1,2}_0(M)$. It's hard for me to describe $D(\\Delta^M)$. \n\nLet $f \\in L^2(M)$ and $u \\in W_0^{1,2}(M)$. If $$L_u(\\phi)=\\varepsilon (u,\\phi)= \\int_\\Omega {f\\phi dvol} $$ for all nonnegative $\\phi \\in W^{1,2}_0(M)$. In this case, we know the functional $L_u$ is a signed radon measure without sigular part w.r.t vol. And the absolute part is $fvol$. Then can we get $u \\in D(\\Delta^M)$ and $\\Delta^M u=f$?\n\nIf this is right, can we extend this result to general metric measure space?",
+  "lean": "theorem main :\n    ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n      (D : Submodule ℝ H) (E : D →ₗ[ℝ] D →ₗ[ℝ] ℝ) (C : Set D),\n      (∀ v : D, ∃ p q : D, p ∈ C ∧ q ∈ C ∧ v = p - q) →\n      ∀ (u : D) (f : H),\n        (∀ φ : D, φ ∈ C → E u φ = ⟪f, (φ : H)⟫_ℝ) →\n        u ∈ GeneratorDomain D E ∧ ∀ v : D, E u v = ⟪f, (v : H)⟫_ℝ",
+  "solution": {
+    "problem_id": "mo-145331",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176025",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:46.005939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:01:43Z"
+}

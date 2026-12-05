@@ -1,0 +1,36 @@
+{
+  "id": "mo-201479",
+  "title": "A strange condition on containment of special complex numbers in cyclotomic fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/201479",
+  "module": "OMAStatements.S_mo_201479",
+  "file": "statements/mo-201479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-201479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a recent theorem we have naturally come across this condition, that seems to be important, but rarely satisfied: \n$\\sqrt{\\frac 1 4 + a^m} \\in \\mathbb Q(\\zeta_m, a)$\nwhere $a\\in\\mathbb C^*$ and $\\zeta_m$ is a primitive $m$-th root of unity. \n\nWe are interested in an equivalent condition for any $a$, but we learned here that the condition for some $a$ seems to be just a technical obstacle of our method of proof and not intrinsic to the problem. \n\nWe are especially interested in the case where $a$ is a root of unity. We have checked that the containment condition is fulfilled, whenever $a^m=1$ and $5\\mid m$ as this reduces to $\\sqrt 5\\in\\mathbb Q(\\zeta_m,a)$ or $a^m=-1$ and $3\\mid m$ as this reduces to $\\sqrt{-3}\\in\\mathbb Q(\\zeta_m, a)$. Numerically these seem to be the only examples at $a$ root of unity and they all lead to different results in our theorem. So we believe that the condition is natural. \n\nIs there a way to prove that these conditions are equivalent to the containment condition for $a$ root of unity - maybe using algebraic number theory?",
+  "lean": "theorem main : ∀ (m : ℕ), 0 < m → ∀ (ζ : ℂ), IsPrimitiveRoot ζ m →\n    ∀ (a : ℂ), (∃ k : ℕ, 0 < k ∧ a ^ k = 1) →\n      ((∃ y ∈ IntermediateField.adjoin ℚ ({ζ, a} : Set ℂ), y ^ 2 = 1 / 4 + a ^ m) ↔\n        ((a ^ m = 1 ∧ 5 ∣ m) ∨ (a ^ m = -1 ∧ 3 ∣ m)))",
+  "solution": {
+    "problem_id": "mo-201479",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176057",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:53:45.393187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:01:51Z"
+}

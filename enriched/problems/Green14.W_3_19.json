@@ -1,0 +1,204 @@
+{
+  "id": "Green14.W_3_19",
+  "title": "Ben Green's Open Problem 14 — W 3 19",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 42,
+  "fame": 78,
+  "points": 19,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.14",
+  "module": "FormalConjectures.GreensOpenProblems.«14»",
+  "file": "FormalConjectures/GreensOpenProblems/14.lean",
+  "line": 230,
+  "proofFile": "proofs/Green14.W_3_19.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$W(3, 19) = 349$ from [AKS14].",
+  "lean": "theorem W_3_19 : W 3 19 = 349",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Green14.W_3_19.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ S : Finset ℕ, S ⊆ Finset.range 348 →\n    (∃ c ∈ S, 172 ≤ c ∧ c ≤ 176) →\n    (∀ a d : ℕ, 0 < d → a ∈ S → a + d ∈ S → a + 2 * d ∉ S) →\n    (∀ a d : ℕ, 0 < d → a + 18 * d < 348 → ∃ t : Fin 19, a + t.val * d ∈ S) →\n    (∀ x : ℕ, x < 348 → x ∉"
+    },
+    {
+      "id": "Green14.W_3_19.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ j : ℕ, 1 ≤ j → j ≤ 2 → ∀ S : Finset ℕ, S ⊆ Finset.range 348 →\n    0 ∈ S → 174 - j ∈ S →\n    (∀ x ∈ S, 174 - j < x → x < 174 + j → False) →\n    (∀ a d : ℕ, 0 < d → a ∈ S → a + d ∈ S → a + 2 * d ∉ S) →\n    (∀ a d : ℕ, 0 < d → a + 18 * d < 3"
+    },
+    {
+      "id": "Green14.W_3_19.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ j : ℕ, 1 ≤ j → j ≤ 2 → ∀ R : ℕ → Prop,\n    (∀ x ≤ 348, R x ↔ R (348-x)) → R 348 → R (174-j) →\n    (∀ x : ℕ, 174-j < x → x < 174+j → ¬ R x) →\n    (∀ a d : ℕ, 0 < d → a+18*d ≤ 348 → ∃ t : Fin 19, R (a+t.val*d)) →\n    ∃ a d : ℕ, 0 < d ∧ a+2*"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w : ℕ → Bool, w 0 = true → w 348 = true →\n    (∀ x : ℕ, 0 < x → x < 348 → w x = true → (52286 : ℕ).testBit (x % 19) = true) →\n    w 154 = true → w 230 = true →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 18) * d < 349 ∧\n    "
+    },
+    {
+      "id": "Green14.W_3_19.R3.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w : ℕ → Bool, w 0 = true → w 348 = true →\n    (∀ x : ℕ, 0 < x → x < 348 → w x = true → (52286 : ℕ).testBit (x % 19) = true) →\n    w 154 = true → w 230 = false →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 18) * d < 349 ∧\n   "
+    },
+    {
+      "id": "Green14.W_3_19.R3.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w : ℕ → Bool, w 0 = true → w 348 = true →\n    (∀ x : ℕ, 0 < x → x < 348 → w x = true → (52286 : ℕ).testBit (x % 19) = true) →\n    w 134 = true → w 154 = false → w 194 = false →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 18)"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w : ℕ → Bool, w 0 = true → w 348 = true →\n    (∀ x : ℕ, 0 < x → x < 348 → w x = true → (52286 : ℕ).testBit (x % 19) = true) →\n    w 154 = false → w 194 = false → w 134 = false → w 214 = false →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if "
+    },
+    {
+      "id": "Green14.W_3_19.R3.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ mask ∈ ([1342, 12350, 131390] : List ℕ), ∀ w, Admissible mask w → False"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w, Admissible 25662 w → w 192 = true → False"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w, Admissible 25662 w → w 192 = false → w 162 = true → False"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H3.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w, Admissible 25662 w → w 192 = false → w 162 = false → False"
+    },
+    {
+      "id": "Green14.W_3_19.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ w : ℕ → Bool,\n    (∀ a d : ℕ, 0<d → a+2*d<348 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ a d : ℕ, 0<d → a+18*d<348 → ∃ t : Fin 19, w (a+t.val*d)=true) →\n    ¬ ∃ i : ℕ, i<348 ∧ w i=true ∧ i%19=6"
+    },
+    {
+      "id": "Green14.W_3_19.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ w : ℕ → Bool,\n    (∀ a d : ℕ, 0<d → a+2*d<348 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ a d : ℕ, 0<d → a+18*d<348 → ∃ t : Fin 19, w (a+t.val*d)=true) →\n    (∃ i : ℕ, i<348 ∧ w i=true ∧ i%19=8) →\n    ∀ k ∈ ([9,11,12,13,14,15,"
+    },
+    {
+      "id": "Green14.W_3_19.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ w : ℕ → Bool,\n    (∀ a d : ℕ, 0<d → a+2*d<348 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ a d : ℕ, 0<d → a+18*d<348 → ∃ t : Fin 19, w (a+t.val*d)=true) →\n    (∃ i : ℕ, i<348 ∧ w i=true ∧ i%19=11) →\n    ∀ k ∈ ([9,13] : List ℕ),"
+    },
+    {
+      "id": "Green14.W_3_19.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ m ∈ ([25662,52286] : List ℕ), ∀ w : ℕ → Bool,\n    w 0=true → w 348=true →\n    (∀ x : ℕ, 0<x → x<348 → w x=true → m.testBit (x%19)=true) →\n    (∀ a d : ℕ, 0<d → a+2*d<349 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ a d : ℕ, 0<d"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ w : ℕ → Bool,\n    (∀ a d : ℕ, 0<d → a+2*d<348 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ a d : ℕ, 0<d → a+18*d<348 → ∃ t : Fin 19, w (a+t.val*d)=true) →\n    ¬ ∃ i : ℕ, i<348 ∧ w i=true ∧ i%19=6"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ w : ℕ → Bool,\n    (∀ a d : ℕ, 0<d → a+2*d<348 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ a d : ℕ, 0<d → a+18*d<348 → ∃ t : Fin 19, w (a+t.val*d)=true) →\n    let occupied (k : ℕ) := ∃ i : ℕ, i<348 ∧ w i=true ∧ i%19=k\n    ∀ x y"
+    },
+    {
+      "id": "Green14.W_3_19.R3.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ m ∈ ([1342,12350,25662,131390] : List ℕ), ∀ w : ℕ → Bool,\n    w 0=true → w 348=true →\n    (∀ x : ℕ, 0<x → x<348 → w x=true → m.testBit (x%19)=true) →\n    (∀ a d : ℕ, 0<d → a+2*d<349 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ "
+    },
+    {
+      "id": "Green14.W_3_19.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ w : ℕ → Bool,\n    w 0=true → w 348=true →\n    (∀ x : ℕ, 0<x → x<348 → w x=true → (52286 : ℕ).testBit (x%19)=true) →\n    (∀ a d : ℕ, 0<d → a+2*d<349 → ¬(w a=true ∧ w (a+d)=true ∧ w (a+2*d)=true)) →\n    (∀ a d : ℕ, 0<d → a+18*d<349 → ∃ t : "
+    },
+    {
+      "id": "Green14.W_3_19.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ r : Fin 349 → Bool, ∀ j : Fin 10, 0 ≤ j.val → j.val ≤ 2 →\n    r (Fin.ofNat 349 (174 - j.val)) = true →\n    (∀ i : Fin 349, 174 - j.val < i.val → i.val < 174 + j.val → r i = false) →\n    ∃ (b : Bool) (a d : Fin 349), 0 < d.val ∧ a.val + (i"
+    },
+    {
+      "id": "Green14.W_3_19.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ r : Fin 349 → Bool, ∀ j : Fin 10, 3 ≤ j.val → j.val ≤ 5 →\n    r (Fin.ofNat 349 (174 - j.val)) = true →\n    (∀ i : Fin 349, 174 - j.val < i.val → i.val < 174 + j.val → r i = false) →\n    ∃ (b : Bool) (a d : Fin 349), 0 < d.val ∧ a.val + (i"
+    },
+    {
+      "id": "Green14.W_3_19.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ r : Fin 349 → Bool, ∀ j : Fin 10, 6 ≤ j.val → j.val ≤ 9 →\n    r (Fin.ofNat 349 (174 - j.val)) = true →\n    (∀ i : Fin 349, 174 - j.val < i.val → i.val < 174 + j.val → r i = false) →\n    ∃ (b : Bool) (a d : Fin 349), 0 < d.val ∧ a.val + (i"
+    }
+  ],
+  "enriched_utc": "2026-12-05T05:02:36Z"
+}

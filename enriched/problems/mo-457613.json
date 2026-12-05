@@ -1,0 +1,36 @@
+{
+  "id": "mo-457613",
+  "title": "Asymptotics of a \"non-constant order\" quadratic recurrence relation in two variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457613",
+  "module": "OMAStatements.S_mo_457613",
+  "file": "statements/mo-457613.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457613.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following recurrence relation defined for two integer variables $H,n \\geq 0$:\n\\begin{equation}\n\\gamma(H,n) = \\sum_{K=0}^{\\lfloor H/2 \\rfloor} \\gamma(K,n-1) \\gamma(H-K,n-1)\n\\end{equation}\nwith the boundary conditions $\\gamma(0,n) = 1$ for every $n \\geq 0$, and $\\gamma(1,0) = 1$, $\\gamma(H,0) = 0$ for every $H \\geq 2$. I want to understand the solution to this recurrence as much as possible. Here are some easy observations.\n\nThis is a table of the first values of $\\gamma(H,n)$:\n$$\\begin{array}{r|rrrrrrrrr}\nH & 0& 1& 2& 3& 4& 5& 6& 7& 8\\\\ \\hline\nn=0& 1& 1& 0& 0& 0& 0& 0& 0& 0\\\\\nn=1& 1& 1& 1& 0& 0& 0& 0& 0& 0\\\\\nn=2& 1& 1& 2& 1& 1& 0& 0& 0& 0\\\\\nn=3& 1& 1& 3& 3& 6& 3& 3& 1& 1\\\\\nn=4& 1& 1& 4& 6& 18& 18& 33& 31& 56\\\\\nn=5& 1& 1& 5& 10& 40& 60& 159& 244& 651\\\\\n\\end{array}$$\nBy looking at this table, the recurrence relation for $\\gamma(H,n)$ can be interpreted as a sum of symmetric products of pairs of numbers in the previous row $\\gamma(\\cdot,n-1)$ from $0$ column up to the given column $H$.\n\nFor a fixed $H$ it is easy to see that $\\gamma(H,n)$ is a polynomial in $n$ and its degree is $H-1$. For example, the first polynomials read as:\n\\begin{align}\n\\gamma(1,n) &= 1 …",
+  "lean": "theorem main : (∀ n ≤ 5, ∀ H ≤ 8, gamma H n = (table.getD n []).getD H 0) ∧\n    ∀ n : ℕ, (gamma 1 n : ℚ) = 1 ∧\n      (gamma 2 n : ℚ) = (n : ℚ) ∧\n      (gamma 3 n : ℚ) = ((n : ℚ) - 1) * n / 2 ∧\n      (gamma 4 n : ℚ) = ((n : ℚ) - 1) ^ 2 * n / 2 ∧\n      (gamma 5 n : ℚ) = ((n : ℚ) - 2) * ((n : ℚ) - 1) ^ 2 * n / 4 ∧\n      (gamma 6 n : ℚ) = ((n : ℚ) - 2) * ((n : ℚ) - 1) * n * (8 * (n : ℚ) ^ 2 - 21 * n + 11) / 40 ∧\n      (gamma 7 n : ℚ) = ((n : ℚ) - 2) * ((n : ℚ) - 1) * n * (14 * (n : ℚ) ^ 3 - 69 * (n : ℚ) ^ 2 + 100 * n - 37) / 120",
+  "solution": {
+    "problem_id": "mo-457613",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176029",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:49:24.872322+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:02:14Z"
+}
