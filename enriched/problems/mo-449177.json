@@ -1,0 +1,36 @@
+{
+  "id": "mo-449177",
+  "title": "The world of non-weak*-topologies on $\\mathcal{P}(X)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449177",
+  "module": "OMAStatements.S_mo_449177",
+  "file": "statements/mo-449177.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449177.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a metrizable space and consider $\\mathcal{P}(X)$, the set of all probability measures on $X$.\n\nTypically, the weak*-topology is considered on $\\mathcal{P}(X)$, which is a very natural topology to consider and which leads to nice concepts such as the Prokhorov metric and also has the advantage that many properties that hold for $X$ also hold for $\\mathcal{P}(X)$ (for example, $X$ is separable if and only if $\\mathcal{P}(X)$ is separable; see page 505 from the book Infinite-dimensional Analysis by Aliprantis & Border).\n\nQuestion 1: Are there any other interesting topologies that have been considered on this space?\n\nI'd be curious if other topologies also arise in natural ways and are interesting to consider. The tangentially related question gives hope that in some cases other topologies might be useful (I would be interested in knowing whether there are such cases).\n\nProbably asking for other topologies that also have some of the good structural properties that the weak*-topology has would be unrealistic (this question shows that in a somewhat analogous case).\n\nQuestion 2: Has $\\mathcal{P}(X)$ also been studied as a measurable / measure space (taking the Borel …",
+  "lean": "theorem main :\n    (∀ (X : Type) [MeasurableSpace X] (ι : Type) (l : Filter ι) (f : ι → ProbabilityMeasure X) (μ : ProbabilityMeasure X),\n      Tendsto f l (@nhds _ (setwise X) μ) ↔ ∀ s : Set X, MeasurableSet s → Tendsto (fun i => (f i).toMeasure s) l (𝓝 (μ.toMeasure s))) ∧\n    setwise ℝ ≠ (inferInstance : TopologicalSpace (ProbabilityMeasure ℝ)) ∧\n    (∀ (X : Type) [MetricSpace X] [MeasurableSpace X] [BorelSpace X] (μ : ProbabilityMeasure X),\n      letI := borel (ProbabilityMeasure X)\n      ∃ P : ProbabilityMeasure (ProbabilityMeasure X), ∀ A : Set (ProbabilityMeasure X), MeasurableSet A → P.toMeasure A = μ.toMeasure (diracProba ⁻¹' A))",
+  "solution": {
+    "problem_id": "mo-449177",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194102",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:13Z"
+}

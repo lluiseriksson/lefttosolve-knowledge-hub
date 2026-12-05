@@ -1,0 +1,36 @@
+{
+  "id": "mo-86031",
+  "title": "Periodic orbits of Hamiltonian systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/86031",
+  "module": "OMAStatements.S_mo_86031",
+  "file": "statements/mo-86031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a second order Hamiltonian system of the type\n$$\n\\ddot{x}+V'(x)=0, \\quad x \\in \\mathbb{R}^N.\n$$\nUnder very `natural assumptions' it is possible to prove the existence of a non constant $T$-periodic orbit $\\varphi^T=(\\varphi_{1}^{T},\\ldots,\\varphi_{N}^{T})$ for any given $T>0$. \nIf $N \\ge 2$ it may as well happen that $\\varphi_{i}^{T} \\equiv \\text{ constant }$ for some \nindex $i$.\n\nIs there any result that guarantees the existence of a $\\varphi^T$ for which all the components are non constant functions?",
+  "lean": "theorem main : ∀ (N : ℕ), 2 ≤ N → ∀ (V : Space N → ℝ),\n    (∀ y z, ‖y‖ = ‖z‖ → V y = V z) → ∀ T : ℝ, 0 < T →\n    (∃ x, Orbit V T x ∧ ∃ s t, x s ≠ x t) →\n    ∃ x, Orbit V T x ∧ ∀ i : Fin N, ∃ s t, x s i ≠ x t i",
+  "solution": {
+    "problem_id": "mo-86031",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193959",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:17Z"
+}

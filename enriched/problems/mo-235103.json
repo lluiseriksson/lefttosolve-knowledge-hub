@@ -1,0 +1,36 @@
+{
+  "id": "mo-235103",
+  "title": "Question on Wiener processes not hitting 0",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/235103",
+  "module": "OMAStatements.S_mo_235103",
+  "file": "statements/mo-235103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W_t$ be a standard Wiener process, and $0\\leq a < b$. Let $\\hat{W}_t:=W_{a+t}-W_a$. Then $\\hat{W}_t$ is also a standard Wiener process. I think that the following should be true:\n\n$$\\mathbb P\\left(\\forall s\\in[a,b], W_s\\neq 0\\right)=\\mathbb P\\left(\\sup_{ 0\\leq v\\leq b-a} \\hat {W}_v < |W_a|\\right)=\\mathbb P\\left(\\sqrt{b-a}|Y|\\leq \\sqrt{a}|X|\\right),$$\n\nwhere $X$ and $Y$ are independent standard normal random variables. I have tried several approaches, but I think I am missing the right one.",
+  "lean": "theorem main : ∀ (f : ℝ → ℝ) (a b : ℝ), a ≤ b →\n    ContinuousOn f (Set.Icc a b) → 0 < f a →\n    ((∀ t ∈ Set.Icc a b, f t ≠ 0) ↔ ∀ t ∈ Set.Icc a b, 0 < f t)",
+  "solution": {
+    "problem_id": "mo-235103",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194089",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:13Z"
+}

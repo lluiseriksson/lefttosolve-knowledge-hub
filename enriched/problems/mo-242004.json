@@ -1,0 +1,36 @@
+{
+  "id": "mo-242004",
+  "title": "On dimension of the moduli space of abelian differentials on Riemann surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/242004",
+  "module": "OMAStatements.S_mo_242004",
+  "file": "statements/mo-242004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I fear I'm missing something important here, so forgive me if my question is stupid.\n\nConsider $\\mathcal{M}_g$ the moduli space of Riemann surfaces of genus $g>2$ and $\\mathcal{H}_g$ the moduli space of abelian differentials on Riemann surfaces of genus $g$. By that I mean $\\mathcal{H}_g:=\\{(C,\\omega)\\}/_\\simeq$ with $C$ a Riemann surface and $\\omega$ an abelian differential on $C$. The moduli space $\\mathcal{H}_g$ can be considered as an holomorphic fibration on $\\mathcal{M}_g$ of rank $g$. From this fact we get that, since $\\mathcal{M}_g$ has complex dimension $3g-3$, that $\\mathcal{H}_g$ has complex dimension $4g-3$.\n\nAn abelian differential on $C$ of genus $g$ has degree $2g-2$. For every partition $\\underline{k}$ of $2g-2$ we can consider the stratum $\\mathcal{H}_g(\\underline{k})\\subset\\mathcal{H}_g$ of abelian differentials with degrees for the zeroes prescribed by $\\underline{k}$. It is known that each stratum $\\mathcal{H}_g(\\underline{k})$ has complex dimension $2g+k-1$.\n\nFrom what I wrote follows that the dimensions of the strata should add up to the dimension of $\\mathcal{H}_g$.\n\nBut this doesn't follow from my computations..\n\nConsider the easiest case of $g=2$, then …",
+  "lean": "theorem main : ∀ g : ℕ, 2 < g →\n  let d := fun p : Nat.Partition (2*g-2) => 2*g+p.parts.card-1\n  IsGreatest (Set.range d) (4*g-3) ∧ 4*g-3 < ∑ p, d p",
+  "solution": {
+    "problem_id": "mo-242004",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193984",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:03Z"
+}

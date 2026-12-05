@@ -1,0 +1,36 @@
+{
+  "id": "mo-380565",
+  "title": "Can Differential Geometry aid in comparing the close contour integrals of $f(z)/z$ and $f(z) / \\bar{z}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380565",
+  "module": "OMAStatements.S_mo_380565",
+  "file": "statements/mo-380565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider a function $f(z)$ holomorphic along and inside a contour $\\Gamma$ not surrounding the origin. With reference to the following contour integrals:\n$$ \\oint\\limits_{\\Gamma} \\frac{f(z)}{z}\\,dz \\,\\,\\,\\,\\,\\,\\,\\,\\, , \\,\\,\\,\\,\\,\\,\\,\\,\\, \\oint\\limits_{\\Gamma} \\frac{f(z)}{\\bar{z}}\\,dz \\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\; z = x + iy$$\nthe one at the left vanishes, while the same cannot in general be stated for the one at the right (as $f(z)/\\bar{z}$ is not holomorphic). However, could there exist specific conditions sufficient to guarantee that the integral at the right would strictly result $\\neq 0$ ?\n\nThe reason of my investigation on this subject stems from the realization that this sort of strict integral inequalities are hard to come by in text books. Moreover, it was inspired by this discussion Topological properties of complex valued Riemann sum limit curve and a particular integral inequality, while attempting to generalize the same \"visual\" approach to the closed contour integrals above.\n\nAs the integral at the right would in general depend also on the particular contour $\\Gamma$, for a start I would thus restrict the investigation to simple rectangular contours of the …",
+  "lean": "theorem main : ∀ (a : ℂ) (r : ℝ) (f : ℂ → ℂ),\n    0 < r → r < ‖a‖ →\n    (∀ z ∈ Metric.closedBall a r, DifferentiableAt ℂ f z) →\n    f (a - (r : ℂ)^2 / (starRingEnd ℂ) a) ≠ 0 →\n    (∮ z in C(a, r), f z / (starRingEnd ℂ) z) ≠ 0",
+  "solution": {
+    "problem_id": "mo-380565",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193994",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:07:57Z"
+}

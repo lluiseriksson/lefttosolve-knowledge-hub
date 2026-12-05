@@ -1,0 +1,36 @@
+{
+  "id": "mo-20837",
+  "title": "What is this effect in Fourier/additive synthesis called?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/20837",
+  "module": "OMAStatements.S_mo_20837",
+  "file": "statements/mo-20837.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-20837.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi, I have re-synthesized a cyclic function additively, and I added a fixed offset to the frequency of each partial. So if the function was $\\sum a_{n} sin(2 \\pi x * n)$ and its frequencies were $n*f_{B}$ where n is the number of the partial and f_B is the base frequency of the function, then now the frequencies of the partials are $n*f_{B}+f_{o}$. The function becomes an almost-periodic function. The waveform seems to be 'rotating' around the time axis. \n\nIs this effect described somewhere? If so, where, and what is its name?\n\nHere are animations of this happening: rotation.rar, 2MB\n\nBy the end of the first animation the function is a bit rippled, those\nripples are only created by errors in the model. It should in fact\nlook smooth like in the beginning.\n\nIn the 2nd movie, at the beginning I raise and then lower the offset\nfrequency of the partials (f_o), and then set it to 0. On 0:32 I reset\nthe resynthesis model (this is irrelevant to the effect, but it\nexplains why the waveform suddenly changes). Later I set f_o to +1 Hz\nand 0 Hz, alternating the setting.\n\nIn the 3rd and 4th animations I alternate f_o between +1 Hz and 0 Hz.\n\nIt is as though the function graph is drawn on a …",
+  "lean": "theorem main : ∀ {ι : Type*} (a f : ι → ℝ) (o t : ℝ),\n    (∀ s : Finset ι, (∑ k ∈ s, a k * Real.sin (2 * Real.pi * (f k + o) * t)) =\n      (carrier o t * ∑ k ∈ s, (a k : ℂ) * carrier (f k) t).im) ∧\n    (∀ z : ℂ, HasSum (fun k => (a k : ℂ) * carrier (f k) t) z →\n      HasSum (fun k => a k * Real.sin (2 * Real.pi * (f k + o) * t)) (carrier o t * z).im)",
+  "solution": {
+    "problem_id": "mo-20837",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194061",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:05Z"
+}

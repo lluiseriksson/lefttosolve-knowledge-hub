@@ -1,0 +1,36 @@
+{
+  "id": "mo-280366",
+  "title": "Explicit symbolic codings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/280366",
+  "module": "OMAStatements.S_mo_280366",
+  "file": "statements/mo-280366.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The short version of my question is that I need examples of explicit continuous symbolic codings of invertible dynamical systems.\n\nHere's a longer version. Suppose $(\\Omega,\\mu,T)$ is an invertible ergodic dynamical system with a probability measure $\\mu$. Is there a two-sided subshift on a finite alphabet $(X,\\nu,\\sigma)$ and a continuous, surjective, finite-to-one map $\\phi:X\\to\\Omega$ such that $\\phi\\sigma=T\\phi$ and $\\phi(\\nu)=\\mu$?\n\nOne example of such a coding is as follows. Let $d\\ge2$ and $\\Omega=\\mathbb T^d=\\mathbb R^d/\\mathbb Z^d$. Now let $\\mu$ be the Haar (Lebesgue) measure on $\\mathbb T^d$ and $T$ be a Pisot automorphism. That is, $T$ is given by a $GL(d,\\mathbb Z)$-matrix whose characteristic polynomial is irreducible over $\\mathbb Q$ and has a root $\\beta>1$, and the remaining roots are $<1$ in modulus. Now, let $\\mathbf t$ be a homoclinic point for $T$, i.e., $T^n\\mathbf t\\to\\mathbf 0$ as $n\\to\\pm\\infty$. \n\nDefine $\\phi=\\phi_{\\mathbf t}$ as follows (here $\\mathbf a=(a_n)_{n\\in\\mathbb Z}$):\n\n$$\n\\phi_{\\mathbf t}(\\mathbf a)=\\sum_{n\\in\\mathbb Z} a_nT^{-n}\\mathbf t\\bmod\\mathbb Z^d=\\sum_{n\\in\\mathbb Z} a_n\\beta^{-n}\\mathbf t\\bmod\\mathbb Z^d.\n$$\nThen $\\phi_{\\mathbf t}$ …",
+  "lean": "theorem main : ∀ (Ω : Type) [TopologicalSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (T : Ω ≃ᵐ Ω), Ergodic T μ →\n    ∃ (k : ℕ) (X : Set (ℤ → Fin k)), IsClosed X ∧\n    ∃ (h : ∀ x, shift x ∈ X ↔ x ∈ X) (ν : Measure X) (φ : X → Ω),\n    IsProbabilityMeasure ν ∧ MeasurePreserving (subShift h) ν ν ∧ Continuous φ ∧\n    Function.Surjective φ ∧ (∀ y, (φ ⁻¹' {y}).Finite) ∧\n    (∀ x, φ (subShift h x) = T (φ x)) ∧ ν.map φ = μ",
+  "solution": {
+    "problem_id": "mo-280366",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193987",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:16Z"
+}

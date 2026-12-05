@@ -1,0 +1,37 @@
+{
+  "id": "mo-272508",
+  "title": "Integral of second fundamental form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272508",
+  "module": "OMAStatements.S_mo_272508",
+  "file": "statements/mo-272508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us have Riemannian manifold $M$ with boundary $N.$ Let $F$ be an immersion, such that $F:N\\to M$ and $B$ be a second fundamental form on $N$ relative to $F.$ And let $f$ be a function on $N.$ \n\nHow we can calculate integral \n\n$$\n\\int_{N}B(grad(f),grad(f))\\Omega,\n$$\n\nwhere $\\Omega$ is a volume form on $N?$\n\nIs there exist any estimates for this integral?",
+  "lean": "theorem main : ∀ {N V : Type*} [MeasurableSpace N] (μ : Measure N)\n    (T : N → Type*) [∀ x, NormedAddCommGroup (T x)] [∀ x, NormedSpace ℝ (T x)]\n    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]\n    (B : ∀ x, T x →L[ℝ] T x →L[ℝ] V) (g : ∀ x, T x),\n    Integrable (fun x => B x (g x) (g x)) μ →\n    Integrable (fun x => ‖B x‖ * ‖g x‖ ^ 2) μ →\n    (‖∫ x, B x (g x) (g x) ∂μ‖ ≤ ∫ x, ‖B x‖ * ‖g x‖ ^ 2 ∂μ) ∧\n    ∀ C : ℝ, (∀ x, ‖B x‖ ≤ C) → Integrable (fun x => ‖g x‖ ^ 2) μ →\n      ‖∫ x, B x (g x) (g x) ∂μ‖ ≤ C * ∫ x, ‖g x‖ ^ 2 ∂μ",
+  "solution": {
+    "problem_id": "mo-272508",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194075",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:11Z"
+}

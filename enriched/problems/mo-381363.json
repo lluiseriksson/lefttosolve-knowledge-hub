@@ -1,0 +1,36 @@
+{
+  "id": "mo-381363",
+  "title": "Is there a non-constructive dependent type theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381363",
+  "module": "OMAStatements.S_mo_381363",
+  "file": "statements/mo-381363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I understand correctly constructivism is not the only difference between intensional Martin-Löf type theory and a first-order set theory (e.g. ZFC). Can we drop constructivism and yet have a dependent type theory?\n\nCurry-Howard correspondence would probably be false for it but it might be interesting nonetheless.",
+  "lean": "theorem main :\n    (∀ P : Prop, P ∨ ¬ P) ∧\n    (∀ {ι : Type u} {β : ι → Type v},\n      (∀ i, Nonempty (β i)) → Nonempty (∀ i, β i))",
+  "solution": {
+    "problem_id": "mo-381363",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194003",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:14Z"
+}

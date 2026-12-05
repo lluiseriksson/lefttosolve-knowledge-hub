@@ -1,0 +1,36 @@
+{
+  "id": "mo-156040",
+  "title": "Weak assassins and essential morphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156040",
+  "module": "OMAStatements.S_mo_156040",
+  "file": "statements/mo-156040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring and let $M\\rightarrow N$ be an essential morphism of $R$-modules. Then, $M$ and $N$ have the same associated primes.\n\nOver non-noetherian rings the notion of associated primes does not behave very well, and it is sometimes appropriate to rather consider the so-called weakly associated primes of a module. (A prime ideal of $R$ is weakly associated with an $R$-module $L$ if it is a minimal prime of the annihilator of an element of $L$; see Bourbaki, AC.IV.1 Exer. 17, for basic facts about this notion.)\n\nUnfortunately, if $M\\rightarrow N$ is an essential morphism of $R$-modules then $M$ and $N$ need not have the same weakly associated primes. (This happens for example over every non-noetherian valuation ring with maximal ideal of finite type.)\n\nThis leads to the following question:\n\n What are examples of (classes of) non-noetherian rings over which weakly associated primes do not change along essential morphisms?\n\nEDIT: A sufficient condition is that weakly associated primes and associated primes coincide for every module. This happens e.g. for one-dimensional valuation rings. So, a sub-question of the above is the following:\n\n What are examples of …",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] (m : Ideal R), m.IsMaximal → ¬ m.FG → (∀ a ∈ m, ∀ b ∈ m, a*b = 0) → ¬ IsNoetherianRing R ∧ (∀ (L : Type*) [AddCommGroup L] [Module R L], weak R L = {p | p.IsPrime ∧ ∃ x : L, ann x = p}) ∧ (∀ (M N : Type*) [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M →ₗ[R] N), Function.Injective f → (∀ n : N, n ≠ 0 → ∃ r : R, r • n ≠ 0 ∧ r • n ∈ LinearMap.range f) → weak R M = weak R N)",
+  "solution": {
+    "problem_id": "mo-156040",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194057",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:19Z"
+}

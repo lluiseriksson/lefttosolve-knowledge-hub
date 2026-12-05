@@ -1,0 +1,36 @@
+{
+  "id": "mo-316712",
+  "title": "A computation in Conrey's paper on Riemann zeta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316712",
+  "module": "OMAStatements.S_mo_316712",
+  "file": "statements/mo-316712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the Conrey's paper \"More than two fifths of the zeros of the Riemann zeta function are on the critical line\" (see here).\nI have question/doubt in a particular step: In P.10, it claimed that $B=0$. I wonder why it is true, because, in my opinion, there should be an extra term coming from the integration by parts: \n$$\\begin{align}B&=\\theta\\int_0^1 w(y)\\overline{w}'(y)dy\\\\\n&=\\theta\\int_0^1 e^{2Ry}[R(1+\\lambda y)^2+\\lambda(1+\\lambda y)]dy\\\\\n&=\\theta\\left(\\int_0^1 e^{2Ry}R(1+\\lambda y)^2dy+\\frac{1}{2}\\int_0^1e^{2Ry}d((1+\\lambda y)^2)\\right)\\\\\n\\\\\n&=\\theta \\Bigg[\\frac{1}{2}e^{2Ry}(1+\\lambda y)^2\\Bigg]_{y=0}^{y=1},\\end{align}$$\nwhere the last equality follows from doing integration by parts. I think this paper have been read and checked by many people. I would appreciate if I can get help from some of you who are familiar with this paper. Thank you very much.\n\nP.S. I have posted the question on Mathematics Stack Exchange few days ago. But I did not get an answer. I am sorry if this question does not appear to be about research level mathematics, and I will delete my question if it is the case.",
+  "lean": "theorem main : ∀ R l θ : ℝ,\n  let B := θ * ∫ y in (0:ℝ)..1, Real.exp (2*R*y) * (R*(1+l*y)^2 + l*(1+l*y))\n  B = θ * (Real.exp (2*R)*(1+l)^2 - 1)/2 ∧\n    (B = 0 ↔ θ = 0 ∨ Real.exp (2*R)*(1+l)^2 = 1)",
+  "solution": {
+    "problem_id": "mo-316712",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193976",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-321355",
+  "title": "Darkness in the lamplighter group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321355",
+  "module": "OMAStatements.S_mo_321355",
+  "file": "statements/mo-321355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider paths through the lamplighter group $\\mathbb{Z}_n\\wr\\mathbb{Z}$ with steps consisting of moving left, moving right, and toggling the lamp at the current position. How many paths of length $m$ visit an unlit lamp $k$ times, with all lamps initially off?\n\nIn other words, let $D$ be the set of \"dark paths\", i.e. paths where the lamp at the final position is off. This set is equinumerous with the set of paths $D'$ that leave the lamp at the origin off. A grammar for $D'$ is\n\n$$D' = (((RM_RL+LM_LR)^* T)^n)^* (RM_RL+LM_LR)^* (\\varepsilon+RM_R(RM_R)^*+LM_L(LM_L)^*)$$\n\nwhere\n\\begin{align}\nM_R=(T+RM_RL)^* \\\\\nM_L=(T+LM_LR)^*\n\\end{align}\n\nare left- and right-leaning Motzkin paths, respectively. Thus the generating function for $D$ at $z$ is $D'$ with $L = R = T = z$:\n\n\\begin{align}\nD(z)=\\frac{1-z(2+3z+\\sqrt{1-2z-3z^2})}{(1-3z)(1-2z-4z^2)\\left(1-\\left(\\frac{z}{z+\\sqrt{1-2z-3z^2}}\\right)^n\\right)}\n\\end{align}\n\nI am interested in obtaining the generating function $f$ such that\n\n$$[x^m y^k]f_n(x,y) = \\{w \\in \\{L,R,T\\}^m : |\\text{Pref}(w) \\cap D| = k\\}$$\n\nwhere $\\text{Pref}(w)$ is the set of $|w|+1$ prefixes of $w$. For example,\n$$f_2(x,y) = y + x(y+2y^2) + x^2(5y^2+4y^3) + …",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (m k : ℕ),\n  ((PowerSeries.coeff m (series n)).coeff k) =\n  (Finset.univ.filter (fun w : Fin m → Fin 3 => visits m (start n) w = k)).card",
+  "solution": {
+    "problem_id": "mo-321355",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194084",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:09Z"
+}

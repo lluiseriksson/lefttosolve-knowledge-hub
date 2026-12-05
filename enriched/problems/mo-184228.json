@@ -1,0 +1,37 @@
+{
+  "id": "mo-184228",
+  "title": "Log of heat kernel for positive time",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/184228",
+  "module": "OMAStatements.S_mo_184228",
+  "file": "statements/mo-184228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A well-known theorem by Varadhan relates the logarithm of the heat kernel on a manifold and the geodesic distance function. In particular, if $d(x,y)$ is geodesic distance from $x$ to $y$ and $p(t,x,y)$ is the heat kernel, his theorem shows\n$$\\lim_{t\\rightarrow0} -2t\\log p(t,x,y)=d(x,y)^2.$$\nIn other words, you can recover geodesic distance from short-time behavior of the heat kernel.\n\nMy question is: Can we say anything about the function $-2t\\log p(t,x,y)$ when $t>0$ is fixed?\n\nFor instance: Can it satisfy the triangle inequality (approximately)? How does it relate to $d$ or the geometry of the surface? Is it concave or convex? Can we say anything about its critical points?\n\nThanks!",
+  "lean": "theorem main :\n    (∀ t x y : ℝ, 0 < t → cost t x y = (x-y)^2 + t * Real.log (2*Real.pi*t)) ∧\n    (∀ t : ℝ, 0 < t → ∀ C : ℝ, ∃ x y z : ℝ,\n      cost t x z > cost t x y + cost t y z + C)",
+  "solution": {
+    "problem_id": "mo-184228",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194006",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:08Z"
+}

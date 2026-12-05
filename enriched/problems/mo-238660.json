@@ -1,0 +1,36 @@
+{
+  "id": "mo-238660",
+  "title": "Analogy between Mac Lane's coherence theorem and independence of bracketing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238660",
+  "module": "OMAStatements.S_mo_238660",
+  "file": "statements/mo-238660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an elementary fact that if a binary operation on a set is associative then any multi-term product can be written unambiguously without bracketing. Superficially the coherence theorem for monoidal categories seems like a higher order version of this statement. Is this a good analogy, and can it be formalised?",
+  "lean": "theorem main :\n    (∀ (A : Type u) [Semigroup A] (s t : Bracketing A),\n      leaves s = leaves t → value s = value t) ∧\n    (∀ (A : Type u) (s t : FreeMonoidalCategory A),\n      word s = word t → ∃ i : s ≅ t, ∀ f : s ⟶ t, f = i.hom) ∧\n    (∀ (A : Type u) (C : Type v) [Category.{w} C] [MonoidalCategory C]\n      (F : A → C) (s t : FreeMonoidalCategory A) (f g : s ⟶ t),\n      (FreeMonoidalCategory.project F).map f = (FreeMonoidalCategory.project F).map g)",
+  "solution": {
+    "problem_id": "mo-238660",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194144",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:07Z"
+}

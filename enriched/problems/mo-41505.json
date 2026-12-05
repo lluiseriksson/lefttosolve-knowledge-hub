@@ -1,0 +1,37 @@
+{
+  "id": "mo-41505",
+  "title": "Monomorphisms in geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/41505",
+  "module": "OMAStatements.S_mo_41505",
+  "file": "statements/mo-41505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-41505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about monomorphisms in the following categories:\n\n• Schemes\n\n• Complex manifolds \n\n• $C^\\infty$--manifolds\n\nand any other kinds of geometric objects that you might think of.\n\nHow do we choose a subobject to call it a submanifold (or a subscheme...)? What is the motivation? \n\nPlease post all the weird examples you know!",
+  "lean": "theorem main :\n    let f : ℝ → ℝ := fun x => x ^ 3\n    (ContDiff ℝ ∞ f) ∧\n    (∀ g h : ℝ → ℝ, (f ∘ g = f ∘ h) → g = h) ∧\n    (HasDerivAt f 0 0) ∧\n    (¬ (∀ x : ℝ, ∃ c : ℝ, c ≠ 0 ∧ HasDerivAt f c x))",
+  "solution": {
+    "problem_id": "mo-41505",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194095",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:12Z"
+}

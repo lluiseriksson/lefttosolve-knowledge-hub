@@ -1,0 +1,37 @@
+{
+  "id": "mo-361313",
+  "title": "Non-compact dynamical systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361313",
+  "module": "OMAStatements.S_mo_361313",
+  "file": "statements/mo-361313.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361313.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In topological dynamics, most of the time, we consider the continuous action of a (semi)group $G$ on a compact Hausdorff space $X$. In this context, we can envelop the group in a compact left topological semigroup $E(G,X)$ (the pointwise closure of $G$ in $X^X$) which gives us e.g. the existence of minimal ideals and idempotents within them.\n\nI was wondering, is there some useful theory like this when $X$ is not necessarily compact? I suppose in any case, $E(G,X)$ is a left topological semigroup and not much more can be shown if $G$ and $X$ are arbitrary, but maybe something along the lines of the following hypotheses would help:\n\n• $X$ is a complete, separable metric space and $G$ consists of uniform homeomorphisms (the inverses are also uniformly continuous).\n\n• Like 1., but $X$ is an arbitrary Hausdorff complete uniform space.\n\n• In addition to 1. or 2., $X$ is locally compact.\n\nI suppose you could show quite a lot if $X$ is a disjoint union of compact $G$-spaces, but I am mostly interested in the case when the action is point-transitive.",
+  "lean": "theorem main : ∀ (G X : Type*) [Semigroup G] [TopologicalSpace X] [T2Space X],\n    ∀ (a : G → X → X), (∀ g, Continuous (a g)) →\n    (∀ g h, a (g*h) = a g ∘ a h) →\n    let E := closure (Set.range a)\n    (∀ p ∈ E, ∀ q ∈ E, p ∘ q ∈ E) ∧\n    (∀ q ∈ E, Continuous (fun p : X → X => p ∘ q)) ∧\n    (IsCompact E ↔ ∀ x, IsCompact (closure (Set.range (fun g => a g x)))) ∧\n    ((∃ x, DenseRange (fun g => a g x)) → (IsCompact E ↔ IsCompact (Set.univ : Set X)))",
+  "solution": {
+    "problem_id": "mo-361313",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194190",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:09Z"
+}

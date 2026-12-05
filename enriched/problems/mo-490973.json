@@ -1,0 +1,36 @@
+{
+  "id": "mo-490973",
+  "title": "The first term of two sided bar construction is an epimorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490973",
+  "module": "OMAStatements.S_mo_490973",
+  "file": "statements/mo-490973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a symmetric monoidal category $(C,\\otimes)$, if $C$ admits all colimits and the colimits commute with the tensor product, for $A\\in \\text{CAlg}(C)$, and $M\\in LMod_A(C)$, and $N\\in RMod_A(C)$, the relative tensor product $N\\otimes_A M$ is defined as the geometric realization of the bar construction $Bar_A(N,M)_{\\bullet}:= N\\otimes A^i\\otimes M$.\n\n$\\textbf{Question:}$\nIntuitivley, bar construction is a generalization of coequalizer, thus I think the natural morphism $p: N\\otimes M\\to N\\otimes_A M$ is an epimorphism, that is, the following diagram is a pushout in $C$:\n\nI am not sure whether in general the natural map $C_{0}\\to C_{-1}$ is an epimorphism for a geometric realization $C_{-1}\\cong |C_{\\cdot}|$, so I guess we should add some additional conditions, for example:\n\n(*) The tensor product construction $M\\times N\\to M\\otimes N$ is an epimorphism.\n\nThen we can write the object in $M\\otimes N$ as $m\\otimes n$, and if there exists a pair of morphisms $f,g: N\\otimes_A M\\to N'$, satisfying that their precompositions with $p: N\\otimes M\\to N\\otimes_A M$ are equivalent, then we have $(f\\circ p)((a\\cdot m)\\otimes n))\\cong (g\\circ p)((a\\cdot m)\\otimes n)$, this should suffice to …",
+  "lean": "theorem main : ∀ {C : Type*} [Category C]\n    (F : SimplexCategoryᵒᵖ ⥤ C) (c : Cocone F) (hc : IsColimit c),\n    Epi (c.ι.app (Opposite.op (SimplexCategory.mk 0)))",
+  "solution": {
+    "problem_id": "mo-490973",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193975",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:14Z"
+}

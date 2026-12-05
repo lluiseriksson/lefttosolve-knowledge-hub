@@ -1,0 +1,37 @@
+{
+  "id": "mo-296574",
+  "title": "Inclusion of Hardy spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296574",
+  "module": "OMAStatements.S_mo_296574",
+  "file": "statements/mo-296574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that any convergence in $L^p$ for $p \\in [1,\\infty]$ implies convergence in $L^1_{\\text{loc}}$ by Hölder's inequality.\n\nIt is also known that for $p>1$ it holds that $L^p(\\mathbb R)$ is isomorphic to $H^p(\\mathbb H),$ the Hardy space on the upper half plane.\n\nSo it is tempting to assume that $H^p_{\\text{loc}}(\\mathbb H)$ convergence implies $H^q_{\\text{loc}}(\\mathbb H)$ convergence for $q\\le p$ just as in the case for $L^p$ spaces.\n\nMy question is whether this is true and how $1$ and $\\infty$ fit into this scheme. \n\nI am very grateful for any idea/comment on this matter.",
+  "lean": "theorem main :\n    ∀ (p q : ENNReal) (F : ℕ → ℂ → ℂ) (f : ℂ → ℂ),\n      1 ≤ q → q ≤ p →\n      (∀ n, DifferentiableOn ℂ (F n) {z : ℂ | 0 < z.im}) →\n      DifferentiableOn ℂ f {z : ℂ | 0 < z.im} →\n      hlocConverges p F f → hlocConverges q F f",
+  "solution": {
+    "problem_id": "mo-296574",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194185",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:07Z"
+}

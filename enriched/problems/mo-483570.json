@@ -1,0 +1,36 @@
+{
+  "id": "mo-483570",
+  "title": "Wedge of curvature and subsequent trace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483570",
+  "module": "OMAStatements.S_mo_483570",
+  "file": "statements/mo-483570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading https://arxiv.org/abs/1901.10322. More specifically, I am interested in understanding the equation\n$$i\\partial\\overline{\\partial}\\omega = \\frac{\\alpha'}{4}Tr(R\\wedge R-F\\wedge F).$$\nOn the LHS, $\\omega = ig_{\\alpha\\overline\\beta}dz^\\alpha\\wedge d\\overline{z}^{\\overline\\beta}$ is a 2-form (expressed in local holomorphic coordinates), $R$ is the Riemann curvature tensor on a complex manifold $M$, with $\\mathrm{dim}_{\\mathbb C}M=3$, and $F$ is the curvature on $E$ where $E\\to M$ is a complex vector bundle.\n\nI have two questions:\n\n1.) How can I understand the term $R\\wedge R$? Is this short-hand/professional notation for associating $R$ with its connection $2$-form?\n\n2.) How is the trace taken exactly?\n\nMy goal is to write both sides of the above equation in local holomorphic coordinates. The LHS is pretty straightforward. I have trouble massaging the RHS into local holomorphic coordinates.\n\nI understand that the LHS of the above equation is a $(2,2)$-form and we can understand $R$ as a $2$-form with values in $End(T^{1,0}M)$. So I believe that we can understand $R\\wedge R$ as a ''matrix of $(2,2)$-forms'' over which the trace is taken so that both sides of the …",
+  "lean": "theorem main : ∀ {R V n d : Type} [CommRing R] [AddCommGroup V] [Module R V]\n    [Fintype n] [DecidableEq n] [Fintype d],\n    ∀ (u v : d → V) (c : n → n → d → d → R),\n    let A := curvature u v c\n    (∀ i j, (A * A) i j = ∑ k, A i k * A k j) ∧\n    Matrix.trace (A * A) = ∑ i, ∑ k, A i k * A k i ∧\n    Matrix.trace (A * A) = ∑ i, ∑ k, ∑ a, ∑ b, ∑ p, ∑ q,\n      (c i k a b * c k i p q) •\n        ((ExteriorAlgebra.ι R (u a) * ExteriorAlgebra.ι R (v b)) *\n         (ExteriorAlgebra.ι R (u p) * ExteriorAlgebra.ι R (v q)))",
+  "solution": {
+    "problem_id": "mo-483570",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194032",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:02Z"
+}

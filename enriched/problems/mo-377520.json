@@ -1,0 +1,36 @@
+{
+  "id": "mo-377520",
+  "title": "Two possible meanings of \"totally real\" submanifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377520",
+  "module": "OMAStatements.S_mo_377520",
+  "file": "statements/mo-377520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It seems that there are two common meanings for a submanifold of an almost-complex Riemannnian manifold to be \"totally real\": one says that the almost-complex structure takes the tangent space into the normal space, and the other says that the image of the tangent space under the almost-complex structure has trivial intersection with the tangent space.\n\nThe former definition appears in section 16 of Bang-Yen Chen's survey \"Riemannian submanifolds\" and in chapter 6 of Krishan Duggal and Bayram Sahin's book \"Differential geometry of lightlike submanifolds\"\n\nThe latter definition appears in Jason Lotay and Tommaso Pacini's article \"Complexified diffeomorphism groups, totally real submanifolds and Kähler-Einstein geometry\" and in section 2.3 of Gromov's \"Partial differential relations\" and his \"Pseudo holomorphic curves in symplectic manifolds.\"\n\nIs one of these more standard than the other? And under the former definition, is there any specific language to refer to the latter definition, perhaps as a \"real submanifold\"?",
+  "lean": "theorem main :\n    (∀ (E : Type) [AddCommGroup E] [Module ℝ E] (j : E →ₗ[ℝ] E)\n      (g : E → E → ℝ), (∀ v, j (j v) = -v) →\n      (∀ v, g v v = 0 → v = 0) → ∀ P : Submodule ℝ E,\n        AntiInvariant j g P → PurelyReal j P) ∧\n    (∃ P : Submodule ℝ V,\n      (∃ u v : V, LinearIndependent ℝ ![u, v] ∧ P = Submodule.span ℝ {u,v}) ∧\n      PurelyReal J P ∧ ¬ AntiInvariant J metric P)",
+  "solution": {
+    "problem_id": "mo-377520",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194019",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:02:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:08:09Z"
+}
