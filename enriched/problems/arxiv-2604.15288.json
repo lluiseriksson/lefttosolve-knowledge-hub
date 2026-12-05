@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2604.15288",
+  "title": "Generalization of Pearl's Front-Door Criterion",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2604.15288",
+  "module": "OMAStatements.S_arxiv_2604_15288",
+  "file": "statements/arxiv-2604.15288.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2604.15288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An open question is whether these conditions can be generalized to be both necessary and sufficient for the validity of this functional, similar to the generalization achieved for the back-door adjustment criterion by Shpitser.\n\nPearl's front-door criterion provides a set of sufficient conditions for estimating the total causal effect from observational data in the presence of latent confounding, using the functional P(y | do(x := x*)) = \\sum_z P(z | x*) \\sum_x P(y | x, z) P(x). An open question is whether these conditions can be generalized to be both necessary and sufficient for the validity of this functional, similar to the generalization achieved for the back-door adjustment criterion by Shpitser. In this paper, we present a new, weakened set of graph-based conditions sufficient for the front-door formula to estimate the total causal effect, expanding the scope of problems amenable to front-door identification.",
+  "lean": "theorem main : ∀ (U X Z Y : Type) [Fintype U] [Fintype X] [Fintype Z] [Fintype Y]\n    (pU : U → ℝ) (pX : U → X → ℝ) (pZ : X → Z → ℝ) (pY : Z → U → Y → ℝ),\n    (∀ u, 0 ≤ pU u) → ∑ u, pU u = 1 →\n    (∀ u x, 0 ≤ pX u x) → (∀ u, ∑ x, pX u x = 1) →\n    (∀ x z, 0 ≤ pZ x z) → (∀ x, ∑ z, pZ x z = 1) →\n    (∀ z u y, 0 ≤ pY z u y) → (∀ z u, ∑ y, pY z u y = 1) →\n    (∀ x z y, 0 < obs pU pX pZ pY x z y) →\n    ∀ (xs : X) (y : Y), doEffect pU pZ pY xs y = frontDoor pU pX pZ pY xs y",
+  "solution": {
+    "problem_id": "arxiv-2604.15288",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2604.15288.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:26.382552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:38Z"
+}

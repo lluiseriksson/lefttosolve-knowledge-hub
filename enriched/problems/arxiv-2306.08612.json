@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.08612",
+  "title": "Bisector fields and projective duality",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.08612",
+  "module": "OMAStatements.S_arxiv_2306_08612",
+  "file": "statements/arxiv-2306.08612.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.08612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A classification for other fields remains an open question.\n\nWorking over a field ${\\mathbb{k}}$ of characteristic $\\ne 2$, we study what we call bisector fields, which are arrangements of paired lines in the plane that have the property that each line in the arrangement crosses the paired lines in pairs of points that all share the same midpoint. To do so, we use tools from the theory of algebraic curves and projective duality. We obtain a complete classification if ${\\mathbb{k}}$ is real closed or algebraically closed, and we obtain a partial classification if ${\\mathbb{k}}$ is a finite field. A classification for other fields remains an open question. Ultimately this is a question regarding affine equivalence within a system of certain rational quartic curves.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (_ : (2 : K) ≠ 0) (p q : Standard K),\n      Cubic p → Cubic q →\n      (AffineEquivalent p q ↔\n        ∃ s a c : K, p.μ = q.μ*s^2 ∧ norm q.μ a c ≠ 0 ∧\n          norm q.μ a c * p.h = q.h * cubeFirst q.μ a c + q.k * cubeSecond q.μ a c ∧\n          norm q.μ a c * p.k =\n            s * (q.μ*q.h * cubeSecond q.μ a c + q.k * cubeFirst q.μ a c))",
+  "solution": {
+    "problem_id": "arxiv-2306.08612",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2306.08612.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:04:42.066662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:43Z"
+}

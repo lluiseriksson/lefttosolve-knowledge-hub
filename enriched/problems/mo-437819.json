@@ -1,0 +1,37 @@
+{
+  "id": "mo-437819",
+  "title": "A division of real analytic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437819",
+  "module": "OMAStatements.S_mo_437819",
+  "file": "statements/mo-437819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem statement\n\nLet $f,g \\in C^\\omega(X,\\mathbb{R})$ be two real analytic functions over a real Banach space $X$.\n\nAssume that, for every $n \\in \\mathbb{N}$, there exists $C_n>0$ and $h_n \\in C^\\omega(X,\\mathbb{R})$ such that, for every $x \\in X$,\n$$|f(x)-h_n(x) g(x)| \\leq C_n \\|x\\|^{n+1}.$$\n\nDoes there exist a continuous function $h \\in C^0(X,\\mathbb{R})$ such that $f = hg$ in a neighborhood of $0$?\n\nSome remarks\n\n• When $g(0) \\neq 0$, the result is straight-forward since it is classical that $f/g$ is locally real-analytic near $0$.\n\n• When $g(0) = 0$, there is however no immediate obstruction to the result since the assumption with $n=0$ implies that $f(0) = 0$, and with $n=1$ implies that $\\ker Dg_{|x=0} \\subset \\ker Df_{|x=0}$.\n\n• One cannot hope for $f/g$ to be well-defined on the whole space $X$ since, for example, the assumption does not prevent the existence of some $x^* \\neq 0$ such that $g(x^*) = 0$ but $f(x^*) \\neq 0$.\n\n• When $X = \\mathbb{R}$, the result is straight-forward. Indeed, if $g$ is not identically $0$, then $g(x) = x^r \\bar{g}(x)$ with $r \\in \\mathbb{N}^*$, $\\bar{g} \\in C^\\omega(\\mathbb{R},\\mathbb{R})$ and $\\bar{g}(0) \\neq 0$. From the assumption with $n …",
+  "lean": "theorem main :\n    ∀ (X : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],\n      ∀ f g : X → ℝ,\n        AnalyticOnNhd ℝ f Set.univ →\n        AnalyticOnNhd ℝ g Set.univ →\n        (∀ n : ℕ, ∃ (C : ℝ) (h : X → ℝ),\n          0 < C ∧ AnalyticOnNhd ℝ h Set.univ ∧\n            ∀ x : X, |f x - h x * g x| ≤ C * ‖x‖ ^ (n + 1)) →\n        ∃ h : X → ℝ, Continuous h ∧\n          ∀ᶠ x in 𝓝 (0 : X), f x = h x * g x",
+  "solution": {
+    "problem_id": "mo-437819",
+    "handle": "ilpoli",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:27:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:33Z"
+}

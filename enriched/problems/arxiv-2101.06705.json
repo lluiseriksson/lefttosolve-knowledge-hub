@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.06705",
+  "title": "Low-lying zeros of symmetric power $L$-functions weighted by symmetric square $L$-values",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.06705",
+  "module": "OMAStatements.S_arxiv_2101_06705",
+  "file": "statements/arxiv-2101.06705.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.06705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we propose a conjecture on weighted density of low-lying zeros of $L$-functions by special $L$-values.\n\nFor a totally real number field $F$ and its adèle ring $\\mathbb{A}_F$, let $π$ vary in the set of irreducible cuspidal automorphic representations of ${\\rm PGL}_2(\\mathbb{A}_F)$ corresponding to primitive Hilbert modular forms of a fixed weight. Then, we determine the symmetry type of the one-level density of low-lying zeros of the symmetric power $L$-functions $L(s,{\\rm Sym}^r(π))$ weighted by special values of symmetric square $L$-functions $L(\\frac{z+1}{2},{\\rm Sym}^2(π))$ at $z \\in [0, 1]$ in the level aspect. If $0 < z \\le 1$, our weighted density in the level aspect has the same symmetry type as Ricotta and Royer's density of low-lying zeros of symmetric power $L$-functions for $F=\\mathbb{Q}$ with harmonic weight. Hence our result is regarded as a $z$-interpolation of Ricotta and Royer's result. If $z=0$, density of low-lying zeros weighted by central values is a different type only when $r=2$, and it does not appear in random matrix theory as Katz and Sarnak predicted. Moreover, we propose a conjecture on weighted density of low-lying zeros of $L$-functions by special $L$-values. In the latter part, Appendices A, B and C are dedicated to the comparison among several generalizations of Zagier's parameterized …",
+  "lean": "theorem main : ∀ (S : Finset ℕ) (m : ℕ), 0 < m →\n    {a : ℚ | a ∈ posSUnits S ∧ a ≠ 1 ∧ ∃ t : ℤ, ∃ f : ℕ, 0 < f ∧\n        t ^ 2 - 4 * (m : ℤ) = (f : ℤ) ^ 2 ∧ a = ((t : ℚ) + f) / ((t : ℚ) - f)} =\n    {a : ℚ | a ∈ posSUnits S ∧ a ≠ 1 ∧ ∃ d₁ d₂ : ℕ, 0 < d₁ ∧ 0 < d₂ ∧ d₁ ≠ d₂ ∧\n        m = d₁ * d₂ ∧ a = (d₁ : ℚ) / d₂}",
+  "solution": {
+    "problem_id": "arxiv-2101.06705",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183400",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T16:26:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:33Z"
+}

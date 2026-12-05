@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2604.10914",
+  "title": "Cusp Form Dimensions, Lattice Uniqueness, and LP Sharpness for Sphere Packing in Dimensions 8 and 24",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2604.10914",
+  "module": "OMAStatements.S_arxiv_2604_10914",
+  "file": "statements/arxiv-2604.10914.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2604.10914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture that these three conditions are equivalent for d congruent to 0 mod 8, and observe that the Bost-Connes quantum statistical system provides a natural algebraic framework in which all three perspectives are connected through the Hecke algebra.\n\nThe Cohn-Elkies linear programming (LP) bound for sphere packing is known to be sharp in dimensions 8 and 24 but in no other dimension above 2. We investigate why by examining three independent necessary conditions for LP sharpness, drawn from number theory, lattice theory, and conformal field theory. The first condition, dim S_{d/2}(SL_2(Z)) <= 1, bounds the freedom in theta series and rules out all d >= 48. The second, derived from Cohn and Triantafillou's dual LP obstruction via cusp forms for the congruence subgroup Gamma_0(2), explains why LP sharpness fails in dimensions 16 and 32 despite the first condition being satisfied. The third, via the Hartman-Mazac-Rastelli correspondence between LP bounds and the modular bootstrap for Narain conformal field theories, reinterprets LP sharpness as the existence of an extremal CFT. We formulate a conjecture that these three conditions are equivalent for d congruent to 0 mod 8, and observe that the Bost-Connes quantum statistical system provides a natural algebraic framework in which all three perspectives are connected through the Hecke algebra.",
+  "lean": "theorem main : ∀ d : ℕ, 8 ≤ d → d % 8 = 0 →\n    (Module.rank ℂ (CuspForm 𝒮ℒ ((d / 2 : ℕ) : ℤ)) ≤ 1 ↔ d ≤ 40)",
+  "solution": {
+    "problem_id": "arxiv-2604.10914",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2604.10914.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:24.199983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:39Z"
+}

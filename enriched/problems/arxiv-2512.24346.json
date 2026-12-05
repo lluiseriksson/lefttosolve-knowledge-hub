@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.24346",
+  "title": "The $k$-Plancherel measure and a Finite Markov Chain",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.24346",
+  "module": "OMAStatements.S_arxiv_2512_24346",
+  "file": "statements/arxiv-2512.24346.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.24346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, when $k$ is fixed and $n\\to \\infty$, we conjecture that it converges to a shape close to the limit shape from the uniform growth of partitions, as studied by Rost.\n\nLet $\\mathcal{P}_k(n)$ denote the set of partitions of $n$ whose largest part is bounded by $k,$ which are in well-known bijection with $(k+1)$-cores $\\mathcal{C}_k$. We study a growth process on $\\mathcal{C}_k$, whose stationary distribution is the $k$-Plancherel measure, which is a natural extension of the Plancherel measure in the context of $k$-Schur functions. When $k\\to\\infty$ it converges to the Plancherel measure for partitions, a limit studied first by Vershik-Kerov. However, when $k$ is fixed and $n\\to \\infty$, we conjecture that it converges to a shape close to the limit shape from the uniform growth of partitions, as studied by Rost. We show that the limiting behavior, for fixed $k$, is governed by a finite Markov chain with $k!$ states over a subset of the $k$-bounded partitions or equivalently as a TASEP over cyclic permutations of length $k+1$. This paper initiates the study of these processes, state some theorems and several intriguing conjectures found by computations of the finite Markov chain.",
+  "lean": "theorem main :\n    ∀ m : ℕ, 1 ≤ m →\n      ∑ c : Composition m,\n          (-1 : ℚ) ^ (m - c.length) / ((c.blocks.map Nat.factorial).prod : ℚ) =\n        1 / (m.factorial : ℚ)",
+  "solution": {
+    "problem_id": "arxiv-2512.24346",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2512.24346.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:13.292475+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:40Z"
+}

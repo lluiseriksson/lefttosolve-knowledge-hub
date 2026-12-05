@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2402.09813",
+  "title": "Stability analysis of the vectorial lattice-Boltzmann method",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2402.09813",
+  "module": "OMAStatements.S_arxiv_2402_09813",
+  "file": "statements/arxiv-2402.09813.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.09813.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also propose a new tool: the equivalent system analysis, which we conjecture to contains both the stability and the consistency of the VLBM.\n\nWe propose a new stability analysis of the Vectorial Lattice-Boltzmann Method (VLBM). The VLBM is a variant of the LBM with extended stability features: it allows to handle compressible flows with shock waves, while the LBM is limited to low-Mach number regime. The stability analysis is based on the Legendre transform theory. We also propose a new tool: the equivalent system analysis, which we conjecture to contains both the stability and the consistency of the VLBM.",
+  "lean": "theorem main :\n    ∀ (d m c : ℕ), 0 < d → 0 < m →\n      ∀ (velocity : Fin (d + 1 + c) → Fin d → ℝ)\n        (hessian : Fin (d + 1 + c) → Matrix (Fin m) (Fin m) ℝ),\n        HasMomentBasis velocity hessian →\n        (∀ k, (hessian k).IsSymm) → PositiveSymmetric (∑ k, hessian k) →\n        ∀ ω : ℝ, 1 < ω → ω ≤ 2 →\n          (Hyperbolic (equivalentMatrix velocity hessian ω) ↔\n            ∀ k, PositiveSymmetric (hessian k))",
+  "solution": {
+    "problem_id": "arxiv-2402.09813",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2402.09813.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:05:20.993832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:42Z"
+}

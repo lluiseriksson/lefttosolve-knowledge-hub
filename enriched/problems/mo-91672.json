@@ -1,0 +1,37 @@
+{
+  "id": "mo-91672",
+  "title": "Linear eta product identities - how many are there?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91672",
+  "module": "OMAStatements.S_mo_91672",
+  "file": "statements/mo-91672.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the Dedekind eta function, defined as usual by $\\eta(q) = q^{\\frac1{24}} \\prod\\limits_{n=1}^{\\infty} (1-q^{n}) $, let for brevity $e_k:=\\eta(q^k)$. With this notation, a blog entry of Michael Somos gives three beautiful identities for sums of $\\eta$-products where all exponents are only $0$ or $1$:\n\n$I_{60}:\\qquad \\ \\ e_{1}e_{12}e_{15}e_{20} + e_{3}e_{4}e_{5}e_{60}=e_{2}e_{6}e_{10}e_{30} $\n\n$I_{210}:\\qquad e_{1}e_{30}e_{35}e_{42 }+ e_{3}e_{10}e_{14}e_{105} = e_{2}e_{15}e_{21}e_{70} +e_{5}e_{6}e_{7}e_{210}$\n\n$I_{30}:\\qquad\\ \\ e_{1}e_{3}e_{5}e_{15}+ 2e_{2}e_{6}e_{10}e_{30}=e_{1}e_{2}e_{15}e_{30}+ e_{3}e_{5}e_{6}e_{10} $\n\nFor $I_{60}$ and $I_{30}$ the structure is clear at one glance if we write the divisors of $60$ as vertices of a Cayley-like graph (here: 'union' of two cube graphs $Q_3$ with the common face $(2,6,30,10)$ ):\n\n [code] \n\nAlternatively, if we define \n\n$a_0:=e_{1} e_{15} \\qquad b_0:= e_{3} e_{5} $ \n\n$a_1:=e_{2} e_{30} \\qquad b_1:= e_{6} e_{10} $ \n\n$a_2:=e_{4} e_{60} \\qquad b_2:= e_{12} e_{20} $ \n\nthen \n\n$I_{60}\\iff a_0b_2+b_0a_2=a_1b_1$ \n\n$I_{30}\\iff a_0a_1+b_0b_1=a_0b_0+2a_1b_1$. \n\nFor $I_{210}$ the symmetry is a bit less obvious to see. We can identify the …",
+  "lean": "theorem main :\n    add (P [1, 12, 15, 20]) (shift 1 (P [3, 4, 5, 60])) = P [2, 6, 10, 30] ∧\n    add (P [1, 30, 35, 42]) (shift 1 (P [3, 10, 14, 105])) =\n      add (P [2, 15, 21, 70]) (shift 5 (P [5, 6, 7, 210])) ∧\n    add (P [1, 3, 5, 15]) (smul 2 (shift 1 (P [2, 6, 10, 30]))) =\n      add (shift 1 (P [1, 2, 15, 30])) (P [3, 5, 6, 10])",
+  "solution": {
+    "problem_id": "mo-91672",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183676",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:26:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:34Z"
+}

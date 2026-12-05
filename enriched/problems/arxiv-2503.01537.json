@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.01537",
+  "title": "Monge-Ampère gravitating fluids. Least action principles and particle systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.01537",
+  "module": "OMAStatements.S_arxiv_2503_01537",
+  "file": "statements/arxiv-2503.01537.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.01537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A microscopic description of a system of particles leading to a conditional Gibbs principle whose action functional generates such a quantum force remains a challenging open problem.\n\nThe Monge-Ampère gravitation theory (MAG) was introduced by Brenier in 2011 to obtain an approximate solution of the early Universe reconstruction problem. It is a modification of Newtonian gravitation which is based on quadratic optimal transport. Later, Brenier in 2016, then Ambrosio, Baradat and Brenier in 2020 discovered a double large deviation principle for Brownian particles whose rate function is precisely MAG's action functional. In the present article, following Brenier we first recap MAG's theory. Then, we slightly extend it from particles to fluid. This allows us to revisit the Ambrosio-Baradat-Brenier particle system. We propose another particle system which is easier to interpret in physics and whose large deviation rate function is half the way to MAG's action functional for fluids. While the setting of the Schrödinger problem is a system of noninteracting particles, our particle system is subject to some splitting mechanism which regulates the thermal fluctuations. This gives rise to some conditional Gibbs principle that leaves us with an action functional on the fluid space which is MAG's action functional plus an extra term …",
+  "lean": "theorem main :\n    (∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] (S : Finset E) (r : ℝ) (y : E),\n      (∀ x ∈ S, ‖x‖ = r) → (nstar S y = 1 ∨ nstar S y = 2) → Astar S y = 0) ∧\n    (∃ (S : Finset (EuclideanSpace ℝ (Fin 2))) (r : ℝ) (y : EuclideanSpace ℝ (Fin 2)),\n      (∀ x ∈ S, ‖x‖ = r) ∧ nstar S y = 3 ∧ Astar S y ≠ 0)",
+  "solution": {
+    "problem_id": "arxiv-2503.01537",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2503.01537.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:03.892138+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-153479",
+  "title": "Sum of projective submodules of a projective over a semihereditary ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/153479",
+  "module": "OMAStatements.S_mo_153479",
+  "file": "statements/mo-153479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sorry in advance if this is too silly. Let $R$ be a right semihereditary ring and $P$ a projective right $R$-module. It is well-known that finitely generated (thus projective) submodules of $P$ form a lattice. Let now $F$ be a finitely generated submodule of $P$ and $S$ a (possibly infinitely generated) projective submodule of $P$. Is $F+S \\subseteq P$ also necessarily projective? I'm mainly interested in the case of $R$ being noetherian, when $F \\cap S$ is f.g. and thus projective (so in this case we know at least that $F+S$ has projective dimension $\\leq 1$).\n\nI would suspect that this is false, but I'm unable to create a counterexample. Thanks for any input.",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R], RightSemihereditary R →\n      ∀ (P : Type) [AddCommGroup P] [Module Rᵐᵒᵖ P] [Module.Projective Rᵐᵒᵖ P]\n        (F S : Submodule Rᵐᵒᵖ P), F.FG → Module.Projective Rᵐᵒᵖ S →\n        Module.Projective Rᵐᵒᵖ ↥(F ⊔ S)",
+  "solution": {
+    "problem_id": "mo-153479",
+    "handle": "yohann-bearzi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167704",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:17:59.449614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:35Z"
+}

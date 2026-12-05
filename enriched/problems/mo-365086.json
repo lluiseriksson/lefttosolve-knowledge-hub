@@ -1,0 +1,37 @@
+{
+  "id": "mo-365086",
+  "title": "Quotient Jordan property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/365086",
+  "module": "OMAStatements.S_mo_365086",
+  "file": "statements/mo-365086.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365086.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Jordan property for finite subgroups of ${\\rm GL}_n(\\mathbb{C})$ says that there exists a constant $c(n)$ so that for any finite subgroup $G$ of ${\\rm GL}_n(\\mathbb{C})$ there is a normal abelian subgroup $A$ of $G$ of index at most $c(n)$, and we can embed $A$ in a maximal torus of ${\\rm GL}_n(\\mathbb{C})$.\n\nI was wondering if there exists some sort of \"quotient version\". I am expecting some result of the form:\nThere exists a constant $c(n)$ satisfying the following: Let $G$ be a subgroup of ${\\rm GL}_N(\\mathbb{C})$ and $T_1$ be a subtorus of rank $N-n$ of a maximal torus $\\mathbb{G}_m^N$ of ${\\rm GL}_N(\\mathbb{C})$. Assume that there exists an exact sequence $1\\rightarrow T_1\\rightarrow G\\rightarrow G/T_1\\rightarrow 1$, where $G/T_1$ is a finite group. Then, there exists a normal abelian subgroup $A\\leqslant G/T_1$ of index at most $c(n)$ so that its pre-image on $G$ lies in the maximal torus (or some conjugate).\n\nIf $T_1$ is the trivial torus, this gives back the Jordan property. I am not an expert on representation theory. Some results in algebraic geometry I am working on point out to a statement like this, so I wanted to know if there is anything in the literature.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ c : ℕ,\n      ∀ (I J : Type) [Fintype I] [Fintype J],\n        Fintype.card I = Fintype.card J + n →\n        ∀ (G Q : Type) [Group G] [Group Q] [Finite Q]\n          (r : G →* Aut I) (t : (J → ℂˣ) →* G) (p : G →* Q),\n          Function.Injective r → Function.Injective t → Function.Surjective p →\n          t.range = p.ker →\n          (∃ w : I → J → ℤ, ∀ (z : J → ℂˣ) (v : I → ℂ) (i : I),\n            r (t z) v i = (∏ j : J, ((z j ^ (w i j) : ℂˣ) : ℂ)) * v i) →\n          ∃ A : Subgroup Q, A.Normal ∧\n            (∀ a ∈ A, ∀ b ∈ A, a * b = b * a) ∧ A.index ≤ c ∧\n            ∃ P : Aut I, ∀ g : G, p g ∈ A → actsDiagonally (P * r g * P⁻¹)",
+  "solution": {
+    "problem_id": "mo-365086",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167388",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:45.95101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:33:37Z"
+}
