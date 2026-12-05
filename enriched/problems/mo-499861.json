@@ -1,0 +1,36 @@
+{
+  "id": "mo-499861",
+  "title": "Certain Lie subalgebras of $\\mathfrak{so}(n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499861",
+  "module": "OMAStatements.S_mo_499861",
+  "file": "statements/mo-499861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question a week ago in MSE, but it received no reply so far.\n\nLet $n\\in\\mathbb{N}$, $I=\\{(i,j):1\\leq i<j\\leq n\\}$. Lets say that two pairs $(i,j),(k,l)\\in I$ are disjoint if $\\{i,j\\}\\cap\\{k,l\\}=\\emptyset$.\n\nLet $A_{ij}$ be the $n\\times n$ matrix that has $1$ in the $ij$-th entry, $-1$ in the $ji$-th entry, and $0$ elsewhere. Then $\\{A_{ij}: (i,j)\\in I\\}$ is the usual basis of the real Lie algebra $\\mathfrak{so}(n)$.\n\nLet $F_1,F_2,\\dots,F_m\\subset I$ be disjoint subsets of disjoint pairs. Define $$X_k = \\sum_{(i,j)\\in F_k} A_{ij}\\hspace{6mm} k=1,\\dots, m.$$\n$\\{X_1,\\dots,X_m\\}$ generates a real Lie subalgebra $\\mathfrak{g}(F_1,\\dots,F_m)$ of $\\mathfrak{so}(n)$.\n\nQuestion: What is the relationship between $\\{F_1,\\dots,F_m\\}$ and the structure of $\\mathfrak{g}(F_1,\\dots,F_m)$?\n\nAlthough we consider only real Lie algebras for this post, it would be interesting to see an answer for a (not necessarily algebraically closed) field of characteristic $0$.\n\nExample 1: As an easy example, if $F_k = \\{(1,k)\\}$ or $F_k = \\{(k-1,k)\\}$, then $\\mathfrak{g}(F_2,\\dots,F_n) = \\mathfrak{so}(n)$.\n\nExample 2: Let $n=6$ …",
+  "lean": "theorem main : ∀ n : ℕ,\n    @LieSubalgebra.lieSpan ℝ (Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) _\n      LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra\n      {X | ∃ k : Fin (n + 1), k ≠ 0 ∧ X = Matrix.single 0 k 1 - Matrix.single k 0 1}\n      = LieAlgebra.Orthogonal.so (Fin (n + 1)) ℝ",
+  "solution": {
+    "problem_id": "mo-499861",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173787",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:08:14.714326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:50Z"
+}

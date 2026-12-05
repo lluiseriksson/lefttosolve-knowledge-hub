@@ -1,0 +1,36 @@
+{
+  "id": "mo-420964",
+  "title": "Question about Clifford volume element",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420964",
+  "module": "OMAStatements.S_mo_420964",
+  "file": "statements/mo-420964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm a little confused with the following:\n\nLet $M$ be a $m$ dimensional Riemannian manifold and $e_1,\\cdots,e_m$ be a local orthonormal base of $TM$. Let\n$$\n\\omega_\\mathbb{R}=c(e_1)\\cdots c(e_m)\n$$\nwhere $c(\\cdot)$ is the Clifford multiplication.\n\nFirstly, my question is why $\\omega_{\\mathbb{R}}$ is an element of ${\\rm End}(\\Lambda^*TM)$ but not an element of $Cl(TM)$?\n\nAdditionally, if we consider the real Dirac operator\n$$ D_\\mathbb{R}:=\\sum_{i=1}^m \\omega_\\mathbb{R}c(e_i)\\nabla_{e_i}$$\nwhy does $\\omega_\\mathbb{R}c(e_i)\\in Cl^{\\rm even}(TM)$\nfor all $i$ and $D_\\mathbb{R}$ acts on $\\Omega^{\\rm even}(M)$?\n\nI'm not sure if the question is too easy on MO. Could you please give me some help with the details? Thanks in advance.",
+  "lean": "theorem main : ∀ (m : ℕ), 0 < m → ∀ (Q : QuadraticForm ℝ (V m)), (∀ v, Q v = -(‖v‖ ^ 2)) → ∀ (e : OrthonormalBasis (Fin m) ℝ (V m))\n    (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℝ (Forms m)),\n    (∀ (i : Fin m) (p : ZMod 2) (x : Forms m), x ∈ grades m p →\n      ρ (ι Q (e i)) x ∈ grades m (1 + p)) →\n    let g := fun i => ι Q (e i)\n    let l := List.finRange m\n    let w := (l.map g).prod\n    let W := (l.map (fun i => ρ (g i))).prod\n    ρ w = W ∧ (∀ i, w * g i ∈ evenOdd Q ((m : ZMod 2) + 1)) ∧\n    (Odd m → ∀ i, w * g i ∈ even Q) ∧\n    (∀ (d : Fin m → Forms m), (∀ i, d i ∈ grades m 0) →\n      (∑ i, W (ρ (g i) (d i))) ∈ grades m ((m : ZMod 2) + 1))",
+  "solution": {
+    "problem_id": "mo-420964",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-420964.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:45:25.762754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:52Z"
+}

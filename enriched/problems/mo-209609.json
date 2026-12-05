@@ -1,0 +1,36 @@
+{
+  "id": "mo-209609",
+  "title": "First order ODE from Michaelis–Menten kinetics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/209609",
+  "module": "OMAStatements.S_mo_209609",
+  "file": "statements/mo-209609.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209609.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Michaelis-Menten kinetics one could easily derive scalar first-order differential equation\n$$\\frac{dx}{dy} = A_0 + A_1 x + A_2 y + B \\frac{y}{x},$$\nwhere\n$A_0, A_1, A_2, B$ are some constants, that depend on rates of reactions.\n\nI'm interested if there are any mathematical facts, that known for this type of equation.\nI doubt that it is possible to find explicit analytical solution in elementary functions. Also I see that this type of equation doesn't admit nonlinear superposition (unlike Riccati equation, for example).",
+  "lean": "theorem main : ∀ (A₀ A₁ A₂ B l r : ℝ) (x : ℝ → ℝ), l < r →\n    (∀ y ∈ Set.Ioo l r, x y ≠ 0) →\n    ((∀ y ∈ Set.Ioo l r, HasDerivAt x (A₀ + A₁ * x y + A₂ * y + B * y / x y) y) ↔\n      (let u := fun y => (x y)⁻¹\n       ∀ y ∈ Set.Ioo l r, HasDerivAt u\n         (-(A₁ * u y) - (A₀ + A₂ * y) * (u y)^2 - B * y * (u y)^3) y))",
+  "solution": {
+    "problem_id": "mo-209609",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174064#proofs/mo-209609.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:31:44.600472+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:50Z"
+}

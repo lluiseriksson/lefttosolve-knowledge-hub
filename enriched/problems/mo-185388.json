@@ -1,0 +1,36 @@
+{
+  "id": "mo-185388",
+  "title": "The zeta function and classical mechanics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/185388",
+  "module": "OMAStatements.S_mo_185388",
+  "file": "statements/mo-185388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper, Guilherme França and André LeClair show that $$\\gamma_{y}\\sim 2 \\pi \\left(y-11/8\\right)/W\\left((y-11/8)e^{-1}\\right)$$ where $W$ is the Lambert W function, and $\\gamma_{y}$ is the imaginary part of the the $y$th non-trivial zero along the critical line. This formula can then be used in a similar way to Gram points for finding zeta zeros.\n\nWhen this function replaces $y$ in $\\zeta(1/2+iy)$, and the real and imaginary parts are plotted parametrically, the result shares superficial similarities with a limaçon:\n\nwhere one complete orbit is made approximately in every integer interval.\n\nFirstly, analysing the limaçon in terms of its orbit seen as a particle travelling at constant velocity around the origin, comparing curvature, distance from origin, and non-directional \"speed\", where\n\n\\begin{align}\n&x(t)\\text{:=}\\cos (t)+\\cos (2 t)+1&\\\\\n&y(t)\\text{:=}\\sin (t)+\\sin (2 t)&\\\\\n\\end{align}\n\nthe solutions to\n\n\\begin{align}\nt\\in\\mathbb{R}:\\frac{2 \\left(x'(t)^2+y'(t)^2\\right)^{3/2}}{\\left| x'(t) y''(t)-x''(t) y'(t)\\right| }=\\sqrt{x'(t)^2+y'(t)^2}\n\\end{align}\n\nare clearly\n\n\\begin{align}\nt=2\\pi n-\\cos^{-1}(-5/4),n\\in\\mathbb{Z}\\\\\nt=2\\pi …",
+  "lean": "theorem main :\n    (∀ t, HasDerivAt x (x1 t) t ∧ HasDerivAt y (y1 t) t ∧ HasDerivAt x1 (x2 t) t ∧\n      HasDerivAt y1 (y2 t) t) ∧\n    ∀ t : ℝ,\n      (2 * (x1 t ^ 2 + y1 t ^ 2) ^ (3 / 2 : ℝ) / |x1 t * y2 t - x2 t * y1 t| =\n          Real.sqrt (x1 t ^ 2 + y1 t ^ 2) ↔ Real.cos t = -1 / 2)",
+  "solution": {
+    "problem_id": "mo-185388",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-185388.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:09:01.836377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:39Z"
+}

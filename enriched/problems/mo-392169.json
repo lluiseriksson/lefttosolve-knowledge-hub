@@ -1,0 +1,36 @@
+{
+  "id": "mo-392169",
+  "title": "The double cover in the classical limit of $U_q(\\mathfrak{sl}_2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/392169",
+  "module": "OMAStatements.S_mo_392169",
+  "file": "statements/mo-392169.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392169.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to learn about Drinfeld–Jimbo quantum groups and I am having trouble with the classical limit of $U_q(\\mathfrak{sl}_2)$. When properly expressed the limit makes sense as $q\\to 1$ — see for example this question.\n\nBut we get $U(\\mathfrak{sl}_2) \\otimes \\mathbb{Z}/2$. This fact goes on to create many problems, such as the effective doubling of the number of representations, half of which are generally regarded as \"uninteresting\".\n\nIt seems to me that finding a presentation of $U_q(\\mathfrak{sl}_2)$ would be of great benefit. However I can't seem to find any discussion of this anywhere. Can anybody explain what is going on here? Is the double cover somehow a 'necessary consequence' of quantization? Is there some reason why people felt it best to stick with the double cover approach?",
+  "lean": "theorem main : ∀ (A : Type*) [Ring A] [Algebra ℚ A],\n  (∀ (q : ℚ), q ≠ 0 → q ≠ 1 → q ≠ -1 → ∀ k J E F : A,\n    DJ q k J E F ↔ Family q ((q-1)⁻¹ • (k-1)) J E F) ∧\n  (∀ T J E F : A, Family 1 T J E F ↔ J=1 ∧ T*E-E*T=2*E ∧ T*F-F*T=-(2*F) ∧ E*F-F*E=T)",
+  "solution": {
+    "problem_id": "mo-392169",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-392169.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:29:30.19884+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:43Z"
+}

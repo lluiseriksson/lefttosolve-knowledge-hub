@@ -1,0 +1,36 @@
+{
+  "id": "mo-409220",
+  "title": "Equivalence of definitions of Hirsch and Wall of strong $C^r$-topologies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409220",
+  "module": "OMAStatements.S_mo_409220",
+  "file": "statements/mo-409220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been reading about strong (and weak) $C^r$-topologies on the space of $C^r$-maps between $C^s$-manifolds $M$ and $N$ ($s \\ge r$) from the textbooks of Hirsch and Wall (both called Differential Topology), and I noticed that they use different definitions for the strong and weak $C^r$-topology.\n\nHirsch's definition: take a $C^r$-function $f: M \\to N$, locally finite set of charts $\\Phi = \\{(U_i, \\varphi_i)\\}_i$ on $M$, a set of charts $\\Psi = \\{(V_i,\\psi_i)\\}_i$ on $N$, a family of compact sets $K = \\{K_i\\}_i$ with $K_i \\subseteq U_i$, and a family of positive real numbers $\\varepsilon = \\{\\varepsilon_i\\}_i.$ Then a basic neighborhood of Hirsch's strong topology is\n\\begin{multline}\n\\mathcal{N}^r(f; \\Phi, \\Psi, K, \\varepsilon) = \\{g \\in C^r(M,N) \\textrm{ }| \\textrm{ } (\\forall i) \\textrm{ }g(K_i) \\subset V_i, \\textrm{ } (\\forall i, x \\in \\varphi_i(K_i), k = 0,\\dots,r) \\textrm{ } \\\\\n||D^k(\\psi_i f \\varphi_i^{-1})(x) - D^k(\\psi_i g \\varphi_i^{-1}(x)|| < \\varepsilon_i\\}.\n\\end{multline}\n\nWall's definition: Wall's definition is simpler - for an open set $W \\subseteq M \\times J^r(M,N)$, a basis set is given by $$B(W) := \\{f \\in C^r(M,N) \\textrm{ } | \\textrm{ } \\Gamma(j^rf) \\subseteq …",
+  "lean": "theorem main : ∀ {M J E F : Type u} [TopologicalSpace M] [T2Space M] [LocallyCompactSpace M] [ParacompactSpace M] [TopologicalSpace J] [MetricSpace E] (C : Set (OpenPartialHomeomorph J E)) (_ : ∀ z : J, ∃ c ∈ C, z ∈ c.source) (jet : F → M → J) (_ : ∀ f, Continuous (jet f)) (S : Set F),\n (∀ f ∈ S, ∃ a : Estimates M J E C (jet f), ∀ g, a.test (jet g) → g ∈ S) ↔\n (∀ f ∈ S, ∃ W : Set (M × J), IsOpen W ∧ (∀ x, (x, jet f x) ∈ W) ∧ ∀ g, (∀ x, (x, jet g x) ∈ W) → g ∈ S)",
+  "solution": {
+    "problem_id": "mo-409220",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-409220.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:54.15017+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-286246",
+  "title": "The connection between Lie algebroids and foliations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/286246",
+  "module": "OMAStatements.S_mo_286246",
+  "file": "statements/mo-286246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need a bit of clarification about some of the geometry underlying the connection between Lie algebroids and foliations. In case of any confusion I'm using the definition of Lie algebroid from here. \n\nSuppose $\\mathcal{F}$ is a foliation on a manifold $M$. For simplicity let's assume it's regular (no singular points). Then the tangent space $T\\mathcal{F} \\to M$ is a Lie algebroid with anchor map $\\rho:~ T\\mathcal{F} \\to TM$ given by the identity. \n\nIf I replace $\\rho$ with a different injective mapping $\\tilde \\rho$, then I get a new foliation which is the image of this map. This is possibly, but not necessarily, isomorphic to the original one. \n\nQuestion 1: How is this new foliation related to the original one? Is there an interesting non-trivial example?\n\nLet $L$ be a leaf of the foliation determined by a Lie algebroid. When restricted to $L$, the map $\\rho$ is a fibrewise surjection. Thus on each leaf it has a right inverse, which is a connection on the bundle $T\\mathcal{F} \\to M$ (or do we have to restrict to the leaf in question, since leaves may not be isomorphic?). \n\nQuestion 2: Once we have a connection we can talk about curvature. Am I correct in thinking that the …",
+  "lean": "theorem main :\n    ContDiff ℝ (⊤ : ℕ∞) shear ∧ Function.Bijective shear ∧\n    (∀ p : ℝ × ℝ, Function.Injective (anchor p)) ∧\n    (∀ c t : ℝ, HasDerivAt (leaf c) (anchor (leaf c t) 1) t) ∧\n    (∀ c t : ℝ, HasDerivAt (fun s => anchor (leaf c s) 1) (0,2) t) ∧\n    (∀ p v, v ∈ Set.range (anchor p) → anchor p (split v) = v) ∧\n    (∀ c t f g, DifferentiableAt ℝ f t → DifferentiableAt ℝ g t →\n      push c (br f g) t = vbr (push c f) (push c g) t ∧\n      br (split ∘ push c f) (split ∘ push c g) t - split (vbr (push c f) (push c g) t) = 0)",
+  "solution": {
+    "problem_id": "mo-286246",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-286246.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:27:34.353239+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:45Z"
+}

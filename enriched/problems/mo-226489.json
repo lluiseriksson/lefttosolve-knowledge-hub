@@ -1,0 +1,37 @@
+{
+  "id": "mo-226489",
+  "title": "Do the classical Laver tables induce periodic systems of jump Laver tables?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/226489",
+  "module": "OMAStatements.S_mo_226489",
+  "file": "statements/mo-226489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_{n}=(\\{1,...,2^{n}\\},*_{n})$ where $*_{n}$ is the binary operation on $A_{n}$ such that $x*_{n}(y*_{n}z)=(x*_{n}y)*_{n}(x*_{n}z)$ for $x,y,z\\in\\{1,...,2^{n}\\}$, $x*1=x+1$ for $x<2^{n}$ and $2^{n}*1=1$.\n\nIn $A_{n}$, we have $\\text{crit}(x)\\leq\\text{crit}(y)$ if and only if $2^{m}|x\\Rightarrow 2^{m}|y$ for all $m\\leq n$. In particular, $\\text{crit}(x)\\geq\\text{crit}(2^{m})$ if and only if $x$ is a multiple of $2^{m}$.\n\nSince $\\text{crit}(x*y)\\geq\\text{crit}(y)$ for all $x,y$, if $y$ is a multiple of $2^{m}$, then $x*y$ is also a multiple of $2^{m}$. Therefore, $\\{x|\\text{$x$ is a multiple of $2^{m}$}\\}$ is a subalgebra of $(A_{n},*_{n})$.\n\nNow suppose that $m$ is a natural number and $n\\geq m$. Then define a binary operation $*_{m,n}$ on $\\{1,...,2^{m}\\}$ by letting\n$x*_{m,n}y=\\frac{1}{2^{n-m}}\\cdot((x\\cdot 2^{n-m})*_{n}(y\\cdot 2^{n-m}))$. I suggest calling the table $(\\{1,...,2^{m}\\},*_{m,n})$ a jump Laver table since we sometimes have $x*_{m,n}1>x+1$ (i.e. we jump from $x$ up to $x*_{m,n}1$ instead of stepping from $x$ to $x+1$).\n\nFor all $m$, is the sequence $(*_{m,n})_{m\\in\\omega,n\\geq m}$ of binary operations on $\\{1,...,2^{m}\\}$ periodic? If not, then is the sequence …",
+  "lean": "theorem main :\n    ∀ op : ℕ → ℕ → ℕ → ℕ, IsLaverFamily op →\n      ∀ m : ℕ, ∃ p : ℕ, 0 < p ∧\n        ∀ n : ℕ, m ≤ n → ∀ x y, InTable m x → InTable m y →\n          jump op m (n + p) x y = jump op m n x y",
+  "solution": {
+    "problem_id": "mo-226489",
+    "handle": "eoin-or",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170958",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:38:48.395131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:51Z"
+}

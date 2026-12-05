@@ -1,0 +1,36 @@
+{
+  "id": "mo-441431",
+  "title": "Is there a classical version of Yetter-Drinfeld modules?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441431",
+  "module": "OMAStatements.S_mo_441431",
+  "file": "statements/mo-441431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One motivation for the notion of the Drinfeld double $D(H)$ of an Hopf algebra $H$ is that it is defined exactly so that modules over $D(H)$ correspond to Yetter-Drinfeld modules over $H$.\n\nIf we think of Lie bialgebras as the \"classical approximation\" to quantum groups, there is also a classical version of the Drinfeld double construction where the double of $\\mathfrak{g}$ is $\\mathfrak{g} \\oplus \\mathfrak{g}^*$ as a vector space, with $\\mathfrak{g}, \\mathfrak{g}^*$ being subalgebras and\n$$[X,Y]= \\text{ad}_X^*(Y)-\\text{ad}_Y^*(X)$$\nfor $X\\in \\mathfrak{g}$, $Y\\in \\mathfrak{g}^*$.\n\nIs there are classical version of notion of the notion of Yetter-Drinfeld module, so that Yetter-Drinfeld modules over a Lie bialgebra $\\mathfrak{g}$ correspond to usual modules over the classical Drinfeld double of $\\mathfrak{g}$?\n\nIf there is such a notion, it should probably be a vector space equipped with a module structure over both $\\mathfrak{g}$ and $\\mathfrak{g}^*$, with some compatibility condition, but I am not sure what compatibility condition we should put here.",
+  "lean": "theorem main : ∀ {K G H D V : Type*} [Field K] [LieRing G] [LieAlgebra K G]\n    [LieRing H] [LieAlgebra K H] [LieRing D] [LieAlgebra K D]\n    [AddCommGroup V] [Module K V] (dual : H ≃ₗ[K] Module.Dual K G)\n    (i : G →ₗ⁅K⁆ D) (j : H →ₗ⁅K⁆ D) (coords : D ≃ₗ[K] G × H),\n    (∀ x, coords (i x) = (x, 0)) → (∀ a, coords (j a) = (0, a)) →\n    ∀ (coG : G → H → H) (coH : H → G → G),\n    (∀ x a y, dual (coG x a) y = -dual a ⁅x,y⁆) →\n    (∀ a x b, dual b (coH a x) = -dual ⁅a,b⁆ x) →\n    (∀ x a, ⁅i x, j a⁆ = j (coG x a) - i (coH a x)) →\n    letI : LieRing (Module.End K V) := LieRing.ofAssociativeRing\n    letI : LieAlgebra K (Module.End K V) := LieAlgebra.ofAssociativeAlgebra\n    ∀ (ρ : G →ₗ⁅K⁆ Module.End K V) (τ : H →ₗ⁅K⁆ Module.End K V),\n    (∀ x a, ⁅ρ x, τ a⁆ = τ (coG x a) - ρ (coH a x)) ↔\n    ∃! π : D →ₗ⁅K⁆ Module.End K V, π.comp i = ρ ∧ π.comp j = τ",
+  "solution": {
+    "problem_id": "mo-441431",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193944",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:59:47.198331+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:40Z"
+}

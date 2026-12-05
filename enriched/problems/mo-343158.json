@@ -1,0 +1,36 @@
+{
+  "id": "mo-343158",
+  "title": "Writing canonically a transitive action as quotient of a simply transitive action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343158",
+  "module": "OMAStatements.S_mo_343158",
+  "file": "statements/mo-343158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a finite group $G$ acting transitively on a finite set $Y$. Is it possible to find a finite set $P_Y$ and a finite group $\\hat G$ acting on $P_Y$ such that the following hold?\n\n• The action of $\\hat G$ on $P_Y$ is regular, i.e. both free and transitive.\n\n• There is a surjective map $\\pi\\colon P_Y \\to Y$ and a surjective group homomorphism $\\phi\\colon \\hat G \\to G$ such that $\\pi(g p) = \\phi(g)\\pi(p)$ for every $g \\in \\hat G$ and every $p \\in P_Y$.\n\n• The construction of $P_Y$, $\\hat G$, $\\pi$ and $\\phi$ is 'canonical / functorial' in the sense that it does not rely for example on the a priori choice of an otherwise undistinguished element of $G$ or of $Y$.\n\nNote that without the last condition the question would be trivial, since one could simply fix an arbitrary 'origin' $o \\in Y$ and then take $P_Y = \\hat G = G$, $\\phi = id$ and $\\pi(h) = ho$.\n\nAdded in response to comments. One way of formulating the functoriality condition which would certainly be good enough is as follows. Take $\\mathcal{C}$ to be the category of pairs $(G,Y)$ as above with $G$ acting transitively on $Y$ and morphisms being the obvious ones (no surjectivity required). Then, one would like to have a …",
+  "lean": "theorem main :\n    ¬ ∃ f : QuaternionGroup 2 ⧸ Subgroup.center (QuaternionGroup 2) →* QuaternionGroup 2,\n      Function.Injective f",
+  "solution": {
+    "problem_id": "mo-343158",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-343158.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:16.33297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:51Z"
+}

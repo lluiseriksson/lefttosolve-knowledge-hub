@@ -1,0 +1,36 @@
+{
+  "id": "mo-272626",
+  "title": "How to encode subgraphs as hyperedges",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272626",
+  "module": "OMAStatements.S_mo_272626",
+  "file": "statements/mo-272626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi i was reading a paper \"Propagating Distributions on a Hypergraph by Dual Information Regularization by Koji Tsuda\", and one section stood out to me. \n\n hypergraphs have more flexibility\n in describing prior knowledge, because known\n clusters can be directly encoded as hyperedges. It\n might be possible to convert a hypergraph to a conventional\n graph, for example, by converting a hyperedge\n to a complete subgraph.\n\nMy question is how exactly can one encode a small cluster into a hyperedge and how can one go in reverse. I've tried googling it but I've come up short.",
+  "lean": "theorem main :\n    (∀ (V : Type) [DecidableEq V] (H : Finset (Finset V)) (e : ↥H),\n      {v : V | (incidence H).Adj (.inl v) (.inr e)} = (e.val : Set V)) ∧\n    ∃ H K : Finset (Finset (Fin 3)), H ≠ K ∧ twoSection H = twoSection K",
+  "solution": {
+    "problem_id": "mo-272626",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-272626.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:36.094066+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:29:37Z"
+}
