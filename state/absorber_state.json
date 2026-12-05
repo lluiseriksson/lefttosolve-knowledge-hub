@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 241,
-  "last_cycle_utc": "2026-12-05T18:31:55Z",
-  "last_total_solved": 39282,
+  "cycles_run": 246,
+  "last_cycle_utc": "2026-12-05T19:23:45Z",
+  "last_total_solved": 39267,
   "last_by_outcome": {
-    "open": 2693,
-    "pending": 10568,
-    "misstated": 1918,
-    "known": 7954,
+    "open": 2731,
+    "pending": 10513,
+    "misstated": 1919,
+    "known": 7970,
     "warmup": 82,
-    "step": 16067
+    "step": 16052
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -840,6 +840,7 @@
     "Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3.R1.H3.R1.H1",
     "Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3.R2.H1",
     "ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H1",
+    "ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1",
     "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
     "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H1",
     "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H1.R1.H1",
@@ -8944,6 +8945,7 @@
     "Erdos19.erdos_19.variants.kahn.R1.H2.R1.H2",
     "Erdos19.erdos_19.variants.large_n.R1.H1.R1.H1.R1.H1",
     "Erdos19.erdos_19.variants.large_n.R1.H1.R1.H1.R1.H2.R1.H1",
+    "Erdos19.erdos_19.variants.large_n.R1.H1.R1.H2.R1.H2",
     "Erdos19.erdos_19.variants.large_n.R1.H1.R2.H2",
     "Erdos19.erdos_19.variants.lt_ten",
     "Erdos191.erdos_191.variants.conlon_fox_sudakov",
@@ -39434,81 +39436,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 142,
-      "utc": "2026-12-04T20:11:25Z",
-      "total_solved": 34819,
-      "new_absorbed": 56,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7907,
-        "misstated": 1918,
-        "known": 7835,
-        "warmup": 82,
-        "step": 14384
-      }
-    },
-    {
-      "cycle": 143,
-      "utc": "2026-12-04T20:23:10Z",
-      "total_solved": 34876,
-      "new_absorbed": 57,
-      "enriched_now": 34,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7922,
-        "misstated": 1918,
-        "known": 7835,
-        "warmup": 82,
-        "step": 14426
-      }
-    },
-    {
-      "cycle": 144,
-      "utc": "2026-12-04T20:34:31Z",
-      "total_solved": 34923,
-      "new_absorbed": 47,
-      "enriched_now": 34,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7936,
-        "misstated": 1918,
-        "known": 7838,
-        "warmup": 82,
-        "step": 14456
-      }
-    },
-    {
-      "cycle": 145,
-      "utc": "2026-12-04T20:45:47Z",
-      "total_solved": 34956,
-      "new_absorbed": 34,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7947,
-        "misstated": 1918,
-        "known": 7838,
-        "warmup": 82,
-        "step": 14478
-      }
-    },
-    {
-      "cycle": 146,
-      "utc": "2026-12-04T20:56:53Z",
-      "total_solved": 35006,
-      "new_absorbed": 45,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7961,
-        "misstated": 1918,
-        "known": 7841,
-        "warmup": 82,
-        "step": 14511
-      }
-    },
-    {
       "cycle": 147,
       "utc": "2026-12-04T21:09:13Z",
       "total_solved": 35083,
@@ -40931,6 +40858,81 @@
         "known": 7954,
         "warmup": 82,
         "step": 16067
+      }
+    },
+    {
+      "cycle": 242,
+      "utc": "2026-12-05T18:42:32Z",
+      "total_solved": 39279,
+      "new_absorbed": 0,
+      "enriched_now": 0,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 10568,
+        "misstated": 1918,
+        "known": 7954,
+        "warmup": 82,
+        "step": 16064
+      }
+    },
+    {
+      "cycle": 243,
+      "utc": "2026-12-05T18:52:49Z",
+      "total_solved": 39278,
+      "new_absorbed": 0,
+      "enriched_now": 0,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 10568,
+        "misstated": 1918,
+        "known": 7954,
+        "warmup": 82,
+        "step": 16063
+      }
+    },
+    {
+      "cycle": 244,
+      "utc": "2026-12-05T19:03:09Z",
+      "total_solved": 39267,
+      "new_absorbed": 0,
+      "enriched_now": 0,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 10568,
+        "misstated": 1918,
+        "known": 7954,
+        "warmup": 82,
+        "step": 16052
+      }
+    },
+    {
+      "cycle": 245,
+      "utc": "2026-12-05T19:13:25Z",
+      "total_solved": 39271,
+      "new_absorbed": 0,
+      "enriched_now": 0,
+      "by_outcome": {
+        "open": 2731,
+        "pending": 10513,
+        "misstated": 1919,
+        "known": 7970,
+        "warmup": 82,
+        "step": 16056
+      }
+    },
+    {
+      "cycle": 246,
+      "utc": "2026-12-05T19:23:45Z",
+      "total_solved": 39267,
+      "new_absorbed": 2,
+      "enriched_now": 2,
+      "by_outcome": {
+        "open": 2731,
+        "pending": 10513,
+        "misstated": 1919,
+        "known": 7970,
+        "warmup": 82,
+        "step": 16052
       }
     }
   ]

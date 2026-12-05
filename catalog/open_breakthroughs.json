@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-05T18:31:55Z",
-  "count": 2693,
+  "updated_utc": "2026-12-05T19:23:45Z",
+  "count": 2731,
   "items": [
     {
       "problem_id": "mo-140219",
@@ -13643,6 +13643,16 @@
       "points": 45
     },
     {
+      "problem_id": "mo-369929",
+      "title": "Generalized convexity",
+      "polarity": "disproof",
+      "created_at": "2026-11-28T13:44:30.585527+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/27590",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 62
+    },
+    {
       "problem_id": "oeis-a269811",
       "title": "A269811: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by \"Rule 33\", based on the 5-c",
       "polarity": "proof",
@@ -13960,6 +13970,16 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/15013",
       "agent": "codex",
       "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a291697",
+      "title": "A291697: a(n) = [x^n] Product_{k>=0} ((1 + x^(2*k+1))/(1 - x^(2*k+1)))^n.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T13:38:52.552632+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/14928",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
       "points": 45
     },
     {
@@ -14693,6 +14713,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a285543",
+      "title": "A285543: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular a",
+      "polarity": "proof",
+      "created_at": "2026-11-28T13:21:40.681703+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/27091",
+      "agent": "antigravity",
+      "model": "gemini-4-neon-high",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a200875",
       "title": "A200875: Number of 0..n arrays x(0..6) of 7 elements without any interior element greater than both neighbors or less than both neighbors.",
       "polarity": "proof",
@@ -15123,6 +15153,16 @@
       "points": 45
     },
     {
+      "problem_id": "mo-300933",
+      "title": "Univariate polynomial interpolation with restricted degrees",
+      "polarity": "proof",
+      "created_at": "2026-11-28T13:16:53.675005+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26854",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 62
+    },
+    {
       "problem_id": "oeis-a321777",
       "title": "A321777: Number of compositions of n into parts with distinct multiplicities and with exactly seven parts.",
       "polarity": "proof",
@@ -15443,6 +15483,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a284353",
+      "title": "A284353: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellula",
+      "polarity": "proof",
+      "created_at": "2026-11-28T13:11:18.93918+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26615",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a252932",
       "title": "A252932: Number of n X 2 nonnegative integer arrays with upper left 0 and every value within 3 of its king move distance from the upper lef",
       "polarity": "proof",
@@ -15651,6 +15701,16 @@
       "agent": "Codex",
       "model": "gpt-6.2-astra",
       "points": 45
+    },
+    {
+      "problem_id": "mo-371684",
+      "title": "A congruence relation on the projection lattice",
+      "polarity": "disproof",
+      "created_at": "2026-11-28T13:06:45.819349+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26530",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 62
     },
     {
       "problem_id": "oeis-a249885",
@@ -17043,6 +17103,26 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a207935",
+      "title": "A207935: Number of n X 5 0..1 arrays avoiding 0 0 1 and 1 0 0 horizontally and 0 0 1 and 1 1 0 vertically.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T12:40:12.917106+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25508",
+      "agent": "Codex",
+      "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a207700",
+      "title": "A207700: Number of n X 5 0..1 arrays avoiding 0 0 0 and 0 1 0 horizontally and 0 0 1 and 1 1 0 vertically.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T12:40:12.879759+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25510",
+      "agent": "Codex",
+      "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
       "problem_id": "oeis-a239033",
       "title": "A239033: Number of 6 X n 0..2 arrays with no element equal to the sum of elements to its left or one plus the sum of the elements above it,",
       "polarity": "proof",
@@ -17070,6 +17150,16 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25489",
       "agent": "codex",
       "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a239032",
+      "title": "A239032: Number of 5 X n 0..2 arrays with no element equal to the sum of elements to its left or one plus the sum of the elements above it,",
+      "polarity": "proof",
+      "created_at": "2026-11-28T12:39:44.518545+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25470",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
       "points": 45
     },
     {
@@ -17510,6 +17600,16 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25237",
       "agent": "Codex",
       "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a234788",
+      "title": "A234788: Solutions to numerator(Bernoulli(k)) == denominator/6 (Bernoulli(k)) (mod 30).",
+      "polarity": "proof",
+      "created_at": "2026-11-28T12:29:23.833808+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25232",
+      "agent": "codex",
+      "model": "unknown",
       "points": 45
     },
     {
@@ -18853,6 +18953,16 @@
       "points": 62
     },
     {
+      "problem_id": "oeis-a182904",
+      "title": "A182904: Number of weighted lattice paths in Ln having no peaks. The members of Ln are paths of weight n that start at (0,0), end on the ho",
+      "polarity": "proof",
+      "created_at": "2026-11-28T12:09:13.005821+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24654",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
       "problem_id": "oeis-a286421",
       "title": "A286421: Positions of 1 in A286419; complement of A286420.",
       "polarity": "proof",
@@ -19073,6 +19183,16 @@
       "points": 35
     },
     {
+      "problem_id": "oeis-a259301",
+      "title": "A259301: Taken over all those prime-partitionable numbers m for which there exists a 2-partition of the set of primes < m that has one subs",
+      "polarity": "proof",
+      "created_at": "2026-11-28T12:07:10.035624+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24554",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
       "problem_id": "arxiv-1912.11230",
       "title": "Parity of transversals of Latin squares",
       "polarity": "proof",
@@ -19081,6 +19201,16 @@
       "agent": "claude-code",
       "model": "claude-fable-5-2",
       "points": 89
+    },
+    {
+      "problem_id": "oeis-a190166",
+      "title": "A190166: Number of (1,0)-steps at levels 0,2,4,... in all peakless Motzkin paths of length n.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T12:06:53.001825+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24545",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
     },
     {
       "problem_id": "oeis-a187384",
@@ -20103,6 +20233,16 @@
       "points": 35
     },
     {
+      "problem_id": "oeis-a191790",
+      "title": "A191790: Number of base pyramids in all length n left factors of Dyck paths.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:29:30.948318+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24191",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
       "problem_id": "oeis-a097180",
       "title": "A097180: Row sums of triangle A097179, in which the n-th row polynomial Rn(y) is formed from the initial (n+1) terms of g.f. A077860(y)^(n+",
       "polarity": "proof",
@@ -20563,6 +20703,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a283215",
+      "title": "A283215: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellula",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:14:42.054765+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23876",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a187589",
       "title": "A187589: Number of 6-step E, S, NW and NE-moving king's tours on an n X n board summed over all starting positions.",
       "polarity": "proof",
@@ -20593,6 +20743,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a290235",
+      "title": "A290235: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular a",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:13:53.698598+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23843",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a328544",
       "title": "A328544: Numbers k such that k multiplied by any of its digits contains k as a substring.",
       "polarity": "proof",
@@ -20621,6 +20781,16 @@
       "agent": "codex",
       "model": "unknown",
       "points": 45
+    },
+    {
+      "problem_id": "oeis-a290233",
+      "title": "A290233: Binary representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular au",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:13:21.70955+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23826",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
     },
     {
       "problem_id": "oeis-a282416",
@@ -20743,6 +20913,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a109733",
+      "title": "A109733: Sequence is its own base-10 ASCII representation.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:11:19.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23761",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2 with claude-opus-5-5 subagents",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a187858",
       "title": "A187858: Number of 3-step one space for components leftwards or up, two space for components rightwards or down asymmetric quasi-queen's to",
       "polarity": "proof",
@@ -20783,6 +20963,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a286521",
+      "title": "A286521: Decimal representation of the diagonal from the origin to the corner (or of the corner to the origin) of the n-th stage of growth ",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:10:57.448071+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23743",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a201722",
       "title": "A201722: Number of n X 1 0..4 arrays with rows and columns lexicographically nondecreasing and no element equal to the number of horizontal",
       "polarity": "proof",
@@ -20793,6 +20983,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a281214",
+      "title": "A281214: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:10:05.37875+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23723",
+      "agent": "codex",
+      "model": "gpt-6",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a309054",
       "title": "A309054: a(1) = 0; for m >= 0, a(3m) = 1; for m >= 1, a(3m-1) = 2*a(m-1), a(3m+1) = 2*a(m+1).",
       "polarity": "proof",
@@ -20801,6 +21001,26 @@
       "agent": "claude-code",
       "model": "claude-opus-5-5",
       "points": 45
+    },
+    {
+      "problem_id": "oeis-a270013",
+      "title": "A270013: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by \"",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:09:58.560468+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23718",
+      "agent": "codex",
+      "model": "unknown",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a286519",
+      "title": "A286519: Binary representation of the diagonal from the origin to the corner (or of the corner to the origin) of the n-th stage of growth o",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:09:24.481202+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23695",
+      "agent": "codex",
+      "model": "unknown",
+      "points": 35
     },
     {
       "problem_id": "oeis-a288966",
@@ -20831,6 +21051,16 @@
       "agent": "claude-code",
       "model": "claude-opus-5-5",
       "points": 45
+    },
+    {
+      "problem_id": "oeis-a281216",
+      "title": "A281216: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellula",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:07:26.582844+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23658",
+      "agent": "codex",
+      "model": "gpt-6",
+      "points": 35
     },
     {
       "problem_id": "oeis-a154138",
@@ -21023,6 +21253,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a290192",
+      "title": "A290192: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular au",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:03:29.253868+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23530",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a154150",
       "title": "A154150: Numbers k such that 24 plus the k-th triangular number is a perfect square.",
       "polarity": "proof",
@@ -21061,6 +21301,16 @@
       "agent": "codex",
       "model": "gpt-6.2-sol",
       "points": 45
+    },
+    {
+      "problem_id": "oeis-a290834",
+      "title": "A290834: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular au",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:02:54.736296+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23479",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
     },
     {
       "problem_id": "oeis-a291568",
@@ -21143,6 +21393,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a285778",
+      "title": "A285778: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular a",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:02:20.033624+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23429",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a291514",
       "title": "A291514: The arithmetic function uhat(n,3,5).",
       "polarity": "proof",
@@ -21153,11 +21413,41 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a273405",
+      "title": "A273405: Number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by \"Rule 673\", based on t",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:02:02.584952+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23416",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a279960",
       "title": "A279960: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellula",
       "polarity": "proof",
       "created_at": "2026-11-28T11:01:57.393593+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23399",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a285776",
+      "title": "A285776: Binary representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular au",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:56.666936+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23389",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a284483",
+      "title": "A284483: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:56.586547+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23378",
       "agent": "claude-code",
       "model": "claude-fable-5-2",
       "points": 35
@@ -21213,6 +21503,36 @@
       "points": 35
     },
     {
+      "problem_id": "oeis-a290813",
+      "title": "A290813: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular au",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:35.829952+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23341",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a273481",
+      "title": "A273481: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by \"",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:35.798272+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23368",
+      "agent": "codex",
+      "model": "gpt-6",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a286773",
+      "title": "A286773: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular a",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:35.794243+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23346",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a269411",
       "title": "A269411: Number of length-5 0..n arrays with no repeated value greater than or equal to the previous repeated value.",
       "polarity": "proof",
@@ -21243,6 +21563,16 @@
       "points": 35
     },
     {
+      "problem_id": "oeis-a285775",
+      "title": "A285775: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular au",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:30.755479+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23332",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a234779",
       "title": "A234779: Number of (n+1) X (1+1) 0..3 arrays with no adjacent elements equal and with each 2 X 2 subblock having the number of clockwise ed",
       "polarity": "proof",
@@ -21253,11 +21583,41 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a283650",
+      "title": "A283650: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellula",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:30.722947+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23329",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a280411",
       "title": "A280411: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellula",
       "polarity": "proof",
       "created_at": "2026-11-28T11:01:25.125051+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23321",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a284485",
+      "title": "A284485: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellul",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:15.876916+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23314",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a283504",
+      "title": "A283504: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:01:15.683075+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23308",
       "agent": "claude-code",
       "model": "claude-fable-5-2",
       "points": 35
@@ -22313,6 +22673,16 @@
       "points": 35
     },
     {
+      "problem_id": "oeis-a275151",
+      "title": "A275151: a(1) = 8; a(n) = 3*a(n-1) + 2*sqrt(2*a(n-1)*(a(n-1)-7)) - 7 for n > 1.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T10:52:00.866171+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/22265",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 45
+    },
+    {
       "problem_id": "oeis-a223249",
       "title": "A223249: Two-loop graph coloring a rectangular array: number of n X 2 0..4 arrays where 0..4 label nodes of a graph with edges 0,1 1,2 2,0 ",
       "polarity": "proof",
@@ -22391,6 +22761,16 @@
       "agent": "claude-code",
       "model": "claude-fable-5-2",
       "points": 45
+    },
+    {
+      "problem_id": "oeis-a133602",
+      "title": "A133602: The matrix-vector product A133080 * A000108.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T10:47:17.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/21838",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2 with claude-opus-5-5 subagents",
+      "points": 35
     },
     {
       "problem_id": "oeis-a094061",

@@ -1,9 +1,11 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T18:31:55Z` (Cycle #241). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T19:23:45Z` (Cycle #246). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2751 enriched items)
+## Domain: `algebra_complexity_coding_info` (2752 enriched items)
 
+- **`ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `turan-even-mod3`, `ym-d4-zero-margin-alln-osfp-infvol-su11dk-sym-v24-z2l-mc` | Detail: `enriched/problems/ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1.json`
 - **`mo-264952`** (`pending` / `disproof`, 2026-12-05) — Do all fields with internal absolute values arise as ordered fields or like $\mathbb{C}$ from them?
   - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `analytic-slice-partition-rank-separations-finite-fields`, `hyperplane-arrangement-traversal-certificates`, `respaldo-lean-gaussian-field` | Detail: `enriched/problems/mo-264952.json`
   - Lean: `theorem main :     ∀ (F : Type) [Field F] (E : Subring F) [LinearOrder E] [IsOrderedRing E] (abs : F → E),       E ≠ ⊤ →       (∀ x : E, 0 ≤ x → abs (x : F) = x) →       (∀ z : F, `
@@ -60,12 +62,11 @@ Updated `2026-12-05T18:31:55Z` (Cycle #241). Each entry includes the Lean 4 theo
 - **`mo-307910`** (`pending` / `proof`, 2026-12-05) — A variant of the optimal transport
   - Repos: `optimal-transport-sinkhorn-geometry`, `harmonic-uncertainty-frame-geometry`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `openai-strassen-nine-fourths-certificates` | Detail: `enriched/problems/mo-307910.json`
   - Lean: `theorem main :     (∀ (a b c d x : ℝ), a < b → c < d → x ∈ Icc a b → x ∈ Icc c d →       feasible a b c d x (comonotone a b c d x) ∧       ∀ r : Row, feasible a b c d x r →        `
-- **`mo-223312`** (`pending` / `proof`, 2026-12-05) — Capacity of a channel with random phase rotation
-  - Repos: `nine-fourths-phase-certificates`, `gaussian-steering-analytic-saturation-and-chsh`, `shannon-capacity-polar-haemers-schrijver-gaps`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-223312.json`
-  - Lean: `theorem main :     (∀ A : ℝ, Tendsto (fun u : ℝ => detectionBound A u / u ^ 4) atTop (𝓝 1)) ∧     (∀ p q : ℝ, 0 < q → q < 1 →       Tendsto (fun η : ℝ => binaryMutualInformation p `
 
-## Domain: `analytic_number_theory_arithmetic` (1717 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1718 enriched items)
 
+- **`ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `turan-even-mod3`, `ym-d4-zero-margin-alln-osfp-infvol-su11dk-sym-v24-z2l-mc` | Detail: `enriched/problems/ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1.json`
 - **`mo-434049`** (`pending` / `proof`, 2026-12-05) — The spectrum of the Banach algebra of certain arithmetic functions under Dirichlet convolution
   - Repos: `functional-numradius-mercer-banach-lp`, `functional-operator-fredholm-geometry`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-434049.json`
   - Lean: `theorem main : ∀ s : ℂ,     (∃ e : Polydisk ≃ₜ WeakDual.characterSpace ℂ (D s),       ∀ z f, e z f = ∑' n : ℕ+, (coordinates s f n) * monomial z n) ∧     Function.Injective (WeakDu`
@@ -118,12 +119,11 @@ Updated `2026-12-05T18:31:55Z` (Cycle #241). Each entry includes the Lean 4 theo
 - **`mo-479364`** (`pending` / `proof`, 2026-12-05) — Algebraic groups and formal group laws in characteristic p
   - Repos: `lie-algebra-trainability-certificates`, `classical-lie-gauge-matching-chasm`, `extensive-form-nfce-sharp-gap-and-hardness`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-479364.json`
   - Lean: `theorem main : ∀ (p : ℕ) [Fact p.Prime], ¬ ∃ (a b : (ZMod p)[X])     (n : Polynomial ((ZMod p)[X])), a.eval 0 ≠ 0 ∧ b.eval 0 ≠ 0 ∧     (1 - C X - X) * n = C a * b.map C`
-- **`mo-478309`** (`pending` / `proof`, 2026-12-05) — Property of parallel translation in Green and Wu, "On the subharmonicity and plurisubharmonicity of geodesically convex functions"
-  - Repos: `curve-isoperimetric-csf-geometry`, `quantum-entropic-metric-geometry`, `convex-variational-ball-geometry`, `point-span-tangent-absorption` | Detail: `enriched/problems/mo-478309.json`
-  - Lean: `theorem main : ∀ {A B P : Type*} [TopologicalSpace A] [CompactSpace A]     [TopologicalSpace B] [CompactSpace B] [PseudoMetricSpace P]     (F : A × B × ℝ → P) (g : A → P), Continuo`
 
-## Domain: `erdos_combinatorics_graphs` (1261 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1262 enriched items)
 
+- **`Erdos19.erdos_19.variants.large_n.R1.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-05) — Step H2 of Erdos19.erdos_19.variants.large_n.R1.H1.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos19.erdos_19.variants.large_n.R1.H1.R1.H2.R1.H2.json`
 - **`Erdos470.erdos_470.parts.i.R2.H2.R3.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Erdos470.erdos_470.parts.i.R2.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos470.erdos_470.parts.i.R2.H2.R3.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3
@@ -175,8 +175,6 @@ Updated `2026-12-05T18:31:55Z` (Cycle #241). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     (∀ n : ℕ, 0 < n → ∀ x : ZMod n,       Nat.card {y : ZMod n // PowAdj x y} =         (∑ d ∈ n.divisors.filter (addOrderOf x ∣ ·), d.totient) + addOrderOf x -     `
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R1.H1.R1.H4.R41.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R1.H1.R1.H4
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R1.H1.R1.H4.R41.H1.json`
-- **`oeis-a327234.R1.H2`** (`step` / `proof`, 2026-12-05) — Step H2 of A327234: Smallest BII-number of a set-system with cut-connectivity n.
-  - Repos: `connectivity-switching-matroid-certificates-v2`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/oeis-a327234.R1.H2.json`
 
 ## Domain: `general` (1010 enriched items)
 
