@@ -1,0 +1,36 @@
+{
+  "id": "mo-374511",
+  "title": "Two questions on asymptotic expansion of confluent hypergeometric functions for real variable $x, |x| \\to \\infty$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374511",
+  "module": "OMAStatements.S_mo_374511",
+  "file": "statements/mo-374511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking into the asymptotic expansion for confluent hypergeometric function $_1F_1(a;b;z) \\equiv M(a;b;z)$ and I've two quick questions regarding its asymptotic behavior for real values $x,$ i.e. I'm interested in the asymptotic behavior of $_1F_1(a;b;x) \\equiv M(a;b;x), x \\in \\mathbb{R}, x \\to \\infty.$\n\nA comment on notation: Below $M(a;b;z), \\textbf{M}(a;b;z)$ are indeed different and they're related by $M(a;b;z) = \\Gamma(b) \\textbf{M}(a;b;z), \\Gamma(.)$ denoting the Gamma function, link below.\n\n(1) From this link, it seems $M(a;b;z) \\sim e^{z}z^{a-b} \\frac{\\Gamma(b)}{\\Gamma(a)}, $ look at the part \"§13.2(iv) Limiting Forms as $z \\to \\infty.$\" which states $\\textbf{M}(a;b;z) \\sim e^{z}z^{a-b}/\\Gamma(a)$ and also the equation 13.2.4 which states $M(a;b;z) = \\Gamma(b) \\textbf{M}(a;b;z)$. I've not seen this exact expression elsewhere, so I'd like to check if it's correct, where $f(z) \\sim g(z)$ means $\\frac{f(z)}{g(z)} \\to 1, |z| \\to \\infty.$ Do you know any other reference that cites this asymptotic result?\n\n(2) Next, if true, is the asymptotic formula $M(a;b;z) \\sim e^{z}z^{a-b} \\frac{\\Gamma(b)}{\\Gamma(a)}, |z| \\to \\infty$ uniform w.r.t. real $z=x \\in \\mathbb{R}?$ (or better …",
+  "lean": "theorem main :\n    Tendsto (fun x : ℝ => M 1 2 x /\n        (Real.exp x * x ^ ((1 : ℝ) - 2) * (Real.Gamma 2 / Real.Gamma 1))) atTop (𝓝 1) ∧\n    Tendsto (fun x : ℝ => M 1 2 x /\n        (Real.exp x * x ^ ((1 : ℝ) - 2) * (Real.Gamma 2 / Real.Gamma 1))) atBot atBot ∧\n    ¬ Tendsto (fun x : ℝ => M 1 2 x /\n        (Real.exp x * x ^ ((1 : ℝ) - 2) * (Real.Gamma 2 / Real.Gamma 1))) (cocompact ℝ) (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-374511",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-374511.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:53.701345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-393711",
+  "title": "Free vector space on a filtered limit",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393711",
+  "module": "OMAStatements.S_mo_393711",
+  "file": "statements/mo-393711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Set{Set}\\DeclareMathOperator\\Vect{Vect}\\DeclareMathOperator\\Coalg{Coalg}\\DeclareMathOperator\\ProVect{ProVect}\\DeclareMathOperator\\prolim{prolim}\n$Let $K$ be a field and $F: \\Set \\to \\Vect_K$ the free $K$-vector space functor, which naturally lifts to a functor\n$\\bar{F}: \\Set \\to \\Coalg_K$, where $\\Coalg_K$ is the category of cocommutative coalgebras over $K$.\n\nQuestion: Does the functor $\\bar{F}: \\Set \\to \\Coalg_K$ preserve filtered limits?\n\nI will give some remarks to address this question:\n\nLet $I$ be a filtered category and $X: I^\\text{op} \\to \\Set$ a functor.\nI ask if the coalgebra $\\bar{F}(\\lim(X))$ is the limit of the functor $ \\bar{F} \\circ X : I^\\text{op} \\to \\Set \\to \\Coalg_K$\nin the category of cocommutative coalgebras over $K$.\n\nTherefore I will explain how to construct the filtered limit in the category of cocommutative coalgebras over $K$:\n\nLet $\\ProVect_K$ be the category of pro-vector spaces over $K$, which are formal filtered diagrams of vector spaces.\nThere is a natural embedding $\\Vect_K \\subset \\ProVect_K$ considering a vector space as the constant filtered diagram.\nThis embedding preserves finite limits but does not preserve filtered …",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] (I : Type v) [Category.{s} I] [IsFiltered I]\n    (X : Iᵒᵖ ⥤ Type w) (c : Cone X) (hc : IsLimit c)\n    (A : Type t) [AddCommGroup A] [Module K A] [Coalgebra K A]\n    (hcomm : ∀ a : A, (TensorProduct.comm K A A) ((Coalgebra.comul : A →ₗ[K] A ⊗[K] A) a) =\n      (Coalgebra.comul : A →ₗ[K] A ⊗[K] A) a)\n    (p : (i : Iᵒᵖ) → A →ₗ[K] (X.obj i →₀ K))\n    (hp : ∀ i, IsMapToFree (p i))\n    (hnat : ∀ {i j : Iᵒᵖ} (f : i ⟶ j),\n      (push (K := K) (fun x : X.obj i => X.map f x)).comp (p i) = p j),\n    ∃! q : A →ₗ[K] (c.pt →₀ K), IsMapToFree q ∧\n      ∀ i : Iᵒᵖ, (push (K := K) (fun x : c.pt => c.π.app i x)).comp q = p i",
+  "solution": {
+    "problem_id": "mo-393711",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175492",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:28:52.637603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:01:56Z"
+}

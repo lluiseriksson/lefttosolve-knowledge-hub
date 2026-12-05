@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a302985",
+  "title": "A302985: Number of ordered pairs (x, y) of nonnegative integers such that n - 2^x - 3*2^y has the form u^2 + 2*v^2 with u and v integers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A302985",
+  "module": "OMAStatements.S_oeis_a302985",
+  "file": "statements/oeis-a302985.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a302985.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n > 3. · This is equivalent to the author's conjecture in A302983. We have verified a(n) > 0 for all n = 4...6*10^9.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 < n → ∃ x y u v : ℕ, 2 ^ x + 3 * 2 ^ y + u ^ 2 + 2 * v ^ 2 = n",
+  "solution": {
+    "problem_id": "oeis-a302985",
+    "handle": "elliptic1",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175431",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T04:28:51.168814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:01:57Z"
+}

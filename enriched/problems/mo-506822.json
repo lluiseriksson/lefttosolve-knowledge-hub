@@ -1,0 +1,36 @@
+{
+  "id": "mo-506822",
+  "title": "Reverse Mathematics and a weak version of Cousin's lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506822",
+  "module": "OMAStatements.S_mo_506822",
+  "file": "statements/mo-506822.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506822.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cousin's lemma (for the unit interval) is the statement that for any $\\Psi: [0,1]\\rightarrow \\mathbb{R}^+$, there are $x_0, \\dots, x_k \\in [0,1]$ such that $\\cup_{i\\leq k} B(x_i, \\Psi(x_i))$ covers $[0,1]$.\n\nAs shown here, ATR$_0$ proves Cousin's lemma if the functions $\\Psi$ are restricted to effectively Baire 2 functions, i.e. given by a double sequence of continuous functions. The latter condition also makes things expressible in the language of second-order arithmetic.\n\nNow consider the following weaker version of Cousin's lemma:\n\nVitali's principle is the statement that for any $\\Psi: [0,1]\\rightarrow \\mathbb{R}^+$ and $\\epsilon >0$, there are $x_0, \\dots, x_k\\in [0,1]$ such that $\\cup_{i\\leq k} B(x_i, \\Psi(x_i))$ has measure at least $1-\\epsilon$.\n\nCan ACA$_0$ prove Vitali's principle restricted to effectively Baire 2 functions?\n\nCan ACA$_0$ prove Vitali's principle restricted to $\\Psi$ with an arithmetical graph?",
+  "lean": "theorem main :\n    ∀ Ψ : ℝ → ℝ, (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < Ψ x) →\n      ∃ t : Finset ℝ, (↑t ⊆ Set.Icc (0 : ℝ) 1) ∧\n        Set.Icc (0 : ℝ) 1 ⊆ ⋃ x ∈ t, Metric.ball x (Ψ x)",
+  "solution": {
+    "problem_id": "mo-506822",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180026",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:55:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:01:51Z"
+}

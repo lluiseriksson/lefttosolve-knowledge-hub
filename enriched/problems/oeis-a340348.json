@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a340348",
+  "title": "A340348: Add the two terms of the first pair of integers to produce b(1); add the two terms of the second pair of integers to produce b(2);",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A340348",
+  "module": "OMAStatements.S_oeis_a340348",
+  "file": "statements/oeis-a340348.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a340348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is the lexicographically earliest sequence of distinct integers > 0 with this property. The sequence is conjectured to be a permutation of the integers > 0.",
+  "lean": "theorem main : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ m : ℕ, 0 < m → ∃ i, a i = m",
+  "solution": {
+    "problem_id": "oeis-a340348",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/oeis-a340348.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T04:27:17.622107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:00Z"
+}

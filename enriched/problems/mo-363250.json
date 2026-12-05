@@ -1,0 +1,36 @@
+{
+  "id": "mo-363250",
+  "title": "Getting more out of Minkowski's convex body theorem in the case of non-convex bodies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363250",
+  "module": "OMAStatements.S_mo_363250",
+  "file": "statements/mo-363250.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem. In number theory one generally proves the finiteness of the Picard group of a number field using Minkowski's convex body theorem. The actual body $S_p$ of interest in the proof, depending on some parameter $p$, is symmetric but not convex. We proceed by isolating the largest symmetric convex subset $C$ of $S_p$. The result is a worse bound on the $p$ for which we can find non-zero lattice points in $S_p$, than if we were allowed to apply Minkowski to $S_p$ instead of $C$.\n\nQuestion. Are there general techniques to get better results than such a 'wasteful' application of Minkowski's theorem for symmetric but non-convex bodies? With general I mean applicable to some lattices and bodies, but not necessarily to the above problem.\n\nThe case I am particularly interested in is asymptotic: I have for every dimension $d$ a lattice $\\Lambda_d$ and a symmetric body $S_d$ such that $\\log(\\text{vol}(S_d)/\\text{det}(\\Lambda_d))=\\Theta(d^2)$ and want to find a $d$ and a non-zero lattice point in $\\Lambda_d\\cap S_d$.",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]\n    [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (L : AddSubgroup E) [Countable L]\n    (F s : Set E), IsAddFundamentalDomain L F μ → (∀ x ∈ s, -x ∈ s) → Convex ℝ s →\n    μ F * 2 ^ Module.finrank ℝ E < μ s → ∃ x ≠ 0, ((x : L) : E) ∈ s",
+  "solution": {
+    "problem_id": "mo-363250",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-363250.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:27.531124+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:04Z"
+}

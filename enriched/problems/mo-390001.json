@@ -1,0 +1,36 @@
+{
+  "id": "mo-390001",
+  "title": "Is the restriction of an injective sheaf on a closed subscheme still injective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390001",
+  "module": "OMAStatements.S_mo_390001",
+  "file": "statements/mo-390001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Noetherian scheme, and let $i:Z\\to X$ be the inclusion of a closed subscheme $Z$. Let $\\mathcal{I}$ be an injective sheaf of modules on $X$.\n\nQuestion. Is $i^*\\mathcal{I}$ still an injective sheaf on $Z$?\n\nThe difficulty seems to lie in the fact that $Z$ is closed: I do not know whether $i^*$ has a left-adjoint (and if yes, whether it is an extension by zero).",
+  "lean": "theorem main :\n    ¬ ∀ (X Z : Scheme.{0}) [IsNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i]\n        (I : X.Modules) [Injective I],\n      Injective ((Scheme.Modules.pullback i).obj I)",
+  "solution": {
+    "problem_id": "mo-390001",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-390001.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:27:00.268169+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:01Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-363036",
+  "title": "Can Schauder's fixed point theorem apply to a metric space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363036",
+  "module": "OMAStatements.S_mo_363036",
+  "file": "statements/mo-363036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading the existence proof of Mean Field Game equation, which is a coupled system of Hamilton-Jacobi-Bellman equation and Fokker-Planck equation, see page 42 of the paper here. The idea is to obtain a fixed point of a continuous mapping $\\Psi: S \\mapsto S$. The space $S$ is given by $C([0, T], \\mathcal P(\\mathbb T))$, where $P(\\mathbb T))$ is Wasswerstein metric space. \nThe proof is closed up with Schauder's FPT, which is usually applied for Banach space. I am not sure this generalization can be found in any literature?",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : MetricSpace X), Nonempty X ∧\n      IsCompact (Set.univ : Set X) ∧ ∃ f : X → X, Continuous f ∧ ∀ x, f x ≠ x",
+  "solution": {
+    "problem_id": "mo-363036",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-363036.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:26.033609+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:05Z"
+}

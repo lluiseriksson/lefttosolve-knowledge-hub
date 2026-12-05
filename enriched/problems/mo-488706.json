@@ -1,0 +1,36 @@
+{
+  "id": "mo-488706",
+  "title": "Closed form expression for the enumeration of permutations with no fixed points and only nontrivial intervals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488706",
+  "module": "OMAStatements.S_mo_488706",
+  "file": "statements/mo-488706.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488706.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_n$ be the number of permutations $\\pi$ of $[n]=\\{1,2,\\ldots,n\\}$ such that $\\pi(i)\\neq i$ for all $i \\in [n]$ and $|\\pi(i+1) - \\pi(i)| > 1$ for all $i \\in [n-1]$. So $A_n$ counts the permutations with no fixed points and only nontrivial intervals (you can read here about that). Can a recurrence relation or closed form be found for $A_n$?\n\nThe sequence for the $A_n$ is A288208, and there are various codes proposed to compute it, but there isn't a closed form expression. This post inspired the sequence.\n\nI posted the question on MSE, but got no answer.",
+  "lean": "theorem main : ∀ n : ℕ, (count n : ℤ) =\n    ∑ t ∈ (patterns n).powerset, (-1 : ℤ) ^ t.card * weight (t.biUnion id)",
+  "solution": {
+    "problem_id": "mo-488706",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175387",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:28:46.151196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:01:59Z"
+}

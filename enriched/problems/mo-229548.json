@@ -1,0 +1,36 @@
+{
+  "id": "mo-229548",
+  "title": "How small can a set system containing a large subset of every set be?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/229548",
+  "module": "OMAStatements.S_mo_229548",
+  "file": "statements/mo-229548.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229548.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $1>c>0$. Consider the set $[n]=\\{1,2,\\ldots,n\\}$ and the set of all subsets of this set which we'll denote as $2^{[n]}$. Let $S \\subseteq 2^{[n]}$ be a set system such that for every non-empty set $A \\in 2^{[n]}$ there exists a set $A' \\in S$ such that $A' \\subseteq A$ and $|A'| > c |A|$. How small can $|S|$ be?\n\nAdded: The \"obvious\" construction of such a set system $S$ is obtained by taking all subsets of size at most $cn$. For $c<1/2$, this gives\n$$|S| = \\sum_{i=1}^{cn} \\pmatrix{n \\\\ i}= 2^{nH(c)-\\log_2(n)/2 +O(1)}$$\nwhere $H(c)=c\\log_2(1/c)+(1-c) \\log_2(1/(1-c)).$ \n\nCan we do better?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (c : ℝ), 0 < c → c < 1 / 2 →\n      ∃ S : Finset (Finset (Sum (Fin n) (Fin n))),\n        (∀ A : Finset (Sum (Fin n) (Fin n)), A.Nonempty →\n          ∃ B : Finset (Sum (Fin n) (Fin n)),\n            B ∈ S ∧ B ⊆ A ∧ c * (A.card : ℝ) < (B.card : ℝ)) ∧\n        S.card ≤ 2 ^ (n + 1)",
+  "solution": {
+    "problem_id": "mo-229548",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175548",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T04:31:42.614296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:01:55Z"
+}

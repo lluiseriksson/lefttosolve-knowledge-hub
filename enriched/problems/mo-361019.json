@@ -1,0 +1,37 @@
+{
+  "id": "mo-361019",
+  "title": "Question about polynomials in $\\mathbb{C}[x, y, z]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361019",
+  "module": "OMAStatements.S_mo_361019",
+  "file": "statements/mo-361019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What can be said about pairs of polynomials $P, Q\\in\\mathbb{C}[x, y, z]$, such that $\\frac{\\partial P}{\\partial y}\\frac{\\partial Q}{\\partial z} - \\frac{\\partial P}{\\partial z}\\frac{\\partial Q}{\\partial y}\\in\\mathbb{C}[x]$?\n\nI am interested in examples of such $P, Q$.\n\nThe similar question can be asked if we replace $\\mathbb{C}[x]$ with any field $F$ of characteristic zero and $\\mathbb{C}[x, y, z]$ with $F[y, z]$.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (a b : R), ∃ P Q : Plane R,\n    P = MvPolynomial.X 0 + MvPolynomial.C a * MvPolynomial.X 1 ^ 2 ∧\n    Q = MvPolynomial.X 1 + MvPolynomial.C b * P ^ 2 ∧\n    jacobian P Q = MvPolynomial.C 1",
+  "solution": {
+    "problem_id": "mo-361019",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-361019.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:22.173034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:05Z"
+}

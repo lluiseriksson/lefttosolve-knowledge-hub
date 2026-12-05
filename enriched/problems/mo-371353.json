@@ -1,0 +1,37 @@
+{
+  "id": "mo-371353",
+  "title": "Arrangement of subspaces over finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/371353",
+  "module": "OMAStatements.S_mo_371353",
+  "file": "statements/mo-371353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to find out what is already known about the following setup.\n\nLet $V$ be an $n$-dimensional vector space over a finite field $F_q$ (I'm mostly interested in the case where $q$ is prime), and let $V_1, V_2, \\ldots, V_k$ be proper linear subspaces of $V$ such that the following hold:\n\n• $\\bigcup\\limits_{i=1}^k V_i = V$ (the $V_i$ cover $V$),\n\n• $V_i\\not\\subset \\bigcup\\limits_{j\\neq i} V_j$ (the cover doesn't have a subcover), and\n\n• $\\bigcap\\limits_{i=1}^k V_i = \\{0\\}$ (the cover isn't lifting a cover from a quotient of $V$).\n\nFor example, one can always take $\\{V_i\\}$ to be the collection of all 1-dimensional subspaces of $V$, in which case $k= |\\mathbb{P}(V)| = \\frac{q^n - 1}{q-1}$. If $n=2$, this is the only choice of $k$ and of $\\{V_i\\}$.\n\nFor a different example, if $q=2$ and $k=4$, then $n= 4$ is impossible, as one can check. However, $n= 3$ is possible, and there is one cover with $\\dim V_1 = \\dim V_2 = \\dim V_3 = 2$, $\\dim V_4 = 1$ and another with $\\dim V_1 = \\dim V_2 = 2$, $\\dim V_3 = \\dim V_4 = 1$. If $V$ is spanned by $x, y, z$, then these correspond to $V_1 = <x, y>$, $V_2 = <x, z>$, $V_4 = <x+y+z>$, and $V_3=<y,z>$ or $V_3 = <y+z>$. These are \"essentially\" …",
+  "lean": "theorem main :\n    IsIrredundantCover ![Submodule.span (ZMod 2) {x, y}, Submodule.span (ZMod 2) {x, z},\n      Submodule.span (ZMod 2) {y, z}, Submodule.span (ZMod 2) {x + y + z}] ∧\n    IsIrredundantCover ![Submodule.span (ZMod 2) {x, y}, Submodule.span (ZMod 2) {x, z},\n      Submodule.span (ZMod 2) {y + z}, Submodule.span (ZMod 2) {x + y + z}]",
+  "solution": {
+    "problem_id": "mo-371353",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-371353.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:44.582403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:02Z"
+}

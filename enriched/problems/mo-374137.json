@@ -1,0 +1,36 @@
+{
+  "id": "mo-374137",
+  "title": "Linearly dependent vector fields not spanned by fewer continuous vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374137",
+  "module": "OMAStatements.S_mo_374137",
+  "file": "statements/mo-374137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to the question https://math.stackexchange.com/questions/3845080/linearly-dependent-vector-fields-that-are-not-spanned-by-fewer-continuous-vect, which attracted very little attention.\n\nConsider the vector fields $w_1(p)=(a,b,0,0)$, $w_2(p)=(0,0,a,b)$, $w_3(p)=(c,0,d,0)$, $w_4(p)=(0,c,0,d)$ in $\\mathbb{C}^4$, where the coordinates of a point are given by $p=(a,b,c,d) \\in \\mathbb{C}^4$. It is easy to see that these fields are linearly dependent at each point (in fact, they are also $\\mathbb{C}[a,b,c,d]$-linearly dependent when seen as elements of a module).\n\nHowever, I suspect that there are no three continuous vector fields $v_1, v_2, v_3$ such that $w_i(p) \\in \\langle v_1(p), v_2(p), v_3(p) \\rangle$ for all $p \\in \\mathbb{C}^4$ and all $i \\in \\{1,2,3,4\\}$. Note that I allow for $v_1, v_2, v_3$ to vanish at some points, if this is needed. Are there general techniques to prove such things?\n\nI've tried -as in the linked question- studying the vector bundle that they generate outside the singularities. Notice that the span of $w_1, w_2, w_3, w_4$ outside of the planes $\\Pi_1:=\\{p \\in \\mathbb{C}^4: a=b=0\\}$ and $\\Pi_2:=\\{p \\in \\mathbb{C}^4: c=d=0\\}$ is …",
+  "lean": "theorem main : ∀ a b c d : ℂ,\n    ¬ LinearIndependent ℂ (w a b c d) ∧\n    (¬ (a = 0 ∧ b = 0) → ¬ (c = 0 ∧ d = 0) →\n      Module.finrank ℂ (Submodule.span ℂ (Set.range (w a b c d))) = 3)",
+  "solution": {
+    "problem_id": "mo-374137",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-374137.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:46.071293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:02Z"
+}

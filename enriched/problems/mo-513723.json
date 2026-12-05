@@ -1,0 +1,36 @@
+{
+  "id": "mo-513723",
+  "title": "Conjectured complete asymptotic expansion for $\\sum_{i=1}^n \\sin^{mi}(i\\pi/n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/513723",
+  "module": "OMAStatements.S_mo_513723",
+  "file": "statements/mo-513723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been investigating the asymptotic behavior of the trigonometric sum\n$$ S_m(n) = \\sum_{i=1}^n \\sin^{mi}\\left(\\frac{i\\pi}{n}\\right) $$\nas $n \\to \\infty$ for a fixed integer $m \\ge 1$.\n\nThrough extensive computational experiments, exact rational arithmetic extraction of coefficients, and pattern matching, I arrived at a complete, exact conjectural form for the full asymptotic expansion.\n\nThe expansion naturally splits into two distinct contributions: an expansion in integer powers of $1/n$ and an expansion in fractional powers of $1/n$.\n\nFor fixed $m \\in \\mathbb{N}$, $$\n$$\n\\begin{aligned}\n\\sum_{i=1}^{n}\n\\sin^{mi}\\left(\\frac{i\\pi}{n}\\right)\n\\sim{}&\n\\frac{2\\sqrt n}{\\sqrt\\pi}\n\\sum_{k=0}^{\\infty}\n\\frac{1}{m^{k+\\frac12}n^k}\n\\sum_{j=0}^{k}\n\\frac{\\left(k+\\frac12\\right)_{2j}}{2\\pi^{2j}} \\\\\n&\\times\n[x^{-k}]_{x=\\infty}\n\\Bigg\\{\n\\,\n[y^j]_{y=0}\n\\frac{\n\\sqrt{x}\\Gamma\\left(\\frac{x}{4}+\\frac12\\right)\n\\Gamma\\left(\\frac{x}{4}+1\\right)\n}{\n\\Gamma\\left(\\frac{x}{4}+1+\\mathrm{i}\\sqrt y\\right)\n\\Gamma\\left(\\frac{x}{4}+1-\\mathrm{i}\\sqrt y\\right)\n}\n\\Bigg\\} \\\\[2mm]\n&+\n\\sum_{i=1}^{\\infty}\n\\sum_{j=0}^{\\infty}\n[z^{2j}]_{z=0}\n\\left(\\frac{\\sin z}{z}\\right)^{mi}\n\\frac{(\\pi …",
+  "lean": "theorem main : ∃ A : ℕ → ℕ → ℝ,\n    (∀ j K : ℕ, Tendsto (fun x : ℝ =>\n      x^K * (gammaMoment j x - ∑ k ∈ Finset.range (K+1), A k j / x^k))\n      atTop (nhds 0)) ∧\n    ∀ m : ℕ, 1 ≤ m → ∀ J : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ,\n      ∀ n : ℕ, N ≤ n → |sineSum m n - center A m n J - endpoint m n J| ≤\n        C / ((n : ℝ)^J * Real.sqrt n)",
+  "solution": {
+    "problem_id": "mo-513723",
+    "handle": "samuelkahessay",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179982",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:55:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:01:52Z"
+}

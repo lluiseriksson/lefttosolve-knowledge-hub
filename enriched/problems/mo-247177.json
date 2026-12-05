@@ -1,0 +1,37 @@
+{
+  "id": "mo-247177",
+  "title": "The zeta function of a finite category determines the finite category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247177",
+  "module": "OMAStatements.S_mo_247177",
+  "file": "statements/mo-247177.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247177.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In https://arxiv.org/pdf/1203.6133v3.pdf Kazunori Noguchi defines the zeta function for a finite category. It function is analogal to the Ihara zeta function of a graph. In http://emis.u-strasbg.fr/journals/EJC/Volume_16/PDF/v16i1r84.pdf says that there exist some cases when the ihara zet function determines the graph. My question is if there are a similar result about the Nouguchi's zeta function?.",
+  "lean": "theorem main : ∀ (C : Type) [SmallCategory C] [FinCategory C]\n    (D : Type) [SmallCategory D] [FinCategory D],\n    zeta C = zeta D → Nonempty (C ≌ D)",
+  "solution": {
+    "problem_id": "mo-247177",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175545",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:31:43.706582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:01:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-368318",
+  "title": "Integral convergence with two sequences of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368318",
+  "module": "OMAStatements.S_mo_368318",
+  "file": "statements/mo-368318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across this theorem just stated but has not proved and marked by 'it is easy to see'.\n\nTheorem If $u_m$ and $v_m$ converges to $u$ and $v$ in $L^2([0,T];H^1(\\Omega))$ weakly and $L^2([0,T];L^2(\\Omega))$ strongly, then for $w\\in C(\\overline{[0,T]\\times \\Omega})$,\n$$\\int_{0}^{T}\\int_\\Omega v_mwu_mdxdt\\xrightarrow[m\\rightarrow \\infty]{} \n \\int_{0}^{T}\\int_\\Omega vwudxdt$$\nwhere $\\Omega\\subset \\mathbb{R}^n$ and $f\\in L^2([0,T];L^2(\\Omega))$ means that $$\\int_{0}^T\\|f(t)\\|^2_{L^2(\\Omega)}dt<\\infty$$\nand\n$$\\int_{0}^T\\|f(t)\\|^2_{L^2(\\Omega)}dt=\\int_{0}^{T} \\int_\\Omega |f(t,x)|^2dxdt.$$ And we use analogous definition for $L^2([0,T];H^1(\\Omega))$.\n\nThe books says it is easy to see but I cannot come up with any useful tool to prove this. I guess the peculiar definition of $L^2([0,T],L^2(\\Omega))$ would not be big matter. Does anybody know any idea on it?\n\nI thought it is better to add the book where I saw this theorem. The question I asked is refined version of this following theorem.\n\nThe title of this book is 'Navier-Stokes Equations Theory and Numerical Analysis' written by Roger Temam. And it is page 289.",
+  "lean": "theorem main : (∀ {X : Type} [MeasurableSpace X] (μ : Measure X) (w : X → ℝ),\n    AEStronglyMeasurable w μ →\n    (∃ C : ℝ, ∀ᵐ x ∂μ, ‖w x‖ ≤ C) →\n    ∀ (u v : ℕ → Lp ℝ 2 μ) (u₀ v₀ : Lp ℝ 2 μ),\n      Tendsto u atTop (𝓝 u₀) → Tendsto v atTop (𝓝 v₀) →\n      Tendsto (fun n => ∫ x, v n x * w x * u n x ∂μ) atTop\n        (𝓝 (∫ x, v₀ x * w x * u₀ x ∂μ))) ∧\n    (∃ u : ℕ → ℝ → ℝ, (∀ n, ContDiff ℝ ⊤ (u n)) ∧\n      (∀ n, Integrable (fun x => (u n x)^2) ∧\n        Integrable (fun x => (deriv (u n) x)^2) ∧\n        Integrable (fun x => Real.exp x * (u n x)^2)) ∧\n      Tendsto (fun n => ∫ x, (u n x)^2) atTop (𝓝 0) ∧\n      Tendsto (fun n => ∫ x, (deriv (u n) x)^2) atTop (𝓝 0) ∧\n      ∃ c > 0, ∀ n, (∫ _t : ℝ in Set.Icc 0 1, ∫ x, Real.exp x * (u n x)^2) = c)",
+  "solution": {
+    "problem_id": "mo-368318",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-368318.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:38.449092+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:02:03Z"
+}
