@@ -1,0 +1,37 @@
+{
+  "id": "mo-221383",
+  "title": "Attainability of Global Optima In Optimal Control",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221383",
+  "module": "OMAStatements.S_mo_221383",
+  "file": "statements/mo-221383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a manifold $M$ and a set of smooth functions of one real variable $\\mathcal{A}$ and a 'control system' type first order differential equation:\n\n$\\frac{d x(t)}{dt} = F(x,u)$\n\none can consider the 'end-point map' $V_T:\\mathcal{A}\\rightarrow M$ which takes a control and sends it to the associated solution at time $T$.\n\nFurther given a smooth real valued function $J: M \\rightarrow [0,1]$ with a single optimum taking the value $1$ ,is there a general principle for determining if a given $G(w)=J(V_T(w))$ has, assuming that the system is controllable, no local optima in the space of controls? It is clear to me that it can have.\n\nOne important example is that of quantum control. In this example $M=SU(n)$, $\\mathcal{A}$ is some space of smooth functions (typically large or just taken as all smooth, bounded functions) the differential equation in equation is:\n\n$\\frac{d U_t}{dt}= (a + w(t)b)U_t$\n\nwhere $a,b$ generate $\\mathfrak{su}(n)$. In this case $J(U)=|Tr(U^{\\dagger}G)|^2$ for some $G\\in SU(n)$. Numerical evidence very strongly suggests that $J(V_T(w))$ never has local optima in these situations for $SU(4)$, but this seems very hard to prove. My attempts have all involved …",
+  "lean": "theorem main :\n    (∀ {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]\n      (F : A → B) (J : B → ℝ) (u : A),\n      (∀ s : Set A, s ∈ nhds u → F '' s ∈ nhds (F u)) →\n      {v | J (F v) ≤ J (F u)} ∈ nhds u → {z | J z ≤ J (F u)} ∈ nhds (F u)) ∧\n    (∀ u : ℝ → ℝ, Continuous u → ∀ t : ℝ,\n      HasDerivAt (position u) (u t) t ∧\n      HasDerivAt (altitude u) (climb (position u t)) t) ∧\n    (∀ x0 y0 X Y : ℝ, ∃ a b : ℝ, endpointFrom x0 y0 (affineControl a b) = (X, Y)) ∧\n    (∀ x y : ℝ, objective x y ≤ 1 ∧ (objective x y = 1 ↔ x = 0 ∧ y = -1)) ∧\n    (∀ x y r : ℝ, ¬ (x = 0 ∧ y = -1) → 0 ≤ r → r < 1 →\n      objective x y < objective (r * x) (r * (y + 1) - 1)) ∧\n    (objective (endpoint (fun _ => 0)).1 (endpoint (fun _ => 0)).2 = 1 / 2) ∧\n    (∀ u : ℝ → ℝ, Continuous u → (∀ t ∈ Set.Icc 0 1, -1 ≤ u t) →\n      objective (endpoint u).1 (endpoint u).2 ≤ objective (endpoint (fun _ => 0)).1 (endpoint (fun _ => 0)).2)",
+  "solution": {
+    "problem_id": "mo-221383",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175407#proofs/mo-221383.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:17:46.99452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398795",
+  "title": "A398795: Number of values 0 <= r < 2^n such that the trajectories of r and r+1 under the map f(x) = x/2 for x even, (7*x+1)/2 for x odd, sa",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A398795",
+  "module": "OMAStatements.S_oeis_a398795",
+  "file": "statements/oeis-a398795.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398795.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Relation to the 3x+1 problem: comparing this count with A398792 and A398794 singles out q = 3 as the only map in the family (q*x+1)/2 for which the difference of a consecutive pair neither grows nor shrinks on average, the expected multiplier being (1+q)/4. The three counts are not ordered by q: q = 7 gives a larger density than q = 5. Like A398792, this is not evidence for or against the Collatz conjecture.",
+  "lean": "theorem main :\n    (∀ q : ℕ, ∀ x y : ℚ, x ≠ y →\n      meanChange q x y = ((1 + (q : ℚ))/4) * (y-x) ∧\n      (meanChange q x y = y-x ↔ q = 3)) ∧\n    (∃ n : ℕ, 1 ≤ n ∧ mergingCount 5 n < mergingCount 7 n ∧\n      mergingCount 7 n < mergingCount 3 n)",
+  "solution": {
+    "problem_id": "oeis-a398795",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171551",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T02:11:07.225503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:24:00Z"
+}

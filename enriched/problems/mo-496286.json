@@ -1,0 +1,37 @@
+{
+  "id": "mo-496286",
+  "title": "Can we compute the Gaussian tail quickly with decent precision? (Former \"Is this logistic approximation to the Gaussian integral valid?\")",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496286",
+  "module": "OMAStatements.S_mo_496286",
+  "file": "statements/mo-496286.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496286.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The original text is below. I suggest the following edit and reopening:\n\nIn some practical applications there is a need to evaluate the antiderivative for the Gaussian function on the line quickly while super-duper precision is not required. What is the quickest algorithm you can suggest for that purpose that would work for any value of the argument and give some decent accuracy?\n\nThe following code snippet can be used to compute the Gaussian tail $G(x)=1-Erf(x)$, where\n$$\nErf(x)=\\frac 2{\\sqrt{\\pi}}\\int_0^x e^{-t^2}\\,dt\n$$ is the standard error function,\non $[0,+\\infty)$ so that the relative error for the proposed $g(x)\\approx G(x)$ is under 1% on the entire positive semi-axis. You still need to reflect to get the values for negative $x$ after that, which can be viewed as a slight drawback. The snippet uses 1 exponentiation, 11 multiplications/divisions, and 6 additions/subtraction for the main routine.\n\n [code] \nCan one do better in terms of speed, accuracy, or both?\n\nI believe that reaching the accuracy of 0.1% on the entire (semi-)axis\nwithout sacrificing the speed significantly may be quite challenging, but I'll be happy to be proved wrong.\n\nIf you find this reformulation …",
+  "lean": "theorem main : ∀ x : ℝ, 0 ≤ x → |fastTail x - tail x| ≤ tail x / 5000",
+  "solution": {
+    "problem_id": "mo-496286",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175293#proofs/mo-496286.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:11:06.990033+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:45Z"
+}

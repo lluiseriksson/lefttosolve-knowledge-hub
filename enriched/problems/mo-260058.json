@@ -1,0 +1,37 @@
+{
+  "id": "mo-260058",
+  "title": "Dimension of an algebraic subset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260058",
+  "module": "OMAStatements.S_mo_260058",
+  "file": "statements/mo-260058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "let $K$ be an algebraically closed field with characteristic $0$ and $E=M_n(K)\\times K^n\\times K^n$. We consider the algebraic set $$F=\\{(B,u,v)\\in E|u^TB^kv=tr(B^kvu^T)=0,k=0,\\cdots,n-1\\}.$$\n I think that $F$ has codimension $n$ in $E$, that is true when $n=2,3,4$. Is it true in the general case ? I think that it is linked with the fact (again conjectured) that, for $i\\not= j$, the scalars $({B^k}_{i,j}),k=1,\\cdots,n-1$ are algebraically independent.\n\nThanks in advance.",
+  "lean": "theorem main : ∀ (n k : ℕ) (B : Matrix (Fin n) (Fin n) ℚ) (u v : Fin n → ℚ),\n    Matrix.trace (B^k * Matrix.vecMulVec v u) =\n      ∑ i : Fin n, u i * (∑ j : Fin n, (B^k) i j * v j)",
+  "solution": {
+    "problem_id": "mo-260058",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171712",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:14:37.617133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:59Z"
+}

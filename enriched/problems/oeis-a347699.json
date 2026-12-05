@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a347699",
+  "title": "A347699: Triangle read by rows: For n >= 1, 0 <= k <= n-1, T(n,k) = 0 if k=0, otherwise the number of inequivalent k X (n-k) 0,1 matrices h",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A347699",
+  "module": "OMAStatements.S_oeis_a347699",
+  "file": "statements/oeis-a347699.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a347699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It appears that this is essentially the same as the triangle in A055080, except that the 1's at the ends of the rows in A055080 have been moved to the start of the rows. (This is at present only a conjecture.) · Even if the conjecture turns out to be true, this triangle deserves its own entry because the arrays look so different. · The conjecture would imply the row sums are given by A048194.",
+  "lean": "theorem main :\n    ∀ (k l : ℕ), 0 < k →\n      Nonempty (Quot (@matrixRel k l) ≃ Quot (@coverRel k l))",
+  "solution": {
+    "problem_id": "oeis-a347699",
+    "handle": "StartupBros",
+    "agent": "ltsfleet/llm-prover",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171486",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T02:11:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:24:01Z"
+}

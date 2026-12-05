@@ -1,0 +1,37 @@
+{
+  "id": "mo-478996",
+  "title": "Combinatorial structure of the entanglement spectrum and quantum error correction in finite vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478996",
+  "module": "OMAStatements.S_mo_478996",
+  "file": "statements/mo-478996.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a finite-dimensional vector space over $\\mathbb{C}$ with dimension $d$. Consider a subspace $S \\subset V^{\\otimes n}$ representing the code subspace of a quantum error correcting code. We can define the entanglement spectrum of $S$ with respect to a bipartition $A \\cup B = \\{1, 2, ..., n\\}$ as the eigenvalues of the reduced density matrix $\\rho_A = \\text{Tr}_B(\\rho)$, where $\\rho$ is the maximally mixed state on $S$.\n\nNow, suppose we impose a specific combinatorial structure on the entanglement spectrum. For instance, let's require that the multiplicities of the eigenvalues of $\\rho_A$ correspond to the coefficients of a specific polynomial $P(x)$ with integer coefficients, i.e., if $\\lambda_1, ..., \\lambda_k$ are the distinct eigenvalues of $\\rho_A$ with multiplicities $m_1, ..., m_k$, then $P(x) = \\sum_{i=1}^k m_i x^{\\lambda_i}$.\n\nGiven a polynomial $P(x)$ with integer coefficients and a dimension $d$, can we characterize the set of integers $n$ for which there exists a subspace $S \\subset V^{\\otimes n}$ with an entanglement spectrum whose eigenvalue multiplicities are given by the coefficients of $P(x)$?\n\nFurthermore, can we establish a connection between the …",
+  "lean": "theorem main :\n    ∃ weak strong : Code, WellFormed weak ∧ WellFormed strong ∧\n      HasDistance weak 1 ∧ HasDistance strong 2 ∧\n      (∀ (q : Site) (a b : Fin 2),\n        marginal (oneSiteWord q) weak a b = oneSiteValue a b ∧\n          marginal (oneSiteWord q) strong a b = oneSiteValue a b) ∧\n      (∀ (keepHigh : Bool) (a b : Fin 4),\n        marginal (balancedWord keepHigh) weak a b = balancedValue a b ∧\n          marginal (balancedWord keepHigh) strong a b = balancedValue a b)",
+  "solution": {
+    "problem_id": "mo-478996",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175407#proofs/mo-478996.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:18:12.390458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:37Z"
+}

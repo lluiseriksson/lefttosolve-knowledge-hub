@@ -1,0 +1,36 @@
+{
+  "id": "mo-361027",
+  "title": "is the Lyapunov exponent a continuous function of the invariant measure w.r.t weak-* topology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361027",
+  "module": "OMAStatements.S_mo_361027",
+  "file": "statements/mo-361027.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361027.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I hope for some relerant results for the following question:\nIs the lyapunov exponent continuous with respect to the measure?\nAssume $M$ is a manifold, $f$ is a diffeomorphism on $M$, $m$ is an invariant measure. Then we have the Lyapunov exponent. Fix $M$ and $f$,is the largest Lyapunov exponent continuous with respect to the weak-* topolpgy on the measure? Do we have any result regarding the linear cocycle?",
+  "lean": "theorem main : ∀ (E M : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] [Nontrivial E]\n    [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n    [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [MeasurableSpace M] [BorelSpace M]\n    [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]\n    [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]\n    (f : M ≃ M),\n    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f → ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f.symm →\n    Continuous (fun μ : {μ : ProbabilityMeasure M // Admissible (E := E) f μ} =>\n      ∫ x, topExponent (E := E) f x ∂(μ.val : Measure M))",
+  "solution": {
+    "problem_id": "mo-361027",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175347#proofs/mo-361027.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T14:15:08.184247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:43Z"
+}

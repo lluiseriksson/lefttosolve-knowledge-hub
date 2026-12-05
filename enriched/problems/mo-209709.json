@@ -1,0 +1,37 @@
+{
+  "id": "mo-209709",
+  "title": "Unique Nash equilibrium games",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/209709",
+  "module": "OMAStatements.S_mo_209709",
+  "file": "statements/mo-209709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Multicast network design game is a special case of a general network design game (http://www.cs.cornell.edu/home/kleinber/focs04-game.pdf) in which there is a target vertex $t$ and $n$ rational players. $i$-th player wants to connect $s_i$ vertex of an edge-weighted graph $G$ to target vertex $t$ with a path $p_i$ as cheaply as possible. A strategy for player $i$ can be any path connecting $s_i$ to $t$. The cost for player $i$ is $\\displaystyle \\sum_{e\\in p_i}\\frac{c(e)}{n(e)}$ where $n(e)$ is the number of players that use the edge $e$ in their chosen paths. A strategy profile $p$ is a vector of strategies of all players, $p=(p_0,\\ldots, p_{n-1})$. A strategy profile is Nash equilibrium if no player can change its strategy $p_i$ to $p_i'$ and improve its cost. The (social) cost of a strategy profile $p$ is the cost of the created network, i.e., the sum of the costs of all edges in the created network, which is, in turn, the sum of all players' costs. Note that in a multicast game an optimum social cost network forms a Steiner tree on the terminals $s_i$ and $t$ for $i=0,\\ldots,n-1$. \n\nI am interested into the price of stability, which is the ratio of the cost of the best Nash …",
+  "lean": "theorem main :\n    BestRatio triangle triangleCost (8/7) ∧\n    ∀ (n m : ℕ) (k : Fin n → ℕ) (a : Routes k m) (w : Fin m → ℝ) (r : ℝ),\n      (∀ e, 0 ≤ w e) → BestRatio a w r → 1 < r →\n      ∃ (v : Fin m → ℝ) (s : ℝ), (∀ e, w e ≤ v e) ∧ BestRatio a v s ∧ r < s ∧\n        (∀ q, Nash a v q → Nash a w q)",
+  "solution": {
+    "problem_id": "mo-209709",
+    "handle": "pq321",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175332#proofs/mo-209709.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T14:13:51.483286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:40Z"
+}

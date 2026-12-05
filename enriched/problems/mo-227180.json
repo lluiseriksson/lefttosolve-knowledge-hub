@@ -1,0 +1,36 @@
+{
+  "id": "mo-227180",
+  "title": "Iterative renormalizations of a rotation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/227180",
+  "module": "OMAStatements.S_mo_227180",
+  "file": "statements/mo-227180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Underlying job: I am trying to construct an adic representation of a rotation.) \n\nThe question involves an iterative construction. At step $n$, one constructs a partition $P_n$ of $(0,1)$ and a map $\\beta_n \\colon (0,1) \\to (0,1)$ (it could be clearer to use some indices: $\\beta_n \\colon (0,1)_n \\to (0,1)_{n+1}$). Roughly speaking this construction will allow to define a sequence of labels $P_n(x_n)$ of a point $x \\in (0,1)$, and the problem is to retrieve $x$ from this sequence.\n\n(n=1) Let $T_1$ be a rotation with irrational step $\\theta \\in (0,\\frac12)$ and define the interval $J=(1-\\theta,1)$. The integer $a= \\lfloor \\frac{1}{\\theta} \\rfloor -1 \\geq 1$ is the smallest integer such that $(0,1)$ is covered by $J$, $T_1(J)$, $\\ldots$, $T_1^{a+1}(J)$. \n\nOne has the periodic approximation of $T_1$ shown by the following tower decomposition with base $B=(a\\theta, 1) = J \\cup T_1^{a+1}(J)$: \n\nDenote by $P_1$ the partition of $(0,1)$ whose blocks can be seen in the picture: \n$$\nP_1 = \\bigl\\{J, T_1(J), \\ldots, T_1^a(J), (a\\theta, 1-\\theta)\\bigr\\}.\n$$\n\nThe orbits of this periodic approximation define an equivalence relation: each point in $x\\in J$ is glued with $T_1(x)$, $\\ldots$, …",
+  "lean": "theorem main : ∀ t : ℝ, Irrational t → 0 < t → t < 1/2 →\n  Set.InjOn (code t) (Set.Ioo 0 1)",
+  "solution": {
+    "problem_id": "mo-227180",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174064#proofs/mo-227180.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T02:31:45.748655+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:48Z"
+}

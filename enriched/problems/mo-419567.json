@@ -1,0 +1,36 @@
+{
+  "id": "mo-419567",
+  "title": "commutators and characters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419567",
+  "module": "OMAStatements.S_mo_419567",
+  "file": "statements/mo-419567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x$ be an element in a finite group and let $\\chi$ be an irreducible complex character of $G$. It is well-known that\n$$|\\chi(x)|^2=\\frac{\\chi(1)}{|G|}\\sum_{z\\in G}\\chi([x,z]).$$ The easiest proof I know is from Patrick Gallagher. There are various generalizations of this for products of commutators.\n\nI am wondering if there is an analogous generalization when the summation is NOT over commutators $[x,z]$ but over commutators $[x,z,z]$.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Fintype G] (n : ℕ), 0 < n →\n    ∀ (ρ : G →* Matrix (Fin n) (Fin n) ℂ),\n    (∀ U : Submodule ℂ (Fin n → ℂ), (∀ g v, v ∈ U → (ρ g).mulVec v ∈ U) → U = ⊥ ∨ U = ⊤) →\n    ∀ S : Set G, Subgroup.closure S = ⊤ →\n    (∃! P, projectorEquations ρ S P) ∧\n    ∀ P, projectorEquations ρ S P → ∀ x : G,\n      (Fintype.card G : ℂ)⁻¹ * (∑ z : G, (ρ ⁅⁅x,z⁆,z⁆).trace) =\n        ∑ pq : Four n × Four n, weight (ρ x) (ρ x⁻¹) pq.1 pq.2 * P pq.1 pq.2",
+  "solution": {
+    "problem_id": "mo-419567",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175293#proofs/mo-419567.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:10:33.310128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:24:03Z"
+}

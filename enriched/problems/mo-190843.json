@@ -1,0 +1,36 @@
+{
+  "id": "mo-190843",
+  "title": "Surjectivity of multiplication maps with respect to pullback",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/190843",
+  "module": "OMAStatements.S_mo_190843",
+  "file": "statements/mo-190843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a morphism $f: Y \\to X$ and a globally generated line bundle $\\mathcal L$ on $X$ such that $H^0(X,\\mathcal L) \\otimes H^0(X,\\mathcal L) \\to H^0(X,\\mathcal L \\otimes \\mathcal L)$ is surjective.\n\nWhich kind of assumptions on $Y,X,f$ and $\\mathcal L$ are sufficient to guarantee the same holds for $f^*\\mathcal L$, i.e.\n$H^0(Y,f^*\\mathcal L) \\otimes H^0(Y,f^*\\mathcal L) \\to H^0(Y,f^*\\mathcal L \\otimes f^*\\mathcal L)$\nis surjective?\n\nI am particularly interested in the case that $X$ is the projective space over a field, $f$ a closed immersion and $\\mathcal L = \\mathcal O(1)$.\n\nI know that it should be sufficient to require the embedding to be projectively normal in that case. Are there weaker assumptions?",
+  "lean": "theorem main : ∀ {k A B : Type*} [Field k] [CommRing A] [Algebra k A] [CommRing B] [Algebra k B]\n    (V V₂ : Submodule k A) (W W₂ : Submodule k B)\n    (hV : ∀ a ∈ V, ∀ b ∈ V, a*b ∈ V₂) (hW : ∀ a ∈ W, ∀ b ∈ W, a*b ∈ W₂)\n    (r : A →ₐ[k] B), V.map r.toLinearMap ≤ W → V₂.map r.toLinearMap = W₂ →\n    Function.Surjective (sectionMul V V₂ hV) → Function.Surjective (sectionMul W W₂ hW)",
+  "solution": {
+    "problem_id": "mo-190843",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174064#proofs/mo-190843.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:31:42.95009+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:50Z"
+}

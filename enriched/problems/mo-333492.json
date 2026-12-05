@@ -1,0 +1,36 @@
+{
+  "id": "mo-333492",
+  "title": "Inverse limit and graded functor commute?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333492",
+  "module": "OMAStatements.S_mo_333492",
+  "file": "statements/mo-333492.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand a proof where there are graded algebras and inverse limit involved.\n\nIn one of the steps it seems to commute this two elements. Is there any reference where this is stated.\n\n$$\\varprojlim (gr(\\Lambda^*_n))=gr(\\varprojlim \\Lambda_n^*).$$\n\nWhere $\\Lambda^*_n$ stands for the shifted symmetric polynomials of $n$ indeterminates.\n\nNote that the inverse limit $\\varprojlim \\Lambda_n^* = \\Lambda^*$ is taken in the category of filtered algebras.\n\nMSE QUESTION HERE.",
+  "lean": "theorem main :\n    (∀ d p, Filtered d p → Graded d (leading d p)) ∧\n    (∀ d q, Graded d q → ∃ p, Filtered d p ∧ leading d p = q) ∧\n    (∀ d p q, Filtered d p → Filtered d q →\n      (leading d p = leading d q ↔ ∀ n, p n = q n ∨ (p n - q n).totalDegree < d)) ∧\n    ∀ d e p q, Filtered d p → Filtered e q →\n      leading (d + e) (fun n => p n * q n) = fun n => leading d p n * leading e q n",
+  "solution": {
+    "problem_id": "mo-333492",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175347#proofs/mo-333492.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:15:05.637688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:24:03Z"
+}

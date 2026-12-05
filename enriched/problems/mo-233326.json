@@ -1,0 +1,36 @@
+{
+  "id": "mo-233326",
+  "title": "Why can every twist map be realized as the time-1 map of a time-dependent Hamiltonian?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/233326",
+  "module": "OMAStatements.S_mo_233326",
+  "file": "statements/mo-233326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "if have problems getting my head around the following claim made\nby Moser in \"Monotone twist mappings and the calculus of variations\" and Gole in \"Symplectic twist maps\".\n\nSetting:\n\nLet $F : \\mathbb{R}^2 \\rightarrow \\mathbb{R}^2$ be the lift of a twist map on the cylinder, i.e. $F$ is area-preserving, has zero flux and $\\partial_yX > 0$ if we write $F(x,y) = (X(x,y),Y(x,y))$.\n\nSuch a twist map comes with a generating function $S: \\mathbb{R}^2 \\rightarrow \\mathbb{R}, (x,X) \\rightarrow S(x,X)$ with the following condition on its derivative $dS = YdX - ydx$.\n\nLet $L : \\mathbb{R} \\times \\mathbb{R}^2 \\rightarrow \\mathbb{R}$ be a time-dependent Lagrangian on $\\mathbb{R}$, such that the critical points of the action are given by straight lines $\\gamma: t \\mapsto x_0 + t(x_1 - x_0)$ for $t \\in [0,1]$. Furthermore we require that the action of such lines is\nequal to the generating function of $F$, evaluated on the endpoints, i.e.\n\n$S(x_0,x_1) = \\int_0^1 L(t,x_0 + t(x_1-x_0), x_1-x_0) dt$.\n\nClaim:\n\nMoser and Gole claim that given such a lagrangian $L$, the time-1 map $\\phi^H_1$ of the associated hamiltonian $H:\\mathbb{R}^2 \\rightarrow \\mathbb{R}$ is equal to the twist map $F$.\n\nIdeas:\n\nLet …",
+  "lean": "theorem main : ∀ (F Φ : State → State) (S : State → ℝ) (L V : ℝ → State → ℝ),\n    TwistLift F → Generates S F → Regular L → InverseLegendre L V → StraightExtremals L →\n    (∀ x X : ℝ, S (x,X) = ∫ t in (0:ℝ)..1, L t (x+t*(X-x),X-x)) →\n    TimeOne (hamiltonian L V) Φ → Φ = F",
+  "solution": {
+    "problem_id": "mo-233326",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175293#proofs/mo-233326.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T14:10:18.57554+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:48Z"
+}

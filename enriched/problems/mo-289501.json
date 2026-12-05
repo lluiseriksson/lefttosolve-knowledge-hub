@@ -1,0 +1,37 @@
+{
+  "id": "mo-289501",
+  "title": "Two types of criticality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289501",
+  "module": "OMAStatements.S_mo_289501",
+  "file": "statements/mo-289501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a finite simple graph. Let $h(G)$ denote the Hadwiger number (synonym: connected pseudoachromatic number, cf. [Abrams-Berman 2014, p. 315]) of $G$; that is, the maximum $n\\in\\mathbb{N}$ such that $K_n$ is a minor of $G$. \n\n Is there a non-complete graph $G_0$ with at least $3$ vertices and with the following two properties?\n\n • whenever you remove a vertex, the chromatic number gets decreased (that is, $G$ is vertex-critical, to use an established term), and\n\n • whenever you identify two non-adjacent vertices, $h(\\cdot)$ gets increased. (We could call graphs with this property \"identification-critical\"; I do not know of an established terminology).\n\nReferences\n\n[Abrams-Berman 2014] Lowell Abrams, Yosef Berman, ''Connected pseudoachromatic index of complete graphs'', Australasian Journal of Combinatorics, Volume 60(3) (2014), 314-324",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)), 3 ≤ n ∧\n      (∃ u v, u ≠ v ∧ ¬ G.Adj u v) ∧\n      (∀ v, (G.induce {x | x ≠ v}).chromaticNumber < G.chromaticNumber) ∧\n      ∀ u v, u ≠ v → ¬ G.Adj u v → hadwigerNumber G < hadwigerNumber (identify G u v)",
+  "solution": {
+    "problem_id": "mo-289501",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171345",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:53:43.686648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:24:02Z"
+}

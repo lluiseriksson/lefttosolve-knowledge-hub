@@ -1,0 +1,36 @@
+{
+  "id": "mo-409105",
+  "title": "Which convex subsets of a normed space are intersections of balls?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409105",
+  "module": "OMAStatements.S_mo_409105",
+  "file": "statements/mo-409105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(V, \\lVert \\cdot \\rVert)$ be a normed space. For any $A \\subseteq V$, let $O(A)$ be the intersection of all closed balls containing $A$, or more precisely, let $O \\colon 2^V \\to 2^V$ be defined by the formula:\n\\begin{equation}\n\\forall A \\in 2^V \\quad O(A) = \\bigcap_{x \\in V} \\overline{B}(x, r_A(x)),\n\\end{equation}\nwhere $\\overline{B}(x, r) = \\{ y \\in V \\colon \\lVert y - x \\rVert \\le r\\}$ and $r_A(x) = \\sup \\{ \\lVert a - x \\rVert \\colon a \\in A\\}$. Clearly, for every $A \\subseteq V$ set $O(A)$ is convex. In the case when $A$ is (metrically) unbounded, $O(A) = V$, because one can allow for $r_A(x)$ to equal $\\infty$. In the case when $A = \\{x\\}$, then $O(A) = \\{x\\}$.\n\nQuestion:\n\nI am interested in whether there is some characterization of what types of sets must be in the range of $O$.\n\nFor example, if $V = \\mathbb{R}^2$, I suspect that regardless of the used norm, the range of $O$ will contain all line segments which are parallel to one of at least two noncollinear directions. Here, the reason being that:\n\n• if a given direction is parallel to the supporting line of the unit ball at some point and the supporting line at that point is unique, then that direction has the …",
+  "lean": "theorem main :\n    {y : Fin 2 → ℝ | ∀ (x : Fin 2 → ℝ) (r : ℝ),\n        {a : Fin 2 → ℝ | |a 0| + |a 1| ≤ 1} ⊆ Metric.closedBall x r →\n          y ∈ Metric.closedBall x r} =\n      Metric.closedBall (0 : Fin 2 → ℝ) 1",
+  "solution": {
+    "problem_id": "mo-409105",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172341",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T02:29:22.303914+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:51Z"
+}

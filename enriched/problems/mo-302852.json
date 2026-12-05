@@ -1,0 +1,37 @@
+{
+  "id": "mo-302852",
+  "title": "On semi-discrete Wasserstein distance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302852",
+  "module": "OMAStatements.S_mo_302852",
+  "file": "statements/mo-302852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu(dx)=\\sum_{i=1}^np_i\\delta_{x_i}(dx)$ and $\\nu(dy)=\\rho(y)dy$ be two probability measures on $\\mathbb R^d$, where $\\nu$ has a bounded support. Consider the $2-$Wasserstein distance below:\n\n$$W_2(\\mu,\\nu)^2 \\quad := \\quad \\inf_{\\pi\\in\\Pi(\\mu,\\nu)}~ \\int_{\\mathbb R^d\\times\\mathbb R^d}~ |x-y|^2\\pi(dx,dy),$$\n\nwhere $\\Pi(\\mu,\\nu)$ denotes the collection of couplings $\\pi$ of $\\mu$ and $\\nu$. Let $\\pi^*$ be its optimiser, then there exists $(V_i)_{1\\le I\\le n}$ of $\\mathbb R^d$ such that \n\n$$\\cup_{i=1}^nV_i~=~\\mathbb R^d,\\quad \\nu[V_i\\cap V_j]~=~0,~ \\forall i\\neq j,\\quad \\pi^*(dx,dy)~=~\\nu(dy)\\otimes K_y(dx),$$\n\nwhere \n\n$$K_y(dx) \\quad:=\\quad \\sum_{i=1}^n {\\bf 1_{y\\in V_i}}\\delta_{x_i}(dx).$$\n\nRoughly speaking, every $V_i$ is transported to $x_i$ under the optimiser $\\pi^*$. My question is, for given the $p_i>0$ and $\\rho$ (which can be assumed to be as good as possible), under which condition on $x_1,\\ldots, x_n$, each $x_i$ is the barycentre of $V_i$??\n\nTo illustrate this, let us look at an example. Take $d=2$, $n=10$ and $\\nu$ be a uniform distribution on the square, then the optimiser $\\pi^*$ is given as follows: \n\nHere the green points are the given $x_i$, the regions stand …",
+  "lean": "theorem main : ∀ (d n : ℕ) (ν : Measure (Space d)) [IsProbabilityMeasure ν],\n    ν ≪ volume → (∃ R : ℝ, ∀ᵐ y ∂ν, ‖y‖ ≤ R) →\n    ∀ (p : Fin (n+1) → ℝ), (∀ i, 0 < p i) → (∑ i, p i) = 1 →\n    ∀ (X : Fin (n+1) → Space d), Function.Injective X →\n    ∀ (P : Fin (n+1) → Measure (Space d)), feasible ν p P →\n    (∀ Q, feasible ν p Q → cost X P ≤ cost X Q) →\n    ((∀ i, (∫ y, y ∂P i) = p i • X i) ↔\n      ∃ w : Fin (n+1) → ℝ, ∀ i, ν (cell X w i) = ENNReal.ofReal (p i) ∧\n        (∫ y in cell X w i, y ∂ν) = p i • X i)",
+  "solution": {
+    "problem_id": "mo-302852",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175293#proofs/mo-302852.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T14:10:22.489675+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:39Z"
+}

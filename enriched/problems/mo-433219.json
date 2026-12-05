@@ -1,0 +1,37 @@
+{
+  "id": "mo-433219",
+  "title": "Green-Tao's \"Polylogarithmic bound for $r_4(N)$\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433219",
+  "module": "OMAStatements.S_mo_433219",
+  "file": "statements/mo-433219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On P.23 of https://arxiv.org/pdf/1705.01703.pdf, they seemed to suggest that by the non-negativity of $\\psi\\big(\\frac{k}{N}\\big)$ for all $k$,\n$$\nK_N(\\xi_0 n)\\left[1-\\cos\\bigg(\\frac{2\\pi\\xi_0 n}{p}\\bigg)\\right]=\\sum_{k\\in \\mathbb{Z}}e_p(kn)\\left(\\psi(k/N)-\\frac{\\psi\\big(\\frac{k-1}{N}\\big)+\\psi\\big(\\frac{k+1}{N}\\big)}{2}\\right)$$\nand $$\n\\psi(k/N)-\\frac{\\psi\\big(\\frac{k-1}{N}\\big)+\\psi\\big(\\frac{k+1}{N}\\big)}{2}\\ll\\frac{1}{N^2}\\sum_{j=-8}^{8}\\psi\\left(\\frac{k}{N}-\\frac{j}{4}\\right)\n$$\nimply\n$$\nK_N(\\xi_0 n)\\left[1-\\cos\\bigg(\\frac{2\\pi\\xi_0 n}{p}\\bigg)\\right]\\ll\\frac{1}{N^2}K_N(\\xi_0 n)\n$$\nI fail to see why it is obvious, I would imagine that since $\\cos\\big(\\frac{2\\pi kn}{p}\\big)$ can take both positive and negative value it would make the conclusion less obvious. Any hint of why their claim is true would be greatly appreciated.",
+  "lean": "theorem main : ∀ (ψ : ℝ → ℝ), Cutoff ψ → CoefficientBound ψ →\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℝ, 1 ≤ N → ∀ p : ℕ, p.Prime → 2*N < p → ∀ n < p,\n      ‖kernel ψ N p n‖ * (1-Real.cos (2*Real.pi*n/p)) ≤ C/N^2*‖kernel ψ N p n‖",
+  "solution": {
+    "problem_id": "mo-433219",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175293#proofs/mo-433219.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:10:39.635768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:46Z"
+}

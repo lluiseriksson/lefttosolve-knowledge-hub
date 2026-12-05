@@ -1,0 +1,37 @@
+{
+  "id": "mo-444666",
+  "title": "Checking existence of a non-crossing Hamiltonian path in geometric graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444666",
+  "module": "OMAStatements.S_mo_444666",
+  "file": "statements/mo-444666.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444666.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the following computational problem. Given a geometric graph (i.e, a graph drawn in the plane so that its vertices are represented by points in general position and its edges are straight-line segments connecting the corresponding vertices), check whether the graph admits a non-crossing Hamiltonian path (i.e. there exists a path in the graph that covers all the vertices but does not intersect itself). Are there any hardness results (or efficient algorithms) known for this problem?\n\nReferences, if any, on the above problem will be appreciated. The only reference that I am currently aware of is this, but I don't think it addresses the above problem directly.",
+  "lean": "theorem main : ∀ (n : ℕ) (p : Fin n → Point), Function.Injective p →\n    Function.Injective (draw p) ∧\n    (∀ i j k : Fin n, i < j → j < k → area (draw p i) (draw p j) (draw p k) ≠ 0) ∧\n    ∀ o : List (Fin n), pathOrder (fun i j => gridEdge (p i) (p j)) o ↔\n      pathOrder (fun i j => gridEdge (p i) (p j)) o ∧ noncrossing (draw p) o",
+  "solution": {
+    "problem_id": "mo-444666",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175293#proofs/mo-444666.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:11:04.420608+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:36Z"
+}

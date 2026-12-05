@@ -1,0 +1,36 @@
+{
+  "id": "mo-371814",
+  "title": "Area of minimising surface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371814",
+  "module": "OMAStatements.S_mo_371814",
+  "file": "statements/mo-371814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in calculating the least area of a surface spanning the boundary of an octant on the unit sphere; and short of precise values I am looking for upper bounds for this area.\n\nIn $\\mathbf{S}^2 \\subset \\mathbf{R}^3$ consider the boundary of the first octant, namely $R = \\partial \\{ (x,y,z) \\in \\mathbf{S}^2 \\mid x, y ,z \\geq 0 \\} \\subset \\mathbf{S}^2$. This is the set of points $(x,y,z) \\in \\mathbf{S}^2$ where $x,y,z \\geq 0$ and at least one is zero. There exists a smooth surface $S$ with $\\partial S = R$ with least area; moreover this is minimal. Comparing it to the octant one finds $\\mathrm{Area}(S) < \\frac{1}{8} \\mathrm{Area}(\\mathbf{S}^2) = \\frac{\\pi}{2}$, and comparing it to the three planes obtained by setting $x = 0, y = 0, z = 0$ respectively one finds $\\mathrm{Area}(S) < \\frac{3}{4} \\mathrm{Area}(D_1) = \\frac{3\\pi}{4}$.\n\nQuestion 1: What is the (approximate) value of $\\mathrm{Area}(S)$? Are there simple improvements to the upper bound of $\\frac{\\pi}{2}$?\n\nMore generally, let $(r,\\theta,z)$ define cylindrical polar coordinates on $\\mathbf{R}^3$, and for $\\varphi \\in (0,\\pi)$ let $R_{\\varphi} \\subset \\mathbf{S}^2$ be $\\partial \\{ (r,\\theta,z) \\in \\mathbf{S}^2 \\mid …",
+  "lean": "theorem main : ∃ p : Vector, lengthSq p < 1 ∧\n    coneArea p ≤ 363 * Real.pi / 320 - 21 / 10 ∧\n    363 * Real.pi / 320 - 21 / 10 < Real.pi / 2",
+  "solution": {
+    "problem_id": "mo-371814",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175347#proofs/mo-371814.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:15:11.443894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:23:42Z"
+}
