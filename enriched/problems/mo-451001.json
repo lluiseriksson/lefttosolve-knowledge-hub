@@ -1,0 +1,37 @@
+{
+  "id": "mo-451001",
+  "title": "Can a chaotic trajectory solve an algebraic equation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/451001",
+  "module": "OMAStatements.S_mo_451001",
+  "file": "statements/mo-451001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a polynomial ODE in $n$-dimensions of maximal degree $d$\n$$\\dot{x}_j=f_j(x)=\\sum_{i_{1},\\dots,i_{n}=1}^{d}a_{i_{1},\\dots,i_{n}}^{j}x_{1}^{i_{1}}\\dots x_{n}^{i_{n}} \\quad \\forall j=1,...,n$$\nwe define an algebraic solution as an any curve $\\gamma: [t_0,t_1] \\rightarrow \\mathbb{R}^n$ solving the ODE and fulfilling\n$$G(\\gamma(t))=\\sum_{i_{1},\\dots,i_{n}=1}^{d'}b_{i_{1},\\dots,i_{n}}{\\gamma_1(t)}^{i_{1}}\\dots {\\gamma_n(t)}^{i_{n}}=0 \\quad \\forall t \\in [t_0,t_1] $$\nfor some real coefficients $b_{i_1,...,i_n}$.\n\nNow we assume the solution $\\gamma$ is a solution on a chaotic attractor. This especially means that there is some closed subset (the attractor) $A \\subset \\mathbb{R}^n$ such that $\\Gamma_{x}$ is dense in $A$.\n\nMy question is the following: Can $\\gamma$ still solve an algebraic equation even though it is a chaotic trajectory?",
+  "lean": "theorem main : ∀ (n : ℕ) (F : Fin n → MvPolynomial (Fin n) ℝ),\n  ∃ (G : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ)\n    (P : MvPolynomial (Option (Fin n)) ℝ) (e : (Fin n → ℝ) ≃ₜ {x // eval x P = 0}),\n    P ≠ 0 ∧ ∀ (J : Set ℝ) (γ : ℝ → Fin n → ℝ),\n      (solves F J γ ↔ solves G J (fun t => (e (γ t)).val)) ∧\n      e '' closure (γ '' J) = closure ((fun t => e (γ t)) '' J)",
+  "solution": {
+    "problem_id": "mo-451001",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191303",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:19Z"
+}

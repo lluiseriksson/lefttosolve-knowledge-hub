@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.02843",
+  "title": "Effective divisors and Newton-Okounkov bodies of Hilbert schemes of points on toric surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.02843",
+  "module": "OMAStatements.S_arxiv_2203_02843",
+  "file": "statements/arxiv-2203.02843.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.02843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this upper bound coincides with the exact Newton-Okounkov body for the Hilbert schemes of points on $\\mathbb P^2$, $\\mathbb P^1\\times\\mathbb P^1$, and Hirzebruch surfaces.\n\nWe compute the (unbounded) Newton-Okounkov body of the Hilbert scheme of points on $\\mathbb C^2$. We obtain an upper bound for the Newton-Okounkov body of the Hilbert scheme of points on any smooth toric surface. We conjecture that this upper bound coincides with the exact Newton-Okounkov body for the Hilbert schemes of points on $\\mathbb P^2$, $\\mathbb P^1\\times\\mathbb P^1$, and Hirzebruch surfaces. These results imply upper bounds for the effective cones of these Hilbert schemes, which are also conjecturally sharp in the above cases.",
+  "lean": "theorem main :\n    ∀ (n r : ℕ) (p : ℕ → ℕ), MonotoneOn p (Set.Iio n) → ∀ j : Fin n,\n      (∑ i ∈ (range (j : ℕ)).filter (fun i => (p (j : ℕ) : ℤ) - p i < r),\n        ((r : ℤ) - p (j : ℕ) + p i)) =\n      (range ((j : ℕ) + 1)).sup' ⟨(j : ℕ), mem_range.mpr (Nat.lt_succ_self _)⟩\n        (suffixSum p r j)",
+  "solution": {
+    "problem_id": "arxiv-2203.02843",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/190560",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:01Z"
+}

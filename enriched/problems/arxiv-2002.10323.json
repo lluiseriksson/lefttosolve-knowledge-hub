@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2002.10323",
+  "title": "Infinite sums of Brooks quasimorphisms and cup products in bounded cohomology",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2002.10323",
+  "module": "OMAStatements.S_arxiv_2002_10323",
+  "file": "statements/arxiv-2002.10323.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2002.10323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A technical result concerning these, which remains an open question, implies a strong triviality result for the cup product.\n\nWe study a class of quasimorphisms of the free group that can be expressed as infinite sums of Brooks quasimorphisms with some nice properties. We then review Heuer's framework of decompositions developed in arXiv:1710.03193, and put these quasimorphisms in that context. This allows us to prove triviality of a number of cup products in the bounded cohomology of the free group with trivial real coefficients. Finally, we introduce free products of decompositions and relate them to Rolli's quasimorphisms of free products. A technical result concerning these, which remains an open question, implies a strong triviality result for the cup product.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] (φ : G → ℝ), IsQuasimorphism φ →\n    (∀ l : List G, l ≠ [] →\n      |(l.map φ).sum - φ l.prod| ≤ ((l.length : ℝ) - 1) * defect φ) ∧\n    (IsAlternating φ → ∀ g h : G, |φ (g * h * g⁻¹ * h⁻¹)| ≤ 3 * defect φ) ∧\n    (∀ g h : G, |φ (g * h * g⁻¹ * h⁻¹)| ≤ 4 * defect φ)",
+  "solution": {
+    "problem_id": "arxiv-2002.10323",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112188",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T11:40:00.071093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:23Z"
+}

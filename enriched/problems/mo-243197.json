@@ -1,0 +1,36 @@
+{
+  "id": "mo-243197",
+  "title": "A priori $C^0$ estimates for a semi-linear vector Poisson equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243197",
+  "module": "OMAStatements.S_mo_243197",
+  "file": "statements/mo-243197.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Main Question\n\nConsider a $C^2,H^2$ map $F:\\mathbb{R}^m \\to \\mathbb{C}^n$ which satisfies the following equation:\n$$\n-\\Delta F(x) + \\sum_i a_i(x)\\nabla_iF(x) + B(x)F(x) + |F(x)|^2F(x) = 0\n$$\nHere $a_i:\\mathbb{R}^m \\to \\mathbb{R}$ and $B:\\mathbb{R}^m \\to \\mathbb{C}^{n \\times n}$ are $C^2$, bounded functions. Furthermore, $B$ is valued in Hermitian matrices. Also define:\n$$\n\\Lambda(B) = \\min_{x \\in \\mathbb{R}^m, v \\in \\mathbb{C}^n, |v| = 1} \\langle v,B(x)v\\rangle\n$$\nThen the following is true (proofs are below).\n\nProposition: $|F|^2 \\le \\min(-\\Lambda(B),0)$.\n\nMy question is about the following slightly modified equation:\n$$\n-\\Delta F(x) + \\sum_i A_i(x)\\nabla_iF(x) + B(x)F(x) + |F(x)|^2F(x) = 0\n$$\nHere the $A_i:\\mathbb{R}^m \\to \\mathbb{C}^{n \\times n}$ are $C^2$, bounded functions valued in Hermitian matrices. I have 4 main questions, and I would appreciate partial answers to any of them.\n\n• Are there known examples of equations like this where a $C^0$ estimate explicitly does not hold?\n\n• Are there known conditions on the matrix $A_i$ that make a $C^0$ estimate hold?\n\n• Is there any literature on this problem? I'm having trouble finding anything very helpful on my own.\n\n• Does …",
+  "lean": "theorem main :\n    ∀ (m n : ℕ)\n      (A : Fin m → (Fin m → ℝ) → Matrix (Fin n) (Fin n) ℂ)\n      (B : (Fin m → ℝ) → Matrix (Fin n) (Fin n) ℂ),\n      (∀ i j k, ContDiff ℝ 2 (fun x => A i x j k)) →\n      (∀ j k, ContDiff ℝ 2 (fun x => B x j k)) →\n      (∀ i x, (A i x).IsHermitian) →\n      (∀ x, (B x).IsHermitian) →\n      (∃ M_A : ℝ, ∀ i x j k, ‖A i x j k‖ ≤ M_A) →\n      (∃ M_B : ℝ, ∀ x j k, ‖B x j k‖ ≤ M_B) →\n      ∃ C : ℝ, ∀ F : (Fin m → ℝ) → (Fin n → ℂ),\n        IsVectorPoissonSol A B F →\n        ∀ x : Fin m → ℝ, sqNormC (F x) ≤ C",
+  "solution": {
+    "problem_id": "mo-243197",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182551",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:56.587785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:17Z"
+}

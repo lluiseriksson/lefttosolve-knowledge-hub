@@ -1,0 +1,36 @@
+{
+  "id": "mo-186203",
+  "title": "Controlling fluctuations in a Markov chain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186203",
+  "module": "OMAStatements.S_mo_186203",
+  "file": "statements/mo-186203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $N>0$, consider the Markov chain $x_n$ on $\\{0,1/N,...,1\\}$ that moves up by $1/N$ at rate $(c-x_n/2)N$ and down by $1/N$ at rate $(c+x_n/2)N$. As $N\\rightarrow\\infty$ sample paths approach solutions to the ODE $x' = -x$. What I want to do is control fluctuations, which should be of size $1/\\sqrt{N}$, so to have a statement like\n\\begin{equation*}\n\\mathbb{P}(\\frac{1}{t}\\int_0^tx_n > C/\\sqrt{N}) \\leq f(C,t)\n\\end{equation*}\nwhere $f$ decreases quickly with $C$ and $t$. I describe below the approach I am taking at the moment, but my question is, can this be done in an easier, cleaner way?\n\nThe approach I am taking now is to look at the discrete time chain $K_n$ on $\\{0,1,...\\}$ given by successive visits of $x_n$ to the levels $\\{k/\\sqrt{N}:k=0,1,...\\}$ which has $p_{kk-1}/p_{kk+1} \\geq e^{ck}$ for some $c>0$, and then to use some large deviations type estimates to control the frequency of visits to level $k$, for large $k$. I then also have to control the amount of time it takes $x_n$ takes to move between levels. It seems doable, but pretty messy.",
+  "lean": "theorem main :\n    (∀ (N c x : ℝ), 1 ≤ N → (1 : ℝ) / 2 ≤ c → 0 ≤ x → x ≤ 1 →\n      generator N c (lyapunov N c) x ≤\n        (3 * c * exponentWeight c - exponentWeight c * N * x ^ 2) * lyapunov N c x) ∧\n    (∀ (N : ℕ) (c t : ℝ), 0 < N → (1 : ℝ) / 2 ≤ c → 0 ≤ t → ∀ i : Fin (N + 1),\n      let V : Fin (N + 1) → ℝ := fun j => exponentWeight c * (N : ℝ) * (grid j) ^ 2\n      (NormedSpace.exp (t • (jumpMatrix N c + Matrix.diagonal V)) *ᵥ (fun _ => 1)) i ≤\n        Real.exp ((3 * c * exponentWeight c) * t) * lyapunov (N : ℝ) c (grid i)) ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (average energy : Ω → ℝ),\n      Measurable energy →\n      ∀ (N : ℕ) (c t C : ℝ), 0 < N → (1 : ℝ) / 2 ≤ c → 0 < t → 0 ≤ C →\n      ∀ i : Fin (N + 1),\n      (∀ ω, t * (N : ℝ) * (average ω) ^ 2 ≤ energy ω) →\n      (∫⁻ ω, ENNReal.ofReal (Real.exp (exponentWeight c * energy ω)) ∂μ =\n        ENNReal.ofReal ((NormedSpace.exp\n          (t • (jumpMatrix N c + Matrix.diagonal (fun j => exponentWeight c * (N : ℝ) * (grid j) ^ 2)))\n          *ᵥ (fun _ => 1)) i)) →\n      μ {ω | C / Real.sqrt (N : ℝ) < average ω} ≤\n        ENNReal.ofReal (Real.exp ((3 * c * exponentWeight c) * t +\n          exponentWeight c * (N : ℝ) * (grid i) ^ 2 - exponentWeight c * (C ^ 2 * t)))) ∧\n    (∀ (N : ℕ) (c : ℝ), 0 < N → (1 : ℝ) / 2 ≤ c → ∀ pi : Fin (N + 1) → ℝ,\n      (∀ i, 0 ≤ pi i) → (∑ i, pi i) = 1 →\n      (∑ i, pi i * (jumpMatrix N c *ᵥ (fun j => lyapunov (N : ℝ) c (grid j))) i) = 0 →\n      (∑ i, pi i * lyapunov (N : ℝ) c (grid i)) ≤ 2 * Real.exp (6 * c * exponentWeight c))",
+  "solution": {
+    "problem_id": "mo-186203",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175306#proofs/mo-186203.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:42:01.64317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:13Z"
+}

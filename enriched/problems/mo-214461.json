@@ -1,0 +1,36 @@
+{
+  "id": "mo-214461",
+  "title": "Words with Local plus Global Constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/214461",
+  "module": "OMAStatements.S_mo_214461",
+  "file": "statements/mo-214461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While doing estimates on the complexity of an algorithm I have run into a word-combinatorial problem with both a local and a global constraint. \n\nThis seems to be a rather general situation and I'm sure there must be useful literature on the subject, though I haven't found anything that quite applies. \n\nThe local constraint in my case is simply a set of bad words to be avoided, and the global constraint is that no letter must repeated. \n\nConsider an alphabet of $N$ letters divided in $p$ families. The $i$-th family contains $n_i$ letters ($i=1,...,p$), and $\\sum_{i=1}^p n_i = N$. \n\nWe want to compute the number of words of $q$ letters ($q \\leq N$) such that: \n(1) they all start with the same letter;\n(2) no letter appears more than once;\n(3) there are exactly $s$ pairs of adjacent letters from different families. \n\nSo the set of \"bad\" words consists of all two-letter words made with letters from two different families. \n\nWe are counting the self-avoiding words of length $q$ that begin with a given letter and contain exactly $s$ bad words as factors. \n\nI can solve the local and global constraint separately. I solve the local one with the Goulden-Jackson method, the global one by …",
+  "lean": "theorem main :\n    ∀ (N p q s : ℕ) (family : Fin N → Fin p) (first : Fin N), q ≤ N →\n      ((words q Finset.univ).filter (fun w =>\n        w.head? = some first ∧ changes family (family first) w = (s : ℤ))).card =\n      (match q with\n       | 0 => 0\n       | k + 1 => count k (inventory (Finset.univ.erase first) family) (family first) s)",
+  "solution": {
+    "problem_id": "mo-214461",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182145",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:58.307521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:15Z"
+}

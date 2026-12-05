@@ -1,0 +1,37 @@
+{
+  "id": "mo-311956",
+  "title": "Zeros of $p$-adic power series and rationality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311956",
+  "module": "OMAStatements.S_mo_311956",
+  "file": "statements/mo-311956.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311956.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a non-archimedean field with valuation ring $(V,\\mathfrak{m})$, and $K\\langle t_1,\\ldots, t_n\\rangle$ a Tate algebra of convergent power series.\n\nFix $f \\in V\\langle t_1,\\ldots, t_n\\rangle$.\n\n Question: Does there exist an element $g\\in K\\langle t_1,\\ldots, t_n\\rangle$ such that\n\n • $g$ is the power series of a rational function\n\n • the zero loci of $f$ and $g$ in $\\text{Sp}\\ K\\langle t_1,\\ldots, t_n\\rangle$ agree?\n\n===========\n\nA previous version of the question contained an incorrect attempt at a positive answer.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime],\n      (∀ x : ℚ_[p], ‖x‖ ≤ 1 →\n        Summable (fun n : ℕ => (p : ℚ_[p]) ^ (n + 1) * x ^ (n + 1).factorial) ∧\n        ‖lacunary p x‖ ≤ 1) ∧\n      (∀ P : MvPolynomial (Fin 2) ℚ_[p], P ≠ 0 →\n        ∃ x : ℚ_[p], ‖x‖ ≤ 1 ∧ MvPolynomial.eval ![x, lacunary p x] P ≠ 0) ∧\n      ¬ ∃ g : (Fin 2 → ℚ_[p]) → ℚ_[p], SatisfiesRationalEquation p g ∧\n        ∀ z : Fin 2 → ℚ_[p], OnUnitBidisc z →\n          (g z = 0 ↔ z 1 = lacunary p (z 0))",
+  "solution": {
+    "problem_id": "mo-311956",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191271",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:12Z"
+}

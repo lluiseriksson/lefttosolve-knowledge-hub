@@ -1,0 +1,36 @@
+{
+  "id": "mo-476743",
+  "title": "Space of all orthogonal $2\\times2\\times2$ tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476743",
+  "module": "OMAStatements.S_mo_476743",
+  "file": "statements/mo-476743.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the space of all orthogonal tensors, a question asked here before but with no real solution yet found. The solutions for order-$2$ tensors are clear so thus the simplest case is a $2\\times2\\times2$ tensor (with complex values). This means if the $2\\times2\\times2$ tensor is denoted by $a_{i,j,k}$, then the following three equations must hold:\n\n$$\n\\sum_{i=1}^2 \\sum_{j=1}^2 a_{i,j,1} \\overline{a_{i,j,2}} = 0\n$$\n\n$$\\sum_{i=1}^2 \\sum_{k=1}^2 a_{i,1,k} \\overline{a_{i,2,k}} = 0\n$$\n\n$$\\sum_{j=1}^2 \\sum_{k=1}^2 a_{1,j,k} \\overline{a_{2,j,k}} = 0\n$$\n\nHow can one characterize the space of solutions to these three equations?",
+  "lean": "theorem main :\n    (∀ T : Tensor, assemble (evenPart T) (oddPart T) = T) ∧\n    (∀ e o : Entries 4, AllOrthogonal (assemble e o) ↔ o ∈ (sliceMap e).ker) ∧\n    (∀ e : Entries 4, 2 ≤ Module.finrank ℝ (sliceMap e).ker) ∧\n    (∀ e : Entries 4, ‖e 1‖ + ‖e 2‖ + ‖e 3‖ < ‖e 0‖ →\n      ∀ w : ℂ, ∃! u : Entries 3, AllOrthogonal (assemble e (completeOdd u w)))",
+  "solution": {
+    "problem_id": "mo-476743",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119924",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:44:01.144154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:03Z"
+}

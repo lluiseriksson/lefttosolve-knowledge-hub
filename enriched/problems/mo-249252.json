@@ -1,0 +1,37 @@
+{
+  "id": "mo-249252",
+  "title": "Ext^1 for a local finite dimensional selfinjective algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249252",
+  "module": "OMAStatements.S_mo_249252",
+  "file": "statements/mo-249252.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a nonprojective module $M$ over a finite dimensional local selfinjective algebra with $Ext^{1}(M,M)=0$? I asked this question also here:\nhttp://arxiv.org/pdf/1609.00588.pdf. \nThere it is mentioned that no such $M$ exists for local Hopf algebras or algebras with radical cubed zero.\n\nIf such $M$ exist, then im curious about the following: \nIs there a nonprojective module $M$ over a finite dimensional local symmetric algebra with $Ext^{1}(M,M)=Ext^{2}(M,M)=0$? (If you can prove that no such $M$ exists, then you are probably famous since you proved the Tachikawa conjecture for this (large) class of algebras)",
+  "lean": "theorem main :\n    ∃ (K : Type) (_ : Field K)\n      (A : Type) (_ : Ring A) (_ : Algebra K A) (_ : Module.Finite K A)\n      (_ : IsLocalRing A) (_ : Module.Injective A A)\n      (M : Type) (_ : AddCommGroup M) (_ : Module A M) (_ : Module.Finite A M),\n      ¬ Module.Projective A M ∧\n      letI : HasExt.{0} (ModuleCat.{0} A) := hasExt_of_enoughProjectives.{0} (ModuleCat.{0} A)\n      Subsingleton (Ext.{0} (ModuleCat.of A M) (ModuleCat.of A M) 1)",
+  "solution": {
+    "problem_id": "mo-249252",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182313",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:40:00.102934+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:14Z"
+}

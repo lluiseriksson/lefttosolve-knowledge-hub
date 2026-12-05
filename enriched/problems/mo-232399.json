@@ -1,0 +1,36 @@
+{
+  "id": "mo-232399",
+  "title": "Evolution of partial sum of a sequence of induced Dirichlet characters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/232399",
+  "module": "OMAStatements.S_mo_232399",
+  "file": "statements/mo-232399.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232399.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's consider the Dirichlet Character $\\chi_3(n)$ modulo 3 given by $\\chi_3(1)=1$, $\\chi_3(2)=-1$ and $\\chi_3(3)=\\chi_3(0)=0$.\n\nLets consider the sequence of induced characters $\\chi^{P_N} $ obtained from $\\chi_3$ having modulo $3.P_1...P_N$ where $P_N$ is the $N$-th prime number.\n\nSo at each step to define the new Character we replace by zero the value of multiple of $P_N$, we have :\n\n$\\chi_3 = (0,1,-1,0,1,-1,0,1,-1,...)$\n\n$\\chi^{P_1} =(0,1,0,0,0,-1,0,1,0,0,...)$ (all multiple of 2 have been put ot zero)\n\n$\\chi^{P_3} =(0,1,0,0,0,0,0,1,0,0,...)$ (all multiple of 5 have been put to zero)\n\nSo we obtain a sequence of induced characters with increasing modulo. My question is on the behavior of the maximum of the partial sum of the $\\chi^{P_N}$ as $N$ increases :\n\n$$S(\\chi^{P_N},x) = |\\sum_{n=1}^{x} \\chi^{P_N}(n)|$$\n\n$$Max_x(S(\\chi^{P_N},x)$$\n\nHow this maximum will evoluate ?\n\nMy feeling is that this maximum will go up and down when $N$ goes to infinity and so that for a fixed constant $M$ (big enough) we can find an infinity of induced characters with this maximum lower than $M$. But is it true ? How to prove this is right or wrong ? Any reference on similar problem or idea ? Sieve …",
+  "lean": "theorem main : ∃ M : ℕ, ∀ B : ℕ, ∃ y : ℕ, y.Prime ∧ B ≤ y ∧ maxAbsSum y < M",
+  "solution": {
+    "problem_id": "mo-232399",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142094",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T11:44:04.045411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:13Z"
+}

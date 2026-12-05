@@ -1,0 +1,37 @@
+{
+  "id": "mo-330491",
+  "title": "Special monomorphism to encode the inclusion of topological submonoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330491",
+  "module": "OMAStatements.S_mo_330491",
+  "file": "statements/mo-330491.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the category $\\mathrm{TopMon}$ of topological monoids and continuous monoid homomorphisms.\nConsider the inclusion $i:\\Bbb{R}_{\\ge 0}\\hookrightarrow \\Bbb{R}$, where the spaces are taken with their usual topology and addition as the monoid operation. This is map is a monomorphism. Compare it now with the (still injective) map $j:\\Bbb{R}_{\\ge 0, D}\\hookrightarrow \\Bbb{R}$, where $\\Bbb{R}_{\\ge 0, D}$ is now the monoid $(\\Bbb{R}_{\\ge 0},+,0)$ equipped with the discrete topology. \n\nI'm looking for a formal (category-theoretical) way to express that $i$ is \"nicer\" than $j$, since for example $i$ is the inclusion of a subspace, while $j$ is not. However, \n$i$ is not strong mono, nor extremal mono (since it is epi as well), nor regular mono, et cetera. Is there a class which is less restrictive than strong or extremal mono to which $i$ belongs, but not $j$?\n\nOf course, one possible way would be to take the obvious forgetful functor $U:\\mathrm{TopMon}\\to\\mathrm{Top}$ and say that $Ui$ is extremal mono, while $Uj$ is not. However, I was wondering if there is a way to distinguish the two which is internal to $\\mathrm{TopMon}$.",
+  "lean": "theorem main : ∃ D : TopAddMon,\n    (∀ (X Y : TopAddMon) (m : X ⟶ Y),\n      (StrongMono m ∨ IsExtremalMono m) → IsExtremalFor D m) ∧\n    IsExtremalFor D usualInclusion ∧ ¬ IsExtremalFor D discreteInclusion",
+  "solution": {
+    "problem_id": "mo-330491",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136182",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:58.148092+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:04Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-128602",
+  "title": "Graph distance of close points within the minimum spanning tree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/128602",
+  "module": "OMAStatements.S_mo_128602",
+  "file": "statements/mo-128602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is the following: Given $N$ uniform IID points $X=(X_1,...,X_N)$ on the unit cube of $\\mathbb{R}^d$, take $X_1$ and another point, say $X_{(1)}$, \"close\" to $X_1$ (i.e. connected to $X_1$ through the Delaunay graph on $X$). How can I get a bound on the distance between $X_1$ and $X_{(1)}$ within the MST (minimum spanning tree) on $X$. (more precisely, a bound on supremum over all possible neighbours $X_{(1)}$). I am also interested in the case where $X$ is a homogeneous Poisson process with intensity $N$.\n\nMy original concern is simply a bound on the length (in terms of number of vertices) for a connected path between $X_1$ and $X_{(1)}$ with edges of euclidean length $<\\|X_1-X_{(1)}\\|$ and vertices in $X$. But the MST-related path described above fulfills this condition.\n\nBy imagining a fixed homogenous Poisson process within a growing window $W_N=[-N^{1/d},N^{1/d}]$, one can simply track the MST-distance $d_N$ between a point arbitrarily labelled $X_1$ within the Poisson process and one of his Delaunay-neighbours $X_{(1)}$ as $N\\to \\infty$. At least in dimension $2$, $d_N$ might converge to a fixed number $\\delta$, which is actually the one I would like to bound. …",
+  "lean": "theorem main :\n    (∀ {V : Type*} (s : V→ℝ) (T : SimpleGraph V), Function.Injective s → MinTree s T →\n      ∀ a b, Delaunay s a b → T.dist a b = 1) ∧\n    (∀ d N : ℕ, 0<N → ∃ T : (Fin N→E d) → SimpleGraph (Fin N),\n      (∀ s, MinTree s (T s)) ∧ ∀ i j, Measurable (fun s => (T s).dist i j)) ∧\n    (∀ d N : ℕ, 2≤d → 0<N → ∀ (T : (Fin N→E d) → SimpleGraph (Fin N)),\n      (∀ i j, Measurable (fun s => (T s).dist i j)) →\n      (∀ᵐ s ∂sample d N, MinTree s (T s)) → ∀ i : Fin N,\n      (∀ᵐ s ∂sample d N, maxHops s (T s) i < N) ∧\n      ∀ J : ℕ, requiredSize d J ≤ N →\n        ENNReal.ofReal ((∑ j ∈ Finset.range J, 1/((j:ℝ)+1))/(2*rootTailConstant d)) ≤\n          ∫⁻ s, (maxHops s (T s) i:ℝ≥0∞) ∂sample d N) ∧\n    (∀ d : ℕ, 2≤d → ∀ B : ℝ, ∃ N₀ : ℕ, ∀ N ≥ N₀,\n      ∀ (T : (Fin N→E d) → SimpleGraph (Fin N)),\n      (∀ i j, Measurable (fun s => (T s).dist i j)) →\n      (∀ᵐ s ∂sample d N, MinTree s (T s)) → ∀ i : Fin N,\n      ENNReal.ofReal B ≤ ∫⁻ s, (maxHops s (T s) i:ℝ≥0∞) ∂sample d N) ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (d : ℕ), 2≤d → ∀ (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (s : Ω→ℕ→E d) (T : Ω→SimpleGraph ℕ) (H : Ω→ℕ→ℕ) (ν : Measure ℕ) [IsProbabilityMeasure ν],\n      BallPalmLaws d (unitBallVol d) μ s H ν →\n      (∀ᵐ ω ∂μ, LocFinite (s ω) ∧ MinTree (s ω) (T ω) ∧\n        ∀ i j, Delaunay (s ω) i j → (T ω).dist i j ≤ H ω i) →\n      (∀ n : ℕ, 1/((n:ℝ)+1) ≤ (100000*(3:ℝ)^d/9)*(2:ℝ)^n*(ν {m | (2:ℕ)^n < m}).toReal) ∧\n      (∫⁻ m : ℕ, (m:ℝ≥0∞) ∂ν) = ⊤)",
+  "solution": {
+    "problem_id": "mo-128602",
+    "handle": "lozeio",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175215#proofs/mo-128602.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:16.136136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:51:57Z"
+}

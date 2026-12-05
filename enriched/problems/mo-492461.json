@@ -1,0 +1,36 @@
+{
+  "id": "mo-492461",
+  "title": "How does truncation affect energy functional of Neumann Problems?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492461",
+  "module": "OMAStatements.S_mo_492461",
+  "file": "statements/mo-492461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on an energy functional arising from an inhomogeneous Neumann Problem. The boundary term makes it difficult to compare the energies while truncating. Concretely,\n\nSuppose $U$ is an open bounded set in $\\mathbb{R}^n$ ($n \\geq 3)$ with Lipschitz boundary. Let $f \\in H^1(U)$ with $f>c$ a.e in $U$ for some $c<0$. Suppose for any $\\epsilon >0$ there exists a set $A_{\\epsilon} \\subset U$ with $f> c+\\epsilon $ a.e. on $A_{\\epsilon}$ and $m(U-A_{\\epsilon})<\\epsilon. $ Define\n$$g(x)= \\max(f(x),c+\\epsilon) \\quad \\text{for} \\,\\,x \\,\\, \\text{in} \\,\\, U.$$\n\nAs $f$ and $g$ are in $H^1(U)$, their traces $T(f)$ and $T(g)$ are in $H^{\\frac{1}{2}} (\\partial U)$. We know $g \\geq f$ in $U$. Thus, $T(g)\\geq T(f) $.\n\nBut, can we characterize when does for any $h \\in H^1(U)$, we have\n$$\\int_{\\partial U} T(g) T(h) \\leq \\int_{\\partial U} T(f) T(h)? \\tag{1}\\label{1}$$\n\nThis boundary term in a Neumann Energy Functional typically competes with terms like the $H^1$ norm. So, while $||g||_{H^1} \\leq ||f||_{H^1}$ for $c+\\epsilon<0$, is there a way to conclude $\\eqref{1}$, or to show that the overall energy decreases for $g$?",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n → ∀ U : Set (E n), IsOpen U → Bornology.IsBounded U →\n    LipschitzBoundary U → IsFiniteMeasure (surface U) → ∀ (f F : E n → ℝ) (c ε : ℝ),\n    c < 0 → 0 < ε → H1 U f → Trace U f F → Margin U f c →\n    Trace U (fun x => max (f x) (c+ε)) (fun x => max (F x) (c+ε)) ∧\n    (AllPairings U F (fun x => max (F x) (c+ε)) ↔ ∀ᵐ x ∂surface U, c+ε ≤ F x)",
+  "solution": {
+    "problem_id": "mo-492461",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130504",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:56.949391+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:16Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-182279",
+  "title": "Pointwise a.e. formulation of parabolic PDE, what if null set depends on test function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182279",
+  "module": "OMAStatements.S_mo_182279",
+  "file": "statements/mo-182279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u \\in L^2(0,T;V)$ with $u_t \\in L^2(0,T;V^*)$ be a solution of\n$$\\langle u_t(t), v \\rangle + a(t;u(t), v) = \\langle f(t), v \\rangle$$\nwhere $f \\in L^2(0,T;V^*)$ and we have the usual assumptions on $V$ and $a$ (i.e. $V \\subset H \\subset V^*$ forms a Gelfand triple and $a(t;.,.)$ is a bilinear form associated to some elliptic coercive linear operator).\n\nNow this equality holds almost everywhere for all $v$, i.e., for all $v \\in V$ and all $t \\in [0,T]/Z$ where $Z$ is a set of measure zero which does not depend on $v$ (see Zeidler).\n\nWhat happens if the null set were to depend on $v$? Does anything go wrong? I read the thread Null sets in PDE but it didn't answer this question.",
+  "lean": "theorem main :\n    ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace.SeparableSpace V]\n      {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}\n      (L : Ω → V →L[ℝ] ℝ),\n      (∀ v : V, ∀ᵐ t ∂μ, L t v = 0) →\n      ∀ᵐ t ∂μ, ∀ v : V, L t v = 0",
+  "solution": {
+    "problem_id": "mo-182279",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191330",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:07Z"
+}

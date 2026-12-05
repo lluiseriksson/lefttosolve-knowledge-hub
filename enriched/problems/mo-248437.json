@@ -1,0 +1,36 @@
+{
+  "id": "mo-248437",
+  "title": "Fitting a Markov Model with Linear Transition Probabilities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/248437",
+  "module": "OMAStatements.S_mo_248437",
+  "file": "statements/mo-248437.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this yesterday on math.stackexchange. It didn't get any attention so I'm reposting here. Hope this is in line with policy.\n\nI have data which I model as $50$ rounds of a Markov chain with linear transition probabilities\n$$\nP_{ij} = \\begin{cases}\n\\alpha_1 i + \\alpha_0 & \\mbox{ if } j=i-1 \\\\\n\\beta_1 i + \\beta_0 & \\mbox{ if } j=i+1 \\\\\n1-(\\alpha_1+\\beta_1) i - (\\alpha_0+\\beta_0) & \\mbox{ if } j=i \\\\\n0 & \\mbox{ otherwise}\n\\end{cases}\n$$\n\nNote:\n\n• The linear probabilities mean this can't be well defined on $\\mathbb{Z}$, to resolve that I bound $0\\le i\\le 50$.\n\n• The resultant constraints on $\\alpha_{0,1},\\beta_{0,1}$ are dependent and not very nice. I don't mind making do with neater box constraints because I have some initial guesses for them.\n\nWhat I have are samples drawn from the probability distribution $P^{50} e_k$ resulting from this process for several known starting points $k$.\n\nI currently use (somewhat arbitrarily) a simulated annealing type process to minimize the covariance of the empirical data and the computed probability distribution given $\\alpha_{0,1},\\beta_{0,1}$, but I would like something more robust. My question is:\n\n• Has this type of fitting problem been …",
+  "lean": "theorem main :\n    ∀ (N : ℕ), 2 ≤ N → ∀ q : Coefficients,\n      (stochastic (kernel N q) ↔\n        q.a0 = 0 ∧ q.b0 = (-q.b1) * N ∧\n        0 ≤ q.a1 ∧ q.a1 * N ≤ 1 ∧\n        0 ≤ -q.b1 ∧ (-q.b1) * N ≤ 1) ∧\n      (stochastic (kernel N q) →\n        (∀ (t : ℕ) (i : State N), terminalMean q t i =\n          (1 - q.a1 + q.b1) ^ t * i.val + q.b0 * geom (1 - q.a1 + q.b1) t) ∧\n        ∀ (t : ℕ), 0 < t → ∀ i j : State N, i ≠ j →\n          recover N t i.val j.val (terminalMean q t i) (terminalMean q t j) = q)",
+  "solution": {
+    "problem_id": "mo-248437",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175306#proofs/mo-248437.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:42:04.033722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:05Z"
+}

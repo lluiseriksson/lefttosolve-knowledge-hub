@@ -1,0 +1,37 @@
+{
+  "id": "mo-212339",
+  "title": "Why a cone/parabolic set for the nontangential maximal function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/212339",
+  "module": "OMAStatements.S_mo_212339",
+  "file": "statements/mo-212339.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212339.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f\\in L^p(\\mathbb{R}^d)$. Then the Dirichlet BVP for the Laplace equation $\\Delta u = 0$ in the upper-half plane $\\mathbb{R}^d\\times\\mathbb{R}_{>0}$ with boundary value $f$ can be solved by convolution with the Poisson kernel $u = P_y * f$, where the boundary condition is satisfied in the sense that if $u$ is defined by this convolution, then\n$$\n\\lim_{\\substack{(z,y)\\to(x,0)\\\\(z,y)\\in \\Gamma_x^\\theta}} u(z,y) = f(x)\n$$\nfor almost every $x\\in\\mathbb{R}^d$, where $\\theta>0$ and $\\Gamma_x^\\theta$ is the cone with vertex at $(x,0)$ with aperture angle determined by the parameter $\\theta$:\n$$\n\\Gamma_x^\\theta = \\{(z,y)\\in\\mathbb{R}^d\\times\\mathbb{R}_{>0}: |z-x|<\\theta y\\}.\n$$\nI have gone through the proof of this using the associated maximal function estimate, and I have heard similar statements can be proved for more general elliptic equations of the form $Lu = 0$.\n\nOne also has a similar situation for the heat equation $u_t - \\Delta u = 0$, $u(x,t):\\mathbb{R}^d\\times\\mathbb{R}_{>0} \\to \\mathbb{R}$ with Cauchy data $u(x,0) = f(x)\\in\\mathbb{R}^d$. In this case the boundary condition is satisfied with another nontangential limit: if $u$ is given by convolution of the Cauchy data …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (α : ℝ), 0 < α →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ (t : ℝ), 0 < t →\n          ∀ (x y z : EuclideanSpace ℝ (Fin d)),\n            ‖y - x‖ ≤ α * Real.sqrt t →\n              heatKernel d t (y - z) ≤ C * heatKernel d (4 * t) (x - z)",
+  "solution": {
+    "problem_id": "mo-212339",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191368",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:12Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-503392",
+  "title": "Finding highest weight vectors in tensor products of irreducible $\\mathfrak{g}$-modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/503392",
+  "module": "OMAStatements.S_mo_503392",
+  "file": "statements/mo-503392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a semisimple Lie algebra and let $V$ be an irreducible $N$-dimensional $\\mathfrak{g}$-module. Let's denote by $e_N$ a choice of highest weight vector for $V$.\n\nA standard problem is to find highest weight vectors in the tensor product representation $V \\otimes V$. The easiest highest weight vector is $e_N \\otimes e_N$. A second trick to find highest weight vectors is to take a weight vector $e_{N-1}$ that satisfies $E_i.e_{N-1} = e_N$, for a single simple weight vector $E_i \\in \\mathfrak{g}$, with $E_j.e_{N-1} = 0$, for all other simple weight vectors $E_j$. Then the difference $e_{N} \\otimes e_{N-1} - e_{N-1} \\otimes e_N$ is a highest weight vector.\n\nAre there other tricks out there for finding highest weight vectors in tensor products of irreps of $\\frak{g}$?\n\nP.S. I guess another trick is that when the irrep is self-dual, then we get a copy of the trivial module, which a sum of tensor product of weight vectors of opposition weight.",
+  "lean": "theorem main :\n    ∀ (K V I : Type*) [Field K] [CharZero K] [AddCommGroup V] [Module K V]\n      (E : I → V →ₗ[K] V) (i : I) (F H : V →ₗ[K] V) (v : V) (m : ℕ),\n      v ≠ 0 → (∀ j : I, E j v = 0) → H v = (m : K) • v →\n      (E i).comp F - F.comp (E i) = H →\n      H.comp F - F.comp H = (-2 : K) • F →\n      (∀ j : I, j ≠ i → (E j).comp F = F.comp (E j)) →\n      ∀ k : ℕ, k ≤ m →\n        let w := tensorVector F v m k\n        w ≠ 0 ∧ (∀ j : I, diagonalAction (E j) w = 0) ∧\n        diagonalAction H w = (2 * (m : K) - 2 * (k : K)) • w ∧\n        TensorProduct.comm K V V w = ((-1 : K) ^ k) • w",
+  "solution": {
+    "problem_id": "mo-503392",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191475",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:51:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-67859",
+  "title": "The finite-dimensional distributions of infinite-dimensional limit of finite-dimensional vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67859",
+  "module": "OMAStatements.S_mo_67859",
+  "file": "statements/mo-67859.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have the process $\\{\\varepsilon_t,t\\in \\mathbb{N}\\}$. Suppose that this the finite-dimensional distributions of this process are Gaussian, i.e. for any $t_1,...,t_n$, vector $(\\varepsilon_{t_1},...,\\varepsilon_{t_n})$ is multivariate normal with zero mean and covariance matrix $\\Sigma_{t_1,...,t_n}$. \n\nSuppose we have a sequence of matrices $\\{C_k,k\\in \\mathbb{N}\\}$. For each $k$ matrix $C_k$ is a positive-definite $k\\times k$ matrix. Define $\\theta_k=C_k^{-1}{\\varepsilon}^k$, where $\\varepsilon^k=(\\varepsilon_1,...,\\varepsilon_k)'$. \n\nDenote the $l$-th element of $\\theta_k$ by $\\theta^k_l$. I am interested in the limits (in distribution)\n\n$$\\theta^l=\\lim_{k\\to\\infty}\\theta^k_l$$\n\nDo we need any additional requirements for the $\\varepsilon$ and $C_k$ for the existence of the limit?\n\nIf the limits exists what can we say about the finite-dimensional distributions of process $\\{\\theta^l,l\\in \\mathbb{N}\\}$?\n\nWe can suppose that matrices $C_k$ are nested, i.e. the submatrix of matrix $C_{k+1}$ containing first $k$ rows and $k$ columns is matrix $C_k$.\n\nSomehow I feel the problem might be ill-posed and probably I need additional structure besides finite-dimensional …",
+  "lean": "theorem main :\n    ∃ μ : Measure (ℕ → ℝ), IsProbabilityMeasure μ ∧\n      (∀ (k : ℕ) (v : Fin (k+1) → ℝ), ∃ σ : ℝ≥0,\n        μ.map (fun x ↦ ∑ j, v j * x j.val) = gaussianReal 0 σ) ∧\n      ∃ C : (k : ℕ) → Matrix (Fin (k+1)) (Fin (k+1)) ℝ,\n        (∀ k, (C k).PosDef) ∧\n        (∀ k (i j : Fin (k+1)), C (k+1) i.castSucc j.castSucc = C k i j) ∧\n        ∃ l : ℕ, ¬ ∃ ν : Measure ℝ, IsProbabilityMeasure ν ∧\n          ∀ f : BoundedContinuousFunction ℝ ℝ,\n            Tendsto (fun n : ℕ ↦ ∫ x, f (theta C l n x) ∂μ)\n              atTop (𝓝 (∫ y, f y ∂ν))",
+  "solution": {
+    "problem_id": "mo-67859",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143082",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:44:03.820987+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:22Z"
+}

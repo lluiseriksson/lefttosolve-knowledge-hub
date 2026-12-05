@@ -1,0 +1,37 @@
+{
+  "id": "mo-498219",
+  "title": "When does $h$-vector symmetry imply Gorenstein?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/498219",
+  "module": "OMAStatements.S_mo_498219",
+  "file": "statements/mo-498219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thanks to a highly influential work by R. Stanley, the following result is well known.\n\nLet $R = K[x_1, \\dots, x_n]$ be a standard graded polynomial ring over a field $K$, and let $I$ be a homogeneous ideal of $R$. Suppose that the reduced Hilbert series of $R/I$ is given by\n$$\n\\mathrm{HP}_{R/I}(t) = \\frac{h(t)}{(1 - t)^d},\n$$\nwhere $h(t)=h_0 + h_1 t + \\dots + h_s t^s$.\n\nIf $R/I$ is Gorenstein, then $h_i = h_{s - i}$ for all $i = 0, \\dots, s$.\n\nMoreover, if $R/I$ is a Cohen–Macaulay domain, the converse holds: that is, if $h_i = h_{s-i}$ for all $i = 0, \\dots, s$, then $R/I$ is Gorenstein.\n\nMy question concerns the assumption that $R/I$ is a domain. I am interested in the case where this hypothesis is removed, but we still assume that $R$ is a polynomial ring and $I$ is a homogeneous ideal.\n\nQuestion. Let $R$ be a standard graded polynomial ring over a field $K$ and $I$ is a homogeneous ideal. Are there other known conditions (not necessarily on $R/I$) under which the symmetry of the polynomial $h(t)$ still implies that $R/I$ is Gorenstein? That is,\n\n$$\\text{Symmetric $h(t)$ $+$ Additional conditions $\\Rightarrow\\ R/I$ is Gorenstein.}$$\n\nI found only this question on MathOverflow, …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (n d : ℕ)\n      (I : Ideal (PolynomialRing K n)) (h : Polynomial ℤ)\n      (f : Fin d → PolynomialRing K n),\n      I ≠ ⊤ → IsHomogeneousIdeal I → IsRegularReduction I f →\n      IsHilbertNumerator I d h → IsSymmetric h →\n      (∃ s : ℕ, gradedPiece (prefixIdeal I f d) s ≠ ⊥ ∧\n        (∀ j : ℕ, s < j → gradedPiece (prefixIdeal I f d) j = ⊥) ∧\n        socle (prefixIdeal I f d) = gradedPiece (prefixIdeal I f d) s) →\n      Module.finrank K (socle (prefixIdeal I f d)) = 1",
+  "solution": {
+    "problem_id": "mo-498219",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191302",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:20Z"
+}

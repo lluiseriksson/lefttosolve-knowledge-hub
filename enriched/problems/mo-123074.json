@@ -1,0 +1,37 @@
+{
+  "id": "mo-123074",
+  "title": "The fraction of the sphere a fixed distance from a subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/123074",
+  "module": "OMAStatements.S_mo_123074",
+  "file": "statements/mo-123074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following problem has a beautiful geometric interpretation in terms of the proportion of points on the Euclidean sphere in $\\mathbb{R}^d$ that lie at least a certain distance away from a $k$-dimensional subspace.\n\nConsider a Beta random variable $X$ with shape parameters $k/2$ and $(d−k)/2$, where the parameters $k,d$ are integers that satisfy $0 \\lt k \\lt d$. What is the best possible upper bound for $\\mathbb{P}\\{X \\lt k/d\\}$?\n\nSo far, after several days of toil, the best result I have been able to prove is a wretched 0.922. This is based on a nontrivial normal approximation proposed by Alfers & Dinges (1984) and refined by Artstein (2002).\n\nNumerical examples suggest that the extremal case occurs when $k=1$ for every $d \\geq 1$. Furthermore, for this case, the limiting value as $d\\to\\infty$ appears to be equal to $\\Phi(1)-\\Phi(−1)$, where $\\Phi$ is the standard normal cdf.\n\nI can obtain considerably better bounds for this special case, but I have no idea how to prove that these parameters are extremal.\n\nAny thoughts on how to solve these problems?",
+  "lean": "theorem main :\n    (∀ k d : ℕ, 0 < k → k < d → prob k d ≤ normalMass) ∧\n      Tendsto (fun d : ℕ => prob 1 d) atTop (𝓝 normalMass)",
+  "solution": {
+    "problem_id": "mo-123074",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182304",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T11:40:02.239182+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-199624",
+  "title": "Approximate determinantal point process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/199624",
+  "module": "OMAStatements.S_mo_199624",
+  "file": "statements/mo-199624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a random process defined on $2^{\\mathcal{X}}$, i.e. all subsets of a set $\\mathcal{X}$.\n\nIt's well known that this process is determinantal if one can find a positive semidefinite matrix $K$, s.t. if $Y$ is a random sample from this process, for any $A \\in 2^{\\mathcal{X}}$,\n$\\Pr[A \\subseteq Y] = det(K_A) $, where $K_A$ is the principal submatrix of $K$ indexed by the elements of $A$. \n\nThere is a myriad of results proving that certain processes are determinantal, canonical examples of which are self-avoiding random walks, uniformly random spanning trees, dimer covers in bipartite planar graphs, etc. \n\nMy question is if there are any such results of approximate flavor, i.e. proving that for a certain random process $p$ on $2^{\\mathcal{X}}$, there is a determinantal point process $q$, s.t. $||p-q||_{TV}$ is bounded by $\\epsilon$. ($\\epsilon$ could be a constant or a function depending on $|\\mathcal X|$, I am not imposing any conditions on it.)",
+  "lean": "theorem main :\n    (∀ (V : Type*) [Fintype V] [DecidableEq V]\n      (E : Finset (V × V)), (∀ e ∈ E, e.1 ≠ e.2) →\n      ∀ p : ℝ, 0 ≤ p → p < 1 →\n        (∀ s : Finset V, 0 ≤ bernoulli p s) ∧ (∑ s : Finset V, bernoulli p s) = 1 ∧\n        (kernel (V := V) p).PosSemidef ∧\n        (∀ A : Finset V, inclusion (bernoulli p) A =\n          ((kernel p).submatrix (fun i : A => (i : V)) (fun i : A => (i : V))).det) ∧\n        (∀ s, 0 ≤ hardCore E p s) ∧ (∑ s, hardCore E p s) = 1 ∧\n        tv (hardCore E p) (bernoulli p) = 1 - goodMass E p ∧\n        tv (hardCore E p) (bernoulli p) ≤ E.card * p ^ 2) ∧\n    (∀ p : ℝ, 0 < p → p < 1 →\n      tv (hardCore ({(0, 1), (1, 2)} : Finset (Fin 3 × Fin 3)) p) (bernoulli p) =\n        p ^ 2 * (2 - p) ∧\n      ¬ ∃ K : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧\n        ∀ A : Finset (Fin 3), (inclusion (hardCore {(0, 1), (1, 2)} p) A : ℂ) =\n          (K.submatrix (fun i : A => (i : Fin 3)) (fun i : A => (i : Fin 3))).det)",
+  "solution": {
+    "problem_id": "mo-199624",
+    "handle": "rhys-3",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175221#proofs/mo-199624.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:54.177136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:18Z"
+}

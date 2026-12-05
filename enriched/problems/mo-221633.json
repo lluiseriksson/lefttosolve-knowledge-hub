@@ -1,0 +1,36 @@
+{
+  "id": "mo-221633",
+  "title": "Weighted Median Filtering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/221633",
+  "module": "OMAStatements.S_mo_221633",
+  "file": "statements/mo-221633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's begin with a little review of unweighted median filtering.\n\nSuppose I have a list of $N$ real-valued numbers, $x=x_1,...,x_N$. Let $m_i$ be the median of $K$ consecutive values: $m_i=$ median$(x_i,...,x_{i+K})$. Let $m=(m_1,...,m_{N-K+1})$. The act of transforming $x$ to $m$ is called (unweighted) median filtering. We usually imagine $N\\gg K$, and frequently we assume that $K$ is odd (so the median is unambiguously defined).\n\nMedian filtering is a useful smoothing technique in signal processing because it is robust against outliers; apparently the 2 dimensional analogue is useful in image processing because it smooths images while keeping edges relatively intact.\n\nThere is a naive $O(NK\\log(K))$ algorithm to compute $m$ from $x$ (take each of the $O(N)$ windows $(x_i,...,x_{i+K})$, sort in $O(K\\log(K))$ time, and report the medians). However, this performance can be substantially improved (both in theory and practice). The true complexity is $\\Omega(N\\log(K))$; see [Suomela, 2014] for an overview of algorithms that can achieve this (plus a clever, new algorithm).\n\nI am interested in a closely (?) related problem, weighted median filtering. Given a set of $K$ weights, …",
+  "lean": "theorem main :\n    (∀ (h : ℕ) (a b : Coeffs h),\n      decode (h+1) (multiply h a b).1 = decode h a * decode h b ∧\n      (multiply h a b).2 + 8*2^h = 9*3^h) ∧\n    (∀ (d k m t : ℕ) (x w : ℕ → ℝ), 0 < k → k ≤ 4^d → m ≤ 2*4^d → t+k ≤ m →\n      (∀ j < k, 0 ≤ w j) → 0 < (∑ j ∈ Finset.range k, w j) →\n      let gs := buckets (groupCount d) (3^d) (inOrder x m)\n      let f := charge k t w\n      let half := (∑ j ∈ Finset.range k, w j) / 2\n      let table := fun g => (groupTable (2*d+1) k w g).coeff (t+k-1)\n      let out := chooseGroup f table gs half\n      ∃ i, out.1 = some i ∧ t ≤ i ∧ i < t+k ∧\n        lowerMedian x f (List.range m) half (x i) ∧ out.2 ≤ groupCount d + 3^d) ∧\n    (∀ d : ℕ, groupCount d * (9*3^(2*d+1)) + 4^d * (groupCount d + 3^d)\n      ≤ 85 * 4^d * 3^d) ∧\n    (∀ (t r i : ℕ), triangleWeight t r i =\n      (if t ≤ i ∧ i ≤ t+r then (i : ℤ) + 1 - t else 0) +\n      (if t+r < i ∧ i ≤ t+2*r then (t : ℤ) + 2*r + 1 - i else 0)) ∧\n    (∀ (F : ℕ → ℕ → Moments) (labels : ℕ → ℕ) (h off : ℕ),\n      consistent F h off (buildTree F labels h off)) ∧\n    (∀ (t r h off : ℕ) (tree : RankTree h) (x : ℕ → ℝ) (a : ℝ),\n      consistent (fun _ => moments t r) h off tree →\n      (positions tree).Pairwise (fun i j => x i ≤ x j) → 0 < a →\n      a ≤ mass (fun i => (triangleWeight t r i : ℝ)) (positions tree) →\n      let answer := rankSearch t r h tree a\n      lowerMedian x (fun i => (triangleWeight t r i : ℝ)) (positions tree) a (x answer.1) ∧\n        answer.2 = h) ∧\n    (∀ (h off rank : ℕ) (z : ℕ → Moments) (F : ℕ → ℕ → Moments) (tree : RankTree h),\n      consistent F h off tree →\n      let updated := rankWrite rank z h off tree\n      consistent (fun p i => if p = rank then z i else F p i) h off updated.1 ∧\n        positions updated.1 = positions tree ∧ updated.2 = h) ∧\n    (∀ (t r i : ℕ), i ≠ t → i ≠ t+r+1 → i ≠ t+2*r+1 →\n      moments (t+1) r i = moments t r i)",
+  "solution": {
+    "problem_id": "mo-221633",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191472",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:51:58Z"
+}

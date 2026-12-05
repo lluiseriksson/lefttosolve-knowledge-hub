@@ -1,0 +1,37 @@
+{
+  "id": "mo-507252",
+  "title": "Correlation in convex corners",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507252",
+  "module": "OMAStatements.S_mo_507252",
+  "file": "statements/mo-507252.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{K} \\subset \\mathbb{R}_{\\ge 0}^d$ be a convex corner, i.e., a convex subset of $\\mathbb{R}_{\\ge 0}^d$ that is downward-closed under the product measure. In particular, if $\\mathcal{D}\\subseteq 2^{[d]}$ is a downset (also known as an ideal), then let $\\mathcal{K}(\\mathcal{D}) = \\operatorname{conv}(\\{1_A\\}_{A\\in \\mathcal{D}})$. For an $i\\in [d]$, let $\\mathcal{K}_i = \\mathcal{K}\\cap\\{x_i=0\\}$, and $\\mathcal{K}_{ij}=\\mathcal{K}\\cap\\{x_i=x_j=0\\}$. Finally, let $|\\mathcal{K}|$ denote volume (with the obvious dimension).\n\nMy question is as follows: does the following inequality always hold:\n\n$$\\frac{1}{2}\\le\\frac{|\\mathcal{K}||\\mathcal{K}_{ij}|}{|\\mathcal{K}_i||\\mathcal{K}_j|}\\le2$$\n\nI am particularly curious about the special case of $\\mathcal{K}(\\mathcal{D})$, but don't know at this point of any counterexample even over general corners. In fact, any constant lower or upper bounds would be potentially interesting.\n\nI believe for $d=3$ the statement follows from the FKG Inequality (or simpler/equivalent results). I have verified it for $d\\le 6$ for the case of $\\mathcal{K}(\\mathcal{D})$ by a brute-force computer search over all downsets.",
+  "lean": "theorem main :\n    ∀ d : ℕ, ∀ K : Set (Fin d → ℝ), IsCorner K →\n      0 < volume K → volume K < ⊤ →\n      ∀ i j : Fin d, i ≠ j →\n        let r := (volume K).toReal * sectionVolume {i, j} K /\n          (sectionVolume {i} K * sectionVolume {j} K)\n        (1 : ℝ) / 2 ≤ r ∧ r ≤ 2",
+  "solution": {
+    "problem_id": "mo-507252",
+    "handle": "bdolan02",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182170",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:57.761977+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-435194",
+  "title": "Different invariants of group actions from isomorphic subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435194",
+  "module": "OMAStatements.S_mo_435194",
+  "file": "statements/mo-435194.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $D_8,$ the dihedral group of order $8$, acting on the unit square $X=[0,1]^2 \\subseteq \\mathbb{R}^2$ in the natural way– essentially take the unique linear extension of the action on the vertices. Clearly any subgroup $H \\le D_8$ also acts on $X$.\n\nSay we want to study the invariants of the the action of some $H \\le D_8$ on $X,$ i.e. we want to know what are the elements $x\\in X$ such that $h.x = x$ for all $h \\in H$. The set of all such $x \\in X$ is denoted by $X_H$. What can we say about these invariants? Since $D_8$ is small we can just enumerate each of the subgroups and write down the invariants. Let's go ahead and do this, then I'll make some observations. In what follows let $f$ be a reflection about the vertical line $x=\\tfrac{1}{2}$ and let $r$ be a rotation by $\\pi/2$.\n\n• Subgroups of order 1: $H = \\{e\\} \\implies X_H = X$.\n\n• Order 2:\n\n• (Vertical reflection) $H_1 = \\{e, f\\} \\implies X_{H_1} = \\{(x,y) \\in X \\mid x = \\tfrac{1}{2}\\}$\n\n• (Horizontal reflection) $H_2 = \\{e, r^2f\\} \\implies X_{H_2} = \\{(x,y) \\in X \\mid y = \\tfrac{1}{2}\\}$\n\n• (Right Diagonal Reflection) $H_3 = \\{e, rf\\} \\implies X_{H_3} = \\{(x,y) \\in X \\mid x = y\\}$\n\n• (Left Diagonal Reflection) $H_4 …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (H : Type) [Group H] [Fintype H]\n      (ρ : Representation ℝ H (Fin n → ℝ)),\n      (∀ h, Set.MapsTo (ρ h) (Metric.closedBall 0 1) (Metric.closedBall 0 1)) →\n      ∃ d : ℕ, (d : ℝ) = (Nat.card H : ℝ)⁻¹ * ∑ h : H, ρ.character h ∧\n        Nonempty ((Metric.closedBall (0 : ρ.invariants) 1) ≃ₜ\n          (Metric.closedBall (0 : Fin d → ℝ) 1))",
+  "solution": {
+    "problem_id": "mo-435194",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191306",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:08Z"
+}

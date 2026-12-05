@@ -1,0 +1,36 @@
+{
+  "id": "mo-374265",
+  "title": "Does the maximum principle hold in this pluriharmonic setting?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374265",
+  "module": "OMAStatements.S_mo_374265",
+  "file": "statements/mo-374265.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374265.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U \\subseteq \\mathbb{C}^m$ be open, and let $F: U \\to \\mathbb{C}$ be a holomorphic function, with real part $u$. We are given a subset $S \\subseteq U$ given by finitely many real equalities and inequalities of the form:\n\n$$ f_i(z_1,\\ldots,z_m) = 0, \\text{ for $i = 1,\\ldots,k$} $$\nand\n$$ g_j(z_1, \\ldots, z_m) > 0, \\text{ for $j = 1,\\ldots,l$}, $$\n\nwhere the $f_i$ and $g_j$ are real parts of corresponding holomorphic functions on $U$. Assume that $\\bar{S} \\subseteq U$ and that $\\bar{S}$ is compact.\n\nConsider the problem of minimizing $u$ restricted to $\\bar{S}$.\n\nHere is what I am hoping for. I am hoping to be able to prove, under some hypotheses, that\n\n$$ \\operatorname{max} \\{ u(\\mathbf{z}) ; \\mathbf{z} \\in \\bar{S} \\}, $$\n\n(where $\\mathbf{z} = (z_1,\\ldots,z_m)$) cannot be attained at a point in $S$ (the interior of $\\bar{S}$) unless $u$ is constant. In other words, I am hoping that the strong maximum principle holds in this setting (perhaps under some hopefully mild hypotheses).\n\nHere is an idea, but I am not sure if it will work. Convert the constrained optimization problem to an unconstrained one, for instance using Lagrange multipliers, and then try to apply the strong …",
+  "lean": "theorem main :\n    IsOpen (Set.univ : Set ℂ) ∧\n    Differentiable ℂ F ∧\n    S = {z : ℂ | z.re = 0 ∧ |z.im| < 1} ∧\n    closure S = {z : ℂ | z.re = 0 ∧ |z.im| ≤ 1} ∧\n    IsCompact (closure S) ∧\n    closure S ⊆ (Set.univ : Set ℂ) ∧\n    (0 : ℂ) ∈ S ∧\n    u 0 = 0 ∧\n    (∀ z ∈ closure S, u z ≤ u 0) ∧\n    (∃ z ∈ S, u z ≠ u 0)",
+  "solution": {
+    "problem_id": "mo-374265",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191329",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:47:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:52:21Z"
+}
