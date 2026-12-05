@@ -1,0 +1,36 @@
+{
+  "id": "mo-436753",
+  "title": "Regular $n$-gon with diagonals: bounds on area of largest cell?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/436753",
+  "module": "OMAStatements.S_mo_436753",
+  "file": "statements/mo-436753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a regular $n$-gon of side length $1$ with diagonals. Here is an example with $n=11$ (from geogebra applet).\n\nI've been trying to find, in terms of $n$, bounds on the area of the largest cell, excluding the centre cell when $n$ is odd.\n\nIt seems that, for every value of $n$, the largest non-centre cell has roughly similar area as the outermost cell, whose area is $\\frac{1}{4}\\tan{\\frac{\\pi}{n}}\\approx\\frac{\\pi}{4n}$.\n\nThat is, $(\\text{area of largest non-centre cell})$ is on the order of $n^{-1}$.\n\n(This claim has numerical evidence: the first graph in this answer shows that, in a regular $n$-gon of radius $1$ with diagonals, up to $n=200$, the radius of the largest disk that fits within a cell, is approximately $3n^{-1.5}$; scaling to a regular $n$-gon of side length $1$, the largest disk would have an area of approximately $\\frac{9}{4\\pi n}$.)\n\nQuestion:\n\nIn a regular $n$-gon of side length $1$ with diagonals, what is the infimum and supremum of $n\\times(\\text{area of largest non-centre cell})$ ?\n\n(The number of cells is approximately $\\frac{1}{24}n^4$ for large $n$.)\n\nEDIT: If we don't know the answer to this question, then can we at least show that $n\\times(\\text{area …",
+  "lean": "theorem main :\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ n : ℕ, 4 ≤ n →\n      ∃ A : ℝ, IsGreatest (nonCentreCellAreas n) A ∧\n        c ≤ (n : ℝ) * A ∧ (n : ℝ) * A ≤ C",
+  "solution": {
+    "problem_id": "mo-436753",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174619",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:00:33.515555+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:41Z"
+}

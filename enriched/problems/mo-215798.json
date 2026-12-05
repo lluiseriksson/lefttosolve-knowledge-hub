@@ -1,0 +1,37 @@
+{
+  "id": "mo-215798",
+  "title": "A Linear Order from AP Calculus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/215798",
+  "module": "OMAStatements.S_mo_215798",
+  "file": "statements/mo-215798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In teaching my calculus students about limits and function domination, we ran into the class of functions\n\n$$\\Theta=\\{x^\\alpha (\\ln{x})^\\beta\\}_{(\\alpha,\\beta)\\in\\mathbb{R}^2}$$\n\nSuppose we say that $g$ weakly dominates $f$, and write $f\\preceq g$, if\n\n$$\\lim_{x\\to\\infty}\\frac{f(x)}{g(x)} \\hspace{3 mm} \\text{is finite}$$\n\nWe can then readily see that $(\\Theta,\\preceq)$ is a total order isomorphic to the lexicographic order on $\\mathbb{R}^2$.\n\nBut we can get more complicated total orders with, say\n\n$$\\Theta_n=(x^{\\alpha_0}(\\ln{x})^{\\alpha_1}(\\ln\\ln{x})^{\\alpha_2}\\cdots(\\ln^{n-1} x)^{\\alpha_{n-1}})_{\\vec{\\alpha}\\in\\mathbb{R}^{n}}$$\n\n$$\\Phi=\\{e^{p(x)}\\}_{p(x)\\in\\mathbb{R}[x]}$$\n\nwhich are isomorphic as total orders to the lexicographic orders on $\\mathbb{R}^n$ and $\\operatorname{List}\\mathbb{R}$\n\nAll of these complicated orders live inside what I'd call \"the AP Calc linear order\" $(\\Omega,\\preceq)$ defined as:\n\n$$\\Omega_0=\\{f\\in\\mathscr{C}^0((\\lambda,\\infty))\\}_{\\lambda\\in\\mathbb{R}}$$\n\n$$f\\preceq g\\Longleftrightarrow \\max\\left\\{\\left|\\liminf_{x\\to\\infty} \\frac{f(x)}{g(x)}\\right|,\\left|\\limsup_{x\\to\\infty} \\frac{f(x)}{g(x)}\\right|\\right\\}<\\infty$$\n\n$$\\Omega=\\Omega_0/\\simeq \\hspace{5 …",
+  "lean": "theorem main :\n    (∀ (f : ℝ → ℝ) (s : ℝ), ContinuousOn f (Set.Ioi s) →\n      ∃ (g : FunctionRep) (n : ℕ), ∀ x : ℝ, (n : ℝ) ≤ x → g x = f x) ∧\n    (∀ f g : FunctionRep, ofFunction none f ≤ ofFunction none g ↔ finiteLimits f g) ∧\n    (∃ f g : FunctionRep, (∀ x, 0 < f x ∧ 0 < g x) ∧\n      ¬ ofFunction none f ≤ ofFunction none g ∧ ¬ ofFunction none g ≤ ofFunction none f) ∧\n    (∀ (n m : ℕ) (h : n ≤ m) (x : Stage (some n)),\n      inclusion m (transition n m h x) = inclusion n x) ∧\n    (∀ (P : Type u) [PartialOrder P] (F : ∀ n : ℕ, Stage (some n) →o P),\n      (∀ (n m : ℕ) (h : n ≤ m) (x : Stage (some n)), F m (transition n m h x) = F n x) →\n      ∃! v : Stage none →o P, ∀ (n : ℕ) (x : Stage (some n)), v (inclusion n x) = F n x)",
+  "solution": {
+    "problem_id": "mo-215798",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-215798.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:49.785654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:36Z"
+}

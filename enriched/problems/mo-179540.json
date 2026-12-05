@@ -1,0 +1,36 @@
+{
+  "id": "mo-179540",
+  "title": "Prime order elements in $\\mathrm{GL}(n,\\mathbb{Z})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/179540",
+  "module": "OMAStatements.S_mo_179540",
+  "file": "statements/mo-179540.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about the elements of prime order $p$ in $\\mathrm{GL}(n,\\mathbb{Z})$?\n\nAll I know at this point is that $\\mathrm{GL}(n,\\mathbb{Z})$ has an element of prime order $p$ iff $p-1\\leq n$ and that there are only finitely many conjugacy classes of such elements (Minkowski).",
+  "lean": "theorem main : ∀ (n p : ℕ), p.Prime →\n    ((∃ A : GL (Fin n) ℤ, orderOf A = p) ↔ p - 1 ≤ n)",
+  "solution": {
+    "problem_id": "mo-179540",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-179540.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:43.795558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:21Z"
+}

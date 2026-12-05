@@ -1,0 +1,37 @@
+{
+  "id": "mo-146467",
+  "title": "Quotient of complete topological ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/146467",
+  "module": "OMAStatements.S_mo_146467",
+  "file": "statements/mo-146467.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a complete topological group (meaning that every Cauchy net has a unique limit), and $H\\unlhd G$ a closed normal subgroup. If $G$ is first countable (equivalently, metrizable), then $G/H$ is complete, but there are examples to show that $G/H$ can fail to be complete if $G$ is not first countable.\n\nI'm wondering if there are similar examples for topological rings and closed ideals. A commutative topological ring $R$ is said to be linearly topologized if there is a neighborhood basis of 0 consisting of ideals.\n\n Does there exist a complete linearly topologized commutative ring $R$, and a closed ideal $I\\subset R$, such that $R/I$ is not complete?\n\nSuch an $R$ must necessarily not be first countable.\n\nI asked this question on MSE last week, but there were no answers.",
+  "lean": "theorem main :\n    ∃ (R : Type) (_ : CommRing R) (_ : TopologicalSpace R)\n      (_ : IsTopologicalRing R) (_ : IsLinearTopology R R) (_ : T2Space R)\n      (I : Ideal R),\n      @CompleteSpace R (IsTopologicalAddGroup.rightUniformSpace R) ∧\n      IsClosed (I : Set R) ∧\n      ¬ @CompleteSpace (R ⧸ I) (IsTopologicalAddGroup.rightUniformSpace (R ⧸ I))",
+  "solution": {
+    "problem_id": "mo-146467",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-146467.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:37.433354+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:27Z"
+}

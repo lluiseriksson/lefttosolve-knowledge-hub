@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2110.06453",
+  "title": "Generalized Borsuk Graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2110.06453",
+  "module": "OMAStatements.S_arxiv_2110_06453",
+  "file": "statements/arxiv-2110.06453.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2110.06453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the true chromatic number coincides with the lower bound, and give computational evidence.\n\nGiven a finite group $G$ acting freely on a compact metric space $M$, and $ε>0$, we define the $G$-Borsuk graph on $M$ by drawing edges $x\\sim y$ whenever there is a non-identity $g\\in G$ such that $d(x,gy)\\leqε$. We show that when $ε$ is small, its chromatic number is determined by the topology of $M$ via its $G$-covering number, which is the minimum $k$ such that there is a closed cover $M=F_1\\cup\\dots\\cup F_k$ with $F_i\\cap g(F_i)=\\emptyset$ for all $g\\in G\\setminus\\{1\\}$. We are interested in bounding this number. We give lower bounds using $G$-actions on Hom-complexes, and upper bounds using a recursive formula on the dimension of $M$. We conjecture that the true chromatic number coincides with the lower bound, and give computational evidence. We also study random $G$-Borsuk graphs, which are random induced subgraphs. For these, we compute thresholds for $ε$ that guarantee that the chromatic number is still that of the whole $G$-Borsuk graph. Our results are tight (up to a constant) when the $G$-index and dimension of $M$ coincide.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G], 2 ≤ Fintype.card G →\n      ∀ d : ℕ, IsLeast {k : ℕ | HasCover G d k} (Fintype.card G + d)",
+  "solution": {
+    "problem_id": "arxiv-2110.06453",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174538",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T04:00:34.952663+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:30Z"
+}

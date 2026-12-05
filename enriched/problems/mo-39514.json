@@ -1,0 +1,36 @@
+{
+  "id": "mo-39514",
+  "title": "Convergence of the relaxation method for every parameter in the relevant disk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/39514",
+  "module": "OMAStatements.S_mo_39514",
+  "file": "statements/mo-39514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For large size matrices, the resolution of linear systems $Ax=b$ is often done iteratively. The matrix $A$ is split as $A=M-N$, with $M$ invertible, and one performs\n$$x^{k+1}=M^{-1}(Nx^k+b).$$\nThe method is convergent if and only if the spectral radius $\\rho(M^{-1}N)$ of the iteration matrix is strictly less than $1$.\n\nThe basic methods, taught in a first course of Numerical Analysis are named Jacobi and relaxation. Both are based upon the decomposition $A=D-E-F$, where $D$ is the diagonal, and $-E$ (resp. $-F$) is the strictly lower (resp. upper) triangular part. The iteration matrix for Jacobi is $J:=D^{-1}(E+F)$. That for the relaxation depends upon a complex number $\\omega$:\n$$L_\\omega=(D-\\omega E)^{-1}((1-\\omega)D+\\omega F).$$\nBecause of the formula $\\det L_\\omega=(1-\\omega)^n$, a necessary condition for the convergence of the relaxation method is that $\\omega\\in D(1;1)$ (the open disk of radius $1$, with center $1$).\n\nThis necessary condition is known to be sufficient in at least two cases (references are from the first edition of my book Matrices; Theory and Applications. GTM 216, Springer-Verlag, 2002).\n\n• When $A$ is Hermitian positive definite (Thm 9.3.1).\n\n• When $A$ …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) (ω : ℂ), (∀ i, A i i ≠ 0) →\n    (Lrel ω A).det = (1 - ω) ^ n ∧\n      (1 ≤ n → (∀ μ ∈ (Lrel ω A).charpoly.roots, ‖μ‖ < 1) → ‖ω - 1‖ < 1)",
+  "solution": {
+    "problem_id": "mo-39514",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174687",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:46.734126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:33Z"
+}

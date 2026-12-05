@@ -1,0 +1,36 @@
+{
+  "id": "mo-476276",
+  "title": "Bounds for ground set of Steiner system (inverse EKR style problem)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476276",
+  "module": "OMAStatements.S_mo_476276",
+  "file": "statements/mo-476276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine we have $r$ subsets of a ground set $S$, each of size $k$, such that each set of size $l$ is contained in at most one of the $r$ sets. What can we say about the minimum value of $|S|$? I am primarily interested in lower bounds but any info about upper bounds would be helpful as well",
+  "lean": "theorem main :\n  ∀ (r k l : ℕ), 0 < l →\n    (∀ (n : ℕ) (B : Fin r → Finset (Fin n)), (∀ i, (B i).card = k) →\n      (∀ (T : Finset (Fin n)), T.card = l → ∀ i j, T ⊆ B i → T ⊆ B j → i = j) →\n      r * k.choose l ≤ n.choose l) ∧\n    (∃ B : Fin r → Finset (Fin (r * k)), (∀ i, (B i).card = k) ∧\n      (∀ (T : Finset (Fin (r * k))), T.card = l → ∀ i j, T ⊆ B i → T ⊆ B j → i = j))",
+  "solution": {
+    "problem_id": "mo-476276",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174554",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:00:29.256136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:31Z"
+}

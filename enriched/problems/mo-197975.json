@@ -1,0 +1,37 @@
+{
+  "id": "mo-197975",
+  "title": "Real-rooted polynomials and higher rank matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/197975",
+  "module": "OMAStatements.S_mo_197975",
+  "file": "statements/mo-197975.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-197975.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $A$ and $B$ being matrices of the same dimension and $B$ being rank $1$, one knows that $det(A+tB)$ is a linear polynomial in $t \\in \\mathbb{R}$. Hence by Taylor series it follows that $det(A + tB) = (1 + t\\partial_p)det(A+pB) \\vert _{p=0}$. Now (coincidentally!?) it so happens that this operator $(1+ t\\partial_z)$ is an operator that preserves real-stability of complex multi-variable polynomials. [for proof see : https://blogs.princeton.edu/sas/2014/10/05/lectures-2-and-3-proof-of-kadison-singer-1/ ] \n\n• Is this a freak coincidence for rank-1 matrices (like $B$) of is there some generalization of it? \n\nFor example one could take a rank-2 matrix $B$ and similarly argue (using matrix determinant lemma and Shermann-Morrison formula) that $det(A + tB)$ is a quadratic polynomial in $t \\in \\mathbb{R}$. Hence by running a similar argument as above one would get the operator, $(1+t\\partial_z + \\frac{t^2}{2}\\partial_z^2)$. But this does not seem to be an operator which preserves real-stability (at least it doesn't seem to satisfy that its symbol polynomial (i.e $1 -tz + \\frac{t^2}{2}z^2$) is real stable (for all $t$) as gleaned from the results here, …",
+  "lean": "theorem main :\n    (∀ r : ℕ, ∀ p : ℂ[X], p.natDegree ≤ r →\n      (∀ z t : ℂ, truncTaylor r p z t = p.eval (z+t)) ∧\n      (upperStable p → ∀ z t : ℂ, 0 < z.im → 0 ≤ t.im → truncTaylor r p z t ≠ 0)) ∧\n    (upperStable (X^3 : ℂ[X]) ∧ ∃ z : ℂ, 0 < z.im ∧ truncTaylor 2 (X^3) z 1 = 0)",
+  "solution": {
+    "problem_id": "mo-197975",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-197975.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:44.780977+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:19Z"
+}

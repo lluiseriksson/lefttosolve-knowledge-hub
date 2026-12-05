@@ -1,0 +1,36 @@
+{
+  "id": "mo-154784",
+  "title": "Is the time derivative of the WKB phase globally defined?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/154784",
+  "module": "OMAStatements.S_mo_154784",
+  "file": "statements/mo-154784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q$ and $\\mathcal{L}$ be smooth n-dimensional manifolds and $\\iota_t:\\mathcal{L}\\rightarrow T^*Q$ a time-dependent Lagrangian embedding that is smooth in $t$ and satisfies the Bohr-Sommerfeld quantization condition for a fixed value of $\\hbar$. Thus, if $\\vartheta$ is the canonical 1-form on $T^*Q$ and $m_{\\iota_t}$ is the Maslov class of the embedding $\\iota_t$,the real cohomology class $$ [\\iota_t^*\\vartheta]-\\frac{\\pi\\hbar}{2}m_{\\iota_t}$$ takes values in $\\hbar\\mathbb{Z}$.\n\nFix a $t\\in\\mathbb{R}$. Because $\\iota_t^*\\vartheta$ is closed, we can choose an open cover $\\{\\Lambda_\\alpha\\}$ for $\\mathcal{L}$ such that $\\iota_t^*\\vartheta=d S_t^\\alpha$ on $\\Lambda_\\alpha$. Because the Bohr-Sommerfeld condition holds, the $S^\\alpha_t$ can be chosen such that on $\\Lambda_{\\alpha\\beta}=\\Lambda_\\alpha\\cap\\Lambda_\\beta$, $$S^\\alpha_t-S^\\beta_t=\\frac{\\pi\\hbar}{2}m_{\\alpha\\beta} ~\\text{mod}~2\\pi\\hbar,$$ where the $m_{\\alpha\\beta}$ are the transition functions for the time-$t$ Maslov principal $\\mathbb{Z}$-bundle over $\\mathcal{L}$. \n\nNow my question. I believe that, at least in a small open neighborhood of $t$, $m_{\\alpha\\beta}$ can be regarded as smooth integer-valued functions of time …",
+  "lean": "theorem main :\n    ∀ {L ι : Type*} [TopologicalSpace L] (ℏ : ℝ) (hℏ : 0 < ℏ)\n      (Λ : ι → Set L) (hΛopen : ∀ α, IsOpen (Λ α)) (hΛcover : ⋃ α, Λ α = Set.univ)\n      (S : ι → ℝ → L → ℝ)\n      (hS : ∀ α x, x ∈ Λ α → Differentiable ℝ (fun t => S α t x))\n      (m : ι → ι → ℝ → L → ℤ)\n      (hBS : ∀ α β t x, x ∈ Λ α → x ∈ Λ β →\n        ∃ k : ℤ, S α t x - S β t x =\n          Real.pi * ℏ / 2 * (m α β t x : ℝ) + 2 * Real.pi * ℏ * (k : ℝ)),\n    ∃ F : ℝ → L → ℝ,\n      (∀ α t x, x ∈ Λ α → HasDerivAt (fun s => S α s x) (F t x) t) ∧\n      ((∀ α, ContinuousOn (fun p : ℝ × L => deriv (fun s => S α s p.2) p.1)\n          (Set.univ ×ˢ Λ α)) → Continuous (Function.uncurry F))",
+  "solution": {
+    "problem_id": "mo-154784",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-154784.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:40.879388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:37Z"
+}

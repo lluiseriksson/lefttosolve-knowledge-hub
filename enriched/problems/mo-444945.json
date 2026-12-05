@@ -1,0 +1,36 @@
+{
+  "id": "mo-444945",
+  "title": "Shift invariance of the Lebesgue measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444945",
+  "module": "OMAStatements.S_mo_444945",
+  "file": "statements/mo-444945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to write a brief introduction to the Lebesgue integration in $\\mathbb{R}^m$ from the general viewpoint. The students do not specialize in this field. So I formulate a theorem without proof.\n\nTheorem. In $\\mathbb{R}^m$ there is a $\\sigma$-algebra $\\Sigma$ and a measure $\\mu:\\Sigma\\to [0,\\infty]$ such that\n\n• the space of continuous functions with compact support $C_0(\\mathbb{R}^m)$ is dense in $L^1(\\mu,\\mathbb{R}^m)$;\n\n• the Lebesgue integral matches with the Riemann integral on the space $C_0(\\mathbb{R}^m)$;\n\n• if $A\\subset B\\in\\Sigma$ and $\\mu(B)=0$ then $A\\in\\Sigma$.\n\nAlmost all goes nice but I can not deduce the equality $\\mu(D)=\\mu(D+h),\\quad D\\in\\Sigma,\\quad h\\in\\mathbb{R}^m$ from this theorem. I actually can not prove that $D+h$ is measurable whenever $D$ is measurable.\n\nFor example let $I_D\\in L^1$ then we have $\\psi_i\\to I_D$ almost everywhere and in $L^1,\\quad \\psi_i\\in C_0(\\mathbb{R}^m)$. This implies that $\\psi_i\\to I_D$ pointwise in $\\mathbb{R}^m\\smallsetminus Q,\\quad\\mu(Q)=0$. Then $\\widetilde\\psi_i(x)=\\psi_i(x-h)\\to I_{D+h}$ pointwise in $\\mathbb{R}^m\\smallsetminus (Q+h)$. And I am stuck since the next step requires information on whether $Q+h$ is …",
+  "lean": "theorem main :\n    ¬ (∀ (m : ℕ) (σ : MeasurableSpace (Fin m → ℝ)),\n      letI : MeasurableSpace (Fin m → ℝ) := σ\n      ∀ μ : Measure (Fin m → ℝ),\n        (∀ f : (Fin m → ℝ) → ℝ, Continuous f → HasCompactSupport f →\n          Integrable f μ ∧ (∫ x, f x ∂μ) = standardIntegral f) →\n        (∀ f : (Fin m → ℝ) → ℝ, Integrable f μ → ∀ ε : ℝ, 0 < ε →\n          ∃ g : (Fin m → ℝ) → ℝ, Continuous g ∧ HasCompactSupport g ∧\n            (∫ x, |f x - g x| ∂μ) < ε) →\n        (∀ A B : Set (Fin m → ℝ), A ⊆ B → MeasurableSet B → μ B = 0 →\n          MeasurableSet A) →\n        ∀ (D : Set (Fin m → ℝ)) (h : Fin m → ℝ), MeasurableSet D →\n          MeasurableSet ((fun x => x + h) '' D) ∧\n          μ D = μ ((fun x => x + h) '' D))",
+  "solution": {
+    "problem_id": "mo-444945",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174772",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:08:02.200795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:41Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-134080",
+  "title": "envelope function for a linear combination of gaussian distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134080",
+  "module": "OMAStatements.S_mo_134080",
+  "file": "statements/mo-134080.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134080.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a distribution $F$ defined as a linear combination of Gaussian distributions:\n\n$F = \\sum_{i=1}^n C_i*N(\\mu_i,\\sigma_i)$ with $\\sum_{i=1}^n C_i = 1$\n\nI want to find a Gaussian function $Q = a*e^{\\frac{(x-b)^2}{2c^2}}$ such that $Q(x) \\geq F(x)$ $\\; \\forall x \\in \\mathbb{R}$, and $a$ is minimal.\n\nSome context:\nI will be using $Q$ as envelope function/proposal distribution ($\\frac{Q}{a}$) in the rejection sampling method, to generate samples from $F$. I do realize it is easy to directly draw samples from $F$, but I wish to analyze/compare different monte carlo methods on this simple example. I was wondering whether a way to determine an optimal (or good) $Q$ existed in general for this $F$. In principle I only require a few example cases, so if for some particular linear combination of Gaussian distributions (e.g. $n = 2$ or $C_i = C_j$ $\\; \\forall i,j$), determining the optimal $Q$ is straightforward that would be of interest too.\n\nThank you for your help",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ w μ σ : Fin n → ℝ,\n    (∑ i, w i) = 1 → (∀ i, 0 < σ i) → (∀ x, 0 ≤ mix w μ σ x) →\n    sInf (printedHeights (mix w μ σ)) = 0 ∧\n    0 ∉ printedHeights (mix w μ σ) ∧\n    ∃! p : ℝ × ℝ × ℝ, p ∈ proposals (mix w μ σ) ∧\n      ∀ q ∈ proposals (mix w μ σ), p.1 ≤ q.1",
+  "solution": {
+    "problem_id": "mo-134080",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-134080.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:33.79589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:39Z"
+}

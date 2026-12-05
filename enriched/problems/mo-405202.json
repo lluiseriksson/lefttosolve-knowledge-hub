@@ -1,0 +1,36 @@
+{
+  "id": "mo-405202",
+  "title": "Unit polynomial vector fields on the sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/405202",
+  "module": "OMAStatements.S_mo_405202",
+  "file": "statements/mo-405202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{S}^3 \\subset \\mathbb{R}^4$ be the unit $3$-sphere. Is there a classification available for $3$-homogeneous polynomial, unit norm, vector fields on $\\mathbb{S}^3$?\n\nMore explicitly, a $3$-homogeneous polynomial vector field on $\\mathbb{S}^3$ is a restriction to $\\mathbb{S}^3$ of a map $P:x \\mapsto (P_1, P_2, P_3, P_4)$, where each $P_i$ is a homogeneous polynomial of degree $3$ in $x = (x_1, x_2, x_3, x_4)$, such that $\\sum_{i = 1}^4 x_iP_i = 0$. It is of unit norm if $P$ maps $\\mathbb{S}^3$ to $\\mathbb{S}^3$ or equivalently if $P_1^2 + P_2^2 + P_3^2 + P_4^2 = 1$ when $|x| = 1$ (equivalently just $P_1^2 + P_2^2 + P_3^2 + P_4^2 = (x_1^2 + x_2^2 + x_3^2 + x_4^2)^3$).\n\nSome obervations:\n\n• Any unit vector field has topological degree $1$ as a map $\\mathbb{S}^3 \\to \\mathbb{S}^3$.\n\n• If $J$ is a complex structure on $\\mathbb{R}^4$ (i.e. $J^2 = -1$ and $J^T = -J$), then $x \\mapsto Jx$ is a unit norm vector field on $\\mathbb{S}^3$.\n\n• There's a way to construct $3$-homogeneous vector fields. Given any unit vector fields $F$ and $G$ on $\\mathbb{S}^3$, we may take:\n$$H:= -F.|x|^2 + 2\\langle{F, G}\\rangle.G$$\nIt is easy to see that $H$ is also a unit vector field (this …",
+  "lean": "theorem main :\n    ∀ F G : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4),\n      (∀ x, ‖x‖ = 1 → ‖F x‖ = 1 ∧ inner ℝ (F x) x = 0) →\n      (∀ x, ‖x‖ = 1 → ‖G x‖ = 1 ∧ inner ℝ (G x) x = 0) →\n      ∀ x, ‖x‖ = 1 →\n        ‖-(‖x‖ ^ 2) • F x + (2 * inner ℝ (F x) (G x)) • G x‖ = 1 ∧\n          inner ℝ (-(‖x‖ ^ 2) • F x + (2 * inner ℝ (F x) (G x)) • G x) x = 0",
+  "solution": {
+    "problem_id": "mo-405202",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174556",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:00:36.039798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:29Z"
+}

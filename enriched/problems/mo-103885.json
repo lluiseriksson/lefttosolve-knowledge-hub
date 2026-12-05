@@ -1,0 +1,36 @@
+{
+  "id": "mo-103885",
+  "title": "Consecutive integers with no large prime factors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/103885",
+  "module": "OMAStatements.S_mo_103885",
+  "file": "statements/mo-103885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need answer of following Question for my study of an irrational number.\n(The raw problem is slightly different.)\n\nLet $k$ be an arbitrary large positive integer, and let $A$ is a positive integer satisfying\n$Ce^{2^k}\\le A\\le Ce^{2^k}$ and have no prime factor larger than $2^k$.(Conventionally, $C$'s are certain positive constants.) Let $y_0$ be a positive integer which suffices $y_0< A$. We now think about $2^k$ products\n$$P_s=(y_0+As+1)(y_0+As+2)\\cdots(y_0+As+k)\\qquad (0\\le s< 2^k).$$\nQuestion is \"Can we find some $s$'s such that $P_s$ has no prime factor larger than $2^k$?\". \n\nIt is helpful not only answer for this question, but also introducing relating paper or research.(I can't discover relating research.)\n\nIf this question is nonsense or ridicurous, sorry for asking this question.\n\nSorry, I got some help which asserts some mistakes in my previous question.So probably, this question contains some mistakes. If you discover some of mistakes, it's helpful asserting that.",
+  "lean": "theorem main :\n    ¬ ∀ c C : ℝ, 0 < c → c ≤ C → ∃ K : ℕ, ∀ k : ℕ, K ≤ k → 0 < k →\n      ∀ A : ℕ, 0 < A → c * Real.exp (2 ^ k) ≤ (A : ℝ) →\n        (A : ℝ) ≤ C * Real.exp (2 ^ k) → A ∈ Nat.smoothNumbers (2 ^ k + 1) →\n      ∀ y₀ : ℕ, 0 < y₀ → y₀ < A → ∃ s : ℕ, s < 2 ^ k ∧\n        (∏ j ∈ Finset.range k, (y₀ + A * s + (j+1))) ∈ Nat.smoothNumbers (2 ^ k + 1)",
+  "solution": {
+    "problem_id": "mo-103885",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-103885.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:23.511696+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:28Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-149286",
+  "title": "Does every convex polyhedron have a combinatorially isomorphic counterpart whose angles between edges are rational multiples of $\\pi$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/149286",
+  "module": "OMAStatements.S_mo_149286",
+  "file": "statements/mo-149286.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149286.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "After reading these very interesting questions, I came up with another one:\n\n• Does every convex polyhedron have a combinatorially isomorphic counterpart whose angles between all pairs of edges meeting at a common vertex are rational multiples of $\\pi$?",
+  "lean": "theorem main :\n    ∀ P : Set Space, IsConvexPolyhedron P →\n      ∃ Q : Set Space, IsConvexPolyhedron Q ∧\n        Nonempty (FaceOrder P ≃o FaceOrder Q) ∧\n          ∀ v a b : Space, a ≠ v → b ≠ v → a ≠ b →\n            IsExposed ℝ Q (segment ℝ v a) → IsExposed ℝ Q (segment ℝ v b) →\n              ∃ q : ℚ, InnerProductGeometry.angle (a - v) (b - v) = (q : ℝ) * Real.pi",
+  "solution": {
+    "problem_id": "mo-149286",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174573",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:00:33.64196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:40Z"
+}

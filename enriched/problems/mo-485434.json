@@ -1,0 +1,37 @@
+{
+  "id": "mo-485434",
+  "title": "Linear recurrences for characteristic polynomials of circular graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485434",
+  "module": "OMAStatements.S_mo_485434",
+  "file": "statements/mo-485434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in finding linear recurrence relations satisfied by the characteristic polynomials of certain families of graphs that have a broadly circular structure.\n\nMore precisely, fix some graph $G$ and then define for each $k > 1$ a graph obtained by taking $k$ disjoint copies $G_0$, $G_1$, $\\ldots$, $G_{k-1}$ of $G$ and then joining each $G_i$ to $G_{i+1}$ in the same way (indices are taken modulo $k$ so $G_{k-1}$ is joined to $G_0$). If you've done it right, the resulting graph has a cyclic automorphism of order $k$ mapping each $G_i$ to $G_{i+1}$.\n\nNorman Biggs called these graphs bracelets although I don't know if this terminology was subsequently adopted. He showed that the Tutte polynomials of a family of bracelets satisfy a linear recurrence relation with constant coefficients (here \"constant\" means fixed poynomial in $x$ and $y$). This generalised his earlier work on determining the Tutte polynomial of the circular ladder graphs.\n\nI am interested not in the Tutte polynomial,but in whether the characteristic polynomials of a family of bracelets satisfies a linear recurrence with constant coefficients (here \"constant* means fixed polynomial in $x$).\n\nThe simplest …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℤ), A.IsSymm →\n      ∃ (r : ℕ) (coeff : Fin r → Polynomial ℤ),\n        0 < r ∧ r ≤ 3 ^ (B.map (Int.castRingHom ℚ)).rank ∧\n          FollowsRecurrence (sequence A B) r coeff",
+  "solution": {
+    "problem_id": "mo-485434",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174680",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:14Z"
+}

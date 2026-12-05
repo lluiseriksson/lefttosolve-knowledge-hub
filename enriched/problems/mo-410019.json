@@ -1,0 +1,37 @@
+{
+  "id": "mo-410019",
+  "title": "Codimension of analytic linear subspaces in Polish vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/410019",
+  "module": "OMAStatements.S_mo_410019",
+  "file": "statements/mo-410019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-410019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a linear analytic subspace of a Polish vector space $X$.\nUsing Piccard-Pettis Theorem, it is easy to prove that $A$ has uncountable codimension in $X$. If $A$ is of type $F_\\sigma$, then applying Mycielski-Kuratowski Theorem, it is possible to prove more: that the codimension of $A$ in $X$ is equal to $\\mathfrak c$. Is this fact still true for any analytic linear subspace?\n\nProblem. Let $A$ be a proper dense linear analytic subspace of a Polish vector space $X$.\nIs the codimension of $A$ in $X$ equal to $\\mathfrak c$?",
+  "lean": "theorem main : ∀ (𝕜 X : Type) [RCLike 𝕜] [AddCommGroup X] [Module 𝕜 X]\n    [TopologicalSpace X] [PolishSpace X] [IsTopologicalAddGroup X]\n    [ContinuousSMul 𝕜 X] (A : Submodule 𝕜 X),\n    A ≠ ⊤ → Dense (A : Set X) → MeasureTheory.AnalyticSet (A : Set X) →\n    Module.rank 𝕜 (X ⧸ A) = Cardinal.mk ℝ",
+  "solution": {
+    "problem_id": "mo-410019",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174837",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:08:03.483995+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:34Z"
+}

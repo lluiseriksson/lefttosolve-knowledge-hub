@@ -1,0 +1,37 @@
+{
+  "id": "mo-11647",
+  "title": "Natural models of graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/11647",
+  "module": "OMAStatements.S_mo_11647",
+  "file": "statements/mo-11647.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-11647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation\n\nI want to capture the notion of natural models of finite graphs: How can natural predicates and natural relations on a given natural base class $D$ be defined? If this succeeds the question arises if every (or which) finite graph has a natural model with respect to these \"natural\" ingredients.\n\nAs natural base classes I have in mind $\\mathbb{N}$ and sets (e.g. the finite subsets of $\\mathbb{N}$).\n\nPreliminaries\n\nLet a complete description of an (unlabeled) graph be a formula\n\n$$(\\exists x_1)...(\\exists x_n)\\ \\bigwedge_{i \\neq j} x_i \\neq x_j \\ \\ \\wedge \\ \\ (\\forall x) \\bigvee_i x = x_i \\ \\ \\wedge \\ \\ \\bigwedge_{i,j}[\\neg]?Rx_ix_j$$\n\nThe canonical model of such a description - seen as a categorical theory - consists of $[n]$ as the domain $A$ and some $R \\subseteq [n]^2$ as the relation. It is trivially construed from the indexes of the variables (if choosen in the canonical way as it is done above).\n\nThe canonical model is at least \"natural\" with respect to the domain: it's not any set but a subset of a natural base set, $\\mathbb{N}$, singled out by a \"natural\" predicate/formula $\\phi(x) : =x \\leq n$.\n\nWith respect to $R$, the canonical model isn't \"natural\": $R$ is …",
+  "lean": "theorem main :\n    (∀ A : Finset ℕ, ∃ p : Formula Unit, ∀ x, p.Holds (one x) ↔ x ∈ A) ∧\n    (∀ E : Finset (ℕ × ℕ), ∃ q : Formula Bool, ∀ x y, q.Holds (two x y) ↔ (x,y) ∈ E) ∧\n    (∀ (n : ℕ) (R : Fin n → Fin n → Prop), ∃ (p : Formula Unit) (q : Formula Bool),\n      (∀ x, p.Holds (one x) ↔ x < n) ∧\n      ∀ i j : Fin n, q.Holds (two i.val j.val) ↔ R i j)",
+  "solution": {
+    "problem_id": "mo-11647",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-11647.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:28.525477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:40Z"
+}

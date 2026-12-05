@@ -1,0 +1,37 @@
+{
+  "id": "mo-117837",
+  "title": "Uniform closure of subspaces of Baire class 1",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/117837",
+  "module": "OMAStatements.S_mo_117837",
+  "file": "statements/mo-117837.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-117837.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Describe a uniformly closed linear subspace $A \\subset C([0,1])$ such that the space $B_1(A)$ is not uniformly complete. Here $B_1(A)$ is the set of all bounded functions $f$ which are pointwise sequential limits $f(t) = \\lim f_n(t),\\ t \\in [0,1]$ with $f_n \\in A$, $n = 1, 2, \\ldots$. Note that when $A=C([0,1])$ then $B_1(A)$ is the space of bounded Baire class 1 functions on $[0,1]$, which is well known to be uniformly complete. In general, $B_1(A)$ is a linear subspace of the bounded Baire-1 functions on $[0,1]$.\n\nThe existence of such an $A$ probably follows, rather indirectly, from an old result of McWilliams (see Proc. Amer. Math. Soc. 16 (1965) 1195--1199). The point of this question is to define the functions in such an $A$ more directly, with a self-contained proof, or to provide a reference to such a description.\n\nHere is a test case. Let $A \\subset C([0,1])$ be a linearly isometric copy of $l_1$. Must $B_1(A)$, in this case, necessarily be a uniformly closed subspace of Baire-1 functions?\n\n[edit 3/16/2016] For another, more concrete, example suppose $A$ is the disk algebra on the unit circle $\\Gamma$ in the complex plane. That is, $A$ is the set of continuous …",
+  "lean": "theorem main :\n    ∀ A : Submodule ℝ C(unitInterval, ℝ),\n      Nonempty (lp (fun _ : ℕ => ℝ) 1 ≃ₗᵢ[ℝ] A) →\n      ∀ (g : ℕ → unitInterval → ℝ) (f : unitInterval → ℝ),\n        (∀ k, g k ∈ B1 A) → TendstoUniformly g f atTop → f ∈ B1 A",
+  "solution": {
+    "problem_id": "mo-117837",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-117837.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:31.896972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:39Z"
+}

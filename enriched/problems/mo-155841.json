@@ -1,0 +1,37 @@
+{
+  "id": "mo-155841",
+  "title": "Analytic varieties for the primes and the twin primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/155841",
+  "module": "OMAStatements.S_mo_155841",
+  "file": "statements/mo-155841.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering what real and complex analysis say\nabout the primes and twin primes.\n\nAccording to Wikipedia\n\nanalytic variety is defined locally as the set of common zeros of finitely many analytic functions\n\nLet\n\n$$ P(x) = \\sin^2(\\pi x) + \\sin^2 \\left( \\frac{\\pi \\cdot (\\Gamma(x)+1)}{ x}\\right).$$\n\nThe real roots of $P(x)$ greater than one are exactly the primes.\nSince it is a sum of squares, both terms must vanish.\n$\\sin(\\pi x)$ vanishes at integers and the second term\nis Wilson's primality test.\n\nLet $P_2(x) = P(x)^2 + P(x+2)^2$.\n\nThe real roots of $P_2(x)$ greater than one are exactly the smaller twin of\ntwin primes.\n\nI believe $P(x)$ is of no practical interest since\n$\\Gamma(x)$ grows prohibitively fast.\n\nQ1 Are there computationally better real functions with\nzeros exactly the primes?\n\nPrime (resp. twin prime) counting is counting the zeros\nof $P(x)$ (resp. $P_2(x)$).\n\nQ2 Does analysis give bounds for the number of zeros in an interval?\n\nQ3 Are some properties of the complex roots of $P(x)$ known?\n\nThe complex XRays look messy to me.\n\nThe primes appear to be zeros of multiplicity $2$.\n\nPlot:",
+  "lean": "theorem main : ∀ p : ℕ, Nat.Prime p → analyticOrderAt P (p : ℂ) = 2",
+  "solution": {
+    "problem_id": "mo-155841",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-155841.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:41.863057+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:23Z"
+}

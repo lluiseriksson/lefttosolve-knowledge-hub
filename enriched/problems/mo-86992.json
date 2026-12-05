@@ -1,0 +1,36 @@
+{
+  "id": "mo-86992",
+  "title": "Infima of conditional densities after disintegration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/86992",
+  "module": "OMAStatements.S_mo_86992",
+  "file": "statements/mo-86992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the measurable partition of the open unit square $(0,1)\\times(0,1)$ into horizontal intervals $L_y=(0,1)\\times\\{y\\}$. Let $\\mu$ be a Borel probability measure with the disintegration\n\n$$\n\\mu(B) = \\int_{(0,1)} \\mu_y(B\\cap L_y) dP(y) \n$$\n\nholding for all Borel sets $B\\subset (0,1)\\times(0,1)$. Here $\\mu_y$ is the conditional probability measure on $L_y$ and $P$ is the factor probability measure on $(0,1)$. Let us assume that $\\mu_y$ has a density $\\rho_y$ on $L_y$ for each $y\\in(0,1)$. (However, $P$ may well be singular. We can set $\\mu_y=\\text{Leb}$ as necessary to define a conditional probability for all $y$ without affecting the measure.)\n\nQuestion 1: Is the function $\\rho:(0,1)\\times(0,1)\\to\\mathbb{R}:\\rho(x,y)=\\rho_y(x)$ Borel measurable?\n\nQuestion 2: Is the function $f:(0,1)\\to\\mathbb{R}:f(y)=\\inf_{x\\in L_y}\\rho_y(x)$ Borel measurable?\n\nI would appreciate an answer even in the special case where each $\\rho_y$ is assumed continuous.",
+  "lean": "theorem main : ∀ (P : Measure I) (μ : Measure (I × I)) (κ : Kernel I I)\n    (ρ : I → I → ℝ), IsProbabilityMeasure P → IsProbabilityMeasure μ →\n    IsMarkovKernel κ → μ = P.compProd κ →\n    (∀ y, Measurable (ρ y) ∧ (∀ x, 0 ≤ ρ y x) ∧\n      κ y = leb.withDensity (fun x => ENNReal.ofReal (ρ y x))) →\n    Measurable (fun z : I × I => ρ z.1 z.2)",
+  "solution": {
+    "problem_id": "mo-86992",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174634",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:47.872751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:17:44Z"
+}
