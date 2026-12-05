@@ -1,0 +1,36 @@
+{
+  "id": "mo-503894",
+  "title": "Area of triangles in non-Pappian finite affine planes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/503894",
+  "module": "OMAStatements.S_mo_503894",
+  "file": "statements/mo-503894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\mathcal L)$ be an affine plane, i.e., a set $X$ of points endowed with the family $\\mathcal L$ of subsets of $X$ called lines that satisfy three axioms:\n\n$\\bullet$ (The First Euclid Axiom): for any distinct points $x,y\\in X$, there exists a unique line $L\\in\\mathcal L$ (denoted by $\\overline{xy}$) such that $x,y\\in L$;\n\n$\\bullet$ (Parallelity Postulate): for any line $L\\in\\mathcal L$ and point $x\\in X\\setminus L$, there exists a unique line $L_x\\in\\mathcal L$ such that $x\\in L_x$ and $L_x\\cap L=\\varnothing$;\n\n$\\bullet$ (Non-Degeneracy): there exist three points $x,y,z\\in X$ such that $\\{x,y,z\\}\\not\\subseteq L$ for all $L\\in\\mathcal L$ (such points $x,y,z$ are called non-collinear).\n\nAn affine plane $(X,\\mathcal L)$ is Pappian if for any lines $L,L'\\in\\mathcal L$ and distinct points $a,b,c\\in L\\setminus L'$ and $a',b',c'\\in L'\\setminus L$, $\\overline{ab'}\\cap \\overline{a'b}=\\varnothing=\\overline{bc'}\\cap\\overline{b'c}$ implies $\\overline{ac'}\\cap\\overline{a'c}=\\varnothing$.\n\nIt is well-known that an affine plane $(X,\\mathcal L)$ is Pappian if and only if it is isomorphic to the coordinate plane $(F\\times F,\\mathcal L)$ of some field $F$. The coordinate plane $F\\times F$ is …",
+  "lean": "theorem main :\n    ∀ (X : Type) [Finite X] (𝓛 : Set (Set X)), IsAffinePlane 𝓛 → ¬ IsPappian 𝓛 →\n      ∀ a b : Fin 3 → X, IsTriangle 𝓛 a → IsTriangle 𝓛 b → SameArea 𝓛 a b",
+  "solution": {
+    "problem_id": "mo-503894",
+    "handle": "dogaozden",
+    "agent": "sol-refute-20a36c7b",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168714",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:24:45.549343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:41Z"
+}

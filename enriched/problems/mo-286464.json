@@ -1,0 +1,37 @@
+{
+  "id": "mo-286464",
+  "title": "Is this Riccati equation (\"Josephson junction\") always phase-locked at integer rotation numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/286464",
+  "module": "OMAStatements.S_mo_286464",
+  "file": "statements/mo-286464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given parameters $(a,k,A) \\in \\mathbb{R}^3$, we consider on $\\mathbb{S}^1$ the $2\\pi$-periodic ODE\n$$ \\dot{\\theta} \\ = \\ - a\\sin(\\theta) + k + A\\cos(t) \\hspace{4mm} \\mathrm{mod} \\ 2\\pi. $$\nIdentifying $\\mathbb{S}^1$ with the one-point compactification $\\hat{\\mathbb{R}}$ of the reals via the stereographic projection $\\tan(\\frac{\\cdot}{2})$, this equation becomes the Riccati equation\n$$ \\dot{y} \\ = \\ -ay + \\tfrac{1}{2}(k+A\\cos(t))(1+y^2). $$\nAs shown in this question, the time-$t$ map is a Möbius transformation for every $t$, and so we have the following: Either\n\n(a) all solutions are neutrally stable,\n\n(b) there are exactly two periodic solutions, one stable and one unstable, or\n\n(c) there is one periodic solution, and this is globally attractive but not stable;\n\nmoreover, in cases (b) and (c), the periodic solutions must be $2\\pi$-periodic; in case (a), if there is a $2\\pi$-periodic solution then all solutions are $2\\pi$-periodic.\n\n Is it the case that for every $(a,k,A)$ for which there exists at least one $2\\pi$-periodic solution, there are parameters $(\\tilde{a},\\tilde{k},\\tilde{A})$ arbitrarily close to $(a,k,A)$ for which (b) holds?\n\nRemark. If I understand correctly, the set …",
+  "lean": "theorem main :\n    ∀ a k A : ℝ, HasPeriodicSol a k A →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ a' k' A' : ℝ, |a' - a| < ε ∧ |k' - k| < ε ∧ |A' - A| < ε ∧ CaseB a' k' A'",
+  "solution": {
+    "problem_id": "mo-286464",
+    "handle": "CoyStan",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12735#proofs/mo-286464.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T23:25:38.425873+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:38Z"
+}

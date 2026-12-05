@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.13804",
+  "title": "Coupling of non-conforming trimmed isogeometric Kirchhoff-Love shells via a projected super-penalty approach",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.13804",
+  "module": "OMAStatements.S_arxiv_2104_13804",
+  "file": "statements/arxiv-2104.13804.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.13804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, developing a penalty-like procedure that avoids interface locking while retaining optimal accuracy is still an open question.\n\nPenalty methods have proven to be particularly effective for achieving the required $C^1$-continuity in the context of multi-patch isogeometric Kirchhoff-Love shells. Due to their conceptual simplicity, these algorithms are readily applicable to the displacement and rotational coupling of trimmed, non-conforming surfaces. However, the accuracy of the resulting solution depends heavily on the choice of penalty parameters. Furthermore, the selection of these coefficients is generally problem-dependent and is based on a heuristic approach. Moreover, developing a penalty-like procedure that avoids interface locking while retaining optimal accuracy is still an open question. This work focuses on these challenges. In particular, we devise a penalty-like strategy based on the $L^2$-projection of displacement and rotational coupling terms onto a degree-reduced spline space defined on the corresponding interface. Additionally, the penalty factors are completely defined by the problem setup and are constructed to ensure optimality of the method. To demonstrate this, we asses the performance of the proposed numerical framework on a series of non-trimmed and trimmed multi-patch benchmarks discretized by …",
+  "lean": "theorem main :\n    ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {ι κ : Type*} [Fintype ι] [Fintype κ]\n    (B : ι → E) (b : κ → E) (u : ι → ℝ) (projected : κ → ℝ),\n    (∀ v ∈ Submodule.span ℝ (Set.range b),\n      inner ℝ (∑ j, projected j • b j) v = inner ℝ (∑ i, u i • B i) v) ↔\n    (Matrix.of (fun j k : κ => inner ℝ (b k) (b j))).mulVec projected =\n      (Matrix.of (fun (j : κ) (i : ι) => inner ℝ (B i) (b j))).mulVec u",
+  "solution": {
+    "problem_id": "arxiv-2104.13804",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145463",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T23:32:34.294781+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:29Z"
+}

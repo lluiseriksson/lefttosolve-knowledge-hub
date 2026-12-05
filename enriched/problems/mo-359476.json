@@ -1,0 +1,36 @@
+{
+  "id": "mo-359476",
+  "title": "Decreasing sequences in a finitely generated closure algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359476",
+  "module": "OMAStatements.S_mo_359476",
+  "file": "statements/mo-359476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in finitely generated closure algebras (as a special case of Heyting algebras), and in decreasing sequences of elements within such an algebra that have no lower bound. \n\nCall two decreasing sequences equivalent if any member of one sequence includes some member of the other sequence as a subset, and vice versa (informally, they have the same limit point in some completion). \n\nAfter factoring out equivalence, can there be an uncountable number of such decreasing sequences?",
+  "lean": "theorem main :\n    ∃ (B : Type) (_ : BooleanAlgebra B) (c : B → B),\n      (c ⊥ = ⊥ ∧ (∀ x, x ≤ c x) ∧ (∀ x, c (c x) = c x) ∧ ∀ x y, c (x ⊔ y) = c x ⊔ c y) ∧\n      (∃ G : Finset B, ∀ T : Set B, (∀ g ∈ G, g ∈ T) → (∀ x ∈ T, xᶜ ∈ T) →\n        (∀ x ∈ T, ∀ y ∈ T, x ⊔ y ∈ T) → (∀ x ∈ T, c x ∈ T) → ∀ x, x ∈ T) ∧\n      ∃ S : Set (ℕ → B), ¬ S.Countable ∧\n        (∀ f ∈ S, StrictAnti f ∧ ∀ b, (∀ n, b ≤ f n) → b = ⊥) ∧\n        ∀ f ∈ S, ∀ g ∈ S, f ≠ g →\n          ¬ ((∀ n, ∃ m, g m ≤ f n) ∧ (∀ n, ∃ m, f m ≤ g n))",
+  "solution": {
+    "problem_id": "mo-359476",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130842",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:33Z"
+}

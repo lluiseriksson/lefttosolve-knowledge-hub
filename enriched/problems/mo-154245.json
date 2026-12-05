@@ -1,0 +1,36 @@
+{
+  "id": "mo-154245",
+  "title": "Asymptotic symmetry of distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154245",
+  "module": "OMAStatements.S_mo_154245",
+  "file": "statements/mo-154245.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a triangular array of positive random variables $\\{\\{X_{1i},\\ldots,X_{ii}\\},i=1,\\ldots,n\\}$ such that the random variables in the array are independent, all random variables have mean $\\mu$ and the random variables on row $i$ are identical with variance $\\operatorname{Var}[X_{1i}]=i^c-1$ where $c$ satisfies $0<c<1$. The random variables in the triangular array are unimodal, but are not symmetric. Their tails behave as follows $P(X_{1i}>x)\\sim \\frac{\\exp\\left[-\\frac{1}{2}(g_i(x))^2\\right]}{g_i(x)}$ where $g_i(x)\\approx \\frac{\\log x}{a\\sqrt{\\log i}}+a\\sqrt{\\log i}$ with $a>0$ a constant.\n\nI am interested in the asymptotic behavior of the sequence of arithmetic averages of the rows $S_1,\\ldots,S_n$, where $S_i=\\frac{1}{i}\\sum_{j=1}^iX_{ji}$. Specifically, I am wondering if, as $n\\rightarrow\\infty$, $S_n$ converges in distribution to a random variable that is symmetric around its mean.\n\nI am not even sure where to look for an answer to this question. Since the random variables $X_{1i}$ are positive, the condition for the left tail of the generalized CLT is not met (and I don't think the right tail meets the condition either, as it may be too light, but, obviously not …",
+  "lean": "theorem main : ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : (n : ℕ) → Fin (n + 1) → Ω → ℝ) (m c : ℝ),\n    0 < c → c < 1 →\n    iIndepFun (fun ij : Σ n : ℕ, Fin (n + 1) ↦ X ij.1 ij.2) P →\n    (∀ n j, IdentDistrib (X n j) (X n 0) P P) →\n    (∀ n j, ∀ᵐ ω ∂P, 0 < X n j ω) →\n    (∀ n j, MemLp (X n j) 2 P) →\n    (∀ n j, ∫ ω, X n j ω ∂P = m) →\n    (∀ n, variance (X n 0) P = (↑(n + 1) : ℝ) ^ c - 1) →\n    TendstoInDistribution (rowAverage X) atTop (fun _ : Ω ↦ m) (fun _ ↦ P) P",
+  "solution": {
+    "problem_id": "mo-154245",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139480",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:35Z"
+}

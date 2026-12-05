@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.06929",
+  "title": "Convergence of the Semi-Discrete WaveHoltz Iteration",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.06929",
+  "module": "OMAStatements.S_arxiv_2407_06929",
+  "file": "statements/arxiv-2407.06929.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.06929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the Helmholtz problem in open domains with no trapping waves is one such class of problems and we provide numerical examples in one and two dimensions using finite differences and discontinuous Galerkin discretizations which demonstrate these converge results.\n\nIn this paper we prove that for stable semi-discretizations of the wave equation for the WaveHoltz iteration is guaranteed to converge to an approximate solution of the corresponding frequency domain problem, if it exists. We show that for certain classes of frequency domain problems, the WaveHoltz iteration without acceleration converges in $O(ω)$ iterations with the constant factor depending logarithmically on the desired tolerance. We conjecture that the Helmholtz problem in open domains with no trapping waves is one such class of problems and we provide numerical examples in one and two dimensions using finite differences and discontinuous Galerkin discretizations which demonstrate these converge results.",
+  "lean": "theorem main : ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧\n    ∀ (m : ℕ) (R : Matrix (Fin m) (Fin m) ℂ) (Λ : Fin m → ℂ) (F : Fin m → ℂ) (ω : ℝ),\n      0 < ω → IsUnit R →\n      (∀ j, (Λ j).re ≤ 0) →\n      (∀ j, Λ j ≠ Complex.I * (ω : ℂ) ∧ Λ j ≠ -(Complex.I * (ω : ℂ))) →\n      ∀ (wstar : Fin m → ℂ),\n        (Complex.I * (ω : ℂ)) • wstar = (R * Matrix.diagonal Λ * R⁻¹).mulVec wstar - F →\n      ∀ (W : ℕ → ℝ → Fin m → ℂ) (what : ℕ → Fin m → ℂ),\n        (∀ n, W n 0 = what n) →\n        (∀ n t, HasDerivAt (W n)\n          ((R * Matrix.diagonal Λ * R⁻¹).mulVec (W n t) - Complex.exp (Complex.I * (ω : ℂ) * (t : ℂ)) • F) t) →\n        (∀ n, what (n + 1) = ((2 : ℝ) / (2 * π / ω) : ℝ) •\n          ∫ t in (0 : ℝ)..(2 * π / ω), (Real.cos (ω * t) - 1 / 4 : ℝ) • W n t) →\n        ∃ r : ℝ, 0 < r ∧ r < 1 ∧\n          r ≤ max (1 - ⨅ j, min (pd (Λ j / ω) Complex.I) (pd (Λ j / ω) (-Complex.I)))\n            (1 - δ) ∧\n          Filter.Tendsto what Filter.atTop (nhds wstar) ∧\n          ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)],\n            (∀ n, ‖WithLp.toLp p (R⁻¹.mulVec (what (n + 1) - wstar))‖ ≤\n              r * ‖WithLp.toLp p (R⁻¹.mulVec (what n - wstar))‖) ∧\n            (∀ n, ‖WithLp.toLp p (what n - wstar)‖ ≤\n              opNorm p R * opNorm p R⁻¹ * r ^ n * ‖WithLp.toLp p (what 0 - wstar)‖)",
+  "solution": {
+    "problem_id": "arxiv-2407.06929",
+    "handle": "pankajarm",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13317#proofs/arxiv-2407.06929.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:26:36.487405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:37Z"
+}

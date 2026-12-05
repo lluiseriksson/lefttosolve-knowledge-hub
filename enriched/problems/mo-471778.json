@@ -1,0 +1,37 @@
+{
+  "id": "mo-471778",
+  "title": "How to construct an explicit isomorphism of the split Quaternion Algebra $(a,b)_F$ over the field $F$ to $\\mathrm{Mat}_2(F)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471778",
+  "module": "OMAStatements.S_mo_471778",
+  "file": "statements/mo-471778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Mat{Mat}$How to construct an explicit isomorphism of the split quaternion algebra $(a,b)_F$ over the field $F$ to $\\Mat_2(F)$?\n\nAs it is known that the algebra of quaternions is either a division ring or isomorphic to $\\Mat_2(F)$ and in the second situation this quaternions are called split, I am interested in finding an algorithm to construct this explicit isomorphism.\n\nI saw some result for $F = \\mathbb{Q}(\\sqrt{d})$ by Kutas, but what is the case with other fields, is there any not necessarily polynomial algorithm for them?",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] (a b p r : F),\n    (2 : F) ≠ 0 → a ≠ 0 → b ≠ 0 → p ^ 2 - a * r ^ 2 = b →\n    ∃ e : QuaternionAlgebra F a 0 b ≃ₐ[F] Matrix (Fin 2) (Fin 2) F,\n      e ⟨0, 1, 0, 0⟩ = !![0, a; 1, 0] ∧ e ⟨0, 0, 1, 0⟩ = !![p, -(a * r); r, -p]",
+  "solution": {
+    "problem_id": "mo-471778",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131162",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:36Z"
+}

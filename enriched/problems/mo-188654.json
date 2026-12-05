@@ -1,0 +1,36 @@
+{
+  "id": "mo-188654",
+  "title": "weak form of Sendov conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/188654",
+  "module": "OMAStatements.S_mo_188654",
+  "file": "statements/mo-188654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $p$ is a polynomial of degree $n$ and all roots $z_1,\\cdots,z_n $ of $p$ are inside the unit disk. Then how to show that every disk of radius $\\sqrt{2}$ and centered at $z_k$ for $k=1,\\cdots,n$ contains a critical point.",
+  "lean": "theorem main : ∀ p : ℂ[X], 2 ≤ p.natDegree → (∀ z ∈ p.roots, ‖z‖ ≤ 1) →\n    ∀ z ∈ p.roots, ∃ w ∈ (derivative p).roots, ‖z - w‖ ≤ Real.sqrt 2",
+  "solution": {
+    "problem_id": "mo-188654",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168552",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:24:44.394267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:42Z"
+}

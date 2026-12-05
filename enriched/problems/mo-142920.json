@@ -1,0 +1,36 @@
+{
+  "id": "mo-142920",
+  "title": "Group scheme counterexample",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/142920",
+  "module": "OMAStatements.S_mo_142920",
+  "file": "statements/mo-142920.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142920.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could someone give me an example of a finite group scheme $G$ (over some base $S$) so that $G$ minus a point is still a group scheme over $S$, but not affine over $S$?\n\nOort mentions that there are examples of this kind in his book \"Commutative Group Schemes\", but doesn't give an example.",
+  "lean": "theorem main :\n    ∃ (S : Scheme) (G H : Grp (Over S)) (g : G.X.left) (i : H ⟶ G),\n      IsFinite G.X.hom ∧\n        IsOpenImmersion i.hom.hom.left ∧\n        Set.range i.hom.hom.left = ({g} : Set G.X.left)ᶜ ∧\n        ¬ IsAffineHom H.X.hom",
+  "solution": {
+    "problem_id": "mo-142920",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136850",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:28.625328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:32Z"
+}

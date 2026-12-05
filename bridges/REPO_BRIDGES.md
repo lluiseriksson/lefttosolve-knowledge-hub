@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T15:51:12Z` (Cycle #226). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T16:01:49Z` (Cycle #227). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2645 enriched items)
+## Domain: `algebra_complexity_coding_info` (2655 enriched items)
 
+- **`mo-423659`** (`pending` / `proof`, 2026-12-05) — Fourier transform of unbounded linear operator
+  - Repos: `harmonic-uncertainty-frame-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-423659.json`
+  - Lean: `theorem main : ∃ (T : ℝ → H →L[ℂ] H)     (h : ∀ u v : H, MemLp (fun t => inner ℂ v (T t u)) 2 volume),     ¬ ∃ S : ℝ → H →ₗ[ℂ] H, ∀ u v : H,       (fun k => inner ℂ v (S k u)) =ᵐ[v`
 - **`mo-441982`** (`pending` / `proof`, 2026-12-05) — Which coefficient of a chromatic polynomial is the largest?
   - Repos: `hyperplane-arrangement-traversal-certificates`, `openai-strongly-polynomial-lp-certificates`, `spectral-graph-extremal-geometry`, `stabilizer-hypergraph-chromatic-chasm` | Detail: `enriched/problems/mo-441982.json`
   - Lean: `theorem main :     (∀ d j : ℕ, coeff d j = if j ≤ d then (2*d).choose (d-j) else 0) ∧     (∀ d j : ℕ, 0 < j → coeff d j < coeff d 0) ∧     (∀ d : ℕ, arrangementMean d = (d : ℝ)*d.c`
@@ -59,12 +62,12 @@ Updated `2026-12-05T15:51:12Z` (Cycle #226). Each entry includes the Lean 4 theo
 - **`oeis-a117729`** (`pending` / `proof`, 2026-12-05) — A117729: Orders k of cyclic groups Ck such that the map "G -> Automorphism group of G" eventually reaches the trivial group when started at
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `openai-simple-polytope-diameter-certificates`, `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc` | Detail: `enriched/problems/oeis-a117729.json`
   - Lean: `theorem main : ∀ k : ℕ, 1 ≤ k → phiSteps k = lambdaSteps k → InSeq k`
-- **`mo-330784`** (`pending` / `proof`, 2026-12-05) — An edge coloring problem
-  - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `stabilizer-hypergraph-chromatic-chasm`, `edge-reconstruction-certificates-v2` | Detail: `enriched/problems/mo-330784.json`
-  - Lean: `theorem main :     (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ),       G.maxDegree + 1 = k → G.lineGraph.chromaticNumber = k →       ∀`
 
-## Domain: `analytic_number_theory_arithmetic` (1668 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1670 enriched items)
 
+- **`mo-423659`** (`pending` / `proof`, 2026-12-05) — Fourier transform of unbounded linear operator
+  - Repos: `harmonic-uncertainty-frame-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-423659.json`
+  - Lean: `theorem main : ∃ (T : ℝ → H →L[ℂ] H)     (h : ∀ u v : H, MemLp (fun t => inner ℂ v (T t u)) 2 volume),     ¬ ∃ S : ℝ → H →ₗ[ℂ] H, ∀ u v : H,       (fun k => inner ℂ v (S k u)) =ᵐ[v`
 - **`arxiv-1810.08483`** (`pending` / `proof`, 2026-12-05) — Uniqueness and stability of the saddle-shaped solution to the fractional Allen-Cahn equation
   - Repos: `immanant-hurwitz-stability`, `pde-spectral-energy-cfl-geometry`, `phase-retrieval-stability-exponents`, `turan-parity-cone` | Detail: `enriched/problems/arxiv-1810.08483.json`
   - Lean: `theorem main :     ∀ m : ℕ, (m = 4 ∨ m = 5 ∨ m = 6) →       ∀ s : ℝ, 0 < s → s < 1 → ∀ f : ℝ → ℝ, Bistable f →         ∀ u : Space m → ℝ, ContDiff ℝ 2 u → (∀ x, |u x| < 1) →       `
@@ -112,11 +115,8 @@ Updated `2026-12-05T15:51:12Z` (Cycle #226). Each entry includes the Lean 4 theo
 - **`mo-395363`** (`pending` / `proof`, 2026-12-05) — Wildly ramified extension field
   - Repos: `cartier-laurent-residue-certificates-v2`, `border-vp-vnp-residue-certificates`, `openai-omega-nine-fourths-lower-bound-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/mo-395363.json`
   - Lean: `theorem main : ∀ (k : Type*) [NontriviallyNormedField k] [CompleteSpace k] [IsAlgClosed k]     [CharZero k] [IsUltrametricDist k] (p : ℕ), p.Prime → ‖(p : k)‖ < 1 →     ∀ (K : Type`
-- **`oeis-a228781`** (`pending` / `proof`, 2026-12-05) — A228781: Irregular triangle read by rows: coefficients of minimal polynomial of a certain algebraic number S2(2*k+1) from Q(2*cos(Pi/n)) re
-  - Repos: `erdos-1033-triangle-degree-sum`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a228781.json`
-  - Lean: `theorem main : ∀ p : ℕ, p.Prime → p ≠ 2 → minpoly ℚ (S2 p) = mustonen p`
 
-## Domain: `erdos_combinatorics_graphs` (1242 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1245 enriched items)
 
 - **`mo-441982`** (`pending` / `proof`, 2026-12-05) — Which coefficient of a chromatic polynomial is the largest?
   - Repos: `hyperplane-arrangement-traversal-certificates`, `openai-strongly-polynomial-lp-certificates`, `spectral-graph-extremal-geometry`, `stabilizer-hypergraph-chromatic-chasm` | Detail: `enriched/problems/mo-441982.json`
@@ -174,7 +174,7 @@ Updated `2026-12-05T15:51:12Z` (Cycle #226). Each entry includes the Lean 4 theo
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `euclidean-diameter-streaming-certificates`, `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc` | Detail: `enriched/problems/mo-30702.json`
   - Lean: `theorem main :     ∀ a b c : ℝ, 0 < a → 0 < b → 0 < c →       ((b * c * (1 - (a / (b + c)) ^ 2) = a * b * (1 - (c / (a + b)) ^ 2)) ↔           (c - a) * (a * c ^ 2 + (a ^ 2 + 3 * a`
 
-## Domain: `general` (955 enriched items)
+## Domain: `general` (959 enriched items)
 
 - **`mo-368187`** (`pending` / `proof`, 2026-12-05) — Is there a complex Katetov-Tong theorem?
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `euclidean-diameter-streaming-certificates`, `openai-simple-polytope-diameter-certificates`, `polytope-diameter-certificates` | Detail: `enriched/problems/mo-368187.json`
@@ -233,8 +233,11 @@ Updated `2026-12-05T15:51:12Z` (Cycle #226). Each entry includes the Lean 4 theo
   - Repos: `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-438626.json`
   - Lean: `theorem main :     ∀ ρ : ℝ, 0 ≤ ρ →       Metric.hausdorffDist T (Metric.closedBall 0 ρ₀) ≤         Metric.hausdorffDist T (Metric.closedBall 0 ρ)`
 
-## Domain: `spectral_matrix_operator_pde` (1534 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1541 enriched items)
 
+- **`mo-423659`** (`pending` / `proof`, 2026-12-05) — Fourier transform of unbounded linear operator
+  - Repos: `harmonic-uncertainty-frame-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-423659.json`
+  - Lean: `theorem main : ∃ (T : ℝ → H →L[ℂ] H)     (h : ∀ u v : H, MemLp (fun t => inner ℂ v (T t u)) 2 volume),     ¬ ∃ S : ℝ → H →ₗ[ℂ] H, ∀ u v : H,       (fun k => inner ℂ v (S k u)) =ᵐ[v`
 - **`arxiv-1810.08483`** (`pending` / `proof`, 2026-12-05) — Uniqueness and stability of the saddle-shaped solution to the fractional Allen-Cahn equation
   - Repos: `immanant-hurwitz-stability`, `pde-spectral-energy-cfl-geometry`, `phase-retrieval-stability-exponents`, `turan-parity-cone` | Detail: `enriched/problems/arxiv-1810.08483.json`
   - Lean: `theorem main :     ∀ m : ℕ, (m = 4 ∨ m = 5 ∨ m = 6) →       ∀ s : ℝ, 0 < s → s < 1 → ∀ f : ℝ → ℝ, Bistable f →         ∀ u : Space m → ℝ, ContDiff ℝ 2 u → (∀ x, |u x| < 1) →       `
@@ -291,9 +294,6 @@ Updated `2026-12-05T15:51:12Z` (Cycle #226). Each entry includes the Lean 4 theo
 - **`mo-160865`** (`pending` / `proof`, 2026-12-05) — Spectral sequences and Koszul complexes in Deformation Theory
   - Repos: `differential-spectral-isoperimetric-geometry`, `ising-hubbard-spectral-geometry`, `pde-spectral-energy-cfl-geometry`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-160865.json`
   - Lean: `theorem main : ∀ (R : Type*) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (a : Ideal R),     IsLocalRing.maximalIdeal R * a = ⊥ ↔     ∃ _ : Module (IsLocalRing.ResidueField R)`
-- **`mo-170341`** (`pending` / `disproof`, 2026-12-05) — A generalization of the Weil reciprocity law in a case of any two sections of line bundles on a curve
-  - Repos: `curve-isoperimetric-csf-geometry`, `differential-spectral-isoperimetric-geometry`, `entropic-games-qre-geometry`, `frame-erasure-grassmannian-geometry` | Detail: `enriched/problems/mo-170341.json`
-  - Lean: `theorem main :     ∃ (ev : ℕ → ℂ[X] → ℕ → ℂ) (rhs : ℕ → ℕ → ℂ),       (∀ (c : ℂ) (m : ℕ), c ≠ 0 → ev 0 (C c) m = c ^ m) ∧       ∀ (n m : ℕ) (l k : ℂ[X]),         l ≠ 0 → l.natDegre`
 
 ## Domain: `yang_mills_lattice_qft` (184 enriched items)
 

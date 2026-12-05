@@ -1,0 +1,37 @@
+{
+  "id": "mo-423659",
+  "title": "Fourier transform of unbounded linear operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423659",
+  "module": "OMAStatements.S_mo_423659",
+  "file": "statements/mo-423659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to construct Fourier transform of a family of unbounded linear operators.\n\nHere is the construction.\n\nFix $H$ a Hilbert space. Let $D\\subset H$ be a fixed dense subset.\nDenote by $L(H)$ some set of (possibly unbounded) linear operators on $H$ that are densely defined on $D$.\n\nLet $X = \\mathbb{R}^n$.\n\nStarting with an operator-valued mapping $X\\ni t \\mapsto T_t \\in L(H)$. Assume that\n\n• For every $u\\in D$ and $v\\in H$, the pairing $\\langle v, T_t u\\rangle_H$ is a square integrable function of $t$.\n\n• There exists an operator-valued mapping $X\\ni k \\mapsto T'_k \\in L(H)$ such that, for every $u\\in D$ and $v\\in H$, the Fourier transform of the function $t\\mapsto \\langle v, T_t u\\rangle_H$ is the function $k\\mapsto \\langle v, T'_k u\\rangle_H$.\n\nI wish to call $T'_k$ the Fourier transform of $T_t$.\n\nMy Questions\n\n• Is the above construction flawed?\n\n• Consider the set $A=\\{T_{t}|\\int_{X}dt |\\langle v,T_{t}u\\rangle_{H}|^{2}<\\infty\\: \\text{for all}\\: u\\in D, v\\in H.\\}$. Can we construct a linear surjection from $A$ to itself through Fourier transform? The motivation is that it ensures Fourier transform is well-defined for every $T_{t}$ in $A$.",
+  "lean": "theorem main : ∃ (T : ℝ → H →L[ℂ] H)\n    (h : ∀ u v : H, MemLp (fun t => inner ℂ v (T t u)) 2 volume),\n    ¬ ∃ S : ℝ → H →ₗ[ℂ] H, ∀ u v : H,\n      (fun k => inner ℂ v (S k u)) =ᵐ[volume]\n        (𝓕 ((h u v).toLp (fun t => inner ℂ v (T t u))) : Lp ℂ 2 (volume : Measure ℝ))",
+  "solution": {
+    "problem_id": "mo-423659",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174861#proofs/mo-423659.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T15:53:10.899052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:27Z"
+}

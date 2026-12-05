@@ -1,0 +1,37 @@
+{
+  "id": "mo-487307",
+  "title": "Is separability hypothesis not relaxable for a $G$-action on $L^\\infty$ space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487307",
+  "module": "OMAStatements.S_mo_487307",
+  "file": "statements/mo-487307.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Aut{Aut}$First let me start with few definitions.\n\nDefinition : Suppose that $(\\Omega,\\mathcal{F},\\mu)$ is a measure space. An automorphism $T$ on this space is a bi-measurable, bijective function $T:\\Omega\\to\\Omega$ which preserves the null sets ie. for any $E\\in\\mathcal{F}$ we have, $\\mu(E)=0\\iff\\mu(T^{-1}(E))=0$. The group (with respect to composition of functions) of all such automorphisms is denoted by, $\\Aut(\\Omega,\\mathcal{F},\\mu)$.\n\nDefinition : Suppose that $(\\Omega,\\mathcal{F},\\mu)$ is a measure space and $T\\in\\Aut(\\Omega,\\mathcal{F},\\mu)$. We define the induced map $\\theta_T:L^\\infty(\\Omega,\\mathcal{F},\\mu)\\to L^\\infty(\\Omega,\\mathcal{F},\\mu)$ by, $\\theta_T([f])=[f\\circ T^{-1}]$.\n\nIt is easy to see that these induced maps are automorphisms on this abelian von-Neumann algebra.\n\nDefinition : Suppose that $\\theta$ is an automorphism on the von-Neumann algebra $L^\\infty(\\Omega,\\mathcal{F},\\mu)$. We say that $\\theta$ is free if for $[f]\\in L^\\infty(\\Omega,\\mathcal{F},\\mu)$ and $\\forall [g]\\in L^\\infty(\\Omega,\\mathcal{F},\\mu)$ the condition $[fg]=\\theta([g])[f]$ implies $[f]=[0]$.\n\nDefinition : A measurable space $(\\Omega,\\mathcal{F})$ is said to be a …",
+  "lean": "theorem main :\n    ∃ (Ω : Type) (m : MeasurableSpace Ω),\n      letI : MeasurableSpace Ω := m\n      ∃ (μ : Measure Ω) (T : Ω ≃ᵐ Ω),\n        ¬ MeasurableSpace.CountablySeparated Ω ∧\n        (∀ s : Set Ω, MeasurableSet s → (μ (T ⁻¹' s) = 0 ↔ μ s = 0)) ∧\n        MeasurableSet {ω | T ω = ω} ∧\n        μ {ω | T ω = ω} = 0 ∧\n        ∃ f : Lp ℂ ∞ μ, f ≠ 0 ∧\n          ∀ g : Lp ℂ ∞ μ,\n            (fun ω ↦ f ω * g ω) =ᵐ[μ] (fun ω ↦ g (T.symm ω) * f ω)",
+  "solution": {
+    "problem_id": "mo-487307",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142393",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:35Z"
+}

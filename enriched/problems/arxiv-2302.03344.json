@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.03344",
+  "title": "A case study of port-Hamiltonian systems with a moving interface",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.03344",
+  "module": "OMAStatements.S_arxiv_2302_03344",
+  "file": "statements/arxiv-2302.03344.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.03344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The more general question under which conditions an evolution family is generated remains open.\n\nWe model two systems of two conservation laws defined on complementary spatial intervals and coupled by a moving interface as a single non-autonomous port-Hamiltonian system, and provide sufficient conditions for its Kato-stability. An example shows that these conditions are quite restrictive. The more general question under which conditions an evolution family is generated remains open.",
+  "lean": "theorem main : ∀ (a b : ℝ) (ha : a < 0) (hb : 0 < b) (uL vL uR vR : ℝ → ℝ)\n    (hu : ∀ z ∈ Set.Icc a b, 0 < uL z) (hv : ∀ z ∈ Set.Icc a b, 0 < vL z)\n    (hratio : ∀ z ∈ Set.Icc a b, uR z / uL z = vR z / vL z)\n    (horigin : uR 0 / uL 0 = 1),\n    (∀ z ∈ Set.Icc a b,\n      coefficient uL vL uR vR z =\n        -!![0, vR z * (uL z - uR z); uR z * (vL z - vR z), 0] ∧\n      (coefficient uL vL uR vR z).IsSymm) ∧\n    coefficient uL vL uR vR 0 = 0",
+  "solution": {
+    "problem_id": "arxiv-2302.03344",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146540",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:36:31.314912+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:28Z"
+}

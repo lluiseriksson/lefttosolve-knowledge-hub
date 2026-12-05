@@ -1,0 +1,36 @@
+{
+  "id": "mo-106250",
+  "title": "Area of union of random circles in a plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/106250",
+  "module": "OMAStatements.S_mo_106250",
+  "file": "statements/mo-106250.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $n$ circles of radius $r$ are drawn at random in the plane such that their centers lie in some region $S$ (we could take $S$ to be a square), what is the expected area $E$ of their union?\n\nEdit: In light of Noam's comment, it seems like the answer is \n\n$\\displaystyle \\int \\int 1- (1-f(x,y))^n dx dy$\n\nwhere $f(x,y) = a(B_r(x,y) \\cap S)/a(s)$; the probability a random circle contains $(x,y)$.\n\nIf the region $S$ is large compared to $r$ and it has a reasonably \"out of the way\" boundary, then $f(x,y)$ is approximately constant over all of $S$, and is about $\\pi r^2/ a(S)$, and so the expected value $E$ for a fixed $n$ is $n\\pi r^2 + O(r^4)$.\n\nHowever, the more interesting cases occur when $r$ is not small or when $\\partial S$ gets \"in the way\" significantly. \n\nSuppose $S$ is a square of side length $s$ and the circles have radius $r=s/2$. How does $E$ grow with $n$ asymptotically? What if $S$ is a circle of radius $s$? A regular $k$-gon inscribed in a circle of radius $s$?",
+  "lean": "theorem main :\n    (∀ (S : Set ℂ), volume S ≠ 0 → volume S ≠ ∞ → ∀ (n : ℕ) (r : ℝ),\n      expected (centerLaw S) n r = ∫⁻ x, 1-(1-overlap S r x)^n ∂volume) ∧\n    (∀ R r : ℝ, 0 < R → 0 < r →\n      Tendsto (fun n : ℕ => (n:ℝ)^(2/3:ℝ) *\n        (π*(R+r)^2-(expected (centerLaw (closedBall 0 R)) n r).toReal))\n        atTop (𝓝 (CoverageAnswer.circleCoefficient R r))) ∧\n    (∀ s r : ℝ, 0 < s → 0 < r →\n      Tendsto (fun n : ℕ => (n:ℝ)^(1/2:ℝ) *\n        (s^2+4*s*r+π*r^2-(expected (centerLaw (CoveragePolygon.square s)) n r).toReal))\n        atTop (𝓝 (2*sqrt 2*r*s*(Gamma (3/4))^2))) ∧\n    (∀ (k : ℕ) (R r : ℝ), 3 ≤ k → 0 < R → 0 < r →\n      Tendsto (fun n : ℕ => (n:ℝ)^(1/2:ℝ) *\n        (CoverageRegularAnswer.polyArea k R + 2*k*R*sin (CoverageRegularPolygon.angle k)*r + π*r^2 -\n          (expected (centerLaw (CoverageRegularPolygon.polygon k R)) n r).toReal))\n        atTop (𝓝 (CoverageRegularAnswer.constant k R r)))",
+  "solution": {
+    "problem_id": "mo-106250",
+    "handle": "CoyStan",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12734#proofs/mo-106250.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:31:04.921866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-153191",
+  "title": "Suprema and infima in spaces ordered by non-normal cones",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/153191",
+  "module": "OMAStatements.S_mo_153191",
+  "file": "statements/mo-153191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nWe shall call a subset $V_+ \\subseteq V$ of a Banach space $V$ a cone if\n\n• $V_+$ is closed,\n\n• $\\alpha V_+ \\subseteq V_+$ for all $\\alpha \\geqslant 0$, and\n\n• $V_+ \\cap (-V_+) = \\{0\\}$.\n\nCones induce a partial order on the underlying space:\n$$\nx \\leqslant y \n\\quad\n\\Longleftrightarrow\n\\quad\ny - x \\in V_+\\,.\n$$\n\nA cone is said to be solid if its interior $\\operatorname{int} V_+$ is nonempty. A cone is said to be normal if there exists a constant $K \\geqslant 1$ such that $0 \\leqslant x \\leqslant y$ implies $\\|x\\| \\leqslant K\\|y\\|$. (Theorem 2.1.1 on pages 27--28 of Guo/Cho/Zhu (2004) gives several equivalent formulations.)\n\nThe following is not difficult to show. \n\nLemma. Let $V$ be a Banach space partially ordered by a solid, normal cone $V_+ \\subseteq V$. Suppose that $(x_\\alpha)_{\\alpha \\in A}$ is a net such that\n\n• $x_\\alpha \\longrightarrow x_\\infty$ for some $x_\\infty \\in V$, and\n\n• $x_\\alpha^- := \\inf_{\\alpha' \\geqslant \\alpha} x_\\alpha$ and $x_\\alpha^+ := \\sup_{\\alpha' \\geqslant \\alpha} x_\\alpha$ are well-defined for each $\\alpha \\in A$. \n\nThen\n$$\nx_\\alpha^- \\longrightarrow x_\\infty\n\\quad\n\\text{and}\n\\quad\nx_\\alpha^+ \\longrightarrow x_\\infty\\,.\n$$\n\nQuestion\n\nTo …",
+  "lean": "theorem main :\n    ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : NormedSpace ℝ V) (_ : CompleteSpace V)\n      (K : Set V),\n      IsClosed K ∧ (∀ x ∈ K, ∀ y ∈ K, x + y ∈ K) ∧ (∀ a : ℝ, 0 ≤ a → ∀ x ∈ K, a • x ∈ K) ∧\n      (∀ x, x ∈ K → -x ∈ K → x = 0) ∧ (interior K).Nonempty ∧\n      (¬ ∃ C : ℝ, ∀ x y : V, x ∈ K → y - x ∈ K → ‖x‖ ≤ C * ‖y‖) ∧\n      ∃ (ι : Type) (_ : Preorder ι) (_ : IsDirected ι (· ≤ ·)) (_ : Nonempty ι)\n        (x xm xp : ι → V) (xlim : V),\n        Tendsto x atTop (𝓝 xlim) ∧\n        (∀ α, IsInfK K {v | ∃ β, α ≤ β ∧ x β = v} (xm α)) ∧\n        (∀ α, IsSupK K {v | ∃ β, α ≤ β ∧ x β = v} (xp α)) ∧\n        ¬ (Tendsto xm atTop (𝓝 xlim) ∧ Tendsto xp atTop (𝓝 xlim))",
+  "solution": {
+    "problem_id": "mo-153191",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137502",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:01:34Z"
+}
