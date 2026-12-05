@@ -1,0 +1,37 @@
+{
+  "id": "mo-398305",
+  "title": "What are the possible asymptotics of the measure of a parametrised semialgebraic set?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/398305",
+  "module": "OMAStatements.S_mo_398305",
+  "file": "statements/mo-398305.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398305.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a family of semialgebraic sets $S_t \\subset \\mathbb{R}^d$ ($t \\in [0,1]$) of the form\n$$ S_t = \\{ x \\in \\mathbb{R}^d \\ : \\ p_1(x,t) \\geq 0,\\ p_2(x,t) \\geq 0, \\dots, p_m(x,t) \\geq 0 \\} $$\nwhere $p_i$ are polynomials in $d+1$ variables. What are the possible asymptotic behaviours of the measure of $S_t$ as $t \\to 0$?\n\nTo avoid complications, let us additionally assume that $S_t \\subset [0,1]^d$ (I don't know if this significantly changes the problem). Then, it is not hard to see that $|S_t| \\to |S_0|$ as $t \\to 0$. If $|S_0| > 0$ (I use $|X|$ to denote the measure of a set $X$) then we simply have $|S_t| = (1 + o(1))|S_0|$, so the question in only interesting if $|S_0| = 0$.\n\nExample 1. Let $S_t = \\{ x \\in [0,1] \\ : \\ t^p - x^q \\geq 0\\}$ for some $\\alpha > 0$ and $p,q \\in \\mathbb{N}$. Then $|S_t| = t^{p/q}$.\n\nExample 2. Let $S_t = \\{ (x,y) \\in [0,1]^2 \\ : \\ xy \\leq t \\}$. Then a simple computation shows that $|S_t| = t + t\\log 1/t$ for $t$ small enough, so $|S_t| = (1+o(1)) t\\log 1/t$.\n\nIs it possible to describe the (reasonably small) family of functions $\\mathcal{F}$ such that for each family $S_t$ like described above there is some $f \\in \\mathcal{F}$ with $|S_t| = …",
+  "lean": "theorem main :\n    (∀ (p q : ℕ) (t : ℝ), 0 < q → 0 < t → t ≤ 1 →\n      volume {x : ℝ | x ∈ Set.Icc 0 1 ∧ 0 ≤ t ^ p - x ^ q} =\n        ENNReal.ofReal (t ^ ((p : ℝ) / q))) ∧\n    ∀ t : ℝ, 0 < t → t ≤ 1 →\n      volume {z : ℝ × ℝ | z.1 ∈ Set.Icc 0 1 ∧ z.2 ∈ Set.Icc 0 1 ∧ z.1 * z.2 ≤ t} =\n        ENNReal.ofReal (t + t * Real.log (1 / t))",
+  "solution": {
+    "problem_id": "mo-398305",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178442",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:28:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:35Z"
+}

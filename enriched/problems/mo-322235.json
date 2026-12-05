@@ -1,0 +1,36 @@
+{
+  "id": "mo-322235",
+  "title": "q-analog of $(d/dx) \\binom{x}{k}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322235",
+  "module": "OMAStatements.S_mo_322235",
+  "file": "statements/mo-322235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is not hard to find easy formulas for the derivative of the function $\\binom{x}{k}$, for instance it is not too hard to see (for $k$ an integer) that\n\n$\\frac{d}{dx} \\binom{x}{k} = \\sum_{i=1}^k \\frac{1}{i} \\binom{x-i}{k-i}.$\n\nNow I was wondering if there is a nice q-analog of this formula. So if I assume that $\\frac{d}{dx}$ is still the right thing to so and we write $\\frac{d}{dx} \\binom{x}{k}_q$ as a linear combination of $\\binom{x-i}{k-i}_q$'s, then we have\n\n$\\frac{d}{dx} \\binom{x}{1}_q = \\frac{q^x \\log(q)}{q-1} \\binom{x-1}{0}_q.$\n\n$\\frac{d}{dx} \\binom{x}{2}_q = \\frac{q^x \\log(q)}{q(q^2-1)} \\left[ 2q \\binom{x-1}{1}_q + \\binom{x-2}{0}_q \\right].$\n\n$\\frac{d}{dx} \\binom{x}{3}_q = \\frac{q^x \\log(q)}{(q^2-1)(q^3-1)} \\cdot \\left[ 3(q^2-1) \\binom{x-1}{2}_q + (q-1) \\binom{x-2}{1}_q+ q^{-3} (2q^x+q^3-2q^2-q) \\binom{x-3}{0}_q \\right].$\n\nThis seems to turn out ugly. For $q \\rightarrow 1$ it does not even seem to have the right limit for $k=3$ which is a property that a \"nice q-analog\" should have. So at this point I concluded that this is not the right generalization (if there is any). The derivative of $\\binom{x}{k}$ is used very often, so I feel like that someone should have thought …",
+  "lean": "theorem main : ∀ (k : ℕ) (x : ℝ),\n    deriv (fun y : ℝ => Ring.choose y k) x\n      = ∑ i ∈ Finset.Icc 1 k, (1 / (i : ℝ)) * Ring.choose (x - (i : ℝ)) (k - i)",
+  "solution": {
+    "problem_id": "mo-322235",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178570",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:35:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-155708",
+  "title": "Separating unit disks by circles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/155708",
+  "module": "OMAStatements.S_mo_155708",
+  "file": "statements/mo-155708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is inspired by the recent question about separating unit disks by lines, which I will refer to as the \"line case\". Replacing \"line\" by \"circle\" adds one degree of freedom, and I'm wondering if that changes the asymptotic behaviour. More precisely: \n\nGiven $n\\ge 2$. For a real $d>2$, consider a constellation $C$ of $2n$ disks of radius $1$ in the plane such that $h(C)$, the minimal distance between any two of their centers, is equal to $d$. Let $c_n$ be the smallest $d$ such that any such constellation is circle-separable, i.e. that there is a separating circle which has exactly $n$ disks in its interior. It may touch some disks but not intersect them. Like for separating lines, it is easy to see that such a $d$ and thus $c_n$ exists.\n\nI think that again for each $c_n$ there exists a $c_{n'}>c_n$, which should (?) be clear by starting with an extremal constellation $C$ for $c_n$ and adding disks on an appropriately chosen big (but not too big) circle around it. But a priori it is not clear in this case whether the disks can always be chosen in a useful way. For $n$ small (as in the example below, with $n=3$ and $n'=8$), the separating circles are \"too small\" and thus cannot …",
+  "lean": "theorem main : ∃ D : ℝ, 2 < D ∧ ∀ n : ℕ, 2 ≤ n →\n    ∀ x : Fin (2 * n) → Point,\n      (∀ i j, i ≠ j → D ≤ dist (x i) (x j)) → CircleSeparates n x",
+  "solution": {
+    "problem_id": "mo-155708",
+    "handle": "Goodideax",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178460",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:28:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:36Z"
+}

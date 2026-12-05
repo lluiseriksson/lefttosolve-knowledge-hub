@@ -1,0 +1,36 @@
+{
+  "id": "mo-412168",
+  "title": "An addition theorem for three functions similar to $\\sin,\\cos$ and $\\sinh,\\cosh$ and one / some questions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/412168",
+  "module": "OMAStatements.S_mo_412168",
+  "file": "statements/mo-412168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define the functions $t_k(x) = \\sum_{n=0}^{\\infty}{\\frac{x^{3n+k}}{(3n+k)!}}$ for $k=0,1,2$. The functions then satisfy:\n$\n\\begin{pmatrix}\\exp(x) \\\\ \\exp(\\omega x) \\\\ \\exp(\\omega^2 x)\\end{pmatrix} = \n\\begin{pmatrix}1 & 1 & 1\\\\1 & \\omega & \\omega^2 \\\\1 & \\omega^2 & \\omega\\end{pmatrix} \\cdot \\begin{pmatrix}t_0(x) \\\\ t_1(x) \\\\ t_2(x)\\end{pmatrix}$\nwhere $\\omega = \\exp(2\\pi i / 3)$.\n\nAs might be known, the matrix in the equation is the character table of the cyclic group $C_3$ and also a Vandermonde matrix. Using this last matrix equation one can prove the following addition theorem:\n\n$\\begin{pmatrix}t_0(x+y) \\\\ t_1(x+y) \\\\ t_2(x+y)\\end{pmatrix} = \\begin{pmatrix}t_0(x) & t_2(x) & t_1(x) \\\\ t_1(x) & t_0(x) & t_2(x)\\\\ t_2(x) & t_1(x) & t_0(x)\\end{pmatrix} \\cdot \\begin{pmatrix}t_0(y)\\\\t_1(y) \\\\ t_2(y)\\end{pmatrix}$\n\nAs might be known the matrix in the last equation is a circulant matrix, which is also the group matrix $(x_{gh^{-1}})_{g,h\\in G}$ as defined by Dedekind.\nNow it is clear how to do this construction for every cyclic group $C_n$, which we just did for the cyclic group $C_3$, namely define the functions $f_g(x)$, $g\\in C_n$using the character table of $C_n$.\n\nIf one takes the …",
+  "lean": "theorem main : ∀ x y : ℂ,\n    let t : ℕ → ℂ → ℂ := fun k z => ∑' n : ℕ, z ^ (3 * n + k) / ((3 * n + k).factorial : ℂ)\n    t 0 (x + y) = t 0 x * t 0 y + t 2 x * t 1 y + t 1 x * t 2 y ∧\n    t 1 (x + y) = t 1 x * t 0 y + t 0 x * t 1 y + t 2 x * t 2 y ∧\n    t 2 (x + y) = t 2 x * t 0 y + t 1 x * t 1 y + t 0 x * t 2 y",
+  "solution": {
+    "problem_id": "mo-412168",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178375",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:25:21.197491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:37Z"
+}

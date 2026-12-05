@@ -1,0 +1,37 @@
+{
+  "id": "mo-345034",
+  "title": "How much choice is required for a countably-infinite index subgroup of the real additive group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345034",
+  "module": "OMAStatements.S_mo_345034",
+  "file": "statements/mo-345034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The existence of such subgroups implies the existence of a non-measurable set; simply intersect each of the cosets with $[0,1]$. The results will all have equal outer measure, but their union will be all of $[0,1]$, and you only have countably many of them. As a result, they are non-measurable.\n\nSo, for example, in the Solovay model, these subgroups do not exist. However, with choice, you can let $B$ be a Hamel basis, then using that to generate a surjective homomorphism $F$ from $\\mathbb{R}$ to $\\mathbb{Q}$ (as in here) and consider all of the elements $x$ such that $F(x)=0$. This forms a subgroup under addition (since its a homomorphism) and then its cosets are those that contain all $y$ such that $F(y)=q$ for different rationals $q$; as a result, the group has countably infinite index.\n\nNow, as shown in the question linked to above, the existence of such a subgroup in $\\text{ZF+DC}$ is undecidable (models where all sets of reals are Borel for example). However, the existence of a Hamel basis is enough to prove the existence of one of these subgroups.\n\nI believe that the existence of one of these subgroups is not equivalent to the existence of a Hamel basis under $\\text{ZF}$. …",
+  "lean": "theorem main : ∃ H : AddSubgroup ℝ, Countable (ℝ ⧸ H) ∧ Infinite (ℝ ⧸ H)",
+  "solution": {
+    "problem_id": "mo-345034",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178373",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:25:21.235442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2005.03128",
+  "title": "Categorifying Hecke algebras at prime roots of unity, part I",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2005.03128",
+  "module": "OMAStatements.S_arxiv_2005_03128",
+  "file": "statements/arxiv-2005.03128.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2005.03128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the $p$-dg Grothendieck group is isomorphic to the Iwahori-Hecke algebra, equipping it with a basis which may differ from both the Kazhdan-Lusztig basis and the $p$-canonical basis.\n\nWe equip the type $A$ diagrammatic Hecke category with a special derivation, so that after specialization to characteristic $p$ it becomes a $p$-dg category. We prove that the defining relations of the Hecke algebra are satisfied in the $p$-dg Grothendieck group. We conjecture that the $p$-dg Grothendieck group is isomorphic to the Iwahori-Hecke algebra, equipping it with a basis which may differ from both the Kazhdan-Lusztig basis and the $p$-canonical basis. More precise conjectures will be found in the sequel. Here are some other results contained in this paper. We provide an incomplete proof of the classification of all degree $+2$ derivations on the diagrammatic Hecke category, and a complete proof of the classification of those derivations for which the defining relations of the Hecke algebra are satisfied in the $p$-dg Grothendieck group. In particular, our special derivation is unique up to duality and equivalence. We prove that no such derivation exists in simply-laced types outside of finite and affine type $A$. We also examine a particular Bott-Samelson bimodule in type $A_7$, which is indecomposable in characteristic …",
+  "lean": "theorem main : ∀ (a : ℤ) (ℓ k : ℕ),\n    (dM a)^[k] (X ^ ℓ) =\n      C ((k.factorial : ℤ) * Ring.choose ((ℓ : ℤ) + k + a - 1) k) * X ^ (ℓ + k)",
+  "solution": {
+    "problem_id": "arxiv-2005.03128",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178574",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T07:35:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:12Z"
+}

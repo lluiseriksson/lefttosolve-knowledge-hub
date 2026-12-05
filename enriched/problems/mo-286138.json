@@ -1,0 +1,36 @@
+{
+  "id": "mo-286138",
+  "title": "Every profinite group is a quotient of a profinite free group by a normal subgroup that is free profinite?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/286138",
+  "module": "OMAStatements.S_mo_286138",
+  "file": "statements/mo-286138.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286138.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that any group is a quotient a free group by a normal subgroup that is free. More precisely if $G$ is a group the exists a short exact sequence of groups \n$$1\\rightarrow F^{'}\\rightarrow F\\rightarrow G\\rightarrow 1 $$\nwhere $F^{'}$ and $F$ are free groups. \n\n Q1:\n Is any profinite group a quotient of a free profinite group by a normal subgroup that is free profinite?\n\nAssuming that the answer to the first question is negative\n\n Q2:\n what can we say about a profinite group if initially we\n know that it is a quotient of a free profinite group by a normal subgroup that is free profinite? \n\nBy the second question I do mean if such profinite group has some cohomological properties.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G], ∃ (F : Type) (_ : Group F), IsFreeGroup F ∧\n      ∃ (N : Subgroup F) (_ : N.Normal), IsFreeGroup N ∧ Nonempty (F ⧸ N ≃* G)",
+  "solution": {
+    "problem_id": "mo-286138",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178440",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:28:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-499840",
+  "title": "Number of real forms of abelian nilpotent Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/499840",
+  "module": "OMAStatements.S_mo_499840",
+  "file": "statements/mo-499840.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499840.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the abelian three dimensional Lie algebra\n\n$$\\mathfrak{g}= \n\\begin{pmatrix} 0&a & b&c \\\\\n0 &0 &0 &a \\\\\n0 &0 & 0 & b\\\\ \n0 &0 &0 &0\n\\end{pmatrix} $$\nwhere $a,b,c \\in \\mathbb{C}$.\n\nI want to know the number of real forms of $\\mathfrak{g}$ up to conjugacy in $\\mathfrak{gl}(4, \\mathbb{R})$. I,e., the number of algebras $\\mathfrak{h}_i$ such that $\\mathfrak{h}_i \\otimes \\mathbb{C}$ is conjugate to $\\mathfrak{g}$ in $\\mathfrak{gl}(4, \\mathbb{C})$, but $\\mathfrak{h}_1$ and $\\mathfrak{h}_2$ are NOT conjugate in $\\mathfrak{gl}(4,\\mathbb{R})$.\n\nFor example, I can prove that\n$$\\mathfrak{g}_1= \n\\begin{pmatrix} 0&a & b&c \\\\\n0 &0 &0 &b \\\\\n0 &0 & 0 & a\\\\ \n0 &0 &0 &0\n\\end{pmatrix} $$\nis not conjugate to $\\mathfrak{g}$ over $\\mathbb{R}$, but is conjugate over $\\mathbb{C}$.\n\nHow do I prove there are no other real forms up to conjugacy? (So that I have found them all).\n\nAnd how would I go about finding the number of conjugacy classes of real forms for a given complex abelian nilpotent algebra in general? I have a list of conjugacy classes of abelian nilpotent algebras in $\\mathfrak{gl}(n,\\mathbb{C})$ that I would like to extrapolate to be a list of conjugacy classes in …",
+  "lean": "theorem main :\n    (¬ ∃ P Q : Matrix (Fin 4) (Fin 4) ℝ, P * Q = 1 ∧\n        {N | ∃ a b c : ℝ, N = P * !![0, a, b, c; 0, 0, 0, a; 0, 0, 0, b; 0, 0, 0, 0] * Q} =\n        {N | ∃ a b c : ℝ, N = !![0, a, b, c; 0, 0, 0, b; 0, 0, 0, a; 0, 0, 0, 0]}) ∧\n    (∃ P Q : Matrix (Fin 4) (Fin 4) ℂ, P * Q = 1 ∧\n        {N | ∃ a b c : ℂ, N = P * !![0, a, b, c; 0, 0, 0, a; 0, 0, 0, b; 0, 0, 0, 0] * Q} =\n        {N | ∃ a b c : ℂ, N = !![0, a, b, c; 0, 0, 0, b; 0, 0, 0, a; 0, 0, 0, 0]})",
+  "solution": {
+    "problem_id": "mo-499840",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178538",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:35:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:09Z"
+}

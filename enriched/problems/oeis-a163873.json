@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a163873",
+  "title": "A163873: a(n) = n - a(a(n-2)) with a(0) = a(1) = 0.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A163873",
+  "module": "OMAStatements.S_oeis_a163873",
+  "file": "statements/oeis-a163873.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a163873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: This recursive structure exists for every sequence of the above mentioned family. The first node of D always has k+1 child nodes where the first one consists of a new copy of D, the second one consists of another node and then D. The remaining child nodes consist of another node and then C. Between the first and the second leaf there is always space for k-1 nodes of construct C. Construct C, on its way from a(n) to n, always crosses exactly k paths (the right ones from construct D).",
+  "lean": "theorem main :\n    (positions 0).ncard = 2 ∧\n    (∀ n : ℕ, a n ≠ 0 → (positions (a n)).ncard = 1 ∨ (positions (a n)).ncard = 3) ∧\n    (∀ v : ℕ, v ≠ 0 → (positions v).ncard = 3 →\n      ∃ p : ℕ, positions v = {p, p + 2, p + 3} ∧ a (p + 1) = v + 1)",
+  "solution": {
+    "problem_id": "oeis-a163873",
+    "handle": "Aijy0264561",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178507",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T07:35:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:30Z"
+}

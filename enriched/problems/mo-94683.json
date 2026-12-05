@@ -1,0 +1,36 @@
+{
+  "id": "mo-94683",
+  "title": "Groups with decomposable automorphism group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/94683",
+  "module": "OMAStatements.S_mo_94683",
+  "file": "statements/mo-94683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wanted to ask what is known about finite groups whose automorphism group is decomposable (i.e. $Aut(G)=H \\times K$ for some groups $H,K$) ? Is there for instance some kind of classification or do such groups share some interesting properties ? \n\nThe only general fact I know about the subject is the well-known fact that if $H,K$ are finite groups of coprime order then $Aut(H \\times K) =Aut(H) \\times Aut(K)$.",
+  "lean": "theorem main : ∀ (H K : Type) [Group H] [Group K] [Finite H] [Finite K],\n    (Nat.card H).Coprime (Nat.card K) →\n    Nonempty (MulAut (H × K) ≃* MulAut H × MulAut K)",
+  "solution": {
+    "problem_id": "mo-94683",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178544",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:35:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:38:24Z"
+}
