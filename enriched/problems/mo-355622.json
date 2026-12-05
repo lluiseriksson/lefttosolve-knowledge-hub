@@ -1,0 +1,37 @@
+{
+  "id": "mo-355622",
+  "title": "Minimum of $\\mathrm{rank}\\left( \\boldsymbol{W} \\boldsymbol{H} \\right)$, with $\\boldsymbol{W}$ block diagonal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355622",
+  "module": "OMAStatements.S_mo_355622",
+  "file": "statements/mo-355622.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355622.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us assume that we have a full-rank $(n\\cdot l)\\times k$ matrix, $\\boldsymbol{H}$, with no specific structure (e.g., a realization of a Gaussian i.i.d. random matrix), and an $m\\times (n\\cdot l)$ full-rank block diagonal matrix $\\boldsymbol{W}$ such that\n\\begin{equation}\n\\boldsymbol{W}= \\begin{bmatrix}\n\\boldsymbol{W}_1 & \\boldsymbol{0}_{m_1\\times l} & \\dots & \\boldsymbol{0}_{m_1\\times l}\\\\\n\\boldsymbol{0}_{m_2\\times l} & \\boldsymbol{W}_2 & \\dots & \\boldsymbol{0}_{m_2\\times l}\\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\n\\boldsymbol{0}_{m_n\\times l} & \\boldsymbol{0}_{m_n\\times l} & \\dots & \\boldsymbol{W}_n\n\\end{bmatrix},\n\\end{equation}\nwhere $\\boldsymbol{W}_i$ are $m_i \\times l$ matrices with $\\sum_{i=1}^nm_i=m$, $1\\leq m_i \\leq l$, and $\\boldsymbol{0}_{m_i\\times l}$ denotes the $m_i\\times l$ all-zero matrix. A new $\\boldsymbol{W}$ can be selected for every possible $\\boldsymbol{H}$\n\nWhat is the minimum rank of the matrix product $\\boldsymbol{WH}$?\n\nIn the case where $m_i = 1,\\; \\forall i\\in\\{1,2,\\dots,n \\}$, we have been able to roughly demonstrate that\n\\begin{equation}\n\\mathrm{rank}\\left( \\boldsymbol{W} \\boldsymbol{H} \\right)>\\frac{m\\cdot (k-l)}{k},\n\\end{equation}\nbut we still lack …",
+  "lean": "theorem main : ∀ (n l k : ℕ), 0 < n → 0 < l → 0 < k →\n    ∀ H : Matrix (Fin n × Fin l) (Fin k) ℝ, H.rank = min (n * l) k →\n    ∀ W : Matrix (Fin n) (Fin n × Fin l) ℝ, W.rank = n →\n    (∀ i j : Fin n, ∀ u : Fin l, i ≠ j → W i (j, u) = 0) →\n    (n : ℝ) * ((k : ℝ) - l) / k < ((W * H).rank : ℝ)",
+  "solution": {
+    "problem_id": "mo-355622",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-355622.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:12.465704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:55Z"
+}

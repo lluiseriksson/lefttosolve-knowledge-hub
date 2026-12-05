@@ -1,0 +1,36 @@
+{
+  "id": "mo-326427",
+  "title": "Numbers with large algebraic independency",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326427",
+  "module": "OMAStatements.S_mo_326427",
+  "file": "statements/mo-326427.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326427.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define the measure of algebraic independence of the numbers $a_1, \\ldots, a_n \\in \\mathbb{C}$ as \n\n$\\Phi(a_1, \\ldots, a_n; m, H) = \\min |P(a_1, \\ldots, a_n)|$, \n\nwhere the minimum is taken over all polynomials of degree at most $m$, with integer coefficients not all of which are zero, and of magnitude at most $H$.\n\nQuestion: 1) How large can be $\\Phi(a_1, \\ldots, a_n; m, H)$ for fixing $n, m, H$?7\n\n2) What lower bounds of $\\Phi(a_1, \\ldots, a_n; m, H)$ are known for explicit $a_1, \\ldots, a_n$?\n\n( I want to find $a_1, \\ldots a_n$ such that $\\Phi$ is large.)",
+  "lean": "theorem main : ∀ (n m H : ℕ), 1 ≤ H →\n    IsGreatest {v : ℝ | ∃ a : Fin n → ℂ, IsLeast (Values m H a) v} 1",
+  "solution": {
+    "problem_id": "mo-326427",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-326427.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:57.319234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-349735",
+  "title": "Counting Gaussian integers with an angle condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/349735",
+  "module": "OMAStatements.S_mo_349735",
+  "file": "statements/mo-349735.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider elements $x,z \\in \\mathbb{Z}[i]$, the Gaussian integers. Let $S(T_1, T_2)$ be the subset of $\\mathbb{Z}[i] \\times \\mathbb{Z}[i]$ consisting of those elements $(x,z)$ such that $T_1 < |x| \\leq 2T_1, T_2 < |z| \\leq 2T_2$. I want to estimate the cardinality of the set \n\n$$\\displaystyle S_k(T_1, T_2) =\\{(x,z) \\in S(T_1, T_2) : \\left \\lvert \\Re(xz^k) \\right \\rvert \\leq M \\}, k \\geq 2.$$\n\nNote that if $M$ is close in size to $T_1 T_2^k$, then the restriction that $\\lvert \\Re(xz^k) \\rvert \\leq M$ is hardly a restriction at all and the obvious bound of $|S(T_1, T_2)|$ will give the correct order of magnitude. However when $M$ is very small compared to $T_1 T_2^k$ then $|S_k(T_1, T_2)|$ should be substantially smaller than $|S(T_1, T_2)|$. \n\nIf we write $x = r_1 e^{i \\theta_1}$ and $z = r_2 e^{i \\theta_2}$, then the condition $|\\Re(xz^k)| \\leq M$ can be written as $|r_1 r_2^k \\cos(\\theta_1 + k \\theta_2)| \\leq M$. If $M$ is small compared to $T_1 T_2^k$, then this is essentially saying that the angle $\\theta_1 + k\\theta_2 \\pmod{\\pi}$ is close to $\\pi/2$. \n\nIs there a good way to estimate the size of $S_k(T_1, T_2)$?",
+  "lean": "theorem main : ∀ (T₁ T₂ M : ℝ) (k : ℕ), 0 < T₁ → 0 < T₂ →\n    0 ≤ M → 2 ≤ k →\n    count T₁ T₂ M k ≤ (annulus T₂).card *\n      ((2 * ⌊2*T₁⌋₊ + 1) * (⌊2 * Real.sqrt 2 * M / T₂^k⌋₊ + 1))",
+  "solution": {
+    "problem_id": "mo-349735",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-349735.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:09.050532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:56Z"
+}

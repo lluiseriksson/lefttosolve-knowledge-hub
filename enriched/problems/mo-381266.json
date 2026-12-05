@@ -1,0 +1,36 @@
+{
+  "id": "mo-381266",
+  "title": "Bounds on minimum solutions to empirical and theoretical objective functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381266",
+  "module": "OMAStatements.S_mo_381266",
+  "file": "statements/mo-381266.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381266.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ and $Q$ be two probability distributions and let\n\n$$S_0 = \\min_{f,g} \\left[ \\int f(x)\\, dP(x) + \\int g(y)\\, dQ(y) \\right]$$ such that $f(x)+g(y) \\geq \\langle{x,y\\rangle}$ where $f,g$ are strongly convex. This is a Wasserstein semi-dual except with the strongly convex restriction.\n\nNow say I want to estimate the above but I only have points $x_1,\\ldots,x_n \\in \\hat{P}$ and $y_1,\\ldots,y_n \\in \\hat{Q}$ to work with.\n\nCompute $$S^{*} =\\min_{\\hat{f_i},\\hat{g_i},\\nabla\\hat{f_i},\\nabla\\hat{g_i}} \\left[ \\frac{1}{n}\\sum_{i=1}^n \\hat{f}_i + \\frac{1}{n}\\sum_{i=1}^n \\hat{g}_i \\right]$$ where\n\n$\\hat{f_i}+\\hat{g_j} \\geq \\langle{x_i,y_j\\rangle}$,\n\n$\\hat{f_i} \\geq \\hat{f_j} + \\langle{\\nabla\\hat{f_j},x_i-x_j\\rangle} + \\frac{c}{2}\\left\\|x_j-x_i\\right\\|^2$,\n\nand $\\hat{g_i} \\geq \\hat{g_j} + \\langle{\\nabla\\hat{g_j},y_i-y_j\\rangle} + \\frac{c}{2}\\left\\|y_j-y_i\\right\\|^2$\n\nfor all $i,j$. So we can think of $\\hat{f_i},\\hat{g_i},\\nabla\\hat{f_i},\\nabla\\hat{g_i}$ as being updated repeatedly after starting off with some suitable values at initialization.\n\nIs there anything one can say about $S_0-S^*$? I thought of using some results on suboptimality gaps for strongly convex functions from Nesterov …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ B : ℝ, ∃ a : ℝ, 0 < a ∧ ∃ s u v : ℝ,\n    IsLeast (population a) s ∧\n    IsLeast (empirical (fun _ : Fin n => 0) (fun _ => 0)) u ∧\n    IsLeast (empirical (fun _ : Fin n => a) (fun _ => a)) v ∧\n    B < s-u ∧ B < v-s",
+  "solution": {
+    "problem_id": "mo-381266",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-381266.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:29.136713+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:54Z"
+}

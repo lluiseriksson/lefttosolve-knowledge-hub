@@ -1,0 +1,36 @@
+{
+  "id": "mo-347120",
+  "title": "Boundedness of integral operators on spaces of continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/347120",
+  "module": "OMAStatements.S_mo_347120",
+  "file": "statements/mo-347120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a standard integral operator $T$ formally defined by\n$$\nTf(x):=\\int_{K} k(x,y)f(y)dy,\\qquad x\\in K,\n$$\nwhere $K$ is a locally compact metric measure space. It is immediate to see that the operator is bounded in $\\infty$-norm if $\\sup_{x\\in K}\\int_K |k(x,y)| dy<\\infty$.\n\nAre there any conditions implying this operator to be bounded on $C_b(K)$ and/or on $BUC(K)$ and/or on $C_0(K)$?",
+  "lean": "theorem main : ∀ {X : Type} [MetricSpace X] {_ : MeasurableSpace X}\n    (μ : Measure X) (K : X → Lp ℝ 1 μ) (M : ℝ), (∀ x, ‖K x‖ ≤ M) →\n    ∀ (f : X → ℝ) (C : ℝ), 0 ≤ C → AEStronglyMeasurable f μ →\n      (∀ᵐ y ∂μ, ‖f y‖ ≤ C) →\n      let T (x : X) := ∫ y, K x y * f y ∂μ\n      (∀ x, ‖T x‖ ≤ M * C) ∧\n      (Continuous K → Continuous T) ∧\n      (UniformContinuous K → UniformContinuous T) ∧\n      (Tendsto K (cocompact X) (𝓝 0) → Tendsto T (cocompact X) (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-347120",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181585",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T11:25:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:50Z"
+}

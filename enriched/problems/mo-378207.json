@@ -1,0 +1,37 @@
+{
+  "id": "mo-378207",
+  "title": "Clustering of vertices in an $n$-dimensional cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/378207",
+  "module": "OMAStatements.S_mo_378207",
+  "file": "statements/mo-378207.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378207.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the vertices of an $n$-dimensional cube. The distance between two vertices is measured as the minimum number of edges between the two vertices. Now consider a subset of these vertices.\nIf we call the total set of vertices as $T$ and the subset as $S$ then our purpose is to partition $S$ into two sets $A$ and $B$ and for both of these sets find vertices $x_A$ and $x_B$ from $T$ such that the sum total of the distance between $x_A$ and the vertices of $A$ and $x_B$ and the vertices of $B$ should be a minimum.\n\nHow to approach this question?\n\nGiven that we know the distance relation for every pair of vertex, is it possible to know the minimum distance through some simple calculation?",
+  "lean": "theorem main :\n    (∀ (n m : ℕ) (X : Fin m → Fin n → Bool) (part : Fin m → Bool),\n      (∃ c, cost X part c = minorityCost X part) ∧\n      ∀ c, minorityCost X part ≤ cost X part c) ∧\n    ∃ (n m : ℕ) (X Y : Fin m → Fin n → Bool),\n      Function.Injective X ∧ Function.Injective Y ∧\n      (∀ i k, dist (X i) (X k) = dist (Y i) (Y k)) ∧\n      ∃ part c, Function.Surjective part ∧ ∀ part' c', cost X part c < cost Y part' c'",
+  "solution": {
+    "problem_id": "mo-378207",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-378207.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:27.51114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:54Z"
+}

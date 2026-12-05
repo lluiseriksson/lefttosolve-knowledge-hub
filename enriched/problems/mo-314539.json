@@ -1,0 +1,37 @@
+{
+  "id": "mo-314539",
+  "title": "Numbers where there is a unique group with integral character table",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314539",
+  "module": "OMAStatements.S_mo_314539",
+  "file": "statements/mo-314539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Call a number $n$ special in case there is a unique group of order n whose character table consists of only integers. This should be equivalent to the condition that the number of conjugacy classes coincides with the number of conjugacy classes of cyclic subgroups.\n\nQuestions: What is the sequence of special numbers? It starts with 1,2, 4, 6, 12, 18, 54,120. Is it an infinite sequence?\n\nFor which $m$ is $m!$ special ?(note that the symmetric group has integral character table and thus $n!$ is a good candidate for being special)\n\n[Side question: For which m are the groups of order m! classified?]\n\nWhat are the corresponding unique groups of order $n$ for $n$ being special?\n\nThe sequence of such groups starts with $\\mathbb{Z}_1, \\mathbb{Z}_2, \\mathbb{Z}_2 \\times \\mathbb{Z}_2, S_3,D_{12}, (\\mathbb{Z}_3 \\times \\mathbb{Z}_3) \\rtimes \\mathbb{Z}_2,(\\mathbb{Z}_3 \\times \\mathbb{Z}_3 \\times \\mathbb{Z}_3) \\rtimes \\mathbb{Z}_2, S_5$",
+  "lean": "theorem main : Set.Infinite {n : ℕ | Special n}",
+  "solution": {
+    "problem_id": "mo-314539",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-314539.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:49.213408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:59Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-387310",
+  "title": "Bochner's formula for fractional Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387310",
+  "module": "OMAStatements.S_mo_387310",
+  "file": "statements/mo-387310.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an analogue of the classical Bochner formula\n$\\frac{1}{2} \\Delta |\\nabla u|^2 = |\\nabla^2 u|^2$ for harmonic functions that holds for $s$-harmonic functions?",
+  "lean": "theorem main : ∀ {d : ℕ} (s c : ℝ), 0 < s ∧ s < 1 → 0 < c →\n    ∀\n    (u : EuclideanSpace ℝ (Fin d) → ℝ) (x : EuclideanSpace ℝ (Fin d)),\n    let g (y : EuclideanSpace ℝ (Fin d)) (i : Fin d) :=\n      fderiv ℝ u y (EuclideanSpace.single i 1)\n    let μ : Measure (EuclideanSpace ℝ (Fin d)) := volume.restrict {x}ᶜ\n    let K (y : EuclideanSpace ℝ (Fin d)) := c / ‖x - y‖ ^ ((d : ℝ) + 2 * s)\n    (∀ i, Integrable (fun y => (g x i - g y i) * K y) μ) →\n    (∀ i, Integrable (fun y => (g x i - g y i)^2 * K y) μ) →\n    -fractionalLaplacian s c (fun y => ∑ i, (g y i)^2) x / 2 =\n      -(∑ i, g x i * fractionalLaplacian s c (fun y => g y i) x) +\n      (∫ y, (∑ i, (g x i - g y i)^2) * K y ∂μ) / 2",
+  "solution": {
+    "problem_id": "mo-387310",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181266",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:15:07.280599+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:48Z"
+}

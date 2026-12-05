@@ -1,0 +1,36 @@
+{
+  "id": "mo-275775",
+  "title": "Mysterious relationship between central charges of conformal field theories and the Beraha numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/275775",
+  "module": "OMAStatements.S_mo_275775",
+  "file": "statements/mo-275775.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275775.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background:\n\n• Conformal field theories (CFTs) in two dimensions are partially characterized by a so-called central charge (characterizing the central extension of the Virasoro algebra which defines it). Under a condition of unitarity and minimality, all CFTs with $c<1$ have been classified. These make up the so-called minimal models $\\mathcal M(m+1,m)$, where $m$ can be any integer $\\geq 2$. The central charge $c_m$ of $\\mathcal M(m+1,m)$ is given by $$ c_m = 1 - \\frac{6}{m(m+1)} $$\n\n• Seemingly unrelated, there is the notion of the Beraha numbers. These are important numbers in algebraic graph theory, appearing in the study of the roots of so-called chromatic polynomials, which count the ways you can color graphs with a given set of colors. They are given by\n$$ B_m = 4\\cos^2 \\left( \\frac{\\pi}{m} \\right) $$ \n\nI am somewhat struck by a curious relationship between the central charge $c_m$ of the minimal model $\\mathcal M(m+1,m)$ and the Beraha number $B_{m+1}$. To let the numbers speak for themselves:\n\n$\\begin{array}{c|c|c} \nm & 4^{c_m} & B_{m+1} \\\\\n\\hline\n2 & 1 & 1 \\\\\n3 & 2 & 2 \\\\\n4 & 4^\\frac{7}{10} \\approx 2.639 & 1+\\textrm{golden ratio} \\approx 2.618 \\\\\n5 & 4^\\frac{4}{5} …",
+  "lean": "theorem main :\n    (∀ m : ℕ, 2 ≤ m → berahaNext m ≤ power m ∧\n      (berahaNext m = power m ↔ m = 2 ∨ m = 3)) ∧\n    Tendsto (fun m : ℕ => (m:ℝ)*(m+1)*(power m - berahaNext m))\n      atTop (𝓝 (4*(π^2 - 6*log 4)))",
+  "solution": {
+    "problem_id": "mo-275775",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-275775.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:36.953635+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:30:00Z"
+}

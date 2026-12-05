@@ -1,0 +1,37 @@
+{
+  "id": "mo-402560",
+  "title": "Function annihilated by ideal in universal envelope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402560",
+  "module": "OMAStatements.S_mo_402560",
+  "file": "statements/mo-402560.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a Lie group, $U(G)$ its universal enveloping algebra over $\\mathbb C$ and let $J\\ne U(G)$ be a left ideal. We consider $U(G)$ as the algebra of left-invariant differential operators on $G$.\nSuppose that $J\\ne U(G)$.\nDoes there exist a non-zero function $f\\in C^\\infty(G)$, which is annihilated by $J$, i.e., satisfies $Df=0$ for every $D\\in J$?",
+  "lean": "theorem main : ∃ J : Ideal (Polynomial ℂ), J ≠ ⊤ ∧\n    ∀ f : ℝ → ℂ, (∀ n : ℕ, ContDiff ℝ n f) → Function.Periodic f 1 →\n      (∀ P ∈ J, ∀ t : ℝ,\n        ∑ i ∈ Finset.range (P.natDegree + 1), P.coeff i * iteratedDeriv i f t = 0) →\n      f = 0",
+  "solution": {
+    "problem_id": "mo-402560",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181539",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:25:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:49Z"
+}

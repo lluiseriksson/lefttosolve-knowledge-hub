@@ -1,0 +1,36 @@
+{
+  "id": "mo-116686",
+  "title": "Can we prove the completeness of FOL based on forcing?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/116686",
+  "module": "OMAStatements.S_mo_116686",
+  "file": "statements/mo-116686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question at http://math.stackexchange.com but I didn't get any answer there.\n\nIn David Marker's Model Theory, there is a exercise said \" we can view a countable Henkin construction as a forcing construction \". But in the book the Henkin construction is used to prove the compactness theorem. He didn't prove the completeness theorem.\n\nSo my question is can we use forcing method to prove the completeness of first-order logic?\n\nThank you in advance.",
+  "lean": "theorem main : ∀ (L : FirstOrder.Language.{0, 0}) (T : L.Theory), T.IsSatisfiable ↔ T.IsFinitelySatisfiable",
+  "solution": {
+    "problem_id": "mo-116686",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181440",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:25:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:30:02Z"
+}

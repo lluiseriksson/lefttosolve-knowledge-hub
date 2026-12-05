@@ -1,0 +1,36 @@
+{
+  "id": "mo-403395",
+  "title": "Showing that $\\int_0^\\pi\\frac{x\\ln(1-\\sin x)}{\\sin x}dx=3\\int_0^\\frac{\\pi}{2}\\frac{x\\ln(1-\\sin x)}{\\sin x}dx$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403395",
+  "module": "OMAStatements.S_mo_403395",
+  "file": "statements/mo-403395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Prove, without evaluating the integrals that:\n$$\\int_0^\\pi\\frac{x\\ln(1-\\sin x)}{\\sin x}dx=3\\int_0^\\frac{\\pi}{2}\\frac{x\\ln(1-\\sin x)}{\\sin x}dx$$\n\nOriginally I posted this here on MSE, however it's still unanswered.\n\nAs mentioned on the above link, both of the integrals are already evaluated independently (the integral from RHS can be found as seen here after substituting $\\tan \\frac{x}{2} \\to x$), so I want to show this equality without calculating those integrals explicitly.\n\nWhat seems quite interesting is that removing the $x$ from the numerator gives:\n$$\\int_0^\\pi\\frac{\\ln(1-\\sin x)}{\\sin x}dx=2\\int_0^\\frac{\\pi}{2}\\frac{\\ln(1-\\sin x)}{\\sin x}dx$$\nThis can be shown quite easily without calculating any of the integrals, so that's what I seek to see by asking this question.",
+  "lean": "theorem main : (∫ x in (0 : ℝ)..Real.pi, f x) = 3 * ∫ x in (0 : ℝ)..(Real.pi / 2), f x",
+  "solution": {
+    "problem_id": "mo-403395",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-403395.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:36.494151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:51Z"
+}

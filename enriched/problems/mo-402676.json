@@ -1,0 +1,36 @@
+{
+  "id": "mo-402676",
+  "title": "Concentration of $k$-th pairwise distance of random points in a unit square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/402676",
+  "module": "OMAStatements.S_mo_402676",
+  "file": "statements/mo-402676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $1\\leq i \\leq n$, let $X_i\\sim \\text{Uniform}(0,1)$, $Y_i \\sim \\text{Uniform}(0,1)$ be $n$ points chosen uniformly in the unit square. Denote the $k$-th smallest pairwise distances across the $n$ points as $d_k$ ($1\\leq k \\leq {n\\choose 2}$). I am interested in literature on:\n\n• $\\mathbb{E}(d_k)$, or at least a good bound on $\\mathbb{E}(d_k)$.\n\n• The concentration of $d_k$ around $\\mathbb{E}(d_k)$.\n\nFor 1, I was able to get the expectation for some $k$s such as $k=1,{n\\choose 2}$, and some intermediate $k$ by complicated integrals. However, I can't seem to find a generalization of this.\n\nFor 2, my \"computational experiments\" indicate that $d_k$ is extremely concentrated around its expectation, but I'm clueless on a tail bound that might be useful to prove this considering the dependence of $d_k$ variables (I played with Talagrand and Chernoff but both do not work).\n\nAny ideas?",
+  "lean": "theorem main :\n    ∀ (n k q : ℕ), 2 ≤ n → k < n.choose 2 → ∀ hq : 0 < q,\n    let μ := cube n\n    let X := distanceOrder (n := n) k\n    let m := ∫ x, X x ∂μ\n    let ε := Real.sqrt 2 / q\n    (∀ x : Sample n, (∀ i, x i ∈ Set.Icc (0 : ℝ) 1) →\n      |X x - X (centers (encode q hq x))| ≤ ε) ∧\n    |m - gridMean n k q| ≤ ε ∧\n    ∀ t : ℝ,\n      gridTail n k q (t + 2*ε) ≤ μ {x | t ≤ |X x - m|} ∧\n      μ {x | t ≤ |X x - m|} ≤ gridTail n k q (t - 2*ε)",
+  "solution": {
+    "problem_id": "mo-402676",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-402676.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:34.191504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:52Z"
+}

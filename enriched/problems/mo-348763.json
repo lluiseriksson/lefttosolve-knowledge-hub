@@ -1,0 +1,36 @@
+{
+  "id": "mo-348763",
+  "title": "\"Factorising\" a presheaf on a product of category to a product of presheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348763",
+  "module": "OMAStatements.S_mo_348763",
+  "file": "statements/mo-348763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two small categories $A$ and $B$ and a presheaf $Z : (A \\times B)^{op} \\rightarrow Set$, I was wondering if there is a way to construct \"minimal\" presheaves $X : A^{op} \\rightarrow Set$ and $Y : B^{op} \\rightarrow Set$ such that there is a mono $Z \\rightarrow X \\times Y$ where $X\\times Y : (a, b) \\mapsto X(a) \\times Y(b)$.\n\nI can take $X := colim_{b \\in B} Z(-,b)$ and $Y := colim_{a \\in A} Z(a,-)$ but this is quite big. For example, if $Z$ is a representable, i.e. if $Z = A(-, a_0) \\times B(-, b_0)$ for some $a_0 \\in A$ and $b_0 \\in B$, taking the colimits give me much larger presheaves.",
+  "lean": "theorem main : ∃ (A B : Type) (_ : SmallCategory A) (_ : SmallCategory B)\n    (Z : (A × B)ᵒᵖ ⥤ Type), ∀ (X : Aᵒᵖ ⥤ Type) (Y : Bᵒᵖ ⥤ Type), ¬ EmbedsExternal Z X Y",
+  "solution": {
+    "problem_id": "mo-348763",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-348763.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:05.648632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:56Z"
+}

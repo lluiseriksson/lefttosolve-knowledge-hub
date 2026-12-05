@@ -1,0 +1,36 @@
+{
+  "id": "mo-318863",
+  "title": "Number of free faces given n 0-simplexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/318863",
+  "module": "OMAStatements.S_mo_318863",
+  "file": "statements/mo-318863.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-318863.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is my question: How to construct a simplicial complex with $n$ 0-simplex which has the maximum number of free faces? Is there any research topic about this? And is there any relationship between the number of facets and of free faces?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Finset (Finset (Fin n))),\n    IsAntichain (· ⊆ ·) (A : Set (Finset (Fin n))) →\n    ∑ s : Finset (Fin n), weight A s ≤ 1",
+  "solution": {
+    "problem_id": "mo-318863",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-318863.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:51.75875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:29:59Z"
+}
