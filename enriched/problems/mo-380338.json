@@ -1,0 +1,36 @@
+{
+  "id": "mo-380338",
+  "title": "Subclasses of abelian categories, that are closed under extensions and their complement as well and a construction of torsion pairs using them",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/380338",
+  "module": "OMAStatements.S_mo_380338",
+  "file": "statements/mo-380338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{A}$ be a length abelian category. A subclass $\\mathcal{S}$ of $\\mathcal{A}$ is called super-closed if $0\\in \\mathcal{S}$, $\\mathcal{S}$ is closed under extensions and $\\mathcal{A}\\backslash\\mathcal{S}$ is closed under extension. If $\\mathcal{S}$ is super-closed, clearly\n\n$\\mathcal{S}^\\top := \\{M\\in \\mathcal{A}\\mid M \\cong 0\\} \\cup \\mathcal{A}\\backslash{\\mathcal{S}}$\n\nis super-closed. Now given a super-closed class $\\mathcal{S}$ we can construct a torsion pair $(\\mathcal{T},\\mathcal{F})$ via\n\n$\\mathcal{T}:= \\{M\\in \\mathcal{A}\\mid \\forall M'\\subseteq M:M/M'\\in \\mathcal{S}\\}$,\n\n$\\mathcal{F}:= \\{N\\in \\mathcal{A}\\mid \\forall N'\\subseteq N:N'\\in \\mathcal{S}^\\top\\}$.\n\nOne can show that every torsion pair can be obtained like this. Now we can do the same construction for $\\mathcal{S}^\\top$ and obtain a seccond torsion pair $(\\mathcal{T}',\\mathcal{F}')$. A natural question would be, what torsion pairs $(\\mathcal{T}', \\mathcal{F}')$ can accure if we fix $(\\mathcal{T}, \\mathcal{F})$.\n\nIs there any literature about super-closed classes and this construction of torsion pair?",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [Abelian C],\n    (∀ X : C, WellFoundedLT (Subobject X) ∧ WellFoundedGT (Subobject X)) →\n    ∀ (T F U V : C → Prop) (_ : Pair T F) (_ : Pair U V),\n    (∃ S : C → Prop, Super S ∧ T = qClass S ∧ F = sClass (topClass S) ∧\n      U = qClass (topClass S) ∧ V = sClass (topClass (topClass S))) ↔\n    ∃ b : ShortComplex C → Bool, ∀ X Y : C,\n      (IsZero X ∨ T X ∨ V X) → (¬ IsZero Y ∧ (F Y ∨ U Y)) →\n      ¬ Relation.EqvGen (Link b) X Y",
+  "solution": {
+    "problem_id": "mo-380338",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-380338.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:00.213796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:12Z"
+}

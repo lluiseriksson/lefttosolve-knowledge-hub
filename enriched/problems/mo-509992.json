@@ -1,0 +1,37 @@
+{
+  "id": "mo-509992",
+  "title": "Confusion about the proof of lemma 2.4.3 from Kapranov's \"Heisenberg doubles and derived categories\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509992",
+  "module": "OMAStatements.S_mo_509992",
+  "file": "statements/mo-509992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was going through the proof of the following lemma in Kapranov's \" Heisenberg doubles and derived categories\". This lemma is used in Cramer's paper \"Double hall algebras and derived equivalences\" which I'm currently going through.\n\n$\\textbf{(2.4.3) Proposition.}$ Let $A, B, M, N$ be any objects of\n$\\mathcal{A}$. Then\n\n$g_{A, B[1]}^{M[1] \\oplus N} = \\gamma_{A, B[1]}^{M[1] \\oplus N} \\cdot\n|\\text{Ext}^1(N, M)|. $\n\nHere (if I understood everything correctly) $\\mathcal{A}$ is an abelian category with homological dimension $\\leq 1$ and subject to some finiteness conditions, $|Aut(A)||Aut(B)|g_{A, B[1]}^{M[1] \\oplus N}$ is the number of exact triangles in $D^b(\\mathcal{A})$ of the form $A \\to M[1] \\oplus N \\to B[1] \\to A[1]$, while $\\gamma_{A, B[1]}^{M[1] \\oplus N} = \\frac{|\\{\\phi : B \\to A \\mid \\text{Ker}(\\phi) \\simeq M, \\text{Coker}(\\phi) \\simeq N\\}| |\\text{Aut } N| |\\text{Aut } M|}{|\\text{Aut } A| |\\text{Aut } B|} $\n\nThe proof presented by Kapranov goes as following:\n\nThe number $\\gamma_{A, B[1]}^{M[1] \\oplus N}$ counts exact sequences\n\\begin{equation}\n(2.4.4) \\quad 0 \\to M \\xrightarrow{u} B \\xrightarrow{\\varphi} A \\xrightarrow{v} N \\to 0\n\\end{equation}\nand thus is equal …",
+  "lean": "theorem main : ∀ (M B A N E : Type) [AddCommGroup M] [AddCommGroup B]\n    [AddCommGroup A] [AddCommGroup N] [AddCommGroup E]\n    [Finite M] [Finite B] [Finite A] [Finite N] [Finite E]\n    (u : M →+ B) (φ : B →+ A) (v : A →+ N)\n    (i : M →+ E) (p : E →+ N),\n    Function.Injective u → ExactAt u φ → ExactAt φ v → Function.Surjective v →\n    Function.Injective i → ExactAt i p → Function.Surjective p →\n    (∃ l : A →+ E, p.comp l = v) → (∃ r : E →+ B, r.comp i = u) →\n    ∃ s : N →+ E, p.comp s = AddMonoidHom.id N",
+  "solution": {
+    "problem_id": "mo-509992",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-509992.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:17.704116+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:03Z"
+}

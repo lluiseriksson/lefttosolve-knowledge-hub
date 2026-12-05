@@ -1,0 +1,36 @@
+{
+  "id": "mo-427888",
+  "title": "When do geometric morphisms lead to periodic adjoints?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427888",
+  "module": "OMAStatements.S_mo_427888",
+  "file": "statements/mo-427888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This may be a naïve question but I've been unable to locate a reference that addresses it. Any thoughts are appreciated!\n\nLet $f:\\mathcal{E}\\to\\mathcal{S}$ be a cohesive morphism of toposes. That is, we have an adjoint string of functors $f_!\\dashv f^\\ast \\dashv f_\\ast \\dashv f^!$.\n\nAre there interesting and/or nondegenerate examples where we have $f^! \\dashv f_!$? I'm willing to consider higher toposes, toposes with additional structure, etc.\n\nThis is partially motivated by a notational coincidence: in the setting of derived algebraic geometry, where $f_!$ and $f^!$ denote operations with compact support, we do have such an adjunction, albeit in the opposite direction.\n\nMore concretely, I am considering certain kinds of computation that share many properties with local geometric morphisms $(f_\\ast, f^\\ast, f_!)$, and for chaining such computations it would be advantageous to have some $f_! \\dashv g \\dashv f_\\ast$.\n\nIt may be that I'm asking too much. Groth and Shulman construct a similar-looking adjoint cycle of period 6 in studying stable derivators, so additional \"stitching\" may be necessary for my approach to work.",
+  "lean": "theorem main : ∃ (e : Psh ⥤ Type) (d : Type ⥤ Psh),\n    Nonempty (e ⊣ d) ∧ Nonempty (d ⊣ e) ∧ PreservesFiniteLimits d ∧\n    d.Full ∧ d.Faithful ∧ ¬ d.EssSurj",
+  "solution": {
+    "problem_id": "mo-427888",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-427888.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:06.259855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-424892",
+  "title": "Gluing genus 0 Bessel curve to get genus 1 curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424892",
+  "module": "OMAStatements.S_mo_424892",
+  "file": "statements/mo-424892.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was attending some seminar where the following was mentioned, I never understood things in deep. So I ask the community to give me reference or explain.\n\nLet\n$${x}^{3}{y}^{2}-{x}^{2}-x-1 =0 $$\n$$ y^2 = \\frac{1}{x^3}+\\frac{1}{x^2} +\\frac{1}{x} \\tag{*} $$\ndenote algebraic curve, the genus of the algebraic curve is 1. And the corresponding picture \ndenote the image of the curve, but I am not sure what is the 0, $\\infty$ represent. I picked a particular curve but a general curve can be represented by\n$$ y^2 =\\frac{t}{x^3}+\\frac{b}{x^2} +\\frac{t}{x}\\tag{**} $$\nwhere $t,b$ parameters.\n\nNow the part I want to know what we mean by gluing of two curves of genus zero of the form\n$$y^2 = \\frac{x+b}{4x^2}\\tag{***} $$\nwhere $b$ is constant\nwe can get a genus 1 curve we discussed above. ?\n\nWhat I think is the following, not having much confidence to state it mathematically.\nLet's denote the curve () in $y_1 , x_1$ coordinate and () $y_2 , x_2$, then we can multiply two equation (*) and then identifying $y_1 = f(y_2)$ and $x_1 = g(x_2)$.\nwhere $f,g$ are some polynomials. I didn't came up with a solution of this the",
+  "lean": "theorem main : ∀ b : ℂ,\n    (∀ X Z w, fiber 0 b X Z w ↔ (X = 0 ∧ w^2 = Z+b) ∨ (Z = 0 ∧ w^2 = X+b)) ∧\n    (∀ s v : ℂ, s ≠ 0 → ((2*s*v)^2 = s+b ↔ v^2 = (s+b)/(4*s^2))) ∧\n    ∀ t : ℂ, t ≠ 0 →\n    (∀ x y : ℂ, x ≠ 0 → (fiber t b (t*x) (t/x) (x*y) ↔ y^2 = t/x^3 + b/x^2 + t/x)) ∧\n    (∀ X Z w, fiber t b X Z w → ∃ x y : ℂ, x ≠ 0 ∧ X = t*x ∧ Z = t/x ∧ w = x*y) ∧\n    (∀ x y : ℂ, x ≠ 0 → (y^2 = t/x^3 + b/x^2 + t/x ↔ (model t b).toAffine.Equation (t/x) (t*y))) ∧\n    ((model t b).IsElliptic ↔ b^2 ≠ 4*t^2)",
+  "solution": {
+    "problem_id": "mo-424892",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-424892.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:04.534849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:12Z"
+}

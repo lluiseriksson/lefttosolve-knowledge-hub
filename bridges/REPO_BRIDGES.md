@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T14:46:37Z` (Cycle #220). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T14:57:21Z` (Cycle #221). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2595 enriched items)
+## Domain: `algebra_complexity_coding_info` (2605 enriched items)
 
 - **`mo-492023`** (`pending` / `proof`, 2026-12-05) — Use of left-continuous with right-limits processes in singular stochastic control
   - Repos: `control-papers`, `monotone-splitting-cayley-geometry`, `stochastic-martingale-markov-geometry`, `paper152-monotone-crossing-extremality-rydberg` | Detail: `enriched/problems/mo-492023.json`
@@ -63,7 +63,7 @@ Updated `2026-12-05T14:46:37Z` (Cycle #220). Each entry includes the Lean 4 theo
   - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `openai-simple-polytope-diameter-certificates`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-471538.json`
   - Lean: `theorem main : ∀ {n : ℕ} (σ : ℝ → ℝ) (x y : Fin n → Fin 2 → ℝ)     (W : Matrix (Fin 2) (Fin 2) ℝ) (η : ℝ),     (∀ r i, DifferentiableAt ℝ σ (∑ j, W i j * x r j)) →     ∀ z i, netwo`
 
-## Domain: `analytic_number_theory_arithmetic` (1642 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1643 enriched items)
 
 - **`oeis-a303821.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of A303821: Number of ways to write 2*n as p + 2^x + 5^y, where p is a prime, and x and y are nonnegative integers.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a303821.R1.H1.json`
@@ -121,7 +121,7 @@ Updated `2026-12-05T14:46:37Z` (Cycle #220). Each entry includes the Lean 4 theo
   - Repos: `quantum-entropic-metric-geometry`, `differential-spectral-isoperimetric-geometry`, `finite-free-heatflow-geometry`, `quantum-modular-divergence-geometry` | Detail: `enriched/problems/mo-309443.json`
   - Lean: `theorem main :     ∀ (H : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]       (ι : shears →ₗ[ℝ] H), Function.Injective ι →       ¬ ∃ A : H →L[ℝ] H, ∀ f g : shears,         (g : ℝ`
 
-## Domain: `erdos_combinatorics_graphs` (1232 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1233 enriched items)
 
 - **`mo-209709`** (`pending` / `proof`, 2026-12-05) — Unique Nash equilibrium games
   - Repos: `erdos-1033-triangle-degree-sum`, `game-equilibrium-offset-oscillation-geometry`, `spectral-graph-extremal-geometry`, `entropic-games-qre-geometry` | Detail: `enriched/problems/mo-209709.json`
@@ -182,7 +182,7 @@ Updated `2026-12-05T14:46:37Z` (Cycle #220). Each entry includes the Lean 4 theo
   - Repos: `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `extension-complexity-cartesian-certificates`, `extension-complexity-nonadditivity-certificates` | Detail: `enriched/problems/arxiv-2103.05618.json`
   - Lean: `theorem main : ∀ (K : Type) [Field K], ∀ (n r d : ℕ) (V : Set (Fin n → K)),     V.Finite → ∀ (f : MvPolynomial (Fin (r + 1) × Fin n) K),     f.totalDegree ≤ d → ∀ i : Fin (r + 1), `
 
-## Domain: `general` (929 enriched items)
+## Domain: `general` (932 enriched items)
 
 - **`oeis-a306460.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of A306460: Number of ways to write n as x*(2x-1) + y*(y+1)/2 + z*(z+1)*(z+2)/6, where x,y,z are nonnegative integers with x > 0.
   - Repos: none | Detail: `enriched/problems/oeis-a306460.R1.H1.json`
@@ -242,7 +242,7 @@ Updated `2026-12-05T14:46:37Z` (Cycle #220). Each entry includes the Lean 4 theo
   - Repos: `ym-multiscale-rg-gap`, `erdos-1033-triangle-degree-sum`, `convex-variational-ball-geometry`, `covering-spectral-gap-dichotomy` | Detail: `enriched/problems/arxiv-2611.05527.json`
   - Lean: `theorem main : ∀ (d : ℕ) (F G : EuclideanSpace ℝ (Fin d) → ℝ)     (L : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ) (c : ℝ),     Differentiable ℝ F → Differentiable ℝ G → ConvexOn ℝ Set.univ `
 
-## Domain: `spectral_matrix_operator_pde` (1502 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1509 enriched items)
 
 - **`mo-109658`** (`pending` / `proof`, 2026-12-05) — The partition function of a discrete memoryless channel at capacity
   - Repos: `det-matrix-product-verification-certificates`, `matrix-logdet-means-resolvent-perron`, `cogentic-discrete-log-certificates`, `npt-bound-entanglement-sharp-dimension-family` | Detail: `enriched/problems/mo-109658.json`

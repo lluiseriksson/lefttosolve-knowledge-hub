@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-05T14:46:37Z",
-  "cycle": 220,
-  "count": 5534,
+  "updated_utc": "2026-12-05T14:57:20Z",
+  "cycle": 221,
+  "count": 5549,
   "items": [
     {
       "problem_id": "oeis-a303821.R1.H1",
@@ -59001,6 +59001,39 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-373545",
+      "title": "Strong maximum principle for a PDE with coefficient in $L^1$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:21.395059+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-373545.lean",
+      "fields": [
+        "Operator Theory",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_373545",
+      "proofFile": "proofs/mo-373545.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 3 ≤ n →\n      let U : Set (EuclideanSpace ℝ (Fin n)) := Metric.ball 0 1\n      let N : ℝ := (2 * (n : ℝ)) / ((n : ℝ) - 2)\n      ∃ (R φ₀ : EuclideanSpace ℝ (Fin n) → ℝ),\n        MeasureTheory.IntegrableOn R U MeasureTheory.volume ∧\n        (∀ x ∈ U, -1 ≤ R x) ∧\n        Cont",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "pde-spectral-energy-cfl-geometry",
+        "functional-operator-fredholm-geometry",
+        "ternary-cap-set-growth-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "pde-semigroup-robin-blowup-timestepping",
+        "quantum-hedetniemi-operator-calculus"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-515131",
       "title": "Covering the reals via $\\bf F_\\sigma$-sets in second-order arithmetic",
       "outcome": "pending",
@@ -59105,6 +59138,114 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-509992",
+      "title": "Confusion about the proof of lemma 2.4.3 from Kapranov's \"Heisenberg doubles and derived categories\"",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T00:56:17.704116+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-509992.lean",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_509992",
+      "proofFile": "proofs/mo-509992.lean",
+      "lean_preview": "theorem main : ∀ (M B A N E : Type) [AddCommGroup M] [AddCommGroup B]\n    [AddCommGroup A] [AddCommGroup N] [AddCommGroup E]\n    [Finite M] [Finite B] [Finite A] [Finite N] [Finite E]\n    (u : M →+ B) (φ : B →+ A) (v : A →+ N)\n    (i : M →+ E) (p : E →+ N),\n    Function.Injective u → ExactAt u φ → E",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "hall",
+        "monoid"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "heisenberg-su3-ricci-curvature-chasms",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "paper145-double-bracket-flows",
+        "permutohedron-hall-sharp-window-and-nmp"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-363373",
+      "title": "A lattice with Monster group symmetries",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:17.163822+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-363373.lean",
+      "fields": [
+        "Group Theory",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_363373",
+      "proofFile": "proofs/mo-363373.lean",
+      "lean_preview": "theorem main :\n    ¬ ∃ f : alternatingGroup (Fin 5) →* Matrix.GeneralLinearGroup (Fin 3) ℤ,\n      Function.Injective f",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-332514",
+      "title": "Interpretation of determinants on commutative rings",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:15.717844+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-332514.lean",
+      "fields": [
+        "General Topology",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_332514",
+      "proofFile": "proofs/mo-332514.lean",
+      "lean_preview": "theorem main : ∀ (R : Type) [CommRing R] (n : ℕ)\n    (M : Type) [AddCommGroup M] [Module R M] (_ : Module.Basis (Fin n) R M),\n    (∀ f : M →ₗ[R] M,\n      exteriorPower.map n f =\n        LinearMap.det f • (LinearMap.id : (⋀[R]^n M) →ₗ[R] (⋀[R]^n M))) ∧\n      ∀ (S : Type) [CommRing S] (φ : R →+* S) (A",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "monoid",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "cartan-symmetric-space-synchronization",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-326332",
       "title": "Sunflower / $\\Delta$-system lemma in a more general poset?",
       "outcome": "pending",
@@ -59136,6 +59277,164 @@
       ],
       "top_repo_score": 12,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-454208",
+      "title": "When can we lift transitivity of an action from geometric points to a flat cover?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:14.523363+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-454208.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_454208",
+      "proofFile": "proofs/mo-454208.lean",
+      "lean_preview": "theorem main : ∀ {S G X : Scheme} (q : G ⟶ S) (p : X ⟶ S) [Smooth p]\n    (a : pullback q p ⟶ X) (ha : a ≫ p = pullback.snd q p ≫ p),\n    Flat (pairMap q p a ha) →\n    (∀ (K : Type) [Field K] [IsAlgClosed K] (x y : Spec (CommRingCat.of K) ⟶ X),\n      x ≫ p = y ≫ p → ∃ (g : Spec (CommRingCat.of K) ⟶ G",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "jacobi-christoffel-toda-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-323458",
+      "title": "Component Groups of Reductive Groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:14.148121+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-323458.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_323458",
+      "proofFile": "proofs/mo-323458.lean",
+      "lean_preview": "theorem main :\n    ∀ {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]\n      (q : G →* H) (Z : Subgroup G),\n      Z ≤ Subgroup.center G → MonoidHom.ker q = Z →\n      Function.Surjective q → Continuous q → IsOpenMap q →\n      IsOpen (connectedComponent (1 : G)) →\n      (∀ g ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-319946",
+      "title": "Do the gradient of convex (Fenchel) conjugates preserve the \"distance\" between two uniformly convex functions?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T00:56:13.377192+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-319946.lean",
+      "fields": [
+        "Operator Theory",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_319946",
+      "proofFile": "proofs/mo-319946.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (q β : ℝ), 2 ≤ q → 0 < β →\n      ∃ c : ℝ, 0 < c ∧\n        ∀ (f₁ f₂ : EuclideanSpace ℝ (Fin d) → ℝ) (ε : ℝ),\n          IsUniformlyConvex q β f₁ →\n          IsUniformlyConvex q β f₂ →\n          0 < ε →\n          (∀ x : EuclideanSpace ℝ (Fin d), |f₁ x - f₂ x| ≤ ε * ‖x‖) →\n ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "lipschitz",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-313455",
+      "title": "Given the following two assumptions, How to conclude $\\lim_{k \\rightarrow \\infty}|\\nabla g_r(y^{k})|=0 \\ $?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:11.67634+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-313455.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_313455",
+      "proofFile": "proofs/mo-313455.lean",
+      "lean_preview": "theorem main :\n    ∀ (m : ℕ) (r : ℝ) (g : EuclideanSpace ℝ (Fin m) → ℝ)\n      (y : ℕ → EuclideanSpace ℝ (Fin m)),\n      0 < r →\n      ContDiff ℝ 1 g →\n      ConcaveOn ℝ Set.univ g →\n      (∃ z, ∀ x, g x ≤ g z) →\n      Bornology.IsBounded (Set.range y) →\n      (∀ k, g (y k) + r * ‖gradient g (y k)‖ ^",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "curve-isoperimetric-csf-geometry",
+        "hypercube-birkhoff-gap-v3",
+        "jacobi-christoffel-toda-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-449468",
+      "title": "Mathematical justification for the use of an energy shell in the microcanonical ensemble",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T00:56:11.392839+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-449468.lean",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_449468",
+      "proofFile": "proofs/mo-449468.lean",
+      "lean_preview": "theorem main : ∀ (d N : ℕ), 0 < d → 0 < N → ∀ (H : Phase d N → ℝ) (E : ℝ),\n  ContDiff ℝ ⊤ H → (H ⁻¹' {E}).Nonempty →\n  (∀ x, H x = E → fderiv ℝ H x ≠ 0) →\n  (∃ a > (0:ℝ), IsCompact (H ⁻¹' Icc (E-a) (E+a))) →\n  ∃ μ : Measure (Phase d N), IsProbabilityMeasure μ ∧ μ (H ⁻¹' {E})ᶜ = 0 ∧\n    ∀ f : Phase d",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "nine-fourths-phase-certificates",
+        "openai-permanent-hamiltonian-circuit-certificates",
+        "free-prob-sparse-hamiltonian-certificates",
+        "hypergraph-sre-orbit-phase-transition",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-312838",
@@ -59248,6 +59547,33 @@
       "priority_score": 135
     },
     {
+      "problem_id": "mo-303995",
+      "title": "Lifting clopen subsets",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:08.234057+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-303995.lean",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_303995",
+      "proofFile": "proofs/mo-303995.lean",
+      "lean_preview": "theorem main :\n    ∀ {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n      [TotallyDisconnectedSpace X] (Y Z : Set X),\n      IsClosed Y → IsClosed Z → Lifts (Y ∩ Z) ∧ Lifts (Y ∪ Z)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "delegation-downward-closed-certificates",
+        "downward-closed-delegation-certificates-v2",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
       "problem_id": "mo-302718",
       "title": "Fast computation of matrix product $AXA^T$ with fixed $A$?",
       "outcome": "pending",
@@ -59281,6 +59607,141 @@
         "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 13,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-299939",
+      "title": "Why the hyperoctahedral group is a ``reductive'' group?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:06.38319+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-299939.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_299939",
+      "proofFile": "proofs/mo-299939.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℤ),\n      A * A.transpose = 1 ↔\n        ∃ (σ : Equiv.Perm (Fin n)) (ε : Fin n → ℤ), (∀ i, ε i = 1 ∨ ε i = -1) ∧\n          ∀ i j, A i j = if j = σ i then ε i else 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "signed-perm-maximality-f4-bridge",
+        "orth-matrix-rep-phase-transition",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "pauli-weyl-quantum-ricci-curvature",
+        "bosonic-coincidence-chasm",
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-427888",
+      "title": "When do geometric morphisms lead to periodic adjoints?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:06.259855+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-427888.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_427888",
+      "proofFile": "proofs/mo-427888.lean",
+      "lean_preview": "theorem main : ∃ (e : Psh ⥤ Type) (d : Type ⥤ Psh),\n    Nonempty (e ⊣ d) ∧ Nonempty (d ⊣ e) ∧ PreservesFiniteLimits d ∧\n    d.Full ∧ d.Faithful ∧ ¬ d.EssSurj",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "higher-dim-sparse-rulers",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-287565",
+      "title": "Large submatrices of circulant matrices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:05.688244+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-287565.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_287565",
+      "proofFile": "proofs/mo-287565.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n → ∀ (G : Type*) [AddCommGroup G] [Fintype G],\n      ∀ (M : Fin n → Fin n → Bool) (x : Fin n ↪ G), DifferenceEmbedding M x →\n      ∃ (t : G) (P : Finset (Fin n × Fin n)), t ≠ 0 ∧\n        (∀ p ∈ P, x p.2 = x p.1 + t) ∧ PartialSymmetry M P ∧\n        n * (n-1) ≤ (Fint",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "heisenberg-large-davenport",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-424892",
+      "title": "Gluing genus 0 Bessel curve to get genus 1 curve",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:04.534849+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-424892.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_424892",
+      "proofFile": "proofs/mo-424892.lean",
+      "lean_preview": "theorem main : ∀ b : ℂ,\n    (∀ X Z w, fiber 0 b X Z w ↔ (X = 0 ∧ w^2 = Z+b) ∨ (Z = 0 ∧ w^2 = X+b)) ∧\n    (∀ s v : ℂ, s ≠ 0 → ((2*s*v)^2 = s+b ↔ v^2 = (s+b)/(4*s^2))) ∧\n    ∀ t : ℂ, t ≠ 0 →\n    (∀ x y : ℂ, x ≠ 0 → (fiber t b (t*x) (t/x) (x*y) ↔ y^2 = t/x^3 + b/x^2 + t/x)) ∧\n    (∀ X Z w, fiber t b X ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 12,
       "priority_score": 123
     },
     {
@@ -59380,6 +59841,33 @@
       ],
       "top_repo_score": 9,
       "priority_score": 105
+    },
+    {
+      "problem_id": "mo-380338",
+      "title": "Subclasses of abelian categories, that are closed under extensions and their complement as well and a construction of torsion pairs using them",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:56:00.213796+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-380338.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_380338",
+      "proofFile": "proofs/mo-380338.lean",
+      "lean_preview": "theorem main : ∀ (C : Type u) [Category.{v} C] [Abelian C],\n    (∀ X : C, WellFoundedLT (Subobject X) ∧ WellFoundedGT (Subobject X)) →\n    ∀ (T F U V : C → Prop) (_ : Pair T F) (_ : Pair U V),\n    (∃ S : C → Prop, Super S ∧ T = qClass S ∧ F = sClass (topClass S) ∧\n      U = qClass (topClass S) ∧ V =",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "delegation-downward-closed-certificates",
+        "downward-closed-delegation-certificates-v2",
+        "erdos-128-one-fortieth",
+        "extension-complexity-nonadditivity-certificates",
+        "paper144-pythagorean-hl-pairs"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-262823",

@@ -1,0 +1,37 @@
+{
+  "id": "mo-373545",
+  "title": "Strong maximum principle for a PDE with coefficient in $L^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/373545",
+  "module": "OMAStatements.S_mo_373545",
+  "file": "statements/mo-373545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be a bounded open subset of $\\mathbb{R}^n$ with smooth boundary, $n \\geq 3$. Set $N = \\frac{2n}{n-2}$. I am interested in the following equation:\n$$\n-\\Delta \\phi + R \\phi + \\phi^{N-1} = 0\n$$\nwith boundary condition $\\phi \\equiv 1$ on $\\partial U$. I also assume that $R \\in L^1(U)$, $R \\geq -1$.\n\nIt turns out that we can construct $\\phi \\in W^{1,2}(U) \\cap L^\\infty(U)$ hwich is a weak solution to this equation as follows.\n\nFirst a naive remark. If $R$ was regular, we see that $1$ is a supersolution while $0$ is a (sub) solution so we expect $0 \\leq \\phi \\leq 1$.\n\nWe introduce the functional\n$$\nI(\\phi) = \\int_U \\left[\\frac{1}{2}\\left(|d\\phi|^2 + R \\phi^2\\right) + \\frac{1}{N} |\\phi|^N\\right] dx.\n$$\nThis functional is ill-defined over $W^{1,2}(U)$ but well-defined over the closed subset $C$ consisting of functions that are between $-2$ and $2$ ($C$ is closed for the weak topology as it can be described as the set of functions $\\phi$ such that $-2 \\mu(A) \\leq \\int_A \\phi dx \\leq 2 \\mu(A)$ for all measurable $A \\subset U$).\n\nBy classical arguments $I$ is sequentially lower semicontinuous on $C$ and, hence, admits a minimum $\\phi_0$. As $I(\\max\\{\\phi_0, 0\\}) \\leq I(\\phi_0)$ and …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n →\n      let U : Set (EuclideanSpace ℝ (Fin n)) := Metric.ball 0 1\n      let N : ℝ := (2 * (n : ℝ)) / ((n : ℝ) - 2)\n      ∃ (R φ₀ : EuclideanSpace ℝ (Fin n) → ℝ),\n        MeasureTheory.IntegrableOn R U MeasureTheory.volume ∧\n        (∀ x ∈ U, -1 ≤ R x) ∧\n        ContDiff ℝ ⊤ φ₀ ∧\n        (∀ x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1, 0 ≤ φ₀ x ∧ φ₀ x ≤ 1) ∧\n        (∀ x ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1, φ₀ x = 1) ∧\n        (∀ ψ : EuclideanSpace ℝ (Fin n) → ℝ,\n          ContDiff ℝ 1 ψ → HasCompactSupport ψ → tsupport ψ ⊆ U →\n            ∫ x in U,\n              (inner ℝ (gradient φ₀ x) (gradient ψ x) +\n                R x * φ₀ x * ψ x + (φ₀ x) ^ (N - 1) * ψ x) = 0) ∧\n        (∀ ψ : EuclideanSpace ℝ (Fin n) → ℝ,\n          ContDiff ℝ 1 ψ → HasCompactSupport ψ → tsupport ψ ⊆ U →\n            energy n R φ₀ ≤ energy n R (φ₀ + ψ)) ∧\n        ¬ ∃ c : ℝ, 0 < c ∧ ∀ᵐ x ∂(MeasureTheory.volume.restrict U), c ≤ φ₀ x",
+  "solution": {
+    "problem_id": "mo-373545",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-373545.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:21.395059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:01Z"
+}

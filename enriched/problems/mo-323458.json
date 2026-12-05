@@ -1,0 +1,36 @@
+{
+  "id": "mo-323458",
+  "title": "Component Groups of Reductive Groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323458",
+  "module": "OMAStatements.S_mo_323458",
+  "file": "statements/mo-323458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a reductive group that is not necessarily connected and $Z \\subset G$ is a central subgroup. Suppose $G^0$ is the identity component of $G$. Is it true that $G/G^0Z= \\pi_0(G/Z)$? I can see there is a surjection $G \\twoheadrightarrow \\pi_0(G/Z)$ which induces a surjection $G/G^0Z \\twoheadrightarrow \\pi_0(G/Z)$ but I don't see why this has to be injective.",
+  "lean": "theorem main :\n    ∀ {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]\n      (q : G →* H) (Z : Subgroup G),\n      Z ≤ Subgroup.center G → MonoidHom.ker q = Z →\n      Function.Surjective q → Continuous q → IsOpenMap q →\n      IsOpen (connectedComponent (1 : G)) →\n      (∀ g : G, Continuous fun x : G => g * x) → Continuous (Inv.inv : G → G) →\n      (∀ h : H, Continuous fun x : H => h * x) →\n      ∀ g : G, q g ∈ connectedComponent (1 : H) ↔\n        ∃ c ∈ connectedComponent (1 : G), ∃ z ∈ Z, g = c * z",
+  "solution": {
+    "problem_id": "mo-323458",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-323458.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:14.148121+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-454208",
+  "title": "When can we lift transitivity of an action from geometric points to a flat cover?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454208",
+  "module": "OMAStatements.S_mo_454208",
+  "file": "statements/mo-454208.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ a nice group scheme (say, over $S$), $X$ a smooth $G$-scheme over $S$, that is, $\\pi : X \\to S$ a smooth, $G$-invariant morphism. Assume that the action is transitive on algebraically closed fibers; that is, for any $p : \\operatorname{Spec} \\overline{k} \\to S$, that $G(\\overline{k})$ acts transitively on the fibers $\\pi^{-1}(p) \\subset X(\\overline{k})$.\n\nUnder what conditions can we determine whether $X \\to S$ is locally connected by the action of $G$? That is, for $T \\to S$ an arbitrary scheme and $x,y \\in X(T)$, when does there necessarily exist a cover $\\{T' \\to T\\}$ (flat, étale, . . .) and $g \\in G(T')$ such that $x|_{T'} = g.y|_{T'}$?",
+  "lean": "theorem main : ∀ {S G X : Scheme} (q : G ⟶ S) (p : X ⟶ S) [Smooth p]\n    (a : pullback q p ⟶ X) (ha : a ≫ p = pullback.snd q p ≫ p),\n    Flat (pairMap q p a ha) →\n    (∀ (K : Type) [Field K] [IsAlgClosed K] (x y : Spec (CommRingCat.of K) ⟶ X),\n      x ≫ p = y ≫ p → ∃ (g : Spec (CommRingCat.of K) ⟶ G) (h : g ≫ q = y ≫ p),\n        pullback.lift g y h ≫ a = x) →\n    ∀ (T : Scheme) (x y : T ⟶ X), x ≫ p = y ≫ p →\n      ∃ (U : Scheme) (f : U ⟶ T), Flat f ∧ Surjective f ∧\n        ∃ (g : U ⟶ G) (h : g ≫ q = (f ≫ y) ≫ p),\n          pullback.lift g (f ≫ y) h ≫ a = f ≫ x",
+  "solution": {
+    "problem_id": "mo-454208",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-454208.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:14.523363+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:06Z"
+}

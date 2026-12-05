@@ -1,0 +1,36 @@
+{
+  "id": "mo-313455",
+  "title": "Given the following two assumptions, How to conclude $\\lim_{k \\rightarrow \\infty}|\\nabla g_r(y^{k})|=0 \\ $?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313455",
+  "module": "OMAStatements.S_mo_313455",
+  "file": "statements/mo-313455.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please refer attached 6-page short paper for details. \n\nLet $M(y)=y+2r\\nabla g_r(y)$.\n\nGiven $\\ g_r(M(y^k))>g_r(y^k)+r|\\nabla g_r(y^k)|^2, \\forall k. \\ $ (equation 36 in the paper)\n\nand $ \\ \\lim_{k \\rightarrow \\infty}[g_r(y^{k+1})-g_r(M(y^k))]=0. $ (equation 33 in the paper)\n\nCan anyone tell me how we can conclude $\\lim_{k \\rightarrow \\infty}|\\nabla g_r(y^{k})|=0 \\ $? \n\nSince there's a gap of index shift between these two equations and the result, I don't understand his logic. The author claimed to also use \"$g_r$ bounded above\" to reach this conclusion, but I don't see how.\n\nSource: Page 561 of The multiplier method of Hestenes and Powell applied to convex programming, by R T Rockafellar\n\nhttp://sites.math.washington.edu/~rtr/papers/rtr051-MultMethod.pdf",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (r : ℝ) (g : EuclideanSpace ℝ (Fin m) → ℝ)\n      (y : ℕ → EuclideanSpace ℝ (Fin m)),\n      0 < r →\n      ContDiff ℝ 1 g →\n      ConcaveOn ℝ Set.univ g →\n      (∃ z, ∀ x, g x ≤ g z) →\n      Bornology.IsBounded (Set.range y) →\n      (∀ k, g (y k) + r * ‖gradient g (y k)‖ ^ 2 < g (step r g (y k))) →\n      Tendsto (fun k => g (y (k + 1)) - g (step r g (y k))) atTop (𝓝 0) →\n      Tendsto (fun k => ‖gradient g (y k)‖) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-313455",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-313455.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:11.67634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:07Z"
+}

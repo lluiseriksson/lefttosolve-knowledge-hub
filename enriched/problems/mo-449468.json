@@ -1,0 +1,36 @@
+{
+  "id": "mo-449468",
+  "title": "Mathematical justification for the use of an energy shell in the microcanonical ensemble",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449468",
+  "module": "OMAStatements.S_mo_449468",
+  "file": "statements/mo-449468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to understand an identity used in the deduction of the explicit formula for the probability distribution of the microcanonical ensemble in statistical mechanics.\n\nConsider $\\Lambda$ to be either a compact set of $\\mathbb{R}^{d}$ or $\\mathbb{R}^{d}$ itself and $\\Gamma = (\\Lambda \\times \\mathbb{R}^{d})^{N}$, with $N \\gg 1$. This is a topological space, so we can equip it with the Borel $\\sigma$-algebra $\\mathcal{B}_{\\Gamma}$. In the microcanonical ensemble, one restricts the analysis to an energy surface\n$$\\Sigma_{E} := \\{x \\in \\Gamma: H(x) = E\\},$$\nwhere $H$ is the Hamiltonian of the system. In this case, the system is considered with a probability measure $\\mu_{E}$ which is defined by the normalized Borel measure restricted to $\\Sigma_{E}$. In the physics literature, this is written formally as\n$$d\\mu_{E} = C\\,\\delta(H(x)-E)\\,dx,$$\nwhere $C$ is the normalization constant and I am denoting $dx = d^{dN}q\\,d^{dN}p$ the Borel measure.\n\nHere is my question: To deduce that $d\\mu_{E}$ has density $d\\sigma_{E}/\\|\\nabla H\\|$, it is usual to start by considering the energy shell\n$$\\Sigma_{[E,E+\\delta]} := \\{x \\in \\Gamma: E \\le H(x) \\le E+\\delta\\}$$\nand it is usually stated …",
+  "lean": "theorem main : ∀ (d N : ℕ), 0 < d → 0 < N → ∀ (H : Phase d N → ℝ) (E : ℝ),\n  ContDiff ℝ ⊤ H → (H ⁻¹' {E}).Nonempty →\n  (∀ x, H x = E → fderiv ℝ H x ≠ 0) →\n  (∃ a > (0:ℝ), IsCompact (H ⁻¹' Icc (E-a) (E+a))) →\n  ∃ μ : Measure (Phase d N), IsProbabilityMeasure μ ∧ μ (H ⁻¹' {E})ᶜ = 0 ∧\n    ∀ f : Phase d N → ℝ, Continuous f → (∃ M : ℝ, ∀ x, |f x| ≤ M) →\n    Tendsto (fun δ : ℝ => (∫ x in H ⁻¹' Icc E (E+δ), f x ∂volume) / δ)\n      (𝓝[>] 0) (𝓝 (∫ x, f x ∂μ))",
+  "solution": {
+    "problem_id": "mo-449468",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-449468.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:11.392839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:08Z"
+}

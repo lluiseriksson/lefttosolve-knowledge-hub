@@ -1,0 +1,37 @@
+{
+  "id": "mo-319946",
+  "title": "Do the gradient of convex (Fenchel) conjugates preserve the \"distance\" between two uniformly convex functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319946",
+  "module": "OMAStatements.S_mo_319946",
+  "file": "statements/mo-319946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Update: I have discontinued pursuing this question. However, by observing that the conjugate and its derivative are nothing more than optimum and optimizer, my question should be answered by carefully studying Chapter 7.J and the references mentioned in the commentary p.297 of [RW09]. This may be worth future research.\n\nLet $f_1$ and $f_2$ be two uniformly convex finite functions (Chapter 3.5 of [Z02]) defined on finite dimensional space; in particular, $f_1$, $f_2:\\mathbb{R}^d\\to\\mathbb{R}$, and for any $x,x'\\in\\mathbb{R}^d$ and $\\alpha\\in[0,1]$, there exists $q\\geq 2$ such that\n \\begin{align}\n f_j(\\alpha x+(1-\\alpha)x') \\leq \\alpha f_j(x)+(1-\\alpha) f_j(x')-\\beta\\frac{\\alpha(1-\\alpha)}{q}\\|x-x'\\|_2^q.\\tag{1}\n \\end{align}\n for $j=1,2$. Here I use $\\|\\cdot\\|_2$, but all norms are equivalent as the space is of finite dimension.\n\nDefined the conjugate $f^*$ of a convex function $f$: $f^*(y):=\\sup_{x\\in\\mathbb{R}^d}\\{x^\\top y-f(x)\\}$. Its gradient (Proposition 11.3, p. 476 of [RW09]) is \n$$\n\\nabla f^*(y) = \\mbox{arg}\\min_{x\\in\\mathbb{R}^d}\\{f(x)-x^\\top y\\}.\n$$ \n$\\nabla f^*$ is globally Lipschitz (unsure if it is relevant here) if $f$ is uniformly convex: for any …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (q β : ℝ), 2 ≤ q → 0 < β →\n      ∃ c : ℝ, 0 < c ∧\n        ∀ (f₁ f₂ : EuclideanSpace ℝ (Fin d) → ℝ) (ε : ℝ),\n          IsUniformlyConvex q β f₁ →\n          IsUniformlyConvex q β f₂ →\n          0 < ε →\n          (∀ x : EuclideanSpace ℝ (Fin d), |f₁ x - f₂ x| ≤ ε * ‖x‖) →\n          ∀ y : EuclideanSpace ℝ (Fin d),\n            ‖gradient (fenchelConjugate f₁) y - gradient (fenchelConjugate f₂) y‖ ≤\n              c * ε * ‖y‖",
+  "solution": {
+    "problem_id": "mo-319946",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-319946.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:13.377192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:07Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-332514",
+  "title": "Interpretation of determinants on commutative rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332514",
+  "module": "OMAStatements.S_mo_332514",
+  "file": "statements/mo-332514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In real Euclidian space, the result of the determinant can be interpreted as the oriented volume of the image of the unit cube under an invertible linear map.\n\nThis interpretation conceptually depends on the facts that\n\n• $GL_n(\\mathbb{R})$ deformation retracts to $O_n(\\mathbb{R})$.\n\n• $O_n(\\mathbb{R})$ is homeomorphic to the group of linear isometries on $\\mathbb{R}^n$.\n\n• Every linear isometry of $\\mathbb{R}^n$ is either a composition of an even or odd number of reflections, by the Cartan-Dieudonne Theorem.\n\nThis interpretation already breaks down, for instance, on $\\mathbb{C}$, as $GL(\\mathbb{C})$ is connected.\n\nIn the generality of an arbitrary commutative ring $R$, is there a meaningful interpretation of the result of the determinant map $\\det: GL_n(R) \\to R^{\\times}$ ?\n\nDoes the categorical characterization of $\\det$ as a natural transformation between functors $GL_n(-)$ to $(-)^{\\times}$ of signature $\\text{CRing} \\to \\text{Grp}$ tell us anything new about how to interpret $\\det$ topologically, geometrically or algebraically?",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (n : ℕ)\n    (M : Type) [AddCommGroup M] [Module R M] (_ : Module.Basis (Fin n) R M),\n    (∀ f : M →ₗ[R] M,\n      exteriorPower.map n f =\n        LinearMap.det f • (LinearMap.id : (⋀[R]^n M) →ₗ[R] (⋀[R]^n M))) ∧\n      ∀ (S : Type) [CommRing S] (φ : R →+* S) (A : Matrix.GeneralLinearGroup (Fin n) R),\n        (Matrix.GeneralLinearGroup.map φ A).det = Units.map φ.toMonoidHom A.det",
+  "solution": {
+    "problem_id": "mo-332514",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-332514.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:15.717844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:04Z"
+}

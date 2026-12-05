@@ -1,0 +1,36 @@
+{
+  "id": "mo-299939",
+  "title": "Why the hyperoctahedral group is a ``reductive'' group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/299939",
+  "module": "OMAStatements.S_mo_299939",
+  "file": "statements/mo-299939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sorry for the misleading title, I actually mean the following:\n\nThe $n$-th hyperoctahedral group, also known as the Weyl group of $\\mathrm{Sp}_{2n}$ and of $\\mathrm{SO}_{2n+1}$, is isomorphic to the group of $n\\times n$ signed permutation matrices.\n\nOn the other hand, viewing $\\mathrm{O}_n$, the usual orthogonal group, as a (non-connected) reductive group scheme over $\\mathbb{Z}$, we see that $\\mathrm{O}_n(\\mathbb{Z})$ is also the group of signed permutation matrices. So, surprisingly, the rational point subgroup of a reductive group becomes the Weyl group of another reductive group. \n\n Is there a conceptual (reductive group theoretic or representation theoretic) explanation for this coincidence?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℤ),\n      A * A.transpose = 1 ↔\n        ∃ (σ : Equiv.Perm (Fin n)) (ε : Fin n → ℤ), (∀ i, ε i = 1 ∨ ε i = -1) ∧\n          ∀ i j, A i j = if j = σ i then ε i else 0",
+  "solution": {
+    "problem_id": "mo-299939",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-299939.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:06.38319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-287565",
+  "title": "Large submatrices of circulant matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/287565",
+  "module": "OMAStatements.S_mo_287565",
+  "file": "statements/mo-287565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What properties of circulant matrices are inherited by their principal submatrices? To be more specific: \n\n Given a square (zero-one) matrix $M$ of order $n$ with all elements on its main diagonal equal to each other, how to determine whether there is a circulant matrix of order at most $n^{1.01}$ of which $M$ is a principal submatrix?\n\nI am not interested in the algorithmic aspect, but rather in the general properties that large principal submatrices of circulant matrices must have.\n\nAdded December 08,2017\n\nA more comprehensible version of essentially the same question:\n\n Given a square, zero-one matrix $M=(m_{ij})_{1\\le i,j\\le n}$ and an abelian group $G$ of order $n\\le |G|<n^{1.01}$, we want to find a subset $A=\\{a_1,\\dotsc,a_n\\}\\subset G$ such that whenever $a_i-a_j=a_k-a_l$ holds for some $i,j,k,l\\in[1,n]$, we have $m_{ij}=m_{kl}$. A trivial necessary condition is that all diagonal elements of $M$ are equal to each other. What are other necessary conditions?",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n → ∀ (G : Type*) [AddCommGroup G] [Fintype G],\n      ∀ (M : Fin n → Fin n → Bool) (x : Fin n ↪ G), DifferenceEmbedding M x →\n      ∃ (t : G) (P : Finset (Fin n × Fin n)), t ≠ 0 ∧\n        (∀ p ∈ P, x p.2 = x p.1 + t) ∧ PartialSymmetry M P ∧\n        n * (n-1) ≤ (Fintype.card G - 1) * P.card",
+  "solution": {
+    "problem_id": "mo-287565",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-287565.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:05.688244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:57:09Z"
+}
