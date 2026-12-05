@@ -1,0 +1,36 @@
+{
+  "id": "mo-91044",
+  "title": "Algorithm for matching in the power set lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/91044",
+  "module": "OMAStatements.S_mo_91044",
+  "file": "statements/mo-91044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have two probability distributions, $f$ and $g$ on the subsets of a finite set $X$, i.e. $f, g: P(X) \\to [0,1]$, with\n$$\n\\sum_{A \\subseteq X} f(A) = \\sum_{A \\subseteq X} g(A) = 1.\n$$\n\nAn upper subset of $P(X)$ is just one closed under taking supersets.\n\nDefinition: $g$ dominates $f$ if, for all upper subsets $U \\subseteq P(X)$,\n$$\n\\sum_{A \\in U} f(A) \\leq \\sum_{A \\in U} g(A).\n$$\n\nQuestion: Is there an efficient algorithm for determining whether or not $g$ dominates $f$?\n\nObviously, one can't hope for anything much better than $O(2^n)$ when $X$ has $n$ elements. \n\nThe problem can be translated to a problem concerning the maximum flow in a graph which is (basically) two copies of $P(X)$, with edges of capacity 1 directed from any $A$ in the first copy to all of $A$'s supersets (including $A$ itself) in the second copy (we add a source vertex connected to each $A$ in the first copy with capacity $f(A)$ and a sink vertex from each $B$ in the second copy with capacity $g(B)$).\n\nHowever, the standard max-flow algorithms don't give $O(2^n)$ for that translation, and it feels like there might be a 'trick'.",
+  "lean": "theorem main : ∀ (n : ℕ) (𝒜 : Finset (Finset (Fin n))),\n    IsAntichain (· ⊆ ·) (𝒜 : Set (Finset (Fin n))) → 𝒜.card ≤ n.choose (n / 2)",
+  "solution": {
+    "problem_id": "mo-91044",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-91044.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:59.191548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:22:58Z"
+}

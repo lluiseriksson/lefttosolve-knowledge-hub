@@ -1,0 +1,36 @@
+{
+  "id": "mo-86597",
+  "title": "Characterizing curves that bound strictly convex regions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/86597",
+  "module": "OMAStatements.S_mo_86597",
+  "file": "statements/mo-86597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a closed curve on the plane so that if we perform any translation and dilation on it, the resulting curve intersects the original curve at most twice. Does this property characterize the closed curves that bound strictly convex regions on the plane?\n\nThis was a \"doodling while waiting for the bus\" problem this morning.\n\nI think I have a sketch of a proof in one direction: if we expand a closed curve large enough, some part of the curve will look like a straight line: in fact, you can approximate a straight line of any slope this way. Since curves that aren't strictly convex will intersect some straight line more than twice, this property cannot hold for curves that don't bound strictly convex regions.",
+  "lean": "theorem main :\n    ∀ (s : Set ℝ) (f : ℝ → ℝ), StrictConvexOn ℝ s f → {x | x ∈ s ∧ f x = 0}.encard ≤ 2",
+  "solution": {
+    "problem_id": "mo-86597",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-86597.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:53.986214+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:00Z"
+}

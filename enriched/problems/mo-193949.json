@@ -1,0 +1,37 @@
+{
+  "id": "mo-193949",
+  "title": "twists of algebraic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/193949",
+  "module": "OMAStatements.S_mo_193949",
+  "file": "statements/mo-193949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-193949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $k$ is some field - for convenience, of characteristic 0 -, $\\bar{k}$ is an alg. closure of $k$, and $G$ is some $k$-algebraic group, one can define a twist of $G$ to be some $k$-algebraic group $H$ such that $G \\times_k \\bar{k} \\cong H \\times_k \\bar{k}$. My question is:\n\n Is there a finite field extension, say $K/k$, such that $G \\times_k K \\cong H \\times_k K$?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k]\n      (A B : Type) [CommRing A] [CommRing B] [HopfAlgebra k A] [HopfAlgebra k B],\n      Algebra.FiniteType k A → Algebra.FiniteType k B →\n      Nonempty ((AlgebraicClosure k ⊗[k] A) ≃ₐc[AlgebraicClosure k] (AlgebraicClosure k ⊗[k] B)) →\n      ∃ (K : IntermediateField k (AlgebraicClosure k)),\n        Module.Finite k K ∧ Nonempty ((K ⊗[k] A) ≃ₐc[K] (K ⊗[k] B))",
+  "solution": {
+    "problem_id": "mo-193949",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-193949.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:09:09.661786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:04Z"
+}

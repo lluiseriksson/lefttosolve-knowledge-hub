@@ -1,0 +1,37 @@
+{
+  "id": "mo-247688",
+  "title": "Radial Kernel with Bounded Support and Norm of Gradient Bounded by a Dimension-free Constant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247688",
+  "module": "OMAStatements.S_mo_247688",
+  "file": "statements/mo-247688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering if it is possible to construct a compactly supported radial kernel function in $\\mathbb{R}^d$ such that the norm of the gradient is bounded by some dimension-free constant. That is, the goal is to construct a kernel function $K\\colon \\mathbb{R}^d \\rightarrow \\mathbb{R}$ of the form $K(\\mathbf{x}) = \\phi( \\| \\mathbf{x} \\|_2)$ such that \n\\begin{align}\n\\int _{\\mathbb{R}^d} K(\\mathbf{x}) \\mathrm{d}\\mathbf{x} = 1, ~~\\int_{\\mathbb{R}^d} \\| \\nabla K(\\mathbf{x}) \\|_2 \\mathrm{d}\\mathbf{x} \\leq C,\n\\end{align}\nwhere $C$ is an absolute constant that does not involve the dimensionality $d$. Moreover, we assume that $K$ is normalized such that $\\int_{\\mathbb{R}^d} K(\\mathbf{x}) \\mathrm{d} \\mathbf{x} = 1$.\n\nIt would be better if $K$ is three-times differentiable and we can control the norms of the higher-order derivatives of $K$. However, for now, having a dimension-free bound on the gradient is already good.",
+  "lean": "theorem main : ∃ C : ℝ, 0 < C ∧ ∀ d : ℕ,\n    ∃ (K : EuclideanSpace ℝ (Fin d) → ℝ) (φ : ℝ → ℝ),\n      (∀ x, K x = φ ‖x‖) ∧ ContDiff ℝ ∞ K ∧ HasCompactSupport K ∧\n      (∀ x, 0 ≤ K x) ∧ (∫ x, K x) = 1 ∧\n      Integrable (fun x => ‖fderiv ℝ K x‖) ∧ (∫ x, ‖fderiv ℝ K x‖) ≤ C",
+  "solution": {
+    "problem_id": "mo-247688",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-247688.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:10:29.805608+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:03Z"
+}

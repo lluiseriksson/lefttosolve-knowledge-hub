@@ -1,0 +1,36 @@
+{
+  "id": "mo-233437",
+  "title": "Bounds on $\\int \\log(1+x) g(x) \\mathrm{d}x$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/233437",
+  "module": "OMAStatements.S_mo_233437",
+  "file": "statements/mo-233437.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be two continuous real random variables with common support $(0,x_{\\max}]$ and with PDF $f_X(x)$ and $f_Y(y)$. Assume that $\\Pr [Y\\geq\\beta \\mid X<\\beta] \\leq k$ and that $\\Pr [Y<\\beta \\mid X\\geq\\beta] \\leq k$ for any $\\beta$ in the support of $X$ and $Y$, where $0 < k < 1$ is a constant. Consider function $Z(X) = \\log(1+X)$.\n\nWhat can we say on mean and variance of $Z(Y)$ based on the moments of $Z(X)$? Exact expressions, bounds?",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (X Y : Ω → ℝ) (M k : ℝ),\n    0 < M → 0 < k → k < 1 → Measurable X → Measurable Y →\n    (∀ᵐ ω ∂μ, X ω ∈ Ioc 0 M ∧ Y ω ∈ Ioc 0 M) →\n    (∀ b ∈ Ioc 0 M,\n      μ.real {ω | X ω < b ∧ b ≤ Y ω} ≤ k * μ.real {ω | X ω < b} ∧\n      μ.real {ω | Y ω < b ∧ b ≤ X ω} ≤ k * μ.real {ω | b ≤ X ω}) →\n    |(∫ ω, logTransform (Y ω) ∂μ) - (∫ ω, logTransform (X ω) ∂μ)| ≤ k * logTransform M ∧\n    |variance μ (logTransform ∘ Y) - variance μ (logTransform ∘ X)| ≤\n      3 * k * (logTransform M)^2",
+  "solution": {
+    "problem_id": "mo-233437",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-233437.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:10:00.852597+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:03Z"
+}

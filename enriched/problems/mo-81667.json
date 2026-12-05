@@ -1,0 +1,36 @@
+{
+  "id": "mo-81667",
+  "title": "Sums of four squares and the modular invariant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/81667",
+  "module": "OMAStatements.S_mo_81667",
+  "file": "statements/mo-81667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question accounts my curiosity only, and may not be as deep as I think.\n\nOne of recent talks at our local seminar was devoted to the proof of the\nclassical formula\n$$\nF(q)=\\sum_{n=0}^\\infty r_4(n)q^n\n=\\biggl(\\sum_{n\\in\\mathbb Z}q^{n^2}\\biggr)^4\n=1+8\\sum_{n=1}^\\infty\\frac{q^n}{(1+(-1)^nq^n)^2}\n$$\nfor the generating function of the number $r_4(n)$ of representations of $n$\nas a sum of four squares of integers. The key ingredient is the fact that\nthe function $F(e^{2\\pi i\\tau})$ is a modular form of weight 2 and level 4.\nAs an illustrative example, the speaker gave $r_4(100)=744$ which, of course,\ncan be also given in a more \"general\" form $r_4(2^\\ell\\cdot25)=744$ for $\\ell=1,2,\\dots$.\nThis number 744 is not quite random: it appears as the constant term in the modular\ninvariant\n$$\nJ(q)=\\frac1q+\\sum_{m=0}^\\infty c_mq^m\n=\\frac1q+744+196884q+21493760q^2+\\cdots,\n$$\na (weak) modular form of weight 0 viewed as a function of $\\tau$ where $q=e^{2\\pi i\\tau}$.\nThe next coefficient $c_1=196884$ is not divisible by 8, hence cannot be given as $r_4(n)$\nfor some $n$, but then the problem of finding solutions to the equation $c_m=r_4(n)$ becomes\nmessy. (In fact, I cannot find any other with …",
+  "lean": "theorem main : ∀ n : ℕ, ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n",
+  "solution": {
+    "problem_id": "mo-81667",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-81667.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:45.177302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:01Z"
+}

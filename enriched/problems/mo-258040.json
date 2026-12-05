@@ -1,0 +1,36 @@
+{
+  "id": "mo-258040",
+  "title": "Solutions of Blaschke product expression",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258040",
+  "module": "OMAStatements.S_mo_258040",
+  "file": "statements/mo-258040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Merry Christmas everyone !\n\nThis is related to generalizing polynomial inequalities to rational inequalities. Consider the two equations: $z^n=1$ and $z^n=-1,$ whose solutions are, respectively, $z=e^{2 k \\pi / {n}}$ and $z=e^{(2 k + 1) \\pi / {n}}$, for $k=0,1,2, \\dots , n-1.$\n\nThe generalization of $z^n=\\pm1$ to rational function is the Blaschke product of degree $n:$\n$$B(z)=\\prod_{j=1}^{n} \\frac{1-\\overline{a_j}z}{z-a_j}.$$\nHere each $a_j,$ a pole of $B(z)$, lies outside the unit circle. i.e., $|a_j| >1,$ for each $j.$\n\nAnalogous to the polynomial case, I want to find the solutions of $B(z)=1$ and $B(z)=-1.$\n\nI tried by directly manipulating. It was OK for $n=2.$ But for higher orders is there a line of thinking I should consider ? Thank you for your help in advance.",
+  "lean": "theorem main : ∀ (n : ℕ) (a : Fin n → ℂ), 0 < n → (∀ j, 1 < ‖a j‖) →\n    ∀ c : ℂ, (c = 1 ∨ c = -1) →\n      (∀ z : ℂ, B a z = c → ‖z‖ = 1) ∧ {z : ℂ | B a z = c}.ncard = n",
+  "solution": {
+    "problem_id": "mo-258040",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-258040.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:11.040638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:02Z"
+}

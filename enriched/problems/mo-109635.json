@@ -1,0 +1,37 @@
+{
+  "id": "mo-109635",
+  "title": "Automorphisms of subgroup of hamming cube under distance constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/109635",
+  "module": "OMAStatements.S_mo_109635",
+  "file": "statements/mo-109635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-109635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a subset of $\\{0,1\\}^n$ such that any two elements of $S$ are at least (Hamming) distance 5 apart. I'm looking for an upper bound on the size of the automorphism group of $S$.\n\nThere's a trivial upper bound of $2^nn!$ (the number of automorphisms of $\\{0,1\\}^n$), and an easy lower bound of $2^{n/5}(n/5)!$ (take S to be all elements of the form $xxxxx$, where $x$ is a bitstring of length $n/5$). \n\nAny bound of the form $n!/n^{cn}$ for any $c>0$ would be helpful.",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∀ S : Set (Cube n), S.Pairwise (fun x y => 5 ≤ hammingDist x y) →\n      (Nat.card (CodeAut S) : ℝ) ≤ (n.factorial : ℝ) / (n : ℝ) ^ (c * n)",
+  "solution": {
+    "problem_id": "mo-109635",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-109635.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:07:38.884417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:08Z"
+}

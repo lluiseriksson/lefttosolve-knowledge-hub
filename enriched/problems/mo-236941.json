@@ -1,0 +1,36 @@
+{
+  "id": "mo-236941",
+  "title": "Quasi-isometric quotients of finitely generated groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236941",
+  "module": "OMAStatements.S_mo_236941",
+  "file": "statements/mo-236941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely generated group, $S$ a finite symmetric system of generators of $G$, and let $H,K\\subset G$ be subgroups. Then $S$ induces a metric on the quotients $G/H$ and $G/K$; for instance, for $a,b\\in G$, the distance $d(aH,bH)$ is the minimum number of elements in $S$ whose product $w$ satisfies $waH=bH$.\n\nI would like to know if there is an interesting characterization of when $G/H$ is (coarsely) quasi-isometric to $G/K$. For instance, if $f$ is an automorphism of the group $G$ such that $f(H)\\cap K$ is finite and $f(S)=S$, then $f$ induces a quasi-isometry of $G/H$ to $G/K$. Are there other types of examples?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (S : Finset G)\n    (H K : Subgroup G) (h : H ≤ K),\n    (∀ s ∈ S, s⁻¹ ∈ S) → Subgroup.closure (S : Set G) = ⊤ →\n    let p := Subgroup.quotientMapOfLE h\n    Function.Surjective p ∧\n      (∀ r a b, Reach S H r a b → Reach S K r (p a) (p b)) ∧\n      ((∃ A B : ℕ, 1 ≤ A ∧\n          ∀ r a b, Reach S K r (p a) (p b) → Reach S H (A * r + B) a b) ↔\n        ∃ D : ℕ, ∀ a b, p a = p b → Reach S H D a b)",
+  "solution": {
+    "problem_id": "mo-236941",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-236941.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:10:09.276704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:03Z"
+}

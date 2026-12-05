@@ -1,0 +1,36 @@
+{
+  "id": "mo-208158",
+  "title": "Isotropic ternary forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/208158",
+  "module": "OMAStatements.S_mo_208158",
+  "file": "statements/mo-208158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that some questions about isotropic ternary forms reduces to the study of the special case $f_0(X)=xz-y^2, X=(x,y,z)$, see page 301 of Cassel's \"Rational quadratic forms\" (Dover, 2008). In page 303 it is said that given any other general integral isotropic form $f(X)$, there is an integer $m\\neq0$ and a nonsingular $3\\times 3$ integral matrix $M$ such that \n$$mf(X)=f_0(MX).$$\nThe question is how to compute explicitly $M$. When $f(X)=ax^2+y^2-z^2$ it is quite easy to find $M$. In general, for $f(X)=ax^2+by^2-z^2$, $a>b>1$, it becomes more difficult. Of course, since the form is isotropic, by Legendre's Theorem, $a$ and $b$ satisfy the three relations:\n$$(i) \\,\\,\\, aRb \\, , \\,\\,\\,\\,\\,(ii) \\,\\,\\, bRa \\, , \\,\\,\\,\\,\\,(iii) \\,\\,\\, (-ab)/d^2Rd$$\nwhere $R$ is the equivalence relation $mRn$ if, and only if, $m$ is a square modulo $n$ and $d=d(a,b)=g.c.d(a,b)$. Any general formula to obtain $M$ for a specific isotropic ternary $f(X)$ should take this relations into consideration.\n\nFor example, the ternary form $f(X)=19x^2+5y^2-z^2$ is isotropic since $19+45=64$ and $76+5=81$ (this ternary form was considered in Integral orthogonal group for indefinite ternary quadratic …",
+  "lean": "theorem main : ∀ a b x₀ y₀ z₀ : ℤ, 1 < b → b < a → ¬ (x₀ = 0 ∧ y₀ = 0 ∧ z₀ = 0) →\n    a * x₀ ^ 2 + b * y₀ ^ 2 = z₀ ^ 2 →\n    -(a * b * z₀ ^ 2) ≠ 0 ∧\n    (!![-(a * b) * (a * x₀), -(a * b) * (b * y₀), a * b * z₀;\n        -(a * b * y₀), a * b * x₀, 0;\n        a * x₀, b * y₀, z₀] : Matrix (Fin 3) (Fin 3) ℤ).det ≠ 0 ∧\n    ∀ x y z : ℤ, -(a * b * z₀ ^ 2) * (a * x ^ 2 + b * y ^ 2 - z ^ 2) =\n      f₀ ((!![-(a * b) * (a * x₀), -(a * b) * (b * y₀), a * b * z₀;\n        -(a * b * y₀), a * b * x₀, 0;\n        a * x₀, b * y₀, z₀] : Matrix (Fin 3) (Fin 3) ℤ).mulVec ![x, y, z])",
+  "solution": {
+    "problem_id": "mo-208158",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-208158.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T23:09:36.765789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:04Z"
+}

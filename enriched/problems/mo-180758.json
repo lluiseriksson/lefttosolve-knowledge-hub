@@ -1,0 +1,36 @@
+{
+  "id": "mo-180758",
+  "title": "Another kind of the positivity of matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180758",
+  "module": "OMAStatements.S_mo_180758",
+  "file": "statements/mo-180758.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180758.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For given $n$, the following $n\\times n$ complex matrix $M=M^{\\dagger}$ is called positive, if \n\n$x^{\\dagger}M x\\geq 0$\n\nholds for all complex vector $x=(z,z^2,\\cdots,z^n)^T$ with arbitrary complex $z$, where $M^{\\dagger}$ stands for the conjugate transpose of $M$.\n\nPlease note that this definition of positivity is not the same as positive definiteness since $x$ is nor ranging over all vectors here.\n\nOf course, the set of such positive matrices forms a convex cone, I would like to have a closed form of the cone, for a given $N$, how to check whether $N$ is positive?",
+  "lean": "theorem main :\n    (∀ M : Matrix (Fin 2) (Fin 2) ℂ, M.IsHermitian → (CurvePos M ↔ AllPos M)) ∧\n    (∃ M : Matrix (Fin 3) (Fin 3) ℂ, M.IsHermitian ∧ CurvePos M ∧ ¬ AllPos M)",
+  "solution": {
+    "problem_id": "mo-180758",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-180758.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:09:00.212642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:23:07Z"
+}
