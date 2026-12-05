@@ -1,0 +1,36 @@
+{
+  "id": "mo-429379",
+  "title": "Weakly mixing diffeomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429379",
+  "module": "OMAStatements.S_mo_429379",
+  "file": "statements/mo-429379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From\n\nHalmos, Paul R., In general a measure preserving transformation is mixing, Ann. Math. (2) 45, 786-792 (1944). ZBL0063.01889.\n\nthe following result is known: Let $(E,\\Sigma, \\mu)$ be a measure space which is isomorphic to the unit interval. And let $G=G(E,\\mu)$ be the space of all invertible measure preserving transformations on $(E,\\Sigma, \\mu)$. Then the subset of $G$ made up of weakly mixing maps is a dense $G_\\delta$ set.\n\nCan a similar statement be proved if we replace in some way $G$ with the set of measure-preserving $C^1$ diffeomorphisms of the circle, $\\mathrm{Diff}^1(\\mathbb T)$?",
+  "lean": "theorem main : ∃ T : TopologicalSpace Diffs,\n    @Dense Diffs T {f | weaklyMixing f} ∧ @IsGδ Diffs T {f | weaklyMixing f}",
+  "solution": {
+    "problem_id": "mo-429379",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175051#proofs/mo-429379.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:52:07.93311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:10Z"
+}

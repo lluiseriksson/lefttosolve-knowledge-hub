@@ -1,0 +1,36 @@
+{
+  "id": "mo-386650",
+  "title": "What are the necessary/sufficient conditions for a Fourier transform to have at least $k$ roots?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386650",
+  "module": "OMAStatements.S_mo_386650",
+  "file": "statements/mo-386650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(x)$ be a symmetric function from $\\mathbb{R}\\to \\mathbb{R}$, and $\\hat f(k)$ be it's Fourier transform.\n\nWhat are the necessary and sufficient conditions for $\\hat f(k)$ to have at least $n$ roots?\nI have had a look at some literature on conditions for $\\hat f(k)$ to have zero roots (such as this paper).\nCan someone point to towards helpful literature or results on the existence of at least $n$ roots?\n\nAlso, are there any related results for Hankel transforms (for a related 2D problem)?",
+  "lean": "theorem main : fourierPart ∧ hankelPart",
+  "solution": {
+    "problem_id": "mo-386650",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175112#proofs/mo-386650.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:54:30.04319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:00:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-317602",
+  "title": "Optimal transport between Gaussian mixtures and their centers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/317602",
+  "module": "OMAStatements.S_mo_317602",
+  "file": "statements/mo-317602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about bounding the Wasserstein loss between a continuous Gaussian mixture and a discrete uniform distribution of its centers. In particular, let $P=\\frac 1 k \\sum_{i=1}^k \\mathcal{N}(\\theta_i,\\sigma^2 I_d) $ be a $d$-dimensional Gaussian mixture and let $Q=\\frac 1 k \\sum_i \\delta_{\\theta_i}$ be a uniform discrete distribution on the set of centers $\\{\\theta_1,\\ldots,\\theta_k\\}$. For the case of $p=2$, my goal is to obtain the tightest bound as follows:\n$$\nW_2(P,Q) \\leq \\text{some function of } (\\sigma,d)\n$$\n\nMy attempt: Let $X=Z+\\theta_D$ be a random variable where $Z \\sim \\mathcal{N}(0,\\sigma^2 I_d)$ and $D\\sim \\mathsf{Unif}(\\{1,\\ldots,k\\})$. Now define the random variable $Y=\\theta_D$. Clearly $X \\sim P$ and $Y\\sim Q$. Then using the definition of $W_2$, we obtain that\n$$\nW_2(P,Q) \\leq \\sqrt{\\mathbb{E}\\|X-Y\\|^2} = \\sqrt{\\mathbb{E}\\|Z\\|^2}=\\sigma \\sqrt{d}.\n$$\nSo I am wondering if there are better bounds known for this specific case in the literature of optimal transport. Please point me to these references if it's already a well studied problem.",
+  "lean": "theorem main : ∀ (d k : ℕ), 0 < d → 0 < k → ∀ (σ : ℝ), 0 < σ →\n    IsGreatest (Set.range fun θ : Fin k → E d => transportSquare (mixture σ θ) (centers θ))\n      (ENNReal.ofReal (σ ^ 2 * d))",
+  "solution": {
+    "problem_id": "mo-317602",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-317602.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:24.578153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:00:55Z"
+}

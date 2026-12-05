@@ -1,0 +1,36 @@
+{
+  "id": "mo-84166",
+  "title": "Bounds on number of small minimal cut-sets in graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/84166",
+  "module": "OMAStatements.S_mo_84166",
+  "file": "statements/mo-84166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "David Karger developed an algorithm for estimating graph reliability; a key lemma in this algorithm is that if a graph has minimal cut-set size $c$, then the number of cut-sets of size\n$\\alpha c$ is $\\leq n^{2 \\alpha}$.\n\nHowever, these cuts need not be minimal (a cut-set is minimal iff it contains no smaller cut-set). Are there any better bounds on the number of minimal cut-sets of size $\\leq \\alpha c?$",
+  "lean": "theorem main : ∀ α : ℝ, 1 ≤ α → ∀ k : ℕ, (k:ℝ) ≤ 2*α → 2*α < (k:ℝ)+1 →\n    (∃ C : ℝ, 0 < C ∧ ∀ (V E : Type) [Fintype V] [Fintype E] (a b : E → V) (c : ℕ),\n      0 < c → connectivity a b c →\n      ((minimalCuts a b (α*c)).card : ℝ) ≤ C*(Fintype.card V : ℝ)^k) ∧\n    (∀ m : ℕ, 0 < m → ∃ (V E : Type) (fv : Fintype V) (fe : Fintype E) (a b : E → V),\n      @Fintype.card V fv = 2+k*m ∧ (∀ e, a e ≠ b e) ∧\n      Function.Injective (fun e => s(a e,b e)) ∧ @connectivity V E fe a b 2 ∧\n      (m+1)^k ≤ (@minimalCuts V E fv fe a b (2*α)).card)",
+  "solution": {
+    "problem_id": "mo-84166",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175171#proofs/mo-84166.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:58:19.13571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:00:55Z"
+}

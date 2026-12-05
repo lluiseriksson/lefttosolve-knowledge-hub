@@ -1,0 +1,36 @@
+{
+  "id": "mo-182455",
+  "title": "Growth in families of trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/182455",
+  "module": "OMAStatements.S_mo_182455",
+  "file": "statements/mo-182455.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm hoping that the question below is simple thermodynamic formalism, but I can't quite make it work. Any help would be very welcome.\n\nLet $\\Sigma:=\\{0,1\\}^{\\mathbb N}$ and let $\\Sigma^*$ be the set of finite words of $0$s and $1$s. \n\nFor each $\\underline a \\in \\Sigma$ let $\\Omega_{\\underline a}$ be a countable subset of $\\Sigma^*$ such that for any $\\omega_1\\cdots \\omega_n$, $\\alpha_1\\cdots \\alpha_m\\in\\Omega_{\\underline a}$ the cylinders $[\\omega_1\\cdots\\omega_n]$ and $[\\alpha_1\\cdots \\alpha_m]$ are disjoint.\n\nFurthermore, suppose that the sets $\\Omega_{\\underline a}$ are continuous in $\\underline a$ in the sense that for all $n\\in\\mathbb N$ there exists $m\\in\\mathbb N$ such that if $\\underline a$ and $\\underline b$ have the first $m$ symbols in common then the sets of words of length $\\leq n$ in $\\Omega_{\\underline a}$ and $\\Omega_{\\underline b}$ are the same.\n\nDefine a family of weighted trees $T_{\\underline a}$ by letting the root of $T_{\\underline a}$ be connected to vertex labelled $\\omega_1\\cdots\\omega_n\\underline a$ by an edge of length (or weight) $n$ for each $\\omega_1\\cdots\\omega_n\\in\\Omega_{\\underline a}$. From vertex $\\omega_1\\cdots\\omega_n\\underline a$ the tree …",
+  "lean": "theorem main : ∀ Ω : BinaryStream → Set BinaryWord, Admissible Ω →\n    ∀ μ : Measure BinaryStream, IsProbabilityMeasure μ → MeasurePreserving leftShift μ μ →\n    ∀ᵐ a ∂μ, ∃ s : ℝ, Tendsto (rate Ω a) atTop (𝓝 s)",
+  "solution": {
+    "problem_id": "mo-182455",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175171#proofs/mo-182455.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:58:01.759141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:03Z"
+}

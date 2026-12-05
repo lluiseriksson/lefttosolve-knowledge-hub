@@ -1,0 +1,36 @@
+{
+  "id": "mo-286423",
+  "title": "Cubic analogue of a quadratic norm result",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/286423",
+  "module": "OMAStatements.S_mo_286423",
+  "file": "statements/mo-286423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K = \\mathbb{Q}(\\sqrt{d})$ be a quadratic number field, and let $\\mathcal{O}_K$ be its ring of integers, and let $D$ be the discriminant of $\\mathcal{O}_K$. It is a well-known result (see for example these notes of Andrew Granville: http://www.dms.umontreal.ca/~andrew/Courses/Chapter4.pdf) that an integer $m$ is the norm of an ideal in $\\mathcal{O}_K$ if and only if \n\n(1)\n$$\\displaystyle \\sum_{n | m} \\left(\\frac{D}{n}\\right) \\geq 1.$$\n\nIn fact, the left hand side of the above is precisely the number of representation of $m$ by integral binary quadratic forms of discriminant $D$. \n\nIs there an analogue of this result for cubic norms? Here, the appropriate substitute for $D$ ought to he a $\\operatorname{GL}_2(\\mathbb{Z})$-equivalence class of integral binary cubic forms; this is because discriminants $D$ parametrize quadratic orders, while cubic orders are parametrized by $\\operatorname{GL}_2(\\mathbb{Z})$-classes of binary cubic forms. My question is thus as follows:\n\nLet $K$ be a cubic field, and let $\\mathcal{O}_K$ be its ring of integers. Let $F$ be a representative of the $\\operatorname{GL}_2(\\mathbb{Z})$-class of integral binary cubic forms which represents $\\mathcal{O}_K$. …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = 3 →\n    ∀ (a b c d : ℤ) (B : Module.Basis (Fin 3) ℤ (𝓞 K)), B 0 = 1 →\n    (∀ x, B.equivFun (B 1 * x) = mulOmega a b c d (B.equivFun x)) →\n    (∀ x, B.equivFun (B 2 * x) = mulTheta a b c d (B.equivFun x)) →\n    ∀ m : ℕ, 0 < m → ((∃ I : Ideal (𝓞 K), Ideal.absNorm I = m) ↔ 1 ≤ stableCount a b c d m)",
+  "solution": {
+    "problem_id": "mo-286423",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175051#proofs/mo-286423.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:51:55.87975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:14Z"
+}

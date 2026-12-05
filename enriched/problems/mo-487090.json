@@ -1,0 +1,36 @@
+{
+  "id": "mo-487090",
+  "title": "Real valued functions on trees of $\\omega_1$-height and with countable branches",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487090",
+  "module": "OMAStatements.S_mo_487090",
+  "file": "statements/mo-487090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question arose after learning about Aronszajn trees. An Aronszajn tree is a rooted tree of height $\\omega_1$ but where all levels are countable and all branches have countable height. An Aronszajn tree $T$ is special if it can be written as a countable union of antichains. Apparently, this means that there exists an order-preserving function $f:T\\to \\mathbb{Q}$ to the rationals. The original construction due to Aronszajn produces a special Aronszajn tree $T$ where $f$ is defined explicitly in terms of $T$.\n\nSuppose $T$ is a rooted tree of height $\\omega_1$ such that all branches in $T$ have countable height (note that there is no bound on the width). I'd like to know when there exists an order preserving function $f:T\\to \\mathbb{R}$. I'd be interested to know both (1) if there is some hypothesis on $T$ that can be added to gaurantee the existence of such a function $f$ in ZFC and (swallows nervously) if the statement \"all such $T$ admit an order-preserving function $f:T\\to \\mathbb{R}$\" is independent of ZFC or perhaps is implied by other indpendent axioms like MA.",
+  "lean": "theorem main : ∀ (T : Type) [PartialOrder T] [OrderBot T] (height : T → Level),\n    HasTreeLevels height → (∀ C : Set T, IsChain (· ≤ ·) C → C.Countable) →\n    ∃ f : T → ℝ, StrictMono f",
+  "solution": {
+    "problem_id": "mo-487090",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175051#proofs/mo-487090.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:52:13.121913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:09Z"
+}

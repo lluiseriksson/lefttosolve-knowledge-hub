@@ -1,0 +1,37 @@
+{
+  "id": "mo-232208",
+  "title": "Antichains defining facets of a certain cone",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/232208",
+  "module": "OMAStatements.S_mo_232208",
+  "file": "statements/mo-232208.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(P,<)$ be a finite poset. Let $V$ be the free $\\mathbb{R}$-vector space on $P \\times \\{0,1\\}$; I'll write elements as sums of pairs of the form $(p,0)$ and $(0,q)$, so a general element is $$v = \\sum_{p} \\beta_{0,p}(p,0) + \\beta_{1,p}(0,p).$$ Consider the subspace $B = \\{v : \\sum_p \\beta_{0,p} - \\beta_{1,p} = 0\\}$. There are two cones in $B$ I'm interested in:\n\n• The cone $C$ spanned by 'pure pairs' $(p_0,0) + (0,p_1)$, for all strict containments $p_0 \\lneq p_1$ in $P$.\n\n• The cone $C'$ cut out by the inequalities $\\beta_{i,p} \\geq 0$, plus the following inequalities, coming from antichains / order ideals in $P$: given an antichain $A$, let $A_\\leq$ (resp. $A_\\lneq$) be the set of elements dominated (resp. strictly dominated) by $A$. Let $\\phi_A : B \\to \\mathbb{R}$ be defined by $$\\phi_A(v) = \\sum_{p \\in A_\\lneq} \\beta_{0,p} - \\sum_{p \\in A_\\leq} \\beta_{1,p}.$$ Then we impose $\\phi_A(v) \\geq 0$ for all antichains $A$.\n\nSo $C'$ roughly corresponds to vectors $v$ with \"smaller elements of $P$ on the left and larger elements on the right\". It's automatic that $C \\subseteq C'$. In fact, they are equal (this can be proven using a perfect-matching argument on an associated …",
+  "lean": "theorem main : ∀ (P : Type*) [Fintype P] [PartialOrder P] (A : Set P),\n    IsAntichain (· ≤ ·) A →\n    let R := fun i j : P => i < j\n    let C := (PointedCone.hull ℝ (rays R) : Set (E P))\n    let F := {x ∈ C | inner ℝ (cut A) x = 0}\n    ((∀ x ∈ C, 0 ≤ inner ℝ (cut A) x) ∧\n      Module.finrank ℝ (Submodule.span ℝ F) + 1 =\n        Module.finrank ℝ (Submodule.span ℝ C)) ↔\n      Nat.card (graph (tight A)).ConnectedComponent =\n        Nat.card (graph R).ConnectedComponent + 1",
+  "solution": {
+    "problem_id": "mo-232208",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175051#proofs/mo-232208.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:51:47.09638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:11Z"
+}

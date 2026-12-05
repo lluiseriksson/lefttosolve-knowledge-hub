@@ -1,0 +1,37 @@
+{
+  "id": "mo-393104",
+  "title": "Optimization of functionals with constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393104",
+  "module": "OMAStatements.S_mo_393104",
+  "file": "statements/mo-393104.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393104.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a minimization problem as follows:\n\n$\\min\\left( \\int_0^1\\int_0^1\\beta(t)\\beta(s)G_1(t, s)dtds\\right)^{1/2}+\\left( \\int_0^1\\int_0^1\\beta(t)\\beta(s)G_2(t, s)dtds\\right)^{1/2} $\n\n$\\texttt{s.t.}\\;\\;\\;\\;\\;\\;\\int_0^1\\beta(t)\\mu(t)dt=1,$\n\nwhere $G_1$ and $G_2$ are symmetric positive definite functions which are also continuous and uniformly bounded on $\\left[ 0, 1\\right]^2$, $\\beta$ and $\\mu\\neq 0$ are both in $L_2\\left[ 0, 1\\right]$.\n\n(The discrete version of this problem can be solved by covex optimization and the solution can be found by certain algorithms.)\n\nThe existence of the minimizer is not a problem. I am looking for a way(an algorithm or some other methods) to find the solution.\n\nOne solution I can come up with is that for kernel function $G_1$ and $G_2$, they admits spectral decomposition by Mercer's theorem, and the corresponding two basis systems are orthogonal in $L^2$. If $G_1=G_2$, then the problem can be tranformed to the convex optimization problem in infinite dimension and the solution is promising. However, when $G_1\\neq G_2$, the representation of $\\beta$ is not unique because of different basis functions and the relation between these two representations are …",
+  "lean": "theorem main : ∀ {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (B C : Bilinear E) (L : E →ₗ[ℝ] ℝ),\n    (∀ x y, B x y = B y x) → (∀ x y, C x y = C y x) →\n    (∀ x, x ≠ 0 → 0 < B x x) → (∀ x, x ≠ 0 → 0 < C x x) →\n    (∀ x, L x = 1 →\n      0 < balance B C x ∧ balance B C x < 1 ∧\n      mix B C (balance B C x) x = (cost B C x) ^ 2 ∧\n      (∀ theta, 0 < theta → theta < 1 → (cost B C x) ^ 2 ≤ mix B C theta x) ∧\n      (Minimize B C L x ↔ NormalEquation B C L x)) ∧\n    (∀ x y, Minimize B C L x → Minimize B C L y → x = y) ∧\n    (∀ theta, 0 < theta → theta < 1 → ∀ u : E, u ≠ 0 →\n      (∀ h, B u h / theta + C u h / (1 - theta) = L h) →\n      let x := (L u)⁻¹ • u\n      0 < L u ∧ L x = 1 ∧ mix B C theta x = (L u)⁻¹ ∧\n        ∀ y : E, L y = 1 → mix B C theta x ≤ mix B C theta y)",
+  "solution": {
+    "problem_id": "mo-393104",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175130#proofs/mo-393104.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:55:32.735888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:13Z"
+}

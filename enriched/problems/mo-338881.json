@@ -1,0 +1,37 @@
+{
+  "id": "mo-338881",
+  "title": "A geometric characterization of quasicircles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338881",
+  "module": "OMAStatements.S_mo_338881",
+  "file": "statements/mo-338881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading an article by complex analysists.\n\nA Jordan curve $J$ in the extended complex plane $\\hat{\\mathbb{C}}=\\mathbb{C} \\cup \\{\\infty\\}$ is called a quasicircle if there is a quasiconformal map of $\\hat{\\mathbb{C}}$ which maps $J$ onto the unit circle in $\\mathbb{C}$.\n\nIt is known that the Koch snow flake is a quasicircle.\n\nAhlfors shows that a Jordan curve $J$ in $\\hat{\\mathbb{C}}$ is quasicircle iff\n\\begin{align*}\nk(J)=\\inf \\frac{|z_1-z_3||z_2-z_4|}{|z_1-z_2||z_3-z_4|+|z_1-z_4||z_2-z_3|}>0.\n\\end{align*}\nHere, the infimum is extended to over the set of ordered quadruples $z_1,z_2,z_3,z_4$ of finite points on $J$ with the property that $z_1$ and $z_3$ separate $z_2$ and $z_4$ on $J$.\n\nNote that $k(\\text{Koch snow flake})>0$.\n\nMy question\n\nFor what Jordan curves, can we obtain a quantitative estimate for $k(J)$?\n\nIt is known that if $J$ is a Euclidean circle or a straight line, $k(J)=1$.\n\nFor example. if $J$ is rectangle, $k(J)\\ge $?",
+  "lean": "theorem main : ∀ (w h : ℝ), 0 < w → 0 < h →\n    (min w h / (w + h)) ^ 2 / 2 ≤ rectangleConstant w h",
+  "solution": {
+    "problem_id": "mo-338881",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-338881.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:29.936333+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:08Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T07:50:26Z` (Cycle #182).
+Updated `2026-12-05T08:01:31Z` (Cycle #183).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,9 +67,9 @@ Updated `2026-12-05T07:50:26Z` (Cycle #182).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `579` steps solved in last 24h (`3904` total solved steps)
+- **`Erdos1052.erdos_1052`**: `578` steps solved in last 24h (`3904` total solved steps)
 - **`Erdos101.erdos_101`**: `155` steps solved in last 24h (`1245` total solved steps)
-- **`Erdos396.erdos_396`**: `132` steps solved in last 24h (`990` total solved steps)
+- **`Erdos396.erdos_396`**: `131` steps solved in last 24h (`990` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `113` steps solved in last 24h (`992` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `23` steps solved in last 24h (`126` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `16` steps solved in last 24h (`332` total solved steps)
@@ -88,6 +88,8 @@ Updated `2026-12-05T07:50:26Z` (Cycle #182).
 - **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`31` total solved steps)
 - **`Green14.W_3_19`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`99` total solved steps)
+- **`CollatzConjecture.collatz_conjecture`**: `4` steps solved in last 24h (`39` total solved steps)
+- **`BealConjecture.beal_conjecture`**: `4` steps solved in last 24h (`17` total solved steps)
 - **`Erdos10.erdos_10.variants.gallagher`**: `4` steps solved in last 24h (`8` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `4` steps solved in last 24h (`12` total solved steps)
 - **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)
@@ -95,5 +97,3 @@ Updated `2026-12-05T07:50:26Z` (Cycle #182).
 - **`EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`**: `4` steps solved in last 24h (`11` total solved steps)
 - **`Erdos704.erdos_704.variants.davies_lower`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)
-- **`CollatzConjecture.collatz_conjecture`**: `3` steps solved in last 24h (`38` total solved steps)
-- **`Erdos159.erdos_159`**: `3` steps solved in last 24h (`3` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "mo-273524",
+  "title": "Evaluating $\\iint_{\\mathbb{R}\\times \\mathbb{R}^{+}}e^{-|w-c_{1}|^2-|u-c_{2}|^2}\\frac{1}{w_{1}+iw_{2}-u_{1}-iu_{2}}dw_{1}dw_{2}du_{1}du_{2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/273524",
+  "module": "OMAStatements.S_mo_273524",
+  "file": "statements/mo-273524.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $c_{1},c_{2}\\in \\mathbb{H}:=\\{Im(z)>0\\}$ I want to compute the following integral or prove it doesn't exist:\n\n$$\\int_{\\mathbb{R}\\times \\mathbb{R}^{+}}\\int_{\\mathbb{R}\\times \\mathbb{R}^{+}}e^{-|w-c_{1}|^2-|u-c_{2}|^2}\\frac{1}{w_{1}+iw_{2}-u_{1}-iu_{2}}dw_{1}dw_{2}du_{1}du_{2},$$\n\nwhere $w_{1},u_{1}\\in \\mathbb{R}$,$w_{2},u_{2}\\in \\mathbb{R}^{+}$. Please only hints to help me practice.\n\n Q1 Is there a way to turn this into a contour integral?\n\nIt was on mathstackexchange for a while but I didn't get any help, so I deleted it. \n\n Q2 Is it possible that it equals $c\\cdot \\frac{1}{c_{1}-c_{2}}$?\n\nHow would I go about disproving this? This guess came from treating it as a Gaussian integral, doing Laplace method and a power series approximation. One reason I think it is not true is because as we take $c_{1}-c_{2}\\to 0$ the right hand side blows up, whereas the left is still bounded from attempt (1). \n\nAttempts\n\n1)Existence of integral. Around a neighbourhood of zero we can bound the integral by\n\n$$c\\int_{0}^{\\varepsilon}\\int_{0}^{\\varepsilon} \\frac{r\\rho}{|r-\\rho|}dr d\\rho,$$\n\nfor $w=re^{i\\theta},u=\\rho e^{i\\phi}$ and this can be computed. Outside that neighbourhood, we have the …",
+  "lean": "theorem main : ∃ c : ℂ, ∀ c₁ c₂ : ℂ, 0 < c₁.im → 0 < c₂.im → c₁ ≠ c₂ →\n    Integrable (kernel c₁ c₂) upperMeasure ∧\n    (∫ z, kernel c₁ c₂ z ∂upperMeasure) = c / (c₁ - c₂)",
+  "solution": {
+    "problem_id": "mo-273524",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-273524.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:20.015812+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:13Z"
+}

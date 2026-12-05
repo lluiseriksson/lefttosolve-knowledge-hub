@@ -1,0 +1,37 @@
+{
+  "id": "mo-512457",
+  "title": "Markov's theorem for semigroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512457",
+  "module": "OMAStatements.S_mo_512457",
+  "file": "statements/mo-512457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Hausdorff-Markov topology on a group $G$ is the intersection of all Hausdorff topologies $\\mathfrak{T}$ such that $(G,\\mathfrak{T})$ is a topological group. The closed sets in this topology are sometimes called 'unconditionally closed' sets.\n\nThe group Zariski topology on a group $G$ is the least topology such that the sets\n$$\\{x\\in G\\ |\\ g_0x^{\\varepsilon_0}g_1\\cdots g_{k-1} x^{\\varepsilon_{k-1}}g_k = h_0x^{\\delta_0}h_1\\cdots h_{l-1} x^{\\delta_{l-1}}h_l\\},$$\nwhere $g_i, h_i\\in G$ and $\\varepsilon_{i},\\delta_i\\in \\mathbb{Z}$ for all $i$, are closed. The closed sets in the Zariski topology are sometimes called 'algebraic' sets. It is not too hard to see that algebraic sets are always unconditionally closed.\n\nWe can make the analogous definitions for semigroups by considering Hausdorff semigroup topologies and not allowing inverses in the definition of the Zariski topology. Using the analogous definitions for semigroups (or indeed any variety of algebras) it is still true that the Zariski topology is contained in the Hausdorff-Markov topology.\n\nA theorem of Markov says that the converse also holds for countable groups. So on countable groups the Zariski and Hausdorff-Markov …",
+  "lean": "theorem main : ∃ (S : Type) (m : Semigroup S),\n    letI : Semigroup S := m\n    Countable S ∧ zariski S ≠ markov S",
+  "solution": {
+    "problem_id": "mo-512457",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-512457.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:40.750994+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:00:57Z"
+}

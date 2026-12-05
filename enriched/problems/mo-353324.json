@@ -1,0 +1,36 @@
+{
+  "id": "mo-353324",
+  "title": "Norm-controlled inverses vs uniform openness of multiplication",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353324",
+  "module": "OMAStatements.S_mo_353324",
+  "file": "statements/mo-353324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a unital commutative Banach algebra and let $\\hat{a}\\in C(\\Phi_A)$ be the Gelfand transform of an element $a\\in A$. The algebra $A$ has norm-controlled inverses, whenever there exists a function $h\\colon [0,\\infty)^2\\to [0,\\infty)$ so that \n$$\\|a^{-1}\\| \\leqslant h(\\|a\\|, \\|\\widehat{a^{-1}}\\|_\\infty)$$\nfor any invertible element $a\\in A$. Many naturally arising cBas have this property, however, $A=\\ell_1(\\mathbb Z)$ (with convolution) is a notable example of a Banach algebra that fails to have norm-controlled inverses (see Nikolski's paper). Hence my question:\n\nI wonder if there is any relation between norm-controlled inverse and having uniformly open multiplication. It is known that $\\ell_1(\\mathbb Z)$ does not have uniformly open convolution, however, ${\\rm BV}[0,1]$ does have norm-controlled inverses, yet the (pointwise) product is not uniformly open (see Kowalczyk–Turowska).\n\n Suppose that $A$ is a unital semi-simple commutative Banach algebra that has uniformly open multiplication. Does it have norm-controlled inverses?\n\nSome examples of (complex) Banach algebras that have uniformly open multiplication:\n\n• $C(X)$ for a compact, zero-dimensional Hausdorff space …",
+  "lean": "theorem main : ∀ (A : Type) [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A],\n    Function.Injective (gelfandTransform ℂ A) → UniformlyOpenMul A →\n    ∃ h : ℝ≥0 → ℝ≥0 → ℝ≥0, ∀ u : Aˣ,\n      ‖(↑(u⁻¹) : A)‖₊ ≤ h ‖(u : A)‖₊ ‖gelfandTransform ℂ A (↑(u⁻¹) : A)‖₊",
+  "solution": {
+    "problem_id": "mo-353324",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-353324.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:37.787446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:06Z"
+}

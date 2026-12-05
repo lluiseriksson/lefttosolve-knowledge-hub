@@ -1,0 +1,37 @@
+{
+  "id": "mo-336554",
+  "title": "Calculating $\\int_1^{\\infty}\\frac{\\operatorname{ali}(x)}{x^3}dx$, where $\\operatorname{ali}(x)$ is the inverse function of the logarithmic integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336554",
+  "module": "OMAStatements.S_mo_336554",
+  "file": "statements/mo-336554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that we can compute the closed-form of the integrals $$\\int_1^{\\infty}\\frac{\\log x}{x^2}dx$$\nand $$\\int_1^{\\infty}\\frac{\\operatorname{li} (x)}{x^3}dx,$$\nwhere $\\operatorname{li} (x)$ is the logarithmic integral. On the other hand we know that was defined in the literature its inverse and denoted as $\\operatorname{ali}(x)$, for example see in [1], since by definition (I write this sentence to clarify/emphasize the notation)\n$$\\operatorname{li}(\\operatorname{ali}(x))=x,$$\nfor my purpose I take in this post $x\\geq 1$.\n\nAs motivation for previous integrals (at least from my point of view) and next questions we've the Theorem 3.3 from [1].\n\nQuestion 1. (Answered in comments by numerical computations) I wondered what about the definite integral $$\\int_1^{\\infty}\\frac{\\operatorname{ali}(x)}{x^3}dx\\,?\\tag{1}$$\nThat I am asking is if you can provide a reference or if it isn't in the literature a good calculation of $(1)$.\n\nI've splitted my question in two parts, if you want to add also a contribution for previous Question 1 feel free to do it (I don't know if one can to justify easily that $\\int\\frac{\\operatorname{ali}(x)}{x^3}dx$ is a nonelementary integral).\n\nQuestion 2. …",
+  "lean": "theorem main :\n    IntegrableOn integrand (Ioi 1) ∧\n      Tendsto (fun X => ((∫ x in Ioi 1, integrand x) - ∫ x in (1 : ℝ)..X, integrand x) /\n        (Real.log X / X)) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-336554",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-336554.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:27.453786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:00:58Z"
+}

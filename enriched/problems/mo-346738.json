@@ -1,0 +1,37 @@
+{
+  "id": "mo-346738",
+  "title": "Embedding a binary subspace to $l_2$ in a much lower dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346738",
+  "module": "OMAStatements.S_mo_346738",
+  "file": "statements/mo-346738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to find a way to embed a binary linear subspace of dimension $n$ (a linear code) to the Euclidian space while reducing the dimension significantly. \n\nThe subspace (or code) contains points on the Hamming cube with the $l_1$ norm. I tried considering the embedding which looks at the points of the subspace as points in the Euclidean space. Using the Johnson-Lindenstrauss lemma (and since there are $2^n$ points in the subspace), it's possible to reduce the dimension to $O(n/\\epsilon^2)$, but this dimension is too big for what I'm looking for. \n\nSo my question is: is there a way to reduce the dimension of a n-dimensional binary linear subspace to dimension which is something like $O(\\log n/\\epsilon^2)$?\n\nI thought about maybe looking at probabilisitic dimension reduction which promises the distances preserving in expectation or with high probability. \n\nAlso, other dimension reduction techniques for this types of binary linear subspaces in the $l_1$ norm, or embeddings to $l_2$ norm with low distortion for this kind of subspaces, could also be useful for what I'm looking for.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ,\n      ∀ (I : Type) [Fintype I] (S : Submodule (ZMod 2) (I → ZMod 2)) (ε : ℝ),\n        N ≤ Module.finrank (ZMod 2) S → 0 < ε → ε < 1 →\n          ∃ (d : ℕ) (f : S → EuclideanSpace ℝ (Fin d)),\n            (d : ℝ) ≤ C * Real.log (Module.finrank (ZMod 2) S : ℝ) / ε ^ 2 ∧\n            ∀ x y : S,\n              (1 - ε) * (hammingDist (x : I → ZMod 2) (y : I → ZMod 2) : ℝ) ≤\n                dist (f x) (f y) ∧\n              dist (f x) (f y) ≤\n                (1 + ε) * (hammingDist (x : I → ZMod 2) (y : I → ZMod 2) : ℝ)",
+  "solution": {
+    "problem_id": "mo-346738",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-346738.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:33.364188+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:08Z"
+}

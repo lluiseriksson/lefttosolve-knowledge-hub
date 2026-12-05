@@ -1,0 +1,36 @@
+{
+  "id": "mo-326165",
+  "title": "A special solution to the Hermite Differential Equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326165",
+  "module": "OMAStatements.S_mo_326165",
+  "file": "statements/mo-326165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that the general form solution to the Hermite differential equation\n$$ y''-2xy'+2\\lambda y=0$$\nis\n$$y(x)=a_1 M(-\\frac{\\lambda}{2},\\frac{1}{2},x^2)+a_2 H(\\lambda,x),$$\nwhere $M(\\cdot,\\cdot,\\cdot)$ is a confluent hypergeometric function of the first kind, and $H(\\cdot,\\cdot)$ is a Hermite polynomial.\n\nFor a general value of $\\lambda$ (negative and non-integer real valued), is there a special solution to the Hermite differential equation such that it's first order derivative goes to zero for $x\\rightarrow-\\infty$? In other words, is there a parametric characterization of $a_2$ as a function of $a_1$ and $\\lambda$ such that $y'(x)\\rightarrow 0$ as $x\\rightarrow-\\infty$?\n\nFrom mathematica numerical calculations it seems that such a special case exists. However, I was not able to characterize it explicitly. I would appreciate any help on this. Thank you!",
+  "lean": "theorem main : ∀ ell : ℝ, ell < 0 → (∀ k : ℤ, ell ≠ (k : ℝ)) → ∀ a₁ a₂ : ℝ,\n    let y := hermiteSolution ell a₁ a₂\n    Differentiable ℝ y ∧ Differentiable ℝ (deriv y) ∧\n      (∀ x, deriv (deriv y) x - 2*x*deriv y x + 2*ell*y x = 0) ∧\n      (Tendsto (deriv y) atBot (𝓝 0) ↔ a₁ * Gamma (-ell) + a₂ * Gamma (-ell / 2) = 0)",
+  "solution": {
+    "problem_id": "mo-326165",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175051#proofs/mo-326165.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:52:01.629435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:13Z"
+}

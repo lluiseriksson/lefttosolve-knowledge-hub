@@ -1,0 +1,36 @@
+{
+  "id": "mo-470925",
+  "title": "Connected part of $\\operatorname{GL}_2(\\overline{\\mathbb F}_p)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470925",
+  "module": "OMAStatements.S_mo_470925",
+  "file": "statements/mo-470925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to understand a condition in the main theorem of Fakhrudin–Khare–Patrikis' paper Relative deformation theory, relative Selmer groups, and lifting irreducible Galois representations in Duke.\n\nLet $G$ be a smooth group scheme over $\\overline{\\mathbb{Z}}_p$, $F$ is any number field and let $\\overline{\\rho}: \\Gamma_{F,S} \\rightarrow G(k)$ (where $\\Gamma_{F,S}$ is the Galois group of the maximal extension of $F$ unramified outside $S$ and $k$ is the residue field of $O$).\n\nIn theorem A and B they say $\\tilde{F}$ is the smallest extension of $F$ such that $\\overline{\\rho}(\\Gamma_{\\tilde{F},S}) \\subset G^0 (k)$.\n\nIf $G=\\operatorname{GL}_2 (\\overline{\\mathbb{F}}_p)$ where $\\mathbb{F}_p$ is the finite field of $p$ elements what is this extension $\\tilde{F}$? What's an example of $\\tilde{F}$ if $F$ is totally real or a general number field?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (F : Type*) [Field F] [NumberField F]\n    (S : Finset (HeightOneSpectrum (𝓞 F)))\n    (ρ : ((unramifiedField F S) ≃ₐ[F] (unramifiedField F S)) →* GLTwo (AlgebraicClosure (ZMod p))),\n    IsOpen (ρ.ker : Set ((unramifiedField F S) ≃ₐ[F] (unramifiedField F S))) →\n    IsLeast {E : IntermediateField F (unramifiedField F S) |\n      ∀ σ ∈ E.fixingSubgroup, inIdentityComponent (ρ σ)} ⊥",
+  "solution": {
+    "problem_id": "mo-470925",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175051#proofs/mo-470925.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:52:10.393666+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:10Z"
+}

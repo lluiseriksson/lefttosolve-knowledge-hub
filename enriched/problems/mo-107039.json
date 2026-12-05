@@ -1,0 +1,37 @@
+{
+  "id": "mo-107039",
+  "title": "Invariant Measures of Markov Chains under Perturbations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/107039",
+  "module": "OMAStatements.S_mo_107039",
+  "file": "statements/mo-107039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a more specific version of a question I asked before without much luck. I believe this should be standard perturbation theory, but looking at Kato's book has not helped. Any references would be appreciated!\n\nLet $X_n$ be a Markov chain on a compact metric space $(\\Omega,d)$ with generator $\\mathcal{L} \\colon \\mathcal{B}(\\Omega) \\to \\mathcal{B}(\\Omega)$, where $\\mathcal{B}(\\Omega)$ is the Banach space \n\n$\\mathcal{B}(\\Omega) = \\{ f \\colon \\Omega \\to \\mathbb{R} : \\|f\\|_{Lip}+ \\|f\\|_\\infty < \\infty\\}$. (It doesn't really matter what the Banach space is)\n\nSuppose the chain has a unique invariant measure $\\mathbb{Q}$. Consider a perturbed Markov chain \n$X_n^\\epsilon$ with Markov operator $\\mathcal{L}_\\epsilon = \\mathcal{L} + \\epsilon \\Delta$, where $\\Delta({1}) \\equiv 0$ and $\\|{\\Delta}\\| \\leq 1$.\n\nSuppose that for $\\epsilon$ small enough, $\\mathcal{L}_\\epsilon$ has a unique invariant measure $\\mathbb{Q}_\\epsilon$. \n\n• Given that $\\mathcal{L}_\\epsilon$ is a compact operator from $\\mathcal{B}(\\Omega)$ to itself for $\\epsilon$ small enough, with spectral gap independent of $\\epsilon$, then for any test function $g\\in\\mathcal{B}(\\Omega)$, is\n\n$\\epsilon \\mapsto …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MetricSpace Ω] [CompactSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]\n      (L Δ : (BoundedLipschitz Ω →L[ℝ] BoundedLipschitz Ω)) (κ : ℝ → Kernel Ω Ω) (μ : ℝ → ProbabilityMeasure Ω),\n      Δ (constOne Ω) = 0 → ‖Δ‖ ≤ 1 →\n      (∃ r : ℝ, 0 ≤ r ∧ r < 1 ∧ ∀ᶠ ε in 𝓝 (0 : ℝ),\n        IsMarkovKernel (κ ε) ∧ ActsByKernel (L + ε • Δ) (κ ε) ∧\n        κ ε ∘ₘ (μ ε : Measure Ω) = (μ ε : Measure Ω) ∧\n        (∀ ν : ProbabilityMeasure Ω, κ ε ∘ₘ (ν : Measure Ω) = (ν : Measure Ω) → ν = μ ε) ∧\n        IsCompactOperator (L + ε • Δ : (BoundedLipschitz Ω →L[ℝ] BoundedLipschitz Ω)) ∧\n        HasGap (L + ε • Δ) (μ ε) r) →\n      ∀ g : BoundedLipschitz Ω, AnalyticAt ℝ (fun ε : ℝ => expectation (μ ε) g) 0",
+  "solution": {
+    "problem_id": "mo-107039",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-107039.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:07.532131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:09Z"
+}

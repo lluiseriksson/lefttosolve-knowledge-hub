@@ -1,0 +1,36 @@
+{
+  "id": "mo-139559",
+  "title": "iterated mutinomial and hitting time",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/139559",
+  "module": "OMAStatements.S_mo_139559",
+  "file": "statements/mo-139559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N,k \\geq 1$ be two integers and consider the following Markov chain on $[0,k\\times N]^k$. It starts at $X^0=(N, N, \\ldots, N)$ and $X^{n+1}$ is the realisation of a multinomial distribution with $kN$ trials and probability distribution $(X^n_1, \\ldots, X^n_k) / (kN)$. I am interested (for large $N \\gg 1$) in the expectation of first time when one of the coordinates of the Markov chain vanishes. A good upper bound would be great.\n\nA scaling argument should show that for any $\\epsilon>0$ it takes $O(N)$ steps for one of components to be of order $\\epsilon N$. But for one component to be zero, I believe that it should be of order $N \\ln(N)$.\n\nFor example, for $k=2$, the scaled process $Z^{(N)}_t = N^{-1} \\, X^{[Nt]}_1$ behaves (when away from $0$ or $1$) as the diffusion $dZ = \\sqrt{Z(1-Z)}\\,dW$ so that one can compute the expected hitting time of $0$ or $1$ by noticing that $t \\mapsto F(Z_t)-t$ is a martingale with $F(z) = z \\ln(z) + (1-z) \\ln(1-z)$. This approach does to seem to generalize well for the original Markov chain.",
+  "lean": "theorem main : ∀ k N : ℕ, 0 < k → 0 < N →\n    (k = 1 → expectedFirstLoss k N = ∞) ∧\n    (1 < k → expectedFirstLoss k N ≤ ((3 * k * N : ℕ) : ℝ≥0∞))",
+  "solution": {
+    "problem_id": "mo-139559",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-139559.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:12.387952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:00Z"
+}

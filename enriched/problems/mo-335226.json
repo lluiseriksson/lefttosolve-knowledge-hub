@@ -1,0 +1,36 @@
+{
+  "id": "mo-335226",
+  "title": "Smith normal form of conjugacy class actions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335226",
+  "module": "OMAStatements.S_mo_335226",
+  "file": "statements/mo-335226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was inspired by Smith Normal Form of a Cayley Graph of the Symmetric Group.\nLet $\\mathbb{Q}S_n$ denote the group algebra over $\\mathbb{Q}$ of the\nsymmetric group $S_n$. Identify a conjugacy class $K_\\lambda$ (where\n$\\lambda$ is a partition of $n$) with the sum of its elements in\n$\\mathbb{Q}S_n$. Let $Z_n$ denote the center of $\\mathbb{Q}S_n$, so a\n$\\mathbb{Q}$-basis for $Z_n$ consists of the sums $K_\\lambda$.\n$K_\\lambda$ acts on $Z_n$ by left multiplication. What is the Smith\nnormal form (SNF) over $\\mathbb{Z}$ of the matrix of this action with\nrespect to the basis $\\{K_\\mu\\}$?\n\nOf special interest is the case $\\lambda=(n)$, so $K_{(n)}$ is the\nclass (or sum) of $n$-cycles. There are $n$ nonzero diagonal elements\nof the SNF. (This is easy to see.) I have computed them up to\n$n=13$. The $k$th diagonal entry ($0\\leq k\\leq n-1$) is $k!$ times\na rational number with small numerator and denominator. The largest\ndiagonal entry is always $(n-1)!$. For instance,\nwhen $n=9$ the SNF is\n $$ 0!,\\ 2\\cdot 1!,\\ 2!,\\ \\frac 23 3!,\\ 4!,\\ 2\\cdot 5!,\\ \\frac 136!,\\\n 2\\cdot 7!,\\ 8!. $$\nWhen $n=12$ the SNF is\n $$ 0!,\\ 1!,\\ 2!,\\ \\frac 133!,\\ \\frac 124!,\\ 5!,\\ 2\\cdot 6!,\\\n 7!,\\ \\frac 128!,\\ …",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → Odd p →\n      ∃ M : Matrix (Nat.Partition p) (Nat.Partition p) ℤ,\n        IsActionMatrix (Nat.Partition.indiscrete p) M ∧\n        HasSmithNormalForm M (snfPrime p)) ∧\n    (∀ p : ℕ, p.Prime → Odd p →\n      ∃ M : Matrix (Nat.Partition (2 * p)) (Nat.Partition (2 * p)) ℤ,\n        IsActionMatrix (Nat.Partition.indiscrete (2 * p)) M ∧\n        HasSmithNormalForm M (snfTwicePrime p))",
+  "solution": {
+    "problem_id": "mo-335226",
+    "handle": "thechendev-tech",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175115#proofs/mo-335226.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:55:04.180034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:06Z"
+}

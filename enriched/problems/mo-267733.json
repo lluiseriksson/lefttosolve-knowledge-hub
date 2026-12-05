@@ -1,0 +1,36 @@
+{
+  "id": "mo-267733",
+  "title": "Completing vs Extending a field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/267733",
+  "module": "OMAStatements.S_mo_267733",
+  "file": "statements/mo-267733.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267733.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a field and a metric on it, consider the goal of completing it and extending it in order to get an algebraicly closed and complete field.\n\nHow should one proceed? Should one first complete it and then extend it, or the other way around? Why?\n\nExample: in $\\mathbb{Q}$ with the absolute value metric, the best way to go is to complete it to $\\mathbb{R}$ and then extend it to $\\mathbb{C}$. If we do it in the other way, one ends up infinitely extending $\\mathbb{Q}$ with non-algebraic reals. Is it expected that completing first is the best strategy?\n\nExample: in $\\mathbb{Q}$ with the $p$-adic metric, one complete it to $\\mathbb{Q}_p$, extend it infinitely many times to $\\bar{\\mathbb{Q}}_p$ and then complete it again to $\\Omega$. Is this the best strategy?",
+  "lean": "theorem main : ∀ (F A : Type*) [NormedField F] [NormedField A] [NormedAlgebra F A]\n    [IsAlgClosure F A],\n    CompleteSpace (UniformSpace.Completion A) ∧ IsAlgClosed (UniformSpace.Completion A) ∧\n    Isometry (fun x : F => ((algebraMap F A x : A) : UniformSpace.Completion A))",
+  "solution": {
+    "problem_id": "mo-267733",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175051#proofs/mo-267733.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:51:52.204455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:11Z"
+}

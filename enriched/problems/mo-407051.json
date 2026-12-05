@@ -1,0 +1,36 @@
+{
+  "id": "mo-407051",
+  "title": "Automorphism groups of symmetric graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407051",
+  "module": "OMAStatements.S_mo_407051",
+  "file": "statements/mo-407051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Which groups can occur as automorphism groups of arc-transitive graphs?",
+  "lean": "theorem main : ∀ (G : Type u) [Group G],\n    (∃ (V : Type u) (A : SimpleGraph V), arcTransitive A ∧ Nonempty (G ≃* autos A)) ↔\n    ∃ (S : Type u) (_ : S ↪ Bool × G) (ρ : G →* Equiv.Perm S), Function.Injective ρ ∧\n      ∃ O : Set (S × S),\n        (O = ∅ ∨ ∃ a b : S, a ≠ b ∧ O = Set.range (fun g : G => (ρ g a,ρ g b))) ∧\n        (∀ x y : S, (x,y) ∈ O ↔ (y,x) ∈ O) ∧\n        ∀ σ : Equiv.Perm S, σ ∈ ρ.range ↔ ∀ x y : S, (σ x,σ y) ∈ O ↔ (x,y) ∈ O",
+  "solution": {
+    "problem_id": "mo-407051",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175171#proofs/mo-407051.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:58:08.697654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:00:59Z"
+}

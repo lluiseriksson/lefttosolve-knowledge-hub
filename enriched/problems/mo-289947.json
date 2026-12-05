@@ -1,0 +1,36 @@
+{
+  "id": "mo-289947",
+  "title": "Calculating Wasserstein's distance between an empirical distribution and a combination of normal distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289947",
+  "module": "OMAStatements.S_mo_289947",
+  "file": "statements/mo-289947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context of the problem\n\nLet $\\xi$ be a random variable (with real value) with support $\\Xi=\\mathbb{R}$ and $\\xi_{1},\\ldots,\\xi_{N}$ be a sample of $\\xi$. We consider the empirical probability \n$$\\widehat{\\mathbb{P}}_{N}:=\\frac{1}{N}\\sum_{i=1}^{N}\\delta_{\\xi_{i}}.$$\n\nFor each $\\alpha\\geq 0$ we consider the density function\n$$g_{\\alpha}(\\xi):=\\frac{1}{N\\alpha}\\sum_{i=1}^{N}\\mathcal{K}\\left(\\frac{\\xi_{i}-\\xi}{\\alpha}\\right)$$\nwhere $\\mathcal{K}$ is any density function, for example a Standard Normal. Note that $g_{\\alpha}$ determines the probability\n\n$$\\mathbb{Q}_{\\alpha}(A)=\\int_{A}g_{\\alpha}(\\xi)m(d\\xi)$$\nwhere $m$ is the Lebesgue measure in $\\mathbb{R}$ and $A$ is any measurable set. From this we can infer that for any measurable function $\\Psi$\n$$\\int_{\\mathbb{R}}\\Psi(\\xi)\\mathbb{Q}(d\\xi)=\\int_{\\mathbb{R}}\\Psi(\\xi)g_{\\alpha}(\\xi)m(d\\xi).$$\n[I am not sure if the latter is correct in general, clearly for simple functions if it is valid.]\n\n Definition (Wasserstein distance) The Wasserstein distance $W_{p}(\\mu,\\nu)$ between $\\mu,\\nu\\in\\mathcal{P}_{p}(\\Xi)$ is defined by\n …",
+  "lean": "theorem main : ∀ (n : ℕ) (a : Sample n) (p x h penalty : ℝ), 1 ≤ p → 0 < h → 0 ≤ penalty →\n    (∀ α : ℝ, 0 ≤ α → transport p (mix a 0) (mix a α) = numerical p a α) ∧\n    (⨆ α : {b : ℝ // 0 ≤ b}, (∫ y, intervalTest x h y ∂(mix a α.val)) -\n      penalty * transport p (mix a 0) (mix a α.val)) =\n    ⨆ α : {b : ℝ // 0 ≤ b}, quad a α.val (intervalTest x h) - penalty * numerical p a α.val",
+  "solution": {
+    "problem_id": "mo-289947",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175171#proofs/mo-289947.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:58:06.652745+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:02Z"
+}

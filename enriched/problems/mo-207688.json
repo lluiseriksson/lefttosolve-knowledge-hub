@@ -1,0 +1,36 @@
+{
+  "id": "mo-207688",
+  "title": "Sequences of transition probability measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/207688",
+  "module": "OMAStatements.S_mo_207688",
+  "file": "statements/mo-207688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $X$ and $Y$ are compact metric spaces. A Borel probability measure $\\mu$ on $X\\times Y$ satisfies\n$$\n\\mu(A\\times B)=\\int_A\\mu(B|x)\\mu_X(dx),\n$$\nfor $A$ and $B$ Borel sets in $X$ and $Y$ respectively, where $\\mu(\\cdot|x)$ is a transition probability measure, i.e., a measurable map $x\\mapsto\\mu(\\cdot|x)$ from $X$ to the set of Borel probability measures on $Y$ (with the topology of weak convergence of measures) and where $\\mu_X$ is the marginal of $\\mu$ on $X$. The transition measure $\\mu(\\cdot|x)$ is continuous if the map $x\\mapsto\\mu(\\cdot|x)$ is continuous. Note that here the map $x\\mapsto\\mu(\\cdot|x)$ is a map between compact metric spaces.\n\nNow suppose that $X=X_1\\times X_2$ and $Y=Y_1\\times Y_2$ ($X_1$, $X_2$, $Y_1$, $Y_2$ compact and metric). A transition probability measure $\\mu(\\cdot|x)$ is a product transition probability measure if $$\\mu(B_1\\times B_2|(x_1,x_2))=\\mu_1(B_1|x_1)\\mu_2(B_2|x_2)$$ for $B_1$ and $B_2$ Borel subsets of $Y_1$ and $Y_2$ respectively, where $\\mu_1(\\cdot|x_1)$ is a transition probability measure with source $X_1$ (with its Borel sets) and target $Y_1$ (with its Borel sets) and $\\mu_2(\\cdot|x_2)$ is a transition probability measure with …",
+  "lean": "theorem main :\n    ∀ (X₁ X₂ Y₁ Y₂ : Type) [MetricSpace X₁] [CompactSpace X₁]\n      [MetricSpace X₂] [CompactSpace X₂] [MetricSpace Y₁] [CompactSpace Y₁]\n      [MetricSpace Y₂] [CompactSpace Y₂] [MeasurableSpace Y₁] [BorelSpace Y₁]\n      [MeasurableSpace Y₂] [BorelSpace Y₂]\n      (μ : ℕ → ProductKernel X₁ X₂ Y₁ Y₂)\n      (ν : C(X₁ × X₂, ProbabilityMeasure (Y₁ × Y₂))),\n      (∀ g : C(Y₁ × Y₂, ℝ),\n        TendstoUniformly\n          (fun (n : ℕ) (x : X₁ × X₂) =>\n            ((n : ℝ) + 1)⁻¹ * ∑ i ∈ Finset.range (n + 1),\n              ∫ y, g y ∂((μ i).val x : Measure (Y₁ × Y₂)))\n          (fun x => ∫ y, g y ∂(ν x : Measure (Y₁ × Y₂))) atTop) →\n      letI : MeasurableSpace (ProductKernel X₁ X₂ Y₁ Y₂) := borel _\n      ∃ ρ : ProbabilityMeasure (ProductKernel X₁ X₂ Y₁ Y₂),\n        ∀ (x : X₁ × X₂) (B : Set (Y₁ × Y₂)), MeasurableSet B →\n          (ν x : Measure (Y₁ × Y₂)) B =\n            ∫⁻ K : ProductKernel X₁ X₂ Y₁ Y₂, (K.val x : Measure (Y₁ × Y₂)) B\n              ∂(ρ : Measure (ProductKernel X₁ X₂ Y₁ Y₂))",
+  "solution": {
+    "problem_id": "mo-207688",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175057#proofs/mo-207688.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:53:16.148565+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:01:09Z"
+}
