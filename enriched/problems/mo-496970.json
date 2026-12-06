@@ -1,0 +1,36 @@
+{
+  "id": "mo-496970",
+  "title": "Turning a bound on holomorphic integrals into a more useful bound",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496970",
+  "module": "OMAStatements.S_mo_496970",
+  "file": "statements/mo-496970.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496970.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For two sequences $0 \\leq a_1, \\leq ... \\leq a_n \\leq 1$ and $0 \\leq b_1 \\leq ... \\leq b_n \\leq 1$ assume we have a bound of the form\n\\begin{align*}\n & \\bigg| \\frac{1}{n} \\sum\\limits_{j=1}^n f(a_j) - \\frac{1}{n} \\sum\\limits_{j=1}^n f(b_j) \\bigg| \\leq C \\frac{||f||_U}{n} \\tag{1}\n\\end{align*}\nfor all holomorphic functions $f : U := B_2^{\\mathbb{C}}(0) \\rightarrow \\mathbb{C}$.\n\nQuestion: Is there a more direct distance $d\\big((a_j)_{l \\leq n},(b_j)_{j \\leq n}\\big)$ between the two sequences that we can bound with a term that goes to zero with $n \\to \\infty$ (faster than logarithmically)?\n\nExample: If we had (1) for all Lipschitz-functions $f : U \\rightarrow \\mathbb{C}$ with Lipschitz-constant $\\leq 1$, then one could use the Kantorovic-Rubinstein duality to bound the Wasserstein-1 distance $\\frac{1}{n} \\sum\\limits_{j=1}^n |a_j-b_j|$ by $\\frac{C'}{n}$. Unfortunately, with (1) for holomorphic functions, I can by (holomorphic) kernel smoothing of Lipschitz-functions only find a bound of the form $\\frac{C'}{\\sqrt{\\log(n)}}$ for the Wasserstein-1 distance.\n\nAny help is much appreciated!\n\nEdit: A large part of the problem is that I can't shrink $U$ to be closer around $[0,1]$. Thus, a …",
+  "lean": "theorem main :\n    (∀ μ ν, 0 ≤ fourierDist μ ν) ∧\n    (∀ μ ν, fourierDist μ ν = 0 ↔ μ = ν) ∧\n    (∀ μ ν, fourierDist μ ν = fourierDist ν μ) ∧\n    (∀ μ ν ξ, fourierDist μ ξ ≤ fourierDist μ ν + fourierDist ν ξ) ∧\n    (∀ (n : ℕ) (C : ℝ) (μ ν : ProbabilityMeasure ℝ), 0 < n → 0 ≤ C →\n      (μ : Measure ℝ) (Set.Icc 0 1) = 1 → (ν : Measure ℝ) (Set.Icc 0 1) = 1 →\n      TestBound (C / n) μ ν → fourierDist μ ν ≤ C / n)",
+  "solution": {
+    "problem_id": "mo-496970",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209350",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:47:32.270543+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:30Z"
+}

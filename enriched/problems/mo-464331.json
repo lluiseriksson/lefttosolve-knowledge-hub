@@ -1,0 +1,36 @@
+{
+  "id": "mo-464331",
+  "title": "When is the closure of a manifold a manifold with boundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/464331",
+  "module": "OMAStatements.S_mo_464331",
+  "file": "statements/mo-464331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for conditions that ensure the closure of an embedded manifold is a manifold with boundary.\n\nThe specific case I'm interested is as follows. Consider an oriented $C^1$ surface ${\\cal S}$ in $\\Bbb R^3$ such that its closure is known to be a $C^0$ surface with boundary. Moreover, suppose we know that the normal to ${\\cal S}$ has a continuous extension to the closure. Does this imply that the closure is a $C^1$ manifold with boundary?",
+  "lean": "theorem main :\n    ∀ (S : Set (EuclideanSpace ℝ (Fin 3))) (ν : S → EuclideanSpace ℝ (Fin 3)),\n      S.Nonempty →\n      IsConnected S →\n      IsOrientedC1Surface S ν →\n      IsEmbeddedC0SurfaceWithBoundary (closure S) →\n      (∃ νExt : closure S → EuclideanSpace ℝ (Fin 3),\n        Continuous νExt ∧ ∀ p : S, νExt ⟨p.1, subset_closure p.2⟩ = ν p) →\n      IsEmbeddedC1SurfaceWithBoundary (closure S)",
+  "solution": {
+    "problem_id": "mo-464331",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209399",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:20Z"
+}

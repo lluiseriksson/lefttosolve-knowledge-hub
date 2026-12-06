@@ -1,0 +1,36 @@
+{
+  "id": "mo-322058",
+  "title": "Counter example to lifting contractibility of a topological space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/322058",
+  "module": "OMAStatements.S_mo_322058",
+  "file": "statements/mo-322058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a simple example of an open proper continuous map between topological spaces $\\varphi:X\\to Y$ such that :\n\n• $Y$ is contractible and locally contractible ;\n\n• for any $y\\in Y$, $\\varphi^{-1}(\\{y\\})$ is contractible ;\n\n• $X$ is not contractible.\n\nI have an example which is a little bit complicated but I wonder if there exists a simple one.",
+  "lean": "theorem main :\n    Continuous phi ∧ IsOpenMap phi ∧ IsProperMap phi ∧\n    ContractibleSpace Prop ∧ LocallyContractibleSpace Prop ∧\n    StronglyLocallyContractibleSpace Prop ∧\n    (∀ y : Prop, ContractibleSpace (phi ⁻¹' {y})) ∧\n    ¬ ContractibleSpace Pt",
+  "solution": {
+    "problem_id": "mo-322058",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207419",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:19Z"
+}

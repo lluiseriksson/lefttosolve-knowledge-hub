@@ -1,0 +1,37 @@
+{
+  "id": "mo-289993",
+  "title": "Is there an explicit version of Morse Lemma used in stationary phase method?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289993",
+  "module": "OMAStatements.S_mo_289993",
+  "file": "statements/mo-289993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the proof of the stationary phase method (at least the one I have seen) Morse lemma shows up, which states: Let $g:\\mathbb R^n\\to \\mathbb R$ be a function of class $C^\\infty$ for which $0$ is a non-degenerate critical point ($\\nabla g (0) =0$ and the Hessian at $0$ has trivial kernel). Then there exists a neighbourhood $U$ of $0$ and a $C^\\infty$\ndiffeomorphism\n$$\n\\varphi = (x_1, \\ldots , x_n): U \\to V \\subset \\mathbb R^n\\, ,\n$$\nwith $\\varphi (0)=0$ and such that the map $\\tilde{g} = g\\circ \\varphi^{-1}$ (namely $\\varphi$ in the \"$x$-coordinates\") takes the form $\\tilde{g} (x) = g(0)- x_1^2 - \\ldots - x_\\lambda^2 + x_{\\lambda+1}^2 + \\ldots + x_n^2$. \n\nFix $\\varepsilon>0$. I was wondering what information is necessary in order to guarantee that $U$ contains an $\\varepsilon$-box around $\\mathbf{0}$ ? Any comments or references are appreciated. Thank you.",
+  "lean": "theorem main : ∀ (ε : ℝ) (hε : 0 < ε),\n    ∃ a x : ℝ, 0 < x ∧ x < ε ∧\n      HasDerivAt (fun z : ℝ => z^2-a*z^3) 0 0 ∧\n      HasDerivAt (fun z : ℝ => z^2-a*z^3) 0 x ∧\n      HasDerivAt (fun z : ℝ => 2*z-3*a*z^2) 2 0",
+  "solution": {
+    "problem_id": "mo-289993",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209250",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:24Z"
+}

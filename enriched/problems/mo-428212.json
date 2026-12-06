@@ -1,0 +1,37 @@
+{
+  "id": "mo-428212",
+  "title": "Perfect matching decomposition algorithm for bipartite regular graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/428212",
+  "module": "OMAStatements.S_mo_428212",
+  "file": "statements/mo-428212.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428212.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a well-known result that a bipartite graph can be decomposed into edge-disjoint perfect matchings if and only if it is regular. Now here comes the question. Given a bipartite regular graph, is there a polynomial-time algorithm to find such a decomposition into edge-disjoint perfect matchings? If this bipartite regular graph is also vertex-transitive, is it easier to find such a decomposition?",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Colorable 2 →\n      ((∃ d : ℕ, G.IsRegularOfDegree d) ↔\n        ∃ (k : ℕ) (M : Fin k → G.Subgraph), (∀ i, (M i).IsPerfectMatching) ∧\n          ∀ u v, G.Adj u v → ∃! i, (M i).Adj u v)",
+  "solution": {
+    "problem_id": "mo-428212",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18696#proofs/mo-428212.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:49:35.032584+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.11325",
+  "title": "A Chain- and Diagram-Level Semantics for Morphological Calculus Refinement, monodromy, and bivector orbit decompositions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.11325",
+  "module": "OMAStatements.S_arxiv_2608_11325",
+  "file": "statements/arxiv-2608.11325.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.11325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There the correction polynomial has nonnegative coefficients, while compatibility of the face attachments remains open.\n\nMorphological calculus represents decompositions of geometric objects by polynomial-like expressions in a symbol for the real line, but scalar operations suppress the incidence and attachment maps needed to reconstruct the space. We formulate a finite semantics using script chain complexes. The cell-count polynomial satisfies $$ \\mathcal M_S(t)=\\mathcal P_{S,\\mathbb K}(t)+(1+t)\\mathcal B_{S,\\mathbb K}(t), $$ where $\\mathcal P$ is the Poincar'e polynomial and $\\mathcal B$ records boundary ranks. Over $\\mathbb Z$, Smith labels separate unit pairs, representing refinement overhead, from non-unit pairs carrying torsion. We distinguish Cartesian products from bundles, derive the monodromy defect for mapping tori, and replace scalar gluing by a finite bar construction. Mapping cones, joins, and double mapping cylinders arise as reduced models. We apply the construction to bivector discrepancies in Sommen's calculations. In dimension four, Hodge decomposition identifies the unit bivector sphere with $S^2*S^2$; the angular excess is a contractible relative complex from inserting the rank-two midpoint. In dimension five, the $SO(5)$-action on $S(Λ^2\\mathbb R^5)=S^9$ has principal orbit $SO(5)/T^2$ and singular orbits …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (C : ℕ → Type) [∀ k, AddCommGroup (C k)]\r\n    [∀ k, Module K (C k)] [∀ k, Module.Finite K (C k)] (d : ∀ k, C (k + 1) →ₗ[K] C k)\r\n    (_ : ∀ k, d k ∘ₗ d (k + 1) = 0) (n : ℕ) (_ : ∀ k, n < k → Subsingleton (C k)),\r\n    (∀ k, Module.finrank K (C k) = Module.finrank K (H C d k) + r C d k + r C d (k + 1)) ∧\r\n    (∑ k ∈ Finset.range (n + 1), (Module.finrank K (C k) : ℤ[X]) * X ^ k =\r\n      ∑ k ∈ Finset.range (n + 1), (Module.finrank K (H C d k) : ℤ[X]) * X ^ k +\r\n        (1 + X) * ∑ k ∈ Finset.range (n + 1), (r C d (k + 1) : ℤ[X]) * X ^ k) ∧\r\n    (∑ k ∈ Finset.range (n + 1), (Module.finrank K (C k) : ℤ) * (-1) ^ k =\r\n      ∑ k ∈ Finset.range (n + 1), (Module.finrank K (H C d k) : ℤ) * (-1) ^ k)",
+  "solution": {
+    "problem_id": "arxiv-2608.11325",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209370",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T13:56:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:16Z"
+}

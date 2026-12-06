@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1807.08610",
+  "title": "On walks avoiding a quadrant",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1807.08610",
+  "module": "OMAStatements.S_arxiv_1807_08610",
+  "file": "statements/arxiv-1807.08610.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1807.08610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Such systems of functional equations also appear in queueing theory with the famous Join-the-Shortest-Queue model, which is still an open problem in the non-symmetric case.\n\nTwo-dimensional (random) walks in cones are very natural both in combinatorics and probability theory: they are interesting for themselves and also because they are strongly related to other discrete structures. While walks restricted to the first quadrant have been studied a lot, the case of planar, non-convex cones---equivalent to the three-quarter plane after a linear transform---has been approached only recently. In this article we develop an analytic approach to the case of walks in three quadrants. The advantage of this method is to provide uniform treatment in the study of models corresponding to different step sets. After splitting the three quadrants in two symmetric convex cones, the method is composed of three main steps: write a system of functional equations satisfied by the counting generating function, which may be simplified into one single equation under symmetry conditions; transform the functional equation into a boundary value problem; and finally solve this problem, using a concept of anti-Tutte's invariant. The result is a contour-integral expression for the generating function. Such systems of functional equations also appear in …",
+  "lean": "theorem main : ∀ (S : Steps) (x y : ℤ),\n    (2 * lower (walks S 0) x y + diag (walks S 0) x y =\n      if x = 0 ∧ y = 0 then 1 else 0) ∧\n    ∀ n : ℕ, let f := walks S n\n      2 * lower (walks S (n+1)) x y + diag (walks S (n+1)) x y =\n        flag S.ne * (2 * lower f (x-1) (y-1) + diag f (x-1) (y-1)) +\n        flag S.sw * (2 * lower f (x+1) (y+1) + diag f (x+1) (y+1) -\n          2 * axis f (x+1) (y+1) - origin f (x+1) (y+1)) +\n        2 * flag S.en * (lower f (x-1) y + lower f x (y-1) + diag f (x-1) y) +\n        2 * flag S.ws * (lower f (x+1) y + lower f x (y+1) + diag f x (y+1) -\n          axis f (x+1) y)",
+  "solution": {
+    "problem_id": "arxiv-1807.08610",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209329",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T13:47:32.7532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:27Z"
+}

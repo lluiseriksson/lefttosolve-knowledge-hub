@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.06045",
+  "title": "On Takeuchi's correspondence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.06045",
+  "module": "OMAStatements.S_arxiv_2501_06045",
+  "file": "statements/arxiv-2501.06045.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.06045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This study was motivated by several questions which remain open.\n\nIn this paper we review the Takeuchi correspondence between right coideal subalgebras and left $H$-module factor coalgebras of a Hopf algebra with bijective antipode. We are especially interested to describe the situation when the faithfulness assumption in the conditions of flatness and coflatness is dropped. This study was motivated by several questions which remain open.",
+  "lean": "theorem main : ∀ {k H C : Type*} [Field k] [Ring H] [HopfAlgebra k H]\n    [AddCommGroup C] [Module k C] [Coalgebra k C]\n    (_ : Function.Bijective (HopfAlgebra.antipode k : H →ₗ[k] H))\n    (π : H →ₗc[k] C) (_ : Function.Surjective π) (A B : Submodule k H)\n    (_ : ∀ x ∈ A, comul (R := k) x ∈ LinearMap.range (A.subtype.rTensor H))\n    (_ : ∀ x ∈ B, comul (R := k) x ∈ LinearMap.range (B.subtype.lTensor H)),\n    let L := ∀ x ∈ A, π.toLinearMap.rTensor H (comul x) = π 1 ⊗ₜ[k] x\n    let R := ∀ x ∈ B, π.toLinearMap.lTensor H (comul x) = x ⊗ₜ[k] π 1\n    (L ↔ ∀ x ∈ A, π x = counit (R := k) x • π 1) ∧\n    (R ↔ ∀ x ∈ B, π x = counit (R := k) x • π 1) ∧\n    (1 ∈ A → (L ↔ A ⊓ LinearMap.ker (counit (R := k)) ≤ LinearMap.ker π.toLinearMap)) ∧\n    (1 ∈ B → (R ↔ B ⊓ LinearMap.ker (counit (R := k)) ≤ LinearMap.ker π.toLinearMap))",
+  "solution": {
+    "problem_id": "arxiv-2501.06045",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209322",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T13:47:32.300196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:29Z"
+}

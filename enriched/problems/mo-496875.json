@@ -1,0 +1,37 @@
+{
+  "id": "mo-496875",
+  "title": "Complexity of the clause fragment of propositional Łukasiewicz logic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/496875",
+  "module": "OMAStatements.S_mo_496875",
+  "file": "statements/mo-496875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclaimer: this is a repost of a MS question with the same title — https://math.stackexchange.com/questions/5072398/complexity-of-the-clause-fragment-of-%c5%81ukasiewicz-logic\n\nPeople who know the semantics of Łukasiewicz logic may skip to the ‘the question proper’ part of the description.\n\nA reminder on the semantics of Ł\n\nVariables are evaluated over $[0,1]$; there are three connectives: $\\neg$, $\\odot$, and $\\oplus$ defined as follows:\n\n$$v(\\neg\\phi)=1-v(\\phi)\\quad v(\\phi\\odot\\chi)=\\max(0,v(\\phi)+v(\\chi)-1)\\quad v(\\phi\\oplus\\chi)=\\min(1,v(\\phi)+v(\\chi))$$\n\nA formula $\\phi$ is $1$-satisfiable when there is a valuation $v$ s.t. $v(\\phi)=1$. A formula $\\phi$ is positively satisfiable when $v(\\phi)>0$ for some $v$.\n\nA prelude to the question\n\nAs usual, literals are propositional variables and their negations, and $\\oplus$-clauses are literals joined with $\\oplus$. We know that $1$-satisfiability of sets of $\\oplus$-clauses (i.e., whether there is a valuation where every clause has value $1$) can be checked in polynomial time. Indeed, we just transform every clause\n\n$$\\bigoplus\\limits^m_{i=1}p_i\\oplus\\bigoplus\\limits^n_{j=1}\\neg …",
+  "lean": "theorem main :\n    ∀ {V : Type} {r : ℕ} (cs : Fin r → Clause V),\n      IsPositivelySatisfiable cs ↔ HasLinearSystemSolution cs",
+  "solution": {
+    "problem_id": "mo-496875",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209295",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:52:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:07Z"
+}

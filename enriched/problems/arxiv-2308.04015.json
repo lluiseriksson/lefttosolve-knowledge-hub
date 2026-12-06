@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.04015",
+  "title": "Integration on complex Grassmannians, deformed monotone Hurwitz numbers, and interlacing phenomena",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.04015",
+  "module": "OMAStatements.S_arxiv_2308_04015",
+  "file": "statements/arxiv-2308.04015.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.04015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, we conjecture on the basis of overwhelming empirical evidence that the deformed monotone Hurwitz numbers are real-rooted polynomials whose roots satisfy remarkable interlacing phenomena. As a further case study, we consider a weighted enumeration of dessins d'enfant and conjecture that the resulting polynomials are also real-rooted and satisfy analogous interlacing properties.\n\nWe introduce a family of polynomials, which arise in three distinct ways: in the large $N$ expansion of a matrix integral, as a weighted enumeration of factorisations of permutations, and via the topological recursion. More explicitly, we interpret the complex Grassmannian $\\mathrm{Gr}(M,N)$ as the space of $N \\times N$ idempotent Hermitian matrices of rank $M$ and develop a Weingarten calculus to integrate products of matrix elements over it. In the regime of large $N$ and fixed ratio $\\frac{M}{N}$, such integrals have expansions whose coefficients count factorisations of permutations into monotone sequences of transpositions, with each sequence weighted by a monomial in $t = 1 - \\frac{N}{M}$. This gives rise to the desired polynomials, which specialise to the monotone Hurwitz numbers when $t = 1$. These so-called deformed monotone Hurwitz numbers satisfy a cut-and-join recursion, a one-point recursion, and the topological recursion. …",
+  "lean": "theorem main : ∀ (g n : ℕ) (μ : Fin n → ℕ),\n    1 ≤ n → (∀ i, 1 ≤ μ i) →\n    ∀ σ : Equiv.Perm (Fin (edgeCount μ)), allCycleLengths σ = faceLengths μ →\n      RealRooted (hurwitz g μ σ) ∧ RealRooted (dessin g μ σ) ∧\n      ∀ (i : Fin n) (τ : Equiv.Perm (Fin (edgeCount (inc μ i)))),\n        allCycleLengths τ = faceLengths (inc μ i) →\n        Interlaces (hurwitz g μ σ) (hurwitz g (inc μ i) τ) ∧\n        Interlaces (dessin g μ σ) (dessin g (inc μ i) τ)",
+  "solution": {
+    "problem_id": "arxiv-2308.04015",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209384",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T13:52:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:05Z"
+}

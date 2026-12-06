@@ -1,0 +1,37 @@
+{
+  "id": "mo-316726",
+  "title": "Length 2 modules over finite dimensional algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316726",
+  "module": "OMAStatements.S_mo_316726",
+  "file": "statements/mo-316726.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316726.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finite dimensional algebra $A$ over an infinite field and two simple modules $S,T$.\n\n Question 1: Is there a useful (homological/computational) crtierion to decide when there are infinitely many length 2 indecomposable modules $M$ that are appear as an extension of $S,T$? Can one read this off somehow by knowing $Ext_A^1(T,S)$ as a vector space, possibly with some extra structure?\n\nSo this means we have an exact sequence $0 \\rightarrow S \\rightarrow M \\rightarrow T \\rightarrow 0$ or equivalently $M$ is indecomposable of length 2 with socle $S$ and top $T$.\n\n Question 2: Which quiver algebras have only finitely many two-dimensional indecomposable modules?",
+  "lean": "theorem main :\n    (∀ l m : ℂ, (∃ u v : ℂ, u ≠ 0 ∧ v ≠ 0 ∧ v = u ∧ v * l = m * u) ↔ l = m) ∧\n    (∀ l u v : ℂ, v = u → v * l = l * u → u ^ 2 = u → v ^ 2 = v →\n      (u = 0 ∧ v = 0) ∨ (u = 1 ∧ v = 1))",
+  "solution": {
+    "problem_id": "mo-316726",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209315",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:52:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:27Z"
+}

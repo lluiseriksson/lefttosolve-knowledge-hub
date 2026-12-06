@@ -1,0 +1,36 @@
+{
+  "id": "mo-343255",
+  "title": "Continuous map on the simplex (applicable to fair division)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/343255",
+  "module": "OMAStatements.S_mo_343255",
+  "file": "statements/mo-343255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g$ be a continuous function from the unit simplex $D(n)$ (with $n$ vertices) into itself, that leaves invariant its vertices, and such that $g$ is not onto: to fix ideas say that $g(D(n))$ does not contain $e=((1/n),(1/n),...,(1/n))$.\n\nI believe that g cannot satisfy the following symmetry property: \n\nLet $F_{i}$ be the face of $D(n)$ where the $i$-th coordinate is zero; and $s^{ij}$ be the permutation of $[n]$ exchanging $i$ and $j$. Then $g$ commutes with $s^{ij}$ on $F_{i}\\cup F_{j}: g(s^{ij}(x))=s^{ij}(g(x))$.\n\nThis is trivial for $n=2$ and easy for $n=3$. By the symmetry assumption, the winding number in $D(3)$ of the image by $g$ of $F_{i}$ (viewed as a path between two vertices, taken clock-wise) with respect to $e$ does not depend on $i$, and is equal to $1/3+k$ (even though not all three symmetries are rotations). Hence, the image by g of $\\Delta (3)$, the frontier of $D(3)$ viewed as a circular path, has a non zero winding number. This is impossible because $\\Delta (3)$ is contractible in $D(3)$ whereas its image is not, as it avoids $e$. \n For higher dimensions, the notion of a winding number is more complicated and may or may not help; perhaps an argument can be …",
+  "lean": "theorem main :\n    ∀ n : ℕ, ¬ ∃ g : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin n),\n      Continuous g ∧\n      (∀ (i : Fin n) (x : stdSimplex ℝ (Fin n)), x.1 = Pi.single i 1 → g x = x) ∧\n      ¬ Function.Surjective g ∧\n      (∀ (i j : Fin n) (x y : stdSimplex ℝ (Fin n)),\n        (x.1 i = 0 ∨ x.1 j = 0) →\n        y.1 = x.1 ∘ Equiv.swap i j →\n        (g y).1 = (g x).1 ∘ Equiv.swap i j)",
+  "solution": {
+    "problem_id": "mo-343255",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209407",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:21Z"
+}

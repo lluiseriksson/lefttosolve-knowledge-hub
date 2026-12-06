@@ -1,0 +1,101 @@
+{
+  "id": "opg-stable-set-meeting-all-longest-directed-paths",
+  "title": "Stable set meeting all longest directed paths.",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 78,
+  "ref": "https://www.openproblemgarden.org/op/stable_set_meeting_all_longest_directed_paths",
+  "module": "OMAStatements.S_opg_stable_set_meeting_all_longest_directed_paths",
+  "file": "statements/opg-stable-set-meeting-all-longest-directed-paths.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-stable-set-meeting-all-longest-directed-paths.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ {V : Type*} [Finite V] (D : Digraph V), (∀ v, ¬ D.Adj v v) →\n      ∃ S : Set V, S.Pairwise (fun u v => ¬ D.Adj u v) ∧\n        ∀ (n : ℕ) (p : Fin (n + 1) → V), IsDirectedPath D p →\n          (∀ (m : ℕ) (q : Fin (m + 1) → V), IsDirectedPath D q → m ≤ n) →\n          ∃ i, p i ∈ S",
+  "solution": {
+    "problem_id": "opg-stable-set-meeting-all-longest-directed-paths",
+    "handle": "ChimdinduDenalexOrakwue",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209344",
+    "points": 78,
+    "contributors": null,
+    "created_at": "2026-12-06T13:47:32.688512+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)),\n    4 ≤ N →\n    (∀ v, ¬ D.Adj v v) →\n    (∀ u v, Relation.ReflTransGen D.Adj u v) →\n    (∀ v : Fin N, ∃ (n : ℕ) (p : Fin (n + 1) → Fin N),\n      IsDirectedPath D p ∧\n      (∀ (m : ℕ) (q : Fin (m + 1) → Fin N"
+    },
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)),\n    4 ≤ N →\n    (∀ v, ¬ D.Adj v v) →\n    (∀ u v, Relation.ReflTransGen D.Adj u v) →\n    (∀ v : Fin N, ∃ (n : ℕ) (p : Fin (n + 1) → Fin N),\n      IsDirectedPath D p ∧\n      (∀ (m : ℕ) (q : Fin (m + 1) → Fin N"
+    },
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)), (∀ v, ¬ D.Adj v v) →\n    (∀ u v, ¬ (D.Adj u v ∧ D.Adj v u)) →\n    (∃ v, ReflTransGen\n      (fun p q : Fin N × Bool => D.Adj p.1 q.1 ∧ q.2 = !p.2) (v, false) (v, true)) →\n    (∀ S : Set (Fin N), S.Pairwise (f"
+    },
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)), (∀ v, ¬ D.Adj v v) →\n    (∃ u v, D.Adj u v ∧ D.Adj v u) →\n    (∃ v, ReflTransGen\n      (fun p q : Fin N × Bool => D.Adj p.1 q.1 ∧ q.2 = !p.2) (v, false) (v, true)) →\n    (∀ S : Set (Fin N), S.Pairwise (fun u"
+    },
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)),\n    4 ≤ N →\n    (∀ v, ¬ D.Adj v v) →\n    (∀ u v, Relation.ReflTransGen D.Adj u v) →\n    (∀ v : Fin N, ∃ (n : ℕ) (p : Fin (n + 1) → Fin N),\n      IsDirectedPath D p ∧\n      (∀ (m : ℕ) (q : Fin (m + 1) → Fin N"
+    },
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)),\n    4 ≤ N →\n    (∀ v, ¬ D.Adj v v) →\n    (∀ u v, Relation.EqvGen D.Adj u v) →\n    (¬ ∀ u v, Relation.ReflTransGen D.Adj u v) →\n    (∀ v : Fin N, ∃ (n : ℕ) (p : Fin (n + 1) → Fin N),\n      IsDirectedPath D p "
+    },
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)), (∀ v, ¬ Relation.TransGen D.Adj v v) →\n    ∃ S : Set (Fin N), S.Pairwise (fun u v => ¬ D.Adj u v) ∧\n      ∀ (n : ℕ) (p : Fin (n + 1) → Fin N), IsDirectedPath D p →\n        (∀ (m : ℕ) (q : Fin (m + 1) → Fin N"
+    },
+    {
+      "id": "opg-stable-set-meeting-all-longest-directed-paths.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ (N : ℕ) (D : Digraph (Fin N)), (∀ v, ¬ D.Adj v v) → (∃ v, Relation.TransGen D.Adj v v) →\n    ∃ S : Set (Fin N), S.Pairwise (fun u v => ¬ D.Adj u v) ∧\n      ∀ (n : ℕ) (p : Fin (n + 1) → Fin N), IsDirectedPath D p →\n        (∀ (m : ℕ) (q : "
+    }
+  ],
+  "enriched_utc": "2026-12-06T13:59:28Z"
+}

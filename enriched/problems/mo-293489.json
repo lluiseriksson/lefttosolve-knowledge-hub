@@ -1,0 +1,36 @@
+{
+  "id": "mo-293489",
+  "title": "Is this scheme an ind-variety?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293489",
+  "module": "OMAStatements.S_mo_293489",
+  "file": "statements/mo-293489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K_1\\subset K_2\\subset \\ldots$ be a tower of number fields, with $K_n$ of degree $2^n$. \n\nLet $$X := \\sqcup_{n=1}^\\infty Spec \\ K_n$$\n\nThis is a $\\mathbb{Q}$-scheme. The structure morphism is locally of finite type. Is $X$ naturally an ind-scheme over $\\mathbb{Q}$?",
+  "lean": "theorem main :\n    (∃ (K₀ : ℕ → Type) (_ : ∀ n, Field (K₀ n)) (_ : ∀ n, Algebra ℚ (K₀ n))\n        (_ : ∀ n, NumberField (K₀ n)),\n      Nonempty (∀ n, K₀ n →ₐ[ℚ] K₀ (n + 1)) ∧\n        ∀ n, Module.finrank ℚ (K₀ n) = 2 ^ (n + 1)) ∧\n    (∀ (K : ℕ → Type) [∀ n, Field (K n)] [∀ n, Algebra ℚ (K n)] [∀ n, NumberField (K n)],\n      (∀ n, K n →ₐ[ℚ] K (n + 1)) →\n      (∀ n, Module.finrank ℚ (K n) = 2 ^ (n + 1)) →\n      LocallyOfFiniteType (structHom K) ∧\n      ¬ QuasiCompact (structHom K) ∧\n      ¬ CompactSpace (disjScheme K) ∧\n      (∀ N : ℕ,\n        IsAffine (stageScheme K N) ∧\n        CompactSpace (stageScheme K N) ∧\n        QuasiCompact (stageHom K N) ∧\n        LocallyOfFiniteType (stageHom K N)) ∧\n      (∀ {m n : ℕ} (h : m ≤ n),\n        IsClosedImmersion ((stageDiagram K).map (homOfLE h)).left ∧\n        IsOpenImmersion ((stageDiagram K).map (homOfLE h)).left) ∧\n      (∀ N : ℕ,\n        IsClosedImmersion ((disjCocone K).ι.app N).left ∧\n        IsOpenImmersion ((disjCocone K).ι.app N).left) ∧\n      Nonempty (IsColimit (disjCocone K)) ∧\n      Nonempty (IsColimit ((Over.forget (Spec (.of ℚ))).mapCocone (disjCocone K))) ∧\n      ∀ (S : Over (Spec (.of ℚ))), CompactSpace S.left →\n        Nonempty (IsColimit ((coyoneda.obj (Opposite.op S)).mapCocone (disjCocone K))))",
+  "solution": {
+    "problem_id": "mo-293489",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209400",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:56:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:26Z"
+}

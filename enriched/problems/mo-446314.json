@@ -1,0 +1,36 @@
+{
+  "id": "mo-446314",
+  "title": "Stochastic domination and coupling of point processes with random intensity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446314",
+  "module": "OMAStatements.S_mo_446314",
+  "file": "statements/mo-446314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have two (regular) point processes $N, N^*$ on the half real line (but more general spaces welcome). I will characterize these by their conditional intensity function (which uniquely determines them---see Prop. 7.2.IV p.233 Daley & Vere-Jones, An intro to the theory of point processes. Vol. I). I interpret \"regular\" to mean that they don't explode and have finitely-many points on any finite interval, almost surely.\n\nThe conditional intensity function is $\\lambda(t)$ which is the instantaneous intensity at time $t$ conditioned on the history of the process up to that time. In other words, assume we know the point locations before time $t$, and just need to \"simulate\" the process forward in time from there.\n\nAssume that we have $\\lambda(t)\\leq\\lambda^*(t)$ for the conditional intensities of these two point processes, and for any $t$, when the realized histories are ordered with $N^*$ having a point wherever $N$ does. Since $\\lambda(0)\\leq\\lambda^*(0)$, I feel we can increment the processes forward in time a tad and $N^*$ should have a point first, and if $N$ has a point, then $N^*$ should also have a point. Of course, with each step forward, we are then including some …",
+  "lean": "theorem main :\n    (∀ (lower upper : Rates) (state : Pair) (marks : List Mark), state.1.Sublist state.2 →\n      ∀ j : ℕ, let result := (marks.take j).foldl (push lower upper) state\n        result.1.Sublist result.2 ∧\n        result.2 = ((marks.take j).map Prod.fst).reverse ++ state.2 ∧\n        (∀ t ∈ result.1, t ∈ ((marks.take j).map Prod.fst).reverse ++ state.2) ∧\n        ∀ p : ℝ → Bool, result.1.countP p ≤ result.2.countP p) ∧\n    (∀ (lower upper : Rates), OrderedRates lower upper →\n      ∀ (state : Pair), state.1.Sublist state.2 →\n      ∀ (marks : List Mark), Consecutive state.2 marks →\n      ∀ j m, marks[j]? = some m →\n        let before := (marks.take j).foldl (push lower upper) state\n        before.1.Sublist before.2 ∧ Precedes m.1 before.2 ∧\n        0 ≤ lower m.1 before.1 / upper m.1 before.2 ∧\n        lower m.1 before.1 / upper m.1 before.2 ≤ 1) ∧\n    (∀ (lower upper : Rates), OrderedRates lower upper →\n      ∀ (state : Pair), state.1.Sublist state.2 →\n      ∀ t c : ℝ, Precedes t state.2 →\n      (∫ u in Ico (0 : ℝ) 1,\n        {u : ℝ | retained lower upper state (t, u)}.indicator (fun _ => upper t state.2 * c) u) =\n        lower t state.1 * c ∧\n      (∫ u in Ico (0 : ℝ) 1,\n        {u : ℝ | ¬ retained lower upper state (t, u)}.indicator (fun _ => upper t state.2 * c) u) =\n        (upper t state.2 - lower t state.1) * c)",
+  "solution": {
+    "problem_id": "mo-446314",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177351#proofs/mo-446314.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:45:41.77787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:16Z"
+}

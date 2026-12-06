@@ -1,0 +1,36 @@
+{
+  "id": "mo-443116",
+  "title": "Characterization of the Hamiltonian's spectrum in quantum mechanics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443116",
+  "module": "OMAStatements.S_mo_443116",
+  "file": "statements/mo-443116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is basically the same question I made on physics stack exchange The spectrum of the Hamiltonian in quantum mechanics, but I got no answers so far and decided to move it to mathoverflow with some minor modifications.\n\nThe original question goes like this. Consider the Hilbert space $\\mathscr{H} = L^{2}(\\mathbb{R}^{d})$ and a Hamiltonian:\n$$H = -\\frac{\\hbar^{2}}{2m}\\Delta + V(x)$$\nfor some potential function $V$. States of well-defined energy $E$ are obtained by means of the Schrödinger equation:\n$$H\\psi(x) = -\\frac{\\hbar^{2}}{2m}\\Delta\\psi(x) + V(x)\\psi(x) = E\\psi(x). \\tag{1}\\label{1}$$\nWith some boundary condition on the function $\\psi(x)$. In the physics literature, we often see the following characterization:\n\n• If $E \\le \\lim_{|x|\\to \\infty}V(x)$, the solution of (\\ref{1}) is called a bound state and the associate eigenvalues that admit nonzero solutions form a discrete set.\n\n• If $E > \\lim_{|x|\\to \\infty}V(x)$, the solution of (\\ref{1}) is called a scattering state and the associate eigenvalues that admit nonzero solutions form a continuous set.\n\nNow, define the discrete spectrum of $H$ by:\n$$\\sigma_{d}(H) := \\{\\lambda \\in \\mathbb{R}: \\mbox{$\\lambda$ is an eigenvalue of …",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε → ∃ V ψ : ℝ → ℝ,\n      ContDiff ℝ ⊤ V ∧ ContDiff ℝ ⊤ ψ ∧\n      (∀ x, |V x| < ε) ∧\n      (∀ η : ℝ, 0 < η → ∃ R : ℝ, ∀ x, R ≤ |x| → |V x| < η) ∧\n      (∃ x, ψ x ≠ 0) ∧ Integrable (fun x => ψ x ^ 2) ∧\n      ∀ x, -deriv (deriv ψ) x + V x * ψ x = ψ x",
+  "solution": {
+    "problem_id": "mo-443116",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177351#proofs/mo-443116.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:45:40.921372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:59:25Z"
+}
