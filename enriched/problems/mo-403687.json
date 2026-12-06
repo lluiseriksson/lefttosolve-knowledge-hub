@@ -1,0 +1,37 @@
+{
+  "id": "mo-403687",
+  "title": "Subgroups of $\\operatorname{GL}(n,q)$ transitive on non-zero vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403687",
+  "module": "OMAStatements.S_mo_403687",
+  "file": "statements/mo-403687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a classification of subgroups $G$ of $\\operatorname{GL}(n,q)$ which act transitively on $\\mathbb{F}_q^n \\setminus \\{0\\}$, the set of non-zero vectors?\n\nAny $G$ with $\\operatorname{GL}(n/m,q^m) \\leq G \\leq \\Gamma \\operatorname{L}(n/m,q^m)$ for some $m \\mid n$ is an example, since then $G$ contains a Singer cycle. Another example is $\\operatorname{Sp}(2d,q)$ in $\\operatorname{GL}(2d,q)$.",
+  "lean": "theorem main : ∀ {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (x y : V) (hx : x ≠ 0) (hy : y ≠ 0),\n    ∃ g : V ≃ₗ[K] V, g x = y",
+  "solution": {
+    "problem_id": "mo-403687",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210229",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:23.557246+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:45Z"
+}

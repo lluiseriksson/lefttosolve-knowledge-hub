@@ -1,0 +1,37 @@
+{
+  "id": "mo-157536",
+  "title": "A good metric for transversal intersections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/157536",
+  "module": "OMAStatements.S_mo_157536",
+  "file": "statements/mo-157536.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157536.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V_1,\\ldots,V_k$ be a transversal set of smooth compact orientable sub-manifolds of a compact orientable manifold $M$, and set $V=\\bigcap V_i$.\n\nIs it always possible to equip a neighborhood $U$ of $V$ in $M$ with a metric $g$ such that every $V_i\\cap U$ is totally geodesic?\n\nor that the exponential map $exp: N_V^M=TV^{\\perp g} \\to U$ maps very $(N_V^M \\cap TV_i)|_V$ into $V_i$?\n\nIf not, what are the obstructions?\n\nEdit (Misha): Just to clarify things: Smooth submanifolds $M_1,...,M_k$ of a smooth manifold $M$ are said to intersect transversally at a point $x$ if\n$$\ncodim_{T_x M} \\bigcap_{i=1}^k T_x M_i= \\sum_{i=1}^k codim_M M_i. \n$$\nIn other words, codimension of intersection (at the tangent space level) is the sum of codimensions.",
+  "lean": "theorem main : ∀ (E I : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (W : I → Submodule ℝ E) (x v : E) (hx : ∀ i, x ∈ W i) (hv : ∀ i, v ∈ W i),\n    (∀ t : ℝ, ∀ i, x + t • v ∈ W i) ∧\n    (∀ t : ℝ, HasDerivAt (fun s : ℝ => x + s • v) v t)",
+  "solution": {
+    "problem_id": "mo-157536",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210243",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:20.429714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:05Z"
+}

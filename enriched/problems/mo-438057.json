@@ -1,0 +1,36 @@
+{
+  "id": "mo-438057",
+  "title": "Convex minorants to convex functions, given partial Taylor expansion and smoothness estimate",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/438057",
+  "module": "OMAStatements.S_mo_438057",
+  "file": "statements/mo-438057.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ denote a strictly convex function (in arbitrary dimension) whose Hessian is $L$-Lipschitz. Given only this knowledge, and the values of $\\left\\{ V \\left( x \\right), \\nabla V \\left( x \\right), \\nabla^2 V \\left( x \\right)\\right\\}$ at a single value $x$, I am interested in finding a good lower bound to $V$. WLOG, I will take $L = 1$, $x = 0$, $V(x) = 0$, $\\nabla V (x) = 0$, $\\nabla^2 V(x) = H = \\mathrm{diag} \\left( h \\right)$ where $h$ has positive entries.\n\nUsing basic estimates, one can see that\n\n\\begin{align}\nV\\left(y\\right)\\geqslant\\frac{1}{2} y^\\top H y - \\frac{1}{6} \\left|y \\right|^{3},\n\\end{align}\n\nhowever, this is slightly unsatisfactory as this bound is not globally convex.\n\nComputing that the Hessian of $y \\mapsto \\frac{1}{6} \\left| y \\right|_2^{3}$ is given by $\\frac{1}{2} \\left( \\left| y \\right|_2 \\cdot I + \\frac{yy^{\\top}}{\\left| y \\right|_2} \\right) \\preceq \\left| y \\right|_2 \\cdot I$, one sees that it is at least convex on the ball $\\mathsf{B} = \\left\\{ y: \\left| y \\right|_2 \\leqslant \\mathrm{min} \\left( h \\right) \\right\\}$. Thus, at least in principle, one can use the basic estimate on this ball, and then take its minimal convex extension outside of this set. …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n    (c : ℝ) (V : EuclideanSpace ℝ (Fin n) → ℝ), 0 < c →\n    (∀ y, c * ‖y‖ ^ 3 ≤ ‖A y‖ ^ 3) → V 0 = 0 → ConvexOn ℝ Set.univ V →\n    (∀ y, ‖A y‖ ^ 2 / 2 - ‖y‖ ^ 3 / 6 ≤ V y) →\n    ConvexOn ℝ Set.univ (fun y => profile c ‖A y‖) ∧\n      ∀ y, profile c ‖A y‖ ≤ V y",
+  "solution": {
+    "problem_id": "mo-438057",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210201",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:49.848774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:12Z"
+}

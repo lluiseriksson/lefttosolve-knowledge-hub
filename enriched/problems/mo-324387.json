@@ -1,0 +1,36 @@
+{
+  "id": "mo-324387",
+  "title": "Finding Coefficients of a Pairing Friendly Elliptic Curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/324387",
+  "module": "OMAStatements.S_mo_324387",
+  "file": "statements/mo-324387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assuming that I know the size of the base field ($q$), size of the prime order subgroup ($r$), and embedding degree of the curve ($k$) of a pairing friendly elliptic curve ($E$), I would like to instantiate a curve in both Weierstrass and Edwards form.\n\nHow do I find $A, B$ (also $c, d$) when I know the $q, r,$ and $k$?\n\n$E: y^2 = x^3 + Ax + B$\n\n$E: u^2 + v^2 = c^2 (1 + d \\cdot u^2 v^2)$\n\nwhere $r$ divides $\\#E(\\mathcal{F}_q)$ and $k$ is the smallest integer such that $r$ divides $q^k - 1$.",
+  "lean": "theorem main :\n  (Nat.Prime 7 ∧ Nat.Prime 3 ∧ 3 ∣ 7^1-1) ∧\n  ((4*(5:F)^3+27*1^2) ≠ 0) ∧\n  (Finset.univ.filter (fun p : F × F => W p.1 p.2)).card = 11 ∧\n  (Finset.univ.filter (fun p : F × F => E p.1 p.2)).card = 12 ∧\n  (∀ u v : F, E u v → u ≠ 0 → v ≠ 1 →\n      W (Xcoord u v) (Ycoord u v) ∧\n      Ucoord (Xcoord u v) (Ycoord u v) = u ∧ Vcoord (Xcoord u v) = v) ∧\n  (∀ x y : F, W x y → y ≠ 0 → (x-1)+6 ≠ 0 →\n      E (Ucoord x y) (Vcoord x) ∧\n      Xcoord (Ucoord x y) (Vcoord x) = x ∧ Ycoord (Ucoord x y) (Vcoord x) = y) ∧\n  W 5 2 ∧ W 5 5 ∧\n  (let slope : F := (3*5^2+5)/(2*2)\n   slope^2-2*5 = 5 ∧ slope*(5-5)-2 = 5 ∧ (2:F)+5=0)",
+  "solution": {
+    "problem_id": "mo-324387",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210228",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:24.778615+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:38Z"
+}

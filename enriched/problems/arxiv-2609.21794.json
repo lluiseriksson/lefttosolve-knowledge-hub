@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.21794",
+  "title": "Shape optimisation of the first solenoidal Maxwell eigenvalue",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.21794",
+  "module": "OMAStatements.S_arxiv_2609_21794",
+  "file": "statements/arxiv-2609.21794.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.21794.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Although the question of existence of an optimal shape (that is, ruling out planar collapse) remains open, we derive several negative results and obstructions to existence; typically, no minimiser with a $\\mathscr C^{3,+}$ boundary exists.\n\nWe study the minimisation of the first solenoidal Maxwell eigenvalue $λ_1^{\\mathrm{Max}}(Ω)$ in perfectly conducting cavities through the scale-invariant functional $J_{\\mathrm{Per}}(Ω):=\\mathrm{Per}(Ω)λ_1^{\\mathrm{Max}}(Ω)$ in $\\mathbb R^3$. While the corresponding unconstrained problem is known to be ill-posed, we focus on bounded convex cavities and prove that $J_{\\mathrm{Per}}$ has a positive infimum in this class. The proof relies on the study of the three main possible behaviours for sequences of convex domains with bounded perimeter: convergence to a bounded convex domain with non-empty interior, collapse to a planar domain or collapse to a one-dimensional domain. The case of a planar collapse is handled through projection arguments, yielding a lower bound, while that of a one-dimensional collapse is controlled by a different argument, showing that in that case $J_{\\mathrm{Per}}$ must diverge to $+\\infty$. Although the question of existence of an optimal shape (that is, ruling out planar collapse) remains open, we derive several negative results and obstructions to existence; …",
+  "lean": "theorem main : ∀ (f : ℝ → ℝ) (t : ℝ),\n    Continuous f → ConcaveOn ℝ (Icc 0 1) f →\n    0 < t → t < 1 → 0 ≤ f 0 → 0 ≤ f 1 →\n    f t / 2 ≤ ∫ x in (0 : ℝ)..1, f x",
+  "solution": {
+    "problem_id": "arxiv-2609.21794",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210238",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:20.064634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:52Z"
+}

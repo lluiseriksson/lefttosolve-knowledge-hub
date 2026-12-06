@@ -1,0 +1,37 @@
+{
+  "id": "mo-466934",
+  "title": "Convergence of metric and eigenvalues on a tubular neighbourhood",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466934",
+  "module": "OMAStatements.S_mo_466934",
+  "file": "statements/mo-466934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background:\n\nConsider the sphere $S^2$ with the round metric $g$ and let $\\gamma$ be one half of a great circle of length $\\pi.$ Let $T_\\epsilon$ denote a geodesically convex tube around $\\gamma$ of thickness $\\epsilon>0.$ Let $\\lambda_i(T_\\epsilon,g)$ denote the Neumann eigenvalues with respect to the Laplacian $\\Delta_g$ and $\\lambda_i(\\gamma,g_{\\text{eucl}})$ denote Neumann eigenvalues on the interval $[0,\\pi]$ (here $g_{\\text{eucl}}$ denotes the euclidean metric on the interval $[0,\\pi]$).\n\nQuestion:\n\n• Is there an explicit form in which I can write the induced metric on $T_{\\epsilon}?$ I read about Fermi normal coordinates but I am not sure how to write the metric in fermi normal coordinates around a geodesic on the sphere.\n\n• Is it true that each eigenvalue $\\lambda_i(T_\\epsilon,g)\\to \\lambda_i(\\gamma,g_{\\text{eucl}})$ as $\\epsilon\\to 0?$",
+  "lean": "theorem main : ∀ (s r : ℝ),\n    (Real.cos r * Real.cos s)^2 + (Real.cos r * Real.sin s)^2 + (Real.sin r)^2 = 1 ∧\n    (-Real.cos r * Real.sin s)^2 + (Real.cos r * Real.cos s)^2 = (Real.cos r)^2 ∧\n    (-Real.sin r * Real.cos s)^2 + (-Real.sin r * Real.sin s)^2 + (Real.cos r)^2 = 1 ∧\n    (-Real.cos r * Real.sin s) * (-Real.sin r * Real.cos s) +\n      (Real.cos r * Real.cos s) * (-Real.sin r * Real.sin s) = 0 ∧\n    HasDerivAt (fun t => Real.cos r * Real.cos t) (-Real.cos r * Real.sin s) s ∧\n    HasDerivAt (fun t => Real.cos r * Real.sin t) (Real.cos r * Real.cos s) s ∧\n    HasDerivAt (fun t => Real.cos t * Real.cos s) (-Real.sin r * Real.cos s) r ∧\n    HasDerivAt (fun t => Real.cos t * Real.sin s) (-Real.sin r * Real.sin s) r ∧\n    HasDerivAt Real.sin (Real.cos r) r",
+  "solution": {
+    "problem_id": "mo-466934",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210239",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:20.670769+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:55Z"
+}

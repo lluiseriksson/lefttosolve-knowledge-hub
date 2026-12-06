@@ -1,0 +1,37 @@
+{
+  "id": "mo-426457",
+  "title": "Semilinear elliptic equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426457",
+  "module": "OMAStatements.S_mo_426457",
+  "file": "statements/mo-426457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $u$ is a smooth solution for\n$$\n\\Delta u + f(u)=0\\qquad \\hbox{in}\\quad \\Omega\n$$\nand $\\Omega$ is a smooth convex domain in $\\mathbb{R}^n$.\n\nIs there a conjecture which are the weakest conditions on f under which the solution has convex superlevels?\n\nBackground to the question: In the 1980s, there was work by Acker, Caffarelli, Friedman, Spruck and others on this topic. However, the conditions at f are very different in each case. In the meantime there is also a counterexample by Hamel, Nadirashvili and Sire for the case f=-1.",
+  "lean": "theorem main :\n    ∃ u : ℝ → ℝ → ℝ,\n      ContDiff ℝ ⊤ (fun p : ℝ × ℝ => u p.1 p.2) ∧\n      (∀ x y, deriv (deriv (fun t => u t y)) x +\n        deriv (deriv (fun t => u x t)) y = 0) ∧\n      ∃ p q : ℝ × ℝ,\n        p.1 ^ 2 + p.2 ^ 2 < 1 ∧ q.1 ^ 2 + q.2 ^ 2 < 1 ∧\n        (1 : ℝ) / 8 ≤ u p.1 p.2 ∧ (1 : ℝ) / 8 ≤ u q.1 q.2 ∧\n        ¬ (1 : ℝ) / 8 ≤ u ((p.1 + q.1) / 2) ((p.2 + q.2) / 2)",
+  "solution": {
+    "problem_id": "mo-426457",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210223",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:25.535462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:54Z"
+}

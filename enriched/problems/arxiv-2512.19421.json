@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.19421",
+  "title": "Hölder regularity of doubly nonlinear nonlocal quasilinear parabolic equations in some mixed singular-degenerate regime",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.19421",
+  "module": "OMAStatements.S_arxiv_2512_19421",
+  "file": "statements/arxiv-2512.19421.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.19421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We note that the analogous regularity in the local problem remains open.\n\nWe study local Hölder regularity of bounded, weak solutions for the nonlocal quasilinear equations of the form \\[ (|u|^{q-2}u)_t + \\text{P.V.} \\int_{\\mathbb{R}^n} \\frac{|u(x,t) - u(y,t)|^{p-2}(u(x,t)-u(y,t))}{|x-y|^{n+sp}} dy = 0, \\] with $p\\in (1,\\infty)$, $q\\in (1,\\infty)$ and $s \\in (0,1)$. Analogous Hölder continuity result in the local case is known in the purely singular case $\\{1<p<2, p<q\\}$, purely degenerate case $\\{2<p, q<p\\}$, scale invariant case $\\{p=q\\}$ and translation invariant case $\\{q=2,1<p<\\infty\\}$. In the nonlocal setting, Hölder regularity is known when the equation is either translation invariant $\\{q=2, 1<p<\\infty\\}$ or scale invariant $\\{q=p, 1<p<\\infty\\}$ or purely degenerate case $\\{2<p, q<p\\}$. Similar strategy can be used to obtain Hölder regularity in the purely singular case $\\{1<p<2, p<q\\}$. In this paper, we adapt several ideas developed over the past few years and combine it with a new intrinsic scaling to prove Hölder regularity in the mixed singular-degenerate range $\\max\\{p,q,2\\} < \\min\\left\\{q + \\tfrac{p-1}{1+\\frac{n}{sp}}, 2 + \\tfrac{p-1}{1+\\frac{n}{sp}}\\right\\}$. The proof explicitly makes use of the nonlocal nature of the problem and as a consequence, our estimates are not stable at $s \\rightarrow 0$. We note that …",
+  "lean": "theorem main : ∀ c₁ c₂ α β q : ℝ, 0 < c₁ → c₁ ≤ β → β ≤ α → α ≤ c₂ →\n    (1 ≤ q → q * (c₁ ^ q / c₂) * (α - β) ≤ α ^ q - β ^ q ∧\n      α ^ q - β ^ q ≤ q * (c₂ ^ q / c₁) * (α - β)) ∧\n    (0 < q → q < 1 → q * (c₁ / c₂ ^ (2 - q)) * (α - β) ≤ α ^ q - β ^ q ∧\n      α ^ q - β ^ q ≤ q * (c₂ / c₁ ^ (2 - q)) * (α - β))",
+  "solution": {
+    "problem_id": "arxiv-2512.19421",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203079",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:18.509774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:00Z"
+}

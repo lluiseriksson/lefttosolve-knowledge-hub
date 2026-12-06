@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.13759",
+  "title": "Relative (pre)-modular categories from special linear Lie superalgebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.13759",
+  "module": "OMAStatements.S_arxiv_2010_13759",
+  "file": "statements/arxiv-2010.13759.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.13759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the quotient category of perturbatives over quantum $\\mathfrak{sl}(m|n)$ leads to 3-manifold invariants and more generally ETQFTs.\n\nWe examine two different m-traces in the category of representations over the quantum Lie superalgebra associated to $\\mathfrak{sl}(m|n)$ at root of unity. The first m-trace is on the ideal of projective modules and leads to new Extended Topological Quantum Field Theories. The second m-trace is on the ideal of perturbative typical modules. We consider the quotient with respect to negligible morphisms coming from this m-trace and show that in the case of $\\mathfrak{sl}(2|1)$ this quotient leads to 3-manifolds invariants. We conjecture that the quotient category of perturbatives over quantum $\\mathfrak{sl}(m|n)$ leads to 3-manifold invariants and more generally ETQFTs.",
+  "lean": "theorem main : ∀ (m n ℓ : ℕ) (c : ℕ → ℂ), 0 < ℓ →\n    IsOpen (typicalParameters m n ℓ c) ∧ Dense (typicalParameters m n ℓ c)",
+  "solution": {
+    "problem_id": "arxiv-2010.13759",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210218",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:24.94868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:00Z"
+}

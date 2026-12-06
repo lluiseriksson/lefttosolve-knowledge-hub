@@ -1,0 +1,36 @@
+{
+  "id": "mo-69588",
+  "title": "Number of real solutions of a random equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/69588",
+  "module": "OMAStatements.S_mo_69588",
+  "file": "statements/mo-69588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-69588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(J_{ij})$ be an $n \\times n$ random matrix with i.i.d Gaussian centered coefficients with $\\displaystyle \\mathbb{E}[J_{ij}^2] = \\frac{\\sigma^2}{n}$.\n\nLet the random variable $A_n(\\sigma)$ defined as the number of real solutions in $\\mathbb{R}^n$ of :\n$$-x_i + \\sum_{j=1}^n J_{ij} \\phi(x_j) = 0$$\nwhere $\\phi(x) = \\arctan(x)$.\n\nThe question is : what is the law of $A_n(\\sigma)$ ? In particular, its expectation ?\n\nI know how to solve \"by hand\" the case n=1, and n=2, but then it becomes really painful...\n\nAny idea ?\n\nThank you !",
+  "lean": "theorem main : ∀ J x : ℝ, J ≤ 0 → (-x+J*Real.arctan x=0 ↔ x=0)",
+  "solution": {
+    "problem_id": "mo-69588",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210211",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:50.187384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:08Z"
+}

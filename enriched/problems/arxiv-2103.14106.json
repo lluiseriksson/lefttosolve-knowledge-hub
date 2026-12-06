@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.14106",
+  "title": "A Survey on The Eisenbud-Green-Harris Conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.14106",
+  "module": "OMAStatements.S_arxiv_2103_14106",
+  "file": "statements/arxiv-2103.14106.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.14106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this survey paper, we provide a good compilation of results on the EGH conjecture that have been obtained so far.\n\nThe Eisenbud-Green-Harris (EGH) conjecture offers a generalization of the famous Macaulay's theorem about the Hilbert functions of homogeneous ideals in a polynomial ring $K[x_1,\\ldots, x_n]$. In this survey paper, we provide a good compilation of results on the EGH conjecture that have been obtained so far. We discuss these results in terms of their approaches.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (n d : ℕ), 0 < n → 0 < d →\n    hilbert K n d = (n + d - 1).choose d ∧\n    hilbert K n (d + 1) = ((n + d - 1) + 1).choose (d + 1)",
+  "solution": {
+    "problem_id": "arxiv-2103.14106",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206047",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:50.030712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:10Z"
+}

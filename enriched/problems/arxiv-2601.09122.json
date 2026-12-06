@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2601.09122",
+  "title": "Statistical Guarantees for Data-driven Posterior Tempering",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2601.09122",
+  "module": "OMAStatements.S_arxiv_2601_09122",
+  "file": "statements/arxiv-2601.09122.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2601.09122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, practical recommendations for selecting the tempering parameter and statistical guarantees for the resulting power posterior remain open questions.\n\nPosterior tempering reduces the influence of the likelihood in the calculation of the posterior by raising the likelihood to a fractional power $α$. The resulting power posterior - also known as an $α$-posterior or fractional posterior - has been shown to exhibit appealing properties, including robustness to model misspecification and asymptotic normality (Bernstein-von Mises theorem). However, practical recommendations for selecting the tempering parameter and statistical guarantees for the resulting power posterior remain open questions. Cross-validation-based approaches to tuning this parameter suggest interesting asymptotic regimes for the selected $α$, which can either vanish or behave like a mixture distribution with a point mass at infinity and the remaining mass converging to zero. We formalize the asymptotic properties of the power posterior in these regimes. In particular, we provide sufficient conditions for (i) consistency of the power posterior moments and (ii) asymptotic normality of the power posterior mean. Our analysis required us to establish a new Laplace approximation that is interesting in its own right and is the key technical tool for showing a …",
+  "lean": "theorem main : ∀ (p k : ℕ) (v : Fin p → ℝ),\n    (∑ a : Fin k → Fin p, |∏ j : Fin k, v (a j)|) ≤\n      (p : ℝ) ^ ((k : ℝ) / 2) * (Real.sqrt (∑ i : Fin p, v i ^ 2)) ^ k",
+  "solution": {
+    "problem_id": "arxiv-2601.09122",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210233",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:20.408602+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:06Z"
+}

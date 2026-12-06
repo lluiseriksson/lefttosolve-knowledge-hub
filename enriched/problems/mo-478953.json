@@ -1,0 +1,37 @@
+{
+  "id": "mo-478953",
+  "title": "Let $ G $ be a Lie group and $ H $ a connected subgroup of $ G $. If $ N_G(H)/H $ is finite does that imply $ H $ must be closed in $ G $?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478953",
+  "module": "OMAStatements.S_mo_478953",
+  "file": "statements/mo-478953.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478953.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ G $ be a Lie group and $ H $ a connected subgroup of $ G $. If $ N_G(H)/H $ is finite does that imply $ H $ must be closed in $ G $?\n\nThe assumption that $ N_G(H)/H $ is finite cannot be weakened to $ N_G(H)/H $ closed in $ G/H $, since for example we can take $ G=T^2 $ and $ H $ the line with irrational slope on the torus. Then $ N_G(H)=G $ and so $ N_G(H)/H=G/H $ is certainly closed in $ G/H $, but $ H $ is not closed in $ G $.\n\nAlso the assumption that $ H $ is connected is necessary, for example as suggested by Moishe Kohan we can take $ G=SL(2,\\mathbb{R}) $ and $ H=SL(2,\\mathbb{Q}) $ then $ N_G(H)=H $ and so $ N_G(H)/H=1 $ is finite but $ H $ is not closed in $ G $.\n\nThis question was suggested by @LSpice who brought up that the question Normalizer of connected subgroup contained in the Weyl group? might need the assumption that $ H $ is closed. But since $ N_G(H)/H $ is already assumed to be finite, and $ H $ assumed connected, perhaps that already implies that $ H $ must be closed?",
+  "lean": "theorem main :\n    ∀ (g : ℕ) (G : Type)\n      [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n      [ChartedSpace (EuclideanSpace ℝ (Fin g)) G]\n      [IsManifold (𝓡 g) ∞ G] [LieGroup (𝓡 g) ∞ G]\n      (H : Subgroup G),\n      IsConnected (H : Set G) →\n      Finite (normalizer H ⧸ H.subgroupOf (normalizer H)) →\n      IsClosed (H : Set G)",
+  "solution": {
+    "problem_id": "mo-478953",
+    "handle": "JJYYY-JJY",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208895",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:50.204929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:42Z"
+}

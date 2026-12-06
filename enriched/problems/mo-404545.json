@@ -1,0 +1,36 @@
+{
+  "id": "mo-404545",
+  "title": "Submanifold of Lie group whose tangent bundle is \"almost\" left-invariant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/404545",
+  "module": "OMAStatements.S_mo_404545",
+  "file": "statements/mo-404545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a Lie group equipped with a left-invariant Riemannian metric, and let $M$ be a submanifold of $G$ containing the identity $e\\in G$.\n\nIt is not difficult to show that, if the tangent bundle $TM$ is left-invariant, then $M$ is a Lie subgroup of $G$; see this question.\n\nI am interested in understanding what happens if one relaxes such assumption a bit. In particular, suppose that the tangent bundle $TM$ admits an orthogonal splitting $TM = \\varSigma_{1} \\oplus \\dotsb \\oplus \\varSigma_{n}$, where $\\mathrm{rank} (\\varSigma_{i}) \\geq 2$, satisfying the following property:\n\nProperty 1. For each $i=1,\\dotsc,n$ and $j\\neq i$, the left-invariant extension of $\\varSigma_{i} \\lvert_{e}$ agrees with $\\varSigma_{i}$ along $\\varSigma_{j}$; in other words, for every curve $\\gamma\\, \\colon [0,1] \\to M$ such that $\\gamma(0)=e$ and $\\gamma'(t) \\in \\varSigma_{j}\\lvert_{\\gamma(t)}$ for all $t \\in I$, we have $dL_{\\gamma(t)}(\\varSigma_{i}\\lvert_{e}) = \\varSigma_{i}\\lvert_{\\gamma(t)}$ for all $t \\in I$.\n\nOne could also consider a more general condition:\n\nProperty 2. For each $i=1,\\dotsc,n$ and $j\\neq i$, the left-invariant extension of $\\varSigma_{i} \\lvert_{e}$ is tangent to $M$ along …",
+  "lean": "theorem main :\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) F ∧\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) P ∧\n    Function.LeftInverse P F ∧\n    (0 : G) ∈ Set.range F ∧\n    (∃ p ∈ Set.range F, p + p ∉ Set.range F) ∧\n    (∀ q : H,\n      Module.finrank ℝ (Sigma₁ (F q)) = 2 ∧\n      Module.finrank ℝ (Sigma₂ (F q)) = 2 ∧\n      Sigma₁ (F q) ⊓ Sigma₂ (F q) = ⊥ ∧\n      LinearMap.range (fderiv ℝ F q).toLinearMap =\n        Sigma₁ (F q) ⊔ Sigma₂ (F q) ∧\n      (∀ u ∈ Sigma₁ (F q), ∀ v ∈ Sigma₂ (F q), dot u v = 0)) ∧\n    (∀ γ : ℝ → G,\n      ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) γ (Set.Icc (0 : ℝ) 1) →\n      γ 0 = 0 →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, γ t ∈ Set.range F) →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1,\n        derivWithin γ (Set.Icc (0 : ℝ) 1) t ∈ Sigma₂ (γ t)) →\n      ∀ t ∈ Set.Icc (0 : ℝ) 1, Sigma₁ (γ t) = Sigma₁ 0) ∧\n    (∀ γ : ℝ → G,\n      ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) γ (Set.Icc (0 : ℝ) 1) →\n      γ 0 = 0 →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, γ t ∈ Set.range F) →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1,\n        derivWithin γ (Set.Icc (0 : ℝ) 1) t ∈ Sigma₁ (γ t)) →\n      ∀ t ∈ Set.Icc (0 : ℝ) 1, Sigma₂ (γ t) = Sigma₂ 0)",
+  "solution": {
+    "problem_id": "mo-404545",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206086",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:50.106451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:44Z"
+}

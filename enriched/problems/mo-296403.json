@@ -1,0 +1,36 @@
+{
+  "id": "mo-296403",
+  "title": "Approximating $1_I$, $I\\subset \\lbrack 0,1\\rbrack$, by trigonometric polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/296403",
+  "module": "OMAStatements.S_mo_296403",
+  "file": "statements/mo-296403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I$ be a subinterval of $\\lbrack 0,1\\rbrack$. How well can one hope to approximate it in the $L_1$-norm (on $\\mathbb{R}/\\mathbb{Z}$) by a trigonometric polynomial of degree $\\leq R$, that is, a function\n\n$$x\\mapsto \\sum_{r=-R}^R c_r e(r x),$$\n\nwhere $e(t) = e^{2 \\pi i t}$? Are substantially better approximations possible if we allow a linear combination of any $2 R + 1$ different exponentials $e(r x)$ (for not necessarily consecutive values of $r$)?\n\nOne can ask the same questions about the sawtooth function x\\mapsto {x} instead of $1_{I}$; indeed the two settings feel equivalent.\n(There are functions related to Beurling-Selberg majorant that may be useful to consider; I've taken a look again at the first chapter of Montgomery's Ten Lectures. It is still unclear to me whether such functions give something approximately optimal with respect to the $L^1$ norm.)",
+  "lean": "theorem main : ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n    (∀ c : ℝ, min p (1-p) ≤ p*|1-c|+(1-p)*|c|) ∧\n    (∃ c : ℝ, p*|1-c|+(1-p)*|c| = min p (1-p))",
+  "solution": {
+    "problem_id": "mo-296403",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203057",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:21.089881+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.01251",
+  "title": "The $A$-Polynomial and Knot Volume",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.01251",
+  "module": "OMAStatements.S_arxiv_2104_01251",
+  "file": "statements/arxiv-2104.01251.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.01251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper, we conjecture a connection between the $A$-polynomial of a knot in $\\mathbb{S}^{3}$ and the hyperbolic volume of its exterior $\\mathcal{M}_{K}$ : the knots with zero hyperbolic volume are exactly the knots with an $A$-polynomial where every irreducible factor is the sum of two monomials in $L$ and $M$.\n\nIn this paper, we conjecture a connection between the $A$-polynomial of a knot in $\\mathbb{S}^{3}$ and the hyperbolic volume of its exterior $\\mathcal{M}_{K}$ : the knots with zero hyperbolic volume are exactly the knots with an $A$-polynomial where every irreducible factor is the sum of two monomials in $L$ and $M$. Herein, we show the forward implication and examine cases that suggest the converse may also be true. Since the $A$-polynomial of hyperbolic knots are known to have at least one irreducible factor which is not the sum of two monomials in $L$ and $M$, this paper considers satellite knots which are graph knots and some with positive hyperbolic volume.",
+  "lean": "theorem main : ∀ {C : Type*} [Group C] (μ : C) (hμ : ∀ c : C, ∃ k : ℤ, μ ^ k = c)\n    {G : Bool → Type*} [∀ i, Group (G i)] (a : ∀ i, C →* G i)\n    (longitude : ∀ i, G i) (ρ : ∀ i, G i →* SL2) (L : Bool → ℂ) (M : ℂ)\n    (h : ∀ i, peripheralEigenpair (ρ i (longitude i)) (ρ i (a i μ)) (L i) M),\n    (∃ R : Monoid.PushoutI a →* SL2, (∀ i, R.comp (Monoid.PushoutI.of i) = ρ i) ∧\n      peripheralEigenpair\n        (R (Monoid.PushoutI.of false (longitude false) * Monoid.PushoutI.of true (longitude true)))\n        (R (Monoid.PushoutI.base a μ)) (L false * L true) M) ↔\n      ρ false (a false μ) = ρ true (a true μ)",
+  "solution": {
+    "problem_id": "arxiv-2104.01251",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206087",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:49.812227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:51:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-236434",
+  "title": "Joint distribution on order statistics and sample history",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236434",
+  "module": "OMAStatements.S_mo_236434",
+  "file": "statements/mo-236434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If samples $X_1, X_2, ... X_t$ are picked independently and identically from the discrete uniform distribution $[1,2, ..., P]$, what is the joint distribution of the last $k$ order statistics and last $k$ samples: $$p_{X_{t-k},X_{t-k+1},...X_{t},X_{(t-k)},X_{(t-k+1)},...,X_{(t)}}(x_{t-k},x_{t-k+1},...x_{t},x_{(t-k)},x_{(t-k+1)},...,x_{(t)})?$$\n\nwhere $X_{(k)}$ is the $k$-th order statistic.\n\nIf we were to define the cumulative sums\n\n$$r_0 = 0, r_1 = \\frac{1}{P}, r_2 = \\frac{1}{P} + \\frac{1}{P}, \\cdots r_P = \\frac{P}{P} = 1$$\n\nThen, \n$$ P(X_{(j)} \\leq x_i) = \\sum_{k=j}^{t} \\binom{t}{k} r_i^k (1-r_i)^{t-k}$$\n\nand\n\n$$ P(X_{(j)}=x_i) = \\sum_{k=j}^{t} \\binom{t}{k} \\bigg[r_i^k(1-r_i)^{t-k} - r_{i-1}^{k} (1- r_{i-1})^{t-k}\\bigg]$$\n\nThere is non-Markov behavior due to the fact that in discrete cases ties between observations are possible. Hence, I don't see an easy way to describe the joint distribution explicitly.",
+  "lean": "theorem main :\n    ∀ (P m k : ℕ), 0 < P → ∀ last top : Fin k → Fin P,\n      (jointCount (m := m) last top : ℚ) / (P : ℚ) ^ (m + k) =\n        (∑ h ∈ possibleHistograms m last top,\n          ((m.factorial / ∏ p, (h p).val.factorial : ℕ) : ℚ)) / (P : ℚ) ^ (m + k)",
+  "solution": {
+    "problem_id": "mo-236434",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206099",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:50.09806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:09Z"
+}

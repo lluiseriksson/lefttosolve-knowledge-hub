@@ -1,0 +1,36 @@
+{
+  "id": "mo-112703",
+  "title": "Deciding whether or not an exponentially distributed random variable exists in a set via the use of a \"black box\" function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/112703",
+  "module": "OMAStatements.S_mo_112703",
+  "file": "statements/mo-112703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have some set of known size but with unknown elements, $(x_1, ..., x_N) \\in X$, where the elements of $X$ are exponentially distributed random variables with unknown rate parameters, $(\\lambda_1, ..., \\lambda_N) \\in R$. I also have a \"black box\" function $f$ that samples an element from $X$ with uniform probability, and then returns a randomly sampled value from the chosen element's exponential distribution (corresponding, perhaps, to the time until the first instance of an event governed by the chosen variable). \n\nI'm looking to use $f$ to discern whether or not an exponentially distributed random variable, $x_q$, with known rate parameter, $\\lambda_q$, exists in the set $X$. I also know that $\\lambda_q$ is smaller then all other rate parameters in the set $X$ by at least a multiplicative factor $w$. Said another way, $\\lambda_q \\leq Min[(R-\\lambda_q)]*w$, where $w < 1$. \n\nProvided $w$, how many times must I use $f$ to sample from $X$ to decide whether $x_q \\in X$ with some threshold confidence? \n\nNote - If this problem is too open ended as things stand, please feel free to suggest additional restrictions or clarifications!\n\nNote 2 - We can specify that $N \\leq 100$, where $N$ …",
+  "lean": "theorem main : ∀ (N : ℕ) (target w δ : ℝ),\n    0 < N → 0 < target → 0 < w → w < 1 → 0 < δ → δ < 1 →\n    let C := (N : ℝ) * Real.log (1 / δ) + 1\n    let t := Real.log (C / δ) / (target / w - target)\n    let m := ⌈(N : ℝ) * Real.log (1 / δ) * Real.exp (target * t)⌉₊\n    0 ≤ t ∧ ∀ (rates : Fin N → ℝ), (∀ j, rates j = target ∨ target / w ≤ rates j) →\n      ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (X : Fin m → Ω → ℝ), (∀ j, Measurable (X j)) → iIndepFun X μ →\n        (∀ j, μ.real (X j ⁻¹' Ioi t) = mixtureTail N rates t) →\n        ((∀ j, rates j ≠ target) → μ.real (⋃ j, X j ⁻¹' Ioi t) ≤ δ) ∧\n        ((∃ j, rates j = target) → μ.real (⋂ j, X j ⁻¹' Iic t) ≤ δ)",
+  "solution": {
+    "problem_id": "mo-112703",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206085",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:40:50.260544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:07Z"
+}

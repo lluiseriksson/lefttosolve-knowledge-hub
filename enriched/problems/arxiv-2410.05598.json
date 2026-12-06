@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.05598",
+  "title": "2-Rig Extensions and the Splitting Principle",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Category Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.05598",
+  "module": "OMAStatements.S_arxiv_2410_05598",
+  "file": "statements/arxiv-2410.05598.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.05598.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for any suitably finite-dimensional object $r$ of a 2-rig $\\mathsf{R}$, there is a 2-rig map $E \\colon \\mathsf{R} \\to \\mathsf{R'}$ such that $E(r)$ splits as a direct sum of finitely many \"subline objects\" and $E$ has various good properties: it is faithful, conservative, essentially injective, and the induced map of Grothendieck rings $K(E) \\colon K(\\mathsf{R}) \\to K(\\mathsf{R'})$ is injective.\n\nClassically, the splitting principle says how to pull back a vector bundle in such a way that it splits into line bundles and the pullback map induces an injection on $K$-theory. Here we categorify the splitting principle and generalize it to the context of 2-rigs. A 2-rig is a kind of categorified \"ring without negatives\", such as a category of vector bundles with $\\oplus$ as addition and $\\otimes$ as multiplication. Technically, we define a 2-rig to be a Cauchy complete $k$-linear symmetric monoidal category where $k$ has characteristic zero. We conjecture that for any suitably finite-dimensional object $r$ of a 2-rig $\\mathsf{R}$, there is a 2-rig map $E \\colon \\mathsf{R} \\to \\mathsf{R'}$ such that $E(r)$ splits as a direct sum of finitely many \"subline objects\" and $E$ has various good properties: it is faithful, conservative, essentially injective, and the induced map of Grothendieck rings $K(E) \\colon …",
+  "lean": "theorem main : ∀ {A B : Type*} [AddCommMonoid A] [AddCommMonoid B]\n    (M : A →+ B) (unit : A) (hinj : Function.Injective M)\n    (hstable : ∀ a b : A, (∃ s : B, M a + s = M b + s) →\n      ∃ n : ℕ, M a + n • M unit = M b + n • M unit),\n    Function.Injective (completionMap M)",
+  "solution": {
+    "problem_id": "arxiv-2410.05598",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203061",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:18.033045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:52:07Z"
+}
