@@ -1,0 +1,36 @@
+{
+  "id": "mo-122273",
+  "title": "Moment of Inertia of a Polygon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/122273",
+  "module": "OMAStatements.S_mo_122273",
+  "file": "statements/mo-122273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-122273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm programming a game and I have to find the moment of inertia of a flat polygon (axis of rotation is perpendicular to the polygon, from now on I will call it the point of rotation). My idea was to cut the polygon into n triangles with one vertex at the point of rotation. This should work for all convex polygons where point of rotation lies inside the polygon. I think it should also work with general polygons if you add and substract accordingly but I will investigate that later. For now I'm having trouble calculating the moment of inertia for this triangle. I'm not very good at this.\n\nLet's translate the system so that the point of rotation is at the origin O and call the other two vertices $P_{1}$ and $P_{2}$ and assume that the vertices are counterclockwise. Let's also rotate the system so that the vector $P_{1}$ has no horizontal component.\n\nThe moment of inertia, let's call it $I$, should be\n$I = \\rho * \\int \\int r(x, y)^{2} \\partial x \\partial y$, assuming constant density. I will drop the density term, assuming a density of $1$.\n\nUsing the vector $P_{1}$ and $P_{2}$ as basis, the square distance of a point inside the triangle to the origin is\n\n$r^{2} = (\\cos(\\delta)\\ast …",
+  "lean": "theorem main : ∀ P₁ P₂ : ℝ × ℝ,\n    ∫ x in triangle P₁ P₂, (x.1 ^ 2 + x.2 ^ 2) =\n      |P₁.1 * P₂.2 - P₁.2 * P₂.1| / 12 *\n        ((P₁.1 ^ 2 + P₁.2 ^ 2) + (P₁.1 * P₂.1 + P₁.2 * P₂.2) + (P₂.1 ^ 2 + P₂.2 ^ 2))",
+  "solution": {
+    "problem_id": "mo-122273",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211172",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:56:20.198959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:07:14Z"
+}

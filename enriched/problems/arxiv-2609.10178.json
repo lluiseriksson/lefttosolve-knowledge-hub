@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.10178",
+  "title": "Stability of quasi-stationary measures in high-dimensional products of mixing Markov chains",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.10178",
+  "module": "OMAStatements.S_arxiv_2609_10178",
+  "file": "statements/arxiv-2609.10178.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.10178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The dynamics is conditioned to avoid a family of holes whose stationary measure vanishes as the dimension grows, and we ask whether the resulting process admits a quasi-stationary measure close to the stationary product measure.\n\nWe study high-dimensional conditioned dynamics obtained from an arbitrary number of independent copies of a mixing Markov chain. The dynamics is conditioned to avoid a family of holes whose stationary measure vanishes as the dimension grows, and we ask whether the resulting process admits a quasi-stationary measure close to the stationary product measure. Our problem is motivated by conditioning on holes with complicated geometry in high dimension, such as sets arising naturally from large deviations of suitable observables. Our main tool is the ANOVA decomposition, which separates functions according to their dependence on different subsets of coordinates. This allows us to exploit the product structure of the dynamics and obtain contraction estimates that are uniform in the dimension. Combined with a Keller Liverani perturbation argument, these estimates yield the existence of quasi-stationary densities converging to the stationary density as the size of the hole vanishes. Under stronger one-step mixing and regularization assumptions, we obtain sharper convergence in a Sobolev norm, with a …",
+  "lean": "theorem main : ∀ {X : Type*} [MeasurableSpace X]\n    (μ : Measure X) [IsProbabilityMeasure μ] (R : X → X → ℝ) (c B : ℝ),\n    0 < c → c < 1 → Measurable (Function.uncurry R) →\n    (∀ u v, c ≤ R u v ∧ R u v ≤ B) →\n    (∀ u, (∫ v, R u v ∂μ) = 1) →\n    (∀ v, (∫ u, R u v ∂μ) = 1) →\n    ∀ f : X → ℝ, Measurable f → Integrable f μ → Integrable (fun v => f v ^ 2) μ →\n    (∫ v, f v ∂μ) = 0 →\n    (∫ u, (∫ v, R u v * f v ∂μ) ^ 2 ∂μ) ≤ (1 - c) ^ 2 * ∫ v, f v ^ 2 ∂μ",
+  "solution": {
+    "problem_id": "arxiv-2609.10178",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208821",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:23.042481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:06:57Z"
+}

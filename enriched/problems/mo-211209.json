@@ -1,0 +1,37 @@
+{
+  "id": "mo-211209",
+  "title": "Existence of certain graph gadget related to coloring odd hole free graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/211209",
+  "module": "OMAStatements.S_mo_211209",
+  "file": "statements/mo-211209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Wondering about the existence of graph gadget related to coloring\n(or 3-coloring) odd hole free graphs.\n\nLet $G$ be simple $k$-chromatic connected graph with two\nvertices $u,v$.\n\nIs it possible $G$ to satisfy:\n\n• All induced $uv$ paths have odd order (even number of\nedges).\n\n• In all proper $k$ colorings, $u$ and $v$ have distinct colors\n\n• (optional) $G$ doesn't contain induced $C_{2n+1}$ for $n>1$\n\nIf this is possible, there is reduction $F$ to odd hole free $F'$.\n\nReplace an edge $u'v'$ by the gadget $G$ where $u'=u,v'=v$ and the\nrest vertices of $G$ are new vertices.\n\nAccording to graphclasses coloring odd hole free is NP hard\nand 3-coloring is unknown.\n\nComputer search suggest small gadgets don't exist (modulo errors).",
+  "lean": "theorem main :\n    (∃ (k : ℕ) (V : Type) (G : SimpleGraph V) (u v : V), IsGadget G k u v) ∧\n    (∃ (k : ℕ) (V : Type) (G : SimpleGraph V) (u v : V), IsGadget G k u v ∧ OddHoleFree G)",
+  "solution": {
+    "problem_id": "mo-211209",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95018",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:57:51.256048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:06:44Z"
+}

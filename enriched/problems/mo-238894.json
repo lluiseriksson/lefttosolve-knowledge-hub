@@ -1,0 +1,37 @@
+{
+  "id": "mo-238894",
+  "title": "markov processes and ergodic theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238894",
+  "module": "OMAStatements.S_mo_238894",
+  "file": "statements/mo-238894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an ergodic Markov Chain\n$$\n \\frac{1}{N}\\sum_{i=1}^n f(X_i) \\rightarrow E_\\pi[f]\n$$\nwhere $\\pi$ is the invariant distribution. I am also dealing with a Markovian process (a state space model to be specific) and I have a quantity like the following:\n$$\n\\frac{1}{T} \\sum_{t=1}^T \\log p(x_t \\mid x_{t-1},\\theta)\n$$\nwhere the state space model that generated the data is $x(0) \\sim p(x_0)$ and the transition model is $x_t \\sim p(x_t \\mid x_{t-1},\\theta)$. Can I apply the ergodic theory in this setting? If so, what would the above sum converge to?\n\nIn general, instead of $\\frac{1}{T}\\sum_{t=1}^T f(X_t)$ what happens if I have $\\frac{1}{T}\\sum_{t=1}^T f(X_{t-L},\\dots,X_t)$?\n\np.s. I asked this question in cross-validated but no answers or attention up till this point.",
+  "lean": "theorem main : ∀ (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1),\n    (∀ i j, 0 ≤ transition p i j) ∧\n    (∀ i, ∑ j, transition p i j = 1) ∧\n    (∀ j, ∑ i, (1/2 : ℝ) * transition p i j = 1/2) ∧\n    (∑ i : Fin 2, ∑ j : Fin 2,\n      (1/2 : ℝ) * transition p i j * Real.log (transition p i j)) =\n      (1-p) * Real.log (1-p) + p * Real.log p",
+  "solution": {
+    "problem_id": "mo-238894",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210259",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.507385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:07:05Z"
+}

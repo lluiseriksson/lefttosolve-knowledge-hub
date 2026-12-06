@@ -1,0 +1,37 @@
+{
+  "id": "mo-412548",
+  "title": "A generalisation of closed and bounded subsets of non-Archimedean fields to topological spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412548",
+  "module": "OMAStatements.S_mo_412548",
+  "file": "statements/mo-412548.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412548.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The definition of compactness in topological spaces generalises the notion of a subset of $\\mathbb{R}^n$ being closed and bounded, as expressed by the Heine-Borel Theorem.\n\nIn finite-dimensional vector spaces over non-Archimedean fields (the main example I am interested in is the field $\\hat{\\mathbb{C}}$ of complex Hahn series), the Heine-Borel Theorem clearly fails. For example, the closed unit ball in $\\hat{\\mathbb{C}}$ is non-compact since it contains the sequence of positive integers, which has no convergent subsequence.\n\nYet as with any metric space, a compact subset is closed and bounded. It follows that compactness is a strictly stronger condition in $\\hat{\\mathbb{C}}$ than being closed and bounded, too strong to include closed balls. This made me wonder if there is an analogous concept in topological spaces (or at least in Hausdorff spaces), akin to compactness but weaker, which is equivalent to being closed and bounded for subsets of $\\hat{\\mathbb{C}}$.\n\nIn the literature on non-Archimedean functional analysis, there are some weaker forms of compactness mentioned, such as '$c$-compactness', which is defined in terms of convex filterbases (see this book) and also …",
+  "lean": "theorem main : ∀ s : Set ℝ, IsCompact s ↔ IsClosed s ∧ Bornology.IsBounded s",
+  "solution": {
+    "problem_id": "mo-412548",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210066",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.504768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:07:05Z"
+}

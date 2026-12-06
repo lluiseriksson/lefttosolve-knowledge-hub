@@ -1,0 +1,36 @@
+{
+  "id": "mo-163140",
+  "title": "Poincaré Duality of a quasi-free algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/163140",
+  "module": "OMAStatements.S_mo_163140",
+  "file": "statements/mo-163140.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163140.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm completely stumped on this one (yet I feel it is obviously true or obviously false)\n\nIf $A$ is a quasi-free algebra, then must it satisfy Poincaré duality?\n\nAll i need to find is a protective resolution of finite length, populated entirely by finite dimensional $A^e$-modules, but i do say I haven't made any progress.. so I'm here asking my peers for help on this one.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (A : Type) [Ring A] [Algebra k A],\n      QuasiFree k A → PoincareDualityVanishing k A",
+  "solution": {
+    "problem_id": "mo-163140",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209392",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:21.325379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:07:00Z"
+}

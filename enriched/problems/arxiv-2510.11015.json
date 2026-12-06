@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.11015",
+  "title": "An interpretable universal bound for multiserver queues via a leave-one-out technique",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.11015",
+  "module": "OMAStatements.S_arxiv_2510_11015",
+  "file": "statements/arxiv-2510.11015.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.11015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, their bounds carry astronomically large constants and rely on an intricate proof; they conjecture that a far simpler bound holds.\n\nBounding the steady-state queue length of a multiserver queue is a central challenge in queueing theory. Even for the classical $GI/GI/n$ queue with homogeneous servers, obtaining a simple, accurate bound that holds across all parameters is highly non-trivial. A recent breakthrough by Li and Goldberg (2025) establishes the first universal bound of order $O(1/(1-ρ))$, holding for every load $ρ<1$ and server count $n$ -- an order known to be tight in many regimes, including classical heavy-traffic, Halfin-Whitt, and Non-Degenerate Slowdown. However, their bounds carry astronomically large constants and rely on an intricate proof; they conjecture that a far simpler bound holds. We introduce a leave-one-out coupling technique that yields a new universal $O(1/(1-ρ))$ bound for the $GI/GI/n$ queue, with a simple and transparent proof. Moreover, for light-tailed service times, the leading constant in our bound is orders of magnitude smaller than that in prior work. For instance, we bound the $M/GI/n$ queue's mean queue length by simply $1/(1-ρ)$ for New-Better-than-Used-in-Expectation service times, with similarly clean bounds for gamma, phase-type, and bounded service times. Finally, our …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (event : ℕ → Event n) (time : ℕ → NNReal),\n      Monotone time → 0 < time 0 → ∀ (hTime : Tendsto time atTop atTop)\n        (initial : ℕ) (j : Fin n) (t : NNReal),\n        queueLength event none initial (eventCount time hTime t) ≤\n          queueLength event (some j) initial (eventCount time hTime t)",
+  "solution": {
+    "problem_id": "arxiv-2510.11015",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210766",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:01.532694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:06:54Z"
+}

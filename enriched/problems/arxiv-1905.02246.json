@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.02246",
+  "title": "Self-Invariant Maximal Subfields and Their Connexion with Some Conjectures in Division Rings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.02246",
+  "module": "OMAStatements.S_arxiv_1905_02246",
+  "file": "statements/arxiv-1905.02246.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.02246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In fact, we pose a question that asserts whether every division ring whose all maximal subfields are self-invariant has to be commutative.\n\nLet D be a division algebra with center F. A maximal subfield of D is defined to be a field K such that CD(K) = K; that is, K is its own centralizer in D. A maximal subfield K is said to be self-invariant if it normalises by itself, i.e. ND*(K)= K: This kind of subfields is important because they have strong connexion with the most famous Albert's Conjecture (every division ring of prime index is cyclic). In fact, we pose a question that asserts whether every division ring whose all maximal subfields are self-invariant has to be commutative. The positive answer to this question, in finite dimensional case, implies the Albert's Conjecture (see x2). Although we show the Mal'cev-Neumann division ring demonstrates negative answer in the case of infinite dimensional division rings, but it is still most likely the question receives positive answer if we restrict ourselves to the finite dimensional division rings. We also have had the opportunity to use the Mal'cev-Neumann structure to answer Conjecture 1 below in negative (see x3). Finally, among other things, we rely on this kind of subfields to present a criteria for a division ring to have finite dimensional subdivision ring (see x4).",
+  "lean": "theorem main :\n    ∀ (D L : Type*) [DivisionRing D] [Field L] (ι : L →+* D),\n      (∀ d : D, (∀ x : L, Commute d (ι x)) → d ∈ Set.range ι) →\n      ∀ σ : L ≃+* L, (∃ x : L, σ x ≠ x) →\n        (∀ x : L, x ≠ 0 → ι (x⁻¹ * σ x) ∈ Subring.center D) →\n        ∀ a b : D, a * b = b * a",
+  "solution": {
+    "problem_id": "arxiv-1905.02246",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211254",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T18:05:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:07:08Z"
+}

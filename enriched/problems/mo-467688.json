@@ -1,0 +1,36 @@
+{
+  "id": "mo-467688",
+  "title": "Finding closed form roots for pseudo-trinomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467688",
+  "module": "OMAStatements.S_mo_467688",
+  "file": "statements/mo-467688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the below function:\n\n$$\\pi(x) = \\frac{s_0\\cdot \\left(1-\\left(\\frac{s_1}{s_1+x \\cdot \\lambda}\\right)^{k}\\right) \\cdot r_1}{s_0\\cdot \\left(1-\\left(\\frac{s_1}{s_1+x \\cdot \\lambda}\\right)^{k}\\right) \\cdot \\gamma+ r_0}- x$$\nwith:\n\n• $x, s_0, s_1, r_0, r_1 \\in R^+$\n\n• $\\lambda, \\gamma \\in [0,1]$\n\n• $k \\in \\{0.25, 4\\}$\n\nI am trying to find the $x$ that maximises $\\pi(x)$ for both k values (by graphing the function on Desmos, one can see there exists a maximum).\n\nWe solve $\\frac{d \\pi(x)}{dx} = 0$\ni.e.\n$$ \\frac{\\left(s_{0}\\cdot r_{1}\\cdot r_{0}\\cdot\\lambda\\cdot k\\cdot\\left(\\frac{s_{1}}{s_{1}+\\lambda\\cdot x}\\right)^{1+k}\\right)}{s_{1}\\cdot\\left(s_{0}\\cdot\\gamma\\cdot\\left(\\left(\\frac{s_{1}}{s_{1}+\\lambda\\cdot x}\\right)^{k}-1\\right)-r_{0}\\right)^{2}}-1=0$$\n\n$$\\left(s_{0}\\cdot r_{1}\\cdot r_{0}\\cdot\\lambda\\cdot k\\cdot\\left(\\frac{s_{1}}{s_{1}+\\lambda\\cdot x}\\right)^{1+k}\\right) = s_{1}\\cdot\\left(s_{0}\\cdot\\gamma\\cdot\\left(\\left(\\frac{s_{1}}{s_{1}+\\lambda\\cdot x}\\right)^{k}-1\\right)-r_{0}\\right)^{2}$$\n\nWe introduce:\n\n• $a=s_{0}\\cdot r_{1}\\cdot r_{0}\\cdot\\lambda \\cdot k$\n\n• $y=s_1+\\lambda \\cdot x$\n\nand rewrite\n$$\n\\pm\\sqrt{a} \\cdot s_1^{\\frac{k}{2}} \\cdot y^{-\\frac{k+1}{2}} = s_0 \\cdot …",
+  "lean": "theorem main : ∀ a d g c k : ℝ, 0 < a → 0 < d → 0 ≤ g → 0 ≤ c → 0 < k →\n    ((∀ x > 0, (∀ y > 0, score a d g c k y ≤ score a d g c k x) ↔\n        residual a d g c k x = 0) ∧\n    ((∃! x : ℝ, 0 < x ∧ residual a d g c k x = 0) ↔ d < a * c * k) ∧\n    (0 < c → ∀ x > 0, ∃ t ∈ Ioo (0 : ℝ) 1, t ^ 4 * (1 + c * x) = 1 ∧\n      residual a d g c (1 / 4) x = (d + g * (1 - t)) ^ 2 - a * d * c / 4 * t ^ 5 ∧\n      residual a d g c 4 x = (d + g * (1 - t ^ 16)) ^ 2 - a * d * c * 4 * t ^ 20))",
+  "solution": {
+    "problem_id": "mo-467688",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206353",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.014459+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:07:07Z"
+}

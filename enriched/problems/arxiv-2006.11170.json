@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.11170",
+  "title": "Minimax rates without the fixed sample size assumption",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.11170",
+  "module": "OMAStatements.S_arxiv_2006_11170",
+  "file": "statements/arxiv-2006.11170.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.11170.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show that standard and time-robust rates usually differ by at most a logarithmic factor, and that for some (and we conjecture for all) exponential families, they differ by exactly an iterated logarithmic factor.\n\nWe generalize the notion of minimax convergence rate. In contrast to the standard definition, we do not assume that the sample size is fixed in advance. Allowing for varying sample size results in time-robust minimax rates and estimators. These can be either strongly adversarial, based on the worst-case over all sample sizes, or weakly adversarial, based on the worst-case over all stopping times. We show that standard and time-robust rates usually differ by at most a logarithmic factor, and that for some (and we conjecture for all) exponential families, they differ by exactly an iterated logarithmic factor. In many situations, time-robust rates are arguably more natural to consider. For example, they allow us to simultaneously obtain strong model selection consistency and optimal estimation rates, thus avoiding the \"AIC-BIC dilemma\".",
+  "lean": "theorem main :\n    ∀ (δ : ℝ) (hδ : 0 < δ) (μ η : ℝ) (hη : |η| ≤ δ),\n      (∫ x, Real.exp (η * (x - μ)) ∂gaussianReal μ 1) ≤ Real.exp (η ^ 2 / 2)",
+  "solution": {
+    "problem_id": "arxiv-2006.11170",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211260",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T18:05:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:06:51Z"
+}

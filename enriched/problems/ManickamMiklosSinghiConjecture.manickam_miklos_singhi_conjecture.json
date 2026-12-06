@@ -1,0 +1,69 @@
+{
+  "id": "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture",
+  "title": "The Manickam–Miklós–Singhi conjecture (1988).",
+  "source": "Papers",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 50,
+  "points": 74,
+  "ref": "https://arxiv.org/abs/1309.2212",
+  "module": "FormalConjectures.Paper.ManickamMiklosSinghiConjecture",
+  "file": "FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean",
+  "line": 56,
+  "proofFile": "proofs/ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**The Manickam–Miklós–Singhi conjecture (1988).**\n\nIf $n \\ge 4k$ and $x_1, \\dots, x_n$ are real numbers with $x_1 + \\dots + x_n = 0$, then at least\n$\\binom{n-1}{k-1}$ of the $k$-element subsets $S \\subseteq \\{1, \\dots, n\\}$ have\n$\\sum_{i \\in S} x_i \\ge 0$. (The bound is attained by $x = (n-1, -1, \\dots, -1)$; the\ncondition $n \\ge 4k$ cannot be weakened to $n \\ge 3k + 1$ in general.)",
+  "lean": "theorem manickam_miklos_singhi_conjecture :\n    ∀ (n k : ℕ), 1 ≤ k → 4 * k ≤ n → ∀ x : Fin n → ℝ, ∑ i, x i = 0 →\n      (n - 1).choose (k - 1) ≤ nonnegSubsetCount n k x",
+  "solution": {
+    "problem_id": "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture",
+    "handle": "ChimdinduDenalexOrakwue",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211263",
+    "points": 74,
+    "contributors": null,
+    "created_at": "2026-12-06T18:05:25.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(∀ (n k : ℕ), 2 ≤ k → 4 * k ≤ n → n < 8 * k ^ 2 → ¬ k ∣ n →\n    ∀ x : Fin n → ℝ, Monotone x → ∑ v, x v = 0 → ∑ v, |x v| = 1 →\n      (n - 1).choose (k - 1) ≤ nonnegSubsetCount n k x) →\n  (∀ (n k : ℕ), 2 ≤ k → 4 * k ≤ n → n < 8 * k ^ 2 → ¬ k "
+    },
+    {
+      "id": "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (n k : ℕ), 2 ≤ k → 4 * k ≤ n → n < 8 * k ^ 2 → ¬ k ∣ n →\n    ∀ x : Fin n → ℝ, Monotone x → ∑ v, x v = 0 → ∑ v, |x v| = 1 →\n      (n - 1).choose (k - 1) ≤ nonnegSubsetCount n k x"
+    },
+    {
+      "id": "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (n k : ℕ), 1 ≤ k → 8*k^2 ≤ n → ∀ x : Fin n → ℝ,\n    ∑ v, x v = 0 → (n-1).choose (k-1) ≤ nonnegSubsetCount n k x\n\n-- The open core: below the quadratic range and k not dividing n."
+    },
+    {
+      "id": "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (n k : ℕ), 2 ≤ k → 4*k ≤ n → n < 8*k^2 → ¬ k ∣ n →\n    ∀ x : Fin n → ℝ, ∑ v, x v = 0 → (n-1).choose (k-1) ≤ nonnegSubsetCount n k x\n\n-- Averaging over permutations transfers the edge frequency to all k-sets."
+    }
+  ],
+  "enriched_utc": "2026-12-06T18:07:13Z"
+}

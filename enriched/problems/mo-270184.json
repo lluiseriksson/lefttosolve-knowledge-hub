@@ -1,0 +1,36 @@
+{
+  "id": "mo-270184",
+  "title": "What is the real locus of moduli space of stable weighted points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/270184",
+  "module": "OMAStatements.S_mo_270184",
+  "file": "statements/mo-270184.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270184.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A configuration of $n$ weighted points on $\\mathbb{C}P^1$ is called \\emph{stable} if the sum of the weights of equal points is strictly less than half the total weight. The moduli space in this case is defined as the stable configurations modulo Mobius transformations. \n\nI would like to know if there is a nice description of the real locus of this moduli space. I think it should be (diffeomorphic to) stable configurations on $S^1 = \\mathbb{R}P^1$ modulo the diagonal action of $PSL(2, \\mathbb{R})$. But I am not sure how to prove it.",
+  "lean": "theorem main :\n    (∀ p : Triple ℂ, Stable p →\n      ∃ a b c d : ℂ, a*d-b*c ≠ 0 ∧ Maps a b c d p standard) ∧\n    Stable (standard : Triple ℂ) ∧\n    Stable (standard : Triple ℝ) ∧ Stable reversed ∧\n    ¬ (∃ a b c d : ℝ, 0 < a*d-b*c ∧ Maps a b c d standard reversed)",
+  "solution": {
+    "problem_id": "mo-270184",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211262",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:05:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:07:11Z"
+}
