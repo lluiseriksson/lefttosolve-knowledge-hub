@@ -88,11 +88,8 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
 
 - **DO NOT TOUCH** `C:\Users\lluis\.gemini\antigravity\scratch\msi-scout-qa\frontier-knowledge-hub` (active dirty workspace owned by `msi-knowledge-scout`).
 - **DO NOT INTERRUPT** `lenovo-ym` (`192.168.8.105:8787`, `THE-ERIKSSON-PROGRAMME`) or overlap with `pc-main`'s Erdős #86 (`HypercubeC4`). Note: `pc-main` (`192.168.8.100:8765`) has been offline/timing out since 2026-12-03.
-- All tools live outside default `PATH`:
-  - `lean`: `C:\Users\lluis\.elan\bin\lean.exe`
-  - `python`/`pytest`: `C:\Users\lluis\tools\venv\Scripts\python.exe` / `pytest.exe`
-  - `tectonic`: `C:\Users\lluis\tools\tectonic\tectonic.exe`
-  - `git` / `gh`: `C:\Users\lluis\tools\mingit\cmd\git.exe` / `C:\Users\lluis\tools\gh\bin\gh.exe`
+- **NO GITHUB PUSH TO `arr-research/*`:** `github.com/arr-research` is flagged (`owner marked spammy`). Use `ssh://ovh-compute/srv/airr/arr-research.git` and `airr-publish` (see `/srv/airr/ARCHITECTURE.md` on `ovh-compute`). Personal repos under `lluiseriksson/*` remain clean and operational.
+- **REMOTE COMPUTE ON OVH (`ovh-compute`):** Run Lean 4.36.0, heavy Python/`pytest`, and `pdflatex` inside `/srv/work/msi/<id>/` via `ovh-run` (using `C:\WINDOWS\System32\OpenSSH\ssh.exe`), keeping Windows local to text editing, `git`, and API checks.
 
 ---
 
@@ -101,8 +98,8 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
 Check `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md` and `bridges/REMAINING_GAPS.md` first, or pick immediately from these open/partial frontier targets:
 - **`mo-512924` ($\mathbb{F}_p$-nullity of Ramanujan graphs):** Direct bridge to `covering-spectral-gap-dichotomy` & `orth-matrix-rep-phase-transition` (`1 open step remaining: mo-512924.R1.H2`).
 - **`arxiv-2107.05744` (Structure of dense Sidon sets):** `1 open step remaining: arxiv-2107.05744.R3.H1`.
-- **`Erdos1056.erdos_1056.variants.noll_simmons` / `Erdos1159`:** Near-completion reduction trees in `bridges/REMAINING_GAPS.md`.
-- **AIRR Site Publication:** Run isolated dual-model screening (`Google/hydrogen` + `Google/carbon`) per `airr-frontier-24x7` skill to publish Waves from our 5 completed repos on `arr-research/arr-research.github.io`.
+- **`Erdos1.erdos_1.variants.least_N_9` / `RamseyNumbers.ramsey_number_four_five` / `AlspachConjecture.alspach_conjecture.variants.even`:** High-leverage active trees in `LATEST_DIGEST.md`.
+- **AIRR Site Publication:** Run isolated dual-model screening (`Google/hydrogen` + `Google/carbon`) per `airr-frontier-24x7` skill to publish Waves on sovereign `ssh://ovh-compute/srv/airr/arr-research.git` via `airr-publish` (**NEVER** push to `github.com/arr-research/*`).
 
 ---
 
@@ -111,5 +108,5 @@ Check `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATE
 ```text
 Lee primero C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\MSI_GMAIL_ROTATION_HANDOFF.md y C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md.
 Verifica en 1 comando que run_absorber_loop.ps1, bridge_server.py (:8765) y quota_node_agent.ps1 estén corriendo (relanza si hiciera falta).
-Luego elige el mejor objetivo abierto o árbol de reducción en lefttosolve-knowledge-hub (por ejemplo mo-512924, arxiv-2107.05744, Erdos1056, o publicación AIRR Wave de nuestros 5 repos nuevos) y sigue construyendo y publicando avances con Lean 4.36.0 + exact-Q AST-puro + pytest + 3 figuras + Tectonic PDF. No toques msi-scout-qa\frontier-knowledge-hub ni interrumpas a lenovo-ym.
+Luego elige el mejor objetivo abierto o árbol de reducción en lefttosolve-knowledge-hub (por ejemplo Erdos1.least_N_9, RamseyNumbers, AlspachConjecture, o publicación AIRR Wave en ssh://ovh-compute/srv/airr/arr-research.git vía airr-publish; PROHIBIDO tocar github.com/arr-research/*) y sigue construyendo y publicando avances en lluiseriksson/* ejecutando Lean 4.36.0 + exact-Q AST-puro + pytest + 3 figuras + pdflatex remotamente en ovh-compute (/srv/work/msi/). No toques msi-scout-qa\frontier-knowledge-hub ni interrumpas a lenovo-ym.
 ```
