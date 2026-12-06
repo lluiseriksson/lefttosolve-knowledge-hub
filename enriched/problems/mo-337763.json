@@ -1,0 +1,36 @@
+{
+  "id": "mo-337763",
+  "title": "Concerning the definition of a 2-crossed module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337763",
+  "module": "OMAStatements.S_mo_337763",
+  "file": "statements/mo-337763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question:\n\nIs there some generalization of the definition of crossed-module which appropriately fits into the holonomy-considerations I am interested in and has, as an example, the generalization of the crossed module $(Ad: G \\to Aut(G), ev)$ mentioned below?\n\nContext:\n\nI want to generalize the definition of crossed module, $(t:H\\to G, \\alpha)$, to one higher dimension since I would like to try and extend some of my ideas from 2-holonomy for a non-abelian gerbe with connection, up one dimension higher. \n\nI am aware that there are definitions such as this one, which seem to be inspired by looking at maps of chain complexes. In particular, in that definition, the map $\\{ -, -\\} : M \\times M \\to L$ makes sense if $M$ is degree $-1$ maps and $L$ is degree $-2$ maps and so $\\{-, -\\}$ is just a bracket of pairs of maps. While it does have the nice \"boundary squared is zero\" condition which mimics the geometry, this definition does not seem to make sense in the context of higher holonomy, since a pair of $2$-holonomy values (in $M$) should not uniquely lift to a $3$-holonomy value (in $L$).\n\nThe example of a crossed module I would like to generalize is $(inn: G \\to Aut(G), ev)$. Clearly, …",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G),\n    (MulAut.conj : MulAut G →* MulAut (MulAut G)).comp (MulAut.conj : G →* MulAut G) ≠ 1",
+  "solution": {
+    "problem_id": "mo-337763",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/7463#proofs/mo-337763.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:20.757378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:33Z"
+}

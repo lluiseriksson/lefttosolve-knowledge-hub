@@ -1,0 +1,36 @@
+{
+  "id": "mo-467031",
+  "title": "On a lemma of projective dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467031",
+  "module": "OMAStatements.S_mo_467031",
+  "file": "statements/mo-467031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a finite-dimensional algebra, and $A=R\\oplus A_1\\oplus A_2\\oplus \\dotsb$ be an $\\mathbb{N}$-graded algebra which is locally finite (i.e. all $A_i$'s are of finite dimension). Let $\\text{GrMod}A$ denote the category of graded right $A$-modules, and $\\underline{\\text{Ext}}$ denote the graded Ext functor. The authors [1] state the following lemma without a proof:\n\nLemma 3.2 Let $0\\neq M\\in\\text{GrMod} A$ such that $\\text{pd}_A M<\\infty$. If, for some $n\\in\\mathbb{N}$, $\\underline{\\text{Ext}}^i_A(M, A)=0$ for $i\\neq n$, then $\\text{pd}_A M = n$.\n\nI'm not able to come up with a proof by myself and here's what I've tried.\n\nSuppose $\\text{pd}_AM$ is not $n$, say $m$. Then there exists a (not necessarily finitely generated) module $N$ such that $\\underline{\\text{Ext}}^m(M, N)\\neq 0$. Let $I$ be a generator set of $N$, and we get a short exact sequence $0\\to K\\to A^I\\to N\\to 0$. Apply $\\underline{\\text{Ext}}$, and there is a long exact sequence $\\underline{\\text{Ext}}^m_A(M, A^I)\\to \\underline{\\text{Ext}}^m_A(M, N)\\to\\underline{\\text{Ext}}^{m_1}_A(M, K)=0$. Now it suffices to show $\\underline{\\text{Ext}}^m_A(M, A^I)=0$ using the fact that $\\underline{\\text{Ext}}^m_A(M, A)=0$, …",
+  "lean": "theorem main :\n    ∀ (k B : Type) [Field k] [Ring B] [Algebra k B]\n      (g : ℕ → Submodule k B) [GradedRing g], (∀ j, FiniteDimensional k (g j)) →\n      ∀ (V : ModuleCat.{0} B) (c : Components g V) (n : ℕ), Nontrivial V →\n        projectiveDimension V < ⊤ →\n        (∃ C : Resolution g V c, ∀ i, i ≠ n → ∀ s : ℤ, ExtZero g C i s) →\n        projectiveDimension V = n",
+  "solution": {
+    "problem_id": "mo-467031",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/12006#proofs/mo-467031.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:05.535076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:26Z"
+}

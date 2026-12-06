@@ -1,0 +1,36 @@
+{
+  "id": "mo-403044",
+  "title": "Decomposition of augmentation ideal in a group ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403044",
+  "module": "OMAStatements.S_mo_403044",
+  "file": "statements/mo-403044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a ring and $G$ be a finite group with invertible order in $R$. Assume that the augmentation ideal $\\Delta (G)$ of group ring $RG$ has a decomposition $M_1\\oplus M_2\\oplus \\cdots M_k$ as an $R$-module and each $M_i$ has the property $P$ as an $R$-module (for example, $P$ could be being indecomposable as an $R$-module). There is a natural question:\n\nIs there such a decomposition for $\\Delta (G)$ as an $RG$-module? Is there a relevance? Does decomposition of $\\Delta (G)$ as an $R$-module give us some information about decomposition of $\\Delta (G)$ as an $RG$-module?\n\nWe know that if $N$ is an $RG$-submodule of $RG$ and $N$ is a direct summand of $RG$ as an $R$-module, then by Lemma 2.2 of [1], $N$ is a direct summand of $RG$ as an $RG$-module.\n\n[1] M. Tamer Kosan, Tsiu-Kwen Lee, Yiqiang Zhou, On Modules Over Group Rings, Algebr. Represent. Theor. (2014) 17:87–102.",
+  "lean": "theorem main :\n    let V : Set (ℝ × ℝ × ℝ) := {v | v.1 + v.2.1 + v.2.2 = 0}\n    (∀ v ∈ V, ∃! ab : ℝ × ℝ, v = (ab.1, ab.2, -ab.1 - ab.2)) ∧\n    (∀ v ∈ V, v ≠ 0 → ∀ l : ℝ, (v.2.2, v.1, v.2.1) ≠ l • v)",
+  "solution": {
+    "problem_id": "mo-403044",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202679",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:12:38.822352+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:18Z"
+}

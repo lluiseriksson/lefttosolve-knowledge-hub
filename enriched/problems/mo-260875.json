@@ -1,0 +1,37 @@
+{
+  "id": "mo-260875",
+  "title": "Finitistic dimension equal to cofinistic dimension for QF-3?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260875",
+  "module": "OMAStatements.S_mo_260875",
+  "file": "statements/mo-260875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finite dimensional algebra A such that the regular module embeds into a projective-injective module (such algebras are called QF-3 algebras and generalise Frobenius algebras). \n\nDefine the finitistic dimension findim(A) of A as the supremum of projective dimensions of modules having finite projective dimension.\n\n Question:Is the finitistic dimension of $A$ equal to the finitistic dimension of the opposite algebra $A^{op}$?\n\nI see no reason, but some random tests gave no counterexamples to my surprise.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A]\n    [FiniteDimensional K A], QF3 A → findim A = findim Aᵐᵒᵖ",
+  "solution": {
+    "problem_id": "mo-260875",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/12003#proofs/mo-260875.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:03.95762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:30Z"
+}

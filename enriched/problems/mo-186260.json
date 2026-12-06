@@ -1,0 +1,36 @@
+{
+  "id": "mo-186260",
+  "title": "Paraproduct and Fourier series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/186260",
+  "module": "OMAStatements.S_mo_186260",
+  "file": "statements/mo-186260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that it's possible to define the paraproduct $T_a u$ when $a=a(x)\\in L^{\\infty}$ and $u\\in H^s$ and in this case $T_a u\\in H^s$.\n\nRemark: $T_a u$ is the pseudo differential operator with symbol $\\sigma^{\\psi}_a(x,\\xi)=(\\mathcal{F}^{-1}_{\\eta}\\psi(\\eta,\\xi)\\star a)(x)$, where $\\psi$ is an admissible cut off function.\nConsidering the Bony's choice for the admissible cut off function, we can write $T_a u$ as a part of the product $a u$ with $a$ and $u$ written with the Paley-Littlewood decomposition.\n\nI want to prove the following estimate\n$$\\lVert T_au\\rVert_{H^s}\\le C \\lVert a \\rVert_{\\infty}(1+\\lVert u \\rVert_{H^s})$$\nusing only Fourier series, but it's not clear to me how i can define $T_a u$.\nI know only that there is a way separating a Fourier series in a \"high frequency\" part and a \"low frequency\" part.",
+  "lean": "theorem main : ∀ (d : ℕ) (s : ℝ), 0 < d → ∃ C : ℝ, 0 < C ∧\n    ∀ (a : Lp ℂ ∞ (torusMeasure d)) (u : Frequency d → ℂ), MemHs s u →\n      MemHs s (paraproduct a u) ∧\n        hsNorm s (paraproduct a u) ≤ C * ‖a‖ * (1 + hsNorm s u)",
+  "solution": {
+    "problem_id": "mo-186260",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12000#proofs/mo-186260.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:01.84005+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:13Z"
+}

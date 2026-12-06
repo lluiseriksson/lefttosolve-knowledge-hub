@@ -1,0 +1,36 @@
+{
+  "id": "mo-282840",
+  "title": "Find logarithm of a matrix containing a constrained set of basis elements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282840",
+  "module": "OMAStatements.S_mo_282840",
+  "file": "statements/mo-282840.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282840.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be a unitary matrix, and let $H$ be an Hermitian matrix.\nI want to know if there is a $t \\in\\mathbb R$ such that $\\exp(i t H) = U$.\n\nA connected question is: given a set $\\{g_1, g_2, ..., g_N\\}$ of Hermitian matrices, does there exist a set of real parameters $\\{\\lambda_1,...,\\lambda_N\\}$ such that\n$\\exp\\left(i\\sum_k \\lambda_k g_k\\right) = U$?\n\nClearly this won't always be possible, but is there some known criterion to say something about when it would or would not, for a given choice of matrices?\n\nHas this question been studied? Does this kind of problem have a name?\nIt looks very connected to the theory of Lie algebras/groups, but because I'm looking at a specific matrix $U$ and Hermitian $H$ (or set of hermitians), as opposite to whole algebras, it also seems to be a little bit different.\n\nTo better show the nontriviality of this kind of question, let us write the spectral decomposition of $U$ as\n$ U = \\sum_k \\lambda_k P_k$.\nIf $U$ is nondegenerate we can write\n$$ \\log U = \\sum_k \\operatorname{Log}(\\lambda_k) P_k + 2\\pi i\\sum_k \\nu_k P_k, $$\nwith $\\nu_k \\in \\mathbb Z$.\nThis expression i relatively easy to handle, because the projectors $P_k$ are fixed by the choice of …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (U : Mat n) (g : Fin m → Mat n),\n      U.conjTranspose * U = 1 → (∀ j, (g j).IsHermitian) →\n      ((∃ c : Fin m → ℝ, NormedSpace.exp (Complex.I • (∑ j, (c j : ℂ) • g j)) = U) ↔\n        ∃ (Q : Mat n) (z : Fin n → ℂ) (k : Fin n → ℤ) (c : Fin m → ℝ),\n          Q.conjTranspose * Q = 1 ∧ U = Q * Matrix.diagonal z * Q.conjTranspose ∧\n          (∑ j, (c j : ℂ) • g j) = Q * Matrix.diagonal\n            (fun j => ((Complex.arg (z j) + 2 * Real.pi * (k j : ℝ) : ℝ) : ℂ)) *\n            Q.conjTranspose)",
+  "solution": {
+    "problem_id": "mo-282840",
+    "handle": "thatoneguy006",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168998#proofs/mo-282840.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T01:40:06.290049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:56:53Z"
+}

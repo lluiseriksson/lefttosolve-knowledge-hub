@@ -1,0 +1,36 @@
+{
+  "id": "mo-354936",
+  "title": "Partitioning a given set into root set of two polynomials or non zero set of two polynomials simultaneously",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354936",
+  "module": "OMAStatements.S_mo_354936",
+  "file": "statements/mo-354936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p,q$ be two prime numbers and let $p<q.$ Also let, $\\mathbb{Z}_p$ and $\\mathbb{Z}_q$ denote the fields formed by integers modulo $p$ and modulo $q$ respectively (with respect to the modulo $p$ addition and multiplication and modulo $q$ addition and multiplication respectively).\n\nSuppose we have a multivariate polynomial $P(x_1,x_2,.....,x_n)$ in $\\mathbb{Z}_p [ x_1,x_2,.......,x_n ],$ and a multivariate polynomial $Q(x_1,x_2,.......,x_m)$ in $\\mathbb{Z}_q[x_1,x_2,..........,x_m].$\n\nLet $\\mathcal{A}$ be a set of integers with $|\\mathcal{A}|=m+n.$\n\nWhat can be said regarding decomposition of $\\mathcal{A}$ as $\\mathcal{A}=(a_1,a_2,.....,a_n) \\sqcup (b_1,b_2,..........,b_m),$ such that $P(a_1,........,a_n)=0,$ and $Q(b_1,........,b_m)=0 ?$\n\nFurthermore, what can be said regarding decomposition of $\\mathcal{A}$ as $\\mathcal{A} = (c_1,c_2,...,c_n) \\sqcup (d_1,d_2,.....,d_m)$ such that $P(c_1,....,c_n) \\ne 0$ and also $Q(d_1,d_2,......,d_m) \\ne 0 ?$ \n\nBy saying \"what can be said regarding decomposing $\\mathcal{A}$ as ........\", I mean to ask about results in this direction where (perhaps for specific types of polynomials $P$ and $Q$ and some particular type of sets $\\mathcal{A} …",
+  "lean": "theorem main :\n    ∀ (p q n m : ℕ), p.Prime → q.Prime → p < q →\n    ∀ (A : Finset ℤ), A.card = n + m →\n    ∀ (P : MvPolynomial (Fin n) (ZMod p)) (Q : MvPolynomial (Fin m) (ZMod q))\n      (vanish : Bool),\n      ((∃ d : (Fin n ⊕ Fin m) ≃ A,\n        ((MvPolynomial.eval (fun i => ((d (.inl i)).val : ZMod p)) P = 0) ↔ vanish = true) ∧\n        ((MvPolynomial.eval (fun i => ((d (.inr i)).val : ZMod q)) Q = 0) ↔ vanish = true)) ↔\n      (∃ (u : Fin n → ZMod p) (v : Fin m → ZMod q),\n        ((MvPolynomial.eval u P = 0) ↔ vanish = true) ∧\n        ((MvPolynomial.eval v Q = 0) ↔ vanish = true) ∧\n        ∀ S : Finset (Fin n ⊕ Fin m), S.card ≤ (S.biUnion (choices A u v)).card))",
+  "solution": {
+    "problem_id": "mo-354936",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T01:05:05.52858+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:11Z"
+}

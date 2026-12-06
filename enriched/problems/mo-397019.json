@@ -1,0 +1,36 @@
+{
+  "id": "mo-397019",
+  "title": "Distribution of unbiased estimator of covariance matrix with missing values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/397019",
+  "module": "OMAStatements.S_mo_397019",
+  "file": "statements/mo-397019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Initial setup\n\nAssuming $X_1, ..., X_n \\in \\mathbb{R}^m$ are iid, sampled from $\\mathcal{N}(\\mu, V)$, one can define the estimators for the sample mean $\\hat{\\mu} = \\frac{1}{n} := X^T 1_n$, and sample covariance $\\hat{V} := \\frac{1}{n-1}\n(X - 1_n\\hat{u}^T)^T(X - 1_n\\hat{u}^T)$, where $X := [X_i]_{i=1}^{n} \\in \\mathbb{R}^{n \\times m}$. $\\hat{u}$ and $\\hat{V}$ are independent,\n\n$$\\hat{u} \\sim \\mathcal{N}(\\mu, \\frac{1}{n}V), \\hspace{0.2cm}\n\\hat{V} \\sim \\mathcal{W}(\\frac{1}{n-1}V, n - 1)$$\n\nwhere $\\mathcal{W}(\\cdot, \\cdot)$ denotes a Wishart distribution.\n\nMissing values scenario\n\nThe first setup only applies when one either doesn't have missing values, or can recover them with high probability from some matrix completion procedure. If neither case applies, one can use some other unbiased estimator, as constructed in $(1.3)$ of High-dimensional covariance matrix estimation with missing observations.\n\nSpecifically, they model missing values by defining $Y_1, ..., Y_n \\in \\mathbb{R}^m$\nas $Y_{ij} := \\delta_{ij}X_{ij}$, where the $(\\delta_{ij})_{1 \\leq i \\leq n, 1 \\leq j \\le m}$ are Bernoulli random variables with parameter $\\delta$ which are independent of $X$. The $\\delta_{ij}$ can be …",
+  "lean": "theorem main : ∀ (m n : ℕ) (hn : 0 < n) (δ : ℝ) (hδ : 0 < δ) (hδ₁ : δ ≤ 1),\n    (∃ B : Measure (Mask m), IsProbabilityMeasure B ∧ ∀ S, B.real {S} = weight δ S) ∧\n    ∀ (B : Measure (Mask m)) [IsProbabilityMeasure B] (P : Measure (Vec m)) [IsProbabilityMeasure P]\n      (hB : ∀ S, B.real {S} = weight δ S),\n    let Q := Measure.pi fun _ : Fin n => B.prod P\n    (∀ H : Mat m, (∫ r, phase (probe H (estimate δ r)) ∂Q) =\n      (∑ S : Mask m, (weight δ S : ℂ) * ∫ x, phase (probe H (entry δ (S,x)) / (n:ℝ)) ∂P)^n) ∧\n    (∀ i j : Fin m, Integrable (fun x : Vec m => x i*x j) P →\n      (∫ r, estimate δ r i j ∂Q) = ∫ x, x i*x j ∂P) ∧\n    (∀ i j k l : Fin m, MemLp (fun x : Vec m => x i*x j) 2 P →\n      MemLp (fun x : Vec m => x k*x l) 2 P →\n      covariance (fun r => estimate δ r i j) (fun r => estimate δ r k l) Q =\n        ((δ ^ (coords i j ∩ coords k l).card)⁻¹ * (∫ x, (x i*x j)*(x k*x l) ∂P) -\n          (∫ x, x i*x j ∂P)*(∫ x, x k*x l ∂P)) / (n:ℝ)) ∧\n    (∀ (j : Fin m) (v : NNReal), P.map (fun x => x j) = gaussianReal 0 v →\n      ∀ t : ℝ, 0 ≤ t → (∫ r, Real.exp (-t*estimate δ r j j) ∂Q) =\n        (1-δ + δ*(Real.sqrt (1+2*(v:ℝ)*t/(δ*n)))⁻¹)^n)",
+  "solution": {
+    "problem_id": "mo-397019",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17481#proofs/mo-397019.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:07.102932+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:56:51Z"
+}

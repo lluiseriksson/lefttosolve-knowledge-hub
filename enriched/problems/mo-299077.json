@@ -1,0 +1,36 @@
+{
+  "id": "mo-299077",
+  "title": "Orthogonality of Clifford algebra's Fueter polynomial in Gaussian measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299077",
+  "module": "OMAStatements.S_mo_299077",
+  "file": "statements/mo-299077.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the article \"Two integral operators in Clifford analysis\" , https://www.sciencedirect.com/science/article/pii/S0022247X08012262, it said that \n\n $\\langle V_{\\alpha},V_{\\alpha'}\\rangle = \\int_{\\mathbb{R}^{n+1}} (\\bar{V_{\\alpha}}V_{\\alpha'})_0e^{-n|x|^2} \\,dx = 0$ for $\\alpha\\neq\\alpha' $ \n\nwhere $V_{\\alpha}$ is CK-extension of $\\frac{1}{\\alpha!}x^{\\alpha}$ in multi-index notation.\n\nHowever, for $n = 2 , \\alpha=(2,0), \\alpha' =(0,2)$, a counterexample arise. The detail is as follow:\n\n1.$ 2 V_{2e^i} = z_i^2 = (x_i -x_0e_i)^2 = x_i^2 - x_0^2 -2x_ix_0e_i$\n\n2.Let $x =x_1 ,y=x_2$ and $z= x_0$.\n\n3.\\begin{align*}\n\\langle V_{\\alpha},V_{\\alpha'}\\rangle \n&= \\int_{\\mathbb{R}^{3}} (\\bar{V_{\\alpha}}V_{\\alpha'})_0e^{-2|x|^2} \\,dx \n= \\frac 1 4\\int_{\\mathbb{R}^3} (\\bar{z_1^2}z_2^2)_0e^{-2(x^2 +y^2 +z^2)} \\,dxdydz\\\\\n&=\\frac 1 4\\int_{\\mathbb{R}^3}(x^2-z^2)(y^2-z^2) e^{-2(z^2 +x^2+y^2)} \\,dxdydz\n\\\\ &=\\frac 1 42^{\\frac 1 2}\\int_{\\mathbb{R}^3}(x^2-z^2)(y^2-z^2)e^{-(z^2 +x^2+y^2)} \\,dxdydz\\\\\n&= \\frac 1 42^{\\frac 1 2}\\left(\\Gamma(3/2)^2\\sqrt{\\pi} - \\Gamma(3/2)^2\\sqrt{\\pi} -\\Gamma(3/2)^2\\sqrt{\\pi} + \\Gamma(5/2)^2\\pi\\right)\\\\\n&= \\frac 1 42^{\\frac 1 2}(\\frac 1 2 \\pi\\sqrt{\\pi}) \\neq 0\n\\end{align*}\n\nCould …",
+  "lean": "theorem main : ∀ n : ℕ, ∀ α β : Fin n → ℕ, α ≠ β →\n    ∫ x : Fin (n + 1) → ℝ, scalarPart (conj (V α x) * V β x) *\n      Real.exp (-(n : ℝ) * ∑ i, x i ^ 2) = 0",
+  "solution": {
+    "problem_id": "mo-299077",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6-astra",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/7386#proofs/mo-299077.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:19.954411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:56:45Z"
+}

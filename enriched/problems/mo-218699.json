@@ -1,0 +1,36 @@
+{
+  "id": "mo-218699",
+  "title": "Full distribution of FPTs in random walks on graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218699",
+  "module": "OMAStatements.S_mo_218699",
+  "file": "statements/mo-218699.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a lot of published research on the mean passage passage time (FPT) for random walks on various types of graphs. How about the variance of the FPT and higher momenta? In fact, I would be interested to know for what graphs and random graphs the full distribution of FPTs has been computed analytically in some regime.\n\nFor elementary graphs like $K_n$, the full distribution of the FPT is a back-of-the-envelope calculation. For the Erdős–Rényi model in the sparse regime, the full distribution of FPTs has been computed \nin cond-mat/0410309. I have found other papers about the Erdős–Rényi -- but nothing, for instance, about the FTP distribution in the Barabasi model, or scale-free networks in general.\n\nPerhaps I'm not searching efficiently? If somebody could redirect me, I would be grateful. I'm virtually new to this website, so I can only hope the question is not off-topic.",
+  "lean": "theorem main :\n    let Q : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1/2; 1/2, 0]\n    (∀ k : ℕ, (Q ^ k) *ᵥ (fun _ => 1) = (1 / 2 : ℝ) ^ k • (fun _ => 1)) ∧\n    (∀ k : ℕ, (1 / 2 : ℝ) ^ k - (1 / 2 : ℝ) ^ (k + 1) = (1 / 2 : ℝ) ^ (k + 1))",
+  "solution": {
+    "problem_id": "mo-218699",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201397",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T01:05:06.095268+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:05Z"
+}

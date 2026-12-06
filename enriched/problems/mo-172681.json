@@ -1,0 +1,36 @@
+{
+  "id": "mo-172681",
+  "title": "Does $\\forall X \\in L_{\\kappa}: P(X) \\subset L_{\\kappa}$ hold in $L$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/172681",
+  "module": "OMAStatements.S_mo_172681",
+  "file": "statements/mo-172681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While working on an exercise in Jech's Set Theory, I tried to prove that if $V=L$, then $\\forall X \\in L_{\\kappa}: P(X) \\subset L_{\\kappa}$, where $k$ is any cardinal. I was hoping someone could verify that this is true, or else help me find the error in my argument.\n\nPROOF: Let $Y \\subset X \\in L_{\\kappa}$. Then, $X \\in L_{\\alpha}$ for some $\\alpha < \\kappa$. Since $V=L$, $Y \\in L_{\\gamma}$ for some limit ordinal $\\gamma \\geq \\alpha$. We can find an elementary substructure $M \\prec L_{\\gamma}$ s.t. $Y \\in M$, $L_{\\alpha} \\subset M$ and $|M|<k$. Let $\\pi$ be the transitive collapsing function on $M$; then $\\pi[M]=L_{\\beta}$ by the condensation lemma. Therefore, $|\\beta|=|L_{\\beta}|=|M|<\\kappa$, so $\\beta < \\kappa$ and $L_{\\beta} \\subset L_{\\kappa}$. Since $L_{\\alpha}$ is a transitive subset of $M$, it can be shown (by $\\in$-induction on the elements of $L_{\\alpha}$) that $\\pi$ is the identity on $L_{\\alpha}$. Since, $Y \\subset L_{\\alpha}$, $Y=\\pi(Y) \\in L_{\\beta}$. Thus, $Y \\in L_{\\kappa}$. By generality of $Y$, $P(X) \\subset L_{\\kappa}$.",
+  "lean": "theorem main : (∀ x : ZFSet.{u}, ∃ α : Ordinal.{u}, x ∈ level α) →\n    ∀ (κ : Cardinal.{u}) (x : ZFSet.{u}), x ∈ level κ.ord → x.powerset ⊆ level κ.ord",
+  "solution": {
+    "problem_id": "mo-172681",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11998#proofs/mo-172681.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:00.10808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-288164",
+  "title": "Asymptotic formula, polynomial, irrational number and uniformly distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288164",
+  "module": "OMAStatements.S_mo_288164",
+  "file": "statements/mo-288164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem 1\n Given a irrational number $\\alpha$ and two polynomials with positive integer coefficients $P(n),Q(n)$, is it possible to get the asymptotic estimate and reasonable error term for:\n $$\\lim_{N\\to \\infty}\\#\\{1\\leq n\\leq N \\ | \\ \\exists m\\in \\mathbb N, [P(n)\\alpha]=Q(m)\\}?$$\n\nIn the case when $Q(n)=an+b$, by Weyl method or van der curput trick it is not difficult to establish such a estimate at least for the asymptotic part, and if we know $\\alpha$ is a smooth irrational number, we could even say some thing about the error term. In fact for smooth irrational number we have the following \"effective uniformly distribution result\".\n\n Theorem (effective uniformly distribution)\n $\\alpha \\in \\mathbb R- \\mathbb Q$ is a smooth irrational number, then we have, $\\forall 0<a<b<1$,\n $$\\#\\{1\\leq n\\leq N\\ |\\ \\{\\alpha P(n)\\}\\in (a,b) \\}=(b-a)N+O(log^{deg(P)}(N))$$\n\nThe proof of this theorem is based on a careful look at the continual fraction expansion of $\\alpha$.\n\nIn the case $P(n)=n$ and $Q(n) $ is a arbitrarily monic integer polynomial (the highest order coefficient is 1) and $\\alpha$ is smooth this problem is also not very difficult, we could establish the following asymptotic …",
+  "lean": "theorem main : ∀ α : ℝ, Irrational α → ∀ P : Polynomial ℤ, ∀ k : ℕ, 0 < k →\n    Filter.Tendsto (fun N : ℕ => (count α P k N : ℝ) / (N : ℝ) ^ ((1 : ℝ) / k))\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-288164",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6-astra",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/7267#proofs/mo-288164.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:41:38.172414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:56:43Z"
+}

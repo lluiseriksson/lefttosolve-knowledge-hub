@@ -1,0 +1,36 @@
+{
+  "id": "mo-459722",
+  "title": "Are two homotopic principal bundles isomorphic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459722",
+  "module": "OMAStatements.S_mo_459722",
+  "file": "statements/mo-459722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E_1 \\to B$ and $E_2 \\to B$ be two principal $G$-bundles, where $E_1$ and $E_2$ are two simply-connected manifolds and $G$ is a compact Lie group.\n\nSuppose there exists a $G$-equivariant continuous map $h:E_1 \\to E_2$ such that\n\n(a) $h$ is homotopic to a homeomorphism between $E_1$ and $E_2$;\n\n(b) The induced map $h':B \\to B$ from $h$ is homotopic to the identity.\n\nCan we prove that $E_1 \\to B$ and $E_2 \\to B$ are bundle-isomorphic?",
+  "lean": "theorem main :\n    ∀ (G B E₁ E₂ : Type*) (d n₁ n₂ : ℕ)\n      [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G] [CompactSpace G]\n      [ChartedSpace (EuclideanSpace ℝ (Fin d)) G]\n      [LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ G]\n      [TopologicalSpace B]\n      [TopologicalSpace E₁] [T2Space E₁] [SecondCountableTopology E₁]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n₁)) E₁] [SimplyConnectedSpace E₁]\n      [TopologicalSpace E₂] [T2Space E₂] [SecondCountableTopology E₂]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n₂)) E₂] [SimplyConnectedSpace E₂]\n      [MulAction Gᵐᵒᵖ E₁] [ContinuousSMul Gᵐᵒᵖ E₁]\n      [MulAction Gᵐᵒᵖ E₂] [ContinuousSMul Gᵐᵒᵖ E₂]\n      (p₁ : C(E₁, B)) (p₂ : C(E₂, B)),\n      PrincipalBundle G p₁ → PrincipalBundle G p₂ →\n      ∀ (h : C(E₁, E₂)) (f : C(B, B)),\n        (∀ (g : Gᵐᵒᵖ) (x : E₁), h (g • x) = g • h x) →\n        (∀ x : E₁, p₂ (h x) = f (p₁ x)) →\n        (∃ e : E₁ ≃ₜ E₂, h.Homotopic ⟨e, e.continuous⟩) →\n        f.Homotopic (ContinuousMap.id B) →\n        ∃ e : E₁ ≃ₜ E₂, (∀ x : E₁, p₂ (e x) = p₁ x) ∧\n          (∀ (g : Gᵐᵒᵖ) (x : E₁), e (g • x) = g • e x)",
+  "solution": {
+    "problem_id": "mo-459722",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12004#proofs/mo-459722.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:04.748281+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:28Z"
+}

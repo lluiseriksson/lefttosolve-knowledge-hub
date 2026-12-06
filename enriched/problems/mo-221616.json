@@ -1,0 +1,36 @@
+{
+  "id": "mo-221616",
+  "title": "Partial inverse of a matrix exponential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221616",
+  "module": "OMAStatements.S_mo_221616",
+  "file": "statements/mo-221616.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The partial inverse of a matrix, also known as principal pivot transform among other names, is defined as follows. if\n$$\nM\\begin{pmatrix}x_a\\\\x_b\\end{pmatrix} = \\begin{pmatrix}y_a\\\\y_b\\end{pmatrix}\n$$\nthen \n$$\n\\mathrm{inv}_a\\, M\\begin{pmatrix}y_a\\\\x_b\\end{pmatrix} = \\begin{pmatrix}x_a\\\\y_b\\end{pmatrix}.\n$$\nThat is, the partial inverse inverts the matrix over only some dimensions and not others. In general it is given by\n$$\n\\mathrm{inv}_a\\, M = \\begin{pmatrix}\nM_{aa}^{-1} & -M_{aa}^{-1}M_{ab} \\\\\nM_{ba}M_{aa}^{-1} & M_{bb}-M_{ba}M_{aa}^{-1}M_{ab} \\end{pmatrix}.\n$$\n\nMy problem is that I would like to consider a partial inverse of a matrix of the form $e^H$, where I know the elements of $H$. (If it helps, $H$ is a real symmetric matrix in my case. It has column sums equal to zero and no off-diagonal negative elements.)\n\nIs there a way to write down $\\mathrm{inv}_a\\, e^H$ in terms of a block decomposition of $H$? If not, is there anything useful that can be said about $\\mathrm{inv}_a\\, e^H$ in terms of properties of $H$?",
+  "lean": "theorem main : ∀ (a b : Type*) [Fintype a] [Fintype b] [DecidableEq a] [DecidableEq b]\n    (A : Matrix a a ℝ) (B : Matrix a b ℝ) (C : Matrix b a ℝ) (D : Matrix b b ℝ),\n    let H := fromBlocks A B C D\n    H.IsHermitian →\n    let M : Matrix (a ⊕ b) (a ⊕ b) ℝ := ∑' n : ℕ,\n      let (P, Q, R, S) := blockPowers A B C D n\n      ((n.factorial : ℝ)⁻¹) • fromBlocks P Q R S\n    let N := NormedSpace.exp H\n    IsUnit (M.toBlocks₁₁).det ∧\n      ∀ (x : a → ℝ) (y : b → ℝ) (z : a → ℝ) (w : b → ℝ),\n      (N *ᵥ Sum.elim x y = Sum.elim z w) ↔\n      (fromBlocks M.toBlocks₁₁⁻¹ (-(M.toBlocks₁₁⁻¹ * M.toBlocks₁₂))\n        (M.toBlocks₂₁ * M.toBlocks₁₁⁻¹)\n        (M.toBlocks₂₂ - M.toBlocks₂₁ * M.toBlocks₁₁⁻¹ * M.toBlocks₁₂) *ᵥ Sum.elim z y =\n          Sum.elim x w)",
+  "solution": {
+    "problem_id": "mo-221616",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17365#proofs/mo-221616.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:09.047113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:56:49Z"
+}

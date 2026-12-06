@@ -1,0 +1,37 @@
+{
+  "id": "mo-334883",
+  "title": "Weighted unrestricted Golomb rulers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334883",
+  "module": "OMAStatements.S_mo_334883",
+  "file": "statements/mo-334883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A set of integers\n\n${\\displaystyle A=\\{a_{1},a_{2},...,a_{m}\\}\\quad a_{1}<a_{2}<...<a_{m}} $\nis a Golomb ruler if and only if\n\n${\\displaystyle \\forall i,j,k,l\\in \\left\\{1,2,...,m\\right\\},a_{i}-a_{j}=a_{k}-a_{l}\\land i\\neq j\\iff i=k\\land j=l.}$\n\nEssentially for all $i,j$ we have $a_i-a_j$ distinct.\n\nTake $z_1,\\dots,z_t\\in\\mathbb Z$ with condition $0<|z_i|\\leq|z_{i+1}|$ at every $i$.\n\n$(-1,1,2)$, $(-2,-3,4)$ and $(-3,4,5)$ are valid weights.\n\n$(-2,-3,1)$ and $(-2,-1)$ are invalid.\n\nDefine $(z_1,\\dots,z_t)$ weighted Golumb unrestricted ruler to be set of $\\{a_1,\\dots,a_m\\}$ with possibly $a_i\\leq{a_{i+1}}$ at every $i$ such that each of $\\sum_{j=1}^tz_ja_{i_j}$ is distinct where $i_j\\neq i_{j+1}$ at every $j$ where weights are with above condition.\n\nA regular Golumb (which is not unrestricted) ruler is $z_1=-1$ and $z_2=1$.\n\nTake weights to be $(-1,1^\\ell,\\dots,t^\\ell)$ where $\\ell\\in\\mathbb N_{>0}$ is fixed.\n\n What is the minimum length unrestricted ruler to obtain $d$ distinct integers with weights $(-1,1^\\ell,\\dots,t^\\ell)$?\n\nHas this been studied anywhere?",
+  "lean": "theorem main :\n    ∀ t ℓ d : ℕ, 0 < ℓ →\n      (∀ m : ℕ, Nat.card (Placement t m) = placementCount t m) ∧\n      ∃ m : ℕ, LeastMarkCount t d m ∧\n        ((∃ (q : ℕ) (a : Fin q → ℤ),\n            0 < q ∧ d ≤ placementCount t q ∧ IsRuler (t := t) ℓ a) ↔\n          Function.Injective (profile (t := t) (m := m) ℓ)) ∧\n        (Function.Injective (profile (t := t) (m := m) ℓ) →\n          ∃ s : ℕ, s ≤ separatingBase t ℓ ^ (m - 1) - 1 ∧ HasRulerInSpan t ℓ m s ∧\n            ∀ q s' : ℕ, 0 < q → d ≤ placementCount t q →\n              HasRulerInSpan t ℓ q s' → s ≤ s')",
+  "solution": {
+    "problem_id": "mo-334883",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17463#proofs/mo-334883.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:42:08.283054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:57:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-352099",
+  "title": "An extension of Erdos' distinct distances problem based on circles of various radii",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352099",
+  "module": "OMAStatements.S_mo_352099",
+  "file": "statements/mo-352099.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352099.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a collection $C_1,C_2, \\dots, C_n$ of circles in the plane and suppose that the center of $C_i$ is $o_i$ and the radius of $C_i$ is $r_i$. We will define the relative distance between the circles $C_i$ and $C_j$ as $$\\frac {d(o_1,o_2)}{r_1+r_2},$$\nwhere $d(x,y)$ is the Euclidean distance. So the relative distance is $\\le 1$ if the two circles are intersecting, and $\\ge 1$ if they are non overlapping.\n\nWhat is the smallest possible number of distinct relative distances? \n\nFor unit circles this is Erdos' distinct distances problem that was famously settled by Guth and Katz.",
+  "lean": "theorem main : ∀ n : ℕ,\n    let r : Fin n → ℝ := fun i => (i.val : ℝ) + 1\n    let C : Fin n → Set (ℝ × ℝ) := fun i => {p | p.1 ^ 2 + p.2 ^ 2 = r i ^ 2}\n    (∀ i, 0 < r i) ∧ Function.Injective C ∧\n    (∀ i j, dist (0 : ℝ × ℝ) 0 / (r i + r j) = 0)",
+  "solution": {
+    "problem_id": "mo-352099",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202043",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T01:31:52.479759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:56:56Z"
+}

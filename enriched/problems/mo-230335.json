@@ -1,0 +1,37 @@
+{
+  "id": "mo-230335",
+  "title": "Bit complexity versus arithmetic complexity of polynomial multiplication",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230335",
+  "module": "OMAStatements.S_mo_230335",
+  "file": "statements/mo-230335.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230335.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given degree $d_1$ and $d_2$ polynomials in $\\Bbb Z[x]$ with coefficient sizes of bits $b_1$ and $b_2$ respectively \n\n(1) what is the bit complexity of multiplying the two polynomials?\n\n(2) What is the total number of multiplications and additions needed on $O(b_1+b_2+\\log(d_1+d_2))$ bit sized words?\n\nthis is what I thought. If you employ fft then you should be able to multiply polynomials in $(d_1+d_2)\\log(d_1+d_2)$ multiplications and additions on $O(b_1+b_2+log(d_1+d_2))$ bit sized words. Fürer's algorithm needs $O(c\\log c2^{log^∗c})$ bit operations per integer multiplication on $O(c)$ bit sized words. So we need a total of $O(c\\log c2^{log^∗c}(d_1+d_2)log(d_1+d_2))$ bit operations where $c=b_1+b_2+log(d_1+d_2)$ holds. So I thought the $2^{log^∗c}$ factor was irrelevant to count total number of integer multiplications needed to perform polynomial multiplication.",
+  "lean": "theorem main : ∀ (P Q : ℤ[X]) (A B : ℤ) (m : ℕ), 0 ≤ A → 0 ≤ B →\n    (∀ k, |P.coeff k| ≤ A) → (∀ k, |Q.coeff k| ≤ B) →\n    |(P*Q).coeff m| ≤ ((m+1 : ℕ) : ℤ)*A*B",
+  "solution": {
+    "problem_id": "mo-230335",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202041",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T01:35:05.307377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:56:55Z"
+}
