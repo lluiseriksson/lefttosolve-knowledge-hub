@@ -1,0 +1,36 @@
+{
+  "id": "mo-322375",
+  "title": "Simple (?) question on inner product in reproducing kernel Hilbert space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322375",
+  "module": "OMAStatements.S_mo_322375",
+  "file": "statements/mo-322375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm following the gentle introduction to Reproducing Kernel Hilbert Spaces From Zero to Reproducing Kernel Hilbert Spaces in Twelve Pages or Less by Hal Daumé III. I believe the author fully intended to hand-wave in several places, and that's been mostly fine for my purposes since I've been able to extract the main idea and fill in some of the details, but I do not have a slight idea about the following.\n\nWe pick it up in Section 6.4 on page 9 and follow the author's notation. Given a positive definite kernel $K$ over $X$, we wish to construct an RKHS $\\mathcal{H}$ of functions $f : X \\to \\mathbb{R}$. For this construction, we need an inner product, so the author writes the obvious thing\n\n$$ \\langle k_x , k_y \\rangle_{\\mathcal{H}_K} = \\Big\\langle \\sum_i \\alpha_i k_{x_{i}}, \\sum_i \\beta_i k_{y_{i}} \\Big\\rangle_{X} $$\n\nsince we have already added the span of $\\{k_x\\}_{x\\in X}$ to the RKHS under construction. \n\nOne page later, the author appeals to Mercer-Hilbert-Schmit theorems and Fourier analysis to argue that the dot product can be defined by \n\n$$ \\langle y, y^{\\prime}\\rangle_{\\mathcal{H}_{K}} = \\sum_{i=0}^{\\infty} \\dfrac{y_i y_{i}^{\\prime}}{\\lambda_i} $$\n\nwhere $\\lambda_i$ are …",
+  "lean": "theorem main :\n    ∀ (X : Type) (K : Matrix X X ℝ), K.PosSemidef →\n      ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℝ H)\n        (_ : CompleteSpace H) (_ : RKHS ℝ H X ℝ),\n        (∀ x y, RKHS.kerFun H y 1 x = K x y) ∧\n        (Submodule.topologicalClosure (Submodule.span ℝ (Set.range fun x =>\n          RKHS.kerFun H x 1)) = ⊤) ∧\n        ∀ (m n : ℕ) (x : Fin m → X) (y : Fin n → X)\n          (a : Fin m → ℝ) (b : Fin n → ℝ),\n          ⟪∑ i, a i • RKHS.kerFun H (x i) 1,\n            ∑ j, b j • RKHS.kerFun H (y j) 1⟫_ℝ =\n            ∑ i, ∑ j, a i * b j * K (x i) (y j)",
+  "solution": {
+    "problem_id": "mo-322375",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193556",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T02:15:05.536689+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:09:32Z"
+}

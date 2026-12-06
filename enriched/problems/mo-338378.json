@@ -1,0 +1,36 @@
+{
+  "id": "mo-338378",
+  "title": "Can the vertices of a planar graph of min degree 3 be covered with edges of average weight ( sum of degrees) at most 14?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338378",
+  "module": "OMAStatements.S_mo_338378",
+  "file": "statements/mo-338378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a planar graph where every vertex is incident to at least 3 edges, and assign to each edge a weight equal to the sum of the degrees of its endpoints.\n\nIf not, what is the smallest n so that every such graph has an edge cover (a set of edges such that every vertex is incident to at least one edge in the set) with average weight at most n?\n\nI am also interested in other questions/reference material pertaining to \"light subgraphs\", ( subgraphs of low degree)\n\nFor instance, is there a long path with low degree vertices on average? There seems to be some reasonable material on low degree triangles, but I could not find any info on light graphs with 4 or more vertices. \n\nI have posted this question on Math.SE, but got no replies",
+  "lean": "theorem main : ∀ (n : ℕ) (G : ℕ → List ℕ), planar n G →\n    (∀ u ∈ Finset.range n, (G u).Nodup ∧ 3 ≤ (G u).length ∧\n      ∀ v ∈ G u, v < n ∧ u ∈ G v) →\n    ∃ C : Finset Edge, (∀ e ∈ C, isEdge n G e) ∧\n      (∀ v ∈ Finset.range n, ∃ e ∈ C, e.1 = v ∨ e.2 = v) ∧\n      (∑ e ∈ C, ((G e.1).length + (G e.2).length)) ≤ 14 * C.card",
+  "solution": {
+    "problem_id": "mo-338378",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85024",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:52:23.109239+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:09:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.00580",
+  "title": "Lollipop and Cubic Weight Functions for Graph Pebbling",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.00580",
+  "module": "OMAStatements.S_arxiv_2310_00580",
+  "file": "statements/arxiv-2310.00580.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.00580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Then, we propose a conjecture on weight functions for the $n$-dimensional cube.\n\nGiven a configuration of pebbles on the vertices of a graph $G$, a pebbling move removes two pebbles from a vertex and puts one pebble on an adjacent vertex. The pebbling number of a graph $G$ is the smallest number of pebbles required such that, given an arbitrary initial configuration of pebbles, one pebble can be moved to any vertex of $G$ through some sequence of pebbling moves. Through constructing a non-tree weight function for $Q_4$, we improve the weight function technique, introduced by Hurlbert and extended by Cranston et al., that gives an upper bound for the pebbling number of graphs. Then, we propose a conjecture on weight functions for the $n$-dimensional cube. We also construct a set of valid weight functions for variations of lollipop graphs, extending previously known constructions.",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n → ∀ r ⊆ range (n-1),\n    ∀ (c : Finset ℕ → ℕ) (m : ℕ),\n    ¬ Can (range (n-1)) r\n      (face (range (n-1)) (cubeVertex r) c + pile none m) (pile none 1) →\n    weight (range (n-1)) c ≤ weight (range (n-1)) (fun _ => 1)",
+  "solution": {
+    "problem_id": "arxiv-2310.00580",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86495",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T02:42:45.85433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:09:19Z"
+}

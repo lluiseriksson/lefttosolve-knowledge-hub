@@ -1,0 +1,36 @@
+{
+  "id": "mo-109611",
+  "title": "Cyclic Sylow $p$-subgroup in finite simple groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/109611",
+  "module": "OMAStatements.S_mo_109611",
+  "file": "statements/mo-109611.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-109611.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came accross a beautiful and \"simple\" (no pun intended) theorem, mentioned here in slide 14 by Jack Schmidt. \n\n All finite simple groups have a cyclic\n Sylow $p$-subgroup for some $p$\n\nI found references to proofs that involve the classification of finite simple groups, for instance in Composition factors from the group ring and Artin's theorem on orders of simple groups by Wolfgang Kimmerle, Richard Lyons, Robert Sandling, David N. Teague, MR1023806 (Theorem 4.9).\n\nIs there a known proof that does not involve the classification of finite simple groups? That would be really nice.\n\nThank you.",
+  "lean": "theorem main :\n    ∀ (G : Type*) [Group G] [Finite G] [IsSimpleGroup G],\n      ∃ p : ℕ, ∃ hp : p.Prime, HasCyclicSylow G p hp",
+  "solution": {
+    "problem_id": "mo-109611",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202465",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T02:26:26.024585+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:09:23Z"
+}

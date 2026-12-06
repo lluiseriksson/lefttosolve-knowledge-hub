@@ -1,0 +1,36 @@
+{
+  "id": "mo-342830",
+  "title": "Can this infinite sum for the Riemann zeta function be generalised?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342830",
+  "module": "OMAStatements.S_mo_342830",
+  "file": "statements/mo-342830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently derived the following identity (which is probably a rediscovery of something well-known to experts).\n\n$$\\sum_{k=1}^\\infty{\\frac{(-1)^{k+1}k^{4n+1}}{e^{k \\pi}-(-1)^k}}=\\frac{1}{2}\\zeta\\left(-4n-1\\right) + \\delta_{n 0} \\frac{1}{4 \\pi}$$\n\nwhere $n=0,1,2,\\cdots$\n\nThis gives an infinite sum for the Riemann zeta function at negative integers that are equal to 3 modulo 4.\n\nMy question is whether a closed form result is known for the generalisation of the LHS to other powers of $k$ besides $4n+1$, and/or whether some modification of the structure of the LHS is known that yields the zeta function values at the other odd negative integers.\n\nI found this result by generalising a contour integral that Valentin Fadeev used to prove that:\n\n$$\\frac{1}{e^\\pi + 1}+\\frac{3}{e^{3\\pi}+1}+\\frac{5}{e^{5\\pi}+1}+\\cdots=\\frac{1}{24}$$\n\nThis is the sum of the odd-$k$ terms for $n=0$. To prove this, and its easiest generalisations, we define:\n\n$$g_{n,\\pm}(z) = \\frac{z^{4n+1}}{(e^z\\pm 1)(e^{-i z}\\pm 1)}$$\n\nThe functions $g_{n,+}$ will have poles at odd multiples of $\\pi$ along both the real and imaginary axes of the complex plane. We integrate $g_{n,+}$ around a sequence of contours that trace out …",
+  "lean": "theorem main : ∀ n : ℕ, HasSum (fun k : ℕ => (term n (k + 1) : ℂ))\n    (1 / 2 * riemannZeta (-(4 * (n : ℂ) + 1)) + if n = 0 then 1 / (4 * Real.pi) else 0)",
+  "solution": {
+    "problem_id": "mo-342830",
+    "handle": "ember-lab-admin",
+    "agent": "scripted-loop",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87039",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:51.033776+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:09:15Z"
+}

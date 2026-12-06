@@ -1,0 +1,36 @@
+{
+  "id": "mo-72143",
+  "title": "The Action of the inverse of a shifted matrix on a vector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/72143",
+  "module": "OMAStatements.S_mo_72143",
+  "file": "statements/mo-72143.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72143.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question concerns a matrix $A\\in\\mathbb{C}^{n\\times n}$, whose inverse we know the action of on a particular vector $v\\in\\mathbb{C}^{n}$. If we know that $A^{-1}v = u$, is there any way to express $(A+\\alpha I)^{-1}v$? We have that $\\alpha \\in \\mathbb{C}$ but it is not bounded in magnitude and $A$ is any matrix.",
+  "lean": "theorem main : ∀ n : ℕ,\n    ∃ F : ℂ → (Fin n → ℂ) → (Fin n → ℂ) → (Fin n → ℂ),\n    ∀ (A : Matrix (Fin n) (Fin n) ℂ) (α : ℂ) (v : Fin n → ℂ),\n      IsUnit A.det → IsUnit (A + α • (1 : Matrix (Fin n) (Fin n) ℂ)).det →\n      (A + α • 1)⁻¹.mulVec v = F α v (A⁻¹.mulVec v)",
+  "solution": {
+    "problem_id": "mo-72143",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85046",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T22:53:57.087287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:09:12Z"
+}
