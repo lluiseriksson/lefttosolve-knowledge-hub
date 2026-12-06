@@ -1,0 +1,37 @@
+{
+  "id": "mo-478459",
+  "title": "Number of discrete Lipschitz functions with given Lipschitz constant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478459",
+  "module": "OMAStatements.S_mo_478459",
+  "file": "statements/mo-478459.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $T, K, N \\in \\mathbb Z_+$. How many distinct Lipschitz functions $f: \\{0, \\dots, T\\} \\to \\mathbb Z$ are there with Lipschitz constant $K$, and supremum norm at most $N$ satisfying $f(0) = 0$?\n\nIn probabilistic language, this question asks for the probability that the discrete uniform random walk with allowed steps $\\{0, \\pm 1, \\dots, \\pm K\\}$ remains within the interval $[-N, N]$ for a time $T$.",
+  "lean": "theorem main : ∀ T K N : ℕ,\n    Nat.card (LipschitzWalk K N T) = count K N T (zeroPosition N)",
+  "solution": {
+    "problem_id": "mo-478459",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203640",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:05:33.798353+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:12Z"
+}

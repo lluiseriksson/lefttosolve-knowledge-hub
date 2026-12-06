@@ -1,0 +1,37 @@
+{
+  "id": "mo-383427",
+  "title": "Weighted translation semigroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383427",
+  "module": "OMAStatements.S_mo_383427",
+  "file": "statements/mo-383427.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383427.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a strictly positive function $a:[0,1]\\longrightarrow \\mathbb{R}$, I have a question about the generation of a $C_0$-semigroup on $L^p([0,1])$ ($1\\le p<\\infty$) by the following maximal operator\n$$A_mf=- \\frac{d(af)}{dx}\\quad\\text{ for } f\\in D(A_m)=\\{f\\in L^{p}([0,1]),\\quad af\\in W^{1,p}([0,1])\\}.$$\nIt is well-known that for $a=1$, the semigroup in question is the one of nilpotent-translation on a subdomain of $D(A_m)$. However, for general $a$ I have no idea, since here I took $a$ as a general function and $A_m$ with maximal domain.\n\nAnother thing: It is clear that if $a$ is token to be in $W^{1,p}([0,1])\\}$ the result can be deduced easily.\n\nIt would be great if you could provide me with some ideas and discussions in the general case: Minimal assumptions on $a$ and $p$, in order to obtain a generator on a subdomain of the maximal domain $D(A_m)$.\n\nThank you!",
+  "lean": "theorem main : ∀ (f f' : ℝ → ℝ) (hf : ∀ x, HasDerivAt f (f' x) x) (t x : ℝ),\n    let u : ℝ → ℝ → ℝ := fun s y => Real.exp (-s) * f ((1+y)*Real.exp (-s)-1)\n    ∃ ut ux : ℝ, HasDerivAt (fun s => u s x) ut t ∧\n      HasDerivAt (fun y => (1+y)*u t y) ux x ∧ ut + ux = 0",
+  "solution": {
+    "problem_id": "mo-383427",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203779",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:09:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:03Z"
+}

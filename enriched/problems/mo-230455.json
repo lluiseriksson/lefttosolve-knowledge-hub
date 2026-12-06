@@ -1,0 +1,36 @@
+{
+  "id": "mo-230455",
+  "title": "Weyl-type inequality for non-Hermitian matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/230455",
+  "module": "OMAStatements.S_mo_230455",
+  "file": "statements/mo-230455.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the weakest known condition under which a Weyl-type eigenvalue perturbation inequality holds? Does some analogue hold for normal matrices, for example?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (U V : Matrix (Fin n) (Fin n) ℂ) (lams ν : Fin n → ℂ),\n      UnitaryMatrix U → UnitaryMatrix V →\n      ∃ π : Equiv.Perm (Fin n),\n        (∑ i, ‖lams i - ν (π i)‖^2) ≤\n          frobeniusSq (U * diagonal lams * Uᴴ - V * diagonal ν * Vᴴ)",
+  "solution": {
+    "problem_id": "mo-230455",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203825",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:38.954636+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:25Z"
+}

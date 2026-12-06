@@ -1,0 +1,36 @@
+{
+  "id": "mo-296987",
+  "title": "Rate of convergence of a test statistic towards a Gaussian random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/296987",
+  "module": "OMAStatements.S_mo_296987",
+  "file": "statements/mo-296987.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up question to Rate of convergence of $\\frac{1}{\\sqrt{n\\ln n}}(\\sum_{k=1}^n 1/\\sqrt{X_k}-2n)$, $X_i$ i.i.d. uniform on $[0,1]$? . My motivation is to construct a statistic whose rate convergence to a Gaussian will be very slow and as such explore types of convergence which are not encapsulated by the Berry-Esseen' theorem. We therefore define the following statistic:\n\\begin{equation}\nS_n := \\frac{\\left(\\sum\\limits_{k=1}^n f^{-1}(X_k) - \\frac{3}{2} e \\cdot n\\right)}{e\\cdot \\sqrt{n \\log(\\log(n))}}\n\\end{equation}\nwhere $X_k$ are i.i.d. uniformly distributed in $(0,1)$ and the function $f()$ is defined as follows:\n\\begin{equation}\nf(x) := \\frac{e^2}{2} \\cdot \\frac{1+\\log(x)}{x^2 \\log(x)^2} 1_{x \\ge e}\n\\end{equation}\nNow, the probability density of $f(X)$ is as follows:\n\\begin{eqnarray}\n\\rho_{f^{-1}(X)}(z) &=& \\int\\limits_0^1 \\delta(z - f^{-1}(x)) dx\n=-\\int\\limits_{e}^\\infty \\delta(z-u) f^{'}(u) du= -f^{'}(z) 1_{z \\ge e}\\\\\n&=& \\frac{e^2}{2} \\cdot \\frac{2+3 \\log(z)+2 \\log(z)^2}{z^3 \\log(z)^3}1_{z \\ge e}\n\\end{eqnarray}\nFrom this we readily get the moments:\n\\begin{eqnarray}\nE\\left[ f^{-1}(X) \\right] = \\frac{3}{2} e\\\\\nE\\left[ (f^{-1}(X))^2 \\right] = …",
+  "lean": "theorem main :\n    (∫ z in Set.Ioi (Real.exp 1), z * ρ z) = 3 / 2 * Real.exp 1 ∧\n      ¬ MeasureTheory.IntegrableOn (fun z => z ^ 2 * ρ z) (Set.Ioi (Real.exp 1))",
+  "solution": {
+    "problem_id": "mo-296987",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203632",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:09:05.63348+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:37Z"
+}

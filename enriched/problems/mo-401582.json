@@ -1,0 +1,37 @@
+{
+  "id": "mo-401582",
+  "title": "Is it possible to use the Laplace Transform to calculate eigenvalues?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/401582",
+  "module": "OMAStatements.S_mo_401582",
+  "file": "statements/mo-401582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The relationship of Eigenvalues with Gradient Descent\n\nLet $A$ be a symmetric (and thus diagonalizable) matrix, with diagonalization\n\n$$A=VDV^T.$$\n\nLet us define the quadratic function\n\n$$f(x) = x^T A x.$$\n\nThen gradient descent on $f$ for starting point $x_0$ with learning rate $h$ can be written as\n\n$$x_n = x_{n-1} -h\\nabla f(x_{n-1}) = (I-hA)x_{n-1}.$$\n\nOr to highlight the eigenvalues\n\n$$V^T x_n = (I-hD)V^Tx_{n-1}.$$\n\nTaking an eigenvector $v_i$ with eigenvalue $\\lambda_i$ out of $V$ this implies\n\n$$x^{(i)}_n := \\langle v_i, x_n\\rangle =(1-h\\lambda_i)x_{n-1}^{(i)} = (1-h\\lambda_i)^nx_0^{(i)}.$$\n\nRelation to the Laplace Transform\n\nNow this means that for the discrete measure\n\n$$\\mu(x) = \\sum_{i=1}^d x_0^{(i)}1_{\\{x=-\\log(1-h\\lambda_i)\\}}$$\n\nwe get some evaluations of the Laplace Transform of $\\mu$\n\n$$\n\\|x_n\\|^2 = \\sum_{i=1}^d (x_0^{(i)})^2(1-h\\lambda_i)^{2n}\n=\\int_{[0,\\infty)} \\exp(-2n x)d\\mu(x) = \\mathcal{L}\\{\\mu\\}(2n)\n$$\n\nSimilarly we get\n\n$$\nf(x_n)=(x_0^{(i)})^2(1-h\\lambda_i)^{2n+1} = \\mathcal{L}\\{\\mu\\}(2n+1)\n$$\n\nInverting the Laplace Transform somehow?\n\nIf we could invert our Laplace transform we would of course immediately get the eigenvalues as the non-zero \"frequencies\" …",
+  "lean": "theorem main :\n    ∀ (h : ℝ) (d : ℕ) (a b : ℝ →₀ ℝ), h ≠ 0 →\n      a.support.card ≤ d → b.support.card ≤ d →\n      (∀ k < d, moment a (2*k) = moment b (2*k) ∧\n        quadraticValue a h k = quadraticValue b h k) →\n      a = b",
+  "solution": {
+    "problem_id": "mo-401582",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203637",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:09:07.207035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:38Z"
+}

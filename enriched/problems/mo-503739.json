@@ -1,0 +1,37 @@
+{
+  "id": "mo-503739",
+  "title": "Lie algebra cohomology and automorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/503739",
+  "module": "OMAStatements.S_mo_503739",
+  "file": "statements/mo-503739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a (real, say) Lie algebra and let $\\Gamma$ be a finite subgroup of automorphisms of $\\mathfrak{g}$. Let $\\mathfrak{g}^\\Gamma$ denote the Lie subalgebra of $\\Gamma$-invariants. Let $\\mathfrak{M}$ be a $\\mathfrak{g}$-module and consider it as a $\\mathfrak{g}^\\Gamma$-module by restriction.\n\nIs there a relation between the Chevalley-Eilenberg cohomologies $H^\\bullet(\\mathfrak{g},\\mathfrak{M})$ and $H^\\bullet(\\mathfrak{g}^\\Gamma, \\mathfrak{M})$? Ideally I'd like some sort of equivariance machinery that I could use to determine the latter from the former. Failing that, I'd be happy with some relation between the complexes.",
+  "lean": "theorem main : ∀ (L M : Type*) [LieRing L] [LieAlgebra ℝ L]\n    [AddCommGroup M] [Module ℝ M] [LieRingModule L M] [LieModule ℝ L M]\n    (G : Subgroup (L ≃ₗ[ℝ] L)) [Finite G]\n    (preservesBracket : ∀ (g : G) (x y : L), g.val ⁅x, y⁆ = ⁅g.val x, g.val y⁆),\n    let K := fixedSubalgebra G preservesBracket\n    ∃ res : ∀ n, Cochain L M n →ₗ[ℝ] Cochain K M n,\n      (∀ n, Function.Surjective (res n)) ∧\n      (∀ n (f : Cochain L M n) (x : Fin n → K),\n        res n f x = f (fun i => (x i : L))) ∧\n      (∀ n (f : Cochain L M n) (x : Fin (n + 1) → K),\n        differential n (res n f) x = differential n f (fun i => (x i : L)))",
+  "solution": {
+    "problem_id": "mo-503739",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201338",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:05:35.869047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:19:56Z"
+}

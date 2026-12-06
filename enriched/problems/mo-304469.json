@@ -1,0 +1,37 @@
+{
+  "id": "mo-304469",
+  "title": "Isometries along the normalized Ricci flow",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304469",
+  "module": "OMAStatements.S_mo_304469",
+  "file": "statements/mo-304469.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304469.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As we know the Ricci flow preserves isometries of the initial manifold along the flow. But I want to know does the normalized Ricci flow preserves isometries of the initial manifold along the flow as well?\nIn my opinion the normalized ricci flow does not preserve isometries. Because if we consider the evolution equation for the normalized ricci flow, i.e. \n$$\\partial_t g(t)=-2Ric(g(t))-\\frac{2}{n}r_{g(t)}g(t),$$\nwhere $$r=\\frac{\\int_M R\\,dV_{g(t)}}{\\int_M\\,dV_{g(t)}},$$\nis the average scalar curvature, we will observe that \n$$\\partial_t (\\phi^*g(t))=-2Ric(\\phi^*g(t))-\\frac{2}{n}r_{g(t)}(\\phi^*g),$$\nwhere $\\phi:M\\longrightarrow M$ is a diffeomorphism.\nThus $r_{g(t)}$ does not change to $r_{\\phi^*g(t)}$ under the pullback by $\\phi$.\n\nAm I right?\n\nI will be grateful for any help or reference...",
+  "lean": "theorem main : ∀ (X : Type) [MeasurableSpace X] (μ ν : MeasureTheory.Measure X)\n    (φ : X ≃ᵐ X), MeasureTheory.MeasurePreserving φ μ ν → ∀ f : X → ℝ,\n    (∫ x, f (φ x) ∂μ) / (μ Set.univ).toReal =\n      (∫ x, f x ∂ν) / (ν Set.univ).toReal",
+  "solution": {
+    "problem_id": "mo-304469",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203753",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:05:34.903767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:42Z"
+}

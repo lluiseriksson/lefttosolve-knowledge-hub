@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.39284",
+  "title": "Generalized Iskovskikh surfaces and unirationality of del Pezzo surfaces of degree $2$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.39284",
+  "module": "OMAStatements.S_arxiv_2610_39284",
+  "file": "statements/arxiv-2610.39284.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.39284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This settles a case left open by Manin's construction.\n\nWe introduce generalized Iskovskikh surfaces and study their relation to quasi-étale double covers. As an application, we prove that a del Pezzo surface of degree $2$ over an infinite field of characteristic different from $2$ is unirational if it has a rational generalized Eckardt point. This settles a case left open by Manin's construction. We also obtain unirationality results for Du Val del Pezzo surfaces of degrees $1$ and $2$, and discuss applications to the Hilbert property, equivariant unirationality, and the real plane Cremona group.",
+  "lean": "theorem main : ∀ (s : ℕ) (m : Fin s → ℕ), (∀ j, 1 ≤ m j) →\r\n    ∃ f : (Fin s → ZMod 2) →+ Discr m,\r\n      Function.Injective f ∧ Set.range f = {z | 2 • z = 0} ∧\r\n        ∀ j, ∃ h : halfOdd m j ∈ dualLattice m,\r\n          f (Pi.single j 1) = QuotientAddGroup.mk ⟨halfOdd m j, h⟩",
+  "solution": {
+    "problem_id": "arxiv-2610.39284",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203819",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:38.739356+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:32Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-301313",
+  "title": "Totally Unimodular matrix edited from ordinary matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301313",
+  "module": "OMAStatements.S_mo_301313",
+  "file": "statements/mo-301313.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301313.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a matrix $M\\in\\{0,1\\}^{m\\times n}$ is there an algorithm to tell if we can convert some of $1$s to $-1$s and make $M$ Totally Unimodular and output such a Totally Unimodular in polynomial in $mn$ time?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin 1) (Fin n) ℤ),\n  (∀ j, A 0 j = 0 ∨ A 0 j = 1 ∨ A 0 j = -1) → A.IsTotallyUnimodular",
+  "solution": {
+    "problem_id": "mo-301313",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193125",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:09:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:00Z"
+}

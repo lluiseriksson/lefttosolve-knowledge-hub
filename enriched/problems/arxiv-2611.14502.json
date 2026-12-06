@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.14502",
+  "title": "Zeros of Katz's p-adic Eisenstein series E2",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.14502",
+  "module": "OMAStatements.S_arxiv_2611_14502",
+  "file": "statements/arxiv-2611.14502.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.14502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Whether a non-CM zero can have an algebraic $j$-invariant remains open.\n\nFor every prime $p\\geq5$, the zeros of Katz's $p$-adic Eisenstein series $E_2$ on elliptic curves with good ordinary reduction have exactly $\\lfloor p/12\\rfloor+1$ distinct $j$-invariants. We prove that all these invariants lie in finite unramified extensions of $\\mathbf{Q}_p$. Their reductions are given by a classical formula involving the supersingular polynomial, and each nonelliptic residue class contains a unique simple zero. For the Legendre family, hypergeometric congruences determine the polynomial of the lifted invariants modulo every power of $p$. We also study isogenies between the zeros. Each $p$-power isogeny class contains at most one zero $j$-invariant, and any two distinct isogenous zero invariants are algebraic over $\\mathbf{Q}$. At a fixed cyclic degree, the nonelliptic isogenies give points in a finite divisor over $\\mathbf{Q}$ on the corresponding modular curve. Its degree bounds their number and their fields of definition, and excludes several small degrees. The only zeros with complex multiplication have $j=0$ or $1728$. Whether a non-CM zero can have an algebraic $j$-invariant remains open.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 5 ≤ p → F p = (H p : PowerSeries (ZMod p)) * Fpow p",
+  "solution": {
+    "problem_id": "arxiv-2611.14502",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203805",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:14Z"
+}

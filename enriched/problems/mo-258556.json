@@ -1,0 +1,36 @@
+{
+  "id": "mo-258556",
+  "title": "A Combinatorial Problem on Extremal Set Theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/258556",
+  "module": "OMAStatements.S_mo_258556",
+  "file": "statements/mo-258556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a ground set $[n]$, under what condition of parameters $a,b,c$ does a family of subsets $\\mathcal{F}\\subseteq 2^{[n]}$ with the following property exist?\n\n(i) $\\forall S\\in \\mathcal{F}$, $|S|=a$.\n\n(ii) $\\forall S_1,S_2\\in \\mathcal{F}$, $|S_1\\triangle S_2|\\ge b$, where $S_1\\triangle S_2$ means the symmetric difference between two sets.\n\n(iii) $\\forall T \\subseteq [n], |T|\\ge c$, $\\exists S\\in \\mathcal{F}$, such that $|S\\cap T|\\ge 0.5a$.\n\nA trivial case can be $\\mathcal{F}=\\{S_1,S_2\\}$ with $S_1=[n/2]$ and $S_2=[n]-S_1$, where we have $a=c=n/2$ and $b=n$. Basically the problem asks under what condition of $a,b$ we can get $c=o(n)$.\n\nAny known results or related ideas about nontrivial sufficient (no need to be necessary of course) condition of $a,b,c$ is appreciated.\n\nThis combinatorial problem rises from a communication game, and may have concrete connection with error-correcting codes.",
+  "lean": "theorem main : ∀ n a b c : ℕ, 0 < a → a ≤ n → 0 < b →\n    (a + 1) / 2 + (b - 1) / 2 ≤ min a c →\n    ∃ F : Finset (Finset (Fin n)),\n      (∀ S ∈ F, #S = a) ∧\n      (∀ S ∈ F, ∀ U ∈ F, S ≠ U → b ≤ #(S ∆ U)) ∧\n      (∀ T : Finset (Fin n), c ≤ #T → ∃ S ∈ F, a ≤ 2 * #(S ∩ T))",
+  "solution": {
+    "problem_id": "mo-258556",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181623",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:19:58Z"
+}

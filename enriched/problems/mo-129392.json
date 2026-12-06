@@ -1,0 +1,36 @@
+{
+  "id": "mo-129392",
+  "title": "unitary equivalence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/129392",
+  "module": "OMAStatements.S_mo_129392",
+  "file": "statements/mo-129392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be the bilateral shift operator in $l^2(Z)$, and let $V$ stand for a rotation on an irrational angle $\\alpha$ in $L^2(T, \\mu)$, where $T$ is a circle with a rotation-invariant Lebesgue measure $\\mu$. The spectra of both operators coincide as sets, but the spectrum of $U$ is absolutely continuous, while that of $V$ is pure point. Hence, no unitary equivalence between two operators is possible.\n\nHowever, intuitively $U$ and $V$ are related in the followng way. Let's extend the action of $V$ to the space of tempered distributions ${\\cal S}'(T)$. Then, $V$ acts on the set of vectors $e_n=V^n \\delta$ exactly by a bilateral shift (here $\\delta$ stands for the Dirac delta at some point of $T$). Unfortunately, there is no obvious way to identify the closure of $\\mathrm {span} (e_n)$ in ${\\cal S}'(T)$ with $l^2(Z)$. Thus the question is: is it possible make this naive argument rigorous, say by extending the action of $U$ and $V$?",
+  "lean": "theorem main : ∀ α : ℝ, Irrational α →\n    ¬ ∃ W : L2Z ≃ₗᵢ[ℂ] L2T, ∀ x : L2Z, W (U x) = V α (W x)",
+  "solution": {
+    "problem_id": "mo-129392",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203804",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:40.310077+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:30Z"
+}

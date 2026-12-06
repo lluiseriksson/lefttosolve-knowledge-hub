@@ -1,0 +1,36 @@
+{
+  "id": "mo-480781",
+  "title": "Homomorphism to a finite p-group/Lie ring Q: estimate on |Q|",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480781",
+  "module": "OMAStatements.S_mo_480781",
+  "file": "statements/mo-480781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a finitely generated, torsion-free nilpotent group. Furthermore, assume it is also a Lie ring, i.e. a Lie algebra but over $\\mathbb{Z}$. The correspondance between $L$ as a group and $L$ as a Lie ring is given by the Baker-Campbell-Hausdorff formula. Take a prime $p$ sufficiently large (at least larger than the nilpotency class of $L$). Each normal subgroup of index $p^k$ of $L$ is now also an ideal of $L$ as a Lie-ring with the same index. Group homomorphisms to $p$-groups are therefore also Lie-ring homomorphisms. I will formulate my problem in the Lie ring setting:\n\nLet $w\\in L$ be a designated vector, with $w \\notin pL$. The vector is chosen such that for every Lie algebra $L_2$ over $\\mathbb{F}_p$ and every homomorphism $\\psi: L/pL \\to L_2$ with $\\psi(w) \\neq 0$ the rank of $L_2$ is at least $d$. Hence, $|L_2| \\geq p^d$.\n\nNow suppose $\\varphi: L \\to Q$ is a homomorphism with $|Q|=p^k$ and $\\varphi(p^lw)\\neq 0$. Is it true that $|Q| \\geq p^{(l+1)d}$?\n\nIf $\\varphi(w) \\notin pQ$, then this holds. Indeed, let $L_3$ be a general Lie ring over $\\mathbb{Z}$. We can define a Lie ring (over $\\mathbb{F}_p$) on $p^iL_3/p^{i+1}L_3$ by using the bracket $[p^iv_1,p^iv_2] := …",
+  "lean": "theorem main :\n    groupProperties ∧\n    ∀ (p : ℕ) [Fact p.Prime], 2 < p →\n      let w : H ℤ := (p,0,2)\n      letI : LieRing (ZMod (p^3)) := LieRing.ofAssociativeRing\n      (¬ ∃ v : H ℤ, w = p • v) ∧\n      (∀ (A : Type) [LieRing A] [LieAlgebra (ZMod p) A]\n        (ψ : H (ZMod p) →ₗ⁅ZMod p⁆ A), ψ (0,0,2) ≠ 0 →\n          (2 : Cardinal) ≤ Module.rank (ZMod p) A) ∧\n      ∃ φ : H ℤ →ₗ⁅ℤ⁆ ZMod (p^3), φ (p • w) ≠ 0 ∧\n        Nat.card (ZMod (p^3)) = p^3 ∧ Nat.card (ZMod (p^3)) < p^((1+1)*2)",
+  "solution": {
+    "problem_id": "mo-480781",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203628",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:09:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:05Z"
+}

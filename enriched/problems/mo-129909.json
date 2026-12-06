@@ -1,0 +1,36 @@
+{
+  "id": "mo-129909",
+  "title": "Does this Linear Algebra Construction have a Name?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/129909",
+  "module": "OMAStatements.S_mo_129909",
+  "file": "statements/mo-129909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{R}$ be a ring and let $v^0,\\ldots,v^{k-1}\\in\\mathcal{R}^m$ with $m \\geq k$. Suppose we wish to find $w\\in Span(v^0,\\ldots,v^{k-1})$ such that $k-1$ specified coordinates of $w$ vanish (say $w[j_0] = \\ldots = w_[j_{k-2}] = 0$). Then the following determinantal construction for $w$ does the trick:\n\n$w = \\sum_{i=1}^k (-1)^k\\cdot\\det\\begin{pmatrix}{v^0}[j_0]&{v^0}[j_1]&\\ldots&{v^0}[j_{k-2}]\\\\\\\\{v^1}[j_0]&{v^1}[j_1]&\\ldots&{v^1}[j_{k-2}]\\\\\\\\\\vdots&\\vdots&\\ddots&\\vdots\\\\\\\\\\widehat{v^i[j_0]}&\\widehat{v^i[j_1]}&\\ldots&\\widehat{v^i[j_{k-2}]}\\\\\\\\\\vdots&\\vdots&\\ddots&\\vdots\\\\\\\\{v^k}[j_0]&{v^k}[j_1]&\\ldots&{v^k}[j_{k-2}]\\end{pmatrix}\\cdot v^i$\n\nThe individual coordinates of $w$ also have a nice determinantal form (which follows from the above expression):\n\n$w[i] = \\det\\begin{pmatrix}v^0[i]&v^0[j_0]&v^0[j_1]&\\ldots&v^0[j_{k-2}]\\\\\\\\v^1[i]&v^1[j_0]&v^1[j_1]&\\ldots&v^1[j_{k-2}]\\\\\\\\\\vdots&\\vdots&\\vdots&\\ddots&\\vdots\\\\\\\\v^{k-1}[i]&v^{k-1}[j_0]&v^{k-1}[j_1]&\\ldots&v^{k-1}[j_{k-2}]\\end{pmatrix}$\n\nFor example, suppose we start with the 3 vectors $v^0 = \\langle 2,3,5,7,11,13\\rangle$, $v^1 = \\langle17,19,23,29,31,37\\rangle$ and $v^2 = \\langle 41,43,47,53,59,61\\rangle$ and wish to find a …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (k m : ℕ) (v : Fin (k + 1) → Fin m → R) (j : Fin k → Fin m),\n    detVec v j ∈ Submodule.span R (Set.range v) ∧ ∀ l, detVec v j (j l) = 0",
+  "solution": {
+    "problem_id": "mo-129909",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203801",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:09:06.744926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:35Z"
+}

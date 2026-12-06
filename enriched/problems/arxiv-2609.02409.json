@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.02409",
+  "title": "Membranes and Maps",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.02409",
+  "module": "OMAStatements.S_arxiv_2609_02409",
+  "file": "statements/arxiv-2609.02409.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.02409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In positive degree, equivariant Gromov-Witten invariants of Calabi-Yau fivefolds are expected to admit an interpretation in terms of M2-branes, while we conjecture that constant maps are governed by the corresponding supergravity index.\n\nIn positive degree, equivariant Gromov-Witten invariants of Calabi-Yau fivefolds are expected to admit an interpretation in terms of M2-branes, while we conjecture that constant maps are governed by the corresponding supergravity index. We make the first expectation precise by proposing a modular interpretation of M2-branes supported on several smooth curves meeting at an $n$-fold point. Together, the two pictures yield conjectural formulas for the Gromov-Witten invariants, which we translate into closed formulas for pointed and unpointed quintuple Hodge integrals. We show that these conjectures imply a K-theoretic Gromov-Witten/Pairs correspondence for local curves in degree one and link the generating series of constant maps to Donaldson-Thomas theory of points. We also prove the conjectures in two limits of the equivariant parameters. Along the way, we obtain new closed formulas for certain triple Hodge integrals.",
+  "lean": "theorem main : ∀ (x : Coeff) (d : ℕ), 0 < d →\n    gamma (-x) = (gamma (x + 1)).invOfUnit 1 ∧\n    gamma x * gamma (-x - d) =\n      ∏ k ∈ Finset.range (d + 1), (seriesS (x + k)).invOfUnit 1",
+  "solution": {
+    "problem_id": "arxiv-2609.02409",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203814",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:38.651374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:49Z"
+}

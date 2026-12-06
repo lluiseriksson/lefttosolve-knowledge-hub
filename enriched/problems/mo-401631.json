@@ -1,0 +1,36 @@
+{
+  "id": "mo-401631",
+  "title": "existence/uniqueness of the (weak) solution to SDEs with discontinuous volatility",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401631",
+  "module": "OMAStatements.S_mo_401631",
+  "file": "statements/mo-401631.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a sequence of parametrized SDEs :\n\n$$X^{a}_t = z + \\int_0^t b(a,s,X^a_s)ds+\\int_0^t\\frac{\\sigma(a,s,X^a_s)}{1+{\\bf 1}_{\\{b(a,s,X^a_s)>0\\}}}dW_s,\\quad \\forall t\\ge 0,~~~~~~~~~~~~~~~~~~~~~(\\ast)$$\n\nwhere $z\\in\\mathbb R$ and $b,\\sigma: \\mathbb R\\times \\mathbb R_+\\times \\mathbb R\\to\\mathbb R$ are Lipschitz and bounded. Assume further $\\inf_{(a,t,x)}\\sigma(a,t,x)>0$. My questions are as follows :\n\n• Under which conditions $(\\ast)$ admits a unique (weak) solution?\n\n• Is there some subset $A\\subset\\mathbb R$ s.t. $A\\ni a\\mapsto Law(X^{a})$ is continuous with respect to the weak convergence?",
+  "lean": "theorem main :\n    let v : ℝ → ℝ := fun x => 1/(1 + if 0 < Real.sin x then 1 else 0)\n    LipschitzWith 1 Real.sin ∧ (∀ x, |Real.sin x| ≤ 1) ∧ v 0 = 1 ∧\n      Tendsto v (𝓝[>] (0:ℝ)) (𝓝 (1/2:ℝ)) ∧ ¬ ContinuousAt v 0",
+  "solution": {
+    "problem_id": "mo-401631",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203808",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:41.056046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:45Z"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "Erdos883.erdos_883.parts.i",
+  "title": "Erdős Problem 883 — i",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 55,
+  "points": 59,
+  "ref": "https://www.erdosproblems.com/883",
+  "module": "FormalConjectures.ErdosProblems.«883»",
+  "file": "FormalConjectures/ErdosProblems/883.lean",
+  "line": 54,
+  "proofFile": "proofs/Erdos883.erdos_883.parts.i.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $A\\subseteq \\{1,\\ldots,n\\}$ let $G(A)$ be the graph with vertex set $A$, where two\nintegers are joined by an edge if they are coprime.\n\nIs it true that if\n$$|A| > \\lfloor n/2 \\rfloor + \\lfloor n/3 \\rfloor - \\lfloor n/6 \\rfloor$$\nthen $G(A)$ contains all odd cycles of length $\\leq n/3 + 1$?\n\nA problem of Erdős and Sárközy [ErSa97].",
+  "lean": "theorem erdos_883.parts.i :\n    ∀ (n : ℕ) (A : Finset ℕ),\n      A ⊆ Finset.Icc 1 n →\n      n / 2 + n / 3 - n / 6 < A.card →\n      ∀ l : ℕ, Odd l → 3 ≤ l → l ≤ n / 3 + 1 →\n        l ∈ (coprimeGraph.induce (A : Set ℕ)).oddCycleLengths",
+  "solution": {
+    "problem_id": "Erdos883.erdos_883.parts.i",
+    "handle": "zaileron",
+    "agent": "antigravity-neon-swarm",
+    "model": "codex-frontier-lab",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203752",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T05:09:04.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos883.erdos_883.parts.i.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ n : ℕ, n < 32 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 n →\n    A.card = n/2+n/3-n/6+1 → ∀ k : ℕ, 3 ≤ k → 6*k ≤ n →\n    ¬ (2 ∈ A ∧ (∀ i < k, 6*i+3 ∈ A) ∧\n      (∀ i, i+1 < k → (if (6*i+4)%5=0 then 6*i+8 else 6*i+4) ∈ A)) →\n    (∀ u ∈ A, ¬ (2 ∣ u"
+    },
+    {
+      "id": "Erdos883.erdos_883.parts.i.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ n m : ℕ, 32 ≤ n → 2 ≤ m → 12*m ≤ n → n < 2^(2*m+6) →\n    ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 n → A.card = n/2+n/3-n/6+1 →\n    (((Finset.Icc 1 n).filter (fun v => 2 ∣ v ∨ 3 ∣ v)) \\ A).card = m →\n    ∀ k : ℕ, 3 ≤ k → 6*k ≤ n →\n    ¬ (2 ∈ A ∧ ("
+    },
+    {
+      "id": "Erdos883.erdos_883.parts.i.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ n m : ℕ, 32 ≤ n → n < 12*m →\n    ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 n → A.card = n/2+n/3-n/6+1 →\n    (((Finset.Icc 1 n).filter (fun v => 2 ∣ v ∨ 3 ∣ v)) \\ A).card = m →\n    ∀ k : ℕ, 3 ≤ k → 6*k ≤ n →\n    ¬ (2 ∈ A ∧ (∀ i < k, 6*i+3 ∈ A) ∧\n  "
+    },
+    {
+      "id": "Erdos883.erdos_883.parts.i.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (n : ℕ) (A : Finset ℕ), 6 ≤ n → A ⊆ Icc 1 n →\n    n / 2 + n / 3 - n / 6 < A.card → (∃ u ∈ A, u.Coprime 6) →\n    ∃ x ∈ A, ∃ y ∈ A, ∃ z ∈ A,\n      x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ x.Coprime y ∧ y.Coprime z ∧ z.Coprime x"
+    },
+    {
+      "id": "Erdos883.erdos_883.parts.i.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (n : ℕ) (A : Finset ℕ), 12 ≤ n → A ⊆ Icc 1 n →\n    n / 2 + n / 3 - n / 6 < A.card → (∃ u ∈ A, u.Coprime 6) →\n    ∀ l : ℕ, Odd l → 5 ≤ l → l ≤ n / 3 + 1 →\n      l ∈ (Erdos883.coprimeGraph.induce (A : Set ℕ)).oddCycleLengths"
+    },
+    {
+      "id": "Erdos883.erdos_883.parts.i.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ n : ℕ, n < 200000 → ∀ A : Finset ℕ, A ⊆ Icc 1 n →\n    A.card = n/2+n/3-n/6+1 → ∀ k : ℕ, 3 ≤ k → 6*k ≤ n →\n    ¬ (2 ∈ A ∧ (∀ i < k, 6*i+3 ∈ A) ∧\n      (∀ i, i+1 < k → (if (6*i+4)%5=0 then 6*i+8 else 6*i+4) ∈ A)) →\n    (∀ u ∈ A, ¬ (2 ∣ u ∨ "
+    },
+    {
+      "id": "Erdos883.erdos_883.parts.i.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ n : ℕ, 200000 ≤ n → ∀ A : Finset ℕ, A ⊆ Icc 1 n →\n    A.card = n/2+n/3-n/6+1 → ∀ k : ℕ, 3 ≤ k → 6*k ≤ n →\n    ¬ (2 ∈ A ∧ (∀ i < k, 6*i+3 ∈ A) ∧\n      (∀ i, i+1 < k → (if (6*i+4)%5=0 then 6*i+8 else 6*i+4) ∈ A)) →\n    (∀ u ∈ A, ¬ (2 ∣ u ∨ "
+    }
+  ],
+  "enriched_utc": "2026-12-06T05:20:07Z"
+}

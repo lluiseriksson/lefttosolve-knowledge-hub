@@ -1,0 +1,37 @@
+{
+  "id": "mo-211274",
+  "title": "Non-linear positive map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/211274",
+  "module": "OMAStatements.S_mo_211274",
+  "file": "statements/mo-211274.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211274.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper titled \"Nonlinear completely positive maps\" M. D. Choi and T. Ando extended natural definition of completely positive maps ignoring the linearity condition (Aspects of positivity in functional analysis (Tübingen, 1985), 3–13, North-Holland Math. Stud., 122, North-Holland, Amsterdam, 1986). I do not have the access of the original paper, but I am reading some of the followup articles available in web. In this matter I have two question whose answer I did not get/understand from the materials I have in hand.\n\n• Is it possible to have a Choi - Jamiołkowski isomorphism type theorem for such nonlinear CP maps? OK, it may not be an isomorphism; but may be a homomorphism? I know, it is nonlinear, but it would be nice if there is a method to check complete positivity of such maps.\n\n• Does there exists nontrivial examples of nonlinear positive maps which are Hermiticity preserving and not CP? I have only few examples of maps which are nonlinear positive but not completely positive but they do not preserve Hermiticity. \n\nExamples: \n\n• $X\\mapsto \\|X\\|^2$, which is $2$ positive not $3$ positive.\n\nFurther examples can be found in the book \"Positive definite matrices\" by Rajendra …",
+  "lean": "theorem main :\n    ∃ (n m : ℕ) (f : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin m) (Fin m) ℂ),\n      (∀ A : Matrix (Fin n) (Fin n) ℂ, A.PosSemidef → (f A).PosSemidef) ∧\n      (∀ A : Matrix (Fin n) (Fin n) ℂ, A.IsHermitian → (f A).IsHermitian) ∧\n      ¬ (∀ (k : ℕ) (A : Matrix (Fin k × Fin n) (Fin k × Fin n) ℂ),\n        A.PosSemidef → (amplify f A).PosSemidef) ∧\n      ¬ (∃ L : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ,\n        ∀ A, L A = f A) ∧\n      (∃ A, ∀ c : ℂ, f A ≠ c • 1)",
+  "solution": {
+    "problem_id": "mo-211274",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203823",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:39.182479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:31Z"
+}

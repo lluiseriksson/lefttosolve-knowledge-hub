@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.06521",
+  "title": "$7$-adic Galois representations of elliptic curves over the rationals via Kummer descent",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.06521",
+  "module": "OMAStatements.S_arxiv_2610_06521",
+  "file": "statements/arxiv-2610.06521.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.06521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show that the two modular curves of level $49$ and genus $9$ left open by the work of Rouse, Sutherland and Zureick-Brown, and of Furio and Lombardo, have no non-CM rational points. The proof is a Kummer descent on the superelliptic equations $F(x,y) = k\\,w^{7}$ of Furio and Lombardo, in the cases $7 \\mid k$ that they left open.\n\nWe show that the two modular curves of level $49$ and genus $9$ left open by the work of Rouse, Sutherland and Zureick-Brown, and of Furio and Lombardo, have no non-CM rational points. Together with the theorem of Furio and Lombardo on $X_{ns}^{+}(49)$, this completes the classification of the $7$-adic images of Galois of non-CM elliptic curves over $Q$. The proof is a Kummer descent on the superelliptic equations $F(x,y) = k\\,w^{7}$ of Furio and Lombardo, in the cases $7 \\mid k$ that they left open. The covering curves are twists of the Fermat septic, they map to twists of the Klein quartic, and a $7$-adic computation shows that the twist attached to a solution is trivial. The rational points of the Klein quartic were determined by Hurwitz, who reduced the question to Fermat's Last Theorem for exponent $7$, proved by Lamé. Thus, the last open case of the $7$-adic part of Mazur's Program B rests on Fermat's Last Theorem for exponent $7$.",
+  "lean": "theorem main :\n    (∀ x y : ℤ, Int.gcd x y = 1 →\n      (Int.gcd (Fns x y) (Hns x y) ∣ 2 ^ 21 * 7 ^ 7 ∧\n        Int.gcd (x * Hsp x y) (y * Fsp x y) ∣ 7 ^ 7 ∧\n        Int.gcd y (Fns x y) = 1 ∧ Int.gcd y (Fsp x y) = 1) ∧\n      (padicValInt 7 (Fns x y) ≤ 1 ∧ padicValInt 7 (Fsp x y) ≤ 1 ∧\n        ((7 : ℤ) ∣ Fns x y ↔ (7 : ℤ) ∣ x) ∧ ((7 : ℤ) ∣ Fsp x y ↔ (7 : ℤ) ∣ x + y)) ∧\n      ((padicValInt 2 (Fns x y) = 0 ∨ padicValInt 2 (Fns x y) = 3) ∧\n        (padicValInt 2 (Fns x y) = 3 ↔ Odd x ∧ Odd y) ∧ Odd (Fsp x y))) ∧\n    (∀ x y : ℤ, Fns x y = Fsp (x - 5 * y) (-2 * y))",
+  "solution": {
+    "problem_id": "arxiv-2610.06521",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181721",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:19:55Z"
+}

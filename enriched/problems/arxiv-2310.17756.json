@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.17756",
+  "title": "A note on the map expansion of Jack polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.17756",
+  "module": "OMAStatements.S_arxiv_2310_17756",
+  "file": "statements/arxiv-2310.17756.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.17756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture here a variant of this expansion in which we restrict the sum on maps whose edges are injectively decorated by the boxes of $λ$.\n\nIn a recent work, Maciej Dołe\\k{}ga and the author have given a formula of the expansion of the Jack polynomial $J^{(α)}_λ$ in the power-sum basis as a non-orientability generating series of bipartite maps whose edges are decorated with the boxes of the partition $λ$. We conjecture here a variant of this expansion in which we restrict the sum on maps whose edges are injectively decorated by the boxes of $λ$. We prove this conjecture for Jack polynomials indexed by 2-column partitions. The proof uses a mix of combinatorial methods and differential operator computations.",
+  "lean": "theorem main : ∀ (A : Type) [DecidableEq A] (r s j i : ℕ),\n    j ≤ i → i ≤ r → ∀ (gamma delta : Finset A),\n    Disjoint gamma delta → gamma.card = i → delta.card = 2 * (r - i) + s →\n      insertionCoeff r s j i gamma delta =\n        i.choose j * (2 * (r - i) + s).choose (r - i) * (r - j)! * (r + s - j)!",
+  "solution": {
+    "problem_id": "arxiv-2310.17756",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201518",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T05:05:36.421045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.16673",
+  "title": "On the asymptotic validity of confidence sets for linear functionals of solutions to integral equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.16673",
+  "module": "OMAStatements.S_arxiv_2502_16673",
+  "file": "statements/arxiv-2502.16673.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.16673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we emphasize that developing uniformly valid confidence sets for the class of parameters considered in this paper remains an open problem.\n\nThis paper examines the construction of confidence sets for parameters defined as linear functionals of a function of W and X whose conditional mean given Z and X equals the conditional mean of another variable Y given Z and X. Many estimands of interest in causal inference can be expressed in this form, including the average treatment effect in proximal causal inference and treatment effect contrasts in instrumental variable models. We derive a necessary condition for a confidence set to be uniformly valid over a model that allows for the dependence between W and Z given X to be arbitrarily weak. Specifically, we show that for any such confidence set, there must exist some laws in the model under which, with high probability, the confidence set has a diameter greater than or equal to the diameter of the parameter's range. In particular, consistent with the weak instruments literature, Wald confidence intervals are not uniformly valid over the aforementioned model when the parameter's range is infinite. Furthermore, we argue that inverting the score test, a successful approach in that literature, generally fails for the broader class of parameters considered here. We present a …",
+  "lean": "theorem main :\n    ∀ (ψ : ℝ → ℝ → ℝ) (γ : ℝ → ℝ),\n      ContinuousOn (Function.uncurry ψ) (Set.univ ×ˢ {0}ᶜ) →\n      (∀ ζ : ℝ, Tendsto (fun η => ψ (γ ζ) η) (𝓝[≠] 0) (𝓝 ζ)) →\n      Monotone γ →\n      ∀ ζ : ℝ, ∃ γs ηs : ℕ → ℝ,\n        (∃ C : ℝ, ∀ t, |γs t| ≤ C) ∧ (∀ t, ηs t ≠ 0) ∧ Tendsto ηs atTop (𝓝 0) ∧\n          ∀ t, ψ (γs t) (ηs t) = ζ",
+  "solution": {
+    "problem_id": "arxiv-2502.16673",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181710",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:12:39.170657+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:20:24Z"
+}
