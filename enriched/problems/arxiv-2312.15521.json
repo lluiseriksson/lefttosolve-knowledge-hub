@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.15521",
+  "title": "BP-MPC: Optimizing the Closed-Loop Performance of MPC using BackPropagation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.15521",
+  "module": "OMAStatements.S_arxiv_2312_15521",
+  "file": "statements/arxiv-2312.15521.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.15521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, designing the cost function and the constraints of the MPC to maximize closed-loop performance remains an open problem.\n\nModel predictive control (MPC) is pervasive in research and industry. However, designing the cost function and the constraints of the MPC to maximize closed-loop performance remains an open problem. To achieve optimal tuning, we propose a backpropagation scheme that solves a policy optimization problem with nonlinear system dynamics and MPC policies. We enforce the system dynamics using linearization and allow the MPC problem to contain elements that depend on the current system state and on past MPC solutions. Moreover, we propose a simple extension that can deal with losses of feasibility. Our approach, unlike other methods in the literature, enjoys convergence guarantees.",
+  "lean": "theorem main : ∀ {n m e i : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (q : Vec n)\n    (F : Matrix (Fin e) (Fin n) ℝ) (φ : Vec e) (H : Matrix (Fin i) (Fin n) ℝ) (h : Vec i)\n    (G : Matrix (Fin m) (Fin n) ℝ) (g : Vec m),\n    let hard := hardConstraints F φ H h\n    ∀ (x₀ : Vec n) (lam : Vec m) (c₁ c₂ : ℝ)\n    (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hbound : ∀ i, |lam i| < c₂)\n    (hx₀ : x₀ ∈ feasible hard G g) (hlam : ∀ i, 0 ≤ lam i)\n    (hdual : ∀ x ∈ hard, cost Q q x₀ ≤\n      cost Q q x + ∑ i, lam i * ((G *ᵥ x) i - g i)),\n    ∀ x s, (x, s) ∈ relaxed hard G g ∧\n        IsMinOn (fun z => cost Q q z.1 + penalty c₁ c₂ z.2) (relaxed hard G g) (x, s) ↔\n      x ∈ feasible hard G g ∧ IsMinOn (cost Q q) (feasible hard G g) x ∧ s = 0",
+  "solution": {
+    "problem_id": "arxiv-2312.15521",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209757",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.718527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:19Z"
+}

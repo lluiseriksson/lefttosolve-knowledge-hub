@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2102.12383",
+  "title": "$c_2$ invariants of hourglass chains via quadratic denominator reduction",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2102.12383",
+  "module": "OMAStatements.S_arxiv_2102_12383",
+  "file": "statements/arxiv-2102.12383.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2102.12383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This provides further evidence in favour of the conjecture that curves are absent in $c_2$ invariants of $φ^4$ quantum field theory.\n\nWe introduce families of four-regular graphs consisting of chains of hourglasses which are attached to a finite kernel. We prove a formula for the $c_2$ invariant of these hourglass chains which only depends on the kernel. For different kernels these hourglass chains typically give rise to different $c_2$ invariants. An exhaustive search for the $c_2$ invariants of hourglass chains with kernels that have a maximum of ten vertices provides Calabi-Yau manifolds with point-counts which match the Fourier coefficients of modular forms whose weights and levels are [4,8], [4,16], [6,4], and [9,4]. Assuming the completion conjecture, we show that no modular form of weight 2 and level $\\leq1000$ corresponds to the $c_2$ of such hourglass chains. This provides further evidence in favour of the conjecture that curves are absent in $c_2$ invariants of $φ^4$ quantum field theory.",
+  "lean": "theorem main : ∀ (F : Type u) [Field F] [Fintype F] [DecidableEq F], ringChar F ≠ 2 →\r\n    ∀ (N : ℕ) (P : MvPolynomial (Fin N) ℤ) (D : ℕ), P.IsHomogeneous D → Odd D →\r\n      legendreSum F P = 0",
+  "solution": {
+    "problem_id": "arxiv-2102.12383",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209821",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.631039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:20Z"
+}

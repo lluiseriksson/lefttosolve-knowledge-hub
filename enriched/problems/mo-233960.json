@@ -1,0 +1,37 @@
+{
+  "id": "mo-233960",
+  "title": "Algorithm to calculate moments of uniform distribution on convex polyhedra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/233960",
+  "module": "OMAStatements.S_mo_233960",
+  "file": "statements/mo-233960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is system of linear inequalities\n$$\nAx \\leq K,\n$$\n$$\nx\\geq a, x\\leq b. \n$$\n$A$ is $(n\\times m)$-matrix, where $n\\approx 100$ and $m\\approx 10000$, $rank(A)=n$.\n\nSuppose that on set of solutions for inequalities uniform probability measure is defined.\n\nIs there efficient algorithm to calculate\n\n1) Volume of polyhedron, i.e. normalization factor for distribution.\n\n2) Mean of distribution.\n\n3) Second moment of distribution.\n\nIn other words these three integrals.\n\n$$\n\\int_{Ax \\leq K, x \\geq a, x \\geq b} dx\n$$\n$$\n\\int_{Ax \\leq K, x \\geq a, x \\geq b} x dx\n$$\n$$\n\\int_{Ax \\leq K, x \\geq a, x \\geq b} x^2 dx\n$$",
+  "lean": "theorem main :\n    (∀ (d m : ℕ) (hd : 0 < d) (hd : 0 < d)\n      (A : Matrix (Fin m) (Fin d) ℝ) (K : Fin m → ℝ) (a b : Point d)\n      (hP : (interior (region A K a b)).Nonempty),\n      let P := region A K a b\n      (∃ (n : ℕ) (v : Fin n → Vertices d), IsTriangulation P v) ∧\n      ∀ (n : ℕ) (v : Fin n → Vertices d), IsTriangulation P v →\n        let V := ∑ i, simplexVolume (v i)\n        0 < V ∧ (volume P).toReal = V ∧\n        (∀ j : Fin d,\n          (∫ x in P, x j) / V =\n            (∑ i, simplexVolume (v i) * coordinateSum (v i) j) /\n              (V * ((d : ℝ) + 1))) ∧\n        (∀ j k : Fin d,\n          (∫ x in P, x j * x k) / V =\n            (∑ i, simplexVolume (v i) *\n              (coordinateSum (v i) j * coordinateSum (v i) k +\n                ∑ l, v i l j * v i l k)) /\n              (V * ((d : ℝ) + 1) * ((d : ℝ) + 2)))) ∧\n    (∀ (d : ℕ) (r : Fin d → Fin d → Prop),\n      (∀ i, r i i) →\n      (∀ i j k, r i j → r j k → r i k) →\n      (∀ i j, r i j → r j i → i = j) →\n      (volume (orderRegion r)).toReal * (d.factorial : ℝ) =\n        (linearExtensions r : ℝ))",
+  "solution": {
+    "problem_id": "mo-233960",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211317",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:08:54.668764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:13Z"
+}

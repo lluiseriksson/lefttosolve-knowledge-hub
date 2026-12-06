@@ -1,0 +1,36 @@
+{
+  "id": "mo-14189",
+  "title": "constants in Gamma factors in functional equation for zeta functions.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/14189",
+  "module": "OMAStatements.S_mo_14189",
+  "file": "statements/mo-14189.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-14189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Usually the Riemann zeta function $\\zeta(s)$ gets multiplied by a \"gamma factor\" to give a function $\\xi(s)$ satisfying a functional equation $\\xi(s)=\\xi(1-s)$. If I changed this gamma factor by a non-zero constant complex number, the functional equation would still hold.\n\nMore generally, for zeta functions of number fields, one gets a gamma factor for each real place and a gamma factor for each complex place. In a parallel universe, we could have defined the gamma factor for each real place to be (say) $\\pi^{1/2}$ times what we usually use, and the gamma factor at the complex places to be (say) $1/2$ of what we usually use (and I think I was taught to use $2.(2\\pi)^s$ so we could just knock off that first 2) and all functional equations would still be exactly the same (because the extra factors would be the same on both sides).\n\nMore generally, for Dirichlet $L$-functions and Hecke $L$-functions: I now need a gamma factor for the sign function on the non-zero reals, and again we could use a different choice.\n\nNow some general yoga of gamma factors tells us that really there are only 3 choices to be made (because Hodge structures basically always decompose into the types covered …",
+  "lean": "theorem main :\n  ∀ (f g₁ g₂ g₃ : ℂ → ℂ) (n₁ n₂ n₃ : ℕ)\n    (c₁ c₂ c₃ : ℂ), c₁ ≠ 0 → c₂ ≠ 0 → c₃ ≠ 0 →\n    ((∀ s : ℂ,\n      f s * (c₁ * g₁ s)^n₁ * (c₂ * g₂ s)^n₂ * (c₃ * g₃ s)^n₃ =\n      f (1-s) * (c₁ * g₁ (1-s))^n₁ * (c₂ * g₂ (1-s))^n₂ * (c₃ * g₃ (1-s))^n₃) ↔\n     (∀ s : ℂ,\n      f s * (g₁ s)^n₁ * (g₂ s)^n₂ * (g₃ s)^n₃ =\n      f (1-s) * (g₁ (1-s))^n₁ * (g₂ (1-s))^n₂ * (g₃ (1-s))^n₃))",
+  "solution": {
+    "problem_id": "mo-14189",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194562",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.041192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:25Z"
+}

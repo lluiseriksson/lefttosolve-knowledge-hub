@@ -1,0 +1,36 @@
+{
+  "id": "mo-70379",
+  "title": "General solutions for  HJB equations in a special case.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/70379",
+  "module": "OMAStatements.S_mo_70379",
+  "file": "statements/mo-70379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the book of Wendell Flemming in control theorem to learn the HJB equation\n\nHere is the setting that interests me: Let $g_i: i=1,2$ be $C^2 =C^{2}(-\\infty,\\infty)$ functions such that $0\\leq g_1(x)\\leq C_1$ and $0\\leq g_2(x)\\leq e^{x}C_2$ for some FIXED constants $C_1,C_2$. If $f_i : i=1,2$ are $C^2$ functions then A FIXED $\\lambda$, define\n\n$Af_i(x)=(\\mu -\\frac{\\sigma^2}{2})\\frac{\\partial f_i(x)}{\\partial x}+\\frac{\\sigma^2}{2}\\frac{\\partial^2 f_i(x)}{\\partial x^2} +\\lambda(g_i(x)-f_i(x))$. \n\nI am interested in finding two functions $f_1,f_2\\in C^2$ such that for each $x\\in\\mathbb{R}$ :\n\n$\\min \\{ \\rho f_1(x) - Af_1(x), f_1(x)- f_2(x) +e^x D_1\\} =0$\n\n$\\min \\{ \\rho f_2(x) - Af_2(x), f_2(x)- f_1(x) - e^x D_2\\} =0$\n\nwhere $\\mu,\\sigma,\\rho, D_1>D_2$ are fixed positive constants satisfying: $\\rho<\\mu<\\rho+\\lambda$\n\nIf consider the equation $\\rho f_i(x) - Af_i(x)=0$ ALONE, using Laplace transform,I came \n\nup with the following solutions for $\\rho f_i(x) - Af_i(x)=0$ where $i=1,2$ \n\n$f_i(x)=B_1^i e^{\\nu_1x}+B_2^ie^{\\nu_2x} - \\frac{2\\lambda}{(\\nu_2 - \\nu_1)\\sigma^2}\\int_0^x g_i(x-t)(e^{\\nu_2t} - e^{\\nu_1 t})dt$\n\nwith $\\nu_{1,2} =(\\mu/\\sigma^2 -1/2)\\pm\\sqrt{(\\mu/\\sigma^2 …",
+  "lean": "theorem main :\n    (∀ (a b c : ℝ), 0 < a → 0 < c →\n      let r := rootPlus a b c\n      let s := rootMinus a b c\n      s < r ∧ a * r ^ 2 + b * r - c = 0 ∧ a * s ^ 2 + b * s - c = 0 ∧\n      ∀ (q : ℝ → ℝ), Continuous q →\n        (∀ Bplus Bminus x, continuation a b c q Bplus Bminus x =\n          Bplus * Real.exp (r * x) + Bminus * Real.exp (s * x) -\n            (∫ t in (0 : ℝ)..x, q (x - t) * (Real.exp (r * t) - Real.exp (s * t))) /\n              (a * (r - s))) ∧\n        (∀ f : ℝ → ℝ, (ContDiff ℝ 2 f ∧ linOp a b c f = q) ↔\n          ∃ Bplus Bminus, f = continuation a b c q Bplus Bminus)) ∧\n    (∀ (p : Parameters) (g₁ g₂ : ℝ → ℝ), Admissible p → Data g₁ g₂ →\n      ((∃ f₁ f₂, Solution p g₁ g₂ f₁ f₂) ↔ ∃ U L A B, Certificate p g₁ g₂ U L A B) ∧\n      (∀ f₁ f₂, Solution p g₁ g₂ f₁ f₂ ↔\n        ∃ U L A B C E, Certificate p g₁ g₂ U L A B ∧\n          f₁ = firstCandidate p g₁ g₂ U C E ∧\n          f₂ = fun x => f₁ x + gapCandidate p g₁ g₂ U L A B x)) ∧\n    (Admissible exampleParameters ∧ Data (fun _ => 3 / 2) (fun x => 2 * Real.exp x) ∧\n      ¬ ∃ f₁ f₂, Solution exampleParameters (fun _ => 3 / 2) (fun x => 2 * Real.exp x) f₁ f₂)",
+  "solution": {
+    "problem_id": "mo-70379",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211320",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:08:53.972427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:16Z"
+}

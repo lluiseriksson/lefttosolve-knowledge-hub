@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.19295",
+  "title": "Treewidth, Hadwiger Number, and Induced Minors",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.19295",
+  "module": "OMAStatements.S_arxiv_2410_19295",
+  "file": "statements/arxiv-2410.19295.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.19295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More strongly, we conjecture that every (tw,had)-bounded graph class has a linear (tw,had)-bounding function.\n\nTreewidth and Hadwiger number are two of the most important parameters in structural graph theory. This paper studies graph classes in which large treewidth implies the existence of a large complete graph minor. To formalise this, we say that a graph class $\\mathcal{G}$ is (tw,had)-bounded if there is a function $f$ (called the (tw,had)-bounding function) such that tw$(G)$ $\\leq$ $f$(had$(G)$) for every graph $G \\in \\mathcal{G}$. We characterise (tw,had)-bounded graph classes as those that exclude some planar graph as an induced minor, and use this characterisation to show that every proper vertex-minor-closed class is (tw,had)-bounded. Furthermore, we demonstrate that any (tw,had)-bounded graph class has a (tw,had)-bounding function in O(had$(G)^9$polylog(had$(G)$)). Our bound comes from the bound for the Grid Minor Theorem given by Chuzhoy and Tan, and any quantitative improvement to their result will lead directly to an improvement to our result. More strongly, we conjecture that every (tw,had)-bounded graph class has a linear (tw,had)-bounding function. In support of this conjecture, we show that it holds for the class of outer-string graphs, and for a natural generalisation of outer-string graphs: intersection …",
+  "lean": "theorem main :\n    ∃ C : ℕ, 0 < C ∧\n      ∀ (k t n : ℕ) (G : SimpleGraph (Fin n)), 0 < k → 0 < t →\n        HasMinorModel (squareGrid (C * (k + t))) G false →\n        HasMinorModel (squareGrid k) G true ∨\n          HasMinorModel (⊤ : SimpleGraph (Fin t)) G false",
+  "solution": {
+    "problem_id": "arxiv-2410.19295",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185615",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:48.188897+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:17Z"
+}

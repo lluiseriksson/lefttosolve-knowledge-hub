@@ -1,0 +1,36 @@
+{
+  "id": "mo-404759",
+  "title": "A question on the applicability Chebyshev inequality for sequence of random quantities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/404759",
+  "module": "OMAStatements.S_mo_404759",
+  "file": "statements/mo-404759.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_n)_n$ and $(Y_n)_n$ be two mutually independent sequences of random tensors (i.e scalars, vectors, matrices, etc.) defined on the same probability space, and let $f$ be a measurable function.\n\nQuestion 1. If we establish that $\\mathbb E[f(X_n,Y_n) \\mid X_n] = \\alpha+o_{n,\\mathbb P}(1)$ (for some $\\alpha \\in \\mathbb R$), and $var(f(X_n,Y_n) \\mid X_n) = o_{n,\\mathbb P}(1)$, can one conclude that $f(X_n,Y_n) = \\alpha + o_{n,\\mathbb P}(1)$ without further assumptions ?\n\nNotation. $o_{n,\\mathbb P}(1)$ stands for a quantity which goes to zero in probability.\n\nNaively, I'd say Yes, by Chebyshev's inequality. But I worry that something strange might be going on in general, to require a bit more care.\n\nQuestion 2. In case Question 1 does not answer in the affirmative, is there a \"slight\" modification thereof which does ?",
+  "lean": "theorem main : ∀ (Ω E F : Type) [MeasurableSpace Ω] [mE : MeasurableSpace E]\n    [MeasurableSpace F] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Ω → E) (Y : ℕ → Ω → F) (f : E × F → ℝ) (α : ℝ),\n    (∀ n, Measurable (X n)) → (∀ n, Measurable (Y n)) → Measurable f →\n    IndepFun (fun ω (n : ℕ) => X n ω) (fun ω (n : ℕ) => Y n ω) μ →\n    (∀ n, MemLp (fun ω => f (X n ω, Y n ω)) 2 μ) →\n    TendstoInMeasure μ\n      (fun n => μ[fun ω => f (X n ω, Y n ω) | MeasurableSpace.comap (X n) mE])\n      atTop (fun _ => α) →\n    TendstoInMeasure μ\n      (fun n => condVar (MeasurableSpace.comap (X n) mE) (fun ω => f (X n ω, Y n ω)) μ)\n      atTop (fun _ => 0) →\n    TendstoInMeasure μ (fun n ω => f (X n ω, Y n ω)) atTop (fun _ => α)",
+  "solution": {
+    "problem_id": "mo-404759",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94991",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:49:45.660787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:22Z"
+}

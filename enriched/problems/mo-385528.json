@@ -1,0 +1,37 @@
+{
+  "id": "mo-385528",
+  "title": "Finding (and saturating) a sharp Babenko-Beckner inequality for finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385528",
+  "module": "OMAStatements.S_mo_385528",
+  "file": "statements/mo-385528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is a follow-up to Abdelmalek Abdesselam's recent post\n\nWhat makes Gaussian distributions special? Local field version?\n\nasking about various characterizations of (real-valued) Gaussian distributions which remain valid for other analogues of Gaussian distributions/functions (e.g. in the p-adic context). One interesting\ncharacterization arises with Babenko-Beckner's refinement of the Hausdorff inequality (see https://en.wikipedia.org/wiki/Babenko–Beckner_inequality). For real numbers $s, t$ with ${1 \\over s} + {1 \\over t} = 1$ and $1 < s \\leq 2$ it is known that\nthe Fourier transform $f \\mapsto \\hat{f}$ maps $L^s(\\Bbb{R}^n)$\nto $L^t(\\Bbb{R}^n)$ and satisfies the inequality\n\n\\begin{equation} \\displaystyle\n\\| \\hat{f} \\, \\|_t \\ \\leq \\ s^{n \\over {2s}} \\, t^{-{n \\over {2t}}} \\, \\| f \\|_s \\quad \n\\left( {\\scriptstyle \\begin{array}{l} \\text{Babenko}\n\\\\ \\text{Beckner} \\\\ \\text{inequality} \\end{array}} \\right)\n\\end{equation}\n\nWhen $s = t = 2$ this inequality becomes an equality which is\nvalid for all $f \\in L^2(\\Bbb{R}^n)$. For $s < 2$ equality\nis achieved if and only if $f$ is a Gaussian function. If the factor\n$s^{n \\over {2s}} \\, t^{-{n \\over {2t}}} $\nis omitted the inequality …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [Fintype K], ringChar K ≠ 2 →\n      ∀ δ : K, ¬ IsSquare δ → ∀ ψ : AddChar K ℂ, ψ ≠ 1 →\n        ∀ s t : ℝ, 1 < s → s < 2 → 1 / s + 1 / t = 1 →\n          ∀ f : K × K → ℂ,\n            lpNorm t (fourier δ ψ f) ≤\n              (Fintype.card K : ℝ) ^ (2 / t - 2 / s) * lpNorm s f",
+  "solution": {
+    "problem_id": "mo-385528",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94710",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:34:08.937728+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:24Z"
+}

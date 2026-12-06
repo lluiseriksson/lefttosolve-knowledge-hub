@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.02100",
+  "title": "Quantum Steenrod operations of symplectic resolutions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.02100",
+  "module": "OMAStatements.S_arxiv_2312_02100",
+  "file": "statements/arxiv-2312.02100.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.02100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these quantum Steenrod operations on divisor classes agree with the $p$-curvature of the mod $p$ equivariant quantum connection, and verify this in the case of the Springer resolution.\n\nWe study the mod $p$ equivariant quantum cohomology of conical symplectic resolutions. Using symplectic genus zero enumerative geometry, Fukaya and Wilkins defined operations on mod $p$ quantum cohomology deforming the classical Steenrod operations on mod $p$ cohomology. We conjecture that these quantum Steenrod operations on divisor classes agree with the $p$-curvature of the mod $p$ equivariant quantum connection, and verify this in the case of the Springer resolution. The key ingredient is a new compatibility relation between the quantum Steenrod operations and the shift operators.",
+  "lean": "theorem main : ∀ {R : Type*} [Ring R] (p : ℕ) [Fact p.Prime] [CharP R p]\n    (t D B : R) (htD : Commute t D) (htB : Commute t B)\n    (hDB : Commute D B) (hD : D ^ p = D),\n    (t * D + B) ^ p = t ^ p * D + B ^ p ∧\n    (t * D + B) ^ p - t ^ (p - 1) * (t * D + B) = B ^ p - t ^ (p - 1) * B",
+  "solution": {
+    "problem_id": "arxiv-2312.02100",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211300",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T18:08:54.111176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:15Z"
+}

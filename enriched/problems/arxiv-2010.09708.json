@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.09708",
+  "title": "Planar Kinematics: Cyclic Fixed Points, Mirror Superpotential, k-Dimensional Catalan Numbers, and Root Polytopes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.09708",
+  "module": "OMAStatements.S_arxiv_2010_09708",
+  "file": "statements/arxiv-2010.09708.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.09708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also check the recent conjecture that generalized biadjoint amplitudes evaluate to $k$-dimensional Catalan numbers on PK for several examples including $k=3$ and $n\\leq 40$ and $(k,n)=(6,13)$.\n\nIn this paper we prove that points in the space $X(k,n)$ of configurations of $n$ points in $\\mathbb{CP}^{k-1}$ which are fixed under a certain cyclic action are the solutions to the generalized scattering equations on planar kinematics (PK). In the first part, we give a constructive upper bound: we show that these solutions inject into certain aperiodic k-element subsets of $\\{1,\\ldots, n\\}$, and consequently that their number is bounded above by the number of Lyndon words with k one's and n-k zeros. The proof uses a somewhat surprising connection between the superpotential of the mirror of $G(n-k,n)$ and the generalized CHY potential on $X(k,n)$. We also check the recent conjecture that generalized biadjoint amplitudes evaluate to $k$-dimensional Catalan numbers on PK for several examples including $k=3$ and $n\\leq 40$ and $(k,n)=(6,13)$. We then reformulate the CEGM generalized biadjoint scalar amplitude directly as a Laplace transform-type integral over ${\\rm Trop}^+ G(k,n)$ and we use it to evaluate the amplitude on PK with the purpose of exhibiting how GFD's glue together. We initiate the study of two minimal lattice polytopal …",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n] (q : ℂ), IsPrimitiveRoot q n →\n    ∀ (A : Finset (ZMod n)) (m : ZMod n), m ≠ 0 →\n    (∀ a : ZMod n, a + m ∈ A ↔ a ∈ A) → ∑ a ∈ A, q ^ a.val = 0",
+  "solution": {
+    "problem_id": "arxiv-2010.09708",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211265",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T18:08:53.59784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:21Z"
+}

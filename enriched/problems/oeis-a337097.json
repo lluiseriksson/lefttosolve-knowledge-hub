@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a337097",
+  "title": "A337097: Infinite sum of the odd numbers, compacted (see the Comments line for an explanation).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A337097",
+  "module": "OMAStatements.S_oeis_a337097",
+  "file": "statements/oeis-a337097.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a337097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When the successive terms of the present sequence are expressed as the sum of k>1 consecutive odd numbers and added, the end result will be 1 + 3 + 5 + 7 + 9 + 11 + 13 + 15 + 17...... (conjectured to extend ad infinitum).",
+  "lean": "theorem main :\n    (∀ n, 2 ≤ nextLength (state n).1 (state n).2 ∧\n      blockSum (state n).1 (nextLength (state n).1 (state n).2) ∉ (state n).2) ∧\n    ∀ i : ℕ, ∃ n, (state n).1 ≤ i ∧ i < (state (n + 1)).1",
+  "solution": {
+    "problem_id": "oeis-a337097",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94884",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T17:47:59.667171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:24Z"
+}

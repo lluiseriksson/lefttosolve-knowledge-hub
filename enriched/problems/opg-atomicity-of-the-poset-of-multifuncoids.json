@@ -1,0 +1,36 @@
+{
+  "id": "opg-atomicity-of-the-poset-of-multifuncoids",
+  "title": "Atomicity of the poset of completary multifuncoids",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 89,
+  "ref": "https://www.openproblemgarden.org/op/atomicity_of_the_poset_of_multifuncoids",
+  "module": "OMAStatements.S_opg_atomicity_of_the_poset_of_multifuncoids",
+  "file": "statements/opg-atomicity-of-the-poset-of-multifuncoids.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-atomicity-of-the-poset-of-multifuncoids.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ (U ι : Type),\n      -- atomic\n      (∀ f : Set (ι → Set U), IsCompletary f → f ≠ ∅ → ∃ a, IsAtom' a ∧ a ⊆ f) ∧\n      -- atomistic\n      (∀ f : Set (ι → Set U), IsCompletary f →\n        ∀ g : Set (ι → Set U), IsCompletary g →\n          (∀ a, IsAtom' a → a ⊆ f → a ⊆ g) → f ⊆ g)",
+  "solution": {
+    "problem_id": "opg-atomicity-of-the-poset-of-multifuncoids",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95035",
+    "points": 89,
+    "contributors": null,
+    "created_at": "2026-12-06T17:58:32.714672+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:18:22Z"
+}
