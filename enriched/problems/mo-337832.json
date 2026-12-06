@@ -1,0 +1,37 @@
+{
+  "id": "mo-337832",
+  "title": "Invertibility modulo the intersection of ideals in $C^*$-algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337832",
+  "module": "OMAStatements.S_mo_337832",
+  "file": "statements/mo-337832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a crosspost from math.se because it did not get any attention whatsoever. I therefore assume that it fits here better.\n\nLet $\\mathcal{A}$ be a $C^*$-algebra and $A \\in \\mathcal{A}$. I am interested in the invertibility of $A$ modulo certain (two-sided, closed) ideals $\\mathcal{J} \\subseteq \\mathcal{A}$, i.e. the existence of a generalized inverse $B \\in \\mathcal{A}$ such that\n$$AB = I + K \\text{ and } BA = I + L,$$\nwhere $K,L \\in \\mathcal{J}$. A classical example would be the case of bounded linear operators on a Hilbert space and the ideal of compact operators, in which case $A$ would be called a Fredholm operator.\n\nMy question now concerns intersections of ideals. If I'm not mistaken, the following should be true: \n\nLet $S$ be some (possibly uncountable) index set and $\\mathcal{J}_k$ an ideal of $\\mathcal{A}$ for every $k \\in S$. Then $A \\in \\mathcal{A}$ is invertible modulo $\\bigcap\\limits_{k \\in S} \\mathcal{J}_k$ if and only if $A$ is invertible modulo every $\\mathcal{J}_k$ and the set of generalized inverses is bounded in $\\mathcal{A}$.\n\nFor finite sets $S$ this is easy to see. Let\n$$AB_1 = I + K_1 \\text{ and } AB_2 = I + K_2,$$\nwhere $B_1,B_2 \\in \\mathcal{A}$, $K_1 …",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R] (S : Type) [Finite S] (J : S → TwoSidedIdeal R) (a : R),\n      InvModInter J a ↔ ∀ k, ∃ b : R, a * b - 1 ∈ J k ∧ b * a - 1 ∈ J k",
+  "solution": {
+    "problem_id": "mo-337832",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182215",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:01.112792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:19:53Z"
+}

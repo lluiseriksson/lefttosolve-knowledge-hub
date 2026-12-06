@@ -1,0 +1,36 @@
+{
+  "id": "mo-91925",
+  "title": "Constructing Markov traces simply",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91925",
+  "module": "OMAStatements.S_mo_91925",
+  "file": "statements/mo-91925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short version: I wondering how to simply check if a proposed Markov trace, $\\phi$ had the correct property using techniques similar to those from the Akutsu-Wadati 1987 paper `Exactly solvable models and new link polynomials. I: N-state vertex models'. The property $\\phi(AB)=\\phi(BA)$ appears to be simple while I am unaware of a simple and general way to check the other property.\n\nLong version: My question is about constructing a Markov trace associated with a particular solution to the braid equation. For the braid group $B_{n}$ (for $n$ strands with generators $b_{i}$), the Markov trace, $\\phi$, is required to satisfy two properties:\n\n1) $\\phi(AB) = \\phi(BA)$ for $A,B \\in B_{n}$,\n\n2) $\\phi(Ab_{n}) = \\tau\\phi(A)$ for $A \\in B_{n}$ for some $\\tau$ independent of $n$.\n\nUsing the Akutsu-Wadati 1987 paper, the say that given a representation of the generators, $b \\rightarrow \\tilde{b} \\in \\mbox{End}(V\\otimes V)$ for some vector space $V$, then it is possible to define Markov trace as $\\phi(A) = \\mbox{Tr}(H\\tilde{A})$ ($\\tilde{A}$ denotes the representation of the braid word $A$). Tr is the usual matrix trace while $H=h\\otimes h \\cdots \\otimes h$ with $h\\in \\mbox{End}(V)$. To test the …",
+  "lean": "theorem main : ∀ (h : Matrix I I K) (R : Matrix (I × I) (I × I) K) (τ : K),\n    (∀ i j, (∑ a, ∑ b, h a b * R (j,b) (i,a)) = if i = j then τ else 0) →\n    ∀ (H A B : Matrix (P × I) (P × I) K), B * H = H * B →\n    (H * (A * B)).trace = (H * (B * A)).trace ∧\n    ((H ⊗ₖ h) * ((A ⊗ₖ (1 : Matrix I I K)) * last R)).trace = τ * (H * A).trace",
+  "solution": {
+    "problem_id": "mo-91925",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200786",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:12:34.020043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:20:04Z"
+}

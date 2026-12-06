@@ -1,0 +1,37 @@
+{
+  "id": "mo-334154",
+  "title": "Eigenvalues of cyclic stochastic matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334154",
+  "module": "OMAStatements.S_mo_334154",
+  "file": "statements/mo-334154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's consider the following $n \\times n$ cyclic stochastic matrix\n\n$$ M= \\begin{pmatrix} \n0 & a_2 & & & &b_n \\\\\\\nb_1 & 0& a_3& &&& \\\\\\\n& b_2 & 0& \\ddots & & \\\\\\\n& &\\ddots&\\ddots &a_{n-1} & \\\\\\\n& && &0 &a_n \\\\\\\na_1 & & & &b_{n-1} &0 \n\\end{pmatrix}\n $$\n\nsuch that $\\forall i$, $a_i,\\,b_i$ are positive real number, $a_i+b_i = 1$ and all other component of the matrix are zeros. This is a cyclic matrix in the sense that the associated graph is cyclic.\n\nFrom the Perron-Frobenius theorem, the eigenvalues $\\lambda$ of such matrix all belong to the unit disc.\n$$(\\Re \\lambda )^2 + (\\Im \\lambda )^2 \\leq 1 $$\n\nFrom numerical explorations, I believe that all eigenvalues of $M$ belong to the ellipse \n$$(\\Re \\lambda )^2 + \\frac{(\\Im \\lambda )^2}{(\\tanh p)^2} \\leq 1 $$\n\nwhere $p$ denote $p = \\frac{1}{2}\\ln \\frac{\\sqrt[n]{\\prod_i a_i}}{\\sqrt[n]{\\prod_i b_i}}$, assumed to be positive, otherwise inverse $a_i$ and $b_i$.\n\nOne of the extremal case is the symmetric case $a_i=b_i$ where $p=0$ and all eigenvalues are real. The equality is reached in the uniform case of all $a_i$ to being equal to some value and all $b_i$ being equal to another value, the matrix being then a circulant matrix.\n\nI can …",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n → ∀ a b : Fin n → ℝ,\n    (∀ i, 0 < a i ∧ 0 < b i ∧ a i + b i = 1) →\n    ∀ lam : ℂ, lam ∈ spectrum ℂ ((cycMat n a b).map (algebraMap ℝ ℂ)) →\n      lam.re ^ 2 * (Real.tanh (pPar n a b)) ^ 2 + lam.im ^ 2\n        ≤ (Real.tanh (pPar n a b)) ^ 2",
+  "solution": {
+    "problem_id": "mo-334154",
+    "handle": "parker-spec",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88363",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:45:00.346768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:19:48Z"
+}

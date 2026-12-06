@@ -1,0 +1,36 @@
+{
+  "id": "mo-282457",
+  "title": "\"Close\" roots of polynomials and Pillai property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282457",
+  "module": "OMAStatements.S_mo_282457",
+  "file": "statements/mo-282457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A sequence of integers $a(n)_{n \\geq 0}$ has the Pillai property if there exists an integer $G \\geq 2$ such that for all integers $k \\geq G$ there exists an integer $n \\geq 0$ such that none of the $k$ consecutive terms $a(n + 1), a(n + 2), \\ldots, a(n + k)$ is relatively prime with all the others.\n\nIn [SS] it is proved that the sequence given by $a_n := f(n)$ has the Pillai property, where $f \\in \\mathbb{Z}[x]$ is any polynomial of degree at most $3$. (Actually, it is proved for degrees $2$ and $3$, the linear case was already proved by Evans [Eva].)\n\nFor $f(X) = a_k X^k + \\cdots + a_1 X + a_0 \\in \\mathbb{Z}[X]$, $a_k \\neq 0$, define $$\\widetilde{f}(X) := a_k^{2k-2} \\prod_{\\substack{1 \\leq i, j \\leq k \\\\ i \\neq j}}(X - (\\alpha_i - \\alpha_j)) ,$$ where $\\alpha_1, \\ldots, \\alpha_j \\in \\mathbb{C}$ are the roots of $f$.\n\nIt seems that the only part of the proof where the hypothesis $\\deg f = 2,3$ is used is the following elementary lemma:\n\n Lemma 2.2. Suppose $f \\in \\mathbb{Z}[X]$ has degree $2$ or $3$, and that $p \\mid \\widetilde{f}(r)$ for some prime number $p \\nmid 6a_k$ and some positive integer $r$. Then there exists an integer $n$ such that $$f(n) \\equiv f(n + r) \\equiv 0 \\pmod …",
+  "lean": "theorem main :\n    ∀ (a b c r : ℤ) (p : ℕ), p.Prime → a ≠ 0 → ¬ (p : ℤ) ∣ 6 * a →\n      (p : ℤ) ∣ a ^ 2 * r ^ 2 - (b ^ 2 - 4 * a * c) →\n        ∃ n : ℤ, (p : ℤ) ∣ a * n ^ 2 + b * n + c ∧\n          (p : ℤ) ∣ a * (n + r) ^ 2 + b * (n + r) + c",
+  "solution": {
+    "problem_id": "mo-282457",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203392",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:19:27.867019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:19:55Z"
+}

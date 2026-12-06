@@ -1,0 +1,37 @@
+{
+  "id": "mo-142138",
+  "title": "Group actions on polytopes in indefinite integer lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/142138",
+  "module": "OMAStatements.S_mo_142138",
+  "file": "statements/mo-142138.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142138.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is anything at all known about polytopes in indefinite integer lattices? I'm interested in lattice automorphisms which preserve certain polytopes of \"high regularity\" (e.g. cones). As a first step, I'd like to be able to classify the polytopes with certain properties (perhaps we've specified part of the Gram matrix, for example). The lattices I'm working with are likely to be fairly close to Lorentzian (signature (1, n) or (2, n) ). Anything would be useful (including specific examples or special cases).\n\nThanks.",
+  "lean": "theorem main :\n    (∀ g : (ℤ × ℤ) ≃ₗ[ℤ] (ℤ × ℤ), PreservesQ g ↔\n      ∃ s t : ℤ, (s = 1 ∨ s = -1) ∧ (t = 1 ∨ t = -1) ∧\n        ∀ v, g v = (s * v.1, t * v.2)) ∧\n    (∀ (V : Finset (ℤ × ℤ)) (g : (ℤ × ℤ) ≃ₗ[ℤ] (ℤ × ℤ)),\n      (PreservesQ g ∧ ∀ v, v ∈ V ↔ g v ∈ V) ↔\n      ∃ s t : ℤ, (s = 1 ∨ s = -1) ∧ (t = 1 ∨ t = -1) ∧\n        (∀ v, g v = (s * v.1, t * v.2)) ∧\n        (∀ v ∈ V, (s * v.1, t * v.2) ∈ V))",
+  "solution": {
+    "problem_id": "mo-142138",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194399",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T01:05:06.254197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:19:46Z"
+}

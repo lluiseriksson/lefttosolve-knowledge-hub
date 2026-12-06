@@ -1,0 +1,37 @@
+{
+  "id": "mo-429378",
+  "title": "Arithmetic progressions and removal lemmas for graphs in arithmetic combinatorics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429378",
+  "module": "OMAStatements.S_mo_429378",
+  "file": "statements/mo-429378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As it is well known, one can gets a proof of Roth's Theorem concerning arithmetic progressions of length 3 (APs for short) by using the celebrated Ruzsa-Szemerédi triangle removal lemma for graphs.\n\nIn the Fourier analytic approach to Szemerédi's Theorem there is an important obstruction when trying to mimic Roth's proof to arithmetic progressions of length 4 (and, of course, in general for longer APs). This can be resumed in the Gowers quadratic 'counter-example', which tells that one needs to develop further technology to attack the problem.\n\nMy question is the following: to deal with 4-AP (to say the first problematic case) using the graph setting one needs to use hypergraphs (and all the machinery developed to get removal lemmas for hypergraphs). So, is there a purely 'graph theoretical obstruction' as in Gower's Fourier example which makes impossible a purely graph theoretical proof of Szemer'edi's Theorem?",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ A : Finset ℕ, A ⊆ Finset.range n →\n    ε * n ≤ A.card → ¬ ThreeAPFree (A : Set ℕ)",
+  "solution": {
+    "problem_id": "mo-429378",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182147",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:02.444328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:19:51Z"
+}
