@@ -1,0 +1,37 @@
+{
+  "id": "mo-447313",
+  "title": "If $\\frac{\\partial f}{\\partial t}(x,t)$ exists a.e and $\\frac{\\partial^2 f}{\\partial t \\,\\partial x }$ is continuous, can we improve a.e existence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447313",
+  "module": "OMAStatements.S_mo_447313",
+  "file": "statements/mo-447313.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447313.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question is as in the title.\n\nLet $f(t,x) : [0,1]^2 \\to \\mathbb{R}$ be a function which is $C^\\infty$ w.r.t $x$ for each fixed $t$ and whose derivatives w.r.t $x$ are all absolutely continuous w.r.t $t$.\n\nNext, assume that $\\frac{\\partial^2 f}{\\partial t \\,\\partial x}(t,x)$ has a version defined as a continuous function everywhere on $[0,1]^2$.\n\nLastly, suppose that\n\\begin{equation}\n\\frac{\\partial f}{\\partial t}(t,x)= -\\Delta_x f(t,x)+ 3f(x,t)\\frac{\\partial f}{\\partial x}(t,x)\n\\end{equation}\nholds almost everywhere on $[0,1]^2$.\n\nThen, I wonder if we can conclude that $\\frac{\\partial f}{\\partial t}(t,x)$ can have a version defined as a continuous function everywhere on $[0,1]^2$. Moreover, can we even proceed further and conclude that $f(x,t)$ is $C^\\infty$ \"jointly\" in $x$ and $t$, by iteration argument?\n\nThis seems like a subtle issue to me.. Could anyone please help?",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ → ℝ),\n      (∀ t ∈ Icc (0 : ℝ) 1, ContDiffOn ℝ (⊤ : ℕ∞) (fun x => f t x) (Icc (0 : ℝ) 1)) →\n      (∀ (k : ℕ), ∀ x ∈ Icc (0 : ℝ) 1,\n        AbsolutelyContinuousOnInterval (fun t => iteratedDerivWithin k (f t) (Icc (0 : ℝ) 1) x) 0 1) →\n      (∃ h : ℝ × ℝ → ℝ,\n        ContinuousOn h (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) ∧\n        ∀ᵐ p ∂(volume.restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)),\n          deriv (fun t => iteratedDerivWithin 1 (f t) (Icc (0 : ℝ) 1) p.2) p.1 = h p) →\n      (∀ᵐ p ∂(volume.restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)),\n        deriv (fun t => f t p.2) p.1 =\n          -(iteratedDerivWithin 2 (f p.1) (Icc (0 : ℝ) 1) p.2) +\n            3 * f p.1 p.2 * iteratedDerivWithin 1 (f p.1) (Icc (0 : ℝ) 1) p.2) →\n      (∃ g : ℝ × ℝ → ℝ,\n        ContinuousOn g (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) ∧\n        ∀ᵐ p ∂(volume.restrict (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)),\n          deriv (fun t => f t p.2) p.1 = g p) ∧\n      ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × ℝ => f p.1 p.2) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)",
+  "solution": {
+    "problem_id": "mo-447313",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199537",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:04.248416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:19Z"
+}

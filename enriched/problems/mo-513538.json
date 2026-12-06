@@ -1,0 +1,37 @@
+{
+  "id": "mo-513538",
+  "title": "Fraïssé limit of the intersection-closed families of sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/513538",
+  "module": "OMAStatements.S_mo_513538",
+  "file": "statements/mo-513538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the class of finite intersection-closed family of sets $\\mathcal{F}$ satisfying $$\\varnothing,\\bigcup_{S\\in\\mathcal{F}}S\\in\\mathcal{F}.$$\nWe say that a family $\\mathcal{G}$ contains $\\mathcal{F}$ if there exists a set $S_{\\mathcal{F}}\\in\\mathcal{G}$ such that the induced family $$\\{S\\in\\mathcal{G}\\mid S\\subseteq S_{\\mathcal{F}}\\}$$ is isomorphic to $\\mathcal{F}$ (an isomorphism between two families of sets $\\mathcal{A},\\mathcal{B}$ is a pair of bijections $f:\\mathcal{A}\\rightarrow\\mathcal{B}, g:\\bigcup_{S\\in\\mathcal{A}}S\\rightarrow\\bigcup_{R\\in\\mathcal{B}}R$ such that $f$ is induced by $g$). It is straightforward to verify that this class, together with this notion of embedding, forms a Fraïssé class.\n\nQuestion: Give a \"nice\" description or explicit construction of the corresponding Fraïssé limit.\n\nBy \"nice\", I mean a description comparable in simplicity and elegance to the usual descriptions of the Rado graph (as the random graph or via the binary-expansion construction), rather than merely an abstract characterization by its extension property.\n\nEdit: As Emil Jerabek mentioned, my question has some logic flaws that I'm not sure how to fix. So I will say explicitly what …",
+  "lean": "theorem main :\n    ∃ U : Set (Finset ℕ),\n      U.Countable ∧ ∅ ∈ U ∧ (∀ S ∈ U, ∀ T ∈ U, S ∩ T ∈ U) ∧\n      (∀ (A : Finset ℕ) (F : Family A),\n        ∃ B ∈ U, Nonempty (LocalIso (F.members : Set (Finset ℕ)) U A B)) ∧\n      (∀ (A : Finset ℕ) (F : Family A) (S : Finset ℕ), S ∈ F.members →\n        ∀ B ∈ U, ∀ f : LocalIso (F.members : Set (Finset ℕ)) U S B,\n          ∃ C ∈ U, ∃ g : LocalIso (F.members : Set (Finset ℕ)) U A C,\n            Set.EqOn g.pointMap f.pointMap (S : Set ℕ)) ∧\n      (∀ A ∈ U, ∀ B ∈ U, ∀ f : LocalIso U U A B,\n        ∃ σ : Equiv.Perm ℕ,\n          Set.EqOn σ f.pointMap (A : Set ℕ) ∧\n          ∀ S : Finset ℕ, S ∈ U ↔ S.image σ ∈ U)",
+  "solution": {
+    "problem_id": "mo-513538",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187235",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.857451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:21Z"
+}

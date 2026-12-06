@@ -1,0 +1,36 @@
+{
+  "id": "mo-372120",
+  "title": "$C[0,1]$ fails the property (K)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/372120",
+  "module": "OMAStatements.S_mo_372120",
+  "file": "statements/mo-372120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a Banach space $X$ has the property (K) if every $w^{*}$-convergent sequence in $X^{*}$ admits a convex block subsequence which converges with respect to the Mackey topology. The property (K) was invented by S. Kwapien to provide an alternative approach to some results of N. Kalton and A. Pelczynski on subspaces of $L_{1}[0,1]$. A. Pelczynski noted that $L_{1}(\\mu)$ ($\\mu$ is a finite measure) has the property (K). Further, Schur spaces, Grothendieck spaces and strongly weakly compactly generated spaces enjoy the property (K). It is known that $c_{0}$ and $C[0,1]$ fail the property (K). But it seems not easy to check that $C[0,1]$ fails the property (K).\n\nQuestion. How to check that $C[0,1]$ fails the property (K)?",
+  "lean": "theorem main : ¬ PropertyK",
+  "solution": {
+    "problem_id": "mo-372120",
+    "handle": "jiuri111222-tech",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192085",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.744746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:26Z"
+}

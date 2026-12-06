@@ -1,0 +1,37 @@
+{
+  "id": "mo-249948",
+  "title": "Fourier transform of $C^\\infty_0$, smooth functions vanishing at infinity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249948",
+  "module": "OMAStatements.S_mo_249948",
+  "file": "statements/mo-249948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a proper description of the space $$\\{\\hat f\\ | \\ f\\in C^\\infty \\ s.t. \\forall \\alpha\\in\\mathbb{N}^n,\\forall \\epsilon>0\\exists K\\subseteq \\mathbb{R}^n\\ K\\ \\text{compact};\\ \\sup_{x\\in \\mathbb{R}^n\\backslash K}|\\partial^\\alpha_x f(x)|< \\epsilon\\}$$Especially I'm interested in the order of these distributions and their decay properties.\n\nTo be precise are there constants $C_{K,m}$, for every $K\\subseteq\\mathbb{R}^n$ compact and $m\\in\\mathbb{R}$, s.t.\n$$\\left|\\int \\hat f(\\xi)\\phi(\\xi-b)\\ d \\xi\\right|\\leq C_{K,m}(1+b^2)^{-m}\\|\\phi\\|_{\\infty}\\quad \\forall\\phi\\in C_c(K)$$\nor anything slightly worse?\n\nEdit: The assertion automatically holds for all $m\\in\\mathbb{R}$ as long as it holds for any $m_0\\in\\mathbb{R}$, since all derivatives are again of the same form. This maximally exploits smoothness, so to establish this starting estimate or to give a counterexample, it is no loss assuming only $f\\in C_0(\\mathbb{R}^n)$.\n\nFurther the condition vanishing at infinity must be exploited, since on $C^\\infty_b(\\mathbb{R}^n)$ the assertion does not hold! (e.g. for $\\Theta$ the Heaviside step function and $\\phi$ some Schwartz-function $\\widehat{\\phi\\ast\\Theta}(\\xi)=\\hat\\phi\\cdot …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n      ∀ (f : EuclideanSpace ℝ (Fin n) → ℂ),\n        ContDiff ℝ (⊤ : ℕ∞) f →\n        (∀ k : ℕ, Tendsto (iteratedFDeriv ℝ k f) (cocompact (EuclideanSpace ℝ (Fin n))) (𝓝 0)) →\n        ∀ (K : Set (EuclideanSpace ℝ (Fin n))), IsCompact K →\n          ∀ (m : ℝ), ∃ C : ℝ, ∀ (b : EuclideanSpace ℝ (Fin n))\n            (φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)),\n              tsupport (φ : EuclideanSpace ℝ (Fin n) → ℂ) ⊆ K →\n              ‖∫ x : EuclideanSpace ℝ (Fin n),\n                f x * FourierTransform.fourier (fun ξ => φ (ξ - b)) x‖ ≤\n                C * (1 + ‖b‖ ^ 2) ^ (-m) * (⨆ ξ, ‖φ ξ‖)",
+  "solution": {
+    "problem_id": "mo-249948",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/197063",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.709447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:05Z"
+}

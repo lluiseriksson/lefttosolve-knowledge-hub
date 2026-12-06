@@ -1,0 +1,36 @@
+{
+  "id": "mo-103213",
+  "title": "When do sheaves which are constant along the fibers come from the base?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/103213",
+  "module": "OMAStatements.S_mo_103213",
+  "file": "statements/mo-103213.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103213.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume we are given a map $f: X \\rightarrow Y$ between topological spaces which is open, surjective and has (pathwise) connected fibers. Consider categories $\\text{Sh}(X)$, $\\text{Sh}(Y)$ of sheaves (with values in any given fixed sensible category) on $X$ and $Y$. The inverse image functor $f^\\ast: \\text{Sh}(Y) \\rightarrow \\text{Sh}(X)$ will then be fully faithful and hence we can consider $\\text{Sh}(Y)$ up to equivalence as a full subcategory of $\\text{Sh}(X)$. Obviously a necessary condition for a sheaf to lie in this subcategory is that it is constant when restricted to the fibers of $f$.\n\nMy question is: Is this condition also sufficient? Is it even sufficient for trivial fibrations $F\\times Y \\rightarrow Y$?",
+  "lean": "theorem main :\n    ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),\n      Continuous f → IsOpenMap f → Function.Surjective f →\n      (∀ y : Y, IsPathConnected (f ⁻¹' {y})) →\n      ∀ (E : Type) [TopologicalSpace E] (π : E → X), IsLocalHomeomorph π →\n        (∀ y : Y, ∃ (S : Type) (t : TopologicalSpace S) (_ : @DiscreteTopology S t),\n          ∃ φ : {e : E // f (π e) = y} ≃ₜ (S × {x : X // f x = y}),\n            ∀ e, ((φ e).2 : X) = π e.1) →\n        ∃ (G : Type) (_ : TopologicalSpace G) (p : G → Y), IsLocalHomeomorph p ∧\n          ∃ ψ : E ≃ₜ {z : X × G // f z.1 = p z.2}, ∀ e, (ψ e).1.1 = π e",
+  "solution": {
+    "problem_id": "mo-103213",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187190",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.781376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:21Z"
+}

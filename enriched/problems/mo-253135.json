@@ -1,0 +1,37 @@
+{
+  "id": "mo-253135",
+  "title": "Combinatorial Avatar of Irrep Dimensions Dividing the Order of the Group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253135",
+  "module": "OMAStatements.S_mo_253135",
+  "file": "statements/mo-253135.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a finite group and $V$ a complex irreducible representation. Let $v\\in V$ be a sufficiently generic vector, and consider its orbit, $O(v)=\\{gv|g\\in G\\}$. As a naive attempt to combinatorially see the fact that $\\dim V$ divides $|G|$ one may ask\n\n Question: Can $O(v)$ be written as the union of $|G|/\\dim V$ bases of $V$?\n\nIf this is not always true, are there conditions on $G$ that can make the answer positive?",
+  "lean": "theorem main :\n    ∀ {G V : Type} [Group G] [Fintype G] [AddCommGroup V] [Module ℂ V]\n    [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) [ρ.IsIrreducible]\n    (v : V), v ≠ 0 →\n    ∃ c : G → Fin (Fintype.card G / Module.finrank ℂ V), ∀ j,\n      LinearIndepOn ℂ (fun g => ρ g v) {g | c g = j} ∧\n      Submodule.span ℂ ((fun g => ρ g v) '' {g | c g = j}) = ⊤",
+  "solution": {
+    "problem_id": "mo-253135",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206074",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:04.189125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:01Z"
+}

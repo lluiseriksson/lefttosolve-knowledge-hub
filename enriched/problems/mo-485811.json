@@ -1,0 +1,37 @@
+{
+  "id": "mo-485811",
+  "title": "What graphs can arise as 1-skeletons of ABSTRACT polytopes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485811",
+  "module": "OMAStatements.S_mo_485811",
+  "file": "statements/mo-485811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Not every graph can be 1-skeleton of the CONVEX polytope: e.g. Balinski theorem states that for d-dimensional convex polytope the graph is at least d-vertex-connected: the removal of any d − 1 vertices leaves a connected subgraph, (see also MO). (For 3-d convex polytopes Steinitz theorem gives a complete characterisation).\n\nThere is a concept of \"ABSTRACT\" polytope which is a poset satisfying some properties generalising properties of the face lattice of the convex polytope, see e.g. Wiki, WikiP, nLab. Famous examples are: \"11-cell\", \"57-cell\".\n\nQuestion 1: What can be the restrictions on the graph to be 1-skeleton (vertex-edge) graph of an abstract polytope ? (Or any graph can be realised that way (not uniquely in general) ? )\n\nContext:\nThere is excellent survey by Gil Kalai on similar topics \"POLYTOPE SKELETONS AND PATHS\", but it seems mostly on convex case, as well as, interesting discussions on MO:\nGil Kalai, Gil Kalai 2, Peter Shor, David Speyer, M.Winter: \"Is the face lattice of the cube a polytope graph?\", Stanley: complexes vs graphs, dimension of manifold from graph ? (No) , some more questions Joseph O'Rourke: \"Is there a midsphere theorem for 4-polytopes?\", MO.",
+  "lean": "theorem main :\n    ∀ {V : Type u} [Finite V] (G : SimpleGraph V),\n      (∀ d : ℕ, 2 ≤ d → Realizes G d →\n        3 ≤ Nat.card V ∧ G.Connected ∧\n        ∀ v : V, (G.induce {w | w ≠ v}).Connected) ∧\n      (Realizes G 3 ↔ HasPolygonData G)",
+  "solution": {
+    "problem_id": "mo-485811",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191386",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.537056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:22Z"
+}

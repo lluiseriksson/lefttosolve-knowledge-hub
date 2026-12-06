@@ -1,0 +1,36 @@
+{
+  "id": "mo-271362",
+  "title": "Affine covering whose intersections are distinguished affine open",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/271362",
+  "module": "OMAStatements.S_mo_271362",
+  "file": "statements/mo-271362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a quasi-compact scheme. Say that $X$ has property $\\mathbf{P}_{n}$ if $X$ admits an open cover $X = \\bigcup_{i=1}^{n} U_{i}$ such that each $U_{i}$ is affine and each pairwise intersection $U_{i} \\cap U_{j}$ is distinguished affine open (also \"principal affine open\") in both $U_{i}$ and $U_{j}$.\n\n Does every quasi-compact (semi-)separated scheme $X$ have property $\\mathbf{P}_{n}$ for some $n$?\n\nThoughts: \n\n• If $X$ admits an ample line bundle $\\mathcal{L}$ then $X$ has property $\\mathbf{P}_{n}$ for some $n$. Namely if $s_{1},\\dotsc,s_{n} \\in \\Gamma(X,\\mathcal{L})$ are global sections such that each $X_{s_{i}}$ is affine and $X = \\bigcup_{i=1}^{n} X_{s_{i}}$, then $X_{s_{i}} \\cap X_{s_{j}}$ is the nonvanishing locus of $\\varphi_{i}(s_{j}|_{X_{s_{i}}})$ where $\\varphi_{i} : \\mathcal{L}|_{X_{s_{i}}} \\to \\mathcal{O}_{X_{s_{i}}}$ is a trivialization.\n\n• If $f : X \\to Y$ is an affine morphism and $Y$ has $\\mathbf{P}_{n}$, then $X$ has $\\mathbf{P}_{n}$. Is the converse true if $f$ is also finitely presented and faithfully flat?\n\n• Using 2 and Noetherian approximation, we may assume that $X$ is of finite type over $\\mathbb{Z}$.\n\nThe motivation for my question was a …",
+  "lean": "theorem main :\n    ∀ (X : Scheme.{u}) [CompactSpace X]\n      [IsAffineHom (pullback.diagonal (terminal.from X))],\n      ∃ n, HasPropertyP X n",
+  "solution": {
+    "problem_id": "mo-271362",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192096",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.544396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:08Z"
+}

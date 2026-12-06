@@ -1,0 +1,36 @@
+{
+  "id": "mo-383061",
+  "title": "Frobenius algebras and traces of modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383061",
+  "module": "OMAStatements.S_mo_383061",
+  "file": "statements/mo-383061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Hom}{\\mathscr{Hom}}$\nLet $C$ be a cocomplete closed symmetric monoidal category, and the tensor product preserves colimits in each variable;\n\nLet $A$ be a commutative algebra in $C$, together with a morphism $p: A\\to 1$ such that the composite $A\\otimes A\\overset\\mu\\to A\\overset p\\to 1$ is a perfect pairing, i.e. it induces an isomorphism $A\\to \\Hom(A,1)$, where $\\Hom$ denotes the internal hom.\n\nQ1 Is it enough to conclude that $A$ has a structure of a Frobenius algebra in $C$ ? Where the comultiplication would be obtained by dualizing the multiplication ?\n\nIf I understand correctly the remark here, they seem to claim it's true in the category of vector spaces over a field - is it true more generally ? (this also seems to be definition 3.1 in the paper of Ross Street that is linked there, but because it talks about pseudomonoids in 2-categories etc. it's not clear that this really refers to the same thing)\n\nMy second question is the main one, I'm interested in it even if the answer to Q1 is no. I'm interested about the traces of $A$-modules. Indeed, it's not hard to show that an $A$-module which is dualizable is also dualizable as an object in $C$. In particular, it …",
+  "lean": "theorem main :\n    ¬ (∀ (C : Type 1) [Category.{0} C] [MonoidalCategory C]\n        [SymmetricCategory C] [MonoidalClosed C] [Limits.HasColimits.{0} C]\n        (A : C) (alg : MonObj A) (p : A ⟶ 𝟙_ C),\n        let m := @MonObj.mul C _ _ A alg\n        (β_ A A).hom ≫ m = m →\n        IsIso (MonoidalClosed.curry (m ≫ p)) →\n        ∃ d : ComonObj A,\n          let δ := @ComonObj.comul C _ _ A d\n          m ≫ δ = (δ ▷ A) ≫ (α_ A A A).hom ≫ (A ◁ m) ∧\n          m ≫ δ = (A ◁ δ) ≫ (α_ A A A).inv ≫ (m ▷ A))",
+  "solution": {
+    "problem_id": "mo-383061",
+    "handle": "jeanfw",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163901",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:36:25.947222+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:14Z"
+}

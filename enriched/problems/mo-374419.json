@@ -1,0 +1,37 @@
+{
+  "id": "mo-374419",
+  "title": "Tate module of elliptic curves; Commuting Hom functor and tensor product in the second coordinate",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374419",
+  "module": "OMAStatements.S_mo_374419",
+  "file": "statements/mo-374419.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Lambda$ be the Iwasawa Algebra of the Galois group of the cyclotomic $\\mathbb{Z}_p$-extension $\\mathbb{Q}_{cyc}$ of $\\mathbb{Q}$. Let $\\widehat{\\Lambda}$ be its Pontryagin dual (i.e the dualizing module is $\\mathbb{Q}_p/\\mathbb{Z}_p$). Let $\\tilde{\\kappa}$ be the \"universal $p$-adic cyclotomic character\" $G_\\mathbb{Q} \\rightarrow Gal(\\mathbb{Q}_{cyc}/Q) \\rightarrow \\Lambda^\\times$.\n\nLet $\\rho: G_\\mathbb{Q}\\rightarrow Aut_{\\mathbb{Z}_p}(T_p(E))$ be the Galois representation attached to the Tate module of an elliptic curve over $\\mathbb{Q}$. Let $\\tilde{\\rho}: G_\\mathbb{Q} \\rightarrow Aut_{\\Lambda}(\\tilde{T}_p(E))$ be the cyclotomic deformation, where $\\tilde{T}_p(E)= T_p(E) \\otimes_{\\mathbb{Z}_p} \\Lambda(\\tilde{\\kappa})$. Here $\\Lambda(\\tilde{\\kappa})$ is the $\\Lambda$ but the Galois action is given by $\\tilde{\\kappa}$.\n\nLet $\\widehat{\\Lambda}(\\tilde{\\kappa})$ denote $\\widehat{\\Lambda}$ where $g \\in G_\\mathbb{Q}$ acts by $\\tilde{\\kappa}(g)$. Then we know (by Greenberg) that $$\\widehat{\\Lambda}(\\tilde{\\kappa})=Hom(\\widehat{\\Lambda}(\\tilde{\\kappa}^{-1}), \\mathbb{Q_p}/\\mathbb{Z}_p).$$\n\nWhat I am trying to understand is the following.\n\nGreenberg says that\n$$T_p(E) …",
+  "lean": "theorem main : ∀ (A B F M N : Type*) [CommRing A] [CommRing B] [Algebra A B]\n    [AddCommGroup F] [Module B F] [Module A F] [IsScalarTower A B F]\n    [Module.Free B F] [Module.Finite B F]\n    [AddCommGroup M] [Module A M]\n    [AddCommGroup N] [Module B N] [Module A N] [IsScalarTower A B N],\n    ∃ e : (F ⊗[B] (M →ₗ[A] N)) ≃ₗ[A] (M →ₗ[A] (F ⊗[B] N)),\n      ∀ (f : F) (g : M →ₗ[A] N) (m : M), e (f ⊗ₜ[B] g) m = f ⊗ₜ[B] (g m)",
+  "solution": {
+    "problem_id": "mo-374419",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135529",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T19:32:39.254434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:46:59Z"
+}

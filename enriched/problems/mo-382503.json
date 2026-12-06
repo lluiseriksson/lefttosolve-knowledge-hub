@@ -1,0 +1,36 @@
+{
+  "id": "mo-382503",
+  "title": "Double Schur function expansion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/382503",
+  "module": "OMAStatements.S_mo_382503",
+  "file": "statements/mo-382503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In literature, I have seen the weighted Hurwitz number $N_{g,n}(d_1 , d_2 \\ldots , d_n)$ which are symmetric number and they can be written as double Schur function expansion.\n\n\\begin{align} \\label{eq:partitionfunction}\nZ(\\mathbf{p}; \\mathbf{q}; h) &= \\sum_{\\lambda \\in {\\mathcal P}} s_\\lambda(p_1, p_2, \\ldots) \\, s_\\lambda(\\tfrac{q_1}{h}, \\tfrac{q_2}{h}, \\ldots) \\, \\prod_{\\Box \\in \\lambda} G(c(\\Box) h) \\notag \\\\\n&= \\exp \\bigg[ \\sum_{g=0}^\\infty \\sum_{n=1}^\\infty \\sum_{d_1, d_2, \\ldots, d_n = 1}^\\infty N_{g,n}(d_1, d_2, \\ldots, d_n) \\, \\frac{h^{2g-2+n}}{n!} \\, p_{d_1} p_{d_2} \\cdots p_{d_n} \\bigg]\n\\end{align}\n\nwhere $\\bf{p} , \\bf{q}$ are parameters,$\\mathcal{P}$ set of parition, $G(z)$ formal series, for example $G(z)= \\exp(z)$ gives double hurwitz numbers, if we vary $G(z)$ we get different geometrical numbers.\n\n$N_{g,n}(d_1 , \\ldots, d_n)$ symmetric polynomials in $\\bf{q}$\n\nQuestion: What condition to be imposed on the family of the symmetric polynomial $C_{g,n}(d_1, \\ldots d_n)$ such that the partition function will have double Schur function expansion?\n\nQuestion: I add an additional constraint that $\\sum_{d_1 , \\ldots d_n}C_{g,n}(d_1, \\ldots d_n)z_1^{d_1}\\ldots z_n^{d_n}$ is …",
+  "lean": "theorem main :\n    (∀ A : Series ℂ, (∃ G : PowerSeries ℂ, expSlices A = model G) ↔\n       expSlices A = model (candidate (expSlices A))) ∧\n    (∀ (A : Series ℂ) (x y : List (Laurent ℂ)), (∀ e, A 0 e x y=0) →\n       realize (expSlices A) x y = (exponentialKernel (K:=ℂ)).subst (realize A x y)) ∧\n    (∀ (g d : ℕ) (q : ℂ),\n       (numerator g q).coeff d = if g=0 ∧ d=2 then q^2 else 0) ∧\n    (∀ (g : ℕ) (q : ℂ), Differentiable ℂ (fun z : ℂ => (numerator g q).eval z)) ∧\n    (¬ ∃ G : PowerSeries ℂ, expSlices counterInput = model G)",
+  "solution": {
+    "problem_id": "mo-382503",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186413",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T19:36:28.008629+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:13Z"
+}

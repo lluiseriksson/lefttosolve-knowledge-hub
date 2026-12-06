@@ -1,0 +1,37 @@
+{
+  "id": "mo-220018",
+  "title": "Eigenvalues of a certain product of matrices with special structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/220018",
+  "module": "OMAStatements.S_mo_220018",
+  "file": "statements/mo-220018.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d$ and $c$ be positive integers and $q = dc$. Let $G$ be a $q$-by-$q$ positive semi-definite real matrix with eigenvalues all $\\le 1$, and define the $q$-by-$2q$ matrix $A = [G\\hspace{1em}\\mathrm{I}_q - G]$, where $\\text{I}_q$ is the $q$-by-$q$ identity matrix. Now, given a scalar $\\kappa > 0$ and $d$ vectors $X_1, X_2, \\ldots, X_d \\in \\mathbb{R}^c$, with $\\|X_j\\| \\ne \\kappa \\forall j$, consider the $q$-by-$q$ block-diagonal matrix $D$ whose $j$th block, a $c$-by-$c$ matrix, is given by\n\\begin{equation}\nD_j = \\begin{cases}\\text{I}_c -\n \\frac{\\kappa}{\\|X_j\\|}\\text{proj}_{\\langle\n X_j \\rangle^\\perp}, &\\mbox{ if } \\|X_j\\| > \\kappa,\\\\ 0, &\\mbox{ otherwise,}\\end{cases}\n\\end{equation}\nwhere $\\text{proj}_{\\langle X_j \\rangle^\\perp} = \\mathrm{I}_c -\n\\mathrm{proj}_{\\langle X_j\\rangle} = \\mathrm{I}_c -\n\\frac{1}{\\|X_j\\|^2}X_jX_j^T$ is the projection onto the orthogonal\ncomplement of the $1$-dimensional subspace of $\\mathbb{R}^c$ spanned\nby the vector $X_j$. Finally define the $2q$-by-$q$ matrix $B =\n[D\\hspace{1em}\\mathrm{I}_q-D]^T$. For example, if $c=1$, then each $D_j\n\\in \\{{0,1}\\}$, a bit\nindicating whether $|X_j| > \\kappa$, and $D$ is a diagonal matrix with\n$0$s and $1$s …",
+  "lean": "theorem main : ¬ SpectralDetermination ∧\n    (∀ (d c : ℕ), 0 < d → 0 < c →\n      ∀ (κ : ℝ), 0 < κ → ∀ x : Fin d → Fin c → ℝ,\n      (∀ j, blockNorm x j ≠ κ) →\n      ∀ G : Matrix (Fin d × Fin c) (Fin d × Fin c) ℝ,\n      G.PosSemidef → (1-G).PosSemidef →\n      ∀ R : ℝ, 0 ≤ R →\n      (∀ l ∈ spectrum ℝ (G.map Complex.ofRealHom), |2*l-1| ≤ R) →\n      ∀ z ∈ spectrum ℂ ((productAB κ x G).map Complex.ofRealHom), ‖2*z-1‖ ≤ R)",
+  "solution": {
+    "problem_id": "mo-220018",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208871",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.757301+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:03Z"
+}

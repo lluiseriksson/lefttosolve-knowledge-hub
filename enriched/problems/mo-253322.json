@@ -1,0 +1,37 @@
+{
+  "id": "mo-253322",
+  "title": "Is the Chern connection of the trivial line bundle the trivial connection?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253322",
+  "module": "OMAStatements.S_mo_253322",
+  "file": "statements/mo-253322.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an complex manifold, $L=M\\times \\mathbb{C}$ the complex linear trivial bundle over $M$ and $h$ an Hermitian metric over $L$. Is the Chern connection of $(L,h)$ the trivial connection? If no, can we give some other assumptions in order to make it true?",
+  "lean": "theorem main :\n    (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] (h : E → ℝ),\n      Differentiable ℝ h → (∀ z, 0 < h z) →\n      ((∀ z v, chernForm h z v = 0) ↔ ∃ c : ℝ, ∀ z, h z = c)) ∧\n    (∃ h : ℂ → ℝ, ContDiff ℝ 1 h ∧ (∀ z, 0 < h z) ∧\n      ∃ z v, chernForm h z v ≠ 0)",
+  "solution": {
+    "problem_id": "mo-253322",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184170",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T19:36:23.9807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:28Z"
+}

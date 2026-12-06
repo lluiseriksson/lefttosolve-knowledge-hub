@@ -1,0 +1,36 @@
+{
+  "id": "mo-180418",
+  "title": "Uniqueness of the direct product decomposition of inclusions of finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180418",
+  "module": "OMAStatements.S_mo_180418",
+  "file": "statements/mo-180418.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180418.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post is a generalization of Uniqueness of the direct product decomposition of finite groups.\n\nHere we look inclusions of finite groups $(H \\subset G)$ instead of just finite groups.\n\nDefinition: Two inclusions of finite groups are equivalent, $(A \\subset B) \\sim (C \\subset D)$, if: $(A/A_B \\subset B/A_B) \\simeq (C/C_D \\subset D/C_D)$ with $A_B$ the normal core of $A$ in $B$. \n\nRemark: The equivalence class of $(A \\subset B)$ is the same that the conjugacy class of a transitive permutation group $G$ (see this GAP Data Library) with $(A \\subset B) \\sim (G_1 \\subset G)$. \n\nDefinition: An inclusion of groups $(H \\subset G)$ is indecomposable if (for $H_i \\le G_i)$: \"$(H \\subset G) \\sim (H_1 \\times H_2 \\subset G_1 \\times G_2)$\" $\\Rightarrow$ \"$\\exists i$ such that $H_i = G_i$\" \n\nExamples: The maximal inclusions are indecomposable.\n\nWarning: $(H \\subset G)$ maximal (a fortiori indecomposable) $\\not \\Rightarrow$ $G$ indecomposable (see here).\n\nAn inclusion of finite groups decomposes into a direct product of indecomposable inclusions: $$(H \\subset G) \\sim (\\prod_i H_i \\subset \\prod_i G_i)$$ with $(H_i \\subset G_i)$ an indecomposable inclusion of finite groups $\\forall i$. …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G), IsCoatom H → Indecomposable H",
+  "solution": {
+    "problem_id": "mo-180418",
+    "handle": "scott-cmd11",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162742",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:36:28.97021+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a242249",
+  "title": "A242249: Number A(n,k) of rooted trees with n nodes and k-colored non-root nodes; square array A(n,k), n>=0, k>=0, read by antidiagonals.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A242249",
+  "module": "OMAStatements.S_oeis_a242249",
+  "file": "statements/oeis-a242249.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a242249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Vaclav Kotesovec, Aug 26 2014: Column k > 0 is asymptotic to c(k) * d(k)^n / n^(3/2), where constants c(k) and d(k) are dependent only on k. Conjecture: d(k) ~ k * exp(1). Numerically: d(1) = 2.9557652856519949747148175... (A051491) d(2) = 5.6465426162329497128927135... (A245870) d(3) = 8.3560268792959953682760695... d(4) = 11.0699628777593263124193026... d(5) = 13.7856511100846851989303249... d(6) = 16.5022088446930015657112211... d(7) = 19.2192613290638657575973462... d(8) = 21.9366222112987115910888213... d(9) = 24.6541883249893084812976812... d(10) = 27.3718979186642404090999595... d(100) = 272.0126359583480733207362718... d(101) = 274.7309127032967881125015217... d(200) = 543.8405620978790523837823296... d(201) = 546.5588426492458787468860222... d(101)-d(100) = 2.718276744... d(201)-d(200) = 2.718280551...",
+  "lean": "theorem main :\n    ∀ A : ℕ → ℕ → ℕ, IsA242249 A →\n      Asymptotics.IsEquivalent Filter.atTop (growth A) (fun k : ℕ => (k : ℝ) * Real.exp 1)",
+  "solution": {
+    "problem_id": "oeis-a242249",
+    "handle": "Adventure-Works-LLC",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111339",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T19:32:36.698438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-507311",
+  "title": "Infinite dimensional representation of $\\mathrm{SL}_2(\\mathbb{C})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/507311",
+  "module": "OMAStatements.S_mo_507311",
+  "file": "statements/mo-507311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I hope this question is appropriate for MathOverflow. I asked this question on MathExchange, but didn't receive any useful answers. The background to this question is this post.\n\n$\\DeclareMathOperator\\SL{SL}$Let $G=\\SL_2(\\mathbb{C})$.\nLet $u(a)=(\\begin{smallmatrix} 1&a\\\\0&1 \\end{smallmatrix})$, $h(t)=(\\begin{smallmatrix} t&0\\\\0&t^{-1} \\end{smallmatrix})$ and $s=(\\begin{smallmatrix} 0&1\\\\-1&0 \\end{smallmatrix})$.\n\nLet $N=\\langle f(c)\\mid c\\in \\mathbb{C}^*\\rangle_\\mathbb{C}$ be a $G$-module with $\\mathbb{C}$-basis $f(c)$ with $c\\in\\mathbb{C}^*$. (That is to say, $N$ is an infinite dimensional $\\mathbb{C}$-vector space with basis indexed by $\\mathbb{C}^*$.)\nLet $f(0)=0$.\n\nDefine\n\\begin{aligned}h(t)f(c)&=t^{-1}f(ct^2),\\quad t\\in \\mathbb{C}^*\\\\u(b)f(c)&=f(b+c)-f(b),\\quad b\\in\\mathbb{C}\\\\sf(c)&=-cf(-c^{-1})\n\\end{aligned}\nThen I want to determine whether this infinite-dimensional module $N$ is irreducible.\nBut I cannot find an effective way to deal with it, even though it can be written down directly.\n\nHere are some of my attempts:\n\nDefine $$S_0(\\sum a_if(b_i))=\\sum a_i,\\quad S_1(\\sum a_if(b_i))=\\sum a_i b_i.$$\nDefine $M=\\{v=\\sum a_if(b_i)\\mid S_0(v)=S_1(v)=0\\}$.\n\nBut $M$ is not a …",
+  "lean": "theorem main : ∀ W : Submodule ℂ N,\n    (∀ (t : ℂˣ) (v : N), v ∈ W → h t v ∈ W) →\n    (∀ (b : ℂ) (v : N), v ∈ W → u b v ∈ W) →\n    (∀ v : N, v ∈ W → s v ∈ W) →\n    W = ⊥ ∨ W = ⊤",
+  "solution": {
+    "problem_id": "mo-507311",
+    "handle": "yyymess",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162940",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T19:36:28.483917+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:27Z"
+}

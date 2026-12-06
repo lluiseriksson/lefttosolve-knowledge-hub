@@ -1,0 +1,37 @@
+{
+  "id": "mo-473523",
+  "title": "Mixing flow has aperiodic orbit?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473523",
+  "module": "OMAStatements.S_mo_473523",
+  "file": "statements/mo-473523.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact connected metric space with more than one point.\n\nSuppose that $H:X\\times [0,\\infty)\\to X$ is continuous such that $h_0=H\\restriction X\\times \\{0\\}$ is the identity on $X$, and $h_{t+s}=h_{t}\\circ h_{s}$ for all $t,s\\in [0,\\infty)$. Thus $H$ is a flow on $X$. Note that every $h_t$ is a homeomorphism.\n\nSuppose further that $H$ is mixing: For every non-empty open set $U\\subset X$ and $\\varepsilon>0$ there exists $R$ such that $h_r[U]$ is $\\varepsilon$-dense (in the Hausdorff metric sense) for all $r\\geq R$.\n\nQuestion. Must $H$ necessarily have an aperiodic orbit? That is, does there exist $x\\in X$ such that $h_t(x)\\neq h_s(x)$ for all $s\\neq t$?",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X] [CompactSpace X] [ConnectedSpace X] [Nontrivial X]\n    (H : X × NNReal → X), Continuous H → (∀ x, H (x, 0) = x) →\n    (∀ x s t, H (x, t + s) = H (H (x, s), t)) →\n    (∀ U : Set X, IsOpen U → U.Nonempty → ∀ ε : ℝ, 0 < ε → ∃ R : NNReal, ∀ r : NNReal, R ≤ r →\n      ∀ x : X, ∃ u ∈ U, dist x (H (u, r)) < ε) →\n    ∃ x : X, ∀ s t : NNReal, s ≠ t → H (x, t) ≠ H (x, s)",
+  "solution": {
+    "problem_id": "mo-473523",
+    "handle": "jeanfw",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164245",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T19:36:26.769196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:23Z"
+}

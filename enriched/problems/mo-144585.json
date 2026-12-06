@@ -1,0 +1,36 @@
+{
+  "id": "mo-144585",
+  "title": "Expectation of the time t standard brownian motion stopped at itself's square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/144585",
+  "module": "OMAStatements.S_mo_144585",
+  "file": "statements/mo-144585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a one dimensional standard brownian motion $W$ defined under a stochastic basis with probability $\\mathbf{Q}$ and filtration $\\left(\\mathscr{F}\\right)_{t\\in{\\mathbf{R}}_{+}}$, and I want to calculate $\\mathbf{E}\\left[ W_{({W_t})^2} \\right]$ where $\\mathbf{E}$ is the expectation operator under the probability $\\mathbf{Q}$ and where $W_{({W_t})^2}$ is the random variable defined by $W_{({W_t (\\omega)})^2}(\\omega)$ on each \"path\" $\\omega$.\n\nSo far, I have tried two things. First was to defined for each $n\\in\\mathbf{N}$ a random variable $\\tau_n = (W_t)^2 \\wedge n$ that is obviously a bounded stopping time for the filtration $\\left(\\mathscr{F}\\right)_{t\\in{\\mathbf{R}}_{+}}$ because $W$ is adapted to this filtration, and then to look at $W_{\\tau_n}$. As $W$ is a martingale and as $\\tau_n$ is finite, optional stopping theorem yields that $\\mathbf{E}\\left[ W_{\\tau_n} \\right] = \\mathbf{E}\\left[ W_{0} \\right] = 0$, and as $W_{\\tau_n}$ tends to $W_{({W_t})^2}$ almost surely when $n\\rightarrow +\\infty$, I would like to show somehow that $\\mathbf{E}\\left[ W_{\\tau_n} \\right]$ tends to $\\mathbf{E}\\left[ W_{({W_t})^2} \\right]$ as $n\\rightarrow +\\infty$, and show thereby that …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (W : ℝ≥0 → Ω → ℝ), IsBrownianReal W P → ∀ t : ℝ≥0,\n      Integrable (fun ω => W ⟨W t ω ^ 2, sq_nonneg _⟩ ω) P ∧\n      ∫ ω, W ⟨W t ω ^ 2, sq_nonneg _⟩ ω ∂P = 0",
+  "solution": {
+    "problem_id": "mo-144585",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191390",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T19:40:03.292484+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:22Z"
+}

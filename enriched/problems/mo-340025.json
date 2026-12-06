@@ -1,0 +1,36 @@
+{
+  "id": "mo-340025",
+  "title": "Radon-Nikodym derivatives with parameters?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/340025",
+  "module": "OMAStatements.S_mo_340025",
+  "file": "statements/mo-340025.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340025.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $(A,\\Sigma_A)$ and $(X,\\Sigma_X)$ are measurable spaces, and that\n$$\n \\mu,\\nu \\: : \\: A \\times \\Sigma_X \\rightarrow [0,1]\n$$\nare Markov kernels, i.e. probability measures on $X$ parametrized measurably by $A$. Suppose that $\\nu(a) \\ll \\mu(a)$ for every $a \\in A$. Then is it possible to find jointly measurable $f : A \\times X \\to \\mathbb{R}$ such that every $f(a,-) : X \\to \\mathbb{R}$ for $a \\in A$ is a version of the Radon-Nikodym derivative $\\frac{d\\nu(a)}{d\\mu(a)}$?\n\nThis is trivially true if $A$ is discrete, since then one can choose an arbitrary version of $\\frac{d\\nu(a)}{d\\mu(a)}$ for every $a$. But in general, the problem is to guarantee the joint measurability of $f$.\n\nAs far as it matters, I'm primarily interested in the case where $(A,\\Sigma_A)$ is standard Borel.",
+  "lean": "theorem main :\n    (∀ (A X : Type) [MeasurableSpace A] [MeasurableSpace X]\n      [MeasurableSpace.CountablyGenerated X] (ν μ : Kernel A X)\n      [IsMarkovKernel ν] [IsMarkovKernel μ],\n      (∀ a, ν a ≪ μ a) → JointDensity ν μ) ∧\n    ∃ (A X : Type) (mA : MeasurableSpace A) (mX : MeasurableSpace X),\n      letI := mA\n      letI := mX\n      ∃ ν μ : Kernel A X, IsMarkovKernel ν ∧ IsMarkovKernel μ ∧\n        (∀ a, ν a ≪ μ a) ∧ ¬ JointDensity ν μ",
+  "solution": {
+    "problem_id": "mo-340025",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169534",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:36:24.927393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:47:28Z"
+}

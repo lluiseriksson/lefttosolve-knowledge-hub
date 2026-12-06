@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T19:36:31Z` (Cycle #350).
+Updated `2026-12-06T19:47:43Z` (Cycle #351).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,17 +67,17 @@ Updated `2026-12-06T19:36:31Z` (Cycle #350).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `444` steps solved in last 24h (`4010` total solved steps)
-- **`Erdos101.erdos_101`**: `130` steps solved in last 24h (`1258` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `121` steps solved in last 24h (`1037` total solved steps)
+- **`Erdos1052.erdos_1052`**: `447` steps solved in last 24h (`4014` total solved steps)
+- **`Erdos101.erdos_101`**: `131` steps solved in last 24h (`1258` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `120` steps solved in last 24h (`1037` total solved steps)
 - **`Erdos396.erdos_396`**: `98` steps solved in last 24h (`1011` total solved steps)
 - **`arxiv-2402.01471`**: `72` steps solved in last 24h (`73` total solved steps)
 - **`arxiv-2608.04760`**: `59` steps solved in last 24h (`59` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
 - **`Erdos19.erdos_19`**: `29` steps solved in last 24h (`39` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `15` steps solved in last 24h (`332` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `13` steps solved in last 24h (`144` total solved steps)
 - **`Erdos107.erdos_107`**: `13` steps solved in last 24h (`23` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `12` steps solved in last 24h (`143` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `8` steps solved in last 24h (`50` total solved steps)
 - **`Erdos99.erdos_99`**: `8` steps solved in last 24h (`10` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`52` total solved steps)
