@@ -1,0 +1,37 @@
+{
+  "id": "mo-256366",
+  "title": "On design of a (preferrably unimodular) matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/256366",
+  "module": "OMAStatements.S_mo_256366",
+  "file": "statements/mo-256366.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume each entry is in $\\Bbb Z$.\n\nSay we want to solve $Ax=b$ where known $A$ is $n\\times n$, unknown $x$ is $n\\times1$ and $b$ is $n\\times1$.\n\nThe absolute value of minors of augmented matrix $[A|b]$ is related to infinity norm of solution of $x$.\n\n Given $p>0$ what is the smallest $n$ such that there is a full rank $A$ (preferably unimodular) and assignment of all but one entry of vector $b$ such that given positive integer input $a\\in(\\beta p,p)$ where $\\beta\\in(0,1)$ holds if we place $a$ in the remaining entry of $b$ then absolute value of largest minor of augmented matrix $[A|b]$ is at most $\\sqrt p$?",
+  "lean": "theorem main : ∀ p β : ℝ, 0 < p → 0 < β → β < 1 →\n  let B := ⌊Real.sqrt p⌋\n  let l := ⌊β*p⌋+1\n  let h := ⌈p⌉-1\n  let small := h < l ∨ h ≤ B\n  ((∃ n, AllOrders n p β) ↔ small) ∧ (small → AllOrders 1 p β) ∧\n  (Full 1 p β ↔ small) ∧\n  (¬small → ((∃ n, Full n p β) ↔ h-l ≤ 2*B)) ∧\n  (¬small → h-l ≤ 2*B → Full 2 p β)",
+  "solution": {
+    "problem_id": "mo-256366",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210278",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.80486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:13Z"
+}

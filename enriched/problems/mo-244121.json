@@ -1,0 +1,36 @@
+{
+  "id": "mo-244121",
+  "title": "Banach spaces complemented in their ultrapowers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244121",
+  "module": "OMAStatements.S_mo_244121",
+  "file": "statements/mo-244121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By the principle of local reflexivity, the second dual $X^{**}$ of a Banach space $X$ is complemented in some ultrapower $X^U$ of $X$. Even when $X$ is separable, the index set of $U$ cannot be expected to be countable. Indeed, for $X=\\ell_1$ and an ultrafilter $U$ over a countable set, $X^U$ has cardinality continuum, yet $X^{**}$ has cardinality $2^{\\mathfrak{c}}$.\n\nLet us consider countably incomplete, non-principal ultrafilters $U$. \n\n Suppose that for some such ultrafilter $U$, the canonical embedding of $X$ into $X^U$ has complemented range. Can we conclude that $X$ is complemented in $X^{**}$?",
+  "lean": "theorem main :\n    ∀ (X : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],\n      (∃ (I : Type v) (U : Ultrafilter I),\n        (∃ s : ℕ → Set I, (∀ n, s n ∈ U) ∧ ⋂ n, s n = ∅) ∧\n        ∃ P : lp (fun _ : I => X) ⊤ →L[ℝ] X,\n          (∀ (f : lp (fun _ : I => X) ⊤) (x : X), (∀ i, f i = x) → P f = x) ∧\n          ∀ f : lp (fun _ : I => X) ⊤,\n            Filter.Tendsto (fun i => ‖f i‖) (U : Filter I) (nhds 0) → P f = 0) →\n      ∃ Q : ((X →L[ℝ] ℝ) →L[ℝ] ℝ) →L[ℝ] X,\n        ∀ x : X, Q (NormedSpace.inclusionInDoubleDual ℝ X x) = x",
+  "solution": {
+    "problem_id": "mo-244121",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210292",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:35.832021+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-509079",
+  "title": "Fac-prime modules versus local modules over representation-finite algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509079",
+  "module": "OMAStatements.S_mo_509079",
+  "file": "statements/mo-509079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite-dimensional algebra over a field, and let $M$ be a finitely generated indecomposable $A$-module.\n\nI will say that $M$ is Fac-prime if whenever\n$M \\in \\mathrm{Fac}\\{X_1,X_2\\}$, then either $M \\in \\mathrm{Fac} X_1$ or $M \\in \\mathrm{Fac} X_2$.\nHere, for an $A$-module $X$, the condition $M \\in \\mathrm{Fac} X$ means that there exists some $n \\ge 1$ and a surjection $X^{\\oplus n} \\twoheadrightarrow M$.\n\nI do not know whether this property already has a standard name.\n\nThis notion seems closely related to the usual notion of a local module, i.e. a module having a unique maximal submodule, or equivalently a module with simple top.\n\nConsider the following two conditions on $M$:\n\n• $M$ is Fac-prime;\n\n• $M$ is local.\n\nIt is easy to see that (2) implies (1). On the other hand, for the Kronecker algebra there exists a Fac-prime module that is not local (for example, every indecomposable preprojective module is Fac-prime), so the two conditions are not equivalent in general.\n\nHowever, I do not know whether such a counterexample can occur for representation-finite algebras.\n\nQuestion. Suppose $A$ is representation-finite. Are conditions (1) and (2) equivalent for …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k]\n      (A : Type) [Ring A] [Algebra k A] [FiniteDimensional k A],\n      IsRepFinite A →\n      ∀ (M : Type) [AddCommGroup M] [Module A M] [Module.Finite A M],\n        IsIndecomposable A M →\n        IsFacPrime A M →\n        IsLocalModule A M",
+  "solution": {
+    "problem_id": "mo-509079",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210255",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.076455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:21Z"
+}

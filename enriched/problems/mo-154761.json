@@ -1,0 +1,37 @@
+{
+  "id": "mo-154761",
+  "title": "Finding a basis for the (linear combinations) span of a matrix group, efficiently?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/154761",
+  "module": "OMAStatements.S_mo_154761",
+  "file": "statements/mo-154761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an algorithm whose bottleneck is the following task:\n\nLet $\\mathbb{F}$ be a finite field.\nGiven a set of $k$ invertible matrices $g_1,\\dots,g_k\\in GL_n(\\mathbb{F})$, let\n$G=\\langle g_1,\\dots,g_k \\rangle\\le GL_n(\\mathbb{F})$ be the group they generate,\nand assume that the characteristic of $\\mathbb{F}$ does not divide $|G|$.\nLet $\\operatorname{span}G\\subseteq M_n(\\mathbb{F})$ be the vector space spanned by linear combinations of the elements of $G$, or equivalently, the matrix algebra genrated by $g_1,\\dots,g_k$.\n\nProblem: Find, efficiently, a basis for the vector space $\\operatorname{span}G$.\n\nThe naive algorithm has running time $O(kn^6)$. I am looking for something that is at most $O(kn^{2\\omega})$, with $\\omega$ being the linear algebra constant ($\\omega\\approx\\log_27\\approx 2.81$). \n\nOne possible direction may be as follows: \n\n(1) Find a basis (i.e., a conjugating matrix) such that the group decomposes into a direct sum of irreducible representations (irreps).\n\n(2) If the irreps are absolutely irreducible, we can take the standard basis for each, and we are done.\n\nCan (1) be achieved in time $O(kn^{2\\omega})$ (or faster)?\n\nIs (2) correct in general? That is, in the …",
+  "lean": "theorem main :\n    ∀ (F : Type) [Fintype F] [Field F] (n : ℕ) (G : Subgroup (GL (Fin n) F)),\n      ¬ ringChar F ∣ Nat.card G → IsIrreducible G → IsAbsIrreducible G",
+  "solution": {
+    "problem_id": "mo-154761",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205973",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:37.033353+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:09Z"
+}

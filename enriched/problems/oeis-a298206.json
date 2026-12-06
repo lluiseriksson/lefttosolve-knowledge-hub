@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a298206",
+  "title": "A298206: a(n) is the smallest b >= 2 such that b^(6*2^n) - b^(3*2^n) + 1 is prime.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A298206",
+  "module": "OMAStatements.S_oeis_a298206",
+  "file": "statements/oeis-a298206.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a298206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(13) = 165394 is a significant outlier from the generally expected trend, which can be conjectured to be 6*2^n*gamma, where gamma is the Euler-Mascheroni constant A001620. Additionally, the next b > a(13) such that b^(6*2^n) - b^(3*2^n) + 1 is prime is 165836, which is remarkably close to a(13).",
+  "lean": "theorem main :\n    (∀ n : ℕ, Polynomial.cyclotomic (18 * 2 ^ n) ℤ =\n      Polynomial.X ^ (6 * 2 ^ n) - Polynomial.X ^ (3 * 2 ^ n) + 1) ∧\n    (∀ n b q : ℕ, 0 < n → 2 ≤ b → q.Prime → q ∣ value n b →\n      orderOf (b : ZMod q) = 18 * 2 ^ n ∧ 18 * 2 ^ n ∣ q - 1) ∧\n    IsTerm 1 3",
+  "solution": {
+    "problem_id": "oeis-a298206",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205877",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:27Z"
+}

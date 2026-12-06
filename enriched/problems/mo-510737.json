@@ -1,0 +1,37 @@
+{
+  "id": "mo-510737",
+  "title": "Can this twisted 2D discrete Fourier convolution be computed efficiently?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510737",
+  "module": "OMAStatements.S_mo_510737",
+  "file": "statements/mo-510737.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510737.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have two $n \\times n$ blocks of integers $X_{i,j}$ and $Y_{i,j}$. I can compute the convolution:\n$$ Z_{a,b} = \\sum_{i,j = 0}^{n-1}(X_{i,j} \\cdot Y_{a-i,b-j}) $$\nefficiently using a 2D FFT (the indices can be computed mod $n$). This will give me all $Z_{a,b}$ in about $n^2\\log(n)$ time.\n\nSuppose I want to compute:\n$$ Z_{a,b} = \\sum_{i,j = 0}^{n-1}(\\omega^{ja} \\cdot X_{i,j} \\cdot Y_{a-i,b-j}) $$\ninstead, where $\\omega$ is an $n$-th root of unity.\nCan I still do that efficiently using some FFT technique, in say $n^2\\log(n)^k$ time for some fixed $k$?\n\nI know that there are some tricks like the Chirp_Z_transform to remove certain powers of $\\omega$ (also in this 2D case), but it does not seem to be applicable here.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) [NeZero n],\n      (∀ ω : ℂ, ω ^ n = 1 →\n        ∃ c : ZMod n, ∀ a j : ZMod n,\n          ZMod.stdAddChar (j * (c * a)) = ω ^ (j.val * a.val)) ∧\n      (∀ (c a l : ZMod n) (X Y : Matrix (ZMod n) (ZMod n) ℂ),\n        transform (twisted c X Y a) l =\n          ∑ i, transform (X i) (c * a + l) * transform (Y (a - i)) l) ∧\n      Function.Bijective (leftTransform (n := n)) ∧\n      Function.Bijective (rightTransform (n := n)) ∧\n      ∀ X Y : Matrix (ZMod n) (ZMod n) ℂ,\n        rightTransform (twisted 1 X Y) = leftTransform X * rightTransform Y",
+  "solution": {
+    "problem_id": "mo-510737",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205911",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:28Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2208.03065",
+  "title": "Compact spaces associated to separable Banach lattices",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2208.03065",
+  "module": "OMAStatements.S_arxiv_2208_03065",
+  "file": "statements/arxiv-2208.03065.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2208.03065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some natural questions about this class are left open.\n\nWe study the class of compact spaces that appear as structure spaces of separable Banach lattices. In other words, we analyze what $C(K)$ spaces appear as principal ideals of separable Banach lattices. Among other things, it is shown that every such compactum $K$ admits a strictly positive regular Borel measure of countable type that is analytic, and in the nonmetrizable case these compacta are saturated with copies of $β\\mathbb N$. Some natural questions about this class are left open.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [TopologicalSpace K] [CompactSpace K] [T2Space K]\n      [MeasurableSpace K] [BorelSpace K]\n      (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Lattice E]\n      [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] [HasSolidNorm E]\n      [CompleteSpace E] [TopologicalSpace.SeparableSpace E]\n      (x : E) (T : C(K, ℝ) →ₗ[ℝ] E),\n      0 ≤ x → (∀ f g, T f ≤ T g ↔ f ≤ g) →\n      Set.range T = {y | ∃ n : ℕ, |y| ≤ n • x} →\n      ∀ μ : RadonProb K, IsGδ ({μ} : Set (RadonProb K)) →\n        TopologicalSpace.SeparableSpace (Lp ℝ 1 μ.val.toMeasure) ∧\n        AnalyticSet (Set.range\n          (ContinuousMap.toLp 1 μ.val.toMeasure ℝ : C(K, ℝ) →L[ℝ] Lp ℝ 1 μ.val.toMeasure))",
+  "solution": {
+    "problem_id": "arxiv-2208.03065",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210289",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:37.884763+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:32Z"
+}

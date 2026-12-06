@@ -1,0 +1,37 @@
+{
+  "id": "mo-360848",
+  "title": "Probability that a random multigraph is simple",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/360848",
+  "module": "OMAStatements.S_mo_360848",
+  "file": "statements/mo-360848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question.\n\nConsider a given sequence of $n$ integers $d_1$, $d_2$, $\\cdots$, $d_n$ with $\\sum_i d_i$ even and $d_i\\le n$ for all $i$. One may sample a random multi-graph having this degree sequence using the (classical) configuration model.\n\nHow to compute or precisely estimate the probability to obtain a simple graph (no loop, no multi-edge)?\n\nFor instance, if the sequence is $1, 1, 2, 2, 3, 3$ (thus $n=6$), then the probability experimentally seems close to $0.016$.\n\nRemark.\n\nClassical results (Erdös-Gallai and Havel-Hakimi) tell if a given sequence may lead to a simple graph (graphic sequences). Therefore, they tell (in linear time) if the probability under concern is non-zero.\n\nRelated work.\n\nThere are beautiful asymptotic results for the probability under concern, see in particular Janson papers and van der Hofstad book.\n\nThere are also beautiful results based on properties of the sequence, in particular for regular graphs (all $d_i$ are equal) and bounded sequences (the maximal $d_i$ is lower than a given bound). See in particular McKay and Wormald works.\n\nThese results hold for families of graphs and consider limits when $n$ grows to infinity, and/or families of sequences …",
+  "lean": "theorem main :\n    (forall (n m : Nat) (d : Fin n -> Nat) (v : Stub m -> Fin n),\n      (forall i, (Finset.univ.filter (fun s : Stub m => v s = i)).card = d i) ->\n      ordinaryGood n m v = ordinaryCount n d * (Finset.univ.prod (fun i : Fin n => (d i).factorial)) *\n        2^m * m.factorial) /\\\n    (forall (n r m : Nat) (d : Fin n -> Nat) (e : Fin r -> Nat)\n      (v : Fin m -> Fin n) (w : Fin m -> Fin r),\n      (forall i, (Finset.univ.filter (fun s : Fin m => v s = i)).card = d i) ->\n      (forall j, (Finset.univ.filter (fun s : Fin m => w s = j)).card = e j) ->\n      bipGood n r m v w = bipCount n r d e *\n        (Finset.univ.prod (fun i : Fin n => (d i).factorial)) *\n        (Finset.univ.prod (fun j : Fin r => (e j).factorial)))",
+  "solution": {
+    "problem_id": "mo-360848",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205907",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:27Z"
+}

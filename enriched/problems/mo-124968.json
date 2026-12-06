@@ -1,0 +1,36 @@
+{
+  "id": "mo-124968",
+  "title": "Put positive polynomial in finite intersection of half-spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/124968",
+  "module": "OMAStatements.S_mo_124968",
+  "file": "statements/mo-124968.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124968.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-posting of a MSE question (which did not attract any attention there so far).\n\nDenote by $V={\\mathcal P}_{n,d}$ the space of polynomials in $n$ variables with degree at most $d$, with rational coefficients. Thus ${\\mathcal P}_{n,d}$ has dimension $\\binom{n+d}{n}$ over $\\mathbb Q$ .\n\nWe can consider arbitrary intersection of closed half-spaces in $V$ : \n$N_{\\Phi}=\\lbrace p \\in V | \\forall \\phi \\in \\Phi, \\ \\phi(p) \\geq 0 \\rbrace$, where\n$\\Phi$ is a subset of $V^{*}$. By analogy with nef polygones, I call $N_{\\Phi}$ a nef, and I say\nthat it is of finite or infinite type, according to whether $\\Phi$ is finite or infinite (perhaps there is a better terminology for this, that I’m unaware of).\n\nLet $W$ denote the polynomials in $V$ that are nonnegative on ${\\mathbb N}^n$. Then $W$\nis clearly a nef of infinite type. I ask if for any $p\\in W$, one can find a nef $W'$\nof finite type, with nonempty interior, such that $p \\in W' \\subseteq W$. \n\nThis is possible when $n=1$ : if $p_0$ is a polynomial of degree $d$, nonnegative on\n$\\mathbb N$, then there is an integer $k_0$ such that all the derivatives of $p_0$\nare nonnegative at $k_0$. Then, we can take\n\n$$\nW'=\\bigg\\lbrace p …",
+  "lean": "theorem main : ∀ (n d : ℕ) (p : Poly n d), p ∈ nonnegative n d →\n    ∃ Φ : Set (Poly n d →ₗ[ℚ] ℚ), Φ.Finite ∧\n      (interior (nef n d Φ)).Nonempty ∧ p ∈ nef n d Φ ∧ nef n d Φ ⊆ nonnegative n d",
+  "solution": {
+    "problem_id": "mo-124968",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210281",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.774409+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:41Z"
+}

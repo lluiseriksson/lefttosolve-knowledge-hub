@@ -1,0 +1,37 @@
+{
+  "id": "mo-301055",
+  "title": "Complexity of computing roots in general rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301055",
+  "module": "OMAStatements.S_mo_301055",
+  "file": "statements/mo-301055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Rabin Cryptosystem derives its basic security assumption on the observation, that computing roots in integer modulo $n$ rings, is as hard as finding the prime decomposition of $n$.\n\nMathematically this means that computing the set of all $y\\in\\mathbb{Z}_n$\nsuch that $y^2=x$ for any given $x\\in\\mathbb{Z}_n$ is as complicated as finding prime numbers $p_1,\\ldots,p_k$ with $n=p_1^{j_1}\\cdot\\ldots\\cdot p_k^{j_k}$\n\nThis is well understood for ages. However the question: How complicated is it (in computational complexity terms) to solve the equation\n\n$y^2=x$,\n\nin a ring $R$, is well defined in arbitrary (not necessarily commuative) rings and moreover in groups. Are there other examples of rings (or groups) where the complexity is well understood, too?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [Fintype K] (k : ℕ),\n    Fintype.card K = 4*k+3 → ∀ x : K, (∃ a : K, a^2 = x) → (x^(k+1))^2 = x",
+  "solution": {
+    "problem_id": "mo-301055",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210313",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:36.114251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:33Z"
+}

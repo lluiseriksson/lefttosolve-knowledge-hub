@@ -1,0 +1,36 @@
+{
+  "id": "mo-303340",
+  "title": "Is the set of norming vectors of a bounded linear operator weakly closed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/303340",
+  "module": "OMAStatements.S_mo_303340",
+  "file": "statements/mo-303340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{H}$ be a separable Hilbert space, let $p\\ge 2$, and consider a bounded linear operator\n$\nT\\colon \\mathcal{H}\\to L^p(\\mathbb R^d). $ Let\n$$M:=\\{f\\in \\mathcal H\\ :\\ \\|Tf\\|_{L^p}= \\|T\\|\\|f\\|_{\\mathcal H}\\}$$\ndenote the set of norming vectors, that is, the set of those vectors in $\\mathcal H$ on which $T$ attains its operator norm $\\|T\\|:= \\sup\\{ \\|Tf\\|_{L^p}\\ :\\ \\|f\\|_{\\mathcal{H}}=1\\}$.\n\nQuestion. Is $M$ closed in the weak topology of $\\mathcal H$?\n\nNote that $M$ is always norm closed.\n\nMotivation. This idea comes from Sobolev embeddings.\n\nAs a simple example, let $T$ be the identity mapping $T\\colon H^1(\\mathbb R)\\to L^\\infty(\\mathbb R)$, where $\\|f\\|_{H^1}^2=\\|f\\|_{L^2}^2+\\|f'\\|_{L^2}^2$. In this case, letting $f_{y}(x):=e^{-|x-y|}$, it turns out that\n$$\nM=\\{ af_{y}\\ |\\ a\\in\\mathbb R,\\ y\\in\\mathbb R\\}. $$\nThis set is weakly closed in $H^1(\\mathbb R)$. Indeed, if the sequence $a_nf_{y_n}$ converges weakly, then it is bounded, and so $a_n$ must be bounded. Now if $y_n\\in\\mathbb R$ is also bounded, then we can extract a strongly convergent subsequence and we are done. Otherwise if $y_n$ is not bounded, then up to a subsequence $a_n f_{y_n}\\rightharpoonup 0$, and $0\\in …",
+  "lean": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    [TopologicalSpace.SeparableSpace H] (d : ℕ) (p : ℝ≥0∞) [Fact (1 ≤ p)], 0 < d → 2 ≤ p →\n    ∀ T : H →L[ℝ] MeasureTheory.Lp ℝ p\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))),\n      IsClosed (toWeakSpace ℝ H '' {f : H | ‖T f‖ = ‖T‖ * ‖f‖})",
+  "solution": {
+    "problem_id": "mo-303340",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210270",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.417278+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:40Z"
+}

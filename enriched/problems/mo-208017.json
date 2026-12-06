@@ -1,0 +1,37 @@
+{
+  "id": "mo-208017",
+  "title": "The ring of modular forms for $\\Gamma_0(11)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208017",
+  "module": "OMAStatements.S_mo_208017",
+  "file": "statements/mo-208017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal M(11) = \\oplus \\mathcal M_k(11)$ be a graded algebra of modular forms for congruence group $\\Gamma_0(11)$. I want to find generators and relations between them. I proved that $\\dim \\mathcal M_k = 2k$. There are two algebraically independent Poincare series $\\phi_0, \\phi_1 \\in \\mathcal M_1$, and also I proved that there is some form $C \\in \\mathcal M_2$ such that $C$ is not rational function of $\\phi_0, \\phi_1$, but $C^2=P(\\phi_0,\\phi_1),$ where $P \\in \\mathbb C[T_0,T_1], \\deg P=2$, moreover there are no other relations on $C, \\phi_0, \\phi_1$ and these modular forms generate $\\mathcal M$. My question is how can I find $C$ and this polynomial $P$.",
+  "lean": "theorem main :\n    ∀ (φ : Fin 2 → Level11Form 2) (C : Level11Form 4) (P : MvPolynomial (Fin 2) ℂ),\n      C ≠ 0 → P.totalDegree = 2 →\n        (DirectSum.of Level11Form 4 C) ^ 2 ≠\n          MvPolynomial.aeval (fun i => DirectSum.of Level11Form 2 (φ i)) P",
+  "solution": {
+    "problem_id": "mo-208017",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205958",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:03:18Z"
+}
