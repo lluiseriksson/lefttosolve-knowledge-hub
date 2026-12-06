@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1803.08472",
+  "title": "A positive formula for the Ehrhart-like polynomials from root system chip-firing",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1803.08472",
+  "module": "OMAStatements.S_arxiv_1803_08472",
+  "file": "statements/arxiv-1803.08472.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1803.08472.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjectured that these polynomials have nonnegative integer coefficients.\n\nIn earlier work in collaboration with Pavel Galashin and Thomas McConville we introduced a version of chip-firing for root systems. Our investigation of root system chip-firing led us to define certain polynomials analogous to Ehrhart polynomials of lattice polytopes, which we termed the symmetric and truncated Ehrhart-like polynomials. We conjectured that these polynomials have nonnegative integer coefficients. Here we affirm \"half\" of this positivity conjecture by providing a positive, combinatorial formula for the coefficients of the symmetric Ehrhart-like polynomials. This formula depends on a subtle integrality property of slices of permutohedra, and in turn a lemma concerning dilations of projections of root polytopes, which both may be of independent interest. We also discuss how our formula very naturally suggests a conjecture for the coefficients of the truncated Ehrhart-like polynomials that turns out to be false in general, but which may hold in some cases.",
+  "lean": "theorem main :\n    {d : ℤ | ∃ q ∈ triangle, q.2 - q.1 = (d : ℝ)} = Set.Icc (-2) 3 ∧\n    {d : ℤ | ∃ x y : ℤ, ((x : ℝ), (y : ℝ)) ∈ triangle ∧ y - x = d} =\n      {(-2 : ℤ), 1, 2, 3}",
+  "solution": {
+    "problem_id": "arxiv-1803.08472",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206037",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:38Z"
+}

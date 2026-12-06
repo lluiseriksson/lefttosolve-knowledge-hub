@@ -1,0 +1,37 @@
+{
+  "id": "mo-204519",
+  "title": "Largest Fourier coefficient of sparse boolean function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204519",
+  "module": "OMAStatements.S_mo_204519",
+  "file": "statements/mo-204519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Boolean function $f: GF(2)^n \\rightarrow \\{0, 1 \\}$. I would like to show that if $f$ is sparse, i.e. $\\sum f(i) \\leq t$, then $f$ must have a large Fourier coefficient. (A Fourier coefficient is defined in the sense of the Walsh-Hadamard transform, $\\hat{f} (\\gamma) = \\sum_i (-1)^{i \\cdot \\gamma} f(i)$ ).\n\nThat is, I want to find some function $F(n,t)$ such that if $\\sum f(i) \\leq t$, then there is some $\\gamma$ with $|f(\\gamma)| \\geq F(n,t)$.\n\nFor example, if $t \\leq n$, then there must exist $\\gamma$ with $\\hat f(\\gamma) = n$; for if $x_1, \\dots, x_t$ are the non-zero entries of $f$, then simply choose some $\\gamma$ which is orthogonal to all of them. Thus, $F(n,t) = n$ for $t < n$.\n\nEDIT: I am aware of the Parseval's identity, but this gives estimates which do not take into account the fact that $f$ is integer-valued. I am primarily interested in the case in which $t$ is quite small, on the order of $n$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (f : (Fin n → ZMod 2) → Bool),\n      let s := (Finset.univ.filter fun x => f x = true).card\n      walsh f 0 = (2 : ℤ)^n - 2 * s ∧\n      (∀ γ ≠ 0, |walsh f γ| ≤ 2 * (s : ℤ)) ∧\n      (0 < n → s ≤ n → ∃ γ ≠ 0, |walsh f γ| = 2 * (s : ℤ))",
+  "solution": {
+    "problem_id": "mo-204519",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206230",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:12Z"
+}

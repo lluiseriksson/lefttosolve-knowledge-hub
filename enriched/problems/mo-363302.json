@@ -1,0 +1,37 @@
+{
+  "id": "mo-363302",
+  "title": "Reductive Lie groups and existence of maximal compact subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363302",
+  "module": "OMAStatements.S_mo_363302",
+  "file": "statements/mo-363302.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363302.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Knapp's book \"Lie groups beyond an introduction\" (2nd edition). I am struggling to understand the following point. Recall that $G$ is a reductive Lie group. If the Lie algebra $\\mathfrak g$ of $G$ is reductive and equipped with a involution and a nondegenerate symmetric bilinear form $B$ on $\\mathfrak g$ which is $\\theta$-invariant and $Ad$-invariant and the following hold.\n\n• We have a decomposition $\\mathfrak g=\\mathfrak k\\oplus \\mathfrak p$ with respect to the eigenspaces of $\\theta.$\n\n• $G$ has a compact subgroup with Lie algebra $\\mathfrak k.$\n\n• The map $(k,\\exp X)\\mapsto k\\exp X$ from $K\\times \\exp\\mathfrak p$ to $G$ is a diffeomorphism.\n\n• The bilinear form $B_\\theta (X,Y):=-B(X,\\theta Y)$ is positive definite on $\\mathfrak g.$\n\n• Every automorphism $Adg$ for $g\\in G$ is inner.\n\nFrom this Knapp concludes that $K$ has to be a maximal compact subgroup. he argues as the following (Page 446). Let $K$ is properly contained in a compact subgroup $K_1$. Take $k_1\\in K_1\\setminus K.$ Then for some $k\\in K$ and $X\\in\\mathfrak p$, we have $k\\exp X=k_1$ which implies that $\\exp X\\in K_1.$ Since $(\\exp X)^n=\\exp (nX)$ is in $K_1$ the sequence $\\exp(nX)$ must have a …",
+  "lean": "theorem main :\n    ∀ {G V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [NormedAddCommGroup V] [NormedSpace ℝ V]\n    (K : Subgroup G) (hK : IsCompact (K : Set G))\n    (P : Set G) (hP : IsClosed P)\n    (e : V ≃ₜ P)\n    (h0 : ((e 0 : P) : G) = 1)\n    (hpow : ∀ (n : ℕ) (v : V),\n      ((e (n • v) : P) : G) = (((e v : P) : G) ^ n))\n    (hdecomp : ∀ g : G, ∃ p : K × V,\n      g = (p.1 : G) * ((e p.2 : P) : G)),\n    ∀ K1 : Subgroup G, IsCompact (K1 : Set G) → K ≤ K1 → K1 ≤ K",
+  "solution": {
+    "problem_id": "mo-363302",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206197",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:03.872592+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:00Z"
+}

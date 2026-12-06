@@ -1,0 +1,37 @@
+{
+  "id": "mo-495331",
+  "title": "Is there a von Neumann regular ring with arbitrary left and right global dimensions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495331",
+  "module": "OMAStatements.S_mo_495331",
+  "file": "statements/mo-495331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Plainly, here is the question:\n\nGiven arbitrary $1\\leq n\\leqslant m \\leqslant \\infty$, is there a von Neumann regular ring $R$ with $r.gldim(R)=n$ and $l.gldim(R)=m$?\n\nHoping to turn this question interesting, here are some known related facts:\n\n• A ring $R$ is von Neumann regular if, and only if, its weak global dimension is 0.\n\n• Kaplansky gave an example showing the answer is 'yes' for $n=1$ and $m=2$\n\n• Osofsky gave examples (consistent with ZFC) of commutative von Neumann regular rings with arbitrary global dimension (i.e. the answer is 'yes' for $n=m$).\n\n• Jategaonkar gave examples of rings satisfying $w.gldim(R)=n=l.gldim(R)$ and $r.gldim(R)=m$ for arbitrary $1\\leq n<m \\leqslant \\infty$.\n\n• If the cardinality of $R$ is at most $\\aleph_n$, then $\\mid l.gldim(R)-r.gldim(R)\\mid\\leqslant n+1$ [Osofsky (1968)].\n\nI also got interested in this question, because I wanted to know the possible left and right global dimensions of Chase's counterexample, which is constructed over a von Neumann regular ring (see also T.Y. Lam's Lectures on modules and rings, pages 47-48).\n\nA broader question would be:\n\nGiven arbitrary $0\\leq k<n<m \\leqslant \\infty$, is there a ring $R$ with …",
+  "lean": "theorem main :\n    ∀ n m : ℕ∞, 1 ≤ n → n ≤ m →\n      ∃ (R : Type) (_ : Ring R),\n        IsVonNeumannRegular R ∧ rightGlobalDim R = n ∧ leftGlobalDim R = m",
+  "solution": {
+    "problem_id": "mo-495331",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184381#proofs/mo-495331.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:13:33.716975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:18Z"
+}

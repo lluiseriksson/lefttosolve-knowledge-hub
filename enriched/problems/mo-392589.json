@@ -1,0 +1,36 @@
+{
+  "id": "mo-392589",
+  "title": "About the integral $\\int_{0}^{1}\\frac{\\log(x)}{\\sqrt{1+x^{4}}}dx$ and elliptic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/392589",
+  "module": "OMAStatements.S_mo_392589",
+  "file": "statements/mo-392589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "NOTE: I post this question on math.stackexchange but nobody answered, so I try here.\n\nFor a work we need to evaluate the following integral $$\\int_{0}^{1}\\frac{\\log\\left(x\\right)}{\\sqrt{1+x^{4}}}dx=\\,-_{3}F_{2}\\left(\\frac{1}{4},\\frac{1}{4},\\frac{1}{2};\\frac{5}{4},\\frac{5}{4};-1\\right).\\tag{1}$$ Classical approaches seem to lead nowhere, but it is possible to translating the problem into the language of elliptic functions. Let $\\text{sn}(u,k)$ be the Jacobi elliptic sine. We can prove that the evaluation of $(1)$ boils down to the evaluation of $$\\int_{0}^{T/4}\\log\\left(-e^{-\\pi i/4}\\text{sn}\\left(e^{3\\pi i/4}z,-1\\right)\\right)dz$$ where $T=2K(1/2)$ and $K\\equiv K(k)$ is the complete elliptic integral of the first kind with $k$ the elliptic modulus. I am not an expert in elliptic functions so I have difficulty to understand if this integral can be evaluated or not. However, I found this formula $$\\log\\left(\\text{sn}\\left(u,k\\right)\\right)=\\log\\left(\\frac{2K}{\\pi}\\right)+\\log\\left(\\sin\\left(\\frac{\\pi u}{2K}\\right)\\right)-4\\sum_{n\\geq1}\\frac{1}{n}\\frac{q^{n}}{1+q^{n}}\\sin^{2}\\left(\\frac{n\\pi u}{2K}\\right)$$ with $$q\\equiv e^{-\\pi\\frac{K}{K^{\\prime}}}=e^{\\pi i\\tau}$$ and …",
+  "lean": "theorem main :\n    ∫ x in (0 : ℝ)..1, Real.log x / Real.sqrt (1 + x ^ 4) =\n      -hyp3F2 (1 / 4) (1 / 4) (1 / 2) (5 / 4) (5 / 4) (-1)",
+  "solution": {
+    "problem_id": "mo-392589",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206206",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.191914+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:32Z"
+}

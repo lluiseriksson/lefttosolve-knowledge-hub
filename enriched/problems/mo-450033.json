@@ -1,0 +1,36 @@
+{
+  "id": "mo-450033",
+  "title": "$N$th-order approximation of point stabilizing diffeomorphisms by $N$th-order jet group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450033",
+  "module": "OMAStatements.S_mo_450033",
+  "file": "statements/mo-450033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "NOTE: migrated from math SE.\n\nI was wondering if ever higher jet groups of frames on a (possibly pseudo) Riemannian manifold $M$ approximate the point stabilizing subgroup of diffeomorphisms on $M$ as the order increases. In other words does the infinite jet group here coincide with the stabilizer of diffeomorphisms on $M$?\n\nI know there does exist a relationship between the stabilizer of the diffeomorphism group on $M$ and jet groups on $M$ which is discussed for example in wikipedia [here][2]. In this sense jet groups are related to quotients of said stabilizer by it's subgroups which led to this line of thought in the first place. As said jet groups get larger then they would appear to indeed become closer and closer to the stabilizer of diffeomorphisms. Though that would require $\\operatorname{Diff}_x^n \\rightarrow 1$ as $n \\rightarrow \\infty$ (with quantities as defined in wiki link).\n\nFrom a physics point of view, this could be exceedingly useful in finding natural \"gauge-like\" fields on spacetime. For example General relativity can be considered as a type of $GL(4,\\mathbb{R})$ (or it's reduction to $SL(2, \\mathbb{C})$ ) gauge theory. But this really could be considered a …",
+  "lean": "theorem main : ¬ ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] (M : Type) [TopologicalSpace M] [T2Space M]\n    [SecondCountableTopology M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]\n    (p : M) (f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞), f p = p →\n    (∀ n : ℕ, iteratedFDeriv ℝ n (writtenInExtChartAt 𝓘(ℝ, E) 𝓘(ℝ, E) p f)\n        (extChartAt 𝓘(ℝ, E) p p) =\n      iteratedFDeriv ℝ n (writtenInExtChartAt 𝓘(ℝ, E) 𝓘(ℝ, E) p id)\n        (extChartAt 𝓘(ℝ, E) p p)) →\n    ∀ q : M, f q = q",
+  "solution": {
+    "problem_id": "mo-450033",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206194",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.788212+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:26Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-436641",
+  "title": "Error or gap in \"Modular Functions and Dirichlet Series\", by Apostol",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436641",
+  "module": "OMAStatements.S_mo_436641",
+  "file": "statements/mo-436641.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question concerns Apostol's Chapter 7, Kronecker's Theorem with Applications. It's Theorem 7.11, page 156.\n\nI’m attaching the proof in question. There is a lot going on, but I’ve highlighted the issue with red boxes.\n\nIn the first box, $s$ is a complex number and from the context, it seems clear that its imaginary part is the $t$ obtained a moment earlier, which itself depends on the integer $n$. In this first box, Apostol obtains a certain integer $n_0$ and a moment later (second box) picks some $n≥n0$. The third box simply restates the issue, namely that $n$ depends on $n_0$ which depends on $t$ which depends on $n$.\n\nThis circle can be broken if we can pick $n_0$ independently of $t$ and my conjecture is that $t=0$ is the “worst” for the convergence of the infinite product in the first red box (we could then use the value of $n_0$ obtained from $t=0$ with any imaginary part $t$). It’s easy to show that the difference between any individual term of the product and 1 is maximal when $t=0$, but I don’t see how it follows that convergence is slowest with $t=0$. Possibly it’s an elementary fact in the theory of the zeta function. I'd be grateful for any tips!",
+  "lean": "theorem main : ∀ σ : ℝ, 1 < σ → ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, ∀ n ≥ N, ∀ t : ℝ,\n      |(∏' k : ℕ, ‖1 - (Nat.nth Nat.Prime (k + n) : ℂ) ^\n        (-((σ : ℂ) + t * Complex.I))‖) - 1| < ε",
+  "solution": {
+    "problem_id": "mo-436641",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206004",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-443369",
+  "title": "Just-infinite quotients of pro-$p$ groups that are linear over a complete Noetherian local ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443369",
+  "module": "OMAStatements.S_mo_443369",
+  "file": "statements/mo-443369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is a sequel to Quotients of pro-p\ngroups linear over a complete Noetherian local ring. Recall that an infinite pro-$p$ group is called just-infinite if it has no proper, infinite quotient. One can show that any infinite finitely generated pro-$p$ group admits a just-infinite quotient by Zorn's Lemma.\n\nQuestion: Let $G$ be an infinite finitely generated pro-$p$ group which is linear over some complete Noetherian local ring $R$, and let $H$ be its just-infinite quotient. is $H$ also linear over $R$?\n\nAs mentioned before, it's true for $R=\\mathcal{O}_L$ where $\\mathcal{O}_L$ is the ring of integers for some finite extension $L/\\mathbb{Q}_p$. I'm particularly interested in the case of $R$ being the ring of formal power series over a finite field of characteristic $p$.",
+  "lean": "theorem main :\n    ∀ (p : ℕ), p.Prime →\n    ∀ (G : Type) [Group G] [TopologicalSpace G],\n      IsProPGroup p G →\n      Infinite G →\n      IsTopFinitelyGenerated G →\n      ∀ (R : Type) [CommRing R] [IsNoetherianRing R] [IsLocalRing R],\n        IsAdicComplete (IsLocalRing.maximalIdeal R) R →\n        IsLinearOver G R →\n        ∀ (K : Subgroup G) [K.Normal],\n          IsClosed (K : Set G) →\n          IsJustInfinite (G ⧸ K) →\n          IsLinearOver (G ⧸ K) R",
+  "solution": {
+    "problem_id": "mo-443369",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184381#proofs/mo-443369.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:13:32.511501+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:25Z"
+}

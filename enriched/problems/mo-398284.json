@@ -1,0 +1,37 @@
+{
+  "id": "mo-398284",
+  "title": "Image of the reduction of a maximal order in a central simple algebra over $\\mathbb Q$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/398284",
+  "module": "OMAStatements.S_mo_398284",
+  "file": "statements/mo-398284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is a $n^2$-dimensional central simple algebra over $\\mathbb Q$, and $O_A$ is an maximal order of $A$.\n\nChoose a finite place $p$ such that $A \\otimes \\mathbb Q_p \\cong M_n(\\mathbb Q_p)$. Then we have the reduction map $\\text{red}: O_A^{\\times} \\to O_{A \\otimes \\mathbb Z_p}^{\\times} \\cong GL_n(\\mathbb Z_p) \\to GL_n(\\mathbb F_p)$.\n\nCan we describe the image of $\\text{red}$ (up to conjugacy) using the Brauer invariants of $A$? Is its always not contain in a Borel subgroup of $GL_n(\\mathbb F_p)$ (at least for large $p$)?\n\nThe case $A$ is split is standard.",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n →\n    ∀ (A : Type) [Ring A] [Algebra ℚ A] [FiniteDimensional ℚ A] [IsSimpleRing A],\n    (∀ a : A, (∀ x : A, Commute a x) → ∃ q : ℚ, a = algebraMap ℚ A q) →\n    Module.finrank ℚ A = n^2 →\n    ∀ (O : Subalgebra ℤ A), IsMaxOrder O → ∃ N : ℕ,\n      ∀ (p : ℕ), p.Prime → N < p → ∀ ρ : O →+* Matrix (Fin n) (Fin n) (ZMod p),\n        SplitReduction O p n ρ →\n        ∃ u : Oˣ, ∃ i j : Fin n, j < i ∧ ρ (u : O) i j ≠ 0",
+  "solution": {
+    "problem_id": "mo-398284",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19895#proofs/mo-398284.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:11:43.18725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:30Z"
+}

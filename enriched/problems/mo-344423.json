@@ -1,0 +1,36 @@
+{
+  "id": "mo-344423",
+  "title": "About p-laplacian and variations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344423",
+  "module": "OMAStatements.S_mo_344423",
+  "file": "statements/mo-344423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega \\subset \\mathbb{R^{n}}$ be a domain (open and connected set), for $p\\geq 2$, the $p$-laplacian is defined by:\n\n$\\Delta_p u= \\operatorname{div} (|\\nabla u|^{p-2} \\nabla u)$, in non-divergence form the $p$-laplacian is \n\n$\\Delta_p u = |\\nabla u|^{p-2}tr \\{ (I+(p-2)\\frac{\\nabla u}{|\\nabla u|}\\otimes \\frac{\\nabla u} {|\\nabla u|})D^2u \\}$\n\nAssociated this equation, there exists a function $F: \\mathbb{R}^{n} \\times S \\to \\mathbb{R}$ (Here $S$ is the set of symmetric matrices of order n)$ \n\n• $F(y,M)=(\\delta_{ij}+(p-2)\\frac{y_{i}}{|y|}\\otimes \\frac{y_{j}}{|y|})m_{ij}$ (summation convention adopted)\n\nThe Minimum and Maximum eingenvalues of $\\delta_{ij}+(p-2)\\frac{y_{i}}{|y|}\\otimes \\frac{y_{j}}{|y|}$ are respectively $\\min(p-1,1)$ and $\\max(p-1,1)$. So the $p$-laplacian is uniformly elliptic.\n\nIs the operator $G(\\nabla u, D^2u)=|\\nabla u|^{\\gamma}\\Delta_{p}u$, for $\\gamma \\in (-1,\\infty)$, still uniformly elliptic? If no, why not?",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (p γ : ℝ), 2 ≤ p → -1 < γ →\n    ((∃ lower upper : ℝ, 0 < lower ∧ lower ≤ upper ∧\n      ∀ y : EuclideanSpace ℝ (Fin n), y ≠ 0 → ∀ z : EuclideanSpace ℝ (Fin n),\n        lower * ‖z‖ ^ 2 ≤ weightedForm p γ y z ∧ weightedForm p γ y z ≤ upper * ‖z‖ ^ 2) ↔\n      γ = 2 - p)",
+  "solution": {
+    "problem_id": "mo-344423",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206225",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.330383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:31Z"
+}

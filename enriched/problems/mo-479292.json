@@ -1,0 +1,36 @@
+{
+  "id": "mo-479292",
+  "title": "Decay of fourier coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479292",
+  "module": "OMAStatements.S_mo_479292",
+  "file": "statements/mo-479292.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479292.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{S}^1$ denote the unit circle in $\\mathbb{R}^2$, and let $\\mathcal{M}(\\mathbb{S}^1)$ denote the space of finite Borel measures on $\\mathbb{S}^1$. For $\\mu \\in \\mathcal{M}(\\mathbb{S}^1)$, we denote its Fourier coefficients by $\\hat{\\mu}(n) = \\int_{\\mathbb{S}^1} e^{-2\\pi i n \\theta} d\\mu(\\theta)$.\n\nWe say a closed subset $E \\subset \\mathbb{S}^1$ is directionally $\\alpha$-porous (for $0 < \\alpha \\le 1$) if there exists $\\epsilon_0 > 0$ such that for every $\\theta \\in E$ and every $0 < \\epsilon < \\epsilon_0$, there exists an arc $I \\subset \\mathbb{S}^1$ of length $|I| \\ge \\epsilon^\\alpha$ such that $I \\cap E = \\emptyset$ and $\\operatorname{dist}(\\theta, I) \\le \\epsilon$.\n\nQuestion: Suppose $\\mu \\in \\mathcal{M}(\\mathbb{S}^1)$ is a positive measure supported on a directionally $\\alpha$-porous set $E \\subset \\mathbb{S}^1$. What can be said about the decay rate of the Fourier coefficients $\\hat{\\mu}(n)$ as $|n| \\to \\infty$?\n\nSpecifically:\n\n• Can we find a function $\\phi: \\mathbb{N} \\to \\mathbb{R}^+$, depending only on $\\alpha$, such that $\\phi(n) \\to 0$ as $n \\to \\infty$ and $|\\hat{\\mu}(n)| = O(\\phi(n))$ for all $\\mu$ supported on a directionally $\\alpha$-porous set?\n\n• If …",
+  "lean": "theorem main :\n    ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∃ φ : ℕ → ℝ, (∀ n, 0 < φ n) ∧ Tendsto φ atTop (𝓝 0) ∧\n      ∀ (μ : Measure UnitAddCircle), IsFiniteMeasure μ → ∀ E : Set UnitAddCircle,\n        IsClosed E → DirPorous α E → μ Eᶜ = 0 →\n          ∃ C : ℝ, ∀ᶠ n : ℕ in atTop, ‖∫ θ, fourier (-(n : ℤ)) θ ∂μ‖ ≤ C * φ n",
+  "solution": {
+    "problem_id": "mo-479292",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206031",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:24Z"
+}

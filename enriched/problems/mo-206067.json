@@ -1,0 +1,37 @@
+{
+  "id": "mo-206067",
+  "title": "Asymptotics of \"heat\" semigroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206067",
+  "module": "OMAStatements.S_mo_206067",
+  "file": "statements/mo-206067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a bounded domain $\\Omega \\subset \\mathbb{R}^n$ with smooth boundary. Consider a second order elliptic operator $L$ on $L^2(\\Omega)$, defined by either the Dirichlet or Neumann boundary conditions. Consider the semigroup $e^{tL}$, which is $L^2$-contractive by the Hille-Yosida theorem. Is it true that $e^{tL}f \\to f$ as $t \\to 0$ pointwise almost everywhere?",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (Ω : Set (Point d)), 0 < d → IsOpen Ω → Bornology.IsBounded Ω →\n      let μ := volume.restrict Ω\n      ∀ (K : ℝ → Point d → Point d → ℝ) (C c : ℝ), 0 < C → 0 < c →\n        (∀ t x, 0 < t → x ∈ Ω → Measurable (K t x)) →\n        (∀ t x y, 0 < t → t ≤ 1 → x ∈ Ω → y ∈ Ω →\n          0 ≤ K t x y ∧\n          K t x y ≤ C / Real.rpow t ((d : ℝ) / 2) *\n            Real.exp (-‖x - y‖ ^ 2 / (c * t))) →\n        (∀ᵐ x ∂μ, Tendsto (fun t => ∫ y, K t x y ∂μ) (𝓝[>] (0 : ℝ)) (𝓝 1)) →\n        ∀ f : Point d → ℝ, MemLp f 2 μ →\n          ∀ᵐ x ∂μ, Tendsto (fun t => ∫ y, K t x y * f y ∂μ)\n            (𝓝[>] (0 : ℝ)) (𝓝 (f x))",
+  "solution": {
+    "problem_id": "mo-206067",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205997",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:20Z"
+}

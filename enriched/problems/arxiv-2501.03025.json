@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.03025",
+  "title": "Normalizations of factorizations over convex cones and their effects on extension complexity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.03025",
+  "module": "OMAStatements.S_arxiv_2501_03025",
+  "file": "statements/arxiv-2501.03025.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.03025.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Several major questions about factorizations over cones remain open even for such well-structured families of cones as non-negative orthants and positive semidefinite cones.\n\nFactorizations over cones and their duals play central roles for many areas of mathematics and computer science. One of the reasons behind this is the ability to find a representation for various objects using a well-structured family of cones, where the representation is captured by the factorizations over these cones. Several major questions about factorizations over cones remain open even for such well-structured families of cones as non-negative orthants and positive semidefinite cones. Having said that, we possess a far better understanding of factorizations over non-negative orthants and positive semidefinite cones than over other families of cones. One of the key properties that led to this better understanding is the ability to normalize factorizations, i.e., to guarantee that the norms of the vectors involved in the factorizations are bounded in terms of an input and in terms of a constant dependent on the given cone. Our work aims at understanding which cones guarantee that factorizations over them can be normalized, and how this effects extension complexity of polytopes over such cones.",
+  "lean": "theorem main : ∀ (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (C : ProperCone ℝ E),\n    (∀ x : E, x ∈ C → -x ∈ C → x = 0) →\n    (interior (C : Set E)).Nonempty →\n    ∀ (A B A' B' : Set E), A ⊆ C → A' ⊆ C →\n    B ⊆ (PointedCone.dual (innerₗ E) (C : Set E) : Set E) →\n    B' ⊆ (PointedCone.dual (innerₗ E) (C : Set E) : Set E) →\n    Submodule.span ℝ A = ⊤ → Submodule.span ℝ B = ⊤ →\n    ∀ (g : A ≃ A') (q : B ≃ B'),\n    (∀ (a : A) (b : B), ⟪(a : E), (b : E)⟫_ℝ = ⟪(g a : E), (q b : E)⟫_ℝ) →\n    ∃ G Q : E ≃ₗ[ℝ] E, (∀ a : A, G a = g a) ∧ (∀ b : B, Q b = q b) ∧\n      Q.toLinearMap = G.symm.toLinearMap.adjoint",
+  "solution": {
+    "problem_id": "arxiv-2501.03025",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205928",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:15Z"
+}

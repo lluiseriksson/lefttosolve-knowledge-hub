@@ -1,0 +1,36 @@
+{
+  "id": "mo-421224",
+  "title": "Decomposition of tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/421224",
+  "module": "OMAStatements.S_mo_421224",
+  "file": "statements/mo-421224.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that every traceless, symmetric $2$-tensor can be decomposed uniquely into a Lie derivative part and a Codazzi part. Is there an analog for totally symmetric $k$-tensors?",
+  "lean": "theorem main : ∀ k ≥ 3, ∀ t : Field, Tensor k t → (∀ n, lap (t n) = 0) → ∃ a c : Field, Tensor (k-1) a ∧ Tensor k c ∧ (∀ n, lap (c n) = 0) ∧ Codazzi c ∧ ∀ n, ∃ q : P, t n = C Complex.I * symbol n * a n + metric * q + c n",
+  "solution": {
+    "problem_id": "mo-421224",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206219",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:03.909466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:33Z"
+}

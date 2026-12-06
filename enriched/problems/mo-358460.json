@@ -1,0 +1,37 @@
+{
+  "id": "mo-358460",
+  "title": "How related are Fourier transforms on finite groups and Fourier transforms on graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/358460",
+  "module": "OMAStatements.S_mo_358460",
+  "file": "statements/mo-358460.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358460.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here are two generalizations of the notion of a Fourier transform. I am also aware of the Pontryagin Duality generalization for locally compact abelian groups, though I am personally more concerned with discrete cases.\n\n• Given a finite group $G$, we decompose the natural representation of $G$ in the space of functions $G \\to \\mathbb{C}$ into irreducibles. The Fourier coefficient at an irreducible $\\rho$ is then the weighted sum $\\sum_{g \\in G} f(g) \\rho(g)$. We recover the classical discrete transform when $G = C_n$.\n\n• Given a graph $\\Gamma$, we can write any function on its vertices in the basis of eigenfunctions $\\{\\phi_i\\}$ of its Laplacian $\\mathcal{L}(\\Gamma)$, with the coefficients in this basis being the Fourier coefficients. As far as I can tell, this definition is called a Fourier transform because the standard Fourier series rewrites a function in the basis of sine waves, the eigenfunctions of the continuous Laplacian $\\frac{\\partial^2}{\\partial x^2}$.\n\nIs there any real sense in which these two generalizations describe the same phenomenon? Can the former definition be rephrased in terms of eigenfunctions of some Laplacian? For the latter definition, maybe the natural …",
+  "lean": "theorem main : ∀ (ρ : G →* Matrix.GeneralLinearGroup n ℂ) (w f : G → ℂ),\n    fourier (laplacian w f) ρ =\n      ((∑ g, w g) • (1 : Matrix n n ℂ) - fourier w ρ) * fourier f ρ",
+  "solution": {
+    "problem_id": "mo-358460",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205920",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:06Z"
+}

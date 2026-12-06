@@ -1,0 +1,37 @@
+{
+  "id": "mo-482338",
+  "title": "Convergence of an inverted Fourier series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482338",
+  "module": "OMAStatements.S_mo_482338",
+  "file": "statements/mo-482338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following series for $x\\notin \\mathbb{Q}$:\n\n$$f(x)=\\sum_{n=1}^{\\infty}\\frac{1}{n^3\\sin(n\\pi x)}$$\n\nWhen does it converge? By Khintchin theorem, I know that it converges almost surely but can we say more?\n\nFor the curious reader, this sum (restricted to odd values of $n$) actually appears in the asymptotic behavior of signatures in TQFT.",
+  "lean": "theorem main : ∀ x : ℝ,\n    ((∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ), 0 < q → ∀ a : ℤ,\n        c ≤ (q : ℝ) ^ 2 * |x - (a : ℝ) / q|) →\n      Summable (fun n => |term x n|)) ∧\n    (Liouville x → ¬ Summable (term x))",
+  "solution": {
+    "problem_id": "mo-482338",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206182",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:03.737153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:28Z"
+}

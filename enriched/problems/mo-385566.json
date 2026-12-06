@@ -1,0 +1,36 @@
+{
+  "id": "mo-385566",
+  "title": "Expressing a polynomial as the determinant of a matrix of linear forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385566",
+  "module": "OMAStatements.S_mo_385566",
+  "file": "statements/mo-385566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have heard that it's a well known result (in theoretical computer science?) that if we have a polynomial $p(t_1,\\dots,t_n)$ over $\\mathbb Q$, we can find matrices $M_0,\\dots,M_n/\\mathbb Q$ such that $\\det(M_0 + M_1t_1 + \\dots M_nt_n) = p(t_1,\\dots,t_n)$. (What's a reference for this statement?)\n\nIn the case of $n = 1$, this is nothing more than the existence of a companion matrix so we might try and prove the result inductively. Namely, we think of $p(t_1,\\dots,t_n)$ as a one variable polynomial over $\\mathbb Q[t_2,\\dots,t_n]$ and find matrices $P_0,P_1$ denied over this ring such that $\\det(P_0 + P_1t_1) = p(t)$.\n\nNow, if there were some \"quasi-determinant\" operator that let us write a matrix $A(t)$ as the quasi determinant of some other matrix $Q_0 + Q_1t$ and this quasi-determinant satisfied a nice recursivity (I believe it's called hereditary in Gelfond's work?), we could make the above inductive strategy go through. Is there such an operator?\n\nTo be very explicit, the question is the following:\n\nGiven a matrix $A(t)$ where the entries are polynomials in $\\mathbb Q[t]$, can we find matrices/operators $Q_0,Q_1$ and a nice\"quasi-determinant\" such that $\\mathrm{qdet}(Q_0 + …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (p : MvPolynomial (Fin n) ℚ),\n      ∃ (m : ℕ) (L : Matrix (Fin m) (Fin m) (MvPolynomial (Fin n) ℚ)),\n        (∀ i j, (L i j).totalDegree ≤ 1) ∧ L.det = p) ∧\n    (∀ (R : Type u) [Ring R] (n : ℕ) (P : Matrix (Fin n) (Fin n) R[X]),\n      ∃ (d : ℕ)\n        (B : Matrix (Fin n) (Fin (d + 1) × Fin n) R[X])\n        (C : Matrix (Fin (d + 1) × Fin n) (Fin n) R[X])\n        (D E : Matrix (Fin (d + 1) × Fin n) (Fin (d + 1) × Fin n) R[X]),\n        (∀ i j, (B i j).natDegree ≤ 1) ∧\n        (∀ i j, (C i j).natDegree ≤ 1) ∧\n        (∀ i j, (D i j).natDegree ≤ 1) ∧\n        D * E = 1 ∧ E * D = 1 ∧ -(B * E * C) = P)",
+  "solution": {
+    "problem_id": "mo-385566",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206063",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:03.701851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:03Z"
+}

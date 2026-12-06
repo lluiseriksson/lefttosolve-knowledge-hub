@@ -1,0 +1,37 @@
+{
+  "id": "mo-76525",
+  "title": "Radical of group algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/76525",
+  "module": "OMAStatements.S_mo_76525",
+  "file": "statements/mo-76525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group of size $p^a\\cdot r$. \nDoes there exist a simple way to calculate radical of the group algebra $F_p[G]$?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (G : Type) [Group G] [Fintype G] [DecidableEq G]\n      (x : MonoidAlgebra (ZMod p) G),\n    x ∈ Ring.jacobson (MonoidAlgebra (ZMod p) G) ↔\n      ∀ y : MonoidAlgebra (ZMod p) G,\n        (Matrix.of fun g h : G => (y * x + 1).coeff (g * h⁻¹)).det ≠ 0",
+  "solution": {
+    "problem_id": "mo-76525",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206181",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:03.826801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:35Z"
+}

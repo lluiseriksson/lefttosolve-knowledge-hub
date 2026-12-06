@@ -1,0 +1,37 @@
+{
+  "id": "mo-83241",
+  "title": "Finite connected groups over a perfect field of characteristic p",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/83241",
+  "module": "OMAStatements.S_mo_83241",
+  "file": "statements/mo-83241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 14.4 of \"Introduction to Affine Group Schemes\" it is proved (!) that if $A$ represents a finite connected group scheme over a perfect field $k$ of characteristic $p$ then $A$ has the form $k[X_{1}, X_{2}, ..., X_{n}] / (X_{1}^{p^{e_{1}}}, ...., X_{n}^{p^{e_{n}}})$. But what about $\\mu_{p} = k[X]/(X^{p}-1)$? It is connected but not isomorphic to $k[X]/(X^{p})$ as $k$-groups. They are isomorphic as $k$-schemes.\nDoes this theorem mean \" ...... $A$ has the form $k[X_{1}, X_{2}, ..., X_{n}] / (X_{1}^{p^{e_{1}}}, ...., X_{n}^{p^{e_{n}}})$ up to isomorphism of $k$-schemes\"?",
+  "lean": "theorem main :\n    (∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p],\n      Nonempty (PointsEquiv k p)) ∧\n    ¬ ∃ E : PointsEquiv (ZMod 2) 2, RespectsLaw E",
+  "solution": {
+    "problem_id": "mo-83241",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206033",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:24:37Z"
+}
