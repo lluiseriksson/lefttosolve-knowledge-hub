@@ -1,0 +1,37 @@
+{
+  "id": "mo-355437",
+  "title": "Moments of the prime counting function given the moments of the second Chebyshev function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355437",
+  "module": "OMAStatements.S_mo_355437",
+  "file": "statements/mo-355437.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have read this article (Montgomery and Soundararajan: Primes in short intervals. http://arxiv.org/abs/math/0409258 ). In the second page of the article, it is stated that the mean and variance of $\\psi(n+h)-\\psi(n)$, in a given range of h and n, tends to $h$ and $h \\log\\frac{h}{n}$ respectively, being $\\psi(n)$ the second Chebyshev function. On the other hand, I have read this question (Are the primes normally distributed? Or is this the Riemann hypothesis?) in which it is stated that the mean and variance of $\\pi(n+h)-\\pi(n)$ tends to $\\frac{h}{\\log n}$ and $\\frac{h}{(\\log n)^{2}} \\log\\frac{h}{n}$ in that range. My question is, ¿ How can I obtain the moments of the prime counting function from the moments of the second Chebyshev function. ?",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → ℝ) (m h n : ℝ) (hh : 0 < h) (hn : h < n),\n    h * Real.log (h/n) < 0 ∧ 0 ≤ ∫ ω, (X ω-m)^2 ∂μ",
+  "solution": {
+    "problem_id": "mo-355437",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203994",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:16.20056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:29Z"
+}

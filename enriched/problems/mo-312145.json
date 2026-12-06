@@ -1,0 +1,36 @@
+{
+  "id": "mo-312145",
+  "title": "Can one characterize power series that have polynomial inverses?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/312145",
+  "module": "OMAStatements.S_mo_312145",
+  "file": "statements/mo-312145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Going through my Commutative Algebra notes I found out that I don't know the answer to this question.\n\nLet $A$ be a commutative ring with unit and let $f(T):=\\sum_{k=0}^\\infty a_k T^k \\in A[[T]]$ be a power series. It is a standard fact from Commutative Algebra that $1/f$ exists in $A[[T]]$ iff $a_0\\in U(A)$, where $U(A)$ denotes the group of units of $A$.\n\n Is there some characterization of all $f\\in U(A[[T]])$ with the property that $1/f\\in A[T]$?\n\nEven though I have posed the problem for general $A$, I'd be happy to know the answer even for $A=\\mathbb{C}$ only.\n\nSome remarks:\n\n• Such $f$ form a commutative submonoid of $U(A[[T]])$.\n\n• If $f=\\sum_{k=0}^n a_k T^k$ is in fact polynomial, then it is again a standard fact from Commutative Algebra that $1/f\\in A[T]$ iff $a_0\\in A^\\times$ and $a_1,\\dots,a_n\\in\\operatorname{nil}A$, so this special case is settled. Furthermore one might be inclined to conjecture for general $f=\\sum_{k=0}^\\infty a_k T^k$ that one needs $a_1, a_2, \\ldots \\in \\operatorname{nil}A$, but this is clearly false as the simplest example\n$$\n\\frac{1}{1-T} = \\sum_{k=0}^\\infty T^k\n$$\nshows.\n\n• Writing $f=1/p$ for $p\\in A[T]$ and\n$$\nf(1/T) = \\sum_{k=0}^\\infty a_k …",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [Nontrivial A],\n    ∃ f : PowerSeries A, (∃ p : Polynomial A, f * (p : PowerSeries A) = 1) ∧\n      ¬ ∀ k : ℕ, 1 ≤ k → IsNilpotent (PowerSeries.coeff k f)",
+  "solution": {
+    "problem_id": "mo-312145",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182925",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:51:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:10Z"
+}

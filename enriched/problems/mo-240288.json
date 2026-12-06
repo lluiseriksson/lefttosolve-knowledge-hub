@@ -1,0 +1,37 @@
+{
+  "id": "mo-240288",
+  "title": "In what range can we find diophantine approximations using the LLL-algorithm?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/240288",
+  "module": "OMAStatements.S_mo_240288",
+  "file": "statements/mo-240288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha_1, \\ldots, \\alpha_n$ be $\\mathbb{Q}$-linearly independent real numbers. I want to show that for all $x_1, \\ldots, x_n\\in\\mathbb{Z}$, $|x_i|<N$ we have some lower bound for $\\left|\\sum x_i\\alpha_i\\right|$. For how many $n$ and what range for $N$ can this be done in reasonable time? \nShould I use specialized software or standard computer algebra packages?\n\nNote that I am not interested in the asymptotic behaviour or questions like NP-completeness, but in actual numbers. Moreover I do not want to find small values for linear forms, I want to prove that no extremely small values exist.",
+  "lean": "theorem main : ∀ (ξ : ℝ) (n : ℕ), 0 < n →\n    ∃ j k : ℤ, 0 < k ∧ k ≤ n ∧ |(k : ℝ) * ξ - j| ≤ 1 / (n + 1)",
+  "solution": {
+    "problem_id": "mo-240288",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182579",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:51:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:34Z"
+}

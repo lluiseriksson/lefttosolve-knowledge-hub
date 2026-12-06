@@ -1,0 +1,37 @@
+{
+  "id": "mo-414824",
+  "title": "Factorization of metric space-valued maps through vector-valued Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414824",
+  "module": "OMAStatements.S_mo_414824",
+  "file": "statements/mo-414824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d,m)$ and $(Y,\\rho,n)$ be metric measure spaces and let $f:X\\rightarrow Y$ be a Borel-measurable function for which there is some $y_0$ and some $p\\geq 0$ such that\n$$\n\\int_{x\\in X}\\,d(y_0,f(x))^p\\,dn(x) <\\infty.\n$$\n\nAre there known, non-trivial, conditions under which $f$ factors in the following manner:\n\n• There exists some Borel measurable $f_1:X\\rightarrow \\mathbb{R}^n$ whose components belong to the Hajłasz-Sobolev space $W_1^s(X)$.\n\n• There is a Lipschitz function $f_2:f_1(X)\\rightarrow Y$ (which need not be Lipschitz on the entire $\\mathbb{R}^n$; here this is interesting if $f_1$ is not continuous and $X$ is non-compact)\n$$\nf(x) = f_2\\circ f_1(x)\\qquad (\\forall x \\in X)?\n$$\n\nI would also be interested in the ``simplest case'' where $X$ and $Y$ are Riemannian manifolds with $X$ a closed manifold, and $m$ and $n$ are the measures induced by their volume forms.\n\nBonus Question: If yes, then can we also relate the Lipschitz constant of $f_2$ to $f$'s regularity?",
+  "lean": "theorem main :\n  ∀ (X Y : Type*) [MetricSpace X] [MeasurableSpace X] [BorelSpace X]\n    [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]\n    (μ : Measure X) [IsFiniteMeasure μ] (s δ : ℝ) (f : X → Y)\n    (k : ℕ) (a : Fin k → Y),\n    0 < s → 0 < δ → Measurable f → (∀ x, ∃ i, f x = a i) →\n    (∀ x y, f x ≠ f y → δ ≤ dist x y) →\n    ∃ (u : X → (Fin k → ℝ)) (v : Set.range u → Y),\n      Measurable u ∧ (∀ i, HajlaszW μ s (fun x => u x i)) ∧\n      (∀ x y, dist (u x) (u y) = dist (f x) (f y)) ∧\n      LipschitzWith 1 v ∧ ∀ x, v (Set.rangeFactorization u x) = f x",
+  "solution": {
+    "problem_id": "mo-414824",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204011",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:55.881666+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:56Z"
+}

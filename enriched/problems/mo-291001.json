@@ -1,0 +1,36 @@
+{
+  "id": "mo-291001",
+  "title": "tensor products of noetherian domains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291001",
+  "module": "OMAStatements.S_mo_291001",
+  "file": "statements/mo-291001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Under what conditions is the tensor product of two non-commutative Noetherian domains also a Noetherian domain? To be more precise about the problem, I am looking at rings of fractions on such tensor products, as a method of generalising the coaction of a Hopf algebra $H$ on an algebra $A$. Thus the coaction on an element of $A$ may lie in a ring of fractions on $A\\otimes H$ rather than just $A\\otimes H$. Any useful information on this would be gratefully appreciated!",
+  "lean": "theorem main :\n    ∀ (K L : Type) [Field K] [Field L] [Algebra K L], FiniteDimensional K L →\n      1 < Module.finrank K L → ¬ IsDomain (L ⊗[K] L)",
+  "solution": {
+    "problem_id": "mo-291001",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182369",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:57.746463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:16Z"
+}

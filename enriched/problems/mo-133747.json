@@ -1,0 +1,36 @@
+{
+  "id": "mo-133747",
+  "title": "Can Sudoku be solved using matroid theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/133747",
+  "module": "OMAStatements.S_mo_133747",
+  "file": "statements/mo-133747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Advanced sudoku-solving seems rather streamlined:\n\n• for each square write down the acceptable values\n\n• Using a standard set of techniques - many of which I did not know by name - deduce the values of certain squares or rule out possibilities.\n\nThere seem to be a few more techniques with interesting names:\n\nx-wing\n\nswordfish\n\nxy-wing\n\nunique rectangle\n\nCan matroid theory offer a general framework for these techniques?\n\nWhat happens when you try to solve the \"generalized\" sudoku's you see in magazines? I try to imagine the numbers 1..9 like basis vectors in some crazy vector-space-like object and we need to check these \"independence\" conditions as we look from various angles. Can this be formalized?\n\n    (source)",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (region : Cell n → Fin n) (allowed : Set (Entry n)),\n    ∃ M : Fin 4 → Matroid (Entry n),\n      (∀ j, (M j).E = allowed) ∧\n      ∀ I : Set (Entry n),\n        (Set.SurjOn Prod.fst I Set.univ ∧ ∀ j, (M j).Indep I) ↔\n        ∃ g : Cell n → Fin n, IsCompletion region allowed g ∧\n          I = Set.range (fun c => (c, g c))",
+  "solution": {
+    "problem_id": "mo-133747",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203957",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:16.577145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:27Z"
+}

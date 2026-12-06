@@ -1,0 +1,37 @@
+{
+  "id": "mo-402113",
+  "title": "The regularity of solutions to the Neumann problem for an elliptic PDE on a domain with piecewise smooth boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402113",
+  "module": "OMAStatements.S_mo_402113",
+  "file": "statements/mo-402113.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402113.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While doing my research, I encountered the following problem as:\nis there any regularity result for solutions to the Neumann problem for an elliptic PDE on a domain with piecewise smooth boundary?\n For example, consider a domain whose boundary is the union of two smooth hypersurfaces with orthogonal normal field on their intersection. Let $f$ be the solution of the following Neumann problem:\n\\begin{equation}\n\\left\\{\\begin{array}{ll}\n\\mbox{div}(\\nabla f)=g,& \\mbox{ in }\\Omega\\\\\nf_{\\nu}=g_1,&\\mbox{ on }\\Sigma_1\\\\\nf_{\\nu}=g_2,& \\mbox{ on }\\Sigma_2\n\\end{array}\\right.\n\\end{equation}\nwhere $\\partial\\Omega=\\Sigma_1\\cup\\Sigma_2$, and $\\Sigma_1$ and $\\Sigma_2$ are smooth and perpendicular hypersurfaces. Is there any restriction on the data $g$, $g_1$, $g_2$ for the regularitiy? (we can even assume all of them are smooth.)\nAny comments are welcomed.",
+  "lean": "theorem main : ∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → ℝ) (p : E) (c₁ c₂ N₁ N₂ : ℝ → E) (G₁ G₂ : ℝ → ℝ) (a₁ a₂ : E),\n    ContDiffAt ℝ 2 f p → c₁ 0 = p → c₂ 0 = p →\n    HasDerivWithinAt c₁ (N₂ 0) (Iic 0) 0 → HasDerivWithinAt c₂ (N₁ 0) (Iic 0) 0 →\n    HasDerivWithinAt N₁ a₁ (Iic 0) 0 → HasDerivWithinAt N₂ a₂ (Iic 0) 0 →\n    (∀ t ∈ Iic 0, G₁ t = fderiv ℝ f (c₁ t) (N₁ t)) →\n    (∀ t ∈ Iic 0, G₂ t = fderiv ℝ f (c₂ t) (N₂ t)) →\n    derivWithin G₁ (Iic 0) 0 - fderiv ℝ f p a₁ = derivWithin G₂ (Iic 0) 0 - fderiv ℝ f p a₂",
+  "solution": {
+    "problem_id": "mo-402113",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203975",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:48Z"
+}

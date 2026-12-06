@@ -1,0 +1,36 @@
+{
+  "id": "mo-428500",
+  "title": "Finite-dimensional representations of quantum $SU(2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428500",
+  "module": "OMAStatements.S_mo_428500",
+  "file": "statements/mo-428500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The most famous of all the quantum groups is $SU_q(2)$ - the Quantum special unitary group. The irreducible comodules of this quantum group are very well understood - they are labelled by integers (or half-integers) just as in the classical case. Now I am wondering myself what the finite-dimensional modules of $SU_q(2)$ looks like?? The irreducible $*$-representations have been described here. But what happens for finite-dimensional (not necessarily irreducible) modules. I know that in general the modules will not be decomposed into irreducible modules, but maybe there is still a classification?",
+  "lean": "theorem main : ∀ (r : ℝ), 0 < |r| → |r| < 1 → ∀ n,\n    let q : ℂ := r\n    ∃ e : Rep q n ≃ Data q n,\n      (∀ x, ((e x).a : Mat n) = x.a ∧ (e x).b = x.b ∧ (e x).c = x.c) ∧\n      (∀ x y : Rep q n, (∃ s : (Mat n)ˣ,\n        (s : Mat n) * x.a = y.a * (s : Mat n) ∧\n        (s : Mat n) * x.d = y.d * (s : Mat n) ∧\n        (s : Mat n) * x.b = y.b * (s : Mat n) ∧\n        (s : Mat n) * x.c = y.c * (s : Mat n)) ↔\n        (∃ s : (Mat n)ˣ,\n        (s : Mat n) * ((e x).a : Mat n) = ((e y).a : Mat n) * (s : Mat n) ∧\n        (s : Mat n) * (e x).b = (e y).b * (s : Mat n) ∧\n        (s : Mat n) * (e x).c = (e y).c * (s : Mat n)))",
+  "solution": {
+    "problem_id": "mo-428500",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203950",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:16.662396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:45Z"
+}

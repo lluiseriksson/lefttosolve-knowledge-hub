@@ -1,0 +1,37 @@
+{
+  "id": "mo-374097",
+  "title": "Correspondence between Riemannian metrics and Euclidean embeddings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374097",
+  "module": "OMAStatements.S_mo_374097",
+  "file": "statements/mo-374097.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sufficiently smooth manifold M,\n\n• a Riemannian metric on M induces an isometric embedding into Euclidean space by Nash's theorem, (non-canonically, non-uniquely)\n\n• an embedding of M into Euclidean space induces a Riemannian metric on M by pullback of the induced metric. (naturally)\n\nSo, there is a surjection from the set of Euclidean embeddings (say, for fixed target dimension) to the set of Riemannian metrics on M, in the appropriate smoothness categories.\n\nIs there more structure to this correspondence? For instance, could it be continuous in some cases, perhaps with the appropriate topologies and after appropriate quotients on the space of metrics and the space of embeddings?\n\nA previous question (https://math.stackexchange.com/questions/1362144/smooth-isometric-embeddings-of-riemannian-manifolds) notes, among other things, that the isometric embedding can be quite rigid in some cases (ex: positive curvature metrics on S2 embed uniquely in R3, presumably modulo Euclidean motions).\n\nOriginally asked in:\nhttps://math.stackexchange.com/questions/3851841/correspondence-between-riemannian-metrics-and-euclidean-embeddings",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∃ P : Emb n → Metric, Continuous P ∧\n    ∀ e x, (P e).coeff x = inner ℝ (deriv e.f x) (deriv e.f x)",
+  "solution": {
+    "problem_id": "mo-374097",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204031",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:56.228285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:55Z"
+}

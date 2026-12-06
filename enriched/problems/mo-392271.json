@@ -1,0 +1,37 @@
+{
+  "id": "mo-392271",
+  "title": "Eigenvalue estimates for kernel integral operator for Laplace kernel on unit-sphere in high-dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392271",
+  "module": "OMAStatements.S_mo_392271",
+  "file": "statements/mo-392271.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d$ be a large positive integer and let $S_{d-1}$ be the unit-sphere in $\\mathbb R^d$ and let $K_\\gamma:S_{d-1} \\times S_{d-1} \\to \\mathbb R$ be defined by $K_\\gamma(x,x') = e^{-\\|x-x'\\|_2^\\gamma}$, for $\\gamma > 0$. Note that $K_\\gamma$ is positive-semidefinite in the sense that $\\sum_{i=1}^n \\sum_{j=1}^n a_ia_jK_\\gamma(x_i,x_j) \\ge 0$ for all $x_1,\\ldots,x_n \\in S_{d-1}$ and $a_1,\\ldots,a_n \\in \\mathbb R$. Let $L^2(S_{d-1})$ be the (Hilbert space) of square-integrable functions $S_{d-1} \\to \\mathbb R$ w.r.t the uniform probability measure $\\tau_d$ on $S_{d-1}$. Consider the induced kernel integral operator $T_{K_\\gamma}:L^2(S_{d-1}) \\to L^2(S_{d-1})$ defined by\n\n$$\nf \\mapsto T_{K_\\gamma}f: x \\mapsto \\int K_\\gamma(x,x')f(x')d\\tau_d(x').\n$$\n\nIt is clear that $T_{K_\\gamma}$ is a compact positive operator. Let $\\lambda_1 \\ge \\lambda_2 \\ge \\ldots$ be its eigenvalues.\n\nQuestion. What are good estimates (upper-bounds and lower-bounds) for the $\\lambda_j$'s valid for large $d$ ?\n\nI'm particularly interested in the cases $\\gamma = 1$ and $\\gamma = 2$.\n\nRelated: General strategy for studying the decay of eigenvalues of kernel integral operators",
+  "lean": "theorem main :\n    ∃ D : ℕ, ∀ d : ℕ, D ≤ d → ∀ γ : ℝ, 0 < γ →\n      ∀ (n : ℕ) (x : Fin n → EuclideanSpace ℝ (Fin d)), (∀ i, ‖x i‖ = 1) →\n        ∀ a : Fin n → ℝ,\n          0 ≤ ∑ i, ∑ j, a i * a j * Real.exp (-(dist (x i) (x j) ^ γ))",
+  "solution": {
+    "problem_id": "mo-392271",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182541",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:56.737578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:18Z"
+}

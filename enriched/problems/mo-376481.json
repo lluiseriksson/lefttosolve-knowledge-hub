@@ -1,0 +1,36 @@
+{
+  "id": "mo-376481",
+  "title": "Non-negative bivariate polynomials in a rectangle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376481",
+  "module": "OMAStatements.S_mo_376481",
+  "file": "statements/mo-376481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been working on non-negative univariate polynomials and I found the following equivalent relationship to check if a polynomial is non-negative or not:\n\nThe polynomial $g(x) = \\sum_{r=0}^k y_rx^r$ satisfies $g(x) \\geq 0$ for all $x \\in [a, b]$ if and\nonly if there exists a positive semidefinite matrix $X = [x_{ij}]_{i,j=0,...,k}$, such that\n\\begin{equation*}\n \\sum_{\\substack{i,j=0,\\ldots,k \\\\ i+j=2q-1}}x_{ij}=0, \\qquad q=1,\\ldots, k\n\\end{equation*}\n\\begin{equation*}\n \\sum_{\\substack{i,j=0,\\ldots,k \\\\ i+j=2q}}x_{ij}=\\sum_{m=0}^q\\sum_{r=m}^{k+m-q}y_r {r\\choose m} {k-r\\choose q-m}a^{r-m}b^m, \\qquad q=0,\\ldots, k.\n\\end{equation*}\n\nThis result is found in\nBertsimas, D., & Popescu, I. (2005). Optimal inequalities in probability theory: A convex optimization approach. SIAM Journal on Optimization, 15(3), 780-804.\n\nI was wondering if this result (or any other, preferably using semidefinite programming) have been extended to bivariate polynomials, that is to say, if someone can find conditions for a bivariate polynomial $g(x,y)=\\sum_{r=0}^k\\sum_{s=0}^l a_{r,s}x^ry^l$ to be non-negative over some rectangle $[a,b]\\times [c,d]$.\n\nThank you in advance.",
+  "lean": "theorem main :\n    (¬ ∀ (a b c d : ℝ), a < b → c < d → ∀ g : MvPolynomial (Fin 2) ℝ,\n        ((∀ x y : ℝ, a ≤ x → x ≤ b → c ≤ y → y ≤ d → 0 ≤ MvPolynomial.eval ![x, y] g) ↔\n          Rep (fun t => 0 ≤ t) a b c d g)) ∧\n    (¬ ∀ (a b c d : ℝ), a < b → c < d → ∀ g : MvPolynomial (Fin 2) ℝ,\n        ((∀ x y : ℝ, a ≤ x → x ≤ b → c ≤ y → y ≤ d → 0 < MvPolynomial.eval ![x, y] g) ↔\n          Rep (fun t => 0 < t) a b c d g))",
+  "solution": {
+    "problem_id": "mo-376481",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182346",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:59.943428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:40Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-272806",
+  "title": "Erdös-Renyi Model with prescribed subgraph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272806",
+  "module": "OMAStatements.S_mo_272806",
+  "file": "statements/mo-272806.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the Erdös-Rényi model for random graphs there is a lot of results stating sharp phase transitions for the probability of a random graph to contain a fixed prescribed subgraph. \n\nIs there a model of Erdös-Renyi graphs, which do contain a fixed subgraph?",
+  "lean": "theorem main : ∀ {V : Type*} [Fintype V] (H : SimpleGraph V) (p : I),\n    ∃ P : Measure (SimpleGraph V),\n      IsProbabilityMeasure P ∧ (∀ᵐ G ∂P, H ≤ G) ∧\n      P.map (fun G => G.edgeSet \\ H.edgeSet) =\n        setBernoulli (Sym2.diagSetᶜ \\ H.edgeSet) p",
+  "solution": {
+    "problem_id": "mo-272806",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204052",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:51:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:51Z"
+}

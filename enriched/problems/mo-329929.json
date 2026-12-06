@@ -1,0 +1,36 @@
+{
+  "id": "mo-329929",
+  "title": "A variant to the Stokes system and Navier-Stokes equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/329929",
+  "module": "OMAStatements.S_mo_329929",
+  "file": "statements/mo-329929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-329929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The linearization of the Navier-Stokes equation (in a smooth bounded domain in dimensions 2 or 3) is the following non-stationary Stokes system\n$$v_t+\\nabla p=\\Delta v+f,~\\nabla\\cdot v=g,$$\nwhose $W_p^{2,1}$-estimates are well known due to the works of V.A. Solonnikov. \n\nA variant of the Stokes system might be \n$$v_t+c(x)\\nabla p=\\Delta v+f,~\\nabla\\cdot v=g,$$\nwhere the coefficient in front of the pressure $p$ depends also on space variable. I wonder if there is a name for the above variant. Does there exist the similar $W_p^{2,1}$-estimates as the standard Stokes system if we assume the coefficient $c(x)$ is sufficiently smooth?",
+  "lean": "theorem main : ∀ M : ℝ, 0 ≤ M → ∃ p : ℝ → ℝ → ℝ,\n    p 0 0 = 0 ∧\n    (∀ x y, HasDerivAt (fun z => p z y) (M+1) x ∧\n      HasDerivAt (fun z => p x z) 0 y ∧ (0 : ℝ)*(M+1) = 0) ∧\n    (∫ _ in (0 : ℝ)..1, |M+1|) > M",
+  "solution": {
+    "problem_id": "mo-329929",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203985",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:17.105441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:59Z"
+}

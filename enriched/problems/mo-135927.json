@@ -1,0 +1,37 @@
+{
+  "id": "mo-135927",
+  "title": "Min of a real-valued Fourier transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/135927",
+  "module": "OMAStatements.S_mo_135927",
+  "file": "statements/mo-135927.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a compact, convex, symmetric, $d$-dimensional body in $\\mathbb R^d$, and let $\\mu$ be a (necessarily) symmetric probability measure on $P$, so that \n$\\mu_P(x) = \\mu_P(-x)$, for all $x \\in \\mathbb R^d$. As a consequence, the Fourier transform \n$\\hat \\mu_P(\\xi) := \\int_{\\mathbb R^d} exp(2\\pi i \\langle \\xi \\cdot x \\rangle d \\mu$) is real-valued.\n\nAre there methods to find a $\\bf{global}$ minimum (it's ok if it's not necessarily unique) of the (real-valued) Fourier transform \n$\\hat \\mu_P(\\xi)$?\n\nNote. Of course, one can find conditions for local minima and then employ a brute-force comparison of all of them, but there are potentially infinitely many local minima. So I'm looking for something better than this. In other words, does the convexity of $P$ help us somehow?",
+  "lean": "theorem main : ∀ (d : ℕ) (P : Set (Space d))\n    (hcompact : IsCompact P) (hconvex : Convex ℝ P)\n    (hinterior : (interior P).Nonempty) (hsymm : ∀ x, x ∈ P ↔ -x ∈ P)\n    (μ : Measure (Space d)) [IsProbabilityMeasure μ] (hsupport : μ Pᶜ = 0)\n    (hreflect : Measure.map (fun x : Space d => -x) μ = μ),\n    ∃ ξ : Space d, ∀ η : Space d, transform μ ξ ≤ transform μ η",
+  "solution": {
+    "problem_id": "mo-135927",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204054",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:51:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:36Z"
+}

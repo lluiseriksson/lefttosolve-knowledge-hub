@@ -1,0 +1,37 @@
+{
+  "id": "mo-249566",
+  "title": "Concavity of a function implicitly defined by a polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249566",
+  "module": "OMAStatements.S_mo_249566",
+  "file": "statements/mo-249566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following system of $n$ equations:\n\n\\begin{equation}f_j^2 = x_j^2\\sum_{i=1}^n A_{ij} f_i \n\\tag{$\\star$}\n\\end{equation}\n\nwhere $A_{ij}\\geq 0$ are known constants and where $x_j>0$ for all $j$. I am interested in the concavity properties (log-concavity or quasi-concavity) of $f_j$ as a function of the vector $x$. In general, $f_j$ is not concave.\n\n Under what conditions on the $A_{ij}$'s is $f_j$ a log-concave or\n quasi-concave function of the vector $x$?\n\nA few observations:\n\n• The system has a trivial solution at $f=0$. Taking the square root on both sides of the equation, we can use Theorem 3 in this note to find that there is a unique non-trivial positive solution $f$ for a given $x$.\n\n• The same note shows that we can reach this solution by iterating on the mapping. Therefore, if we start with log-concave (for instance) functions and keep iterating we should converge to a log-concave solution if the mapping preserves log-concavity. Sadly, summation does not preserve log-concavity (or quasi-concavity).\n\n• By iterating on the mapping we get the following nested radicals structure\n$$f_j=x_j\\sqrt{\\sum_lA_{lj}x_l\\sqrt{\\sum_iA_{il}x_i\\sqrt{\\dots}}}$$\n\n• $f$ is …",
+  "lean": "theorem main :\n    (∀ x y F G : ℝ, 0 < x → 0 < y → 0 < F → 0 < G →\n      ((F ^ 2 = x ^ 2 * (2 * F + G) ∧ G ^ 2 = y ^ 2 * G) ↔\n        (G = y ^ 2 ∧ F = fSol (x, y)))) ∧\n    ¬ QuasiconcaveOn ℝ (Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ)) fSol",
+  "solution": {
+    "problem_id": "mo-249566",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182339",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:22Z"
+}

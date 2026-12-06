@@ -1,0 +1,36 @@
+{
+  "id": "mo-453931",
+  "title": "Functional continuity of eigenvalues?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453931",
+  "module": "OMAStatements.S_mo_453931",
+  "file": "statements/mo-453931.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453931.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have the following theorems!\n\nCorollary VI.1.6 [Bhatia: Matrix Analysis]: Let $a_j(t)$, where $1\\leq j \\leq n$ be continuous complex valued functions defined on an interval $I$. Then there exists continuous functions $\\alpha_1(t), \\ldots, \\alpha_n(t)$ such that for each $t \\in I$, these constitute the roots of the monic polynomial $z^n-a_1(t)z^{n-1}+\\cdots+(-1)^na_n(t)$.\n\nTheorem [Kato: Perturbation theory for linear operators]: Suppose $D \\subset \\mathbb{C}$, and that $A: D \\rightarrow M_n$ is a continuous function. If\n(1)- D is a real interval,\nor\n(2)- A(t) has only real eigenvalues\nthen there exist n eigenvalues (counted with algebraic multiplicities) of A(t) that can be parameterized as continuous functions $\\lambda_1(t), \\ldots, \\lambda_n(t)$ from D to $\\mathbb{C}$. In the second case, one can set $\\lambda_1(t) \\geq \\cdots \\geq \\lambda_n(t)$.\n\nThese two theorems imply that the eigenvalues of a matrix (whose entries are continuous functions of a real parameter) are continuous functions of the parameter. Also, the second theorem says that this continuity of eigenvalues is still there if the parameter is a complex number, and the matrix is Hermitian.\n\nLet $A = …",
+  "lean": "theorem main :\n    ∀ (T : Type) [TopologicalSpace T] (n : ℕ),\n      (∀ p : T → ℂ[X],\n        (∀ w : ℂ, Continuous (fun t => (p t).eval w)) →\n        (∀ t, ∃ r : Fin n → ℝ, p t = ∏ i, (X - C (r i : ℂ))) →\n        ∃ r : T → Fin n → ℝ, Continuous r ∧\n          (∀ t, Antitone (r t)) ∧ ∀ t, p t = ∏ i, (X - C (r t i : ℂ))) ∧\n      (∀ a : T → Matrix (Fin n) (Fin n) ℂ, Continuous a →\n        (∀ t, (a t).IsHermitian) →\n        ∃ r : T → Fin n → ℝ, Continuous r ∧\n          (∀ t, Antitone (r t)) ∧ ∀ t, (a t).charpoly = ∏ i, (X - C (r t i : ℂ)))",
+  "solution": {
+    "problem_id": "mo-453931",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203919",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:46Z"
+}

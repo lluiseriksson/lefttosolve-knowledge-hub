@@ -1,0 +1,36 @@
+{
+  "id": "mo-41499",
+  "title": "the first cohomotopy group of a P-adic solenoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/41499",
+  "module": "OMAStatements.S_mo_41499",
+  "file": "statements/mo-41499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-41499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Greetings.\n\nI have a problem concerning the definition of the first cohomotopy group of P-adic solenoid. In [1], E. Spanier defines group operation on the set of homotopy classes of maps from X to n-dimensional sphere S^n with the restriction that dim X should be strictly less than 2n-1. Now, dimension of a P-adic solenoid S_P is equal to 1, so pi^q(S_P) is defined for q > 1. However, S. Godlewski ([2]) talks about first cohomotopy groups of a P-solenoid in his article \"Homomorphisms of cohomotopy groups induced by fundamental classes\". In case n > 1 he shows how you can get homomorphisms between cohomotopy groups from fundamental classes. What I want to know is what about the case n=1.\n\nOf course, S^1 (considered as a subset of the set of complex numbers) is a topological group, so one can define group operation on the set of homotopy classes of maps [X,S^1] in the usual way by [f]+[g] := [f * g], for any space X (here f*g is defined by f*g(x) = f(x) * g(x), where the second '*' marks multiplication in the set of complex numbers). This is called the Bruschlinsky group.\n\nNow, there are 3 possibilities (I suppose):\n\n1) The restriction dim X < 2n-1 is unnessesary in the case n=1, …",
+  "lean": "theorem main :\n    ∃ G : ∀ (X : Type u) (t : TopologicalSpace X), CommGroup (@CircleClasses X t),\n      (∀ (X : Type u) [t : TopologicalSpace X],\n        letI := G X t\n        (∀ f g : C(X, Circle), classOf (f * g) = classOf f * classOf g) ∧\n        classOf (1 : C(X, Circle)) = 1 ∧\n        (∀ f : C(X, Circle), classOf f⁻¹ = (classOf f)⁻¹) ∧\n        (∀ (f g : C(X, Circle)) (w : C(X, CircleWedge)),\n          (wedgeLeft.comp w).Homotopic f → (wedgeRight.comp w).Homotopic g →\n          classOf (wedgeFold.comp w) = classOf f * classOf g)) ∧\n      (∀ (X Y : Type u) [tX : TopologicalSpace X] [tY : TopologicalSpace Y]\n        (k : C(X, Y)),\n        letI := G X tX\n        letI := G Y tY\n        ∃ pullback : CircleClasses Y →* CircleClasses X,\n          ∀ f : C(Y, Circle), pullback (classOf f) = classOf (f.comp k))",
+  "solution": {
+    "problem_id": "mo-41499",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204016",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:01Z"
+}

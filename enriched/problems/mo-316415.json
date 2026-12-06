@@ -1,0 +1,36 @@
+{
+  "id": "mo-316415",
+  "title": "Bernstein bound on the number of roots of a rectangular multivariable polynomial systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316415",
+  "module": "OMAStatements.S_mo_316415",
+  "file": "statements/mo-316415.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316415.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know what Bernstein's bound is on multivariate polynomial systems where there are more equations than unknowns. I have a \"generic\" zero-dimensional multivariable polynomial system with a set of sparse real coefficients: \n$$\n\\begin{pmatrix}\np_1(x_1,\\ldots,x_d)\\\\\n\\vdots \\\\\np_m(x_1,\\ldots,x_d)\n\\end{pmatrix} = 0,\n$$\nwhere $m>d$. When $m=d$, one can definitely bound the number of zeros by the mixed volume BKK-bound but I am not confident that the bound continues to hold in the $m>d$ (and if it does what the bound looks like). \n\nMy motivating polynomial system comes from the analysis of a truss/graph (with adjacency matrix $A = (a_{ij})$), and after some trigonometric identities I end up with the polynomial system:\n\n$$\n\\begin{aligned} \n\\sum_{j=2}^d a_{1j} x_j &= 0 \\\\\na_{i1}x_i + \\sum_{j=2}^d a_{ij}x_iy_j - \\sum_{j=2}^d a_{ij}x_jy_i & =0, \\quad 2\\leq i\\leq d, \\\\\nx_i^2+y_i^2 - 1 &=0, \\quad 2\\leq i\\leq d.\n\\end{aligned} \n$$\nHere, I have $2d-1$ equations and $2d-2$ variables. In a given truss problem, most of the $a_{ij}$'s are zero. Under the assumption that the graph is connected, then I imagine that it could be valid to drop one of the middle equations above. However, …",
+  "lean": "theorem main :\n    ∀ (a₁₂ a₁₃ a₂₁ a₂₂ a₂₃ a₃₁ a₃₂ a₃₃ x₂ x₃ y₂ y₃ : ℂ),\n      a₁₂ * a₂₃ * a₃₁ - a₁₃ * a₂₁ * a₃₂ ≠ 0 →\n      a₁₂ * x₂ + a₁₃ * x₃ = 0 →\n      a₂₁ * x₂ + (a₂₂ * x₂ * y₂ + a₂₃ * x₂ * y₃) - (a₂₂ * x₂ * y₂ + a₂₃ * x₃ * y₂) = 0 →\n      a₃₁ * x₃ + (a₃₂ * x₃ * y₂ + a₃₃ * x₃ * y₃) - (a₃₂ * x₂ * y₃ + a₃₃ * x₃ * y₃) = 0 →\n      x₂ ^ 2 + y₂ ^ 2 - 1 = 0 →\n      x₃ ^ 2 + y₃ ^ 2 - 1 = 0 →\n        x₂ = 0 ∧ ¬ (x₂ ≠ 0 ∧ x₃ ≠ 0 ∧ y₂ ≠ 0 ∧ y₃ ≠ 0)",
+  "solution": {
+    "problem_id": "mo-316415",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182710",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:51:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:04Z"
+}

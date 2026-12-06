@@ -1,0 +1,37 @@
+{
+  "id": "mo-392819",
+  "title": "Convergence of random operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392819",
+  "module": "OMAStatements.S_mo_392819",
+  "file": "statements/mo-392819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm a statistician not versed in functional analysis and operator theory. I wish that I might not find a wrong place for my question. All my questions are trivial in the scalar time series case, but the difficulty arises due to the infinite-dimensional functional(operator) setting. Any tiny or partial comment and insight would be enormously appreciated.\n\nI consider a functional time series $(f_t)_{t=1}^{T}$ taking values in an infinite-dimensional separable Hilbert space $H$, specified by $f_t=Af_{t-1}+\\varepsilon_t$, where $A$ is a Hilbert-Schmidt operator whose operator norm $\\Vert A\\Vert_{\n\\infty}$ is less than 1 so that $(f_t)_{t=1}^{T}$ is stationary.\n\nThen, I think of the variance operator $\\Sigma_f = \\mathbb{E}(f_t\\otimes f_t)$ of the time series, where $\\otimes$ denotes the tensor product in $H$. Then, it is well-known that $\\Sigma_f$ is a self-adjoint and trace-class operator, and it admits the spectral representation: $\\Sigma_f = \\sum_{i=1}^{\\infty}\\lambda_i(v_i\\otimes v_i)$, where $(\\lambda_i,v_i)_{i=1}^{\\infty}$ is the eigenvalue and (orthonormalized) eigenfunction pairs of $\\Sigma_f$, and $\\lambda_i \\downarrow 0$ as $i \\rightarrow \\infty$.\n\nThus, $\\Sigma_f^{-1}$ is an …",
+  "lean": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (H : Type) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]\n    [CompleteSpace H] (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (A S : H →L[𝕜] H) (Ah St : ℕ → Ω → (H →L[𝕜] H)),\n    ‖A‖ < 1 →\n    (∀ ε : ℝ, 0 < ε → Tendsto (fun T => μ {ω | ε ≤ ‖Ah T ω - A‖}) atTop (𝓝 0)) →\n    (∀ ε : ℝ, 0 < ε → Tendsto (fun T => μ {ω | ε ≤\n        ‖S - St T ω + A * S * ContinuousLinearMap.adjoint A\n          - Ah T ω * St T ω * ContinuousLinearMap.adjoint (Ah T ω)‖}) atTop (𝓝 0)) →\n    ∀ ε : ℝ, 0 < ε → Tendsto (fun T => μ {ω | ε ≤ ‖S - St T ω‖}) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-392819",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203989",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:16.572549+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:59:01Z"
+}

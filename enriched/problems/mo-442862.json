@@ -1,0 +1,36 @@
+{
+  "id": "mo-442862",
+  "title": "Parallel Jacobi fields in a Hadamard manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442862",
+  "module": "OMAStatements.S_mo_442862",
+  "file": "statements/mo-442862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a Hadamard manifold and let $c: \\mathbb{R}\\rightarrow M$ be a geodesic. A Jacobi field $Y$ along $c$ is called parallel if $Y'(t) = 0$ for every $t\\in \\mathbb{R}$. If we assume that $M$ is cocompact (i.e. there exists a compact subset $K$ of $M$ such that for any $p\\in M$ there is an isometry $\\varphi$ of $M$ such that $\\varphi(p)\\in K$) does it then hold that if $Y$ is a Jacobi field along $c$ such that $Y'(t) = 0$ for every $t\\geq 0$, then $Y'(t) = 0$ for every $t\\in \\mathbb{R}$?",
+  "lean": "theorem main : ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (Y V : ℝ → E), (∀ t, HasDerivAt Y (V t) t) →\n    (∀ t, HasDerivAt V 0 t) → (∀ t, 0 ≤ t → V t = 0) →\n    (∀ t, V t = 0) ∧ (∀ s t, Y s = Y t)",
+  "solution": {
+    "problem_id": "mo-442862",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203981",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:17.178088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:23Z"
+}

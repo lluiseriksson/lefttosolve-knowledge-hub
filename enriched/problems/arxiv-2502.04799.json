@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.04799",
+  "title": "A Regularized Newton Method for Nonconvex Optimization with Global and Local Complexity Guarantees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.04799",
+  "module": "OMAStatements.S_arxiv_2502_04799",
+  "file": "statements/arxiv-2502.04799.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.04799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Whether a parameter-free algorithm of this type can simultaneously achieve optimal global complexity and quadratic local convergence remains an open question.\n\nFinding an $ε$-stationary point of a nonconvex function with a Lipschitz continuous Hessian is a central problem in optimization. Regularized Newton methods are a classical tool and have been studied extensively, yet they still face a trade-off between global and local convergence. Whether a parameter-free algorithm of this type can simultaneously achieve optimal global complexity and quadratic local convergence remains an open question. To bridge this long-standing gap, we propose a new class of regularizers constructed from the current and previous gradients, and leverage the conjugate gradient approach with a negative curvature monitor to solve the regularized Newton equation. The proposed algorithm is adaptive, requiring no prior knowledge of the Hessian Lipschitz constant, and achieves a global complexity of $O(ε^{-3/2})$ in terms of the second-order oracle calls, and $\\tilde{O}(ε^{-7/4})$ for Hessian-vector products, respectively. When the iterates converge to a point where the Hessian is positive definite, the method exhibits quadratic local convergence. Preliminary numerical results, including training the physics-informed neural networks, illustrate the competitiveness of our algorithm.",
+  "lean": "theorem main : ∀ (a : ℝ) (b : ℕ → ℝ) (k : ℕ),\n    3 ≤ a → (∀ j, 0 < b j) → (∀ j, 2 * b (j + 1) ≤ a * b j) → 0 < k →\n    (∑ j ∈ Finset.range k, Real.log (Real.log (a * b j / b (j + 1)))) ≤\n      (Real.log (b 0 / b k)) / Real.log a + (k : ℝ) * Real.log (Real.log a)",
+  "solution": {
+    "problem_id": "arxiv-2502.04799",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203971",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:17.110276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:06Z"
+}

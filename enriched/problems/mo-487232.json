@@ -1,0 +1,36 @@
+{
+  "id": "mo-487232",
+  "title": "Is the graph of a $W^{1,2}$-function path-connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/487232",
+  "module": "OMAStatements.S_mo_487232",
+  "file": "statements/mo-487232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u:\\mathbb{R}^n\\to\\mathbb{R}$ be a function in $W^{1,2}$ and let $u^*(x)=\\lim_{r\\to 0} \\frac{1}{\\omega_n r^n} \\int_{B_r(x)} u(y) dy$ be the fine representative of $u$. From Evans-Gariepy Theorem 4.19 we know that $u^*$ is well defined outside of a set $E$ with $\\operatorname{Cap}_2(E)=0$ and is 2-quasicontinuous.\n\nMy question:\nIs it true that $\\operatorname{graph}(u^*)$ is path connected in $\\mathbb{R}^{n+1}$?\n\nI gave it some thoughts but I cannot figure out how to use the 2-quasicontinuity in any fruitful way.",
+  "lean": "theorem main : ∀ (n : ℕ) (u : EuclideanSpace ℝ (Fin n) → ℝ), Continuous u →\n    IsPathConnected {p : EuclideanSpace ℝ (Fin n) × ℝ | p.2 = u p.1}",
+  "solution": {
+    "problem_id": "mo-487232",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203988",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:16.611094+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:58:26Z"
+}
