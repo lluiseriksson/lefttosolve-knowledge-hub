@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2004.14497",
+  "title": "Towards optimal doubly robust estimation of heterogeneous causal effects",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2004.14497",
+  "module": "OMAStatements.S_arxiv_2004_14497",
+  "file": "statements/arxiv-2004.14497.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2004.14497.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These are the weakest conditions currently found in the literature, and we conjecture that they are minimal in a minimax sense.\n\nHeterogeneous effect estimation plays a crucial role in causal inference, with applications across medicine and social science. Many methods for estimating conditional average treatment effects (CATEs) have been proposed in recent years, but there are important theoretical gaps in understanding if and when such methods are optimal. This is especially true when the CATE has nontrivial structure (e.g., smoothness or sparsity). Our work contributes in several main ways. First, we study a two-stage doubly robust CATE estimator and give a generic model-free error bound, which, despite its generality, yields sharper results than those in the current literature. We apply the bound to derive error rates in nonparametric models with smoothness or sparsity, and give sufficient conditions for oracle efficiency. Underlying our error bound is a general oracle inequality for regression with estimated or imputed outcomes, which is of independent interest; this is the second main contribution. The third contribution is aimed at understanding the fundamental statistical limits of CATE estimation. To that end, we propose and study a local polynomial adaptation of double-residual regression. We show that this estimator …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (c : ℕ → ℝ)\n    (w u v : (n : ℕ) → Ω → Fin n → ℝ) (p q : ℝ),\n    p.HolderConjugate q →\n    bigOProb μ (fun n ω => weightMass (w n ω)) (fun n _ => c n) →\n    bigOProb μ\n      (fun n ω => ∑ i, w n ω i * (u n ω i * v n ω i))\n      (fun n ω => c n * weightedNorm (w n ω) (u n ω) p *\n        weightedNorm (w n ω) (v n ω) q)",
+  "solution": {
+    "problem_id": "arxiv-2004.14497",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206624",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:05.985366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-218180",
+  "title": "About optimizing a convex function on a hypercube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218180",
+  "module": "OMAStatements.S_mo_218180",
+  "file": "statements/mo-218180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a real valued convex function $g$ on $[-1,1]^n$, let $f$ be the restriction of it on the hypercube $\\{-1,1\\}^n$. I want to find a vertex on the hypercube $\\{-1,1\\}^n$ on which either (1) $f$ minimizes or (2) $f < c$ for some some constant $c$. \n\n• Is this kind of a question known to be doable in deterministic $poly(n)$ time? \n\nI would be happy to be pointed out to any relevant literature in this direction which might help. \n\nThe typical kind of $g$ that I need are roughly of the form, $g (x) = SpectralNorm (A + x_1M_! + x_2M_2 +..+x_nM_n)$ where $x \\in [-1,1]^n$. Where $A$ and $M$s are symmetric matrices of dimension $2n$ with entries in $\\{0,1,-1\\}$ and the $M$ matrices are simultaneously diagonalizable. \n\nAny advice specific to such functions would be greatly appreciated.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ v : Fin n → Bool, ConvexOn ℝ Set.univ (objective v) ∧\n      ∀ w, objective v (vertex w) = if w = v then 0 else 2) ∧\n    (∀ t : QueryTree (Fin n → Bool), (∀ v, t.run v = v) →\n      2^n - 1 ≤ t.misses.1.length)",
+  "solution": {
+    "problem_id": "mo-218180",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205418",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:02Z"
+}

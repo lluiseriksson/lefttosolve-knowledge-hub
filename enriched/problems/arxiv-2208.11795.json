@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2208.11795",
+  "title": "Harmonic balls in Liouville quantum gravity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2208.11795",
+  "module": "OMAStatements.S_arxiv_2208_11795",
+  "file": "statements/arxiv-2208.11795.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2208.11795.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that LQG harmonic balls are the scaling limit of internal diffusion limited aggregation (IDLA) on random planar maps.\n\nHarmonic balls are domains which satisfy the mean-value property for harmonic functions. We establish the existence and uniqueness of harmonic balls on Liouville quantum gravity (LQG) surfaces using the obstacle problem formulation of Hele-Shaw flow. We show that LQG harmonic balls are neither Lipschitz domains nor LQG metric balls, and that the boundaries of their complementary connected components are Jordan curves. We conjecture that LQG harmonic balls are the scaling limit of internal diffusion limited aggregation (IDLA) on random planar maps. In a companion paper, we prove this in the special case of mated-CRT maps.",
+  "lean": "theorem main :\n    ∀ {X : Type*} [TopologicalSpace X] [MeasurableSpace X]\n      (μ : Measure X) [μ.IsOpenPosMeasure] (U V : Set X),\n    interior (closure U) = U → interior (closure V) = V →\n    μ (U \\ V) = 0 → μ (V \\ U) = 0 → U = V",
+  "solution": {
+    "problem_id": "arxiv-2208.11795",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19045#proofs/arxiv-2208.11795.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:04.649244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:23Z"
+}

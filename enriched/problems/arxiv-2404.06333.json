@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.06333",
+  "title": "On the 576-fold periodicity of the spectrum SQFT: The proof of the lower bound via the Anderson duality pairing",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.06333",
+  "module": "OMAStatements.S_arxiv_2404_06333",
+  "file": "statements/arxiv-2404.06333.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.06333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate the problem as follows: we assume a spectrum $\\mathrm{SQFT}$ with some conditions, suggest from physical considerations about the classifying spectrum for two-dimensional $\\mathcal{N}=(0,1)$-supersymmetric quantum field theories, and show that the periodicity of $\\mathrm{SQFT}$ is no less than 576.\n\nWe are aimed at giving a differential geometric, and accordingly physical, explanation of the 576-periodicity of TMF. In this paper, we settle the problem of giving the lower bound 576. We formulate the problem as follows: we assume a spectrum $\\mathrm{SQFT}$ with some conditions, suggest from physical considerations about the classifying spectrum for two-dimensional $\\mathcal{N}=(0,1)$-supersymmetric quantum field theories, and show that the periodicity of $\\mathrm{SQFT}$ is no less than 576. The main tool for the proof is the analogue of the Anderson duality pairing introduced by the second-named author and Tachikawa. We do not rely on the Segal-Stolz-Teichner conjecture, so in particular we do not use any comparison map with TMF.",
+  "lean": "theorem main : ∀ (Δ : LaurentSeries ℚ) (k : ℤ) (a : PowerSeries ℚ), Δ ≠ 0 →\n    let ι := HahnSeries.ofPowerSeries ℤ ℚ\n    let C := ι.comp PowerSeries.C\n    (C (1 / 2) * Δ * C (k : ℚ) * Δ ^ (-16 : ℤ) *\n      ι (PowerSeries.C (1 / 12) + PowerSeries.X * a) * C 8 * Δ ^ (15 : ℤ)).coeff 0 =\n      (k : ℚ) / 3",
+  "solution": {
+    "problem_id": "arxiv-2404.06333",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19047#proofs/arxiv-2404.06333.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:12.501044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:46:52Z"
+}

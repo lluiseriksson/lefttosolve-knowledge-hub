@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.11947",
+  "title": "Zeros of Gaussian power series, Hardy spaces and determinantal point processes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.11947",
+  "module": "OMAStatements.S_arxiv_2103_11947",
+  "file": "statements/arxiv-2103.11947.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.11947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The study of the zeros of the general random series $f(z)$ where the restriction of independence is relaxed upon the random variables $(ξ_n)$ is an important open problem.\n\nGiven a sequence $(ξ_n)$ of standard i.i.d complex Gaussian random variables, Peres and Virág (in the paper ``Zeros of the i.i.d. Gaussian power series: a conformally invariant determinantal process'' {\\it Acta Math.} (2005) 194, 1-35) discovered the striking fact that the zeros of the random power series $f(z) = \\sum_{n=1}^\\infty ξ_n z^{n-1}$ in the complex unit disc $\\mathbb{D}$ constitute a determinantal point process. The study of the zeros of the general random series $f(z)$ where the restriction of independence is relaxed upon the random variables $(ξ_n)$ is an important open problem. This paper proves that if $(ξ_n)$ is an infinite sequence of complex Gaussian random variables such that their covariance matrix is invertible and its inverse is a Toeplitz matrix, then the zero set of $f(z)$ constitutes a determinantal point process with the same distribution as the case of i.i.d variables studied by Peres and Virág. The arguments are based on some interplays between Hardy spaces and reproducing kernels. Illustrative examples are constructed from classical Toeplitz matrices and the classical fractional Gaussian noise.",
+  "lean": "theorem main : ∀ q θ : ℝ, |q| < 1 →\n    (∑' n : ℤ, spectralTerm q θ n) =\n      (1 - (q : ℂ) ^ 2) / (1 - 2 * q * (Real.cos (2 * Real.pi * θ) : ℂ) + (q : ℂ) ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-2103.11947",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206579",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:28.489003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:13Z"
+}

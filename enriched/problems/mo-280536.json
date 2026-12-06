@@ -1,0 +1,36 @@
+{
+  "id": "mo-280536",
+  "title": "Unboundedness of number of solutions of intersection of bivariate polynomial with graph of function from an o-minimal structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280536",
+  "module": "OMAStatements.S_mo_280536",
+  "file": "statements/mo-280536.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280536.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand a construction sketched in the paper by Gwozdziewicz, Kurdyka and Parusinski in the Proceedings of the AMS 1999 (paper here) and I'd like to request some help. The construction begins at the end of penultimate page of the text of the paper and goes on till the very end.\n\nAs can be inferred from the title, the paper is about the number of solutions of a bi-variate non-zero polynomial $P(x, y)$ of degree $d$ on the graph of $y = e^x + \\sin{x}$. They prove that this is not greater than $2(d + 2)^{12}$. They then discuss a consequence of this result to o-minimal structures. In the discussion, they prove the following result.\n\nFor analytic $f: (a, \\infty) \\to \\mathbb{R}$, let $A(d)$ denote the number of isolated solutions to the system $P(x, y) = 0, y = f(x), x > a.$\n\nIf we are given a sequence $\\mathbb{N} \\ni d \\to a(d) \\in \\mathbb{N}$, then there exists an analytic function $f : (a, \\infty) \\to \\mathbb{R}$, subanalytic at infinity, and an increasing sequence $k \\to d_k$ of integers such that $$a(d_k) \\le A(d_k),$$ for all $k \\in \\mathbb{N}$.\n\nThey sketch the idea of the construction in the paper, and it is not clear to me. I will type their construction …",
+  "lean": "theorem main : ∀ a : ℕ → ℕ,\n    ∃ (b : ℕ → ℕ) (ε η : ℕ → ℝ) (p : ℕ → Polynomial ℝ),\n      StrictMono b ∧\n      (∀ k, 0 < ε k ∧ 0 < η k) ∧\n      (∀ k, ∀ j ∈ (p k).support, b k < j ∧ j ≤ b (k + 1)) ∧\n      (∀ k, ∑ j ∈ (p k).support, |(p k).coeff j| ≤ ε k) ∧\n      (∀ (k : ℕ) (r : ℝ → ℝ), ContinuousOn r (Ioo 0 1) →\n        (∀ t ∈ Ioo 0 1, |r t| ≤ η k) →\n        (a (4 * b k) : ℕ∞) ≤ {t ∈ Ioo (0 : ℝ) 1 | (p k).eval t + r t = 0}.encard) ∧\n      Summable ε ∧\n      (∀ n, (∑' j : ℕ, ε (n + 1 + j)) < η n)",
+  "solution": {
+    "problem_id": "mo-280536",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206508",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:46:42Z"
+}

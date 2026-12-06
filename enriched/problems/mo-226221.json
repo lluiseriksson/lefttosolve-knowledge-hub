@@ -1,0 +1,36 @@
+{
+  "id": "mo-226221",
+  "title": "Commutative noetherian domains with large fixed rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/226221",
+  "module": "OMAStatements.S_mo_226221",
+  "file": "statements/mo-226221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative domain and let $\\theta$ be a ring automorphism of $R$. The fixed ring of $\\theta$ is defined by $R^{\\theta}:=\\{r \\in R: \\ \\theta(r)=r \\}.$ An ideal $I$ of $R$ is called invariant if $\\theta(I)=I$. We say that $R$ has a large fixed ring if $I \\cap R^{\\theta} \\neq (0)$ for all non-zero invariant ideals of $R$.\nQuestion: Is there any (partial) characterization of commutative noetherian domains that have large fixed rings for all their infinite order automorphisms?\n\nI should add that if $R$ is a commutative domain and $\\theta$ is an automorphism of finite order of $R$ such that the order of $\\theta$ is a non-zero element of $R,$ then $R$ has a large fixed ring (a trivial consequence of the Bergman-Isaac theorem).",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R],\n    (∀ u : Rˣ, ∃ n : ℕ, 0 < n ∧ u ^ n = 1) →\n    ∀ σ : R ≃+* R, Large σ",
+  "solution": {
+    "problem_id": "mo-226221",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206519",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:46:57Z"
+}

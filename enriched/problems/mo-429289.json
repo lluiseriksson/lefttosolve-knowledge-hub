@@ -1,0 +1,37 @@
+{
+  "id": "mo-429289",
+  "title": "Recover cyclotomic integer with bounded coefficients from its known associate",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429289",
+  "module": "OMAStatements.S_mo_429289",
+  "file": "statements/mo-429289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that two cyclotomic integers are called associated if their ratio is a unit in the corresponding ring of cyclotomic integers.\n\nWe will view cyclotomic integers as polynomials (of degree $<\\varphi(n)$) with integer coefficients modulo the cyclotomic polynomial $\\Phi_n(x)$.\n\nQ: Given a cyclotomic integer $p(x)$ modulo $\\Phi_n(x)$, how to find all its associated cyclotomic integers $q(x)$ that have bounded coefficients?\n\nParticularly interesting cases:\n\n• $q(x)$ has coefficients from $\\{0,1\\}$;\n\n• $q(x)$ has nonnegative coefficients summing to a given integer $s$.\n\nRemark. A naive approach would be generating all polynomials $r(x)$ with bounded integer coefficients of degree at most $\\varphi(n)-1$ (there is a finite number of them) and checking if $r(x)/p(x)$ is a unit, however it's hardly feasible for large $n$. I hope it's possible to somehow exploit the structure of units to recover the required polynomials $q(x)$ more efficiently.",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (p q : CycloInt n), p ≠ 0 →\n    let b := AdjoinRoot.powerBasisAux' (cyclotomic.monic n ℤ)\n    let P := Algebra.leftMulMatrix b p\n    let Q := Algebra.leftMulMatrix b q\n    Associated p q ↔\n      (∀ i, P.det ∣ (P.adjugate *ᵥ b.repr q) i) ∧ Q.det.natAbs = P.det.natAbs",
+  "solution": {
+    "problem_id": "mo-429289",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206462",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:30.233481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:10Z"
+}

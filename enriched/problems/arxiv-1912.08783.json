@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.08783",
+  "title": "Remarks on the derived center of small quantum groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.08783",
+  "module": "OMAStatements.S_arxiv_1912_08783",
+  "file": "statements/arxiv-1912.08783.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.08783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on the triviality of this action for $\\mathfrak{g} = \\mathfrak{sl}_2, \\mathfrak{sl}_3, \\mathfrak{sl}_4$, we conjecture that, in finite type A, central elements of the small quantum group $\\mathsf{u}_q(\\mathfrak{sl}_n)$ arise as the restriction of central elements in the big quantum group $\\mathsf{U}_q(\\mathfrak{sl}_n)$.\n\nLet $\\mathsf{u}_q(\\mathfrak{g})$ be the small quantum group associated with a complex semisimple Lie algebra $\\mathfrak{g}$ and a primitive root of unity q, satisfying certain restrictions. We establish the equivalence between three different actions of $\\mathfrak{g}$ on the center of $\\mathsf{u}_q(\\mathfrak{g})$ and on the higher derived center of $\\mathsf{u}_q(\\mathfrak{g})$. Based on the triviality of this action for $\\mathfrak{g} = \\mathfrak{sl}_2, \\mathfrak{sl}_3, \\mathfrak{sl}_4$, we conjecture that, in finite type A, central elements of the small quantum group $\\mathsf{u}_q(\\mathfrak{sl}_n)$ arise as the restriction of central elements in the big quantum group $\\mathsf{U}_q(\\mathfrak{sl}_n)$. We also study the role of an ideal $\\mathsf{z}_{\\mathrm{Hig}}$ known as the Higman ideal in the center of $\\mathsf{u}_q(\\mathfrak{g})$. We show that it coincides with the intersection of the Harish-Chandra center and its Fourier transform, and compute the dimension of $\\mathsf{z}_{\\mathrm{Hig}}$ in type A. As …",
+  "lean": "theorem main :\n    ∀ {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H] (z : H),\n    (∀ h, adjointAction (k := k) h z = (counit (R := k) h) • z) ↔\n      z ∈ Set.center H",
+  "solution": {
+    "problem_id": "arxiv-1912.08783",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206516",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:03Z"
+}

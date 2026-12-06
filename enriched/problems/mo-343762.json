@@ -1,0 +1,36 @@
+{
+  "id": "mo-343762",
+  "title": "Topology: what defines (non-trivial) paths as being the same trace (curve)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343762",
+  "module": "OMAStatements.S_mo_343762",
+  "file": "statements/mo-343762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this originally at MathSE but haven't had any feedback and hope for better luck here.\n\nI think I know the answer but can't prove it. \n\nAssume that $Y$ is a Hausdorff space and firstly that $p, q$ are simple (= continuous injective) paths mapping $I = [0, 1] \\to Y$. The idea that they represent the same trace or curve at least requires that that the images $p(I) = q(I)$ and that $p(0) = q(0) = y_1; p(1) = q(1) = y_2$\n\nThen it follows that $p, q$ are homeomorphisms onto $p(I) = q(I)$, that there exists $\\phi: I \\to I$ defined by $\\phi(x) = q^{-1}(p(x))$, a homeomorphism, and then $p = q \\circ \\phi$.\n\nIf $p, q$ are not simple, then they are not injective and the above argument fails. They are however equivalent to regular paths (see for example this MathSE question), i.e. paths which are not constant on any non-trivial closed interval but which may self-intersect. So, if I could answer the question for regular paths that would do it.\n\nIt isn't immediately obvious what would define regular paths $p, q$ as being the same curve. One could define them to be the same based on the existence of $\\phi$ as above, which clearly encompasses the simple case, but this is not intuitively …",
+  "lean": "theorem main :\n    ∃ p q : C(I, ℝ), RegularPath p ∧ RegularPath q ∧\n      p 0 = q 0 ∧ p 1 = q 1 ∧ Set.range p = Set.range q ∧\n      (∀ y, Nonempty ({t : I // p t = y} ≃ {t : I // q t = y})) ∧\n      OrderedVisits p q ∧ OrderedVisits q p ∧\n      ¬ ∃ e : I ≃ₜ I, StrictMono e ∧ ∀ t, p t = q (e t)",
+  "solution": {
+    "problem_id": "mo-343762",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206453",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:30.100638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:08Z"
+}

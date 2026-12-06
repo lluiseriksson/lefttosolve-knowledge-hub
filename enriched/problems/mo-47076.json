@@ -1,0 +1,36 @@
+{
+  "id": "mo-47076",
+  "title": "A matrix minimisation problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/47076",
+  "module": "OMAStatements.S_mo_47076",
+  "file": "statements/mo-47076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Feel free to edit the title!\n\nSuppose A is a C*-algebra and $a,b\\in A$ are self-adjoint. I'd be very happy with A being just $n\\times n$ matrices.\n\n Question: If there are $t\\in\\mathbb R$ and $\\lambda\\in\\mathbb C$ with $|\\lambda|=1$ such that $\\cosh(t)(a^2+b^2)+\\sinh(t)(\\lambda ab+\\overline\\lambda ba)$ is a contraction, then it's possible to choose $\\lambda=\\pm1$ and still have a contraction (maybe for a different value of $t$).\n\nThere's obviously something in the background to do with hyperbolic metrics etc. etc. but I can't see how to leverage any general theory. So I've asked the question in a simple, clean way, but in a way which is maybe lacking context. The hope is that because a and b are self-adjoint, it should be enough to choose $\\lambda$ real (i.e. self-adjoint) but I've no idea if this is true...",
+  "lean": "theorem main : ∀ (A : Type) [NonUnitalCStarAlgebra A] (a b : A),\n    IsSelfAdjoint a → IsSelfAdjoint b →\n    (∃ (t : ℝ) (w : ℂ), ‖w‖ = 1 ∧ ‖expression a b t w‖ ≤ 1) →\n    ∃ (t : ℝ) (w : ℂ), (w=1 ∨ w= -1) ∧ ‖expression a b t w‖ ≤ 1",
+  "solution": {
+    "problem_id": "mo-47076",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206468",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:23.22586+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:27Z"
+}

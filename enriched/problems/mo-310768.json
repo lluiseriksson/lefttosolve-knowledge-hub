@@ -1,0 +1,37 @@
+{
+  "id": "mo-310768",
+  "title": "If two group actions lead to the same orbifold, are they conjugate?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/310768",
+  "module": "OMAStatements.S_mo_310768",
+  "file": "statements/mo-310768.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In The Geometry and Topology of Three-Manifolds, Thurston says: \"In these examples, it was not hard to construct the quotient space from the group action. In order to go in the opposite direction, we need to know not only the quotient space, but also the singular locus and appropriate data concerning the local behavior of the group action above the singular locus.\"\n\nThus, I gather that the purpose of an orbifold is to \"remember\" the group action that gave rise to it. Here is my question: Suppose $M$ is a simply connected smooth manifold, and $\\Gamma, \\Lambda$ are properly discontinuous subgroups of $\\mathrm{Diff}(M)$. If the orbifolds $M/\\Gamma$ and $M/\\Lambda$ are diffeomorphic (as orbifolds), are $\\Gamma$ and $\\Lambda$ conjugate subgroups of $\\mathrm{Diff}(M)$? I would greatly appreciate confirmation that this is true, and references that talk about it in user-friendly detail.\n\nNotes:\n\n(1) Let $\\pi_1\\colon M \\to M/\\Gamma$ and $\\pi_2\\colon M \\to M/\\Lambda$ be the projections. To answer the above question, it suffices to show that an orbifold diffeomorphism $f\\colon M/\\Gamma \\to M/\\Lambda$ must lift to a diffeomorphism $\\tilde{f}\\colon M \\to M$ such that $\\pi_2\\circ\\tilde{f} = …",
+  "lean": "theorem main : ∀ {E M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ,E) ∞ M] [T2Space M] [SimplyConnectedSpace M] [LocallyPathConnectedSpace M] [TopologicalSpace P] [ChartedSpace E P] (G H : Subgroup (Equiv.Perm M)) (gs : ∀ g : G, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ (g.val : M → M)) (hs : ∀ h : H, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ (h.val : M → M)) (a b : Anchor (E := E) (M := M) P) (L : G →* Homeomorph P P) (R : H →* Homeomorph P P), (∀ g x, a.map (L g x) = g.val (a.map x)) → (∀ g x, b.map (L g x) = b.map x) → (∀ h x, a.map (R h x) = a.map x) → (∀ h x, b.map (R h x) = h.val (b.map x)) → (∀ g h x, L g (R h x) = R h (L g x)) → (∀ x y, b.map x = b.map y → ∃! g, L g x = y) → (∀ x y, a.map x = a.map y → ∃! h, R h x = y) → ∃ F : Diffeomorph 𝓘(ℝ,E) 𝓘(ℝ,E) M M ∞, ∀ k : Equiv.Perm M, k ∈ H ↔ F.toEquiv.trans (k.trans F.toEquiv.symm) ∈ G",
+  "solution": {
+    "problem_id": "mo-310768",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206474",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:25.234049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:17Z"
+}

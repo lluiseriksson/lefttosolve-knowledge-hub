@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2009.07614",
+  "title": "On the $K_4$ group of modular curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2009.07614",
+  "module": "OMAStatements.S_arxiv_2009_07614",
+  "file": "statements/arxiv-2009.07614.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2009.07614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on numerical computations and on results of Wang, we conjecture that these elements are proportional to the Beilinson elements defined via Eisenstein symbols.\n\nWe construct elements in the $K_4$ group of modular curves using the polylogarithmic complexes of weight 3 defined by Goncharov and De Jeu. The construction is uniform in the level and relies on new modular units arising as cross-ratios of division values of the Weierstrass $\\wp$ function. These units provide explicit triangulations of the $3$-term relations in $K_2$, which in turn give rise to elements in $K_4$. Based on numerical computations and on results of Wang, we conjecture that these elements are proportional to the Beilinson elements defined via Eisenstein symbols.",
+  "lean": "theorem main : ∀ {G V : Type*} [AddCommGroup G] [Fintype G] [AddCommGroup V] [Module ℚ V]\n    (g : G → V), (∀ x, g (-x) = g x) → ∀ (y z : G),\n    ∑ x : G, phi g x y z = 0",
+  "solution": {
+    "problem_id": "arxiv-2009.07614",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19884#proofs/arxiv-2009.07614.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:28:00.380605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:16Z"
+}

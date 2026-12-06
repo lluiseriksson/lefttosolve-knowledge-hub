@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1807.07929",
+  "title": "Cocompact Lattices in Locally Pro-$p$-complete Rank 2 Kac-Moody Groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1807.07929",
+  "module": "OMAStatements.S_arxiv_1807_07929",
+  "file": "statements/arxiv-1807.07929.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1807.07929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This statement is still an open question for the Caprace-Rémy-Ronan completion.\n\nWe initiate an investigation of lattices in a new class of locally compact groups, so called locally pro-$p$-complete Kac-Moody groups. We discover that in rank 2 their cocompact lattices are particularly well-behaved: under mild assumptions, a cocompact lattice in this completion contains no elements of order $p$. This statement is still an open question for the Caprace-Rémy-Ronan completion. Using this, modulo results of Capdeboscq and Thomas, we classify edge-transitive cocompact lattices and describe a cocompact lattice of minimal covolume.",
+  "lean": "theorem main :\n    ∀ {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [LocallyCompactSpace G] [T2Space G] (Γ : Subgroup G) [DiscreteTopology Γ]\n    [CompactSpace (G ⧸ Γ)] (u : Γ),\n    IsClosed (conjugatesOf (u : G))",
+  "solution": {
+    "problem_id": "arxiv-1807.07929",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19730#proofs/arxiv-1807.07929.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:35.460388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:41Z"
+}

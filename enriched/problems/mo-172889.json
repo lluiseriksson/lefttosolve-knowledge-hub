@@ -1,0 +1,36 @@
+{
+  "id": "mo-172889",
+  "title": "Universal ribbon category of ribbon graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/172889",
+  "module": "OMAStatements.S_mo_172889",
+  "file": "statements/mo-172889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm skimming through Turaev's \"Quantum invariants of knots and 3-manifolds\". One of the main results is Theorem 2.5. In my opinion, this Theorem is conceptually half-baked: 1) The ribbon structure on $\\mathrm{Rib}_\\mathcal{V}$ is not used. 2) We don't need a ribbon structure on $\\mathcal{V}$ in order to describe functors on $\\mathrm{Rib}_\\mathcal{V}$. Therefore, I propose the following generalization:\n\nTheorem(?). Let $\\mathcal{V}$ be a small strict monoidal category with duality. Then the category of $\\mathcal{V}$-colored ribbon graphs $\\mathrm{Rib}_\\mathcal{V}$ is a strict ribbon category and $i : \\mathcal{V} \\to \\mathrm{Rib}_\\mathcal{V}$, $V \\mapsto (V,+)$, $f \\mapsto$ (a coupon colored by $f$) is a morphism of strict monoidal categories with duality. It is universal: If $\\mathcal{C}$ is any strict ribbon category and $F : \\mathcal{V} \\to \\mathcal{C}$ is a morphism of strict monoidal categories with duality, then there is a unique morphism of strict ribbon categories $\\overline{F} : \\mathrm{Rib}_\\mathcal{V} \\to \\mathcal{C}$ with $\\overline{F} \\circ i = F$.\n\nIs this correct? If yes, does someone know a reference for this result?\n\nSketch of proof. On objects we map for example …",
+  "lean": "theorem main : ∀ (V : Type) (I : V) (tensor : V → V → V),\n    StrictObjects I tensor (fun X => [(X, true)])",
+  "solution": {
+    "problem_id": "mo-172889",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206401",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:59Z"
+}

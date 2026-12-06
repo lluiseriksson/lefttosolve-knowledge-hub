@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.00383",
+  "title": "Existence and uniqueness of the Liouville quantum gravity metric for $γ\\in (0,2)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.00383",
+  "module": "OMAStatements.S_arxiv_1905_00383",
+  "file": "statements/arxiv-1905.00383.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.00383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For general $γ\\in (0,2)$, we conjecture that our metric is the Gromov-Hausdorff limit of appropriate weighted random planar map models, equipped with their graph distance.\n\nWe show that for each $γ\\in (0,2)$, there is a unique metric (i.e., distance function) associated with $γ$-Liouville quantum gravity (LQG). More precisely, we show that for the whole-plane Gaussian free field (GFF) $h$, there is a unique random metric $D_h$ associated with the Riemannian metric tensor \"$e^{γh} (dx^2 + dy^2)$\" on $\\mathbb C$ which is characterized by a certain list of axioms: it is locally determined by $h$ and it transforms appropriately when either adding a continuous function to $h$ or applying a conformal automorphism of $\\mathbb C$ (i.e., a complex affine transformation). Metrics associated with other variants of the GFF can be constructed using local absolute continuity. The $γ$-LQG metric can be constructed explicitly as the scaling limit of Liouville first passage percolation (LFPP), the random metric obtained by exponentiating a mollified version of the GFF. Earlier work by Ding, Dubédat, Dunlap, and Falconet (2019) showed that LFPP admits non-trivial subsequential limits. This paper shows that the subsequential limit is unique and satisfies our list of axioms. In the case when $γ= \\sqrt{8/3}$, our metric coincides with the …",
+  "lean": "theorem main : ∀ {Ω : Type*} [m₀ : MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (F G : MeasurableSpace Ω) (E A H : Set Ω),\n    F ≤ m₀ → G ≤ m₀ → MeasurableSet[m₀] E → MeasurableSet[m₀] H →\n    MeasurableSet[F] A → MeasurableSet[G] A →\n    (∀ S : Set Ω, MeasurableSet[F] S →\n      MeasurableSet[G ⊔ MeasurableSpace.generateFrom {E}] (S ∩ E)) →\n    let f := (H ∩ E).indicator (fun _ => (1 : ℝ))\n    A.indicator (μ[μ[f | G ⊔ MeasurableSpace.generateFrom {E}] | F]) =ᵐ[μ]\n      A.indicator (μ[f | F])",
+  "solution": {
+    "problem_id": "arxiv-1905.00383",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19193#proofs/arxiv-1905.00383.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:18.158638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:20Z"
+}

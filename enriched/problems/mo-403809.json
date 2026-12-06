@@ -1,0 +1,36 @@
+{
+  "id": "mo-403809",
+  "title": "Does the tropical semiring admit a universal property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403809",
+  "module": "OMAStatements.S_mo_403809",
+  "file": "statements/mo-403809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Each of the rings $\\mathbf{Q}$, $\\mathbf{Z}_p$, $\\mathbf{Q}_p$, $\\mathbf{R}$ admits a universal construction: the rationals are the field of fractions of the integers: $\\mathbf{Q}:=\\mathrm{Frac}(\\mathbf{Z})$; the $p$-adic integers $\\mathbf{Z}_p$ and $p$-adic numbers $\\mathbf{Q}_p$ are the completion of the rings $\\mathbf{Z}$ and $\\mathbf{Q}$ with respect to the $p$-adic valuation; the ring $\\mathbf{R}$ is the completion of $\\mathbf{Q}$ with respect to the infinite valuation.\n\nSome of these rings also have natural characterisations among one or other specific class of rings. For example, $\\mathbf{R}$ is the terminal archimedean field, while $\\mathbf{Q}$ is the initial characteristic zero field.\n\nAre there universal constructions or characterisations for the tropical semiring?\n\nTo be more precise, there are four different semirings that are usually called \"the\" tropical semiring:\n\n• the set $\\mathbf{N}\\cup\\{\\infty\\}$ equipped with $\\max$ as addition and $+$ as multiplication;\n\n• the set $\\mathbf{R}\\cup\\{\\infty\\}$ with the same operations;\n\n• each of the above examples, but with $-\\infty$ instead of $\\infty$ and with $\\min$ instead of $\\max$ as the addition.\n\nHowever, this last point …",
+  "lean": "theorem main :\n    ∀ {A S : Type*} [LinearOrder A] [AddCancelCommMonoid A] [IsOrderedAddMonoid A]\n      [TopologicalSpace A] [OrderTopology A] [NoMaxOrder A]\n      [Semiring S] [TopologicalSpace S] (f : A → S),\n      (Admissible f ↔\n        ∃! F : Tropical (WithTop A) →+* S, ∀ a : A, F (trop (a : WithTop A)) = f a) ∧\n      (Admissible f ∧ Continuous f ∧ Tendsto f atTop (𝓝 0) ↔\n        ∃! F : Tropical (WithTop A) →+* S,\n          (∀ a : A, F (trop (a : WithTop A)) = f a) ∧\n            Continuous (fun x : WithTop A => F (trop x)))",
+  "solution": {
+    "problem_id": "mo-403809",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206523",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:01Z"
+}

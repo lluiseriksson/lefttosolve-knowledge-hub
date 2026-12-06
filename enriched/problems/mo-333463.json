@@ -1,0 +1,36 @@
+{
+  "id": "mo-333463",
+  "title": "Semisimplicity of the tensor identity in a multifusion category over an arbitary field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333463",
+  "module": "OMAStatements.S_mo_333463",
+  "file": "statements/mo-333463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a multifusion category $ \\mathcal{C} $ over an algebraically closed field it is known that $ \\text{End}(\\mathcal{1}) $ is a commutative semi-simple algebra. See, for example, Theorem 4.3.1 in [1]. In particular this justifies the name 'multifusion category' as $ \\mathcal{C} $ then decomposes into $ \\bigoplus_{ij} \\mathcal{C}_{ij} $ where $ i $ and $ j $ range over the simple summands of $ \\mathcal{1} $ and $ \\mathcal{C}_{ii} $ is a fusion category.\n\nMy question is as follows: under what conditions does this also follow over an arbitrary field? In particular, is it enough to assume that every simple object $ S $ in $ \\mathcal{C} $ satisfies $ \\text{End}(\\mathcal{S}) = \\mathbb{K} $ i.e. that the category is split? \n\n[1] Etingof, Pavel; Gelaki, Shlomo; Nikshych, Dmitri; Ostrik, Victor, Tensor categories, Mathematical Surveys and Monographs 205. Providence, RI: American Mathematical Society (AMS) (ISBN 978-1-4704-2024-6/hbk). xvi, 343 p. (2015). ZBL1365.18001.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (C : Type*) [Category C] [Abelian C]\n      [Linear K C] [MonoidalCategory C] [Module.Finite K (End (𝟙_ C))]\n      (n : ℕ) (S : Fin n → C) [HasBiproduct S] [∀ i, Simple (S i)],\n      (𝟙_ C ≅ ⨁ S) →\n      (∀ f g : End (𝟙_ C), f * g = g * f) ∧ IsSemisimpleRing (End (𝟙_ C))",
+  "solution": {
+    "problem_id": "mo-333463",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206482",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:25.607924+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:13Z"
+}

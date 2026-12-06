@@ -1,0 +1,37 @@
+{
+  "id": "mo-393568",
+  "title": "Implications of combinatorial results towards discrete function theory on circle packings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393568",
+  "module": "OMAStatements.S_mo_393568",
+  "file": "statements/mo-393568.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Spurred primarily by a conjecture of Thurston in 1985, there was a series of developments in creating a \"discrete analytic function\" theory for maps between circle packings of complex domains. It seems that the main results in this area are discrete approximations of, and more constructive proofs of, classical complex analysis theorems (e.g. the Riemann mapping theorem by Rodin & Sullivan, Koebe uniformization by He & Schramm). Roughly speaking, are there results that go in the other direction, i.e. derive meaningful properties of discrete analytic functions from familiar combinatorial results?\n\nFor example, by the Four Color Theorem we know that the dual of a spherical triangulation is three-edge colorable, and we know that any triangulation admits a primal-dual circle packing (see, for example, Mohar & Thomassen 2001). Does this lead to anything meaningful about the discrete function theory of these primal-dual circle packings? Perhaps the answer is simply \"no\" given that the Four Color Theorem (and other combinatorial results) will be \"global\" statements instead of \"local\" ones.",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [Nonempty V] (corners : V → Finset (V × V)) (B : Set V),\n  (∀ v, ∃ w ∈ B, Relation.ReflTransGen (fun x y => ∃ z, (y,z) ∈ corners x) v w) →\n  ∀ P Q : Packing corners B, ∃ w ∈ B, ∀ v, Q.radius v / P.radius v ≤ Q.radius w / P.radius w",
+  "solution": {
+    "problem_id": "mo-393568",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206431",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:23.182149+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:32Z"
+}

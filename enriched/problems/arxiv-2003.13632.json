@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.13632",
+  "title": "SLE scaling limits for a Laplacian random growth model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.13632",
+  "module": "OMAStatements.S_arxiv_2003_13632",
+  "file": "statements/arxiv-2003.13632.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.13632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture that using other particle shapes from a certain family, we have a similar SLE scaling result, and can obtain SLE$_κ$ for any $κ\\geq 4$.\n\nWe consider a model of planar random aggregation from the ALE$(0,η)$ family where particles are attached preferentially in areas of low harmonic measure. We find that the model undergoes a phase transition in negative $η$, where for sufficiently large values the attachment distribution of each particle becomes atomic in the small particle limit, with each particle attaching to one of the two points at the base of the previous particle. This complements the result of Sola, Turner and Viklund for large positive $η$, where the attachment distribution condenses to a single atom at the tip of the previous particle. As a result of this condensation of the attachment distributions we deduce that in the limit as the particle size tends to zero the ALE cluster converges to a Schramm--Loewner evolution with parameter $κ= 4$ (SLE$_4$). We also conjecture that using other particle shapes from a certain family, we have a similar SLE scaling result, and can obtain SLE$_κ$ for any $κ\\geq 4$.",
+  "lean": "theorem main :\n    Tendsto (fun c : ℝ => baseAngle c / (2 * Real.sqrt c)) (𝓝[>] 0) (𝓝 1) ∧\n    Tendsto (fun c : ℝ => slitLength c / (2 * Real.sqrt c)) (𝓝[>] 0) (𝓝 1)",
+  "solution": {
+    "problem_id": "arxiv-2003.13632",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19042#proofs/arxiv-2003.13632.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:03.907717+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:44Z"
+}

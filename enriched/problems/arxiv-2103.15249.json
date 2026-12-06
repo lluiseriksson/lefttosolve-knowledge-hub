@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.15249",
+  "title": "Phase transition in noisy high-dimensional random geometric graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.15249",
+  "module": "OMAStatements.S_arxiv_2103_15249",
+  "file": "statements/arxiv-2103.15249.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.15249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also prove analogous results under a related but different distributional assumption, and we further explore generalizations of signed triangles in order to understand the intermediate regime left open by our results.\n\nWe study the problem of detecting latent geometric structure in random graphs. To this end, we consider the soft high-dimensional random geometric graph $\\mathcal{G}(n,p,d,q)$, where each of the $n$ vertices corresponds to an independent random point distributed uniformly on the sphere $\\mathbb{S}^{d-1}$, and the probability that two vertices are connected by an edge is a decreasing function of the Euclidean distance between the points. The probability of connection is parametrized by $q \\in [0,1]$, with smaller $q$ corresponding to weaker dependence on the geometry; this can also be interpreted as the level of noise in the geometric graph. In particular, the model smoothly interpolates between the spherical hard random geometric graph $\\mathcal{G}(n,p,d)$ (corresponding to $q = 1$) and the Erdős-Rényi model $\\mathcal{G}(n,p)$ (corresponding to $q = 0$). We focus on the dense regime (i.e., $p$ is a constant). We show that if $nq \\to 0$ or $d \\gg n^{3} q^{2}$, then geometry is lost: $\\mathcal{G}(n,p,d,q)$ is asymptotically indistinguishable from $\\mathcal{G}(n,p)$. On the other hand, if $d \\ll n^{3} q^{6}$, …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 2 ≤ d →\n      1 / (4 * π ^ 2 * d) ≤\n          (1 / ∫ θ in (0)..π, sin θ ^ (d - 2)) *\n            ∫ θ in (0)..π, ((π / 2 - θ) / (2 * π)) ^ 2 * sin θ ^ (d - 2) ∧\n        (1 / ∫ θ in (0)..π, sin θ ^ (d - 2)) *\n            ∫ θ in (0)..π, ((π / 2 - θ) / (2 * π)) ^ 2 * sin θ ^ (d - 2) ≤\n          1 / (16 * d)",
+  "solution": {
+    "problem_id": "arxiv-2103.15249",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206647",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:46:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-237817",
+  "title": "Vanishing of power of nilpotent operator $\\mathrm{ad} \\, \\;e$ in different characteritics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/237817",
+  "module": "OMAStatements.S_mo_237817",
+  "file": "statements/mo-237817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question needs some background: \n\n(1) In his influential 1959 paper here, Kostant studied the adjoint representation of a simple Lie algebra $\\mathfrak{g}$ over $\\mathbb{C}$ (which can be replaced by any algebraically closed field of characteristic 0). \n\nIn particular, he looked at a $3$-dimensional simple subalgebra with basis $(e,f,h)$ for which $e$ is a principal (= regular) nilpotent element. Such elements are characterized by having centralizer in $\\mathfrak{g}$ of smallest dimension, equal to the rank $\\ell$. In turn these nilpotents form a dense open orbit in the nullcone $\\mathcal{N}$ of $\\mathfrak{g}$ under the action of the associated adjoint group $G$ having Lie algebra $\\mathfrak{g}$. For example, the sum of root vectors for a fixed set of simple roots is regular nilpotent. \n\nIf $q$ denotes the height of the highest positive root (the sum of coefficients of this root when written as a $\\mathbb{Z}^+$-linear combination of simple roots), then $q+1$ was seen to be the Coxeter number $h$ of the Weyl group. Kostant proved that $e$ is regular iff $(\\mathrm{ad} \\,\\; e)^{2q} \\neq 0$. On the other hand, $(\\mathrm{ad} \\, e)^{2q+1} = (\\mathrm{ad} \\, e)^{2h-1} = 0$, which by …",
+  "lean": "theorem main :\n    (∀ n : ℕ, 2 ≤ n →\n      (∀ X : Matrix (Fin n) (Fin n) ℚ, X.trace = 0 → (ad (shift ℚ n))^[2 * n - 1] X = 0) ∧\n      (∃ X : Matrix (Fin n) (Fin n) ℚ, X.trace = 0 ∧ (ad (shift ℚ n))^[2 * n - 2] X ≠ 0)) ∧\n    (∀ n p : ℕ, 2 ≤ n → p.Prime → n ≤ p →\n      ∀ X : Matrix (Fin n) (Fin n) (ZMod p), X.trace = 0 → (ad (shift (ZMod p) n))^[p] X = 0)",
+  "solution": {
+    "problem_id": "mo-237817",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206583",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:30.321925+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-186131",
+  "title": "Deciding whether a given graph has an f-factor or not!",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/186131",
+  "module": "OMAStatements.S_mo_186131",
+  "file": "statements/mo-186131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a graph $G$ with $n$ vertices and a function $f$ from $\\{1,2,...,n\\}$ to non-negative integers, Does there exist an efficient (for example polynomial time) algorithm, that decides whether $G$ has an $f$-factor or not? That is a subgraph $H$ such that for all $i$, degree of $i$th vertex in $H$ is $f(i)$.",
+  "lean": "theorem main : forall (n : Nat) (G : Graph n) (f : Fin n -> Nat),\n    simple n G ->\n    (hasFactor n G f <->\n      (forall u, f u <= n) /\\ gadgetHasMatching n G f)",
+  "solution": {
+    "problem_id": "mo-186131",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206596",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:24.64148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:21Z"
+}

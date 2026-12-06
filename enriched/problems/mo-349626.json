@@ -1,0 +1,36 @@
+{
+  "id": "mo-349626",
+  "title": "Direct limits of compact surfaces with uniformly bounded topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349626",
+  "module": "OMAStatements.S_mo_349626",
+  "file": "statements/mo-349626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a directed system of inclusions of compact surfaces with boundary\n$$S_1 \\hookrightarrow S_2 \\hookrightarrow S_3 \\cdots $$\nsuch that all of the surfaces $\\{S_k\\}$ have uniformly bounded topology. That is, there exists some constant $C > 0$ independent of $k$ such that the genus and number of boundary components of $S_k$ is bounded above by $C$.\n\nThen the surfaces have some well-defined direct limit surface $S$. I was wondering how pathological the topology of $S$ can become?\n\nAs of yet, I have been unable to produce any example that does not yield a punctured compact surface with finitely many punctures. \n\nVenturing towards a possible proof of this statement, the uniform bound on the topology should imply via a quick Morse-theoretic argument that the surfaces $\\{S_k\\}$ become diffeomorphic for large $k$ and the inclusions are deformation retracts.",
+  "lean": "theorem main :\n    ∀ c r : ℕ → ℝ, (∀ n, 0 < r n) →\n      (∀ n, circleDisk (c n) (r n) ⊆ circleDisk (c (n+1)) (r (n+1))) →\n      WeaklyLocallyCompactSpace\n        {p : ℝ × ℝ // p ∈ ⋃ n, circleDisk (c n) (r n)}",
+  "solution": {
+    "problem_id": "mo-349626",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/20050#proofs/mo-349626.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:36:00.678241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:29Z"
+}

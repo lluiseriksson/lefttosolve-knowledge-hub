@@ -1,0 +1,37 @@
+{
+  "id": "mo-456997",
+  "title": "Euler class of extension of free nilpotent groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456997",
+  "module": "OMAStatements.S_mo_456997",
+  "file": "statements/mo-456997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix some $n \\geq 2$. For $k \\geq 1$, let $N_k$ be the free $k$-step nilpotent group on $n$ generators, i.e., the quotient of the free group $F_n$ by the $(k+1)^{\\text{st}}$ term $\\gamma_{k+1}(F_n)$ of its lower central series. Let $\\mathcal{L}_k = \\gamma_k(F_n) / \\gamma_{k+1}(F_n)$, so $\\mathcal{L}_k$ is one of the graded terms of the free Lie algebra on $n$ generators. Using Hopf's Formula, one sees that\n$$H_2(N_k) \\cong \\mathcal{L}_{k+1}.$$\nWe also have a central extension\n$$1 \\longrightarrow \\mathcal{L}_{k+1} \\longrightarrow N_{k+1} \\longrightarrow N_k \\longrightarrow 1.$$\nQuestion: How can I see that the Euler class of this extension is the identity element in\n$$H^2(N_k;\\mathcal{L}_{k+1}) = \\text{Hom}(H_2(N_k);\\mathcal{L}_{k+1}) = \\text{Hom}(\\mathcal{L}_{k+1},\\mathcal{L}_{k+1}),$$\nwhere the first equality follows from universal coefficients?\n\nThis is asserted without proof in the proof of Proposition 2.3 of\n\nS. Morita, The extension of Johnson's homomorphism from the Torelli group to the mapping class group, Invent. Math. 111 (1993), no.1, 197-224.\n\nAll it says is that \"we recall the well known fact that ...\".",
+  "lean": "theorem main : ∀ n k : ℕ, 2 ≤ n → 1 ≤ k →\n    let R := relators n k\n    letI := kernelAddCommGroup R\n    ∃ (a : LiftCoordinates R)\n      (c : groupCohomology.cocycles₂ (coeff R))\n      (hopf : H (G (Fin n) R) ≃ₗ[ℤ] KA R)\n      (uct : groupCohomology.H2 (coeff R) ≃ₗ[ℤ] (H (G (Fin n) R) →ₗ[ℤ] KA R)),\n      (∀ g h, c.val (g, h) = sectionFactor R g h) ∧\n      (∀ r : R, ∃ z : cycles (G (Fin n) R),\n        barClass _ z.val = a.value r ∧ hopf (homologyClass z) = relatorClass R r) ∧\n      (∀ (b : groupCohomology.cocycles₂ (coeff R)) (z : cycles (G (Fin n) R)),\n        uct (groupCohomology.H2π (coeff R) b) (homologyClass z) =\n          Finsupp.lift (KA R) ℤ _ b.val z.val) ∧\n      (uct (groupCohomology.H2π (coeff R) c)).comp hopf.symm.toLinearMap = LinearMap.id",
+  "solution": {
+    "problem_id": "mo-456997",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11944#proofs/mo-456997.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:26:57.665032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:46:44Z"
+}

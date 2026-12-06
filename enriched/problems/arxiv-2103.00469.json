@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.00469",
+  "title": "Smeariness Begets Finite Sample Smeariness",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.00469",
+  "module": "OMAStatements.S_arxiv_2103_00469",
+  "file": "statements/arxiv-2103.00469.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.00469.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show here that near smeary probability distributions there are always FSS probability distributions and as a first step towards the conjecture that all compact spaces feature smeary distributions, we establish directional smeariness under curvature bounds.\n\nFréchet means are indispensable for nonparametric statistics on non-Euclidean spaces. For suitable random variables, in some sense, they \"sense\" topological and geometric structure. In particular, smeariness seems to indicate the presence of positive curvature. While smeariness may be considered more as an academical curiosity, occurring rarely, it has been recently demonstrated that finite sample smeariness (FSS) occurs regularly on circles, tori and spheres and affects a large class of typical probability distributions. FSS can be well described by the modulation measuring the quotient of rescaled expected sample mean variance and population variance. Under FSS it is larger than one - that is its value on Euclidean spaces - and this makes quantile based tests using tangent space approximations inapplicable. We show here that near smeary probability distributions there are always FSS probability distributions and as a first step towards the conjecture that all compact spaces feature smeary distributions, we establish directional smeariness under curvature bounds.",
+  "lean": "theorem main : ∀ (μ : Measure M) [IsProbabilityMeasure μ] (m : M) (κ : ℝ),\n    0 < κ → κ < 1 →\n    (∀ p : M, Integrable (fun x : M ↦ dist x p ^ 2) μ) →\n    (∀ p : M, p ≠ m → frechet μ m < frechet μ p) →\n    (∀ p : M, frechet (mixAt μ m κ) p =\n      κ * dist p m ^ 2 + (1 - κ) * frechet μ p) ∧\n    (∀ p : M, p ≠ m → frechet (mixAt μ m κ) m < frechet (mixAt μ m κ) p) ∧\n    frechet (mixAt μ m κ) m = (1 - κ) * frechet μ m",
+  "solution": {
+    "problem_id": "arxiv-2103.00469",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206644",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:10.953542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:24Z"
+}

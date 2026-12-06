@@ -1,0 +1,37 @@
+{
+  "id": "mo-268118",
+  "title": "On modified Bessel solutions to complex ODE's using Kummer's series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/268118",
+  "module": "OMAStatements.S_mo_268118",
+  "file": "statements/mo-268118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to reduce the following ODE to Bessel's ODE form and hence solve it:\n$$x^{2}y''(x)+x(4x^{3}-3)y'(x)+(4x^{8}-5x^{2}+3)y(x)=0\\tag{1} \\, .$$\n\nI tried to solve it via the standard method, i.e., by comparing it with a generalised ODE form and finding the solution from then on. The general form (as given in Mary L. Boas- Mathematical Methods in Physical Sciences) is:\n\n $$y''(x)+\\frac{1-2a}{x}y'(x)+\\left((bcx^{c-1})^{2}+\\frac{a^{2}-p^{2}c^{2}}{x^{2}}\\right)y(x)=0\\tag{2} \\, ,$$\n and the solution:$$y(x)=x^{a}Z_{p}(bx^{c})\\tag{3} \\, .$$\n\nBut I am unable to get the answer via this method. The solution which is as follows:\n\n$$y(x)=x^{2}e^{-\\frac{x^{4}}{2}}[AI_{1}(\\sqrt{5}x)+BK_{1}(\\sqrt{5}x)]\\tag{4}$$\nIs obtained using comparison with another standard form which is given as follows:\n\n $$x^{2}y''(x)+x(a+2bx^{p})y'(x)+[c+dx^{2q}+b(a+p-1)x^{p}+b^{2}x^{2p})y(x)=0\\tag{5} \\, ,$$\n and the solution as:\n $$y(x)=x^{\\alpha}e^{-\\beta x^{p}}[AJ_{\\nu}(\\lambda x^{q})+BY_{\\nu}(\\lambda x^{q})]\\tag{6} \\, .$$\n\nWhere: $\\alpha=\\frac{1-a}{2}$, $\\beta=\\frac{b}{p}$, $\\lambda=\\frac{\\sqrt{d}}{q}$, $\\nu=\\frac{\\sqrt{(1-a)^{2}-4c)}}{2q}$\n\nIf I divide through the ode by $x^{2}$, I would get the Fuchasian …",
+  "lean": "theorem main : ∀ (a b c d p q x : ℂ) (f : ℂ → ℂ),\n    p ≠ 0 → q ≠ 0 → x ∈ Complex.slitPlane → ContDiffAt ℂ 2 f (x ^ q) →\n    let α := (1 - a) / 2\n    let y : ℂ → ℂ := fun t => t ^ α * Complex.exp (-(b * t ^ p / p)) * f (t ^ q)\n    let z := x ^ q\n    x ^ 2 * deriv (deriv y) x + x * (a + 2 * b * x ^ p) * deriv y x +\n        (c + d * x ^ (2 * q) + b * (a + p - 1) * x ^ p + b ^ 2 * x ^ (2 * p)) * y x = 0 ↔\n      z ^ 2 * deriv (deriv f) z + z * deriv f z + ((d * z ^ 2 + c - α ^ 2) / q ^ 2) * f z = 0",
+  "solution": {
+    "problem_id": "mo-268118",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206542",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:48:02Z"
+}

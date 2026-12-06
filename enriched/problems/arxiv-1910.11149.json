@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1910.11149",
+  "title": "On the cohomology rings of real flag manifolds: Schubert cycles",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1910.11149",
+  "module": "OMAStatements.S_arxiv_1910_11149",
+  "file": "statements/arxiv-1910.11149.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1910.11149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture this to hold for any real flag manifold.\n\nWe give an algorithm to compute the integer cohomology groups of any real partial flag manifold, by computing the incidence coefficients of the Schubert cells. For even flag manifolds we determine the integer cohomology groups, by proving that any torsion class has order 2 (generalizing a result of Ehresmann). We conjecture this to hold for any real flag manifold. We obtain results concerning which Schubert varieties represent integer cohomology classes, their structure constants and how to express them in terms of characteristic classes. For even flag manifolds and Grassmannians we also describe Schubert calculus. The Schubert calculus can be used to obtain lower bounds for certain real enumerative geometry problems (Schubert problems).",
+  "lean": "theorem main : ∀ (m t : ℕ) (I : Fin t ↪o Fin m),\n    {U : Submodule ℝ (Ambient m) | finrank ℝ U = t + 1 ∧\n      firstLine m ≤ U ∧ U ≤ lastHyperplane m ∧\n      ∀ i : Fin t, i.val + 1 ≤ finrank ℝ ↥(U ⊓ oppositeFlag m ((I i).val + 1))} =\n    {U : Submodule ℝ (Ambient m) | finrank ℝ U = t + 1 ∧\n      1 ≤ finrank ℝ ↥(U ⊓ firstLine m) ∧\n      ∀ i : Fin t, i.val + 2 ≤ finrank ℝ ↥(U ⊓ exchangedFlag m ((I i).val + 1))}",
+  "solution": {
+    "problem_id": "arxiv-1910.11149",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20048#proofs/arxiv-1910.11149.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:35:59.716033+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:47:58Z"
+}
