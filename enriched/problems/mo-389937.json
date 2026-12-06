@@ -1,0 +1,36 @@
+{
+  "id": "mo-389937",
+  "title": "Spectral gaps and convergence of solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389937",
+  "module": "OMAStatements.S_mo_389937",
+  "file": "statements/mo-389937.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389937.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading the following paper by C. Villani on the Fokker-Planck equation $$u_t = Lu$$ with $L = \\Delta - \\nabla V\\cdot \\nabla$ in which he states (pg. 3) that the existence of a spectral gap for the nonnegative self-adjoint operator $L$ implies exponential convergence of solutions to the stationary solution $e^{-V},$ and that this follows by 'elementary spectral analysis.' What little I know of spectral methods does not allow me to see this, and I cannot find an explicit theorem that would be relevant. How can this be shown easily, say assuming Stone's theorem and/or the spectral theorem?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H]\n      (u : ℝ → H) (p : H) (μ : Measure ℝ) [IsFiniteMeasure μ]\n      (γ : ℝ), 0 < γ →\n      (∀ᵐ x ∂μ, γ ≤ x) →\n      μ.real Set.univ = ‖u 0 - p‖ ^ 2 →\n      (∀ t : ℝ, 0 ≤ t → ‖u t - p‖ ^ 2 =\n        ∫ x : ℝ, Real.exp (-2 * t * x) ∂μ) →\n      ∀ t : ℝ, 0 ≤ t →\n        ‖u t - p‖ ≤ Real.exp (-γ * t) * ‖u 0 - p‖",
+  "solution": {
+    "problem_id": "mo-389937",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204192",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:55.58213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:23Z"
+}

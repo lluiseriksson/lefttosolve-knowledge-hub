@@ -1,0 +1,36 @@
+{
+  "id": "mo-360388",
+  "title": "Half integral weight modular forms that reduce to a nonzero constant modulo a given prime",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/360388",
+  "module": "OMAStatements.S_mo_360388",
+  "file": "statements/mo-360388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B_k = \\frac{N_k}{D_k}$ be the reduced numerator and denominator of the $k$-th Bernoulli number. For a given prime $p>2$, the (unconventionally normalized) Eisenstein series $E_{p-1}(z) = N_{p-1} − 2(p-1)D_{p-1}\\sum_{n=1}^{\\infty} \\sigma_{p-2}(n)q^n$ has the property that its Fourier coefficients are all integers, and the constant coefficient is the only coefficient not divisible by $p$.\n\nGiven a prime $p$, I am interested in the existence of a modular form $f_p$ with analogous properties but whose weight is half integral. In other words, $f_p$ should have integral Fourier coefficients, the constant coefficient should be prime to $p$, and all other coefficients should be divisible by $p$.\n\nThe exact weight and level are unconstrained, but preferably should be kept small enough to compute with for moderately small values of $p$.\n\nThe only example I know of is the theta function $\\theta(z) = 1 + 2q + 2q^4 +...$ for $p=2$.",
+  "lean": "theorem main :\n    ∀ p : ℕ, p.Prime → 2 < p →\n      ¬ (p : ℤ) ∣ coeff p 0 ∧ ∀ n : ℕ, 1 ≤ n → (p : ℤ) ∣ coeff p n",
+  "solution": {
+    "problem_id": "mo-360388",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204303",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:24:50.159804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:30Z"
+}

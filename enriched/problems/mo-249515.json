@@ -1,0 +1,36 @@
+{
+  "id": "mo-249515",
+  "title": "A graph spectra graph problem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249515",
+  "module": "OMAStatements.S_mo_249515",
+  "file": "statements/mo-249515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering how to relate the spectra of the Zig-Zag product of two graphs in term of the factors...someone can help me?",
+  "lean": "theorem main :\n    ∀ (V P : Type) [Fintype V] [Fintype P] [Nonempty P]\n        (r : V × P ≃ V × P) (_ : Function.Involutive r) (B : Matrix P P ℝ),\n        (∀ i j, B i j = B j i) → (∀ i j, 0 ≤ B i j) → (∀ i, ∑ j, B i j = 1) →\n        ∀ α β : ℝ, 0 ≤ α → 0 ≤ β → RayleighBound (outer r) α →\n          NormBound B.mulVec β → RayleighBound (walk r B) (α + β + β^2)",
+  "solution": {
+    "problem_id": "mo-249515",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204209",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:29Z"
+}

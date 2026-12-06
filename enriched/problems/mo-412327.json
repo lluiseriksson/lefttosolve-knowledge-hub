@@ -1,0 +1,37 @@
+{
+  "id": "mo-412327",
+  "title": "What are the predictive implications of conditional non-commutative probability?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/412327",
+  "module": "OMAStatements.S_mo_412327",
+  "file": "statements/mo-412327.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To simplify things, let's consider the Hilbert approach to quantum probability over a finite dimensional vector space $V$ of dimension $n$.\n\nIn this context a state $S$ is a positive semi-definite trace 1 matrix, and an observable $X$ is any self-adjoint matrix.\n\nThe classical probability situation is where all matrices are diagonal, in which case $S$ is equivalent to a probability space over a set of $n$ points, and $X$ is a random variable assigning each sample in the sample space some real number.\n\nIn the non-commutative probability situation, the equivalent of sampling $X$ is Born's rule, which prescribes a (classical) probability measure on the eigenvalues of $X$: the probability of $\\lambda$ is $tr(Proj_{E_{X, \\lambda}}S)$ where $E_{X, \\lambda}$ is the eigenspace of $\\lambda$ for $X$. This sums up to $1$ because\n$$S=\\sum_{\\lambda}Proj_{E_{X,\\lambda}}S,$$\nand trace is additive. In the commutative case this jibes with intuition of course.\n\nConditional probability works as follows: let $Y$ be another observable. Assume that using Born's rule you get $\\lambda$ for $X$ (you got the eigenvalue $\\lambda$ when you sampled via Born's rule). Then the \"conditional Born's rule for $Y$ …",
+  "lean": "theorem main : ∀ (n : ℕ) (X S : EuclideanSpace ℂ (Fin n) →ₗ[ℂ] EuclideanSpace ℂ (Fin n)),\n    X.IsSymmetric → S.IsPositive → LinearMap.trace ℂ (EuclideanSpace ℂ (Fin n)) S = 1 →\n    (∑ μ : Module.End.Eigenvalues X,\n        (Module.End.eigenspace X (μ : ℂ)).starProjection.toLinearMap ∘ₗ S) = S ∧\n    (∑ μ : Module.End.Eigenvalues X,\n        LinearMap.trace ℂ (EuclideanSpace ℂ (Fin n))\n          ((Module.End.eigenspace X (μ : ℂ)).starProjection.toLinearMap ∘ₗ S)) = 1",
+  "solution": {
+    "problem_id": "mo-412327",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204280",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T06:21:16.652765+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:33:22Z"
+}

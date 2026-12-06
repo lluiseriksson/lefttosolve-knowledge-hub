@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.08257",
+  "title": "Infinity-harmonic functions in the plane: Regularity by injectivity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.08257",
+  "module": "OMAStatements.S_arxiv_2606_08257",
+  "file": "statements/arxiv-2606.08257.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.08257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It has been a long standing conjecture that the $ \\infty $-harmonic functions in the plane have a 1/3-Hölder continuous gradient.\n\nIt has been a long standing conjecture that the $ \\infty $-harmonic functions in the plane have a 1/3-Hölder continuous gradient. It \\emph{is} known that solutions are $ C^1 $ and that the gradient is locally $ α$-Hölder, but $ α$ comes without any positive lower bound. Aronsson's solution $ x^{4/3} - y^{4/3} $ shows that no better general regularity is possible. In the plane there is also a connection between the $ \\infty $-Laplace equation and the one-dimensional heat equation, observed already by Aronsson himself. I shall show that this link can be accessed under a certain injectivity condition on the gradient, and that the caloric structure then is enough to prove the 1/3-Hölder continuity. Of course, an injective gradient is by no means a \\emph{necessary} condition, as seen by smooth solutions such as the planes and cones.",
+  "lean": "theorem main : ∀ (Ω B : Set Plane) (u : Plane → ℝ) (G f : Plane → Plane) (K : NNReal)\n    (hΩ : IsOpen Ω) (hB : IsOpen B) (hG : ContinuousOn G Ω)\n    (hu : ∀ x ∈ Ω, HasGradientAt u (G x) x)\n    (hGB : Set.MapsTo G Ω B) (hfΩ : Set.MapsTo f B Ω)\n    (hinv : Set.InvOn f G Ω B) (hf : LipschitzOnWith K f B),\n    let w : Plane → ℝ := fun p => inner ℝ p (f p) - u (f p)\n    (∀ p ∈ B, HasGradientAt w (f p) p) ∧ LipschitzOnWith K (∇ w) B",
+  "solution": {
+    "problem_id": "arxiv-2606.08257",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204193",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:33:06Z"
+}

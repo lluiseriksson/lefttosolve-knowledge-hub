@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2109.12019",
+  "title": "Global renormalised solutions and equilibration of reaction-diffusion systems with non-linear diffusion",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2109.12019",
+  "module": "OMAStatements.S_arxiv_2109_12019",
+  "file": "statements/arxiv-2109.12019.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2109.12019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This convergence extends even to a range of non-linear diffusion, where global existence is an open problem, yet we are able to show that solutions to approximate systems converge exponentially to equilibrium uniformly in the regularisation parameter.\n\nThe global existence of renormalised solutions and convergence to equilibrium for reaction-diffusion systems with non-linear diffusion are investigated. The system is assumed to have quasi-positive non-linearities and to satisfy an entropy inequality. The difficulties in establishing global renormalised solutions caused by possibly degenerate diffusion are overcome by introducing a new class of weighted truncation functions. By means of the obtained global renormalised solutions, we study the large-time behaviour of complex balanced systems arising from chemical reaction network theory with non-linear diffusion. When the reaction network does not admit boundary equilibria, the complex balanced equilibrium is shown, by using the entropy method, to exponentially attract all renormalised solutions in the same compatibility class. This convergence extends even to a range of non-linear diffusion, where global existence is an open problem, yet we are able to show that solutions to approximate systems converge exponentially to equilibrium uniformly in the regularisation parameter.",
+  "lean": "theorem main : ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    [IsProbabilityMeasure μ] {I : Type*} [Fintype I] (u : I → X → ℝ) (uInf : I → ℝ),\n    (∀ i, Measurable (u i)) →\n    (∀ i, ∀ᵐ x ∂μ, 0 ≤ u i x) →\n    (∀ i, 0 < uInf i) →\n    (∀ i, Integrable (fun x ↦ entropyDensity (u i x) (uInf i)) μ) →\n    ∀ i : I,\n    (∫ x, ‖u i x‖ ∂μ) = (∫ x, u i x ∂μ) ∧\n    (∫ x, u i x ∂μ) ≤\n      2 * ((∑ j, ∫ x, entropyDensity (u j x) (uInf j) ∂μ) + ∑ j, uInf j)",
+  "solution": {
+    "problem_id": "arxiv-2109.12019",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204246",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:57.972817+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:33:04Z"
+}

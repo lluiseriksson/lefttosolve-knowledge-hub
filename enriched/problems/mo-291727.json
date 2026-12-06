@@ -1,0 +1,36 @@
+{
+  "id": "mo-291727",
+  "title": "Compensation by the residue of the zeta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291727",
+  "module": "OMAStatements.S_mo_291727",
+  "file": "statements/mo-291727.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291727.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Repost of a question from MSE, where it found no success)\n\nLet $F$ be a global number field. Introduce a local quantity at every place\n$$x_p = \\frac{\\zeta_p(1)}{\\zeta_p(2)}$$\n\nfor instance. The product over the places $p$ does not converge since $\\zeta_F$ admits a pole at $1$. I would like to regularize the product such in order to give a value to it. Morally, dividing by $\\zeta_p(1)$ and multiplying by it would do the job and allow to consider\n$$\\zeta_F^\\star(1)\\prod_p \\zeta_p(1)^{-1} x_p$$\n\nwhere $\\zeta_F^\\star(1)$ denotes the residue at one. What is the relation between the residue at $1$ and the product of the local values at $1$, so that the value above could \"replace\" the product of the $x_p$? \n\nCan I say that the value above is locally equal to $x_p$ (is that true?), hence could replace it in the whole product?",
+  "lean": "theorem main : ∀ {P : Type*} (Zp : P → ℂ → ℂ) (Z : ℂ → ℂ) (R : ℂ),\n    (∀ p, Zp p 1 ≠ 0) → (∀ p, Zp p 2 ≠ 0) → Z 2 ≠ 0 → R ≠ 0 →\n    HasProd (fun p => Zp p 2) (Z 2) →\n    Tendsto (fun s => (s - 1) * Z s) (𝓝[≠] 1) (𝓝 R) →\n    let x := fun p => Zp p 1 / Zp p 2\n    let c := fun p => (Zp p 1)⁻¹ * x p\n    HasProd c (Z 2)⁻¹ ∧ R * (∏' p, c p) = R / Z 2 ∧\n    Tendsto (fun s => (s - 1) * (Z s / Z 2)) (𝓝[≠] 1) (𝓝 (R * ∏' p, c p)) ∧\n    (∀ p, c p = x p ↔ Zp p 1 = 1)",
+  "solution": {
+    "problem_id": "mo-291727",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204205",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:44Z"
+}

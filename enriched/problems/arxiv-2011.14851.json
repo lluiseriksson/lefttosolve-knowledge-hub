@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2011.14851",
+  "title": "Pathwise large deviations for white noise chaos expansions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2011.14851",
+  "module": "OMAStatements.S_arxiv_2011_14851",
+  "file": "statements/arxiv-2011.14851.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2011.14851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "\\] We provide sufficient conditions for the large deviations principle of $\\{X^\\varepsilon\\}_{\\varepsilon>0}$ to hold in $C([0,1]^d:\\mathbb{R})$, thereby refreshing a problem left open by Pérez-Abreu (1993) in the Brownian motion case.\n\nWe consider a family of continuous processes $\\{X^\\varepsilon\\}_{\\varepsilon>0}$ which are measurable with respect to a white noise measure, take values in the space of continuous functions $C([0,1]^d:\\mathbb{R})$, and have the Wiener chaos expansion \\[ X^\\varepsilon = \\sum_{n=0}^{\\infty} \\varepsilon^n I_n \\big(f_n^{\\varepsilon} \\big). \\] We provide sufficient conditions for the large deviations principle of $\\{X^\\varepsilon\\}_{\\varepsilon>0}$ to hold in $C([0,1]^d:\\mathbb{R})$, thereby refreshing a problem left open by Pérez-Abreu (1993) in the Brownian motion case. The proof is based on the weak convergence approach to large deviations: it involves demonstrating the convergence in distribution of certain perturbations of the original process, and thus the main difficulties lie in analysing and controlling the perturbed multiple stochastic integrals. Moreover, adopting this representation offers a new perspective on pathwise large deviations and induces a variety of applications thereof.",
+  "lean": "theorem main : ∀ (n : ℕ) (a x₀ : ℝ → ℝ) (t : ℝ),\n    ∀ᵐ times : Fin (n + 1) → ℝ ∂volume.restrict (Set.univ.pi fun _ => Set.Icc 0 1),\n    (∑ σ : Equiv.Perm (Fin (n + 1)), orderedTerm a x₀ t times σ) ^ 2 =\n      ∑ σ : Equiv.Perm (Fin (n + 1)), (orderedTerm a x₀ t times σ) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2011.14851",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204312",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T06:24:50.152454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:33:09Z"
+}

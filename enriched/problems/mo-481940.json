@@ -1,0 +1,36 @@
+{
+  "id": "mo-481940",
+  "title": "Covering categories with posets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481940",
+  "module": "OMAStatements.S_mo_481940",
+  "file": "statements/mo-481940.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a small (1-)category.\nThere is always a poset $D$ and a functor $p : D \\to C$ such that:\n\n• $p$ is surjective on objects, i.e. for every $c$ in $C$ there is a $d$ in $D$ such that $p (d) = c$, and\n\n• $p$ is surjective on morphisms, i.e. for every $f : c_0 \\to c_1$ in $C$ there is a $g : d_0 \\to d_1$ such that $p (g) = f$.\n\nThus we could say that every category is the surjective image of some poset, but we can do much better than just \"surjective image\".\nIn fact, we can get $p$ universally localising, hence simultaneously homotopy coinitial and homotopy cofinal: see here and here in the Kerodon.\nIn particular, every category is equivalent to the localisation of a poset!\n\nThere are many variants of results like this, the most commonly used being perhaps the one that tells us we can find for every filtered category $C$ a homotopy cofinal functor $D \\to C$ where $D$ is a directed poset.\nAnother one says that, for a Grothendieck site $(C, J)$, there is a Grothendieck site $(D, K)$ and a functor $p : D \\to C$ such that $D$ is a poset and $p^*$ is the inverse image functor of a surjective open geometric morphism $\\textbf{Sh} (D, K) \\to \\textbf{Sh} (C, J)$.\nThe proofs of these …",
+  "lean": "theorem main : ∀ (C : Type u) [SmallCategory C],\n    ∃ (D : Type u) (_ : PartialOrder D) (p : D ⥤ C),\n      (∀ c : C, ∃ d : D, p.obj d = c) ∧\n      (∀ f : Arrow C, ∃ (d₀ d₁ : D) (g : d₀ ⟶ d₁), Arrow.mk (p.map g) = f)",
+  "solution": {
+    "problem_id": "mo-481940",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204234",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:47Z"
+}

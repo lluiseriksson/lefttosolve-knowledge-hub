@@ -1,0 +1,37 @@
+{
+  "id": "mo-118478",
+  "title": "Eigenvalues of the products of a fixed unitari matrix with  diagonal unitari matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/118478",
+  "module": "OMAStatements.S_mo_118478",
+  "file": "statements/mo-118478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How does the spectra of $DU$ change when $D$ runs over all diagonal unitary matrices? Here $U$ is a fixed unitary matrix. Precisely, let spec$(X)$ be a set of eigenvalues of $X$.\nFor a unitary matrix $U$ let \n$$\nS_U=\\{ \\mbox{spec}(DU)\\;|\\;D\\mbox{ runs over all diagonal unitary matrices}\\}.\n$$ \nClearly, $S_U$ depends on $U$. Two examples:\n\n• if $U$ is diagonal then spec($DU$) run over all\npossibilities: $S_U=({\\mathbb C}_1)^n$, where ${\\mathbb C}_1$ is the set of complex numbers of norm $1$ and $n$ is the size of $U$.\n\n• Let $U$ be a cyclic permutation, that is\n\n$$\nU=\\left(\\begin{array}{cccc} 0 & 0 & 0\\dots\\dots & 1\\\\\\\n 1 & 0 & 0\\dots\\dots & 0\\\\\\\n 0 & 1 & 0\\dots\\dots & 0\\\\\\\n \\dots & \\dots & \\dots\\dots\\dots &\\dots \\\\\\ \n\\end{array}\\right).\n$$\nThen $S_U=\\{\\{wa,w^2a,w^3a,...,w^na\\}\\;\\;|\\;\\;a\\in{\\mathbb C}_1,\\;w \\mbox{ is primitive root of 1}\\}$\n\nIs something known about $S_U$ in general?\n\nWhat is $S_U$ for \n\na) random $U$\n\nb)for which $U$ $S_U$ looks like in example 2.\n\nc) some concrete $U$, say $U$ being a finite Fourier transform matrices?",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      {s : Set ℂ | ∃ d : Fin (n + 1) → ℂ, (∀ i, ‖d i‖ = 1) ∧\n          s = spec (Matrix.diagonal d * cyc n)} =\n        {s : Set ℂ | ∃ a w : ℂ, ‖a‖ = 1 ∧ IsPrimitiveRoot w (n + 1) ∧\n          s = {z | ∃ k ∈ Finset.Icc 1 (n + 1), z = w ^ k * a}}",
+  "solution": {
+    "problem_id": "mo-118478",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204214",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:55.221813+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:42Z"
+}

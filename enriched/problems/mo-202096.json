@@ -1,0 +1,37 @@
+{
+  "id": "mo-202096",
+  "title": "Smallest Singular Value of a Random Matrix with Dependent Entries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/202096",
+  "module": "OMAStatements.S_mo_202096",
+  "file": "statements/mo-202096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Overview\n\nI am trying to bound from below the smallest singular value $\\sigma_{n}$ of a sequence of symmetric $n$ by $n$ random matrices $M_{n}$ with dependant entries. In particular, I would like to find a lower bound of the form:\n\n$\\mathbb{P}[\\sigma_{n} < \\delta_{n}] < 1 - \\epsilon_{n}$,\n\nwhere $\\delta_{n}$, $\\epsilon_{n}$ don't go to 0 too quickly. Ideally, I would like to have $\\delta_{n} > n^{-\\log(n)^{C}}$ and $\\epsilon_{n} > \\frac{1}{\\log(n)^{C}}$ for some $C < \\infty$. My matrices $M_{n}$ do not have independent entries, though they do come with a moderate amount of independence built in. They also have all diagonal entries equal to 1, and all off-diagonal entries have mean 0 and are strictly between -1 and 1.\n\nRelated Research and Reference Request\n\n• As far as I can tell from a brief survey, the closest nearby problem that has attracted a lot of attention is to show a much stronger bound for a very restricted class of matrices. For example, one might show\n\n$\\mathbb{P}[\\sigma_{n} < 10 n^{-0.5}] \\rightarrow 0$,\n\nbut only for matrices with i.i.d. Gaussian entries. The lecture notes http://www-personal.umich.edu/~romanv/papers/rv-ICM2010.pdf have a nice introduction to many …",
+  "lean": "theorem main :\n    (∀ s : Fin 3 → Bool, (matrix s).det = 0 ∧ ∀ i, matrix s i i = 1) ∧\n    (∀ s : Fin 3 → Bool, ∀ i j, i ≠ j → -1 < matrix s i j ∧ matrix s i j < 1) ∧\n    (∀ i j : Fin 3, i ≠ j → ∑ s : Fin 3 → Bool, matrix s i j = 0) ∧\n    (∀ i j k l : Fin 3, i ≠ j → k ≠ l →\n      ¬ (i = k ∧ j = l) → ¬ (i = l ∧ j = k) → ∀ u v : Bool,\n      (Finset.univ.filter (fun s : Fin 3 → Bool =>\n        decide (s i = s j) = u ∧ decide (s k = s l) = v)).card = 2)",
+  "solution": {
+    "problem_id": "mo-202096",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204287",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:21:15.173045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:38Z"
+}

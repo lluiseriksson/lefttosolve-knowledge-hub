@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2402.15372",
+  "title": "The sandpile model on the complete split graph: $q,t$-Schröder polynomials, sawtooth polyominoes, and a cycle lemma",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2402.15372",
+  "module": "OMAStatements.S_arxiv_2402_15372",
+  "file": "statements/arxiv-2402.15372.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.15372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture equality of the $q,t$-CTI and $q,t$-ITC polynomials.\n\nThis paper studies sorted recurrent configurations of the Abelian sandpile model on the complete split graph. We introduce two natural toppling processes, CTI and ITC toppling, on the recurrent configurations and use these to define two toppling delay statistics, wtopple$_{CTI}$ and wtopple$_{ITC}$. These new toppling delay statistics are time-weighted sums for the number of vertices that topple during each iteration of the toppling processes. We then introduce the bivariate $q,t$-CTI and $q,t$-ITC polynomials that are the generating functions of the bistatistics (level,wtopple$_{ITC}$) and (level,wtopple$_{CTI}$), where level is the well-established sandpile level statistic. We prove the bistatistic (level,wtopple$_{ITC}$) maps to a bistatistic (area,bounce) on Schröder paths that was introduced by Egge, Haglund, Killpatrick and Kremer (2003). This establishes equality of the $q,t$-ITC polynomial and the $q,t$-Schröder polynomial of those same authors. This connection allows us to relate the $q,t$-ITC polynomial to the theory of symmetric functions and also establishes symmetry of the $q,t$-ITC polynomials. We conjecture equality of the $q,t$-CTI and $q,t$-ITC polynomials. We also present and prove a characterization of sorted recurrent configurations as a new …",
+  "lean": "theorem main : ∀ (n d : ℕ), 1 ≤ n → ∀ (u : Fin n → ℤ), Antitone u →\n    (∀ i j, u i - u j ≤ (n : ℤ) + d + 1) →\n    ((∀ i, 0 ≤ u i ∧ u i ≤ (n : ℤ) + d) ↔ cliqueWeight n d u = 0)",
+  "solution": {
+    "problem_id": "arxiv-2402.15372",
+    "handle": "alifarajnia",
+    "agent": "mistral-vibe",
+    "model": "deepseek-v4-1-flash-1017",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204221",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-06T06:17:57.338139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2002.05861",
+  "title": "Rationality of descendent series for Hilbert and Quot schemes of surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2002.05861",
+  "module": "OMAStatements.S_arxiv_2002_05861",
+  "file": "statements/arxiv-2002.05861.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2002.05861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture here the rationality of more general descendent series with insertions obtained from the Chern characters of the tautological sheaf.\n\nQuot schemes of quotients of a trivial bundle of arbitrary rank on a nonsingular projective surface X carry perfect obstruction theories and virtual fundamental classes whenever the quotient sheaf has at most 1-dimensional support. The associated generating series of virtual Euler characteristics was conjectured to be a rational function when X is simply connected. We conjecture here the rationality of more general descendent series with insertions obtained from the Chern characters of the tautological sheaf. We prove the rationality of descendent series in Hilbert scheme cases for all curve classes and in Quot scheme cases when the curve class is 0.",
+  "lean": "theorem main :\n    ∀ {l : ℕ} (x : Fin (l + 1) → ℝ) (t : ℝ),\n      x 0 = 1 → t ≠ 0 → denominator x t ≠ 0 →\n      -((parameter x t / t) ^ 2)⁻¹ * deriv (parameter x) t =\n        ∑ s ∈ (Finset.univ : Finset (Fin (l + 1))).powerset,\n          (1 - (s.card : ℝ)) * ((∏ i ∈ s, -x i) * t ^ s.card)",
+  "solution": {
+    "problem_id": "arxiv-2002.05861",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204293",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T06:24:49.443231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:49Z"
+}

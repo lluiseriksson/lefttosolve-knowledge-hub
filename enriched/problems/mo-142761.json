@@ -1,0 +1,36 @@
+{
+  "id": "mo-142761",
+  "title": "Neither Even Nor Odd Natural Numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/142761",
+  "module": "OMAStatements.S_mo_142761",
+  "file": "statements/mo-142761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Modular arithmetic (MA) has the same axioms as first order Peano arithmetic (PA) except $\\forall x(Sx \\neq 0)$ is replaced with $\\exists x(Sx=0)$. In Even XOR Odd Infinities? I asked if this statement is a theorem of MA:\n\n1) $\\exists x(x \\neq 0 \\land x+x = 0) \\overline{\\vee} \\exists x(x+x = 1)$ \n\nThe answer was no. One counter-example was the 2-adic integers, $Z_2$. There is no 2-adic integer, $m \\neq 0$, such that $2m=0 \\lor 2m=1$. Notice both sides of statement (1) are false in $Z_2$. Statement (1) is not a theorem of MA even if I weaken the $\\overline{\\vee}$ to $\\lor$. Consider this second statement:\n\n2) $\\forall x(\\exists y(y+y=x) \\lor \\exists y(y+y+1=x))$\n\nThere are numerous inductive proofs in PA of statement (2) on the internet. I have always assumed the universe of any model of MA is an initial segment of some model of PA. Let $M_2$ be a model of PA that has $Z_2$ as an initial segment. I don't see how statement (2) can be true in $M_2$. Let $m \\in M_2$ be the non-standard natural number that corresponds to -1 in a $Z_2$ model of MA. We know $\\forall x((x=0 \\lor x+x \\neq Sm) \\land (x+x \\neq SSm))$. This means $SSm$ is not even and, since $Sm$ is not even, $SSm$ can't be …",
+  "lean": "theorem main :\n    ∀ (M : Type) [L_PA.Structure M], IsPAModel M →\n      (∀ x : M,\n        (∃ y : M, paAdd y y = x) ∨\n        (∃ y : M, paAdd (paAdd y y) (paSucc (paZero M)) = x)) ∧\n      ¬ ∃ (m : M) (e : {x : M // ∃ z : M, paAdd x z = m} ≃ @PadicInt 2 ⟨Nat.prime_two⟩),\n          (∀ h0 : ∃ z : M, paAdd (paZero M) z = m, e ⟨paZero M, h0⟩ = 0) ∧\n          (∀ hm : ∃ z : M, paAdd m z = m, e ⟨m, hm⟩ = -1) ∧\n          (∀ a b c : {x : M // ∃ z : M, paAdd x z = m},\n            (paAdd a.1 b.1 = c.1 ∨ paAdd a.1 b.1 = paAdd (paSucc m) c.1) →\n              e a + e b = e c)",
+  "solution": {
+    "problem_id": "mo-142761",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204248",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T06:21:16.663712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:33:20Z"
+}

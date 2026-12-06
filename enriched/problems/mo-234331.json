@@ -1,0 +1,36 @@
+{
+  "id": "mo-234331",
+  "title": "Poincaré-Birkhoff-Witt theorem for Leibniz algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/234331",
+  "module": "OMAStatements.S_mo_234331",
+  "file": "statements/mo-234331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Leibniz algebras can be seen as a non-skew-symmetric generalization of Lie algebras. I have already taken a look at some papers related to Leibniz algebras and extending main results of Lie algebras to Leibniz algebras. Here I want to ask you about the Poincaré-Birkhoff-Witt (PBW) theorem for free Leibniz algebras? Does the PBW theorem allow us to view a Leibniz algebra $L$ as a subalgebra of its universal enveloping algebra $U(L)$?",
+  "lean": "theorem main : ∀ (R : Type u) [CommRing R] (L : Type v) [AddCommGroup L] [Module R L]\n    (B : L →ₗ[R] L →ₗ[R] L),\n    (∀ x y z, B x (B y z) = B (B x y) z + B y (B x z)) →\n    (∃ i : L →ₗ[R] U B, ∃ p : U B →ₗ[R] L,\n      (∀ x, i x = rightGen B x) ∧ Function.LeftInverse p i ∧\n      (∀ x y, i (B x y) = leftGen B x * i y - i y * leftGen B x)) ∧\n    ((∃ x, B x x ≠ 0) → ¬ ∃ j : L →ₗ[R] U B, Function.Injective j ∧\n        ∀ x y, j (B x y) = j x * j y - j y * j x)",
+  "solution": {
+    "problem_id": "mo-234331",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204289",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:21:17.788006+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:32:36Z"
+}
