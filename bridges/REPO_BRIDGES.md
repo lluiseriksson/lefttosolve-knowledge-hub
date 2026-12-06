@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-06T18:18:48Z` (Cycle #343). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-06T18:30:04Z` (Cycle #344). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (4503 enriched items)
+## Domain: `algebra_complexity_coding_info` (4513 enriched items)
 
 - **`arxiv-2111.14689`** (`pending` / `proof`, 2026-12-06) — Dirichlet $L$-series at $s=0$ and the scarcity of Euler systems
   - Repos: `affine-subspace-even-quadratic`, `higher-dim-sparse-rulers`, `permanent-determinant-tensor-rank-chasm`, `weak-bsd-elliptic-descent-selmer` | Detail: `enriched/problems/arxiv-2111.14689.json`
@@ -62,7 +62,7 @@ Updated `2026-12-06T18:18:48Z` (Cycle #343). Each entry includes the Lean 4 theo
   - Repos: none | Detail: `enriched/problems/oeis-a275453.json`
   - Lean: `theorem main :     ∃ (d : ℕ) (P Q : MvPolynomial (Fin d) ℚ), MvPolynomial.constantCoeff Q ≠ 0 ∧       ∀ n : ℕ, MvPowerSeries.coeff (Finsupp.equivFunOnFinite.symm fun _ : Fin d => n`
 
-## Domain: `analytic_number_theory_arithmetic` (2497 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (2499 enriched items)
 
 - **`mo-194216.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-06) — Step H1 of mo-194216.R1.H2
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-194216.R1.H2.R1.H1.json`
@@ -112,7 +112,7 @@ Updated `2026-12-06T18:18:48Z` (Cycle #343). Each entry includes the Lean 4 theo
 - **`oeis-a244349.R1.H2`** (`step` / `proof`, 2026-12-06) — Step H2 of A244349: Positive integers n such that all the differences prime(n+j) - prime(n+i) with 0 <= i < j <= 9 are practical numbers.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a244349.R1.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (1777 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1780 enriched items)
 
 - **`Erdos976.erdos_976.parts.i.R1.H1`** (`step` / `proof`, 2026-12-06) — Step H1 of Erdős Problem 976 — i
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos976.erdos_976.parts.i.R1.H1.json`
@@ -157,7 +157,7 @@ Updated `2026-12-06T18:18:48Z` (Cycle #343). Each entry includes the Lean 4 theo
 - **`Erdos552.erdos_552.parts.ii.R3.H1`** (`step` / `proof`, 2026-12-06) — Step H1 of Erdős Problem 552 — ii
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos552.erdos_552.parts.ii.R3.H1.json`
 
-## Domain: `general` (1388 enriched items)
+## Domain: `general` (1390 enriched items)
 
 - **`oeis-a353008.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-06) — Step H1 of oeis-a353008.R1.H1
   - Repos: none | Detail: `enriched/problems/oeis-a353008.R1.H1.R1.H1.json`
@@ -216,8 +216,11 @@ Updated `2026-12-06T18:18:48Z` (Cycle #343). Each entry includes the Lean 4 theo
   - Repos: `harmonic-uncertainty-frame-geometry`, `respaldo-hodge-conjecture-research-front`, `respaldo-p-vs-np-research-front`, `direct-sum-spectral-fanout-memory-v2` | Detail: `enriched/problems/mo-392036.json`
   - Lean: `theorem main : ∀ n : ℕ, 0 < n → ∀ r : ℝ, 0 ≤ r →     ∀ θ ∈ Set.Ico (0 : ℝ) (2*Real.pi), f n r θ ≤ f n r 0`
 
-## Domain: `spectral_matrix_operator_pde` (2715 enriched items)
+## Domain: `spectral_matrix_operator_pde` (2719 enriched items)
 
+- **`mo-33275`** (`known` / `proof`, 2026-12-06) — fast merging of orthogonal bases
+  - Repos: `direct-sum-spectral-fanout-memory-v2`, `orthogonal-minimax-coherence-and-conference-rigidity`, `orthogonal-spectral-fanout-memory-v2`, `affine-subspace-finite-fields` | Detail: `enriched/problems/mo-33275.json`
+  - Lean: `theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (m a b : ℕ)     (U : Fin a → EuclideanSpace 𝕜 (Fin m)) (V : Fin b → EuclideanSpace 𝕜 (Fin m)),     Orthonormal 𝕜 U → Orthonormal 𝕜 V →     le`
 - **`mo-296529`** (`pending` / `proof`, 2026-12-06) — Deciding when certain elements of $L[[x]]$, coming from recursions, are algebraic over $L(x)$
   - Repos: `abundant-factoring-sharp-exponents-and-endpoint`, `erdos-1-sum-distinct-n9`, `action-memory-diamond-passive-networks-v2`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/mo-296529.json`
   - Lean: `theorem main : (J + J ^ 2) ^ 3 * (1 + PowerSeries.X ^ 4) = PowerSeries.X ^ 3`
@@ -275,9 +278,6 @@ Updated `2026-12-06T18:18:48Z` (Cycle #343). Each entry includes the Lean 4 theo
 - **`mo-472989`** (`pending` / `proof`, 2026-12-06) — Some but not all eigenvectors mutually orthogonal
   - Repos: `orth-matrix-rep-phase-transition`, `orthogonal-minimax-coherence-and-conference-rigidity`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-472989.json`
   - Lean: `theorem main : ∀ (n : ℕ) (a : Matrix Unit Unit ℝ) (c : Matrix (Fin n) Unit ℝ)     (B : Matrix (Fin n) (Fin n) ℝ), B.IsHermitian →     let A := fromBlocks a (0 : Matrix Unit (Fin n)`
-- **`mo-507693`** (`pending` / `proof`, 2026-12-06) — Ramanujan's pi series and harmonic numbers
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `grh-lean-linear-window-sharp-bounds`, `harmonic-uncertainty-frame-geometry`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-507693.json`
-  - Lean: `theorem main :     HasSum       (fun k : ℕ =>         ((harmonic (2 * k) : ℝ) - (harmonic k : ℝ)) *           ((Nat.choose (2 * k) k : ℝ) ^ 3 / (256 : ℝ) ^ k))       (((Real.log 25`
 
 ## Domain: `yang_mills_lattice_qft` (367 enriched items)
 

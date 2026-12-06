@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.03369",
+  "title": "On the solution of the Zakharov-Shabat system, which arises in the analysis of the largest real eigenvalue in the real Ginibre ensemble",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.03369",
+  "module": "OMAStatements.S_arxiv_1905_03369",
+  "file": "statements/arxiv-1905.03369.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.03369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This, in principle, gives a way to determine $c$ via the known long-time $t\\to+\\infty$ asymptotics of $u(x,t).$ We also conjecture a representation for the $c$ in terms of an integral of the Hastings-MacLeod solution of Painlevé II equation.\n\nLet $λ_{max}$ be a shifted maximal real eigenvalue of a random $N\\times N$ matrix with independent $N(0,1)$ entries (the `real Ginibre matrix') in the $N\\to\\infty$ limit. It was shown by Poplavskyi, Tribe, Zaboronski \\cite{PZT} that the limiting distribution of the maximal real eigenvalue has $s\\to-\\infty$ asymptotics $$\\mathbb{P} [ λ_{max} < s ] = {\\rm e}^{\\frac{1}{2\\sqrt{2π}} ζ(\\frac32)s + \\mathcal{O}(1)},$$ where $ζ$ is the Riemann zeta-function. This limiting distribution was expressed by Baik, Bothner \\cite{BB18} in terms of the solution $q(x)$ of a certain Zakharov-Shabat inverse scattering problem, and the asymptotics was extended to the form $$\\mathbb{P} [ λ_{max} < s ] = {\\rm e}^{\\frac{1}{2\\sqrt{2π}}ζ(\\frac32)t} c(1+_\\mathcal{O}(1)),\\ s\\to-\\infty.$$ We show that $q(x)$ is a smooth function, which behaves as $\\frac{1}{x}$ as $x\\to-\\infty.$ Second, we show that the error term in the asymptotics is subexponential, i.e. smaller that ${\\rm e}^{-C|s|}$ for any $C.$ Third, we identify the constant $c$ as a conserved quantity of a certain fast decaying solution $u(x,t)$ of the Korteweg-de …",
+  "lean": "theorem main : ∀ q : ℝ → ℝ → ℝ,\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun p : ℝ × ℝ => q p.1 p.2) → IsMKdV q →\n    IsKdV (fun x t => q x t ^ 2 - dx q x t) ∧ IsKdV (fun x t => q x t ^ 2 + dx q x t)",
+  "solution": {
+    "problem_id": "arxiv-1905.03369",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210800",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T16:53:22.948859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:28Z"
+}

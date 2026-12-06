@@ -1,0 +1,37 @@
+{
+  "id": "mo-322204",
+  "title": "Can a local extremum of a function be an asymptotically stable equilibrium of corresponding gradient dynamics?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322204",
+  "module": "OMAStatements.S_mo_322204",
+  "file": "statements/mo-322204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's first describe the setup: we consider a(say smooth enough) function $f: \\mathbb{R}^d \\to \\mathbb{R}$ and write it as $(x,y) \\to f(x,y)$, where $x \\in \\mathbb{R}^{d_x}$, $y \\in \\mathbb{R}^{d_y}$ and $d=d_x+d_y$. The Hessian of $f$ can then be written as \n$$\nH=\\left( \\begin{array}{rr}\nD_{xx}^2 f(x,y) & D_{yx}^2 f(x,y) \\\\\nD_{xy}^2 f(x,y) & D_{yy}^2 f(x,y) \\\\\n\\end{array}\\right).\n$$ On the other hand we consider the gradient dynamics of a game between $x$ and $y$, where $x$ wants to minimize, and $y$ to maximize $f$. If we write \n$$\nw(z)=\\left( \\begin{array}{rr} -D_x f(x,y) \\\\ D_y f(x,y) \\end{array}\\right)\n,$$ \nthe corresponding differential equation can be written as $\\dot{z}=w(z)$. The flow in the neighborhoods of equilibria can then be analyzed by examining the Jacobian of $w$: \n$$J=\\left( \\begin{array}{rr}\n-D_{xx}^2 f(x,y) & -D_{yx}^2 f(x,y) \\\\\nD_{xy}^2 f(x,y) & D_{yy}^2 f(x,y) \\\\\n\\end{array}\\right).\n$$ \nMy question is now the following: Is it possible, that a critical point of $f$ is on the one hand a local minimum of $f$, but simultaneously a locally asymptotically stable equilibrium of the gradient dynamics from above. Or in other words: Is it possible, that simultaneously …",
+  "lean": "theorem main : ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n    ∃ (A : Matrix (Fin m) (Fin m) ℝ) (B : Matrix (Fin m) (Fin n) ℝ) (D : Matrix (Fin n) (Fin n) ℝ),\n      (Matrix.fromBlocks A B B.transpose D).PosDef ∧\n      ∀ μ ∈ spectrum ℂ ((Matrix.fromBlocks (-A) (-B) B.transpose D).map (algebraMap ℝ ℂ)),\n        μ.re < 0",
+  "solution": {
+    "problem_id": "mo-322204",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210854",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.717826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:21Z"
+}

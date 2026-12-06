@@ -1,0 +1,37 @@
+{
+  "id": "mo-449195",
+  "title": "Twisted permutations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449195",
+  "module": "OMAStatements.S_mo_449195",
+  "file": "statements/mo-449195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider a set $E$ with an involution (having perhaps fixed points).\nWe denote orbits by $\\lbrace x,\\overline{x}\\rbrace$ (with $\\overline{x}=x$ in\nthe case of a fixed point).\n\nWe consider sequences $(x_1,\\ldots,x_n)\\in E^n$ of length $n$ with values\nin $E$. Given $i$ in $\\lbrace 1,\\ldots,n-1\\rbrace$, we consider the involution\n$\\sigma_i$ acting on such sequences as follows:\n$$\\sigma_i(x_1,\\ldots,x_{i-1},a,b,x_{i+2},\\ldots,x_n)=\n(x_1,\\ldots,x_{i-1},\\tau(a,b),x_{i+2},\\ldots,x_n)$$\nwith $\\tau(a,b)$ in $E^2$ defined by\n$$\\tau(a,a)=(a,a),$$\n$$\\tau(a,\\overline{a})=(\\overline{a},a),$$\n$$\\tau(a,b)=(\\overline{b},\\overline{a}),\\qquad\\hbox{if }a\\not\\in\\lbrace b,\\overline{b}\\rbrace.$$\n\nClaim: This defines a representation of $\\mathcal S_n$. (The proof is a straightforward check that the defining\nrelation $\\sigma_1\\sigma_2\\sigma_1=\\sigma_2\\sigma_1\\sigma_2$\nholds in all possible cases.)\n\nDoes such a ``twisted'' permutation representation occur somewhere naturally?\n\nComplements: The underlying representation and the underlying element of the\nBurnside ring are the same as for the obvious permutation representation\n(corresponding to the case of $\\overline x=x$ for all $x$ in $E$).\n\nThis …",
+  "lean": "theorem main : ∀ (E : Type) [DecidableEq E] (bar : E → E), Function.Involutive bar → ∀ n : ℕ,\n    (∀ p q : Fin n, q.val = p.val + 1 → ∀ x : Fin n → E,\n      sigma bar p q (sigma bar p q x) = x) ∧\n    (∀ p q r : Fin n, q.val = p.val + 1 → r.val = q.val + 1 → ∀ x : Fin n → E,\n      sigma bar p q (sigma bar q r (sigma bar p q x)) =\n        sigma bar q r (sigma bar p q (sigma bar q r x))) ∧\n    (∀ p q r s : Fin n, q.val = p.val + 1 → s.val = r.val + 1 → q.val < r.val →\n      ∀ x : Fin n → E, sigma bar p q (sigma bar r s x) = sigma bar r s (sigma bar p q x))",
+  "solution": {
+    "problem_id": "mo-449195",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93983",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:50:38.017795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:30Z"
+}

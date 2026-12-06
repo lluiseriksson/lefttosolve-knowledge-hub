@@ -1,0 +1,36 @@
+{
+  "id": "mo-511809",
+  "title": "To decide whether the least area quadrilateral containing a set of points on the plane is convex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511809",
+  "module": "OMAStatements.S_mo_511809",
+  "file": "statements/mo-511809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We add a bit to The least area quadrilateral containing a set of points on the plane\n\nQuestion: Given a set of n points in general position on the plane, how does one decide whether the least area quadrilateral that contains them all is convex? For example, if the convex hull of the set of points is a square, the least area containing quad is the square itself.\n\nNote: It is conceivable that the present question could be answered without actually computing the least area containing quad (that was the question in above linked post and seems a hard one - one that could even have a degenerate solution).\n\nA more complex example: consider points ABC which are vertices of an isosceles triangle with A the apex. Add two points M and N just within the triangle and close to midpoints of AB and AC. Add two more points P and Q just inside the triangle on the bisectors of the base angles. So we have a total of 7 points in general position. The smallest quad containing them all is got by: extend AB and AC to B’ and C’. Extend B’P and C’Q into the triangle until they meet at a point say D close to apex A. Now, B’DC’A is a non convex quadrilateral shaped like an opened pair of dividers containing …",
+  "lean": "theorem main : ∃ compile : ℕ × Bool × Bool → Program, Computable compile ∧\n    ∀ (s : List Point) (closed convexQuery : Bool),\n      (run s (compile (s.length, closed, convexQuery)) = 1 ↔\n        hasMinimizer s closed convexQuery)",
+  "solution": {
+    "problem_id": "mo-511809",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198781",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:53:22.927381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:30Z"
+}

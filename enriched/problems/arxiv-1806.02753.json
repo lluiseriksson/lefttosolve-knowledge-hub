@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.02753",
+  "title": "Liouville property of strongly transitive actions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.02753",
+  "module": "OMAStatements.S_arxiv_1806_02753",
+  "file": "statements/arxiv-1806.02753.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.02753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In some cases amenability of such groups is an open problem.\n\nLiouville property of actions of discrete groups can be reformulated in terms of existence co-F$ø$lner sets. Since every action of amenable group is Liouville, the property can be served as an approach for proving non-amenability. The verification of this property is conceptually different than finding a non-amenable action. There are many groups that are defined by strongly transitive actions. In some cases amenability of such groups is an open problem. We define $n$-Liouville property of action to be Liouville property of point-wise action of the group on the sets of cardinality $n$. We reformulate $n$-Liouville property in terms of additive combinatorics and prove it for $n=1, 2$. The case $n\\geq 3$ remains open.",
+  "lean": "theorem main : ∀ (a b gap : ℕ), 0 < gap →\n    Tendsto (fun n : ℕ => ((shiftedPairs a gap n ∩ shiftedPairs b gap n).card : ℝ) / n)\n      atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "arxiv-1806.02753",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210754",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T16:53:23.492526+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:26Z"
+}

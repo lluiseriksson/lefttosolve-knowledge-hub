@@ -1,0 +1,37 @@
+{
+  "id": "mo-373478",
+  "title": "Algorithm for lightest unnested planar vertex-disjoint cycle-cover",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373478",
+  "module": "OMAStatements.S_mo_373478",
+  "file": "statements/mo-373478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question:\n\ngiven a finite set $\\mathcal{P}$ of disjoint points in the Euclidean plane and the set $\\mathcal{C}$ of all simple polygons whose corners are subsets of $\\mathcal{P}$,\n\n• what is the complexity of calculating the lightest subset $\\mathcal{X}_{\\min}\\subseteq\\mathcal{C}$ of unnested closed polygons that covers $\\mathcal{P}$ when the weight of a polygon is defined to be equal to the length of its perimeter?\n\n• Has that problem already been investigated, resp. what kind of heuristics can used to find good approximate solutions?\n\nWithout requiring that polygons must not be nested, the solution can be calculated with Tutte's 2-factor algorithm in polynomial time, so the essential question is as to whether demanding unnestedness tips the complexity-scales to $NP$.",
+  "lean": "theorem main : ∀ {n : ℕ} (x : Fin n → Plane) (p q : Equiv.Perm (Fin n)),\n    cycleCover p → twoCheapest x p → cycleCover q → cost x p ≤ cost x q",
+  "solution": {
+    "problem_id": "mo-373478",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13208#proofs/mo-373478.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:50:05.675279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:31Z"
+}

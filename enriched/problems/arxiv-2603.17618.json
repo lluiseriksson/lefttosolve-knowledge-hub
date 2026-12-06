@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.17618",
+  "title": "Constructive Peter--Weyl Theory: What Is Known and What Remains Open",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.17618",
+  "module": "OMAStatements.S_arxiv_2603_17618",
+  "file": "statements/arxiv-2603.17618.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.17618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about constructive Peter-Weyl theory, and what remains open?\n\nWhat is known about constructive Peter-Weyl theory, and what remains open? This expository article separates established theorems, comparisons between formulations, and questions requiring further investigation in the Bishop-Coquand-Spitters line. Its central finding is that constructive Peter-Weyl theory already has an established compact-group approximation core: under specified analytic and Gelfand hypotheses, finite-rank central convolution projections converge strongly in the Haar L2 norm. We make these hypotheses and the projection-kernel normalization explicit, and record the resulting spectral Hilbert completion. This answers the question of completion affirmatively for that precise core theorem. Broader claims about the whole classical package or its validity across constructive foundations require separate comparisons; uniform approximation, irreducible representation data, and point-set recovery are not inferred from strong convergence alone. The historical problems of left-right almost periodicity and universal Bohr compactification are examined with a dated follow-up literature review, distinguishing related progress from a verified resolution. A sufficient metric realization criterion, finite examples, and a separate nonassociative outlook …",
+  "lean": "theorem main : ∀ {Q I : Type*} [Nonempty Q] (product : Q → Q → Q)\n    (leftDiv : ∀ a, Function.Bijective (product a))\n    (rightDiv : ∀ a, Function.Bijective (fun x => product x a))\n    (K : I → Type*) [∀ i, Group (K i)] (ρ : ∀ i, Q → K i)\n    (mapProduct : ∀ i x y, ρ i (product x y) = ρ i x * ρ i y)\n    (separates : ∀ x y, (∀ i, ρ i x = ρ i y) → x = y),\n    (∀ x y z, product (product x y) z = product x (product y z)) ∧\n      ∃ grp : Group Q, letI := grp; ∀ x y, x * y = product x y",
+  "solution": {
+    "problem_id": "arxiv-2603.17618",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210852",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:53.766692+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:17Z"
+}

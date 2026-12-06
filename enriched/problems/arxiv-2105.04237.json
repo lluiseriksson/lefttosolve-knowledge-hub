@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2105.04237",
+  "title": "The Word Problem for Braided Monoidal Categories is Unknot-Hard",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Category Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2105.04237",
+  "module": "OMAStatements.S_arxiv_2105_04237",
+  "file": "statements/arxiv-2105.04237.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2105.04237.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the word problem for Gray categories is decidable.\n\nWe show that the word problem for braided monoidal categories is at least as hard as the unknotting problem. As a corollary, so is the word problem for Gray categories. We conjecture that the word problem for Gray categories is decidable.",
+  "lean": "theorem main :\n    ∀ (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]\n      [LeftRigidCategory C], Nonempty (RightRigidCategory C)",
+  "solution": {
+    "problem_id": "arxiv-2105.04237",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210842",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.560707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:29:24Z"
+}
