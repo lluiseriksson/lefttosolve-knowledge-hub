@@ -1,72 +1,99 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-06T04:12:18Z` (Cycle #269). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-06T04:23:41Z` (Cycle #270). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (3000 enriched items)
+## Domain: `algebra_complexity_coding_info` (3029 enriched items)
 
-- **`mo-65280`** (`pending` / `disproof`, 2026-12-06) — Splitting of homomorphism from cactus group to permutation group
-  - Repos: `monotone-splitting-cayley-geometry`, `classical-lie-gauge-matching-chasm`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-65280.json`
-  - Lean: `theorem main : ∃ (π : DihedralGroup 0 →* Equiv.Perm (Fin 3)),     π (DihedralGroup.sr 0) = Equiv.swap 0 1 ∧     π (DihedralGroup.sr 1) = Equiv.swap 0 2 ∧     ∃ s : Equiv.Perm (Fin `
-- **`oeis-a135064`** (`known` / `proof`, 2026-12-06) — A135064: Numbers n such that the quintic polynomial x^5 - 10*n*x^2 - 24*n has Galois group A_5 over rationals.
-  - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `radical-turnpike-galois-barriers-and-sdp`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/oeis-a135064.json`
-  - Lean: `theorem main : ∀ n : ℕ, 0 < n →     (Nonempty ((quintic n).Gal ≃* alternatingGroup (Fin 5)) ↔       ∃ k : ℕ, k ≠ 1 ∧ n = Nat.fib (2 * k) + Nat.fib (2 * k + 2))`
-- **`mo-154838`** (`pending` / `proof`, 2026-12-06) — Hall's paper on the profinite groups and Andre Weils "voisinage" notion
-  - Repos: `ternary-cap-set-growth-certificates`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `envy-free-five-agent-certificates`, `npt-bound-entanglement-sharp-dimension-family` | Detail: `enriched/problems/mo-154838.json`
-  - Lean: `theorem main : ∀ {G : Type*} [Group G] (Θ : Set (Subgroup G)), Θ.Nonempty →  (∀ x : G, (∀ V ∈ Θ, x ∈ V) → x = 1) →  (∀ V ∈ Θ, ∀ W ∈ Θ, V ⊓ W ∈ Θ) →  (∀ V ∈ Θ, ∃ W ∈ Θ, W.Normal ∧ W`
-- **`arxiv-2610.12169`** (`pending` / `proof`, 2026-12-06) — Geometric families of multiple elliptic Gamma functions and arithmetic applications, III
-  - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `equiangular-lines-sharp-fixed-angle-families`, `vinogradov-two-source-extractors-certificates`, `action-memory-diamond-passive-networks-v2` | Detail: `enriched/problems/arxiv-2610.12169.json`
-  - Lean: `theorem main : ∀ (r : ℕ) (A B : Matrix (Fin (r + 1)) (Fin (r + 1)) ℤ)     (U V : (Matrix (Fin (r + 1)) (Fin (r + 1)) ℤ)ˣ)     (factors : Fin (r + 1) → ℤ) (d : ℤ),     (∀ i, 0 < fac`
-- **`mo-184890`** (`pending` / `proof`, 2026-12-06) — orthonormal basis or Parseval frame for Sobolev spaces
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `extension-complexity-nonadditivity-certificates`, `frame-erasure-grassmannian-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-184890.json`
-  - Lean: `theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E],     ∃ (w : Set E) (b : HilbertBasis w ℝ E), ⇑b = ((↑) : w → E)`
-- **`mo-509401`** (`pending` / `proof`, 2026-12-06) — Which functions $f$ produce zeta values via the infinite summation of the form $\sum_{n \ge 0} f^{(k)}(n)$?
-  - Repos: `extensive-form-nfce-sharp-gap-and-hardness`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-509401.json`
-  - Lean: `theorem main : ∀ s k : ℕ, 1 < s + k →     let f : ℂ → ℂ := fun z => (z + 1) ^ (-(s : ℤ))     (∑' n : ℕ, iteratedDeriv k f (n : ℂ)) =       (∏ i ∈ Finset.range k, (-(s : ℂ) - i)) * `
-- **`arxiv-2608.27055`** (`pending` / `proof`, 2026-12-06) — How far can symmetry help? Phase transitions and symmetry selection in sparse functional data analysis
-  - Repos: `hypergraph-sre-orbit-phase-transition`, `openai-fft-logarithmic-exponent-certificates`, `orth-matrix-rep-phase-transition`, `beyond-gap-gibbs-certificates` | Detail: `enriched/problems/arxiv-2608.27055.json`
-  - Lean: `theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]     (P Q : E →ₗ[ℝ] E)     (hP : ∀ x y, ⟪P x, y⟫_ℝ = ⟪x, P y⟫_ℝ)     (hQ : ∀ x y, ⟪Q x, y⟫_ℝ = ⟪x, Q y⟫_ℝ`
-- **`mo-375795`** (`pending` / `proof`, 2026-12-06) — Triangle coloring in random graph
-  - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `erdos-1033-triangle-degree-sum`, `exact-complete-carlen-maas-depolarizing` | Detail: `enriched/problems/mo-375795.json`
-  - Lean: `theorem main : ∀ (V : Type) (M W : Set (Triple V)),   (∃ b : V → Bool, feasible M W b) ↔ ∃ b : V → Bool, cnf M W b`
-- **`mo-313306`** (`pending` / `proof`, 2026-12-06) — Order relation between cohomology groups
-  - Repos: `action-memory-diamond-passive-networks-v2`, `higher-dim-sparse-rulers`, `mathlib-plane-tree-catalan`, `non-tracial-kms-ancilla-collapse-ricci` | Detail: `enriched/problems/mo-313306.json`
-  - Lean: `theorem main : ∃ d : Plane →ₗ[ℚ] Plane,     (d (1,0)).1 ≠ 0 ∧ (d (1,0)).2 ≠ 0 ∧     (d (0,1)).1 ≠ 0 ∧ (d (0,1)).2 ≠ 0 ∧     0 < Module.finrank ℚ (LinearMap.range d ⊓ axis : Submodu`
-- **`mo-200752`** (`pending` / `proof`, 2026-12-06) — Geometric interpretation for partial trace?
-  - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `matrix-isoperimetry-block-zeno-v2`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-200752.json`
-  - Lean: `theorem main : ∀ (K X Y U : Type) [Field K] [AddCommGroup X] [Module K X]     [AddCommGroup Y] [Module K Y] [AddCommGroup U] [Module K U]     [FiniteDimensional K U] (f : X ⊗[K] U `
-- **`mo-387120`** (`pending` / `proof`, 2026-12-06) — Another question from Villani's monograph "Hypocoercivity"
-  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `coding-discrete-information-geometry`, `det-matrix-product-verification-certificates`, `finite-free-otto-villani` | Detail: `enriched/problems/mo-387120.json`
-  - Lean: `theorem main : ∀ {E F : Type*}     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]     (D : Se`
-- **`mo-466716`** (`pending` / `disproof`, 2026-12-06) — Sufficient initial conditions for "non-local" PDE
-  - Repos: `harmonic-uncertainty-frame-geometry`, `differential-spectral-isoperimetric-geometry`, `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry` | Detail: `enriched/problems/mo-466716.json`
-  - Lean: `theorem main : ∀ (k : ℝ → ℂ) (z : ℂ), ∃ (T : ℝ) (ψ : ℝ → ℂ), 0 < T ∧ ψ 0 = z ∧ ContinuousOn ψ (Icc 0 T) ∧ ∀ t ∈ Ioo 0 T, IntervalIntegrable (fun s => k s * ψ (t-s)) volume 0 t ∧ ∃ `
-- **`arxiv-2303.13030`** (`pending` / `proof`, 2026-12-06) — Quasi-homomorphisms of quantum cluster algebras
-  - Repos: `det-matrix-product-verification-certificates`, `pauli-weyl-quantum-ricci-curvature`, `quantum-baudoin-garofalo-hypocoercivity`, `quantum-cmlsi-reverse-kl` | Detail: `enriched/problems/arxiv-2303.13030.json`
-  - Lean: `theorem main : ∀ (m n : ℕ) {G H : Type*} [Group G] [Group H]     (f : G →* H) (q : G) (q' : H)     (x : Fin m → G) (Y : (Fin n → ℤ) → H)     (Λ : Matrix (Fin m) (Fin m) ℤ) (Λ' : Ma`
-- **`mo-32798`** (`pending` / `proof`, 2026-12-06) — Theorems in affine geometry which can be proved using only dilations, generalized to metric spaces
-  - Repos: `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-32798.json`
-  - Lean: `theorem main : ∀ (V P : Type) [AddCommGroup V] [Module ℝ V] [AddTorsor V P]     (x y : P) (ε μ : ℝ), ε ∈ Set.Ioo (0 : ℝ) 1 → μ ∈ Set.Ioo (0 : ℝ) 1 →     ∃ z : P, (AffineMap.homothe`
-- **`mo-141090`** (`pending` / `proof`, 2026-12-06) — The condition of maximality in branching rules of $SO$ group representations
-  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `nahm-lax-weingarten-sun-branching`, `openai-simple-polytope-diameter-certificates`, `permanent-determinant-tensor-rank-chasm` | Detail: `enriched/problems/mo-141090.json`
-  - Lean: `theorem main :     (∀ (n : ℕ) (m : ℕ → ℤ), 2 ≤ n →       (∀ i < n, 0 ≤ m i) → (∀ i, i + 1 < n → m (i + 1) ≤ m i) →       (∀ s : ℤ, branches n m s ↔         m 1 ≤ s ∧ s ≤ m 0 ∧ ∀ i,`
-- **`arxiv-1905.07554`** (`pending` / `proof`, 2026-12-06) — The Lie algebra of classical mechanics
-  - Repos: `classical-lie-gauge-matching-chasm`, `direct-sum-spectral-fanout-memory-v2`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/arxiv-1905.07554.json`
-  - Lean: `theorem main : ∀ {L : Type*} [LieRing L] [LieAlgebra ℝ L]     (G : ℕ → Submodule ℝ L) [DirectSum.Decomposition G],     (∀ m n : ℕ, (0 < m ∨ 0 < n) →       ∀ x ∈ G m, ∀ y ∈ G n, ⁅x,`
-- **`mo-236590`** (`pending` / `proof`, 2026-12-06) — Equations for Elliptic Curves
-  - Repos: `polynomial-master-equations-certificates`, `curve-isoperimetric-csf-geometry`, `coding-theory-delsarte-ml-geometry`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/mo-236590.json`
-  - Lean: `theorem main : ∀ (K : Type) [Field K] (c₀ c₁ c₂ c₃ u v : K), u ≠ 0 →     ((v / u ^ 2) ^ 2 = (1 / u) * (c₀ + c₁ / u + c₂ / u ^ 2 + c₃ / u ^ 3) ↔       v ^ 2 = c₀ * u ^ 3 + c₁ * u ^ `
-- **`arxiv-1804.07146`** (`pending` / `proof`, 2026-12-06) — On the distribution of random words in a compact Lie group
-  - Repos: `covering-spectral-gap-dichotomy`, `classical-lie-gauge-matching-chasm`, `nfce-extensive-form-sharp-gap-and-support`, `beyond-gap-gibbs-certificates` | Detail: `enriched/problems/arxiv-1804.07146.json`
-  - Lean: `theorem main : ∀ {G : Type*} [CommGroup G] (k ℓ : ℕ) (g : Fin k → G),     (wordProducts g ℓ).card ≤ (2 * k + ℓ - 1).choose ℓ`
-- **`mo-299088`** (`pending` / `proof`, 2026-12-06) — Lower central series of nearly metabelian groups
-  - Repos: `ternary-cap-set-growth-certificates`, `npt-bound-entanglement-sharp-dimension-family`, `openai-strongly-polynomial-lp-certificates`, `permanent-determinant-tensor-rank-chasm` | Detail: `enriched/problems/mo-299088.json`
-  - Lean: `theorem main : ∀ (G : Type*) [Group G],   (∀ H : Subgroup G, (∃ s : Finset G, s.card ≤ 4 ∧ Subgroup.closure (s : Set G) = H) → metabelian H)     ↔ metabelian G`
-- **`mo-499443`** (`pending` / `proof`, 2026-12-06) — A natural metric on commutative rings
-  - Repos: `openai-simple-polytope-diameter-certificates`, `quantum-entropic-metric-geometry`, `tape-multiplication-certificates`, `delegation-downward-closed-certificates` | Detail: `enriched/problems/mo-499443.json`
-  - Lean: `theorem main :     ∀ (R : Type) [CommRing R],       (∀ x y : R, de x y = 0 ↔ x = y) ∧ (∀ x y : R, de x y = de y x) ∧         ∀ x y z : R, de x z ≤ de x y + de y z`
+- **`mo-416568`** (`pending` / `proof`, 2026-12-06) — Mutual benefits of coding theory and the reconstruction conjecture
+  - Repos: `coding-theory-delsarte-ml-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `hypercube-vertex-q4-q5`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-416568.json`
+  - Lean: `theorem main :     (∀ n : ℕ, 2 ≤ n →       (DeckDetermines n ↔         ∃ decode : (Fin (n + 1) → Word n) → Graph (n + 1),           ∀ G W, FullTransmission G W → Nonempty (decode W`
+- **`mo-152578`** (`pending` / `proof`, 2026-12-06) — Bipartite graphs arising from two $k$-partitions of a given graph
+  - Repos: `spectral-graph-extremal-geometry`, `erdos128-matching-intersection`, `stabilizer-hypergraph-chromatic-chasm`, `biased-graph-lorentzian-wall-chasm` | Detail: `enriched/problems/mo-152578.json`
+  - Lean: `theorem main : ∀ (V : Type) (G : SimpleGraph V) (n : ℕ)     (c : G.Coloring (Fin n)) (e : Equiv.Perm (Fin n)),     (n : ℕ∞) ≤ G.chromaticNumber →     ∀ i j, (∃ u v, G.Adj u v ∧ c u`
+- **`mo-180376`** (`pending` / `proof`, 2026-12-06) — A construction on commutative monoids similar to the semidirect product
+  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `det-matrix-product-verification-certificates`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `extension-complexity-cartesian-certificates` | Detail: `enriched/problems/mo-180376.json`
+  - Lean: `theorem main :     ∀ (M₁ M₂ : Type) [AddCommMonoid M₁] [CommMonoid M₂] [DistribMulAction M₂ M₁],       (∀ a b c : M₁ × M₂, op (op a b) c = op a (op b c)) ∧       (∀ a b : M₁ × M₂, `
+- **`mo-234939`** (`pending` / `proof`, 2026-12-06) — Finding an "optimal" quotient in a free group
+  - Repos: `sparse-monge-optimal-dp-and-rectangle-rank`, `nonabelian-su2-ade-ricci-curvature-chasms`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `extension-complexity-cartesian-certificates` | Detail: `enriched/problems/mo-234939.json`
+  - Lean: `theorem main :     ∀ N : ℕ, ∃ m : ℤ, m ≠ 0 ∧       ∀ H : AddSubgroup ℤ, H.FiniteIndex → m ∉ H → N < H.index`
+- **`mo-467391`** (`pending` / `proof`, 2026-12-06) — Information about smoothness of function from its Fourier transform
+  - Repos: `harmonic-uncertainty-frame-geometry`, `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `coding-discrete-information-geometry`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/mo-467391.json`
+  - Lean: `theorem main :     let f : ℝ → ℝ := fun x => if x = 0 then 1 else 0     (∀ ξ : ℝ, (∫ x : ℝ, (f x : ℂ) * Complex.exp (-(ξ * x) * Complex.I)) = 0) ∧     ¬ Continuous f`
+- **`mo-370588`** (`pending` / `proof`, 2026-12-06) — On $\Psi$-generating paths in the Bruhat order of a Weyl group
+  - Repos: `choi-tensor-power-positivity-and-indecomposability`, `matrix-logdet-means-resolvent-perron`, `openai-simple-polytope-diameter-certificates`, `pauli-weyl-quantum-ricci-curvature` | Detail: `enriched/problems/mo-370588.json`
+  - Lean: `theorem main :     (∃ p : Triple, generating p ∧ ¬ (simple p.1 ∧ simple p.2.1 ∧ simple p.2.2)) ∧     (lifts.map (fun w => braidWord w (tensorBasis witness))).sum =       (chains.ma`
+- **`mo-386620`** (`pending` / `proof`, 2026-12-06) — Multiplication law in a central simple algebra of dimension 9 over a global field
+  - Repos: `classical-lie-gauge-matching-chasm`, `lie-algebra-trainability-certificates`, `npt-bound-entanglement-sharp-dimension-family`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-386620.json`
+  - Lean: `theorem main :   (∀ A B C : Mat, omega A B C = omega B C A ∧ omega A A C = 0 ∧ omega A B A = 0) ∧   (∃ A B C : Mat, A.trace = 0 ∧ B.trace = 0 ∧ C.trace = 0 ∧ omega A B C = 1)`
+- **`mo-359033`** (`pending` / `proof`, 2026-12-06) — Optimal transport: find cost function given observed transport
+  - Repos: `optimal-transport-sinkhorn-geometry`, `four-level-inverse-commutator-cost-v2`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `optimal-cnot-hardness-certificates` | Detail: `enriched/problems/mo-359033.json`
+  - Lean: `theorem main : ∀ (X Y : Type) [MetricSpace X] [MetricSpace Y]     [SecondCountableTopology X] [SecondCountableTopology Y]     [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace X]`
+- **`mo-71560`** (`pending` / `disproof`, 2026-12-06) — Index of elliptic operators III: H-structure invariant under a group G
+  - Repos: `action-memory-diamond-passive-networks-v2`, `vinogradov-two-source-extractors-certificates`, `weak-bsd-elliptic-descent-selmer`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-71560.json`
+  - Lean: `theorem main : ∀ (G H P : Type) [Group G] [Group H] [Finite G] [Finite H] [Finite P]     (s : EquivariantPointStructure G H P),     ∃ ρ : G →* Subgroup.center H, ∀ g p,       s.lef`
+- **`mo-280607`** (`pending` / `proof`, 2026-12-06) — Which ideals have standard Hilbert series?
+  - Repos: `complex-polynomial-szego-mahler-geometry`, `coding-theory-delsarte-ml-geometry`, `vinogradov-two-source-extractors-certificates`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-280607.json`
+  - Lean: `theorem main : ∀ n : ℕ,     ((1-Polynomial.X^2)^n : Polynomial ℚ) ≠       1 - 2*Polynomial.X^2 + Polynomial.X^3`
+- **`mo-297639`** (`pending` / `proof`, 2026-12-06) — Projection semigroup of an isolated eigenvalue
+  - Repos: `ternary-cap-set-growth-certificates`, `differential-spectral-isoperimetric-geometry`, `direct-sum-spectral-fanout-memory-v2`, `orthogonal-spectral-fanout-memory-v2` | Detail: `enriched/problems/mo-297639.json`
+  - Lean: `theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]     [CompleteSpace E] (R : ℂ → E →L[ℂ] E) (center : ℂ) (r : ℝ),     let P := (2 * (Real.pi : ℂ) * Complex.I)⁻¹`
+- **`mo-250094`** (`pending` / `proof`, 2026-12-06) — relation between class number of an algebraic number field and its Galois closure
+  - Repos: `radical-turnpike-galois-barriers-and-sdp`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `analytic-slice-partition-rank-separations-finite-fields` | Detail: `enriched/problems/mo-250094.json`
+  - Lean: `theorem main : ∀ (K : Type) [Field K] [NumberField K], Finite (ClassGroup (NumberField.RingOfIntegers K))`
+- **`mo-334446`** (`pending` / `proof`, 2026-12-06) — Solving for a monotone function - contraction operator for functions?
+  - Repos: `monotone-splitting-cayley-geometry`, `harmonic-uncertainty-frame-geometry`, `dynamical-contraction-symplectic-geometry`, `exact-complete-carlen-maas-depolarizing` | Detail: `enriched/problems/mo-334446.json`
+  - Lean: `theorem main : ∀ (f₁ f₂ : unitInterval → ℝ), Continuous f₂ →     ((∃ g : unitInterval → unitInterval,       g 0 = 0 ∧ g 1 = 1 ∧ Monotone g ∧ ∀ x, f₂ (g x) = f₁ x) ↔     (∀ S : Fins`
+- **`arxiv-2411.17144`** (`pending` / `proof`, 2026-12-06) — Noncommutative Jacobi identity, and gauge theory
+  - Repos: `det-matrix-product-verification-certificates`, `classical-lie-gauge-matching-chasm`, `curved-gauge-trickling-down`, `magnetic-holonomy-gauge-qms-ricci-collapse` | Detail: `enriched/problems/arxiv-2411.17144.json`
+  - Lean: `theorem main : ∀ (M : ℤ) (parts : ℕ → ℕ) (N : ℕ),     Antitone parts → (∀ i ≥ N, parts i = 0) →     (T M : LaurentPolynomial ℤ) + (1 - T (-1)) *       (∑ i ∈ Finset.range N, (T (M `
+- **`mo-81741`** (`pending` / `proof`, 2026-12-06) — Approximate action of unitary matrix with permutation matrix
+  - Repos: `action-memory-diamond-passive-networks-v2`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-81741.json`
+  - Lean: `theorem main :     ∀ (n : ℕ) (Q B : Matrix (Fin n) (Fin n) ℂ),       Q * Qᴴ = 1 → Bᵀ = B →       let T := Q * B * Qᵀ       (∀ p : Equiv.Perm (Fin n), loss T B p =         ∑ i, ∑ j,`
+- **`arxiv-2505.09535`** (`pending` / `proof`, 2026-12-06) — Quasi-modular forms for the orthogonal group and Gromov-Witten theory of Enriques surfaces
+  - Repos: `jacobi-christoffel-toda-geometry`, `quantum-modular-divergence-geometry`, `boolean-fourier-arrow-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/arxiv-2505.09535.json`
+  - Lean: `theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V]     (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (_ : ∀ x y, B x y = B y x) (z : V × V),     (B z.2 z.2 : ℂ) = hyperbolicPairing B (tubeLift B`
+- **`arxiv-2504.00260`** (`pending` / `proof`, 2026-12-06) — Extremal monomial property of q-characters and polynomiality of the X-series
+  - Repos: `pauli-weyl-quantum-ricci-curvature`, `schur-weyl-qudit-maxcut-plateaus`, `hypercube-generalized-turan-q4`, `lie-algebra-trainability-certificates` | Detail: `enriched/problems/arxiv-2504.00260.json`
+  - Lean: `theorem main : ∀ {I : Type*} [Fintype I] (C : I → I → ℤ) (q : ℂˣ) (d : I → ℕ)     (independent : Function.Injective (rootMap C q d))     (T : Monomial I ≃+ Monomial I),     let A :`
+- **`mo-449802`** (`pending` / `proof`, 2026-12-06) — Commuting conjugate elements in torsion-free groups
+  - Repos: `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `projective-cayley-bacharach-ricci`, `unitary-multiplicative-finite-free-info`, `finite-free-otto-villani` | Detail: `enriched/problems/mo-449802.json`
+  - Lean: `theorem main : ∀ (G : Type) [Group G] (x : G),   ((∀ g : G, x⁻¹ * g * x * g⁻¹ ∈ Subgroup.center G) →     (HasDistinctCommutingConjugates x ↔ x ∉ Subgroup.center G)) ∧   (∀ (A : Sub`
+- **`mo-125844`** (`pending` / `disproof`, 2026-12-06) — Conjugacy classes of elements in free groups. One-variable equations.
+  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `polynomial-master-equations-certificates`, `choi-tensor-power-positivity-and-indecomposability`, `permanent-determinant-tensor-rank-chasm` | Detail: `enriched/problems/mo-125844.json`
+  - Lean: `theorem main : ∀ (r n : ℕ), 2 ≤ r → 0 < n →     ∀ (a : Fin (n+1) → FreeGroup (Fin r)) (u : FreeGroup (Fin r)) (k : Fin n → ℤ),     (∀ i, a i ≠ 1) → u ≠ 1 →     ∀ S : Finset (FreeGr`
+- **`mo-123034`** (`pending` / `proof`, 2026-12-06) — Visualizing a graph
+  - Repos: `quantum-entropic-metric-geometry`, `spectral-graph-extremal-geometry`, `coding-theory-delsarte-ml-geometry`, `magnetic-laplacian-frustration-geometry` | Detail: `enriched/problems/mo-123034.json`
+  - Lean: `theorem main :     ∀ (Component : Type) [Fintype Component]       (Vertex : Component → Type)       [∀ c, Fintype (Vertex c)] [∀ c, MetricSpace (Vertex c)],       ∃ (draw : (c : Co`
 
-## Domain: `analytic_number_theory_arithmetic` (1857 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1866 enriched items)
 
+- **`mo-71560`** (`pending` / `disproof`, 2026-12-06) — Index of elliptic operators III: H-structure invariant under a group G
+  - Repos: `action-memory-diamond-passive-networks-v2`, `vinogradov-two-source-extractors-certificates`, `weak-bsd-elliptic-descent-selmer`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-71560.json`
+  - Lean: `theorem main : ∀ (G H P : Type) [Group G] [Group H] [Finite G] [Finite H] [Finite P]     (s : EquivariantPointStructure G H P),     ∃ ρ : G →* Subgroup.center H, ∀ g p,       s.lef`
+- **`oeis-a253108`** (`pending` / `proof`, 2026-12-06) — A253108: Numbers k such that (sum of k^2 through (k+2)^2) + (k+1)^2 is prime.
+  - Repos: `legendre-symbol-determinants-certificates`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `direct-sum-spectral-fanout-memory-v2` | Detail: `enriched/problems/oeis-a253108.json`
+  - Lean: `theorem main :     ∀ k : ℕ, 1 ≤ k → (P k).Prime → k % 5 ≠ 3 ∧ k % 7 ≠ 1 ∧ k % 11 ≠ 0`
+- **`mo-341758`** (`pending` / `proof`, 2026-12-06) — Riemann hypothesis and ternary Goldbach
+  - Repos: `ternary-cap-set-growth-certificates`, `grh-lean-linear-window-sharp-bounds`, `respaldo-riemann-prime-resolvent`, `respaldo-riemann-resolvent-programme` | Detail: `enriched/problems/mo-341758.json`
+  - Lean: `theorem main : count 0 = 2 ∧ count 1 = 3 ∧ count 2 = 3`
+- **`mo-250094`** (`pending` / `proof`, 2026-12-06) — relation between class number of an algebraic number field and its Galois closure
+  - Repos: `radical-turnpike-galois-barriers-and-sdp`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `analytic-slice-partition-rank-separations-finite-fields` | Detail: `enriched/problems/mo-250094.json`
+  - Lean: `theorem main : ∀ (K : Type) [Field K] [NumberField K], Finite (ClassGroup (NumberField.RingOfIntegers K))`
+- **`arxiv-2505.09535`** (`pending` / `proof`, 2026-12-06) — Quasi-modular forms for the orthogonal group and Gromov-Witten theory of Enriques surfaces
+  - Repos: `jacobi-christoffel-toda-geometry`, `quantum-modular-divergence-geometry`, `boolean-fourier-arrow-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/arxiv-2505.09535.json`
+  - Lean: `theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V]     (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (_ : ∀ x y, B x y = B y x) (z : V × V),     (B z.2 z.2 : ℂ) = hyperbolicPairing B (tubeLift B`
+- **`mo-215296`** (`pending` / `proof`, 2026-12-06) — Generate matrices at the given distance from the initial matrix
+  - Repos: `differential-spectral-isoperimetric-geometry`, `entropic-games-qre-geometry`, `curve-isoperimetric-csf-geometry`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-215296.json`
+  - Lean: `theorem main : ∀ r : ℝ, 0 < r → r < 1 →     (∀ x y : ℝ, x ≠ 0 ∨ y ≠ 0 → 0 < x^2 + 2*r*x*y + y^2) ∧     (∀ x y : ℝ, x ≠ 0 ∨ y ≠ 0 → 0 < x^2 - 2*r*x*y + y^2) ∧     R r ≠ R (-r) ∧ D r`
+- **`mo-294217`** (`pending` / `proof`, 2026-12-06) — Galois invariants in étale cohomology
+  - Repos: `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-294217.json`
+  - Lean: `theorem main :     ∀ (f : ∀ n, A (n + 1) →+ A n)       (ρ : ∀ n, G →* AddMonoid.End (A n))       (h : ∀ n g a, f n (ρ (n + 1) g a) = ρ n g (f n a)),       ∃ e : fixedTower f ρ ≃+ t`
+- **`mo-468572`** (`pending` / `proof`, 2026-12-06) — Spectrum of ring in algebraic geometry vs spectrum of Banach algebra
+  - Repos: `functional-operator-fredholm-geometry`, `asymptotic-spectrum-geometry-certificates`, `openai-tensor-asymptotic-spectrum-certificates`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-468572.json`
+  - Lean: `theorem main :     ∀ (A : Type*) [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A],     (∀ x : A, ∀ z : ℂ, z ∈ spectrum ℂ x ↔ ∃ φ : A →ₐ[ℂ] ℂ, φ x = z) ∧     (∀ I : Ideal A,`
+- **`arxiv-1802.08329`** (`pending` / `proof`, 2026-12-06) — Selmer groups of symmetric powers of ordinary modular Galois representations
+  - Repos: `det-matrix-product-verification-certificates`, `orth-matrix-rep-phase-transition`, `radical-turnpike-galois-barriers-and-sdp`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/arxiv-1802.08329.json`
+  - Lean: `theorem main : ∀ {R : Type*} [CommRing R] (I : Ideal R) {m n : ℕ}     (i : ℕ) (A : Matrix (Fin m) (Fin n) R),     fitting i (A.map (Ideal.Quotient.mk I)) =       (fitting i A).map `
 - **`oeis-a358798`** (`pending` / `proof`, 2026-12-06) — A358798: a(1) = 2, a(2) = 3; for n > 2, a(n) is the smallest prime that can be appended to the sequence so that the smallest even number >=
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `non-tracial-kms-ancilla-collapse-ricci`, `turan-even-mod3` | Detail: `enriched/problems/oeis-a358798.json`
   - Lean: `theorem main :     (∃ a : ℕ → ℕ, Runs a) →     ∀ e : ℕ, 4 ≤ e → Even e → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = e`
@@ -100,36 +127,33 @@ Updated `2026-12-06T04:12:18Z` (Cycle #269). Each entry includes the Lean 4 theo
 - **`mo-236590`** (`pending` / `proof`, 2026-12-06) — Equations for Elliptic Curves
   - Repos: `polynomial-master-equations-certificates`, `curve-isoperimetric-csf-geometry`, `coding-theory-delsarte-ml-geometry`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/mo-236590.json`
   - Lean: `theorem main : ∀ (K : Type) [Field K] (c₀ c₁ c₂ c₃ u v : K), u ≠ 0 →     ((v / u ^ 2) ^ 2 = (1 / u) * (c₀ + c₁ / u + c₂ / u ^ 2 + c₃ / u ^ 3) ↔       v ^ 2 = c₀ * u ^ 3 + c₁ * u ^ `
-- **`oeis-a105413`** (`pending` / `disproof`, 2026-12-06) — A105413: Primes p = prime(k) such that both p+2 and prime(k+6)-2 are prime numbers.
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a105413.json`
-  - Lean: `theorem main : ∀ m : ℕ, 1 < m → (goodIndices m).Infinite`
-- **`mo-220107`** (`pending` / `proof`, 2026-12-06) — Determining coefficients of a Dirichlet series based on values on a vertical line
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `aqft-split-inclusion-series`, `equiangular-lines-dim18-20-certificates`, `equiangular-lines-sharp-fixed-angle-families` | Detail: `enriched/problems/mo-220107.json`
-  - Lean: `theorem main : ∀ A B C D : ℂ,   A+B=C+D → A+B*Complex.exp ((Real.log 2 : ℂ)*Complex.I) =     C+D*Complex.exp ((Real.log 2 : ℂ)*Complex.I) → A=C ∧ B=D`
-- **`oeis-a397307`** (`pending` / `proof`, 2026-12-06) — A397307: Number of primes of the form n - 2^k, where k >= 1.
-  - Repos: `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a397307.json`
-  - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n →     a n = (primeRepresentations n).card`
-- **`arxiv-2202.13259`** (`pending` / `proof`, 2026-12-06) — Dual bounds for the positive definite functions approach to mutually unbiased bases
-  - Repos: `coding-theory-delsarte-ml-geometry`, `matrix-logdet-means-resolvent-perron`, `det-matrix-product-verification-certificates`, `primal-dual-2ecss-certificates` | Detail: `enriched/problems/arxiv-2202.13259.json`
-  - Lean: `theorem main : ∀ (V W : Type) [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]     [Nonempty V] [Nonempty W] (k : ℕ),     (∃ U, UnbiasedFamily V k U) → (∃ U, UnbiasedFamily `
-- **`mo-208877`** (`pending` / `proof`, 2026-12-06) — How are the infinity norm of Fourier transforms of sign vectors distributed?
-  - Repos: `openai-omega-nine-fourths-lower-bound-certificates`, `higher-dim-sparse-rulers`, `cogentic-discrete-log-certificates`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-208877.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n →       (∀ t t' : Fin n, ∑ s : Fin n, ω n ^ ((t : ℕ) * (s : ℕ)) *           (starRingEnd ℂ) (ω n ^ ((t' : ℕ) * (s : ℕ))) = if t = t' then (n : ℂ) `
-- **`oeis-a188766`** (`pending` / `proof`, 2026-12-06) — A188766: Numbers n such that the number of decompositions of 2n into sum of two primes (counting 1 as a prime) is 1 or a composite.
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `direct-sum-spectral-fanout-memory-v2`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/oeis-a188766.json`
-  - Lean: `theorem main : ∀ n : ℕ,     InSeq n ↔ 1 ≤ n ∧ goldbachCount n ≠ 0 ∧ ¬ (goldbachCount n).Prime`
-- **`mo-279754`** (`pending` / `proof`, 2026-12-06) — Permanent of the symmetric group
-  - Repos: `schur-weyl-qudit-maxcut-plateaus`, `cartan-symmetric-space-synchronization`, `matrix-isoperimetry-block-zeno-v2`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-279754.json`
-  - Lean: `theorem main : ∀ n ∈ Finset.Icc 2 6,     (cartanA n).permanent = a001333 n ∧ (cartanB (n - 1)).permanent = pell n`
-- **`mo-214586`** (`pending` / `proof`, 2026-12-06) — On $a+b+c= abc = n$, elliptic curves, and solvable Galois groups
-  - Repos: `radical-turnpike-galois-barriers-and-sdp`, `curve-isoperimetric-csf-geometry`, `heisenberg-large-davenport`, `weak-bsd-elliptic-descent-selmer` | Detail: `enriched/problems/mo-214586.json`
-  - Lean: `theorem main : ∀ a z : ℚ, D a ≠ 0 → z ^ 2 = Q a → ∃ w : ℚ, w ^ 2 = Q (N a / D a)`
-- **`arxiv-2109.07887`** (`pending` / `proof`, 2026-12-06) — Perverse sheaves on varieties with large fundamental groups
-  - Repos: `positive-curvature-clique-exclusion-certificates`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/arxiv-2109.07887.json`
-  - Lean: `theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V]     (J : V →ₗ[ℝ] V) (R : Curvature V)     (complex : ∀ x, J (J x) = -x)     (skew₁ : ∀ x y z w, R x y z w = -R y x z w)  `
 
-## Domain: `erdos_combinatorics_graphs` (1328 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1336 enriched items)
 
+- **`mo-416568`** (`pending` / `proof`, 2026-12-06) — Mutual benefits of coding theory and the reconstruction conjecture
+  - Repos: `coding-theory-delsarte-ml-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `hypercube-vertex-q4-q5`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-416568.json`
+  - Lean: `theorem main :     (∀ n : ℕ, 2 ≤ n →       (DeckDetermines n ↔         ∃ decode : (Fin (n + 1) → Word n) → Graph (n + 1),           ∀ G W, FullTransmission G W → Nonempty (decode W`
+- **`mo-277318`** (`pending` / `proof`, 2026-12-06) — Computing $h^1$ of dual of graph of central fibre of the degeneration of Kaehler-Einstein manifolds
+  - Repos: `spectral-graph-extremal-geometry`, `differential-spectral-isoperimetric-geometry`, `det-matrix-product-verification-certificates`, `frame-erasure-grassmannian-geometry` | Detail: `enriched/problems/mo-277318.json`
+  - Lean: `theorem main : ∀ {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] (s t : E → V),     Module.finrank ℚ ((E → ℚ) ⧸ LinearMap.range (cob s t)) = Fintype.card E -       Matrix.ran`
+- **`mo-152578`** (`pending` / `proof`, 2026-12-06) — Bipartite graphs arising from two $k$-partitions of a given graph
+  - Repos: `spectral-graph-extremal-geometry`, `erdos128-matching-intersection`, `stabilizer-hypergraph-chromatic-chasm`, `biased-graph-lorentzian-wall-chasm` | Detail: `enriched/problems/mo-152578.json`
+  - Lean: `theorem main : ∀ (V : Type) (G : SimpleGraph V) (n : ℕ)     (c : G.Coloring (Fin n)) (e : Equiv.Perm (Fin n)),     (n : ℕ∞) ≤ G.chromaticNumber →     ∀ i j, (∃ u v, G.Adj u v ∧ c u`
+- **`mo-247882`** (`pending` / `proof`, 2026-12-06) — Maximum volume cross-section of a hypercube
+  - Repos: `convex-variational-ball-geometry`, `functional-operator-fredholm-geometry`, `coding-discrete-information-geometry`, `symplectic-shadow-energy-geometry` | Detail: `enriched/problems/mo-247882.json`
+  - Lean: `theorem main :     (∀ x y u v : ℝ, 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 →       0 ≤ u → u ≤ 1 → 0 ≤ v → v ≤ 1 → (x - u) ^ 2 + (y - v) ^ 2 ≤ 2) ∧     ((1 : ℝ) - 0) ^ 2 + ((1 : ℝ) - 0) ^ 2 `
+- **`arxiv-2504.00260`** (`pending` / `proof`, 2026-12-06) — Extremal monomial property of q-characters and polynomiality of the X-series
+  - Repos: `pauli-weyl-quantum-ricci-curvature`, `schur-weyl-qudit-maxcut-plateaus`, `hypercube-generalized-turan-q4`, `lie-algebra-trainability-certificates` | Detail: `enriched/problems/arxiv-2504.00260.json`
+  - Lean: `theorem main : ∀ {I : Type*} [Fintype I] (C : I → I → ℤ) (q : ℂˣ) (d : I → ℕ)     (independent : Function.Injective (rootMap C q d))     (T : Monomial I ≃+ Monomial I),     let A :`
+- **`mo-123034`** (`pending` / `proof`, 2026-12-06) — Visualizing a graph
+  - Repos: `quantum-entropic-metric-geometry`, `spectral-graph-extremal-geometry`, `coding-theory-delsarte-ml-geometry`, `magnetic-laplacian-frustration-geometry` | Detail: `enriched/problems/mo-123034.json`
+  - Lean: `theorem main :     ∀ (Component : Type) [Fintype Component]       (Vertex : Component → Type)       [∀ c, Fintype (Vertex c)] [∀ c, MetricSpace (Vertex c)],       ∃ (draw : (c : Co`
+- **`mo-38063`** (`pending` / `proof`, 2026-12-06) — Integer relation detection for Subset Sum or NPP?
+  - Repos: `nearly-optimal-integer-roots-certificates`, `polynomial-master-equations-certificates`, `turan-even-mod3`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering` | Detail: `enriched/problems/mo-38063.json`
+  - Lean: `theorem main : ∀ (n : ℕ) (a : Fin n → ℤ) (T : ℤ),     (∃ b : Fin n → Bool, (∑ i, if b i then a i else 0) = T) ↔     (∃ (t : ℤ) (x y : Fin n → ℤ),       (-1 ≤ t ∧ t ≤ 1) ∧       (∀ `
+- **`mo-12620`** (`pending` / `proof`, 2026-12-06) — Connections between properties of a group and local symmetries of its Cayley graph
+  - Repos: `monotone-splitting-cayley-geometry`, `biased-graph-lorentzian-wall-chasm`, `graph-slepian-area-laws`, `projective-cayley-bacharach-ricci` | Detail: `enriched/problems/mo-12620.json`
+  - Lean: `theorem main :     ∀ (G : Type*) [Group G] (S : Set G), S.Finite → Subgroup.closure S = ⊤ →     ∀ (n : ℕ), 0 < n →       ∃ restrict : {φ : G ≃* G // ∀ g, φ g ∈ S ↔ g ∈ S} ↪ Equiv.P`
 - **`mo-154838`** (`pending` / `proof`, 2026-12-06) — Hall's paper on the profinite groups and Andre Weils "voisinage" notion
   - Repos: `ternary-cap-set-growth-certificates`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `envy-free-five-agent-certificates`, `npt-bound-entanglement-sharp-dimension-family` | Detail: `enriched/problems/mo-154838.json`
   - Lean: `theorem main : ∀ {G : Type*} [Group G] (Θ : Set (Subgroup G)), Θ.Nonempty →  (∀ x : G, (∀ V ∈ Θ, x ∈ V) → x = 1) →  (∀ V ∈ Θ, ∀ W ∈ Θ, V ⊓ W ∈ Θ) →  (∀ V ∈ Θ, ∃ W ∈ Θ, W.Normal ∧ W`
@@ -166,30 +190,6 @@ Updated `2026-12-06T04:12:18Z` (Cycle #269). Each entry includes the Lean 4 theo
 - **`mo-266356`** (`pending` / `proof`, 2026-12-06) — Properties of cubic graphs characterizable by the 2-factor structure
   - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `erdos128-matching-intersection`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-266356.json`
   - Lean: `theorem main : ∀ (V E : Type) (incident : V → E → Prop) (color : E → Fin 3) (h : ∀ v c, ∃! e, incident v e ∧ color e = c),     (∀ v, ∃! e, incident v e ∧ color e = 0) ∧     (∀ v, ∃`
-- **`mo-157673`** (`pending` / `disproof`, 2026-12-06) — Integers in a given box that can be represented by a polynomial
-  - Repos: `complex-polynomial-szego-mahler-geometry`, `erdos-1033-triangle-degree-sum`, `curve-isoperimetric-csf-geometry`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/mo-157673.json`
-  - Lean: `theorem main : ∀ (n : ℕ) (F : MvPolynomial (Fin n) ℤ) (B : ℝ),     0 < n → 0 < F.totalDegree → 0 < B →     ∃ (c C X₀ : ℝ), 0 < c ∧ 0 < C ∧       ∀ X ≥ X₀, c * X ^ ((n : ℝ) / (F.tot`
-- **`mo-408944`** (`pending` / `proof`, 2026-12-06) — Connected sets with large boundary in a multigraph
-  - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `extremal-spectral-graph-envelopes`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/mo-408944.json`
-  - Lean: `theorem main :     ∀ (V E : Type) [Fintype V] [Fintype E] [DecidableEq V]       (G : SimpleGraph V) [DecidableRel G.Adj] (src dst : E → V),       G.Connected →       (∀ e, G.Adj (s`
-- **`mo-61595`** (`pending` / `proof`, 2026-12-06) — number of ribbon structures (or punctured surfaces) on a graph
-  - Repos: `physmath-knowledge-tree`, `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-61595.json`
-  - Lean: `theorem main :     (∀ i, (barbell i).length = (thetaGraph i).length) ∧     (∀ a b, boundaryCount barbell a b = 3) ∧     (∀ a b, boundaryCount thetaGraph a b = 1 ∨ boundaryCount the`
-- **`mo-435993`** (`pending` / `proof`, 2026-12-06) — Solving efficiently a quadratic equation in a large finite field of characteristic two
-  - Repos: `det-matrix-product-verification-certificates`, `vinogradov-two-source-extractors-certificates`, `extension-complexity-cartesian-certificates`, `extension-complexity-nonadditivity-certificates` | Detail: `enriched/problems/mo-435993.json`
-  - Lean: `theorem main : ∀ (p : (ZMod 2)[X]) (_hp : p = modulus) (h : p.Monic) (a b c : AdjoinRoot p),     let B := (AdjoinRoot.powerBasis' h).basis     let M : Matrix (Fin p.natDegree) (Fin`
-- **`mo-373147`** (`pending` / `proof`, 2026-12-06) — List total chromatic number of complete graphs
-  - Repos: `jsp-000656-list-chromatic-random`, `nearly-optimal-integer-roots-certificates`, `spectral-graph-extremal-geometry`, `hypercube-edge-khitting-q3-hierarchy` | Detail: `enriched/problems/mo-373147.json`
-  - Lean: `theorem main : ∀ n : ℕ, Odd n → IsLeast {k : ℕ | TotalColorable n k} n`
-- **`mo-224714`** (`pending` / `proof`, 2026-12-06) — Partitioning the vertex set of a planar bipartite graph into a tree and an independent set
-  - Repos: `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `extremal-spectral-graph-envelopes`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-224714.json`
-  - Lean: `theorem main : ∀ (A B : Type) (a : A),     ((completeBipartiteGraph A B).induce (treePart a)).IsTree ∧     (∀ x ∉ treePart a, ∀ y ∉ treePart a,       ¬ (completeBipartiteGraph A B)`
-- **`mo-153154`** (`pending` / `proof`, 2026-12-06) — What is this expander-mixing-type graph property?
-  - Repos: `extremal-spectral-graph-envelopes`, `spectral-graph-extremal-geometry`, `split-graph-2pebbling`, `biased-graph-lorentzian-wall-chasm` | Detail: `enriched/problems/mo-153154.json`
-  - Lean: `theorem main : ∀ n C : ℝ, 0 < n → 0 ≤ C →     n^2/2 ≤ C*Real.sqrt (n^3) → n ≤ 4*C^2`
-- **`arxiv-2607.22196`** (`pending` / `proof`, 2026-12-06) — Ramsey-Theoretic Finiteness in Choiceless Set Theory: The Gower's Collapse and Rainbow and Canonical Separations
-  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `c89c-ramsey-k6-bilinear-refinement`, `erdos86-c4-full-q4`, `gowers-long-certified-v2` | Detail: `enriched/problems/arxiv-2607.22196.json`
-  - Lean: `theorem main : ∀ (X : Type) (F : ℕ ↪ Finset X),     ∃ P : ℕ → Finset X, (∀ n, (P n).Nonempty) ∧ Pairwise (Disjoint on P)`
 
 ## Domain: `general` (1091 enriched items)
 
@@ -252,71 +252,83 @@ Updated `2026-12-06T04:12:18Z` (Cycle #269). Each entry includes the Lean 4 theo
   - Repos: `qst-resolvent-monotones-complete-convertibility`, `delegation-downward-closed-certificates`, `downward-closed-delegation-certificates-v2`, `exact-complete-carlen-maas-depolarizing` | Detail: `enriched/problems/mo-356503.json`
   - Lean: `theorem main : ∀ {A : Type a} {B : Type b} (J : A → Type j) (K : B → Type k)     [∀ s, Category.{w} (J s)] [∀ t, Category.{z} (K t)]     [∀ s, HasLimitsOfShape (J s) C] [∀ t, HasCo`
 
-## Domain: `spectral_matrix_operator_pde` (1755 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1773 enriched items)
 
+- **`mo-416568`** (`pending` / `proof`, 2026-12-06) — Mutual benefits of coding theory and the reconstruction conjecture
+  - Repos: `coding-theory-delsarte-ml-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `hypercube-vertex-q4-q5`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-416568.json`
+  - Lean: `theorem main :     (∀ n : ℕ, 2 ≤ n →       (DeckDetermines n ↔         ∃ decode : (Fin (n + 1) → Word n) → Graph (n + 1),           ∀ G W, FullTransmission G W → Nonempty (decode W`
+- **`mo-277318`** (`pending` / `proof`, 2026-12-06) — Computing $h^1$ of dual of graph of central fibre of the degeneration of Kaehler-Einstein manifolds
+  - Repos: `spectral-graph-extremal-geometry`, `differential-spectral-isoperimetric-geometry`, `det-matrix-product-verification-certificates`, `frame-erasure-grassmannian-geometry` | Detail: `enriched/problems/mo-277318.json`
+  - Lean: `theorem main : ∀ {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] (s t : E → V),     Module.finrank ℚ ((E → ℚ) ⧸ LinearMap.range (cob s t)) = Fintype.card E -       Matrix.ran`
+- **`mo-386620`** (`pending` / `proof`, 2026-12-06) — Multiplication law in a central simple algebra of dimension 9 over a global field
+  - Repos: `classical-lie-gauge-matching-chasm`, `lie-algebra-trainability-certificates`, `npt-bound-entanglement-sharp-dimension-family`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-386620.json`
+  - Lean: `theorem main :   (∀ A B C : Mat, omega A B C = omega B C A ∧ omega A A C = 0 ∧ omega A B A = 0) ∧   (∃ A B C : Mat, A.trace = 0 ∧ B.trace = 0 ∧ C.trace = 0 ∧ omega A B C = 1)`
+- **`mo-359033`** (`pending` / `proof`, 2026-12-06) — Optimal transport: find cost function given observed transport
+  - Repos: `optimal-transport-sinkhorn-geometry`, `four-level-inverse-commutator-cost-v2`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `optimal-cnot-hardness-certificates` | Detail: `enriched/problems/mo-359033.json`
+  - Lean: `theorem main : ∀ (X Y : Type) [MetricSpace X] [MetricSpace Y]     [SecondCountableTopology X] [SecondCountableTopology Y]     [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace X]`
+- **`mo-71560`** (`pending` / `disproof`, 2026-12-06) — Index of elliptic operators III: H-structure invariant under a group G
+  - Repos: `action-memory-diamond-passive-networks-v2`, `vinogradov-two-source-extractors-certificates`, `weak-bsd-elliptic-descent-selmer`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-71560.json`
+  - Lean: `theorem main : ∀ (G H P : Type) [Group G] [Group H] [Finite G] [Finite H] [Finite P]     (s : EquivariantPointStructure G H P),     ∃ ρ : G →* Subgroup.center H, ∀ g p,       s.lef`
+- **`mo-280607`** (`pending` / `proof`, 2026-12-06) — Which ideals have standard Hilbert series?
+  - Repos: `complex-polynomial-szego-mahler-geometry`, `coding-theory-delsarte-ml-geometry`, `vinogradov-two-source-extractors-certificates`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-280607.json`
+  - Lean: `theorem main : ∀ n : ℕ,     ((1-Polynomial.X^2)^n : Polynomial ℚ) ≠       1 - 2*Polynomial.X^2 + Polynomial.X^3`
+- **`mo-297639`** (`pending` / `proof`, 2026-12-06) — Projection semigroup of an isolated eigenvalue
+  - Repos: `ternary-cap-set-growth-certificates`, `differential-spectral-isoperimetric-geometry`, `direct-sum-spectral-fanout-memory-v2`, `orthogonal-spectral-fanout-memory-v2` | Detail: `enriched/problems/mo-297639.json`
+  - Lean: `theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]     [CompleteSpace E] (R : ℂ → E →L[ℂ] E) (center : ℂ) (r : ℝ),     let P := (2 * (Real.pi : ℂ) * Complex.I)⁻¹`
+- **`mo-334446`** (`pending` / `proof`, 2026-12-06) — Solving for a monotone function - contraction operator for functions?
+  - Repos: `monotone-splitting-cayley-geometry`, `harmonic-uncertainty-frame-geometry`, `dynamical-contraction-symplectic-geometry`, `exact-complete-carlen-maas-depolarizing` | Detail: `enriched/problems/mo-334446.json`
+  - Lean: `theorem main : ∀ (f₁ f₂ : unitInterval → ℝ), Continuous f₂ →     ((∃ g : unitInterval → unitInterval,       g 0 = 0 ∧ g 1 = 1 ∧ Monotone g ∧ ∀ x, f₂ (g x) = f₁ x) ↔     (∀ S : Fins`
+- **`mo-81741`** (`pending` / `proof`, 2026-12-06) — Approximate action of unitary matrix with permutation matrix
+  - Repos: `action-memory-diamond-passive-networks-v2`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-81741.json`
+  - Lean: `theorem main :     ∀ (n : ℕ) (Q B : Matrix (Fin n) (Fin n) ℂ),       Q * Qᴴ = 1 → Bᵀ = B →       let T := Q * B * Qᵀ       (∀ p : Equiv.Perm (Fin n), loss T B p =         ∑ i, ∑ j,`
+- **`mo-336907`** (`pending` / `proof`, 2026-12-06) — Concentration inequality for minimal eigenvalue of sample covariance
+  - Repos: `jsp-000419-random-poly-max`, `finite-sample-spectral-certificates`, `statistical-learning-concentration-geometry`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-336907.json`
+  - Lean: `theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)     (s : Ω → ℝ) (l tr n : ℝ) (p : ℝ≥0∞),     0 < l → 0 ≤ tr → 0 < n → 4 * tr ≤ n * l →     μ {ω | s ω ≤ Real.sqrt l`
+- **`mo-247882`** (`pending` / `proof`, 2026-12-06) — Maximum volume cross-section of a hypercube
+  - Repos: `convex-variational-ball-geometry`, `functional-operator-fredholm-geometry`, `coding-discrete-information-geometry`, `symplectic-shadow-energy-geometry` | Detail: `enriched/problems/mo-247882.json`
+  - Lean: `theorem main :     (∀ x y u v : ℝ, 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 →       0 ≤ u → u ≤ 1 → 0 ≤ v → v ≤ 1 → (x - u) ^ 2 + (y - v) ^ 2 ≤ 2) ∧     ((1 : ℝ) - 0) ^ 2 + ((1 : ℝ) - 0) ^ 2 `
+- **`arxiv-2505.09535`** (`pending` / `proof`, 2026-12-06) — Quasi-modular forms for the orthogonal group and Gromov-Witten theory of Enriques surfaces
+  - Repos: `jacobi-christoffel-toda-geometry`, `quantum-modular-divergence-geometry`, `boolean-fourier-arrow-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/arxiv-2505.09535.json`
+  - Lean: `theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V]     (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (_ : ∀ x y, B x y = B y x) (z : V × V),     (B z.2 z.2 : ℂ) = hyperbolicPairing B (tubeLift B`
+- **`arxiv-2504.00260`** (`pending` / `proof`, 2026-12-06) — Extremal monomial property of q-characters and polynomiality of the X-series
+  - Repos: `pauli-weyl-quantum-ricci-curvature`, `schur-weyl-qudit-maxcut-plateaus`, `hypercube-generalized-turan-q4`, `lie-algebra-trainability-certificates` | Detail: `enriched/problems/arxiv-2504.00260.json`
+  - Lean: `theorem main : ∀ {I : Type*} [Fintype I] (C : I → I → ℤ) (q : ℂˣ) (d : I → ℕ)     (independent : Function.Injective (rootMap C q d))     (T : Monomial I ≃+ Monomial I),     let A :`
+- **`mo-123034`** (`pending` / `proof`, 2026-12-06) — Visualizing a graph
+  - Repos: `quantum-entropic-metric-geometry`, `spectral-graph-extremal-geometry`, `coding-theory-delsarte-ml-geometry`, `magnetic-laplacian-frustration-geometry` | Detail: `enriched/problems/mo-123034.json`
+  - Lean: `theorem main :     ∀ (Component : Type) [Fintype Component]       (Vertex : Component → Type)       [∀ c, Fintype (Vertex c)] [∀ c, MetricSpace (Vertex c)],       ∃ (draw : (c : Co`
+- **`mo-336187`** (`pending` / `proof`, 2026-12-06) — Lie algebras with unique invariant bilinear symmetric form
+  - Repos: `det-matrix-product-verification-certificates`, `lie-algebra-trainability-certificates`, `matrix-verification-sharp-constant-and-nonscalar`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/mo-336187.json`
+  - Lean: `theorem main : ∀ M : Matrix (Fin 2) (Fin 2) ℂ,     let B := fun (u v : Fin 2 → ℂ) =>       u 0 * M 0 0 * v 0 + u 0 * M 0 1 * v 1 +       u 1 * M 1 0 * v 0 + u 1 * M 1 1 * v 1     l`
+- **`mo-215296`** (`pending` / `proof`, 2026-12-06) — Generate matrices at the given distance from the initial matrix
+  - Repos: `differential-spectral-isoperimetric-geometry`, `entropic-games-qre-geometry`, `curve-isoperimetric-csf-geometry`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-215296.json`
+  - Lean: `theorem main : ∀ r : ℝ, 0 < r → r < 1 →     (∀ x y : ℝ, x ≠ 0 ∨ y ≠ 0 → 0 < x^2 + 2*r*x*y + y^2) ∧     (∀ x y : ℝ, x ≠ 0 ∨ y ≠ 0 → 0 < x^2 - 2*r*x*y + y^2) ∧     R r ≠ R (-r) ∧ D r`
+- **`mo-468572`** (`pending` / `proof`, 2026-12-06) — Spectrum of ring in algebraic geometry vs spectrum of Banach algebra
+  - Repos: `functional-operator-fredholm-geometry`, `asymptotic-spectrum-geometry-certificates`, `openai-tensor-asymptotic-spectrum-certificates`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-468572.json`
+  - Lean: `theorem main :     ∀ (A : Type*) [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A],     (∀ x : A, ∀ z : ℂ, z ∈ spectrum ℂ x ↔ ∃ φ : A →ₐ[ℂ] ℂ, φ x = z) ∧     (∀ I : Ideal A,`
+- **`arxiv-1802.08329`** (`pending` / `proof`, 2026-12-06) — Selmer groups of symmetric powers of ordinary modular Galois representations
+  - Repos: `det-matrix-product-verification-certificates`, `orth-matrix-rep-phase-transition`, `radical-turnpike-galois-barriers-and-sdp`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/arxiv-1802.08329.json`
+  - Lean: `theorem main : ∀ {R : Type*} [CommRing R] (I : Ideal R) {m n : ℕ}     (i : ℕ) (A : Matrix (Fin m) (Fin n) R),     fitting i (A.map (Ideal.Quotient.mk I)) =       (fitting i A).map `
 - **`mo-454667`** (`pending` / `proof`, 2026-12-06) — Local dimension of stationary measures for iterated function systems with an expanding map
   - Repos: `direct-sum-spectral-fanout-memory-v2`, `dynamical-contraction-symplectic-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `local-certification-phase-boundary` | Detail: `enriched/problems/mo-454667.json`
   - Lean: `theorem main :     ∀ f : ℝ → ℝ, IsFoldingMap f →       ∃ ε : ℝ, 0 < ε ∧ ∀ p ∈ Icc (0 : ℝ) 1, 0 < 1 - p → 1 - p < ε →         ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], IsStationar`
 - **`mo-440511`** (`pending` / `proof`, 2026-12-06) — Quantifying the degree of continuity of a function via perturbations
   - Repos: `harmonic-uncertainty-frame-geometry`, `paper151-sharp-low-degree-spectral-tests`, `quantum-hedetniemi-operator-calculus`, `universal-extraction-sharp-constants` | Detail: `enriched/problems/mo-440511.json`
   - Lean: `theorem main : ∀ (K : NNReal) (f : ℝ → ℝ), LipschitzWith K f ↔     ∀ x h : ℝ, |f (x+h)-f x| ≤ K * |h|`
-- **`arxiv-2610.12169`** (`pending` / `proof`, 2026-12-06) — Geometric families of multiple elliptic Gamma functions and arithmetic applications, III
-  - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `equiangular-lines-sharp-fixed-angle-families`, `vinogradov-two-source-extractors-certificates`, `action-memory-diamond-passive-networks-v2` | Detail: `enriched/problems/arxiv-2610.12169.json`
-  - Lean: `theorem main : ∀ (r : ℕ) (A B : Matrix (Fin (r + 1)) (Fin (r + 1)) ℤ)     (U V : (Matrix (Fin (r + 1)) (Fin (r + 1)) ℤ)ˣ)     (factors : Fin (r + 1) → ℤ) (d : ℤ),     (∀ i, 0 < fac`
-- **`mo-184890`** (`pending` / `proof`, 2026-12-06) — orthonormal basis or Parseval frame for Sobolev spaces
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `extension-complexity-nonadditivity-certificates`, `frame-erasure-grassmannian-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-184890.json`
-  - Lean: `theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E],     ∃ (w : Set E) (b : HilbertBasis w ℝ E), ⇑b = ((↑) : w → E)`
-- **`mo-139906`** (`pending` / `proof`, 2026-12-06) — A problem on graph theory and complex numbers!
-  - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-139906.json`
-  - Lean: `theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected ∧ G ≠ ⊤ ∧ ForcesSigns G`
-- **`mo-200752`** (`pending` / `proof`, 2026-12-06) — Geometric interpretation for partial trace?
-  - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `matrix-isoperimetry-block-zeno-v2`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-200752.json`
-  - Lean: `theorem main : ∀ (K X Y U : Type) [Field K] [AddCommGroup X] [Module K X]     [AddCommGroup Y] [Module K Y] [AddCommGroup U] [Module K U]     [FiniteDimensional K U] (f : X ⊗[K] U `
-- **`mo-387120`** (`pending` / `proof`, 2026-12-06) — Another question from Villani's monograph "Hypocoercivity"
-  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `coding-discrete-information-geometry`, `det-matrix-product-verification-certificates`, `finite-free-otto-villani` | Detail: `enriched/problems/mo-387120.json`
-  - Lean: `theorem main : ∀ {E F : Type*}     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]     (D : Se`
-- **`mo-466716`** (`pending` / `disproof`, 2026-12-06) — Sufficient initial conditions for "non-local" PDE
-  - Repos: `harmonic-uncertainty-frame-geometry`, `differential-spectral-isoperimetric-geometry`, `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry` | Detail: `enriched/problems/mo-466716.json`
-  - Lean: `theorem main : ∀ (k : ℝ → ℂ) (z : ℂ), ∃ (T : ℝ) (ψ : ℝ → ℂ), 0 < T ∧ ψ 0 = z ∧ ContinuousOn ψ (Icc 0 T) ∧ ∀ t ∈ Ioo 0 T, IntervalIntegrable (fun s => k s * ψ (t-s)) volume 0 t ∧ ∃ `
-- **`arxiv-2303.13030`** (`pending` / `proof`, 2026-12-06) — Quasi-homomorphisms of quantum cluster algebras
-  - Repos: `det-matrix-product-verification-certificates`, `pauli-weyl-quantum-ricci-curvature`, `quantum-baudoin-garofalo-hypocoercivity`, `quantum-cmlsi-reverse-kl` | Detail: `enriched/problems/arxiv-2303.13030.json`
-  - Lean: `theorem main : ∀ (m n : ℕ) {G H : Type*} [Group G] [Group H]     (f : G →* H) (q : G) (q' : H)     (x : Fin m → G) (Y : (Fin n → ℤ) → H)     (Λ : Matrix (Fin m) (Fin m) ℤ) (Λ' : Ma`
-- **`mo-141090`** (`pending` / `proof`, 2026-12-06) — The condition of maximality in branching rules of $SO$ group representations
-  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `nahm-lax-weingarten-sun-branching`, `openai-simple-polytope-diameter-certificates`, `permanent-determinant-tensor-rank-chasm` | Detail: `enriched/problems/mo-141090.json`
-  - Lean: `theorem main :     (∀ (n : ℕ) (m : ℕ → ℤ), 2 ≤ n →       (∀ i < n, 0 ≤ m i) → (∀ i, i + 1 < n → m (i + 1) ≤ m i) →       (∀ s : ℤ, branches n m s ↔         m 1 ≤ s ∧ s ≤ m 0 ∧ ∀ i,`
-- **`mo-330387`** (`pending` / `proof`, 2026-12-06) — Convolution and approximate heat kernel
-  - Repos: `differential-spectral-isoperimetric-geometry`, `curve-isoperimetric-csf-geometry`, `frame-erasure-grassmannian-geometry`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-330387.json`
-  - Lean: `theorem main :     (∀ t ∈ Set.Icc (0 : ℝ) 1,       (∫ s in (0 : ℝ)..t, (Set.Iic (1 : ℝ)).indicator (fun _ : ℝ => (1 : ℝ)) s) = t) ∧     (∀ t ≥ (1 : ℝ),       (∫ s in (0 : ℝ)..t, (S`
-- **`arxiv-1804.07146`** (`pending` / `proof`, 2026-12-06) — On the distribution of random words in a compact Lie group
-  - Repos: `covering-spectral-gap-dichotomy`, `classical-lie-gauge-matching-chasm`, `nfce-extensive-form-sharp-gap-and-support`, `beyond-gap-gibbs-certificates` | Detail: `enriched/problems/arxiv-1804.07146.json`
-  - Lean: `theorem main : ∀ {G : Type*} [CommGroup G] (k ℓ : ℕ) (g : Fin k → G),     (wordProducts g ℓ).card ≤ (2 * k + ℓ - 1).choose ℓ`
-- **`mo-437164`** (`pending` / `proof`, 2026-12-06) — Can the Jordan decomposition of a matrix be computed in a backwards stable way?
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `jordan-spin-factor-and-lie-border-rank`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-437164.json`
-  - Lean: `theorem main : ∀ (n : ℕ) (f : Module.End ℂ (Fin n → ℂ)),     ∃ N ∈ Algebra.adjoin ℂ {f}, ∃ S ∈ Algebra.adjoin ℂ {f},       IsNilpotent N ∧ S.IsSemisimple ∧ f = N + S`
-- **`mo-273641`** (`pending` / `proof`, 2026-12-06) — Universal $C^*$ algebra generated by two self adjoint elements with $x^2+y^2=1+{(xy-yx)}^2$
-  - Repos: `universal-extraction-sharp-constants`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-273641.json`
-  - Lean: `theorem main :     ∀ x y : Matrix (Fin 2) (Fin 2) ℂ, x.IsHermitian → y.IsHermitian →       x ^ 2 + y ^ 2 = 1 + (x * y - y * x) ^ 2 →         x * (-Complex.I • (x * y - y * x)) + (-`
-- **`mo-425806`** (`pending` / `proof`, 2026-12-06) — Is counting Latin squares #P-complete?
-  - Repos: `det-matrix-product-verification-certificates`, `equiangular-lines-sharp-fixed-angle-families`, `beyond-gap-gibbs-certificates`, `exact-complete-carlen-maas-depolarizing` | Detail: `enriched/problems/mo-425806.json`
-  - Lean: `theorem main : (Finset.univ.filter Latin2).card = 2`
-- **`mo-431355`** (`pending` / `proof`, 2026-12-06) — Evaluate action of $f(\frac{d}{dx})$ using the Fourier/Laplace transform
-  - Repos: `gaussian-steering-analytic-saturation-and-chsh`, `action-memory-diamond-passive-networks-v2`, `heisenberg-large-davenport`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-431355.json`
-  - Lean: `theorem main : ∀ (nodes : Finset ℝ) (ω : ℝ) (_hω : ω ≠ 0)     (f : ℂ → ℂ) (_hf : Differentiable ℂ f) (target : ℂ),     ∃ g : ℂ → ℂ, Differentiable ℂ g ∧       (∀ x ∈ nodes, g (x : `
-- **`arxiv-2202.13259`** (`pending` / `proof`, 2026-12-06) — Dual bounds for the positive definite functions approach to mutually unbiased bases
-  - Repos: `coding-theory-delsarte-ml-geometry`, `matrix-logdet-means-resolvent-perron`, `det-matrix-product-verification-certificates`, `primal-dual-2ecss-certificates` | Detail: `enriched/problems/arxiv-2202.13259.json`
-  - Lean: `theorem main : ∀ (V W : Type) [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]     [Nonempty V] [Nonempty W] (k : ℕ),     (∃ U, UnbiasedFamily V k U) → (∃ U, UnbiasedFamily `
-- **`mo-384989`** (`pending` / `proof`, 2026-12-06) — Equivalence classes of Hermitian elements in a central simple algebra with an involution of second kind
-  - Repos: `action-memory-diamond-passive-networks-v2`, `lie-algebra-trainability-certificates`, `npt-bound-entanglement-sharp-dimension-family`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-384989.json`
-  - Lean: `theorem main : ∀ (k₀ k : Type) [Field k₀] [CharZero k₀] [Field k] [Algebra k₀ k],     Module.finrank k₀ k = 2 →     ∀ τ : k ≃ₐ[k₀] k, τ ≠ AlgEquiv.refl →     ∀ h : Matrix (Fin 3) (`
-- **`mo-208877`** (`pending` / `proof`, 2026-12-06) — How are the infinity norm of Fourier transforms of sign vectors distributed?
-  - Repos: `openai-omega-nine-fourths-lower-bound-certificates`, `higher-dim-sparse-rulers`, `cogentic-discrete-log-certificates`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-208877.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n →       (∀ t t' : Fin n, ∑ s : Fin n, ω n ^ ((t : ℕ) * (s : ℕ)) *           (starRingEnd ℂ) (ω n ^ ((t' : ℕ) * (s : ℕ))) = if t = t' then (n : ℂ) `
-- **`mo-440451`** (`pending` / `proof`, 2026-12-06) — Embedding a graph into Euclidean space
-  - Repos: `coding-discrete-information-geometry`, `spectral-graph-extremal-geometry`, `zonotope-intrinsic-spectral-geometry`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/mo-440451.json`
-  - Lean: `theorem main : (∀ a b : ℤ, a ≠ b → (1/2 : ℝ) < |(a : ℝ) - (b : ℝ)|) ∧     (∀ a : ℤ, |((a+1 : ℤ) : ℝ) - (a : ℝ)| = 1)`
 
-## Domain: `yang_mills_lattice_qft` (223 enriched items)
+## Domain: `yang_mills_lattice_qft` (227 enriched items)
 
+- **`mo-386620`** (`pending` / `proof`, 2026-12-06) — Multiplication law in a central simple algebra of dimension 9 over a global field
+  - Repos: `classical-lie-gauge-matching-chasm`, `lie-algebra-trainability-certificates`, `npt-bound-entanglement-sharp-dimension-family`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-386620.json`
+  - Lean: `theorem main :   (∀ A B C : Mat, omega A B C = omega B C A ∧ omega A A C = 0 ∧ omega A B A = 0) ∧   (∃ A B C : Mat, A.trace = 0 ∧ B.trace = 0 ∧ C.trace = 0 ∧ omega A B C = 1)`
+- **`arxiv-2411.17144`** (`pending` / `proof`, 2026-12-06) — Noncommutative Jacobi identity, and gauge theory
+  - Repos: `det-matrix-product-verification-certificates`, `classical-lie-gauge-matching-chasm`, `curved-gauge-trickling-down`, `magnetic-holonomy-gauge-qms-ricci-collapse` | Detail: `enriched/problems/arxiv-2411.17144.json`
+  - Lean: `theorem main : ∀ (M : ℤ) (parts : ℕ → ℕ) (N : ℕ),     Antitone parts → (∀ i ≥ N, parts i = 0) →     (T M : LaurentPolynomial ℤ) + (1 - T (-1)) *       (∑ i ∈ Finset.range N, (T (M `
+- **`arxiv-2504.00260`** (`pending` / `proof`, 2026-12-06) — Extremal monomial property of q-characters and polynomiality of the X-series
+  - Repos: `pauli-weyl-quantum-ricci-curvature`, `schur-weyl-qudit-maxcut-plateaus`, `hypercube-generalized-turan-q4`, `lie-algebra-trainability-certificates` | Detail: `enriched/problems/arxiv-2504.00260.json`
+  - Lean: `theorem main : ∀ {I : Type*} [Fintype I] (C : I → I → ℤ) (q : ℂˣ) (d : I → ℕ)     (independent : Function.Injective (rootMap C q d))     (T : Monomial I ≃+ Monomial I),     let A :`
+- **`mo-336187`** (`pending` / `proof`, 2026-12-06) — Lie algebras with unique invariant bilinear symmetric form
+  - Repos: `det-matrix-product-verification-certificates`, `lie-algebra-trainability-certificates`, `matrix-verification-sharp-constant-and-nonscalar`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/mo-336187.json`
+  - Lean: `theorem main : ∀ M : Matrix (Fin 2) (Fin 2) ℂ,     let B := fun (u v : Fin 2 → ℂ) =>       u 0 * M 0 0 * v 0 + u 0 * M 0 1 * v 1 +       u 1 * M 1 0 * v 0 + u 1 * M 1 1 * v 1     l`
 - **`mo-65280`** (`pending` / `disproof`, 2026-12-06) — Splitting of homomorphism from cactus group to permutation group
   - Repos: `monotone-splitting-cayley-geometry`, `classical-lie-gauge-matching-chasm`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-65280.json`
   - Lean: `theorem main : ∃ (π : DihedralGroup 0 →* Equiv.Perm (Fin 3)),     π (DihedralGroup.sr 0) = Equiv.swap 0 1 ∧     π (DihedralGroup.sr 1) = Equiv.swap 0 2 ∧     ∃ s : Equiv.Perm (Fin `
@@ -365,16 +377,4 @@ Updated `2026-12-06T04:12:18Z` (Cycle #269). Each entry includes the Lean 4 theo
 - **`mo-460148`** (`pending` / `proof`, 2026-12-06) — Lie algebra cohomology of the space of vector fields
   - Repos: `differential-spectral-isoperimetric-geometry`, `quantum-modular-divergence-geometry`, `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-460148.json`
   - Lean: `theorem main : Nonempty (KaroubiH0 Mat ≃ₗ[ℚ] ℚ) ∧ ActsTrivially Mat ∧     ∀ (V : Type) [AddCommGroup V] [Module ℚ V],       IsEmpty ((trivialH1 Mat) ≃ₗ[ℚ] (V × ℚ))`
-- **`mo-311922`** (`pending` / `proof`, 2026-12-05) — Relating bordism groups of $\Omega_{d}^{Spin_c}$ and $\Omega_{d}^{(Spin \times SU(N))/\mathbb{Z}_2}$ to that of $U(N)$
-  - Repos: `unitary-multiplicative-finite-free-info`, `matrix-logdet-means-resolvent-perron`, `jordan-spin-factor-and-lie-border-rank`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-311922.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n →       ∃ φ : unitary ℂ × Matrix.specialUnitaryGroup (Fin n) ℂ →* Matrix.unitaryGroup (Fin n) ℂ,         (∀ p, ((φ p : Matrix.unitaryGroup (Fin n)`
-- **`mo-449465`** (`pending` / `proof`, 2026-12-05) — Does homotopy equivalence between deformations of cochain complexes imply gauge equivalence?
-  - Repos: `classical-lie-gauge-matching-chasm`, `curved-gauge-trickling-down`, `lie-algebra-trainability-certificates`, `magnetic-holonomy-gauge-qms-ricci-collapse` | Detail: `enriched/problems/mo-449465.json`
-  - Lean: `theorem main :     let d := mulT     let e := (2 : ℚ) • mulT     (∃ u v : Mat, IsUnit u ∧ IsUnit v ∧       u * mulT = mulT * u ∧ v * mulT = mulT * v ∧ v * d = e * u) ∧     ¬ ∃ a b `
-- **`mo-119798`** (`pending` / `proof`, 2026-12-05) — Lower bound for spectral gap of train track graphs on a genus g surface?
-  - Repos: `covering-spectral-gap-dichotomy`, `direct-sum-spectral-fanout-memory-v2`, `spectral-switch-wigner-smith-memory-v2`, `beyond-gap-gibbs-certificates` | Detail: `enriched/problems/mo-119798.json`
-  - Lean: `theorem main :   ∀ (g s b f : ℕ), 2 ≤ g → ∀ (τ : LargeTrainTrack g s b f) (eigenvalue : ℝ), 0 < eigenvalue →     ∀ (x : Fin s → ℝ), x ≠ 0 →     Matrix.mulVec (switchMatrix τ * (swi`
-- **`mo-406658`** (`open` / `proof`, 2026-12-05) — Existence of orthonormal basis for $L^2(G)$ in $C_c(G)$
-  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `hausdorff-certificates`, `primal-dual-2ecss-certificates` | Detail: `enriched/problems/mo-406658.json`
-  - Lean: `theorem main :     ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]       [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]       (μ : Meas`
 

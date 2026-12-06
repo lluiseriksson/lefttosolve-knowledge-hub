@@ -1,0 +1,36 @@
+{
+  "id": "mo-336907",
+  "title": "Concentration inequality for minimal eigenvalue of sample covariance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/336907",
+  "module": "OMAStatements.S_mo_336907",
+  "file": "statements/mo-336907.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading an article of matrix completion and met the following lemma \n\nThe concentration inequality for $\\sigma_{\\max}$ part is a standard result. However, I didn't find any results like the $\\sigma_{\\min}$ part. The most similar expression was found in Theorem 6.1 of Wainwright's book as follows\n\\begin{equation}\n P\\left[\\frac{\\sigma_{\\min}(X)}{\\sqrt{n}}\\leq\\sigma_{\\min}(\\sqrt{\\Sigma})(1-\\delta)-\\sqrt{\\frac{\\operatorname{tr}(\\Sigma)}{n}}\\right]\\leq \\exp\\{-n\\delta^2/2\\}\n\\end{equation} \nbut it cannot be directly relaxed to the form like\n\\begin{equation}\n \\sigma_{\\min}\\left(\\frac{1}{n}X^TX\\right)\\geq c\\sigma_{\\min}(\\Sigma)\n\\end{equation}\nSince it involves a trace term. Moreover, the author refer its proof from another paper. But seems there are no explicit statement in it.\n\nSo my question is, how to prove that result? And can we obtain similar result for subgaussian random vectors?",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (s : Ω → ℝ) (l tr n : ℝ) (p : ℝ≥0∞),\n    0 < l → 0 ≤ tr → 0 < n → 4 * tr ≤ n * l →\n    μ {ω | s ω ≤ Real.sqrt l * (1 - 1 / 4) - Real.sqrt (tr / n)} ≤ p →\n    (∀ ω, Real.sqrt l * (1 - 1 / 4) - Real.sqrt (tr / n) ≤ s ω → l / 16 ≤ (s ω) ^ 2) ∧\n    μ {ω | (s ω) ^ 2 < l / 16} ≤ p",
+  "solution": {
+    "problem_id": "mo-336907",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202682",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:12:38.595729+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:53Z"
+}

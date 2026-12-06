@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.00260",
+  "title": "Extremal monomial property of q-characters and polynomiality of the X-series",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.00260",
+  "module": "OMAStatements.S_arxiv_2504_00260",
+  "file": "statements/arxiv-2504.00260.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.00260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper we conjecture an analogous \"extremal monomial property\" of the q-characters of simple finite-dimensional modules over the quantum affine algebras, using the braid group action on q-characters defined by Chari.\n\nThe character of every irreducible finite-dimensional representation of a simple Lie algebra has the highest weight property. The invariance of the character under the action of the Weyl group W implies that there is a similar \"extremal weight property\" for every weight obtained by applying an element of W to the highest weight. In this paper we conjecture an analogous \"extremal monomial property\" of the q-characters of simple finite-dimensional modules over the quantum affine algebras, using the braid group action on q-characters defined by Chari. In the case of the identity element of W, this is the highest monomial property of q-characters proved in arXiv:math/9911112. Here we prove it for simple reflections. Somewhat surprisingly, the extremal monomial property for each w in W turns out to be equivalent to polynomiality of the \"X-series\" corresponding to w, which we introduce in this paper. We show that these X-series are equal to certain limits of the generalized Baxter operators for all w in W. Thus, we find a new bridge between q-characters and the spectra of XXZ-type quantum integrable models …",
+  "lean": "theorem main : ∀ {I : Type*} [Fintype I] (C : I → I → ℤ) (q : ℂˣ) (d : I → ℕ)\n    (independent : Function.Injective (rootMap C q d))\n    (T : Monomial I ≃+ Monomial I),\n    let A := rootMap C q d\n    ∃ order : PartialOrder (Monomial I), ∀ x y,\n      (@LE.le _ order.toLE x y ↔ Precedes (T.toAddMonoidHom.comp A) x y) ∧\n      (Precedes (T.toAddMonoidHom.comp A) x y ↔ Precedes A (T.symm x) (T.symm y))",
+  "solution": {
+    "problem_id": "arxiv-2504.00260",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202681",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T04:12:35.116568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:40Z"
+}

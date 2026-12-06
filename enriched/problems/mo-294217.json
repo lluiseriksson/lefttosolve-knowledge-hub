@@ -1,0 +1,36 @@
+{
+  "id": "mo-294217",
+  "title": "Galois invariants in étale cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/294217",
+  "module": "OMAStatements.S_mo_294217",
+  "file": "statements/mo-294217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ is a smooth projective variety over a field $k$, with separable closure $\\overline{k}$, Galois group $G$, and let $\\overline{X}$ be $X_{\\overline{k}}$.\n\nDo we have\n\n$$(H^j(\\overline{X},\\mathbf{Z}_{\\ell}(1)))^G = \\varprojlim_{n\\ge 0}(H^j(\\overline{X},\\mu_{\\ell^n})^G)$$\n\nie. does formation of Galois invariants on mod $\\ell^n$ cohomology commute with inverse limits on coefficients?",
+  "lean": "theorem main :\n    ∀ (f : ∀ n, A (n + 1) →+ A n)\n      (ρ : ∀ n, G →* AddMonoid.End (A n))\n      (h : ∀ n g a, f n (ρ (n + 1) g a) = ρ n g (f n a)),\n      ∃ e : fixedTower f ρ ≃+ tower (A := fun n => ↥(fixed ρ n)) (restrictTransition f ρ h),\n        ∀ (x : fixedTower f ρ) (n : ℕ),\n          Subtype.val (Subtype.val (e x) n) = Subtype.val (Subtype.val x) n",
+  "solution": {
+    "problem_id": "mo-294217",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202617",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:56.641502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:27Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-311826",
+  "title": "Comparing the cohomology rings of two central extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311826",
+  "module": "OMAStatements.S_mo_311826",
+  "file": "statements/mo-311826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider two groups $G$ and $G'$, where $G$ is the direct product of groups $A$ and $B$, with $B$ abelian, and $G'$ is a nontrivial central extension of $A$ by $B$. Suppose that as groups, $H^1(G,M) \\cong H^1(G',M)$ where $M$ is a trivial module in both cases. Furthermore, it can be verified that 1-cocycle representatives in $H^1(G',M)$ are related to 1-cocycle representatives in $H^1(G,M)$ by a bijection $f$- for example, taking $M = \\mathbb Z$, the former function could be an integral multiple of the latter. \n\nGiven this information, under what conditions can we claim that the cohomology rings $H^*(G,A)$ and $H^*(G',A)$ are isomorphic? I want to use the cup product structure on cohomology, but I don't have a good understanding of what needs to be proved. I would appreciate any help/references!",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Finite G] (f : G → ℤ),\n    (∀ g h, f (g * h) = f g + f h) → ∀ g, f g = 0",
+  "solution": {
+    "problem_id": "mo-311826",
+    "handle": "User0000003",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202603",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:56.168701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:31Z"
+}

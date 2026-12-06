@@ -1,0 +1,37 @@
+{
+  "id": "mo-289167",
+  "title": "Pro-discrete modules vs modules over the completed ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289167",
+  "module": "OMAStatements.S_mo_289167",
+  "file": "statements/mo-289167.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289167.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $R$ is a topological ring with a complete system of neighbourhoods of zero given by left ideals. Let $\\widehat{R}$ be its completion. Are the following four categories equivalent (perhaps under some reasonable conditions):\n\n(1) the pro-category associated to the category of discrete topological left $R$-modules,\n\n(2) the category of left $\\widehat{R}$-modules,\n\n(3) the category of topological left $\\widehat{R}$-modules,\n\n(4) the full subcategory of the category of topological left $R$-modules containing the discrete modules and their limits?\n\nI apologize in advance if my question is rather basic, but I'm not very knowledgeable about pro-categories and topological rings.",
+  "lean": "theorem main :\n    ∀ (R : Type u) [Ring R] [Nontrivial R] [TopologicalSpace R] [DiscreteTopology R],\n      ¬ Nonempty (TopModuleCat.{u} R ≌ ModuleCat.{u} R)",
+  "solution": {
+    "problem_id": "mo-289167",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203367",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:56.6065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:29Z"
+}

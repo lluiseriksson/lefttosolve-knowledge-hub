@@ -1,0 +1,36 @@
+{
+  "id": "mo-125844",
+  "title": "Conjugacy classes of elements in free groups. One-variable equations.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/125844",
+  "module": "OMAStatements.S_mo_125844",
+  "file": "statements/mo-125844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First of all, wasn't sure what could be a good title for this question. If mods think of a better name, pls feel free to change it...\n\nLet $F$ be a (non-abelian) free group of finite rank, a vector $\\textbf{a} = \\left( a_1,\\ldots , a_{n+1} \\right)$ of non-trivial elements in $F$, and a non-trivial element $u\\in F$ (which we can assume to be root (i.e. not a proper power)).\n\nDefine $$W(X, \\textbf{a}) = a_1 X^{-1} u^{k_1} X a_2 X^{-1} u^{k_1} X a_2 \\ldots a_n X^{-1} u^{k_n} X a_{n+1} ,$$\n\nwhere $k_i \\in \\mathbb{Z}$. \n\nImmediately notice that when $V$ and $T$ are from the same conjugacy class of $u$ (i.e. when $V^{-1}uV=T^{-1}uT$, or equivalently $T=u^{\\alpha}V$ for some $\\alpha\\in \\mathbb{Z}$) then \n$W(T, \\textbf{a}) = W(V, \\textbf{a})$. \n\n$\\textit{Question}$: How many different elements $V \\in F$ satisfy $W(V, \\textbf{a}) = u^{l}$ for some power $l\\in \\mathbb{Z}$, where by different we mean elements from different conjugacy classes of $u$. In other words, what is the maximal number of different (in the above sense) solutions of the equation $$ \\[ W(X, \\textbf{a}), u \\] = 1 \\ \\ ?$$\n\n$\\textit{Wishful guess}$: My guess is that the answer is at most $n$.\n\n$\\textit{Remark.}$ I am …",
+  "lean": "theorem main : ∀ (r n : ℕ), 2 ≤ r → 0 < n →\n    ∀ (a : Fin (n+1) → FreeGroup (Fin r)) (u : FreeGroup (Fin r)) (k : Fin n → ℤ),\n    (∀ i, a i ≠ 1) → u ≠ 1 →\n    ∀ S : Finset (FreeGroup (Fin r)),\n    (∀ x ∈ S, ∃ l : ℤ, W n a u x k = u ^ l) →\n    Set.InjOn (fun x => x⁻¹ * u * x) (↑S : Set (FreeGroup (Fin r))) → S.card ≤ n",
+  "solution": {
+    "problem_id": "mo-125844",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202653",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:12:31.551399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:20Z"
+}

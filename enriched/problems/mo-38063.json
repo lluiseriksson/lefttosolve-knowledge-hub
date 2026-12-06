@@ -1,0 +1,37 @@
+{
+  "id": "mo-38063",
+  "title": "Integer relation detection for Subset Sum or NPP?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/38063",
+  "module": "OMAStatements.S_mo_38063",
+  "file": "statements/mo-38063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a way to encode an instance of Subset Sum or the Number Partition Problem so that a (small) solution to an integer relation yields an answer? If not definitely, then in some probabilistic sense?\n\nI know that LLL (and perhaps PSLQ) have been used with moderate success in solving Subset Sum problems in the 'low-density' region, where the range of numbers chosen is less than $2^N$, but these methods don't scale well to instances of larger size and fail in the 'high-density' region, when the range of numbers chosen is much larger than $2^N$ (to be clear, LLL finds small integer relation solutions, just not 0-1 solutions required to be a solution to the Subset Sum instance).\n\nInteger relation detection is polynomial to within an exponential bound of optimal whereas Subset Sum and NPP are obviously NP-Complete, so in general this is probably not possible, but if the instance is drawn uniformly at random, could this make it simpler?\n\nOr should I not even be asking this question and instead be asking if there is a way to reduce the exponential bound from the optimal answer in lieu of an exponential increase in computation? Is there even a way to 'interpolate' the LLL algorithm so …",
+  "lean": "theorem main : ∀ (n : ℕ) (a : Fin n → ℤ) (T : ℤ),\n    (∃ b : Fin n → Bool, (∑ i, if b i then a i else 0) = T) ↔\n    (∃ (t : ℤ) (x y : Fin n → ℤ),\n      (-1 ≤ t ∧ t ≤ 1) ∧\n      (∀ i, (-1 ≤ x i ∧ x i ≤ 1) ∧ (-1 ≤ y i ∧ y i ≤ 1)) ∧\n      (t ≠ 0 ∨ ∃ i, x i ≠ 0 ∨ y i ≠ 0) ∧\n      t * (-(∑ i : Fin n, (5 : ℤ)^i.val) - T * 5^n) +\n        (∑ i, x i * (5 : ℤ)^i.val) +\n        (∑ i, y i * (2 * (5 : ℤ)^i.val + a i * 5^n)) = 0)",
+  "solution": {
+    "problem_id": "mo-38063",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202601",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:56.670534+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:46Z"
+}

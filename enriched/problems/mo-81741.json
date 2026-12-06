@@ -1,0 +1,37 @@
+{
+  "id": "mo-81741",
+  "title": "Approximate action of unitary matrix with permutation matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/81741",
+  "module": "OMAStatements.S_mo_81741",
+  "file": "statements/mo-81741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a unitary matrix Q and a symmetric matrix B, I am trying to find a permutation matrix P such that \n\n$ || QBQ^{T} - PBP^{T} ||_{F} $ \n\nis minimized. \n\nThe straightforward method of minimizing $ || Q - P ||_{F} $ does not work. \n\nI was wondering if there would be some way to orthogonally project the orbit of B under conjugation by unitary matrices onto the orbit of B under conjugation by permutation matrices. I don't know precisely how that would work though. \n\nDoes anyone have any suggestions? \n\nThanks,\n\nCharles\n\nEdit:\n\nAn example that shows that minimizing $||Q-P||_{F}$ does not work is as follows:\n\nB = \\begin{array}{cc}\n0 & 1 & 1 & 1 \\newline\n1 & 0 & 0 & 0 \\newline\n1 & 0 & 0 & 0 \\newline\n1 & 0 & 0 & 0 \\newline\n\\end{array}\n\nQ =\n\n\\begin{array}{rr}\n-0.6544 & -0.6544 & 0.1585 & 0.3440 \\newline\n-0.0473 & -0.0473 & -0.9624 & 0.2633 \\newline\n-0.6864 & 0.3136 & -0.1561 & -0.6373 \\newline\n 0.3136 & -0.6864 & -0.1561 & -0.6373 \\newline\n\\end{array}\n\n$P_{1}$ = \n\\begin{array}{rr}\n 0 & 0 & 1& 0 \\newline\n 0 & 0 & 0 & 1 \\newline\n 0 & 1 & 0 & 0 \\newline\n 1 & 0 & 0 & 0 \\newline\n\\end{array}\n\n$P_{2}$ = \n\\begin{array}{rr}\n 1& 0& 0 & 0\\newline\n 0 & 0 & 1 & 0\\newline\n 0 & 1 & 0 & 0\\newline\n 0 & 0 …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Q B : Matrix (Fin n) (Fin n) ℂ),\n      Q * Qᴴ = 1 → Bᵀ = B →\n      let T := Q * B * Qᵀ\n      (∀ p : Equiv.Perm (Fin n), loss T B p =\n        ∑ i, ∑ j, Complex.normSq\n          (T i j - (p.permMatrix ℂ * B * (p.permMatrix ℂ)ᵀ) i j)) ∧\n      (∀ p q, loss T B p ≤ loss T B q ↔ score T B q ≤ score T B p) ∧\n      ∃ p : Equiv.Perm (Fin n), ∀ q, loss T B p ≤ loss T B q",
+  "solution": {
+    "problem_id": "mo-81741",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203380",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:15:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:51Z"
+}

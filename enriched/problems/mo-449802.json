@@ -1,0 +1,36 @@
+{
+  "id": "mo-449802",
+  "title": "Commuting conjugate elements in torsion-free groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449802",
+  "module": "OMAStatements.S_mo_449802",
+  "file": "statements/mo-449802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have come across the following question while studying projective modules over integral groups rings of torsion-free groups.\n\nGiven a non-unit $x\\in G$ a torsion-free group, does there exist $g\\in G$ such that $g$ and $x^{-1}gx$ are non-equal and commute in $G$. The edge cases of $G$ a free group or free abelian clearly do not satisfy this, and one can verify that this is true for specific examples, but any general results or conditions on $x$ or $G$ would be much appreciated.\n\nA related weaker condition that would be just as useful to hear about is whether given $x\\in G/G''$, there exists $g,h\\in G$ that commute and the images of $g$ and $h$ in $G/G''$ are conjugate by $x\\in G/G''$.\n\nEdit: General question\n\nFix a torsion free group $G$, we have $G/G''$ metabelian and if $G/G’$ torsion-free, we have $G/G''$ poly(-infinite) cyclic. Hence $G/G''$ has a finite length subnormal series in which each factor is infinite cyclic. Take the minimal $G_j\\triangleleft G$ of this series such that $G_j$ non-abelian, and note that $G_j\\cong G_{j-1}\\rtimes\\mathbb{Z}$.\n\nFix any such series as above, and let $x\\in G/G''$ be a generator of the above factor $\\mathbb{Z}$. Does there exist $g,h\\in G$ …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (x : G),\n  ((∀ g : G, x⁻¹ * g * x * g⁻¹ ∈ Subgroup.center G) →\n    (HasDistinctCommutingConjugates x ↔ x ∉ Subgroup.center G)) ∧\n  (∀ (A : Subgroup G) [A.Normal], (∀ a b : A, Commute (a : G) (b : G)) →\n    (∃ a : A, (a : G) ≠ x⁻¹ * (a : G) * x) →\n    HasDistinctCommutingConjugates x)",
+  "solution": {
+    "problem_id": "mo-449802",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202651",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:12:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:18Z"
+}

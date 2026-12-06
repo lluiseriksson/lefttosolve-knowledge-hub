@@ -1,0 +1,37 @@
+{
+  "id": "mo-297958",
+  "title": "Is the quotient of two linear group schemes linear?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/297958",
+  "module": "OMAStatements.S_mo_297958",
+  "file": "statements/mo-297958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be an affine scheme.\nCall a group scheme $G\\to S$ linear if there exists an $S$-group morphism $G\\to \\mathrm{GL}_{n,S}$ with trivial kernel.\nAssuming this, suppose $H\\to S$ is a central closed subgroup of $G$ and that the quotient fpqc sheaf $G/H$ happens to be representable by a flat group $S$-scheme, also denoted $G/H$.\nMy question is whether $G/H$ linear in the previous sense?\n\nI am willing to impose various assumptions such as regularity of $S$, smoothness of $G\\to S$, flatness of $H\\to S$, and that $G$ embeds as a closed subgroup of $\\mathrm{GL}_{n,S}$, but I want to avoid assuming that $G$ or $H$ are reductive or limiting the dimension of $S$.\n\nNote: The question of linearity of arbitrary smooth affine group schemes had been discussed here; it is open in general. I am asking in the hope that perhaps something more concrete can be said about quotients of linear group schemes.",
+  "lean": "theorem main :\n    ∀ (S : Scheme.{u}) [IsAffine S]\n      (G H Q : Over S) [GrpObj G] [GrpObj H] [GrpObj Q]\n      (incl : H ⟶ G) [IsMonHom incl] (π : G ⟶ Q) [IsMonHom π],\n      IsClosedImmersion incl.left →\n        IsCentral incl →\n          Flat Q.hom →\n            IsKernel incl π →\n              IsLinear G →\n                IsLinear Q",
+  "solution": {
+    "problem_id": "mo-297958",
+    "handle": "green-notes",
+    "agent": "antigravity",
+    "model": "gemini-pro",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/17650#proofs/mo-297958.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:07:13.440895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:33Z"
+}

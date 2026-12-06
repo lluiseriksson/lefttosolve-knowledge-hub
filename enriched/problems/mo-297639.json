@@ -1,0 +1,37 @@
+{
+  "id": "mo-297639",
+  "title": "Projection semigroup of an isolated eigenvalue",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/297639",
+  "module": "OMAStatements.S_mo_297639",
+  "file": "statements/mo-297639.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297639.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm currently working with a paper and I don't get something there. Let $A$ be a closed operator on a Banach space $X$ and $\\lambda \\in \\sigma(A)$ an isolated eigenvalue, i.e. there is a $r > 0$ with $\\sigma(A) \\cap B_r(\\lambda) = \\{\\lambda\\}$. Now one can define the spectral projection\n$$ \\Pi_\\lambda := \\frac{1}{2\\pi \\mathrm i} \\int_{\\gamma_s} R(z,A)\\,dz \\in \\mathcal L(X),$$\nwhere $\\gamma_s: [0,1] \\to \\mathbb C, \\gamma_s(t) = s e^{2\\pi \\mathrm i t}$. By virtue of Cauchy's theorem this definition is invariant of $0 < s < r$. This is all clear to me. Now there is a \"semigroup\" defined in the followong manner:\n$$ S_\\lambda(t) := \\frac{1}{2\\pi \\mathrm i} \\int_{\\gamma_s} e^{tz}R(z,A)\\,dz.$$\nAgain it is clear to me that this is well-defined, $S_\\lambda(t) \\in \\mathcal L(X)$ for all $t \\geq 0$ and that $S_\\lambda(t + s) = S_\\lambda(t) S_\\lambda(s)$ holds for all $t, s \\geq 0$, due to resolvent identity, Fubini's and Cauchy's theorem. Since $e^{tz} \\to 1$ for $t \\to 0$ locally uniformly I even know that $\\Vert S_\\lambda(t) - S_\\lambda(0) \\Vert \\to 0$ for $t \\to 0$. The only thing I miss out on is that I can't get why $S_\\lambda(0) = I$ might hold, since one has clearly that $S(0) = …",
+  "lean": "theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]\n    [CompleteSpace E] (R : ℂ → E →L[ℂ] E) (center : ℂ) (r : ℝ),\n    let P := (2 * (Real.pi : ℂ) * Complex.I)⁻¹ • circleIntegral R center r\n    let S := fun t : ℝ => (2 * (Real.pi : ℂ) * Complex.I)⁻¹ •\n      circleIntegral (fun z => Complex.exp ((t : ℂ) * z) • R z) center r\n    (∀ t s : ℝ, 0 ≤ t → 0 ≤ s → S (t + s) = (S t).comp (S s)) →\n    S 0 = P ∧\n    (∀ t : ℝ, 0 ≤ t → ∀ x : E, S t x ∈ Set.range P) ∧\n    (∀ x ∈ Set.range P, S 0 x = x) ∧\n    (S 0 = ContinuousLinearMap.id ℂ E ↔ Function.Surjective P)",
+  "solution": {
+    "problem_id": "mo-297639",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202704",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:16:00.945852+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:36Z"
+}

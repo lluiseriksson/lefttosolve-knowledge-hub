@@ -1,0 +1,36 @@
+{
+  "id": "mo-12620",
+  "title": "Connections between properties of a group and local symmetries of its Cayley graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/12620",
+  "module": "OMAStatements.S_mo_12620",
+  "file": "statements/mo-12620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-12620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi everyone,\nLet $\\Gamma$ be a finitly generated group. \nDoes someone know of a connection between properties of $\\Gamma$ to local symmetries of its Cayley graph?\nMore specificly, what can one learn about $\\Gamma$ by looking at the group of isometries of the ball of radius n centered at e (the identity element) in the Cayley graph (reguarding the word length metric)?",
+  "lean": "theorem main :\n    ∀ (G : Type*) [Group G] (S : Set G), S.Finite → Subgroup.closure S = ⊤ →\n    ∀ (n : ℕ), 0 < n →\n      ∃ restrict : {φ : G ≃* G // ∀ g, φ g ∈ S ↔ g ∈ S} ↪ Equiv.Perm (CayleyBall S n),\n        ∀ φ, (∀ x : CayleyBall S n, (restrict φ x).val = φ.val x.val) ∧\n          ∀ x y : CayleyBall S n,\n            (SimpleGraph.mulCayley S).edist (restrict φ x).val (restrict φ y).val =\n              (SimpleGraph.mulCayley S).edist x.val y.val",
+  "solution": {
+    "problem_id": "mo-12620",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/6445#proofs/mo-12620.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:07:27.860542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:44Z"
+}

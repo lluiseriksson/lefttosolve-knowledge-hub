@@ -1,0 +1,36 @@
+{
+  "id": "mo-370588",
+  "title": "On $\\Psi$-generating paths in the Bruhat order of a Weyl group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370588",
+  "module": "OMAStatements.S_mo_370588",
+  "file": "statements/mo-370588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W$ be a Weyl group with roots $R$ and positive roots $R^+$. Let $v\\in W$ of length $r$. We call $\\mathbb{m}=(\\alpha_1,\\ldots,\\alpha_r)\\in(R^+)^r$ a Bruhat path from $1$ to $v$ if $1\\lessdot s_{\\alpha_r}\\lessdot s_{\\alpha_{r-1}}s_{\\alpha_r}\\lessdot\\cdots\\lessdot s_{\\alpha_1}\\cdots s_{\\alpha_r}=v$ where $\\lessdot$ means the covering relation in the Bruhat order. Let $\\mathbb{m}=(\\alpha_1,\\ldots,\\alpha_r)$ be a Bruhat path from $1$ to $v$, then we write $x_{\\mathbb{m}}=x_{\\alpha_1}\\otimes\\cdots\\otimes x_{\\alpha_r}\\in V_W^{\\otimes r}$ where $V_W$ is the Yetter-Drinfeld $W$-module defined by generators $x_\\alpha$ where $\\alpha\\in R$ and relations $x_{-\\alpha}=-x_\\alpha$ for all $\\alpha\\in R$. Let $\\mathbb{B}_r$ be the braid group with generators $\\sigma_1,\\ldots,\\sigma_{r-1}$. This group acts on $V_W^{\\otimes r}$ by $\\sigma_i x=\\Psi_{i,i+1}x$ where $1\\leq i\\leq r-1$, $x\\in V_W^{\\otimes r}$, and where $\\Psi_{i,i+1}$ is the braiding of the $i$th and the $(i+1)$th tensor factor. Let $t\\colon\\mathbb{S}_{r}\\to\\mathbb{B}_r$ be the Matsumoto section, then Bazlov conjectures that\n$$\n\\left(\\sum_{\\sigma\\in\\mathbb{S}_r}t(\\sigma)\\right)x_{\\mathbf{m}_0}=\\sum_{\\text{all Bruhat paths …",
+  "lean": "theorem main :\n    (∃ p : Triple, generating p ∧ ¬ (simple p.1 ∧ simple p.2.1 ∧ simple p.2.2)) ∧\n    (lifts.map (fun w => braidWord w (tensorBasis witness))).sum =\n      (chains.map (fun t => tensorBasis t)).sum ∧\n    (∀ p : Triple, path p ↔ p ∈ chains)",
+  "solution": {
+    "problem_id": "mo-370588",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201229",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:19:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:57Z"
+}

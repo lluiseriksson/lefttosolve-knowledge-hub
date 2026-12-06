@@ -1,0 +1,37 @@
+{
+  "id": "mo-468572",
+  "title": "Spectrum of ring in algebraic geometry vs spectrum of Banach algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468572",
+  "module": "OMAStatements.S_mo_468572",
+  "file": "statements/mo-468572.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a commutative unital Banach algebra $A,$ and $x\\in A,$ we have $\\lambda \\in \\sigma_A(x)$ if and only if $\\phi(x) = \\lambda$ for some algebra homomorphism $\\phi:A \\to \\mathbb C.$ The set of all such homomorphisms, denoted $\\Phi_A,$ is called the spectrum of $A.$\n\nIn algebraic geometry, the spectrum of $A$ is simply the set of all prime ideals of $A$ with additional structure. However, if we just consider algebra homomorphism $\\phi:A \\to \\mathbb C,$ then we are just considering the maximal ideal, not the prime ideals.\n\nThe question is: are these two notions of spectrums related? Why prime ideals need not be considered, just the maximal ideals, on this occasion?",
+  "lean": "theorem main :\n    ∀ (A : Type*) [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A],\n    (∀ x : A, ∀ z : ℂ, z ∈ spectrum ℂ x ↔ ∃ φ : A →ₐ[ℂ] ℂ, φ x = z) ∧\n    (∀ I : Ideal A, I.IsMaximal ↔ ∃! φ : characterSpace ℂ A, RingHom.ker φ = I)",
+  "solution": {
+    "problem_id": "mo-468572",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203362",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:55.952928+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:34Z"
+}

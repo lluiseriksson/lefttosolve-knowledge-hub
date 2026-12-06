@@ -1,0 +1,36 @@
+{
+  "id": "mo-467391",
+  "title": "Information about smoothness of function from its Fourier transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467391",
+  "module": "OMAStatements.S_mo_467391",
+  "file": "statements/mo-467391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that if the integrable function $f\\in H^\\alpha(\\mathbb{R}), 0<\\alpha<1$ (Hölder continuous), then its Fourier transform $\\hat{f}$ has the asymptotic form $ O (1/x^\\alpha)$ as $x\\to\\infty$. We also know that if an integrable function $f\\in BV(\\mathbb{R})$ (has bounded variation on $\\mathbb{R}$), then its Fourier transform $\\hat{f}$ has the asymptotics $O (1/x)$ as $x\\to\\infty$.\nIf $f(x)=\\chi_{[-1,1]}(x)$, then its Fourier transform has asymptotic behavior $O(1/x)$ as $x\\to\\infty$,\nand we can conclude that the first statement is only a necessary condition, but not a sufficient one.\nAre there any least conditions on the rapid decay of $\\hat{f}$ that guarantee that $f$ belongs to the class $H^\\alpha$ or $BV$?",
+  "lean": "theorem main :\n    let f : ℝ → ℝ := fun x => if x = 0 then 1 else 0\n    (∀ ξ : ℝ, (∫ x : ℝ, (f x : ℂ) * Complex.exp (-(ξ * x) * Complex.I)) = 0) ∧\n    ¬ Continuous f",
+  "solution": {
+    "problem_id": "mo-467391",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202312",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:19:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:22:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-215296",
+  "title": "Generate matrices at the given distance from the initial matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215296",
+  "module": "OMAStatements.S_mo_215296",
+  "file": "statements/mo-215296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have n-by-n correlation matrix $C_{ij}$, it's symmetric positive definite, and $C_{ii}=1$ and $C_{ij}\\le1$ etc.\n\nI want to generate a bunch of matrices $M_{ij}$ which are on the same distance from this initial matrix. The distance measure is Riemannian, like in this answer:\n$$d(C,M)=\\sqrt{\\sum_{k=1}^n \\log^2 \\lambda_k}$$\nwhere $\\lambda_k$ are eigenvalues of $CM^{-1}$\n\nI'm looking for an algorithm that can find me the matrices $M$.",
+  "lean": "theorem main : ∀ r : ℝ, 0 < r → r < 1 →\n    (∀ x y : ℝ, x ≠ 0 ∨ y ≠ 0 → 0 < x^2 + 2*r*x*y + y^2) ∧\n    (∀ x y : ℝ, x ≠ 0 ∨ y ≠ 0 → 0 < x^2 - 2*r*x*y + y^2) ∧\n    R r ≠ R (-r) ∧ D r = D (-r)",
+  "solution": {
+    "problem_id": "mo-215296",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202619",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:56.763869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:25Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-277318",
+  "title": "Computing $h^1$ of dual of graph of central fibre of the degeneration of Kaehler-Einstein manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277318",
+  "module": "OMAStatements.S_mo_277318",
+  "file": "statements/mo-277318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Kaehler degeneration $\\mathcal X\\to \\Delta$ of smooth manifolds: Here $\\Delta$ is the unit disc, $\\pi$ a proper flat map, smooth over $\\Delta^∗=\\Delta−\\{0\\}$. The general fibres are $X_t=\\pi^{−1}(t),\\; $ and the central fibre is $ \\; X_0=\\pi^{−1}(0) $. Assume that all of the fibres admit Kaehler-Einstein metrics: $Ric(\\omega_s)=\\lambda\\omega_s$.\n\nIs there a method to compute $$h^1\\left(Π(X_0)\\right) $$\n\nwhere $Π(X_0)$ is the dual graph of the central fibre $X_0$?",
+  "lean": "theorem main : ∀ {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] (s t : E → V),\n    Module.finrank ℚ ((E → ℚ) ⧸ LinearMap.range (cob s t)) = Fintype.card E -\n      Matrix.rank (fun (e : E) (v : V) => (if t e = v then (1 : ℚ) else 0) - (if s e = v then 1 else 0))",
+  "solution": {
+    "problem_id": "mo-277318",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203324",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:19:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:23:06Z"
+}
