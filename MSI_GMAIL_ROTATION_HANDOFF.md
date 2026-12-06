@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-06T15:29Z`  
+**Updated (UTC):** `2026-12-06T18:16Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -93,6 +93,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **26 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive handshake lemma `handshake_sumDegrees_eq_two_mul`, odd-order odd-regular impossibility `odd_order_odd_regular_impossible`, Greenwood--Gleason parity drop `r45_parity_drop_upper_31`, $N=25$ degree window `[7..13]` & odd-regular exclusion, exhaustive kernel `decide` classification of all $4{,}096$ $\mathbb{Z}_{24}$ circulants isolating the exact 4-element Kalbfleisch orbit `z24_circulant_census_exact_4_survivors`, dual $(4,5;24)$ lower-bound witnesses `z24_circulant` & `bicirc24`, and `LTS` `L8`/`G16` validations).
     - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_ramsey_r45.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (witness ladder $C_5\dots B_{24}$, 4,095 circulant taxonomy, `pysat` UNSAT 25th-vertex non-extendability of $B_{24}$, $L_8$ automorphism group order `16`, induced `(3,5;11)` and `(4,4;12)` splits).
     - Tests: **65/65** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`).
+18. **`https://github.com/lluiseriksson/alspach-circulant-cycle-kernels`** (`AlspachConjecture.alspach_conjecture`, `AlspachConjecture.alspach_conjecture.variants.even`)
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **16 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive cycle-degree doubling `cycle_degree_hits_eq_two_mul`, universal even parity `decompHits_always_even`, refutation of uncut $K_{2k}$ `even_complete_not_cycle_decomposable`, exact BHP reduction budget `bhp_even_product_budget_eq`, kernel `decide` certifications for all `2+5+20` partitions of $K_5, K_6-I, K_7$, Walecki $K_9/K_{11}$, cyclic $\mathrm{STS}(13)$, and `LTS` BHP circulants $G_{16}(w=5)=\{1,2,3,4,6\}$ and $G_{16}(w=6)=\{1,2,3,4,5,7\}$).
+    - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_alspach.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`69` complete partitions $K_5..K_8-I$, Walecki $K_3..K_{15}$ & $K_4-I..K_{14}-I$, $n=14$ collapse $77<84$ for $w=6$, $3x+4y+5z=5n$ guarded $(25,0,0)/(25,0,1)$ audit, matching isomorphism $I\leftrightarrow J$).
+    - Tests: **62/62** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`).
 
 ---
 
@@ -110,7 +114,7 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
 Check `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md` and `bridges/REMAINING_GAPS.md` first, or pick immediately from these open/partial frontier targets:
 - **`mo-512924` ($\mathbb{F}_p$-nullity of Ramanujan graphs):** Direct bridge to `covering-spectral-gap-dichotomy` & `orth-matrix-rep-phase-transition` (`1 open step remaining: mo-512924.R1.H2`).
 - **`arxiv-2107.05744` (Structure of dense Sidon sets):** `1 open step remaining: arxiv-2107.05744.R3.H1`.
-- **`AlspachConjecture.alspach_conjecture.variants.even` / `Erdos470.erdos_470.variants.odd_weird_10_pow_21` / `arxiv-2402.01471` / `arxiv-2608.04760`:** High-leverage active trees in `LATEST_DIGEST.md` (with `RamseyNumbers.ramsey_number_four_five` now published in #17).
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21` / `arxiv-2402.01471` / `arxiv-2608.04760` / `Erdos107.erdos_107`:** High-leverage active trees in `LATEST_DIGEST.md` (with `AlspachConjecture` odd & even now published in #18).
 - **AIRR Site Publication:** Run isolated dual-model screening (`Google/hydrogen` + `Google/carbon`) per `airr-frontier-24x7` skill to publish Waves on sovereign `ssh://ovh-compute/srv/airr/arr-research.git` via `airr-publish` (**NEVER** push to `github.com/arr-research/*`).
 
 ---
