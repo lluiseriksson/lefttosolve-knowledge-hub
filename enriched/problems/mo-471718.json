@@ -1,0 +1,37 @@
+{
+  "id": "mo-471718",
+  "title": "Inverse function theorem for $W^{2,n}\\cap W^{1,\\infty}$ functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/471718",
+  "module": "OMAStatements.S_mo_471718",
+  "file": "statements/mo-471718.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n\\ge 2$, $f:B_1\\subset \\mathbb R^n\\rightarrow \\mathbb R^n$, $f\\in W^{2,n}\\cap W^{1,\\infty}(B_1)$, $\\text{det}(Df)>c>0$, where $B_1$ is the unit ball. Can we show that $f$ is a homeomorphism in a neighborhood of the origin (with $f^{-1}\\in W^{2,n}_{loc}\\cap W^{1,\\infty}_{loc}$)?\n\nWhen $n=2$, the $W^{2,n}$ condition is critical: consider the example $$f(z):=\\frac{z^2}{|z|}.$$ When $n\\ge 3$, in the paper \"Sobolev mappings with integrable dilatations\" by Heinonen and Koskela (MR1241287, Zbl 0792.30016), it is proved that $f$ is open under much looser conditions, so what is remaining is injectivity.",
+  "lean": "theorem main : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))\n    (f' : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n)) (a : EuclideanSpace ℝ (Fin n)),\n    HasStrictFDerivAt f (f' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) a →\n    ∃ g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n),\n      (∀ᶠ x in nhds a, g (f x) = x) ∧ (∀ᶠ y in nhds (f a), f (g y) = y)",
+  "solution": {
+    "problem_id": "mo-471718",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183541#proofs/mo-471718.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:36:54.768695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:53:09Z"
+}

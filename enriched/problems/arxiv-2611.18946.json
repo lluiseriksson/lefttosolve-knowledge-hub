@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.18946",
+  "title": "A Fast and Accurate Time-Space Decomposition for Unit Commitment With Storage",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.18946",
+  "module": "OMAStatements.S_arxiv_2611_18946",
+  "file": "statements/arxiv-2611.18946.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.18946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "So, we conjecture that the combined error of our two approximations is not much larger than 0.1%.\n\nGrid-scale batteries couple decisions across time. This makes unit commitment (UC) with thousands of buses, batteries, generators, and alternating current constraints intractable. We introduce a time-space decomposition (TSD) heuristic to solve the problem. We first calculate target net battery charge or discharge rates on a zonal level, relaxing spatial constraints. We then incorporate this target into the Relax-and-Round UC (RRUC) solver from our previous work. RRUC enforces the spatial transmission constraints and transfers power between zones, if that reduces costs. We show that our TSD produces an error of about 0.1% on a simpler economic dispatch problem with batteries. This is larger than the error produced by RRUC in the tests in our previous work. So, we conjecture that the combined error of our two approximations is not much larger than 0.1%. We show that TSD with RRUC can solve systems with 10,000 buses in about 6 minutes, with sub-quadratic scaling, making it suitable for real time operations on an ISO-sized system.",
+  "lean": "theorem main : ∀ {ι : Type*} (charge flow : ι → ℕ → ℝ) (start n : ℕ),\n    (∀ i k, k < n → charge i (start + k + 1) =\n      charge i (start + k) - flow i (start + k + 1)) →\n    ∀ i, (∑ k ∈ Finset.range n, flow i (start + k + 1)) =\n      charge i start - charge i (start + n) ∧\n      (charge i (start + n) = charge i start →\n        (∑ k ∈ Finset.range n, flow i (start + k + 1)) = 0)",
+  "solution": {
+    "problem_id": "arxiv-2611.18946",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204038",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:58.802539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:53:06Z"
+}

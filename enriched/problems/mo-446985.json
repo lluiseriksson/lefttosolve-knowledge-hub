@@ -1,0 +1,36 @@
+{
+  "id": "mo-446985",
+  "title": "Making perpetual motion machine from candy-sharing cats",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/446985",
+  "module": "OMAStatements.S_mo_446985",
+  "file": "statements/mo-446985.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446985.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that cats can be turned into perpetual motion machines under the right circumstances. Candy-sharing cats are such wonderful creatures that come in infinite supplies, labeled 1,2,3,...\n\nAn $M$ machine is made by the set of cats $\\{1,2,3,...,M\\}$ sitting in a circle, in any order, along with any distribution of candies among them.\n\n• For any $n$, if cat $n$ has $n$ candies, it will share them by giving each cat in its clockwise direction one candy, until it runs out of candies or every other cat has got one from it.\n\n• When one cat has finished the sharing, if there's another cat who qualifies for condition 1, it will repeat that process.\n\n• If more than one cat qualifies for condition 1, the one with the smallest number will share.\n\nIf we can make an $$ machine in which there's always a next sharer, the candies will never stop flowing, then it's an $$ perpetual motion machine (M-PMM)!\n\nAn example of a 4-PMM is cat order $3,1,2,4$ and candy distribution $1,0,0,4$. It undergoes 6 sharings in a loop:\n\n$3124$\n\n$1004\\\\2111\\\\2021\\\\3002\\\\0113\\\\0023\\\\1004$\n\nQuestion: Is there an upper limit to the size of a PMM?\n\nSource & progress: I found the prototype of the puzzle in an …",
+  "lean": "theorem main : ∀ M ∈ ({2, 4, 6, 8} : Finset ℕ), ∃ ord c : List ℕ,\n    ord.Perm (List.range' 1 M) ∧ c.length = M ∧ IsPMM ord c",
+  "solution": {
+    "problem_id": "mo-446985",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183541#proofs/mo-446985.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:36:52.908874+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:53:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-404110",
+  "title": "Higher obstructions to holomorphic tubular neighborhoods",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/404110",
+  "module": "OMAStatements.S_mo_404110",
+  "file": "statements/mo-404110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complex manifold, let $S \\subset X$ be a complex submanifold, and let $N_S := TX|_S / TS$ be the normal bundle.\n\nDefinition. A tubular neighborhood of $S$ in $X$ is a neighborhood $U$ of the zero section of $N_S$ together with a biholomorphism from $U$ to a neighborhood of $S$ in $X$ which is the identity on the zero section.\n\nIn contrast to the smooth category, there is a well-known obstruction to the existence of tubular neighborhoods:\n\nProposition (See e.g. [1, Proposition 2.5]). If $S$ has a tubular neighborhood in $X$, then the short exact sequence\n$$\n0 \\to TS \\to TX|_S \\to N_S \\to 0\\tag{1}\n$$\nsplits.\n\nAs indicated in this mathoverflow answer, this can be turned into a cohomological obstruction. There are many examples where this sequence does not split, such as any non-linear submanifold of $\\mathbb{P}^n$ [1].\n\nOn the other hand, I am currently looking at a large family of pairs $(X, S)$ where (1) does split. I suspect that most of them still have no tubular neighborhood, but I am not sure how to proceed.\n\nQuestion. What are other obstructions to the existence of tubular neighborhoods beside the non-splitness of (1)?\n\nReferences.\n\n[1] Morrow, J.; Rossi, H. …",
+  "lean": "theorem main : ¬ ∃ a b f g : ℂ → ℂ,\n    Differentiable ℂ a ∧ Differentiable ℂ b ∧\n    Differentiable ℂ f ∧ Differentiable ℂ g ∧\n    ∀ z : ℂ, z ≠ 0 →\n      (b z⁻¹ * (z ^ 3)⁻¹ = -(z ^ 2)⁻¹ * a z) ∧\n      ((z ^ 6)⁻¹ * g z⁻¹ = (z ^ 3)⁻¹ * f z -\n        3 * (z ^ 4)⁻¹ * a z + (z ^ 4)⁻¹)",
+  "solution": {
+    "problem_id": "mo-404110",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204482",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:31:00.582765+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:53:01Z"
+}

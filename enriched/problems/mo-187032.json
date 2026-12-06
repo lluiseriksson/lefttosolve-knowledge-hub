@@ -1,0 +1,37 @@
+{
+  "id": "mo-187032",
+  "title": "continuity with respect to weak-${\\ast}$ topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/187032",
+  "module": "OMAStatements.S_mo_187032",
+  "file": "statements/mo-187032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V:=V([0,1],R)$ be the space of all cadlag functions defined on $[0,1]$ of bounded variation. Thus any element $v\\in V$ determines a signed measure $\\nu$ on $[0, 1]$ given by the formula $\\nu([0, t]) = v(t),~ t\\in [0, 1]$. Since the set of signed measures can be identified with the dual of the Banach space $\\mathcal{C}([0, 1], R)$, $V$ can be equipped with the weak-$\\ast$ topology. Convergence of elements of V in this topology will be denoted by $\\stackrel{w}{\\to}$ . In particular, $v^n\\stackrel{w}{\\to}v^0$ means that for every continuous function $f\\in \\mathcal{C}([0, 1], R)$ one has \n\n$$\\lim_{n\\to\\infty}\\int_{[0,1]}f(t)dv^n(t)=\\int_{[0,1]}f(t)dv^0(t)$$\n\nNow given a function $\\xi: V\\to R$ and a set $\\Lambda\\subset \\mathcal{C}([0, 1], R)$ of increasing piecewise affine functions $\\lambda$ with $\\lambda(0)=0$ and $\\lambda(1)=1$. Assume that for any $\\varepsilon>0$ one may find $\\delta>0$ such that for any $\\lambda\\in\\Lambda$ satisfying $||\\lambda-I||\\le \\delta$ one has \n\n$$|\\xi(v)-\\xi(v\\circ\\lambda)|\\le \\varepsilon,~ \\forall v\\in V.$$\n\nHere $I$ dentoes the identity function and $\\circ$ denotes the composition of functions. My question is could we show (or maybe under some …",
+  "lean": "theorem main : ∀ (Λ : Set C(unitInterval, unitInterval)),\n    (∀ u ∈ Λ, IsTimeChange u) → ∀ ξ : SignedMeasure unitInterval → ℝ,\n    TimeChangeCondition Λ ξ → @Continuous _ _ weakStar inferInstance ξ",
+  "solution": {
+    "problem_id": "mo-187032",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205641",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:43:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:53:13Z"
+}

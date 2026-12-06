@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2406.08674",
+  "title": "Gaussian curvature on random planar maps and Liouville quantum gravity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2406.08674",
+  "module": "OMAStatements.S_arxiv_2406_08674",
+  "file": "statements/arxiv-2406.08674.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2406.08674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We define the Gaussian curvature for LQG, which we conjecture is the scaling limit of discrete curvature on random planar maps.\n\nWe investigate the notion of curvature in the context of Liouville quantum gravity (LQG) surfaces. We define the Gaussian curvature for LQG, which we conjecture is the scaling limit of discrete curvature on random planar maps. Motivated by this, we study asymptotics for the discrete curvature of $ε$-mated CRT maps. More precisely, we prove that the discrete curvature integrated against a $C_c^2$ test function is of order $ε^{o(1)},$ which is consistent with our scaling limit conjecture. On the other hand, we prove the total discrete curvature on a fixed space-filling SLE segment scaled by $ε^{\\frac{1}{4}}$ converges in distribution to an explicit random variable.",
+  "lean": "theorem main : ∀ {V : Type*} [Fintype V] [DecidableEq V]\n    (internalEdges : Multiset (V × V)) (externalDegree : V → ℕ),\n    (∑ v, (Real.pi / 3) * (6 - ((externalDegree v + internalDegree internalEdges v : ℕ) : ℝ))) =\n      (Real.pi / 3) *\n        (6 * (Fintype.card V : ℝ) - 2 * (internalEdges.card : ℝ) -\n          ∑ v, (externalDegree v : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2406.08674",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203000",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T08:43:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:52:42Z"
+}

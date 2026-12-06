@@ -1,0 +1,36 @@
+{
+  "id": "mo-469845",
+  "title": "graphs which have polynomial bounded number of cycles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469845",
+  "module": "OMAStatements.S_mo_469845",
+  "file": "statements/mo-469845.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469845.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How does the graph class defined as those graphs which have polynomial (or quasi polynomial) bounded number of cycles look? (in number of vertices)\n\nI suspect it will rather non-interesting as something very close to a tree (maybe bounded treewidth) but a reference would be nice.",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [Nonempty V] (G : SimpleGraph V),\n    ∃ n : ℕ, ∃ H : SimpleGraph (V ⊕ Fin n), Nonempty (G ↪g H) ∧\n      Nat.card (RootedCycles H) ≤ Fintype.card (V ⊕ Fin n)",
+  "solution": {
+    "problem_id": "mo-469845",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183541#proofs/mo-469845.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:36:53.835155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:52:35Z"
+}

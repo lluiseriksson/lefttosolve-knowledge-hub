@@ -1,0 +1,36 @@
+{
+  "id": "mo-401288",
+  "title": "Lie algebra action from the action of $\\mathfrak{sl}_2$-triple operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401288",
+  "module": "OMAStatements.S_mo_401288",
+  "file": "statements/mo-401288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a complex simple Lie algebra and let $\\{e,f,h\\}$ be a $\\mathfrak{sl}_2$-triple in $\\mathfrak{g}$, i. e. we have commutation relations:\n$$\n[e,f]=h,~[h,e]=2e,~[h,f]=-2f.\n$$\nIn particular, elements $\\{e,f,h\\}$ span a three-dimensional Lie subalgebra in $\\mathfrak{g}$.\n\nQuestion. Suppose that $\\mathfrak{g}$ acts on some vector space $V$ and we know the actions of elements $e,f,h$ (so we know that $V$ is a representation of $\\mathfrak{g}$). What \"minimal\" information we need in addition to this in order to restore the action of the whole algebra $\\mathfrak{g}$? I think we can suppose that $e$, $f$, $h$ are regular elements of the algebra $\\mathfrak{g}$. I am particularly interested in the case when $\\mathfrak{g}=\\mathfrak{sl}_n$.\n\nOf course, this question may not have a precise answer, but any help/references would be appreciated.",
+  "lean": "theorem main : E*F-F*E=H ∧ H*E-E*H=(2:ℂ) • E ∧ H*F-F*H=(-2:ℂ) • F ∧\n  ∀ A : Matrix (Fin 2) (Fin 2) ℂ, A.trace = 0 →\n    A = (A 0 1) • E + (A 1 0) • F + (A 0 0) • H",
+  "solution": {
+    "problem_id": "mo-401288",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202449",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:43:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:52:34Z"
+}

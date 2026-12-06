@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.40076",
+  "title": "A Dolbeault complex for the contact quantised flag manifolds of type $\\mathrm{C}_{2}$ and $\\mathrm{D}_{4}$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.40076",
+  "module": "OMAStatements.S_arxiv_2610_40076",
+  "file": "statements/arxiv-2610.40076.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.40076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that its maximal prolongation also has classical dimension.\n\nDifferential calculi on non-irreducible quantised flag manifolds of the $\\mathrm{A}$-series have recently been investigated using Lusztig positive root vectors, revealing that several features of classical differential geometry persist in the noncommutative setting. We extend this investigation to quantised flag manifolds associated with the lowest-rank quantum groups of types $\\mathrm{C}$ and $\\mathrm{D}$ whose classical spaces are holomorphic contact manifolds. Building on the Heckenberger--Kolb framework, we construct covariant first order differential calculi. The maximal prolongations of calculi restricted to contact directions have lower dimensions than their classical counterparts. In type $\\mathrm{C}_2$, however, adjoining the Reeb direction yields a three-dimensional calculus on the contact flag manifold whose maximal prolongation has classical dimension. Adjoining the remaining simple-root direction yields a four-dimensional calculus on the full flag manifold, again with a maximal prolongation of classical dimension. For both calculi, we explicitly present the exterior algebras and identify them with those of the corresponding framing calculi on the quantum group. In type $\\mathrm{D}_4$, we show that adjoining the Reeb direction yields a …",
+  "lean": "theorem main :\n    ∀ q : ℂ, q ≠ 0 → (∀ n : ℕ, 0 < n → q ^ n ≠ 1) →\n      Module.finrank ℂ ((Index → ℂ) ⧸ relations q) = 36 ∧\n      ∀ k : ℕ, k ≠ 2 →\n        Module.finrank ℂ (((Fin k → Fin 9) → ℂ) ⧸ tensorIdeal q k) = Nat.choose 9 k",
+  "solution": {
+    "problem_id": "arxiv-2610.40076",
+    "handle": "LiJiaHua1024",
+    "agent": "gemini-work-dsh",
+    "model": "gemini-3-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204008",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:47:55.981896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:53:06Z"
+}

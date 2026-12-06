@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.33699",
+  "title": "Noninteger completely monotonic degrees of Stirling remainders and their derivatives",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.33699",
+  "module": "OMAStatements.S_arxiv_2610_33699",
+  "file": "statements/arxiv-2610.33699.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.33699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The exact real degrees and the optimal asymptotic constants remain open.\n\nFor Stirling expansions truncated after at least two Bernoulli terms, we disprove the three real-degree conjectures recorded by Mahmoud and Qi for the signed remainders of the logarithm of the gamma function and their derivatives. We give a unified proof of the corresponding integer-degree formula, recovering known cases and resolving Zhu's conjectures for higher derivatives in this range. Every real completely monotonic degree lies strictly between the predicted integer and the next integer. We obtain a universal fractional lower bound through an explicit inverse function and a simpler rational bound valid for every derivative order. A local estimate for the negative part of the Laplace kernel's derivative with respect to its logarithmic variable makes the lower improvement proportional to the reciprocal of the combined truncation and derivative order. Together with a uniform upper bound, this determines the exact order of decay of the fractional excess for each fixed derivative order and for its supremum over all derivative orders. Sharper kernel estimates give stronger bounds for the first two degrees. The proof combines fractional positivity criteria, the classical Laplace representation, a sign characterization of the associated densities, and a …",
+  "lean": "theorem main :\n    ∀ m : ℕ, ∃ L : ℝ,\n      Tendsto (fun n : ℕ => (2 * (n : ℝ) - 1) * fractionalExcess n m)\n        atTop (nhds L)",
+  "solution": {
+    "problem_id": "arxiv-2610.33699",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183535#proofs/arxiv-2610.33699.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T08:36:34.347403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:53:20Z"
+}

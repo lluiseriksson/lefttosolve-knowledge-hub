@@ -1,0 +1,37 @@
+{
+  "id": "mo-512936",
+  "title": "Fixed by a finite subgroup of Lie type implies fixed by everything",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512936",
+  "module": "OMAStatements.S_mo_512936",
+  "file": "statements/mo-512936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an algebraically closed field of positive characteristic and $G$ be the algebraic group $\\text{PGL}_d(K)$. Let $F: G \\to G$ be a Frobenius endomorphism. Let $\\sigma: G \\to \\text{GL}_n(K)$ be a rational representation, and suppose that $G$ has no nontrivial fixed vectors for $\\sigma$ (even projectively—no nonzero common eigenvectors $v \\in K^n$ of all $\\sigma(g)$).\n\nQuestion: Can the finite subgroup $G^F$ have nontrivial fixed vectors for $\\sigma$?\n\nHope: no, and there is a simple proof. It should be some form of the idea that “$G^F$ is in general position inside $G$”.\n\nLooking at Steinberg’s Endomorphisms of Linear Algebraic Groups, I find in Theorem 13.3 that certain irreducible projective representations remain irreducible when restricted to $G^F$. But not all of them, only those in the collection $\\mathcal{R}$ (page 88). And since I do not have complete reducibility, even if it was all of them, I cannot simply decompose $\\sigma$ and restrict the summands.\n\nMore complicated approach: I am aware there exists an isomorphism of $G^F$ to either $\\text{PGL}_d(\\mathbb{F}_q)$ or $\\text{PU}_d(\\mathbb{F}_{q^2})$ (types $A_{d-1}$ and $^{2}{A_{d-1}}$). If $G^F$ was the standard …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [IsAlgClosed K] [CharP K 2],\n (∀ (a b c d e f g h : K) (v : V K), a*d-b*c ≠ 0 → e*h-f*g ≠ 0 → act a b c d (act e f g h v) = act (a*e+b*g) (a*f+b*h) (c*e+d*g) (c*f+d*h) v) ∧\n (∀ (s a b c d : K) (v : V K), s ≠ 0 → act (s*a) (s*b) (s*c) (s*d) v = act a b c d v) ∧\n (∃ v : V K, v ≠ (0,0,0) ∧ ∀ a b c d : K, a*d-b*c ≠ 0 → (∃ s : K, s ≠ 0 ∧ a^2=s*a ∧ b^2=s*b ∧ c^2=s*c ∧ d^2=s*d) → act a b c d v = v) ∧\n ¬ (∃ v : V K, v ≠ (0,0,0) ∧ ∀ a b c d : K, a*d-b*c ≠ 0 → ∃ s, act a b c d v = scale s v)",
+  "solution": {
+    "problem_id": "mo-512936",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205658",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:43:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:52:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.22730",
+  "title": "Symmetric Taylor--Hood elements for the linear stress gradient problem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.22730",
+  "module": "OMAStatements.S_arxiv_2608_22730",
+  "file": "statements/arxiv-2608.22730.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.22730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We establish the stability of the symmetric Taylor--Hood pair on simplicial meshes in both two and three dimensions, thereby resolving the stability left open by Brezzi, Fortin, and Marini in 1993.\n\nWe develop mixed finite element methods for the linear stress-gradient elasticity problem based on symmetric Taylor--Hood elements. We establish the stability of the symmetric Taylor--Hood pair on simplicial meshes in both two and three dimensions, thereby resolving the stability left open by Brezzi, Fortin, and Marini in 1993. Combing the Nitsche's method, we further construct finite element schemes for linear stress problem in general boundary condition. Numerical experiments confirm the theoretical results.",
+  "lean": "theorem main : ∀ (d : ℕ), (d = 2 ∨ d = 3) →\n    ∀ (T : Affine.Simplex ℝ (Fin d → ℝ) d) (A : Matrix (Fin d) (Fin d) ℝ),\n      A ∈ Submodule.span ℝ (edgeTensors T) ↔ A.IsSymm",
+  "solution": {
+    "problem_id": "arxiv-2608.22730",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205313",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:48.791245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:52:49Z"
+}

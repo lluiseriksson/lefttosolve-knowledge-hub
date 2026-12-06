@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.00438",
+  "title": "Multivariable ($\\varphi$,$\\mathcal{O}_K^\\times$)-modules and local-global compatibility",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.00438",
+  "module": "OMAStatements.S_arxiv_2211_00438",
+  "file": "statements/arxiv-2211.00438.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.00438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that one can also associate an étale $(\\varphi,\\mathcal{O}_K^\\times)$-module $D_A(π)$ to any smooth representation $π$ of $\\mathrm{GL}_2(K)$ occurring in some Hecke eigenspace of the mod $p$ cohomology of a Shimura curve, and that moreover $D_A(π)$ is isomorphic (up to twist) to $D_A^\\otimes(\\overlineρ)$, where $\\overlineρ$ is the underlying $2$-dimensional representation of ${\\rm Gal}(\\overline K/K)$.\n\nLet $p$ be a prime number, $K$ a finite unramified extension of $\\mathbb{Q}_p$ and $\\mathbb{F}$ a finite extension of $\\mathbb{F}_p$. Using perfectoid spaces we associate to any finite-dimensional continuous representation $\\overlineρ$ of ${\\rm Gal}(\\overline K/K)$ over $\\mathbb{F}$ an étale $(\\varphi,\\mathcal{O}_K^\\times)$-module $D_A^\\otimes(\\overlineρ)$ over a completed localization $A$ of $\\mathbb{F}[\\![\\mathcal{O}_K]\\!]$. We conjecture that one can also associate an étale $(\\varphi,\\mathcal{O}_K^\\times)$-module $D_A(π)$ to any smooth representation $π$ of $\\mathrm{GL}_2(K)$ occurring in some Hecke eigenspace of the mod $p$ cohomology of a Shimura curve, and that moreover $D_A(π)$ is isomorphic (up to twist) to $D_A^\\otimes(\\overlineρ)$, where $\\overlineρ$ is the underlying $2$-dimensional representation of ${\\rm Gal}(\\overline K/K)$. Using previous work of the same authors, we prove this conjecture when $\\overlineρ$ is semi-simple and sufficiently generic.",
+  "lean": "theorem main : ∀ {G Q D : Type} [Group G] [Group Q] [Fintype Q]\n    [AddCommGroup D] [DistribMulAction G D]\n    (π : G →* Q) (φG : G →* G) (φ : D →+ D),\n    (∀ g, π g = 1 → ∃ h, φG h = g) →\n    (∀ g x, φ (g • x) = φG g • φ x) →\n    Nonempty (Transversal π) →\n    (∀ (r : Transversal π) (x : D), ∃! c : Q → D, (∑ q, r.val q • φ (c q)) = x) →\n    ∃! ψ : D →+ D,\n      Function.LeftInverse ψ φ ∧\n      (∀ g x, π g ≠ 1 → ψ (g • φ x) = 0) ∧\n      (∀ (r : Transversal π) (x : D),\n        (∑ q, r.val q • φ (ψ ((r.val q)⁻¹ • x))) = x) ∧\n      (∀ (aG : G ≃* G) (a : D ≃+ D),\n        (∀ g, π (aG g) = 1 ↔ π g = 1) →\n        (∀ g x, a (g • x) = aG g • a x) →\n        (∀ x, a (φ x) = φ (a x)) →\n        ∀ x, ψ (a x) = a (ψ x))",
+  "solution": {
+    "problem_id": "arxiv-2211.00438",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204474",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:31:00.786515+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:52:58Z"
+}

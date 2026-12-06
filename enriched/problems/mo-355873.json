@@ -1,0 +1,36 @@
+{
+  "id": "mo-355873",
+  "title": "The valuation of finite extension of an non-archimedean field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355873",
+  "module": "OMAStatements.S_mo_355873",
+  "file": "statements/mo-355873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(k,|.|)$ be a non-archimedean complete field and $(L,|.|)$ be a finite extension of $(k,|.|)$, $[L:k]=n$, such that $L=k(\\xi)$. Let $\\phi$ the homomorphism of $k$-Banach algebra\n$$\\begin{array}{rcl}\n\\phi: (L,|.|)&\\to &(k^n,||.||)\\\\\nf_1+f_2\\xi+\\cdots+f_n\\xi^{n-1}&\\mapsto &(f_1,f_2,\\cdots,f_n)\\\\\n\\end{array}$$\nwhere $||.||$ is the maximum norm.\nSince we know that, all $k$-norms over a finite $k$-vector space are equivalent, the operator $\\phi$ must be bounded. \nIs there any reference for the computation of the operator norm of $\\phi$? Or less precise, \nan explicit $c$ such that\n$$\\max |f_i|\\leq C|f_1+f_2\\xi+\\cdots+f_n\\xi^{n-1}|.$$",
+  "lean": "theorem main :\n    ∀ (K L : Type) [NontriviallyNormedField K] [CompleteSpace K] [NormedField L]\n      [NormedAlgebra K L] (B : PowerBasis K L),\n      ∀ i : Fin B.dim,\n        0 < Metric.infDist (B.basis i) ((B.basis.coord i).ker : Set L) ∧\n        ∀ a : Fin B.dim → K,\n          ‖a i‖ ≤ (Metric.infDist (B.basis i) ((B.basis.coord i).ker : Set L))⁻¹ *\n            ‖∑ j, a j • B.gen ^ (j : ℕ)‖",
+  "solution": {
+    "problem_id": "mo-355873",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205184",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:53.270147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:52:47Z"
+}
