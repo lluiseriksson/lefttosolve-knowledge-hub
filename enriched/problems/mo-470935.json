@@ -1,0 +1,36 @@
+{
+  "id": "mo-470935",
+  "title": "Categorification of a vector space such that a functor between these is a linear map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470935",
+  "module": "OMAStatements.S_mo_470935",
+  "file": "statements/mo-470935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A functor between two monoids seen as 1 object categories is essentially a monoid-homomorphism. What is the equivalent construction for vector spaces and linear maps?",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] (V : Type v) [AddCommGroup V] [Module k V]\n    (W : Type w) [AddCommGroup W] [Module k W]\n    (F : SingleObj (TrivSqZeroExt k V) ⥤ SingleObj (TrivSqZeroExt k W)),\n    preservesStructure F ↔ ∃! f : V →ₗ[k] W, encodedFunctor f = F",
+  "solution": {
+    "problem_id": "mo-470935",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207121",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:24:08.533683+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:37:08Z"
+}

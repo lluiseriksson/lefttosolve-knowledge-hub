@@ -1,0 +1,36 @@
+{
+  "id": "mo-338642",
+  "title": "Vertex in a graph whose stabilizer (in a given group $\\Gamma$ of automorphisms) does not fix any neighbour vertex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338642",
+  "module": "OMAStatements.S_mo_338642",
+  "file": "statements/mo-338642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know next to nothing about graph theory, but I did recently use the concept of graphs and groups acting on them to formalize the proof of a statement that has a priori nothing to do with graphs. \nI want to avoid reinventing the wheel, so I wonder whether the following phenomenon has an established name or has been studied in the literature:\n\nLet $G$ be a (finite, connected) graph and let $\\Gamma$ be a subgroup of the automorphism group of $G$. \nLet $v$ be a vertex in $G$ and let $\\Gamma_v$ be the stabilizer subgroup of $v$ in $\\Gamma$. \n\n Question: \n Does there exist a standard notation for the property of $v$ that for any neighboring vertex $w$ of $v$, there is a $\\gamma \\in \\Gamma_v$ such that $\\gamma(w) \\neq w$ ?\n\nI mainly need this property in the case of cyclic graphs or trees, so a property that coincides with the described one in these cases will also be useful.\nMy ad hoc notation for a vertex $v$ with the property as mentioned above is a $\\Gamma$-pivot vertex. I am open for other suggestions of names should there not exist an established name.\n\nExamples: \n\n• If $G$ is a finite tree, then no matter the group $\\Gamma$, there is at most one $\\Gamma$-pivot vertex. \n\n• If $G$ …",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.IsTree →\n      ∀ (Γ : Subgroup (G ≃g G)) (u v : V), IsPivot G Γ u → IsPivot G Γ v → u = v",
+  "solution": {
+    "problem_id": "mo-338642",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210646",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:30:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:36:56Z"
+}

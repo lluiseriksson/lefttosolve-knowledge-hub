@@ -1,0 +1,37 @@
+{
+  "id": "mo-475234",
+  "title": "What's the number of facets of a $d$-dimensional cyclic polytope?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/475234",
+  "module": "OMAStatements.S_mo_475234",
+  "file": "statements/mo-475234.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475234.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A face of a convex polytope $P$ is defined as\n\n• $P$ itself, or\n\n• a subset of $P$ of the form $P\\cap h$, where $h$ is a hyperplane such that $P$ is fully contained in one of the closed half-spaces determined by $h$.\n\nIf $P$ is a polytope of dimension $d$, then its faces have dimensions $-1, 0, 1, \\ldots ,d$, where $-1$ is, by definition, the dimension of the empty set. A face\nof dimension $j$ is also called a $j$-face.\n\nThe $0$-faces are called vertices, the $1$-faces are called edges, and the $( d-1 )$-faces of a $d$-dimensional polytope are called facets.\n\nThe curve $\\gamma=\\{(t,t^2\\ldots,t^d)\\mid t\\in \\mathbb{R}\\}$\nin $\\mathbb{R}^d$ is called the moment curve.\n\nThe convex hull of finitely many\npoints on the moment curve is called a cyclic polytope.\n\nMy question is how can I prove that the number of facets of a $d$-dimensional cyclic polytope\nwith $n$ vertices $(n \\geq d+1)$ is\n$$\n\\begin{cases}\n\\displaystyle \\binom{n-\\left \\lfloor \\frac{d}{2} \\right \\rfloor}{\\left \\lfloor \\frac{d}{2} \\right \\rfloor}+ \\binom{n-\\left \\lfloor \\frac{d}{2} \\right \\rfloor -1}{\\left \\lfloor \\frac{d}{2} \\right \\rfloor-1} &\\text{for $d$ even,}\\\\\n&\\quad\\text{ and }\\\\\n\\displaystyle 2\\binom{n-\\left \\lfloor …",
+  "lean": "theorem main : ∀ (d n : ℕ) (t : Fin n → ℝ), 1 ≤ d → d + 1 ≤ n → Function.Injective t →\n    {F : Set (Fin d → ℝ) | IsFacet d (cyclicPolytope d n t) F}.ncard =\n      if Even d then (n - d / 2).choose (d / 2) + (n - d / 2 - 1).choose (d / 2 - 1)\n      else 2 * (n - d / 2 - 1).choose (d / 2)",
+  "solution": {
+    "problem_id": "mo-475234",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141151",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:36.468036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:37:11Z"
+}

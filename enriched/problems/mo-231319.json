@@ -1,0 +1,36 @@
+{
+  "id": "mo-231319",
+  "title": "What is the independence number of this graph which is a generalization of a Kneser graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/231319",
+  "module": "OMAStatements.S_mo_231319",
+  "file": "statements/mo-231319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{A}=\\{1,2,\\dots,8\\}$ and construct a graph as follows. Let the vertices of the graph be the set of all $A=(\\{a,b,c\\},\\{d,e\\})$ where $a,b,c,d,e\\in \\mathfrak{A}$ are distinct. Two vertices $(\\{a,b,c\\},\\{d,e\\})$ and $(\\{f,g,h\\},\\{k,l\\})$ are adjacent if $\\{a,b,c\\}=\\{f,g,h\\}$ and $\\{a,b,c,d,e\\} \\cap \\{f,g,h,k,l\\}=\\{a,b,c\\}$ or if $\\{d,e\\}=\\{k,l\\}$ and $\\{a,b,c,d,e\\} \\cap \\{f,g,h,k,l\\}=\\{d,e\\}$.\n\nMy question is what is the independence number of this graph?\n\nRecall that the independence number of a graph is the maximum number of vertices with no edge between them.",
+  "lean": "theorem main : IsGreatest {n : ℕ | ∃ S : Finset Vertex, independent S ∧ S.card = n} 222",
+  "solution": {
+    "problem_id": "mo-231319",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199787",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:24:08.045414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:36:59Z"
+}

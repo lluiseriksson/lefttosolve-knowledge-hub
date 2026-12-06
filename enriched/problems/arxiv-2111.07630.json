@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.07630",
+  "title": "Quantitative stability of harmonic maps from $\\mathbb{R}^2$ to $\\mathbb{S}^2$ with higher degree",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.07630",
+  "module": "OMAStatements.S_arxiv_2111_07630",
+  "file": "statements/arxiv-2111.07630.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.07630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we also conjecture a new uniformly quantitative stability estimate based on our computation.\n\nFor degree $\\pm 1$ harmonic maps from $\\mathbb{R}^2$ (or $\\mathbb{S}^2$) to $\\mathbb{S}^2$, Bernand-Mantel, Muratov and Simon \\cite{bernand2021quantitative} recently establish a uniformly quantitative stability estimate. Namely, for any map $u:\\mathbb{R}^2\\to \\mathbb{S}^2$ with degree $\\pm 1$, the discrepancy of its Dirichlet energy and $4π$ can linearly control the $\\dot H^1$-difference of $u$ from the set of degree $\\pm 1$ harmonic maps. Whether a similar estimate holds for harmonic maps with higher degree is unknown. In this paper, we prove that a similar quantitative stability result for higher degree is true only in local sense. Namely, given a harmonic map, a similar estimate holds if $u$ is already sufficiently near to it (modulo Möbius transform) and the bound in general depends on the given harmonic map. More importantly, we investigate an example of degree 2 case thoroughly, which shows that it fails to have a uniformly quantitative estimate like the degree $\\pm 1$ case. This phenomenon show the striking difference of degree $\\pm1$ ones and higher degree ones. Finally, we also conjecture a new uniformly quantitative stability estimate based on our computation.",
+  "lean": "theorem main : ∀ u a b : Fin 3 → ℝ, u ⬝ᵥ u = 1 → u ⬝ᵥ b = 0 →\r\n    (a ⬝ᵥ a + b ⬝ᵥ b + 2 * (u ⬝ᵥ (a ⨯₃ b)) = (a - u ⨯₃ b) ⬝ᵥ (a - u ⨯₃ b)) ∧\r\n    (a ⬝ᵥ a + b ⬝ᵥ b - 2 * (u ⬝ᵥ (a ⨯₃ b)) = (a + u ⨯₃ b) ⬝ᵥ (a + u ⨯₃ b))",
+  "solution": {
+    "problem_id": "arxiv-2111.07630",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210608",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:24:08.674904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:37:00Z"
+}

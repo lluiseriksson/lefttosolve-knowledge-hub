@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1804.00202",
+  "title": "The Generalized Langevin Equation with a power-law memory in a nonlinear potential well",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1804.00202",
+  "module": "OMAStatements.S_arxiv_1804_00202",
+  "file": "statements/arxiv-1804.00202.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1804.00202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, when $K$ is not integrable (i.e. in the asymptotically subdiffusive regime), we are able to show the existence of an invariant probability measure but uniqueness remains an open question.\n\nThe generalized Langevin equation (GLE) is a stochastic integro-differential equation that has been used to describe the velocity of microparticles in viscoelastic fluids. In this work, we consider the large-time asymptotic properties of a Markovian approximation to the GLE in the presence of a wide class of external potential wells. The qualitative behavior of the GLE is largely determined by its memory kernel $K$, which summarizes the delayed response of the fluid medium on the particles past movement. When $K$ can be expressed as a finite sum of exponentials, it has been shown that long-term time-averaged properties of the position and velocity do not depend on $K$ at all. In certain applications, however, it is important to consider the GLE with a power law memory kernel. Using the fact that infinite sums of exponentials can have power law tails, we study the infinite-dimensional version of the Markovian GLE in a potential well. In the case where the memory kernel $K$ is integrable (i.e. in the asymptotically diffusive regime), we are able to extend previous results and show that there is a unique stationary distribution for the …",
+  "lean": "theorem main : ∀ (α β s : ℝ), 0 < α → 0 < β → 0 ≤ 2 * s → 2 * s < α * β →\n    ∀ z : ℕ → ℝ, Summable (fun n => bathWeight s n * z n ^ 2) →\n      Summable (fun n => index n ^ (-(1 + α * β - 2 * s))) ∧\n      Summable (fun n => |coupling α β n * z n|) ∧\n      (∑' n, coupling α β n * z n) ^ 2 ≤\n        (∑' n, index n ^ (-(1 + α * β - 2 * s))) *\n          (∑' n, bathWeight s n * z n ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-1804.00202",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210642",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T16:30:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:37:02Z"
+}

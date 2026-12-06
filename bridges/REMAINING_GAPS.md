@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T16:26:31Z` (Cycle #333).
+Updated `2026-12-06T16:37:47Z` (Cycle #334).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,15 +68,16 @@ Updated `2026-12-06T16:26:31Z` (Cycle #333).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos1052.erdos_1052`**: `345` steps solved in last 24h (`3958` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `103` steps solved in last 24h (`1031` total solved steps)
-- **`Erdos101.erdos_101`**: `92` steps solved in last 24h (`1244` total solved steps)
-- **`Erdos396.erdos_396`**: `80` steps solved in last 24h (`1003` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `105` steps solved in last 24h (`1031` total solved steps)
+- **`Erdos101.erdos_101`**: `95` steps solved in last 24h (`1244` total solved steps)
+- **`Erdos396.erdos_396`**: `82` steps solved in last 24h (`1004` total solved steps)
 - **`arxiv-2402.01471`**: `71` steps solved in last 24h (`72` total solved steps)
 - **`arxiv-2608.04760`**: `59` steps solved in last 24h (`59` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
 - **`Erdos19.erdos_19`**: `28` steps solved in last 24h (`38` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `14` steps solved in last 24h (`332` total solved steps)
 - **`Erdos107.erdos_107`**: `13` steps solved in last 24h (`23` total solved steps)
+- **`Erdos99.erdos_99`**: `8` steps solved in last 24h (`10` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`52` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `7` steps solved in last 24h (`47` total solved steps)
 - **`arxiv-2302.11668`**: `7` steps solved in last 24h (`7` total solved steps)
@@ -92,8 +93,7 @@ Updated `2026-12-06T16:26:31Z` (Cycle #333).
 - **`mo-258842`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`arxiv-2201.09556`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`mo-190458`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`Green18.green_18`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`Erdos1029.erdos_1029`**: `3` steps solved in last 24h (`17` total solved steps)
-- **`Erdos1160.erdos_1160.variants.sum`**: `3` steps solved in last 24h (`203` total solved steps)
-- **`oeis-a163511`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`oeis-a287164`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`Bugeaud61.problem_10_61`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`oeis-a006946`**: `3` steps solved in last 24h (`4` total solved steps)
+- **`Erdos13.erdos_13.variants.general`**: `3` steps solved in last 24h (`13` total solved steps)
