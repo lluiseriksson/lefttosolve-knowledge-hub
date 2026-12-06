@@ -1,0 +1,36 @@
+{
+  "id": "mo-482810",
+  "title": "Metric entropy of an ellipsoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482810",
+  "module": "OMAStatements.S_mo_482810",
+  "file": "statements/mo-482810.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B^d_2$ denote the unit ball of $\\ell_2^d$ and let $T$ be an invertible linear map.\n\nConsider the function\n$$\nH(T) := \\log M(TB_2^d, B_2^d), \n$$\nwhich is the packing entropy for $TB_2^d$ by $B_2^d$.\n\nQuestion:\nIs a general, explicit characterization of $H(T)$ available?\n\nFor instance, the Sudakov minoration yields\n$$\nH(T) \\lesssim \\bigg(\\mathbb{E}_g \\sup_{x \\in B_2^d} \\langle g, Tx\\rangle\\bigg)^2 \\asymp \\mathrm{tr}(T^\\ast T).\n$$\n(Here $g$ is distributed standard Gaussian in $\\mathbf{R}^d$, and $\\lesssim$ indicates inequality up to absolute constants and $\\asymp$ denotes equality up to constants, independent of everything.)\nOf course, this cannot be sharp as $T = I_d$ already shows.",
+  "lean": "theorem main : ∀ (d : ℕ) (a : Fin d → ℝ) (m : ℕ), \n    (feasible a m ↔ ∀ k, grid a m k) ∧\n    (∀ R : ℝ, (∀ i, |a i| ≤ R) → feasible a m → (m:ℝ)*(2-R^2) ≤ 2)",
+  "solution": {
+    "problem_id": "mo-482810",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12590#proofs/mo-482810.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:29.171299+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:11:05Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-476989",
+  "title": "Is a localised \"restricted symmetry\" automorphism implementable as a unitary operator on the GNS Hilbert space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476989",
+  "module": "OMAStatements.S_mo_476989",
+  "file": "statements/mo-476989.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476989.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a pure state $\\omega$ on a quasilocal algebra $\\mathcal{A}$ on a 2d lattice $\\Gamma = \\mathbb{Z}^2$ with a $\\mathbb{C}^d$ vector space on each site. Let there be a unitary symmetry action $U_g(x) \\in \\mathcal{B}(\\mathbb{C}^d)$ with $g \\in G$, a finite group. $\\omega$ is invariant under a symmetry automorphism $\\alpha_g(A):= (\\otimes_{x \\in \\Lambda} U_g(x)) A (\\otimes_{x \\in \\Lambda} U_g^*(x))$ for all $A \\in \\mathcal{A}_{\\Lambda}$ where $\\Lambda$ is a finite subset of $\\Gamma$. i.e, $\\omega\\circ \\alpha_g = \\omega$.\n\nNow let's say I have $L$ as the left half of $\\Gamma$ after cutting it in 2 parts and an automorphism $\\alpha^L_g(A):= (\\otimes_{x \\in \\Lambda \\cap L} U_g(x)) A (\\otimes_{x \\in \\Lambda \\cap L} U_g^*(x))$ for all $A \\in \\mathcal{A}_{\\Lambda}$ where $\\Lambda$ is a finite subset of $\\Gamma$.\n\nConsider $(\\pi, \\mathcal{H})$ as the GNS representation of $\\omega$. Is $\\alpha^L_g$ implementable on the GNS Hilbert space of $\\omega$ with a unitary? i.e, does there exist a unitary $U \\in \\mathcal{B}(\\mathcal{H})$ such that $$\\mathrm{Ad}[U] \\circ \\pi(A) = \\pi \\circ \\alpha_g^L(A)$$ for all $A \\in \\mathcal{A}$?\n\nIs $\\alpha_g^L$ weakly continuous? I.e, If I have …",
+  "lean": "theorem main :\n    (bellPlusᴴ = bellPlus ∧ bellPlus * bellPlus = bellPlus ∧\n      leftZᴴ = leftZ ∧ leftZ * leftZ = 1 ∧ rightZᴴ = rightZ ∧ rightZ * rightZ = 1 ∧\n      leftZ * bellPlus * leftZ = bellMinus ∧ bellPlus * bellMinus = 0 ∧\n      (leftZ * rightZ) * bellPlus * (leftZ * rightZ)ᴴ = bellPlus ∧\n      bellPlus *ᵥ bellVector = bellVector ∧ bellMinus *ᵥ bellVector = 0) ∧\n    (∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]\n      (D : Set E) (P Q : ℕ → E →L[ℂ] E), Dense D →\n      (∀ n, ‖P n‖ ≤ 1 ∧ ‖Q n‖ ≤ 1) →\n      (∀ x ∈ D, ∀ᶠ n in atTop, P n x = x ∧ Q n x = 0) →\n      StrongLimit P (ContinuousLinearMap.id ℂ E) ∧ StrongLimit Q 0 ∧\n      StrongLimit (interleave P (ContinuousLinearMap.id ℂ E)) (ContinuousLinearMap.id ℂ E) ∧\n      (∀ U : E →L[ℂ] E, (∀ n x, U (P n x) = Q n (U x)) → U = 0) ∧\n      ∀ (x : E) (ℓ : E →L[ℂ] ℂ), ℓ x ≠ 0 → ∀ z : ℂ,\n        ¬ Tendsto (fun n => ℓ (interleave Q (ContinuousLinearMap.id ℂ E) n x))\n          atTop (𝓝 z))",
+  "solution": {
+    "problem_id": "mo-476989",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179377#proofs/mo-476989.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:36:56.657861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:11:03Z"
+}

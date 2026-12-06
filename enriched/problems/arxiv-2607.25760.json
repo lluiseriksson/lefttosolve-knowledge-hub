@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.25760",
+  "title": "Jacobi polynomials on the simplex of Hermitian matrices and zonal spherical functions on partial flag manifolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.25760",
+  "module": "OMAStatements.S_arxiv_2607_25760",
+  "file": "statements/arxiv-2607.25760.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.25760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using a matrix-variate version of Koornwinder's method for constructing orthogonal polynomials in multiple variables from orthogonal polynomials in one variable, we construct a family of pairwise orthogonal polynomials in terms of Hermitian Jacobi polynomials and conjecture that some of these are elementary zonal spherical functions.\n\nWe introduce the radial part of the Laplace-Beltrami operator on partial flag manifolds and study its eigenfunctions, the elementary zonal spherical functions. These eigenfunctions can be related to orthogonal polynomials on the simplex of Hermitian matrices invariant under simultaneous conjugation by unitary matrices with respect to the complex matrix-variate Dirichlet distribution. Using a matrix-variate version of Koornwinder's method for constructing orthogonal polynomials in multiple variables from orthogonal polynomials in one variable, we construct a family of pairwise orthogonal polynomials in terms of Hermitian Jacobi polynomials and conjecture that some of these are elementary zonal spherical functions. Furthermore, we recall the definition of multivariate Schur polynomials and show how they can be used to obtain information about elementary zonal spherical functions. In particular, we give some partial results in the direction that the radial part of the Laplace-Beltrami operator on …",
+  "lean": "theorem main : ∀ {V : Type*} [MeasurableSpace V] (μ : Measure V)\n    (W : Submodule ℂ (V → ℂ)) (L : W →ₗ[ℂ] W),\n    (∀ f g : W, (∫ x, (L f).1 x * g.1 x ∂μ) = ∫ x, f.1 x * (L g).1 x ∂μ) →\n    ∀ (f g : W) (lam nu : ℂ), lam ≠ nu → L f = lam • f → L g = nu • g →\n    (∫ x, f.1 x * g.1 x ∂μ) = 0",
+  "solution": {
+    "problem_id": "arxiv-2607.25760",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210790",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:05.23577+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:11:02Z"
+}

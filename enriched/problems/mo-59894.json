@@ -1,0 +1,36 @@
+{
+  "id": "mo-59894",
+  "title": "Find the point on the Stiefel Manifold that is closest to a matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/59894",
+  "module": "OMAStatements.S_mo_59894",
+  "file": "statements/mo-59894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I don't have much background on high-dimensional geometry, so I dare to ask it.\n\nFor a given point in $x\\in\\mathbb{R}^n$, assume that I want to find the point on the unit sphere that is closest to the point $x$. It's easy -- this can be computed by constructing a line through $x$ and the origin, and find the point where this line intersects with the sphere. I'd like to generalize this to $\\mathbf{X}\\in\\mathbb{R}^{n\\times k}$ where the sphere is replaced with a Stiefel manifold $\\mathbf{Z}^T\\mathbf{Z}=\\mathbf{I}_{k\\times k}$. \n\nOriginally the columns of $\\mathbf{X}$ constitute the orthonormal basis of $k$-dimensional subspace of $\\mathbb{R}^n$, which means $\\mathbf{X}$ is on the Stiefel manifold. But the matrix is perturbed by some random matrix $\\mathbf{E}$ such that $\\tilde{\\mathbf{X}}=\\mathbf{X}+\\mathbf{E}$. I want to find the closest point of $\\tilde{\\mathbf{X}}$ that is on the Stiefel manifold. In this case, the distance between two matrices $\\mathbf{X}$ and $\\mathbf{Y}$ must be measured by comparing their orthonormal projectors $||\\mathbf{X}\\mathbf{X}^T - \\mathbf{Y}\\mathbf{Y}^T||_2$ to avoid technical issues with ordering and rotations among the basis vectors. \n\nI think there …",
+  "lean": "theorem main : ∀ (n k : ℕ) (X E : Matrix (Fin n) (Fin k) ℝ), IsStiefel X →\n    ∀ Y₁ Y₂ : Matrix (Fin n) (Fin k) ℝ, IsClosest (X + E) Y₁ → IsClosest (X + E) Y₂ →\n      Y₁ * Y₁.transpose = Y₂ * Y₂.transpose",
+  "solution": {
+    "problem_id": "mo-59894",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93979",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:50:34.524716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:10:54Z"
+}

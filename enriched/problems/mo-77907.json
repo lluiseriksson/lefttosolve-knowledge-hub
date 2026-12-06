@@ -1,0 +1,36 @@
+{
+  "id": "mo-77907",
+  "title": "Constructive lower bounds for multicolor Ramsey numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/77907",
+  "module": "OMAStatements.S_mo_77907",
+  "file": "statements/mo-77907.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $k$-color Ramsey number of the complete graph $K_n$, denoted with $R_k(n)$, is defined to be the smallest integer $t$, such that in any $k$-coloring of the edges of $K_t$, there is a complete subgraph $K_n$ all of whose edges have the same color.\n\nI'm looking for results (if exist) that link together Ramsey numbers of increasing number of colors; in particular, constructive ways to prove lower bounds.\n\nFor example: suppose that we have an instance of $K_{r_1}$ that proves $R_{k_1}(n_1) \\gt r_1$ then we can build an instance of $ K_{r_2}$ that proves $R_{k_2}(n_2) \\gt r_2$ for some particular $k_2 \\lt k_1$ and $n_2 \\gt n_1$\n\nCan you give me some results / references?\n\n(or results of the same type that applies to particular class of graphs, for example complete bipartite graphs)",
+  "lean": "theorem main :\n    (∀ r k₁ k₂ s (f : Fin r → Fin r → Fin k₁), (∀ x y, f x y = f y x) →\n      (∀ c T, Mono f c T → T.card ≤ s) → ∀ (g : Fin k₁ → Fin k₂) (d : Fin k₂) t,\n      Fintype.card (Words (Fin r) t) = r^t ∧\n      (∀ x y : Words (Fin r) t, powerColor (regroup f g) d t x y = powerColor (regroup f g) d t y x) ∧\n      ∀ c, cliqueNumber (powerColor (regroup f g) d t) c = (cliqueNumber (regroup f g) c)^t ∧\n        cliqueNumber (powerColor (regroup f g) d t) c ≤\n          (bucketBound ((Finset.univ.filter (fun j => g j = c)).card) s)^t) ∧\n    (∀ c T, Mono base c T → T.card ≤ 2) ∧\n    (∀ t, Fintype.card (Words (Fin 16) t) = 16^t ∧\n      (∀ x y : Words (Fin 16) t, powerColor merged false t x y = powerColor merged false t y x) ∧\n      cliqueNumber (powerColor merged false t) false = 2^t ∧\n      cliqueNumber (powerColor merged false t) true = 5^t)",
+  "solution": {
+    "problem_id": "mo-77907",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24315#proofs/mo-77907.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:24.977384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:10:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-177927",
+  "title": "When polynomial GI implies polynomial (edge) colored GI?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/177927",
+  "module": "OMAStatements.S_mo_177927",
+  "file": "statements/mo-177927.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(edge) colored graph isomorphism is GI which\npreserves the colors (of edges if it is edge colored).\n\nThere are several reductions using transformations/gadgets\nof (edge) colored GI to GI. For edge colored GI the simplest\nis to replace colored edge by a GI preserving gadget encoding\nthe color (subdividing edge enough times is the simplest case).\nFor vertex colored GI, attach some gadget to a vertex.\n\nSuppose GI is polynomial for some graph class $C$.\n\n Q1 For which $C$ polynomial GI implies polynomial\n (edge) colored GI?\n\nUsing a reduction with gadgets might make the graphs\nnot members of $C$.\n\nOn the other hand certain gadgets/transformations\nmight make the graphs members of some other polynomial\nGI class.\n\nExample of edge colored reduction $ G \\to G'$.\n\nMake a clique of $V(G)$. Color edges in $E(G)$ with $1$\nand non-edges with $0$. It is the coloring function\nthat preserves $G$ and to recover $G$ from $G'$ just\ntake the edges colored $1$. $G'$ is clique, cograph,\npermutation graph and almost sure in many other nice\nclasses. Subdividing the edges odd number of times\n(distinct for $0,1$ removes the colors and makes $G'$\nperfect bipartite graph, preserving isomorphism).\n\nMaybe …",
+  "lean": "theorem main :\n    (∀ n : ℕ, n ≠ 3 → automorphisms n = Subgroup.closure (swaps n)) ∧\n    (∃ f : Equiv.Perm (Vertex 3),\n      (∀ i : Fin 3, ∃ h : (Finset.univ.erase i).card = 2,\n        f (Sum.inl i) = Sum.inr ⟨Finset.univ.erase i, h⟩) ∧\n      f * f = 1 ∧ automorphisms 3 = Subgroup.closure (insert f (swaps 3))) ∧\n    ∀ n : ℕ, Nat.card ↥(automorphisms n) = if n = 3 then 12 else n.factorial",
+  "solution": {
+    "problem_id": "mo-177927",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23773#proofs/mo-177927.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:56.342337+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:11:00Z"
+}
