@@ -1,0 +1,37 @@
+{
+  "id": "mo-46870",
+  "title": "Can we define spectral triples using the language of rigged Hilbert spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/46870",
+  "module": "OMAStatements.S_mo_46870",
+  "file": "statements/mo-46870.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-46870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The traditional mathematical approach to quantum mechanics,\nas developed by von Neumann, is based on Hilbert spaces and unbounded self-adjoint operators.\nAnother approach, which more closely resembles Dirac's original ideas,\nuses rigged Hilbert spaces and continuous self-adjoint operators.\n\nMore precisely, a rigged Hilbert space is a pair (A,μ),\nwhere A is a complex complete nuclear locally convex topological vector space\nand the inner product μ: Ā⊗A→C is a (continuous) morphism of such spaces that is symmetric\nand strictly positive (μ(x⊗y)=μ(y⊗x) and μ(x⊗x)>0 for x≠0).\nHere Ā⊗A denotes the unique tensor product of nuclear spaces.\n\nCompleting A with respect to μ results in a Hilbert space H together with a continuous\nembedding i: A→H, which has dense image,\nhence the name rigged Hilbert space, i.e., the Hilbert space H is “rigged” with\nthe additional data of A.\nContinuous self-adjoint (with respect to μ) operators on A\nextend to unbounded self-adjoint operators on H.\nThis procedure allows one to pass from the formalism of rigged Hilbert spaces\nto the von Neumann formalism.\n\nVice versa, if we assume that H is the space of L^2-sections of some vector bundle\non a smooth manifold …",
+  "lean": "theorem main :\n    ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]\n      (T : E →ₗ.[ℂ] E), T.IsClosable →\n      (∀ u v : T.domain, ⟪T u, (v : E)⟫_ℂ = ⟪(u : E), T v⟫_ℂ) →\n      DenseRange (shift T) →\n      (∃ R : E →L[ℂ] E, (∀ u : T.domain, R (shift T u) = (u : E)) ∧\n        (IsCompactOperator R ↔ TotallyBounded\n          {x : E | ∃ u : T.domain, (u : E) = x ∧ ‖(u : E)‖ ^ 2 + ‖T u‖ ^ 2 < 1})) ∧\n      (∀ A C : E →L[ℂ] E, CommutesUpTo T A C → CommutesUpTo T.closure A C)",
+  "solution": {
+    "problem_id": "mo-46870",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209309",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:47:59Z"
+}

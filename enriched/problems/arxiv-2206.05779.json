@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2206.05779",
+  "title": "Computability Models: Algebraic, Topological and Geometric Algorithms",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2206.05779",
+  "module": "OMAStatements.S_arxiv_2206_05779",
+  "file": "statements/arxiv-2206.05779.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2206.05779.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The discreteness problem for finitely generated subgroups of $PSL(2,\\mathbb{R})$ and $PSL(2,\\mathbb{C})$ is a long-standing open problem.\n\nThe discreteness problem for finitely generated subgroups of $PSL(2,\\mathbb{R})$ and $PSL(2,\\mathbb{C})$ is a long-standing open problem. In this paper we consider whether or not this problem is decidable by an algorithm. Our main result is that the answer depends upon what model of computation is chosen. Since our discussion involves the disparate topics of computability theory and group theory, we include substantial background material.",
+  "lean": "theorem main : ∀ {k : ℕ} (S : Set (Fin k → ℝ)) (f : S → (Fin k → ℝ))\n    (run : ℕ → (ℕ → Fin k → Dyad) → Option (Fin k → Dyad))\n    (hfinite : ∀ n oracle q, run n oracle = some q →\n      ∃ N : ℕ, ∀ other : ℕ → Fin k → Dyad, (∀ j < N, other j = oracle j) →\n        run n other = some q)\n    (hcorrect : ∀ x : S, ∀ oracle, IsOracle x.val oracle →\n      ∀ n, ∃ q, run n oracle = some q ∧ dist (value q) (f x) < error n),\n    Continuous f",
+  "solution": {
+    "problem_id": "arxiv-2206.05779",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209275",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:11Z"
+}

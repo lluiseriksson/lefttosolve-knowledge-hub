@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.11841",
+  "title": "Stability and Indecomposability of the Representations of Quivers of $A_n$-type",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.11841",
+  "module": "OMAStatements.S_arxiv_1905_11841",
+  "file": "statements/arxiv-1905.11841.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.11841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In his paper \\cite{MR1}, Markus Reineke proposed a conjecture that there exists a stable weight system $Θ$ for every indecomposable representation of Dynkin type quiver.\n\nIn his paper \\cite{MR1}, Markus Reineke proposed a conjecture that there exists a stable weight system $Θ$ for every indecomposable representation of Dynkin type quiver. In this paper, we showed this conjecture is true for quivers of $A_n$-type by combinatorial construction of a special weight system. We also reinterpret this weight system in terms of semi-invariant theory.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [IsAlgClosed K] (n : ℕ)\n    (s t : Fin n → Fin (n + 1)), dynkin s t →\n    ∃ w : Fin (n + 1) → ℤ, ∀ (d : Fin (n + 1) → ℕ) (R : Arrows K s t d),\n      0 < ∑ v, d v → (stable R w ↔ indecomposable R)",
+  "solution": {
+    "problem_id": "arxiv-1905.11841",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209166",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:36.706512+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:22Z"
+}

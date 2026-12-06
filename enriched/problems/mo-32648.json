@@ -1,0 +1,36 @@
+{
+  "id": "mo-32648",
+  "title": "Lifting criteria of covering space by using homology condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/32648",
+  "module": "OMAStatements.S_mo_32648",
+  "file": "statements/mo-32648.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-32648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi\\colon\\tilde{X}\\to X$ be a p-fold (regular) cyclic covering(p:prime) and $\\mathcal{A} = \\mathrm{Im}(\\pi_* )$, where $\\pi_* \\colon H_1(\\tilde{X};\\mathbb{Z}_p) \\to H_1(X;\\mathbb{Z}_p)$ is induced by $\\pi\\colon\\tilde{X}\\to X$. Suppose $f \\colon X\\to X$ is a homoemorphism satisfying $f_*(\\mathcal{A})=\\mathcal{A}$, where $f_* \\colon H_1(X;\\mathbb{Z}_p)\\to H_1(X;\\mathbb{Z}_p)$ induced by $f\\colon X\\to X$. Then, does there exists a map $g\\colon \\tilde{X}\\to \\tilde{X}$ satisfying $\\pi\\circ g =f\\circ \\pi$? I know the lifting criteria of covering space in terms of fundamental group. I hope that somebody tell me why above condition implies the lifting criteria in terms of fundamental group.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] (p : ℕ) (_ : p.Prime)\n      (χ : G →* Multiplicative (ZMod p)) (_ : Function.Surjective χ)\n      (f : G ≃* G) (F : H₁ G p ≃* H₁ G p)\n      (_ : ∀ g, q G p (f g) = F (q G p g))\n      (_ : ((χ.ker.map (q G p)).map F.toMonoidHom) = χ.ker.map (q G p)),\n      ∀ g, f g ∈ χ.ker ↔ g ∈ χ.ker",
+  "solution": {
+    "problem_id": "mo-32648",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209271",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:00Z"
+}

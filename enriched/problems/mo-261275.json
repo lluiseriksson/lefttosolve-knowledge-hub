@@ -1,0 +1,36 @@
+{
+  "id": "mo-261275",
+  "title": "Distribution for the extreme values of a cumulative sum of normal variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261275",
+  "module": "OMAStatements.S_mo_261275",
+  "file": "statements/mo-261275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a sample $X$ of $n$ iid Normal random variables $(X_1,X_2,..,X_n)$.\n\nNow, define the sample mean $u=\\frac1n\\sum_{i=1}^n X_i$ and let $Y_i=X_i-u$.\n\nLet $Z_k=\\sum_{i=1}^k {Y_i}$. Note that $Z_0=0$ and $Z_n=0$\n\nI want to know what the distribution of $\\max_{1\\le k \\le n}(Z_k)$ is.\nThe distribution of $\\min_{1\\le k \\le n}(Z_k)$ should be symmetric. \n\nWhat is this distribution's CDF as a function of n?\n\nApologies if this question is trivial.\nThanks.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (μ σ a : ℝ),\n      let P := Measure.pi (fun _ : Fin (n+1) => gaussianReal 0 1)\n      let A := bridgeMatrix n σ\n      let G := multivariateGaussian (0 : EuclideanSpace ℝ (Fin (n+1))) (A * Aᵀ)\n      P {x | ∀ k, bridge n (fun i => μ + σ * x i) k ≤ a} =\n        G {z | ∀ k, z k ≤ a} ∧\n      P {x | ∀ k, a ≤ bridge n (fun i => μ + σ * x i) k} =\n        G {z | ∀ k, z k ≤ -a}",
+  "solution": {
+    "problem_id": "mo-261275",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209223",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:10Z"
+}

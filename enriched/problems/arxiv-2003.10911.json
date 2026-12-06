@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.10911",
+  "title": "A random cover of a compact hyperbolic surface has relative spectral gap $\\frac{3}{16}-\\varepsilon$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.10911",
+  "module": "OMAStatements.S_arxiv_2003_10911",
+  "file": "statements/arxiv-2003.10911.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.10911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the same result holds with $\\frac{3}{16}$ replaced by $\\frac{1}{4}$.\n\nLet $X$ be a compact connected hyperbolic surface, that is, a closed connected orientable smooth surface with a Riemannian metric of constant curvature -1. For each $n\\in\\mathbf{N}$, let $X_{n}$ be a random degree-$n$ cover of $X$ sampled uniformly from all degree-$n$ Riemannian covering spaces of $X$. An eigenvalue of $X$ or $X_{n}$ is an eigenvalue of the associated Laplacian operator $Δ_{X}$ or $Δ_{X_{n}}$. We say that an eigenvalue of $X_n$ is new if it occurs with greater multiplicity than in $X$. We prove that for any $\\varepsilon>0$, with probability tending to 1 as $n\\to\\infty$, there are no new eigenvalues of $X_n$ below $\\frac{3}{16}-\\varepsilon$. We conjecture that the same result holds with $\\frac{3}{16}$ replaced by $\\frac{1}{4}$.",
+  "lean": "theorem main : ∀ n q : ℕ, 2 * q ≤ n →\n    (n : ℝ) ^ q * (1 - (q : ℝ) ^ 2 / n) ≤ (n : ℝ) ^ q * Real.exp (-((q : ℝ) ^ 2 / n)) ∧\n    (n : ℝ) ^ q * Real.exp (-((q : ℝ) ^ 2 / n)) ≤ (n.descFactorial q : ℝ) ∧\n    (n.descFactorial q : ℝ) ≤ (n : ℝ) ^ q",
+  "solution": {
+    "problem_id": "arxiv-2003.10911",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209194",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:47:55Z"
+}

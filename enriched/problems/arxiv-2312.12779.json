@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.12779",
+  "title": "A distinction between the paraboloid and the sphere in weighted restriction",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.12779",
+  "module": "OMAStatements.S_arxiv_2312_12779",
+  "file": "statements/arxiv-2312.12779.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.12779.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the $L^2$ weighted restriction is generally better for the circle for a wide variety of general sparse weights.\n\nFor several weights based on lattice point constructions in $\\mathbb{R}^d (d \\geq 2)$, we prove that the sharp $L^2$ weighted restriction inequality for the sphere is very different than the corresponding result for the paraboloid. The proof uses Poisson summation, linear algebra, and lattice counting. We conjecture that the $L^2$ weighted restriction is generally better for the circle for a wide variety of general sparse weights.",
+  "lean": "theorem main : ∀ (N : ℕ), N ^ 4 ≤ 8 * (incidences N).card ∧\n    (incidences N).card ≤ N ^ 4",
+  "solution": {
+    "problem_id": "arxiv-2312.12779",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209152",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:38.868715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:19Z"
+}

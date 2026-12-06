@@ -1,0 +1,37 @@
+{
+  "id": "mo-342932",
+  "title": "Convergence of $\\sum_{n=1}^\\infty x_n^k$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342932",
+  "module": "OMAStatements.S_mo_342932",
+  "file": "statements/mo-342932.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342932.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I thought that this question is more suitable for MSE, and asked it there. (Link to the MSE question) However, it does not get any answer despite the upvotes. It appears that I might have underestimated its difficulty. Please tell me if it is suitable for MO; ask me to delete it if it is inappropriate.\n\nLet $S\\subseteq \\mathbb Z^+$ be a set of positive odd numbers. I am asked to prove that there exists a sequence $(x_n)$ such that for any positive integer $k$,\n$$\n\\sum_{n=1}^\\infty x_n^k\n$$\nconverges if $k\\in S$ and diverges if $k\\notin S$. \n\nI have no idea where to start. In the special case $S=\\{1\\}$, we can let the sequence $(x_n)$ be\n$$\ny_1,y_1,-2y^1,y_2,y_2,-2y_2,\\ldots,\n$$\nwhere $y_n\\to 0$ but $y_n$ decreases very slowly. However I doubt if this would work for more complicated $S$. Note that $S$ can be infinite.\n\nAny hints?",
+  "lean": "theorem main :\n    ∀ S : Set ℕ, (∀ k ∈ S, 0 < k ∧ Odd k) →\n      ∃ x : ℕ → ℝ, ∀ k : ℕ, 0 < k → (SeriesConverges x k ↔ k ∈ S)",
+  "solution": {
+    "problem_id": "mo-342932",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91383",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:43.126642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:17Z"
+}

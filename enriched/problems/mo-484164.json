@@ -1,0 +1,37 @@
+{
+  "id": "mo-484164",
+  "title": "Action of torus on Laurent polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484164",
+  "module": "OMAStatements.S_mo_484164",
+  "file": "statements/mo-484164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be an algebraically closed field and suppose that the torus $(F^*)^n$ acts on the Laurent polynomial ring $L$ in $n$ variables $X_1, \\dots, X_n$ defined by $X_i \\dashrightarrow a_iX_i$ for suitable scalars $a_i$.\n\nAssume that the $a_i$ generate a subgroup of rank $n$ in $F^*$.\n\nThis action partitions the set of maximal ideals of $L$ into orbits.\n\nFor $f, g$ in $L$ say that an orbit $O$ 'occurs' if $f$ and $g$ lie in suitable maximal ideals $P$ and $Q$ respectively belonging to $O$.\n\nIn this situation,\nfor given $f$ and $g$ that are not monomials is it true that only finitely many orbits 'occur' ?",
+  "lean": "theorem main : (∀ (K : Type) [Field K] [IsAlgClosed K] (u v : Kˣ × Kˣ),\n    fullOrbit u = fullOrbit v) ∧ ¬ FiniteFixedOrbits",
+  "solution": {
+    "problem_id": "mo-484164",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209238",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:05Z"
+}

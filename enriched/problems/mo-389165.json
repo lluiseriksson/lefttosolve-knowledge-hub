@@ -1,0 +1,37 @@
+{
+  "id": "mo-389165",
+  "title": "When can a state on a C*-algebra descend to a quotient?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389165",
+  "module": "OMAStatements.S_mo_389165",
+  "file": "statements/mo-389165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Has anything been written on the following question:\n\nLet $(\\mathfrak{A}, \\phi)$ consist of a C*-algebra $\\mathfrak{A}$ equipped with a tracial state $\\phi$. Let $\\pi : \\mathfrak{A} \\twoheadrightarrow \\mathfrak{A}^\\mathrm{ab}$ be the quotient map of $\\mathfrak{A}$ onto its abelianization $\\mathfrak{A}^\\mathrm{ab}$. Under what conditions does there exist a state $\\hat{\\phi}$ on $\\mathfrak{A}^\\mathrm{ab}$ such that $\\phi = \\hat{\\phi} \\circ \\pi$?\n\nThe obvious answer is that you need $\\ker \\phi \\supseteq \\left( \\left\\{ xy - yx : x, y \\in \\mathfrak{A} \\right\\} \\right)$, where $(S)$ means the smallest closed two-sided ideal containing $S$. This means that $\\phi$ being tracial is a necessary condition. But it doesn't look like it should be a sufficient condition, since $\\ker \\phi$ isn't generally an ideal.\n\nI apologize for the perhaps overly broad question, but I was surprised how hard it was to find anyone considering the question of when a state on a C*-algebra can descend to a state on a quotient.",
+  "lean": "theorem main : ∀ {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCommCStarAlgebra B]\n    (q : A →⋆ₙₐ[ℂ] B) (φ : A →L[ℂ] ℂ),\n    IsAbelianization q → IsState φ → (∀ x y : A, φ (x * y) = φ (y * x)) →\n    ((∃ ψ : B →L[ℂ] ℂ, IsState ψ ∧ ∀ a : A, ψ (q a) = φ a) ↔\n      ∀ a x y : A, φ (a * (x * y - y * x)) = 0)",
+  "solution": {
+    "problem_id": "mo-389165",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209307",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:08Z"
+}

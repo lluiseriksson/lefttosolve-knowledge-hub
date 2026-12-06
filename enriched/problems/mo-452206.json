@@ -1,0 +1,37 @@
+{
+  "id": "mo-452206",
+  "title": "Sum $f(n_1,n_2,\\ldots,n_k) 1^{n_1} 2^{n_2} \\ldots k^{n_k}$ over partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452206",
+  "module": "OMAStatements.S_mo_452206",
+  "file": "statements/mo-452206.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Use the notation $(n_1,n_2,\\ldots,n_k) \\vdash n$ to denote that $(n_1,n_2,\\ldots,n_k)$ is a partition of the positive integer $n$, that is, $n_1+n_2+\\ldots+n_k = n$ and $n_1 \\ge n_2 \\ge \\ldots \\ge n_k \\ge 1$. Let $f=f(x_1,x_2,\\ldots)$ be a multivariate function of countably many arguments.\n\nIs there a way to simplify the following generating function over partitions:\n\\begin{equation}\\tag{$*$}\n \\sum_{n=1}^{\\infty} \\left( \\sum_{k=1}^n \\sum_{(n_1,n_2,\\ldots,n_k) \\vdash n} f(n_1,n_2,\\ldots,n_k) 1^{n_1} 2^{n_2} \\ldots k^{n_k} \\right) z^n,\n\\end{equation}\nsay, by making use of generating function of partition functions, or some magic identities in partition theory?\n\nThank you in advance for any suggestions or references.\n\nEdit: Thanks to @SamHopkins and @Gro-Tsen for their observations, I put the term $z^n$ in the summand which makes the sum $(*)$ the form of a generating function. Also thanks to @Gro-Tsen's hint, the sum $(*)$ can be simplified for a special class of $f$ by making use of the conjugation of partitions. Let $(n'_1,n'_2,\\ldots,n'_l)$ denote the conjugate partition of $(n_1,n_2,\\ldots,n_k)$, that is, $n'_j := \\# \\{i: n_i\\ge j \\}$. Define\n$$ \\hat f(n'_1,n'_2,\\ldots,n'_l) := …",
+  "lean": "theorem main :\n    (∀ (n : ℕ), 0 < n → ∀ (p : Nat.Partition n)\n      (f : (Σ m : ℕ, Nat.Partition m) → ℕ),\n      ∃ g : (Σ m : ℕ, Nat.Partition m) → ℕ,\n        (∀ q, q ≠ ⟨n, p⟩ → g q = f q) ∧ generalCoeff f n < generalCoeff g n) ∧\n    (∀ (R : Type) [CommSemiring R] (a : ℕ → ℕ → R),\n      (∀ M, bounded a 0 M = 1) ∧\n      (∀ L, bounded a L 0 = 1) ∧\n      (∀ L M, bounded a (L + 1) (M + 1) =\n        bounded a (L + 1) M +\n          Polynomial.monomial (M + 1) (partWeight a 0 (M + 1)) *\n            bounded (fun i v => a (i + 1) v) L (M + 1)))",
+  "solution": {
+    "problem_id": "mo-452206",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209055",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:38.794039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:20Z"
+}

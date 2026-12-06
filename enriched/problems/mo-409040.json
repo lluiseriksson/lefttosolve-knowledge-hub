@@ -1,0 +1,37 @@
+{
+  "id": "mo-409040",
+  "title": "Finding a basis for the range of a linear function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409040",
+  "module": "OMAStatements.S_mo_409040",
+  "file": "statements/mo-409040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I realize this question is not high level but I have posted it on Math Stackexchange:\nStackexchange question\nand have received some upvotes but no answers or comments, so I am trying here.\n\nI will need to give some background to ask my question. Working on some linear algebra problems I came across a way to find a basis for the range of a matrix that I do not find discussed in the textbooks, but is all based on elementary facts.\n\nIf $A$ is an $n\\times m$ matrix over $\\mathbb R$, we regard it as a linear map $A:{\\mathbb R}^m\\rightarrow {\\mathbb R}^n$. Since the range of this linear map is the subspace spanned by the columns of $A$, and doing row operations does not change the subspace spanned by the rows, a computationally efficient way to find a basis for the range of $A$ is to perform row operations on the transpose of $A$ until it is in row echelon form, and then the non-zero rows will be a basis for the range of $A$.\n\nBut there is another way to find a basis for the range of $A$. If $A$ has rank $r\\leq \\min(n,m)$, by doing row operations we can put it in Row Echelon Form $R=\\begin{pmatrix}R_1\\\\0\\end{pmatrix}$, where $R_1$ is $r\\times n$ of rank $r$. The sequence of row …",
+  "lean": "theorem main :\n    ∀ {m r s : ℕ} (A : (Fin m → ℝ) →ₗ[ℝ] ((Fin r → ℝ) × (Fin s → ℝ)))\n      (E : ((Fin r → ℝ) × (Fin s → ℝ)) ≃ₗ[ℝ] ((Fin r → ℝ) × (Fin s → ℝ))),\n      Function.Surjective (fun x => (E (A x)).1) →\n      (∀ x, (E (A x)).2 = 0) →\n      let E₂ := (LinearMap.snd ℝ (Fin r → ℝ) (Fin s → ℝ)).comp E.toLinearMap\n      A.range = E₂.ker ∧\n      let v : Fin r → (Fin r → ℝ) × (Fin s → ℝ) :=\n        fun i => E.symm (Pi.single i 1, 0)\n      LinearIndependent ℝ v ∧ Submodule.span ℝ (Set.range v) = A.range",
+  "solution": {
+    "problem_id": "mo-409040",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209215",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:09Z"
+}

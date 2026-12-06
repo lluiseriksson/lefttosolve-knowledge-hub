@@ -1,0 +1,36 @@
+{
+  "id": "mo-470495",
+  "title": "Formula for the sum $\\sum_{n}^{\\infty }\\frac{\\Omega (n)}{n^s}$ in terms of the Riemann zeta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470495",
+  "module": "OMAStatements.S_mo_470495",
+  "file": "statements/mo-470495.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470495.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a \"closed\" formula for the sum $\\sum_{n}^{\\infty }\\frac{\\Omega (n)}{n^s}$ in terms of function $\\zeta(s)$ (Riemann zeta ) and its derivatives? Here $\\Omega (n)$ denote the total number of prime divisors of $n$.",
+  "lean": "theorem main :\n    ∀ s : ℝ, 1 < s →\n      ((∑' n : ℕ, ENNReal.ofReal ((ArithmeticFunction.cardFactors n : ℝ) / (n : ℝ)^s)) =\n        ENNReal.ofReal (riemannZeta (s : ℂ)).re *\n          ∑' k : ℕ, ENNReal.ofReal\n            ((Nat.totient (k + 1) : ℝ) / (k + 1) *\n              Real.log (riemannZeta ((s * (k + 1) : ℝ) : ℂ)).re)) ∧\n      (∑' n : ℕ, ENNReal.ofReal ((ArithmeticFunction.cardFactors n : ℝ) / (n : ℝ)^s)) ≠ ⊤",
+  "solution": {
+    "problem_id": "mo-470495",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209284",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:02Z"
+}

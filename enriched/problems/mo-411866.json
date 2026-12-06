@@ -1,0 +1,37 @@
+{
+  "id": "mo-411866",
+  "title": "Where to cut off a double sum?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/411866",
+  "module": "OMAStatements.S_mo_411866",
+  "file": "statements/mo-411866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-411866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have to compute a double infinite sum to within a given accuracy $\\epsilon$. Let us say the sum is of the form\n$$\\sum_{m\\geq 1} \\sum_{n\\geq 1} \\frac{a_{m,n}}{m^2 n^2 \\max(m,n)},$$\nwhere $|a_{m,n}|\\leq 1$.\n\nThe naïve approach would be to sum for all $(m,n)$ within a box and then bound the tails. That is not really efficient: for a box of size $\\sqrt{N}$, we would be computing $N$ terms, and the error bound would be on the order of $1/N$. It is much better to consider a more general region $U\\subset \\mathbb{Z}^+\\times \\mathbb{Z}^+$, compute\n$$\\sum_{(m,n)\\in U} \\frac{a_{m,n}}{m^2 n^2 \\max(m,n)},$$ and bound the tails (i.e., the contribution of the complement $U^c = (\\mathbb{Z}^+\\times \\mathbb{Z}^+)\\setminus U$). For instance, for the fairly natural choice $$U = \\{(m,n): m^2 n^2 \\max(m,n)\\leq M\\},$$\nthe sum over $(m,n)\\in U^c$ is bounded by about $(10/3)/M^{3/5}$, whereas $|U|\\leq 6 M^{2/5}$. We can thus obtain an error of size $C/N^{3/2}$ when computing $N$ terms, where $C = \\frac{10}{3} \\cdot 6^{3/2}$.\n\nHere comes the surprising part: that $U$ is not optimal. If we choose, more generally,\n$$U_\\alpha = \\{(m,n): (m n)^{\\alpha} \\max(m,n)\\leq M\\},$$\nwe find that $\\alpha \\approx 7$ is …",
+  "lean": "theorem main :\n    (∀ (a : ℕ × ℕ → ℝ), (∀ p, |a p| ≤ 1) →\n      Summable (fun p => a p * weight p) ∧\n      ∀ U : Finset (ℕ × ℕ), |tail U a| ≤ tail U (fun _ => 1)) ∧\n    (∀ (U : Finset (ℕ × ℕ)) (c : ℝ), 0 ≤ c →\n      (∀ p, p ∈ U ↔ c ≤ weight p) →\n      ∀ V : Finset (ℕ × ℕ), V.card ≤ U.card →\n        tail U (fun _ => 1) ≤ tail V (fun _ => 1)) ∧\n    (∀ c : ℝ, 0 < c → ∃ U : Finset (ℕ × ℕ), ∀ p, p ∈ U ↔ c ≤ weight p)",
+  "solution": {
+    "problem_id": "mo-411866",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209179",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:39.001347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:18Z"
+}

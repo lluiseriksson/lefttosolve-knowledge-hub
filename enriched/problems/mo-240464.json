@@ -1,0 +1,36 @@
+{
+  "id": "mo-240464",
+  "title": "Selecting columns from multiple matrices to form a well-conditioned matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/240464",
+  "module": "OMAStatements.S_mo_240464",
+  "file": "statements/mo-240464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given multiple matrices of the same size, is there a way to select one column from each matrix to form a well-conditioned matrix?\n\nFor example, given four 4-by-10 matrices A, B, C, D (real, positive, full-ranked), I would like to select one column from each matrix to form a new 4-by-4 matrix E, such that E is well-conditioned. \n\nI know that there are algorithms to select well-conditioned columns from one single matrix, but I was wondering if there is any algorithm to efficiently solve this problem? Thank you!",
+  "lean": "theorem main : ∀ a b c d e f g h : ℝ,\n  a*d-b*c ≠ 0 → e*h-f*g ≠ 0 →\n  (a*g-c*e ≠ 0 ∨ a*h-c*f ≠ 0)",
+  "solution": {
+    "problem_id": "mo-240464",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209221",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-408690",
+  "title": "Kan Complexes, proof of extension of a map to a product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/408690",
+  "module": "OMAStatements.S_mo_408690",
+  "file": "statements/mo-408690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading a book about Kan Complexes in Simplicial Homotopy Theory (Curtis), and came across this theorem at the beginning : if $f : \\Delta[n] \\times \\Lambda^k[m] \\to K$ is a simplicial map and $K$ is a Kan complex, then $f$ has an extension from $\\Delta[n] \\times \\Delta[m] \\to K$.\n\nThe proof is fairly confusing to me : \"$\\Delta[n] \\times \\Lambda^k[m]$ can be obtained from $\\Delta[n] \\times \\Delta[m]$ by successively adjoining a simplex and one of its faces, all other faces already lying in a subcomplex. Iterated application of the extension condition gives the lemma.\"\n\nThe extension condition is that if $f : \\Lambda^k[m] \\to K$ is a simplicial map and $K$ is a Kan complex, then $f$ has an extension from $\\Delta[m] \\to K$.\n\nCould you help me with this ? I do not understand what he means by \"successively adjoining a simplex\", what \"subcomplex\" he's talking about and how he applies the extension condition. I'm a very beginner in the domain and any help would be very appreciated !",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (k : Fin (m + 2)) (K : SSet) [SSet.KanComplex K]\n      (f : (Δ[n] ⊗ (Λ[m + 1, k] : SSet)) ⟶ K),\n      ∃ F : (Δ[n] ⊗ Δ[m + 1]) ⟶ K, (Δ[n] ◁ Λ[m + 1, k].ι) ≫ F = f",
+  "solution": {
+    "problem_id": "mo-408690",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209301",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:12Z"
+}

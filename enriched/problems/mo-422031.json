@@ -1,0 +1,37 @@
+{
+  "id": "mo-422031",
+  "title": "Centraliser of a maximal $k$-split torus of a reductive $k$-group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/422031",
+  "module": "OMAStatements.S_mo_422031",
+  "file": "statements/mo-422031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected reductive group defined over a field $k$, and let $S$ be a maximal $k$-split $k$-torus of $G$. Then the centraliser $\\mathscr Z_{G}(S)$ is defined over $k$. In fact, it is a Levi $k$-subgroup of $G$.\n\nDoes one have $\\mathscr Z_{G}(S)(k) = \\mathscr Z_{G(k)}(S(k))$ for the groups of $k$-rational points?",
+  "lean": "theorem main : ZGSk ≠ {g | ∀ s ∈ Sk, g * s = s * g}",
+  "solution": {
+    "problem_id": "mo-422031",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209209",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:48:04Z"
+}
