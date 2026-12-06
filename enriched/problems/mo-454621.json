@@ -1,0 +1,36 @@
+{
+  "id": "mo-454621",
+  "title": "Is the continued fraction of a constructible number special in some way?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454621",
+  "module": "OMAStatements.S_mo_454621",
+  "file": "statements/mo-454621.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454621.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Rationals have finite CF and quadratic have periodic CF. CF in turn can be represented in terms of the modular group SL2(Z), e.g. using the standard generators S(z)=-1/z and T(z)=z+1. On the other hand constructible numbers in the sense of Gauss-Wantzel Theorem play an important role; is there something special about their CF in terms of S and T?",
+  "lean": "theorem main : let t : ℝ := Real.sqrt 2 - 1\n  0 < t ∧ t < 1 ∧ t = 1/(2+t) ∧ 1+t = Real.sqrt 2",
+  "solution": {
+    "problem_id": "mo-454621",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201902",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:52:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:54:19Z"
+}

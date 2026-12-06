@@ -1,0 +1,36 @@
+{
+  "id": "mo-78166",
+  "title": "criterion for deciding whether the product of a sequence of Givens rotations can reach the full special orthogonal group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/78166",
+  "module": "OMAStatements.S_mo_78166",
+  "file": "statements/mo-78166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By Givens' rotation $R(1,2;\\theta)$ I mean a matrix which has the \n$$\\begin{pmatrix} \\hphantom{-}\\cos \\theta &\\sin \\theta \\cr -\\sin \\theta & \\cos \\theta \\end{pmatrix}$$\n $2 \\times 2$ block at the first and second rows and columns and a diagonal matrix for the remaining dimension. Similarly define $R(i,j;\\theta)$ to be the matrix which is a rotation along the $i \\wedge j$ 2-plane, $i < j$. Define the following map\n $$ \\phi_{I,J}: T^t \\to SO(n); \\phi(\\theta_1,\\ldots, \\theta_t) = R(i_1,j_1;\\theta_1) \\ldots R(i_t,j_t;\\theta_t)$$.\n\nMy question is given a sequence of pairs $(I,J)=(i_1,j_1),(i_2,j_2),\\ldots, (i_t,j_t)$, is there a way to determine whether every element in $SO(n)$ can be expressed as a product of the form \n$$ \\phi_{I,J}(\\theta_1,\\ldots,\\theta_t)$$\nfor some $\\theta_1, \\ldots, \\theta_t$?\n\nIn fact one sufficient condition for a product of such sequence to contain an open set is obtained simply by looking at a neighborhood of the identity and taking derivatives. But does the local surjectivity imply global surjectivity? If not, then how big of a neighborhood of the identity does the image of $\\phi$ cover? \n\nFor people who are comfortable with probability: imagine the …",
+  "lean": "theorem main :\n    ∀ (n t : ℕ) (w : Fin t → Fin n × Fin n), (∀ k, (w k).1 < (w k).2) →\n      (Filter.map (rotationProduct w) (𝓝 0) =\n        𝓝[↑(Matrix.specialOrthogonalGroup (Fin n) ℝ)] 1) →\n      ∀ Q ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∃ θ, rotationProduct w θ = Q",
+  "solution": {
+    "problem_id": "mo-78166",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176115#proofs/mo-78166.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:47:18.147266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:37Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-371370",
+  "title": "Expansion of random subgraphs of a bi-regular bipartite graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371370",
+  "module": "OMAStatements.S_mo_371370",
+  "file": "statements/mo-371370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G = (L, R, E)$ be a bi-regular bipartite graph, with $|L|=n$ and $|R| = C \\cdot n$, where $C$ is a large constant. Let $d$ be its (constant) right-degree.\nWe know $G$ is a good spectral expander. Say, for concreteness, that its normalized second eigenvalue is roughly $\\frac{1}{\\sqrt{d}}$, so in particular we have good vertex expansion from both sides.\n\nI wish to pick a random subset $S \\subseteq R$ of cardinality, say, $\\frac{n}{4}$. Let's think of $d > 4$, so we are in a situation in which with high probability, $\\Gamma(S)$ covers nearly all of $L$. Let $G' = (\\Gamma(S), S, E')$ be the induced subgraph, where we keep only the edges that come out of $S$. Note that $G'$ is still $d$ right-regular, but is no longer left-regular.\n\nThe question is: What can we say about the expansion properties of a typical $S$? Specifically, what is the expected vertex expansion from left to right? I don't expect it to be as good, but is it only mildly good, say that each small enough set $X \\subseteq \\Gamma(S)$ is mapped to a set of size $\\frac{|X|}{2}$? (note that it's actually a good expansion, as the \"imbalanceness\" is roughly $\\frac{1}{4}$). A simple union-bound does not seem to give …",
+  "lean": "theorem main : ∀ (C d : ℕ), 0 < C → 4 < d → ∀ ε : ℝ, 0 < ε →\n    ∀ᶠ n : ℕ in atTop, ∀ (edge : Edges C n), Biregular d edge →\n      1 - ε < successFraction d edge",
+  "solution": {
+    "problem_id": "mo-371370",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204756",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:44:59.594357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:31Z"
+}

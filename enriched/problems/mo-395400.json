@@ -1,0 +1,36 @@
+{
+  "id": "mo-395400",
+  "title": "Continuum of Lagrange multipliers, duality gap, and minimax theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395400",
+  "module": "OMAStatements.S_mo_395400",
+  "file": "statements/mo-395400.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395400.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a linear optimization problem involving random variables on some (infinite) probability space $\\Omega$. For example, need to maximize expectation $E[Q]$ of random variable $Q$ subject to some linear constraints. I may have \"single\" constrains such as $E[XQ]\\geq 0$ for some given random variable $X$, but also constraints like $0\\leq Q \\leq 1$, which encodes uncountably many constraints in the form $0 \\leq Q(w) \\leq 1$, $w \\in \\Omega$. I now can write a Lagrangian. For single constraint, I can add one real Lagrange multiplier $\\lambda$. For continuum of constraints $0 \\leq Q(w) \\leq 1$, $w \\in \\Omega$, I need one multiplier $\\Lambda(w)$ for each $w \\in \\Omega$, or, equivalently, random variable $\\Lambda$ as a mupliplier. Thus, my problem is equivalent to\n$$\n\\sup_{Q\\geq 0} \\inf_{\\lambda \\geq 0, \\Lambda \\geq 0} (E[Q]+E[\\Lambda(1-Q)]+\\lambda E[XQ]).\n$$\n\nI now would like to interchange inf and sup to move to the dual problem. However, standard minimax theorems like Sion's minimax theorem seem to be not applicable because sets over which we optimize are not compact. The classical duality theorem for linear programming (as well as saddle point theory for finitely many …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : Ω → ℝ), Measurable X → Integrable X μ →\n      IsLUB (primalValues μ X) (primalValue μ X) ∧\n      IsGLB (scalarDualValues μ X) (primalValue μ X) ∧\n      IsGLB (pointwiseDualValues μ X) (primalValue μ X) ∧\n      ((∃ Q : Ω → ℝ, Box μ Q ∧ 0 < moment μ X Q) →\n        ∃ ℓ : ℝ, 0 ≤ ℓ ∧ scalarDual μ X ℓ = primalValue μ X) ∧\n      (X ≤ᵐ[μ] 0 → ∀ ℓ : ℝ,\n        scalarDual μ X ℓ = primalValue μ X ↔ ∀ᵐ ω ∂μ, X ω = 0 ∨ 1 + ℓ * X ω ≤ 0)",
+  "solution": {
+    "problem_id": "mo-395400",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175966#proofs/mo-395400.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:45:26.928175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:54:12Z"
+}

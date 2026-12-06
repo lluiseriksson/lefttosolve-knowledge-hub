@@ -1,0 +1,37 @@
+{
+  "id": "mo-191900",
+  "title": "Is logarithmic convexity of the heat kernel with complex time a general fact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191900",
+  "module": "OMAStatements.S_mo_191900",
+  "file": "statements/mo-191900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $H$ is a non-negative self-adjoint operator acting on $L^2(\\mathbb{R}^n)$, and generates an analytic semigroup with kernel satisfying a Gaussian upper bound, i.e., if we denote $K(t,x,y)$ the kernel of the semigroup $e^{-tH}$, then\n$$\nK(t,x,y)\\leq t^{-\\frac{n}{2}}e^{-\\frac{|x-y|^2}{4t}}\n$$\nBy using Hadamard's three lines lemma, one can further get the pointwise estimates for the kernel $K(z,x,y)$ of the analytic semigroup $e^{-zH}$ with $\\Re z>0$ as the following\n$$\nK(re^{i\\theta},x,y)\\leq (r\\cos\\theta)^{-\\frac{n}{2}}e^{-\\frac{|x-y|^2\\cos \\theta}{2r}},~~~ r>0, -\\frac{\\pi}{2} <\\theta<\\frac{\\pi}{2},\n$$\nI'm interested in the distribution of the value of $|K(re^{i\\theta},x,y)|$ on a fixed radius $r>0$. And my question is that for each fixed $r>0$ and $|x-y|>0$, is the kernel $|K(re^{i\\theta},x,y)|$ a logarithmic convex function with respect to $\\theta$? i.e., Is $\\ln|K(re^{i\\theta},x,y)|$ a convex function for $-\\frac{\\pi}{2} <\\theta<\\frac{\\pi}{2}$ with each $r>0$ fixed?\n\nWhen $H=-\\Delta$, this is the case, since we can compute the heat kernel with complex $t$ explicitly. However, in general, the difficulty comes when we compute the derivative with respect to $\\theta$.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n      (K : ℂ → E → E → ℂ), IsHeatKernel K →\n      ∀ (r : ℝ), 0 < r → ∀ x y, x ≠ y →\n        ConvexOn ℝ (Ioo (-Real.pi / 2) (Real.pi / 2))\n          (fun θ => Real.log ‖K ((r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I)) x y‖)",
+  "solution": {
+    "problem_id": "mo-191900",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176120#proofs/mo-191900.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:47:42.479893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:52Z"
+}

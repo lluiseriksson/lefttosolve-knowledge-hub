@@ -1,0 +1,37 @@
+{
+  "id": "mo-326267",
+  "title": "Tensor product of compact operators on Banach modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326267",
+  "module": "OMAStatements.S_mo_326267",
+  "file": "statements/mo-326267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be Banach algebras. Consider a right Banach $A$-module, $E$, and a right Banach $B$-module, $F$, as well as a Banach algebra morphism $\\pi\\colon A\\to\\mathcal L_B(F)$ into the bounded $B$-linear operators on $F$. Then $\\pi$ makes $F$ into a left Banach $A$-module, and the actions of $A$ and $B$ commute. Thus, the (completed) tensor product $E\\otimes_AF$ has the structure of a right Banach $B$-module.\n\nQuestion: Is the tensor product of two compact operators again compact?\n\nTo be more precise, let $F\\in\\mathcal K_A(E)$ and $G$ be both $A$- and $B$-linear. Is $F\\otimes_AG\\in\\mathcal K_B(E\\otimes_AF)$? As for Hilbert C*-modules, the compact operators on a Banach module are the closure of the linear span of the finite rank operators. Thus, it suffices to consider the case where $F=F_1F_2$ with $F_1\\in\\mathcal L_A(A,E)$, $F_2\\in\\mathcal L_A(E,A)$, and where $G=G_1G_2$ with $G_1\\in\\mathcal L_B(B,F)$, $G_2\\in\\mathcal L_B(F,B)$. However, the tensor product $F_i\\otimes_AG_i$ is not defined since $B$ itself does not carry an $A$-module structure.",
+  "lean": "theorem main :\n    ∀ (k : Type) [NontriviallyNormedField k] (A B E F P : Type)\n      [NormedAddCommGroup A] [NormedSpace k A] [CompleteSpace A]\n      [NormedAddCommGroup B] [NormedSpace k B] [CompleteSpace B]\n      [NormedAddCommGroup E] [NormedSpace k E] [CompleteSpace E]\n      [NormedAddCommGroup F] [NormedSpace k F] [CompleteSpace F]\n      [NormedAddCommGroup P] [NormedSpace k P] [CompleteSpace P]\n      (rA : A →L[k] A →L[k] A) (rB : B →L[k] B →L[k] B)\n      (e : A →L[k] E →L[k] E) (l : A →L[k] F →L[k] F)\n      (f : B →L[k] F →L[k] F) (p : B →L[k] P →L[k] P)\n      (τ : E →L[k] F →L[k] P),\n      ‖rA‖ ≤ 1 → ‖rB‖ ≤ 1 →\n      RightActionLaw rA rA → RightActionLaw rB rB →\n      RightActionLaw rA e → RightActionLaw rB f → RightActionLaw rB p →\n      IsBalancedProjectiveTensor e l τ →\n      (∀ a a' y, l (rA a a') y = l a' (l a y)) →\n      (∀ a b y, l a (f b y) = f b (l a y)) →\n      (∀ b x y, p b (τ x y) = τ x (f b y)) →\n      ∀ (T : E →L[k] E) (S : F →L[k] F),\n        T ∈ compactOperators rA e → S ∈ compactOperators rB f →\n        Intertwines l l S →\n        ∃ U : P →L[k] P, U ∈ compactOperators rB p ∧\n          ∀ x y, U (τ x y) = τ (T x) (S y)",
+  "solution": {
+    "problem_id": "mo-326267",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176115#proofs/mo-326267.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:47:03.542117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-498003",
+  "title": "Orthogonalization of quadratic forms over a $p$-adic Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498003",
+  "module": "OMAStatements.S_mo_498003",
+  "file": "statements/mo-498003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an arbitrary set. Let $H = c_0(X, \\mathbb{Q}_p)$ be the $p$-adic Banach space with sup norm. Let $\\langle \\cdot, \\cdot \\rangle$ be a symmetric, nondegenerate $\\mathbb{Q}_p$-bilinear form on $H$ that satisfies that $$\\|f\\| = \\sup_{\\|g\\| \\leq 1} | \\langle f, g \\rangle|$$for every $f \\in H$. When $X$ is finite set this pairing admits an orthogonal basis by a general Algebra result.\n\nQuestion 1: When $X$ is a countable set, does $H$ admit an orthogonal basis?\n\nThe space $H$ does have maximal orthogonal subsets, but they do not generally span the entire space. For example, let $X = \\mathbb{N} \\cup \\{\\infty\\}$, and consider $\\delta_1, \\dots, \\delta_{\\infty}$ as the canonical basis of $H$. Define a symmetric bilinear form on $H$ by the relations $\\langle \\delta_n, \\delta_m \\rangle = 1$ if and only if $n = m$ for $n, m \\in \\mathbb{N}$ and $0$ otherwise. Additionally, set $\\langle \\delta_n, \\delta_{\\infty} \\rangle = 1$ for every $n \\in \\mathbb{N} \\cup \\{\\infty\\}$. In this case, $\\{ \\delta_n \\mid n \\in \\mathbb{N}\\}$ is a maximal orthogonal set, but it does not span the entire space.\n\nQuestion 2: Does $H$ admit an orthogonal basis for arbitrary $X$?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (X : Type) [TopologicalSpace X] [DiscreteTopology X]\n      (B : C₀(X, ℚ_[p]) →ₗ[ℚ_[p]] C₀(X, ℚ_[p]) →ₗ[ℚ_[p]] ℚ_[p]),\n      (∀ x y, B x y = B y x) →\n      (∀ x, sSup ((fun y => ‖B x y‖) '' {y | ‖y‖ ≤ 1}) = ‖x‖) →\n      ∃ (ι : Type) (e : ι → C₀(X, ℚ_[p])),\n        (∀ i j, i ≠ j → B (e i) (e j) = 0) ∧\n        (∀ x, ∃! a : ι → ℚ_[p], HasSum (fun i => a i • e i) x)",
+  "solution": {
+    "problem_id": "mo-498003",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176120#proofs/mo-498003.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:48:23.524656+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:35Z"
+}

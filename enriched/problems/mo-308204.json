@@ -1,0 +1,36 @@
+{
+  "id": "mo-308204",
+  "title": "Generalized right Perron-Frobenius eigenvector with rationally independent coordinates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/308204",
+  "module": "OMAStatements.S_mo_308204",
+  "file": "statements/mo-308204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you are given a directed graph $G=(V,E)$ which is strongly connected, i.e. for every two vertices $u,v \\in V$ there exists a directed path between them. Consider the corresponding edge shift space $(X_G,\\Sigma)$ with a Markov probability measure $\\nu$ on $X_G$ and a measurable matrix cocycle $A: X_G\\to \\text{GL}(d,\\mathbb{R})$ for some $d\\ge 2$ which asigns an unimodular and non-negative integer matrix $M_{\\gamma_0}$ to an infinite path $\\gamma \\in X_G$, i.e. $\\det(M_{\\gamma_0}) = \\pm 1$ with $M_{\\gamma_0} \\ge 0$.\nSuppose aditionally that there exists a finite directed path $\\gamma = \\gamma_0 \\gamma_1 \\ldots \\gamma_{l-1}$ in $G$ such that $\\nu(_0[\\gamma]) > 0$ and $M_{\\gamma} = M_{\\gamma_0}\\cdot M_{\\gamma_1} \\cdot \\ldots \\cdot M_{\\gamma_{l-1}} > 0$, then by a classical result due to H. Furstenberg we have that for $\\nu$-almost every $\\gamma \\in X_G$, there exists a unique probability vector $\\mu(\\gamma)$ such that $\\bigcap_{n\\ge 1} M_{\\gamma_{[0,n)}} \\mathbb{R}^d_+ = \\mathbb{R_+}\\mu(\\gamma)$, where $M_{\\gamma_{[0,n)}} = M_{\\gamma_0} \\cdot \\ldots \\cdot M_{\\gamma_{n-1}}$, if this is the case we say that $\\mu(\\gamma)$ is the generalized right Perron-Frobenius eigenvector …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (V E : Type) [MeasurableSpace E],\n      ∀ (target : E → V) (weight : V → E → ℝ≥0∞) (ν : V → Measure (ℕ → E))\n        (A : E → Matrix (Fin d) (Fin d) ℤ) (μ : (ℕ → E) → (Fin d → ℝ))\n        (a : V) (w : List E),\n        (∀ v, IsProbabilityMeasure (ν v)) →\n        IsMarkovLaw target weight ν →\n        (∀ e, (A e).det = 1 ∨ (A e).det = -1) →\n        (∀ e i j, 0 ≤ A e i j) →\n        (∃ δ : ℝ≥0∞, 0 < δ ∧ ∀ v, ∃ u,\n          PositiveWord target weight v u a ∧ δ ≤ wordWeight target weight v u) →\n        PositiveWord target weight a w a →\n        (∀ (W : Submodule ℚ (Fin d → ℚ)) (n : ℕ), W ≠ ⊥ → W ≠ ⊤ → 0 < n →\n          W.map ((rationalTranspose (wordMatrix A w)) ^ n) ≠ W) →\n        Measurable μ →\n        (∀ v, ∀ᵐ p ∂ν v, IsDirection A p (μ p)) →\n        ∀ v, ∀ᵐ p ∂ν v, LinearIndependent ℚ (μ p)",
+  "solution": {
+    "problem_id": "mo-308204",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176120#proofs/mo-308204.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:48:02.928707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:28Z"
+}

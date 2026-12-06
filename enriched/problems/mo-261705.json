@@ -1,0 +1,36 @@
+{
+  "id": "mo-261705",
+  "title": "Are heat kernels on metric measure spaces continuous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/261705",
+  "module": "OMAStatements.S_mo_261705",
+  "file": "statements/mo-261705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,d)$ be a separable, complete, compact metric space and $\\mu$ a Radon measure with full support on it. Let $\\mathcal{E}$ be a regular strongly local Dirichlet form on $L^2(M)$. There exists an associated self-adjoint non-negative operator, a strongly continuous semigroup and a heat kernel (or transition function) $p(t,x,y)$. \n\nWhat I want to know is whether the heat kernel is continuous as a function of $x$ and $y$?\n\nIf $M$ is a Riemannian manifold and the operator is the Laplace-Beltrami, the heat kernel is smooth in all three variables.\nFor metric spaces there are general results for example by Sturm saying that if $(M,d)$ satisfies a volume doubling property and $\\mathcal{E}$ satisfies the Sobolev inequality, then the heat kernel satisfies some exponential decay bounds. A result saying that the heat kernel is continuous under these or similar assumptions would be useful as well.\n\nEdit: in response to Nate Eldridge's comment. In general one only gets the existence of a transition kernel $p(t,x,A)$ and one can then construct a heat kernel $p(t,x,y)$ as the density function of the kernel by the Radon-Nikodym theorem. This only works if the transition kernel is absolutely …",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]\n      (μ : Measure X) [IsFiniteMeasure μ] [μ.Regular] [μ.InnerRegular]\n      [μ.IsOpenPosMeasure] (P : SemigroupFamily μ),\n      IsRegularStronglyLocal P →\n      (∃ p, IsHeatKernel μ P p) →\n      ∃ q, IsHeatKernel μ P q ∧ ∀ t, 0 < t → Continuous (Function.uncurry (q t))",
+  "solution": {
+    "problem_id": "mo-261705",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176120#proofs/mo-261705.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:47:56.21321+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:54:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-408739",
+  "title": "Comparison of sum of vectors and exponential map on a Riemannian manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408739",
+  "module": "OMAStatements.S_mo_408739",
+  "file": "statements/mo-408739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $M$ is a simply-connected complete Riemannian manifold with bounded sectional curvature $\\delta \\leq K \\leq \\Delta < 0$. Let $p_0\\in M$. Define the sequence of points $p_1, \\ldots, p_n$ by\n$$p_{k+1} = \\exp_{p_{k}}(U_k), \\quad U_k\\in T_{p_k}M \\text{ is some arbitrary vector}, k\\geq 0. $$\nThe goal is to compare (e.g., give an upper bound for) $d(p_0, p_{n+1})$ with the norm of the sum of $U_k$s, that is, with\n$$\n\\left\\| U_1 + P_2U_2 + \\cdots + P_nU_n \\right\\|,\n$$\nwhere $P_i$ is the parallel transport from $p_i$ to $p_0$. Is there a systematic way to do this?\n\nMy only shot is some technique (Jacobi field estimates) by Buser and Karcher in this paper (6.6, page 105), but I cannot make it work for more than two vectors, as constructing a Jacobi field is not an obvious task. Any ideas on this?\n\nOriginal question on math stackexchange.",
+  "lean": "theorem main :\n    ∃ bound : ℝ → ℝ, ∀ moves : List (ℝ × ℝ),\n      (endpoint moves).1 ≤ Real.cosh (bound (stepLength (transportedSum moves)))",
+  "solution": {
+    "problem_id": "mo-408739",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176120#proofs/mo-408739.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:48:19.353434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:59Z"
+}

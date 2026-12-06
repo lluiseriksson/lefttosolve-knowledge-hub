@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1911.12041",
+  "title": "Dynamic string-averaging CQ-methods for the split feasibility problem with percentage violation constraints arising in radiation therapy treatment planning",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1911.12041",
+  "module": "OMAStatements.S_arxiv_1911_12041",
+  "file": "statements/arxiv-1911.12041.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1911.12041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question of extending our theoretical results to the non-convex sets case is still open.\n\nIn this paper we study a feasibility-seeking problem with percentage violation constraints. These are additional constraints, that are appended to an existing family of constraints, which single out certain subsets of the existing constraints and declare that up to a specified fraction of the number of constraints in each subset is allowed to be violated by up to a specified percentage of the existing bounds. Our motivation to investigate problems with percentage violation constraints comes from the field of radiation therapy treatment planning wherein the fully-discretized inverse planning problem is formulated as a split feasibility problem and the percentage violation constraints give rise to non-convex constraints. Following the CQ algorithm of Byrne (2002, Inverse Problems, Vol. 18, pp. 441-53), we develop a string-averaging CQ method that uses only projections onto the individual sets which are half-spaces represented by linear inequalities. The question of extending our theoretical results to the non-convex sets case is still open. We describe how our results apply to radiation therapy treatment planning and provide a numerical example.",
+  "lean": "theorem main : ∀ (H K : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace K]\n    (A : H →L[ℝ] K) (T : K → K) (γ : ℝ),\n    0 < γ → γ < 1 / ‖A‖ ^ 2 → Cutter T → (∃ w, T (A w) = A w) →\n    Cutter (fun x => x - γ • A.adjoint (A x - T (A x)))",
+  "solution": {
+    "problem_id": "arxiv-1911.12041",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204632",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T07:41:43.035773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:54:06Z"
+}

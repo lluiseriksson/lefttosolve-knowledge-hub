@@ -1,0 +1,37 @@
+{
+  "id": "mo-206692",
+  "title": "Classification of local and semi-local rings in function fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/206692",
+  "module": "OMAStatements.S_mo_206692",
+  "file": "statements/mo-206692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a non-singular algebraic curve over an algebraically closed field $k$, and $F$ a function field of this curve. It is well-known that non-trivial discrete valuation rings of $F$ correspond to points of $C$. \n\nIs there any classification of local and semi-local rings in $F$? What examples of semi-local rings in $F$ do you know?",
+  "lean": "theorem main :\n    ∀ (A F : Type) [CommRing A] [IsDomain A] [Field F] [Algebra A F]\n      [IsFractionRing A F] (s : Finset (Ideal A)), s.Nonempty →\n      (∀ m ∈ s, Ideal.IsMaximal m) →\n      ∃ (R : Subalgebra A F) (e : s → Ideal R),\n        (∀ x : F, x ∈ R ↔ ∃ a b : A, (∀ m ∈ s, b ∉ m) ∧\n          x = algebraMap A F a / algebraMap A F b) ∧\n        Function.Injective e ∧\n        (∀ M : Ideal R, M.IsMaximal ↔ ∃ i : s, e i = M) ∧\n        (∀ i : s, Ideal.comap (algebraMap A R) (e i) = i.val)",
+  "solution": {
+    "problem_id": "mo-206692",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204745",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:44:59.187381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:44Z"
+}

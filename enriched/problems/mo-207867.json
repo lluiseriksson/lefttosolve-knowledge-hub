@@ -1,0 +1,37 @@
+{
+  "id": "mo-207867",
+  "title": "Polynomial-time algorithm solving approximately a generalization of the travelling salesman problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/207867",
+  "module": "OMAStatements.S_mo_207867",
+  "file": "statements/mo-207867.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207867.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take a graph $G$ and a number of sets of nodes of $G$. The problem is to find the shortest path passing through at least one node in each node set. If each node set consists of only one node, the problem degenerates to the classic travelling salesman problem. Therefore, the problem is NP-hard. The question I'd like to pose here is how to design a polynomial-time approximation scheme.",
+  "lean": "theorem main : ∀ (A G : Type*) [Fintype A] [DecidableEq A] (groups : G → Finset A),\n    (∀ k : ℕ, (∃ w : List (Option (Leaf A)), StarWalk w ∧ Visits groups w ∧ w.length-1 ≤ 2*k+2) ↔\n      ∃ chosen : Finset A, Covers groups chosen ∧ chosen.card ≤ k) ∧\n    (∀ w : List (Option (Leaf A)), StarWalk w → Visits groups w →\n      ∀ k : ℕ, 1 ≤ k → ∀ ε : ℝ, 0 ≤ ε →\n      ((w.length-1 : ℕ) : ℝ) ≤ (1+ε/2) * (2*(k:ℝ)+2) →\n      ∃ chosen : Finset A, Covers groups chosen ∧ (chosen.card:ℝ) ≤ (1+ε)*(k:ℝ))",
+  "solution": {
+    "problem_id": "mo-207867",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176451#proofs/mo-207867.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:50:36.640968+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:33Z"
+}

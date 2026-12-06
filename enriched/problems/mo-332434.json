@@ -1,0 +1,36 @@
+{
+  "id": "mo-332434",
+  "title": "Explicit, small resolving sets for Hamming graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332434",
+  "module": "OMAStatements.S_mo_332434",
+  "file": "statements/mo-332434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition. Let $G = (V;E)$ be a finite, undirected graph. $R = \\{r_1, \\ldots, r_k \\} \\subseteq V$. $R$ resolves $G$ if\n$$\nV \\to [0, \\infty]^k, v \\mapsto (d_G(v,r_1), \\ldots, d_G(v, r_k))\n$$\nis injective (where $d_G$ is the graph metric associated to $G$).\n\nThe metric dimension of $G$ is the cardinality of the smallest resolving $R \\subseteq V$.\n\nDefinition. Let $d,q \\in \\mathbb N$. The Hamming graph $H(d,q)$ is the graph with vertex set $\\{1, \\ldots, q\\}^d$ in which two vertices $u = (u_1, \\ldots, u_d), v = (v_1, \\ldots, v_d)$ are adjacent iff they differ in a single spot, i.e. $| \\{ i \\mid v_i \\neq u_i \\} | = 1$.\n\nIt is known that the metric dimension of $H(d,q)$ is $\\frac{(2 + o(1)) \\cdot d}{\\log_q(d)}$ (1).\n\nI'm interested in explicit (2) resolving sets for Hamming graphs in the region of $d \\sim 1000$ that come reasonably close (3) to their dimension metrics.\n\nUnfortunately, since this lies outside of my area of expertise and I wasn't able to come up with an answer in the literature, I don't know whether this is even remotely possible.\n\n(1) Since I'm unfamiliar with some of the notation in the published literature, I'm not 100% sure about this.\n\n(2) as in computable with …",
+  "lean": "theorem main :\n    ∀ m : ℕ, Function.Injective (fun x : Word m =>\n      fun a : Option (Fin m × Fin 3) => distance x (landmark a))",
+  "solution": {
+    "problem_id": "mo-332434",
+    "handle": "thatoneguy006",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169023#proofs/mo-332434.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:32:44.094238+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:57Z"
+}

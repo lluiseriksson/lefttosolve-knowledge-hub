@@ -1,0 +1,37 @@
+{
+  "id": "mo-342792",
+  "title": "Pushforward of covering maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/342792",
+  "module": "OMAStatements.S_mo_342792",
+  "file": "statements/mo-342792.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B$ be sufficiently connected spaces so as to have the category of coverings equivalent to the category of representations of the fundamental groupoid.\n\nGiven a covering map of $A$ and a continuous map $A\\overset{f}{\\to} B$, we may pass to the associated representation of $\\pi_1A$ and take its left Kan extension along $\\pi_1A\\overset{\\pi_1f}{\\to} \\pi_1B$ to obtain a representation of $\\pi_1B$. Finally, we may integrate it into a covering map of $B$. This defines the pushforward of a covering map along a continuous map.\n\nQuestion. How to calculate - or at least anticipate - this pushforward?\n\nFor instance, what is the pushforward of the $n$-fold cover of $\\mathbb S^1$ along the $k$-fold cover of $\\mathbb S^1$?\n\nI'm trying to use the formula for pointwise Kan extensions, but I'm struggling. At least for $f:\\bf 1\\to \\mathbb S^1$, the fibers of the pushforward of the identity on the point seem to be $\\mathbb Z$, but even in this case I'm struggling to calculate the parallel transport.",
+  "lean": "theorem main :\n    (∀ {G H : Type*} [Group G] [Group H] (f : G →* H) (K : Subgroup G),\n      IsOrbitPushforward f K (K.map f)) ∧\n    (∀ n k : ℕ, 0 < n → 0 < k →\n      IsOrbitPushforward (circleMap k) (period n) (period (k * n)))",
+  "solution": {
+    "problem_id": "mo-342792",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204684",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:41:43.451372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:56Z"
+}

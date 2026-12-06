@@ -1,0 +1,37 @@
+{
+  "id": "mo-357227",
+  "title": "On Grothendieck's abstract definition of differential operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/357227",
+  "module": "OMAStatements.S_mo_357227",
+  "file": "statements/mo-357227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have heard that there is the following abstract definition due to Grothendieck of differential operators on a module $M$ over a commutative associative unital algebra $A$ over a field of characteristic 0.\nThe definition is inductive in the order of differential operator.\n\nDegree zero operators are precisely endomorphisms of $M$ as $A$-module.\n\nGiven $f\\in A$, let us denote by $\\hat f\\colon M\\to M$ the operator of multiplication by $f$.\n\nA linear map $D\\colon M\\to M$ is called differential operator of degree at most $d$ if for any $f\\in A$ the commutator\n$[D,\\hat f]$ is differential operator of degree $d-1$.\n\n(If $A$ is the algebra of functions on a smooth affine variety, and $M$ is a space of sections of an algebraic vector bundle then the Grothendieck's definition is equivalent to the standard one.)\n\n I am wondering whether this notion is considered to be useful when $A$ might have nilpotent elements. Are there any interesting examples/ applications of such a situation?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [CharZero K],\n (∃ e : Dual K, e ≠ 0 ∧ e * e = 0) ∧\n (∀ D : Dual K →ₗ[K] Dual K, Order 2 D) ∧\n (∃ D : Dual K →ₗ[K] Dual K, Order 2 D ∧ ¬ Order 1 D)",
+  "solution": {
+    "problem_id": "mo-357227",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204778",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:44:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:53Z"
+}

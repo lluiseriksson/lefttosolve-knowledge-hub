@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.00688",
+  "title": "A simple, fully-discrete, unconditionally energy-stable method for the two-phase Navier-Stokes Cahn-Hilliard model with arbitrary density ratios",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.00688",
+  "module": "OMAStatements.S_arxiv_2504_00688",
+  "file": "statements/arxiv-2504.00688.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.00688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While various methods have been proposed, ensuring provable energy stability under phase-field modifications, like positive extensions of the density, remains an open problem.\n\nThe two-phase Navier-Stokes Cahn-Hilliard (NSCH) mixture model is a key framework for simulating multiphase flows with non-matching densities. Developing fully discrete, energy-stable schemes for this model remains challenging, due to the possible presence of negative densities. While various methods have been proposed, ensuring provable energy stability under phase-field modifications, like positive extensions of the density, remains an open problem. We propose a simple, fully discrete, energy-stable method for the NSCH mixture model that ensures stability with respect to the energy functional, where the density in the kinetic energy is positively extended. The method is based on an alternative but equivalent formulation using mass-averaged velocity and volume-fraction-based order parameters, simplifying implementation while preserving theoretical consistency. Numerical results demonstrate that the proposed scheme is robust, accurate, and stable for large density ratios, addressing key challenges in the discretization of NSCH models.",
+  "lean": "theorem main : ∀ {Ω V : Type*} [MeasurableSpace Ω] [NormedAddCommGroup V]\n    [InnerProductSpace ℝ V] (μ : Measure Ω) (τ : ℝ), 0 < τ →\n    ∀ (ρ₀ ρ₁ : Ω → ℝ) (v₀ v₁ : Ω → V),\n      Integrable (fun x ↦ (kinetic (ρ₁ x) (v₁ x) - kinetic (ρ₀ x) (v₀ x)) / τ) μ →\n      Integrable (fun x ↦ τ * kinetic (ρ₀ x) (step τ (v₀ x) (v₁ x))) μ →\n      integral μ (fun x ↦ ⟪(step τ (ρ₀ x) (ρ₁ x) / 2) • v₁ x +\n        ρ₀ x • step τ (v₀ x) (v₁ x), v₁ x⟫_ℝ) =\n      integral μ (fun x ↦ (kinetic (ρ₁ x) (v₁ x) - kinetic (ρ₀ x) (v₀ x)) / τ) +\n      integral μ (fun x ↦ τ * kinetic (ρ₀ x) (step τ (v₀ x) (v₁ x)))",
+  "solution": {
+    "problem_id": "arxiv-2504.00688",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204642",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:41:42.598246+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:54:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-515081",
+  "title": "Compressible Navier Stokes Equations: Counterexample extendable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/515081",
+  "module": "OMAStatements.S_mo_515081",
+  "file": "statements/mo-515081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-515081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "OpenAI has recently claimed to have a counterexample https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf to global in time existence of classical smooth solutions to the incompressible Navier-Stokes equations in $\\mathbb{R}^3$. The incompressible Navier-Stokes equations are an idealized limit of the compressible Navier Stokes equations for the case of small local Mach's number $Ma := |v|/c \\ll 1$. The incompressible Navier Stokes equations have \"unphysical\" infinite propagation speed, a fact which doesn't harm so much, because they are an idealization of the compressible Navier Stokes equations.\n\nNow for my question:\n\nSuppose the OpenAI counterexample to the incompressible Navier Stokes equations on $\\mathbb{R}^3$ holds. Do the compresssible Navier Stokes equations (with constant shear viscosity and vanishing bulk viscosity) have a family of classical smooth $C^k, k \\geq 2$ finite time blowup solutions (with nonnegative mass density), depending on a small \"compressibility\" parameter like Mach's number, which tend to the OpenAI counterexample in the incompressible limit?\n\nMy guess is: Yes, such a family exists and compressibility isn't of much …",
+  "lean": "theorem main : ∀ (ν : ℝ) (f u : Spacetime → Space) (p : Spacetime → ℝ), 0 < ν →\n    IncompressibleExample ν f u p →\n    ∃ (T : ℕ → ℝ) (v : ℕ → Spacetime → Space) (ρ : ℕ → Spacetime → ℝ),\n      (∀ n : ℕ, CompressibleSolution ν (1 / ((n : ℝ) + 1)) (T n) f (v n) (ρ n) ∧\n        HasFiniteTimeBreakdown (T n) (v n) (ρ n)) ∧\n      Tendsto T atTop (𝓝 1) ∧\n      ∀ K : Set Spacetime, IsCompact K → K ⊆ slab 1 →\n        ∀ η : ℝ, 0 < η → ∀ᶠ n in atTop,\n          K ⊆ slab (T n) ∧ ∀ z ∈ K, ‖v n z - u z‖ + |ρ n z - 1| < η",
+  "solution": {
+    "problem_id": "mo-515081",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204751",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:44:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:54:05Z"
+}

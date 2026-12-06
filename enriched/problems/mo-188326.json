@@ -1,0 +1,37 @@
+{
+  "id": "mo-188326",
+  "title": "Obstructions for existence of a Riemannian metric such that a given function is harmonic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/188326",
+  "module": "OMAStatements.S_mo_188326",
+  "file": "statements/mo-188326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{R}^{n}\\to \\mathbb{R}$ be a smooth function. What type of obstructions exist for existence of a Riemannian metric $g$ on $\\mathbb{R}^{n}$ such that $f$ is a harmonic function. In particular is the following condition sufficient for existence of such Riemannian metric $g$?:\n\nFor every compact codimension one submanifold $M$ of $\\mathbb{R}^{n}$ with normal vector field $N$, the function $\\nabla f.N$ change signe on $M$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 < n → ∀ f : Point n → ℝ, ContDiff ℝ ∞ f →\n      (∀ ρ : Point n → ℝ, RegularDomain ρ →\n        (∃ x, ρ x = 0 ∧ 0 < normalDerivative f ρ x) ∧\n        (∃ x, ρ x = 0 ∧ normalDerivative f ρ x < 0)) →\n      HarmonicMetric f",
+  "solution": {
+    "problem_id": "mo-188326",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176115#proofs/mo-188326.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:46:53.860533+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:40Z"
+}

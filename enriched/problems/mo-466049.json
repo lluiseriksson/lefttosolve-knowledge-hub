@@ -1,0 +1,37 @@
+{
+  "id": "mo-466049",
+  "title": "Bounds for sum of the homological dimensions in the incidence algebra of a Boolean lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466049",
+  "module": "OMAStatements.S_mo_466049",
+  "file": "statements/mo-466049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite dimensional algebra.\nDefine $\\varphi_A:= \\sup \\{ \\operatorname{pd} M + \\operatorname{id} M \\mid M \\in \\operatorname{ind}(A) \\}$, where $\\operatorname{pd} M$ denotes the projective dimension, $\\operatorname{id} M$ the injective dimension and $\\operatorname{ind}(A)$ the indecomposable $A$-modules.\n\nQuestion 1: Is there a good way to bound $\\varphi_A$ or check whether it is bounded by the global dimension of $A$?\n\nQuestion 2: What is $\\varphi_A$ for $A$ the incidence algebra of the Boolean lattice of an $n$-set? Is it equal to $n=\\operatorname{gldim} A$ (this is true for $n=1,2$)?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (k : Type) [Field k] (M : CubeModule n k), M.Indecomposable →\n      ∀ T B r s, ExtToSimple M T r → ExtFromSimple M B s → r + s ≤ n",
+  "solution": {
+    "problem_id": "mo-466049",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176120#proofs/mo-466049.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:48:22.068577+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:49Z"
+}

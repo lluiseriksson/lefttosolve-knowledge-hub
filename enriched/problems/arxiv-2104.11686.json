@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.11686",
+  "title": "On the spectral asymptotics for the buckling problem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.11686",
+  "module": "OMAStatements.S_arxiv_2104_11686",
+  "file": "statements/arxiv-2104.11686.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.11686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we state a conjecture for the second term in Weyl's law and prove its correctness in two special cases: balls in $\\mathbb R^d$ and bounded intervals in $\\mathbb R$.\n\nWe provide a direct proof of Weyl's law for the buckling eigenvalues of the biharmonic operator on a wide class of domains of $\\mathbb R^d$ including bounded Lipschitz domains. The proof relies on asymptotically sharp lower and upper bounds that we develop for the Riesz mean $R_2(z)$. Lower bounds are obtained by making use of the so-called \"averaged variational principle\". Upper bounds are obtained in the spirit of Berezin-Li-Yau. Moreover, we state a conjecture for the second term in Weyl's law and prove its correctness in two special cases: balls in $\\mathbb R^d$ and bounded intervals in $\\mathbb R$.",
+  "lean": "theorem main :\n    ∀ (σ : ℕ → ℝ), (∀ j, 0 ≤ σ j) →\n      (∀ t, {j | σ j < t}.Finite) →\n      ∀ (p z : ℝ), 0 < p → 0 < z →\n      (∑' j, (max (z - σ j) 0) ^ p) =\n        p * ∫ t in (0 : ℝ)..z, (z - t) ^ (p - 1) * spectralCount σ t",
+  "solution": {
+    "problem_id": "arxiv-2104.11686",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204618",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:41:42.872042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:47Z"
+}

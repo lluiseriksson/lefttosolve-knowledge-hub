@@ -1,0 +1,36 @@
+{
+  "id": "mo-267862",
+  "title": "$N_{w \\theta} \\cap wN_{\\theta}w^{-1}$ is normal in $N_{w \\theta}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/267862",
+  "module": "OMAStatements.S_mo_267862",
+  "file": "statements/mo-267862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected reductive group over a field $k$, $A_0$ a maximal $k$-split torus, $\\Phi = \\Phi(A_0,G)$, and $\\Delta$ a base of $\\Phi$. Let $P_0$ be a minimal $k$-parabolic subgroup containing $A_0$ with Levi subgroup $M_0 = Z_G(A_0)$, and let $N_0 = \\mathscr R_u(P_0)$ with $\\Phi(A_0,N_0) = \\Phi^+$.\n\nLet $\\theta \\subseteq \\Delta$, let $w$ be in the relative Weyl group $N_G(A_0)/M_0$, and assume that $w (\\theta) \\subseteq \\Delta$. For $S \\subseteq \\Delta$, let $P_S = M_S N_S$ be the corresponding standard parabolic subgroup, and let $[S] = \\Phi(A_0,M_S)^+$.\n\nI have read that $N_{w \\theta} \\cap wN_{\\theta}w^{-1}$ is normal in $N_{w \\theta}$, and I'm trying to understand why.\n\nMy approach was to first try the special case when $G$ is split over $k$. In this case, I can argue that $N_{w \\theta} \\cap wN_{\\theta}w^{-1}$ is directly spanned in any order by the root subgroups $U_{\\alpha} : \\alpha \\in E$, where\n\n$$E = \\{ \\alpha \\in \\Phi^+ - [w\\theta] : w^{-1} \\alpha > 0 \\} $$\n\nNote that $\\Phi(A_0,N_{w\\theta}) = \\Phi^+ - [w\\theta] $.\n\nIn order to show that $N_{w\\theta}$ normalizes $N_{w \\theta} \\cap wN_{\\theta}w^{-1}$, I was trying to apply Proposition 14.5(3) in Borel, Linear …",
+  "lean": "theorem main : ∃ (w : Equiv.Perm (Fin 3)) (X Y Z : M),\n    InBoth w X ∧ Upper Y ∧ Y * Z = 1 ∧ Z * Y = 1 ∧ ¬ InBoth w (Y * X * Z)",
+  "solution": {
+    "problem_id": "mo-267862",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201941",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:52:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:54:21Z"
+}

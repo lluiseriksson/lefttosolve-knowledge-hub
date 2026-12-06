@@ -1,0 +1,37 @@
+{
+  "id": "mo-85957",
+  "title": "Complexity of computing the minimum degree of a faithful linear representation of a finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/85957",
+  "module": "OMAStatements.S_mo_85957",
+  "file": "statements/mo-85957.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85957.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background. Mazorchuk and I were interested in computing the minimum faithful degree of a linear representation of a finite semigroup over the complex feld in this paper. One particular aspect we considered was algorithmic. The algorithm we present is as follows:\n• Since the minimum faithful degree of $S$ is at most $|S|$ it suffices to check for each $d< |S|$ whether $S$ has a faithful representation of degree $d$. \n\n• The statement \"$S$ has a faithful representation of degree $d$\" belongs to the first order (in fact existential) theory of $\\mathbb C$. \n\n• The existential theory of $\\mathbb C$ is decidable. \n\nThe existensial theory of $\\mathbb C$ is known to lie between NP and PSPACE and if GRH is true the upper bound is closer to NP. \n\nI don't have any idea of another approach for semigroups, but for groups one has the following alternative approach.\n\n• A minimum degree faithful representation is multiplicity-free.\n\n• The kernel of a representation is the intersection of the kernels of its irreducible constituents.\n\n• The kernel of an irreducible representation can be read off the character table.\n\n• The character table is computable.\n\nSo one can compute all dimensions and …",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G] [Fintype G] (B : ℕ),\n      CayleyFeasible G B ↔ HasFaithfulAtMost G B) ∧\n    (∀ (G : Type) [Group G] [Fintype G] [DecidableEq G] (t : ℕ)\n      (R : Fin t → Action G) (_hR : Decomposes R)\n      (K : Fin t → Finset G) (d : Fin t → ℕ)\n      (_hK : ∀ i g, g ∈ K i ↔ (R i).act g = 1)\n      (_hd : ∀ i, d i = (R i).degree) (B : ℕ),\n      (tableAccept K d (Fintype.card G).log2 Finset.univ B = true ↔\n        HasFaithfulAtMost G B) ∧\n      (HasFaithfulAtMost G B ↔ ∃ l : List (Fin t), l.length ≤ (Fintype.card G).log2 ∧\n        (l.map d).sum ≤ B ∧ ∀ g, (∀ i ∈ l, g ∈ K i) → g = 1)) ∧\n    (∀ (t h : ℕ), Nat.card (Certificate t h) ≤ (t+1)^h) ∧\n    (∀ (d : ℕ) (U : Matrix (Fin d) (Fin d) ℂ), U.conjTranspose * U = 1 →\n      (U.trace = (d:ℂ) ↔ U = 1))",
+  "solution": {
+    "problem_id": "mo-85957",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204764",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:44:59.509415+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:53:42Z"
+}
