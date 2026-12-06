@@ -1,0 +1,37 @@
+{
+  "id": "mo-266130",
+  "title": "Generalized Stallings theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/266130",
+  "module": "OMAStatements.S_mo_266130",
+  "file": "statements/mo-266130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Well known theorem due to Stallings (finished by Swan) characterises free groups as those with $cd_{\\mathbb Z} \\leq 1$. We can treat it as a model case and try to extrapolate somehow to other categories and homological (feel free to interprete this adjective ad lib) functors — can we characterise free objects as \"1-dimensional\" ones? Here are some examples with different outcomes.\n\n• groups, homological dimension — yes for finitely presented (by duality), false for arbitrary ($\\mathbb Q$), open for finitely generated\n\n• Lie algebras, Chevalley cohomology — yes for 2-generated (Feldman, 1983), no for char $\\geq$ 3 (Mikhalev, 90s), open otherwise\n\n• restricted Lie algebras, Chevalley cohomology — sort of, the only example is 1-dimensional vector space (Zusmanovich, 2010s)\n\n• restricted Lie algebras, restricted cohomology ($HH^*$ of univ. p-enveloping) — 0-dimensional are finite dimensional tori (exercise in Weibel's book), conjectured by Zusmanovich that any 1-dimensional has solvable series with 1 free factor and arbitrary number of tori\n\n• associative algebras, Hochschild cohomolology — measures different property (formal smoothness), same story but somewhat different details for …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n  ∃ (f : ℤ →ₗ[ℤ] ℤ) (g : ℤ →ₗ[ℤ] ZMod n),\n    Module.Free ℤ ℤ ∧ Function.Injective f ∧ Function.Exact f g ∧\n    Function.Surjective g ∧ ¬ Module.Free ℤ (ZMod n)",
+  "solution": {
+    "problem_id": "mo-266130",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205567",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:26.812573+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:04:41Z"
+}

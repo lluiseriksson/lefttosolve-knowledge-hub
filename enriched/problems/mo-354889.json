@@ -1,0 +1,36 @@
+{
+  "id": "mo-354889",
+  "title": "Quantum dimension in the Drinfeld center",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354889",
+  "module": "OMAStatements.S_mo_354889",
+  "file": "statements/mo-354889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be a spherical tensor category. It is known that the Drinfeld center of $\\mathcal{C}$ is modular (and therefore also spherical), see for example, Corollary 8.20.14 in [1]. Recall the notion of dimension in spherical tensor categories obtained by taking the quantum trace of the identity.\n\nQuestion: For a given object $Z = (X,\\gamma)$ in the Drinfeld center is there a simple way to express the dimension $d(Z)$ in terms of $X$ and $\\gamma$?\n\n[1] Etingof, Pavel; Gelaki, Shlomo; Nikshych, Dmitri; Ostrik, Victor, Tensor categories, Mathematical Surveys and Monographs 205. Providence, RI: American Mathematical Society (AMS) (ISBN 978-1-4704-2024-6/hbk). xvi, 343 p. (2015). ZBL1365.18001..",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] (C : Type v) [Category.{w} C]\n      [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]\n      [MonoidalLinear k C] [RigidCategory C] [TensorCategory k C]\n      [PivotalCategory C] [SphericalCategory C],\n      ∃ (hEndZ : Function.Bijective (fun c : k => c • 𝟙 (𝟙_ (Center C)))),\n        (∃ (r : RigidCategory (Center C)) (p : @PivotalCategory (Center C) _ _ r),\n          @SphericalCategory (Center C) _ _ r p ∧\n          @IsPivotalFunctor (Center C) _ _ r p C _ _ _ _ (Center.forget C) _) ∧\n        (∀ (r : RigidCategory (Center C)) (p : @PivotalCategory (Center C) _ _ r),\n          @SphericalCategory (Center C) _ _ r p →\n          @IsPivotalFunctor (Center C) _ _ r p C _ _ _ _ (Center.forget C) _ →\n          ∀ Z : Center C,\n            @quantumDim k _ (Center C) _ _ _ _ r p hEndZ Z =\n            quantumDim k TensorCategory.endUnit_bijective Z.1)",
+  "solution": {
+    "problem_id": "mo-354889",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11753#proofs/mo-354889.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:00.711177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:04:18Z"
+}

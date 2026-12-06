@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.31843",
+  "title": "Stationary activated random walk: regularity, heavy tails, and remixing",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.31843",
+  "module": "OMAStatements.S_arxiv_2609_31843",
+  "file": "statements/arxiv-2609.31843.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.31843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the density fluctuations, avalanche area, and remixing time from stationarity are governed by the same critical exponent.\n\nWe study the stationary state of driven-dissipative activated random walk on an interval of length $n$ and prove that subintervals down to size $\\log n$ have particle density near the critical value. We then deduce that the avalanche area is heavy-tailed and that the process forgets an initial stationary state after $o(n)$ steps. We conjecture that the density fluctuations, avalanche area, and remixing time from stationarity are governed by the same critical exponent.",
+  "lean": "theorem main : ∀ (σ : ℤ → ℤ) (steps : List (ℤ × Instruction)) (v : ℤ),\n    evolve σ steps v = σ v +\n      (steps.count (v - 1, .right) : ℤ) +\n      (steps.count (v + 1, .left) : ℤ) -\n      (steps.count (v, .left) : ℤ) -\n      (steps.count (v, .right) : ℤ)",
+  "solution": {
+    "problem_id": "arxiv-2609.31843",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203953",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:44:16.731953+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:04:07Z"
+}

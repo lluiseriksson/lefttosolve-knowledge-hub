@@ -1,0 +1,37 @@
+{
+  "id": "mo-249634",
+  "title": "What are sufficient and necessary conditions to be a generalized Zariski surface over a finite field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/249634",
+  "module": "OMAStatements.S_mo_249634",
+  "file": "statements/mo-249634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an absolutely irreducible reduced surface over a finite field $k$ of characteristic $p$. What are sufficient and necessary conditions for $X$ to be a generalized Zariski surface over $k$ (there is a purely inseparable rational dominant map $\\varphi\\!: \\mathbb{P}^2 \\dashrightarrow X$ over $k$)?\n\nMore precisely, I am interested in the case when $X$ is the Kummer surface of an Jacobian $J$, which is also a generalized Zariski surface over the algebraic closure $\\overline{k}$ (there is a purely inseparable rational dominant map $\\psi\\!: \\mathbb{P}^2 \\dashrightarrow X$ only over $\\overline{k}$).",
+  "lean": "theorem main : ∀ (k F : Type) [Field k] [Finite k] [Field F] [Algebra k F]\n    (p : ℕ) [Fact p.Prime] [CharP k p],\n    (∃ f : F →ₐ[k] Plane k, BoundedPI p f) ↔\n    (∃ g : Plane k →ₐ[k] F, BoundedPI p g)",
+  "solution": {
+    "problem_id": "mo-249634",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205564",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:26.883893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:04:38Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-152137",
+  "title": "Modification of stochastic processes vs. generalized stochastic processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/152137",
+  "module": "OMAStatements.S_mo_152137",
+  "file": "statements/mo-152137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega, \\mathcal{F}, \\mathbb{P})$ be a probability space and $X = (X_t)_{t \\in \\mathbb{R}^d}$ a classical stochastic process defined on $\\Omega$. One says that a process $Y$ defined on $\\Omega$ is a modification of $X$ if for all $t$, $\\mathbb{P} (X_t=Y_t) = 1$. This concept enables to discuss the regularity of a stochastic process (ex: Kolmogorov-Chentsov theorem) while the probabilistic characterization of $X$ by its finite-dimensional marginals is not sufficient. \n\nOn the other hand, in the theory of generalized stochastic processes (ref: Gelfand & Vilenkin, Generalized functions, Vol. 4, Ch. III), a generalized stochastic process on $\\Omega$ is defined as a (coherent) collection $(X_\\varphi)_{\\varphi \\in \\mathcal{D}}$ of random variables. $X$ is then a random element of $\\mathcal{D}'$ and defines a probability measure on $\\mathcal{D}'$ (image of $\\mathbb{P}$ by $X$, noted $\\mathbb{P}_X$). \n\nThere is not such a notion of a modification of a generalized stochastic process in the literature (according to my knowledge). I interpret this by thinking that this notion is useless for generalized stochastic processes.\n\nMy question is then: Is there a link (an equivalence?) …",
+  "lean": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (d : ℕ)\n        (X Y : Ω → (Fin d → ℝ) → ℝ), Admissible X → Admissible Y →\n        IsModification P X Y → GenEq P X Y) ∧\n    ¬ (∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (d : ℕ)\n        (X Y : Ω → (Fin d → ℝ) → ℝ), Admissible X → Admissible Y →\n        GenEq P X Y → IsModification P X Y) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (d : ℕ)\n        (X Y : Ω → (Fin d → ℝ) → ℝ), Admissible X → Admissible Y →\n        (∀ ω, Continuous (X ω)) → (∀ ω, Continuous (Y ω)) →\n        GenEq P X Y → IsModification P X Y)",
+  "solution": {
+    "problem_id": "mo-152137",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/6458#proofs/mo-152137.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:07:29.976392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:04:20Z"
+}
