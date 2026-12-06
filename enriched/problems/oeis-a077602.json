@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a077602",
+  "title": "A077602: Decimal expansion of lim_{n->inf} M(n,1)/2^n, where M(n,1) is the sum of the coefficients of the n-th Moebius polynomial (cf. A074",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A077602",
+  "module": "OMAStatements.S_oeis_a077602",
+  "file": "statements/oeis-a077602.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a077602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: M(n,1) ~ A077596(n) * sqrt(Pi*n/2), where A077596(n) is the largest coefficient of the n-th Moebius polynomial, M(n,x).",
+  "lean": "theorem main :\n    Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (M1 n : ℝ))\n      (fun n : ℕ => (cen n : ℝ) * Real.sqrt (Real.pi * n / 2))",
+  "solution": {
+    "problem_id": "oeis-a077602",
+    "handle": "Mapika",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93699",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T16:19:50.436683+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.15845",
+  "title": "Optimal Decentralized Composite Optimization for Convex Functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.15845",
+  "module": "OMAStatements.S_arxiv_2312_15845",
+  "file": "statements/arxiv-2312.15845.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.15845.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, it is still an open question whether one can design an optimal algorithm when there is a non-smooth regularization term.\n\nIn this paper, we focus on the decentralized composite optimization for convex functions. Because of advantages such as robust to the network and no communication bottle-neck in the central server, the decentralized optimization has attracted much research attention in signal processing, control, and optimization communities. Many optimal algorithms have been proposed for the objective function is smooth and (strongly)-convex in the past years. However, it is still an open question whether one can design an optimal algorithm when there is a non-smooth regularization term. In this paper, we fill the gap between smooth decentralized optimization and decentralized composite optimization and propose the first algorithm which can achieve both the optimal computation and communication complexities. Our experiments also validate the effectiveness and efficiency of our algorithm both in computation and communication.",
+  "lean": "theorem main : ∀ T : ℕ,\n    (∑ t ∈ Finset.Ico 1 T, ((t : ℝ) + 4)^2 * (1 / 4 : ℝ)^t) ≤ 14",
+  "solution": {
+    "problem_id": "arxiv-2312.15845",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210686",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T16:34:34.470372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:43Z"
+}

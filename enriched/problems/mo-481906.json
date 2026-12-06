@@ -1,0 +1,36 @@
+{
+  "id": "mo-481906",
+  "title": "Find an $a \\times m$ submatrix of an $n \\times m$ matrix with smallest rank",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481906",
+  "module": "OMAStatements.S_mo_481906",
+  "file": "statements/mo-481906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a matrix $n \\times m$, I want to find the submatrices $a \\times m$ by selecting $a$ columns such that their rank is minimal. Can this problem be solved efficiently?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (n m a r : ℕ) (A : Matrix (Fin n) (Fin m) K),\n    (∀ z, attainable A a r ↔ attainable (pad A z) (a+z) r) ∧\n    (2 * a + 6 ≤ n →\n      let z := n - (2*a + 2)\n      let b := a + z\n      let N := n + z\n      N < b*b ∧ 2*b < N ∧\n      ((∃ s : Finset (Fin n), s.card = a ∧ rowRank A s < a) ↔\n        ∃ s : Finset (Fin n ⊕ Fin z), s.card = b ∧ rowRank (pad A z) s < a))",
+  "solution": {
+    "problem_id": "mo-481906",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93765",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:50.65005+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-125277",
+  "title": "Inversion of complex matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/125277",
+  "module": "OMAStatements.S_mo_125277",
+  "file": "statements/mo-125277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello all,\n\nAssume matrix of complex numbers described as a sum of real matrices $A$ which is diagonal and $B$ which is symmetric (and block symmetric if the term is correct):\n\n$A+ Bi$\n\nI want to calculate the inverse of the above for various values of a real parameter $\\lambda$ which is:\n\n$(A+ \\lambda Bi)^{-1}$\n\nCan you think of any trick to avoid multiply inversions? I am looking for a numerical solution since it is a programming task. Also, I am not looking for the actual inverse but for the some of its elements (an issue where I got some good answers and I consider solved)\n\nBest",
+  "lean": "theorem main : ∀ (n : ℕ) (d : Fin n → ℝ) (B : Matrix (Fin n) (Fin n) ℝ),\n    B.IsSymm → ∃ (q : Polynomial ℂ) (p : Matrix (Fin n) (Fin n) (Polynomial ℂ)),\n      ∀ t : ℝ, q.eval (t : ℂ) = (pencil d B t).det ∧\n        (q.eval (t : ℂ) ≠ 0 → ∀ i j, (pencil d B t)⁻¹ i j =\n          (p i j).eval (t : ℂ) / q.eval (t : ℂ))",
+  "solution": {
+    "problem_id": "mo-125277",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93645",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:10:25.043179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:34Z"
+}

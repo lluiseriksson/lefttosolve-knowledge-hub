@@ -1,0 +1,36 @@
+{
+  "id": "mo-187801",
+  "title": "Many integral points on quartic models of elliptic curve via differences of squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/187801",
+  "module": "OMAStatements.S_mo_187801",
+  "file": "statements/mo-187801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Pick fourth power free integer $n$ ($p^4$ doesn't divide $n$).\n\nRepresent $n$ as difference of possibly negative integer squares\n$n=v_i^2-u_i^2$.\n\nThe goal is to find quadratic polynomial with integer coefficients\n(possibly square) $f(x)$ maximizing the number of solutions to\n$f(x)=u_i$.\n\nSolutions are integral points on the elliptic curve $n=y^2-f(x)^2$.\n\nUnless one can use the group law and scale rationals (related to fourth\npower free), boundedness is open problem, so I am interested in explicit\nrecords.\n\nIn terms of rank, my current record is $37$ points (not counting\nthe sign of $x$) on $ y^2-(x^2-565215^2)^2=40224510201185827416900$\nof rank $9$.\n\nThis was found by expressing $u_i=u_i'^2-v_i'^2$ and checking for\nthe most common $v_i'$.\n\nAlso, what do heuristic say about this record(s)?",
+  "lean": "theorem main : points.card = 5 ∧ (points.image Prod.fst).card = 5 ∧\n    ∀ p ∈ points, 0 < p.1 ∧ 0 < p.2 ∧ onCurve p",
+  "solution": {
+    "problem_id": "mo-187801",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210375",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.355969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.04978",
+  "title": "On the Quadratic Structure of Torsors over Affine Group Schemes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.04978",
+  "module": "OMAStatements.S_arxiv_2509_04978",
+  "file": "statements/arxiv-2509.04978.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.04978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, numerous examples lead us to conjecture that Swan's result extends to all Hopf $R$-orders in $K[G]$, i.e.\n\nLet $\\mathcal{G}=\\mathrm{Spec}(A)$ be a finite and flat group scheme over the ring of algebraic integers $R$ of a number field $K$ and suppose that the generic fiber of $\\mathcal{G}$ is the constant group scheme over $K$ for a finite group $G$. Then the $R$-dual $A^D$of $A$ identifies as a Hopf $R$-order in the group algebra $K[G]$. If $B$ is a principal homogeneous space for $A$, then it is known that $B$ is a locally free $A^D$-module. By multiplying the trace form of $B_K/K$ by a certain scalar we obtain a $G$-invariant form $Tr'_B$ which provides a non-degenerate $R$-form on $B$. If $G$ has odd order, we show that the $G$-forms $(B, Tr'_B)$ and $(A, Tr'_A)$ are locally isomorphic and we study the question of when they are globally isomorphic. Suppose now that $K$ is a finite extension of $\\mathbb Q_p$ with valuation ring $R$. In the course of our study we are led to consider the extension of scalars map $\\varphi_K: G_0(A^D)\\rightarrow G_0(A^D_K)=G_0(K[G])$. When $A^D$ is the group ring $R[G]$, Swan showed that $\\varphi_K$ is an isomorphism. Jensen and Larson proved that $\\varphi_K$ is also an isomorphism for any Hopf $R$-order $A^D$ of $K[G]$ when $G$ is abelian and $K$ is large enough. Here we prove that …",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] [Algebra K B] [Module.Finite K B]\n    [Nontrivial B] [MulSemiringAction G B]\n    (split : B ⊗[K] B ≃ₐ[B] (G → B)),\n    (∀ (z : B) (g : G), split (1 ⊗ₜ[K] z) g = g • z) →\n    ∀ x : B,\n    (∀ h : G, resolvent (h • x) = MonoidAlgebra.of B G h * resolvent x) ∧\n    resolvent x * reverseIndices (resolvent x) =\n      groupAlgebraElement (fun g : G => algebraMap K B (Algebra.trace K B (x * (g • x))))",
+  "solution": {
+    "problem_id": "arxiv-2509.04978",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208638",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:04.681337+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:28Z"
+}

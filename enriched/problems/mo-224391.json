@@ -1,0 +1,36 @@
+{
+  "id": "mo-224391",
+  "title": "A Graph-Theory Related Question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/224391",
+  "module": "OMAStatements.S_mo_224391",
+  "file": "statements/mo-224391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a positive integer and partition a grid of $4n$ by $4n$ unit squares into $4n^2$ squares of sidelength $2$. (The squares with sidelength $2$ have all of their sides on the gridlines of the $4n$ by $4n$ grid.) What's the minimum number of unit squares that can be shaded such that every square of sidelength $2$ has at least one shaded square, and there exists a path between any two shaded squares going from shaded squares to adjacent shaded squares? (Two squares are adjacent of they share a side.)\n\nI think the answer is $6n^2-2$. I got it by partitioning the $4n$ by $4n$ unit squares into $n^2$ squares of sidelength $4$, shading in the four center unit squares of each sidelength $4$ square (so that every square with sidelength $2$ has at least one shaded square), and connecting the shaded squares to another. There are $4n^2$ center unit squares, and a connection between any two groups of center squares requires two squares. There are $n^2$ groups of center squares, so for the shaded squares to be connected, we need at least $n^2-1$ connections. (Similar to how a connected graph on $n$ vertices needs at least $n-1$ edges.) Each connection is two squares, so we need to …",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (∃ S, Admissible n S ∧ S.card = 6 * n ^ 2 - 2) ∧\n    ∀ S, Admissible n S → 6 * n ^ 2 - 2 ≤ S.card",
+  "solution": {
+    "problem_id": "mo-224391",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210284",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:34.672256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:37Z"
+}

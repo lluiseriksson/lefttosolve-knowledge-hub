@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T16:37:47Z` (Cycle #334).
+Updated `2026-12-06T16:49:09Z` (Cycle #335).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -74,7 +74,7 @@ Updated `2026-12-06T16:37:47Z` (Cycle #334).
 - **`arxiv-2402.01471`**: `71` steps solved in last 24h (`72` total solved steps)
 - **`arxiv-2608.04760`**: `59` steps solved in last 24h (`59` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
-- **`Erdos19.erdos_19`**: `28` steps solved in last 24h (`38` total solved steps)
+- **`Erdos19.erdos_19`**: `29` steps solved in last 24h (`39` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `14` steps solved in last 24h (`332` total solved steps)
 - **`Erdos107.erdos_107`**: `13` steps solved in last 24h (`23` total solved steps)
 - **`Erdos99.erdos_99`**: `8` steps solved in last 24h (`10` total solved steps)
@@ -84,6 +84,7 @@ Updated `2026-12-06T16:37:47Z` (Cycle #334).
 - **`Green14.W_3_15`**: `7` steps solved in last 24h (`55` total solved steps)
 - **`Green14.W_3_19`**: `6` steps solved in last 24h (`11` total solved steps)
 - **`riemannZeta.distinct_prop_lt`**: `6` steps solved in last 24h (`16` total solved steps)
+- **`LatinSquare.growthRateZn`**: `5` steps solved in last 24h (`6` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `5` steps solved in last 24h (`47` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `5` steps solved in last 24h (`136` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `5` steps solved in last 24h (`134` total solved steps)
@@ -93,7 +94,6 @@ Updated `2026-12-06T16:37:47Z` (Cycle #334).
 - **`mo-258842`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`arxiv-2201.09556`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`mo-190458`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`oeis-a287164`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`Bugeaud61.problem_10_61`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`oeis-a006946`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`Erdos13.erdos_13.variants.general`**: `3` steps solved in last 24h (`13` total solved steps)
+- **`oeis-a287164`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`oeis-a006946`**: `3` steps solved in last 24h (`4` total solved steps)

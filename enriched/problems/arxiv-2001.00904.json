@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.00904",
+  "title": "Optimization of Mean-field Spin Glasses",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.00904",
+  "module": "OMAStatements.S_arxiv_2001_00904",
+  "file": "statements/arxiv-2001.00904.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.00904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here we ask whether a near optimal configuration ${\\boldsymbol σ}$ can be computed in polynomial time.\n\nMean-field spin glasses are families of random energy functions (Hamiltonians) on high-dimensional product spaces. In this paper we consider the case of Ising mixed $p$-spin models, namely Hamiltonians $H_N:Σ_N\\to {\\mathbb R}$ on the Hamming hypercube $Σ_N = \\{\\pm 1\\}^N$, which are defined by the property that $\\{H_N({\\boldsymbol σ})\\}_{{\\boldsymbol σ}\\in Σ_N}$ is a centered Gaussian process with covariance ${\\mathbb E}\\{H_N({\\boldsymbol σ}_1)H_N({\\boldsymbol σ}_2)\\}$ depending only on the scalar product $\\langle {\\boldsymbol σ}_1,{\\boldsymbol σ}_2\\rangle$. The asymptotic value of the optimum $\\max_{{\\boldsymbol σ}\\in Σ_N}H_N({\\boldsymbol σ})$ was characterized in terms of a variational principle known as the Parisi formula, first proved by Talagrand and, in a more general setting, by Panchenko. The structure of superlevel sets is extremely rich and has been studied by a number of authors. Here we ask whether a near optimal configuration ${\\boldsymbol σ}$ can be computed in polynomial time. We develop a message passing algorithm whose complexity per-iteration is of the same order as the complexity of evaluating the gradient of $H_N$, and characterize the typical energy value it achieves. When the $p$-spin model $H_N$ …",
+  "lean": "theorem main :\n    ∀ (γ : ℝ → ℝ),\n      (∀ x ∈ Ico (0 : ℝ) 1, ContinuousWithinAt γ (Ici x) x) →\n      ∃ (A : Set ℝ) (_ : Countable A) (J : A → Set ℝ),\n        (Pairwise fun i j => Disjoint (J i) (J j)) ∧\n        (∀ i, ∃ a b : ℝ, a < b ∧ (J i = Ioo a b ∨ J i = Ico a b)) ∧\n        {x ∈ Ico (0 : ℝ) 1 | 0 < γ x} = ⋃ i, J i",
+  "solution": {
+    "problem_id": "arxiv-2001.00904",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210699",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:34:35.360983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:45Z"
+}

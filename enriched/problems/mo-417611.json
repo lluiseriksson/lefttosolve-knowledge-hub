@@ -1,0 +1,36 @@
+{
+  "id": "mo-417611",
+  "title": "Better solution for an evaluation over a fully connected, symmetric tensor network graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/417611",
+  "module": "OMAStatements.S_mo_417611",
+  "file": "statements/mo-417611.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417611.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a somewhat nice approach to the following symmetric network evaluation problem. However, since the result is a possibly elaborate combinatorial problem, that I can not yet solve (edit: which however has been answered now!), I am wondering if there may be an easier solution.\n\nProblem:\n\nLet $G = (V,E)$, $V = \\{1,\\ldots,d\\}$, be the fully connected graph with $d$ vertices, whereby each the number of edges in $E_v = \\{ \\{v,w\\} \\mid v \\neq w \\in V \\} \\subset E$ is $|E_v| = d - 1$.\n\nWe want to evaluate\n$$ x = \\sum_{i_e \\ : \\ e \\in E } \\ \\prod_{v \\in V} \\ T(\\{i_e\\}_{e \\in E_v}), \\quad T(a_1,\\ldots,a_{d-1}) := \\sum_{j = 1}^{d-1} a_j$$\nwhere each the range of the indices is $i_e = 1,\\ldots,r$ for a fixed $r \\in \\mathbb{N}$. There is also interest in more complicated functions (or tensors) $T$, that is, for approaches that might work more generally, but this is not explicitly considered in the following.\n\nSolution:\n\nLet $m_j$ for $j = 1,\\ldots,(d-1)^d$ be the monomials of order $d$ that appear in the polynomial\n$$p := \\prod_{v \\in V} \\ \\sum_{e \\in E_v} i_e \\in \\mathbb{R}([i_e]_{e \\in E}).$$\nThus, we have $x = \\sum_{i_e \\ : \\ e \\in E } p = \\sum_{i_e \\ : \\ e \\in E } \\sum_{j = …",
+  "lean": "theorem main : ∀ d r : ℕ,\n    (∑ x : Edge d → Fin r, ∏ v : Fin d, ∑ e : Incident v, ((x e.val).val + 1 : ℚ)) =\n    ∑ h : Edge d → Bool,\n      (∏ e, if h e then weight r else (r : ℚ) - weight r) *\n      ∏ v : Fin d, ∑ e : Incident v, (if h e.val then node r else 0)",
+  "solution": {
+    "problem_id": "mo-417611",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92759",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:17:08.581024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:23Z"
+}

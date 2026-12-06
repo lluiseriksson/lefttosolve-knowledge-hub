@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.00227",
+  "title": "New hyperfinite subfactors with infinite depth",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.00227",
+  "module": "OMAStatements.S_arxiv_2509_00227",
+  "file": "statements/arxiv-2509.00227.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.00227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our work leads to the conjecture that every Jones index $>4$ of an irreducible, hyperfinite (finite depth) subfactor can be realized by one with TLJ standard invariant.\n\nWe construct new hyperfinite subfactors with Temperley-Lieb-Jones (TLJ) standard invariant and Jones indices between $4$ and $3 + \\sqrt{5}$. Our subfactors occur at all indices between $4$ and $5$ at which finite depth, hyperfinite subfactors exist. The presence of hyperfinite subfactors with TLJ standard invariant, and hence of infinite depth, at these special indices comes as a surprise. In particular, we obtain the first example of a hyperfinite subfactor with ``trivial'' (i.e. TLJ) standard invariant and integer index $>4$, namely with index $5$. This is achieved by constructing explicit families of nondegenerate commuting squares of multi-matrix algebras based on exotic inclusion graphs with appropriate norms. We employ our graph planar algebra embedding theorem [BC25], a result of Kawahigashi [Kaw23] and other techniques to determine that the resulting commuting square subfactors have indeed TLJ standard invariant. We also show the existence of a hyperfinite subfactor with trivial standard invariant and index $3 + \\sqrt{5}$. It is interesting that this index features at least two distinct infinite depth, irreducible hyperfinite subfactors and several …",
+  "lean": "theorem main : ∀ (m n : ℕ) (G : Matrix (Fin m) (Fin n) ℕ),\n    Set.Finite {x : Σ q : ℕ, Matrix (Fin m) (Fin q) ℕ × Matrix (Fin q) (Fin n) ℕ |\n      x.2.1 * x.2.2 = G ∧ NoIsolatedVertices x.2.1 ∧ NoIsolatedVertices x.2.2}",
+  "solution": {
+    "problem_id": "arxiv-2509.00227",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210651",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:34:34.42117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:54Z"
+}

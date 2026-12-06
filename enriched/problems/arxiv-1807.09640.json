@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1807.09640",
+  "title": "Root Systems and Quotients of Deformations of Simple Singularities",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1807.09640",
+  "module": "OMAStatements.S_arxiv_1807_09640",
+  "file": "statements/arxiv-1807.09640.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1807.09640.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture for the types of singular configurations in terms of sub-root systems of a root system of type $X$.\n\nIn this article we study quotients of deformations of simple singularities, and attempt to characterize them in terms of subsystems of simple root systems. The quotient of a semiuniversal deformation of a simple singularity of inhomogeneous type $B_r$ ($r \\geq 2$), $C_r$ ($r \\geq 3$), $F_4$ or $G_2$ by the natural symmetry of the associated Dynkin diagram is a deformation of a simple singularity of homogeneous type $X = D_s$, $E_6$ or $E_7$, but not semiuniversal anymore. Therefore not all subdiagrams of $X$ appear as singular configurations of the fibers of the deformation. We propose a conjecture for the types of singular configurations in terms of sub-root systems of a root system of type $X$. The conjecture is then proved for the types $B_2$, $B_3$, $C_3$, $F_4$ and $G_2$.",
+  "lean": "theorem main : Function.LeftInverse inverseBaseChange baseChange ∧\n    Set.range baseChange = Set.range restrictedQuotient",
+  "solution": {
+    "problem_id": "arxiv-1807.09640",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210693",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T16:34:34.21535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:47Z"
+}

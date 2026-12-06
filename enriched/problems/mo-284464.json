@@ -1,0 +1,36 @@
+{
+  "id": "mo-284464",
+  "title": "Tensor product and direct product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/284464",
+  "module": "OMAStatements.S_mo_284464",
+  "file": "statements/mo-284464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring, let $M$ be an $R$-module, and let $(N_i)_{i\\in I}$ be a family of $R$-modules. There is a canonical morphism of $R$-modules $$\\varepsilon\\colon M\\otimes_R\\bigl(\\prod_{i\\in I}N_i\\bigr)\\rightarrow\\prod_{i\\in I}(M\\otimes_RN_i).$$ It is known that this morphism need neither be a monomorphism nor an epimorphism. On the positive side, we know that it is an epimorphism for every family $(N_i)_{i\\in I}$ if and only if $M$ is of finite type, that it is an isomorphism for every family $(N_i)_{i\\in I}$ if and only if $M$ is of finite presentation, and that it is a monomorphism for every $(N_i)_{i\\in I}$ if and only if $M$ is Mittag-Leffler.\n\nI am interested in $\\varepsilon$ being a monomorphism not for every family $(N_i)_{i\\in I}$, but only for constant families, i.e., in $$\\varepsilon\\colon M\\otimes_R(N^\\kappa)\\rightarrow(M\\otimes_RN)^\\kappa$$ being a monomorphism for any (or just some) (infinite) cardinal $\\kappa$ and any (or just some) $R$-module $N$.\n\n Are there any results known about this problem?\n\n(I am mostly interested in case $M$ is a commutative $R$-algebra, so that $M\\otimes_R\\bullet$ is extension of scalars.)",
+  "lean": "theorem main : ∀ (R M I : Type) [CommRing R] [AddCommGroup M] [Module R M],\n    (∀ (P : Type) [AddCommGroup P] [Module R P],\n      Function.Injective (comparison (R := R) (M := M) (fun _ : I => P))) ↔\n    (∀ (N : I → Type) [∀ i, AddCommGroup (N i)] [∀ i, Module R (N i)],\n      Function.Injective (comparison (R := R) (M := M) N))",
+  "solution": {
+    "problem_id": "mo-284464",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93478",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:00:27.1172+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:34Z"
+}

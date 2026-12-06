@@ -1,0 +1,36 @@
+{
+  "id": "mo-133751",
+  "title": "minimize a cost function with matrix traces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133751",
+  "module": "OMAStatements.S_mo_133751",
+  "file": "statements/mo-133751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi, I have a cost function of the form\n\n$$F(X) = \\operatorname{tr}(X'AX)+\\operatorname{tr}(X'B),\\quad\\textrm{ s.t. }X'X=I.$$\n\n$X$ is a $m\\times n$ matrix, ($m>n$), with orthonormal columns. $A$ is symmetric $m\\times m$, not necessary positive definite. $B$ is of size $m\\times n$. \n\n• Is global minimum for this problem guaranteed?\n\n• Regardless of the existence of the global minimum, is there any efficient algorithm to solve for a even local minimizer? Or any closed form solutions?\n\nThanks!",
+  "lean": "theorem main : ∀ (m n : ℕ), n < m →\n    ∀ (A : Matrix (Fin m) (Fin m) ℝ) (B : Matrix (Fin m) (Fin n) ℝ), A.IsSymm →\n    ∃ X : Matrix (Fin m) (Fin n) ℝ, X.transpose * X = 1 ∧\n      ∀ Y : Matrix (Fin m) (Fin n) ℝ, Y.transpose * Y = 1 →\n        (X.transpose * A * X).trace + (X.transpose * B).trace ≤\n          (Y.transpose * A * Y).trace + (Y.transpose * B).trace",
+  "solution": {
+    "problem_id": "mo-133751",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93003",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:05.079975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:37Z"
+}

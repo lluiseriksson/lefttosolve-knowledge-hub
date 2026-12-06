@@ -1,0 +1,36 @@
+{
+  "id": "mo-408150",
+  "title": "3-uniform tetrahedron-free hypergraph on seven vertices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408150",
+  "module": "OMAStatements.S_mo_408150",
+  "file": "statements/mo-408150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My problem concerns 3-uniform hypergraphs. Let $f(n)$ be the maximal number of edges in a 3-uniform hypergraph such that no four edges form a \"tetrahedron\", i.e., four edges that join the same four digits (the pattern $123, 124, 134, 234$).\n\nTrivially, $f(3)=1$, and $f(4)=3$ (all edges but one so as to not contain the full tetrahedron).\n\nA bound for $f(n)$ can be obtained by counting the number of times each edge must appear in the n sub-hypergraphs on $n-1$ vertices. There are $n$ of these, which contain at most $f(n-1)$ edges each. But each edge is being counted in $n-3$ of these sub-hypergraphs (all except the ones that miss out one of the three vertices it joins). Therefore, we have the equation: $(n-3)f(n)\\leq nf(n-1)$.\n\n$2f(5) \\leq 5f(4)=15, $ so $f(5)\\leq 7$, which can be obtained.\n\n$3f(6) \\leq 6f(5)=42, $ so $f(6)\\leq 14$, which again can be obtained.\n\n$4f(7) \\leq 7f(6)=98, $ so $f(7)\\leq 24$. 23 edges on 7 vertices can be achieved, and I have verified computationally that this is optimal. However I'm not satisfied with this, which brings me to my question:\n\nIs there a human proof that every 3-uniform hypergraph with 7 vertices and 24 edges contains a tetrahedron?\n\nEDIT: I …",
+  "lean": "theorem main : ∀ H : Hypergraph (Fin 7), H.vertexSet = Set.univ →\n    H.edgeSet.encard = 24 → (∀ e ∈ H.edgeSet, e.encard = 3) →\n    ∃ Q : Set (Fin 7), Q.encard = 4 ∧ Q ⊆ H.vertexSet ∧\n      ∀ e ⊆ Q, e.encard = 3 → e ∈ H.edgeSet",
+  "solution": {
+    "problem_id": "mo-408150",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93469",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:00:06.388047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:35Z"
+}

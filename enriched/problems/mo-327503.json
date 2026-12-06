@@ -1,0 +1,36 @@
+{
+  "id": "mo-327503",
+  "title": "Jordan decomposition of a block matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/327503",
+  "module": "OMAStatements.S_mo_327503",
+  "file": "statements/mo-327503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $A$ is a block matrix of the form:\n\n$$A=\\left[\\begin{array}{cccc}\nA_{11}&A_{12}&\\ldots&A_{1n}\\\\\nA_{21}&A_{22}&\\ldots&A_{2n}\\\\\n\\vdots&\\vdots&\\ddots&\\vdots\\\\\nA_{n1}&A_{n2}&\\ldots&A_{nn}\\\\\n\\end{array}\\right]$$\n\nand let $A^e$ denote an extended version of $A$ given by:\n\n$$A^e=\\left[\\begin{array}{cccccccc}\nA_{11}&0&A_{12}&0&\\ldots&A_{1n}&0\\\\\n0&(A_{11}^*)^\\top&0&(A_{12}^*)^\\top&\\ldots&0&(A_{1n}^*)^\\top\\\\\nA_{21}&0&A_{22}&0&\\ldots&A_{2n}&0\\\\\n0&(A_{21}^*)^\\top&0&(A_{22}^*)^\\top&\\ldots&0&(A_{2n}^*)^\\top\\\\\n\\vdots&\\vdots&\\vdots&\\vdots&\\ddots&\\vdots&\\vdots\\\\\nA_{n1}&0&A_{n2}&0&\\ldots&A_{nn}&0\\\\\n0&(A_{n1}^*)^\\top&0&(A_{n2}^*)^\\top&\\ldots&0&(A_{nn}^*)^\\top\\\\\n\\end{array}\\right]$$\n\nwhere $A_{ij}^*$ is the conjugate transpose of the block $A_{ij}$ and $(\\cdot)^\\top$ is the transpose operation. \n\nIf $VJV^{-1}$ is the Jordan canonical decomposition of $A$ and $V_eJ_eV^{-1}_e$ is the Jordan canonical decomposition of $A^e$, can we find a relation between the Jordan blocks $J$ and $J_e$ (and $V$ and $V_e$)?",
+  "lean": "theorem main : ∀ (n m : ℕ) (sizes : Fin n → ℕ) (lengths : Fin m → ℕ)\n    (ev : Fin m → ℂ) (A : Matrix (BlockIndex sizes) (BlockIndex sizes) ℂ)\n    (V : Matrix (BlockIndex sizes) (BlockIndex lengths) ℂ)\n    (W : Matrix (BlockIndex lengths) (BlockIndex sizes) ℂ),\n    V * W = 1 → W * V = 1 → A = V * jordan lengths ev * W →\n    let e := regroup sizes\n    let r := Equiv.refl (BlockIndex lengths ⊕ BlockIndex lengths)\n    let Ae := (paired A).submatrix e e\n    let Ve := (paired V).submatrix e r\n    let We := (paired W).submatrix r e\n    let Je := Matrix.fromBlocks (jordan lengths ev) 0 0\n      (jordan lengths (fun i => star (ev i)))\n    Ve * We = 1 ∧ We * Ve = 1 ∧ Ae = Ve * Je * We",
+  "solution": {
+    "problem_id": "mo-327503",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92572",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:09:17.278677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:48:26Z"
+}
