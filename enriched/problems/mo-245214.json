@@ -1,0 +1,37 @@
+{
+  "id": "mo-245214",
+  "title": "Limit of stochastic subsequence of stationary ergodic sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/245214",
+  "module": "OMAStatements.S_mo_245214",
+  "file": "statements/mo-245214.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{X_k\\}_{k\\in\\mathbb{N}}$ be a stationary ergodic sequence on a probability space $(\\Omega,\\mathcal{F},P)$ with shift $T$. Also, let $\\{v_k\\}_{k\\in\\mathbb{N}}$ be a sequence of random variables in $\\mathbb{N}$ such that $v_k$ is a function of $X_1,\\ldots,X_{v_k-1}$ and $v_k>v_{k-1}$. Suppose $A\\in\\mathcal{F}$ is an event with $P(A)>0$. \n\n I am trying to investigate the quantity\n $$\n\\limsup_{k\\rightarrow\\infty}P(T^{v_k}A),\n$$\n and specifically whether extra assumptions are needed to ensure this quantity is nonzero. \n\nIn the case that $\\{X_k\\}_{k\\in\\mathbb{N}}$ is iid one can use\n\\begin{align}\nP(T^{v_k}A) = \\sum_{\\ell=1}^{k}P(T^{v_k}A\\mid v_k = \\ell)P(v_k=\\ell) \n\\stackrel{!}{=} \\sum_{\\ell=1}^{k}P(T^{\\ell}A)P(v_k=\\ell) \n= P(A) > 0,\n\\end{align}\nhowever with only the SE assumption I am stuck, since the conditioning on $v_k=\\ell$ cannot be ignored at !. An alternative approach I am thinking of is using some form of LLN to get \n$$\n\\lim_{n\\rightarrow\\infty}\\frac{1}{n}\\sum_{k=1}^{n} 1_{\\{T^{v_k}A\\}} = P(A) > 0,\n$$\nwhich would imply that the limsup is nonzero. However, this does not necessarily seem to hold. I am quite unexperienced at working with stationary ergodic sequences, any …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (T : Ω → Ω) (E : Type) [MeasurableSpace E] (X : ℕ → Ω → E) (v : ℕ → Ω → ℕ)\n      (A : Set Ω),\n      Ergodic T P →\n      (∀ k, Measurable (X k)) →\n      (∀ k ω, X (k + 1) ω = X k (T ω)) →\n      (∀ k, Measurable (v k)) →\n      (∀ k ω, 1 ≤ v k ω) →\n      (∀ k ω, v k ω < v (k + 1) ω) →\n      (∀ k ω ω', (∀ i, 1 ≤ i → i < v k ω → X i ω = X i ω') → v k ω' = v k ω) →\n      MeasurableSet A →\n      0 < P A →\n      0 < Filter.limsup (fun k => P {ω | T^[v k ω] ω ∈ A}) Filter.atTop",
+  "solution": {
+    "problem_id": "mo-245214",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207254",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:21.359485+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:25:11Z"
+}

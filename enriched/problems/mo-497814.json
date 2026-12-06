@@ -1,0 +1,37 @@
+{
+  "id": "mo-497814",
+  "title": "Is the last index in the “length $k$” part of the Adem expansion of $Sq^nSq^I$ with $|I| = k$ greater or equal than $i_k$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/497814",
+  "module": "OMAStatements.S_mo_497814",
+  "file": "statements/mo-497814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following question about the Steenrod algebra.\n\nLet $I=(i_1,\\dots,i_k)$ be an admissible sequence of length $k$ and write $Sq^I=Sq^{i_1}\\cdots Sq^{i_k}$.\n\nFor any $n$ the Adem relations give $\nSq^n\\,Sq^I\n=\\;\\bigl[\\text{length }k\\text{ terms}\\bigr]\n\\;+\\;\n\\bigl[\\text{length }k+1\\text{ terms}\\bigr]$.\n\nQuestion. Must every $Sq^{j_1}\\cdots Sq^{j_k}$ in the [length $k$ terms] satisfy $j_k \\ge i_k$?\n\nThe case $k = 1$ is true and easy to prove. An example for $k = 2$ is $I = (13, 4)$ and $n = 6$ which gives $Sq^6Sq^{13}Sq^4 = Sq^{16}Sq^7 + Sq^{17}Sq^6 + Sq^{17}Sq^5Sq^1$. The [length $2$ term] ends with $Sq^7$ and $Sq^6$, which are both $\\geq 4$.",
+  "lean": "theorem main : ∀ (n : ℕ) (I : List ℕ) (support : Finset (List ℕ)),\n    I ≠ [] → Admissible I → (∀ J ∈ support, Admissible J) →\n    Sq n * sqWord I - (∑ J ∈ support, sqWord J) ∈ ademIdeal →\n    ∀ J ∈ support, J.length = I.length →\n      I.getLast?.getD 0 ≤ J.getLast?.getD 0",
+  "solution": {
+    "problem_id": "mo-497814",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210531",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:25:13Z"
+}

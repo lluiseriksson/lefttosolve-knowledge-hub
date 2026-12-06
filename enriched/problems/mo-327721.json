@@ -1,0 +1,36 @@
+{
+  "id": "mo-327721",
+  "title": "A complex limit cycle not intersecting the real plane(2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/327721",
+  "module": "OMAStatements.S_mo_327721",
+  "file": "statements/mo-327721.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327721.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by this question and the counter example provided in its answer we ask:\n\n Is there a polynomial vector field on $\\mathbb{R}^2$ such that after complexification of the equation, the corresponding singular holomorphic foliation of $\\mathbb{C}^2$ possess a regular complex leaf $L$ whose holonomy is nontrivial and $L$ does not intersect the real part of $\\mathbb{C}^2$? That is $L$ does not intersect $\\{(z,w)\\in \\mathbb{C}^2 \\mid im(z)=im (w)=0\\}$.\n\nNote: The counter example in the above linked post shows that this situation can occur if the coefficient of polynomial vector field are complex. But what about if the coefficients are real?",
+  "lean": "theorem main :\n  let V : ℂ × ℂ → ℂ × ℂ := fun p => (p.1^2+1,p.2)\n  let L : Set (ℂ × ℂ) := {p | p.1 = Complex.I ∧ p.2 ≠ 0}\n  let c : ℂ := 2 * Real.pi * Complex.I\n  (V (Complex.I,0) = 0) ∧\n  Set.range (fun s : ℂ => (Complex.I, Complex.exp s)) = L ∧\n  (∀ s : ℂ, HasDerivAt (fun _ : ℂ => Complex.I) (V (Complex.I, Complex.exp s)).1 s ∧\n    HasDerivAt Complex.exp (V (Complex.I, Complex.exp s)).2 s) ∧\n  (∀ p ∈ L, V p ≠ 0 ∧ ¬(p.1.im = 0 ∧ p.2.im = 0)) ∧\n  chart 0 = Complex.I ∧ HasDerivAt chart (2*Complex.I) 0 ∧\n  ∃ (Z W : ℂ → ℂ → ℂ) (k : ℂ), ‖k‖ < 1 ∧ k ≠ 0 ∧\n    ∀ u : ℂ, ‖u‖ < 1 →\n      Z u 0 = chart u ∧ W u 0 = 1 ∧ Z u 1 = chart (k*u) ∧ W u 1 = 1 ∧\n      (u ≠ 0 → Z u 1 ≠ Z u 0) ∧\n      ∀ t : ℝ, t ∈ Set.Icc 0 1 → W u t = Complex.exp (c*t) ∧\n        (u = 0 → Z u t = Complex.I) ∧\n        HasDerivAt (Z u) (c * (V (Z u t,W u t)).1) (t : ℂ) ∧\n        HasDerivAt (W u) (c * (V (Z u t,W u t)).2) (t : ℂ)",
+  "solution": {
+    "problem_id": "mo-327721",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205086",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:21.368065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:25:09Z"
+}

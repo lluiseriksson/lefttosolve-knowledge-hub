@@ -1,0 +1,37 @@
+{
+  "id": "mo-249702",
+  "title": "Universal chord theorem for curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249702",
+  "module": "OMAStatements.S_mo_249702",
+  "file": "statements/mo-249702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathrm{\\gamma} : [0,1] \\to \\mathbb{R}^2$ be a piecewise smooth, simple plane curve.\n\n Assume $\\gamma(0) = (0,0)$, $\\gamma(1) = (1,0)$ and that the slope of the tangent is not $0$ wherever it's defined.\n\n The chord set of $\\gamma$ is defined as\n\n $ \\{ \\delta \\ge 0 | \\ \\exists t_1, t_2: \\ \\gamma(t_2) - \\gamma(t_1) = (\\delta,0) \\}$.\n\n What can be said of the chord set? I'm particularly interested in its accumulation points.\n\nIn the case of $\\gamma$ being the graph of a continuous function (having the same value on 0 and 1), the chord set has been studied: \n\n• Levy(1934) showed that the set $\\{ \\frac{1}{n}, n \\in \\mathbb{N}\\}$ is the maximal chord set common to all the continuous functions (so-called universal chord theorem).\n\n• For any $\\delta \\in ]0,1[$, and $f$ continuous function, either $\\delta$ is a chord, or $f$ has two distinct chords of length $1-\\delta$ (this should have an accessible proof).\n\nIs there any known result in the more general case of (the range of) $\\gamma$ not being the graph of a function?",
+  "lean": "theorem main :\n    ∀ (γ : ℝ → ℝ × ℝ), ContinuousOn γ (Icc 0 1) → InjOn γ (Icc 0 1) →\n      γ 0 = (0, 0) → γ 1 = (1, 0) →\n      let chords := {d : ℝ | 0 ≤ d ∧ ∃ s ∈ Icc (0 : ℝ) 1,\n        ∃ t ∈ Icc (0 : ℝ) 1, γ t - γ s = (d, 0)}\n      IsCompact chords ∧ 1 ∈ chords ∧ 0 ∈ closure (chords \\ {0})",
+  "solution": {
+    "problem_id": "mo-249702",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209636",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:22.184367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:25:03Z"
+}

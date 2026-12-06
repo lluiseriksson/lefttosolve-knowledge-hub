@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2108.00531",
+  "title": "Ideals with linear quotients and componentwise polymatroidal ideals",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 38,
+  "ref": "https://arxiv.org/abs/2108.00531",
+  "module": "OMAStatements.S_arxiv_2108_00531",
+  "file": "statements/arxiv-2108.00531.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2108.00531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the converse of this statement is an open question.\n\nIf $I$ is a monomial ideal with linear quotients, then it has componentwise linear quotients. However, the converse of this statement is an open question. In this paper, we provide two classes of ideals for which the converse of this statement holds. First class is the componentwise polymatroidal ideals in $K[x,y]$ and the second one is the componentwise polymatroidal ideals with strong exchange property.",
+  "lean": "theorem main : ∀ (n : ℕ) (K : Type) [Field K] (I : Ideal (MvPolynomial (Fin n) K)),\n    IsMonomialIdeal I →\n    (IsComponentwisePolymatroidal I ↔\n      ∀ u v : Fin n →₀ ℕ, monomial u (1 : K) ∈ I → monomial v (1 : K) ∈ I →\n        ∑ i, u i ≤ ∑ i, v i → ¬ u ≤ v →\n        ∀ i, u i < v i → ∃ j, v j < u j ∧\n          monomial (v - Finsupp.single i 1 + Finsupp.single j 1) (1 : K) ∈ I)",
+  "solution": {
+    "problem_id": "arxiv-2108.00531",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96041",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-06T19:08:04.731058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:24:53Z"
+}

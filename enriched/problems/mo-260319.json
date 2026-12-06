@@ -1,0 +1,36 @@
+{
+  "id": "mo-260319",
+  "title": "Vertex cutsets of a graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/260319",
+  "module": "OMAStatements.S_mo_260319",
+  "file": "statements/mo-260319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a graph with vertex set $[n]$. I say that a subset $S \\subset [n]$ is a cut set of $G$ if $c(S \\setminus \\{i\\})<c(S)$ for every $i \\in S$, where $c(S)$ denotes the number of connected components of $G[[n] \\setminus S]$ (the subgraph induced in $G$ by $[n] \\setminus S$). I assume that the empty set is a cut set of any graph.\n\nIs something known about cut sets of a graph (maybe under a different name)? If so, what are good references for this?\n\nIf I require that $G$ is bipartite and for every cut set $S$ of $G$, $c(S)=card(S)+1$, is it true that the intersection of any two cut sets is again a cut set?\n\nI know that the answer to the last question is negative if $G$ is not bipartite or the other condition does not hold.\n\nThanks!",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∀ G : SimpleGraph (Fin n), G.Colorable 2 →\n      (∀ S : Finset (Fin n), IsCutSet G S → c G S = S.card + 1) →\n      ∀ S T : Finset (Fin n), IsCutSet G S → IsCutSet G T → IsCutSet G (S ∩ T)",
+  "solution": {
+    "problem_id": "mo-260319",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96052",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T19:08:09.702589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:24:51Z"
+}
