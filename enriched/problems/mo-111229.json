@@ -1,0 +1,36 @@
+{
+  "id": "mo-111229",
+  "title": "Measure of the boundary of the exceptional sets in the Egorov's theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/111229",
+  "module": "OMAStatements.S_mo_111229",
+  "file": "statements/mo-111229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E\\subset\\mathbb{R}^n$ be an open set with a zero-measure boundary. Let $f_k$ be a sequence of functions on $E$ such that $f_k\\rightharpoonup f$ weakly in $H^1(E)$ and $f_k\\to f$ a.e. on $E$ (but $(f_k)$ is not pointwise a.e. bounded). \n\nBy the Egorov's theorem, for any $\\varepsilon>0$ there is a closed set $A_{\\varepsilon}\\subset E$ such that $m(E-A_{\\varepsilon})\\leq\\varepsilon$ and $f_k\\to f$ uniformly on $A_{\\varepsilon}$ ($m$ is the Lebesgue measure). \n\nQuestion: does it hold \n\n$m(\\partial (E-A_{\\varepsilon}))=O(g(\\varepsilon))$ when $\\varepsilon\\to0$, where $g(x)\\to0$ as $x\\to0$?\n\nI know that $m(\\partial (E-A_{\\varepsilon}))=0$ if the sets $E-A_{\\varepsilon}$ are Jordan-measurable, but I don't know if these sets are such. Also, I don't know how to use (if anyhow) the fact that $\\nabla f_k$ are uniformly bounded in $L^2(E)$.\n\nThank you for any comments.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (f : ℕ → Ω → ℝ) (g : Ω → ℝ),\n    (∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) →\n    ∀ᵐ x ∂μ, ∃ C : ℝ, ∀ n, |f n x| ≤ C",
+  "solution": {
+    "problem_id": "mo-111229",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210389",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.611367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:36Z"
+}

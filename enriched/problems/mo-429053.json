@@ -1,0 +1,37 @@
+{
+  "id": "mo-429053",
+  "title": "Stable sets for gradient flow of functions with singularities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429053",
+  "module": "OMAStatements.S_mo_429053",
+  "file": "statements/mo-429053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: \\mathbb{R}^n \\to \\mathbb{R}$ be a real-analytic function, and let $F_t$ denote the gradient flow of $f$ with respect to some background metric. Suppose that $df = 0$ at a point $p$. In the situations I am interested in, the critical point will be contained in a critical submanifold $C$ which will be \"generically Morse-Bott\" in the sense that the Hessian in the normal direction will be nondegenerate except on a further submanifold $D \\subset C$; assume $p \\in D$.\n\nWe consider the stable set\n$$\nW^s(p) = \\{x \\in \\mathbb{R}^n \\mid \\lim_{t \\to \\infty}F_t(x) = p\\}.\n$$\nAt a Morse-Bott critical point, this is known to be a smooth manifold of dimension equal to the Morse index, i.e. the number of negative eigenvalues of the Hessian.\n\nI am interested in results which give a description of the stable set when the Hessian is degenerate (and not just in the Morse-Bott case). I am most interested in knowing if there are general structural descriptions (e.g. does the stable set always admit the structure of a stratified space?), and, assuming that ``dimension'' can be defined suitably, in results which tell you what the dimension of the stable set is. I'm having a hard time finding a …",
+  "lean": "theorem main :\n    ForwardExistence ∧\n    GradientIdentity ∧\n    NormalHessian ∧\n    AnalyticPotentials ∧\n    CriticalLocus ∧\n    CompleteStableSets ∧\n    StableDimensions ∧\n    GeneralStableSetStructure ∧\n    ForwardUniqueness",
+  "solution": {
+    "problem_id": "mo-429053",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211634",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:02:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:23Z"
+}

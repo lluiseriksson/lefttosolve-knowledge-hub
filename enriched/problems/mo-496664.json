@@ -1,0 +1,37 @@
+{
+  "id": "mo-496664",
+  "title": "What really is a $-1$ element set and what does it have to do with the bernoulli numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496664",
+  "module": "OMAStatements.S_mo_496664",
+  "file": "statements/mo-496664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a categorification question:\n\nThe sequence of exponential generating functions (indexed by $n$) given by $(e^{x} -1)^n$ allow you to count the number of surjective maps from a $k$ element set to an $n$ element set by looking at the coefficient $\\frac{a_k}{k!} $ in their taylor series.\n\nFor example:\n\n$$(e^x - 1)^2 = x^2 + x^3 + \\frac{7}{12} x^4 + \\frac{1}{4} x^5 ... $$\n\nAnd we find the coefficients $a_k$ as: $2= 2!*1,6 = 3!*1,14 = 4! * \\frac{7}{12}, 30 = 5! * \\frac{1}{4} ... $ and $2,6,14, 30...$ counts the number of surjections of an $n$ element set to a $2$ element set.\n\nThis can be repeated with $n=3$ to see $(e^x - 1)^3$ counts surjections from an $n$ element set to a $3$ element set etc...\n\nNow we turn our attention to the case of $n=-1$ i.e. $\\frac{1}{e^x - 1}$. This is a rather famous function, it is the exponential generating function of the bernoulli numbers and the negative of the \"functional form\" of the Euler Maclaurin formula.\n\n$$ \\frac{1}{e^x - 1} = \\frac{1}{x} - \\frac{1}{2} + \\frac{1}{12} x + \\ ...$$\n\nThere should exist some kind of categorical generalization of the concept of a \"set\", \"surjection\", and \"counting\" s.t. these coefficients multiplied by $k!$, …",
+  "lean": "theorem main : bernoulliPowerSeries ℚ * (PowerSeries.exp ℚ - 1) = PowerSeries.X",
+  "solution": {
+    "problem_id": "mo-496664",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211618",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:02:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:25Z"
+}

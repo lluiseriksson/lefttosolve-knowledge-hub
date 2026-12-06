@@ -1,0 +1,37 @@
+{
+  "id": "mo-200488",
+  "title": "Is Wiener's Tauberian theorem true in Wiener space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200488",
+  "module": "OMAStatements.S_mo_200488",
+  "file": "statements/mo-200488.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200488.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\gamma$ be the standard product Gaussian measure in $\\mathbb{R}^\\infty$, and let $\\mu$ be a finite variation measure, not necessarily positive, such that $\\mu \\ll \\gamma$.\n\nIs the following true?\n\nThe span of the shifts of $\\mu$ by vectors in $\\ell^2$ is dense in total variation in the space of $\\gamma$-absolutely continuous measures iff\n\n$$\\forall c>0: \\inf_{\\Vert \\xi \\Vert_{\\ell^2} \\le c} \\left| \\intop e^{i \\langle x, \\xi \\rangle} \\mu(dx) \\right| > 0$$",
+  "lean": "theorem main : ∀ μ : SignedMeasure X, μ.totalVariation ≪ gamma →\n    (DenseShifts μ ↔ UniformNonvanishing μ)",
+  "solution": {
+    "problem_id": "mo-200488",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210408",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:18.153338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:32Z"
+}

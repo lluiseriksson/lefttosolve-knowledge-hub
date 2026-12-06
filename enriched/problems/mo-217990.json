@@ -1,0 +1,36 @@
+{
+  "id": "mo-217990",
+  "title": "Connection between the p and q Laplacians",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/217990",
+  "module": "OMAStatements.S_mo_217990",
+  "file": "statements/mo-217990.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217990.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm just looking for some quick and dirty intuition(and/or reading material) about the following:\n\nI read that Hodge duality provides a way to interchange the p-Laplacian $ \\Delta_p = \\nabla\\cdot( |\\nabla|^{(p-2)}\\nabla)$ and the q-Laplacian, where $1/p + 1/q = 1$. Can somebody elaborate on how this connection is made or provide a reference? \n\nEdit: I guess I should've mentioned I'm mostly interested in connections related to the spectrum, i.e. can I say something about the spectrum of $\\Delta_p$ based on that of $\\Delta_q$.\n\nEdit2: I should add that I found the reference, but it's out of my field so really I'm looking for someone to 'dumb it down' for me. The answer to this question contains the reference.",
+  "lean": "theorem main :\n    (∀ x, fluxThreeHalves (flux3 x) = x) ∧\n    (∀ y, flux3 (fluxThreeHalves y) = y)",
+  "solution": {
+    "problem_id": "mo-217990",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210380",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.891829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:33Z"
+}

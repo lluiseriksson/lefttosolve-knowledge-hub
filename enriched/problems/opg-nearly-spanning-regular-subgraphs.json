@@ -1,0 +1,53 @@
+{
+  "id": "opg-nearly-spanning-regular-subgraphs",
+  "title": "Nearly spanning regular subgraphs",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 78,
+  "fame": 69,
+  "points": 81,
+  "ref": "https://www.openproblemgarden.org/op/nearly_spanning_regular_subgraphs",
+  "module": "OMAStatements.S_opg_nearly_spanning_regular_subgraphs",
+  "file": "statements/opg-nearly-spanning-regular-subgraphs.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-nearly-spanning-regular-subgraphs.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∀ k : ℕ, 0 < k → ∃ r₀ : ℕ,\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ),\n      r₀ ≤ r → G.IsRegularOfDegree r →\n      ∃ (S : Finset V) (H : SimpleGraph V), H ≤ G ∧\n        (∀ v w, H.Adj v w → v ∈ S) ∧\n        (∀ v ∈ S, Nat.card {w : V // H.Adj v w} = k) ∧\n        (1 - ε) * (Fintype.card V : ℝ) ≤ (S.card : ℝ)",
+  "solution": {
+    "problem_id": "opg-nearly-spanning-regular-subgraphs",
+    "handle": "ChimdinduDenalexOrakwue",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211539",
+    "points": 81,
+    "contributors": null,
+    "created_at": "2026-12-06T19:53:41.727845+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "opg-nearly-spanning-regular-subgraphs.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 40,
+      "statement_preview": "(∀ j : ℕ, 0 < j → ∀ k : ℕ, 0 < k → ∃ r₀ : ℕ,\n      ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ),\n        r₀ ≤ r → G.IsRegularOfDegree r →\n        ∃ (S : Finset V) (H : SimpleGraph V), H ≤ G ∧\n          (∀ v w, H"
+    },
+    {
+      "id": "opg-nearly-spanning-regular-subgraphs.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 40,
+      "statement_preview": "∀ j : ℕ, 0 < j → ∀ k : ℕ, 0 < k → ∃ r₀ : ℕ,\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ),\n      r₀ ≤ r → G.IsRegularOfDegree r →\n      ∃ (S : Finset V) (H : SimpleGraph V), H ≤ G ∧\n        (∀ v w, H.Adj v w "
+    }
+  ],
+  "enriched_utc": "2026-12-06T20:09:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-307176",
+  "title": "Width of symmetric groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307176",
+  "module": "OMAStatements.S_mo_307176",
+  "file": "statements/mo-307176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "MSE crosspost\n\nFor any (finite) group $G$ its length $l(G)$ is the length of maximal chain of proper subgroups (it's known and pretty widely used invariant). But we can also define width function $w_G(k)$ in such fashion: $w_G(k) := \\#\\{H<G: l(H) = k\\}$. Then we can do some adjustments — make it a function $W_G:[0, 1] \\to \\Bbb R$ by setting $W_G(k/l(G)) = w_G(k)$, interpolating linearly and then maybe normalizing by setting integral over $[0, 1]$ to $1$. For example, $W_{\\Bbb Z/n}$ is constant and $W_{\\Bbb (Z/p)^n}$ is $p$-binomial distribution.\n\nSo, my question is\n\n What is limit of $W_{S_n}$ for large $n$ — is there some \"central limit theorem\"? Is it dominated by $W_{Syl_2(S_n)}$? \n\n(Exact length of $S_n$ is known (Cameron-Solomon-Turull, 1989) and asymptotically equal to length of 2-Sylow.)",
+  "lean": "theorem main :\n    (subgroupSets.filter (fun s => s.card = 1)).card = 1 ∧\n    (subgroupSets.filter (fun s => s.card = 2 ∨ s.card = 3)).card = 2",
+  "solution": {
+    "problem_id": "mo-307176",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210415",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:34.22034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:31Z"
+}

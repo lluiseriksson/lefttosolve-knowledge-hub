@@ -1,0 +1,37 @@
+{
+  "id": "mo-207209",
+  "title": "Perturb a given smooth function to a Morse function relative to fixed level sets, which are already fine",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207209",
+  "module": "OMAStatements.S_mo_207209",
+  "file": "statements/mo-207209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was not answered on math.stackexchange.\n\nLet $M$ be a manifold (not necessarily compact) , for the sake of clearness embedded in $\\mathbb{R^n}$ and $f\\colon M\\rightarrow \\mathbb{R}$ a smooth function.\n\nThe theorem of Sard gives us that $$f+\\langle\\ \\cdot\\ ,a\\rangle \\colon M\\rightarrow \\mathbb{R}, \\ x\\mapsto f(x)+a_1x_1+...+a_nx_n$$ is a Morse function for almost all $a\\in\\mathbb{R}^n$.\n\nNow suppose I have a finite set of regular values $c_1,...,c_n$ of $f$, so $f^{-1}(c_1),...,f^{-1}(c_n)$ do not contain critical points. Can I deform $f$ slightly to $\\tilde f$, such that it becomes a Morse function, but the level sets of $c_1,..,c_n$ remain unchanged, i.e. $f^{-1}(c_i)=\\tilde f^{-1}(c_i)$?\n\nThis is somehow a relative version of the density of Morse functions in the space of smooth functions.",
+  "lean": "theorem main : ∀ (f g : ℝ → ℝ) (c x a b : ℝ),\n    HasDerivAt f a x → HasDerivAt g b x → f x = c → a ≠ 0 →\n    (∀ z, c + (f z - c) * Real.exp (g z) = c ↔ f z = c) ∧\n    HasDerivAt (fun z => c + (f z - c) * Real.exp (g z))\n      (a * Real.exp (g x)) x ∧ a * Real.exp (g x) ≠ 0",
+  "solution": {
+    "problem_id": "mo-207209",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210401",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.805957+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:35Z"
+}

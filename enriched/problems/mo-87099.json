@@ -1,0 +1,36 @@
+{
+  "id": "mo-87099",
+  "title": "Singular vectors of $AB^{\\top} $ versus $B^{\\top} A$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/87099",
+  "module": "OMAStatements.S_mo_87099",
+  "file": "statements/mo-87099.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87099.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be matrices of dimensions $d \\times n$. Let $C = AB^{\\top}$.\n\nWe also know that $C = I \\mathrm{diag}(\\gamma) J$ for some matrices $I$ and $J$ and vector $\\gamma$ of length $m$, $m < \\min(d,n)$ (i.e. $I$ is of dimension $d \\times m$ and $J$ is of dimension $m \\times d$).\n\nUsing only the matrix $B^{\\top}A$ (and not $AB^{\\top}$, $I$, $J$ or $\\gamma$), I want to find $U$ and $V$ of dimensions $m \\times d$ such that $U I$ and $V J$ are invertible and $U A$ and $V B$ can be calculated. You can apply any decomposition or extract any information you need from $B^{\\top} A$.\n\nFIX: I also have $B^{\\top} B$ and $A^{\\top} A$ at my disposal.\n\nEDIT: I managed to refine the question.\n\nLet $\\sigma(D)$ be the non-zero eigenvalues of a square matrix $D$ and let $s(C)$ be the non-zero singular values of a matrix $C$.\n\nWe know that if $C = AB^{\\top}$, then:\n\n$s^2(C) = \\sigma(C C^{\\top}) = \\sigma(AB^{\\top} B A^{\\top}) = \\sigma(A^{\\top} A B^{\\top} B)$\n\nI am also assuming that I can compute $A^{\\top} A$ and $B^{\\top} B$, which means that $s^2(C)$ is computable.\n\nI think $U$ and $V$ that I am looking for could come from the right and left singular vectors of $C$, but I don't know how to …",
+  "lean": "theorem main : ∀ (d n : ℕ) (A B : Matrix (Fin d) (Fin n) ℝ),\n    (A * Bᵀ) * (A * Bᵀ)ᵀ = A * Bᵀ * B * Aᵀ ∧\n    Polynomial.X ^ n * ((A * Bᵀ) * (A * Bᵀ)ᵀ).charpoly = Polynomial.X ^ d * (Aᵀ * A * (Bᵀ * B)).charpoly ∧\n    ∀ μ : ℝ, μ ≠ 0 →\n      (((A * Bᵀ) * (A * Bᵀ)ᵀ).charpoly.IsRoot μ ↔ (Aᵀ * A * (Bᵀ * B)).charpoly.IsRoot μ)",
+  "solution": {
+    "problem_id": "mo-87099",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211560",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T20:02:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:39Z"
+}

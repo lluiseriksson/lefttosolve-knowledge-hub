@@ -1,0 +1,36 @@
+{
+  "id": "mo-272730",
+  "title": "Regularity of weak solutions of an equation related to conformal maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272730",
+  "module": "OMAStatements.S_mo_272730",
+  "file": "statements/mo-272730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset R^d$ be a nice bounded domain (say, the unit ball). Consider the following equation for $f:\\Omega\\to R^d$,\n$$\n\\operatorname{div}((\\det \\nabla f)^{1-2/d} \\nabla f) = 0.\n$$\nSuppose that $f\\in W^{1,p}(\\Omega;R^d)$, $p\\ge 1$, is a weak solution of this equation. Is it automatically guaranteed to be a classical solution?\n\nFor $d=2$, this equation is nothing but the Laplace equation, so the answer is clearly positive.\nI believe the answer to be positive for $d>2$ as well, since it is satisfied by conformal maps. The question is whether regularity can be (relatively easily) deduced from the structure of this equation?",
+  "lean": "theorem main : Continuous cusp ∧ ¬ DifferentiableAt ℝ cusp 0 ∧\n    ∀ x, x 0 ≠ 0 → DifferentiableAt ℝ cusp x ∧\n      (LinearMap.toMatrix (Pi.basisFun ℝ (Fin 4)) (Pi.basisFun ℝ (Fin 4))\n        (fderiv ℝ cusp x).toLinearMap).det = 0",
+  "solution": {
+    "problem_id": "mo-272730",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210383",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.545781+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:36Z"
+}

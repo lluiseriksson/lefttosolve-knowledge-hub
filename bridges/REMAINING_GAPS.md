@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T19:58:50Z` (Cycle #352).
+Updated `2026-12-06T20:09:58Z` (Cycle #353).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -36,6 +36,8 @@ Updated `2026-12-06T19:58:50Z` (Cycle #352).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
+- **`opg-nearly-spanning-regular-subgraphs`** (1 open steps remaining; repos: jsp-000471-bipartite-subgraphs, asymptotic-spectrum-sharp-spanning-and-poly-mult, nearly-optimal-integer-roots-certificates)
+  - Open step: `opg-nearly-spanning-regular-subgraphs.R1.H2`
 - **`erdos-222`** (1 open steps remaining; repos: covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation)
   - Open step: `erdos-222.R1.H1`
 - **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
@@ -62,15 +64,13 @@ Updated `2026-12-06T19:58:50Z` (Cycle #352).
   - Open step: `oeis-a038667.R1.H2`
 - **`oeis-a270559`** (1 open steps remaining; repos: direct-sum-spectral-fanout-memory-v2, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a270559.R1.H2`
-- **`oeis-a272084`** (1 open steps remaining; repos: openai-tape-int-mult-certificates)
-  - Open step: `oeis-a272084.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `450` steps solved in last 24h (`4014` total solved steps)
+- **`Erdos1052.erdos_1052`**: `449` steps solved in last 24h (`4014` total solved steps)
 - **`Erdos101.erdos_101`**: `131` steps solved in last 24h (`1258` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `120` steps solved in last 24h (`1037` total solved steps)
-- **`Erdos396.erdos_396`**: `98` steps solved in last 24h (`1011` total solved steps)
+- **`Erdos396.erdos_396`**: `97` steps solved in last 24h (`1011` total solved steps)
 - **`arxiv-2402.01471`**: `72` steps solved in last 24h (`73` total solved steps)
 - **`arxiv-2608.04760`**: `59` steps solved in last 24h (`59` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)

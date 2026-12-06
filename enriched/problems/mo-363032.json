@@ -1,0 +1,37 @@
+{
+  "id": "mo-363032",
+  "title": "What is the asymptotic dynamics of the winning position in this game?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/363032",
+  "module": "OMAStatements.S_mo_363032",
+  "file": "statements/mo-363032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$n$ players indexed $1,2,...,n$ play a game of mock duel. The rules are simple: starting from player $1$, each player takes turns to act in the order $1,2,...,n,1,2,...$. In his turn, a player randomly chooses one of the other remaining players as target, and fires one shot at him. If hit, the target is removed from the game. Whoever survives to the last is the winner. All players have the same marksmanship $0\\lt p\\le 1$, meaning that their shots hit target with probability $p$.\n\nAn example: if $p=1$ and $n=3$, player $1$ randomly chooses $2$ or $3$ as his target and fires one shot. The survivor of $1$'s shot will shoot next and fire at the only other remaining player, player $1$. Hence in this case the three players have winning probabilities $0,0.5,0.5$ respectively.\n\nQuestion: which player has the highest winning probability for large $n$'s?\n\nTo be more specific, let's define $B(n)$ to be the player with the highest winning probability for the $n$-players game. Are there any regularity about where $B(n)$ tends to occur in $(1,2,...,n)$? In particular:\n\n• Does $\\lim_{n \\to \\infty} B(n)/n$ exist for any $p$?\n\n• Is $\\lim_{n \\to \\infty} B(n)=1$ if $p$ is sufficiently small?\n\nEdit: …",
+  "lean": "theorem main :\n    (∀ p : ℝ, 0 < p → p ≤ 1 → ∀ B : ℕ → ℕ, (∀ n, 1 ≤ n → IsBest p n (B n)) →\n        ∃ L : ℝ, Tendsto (fun n : ℕ ↦ (B n : ℝ) / n) atTop (𝓝 L)) ∧\n      ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ p : ℝ, 0 < p → p ≤ p₀ → ∀ B : ℕ → ℕ,\n        (∀ n, 1 ≤ n → IsBest p n (B n)) → Tendsto (fun n : ℕ ↦ (B n : ℝ)) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-363032",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210412",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.401677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:38Z"
+}

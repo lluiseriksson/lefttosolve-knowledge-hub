@@ -1,0 +1,36 @@
+{
+  "id": "mo-370851",
+  "title": "Klein geometry associated to a degenerate conic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/370851",
+  "module": "OMAStatements.S_mo_370851",
+  "file": "statements/mo-370851.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In his study of non-euclidean geometries,\nFelix Klein considers the group of projective transformations\nacting on the real projective plane whose extensions\nto the complex projective plane preserve a given conic.\n\nWhen the conic is given in homogeneous coordinates\nby the equation $x^2+y^2-z^2$,\nhe obtains the isometry group of what is now called\nthe Klein model of hyperbolic geometry.\nThe conic with equation $x^2+y^2+z^2$ is related\nto the group of motions of spherical geometry.\nHe also considers the group of projective\ntransformations preserving the pair of points\ngiven by the intersection\nof the two degenerate conics $x^2+y^2 = 0$ and $z^2 = 0$.\nThis leads to affine conformal geometry.\n\nWhat geometry do we obtain if we consider\nthe degenerate conic $x^2+y^2=0$ given by the two lines\n$x = iy$ and $x = -iy$? Is it related to conformal geometry?\n\nAll I can see is that the transformations that preserve the conic fix the origin, which probably should be sent to infinity.\n\nEDIT: Some computations give the following for the matrices associated to the transformations preserving the degenerate conic.\n$$\n\\pmatrix{ \\alpha & \\beta & 0 \\cr\n -\\beta & \\alpha & 0 \\cr\n \\gamma & \\delta & 1 \\cr …",
+  "lean": "theorem main : ∀ (a b c d e f g h k : ℝ),\n    a*(e*k-f*h)-b*(d*k-f*g)+c*(d*h-e*g) ≠ 0 →\n    ((∀ x y z : ℂ, x^2+y^2=0 ↔\n      (a*x+b*y+c*z)^2+(d*x+e*y+f*z)^2=0) ↔\n    c=0 ∧ f=0 ∧ k≠0 ∧ (a^2+b^2)/k^2 > 0 ∧\n    ((a=e ∧ d= -b) ∨ (a= -e ∧ d=b)) ∧\n    (∀ u v U V : ℝ,\n      ((a*u+d*v+g)/k-(a*U+d*V+g)/k)^2 +\n      ((b*u+e*v+h)/k-(b*U+e*V+h)/k)^2 =\n      ((a^2+b^2)/k^2)*((u-U)^2+(v-V)^2)))",
+  "solution": {
+    "problem_id": "mo-370851",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205866",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.483033+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T20:09:37Z"
+}
