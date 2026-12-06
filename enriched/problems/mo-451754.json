@@ -1,0 +1,36 @@
+{
+  "id": "mo-451754",
+  "title": "Galois weight of a Serre twisted pure Galois representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451754",
+  "module": "OMAStatements.S_mo_451754",
+  "file": "statements/mo-451754.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a pure, 2-dimensional weight $k$ $p$-adic global Galois representation for $G$, the absolute Galois group of the rationals.\n\nLet $c\\in Z^1(G,\\text{SL}_2)$ be a cocycle and consider the Serre twist of $V$ by $c$, that is, the representation ${}_cV$, defined via: assume $\\rho: G\\longrightarrow \\text{GL}(V)$ is the representation associated to $V$, then the twisted representation is given by: $g\\mapsto c(g)^{-1}\\rho(g)c(g)$.\n\nThen, how does the weight of ${}_cV$ change w.r.t. that of $V$ and $c$?\n\nAny reference would also be appreciated!\n\nThanks in advance.",
+  "lean": "theorem main : ∀ (K : Type*) [Field K]\n    (C : (Matrix (Fin 2) (Fin 2) K)ˣ) (A : Matrix (Fin 2) (Fin 2) K),\n    ((↑(C⁻¹) : Matrix (Fin 2) (Fin 2) K) * A * (↑C : Matrix (Fin 2) (Fin 2) K)).charpoly = A.charpoly",
+  "solution": {
+    "problem_id": "mo-451754",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202839",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:25:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:23Z"
+}

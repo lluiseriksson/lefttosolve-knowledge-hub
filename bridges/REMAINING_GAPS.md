@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T22:52:53Z` (Cycle #265).
+Updated `2026-12-06T03:36:09Z` (Cycle #266).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -44,8 +44,6 @@ Updated `2026-12-05T22:52:53Z` (Cycle #265).
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
-- **`oeis-a055940`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, ternary-cap-set-growth-certificates)
-  - Open step: `oeis-a055940.R1.H1`
 - **`oeis-a071234`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a071234.R1.H2`
 - **`oeis-a002070`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, det-matrix-product-verification-certificates, direct-sum-spectral-fanout-memory-v2)
@@ -64,36 +62,38 @@ Updated `2026-12-05T22:52:53Z` (Cycle #265).
   - Open step: `oeis-a272084.R1.H2`
 - **`oeis-a338139`** (1 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, vinogradov-two-source-extractors-certificates)
   - Open step: `oeis-a338139.R1.H2`
+- **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
+  - Open step: `oeis-a377236.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `328` steps solved in last 24h (`3921` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `94` steps solved in last 24h (`1003` total solved steps)
-- **`Erdos396.erdos_396`**: `86` steps solved in last 24h (`992` total solved steps)
-- **`Erdos101.erdos_101`**: `62` steps solved in last 24h (`1233` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `33` steps solved in last 24h (`332` total solved steps)
+- **`Erdos1052.erdos_1052`**: `226` steps solved in last 24h (`3926` total solved steps)
+- **`Erdos396.erdos_396`**: `82` steps solved in last 24h (`996` total solved steps)
+- **`Erdos101.erdos_101`**: `72` steps solved in last 24h (`1233` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `48` steps solved in last 24h (`1005` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `29` steps solved in last 24h (`332` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `18` steps solved in last 24h (`129` total solved steps)
-- **`CongruentNumber.Tunnell_odd`**: `13` steps solved in last 24h (`14` total solved steps)
-- **`oeis-a263979`**: `11` steps solved in last 24h (`36` total solved steps)
+- **`Green14.W_3_19`**: `10` steps solved in last 24h (`10` total solved steps)
+- **`Erdos107.erdos_107`**: `9` steps solved in last 24h (`19` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`132` total solved steps)
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`45` total solved steps)
+- **`CollatzConjecture.collatz_conjecture`**: `7` steps solved in last 24h (`42` total solved steps)
 - **`riemannZeta.distinct_prop_lt`**: `7` steps solved in last 24h (`16` total solved steps)
+- **`oeis-a263979`**: `6` steps solved in last 24h (`36` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `6` steps solved in last 24h (`43` total solved steps)
-- **`CollatzConjecture.collatz_conjecture`**: `6` steps solved in last 24h (`41` total solved steps)
-- **`BealConjecture.beal_conjecture`**: `6` steps solved in last 24h (`18` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `6` steps solved in last 24h (`58` total solved steps)
-- **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`203` total solved steps)
-- **`Erdos107.erdos_107`**: `5` steps solved in last 24h (`14` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `6` steps solved in last 24h (`45` total solved steps)
+- **`arxiv-2608.04760`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`erdos-558`**: `5` steps solved in last 24h (`5` total solved steps)
-- **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`31` total solved steps)
-- **`Green14.W_3_19`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`ChowlaLiouvilleConjecture.chowla_liouville_conjecture`**: `4` steps solved in last 24h (`5` total solved steps)
+- **`BealConjecture.beal_conjecture`**: `4` steps solved in last 24h (`18` total solved steps)
 - **`OeisA232616.conjecture_3`**: `4` steps solved in last 24h (`5` total solved steps)
 - **`Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound`**: `4` steps solved in last 24h (`13` total solved steps)
-- **`Erdos556.erdos_556.variants.benevides_skokan_large_even`**: `4` steps solved in last 24h (`19` total solved steps)
-- **`mo-94765`**: `4` steps solved in last 24h (`8` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `4` steps solved in last 24h (`12` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `4` steps solved in last 24h (`75` total solved steps)
 - **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`Erdos19.erdos_19`**: `4` steps solved in last 24h (`10` total solved steps)
-- **`EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`**: `4` steps solved in last 24h (`11` total solved steps)
+- **`Erdos151.erdos_151.variants.cliqueFree_four`**: `3` steps solved in last 24h (`50` total solved steps)
+- **`Erdos1160.erdos_1160`**: `3` steps solved in last 24h (`6` total solved steps)
+- **`mse-5049175`**: `3` steps solved in last 24h (`4` total solved steps)
+- **`TotalColoringConjecture.total_coloring_conjecture`**: `3` steps solved in last 24h (`4` total solved steps)
+- **`Erdos23.erdos_23.variants.n5`**: `3` steps solved in last 24h (`20` total solved steps)
+- **`ERH.extended_riemann_hypothesis`**: `3` steps solved in last 24h (`36` total solved steps)
+- **`Erdos159.erdos_159`**: `3` steps solved in last 24h (`4` total solved steps)

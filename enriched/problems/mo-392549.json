@@ -1,0 +1,36 @@
+{
+  "id": "mo-392549",
+  "title": "Zariski dense $K$-points for any non-trivial finite Galois extension $K/\\mathbb{Q}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/392549",
+  "module": "OMAStatements.S_mo_392549",
+  "file": "statements/mo-392549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a smooth $\\mathbb{Q}$-variety. Assume that for any non-trivial finite Galois extension $K/\\mathbb{Q}$ the $K$-points are Zariski dense in $V$. Must $V$ have a $\\mathbb{Q}$-point then?",
+  "lean": "theorem main :\n    ∀ (V : Scheme) (w : V ⟶ Spec (.of ℚ)),\n      Smooth w →\n      IsSeparated w →\n      LocallyOfFiniteType w →\n      QuasiCompact w →\n      (∀ (K : Type) [Field K] [Algebra ℚ K] [IsGalois ℚ K] [FiniteDimensional ℚ K],\n        ¬ Function.Bijective (algebraMap ℚ K) →\n          Dense { x : V | ∃ (f : Spec (.of K) ⟶ V),\n            f ≫ w = Spec.map (CommRingCat.ofHom (algebraMap ℚ K)) ∧\n              f (IsLocalRing.closedPoint K) = x }) →\n      ∃ (f : Spec (.of ℚ) ⟶ V), f ≫ w = 𝟙 (Spec (.of ℚ))",
+  "solution": {
+    "problem_id": "mo-392549",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201791",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:14:20.412133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:43Z"
+}

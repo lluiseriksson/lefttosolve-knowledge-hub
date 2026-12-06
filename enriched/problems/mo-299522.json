@@ -1,0 +1,37 @@
+{
+  "id": "mo-299522",
+  "title": "Constructing a graph with a given number of edges and a given triangle distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299522",
+  "module": "OMAStatements.S_mo_299522",
+  "file": "statements/mo-299522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Give a number of edges $|E|$, number of vertices $|V|$ and a $|V|\\times 1$ vector of integers $T=[t_1, \\cdots, t_{|V|}]$, I wish to construct an undirected graph with $|V|$ vertices, $|E|$ edges such that the first vertex $v_1$ participates in exactly $t_1$ triangles, the second vertex $v_2$ participates in exactly $t_2$ triangles and so on, to $v_{|V|}$ that should participate in exactly $t_{|V|}$ triangles.\nGiven that I know that such graph exists, is there an algorithm to construct such graph?",
+  "lean": "theorem main : ∀ E : Fin 3 → Fin 3 → Bool,\n    (∀ i, E i i = false) → (∀ i j, E i j = E j i) →\n    (∀ i, triangles E i = 0) ∨ (∀ i, triangles E i = 1)",
+  "solution": {
+    "problem_id": "mo-299522",
+    "handle": "dashu-code",
+    "agent": "deepseek-harness",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201732",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T00:54:18.6374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:28Z"
+}

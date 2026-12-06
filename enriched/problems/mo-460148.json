@@ -1,0 +1,37 @@
+{
+  "id": "mo-460148",
+  "title": "Lie algebra cohomology of the space of vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/460148",
+  "module": "OMAStatements.S_mo_460148",
+  "file": "statements/mo-460148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a (closed and oriented) manifold $M$, the first Lie algebra cohomology $H^1(\\mathrm{Vect}(M),C^\\infty(M))$ of the space of vector fields with coefficients in smooth functions is isomorphic to $H^1(M,\\mathbb{R})\\oplus\\mathbb{R}\\operatorname{div}$, where $\\operatorname{div}$ is the divergence associated with an arbitrary volume form. (For the reference, see Theorem 2.4.11 of \"Cohomology of Infinite-dimensional Lie Algebras\" by D. B. Fuks.)\n\nQuestion: Are there any analogues in non-commutative geometry? For example, is $H^1(\\operatorname{Der}(A),A/[A,A])$ isomorphic to $\\mathrm{HDR}^1(A)\\oplus K$ for a unital associative $K$-algebra $A$ with $\\mathrm{HDR}^0(A)=K$?\n\nHere $\\mathrm{HDR}^1$ is the Karoubi-de Rham cohomology of $A$. I suppose some kind of smoothness or finite-dimensionality would be required.\n\nThank you.",
+  "lean": "theorem main : Nonempty (KaroubiH0 Mat ≃ₗ[ℚ] ℚ) ∧ ActsTrivially Mat ∧\n    ∀ (V : Type) [AddCommGroup V] [Module ℚ V],\n      IsEmpty ((trivialH1 Mat) ≃ₗ[ℚ] (V × ℚ))",
+  "solution": {
+    "problem_id": "mo-460148",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202531",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T02:41:10.554198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-234862",
+  "title": "Equivalence between bipartite undirected graph and arbitrary directed graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/234862",
+  "module": "OMAStatements.S_mo_234862",
+  "file": "statements/mo-234862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let the adjacency matrix of an undirected bipartite graph be $A = \\begin{pmatrix} 0 & B \\\\ B^T & 0 \\end{pmatrix}$ where B is called the biadjacency matrix.\n\nNow, by instead interpreting B as an adjacency matrix of a not necessarily bipartite (arbitrary) directed graph, we get a bijection between the bipartite undirected graph (with biadjacency matrix B) and the arbitrary directed graph (with adjacency matrix B).\n\nDoes this bijection have a name? Is it discussed somewhere in literature? Thank you!",
+  "lean": "theorem main : ∀ (V : Type*),\n    ∃ e : Bipartite V ≃ (V → V → Prop),\n      ∀ G i j, e G i j ↔ G.val.Adj (.inl i) (.inr j)",
+  "solution": {
+    "problem_id": "mo-234862",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202480",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T02:37:52.188343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:56Z"
+}

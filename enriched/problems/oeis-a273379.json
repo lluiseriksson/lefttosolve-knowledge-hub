@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a273379",
+  "title": "A273379: Ramanujan's largely composite numbers n (A067128) which are not divisible by all the primes < p, where p is the greatest prime div",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A273379",
+  "module": "OMAStatements.S_oeis_a273379",
+  "file": "statements/oeis-a273379.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a273379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Vladimir Shevelev, May 23 2016: To explain what happens, note that, if p = pk = prime(k), k = k(n), is the greatest prime divisor of a(n), then b(n)=a(n)*prime(k+r)/prime(k) is also in the sequence, if between a(n) and b(n) there is no highly composite number(HCN). Indeed, d(a(n))=d(b(n)) and in the interval [a(n),b(n)] there is no number x with a greater d(x). For example, between the term 3960=2^3*3^2*5*11 and 4680=3960*13/11 there is no HCN, so 4680 is also a term; however, between 3960 and 3960*17/11=6120 there is an HCN, so 6120 is not a term. If n is a large HCN, then its greatest prime divisor is O(log n)[Erdős]. So we can also say that prime(k)=O(log n), since, by Erdős's theorem, if n1 is the next HCN, then n < n1 < n + n*(log n)^-c, where c > 0 is constant. So if p(k+r)/pk < 1 + (log n)^-c (1) then there is a real possibility that there are numbers a(m)*p(k+i)/pk, i=1,...,",
+  "lean": "theorem main : ∃ n q r p : ℕ,\n    LargelyComposite n ∧ ConsecutivePrimes q r ∧ ConsecutivePrimes r p ∧\n    p ∣ n ∧ r ∣ n ∧ ¬ q ∣ n ∧\n    (∀ t : ℕ, t.Prime → t ∣ n → t ≤ p)",
+  "solution": {
+    "problem_id": "oeis-a273379",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112870",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T01:05:06.416338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:13Z"
+}

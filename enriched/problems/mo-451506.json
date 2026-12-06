@@ -1,0 +1,36 @@
+{
+  "id": "mo-451506",
+  "title": "Complexity of continued fraction arithmetic operations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/451506",
+  "module": "OMAStatements.S_mo_451506",
+  "file": "statements/mo-451506.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451506.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A = [a_0; a_1, \\dots]$ and $B = [b_0; b_1, \\dots]$ be continued fractions.\n\nLet's say that we want to compute $A+B$ or $A \\cdot B$ while staying in the continued fraction representation. So, for example, we're given at most $n$ continued fraction terms of $A$ and $B$, and we want to find first $n$ continued fraction terms of $A+B$ and $A\\cdot B$. What is the fastest method to do so in terms of computational complexity?\n\nGosper's algorithm maintains its internal state in the form of a fractional linear transform\n$$\nL(x, y) = \\frac{axy+bx+cy+d}{exy+fx+gy+h}.\n$$\nTo compute $L(A, B)$ it \"inputs\" coefficients of $A$ and $B$ one by one, changing the transform accordingly, and whenever all candidates for \"output\" agree with each other, i.e.\n$$\n\\left\\lfloor \\frac{a}{e}\\right\\rfloor =\n\\left\\lfloor \\frac{b}{f}\\right\\rfloor = \n\\left\\lfloor \\frac{c}{g}\\right\\rfloor =\n\\left\\lfloor \\frac{d}{h}\\right\\rfloor,\n$$\nit prints their value as the next term of $L(A, B)$. This is an ingenious approach, but on practice it seems that the coefficients $a, \\dots, h$ can grow uncontrollably large before they agree, leading to something like $O(n^2)$ in terms of computational complexity. to input first …",
+  "lean": "theorem main : ∀ v : ℝ, (GenContFract.of v).Terminates ↔ ∃ q : ℚ, v = (q : ℝ)",
+  "solution": {
+    "problem_id": "mo-451506",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200257",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:14:23.221365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:05Z"
+}

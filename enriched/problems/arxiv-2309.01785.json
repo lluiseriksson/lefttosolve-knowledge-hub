@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.01785",
+  "title": "Products of involutions in symplectic groups over general fields (I)",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.01785",
+  "module": "OMAStatements.S_arxiv_2309_01785",
+  "file": "statements/arxiv-2309.01785.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.01785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Whether the second part of the result is optimal remains an open question.\n\nLet $s$ be an $n$-dimensional symplectic form over an arbitrary field with characteristic not $2$, with $n>2$. The simplicity of the group $\\mathrm{Sp}(s)/\\{\\pm \\mathrm{id}\\}$ and the existence of a non-trivial involution in $\\mathrm{Sp}(s)$ yield that every element of $\\mathrm{Sp}(s)$ is a product of involutions. Extending and improving recent results of Awa, de La Cruz, Ellers and Villa with the help of a completely new method, we prove that if the underlying field is infinite, every element of $\\mathrm{Sp}(s)$ is the product of four involutions if $n$ is a multiple of $4$, and of five involutions otherwise. The first part of this result is shown to be optimal for all multiples of $4$ and all fields, and is shown to fail for the fields with three elements and for $n=4$. Whether the second part of the result is optimal remains an open question. Finite fields will be tackled in a subsequent article.",
+  "lean": "theorem main : ∀ (K V : Type) [Field K] [AddCommGroup V] [Module K V]\n    (a b : (Module.End K V)ˣ) (p q c d : K), c * d ≠ 0 →\n    (a : Module.End K V) ^ 2 + p • (a : Module.End K V) + c • 1 = 0 →\n    (b : Module.End K V) ^ 2 + q • (b : Module.End K V) + d • 1 = 0 →\n    let u := a * b\n    let z := (u : Module.End K V) + (c * d) • (↑u⁻¹ : Module.End K V)\n    Commute (a : Module.End K V) z ∧ Commute (b : Module.End K V) z",
+  "solution": {
+    "problem_id": "arxiv-2309.01785",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202737",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T03:14:19.149252+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:44Z"
+}

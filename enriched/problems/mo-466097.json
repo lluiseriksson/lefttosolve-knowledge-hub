@@ -1,0 +1,36 @@
+{
+  "id": "mo-466097",
+  "title": "Fast checking that a system of polynomial equations is satisfiable over $\\mathbb{F}_2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466097",
+  "module": "OMAStatements.S_mo_466097",
+  "file": "statements/mo-466097.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a (fairly large) system of polynomial equations, of the form\n$$\nc_1d_1=0,\\ c_1d_2+c_2d_1=0,\\ldots\n$$\n(In case it is relevant, all the polynomials are homogeneous of degree 2, except for exactly one which is of the form \"homogeneous poly of degree 2\"=1.) I need to check if the system is satisfiable over $\\mathbb{F}_2$. When it is, I'd also like to find one satisfying solution.\n\nI've tried using Mathematica's built-in \"Reduce\" and \"FindInstance\" functions, but they time out. My system can be translated into an SAT problem, which should be tractable. So, my questions are the following:\n\nAre SAT systems the right way to go? If so, which one should I use (and how do I transfer my system from Mathematica to the SAT solver?) If not, what is a better option?",
+  "lean": "theorem main :\n    ∀ (p q m : ℕ) (a : Fin m → Matrix (Fin p) (Fin q) (ZMod 2))\n      (b : Matrix (Fin p) (Fin q) (ZMod 2)),\n      (∃ (c : Fin p → ZMod 2) (d : Fin q → ZMod 2),\n        (∀ k, (∑ j, row (a k) c j * d j) = 0) ∧ (∑ j, row b c j * d j) = 1) ↔\n      ∃ c : Fin p → ZMod 2, row b c ∉\n        Submodule.span (ZMod 2) (Set.range (fun k => row (a k) c))",
+  "solution": {
+    "problem_id": "mo-466097",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202813",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:17:45.172168+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:17Z"
+}

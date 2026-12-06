@@ -1,0 +1,36 @@
+{
+  "id": "mo-475212",
+  "title": "When is a ring complete with respect to its nilradical?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/475212",
+  "module": "OMAStatements.S_mo_475212",
+  "file": "statements/mo-475212.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475212.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring and let $I$ be its nilradical. When is $R$ complete with respect to $I$?\n\nFor example, if $I$ is finitely generated, there exists $N$ such that $I^N = 0$ and thus $R$ is complete with respect to $I$.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R], (nilradical R).FG →\n    (∃ N : ℕ, nilradical R ^ N = ⊥) ∧ IsAdicComplete (nilradical R) R",
+  "solution": {
+    "problem_id": "mo-475212",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202505",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T02:37:55.436248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:54Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-334657",
+  "title": "Is there an algorithm to compute a Belyi map for the Riemann surface?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/334657",
+  "module": "OMAStatements.S_mo_334657",
+  "file": "statements/mo-334657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $y^2=x^5-x-1$ be an affine model of a projective complex curve, is there an algorithm to compute the Belyi map (preferably of small degree), i.e., map to the projective line ramified only at $\\{0,1,\\infty\\}$. \n\nIn my attempts to do this by hand, I get ramification at 4 points and, subsequently, using Shabat polynomial will skyrocket the degree of the map. Is there a way to avoid increasing the degree to thousands or hundreds? I have $\\beta=h\\circ g\\ \\circ f$, where $f$ is projection on $x$, $g=x^5-x-1$ and $h=\\frac{( 12500 x + 18750 x^2 + 12500 x^3 + 3125 x^4)}{-2869}$. $\\beta$ gives ramification at four points $\\{0,1, \\infty, \\frac{3125}{2869}\\}$. Also, it is possible to use $g=x^5-x$ with different $h$, but the Shabat polynomial will still be of very big degree....\n\nAfter some work, I have obtained maps: $f$ projection on $x$ ramified at five roots of $x^5-x-1$, $g(z)=z^5-z$ ramified at $\\pm \\frac{4}{5\\sqrt[4]{5}}$, $h=z^4$ ramified at $0$. As a result $\\beta=h\\circ g\\circ f$ is ramified at $\\{0, \\frac{256}{3125}, 1, \\infty\\}$, which is slightly better. Using Shabat map $\\frac{m}{m+n}=\\frac{256}{256+2869}$ gives …",
+  "lean": "theorem main :\n    {v : ℂ | ∃ c : ℂ, (derivative P).eval c = 0 ∧ P.eval c = v} = {0, 256 / 3125} ∧\n      ∀ x : ℂ, x ^ 5 - x - 1 = 0 → P.eval x = 1",
+  "solution": {
+    "problem_id": "mo-334657",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202807",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T03:25:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:35Z"
+}

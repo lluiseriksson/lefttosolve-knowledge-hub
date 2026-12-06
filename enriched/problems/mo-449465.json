@@ -1,0 +1,37 @@
+{
+  "id": "mo-449465",
+  "title": "Does homotopy equivalence between deformations of cochain complexes imply gauge equivalence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449465",
+  "module": "OMAStatements.S_mo_449465",
+  "file": "statements/mo-449465.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449465.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(C^{\\bullet},d)$ be a cochain complex over a field $k$ with char$k$=0. We fix an Artin local $k$-algebra $(A,m)$. A deformation of $d$ is a new operator $d+\\epsilon: C^{\\bullet}\\otimes_k m\\to C^{\\bullet+1}\\otimes_k m$ such that $(d+\\epsilon)^2=0$. In other words we have a $\\epsilon\\in End^1(C^{\\bullet})\\otimes_k m$ such that\n$$\nd_{End(C)}\\epsilon+\\frac{1}{2}[\\epsilon,\\epsilon]=0,\n$$\nwhere $[-,-]$ is the graded commutator in $End^{\\bullet}(C^{\\bullet})\\otimes_k m$ and $d_{End(C)}$ is the obvious differential. If we consider $(End^{\\bullet}(C^{\\bullet}), d_{End(C)})$ as a differential graded Lie algebra, then the above equation means that $\\epsilon$ is a Maurer-Cartan element in $(End^{\\bullet}(C^{\\bullet})\\otimes_k m, d_{End(C)})$.\n\nFor two Maurer-Cartan elements $\\epsilon$ and $\\eta$, we call they are gauge equivalent if there exists a $\\phi\\in End^0(C^{\\bullet})\\otimes_k m$ such that\n$$\ne^{\\phi}\\circ (d+\\epsilon)\\circ e^{-\\phi}=d+\\eta.\n$$\n\nSince $(C^{\\bullet},d)$ is a cochain complex, we can consider other kinds of equivalences between Maurer-Cartan element. For example we call $\\epsilon$ and $\\eta$ are homotopy equivalent is there exists a cochain map $f: …",
+  "lean": "theorem main :\n    let d := mulT\n    let e := (2 : ℚ) • mulT\n    (∃ u v : Mat, IsUnit u ∧ IsUnit v ∧\n      u * mulT = mulT * u ∧ v * mulT = mulT * v ∧ v * d = e * u) ∧\n    ¬ ∃ a b : ℚ, gauge b * d = e * gauge a",
+  "solution": {
+    "problem_id": "mo-449465",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198235",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T23:09:29.441761+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:32Z"
+}

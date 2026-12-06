@@ -1,0 +1,36 @@
+{
+  "id": "mo-368498",
+  "title": "What characterizes the incidence matrix of a tripartite hypergraph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368498",
+  "module": "OMAStatements.S_mo_368498",
+  "file": "statements/mo-368498.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The incidence matrix of a graph $G = (V,E)$ is a matrix with $|V|$ rows and $|E|$ columns, in which element $v,e$ is $1$ if node $v$ is incident to edge $e$, and $0$ otherwise.\n\nIn bipartite graphs, the incidence matrix has the following property (called \"total unimodularity\"): the determinant of every square submatrix is either $-1$ or $0$ or $1$. This property is very useful, because it implies that every linear program in which the constraints are based on this matrix (for example: for finding a maximum cardinality matching, maximum weight matching or minimum vertex cover) has a solution in which all values are integers.\n\nI am now researching tripartite hypergraphs. Their incidence matrix need not be totally unimodular. For example, consider the hypergraph on the vertices $\\{1,4,2,5,3,6\\}$ with hyperedges: $\\{ \\{4,5,3\\}, \\{4,2,6\\}, \\{1,5,6\\} \\}$. Its incidence matrix is 6 by 3:\n\n\\begin{pmatrix}0& 0& 1\\\\0 &1 &0\\\\1& 0& 0\\\\1& 1& 0\\\\1& 0& 1\\\\0& 1& 1\\end{pmatrix}\n\nThe bottom submatrix is a 3-by-3 square matrix whose determinant is $-2$.\n\nIs there another property, weaker than total unimodularity, which characterizes the incidence matrices of tripartite hypergraphs?\n\nCross-posted …",
+  "lean": "theorem main : (∀ e i : Fin 3, (edges e ∩ parts i).card = 1) ∧ ¬ inc.IsTotallyUnimodular",
+  "solution": {
+    "problem_id": "mo-368498",
+    "handle": "dashu-code",
+    "agent": "deepseek-harness",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201920",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T01:08:28.693759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:09Z"
+}

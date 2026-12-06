@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.16227",
+  "title": "The Lovász number of random circulant graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.16227",
+  "module": "OMAStatements.S_arxiv_2502_16227",
+  "file": "statements/arxiv-2502.16227.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.16227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While for random circulant graphs the asymptotics of fundamental quantities such as the clique and the chromatic number are well-understood, characterizing the exact behavior of the Lovász number remains open.\n\nThis paper addresses the behavior of the Lovász number for dense random circulant graphs. The Lovász number is a well-known semidefinite programming upper bound on the independence number. Circulant graphs, an example of a Cayley graph, are highly structured vertex-transitive graphs on integers modulo $n$, where the connectivity of pairs of vertices depends only on the difference between their labels. While for random circulant graphs the asymptotics of fundamental quantities such as the clique and the chromatic number are well-understood, characterizing the exact behavior of the Lovász number remains open. In this work, we provide upper and lower bounds on the expected value of the Lovász number and show that it scales as the square root of the number of vertices, up to a log log factor. Our proof relies on a reduction of the semidefinite program formulation of the Lovász number to a linear program with random objective and constraints via diagonalization of the adjacency matrix of a circulant graph by the discrete Fourier transform (DFT). This leads to a problem about controlling the norms of vectors with sparse …",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n], Odd n → ∀ (E : Finset (ZMod n)),\n    0 ∉ E → (∀ k, -k ∈ E ↔ k ∈ E) →\n    ∀ (y : ZMod n → ℝ), (∀ k, y k = y (-k)) → (∀ k, 0 ≤ y k) → (∑ k, y k) = 1 →\n    (∀ k ∈ E, ZMod.dft (fun j => (y j : ℂ)) k = 0) →\n    let b : ZMod n → ℂ := fun k => if k ∈ E then -1 else 1\n    (n : ℂ) * (y 0 : ℂ) = ∑ j, (y j : ℂ) * ZMod.dft b j",
+  "solution": {
+    "problem_id": "arxiv-2502.16227",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202747",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T03:14:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:35:49Z"
+}

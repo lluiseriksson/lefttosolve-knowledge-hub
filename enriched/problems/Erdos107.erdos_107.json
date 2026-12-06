@@ -1,0 +1,347 @@
+{
+  "id": "Erdos107.erdos_107",
+  "title": "Erdős Problem 107",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 65,
+  "fame": 73,
+  "points": 102,
+  "ref": "https://www.erdosproblems.com/107",
+  "module": "FormalConjectures.ErdosProblems.«107»",
+  "file": "FormalConjectures/ErdosProblems/107.lean",
+  "line": 50,
+  "proofFile": "proofs/Erdos107.erdos_107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(n)$ be minimal such that any $f(n)$ points in $ℝ^2$, no three on a line,\ncontain $n$ points which form the vertices of a convex $n$-gon.\nProve that $f(n) = 2^{n-2} + 1$.",
+  "lean": "theorem erdos_107 : ∀ n ≥ 3, f n = 2^(n - 2) + 1",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀n:ℕ, 4≤n →\n  let N:=2^(n-2)+1\n  ∀x y:Fin N→ℝ,\n  let Trip := {S : Finset (Fin N) // S.card=3}\n  let det := fun (z:Fin N→ℝ) (s:Trip) =>\n    let e:=s.val.orderEmbOfFin s.property\n    (x (e 1)-x (e 0))*(z (e 2)-z (e 0))-(z (e 1)-z (e 0))*(x (e"
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀n:ℕ, 4≤n →\n  let N:=2^(n-2)+1\n  ∀x:Fin N→ℝ,\n  let Trip := {S : Finset (Fin N) // S.card=3}\n  let det := fun (z:Fin N→ℝ) (s:Trip) =>\n    let e:=s.val.orderEmbOfFin s.property\n    (x (e 1)-x (e 0))*(z (e 2)-z (e 0))-(z (e 1)-z (e 0))*(x (e 2"
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    },
+    {
+      "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let C := Fin 16 → Fin 16 → Fin 16 → Bool\n  let packet (h : C) : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (h a b c = h a b d ∧ h a b d = h a c d) ∨\n    (h a b c = h a b d ∧ h a c d = h b c d) ∨\n    (h a b d = h a c d ∧ h a c d = h b c "
+    }
+  ],
+  "enriched_utc": "2026-12-06T03:36:07Z"
+}
