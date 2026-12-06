@@ -1,0 +1,37 @@
+{
+  "id": "mo-504020",
+  "title": "Condition for dual of operator systems to be isomorphic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504020",
+  "module": "OMAStatements.S_mo_504020",
+  "file": "statements/mo-504020.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504020.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $S$ and $T$ are unital, separable operator systems, and assume further that we have an affine homeomorphism between the state space of $S^*$ and the state space of $T^*$. Does that mean that $S^*$ and $T^*$ are isometrically isomorphic?\n\nI know that each element $\\varphi\\in S^*$ can be written uniquely as $\\varphi_1+i\\varphi_2$ where $\\varphi_k$ are self adjoints. Now each $\\varphi_k$ can be decomposed uniquely as $(\\varphi_k)_+-(\\varphi_k)_-$ such that $\\|\\varphi_k\\|=\\|(\\varphi_k)_+\\|+\\|(\\varphi_k)_-\\|$ for $(\\varphi_k)_{\\pm}\\geq 0$, and eventually we can present each $\\varphi$ as a linear combination of elements in $S^*$ (same goes for $T^*$), and assuming the norm condition, even uniquely. However, I don't see a way to extend this nicely to an isometric isomorphism. Is this even true? any help would be appreciated.",
+  "lean": "theorem main :\n    ∀ a b c : ℂ,\n      ((∀ z : ℂ, ‖z‖ = 1 → 0 ≤ a + b * z + c * star z) ↔\n          c = star b ∧ ((2 * ‖b‖ : ℝ) : ℂ) ≤ a) ∧\n      ((!![a, 2 * b; 2 * c, a] : Matrix (Fin 2) (Fin 2) ℂ).PosSemidef ↔\n          c = star b ∧ ((2 * ‖b‖ : ℝ) : ℂ) ≤ a)",
+  "solution": {
+    "problem_id": "mo-504020",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181795",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:16:14.42487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:45Z"
+}

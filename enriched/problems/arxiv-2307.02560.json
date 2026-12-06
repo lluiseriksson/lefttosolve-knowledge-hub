@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.02560",
+  "title": "Hilbert Functions of Chopped Ideals",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.02560",
+  "module": "OMAStatements.S_arxiv_2307_02560",
+  "file": "statements/arxiv-2307.02560.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.02560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture values for these invariants and prove them in many cases.\n\nA chopped ideal is obtained from a homogeneous ideal by considering only the generators of a fixed degree. We investigate cases in which the chopped ideal defines the same finite set of points as the original one-dimensional ideal. The complexity of computing these points from the chopped ideal is governed by the Hilbert function and regularity. We conjecture values for these invariants and prove them in many cases. We show that our conjecture is of practical relevance for symmetric tensor decomposition.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [IsAlgClosed K] [CharZero K],\n    ∀ n d r : ℕ, 0 < n → 0 < d → 0 < r → r < hilbertRing n d - n →\n      ∃ gamma : ℕ, generalGap K n d r gamma ∧ IsLeast {e | predicted n d r e} gamma",
+  "solution": {
+    "problem_id": "arxiv-2307.02560",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176004#proofs/arxiv-2307.02560.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T05:15:08.486415+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:59Z"
+}

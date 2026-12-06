@@ -1,0 +1,36 @@
+{
+  "id": "mo-462677",
+  "title": "What are alternative or equivalent definitions of a positive-definite function on a group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462677",
+  "module": "OMAStatements.S_mo_462677",
+  "file": "statements/mo-462677.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The standard definition of a positive-definite function on a group goes as follows:\n\nLet $\\varphi : G \\rightarrow L(H)$, where $G$ is a group (with an involution) and $H$ a Hilbert space. $L(H)$ is the space of all linear operators.\n\nWe say, that $\\varphi$ is positive-definite, if:\n\n$$\\forall_{f : G \\rightarrow H} \\quad \\sum_{s,t \\in G} \\langle \\varphi(s^* t) f(t), f(s) \\rangle \\ge 0$$ where $f$ has finite support.\n\nI know, that you can find alternative and equivalent definitions for the boundedness condition (as Szafraniec showed).\n\nBut I am yet to find alternative or equivalent definitions of positive definiteness itself.\n\nDoes anyone know some alternative or equivalent ways to define positive definiteness?",
+  "lean": "theorem main : ∀ (G H : Type) [Group G] [StarMul G] [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H] (φ : G → H →L[ℂ] H),\n    PositiveDefinite φ ↔\n      ∃ (K : Type) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K)\n        (_ : CompleteSpace K) (V : G → H →L[ℂ] K),\n        ∀ s t, φ (star s * t) = (V s).adjoint ∘L V t",
+  "solution": {
+    "problem_id": "mo-462677",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203868",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:24:54.998678+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:56Z"
+}

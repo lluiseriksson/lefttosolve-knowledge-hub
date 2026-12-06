@@ -1,0 +1,37 @@
+{
+  "id": "mo-103625",
+  "title": "Fundamental group of non-Hausdorff surfaces & actions of discrete Heisenberg group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/103625",
+  "module": "OMAStatements.S_mo_103625",
+  "file": "statements/mo-103625.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a discrete group, acting on a space $X$ (by homeomorphisms). I will say that the action is properly discontinuous if for any $x, y \\in X$, there are neighborhoods $U_x$ and $U_y$ such that only finitely many $g \\in G$ have the property that $g(U_x) \\cap U_y \\neq \\emptyset$. Wandering will be weaker: it'll mean that for any $x \\in X$, there's a neighborhood $U_x$ such that only finitely many $g \\in G$ satisfy $g(U_x) \\cap U_x \\neq \\emptyset$.\n\nFor example, let $X = \\mathbb{R}^2 - (0,0)$, and let $G = \\mathbb{Z}$ act by $f(x, y) = (x/2, 2y)$. This action is wandering but not properly discontinuous. The nice property of properly discontinuous actions, not shared by wandering actions in general, is that the quotient is Hausdorff (if $X$ was reasonably nice). In this example, $(\\mathbb{R}^2 - (0,0))/\\mathbb{Z}$ is not Hausdorff.\n\nFrom now on, let $X = \\mathbb{R}^2$ be the plane, and assume all actions are by orientation-preserving homeomorphisms.\n\nWe can say a lot about which discrete groups $G$ admit free, properly discontinuous actions on the plane, as follows. Suppose we have such an action of $G$ on the plane. Then the quotient $S = \\mathbb{R}^2/G$ will be a surface (it …",
+  "lean": "theorem main :\n    (∀ p : ℝ × ℝ, p ≠ 0 → ∃ U ∈ nhds p,\n        {n : ℤ | ∃ z ∈ U, z ≠ 0 ∧ F n z ∈ U}.Finite) ∧\n      ∃ p q : ℝ × ℝ, p ≠ 0 ∧ q ≠ 0 ∧ ∀ U ∈ nhds p, ∀ V ∈ nhds q,\n        {n : ℤ | ∃ z ∈ U, z ≠ 0 ∧ F n z ∈ V}.Infinite",
+  "solution": {
+    "problem_id": "mo-103625",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181785",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:16:16.079101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:43Z"
+}

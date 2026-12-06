@@ -1,0 +1,37 @@
+{
+  "id": "mo-507083",
+  "title": "Polynomial that factorizes into product of linear terms only on hyperplanes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507083",
+  "module": "OMAStatements.S_mo_507083",
+  "file": "statements/mo-507083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a real vector space of dimension $N$. I have $R=2N$ homogeneous linear functions $L_i$ on $V$, which, for a parameter $t$ define $2R$ hyperplanes $H_i^{\\pm} := \nL_i\\pm t = 0$. These $2R$ hyperplanes bound a zonotope $Z$.\n\nI have a homogeneous polynomial $f$ of degree $R$ on $V\\oplus\\mathbb{R}t$, where $t$ has degree 1, with the following properties:\n\n• $f = 2(\\prod_{i=0}^{R} L_i) t^0 + \\ldots + c\\, t^{R}$\n\n• When $f$ is restricted to each hyperplane $H_i^{\\pm}=0$, it becomes equal to a product of $R$ linear hyperplane terms, i.e.\n$$ f|_{H_i^{\\pm}=0} = \\left( \\prod_{j=1}^{R} {H_j^{\\mp\\varepsilon_{i,j}}} \\right)|_{H_i^{\\pm}=0}$$\n\n• The sign matrix $\\varepsilon_{i,j} \\in (\\pm)$ is symmetric, and $\\varepsilon_{i,i}=(+)$.\n\nAs no non-zero degree-$R$ polynomial can vanish on these $2R$ hyperplanes, these conditions uniquely determine $f$ (if it exists).\n\nNote: $f$ does not globally factor as a product of linear factors, only on the hyperplanes of this zonotope.\n\nHas anyone seen any examples similar to this phenomenon?",
+  "lean": "theorem main :\n    let x : MvPolynomial (Fin 3) ℝ := X 0\n    let y : MvPolynomial (Fin 3) ℝ := X 1\n    let t : MvPolynomial (Fin 3) ℝ := X 2\n    let L : Fin 4 → MvPolynomial (Fin 3) ℝ :=\n      ![3 * x, 3 * y, 2 * (x + y), 2 * (x - y)]\n    ∃ F : MvPolynomial (Fin 3) ℝ,\n      (∀ a b : ℝ, eval ![a, b, 0] F = 2 * ∏ j, eval ![a, b, 0] (L j)) ∧\n      (∀ z : Fin 3 → ℝ, ∀ i,\n        (eval z (L i + t) = 0 → eval z F = ∏ j, eval z (L j - t)) ∧\n        (eval z (L i - t) = 0 → eval z F = ∏ j, eval z (L j + t))) ∧\n      ¬ ∃ (c : ℝ) (a b d : Fin 4 → ℝ),\n        F = C c * ∏ i, (C (a i) * x + C (b i) * y + C (d i) * t)",
+  "solution": {
+    "problem_id": "mo-507083",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203844",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:24:58.488533+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:30Z"
+}

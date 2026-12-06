@@ -1,0 +1,37 @@
+{
+  "id": "mo-355256",
+  "title": "First Dirichlet eigenvalue below second Neumann eigenvalue?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355256",
+  "module": "OMAStatements.S_mo_355256",
+  "file": "statements/mo-355256.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355256.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a bounded domain in $\\mathbb R^n $ with smooth boundary.\n\nI was wondering if there exist any known conditions on $\\Omega$ such that the 1st Dirichlet eigenvalue of the (positive) Laplacian is below the $2$nd Neumann eigenvalue, i.e.\n\n$$\\lambda_1^{\\operatorname{Neumann}}(\\Delta) \\le \\lambda_1^{\\operatorname{Dirichlet}}(\\Delta)$$\nis clear but when do we also have\n\n$$\\lambda_1^{\\operatorname{Dirichlet}}(\\Delta) \\le \\lambda_2^{\\operatorname{Neumann}}(\\Delta)? $$",
+  "lean": "theorem main : ∀ L : ℝ, 0 < L →\n    let k := Real.pi / L\n    let u : ℝ → ℝ := fun x => Real.sin (k * x)\n    let v : ℝ → ℝ := fun x => Real.cos (k * x)\n    u 0 = 0 ∧ u L = 0 ∧ u (L / 2) = 1 ∧\n    deriv v 0 = 0 ∧ deriv v L = 0 ∧ v 0 = 1 ∧\n    (∀ x, deriv (deriv u) x = -(k ^ 2) * u x) ∧\n    (∀ x, deriv (deriv v) x = -(k ^ 2) * v x)",
+  "solution": {
+    "problem_id": "mo-355256",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203839",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:16:15.762691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:28Z"
+}

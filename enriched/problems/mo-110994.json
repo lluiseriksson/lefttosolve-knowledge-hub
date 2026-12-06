@@ -1,0 +1,37 @@
+{
+  "id": "mo-110994",
+  "title": "Paving conjecture for Toeplitz matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/110994",
+  "module": "OMAStatements.S_mo_110994",
+  "file": "statements/mo-110994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-110994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me first recall what is the so-called paving conjecture:\nfor any $\\epsilon >0$, there exists $r\\in \\mathbb N$ such that\nfor any bounded operator $A$ on $\\ell^2(\\mathbb Z)$, there exists a partition $(\\mathcal P_s)_{1\\le s\\le r}$ of $\\mathbb Z$, with\n\n$$\n\\max_{1\\le s\\le r}\\Vert P_s(A-\\text{diag}A)P_s\\Vert_{\\mathcal B(\\ell^2(\\mathbb Z))}\\le \\epsilon \\Vert A-\\text{diag}A\\Vert_{\\mathcal B(\\ell^2(\\mathbb Z))}\\quad\\tag {PC}\n$$\nwhere $P_s=\\sum_{j\\in \\mathcal P_s} p_j$ and $p_j$ is the orthogonal projection onto\n$e_j=(\\delta_{j,k})_{k\\in \\mathbb Z}$.\nThe validity of that conjecture is still an open problem. It was also proven that the paving conjecture is equivalent to other famous conjectures, such as the Kadison-Singer conjecture\nand the Feichtinger conjecture.\nIt is of course of key importance to notice that $r$ should depend only on $\\epsilon$, that the partition could depend on the operator $A$, but not the number $r$ of elements in the partition.\n\nNow my question: consider a Toeplitz matrix $T=(\\phi(j-k))_{j,k\\in \\mathbb Z}$ giving rise to a bounded operator on $\\ell^2(\\mathbb Z)$. It is not known if $T$ is pavable in the sense that $(PC)$ holds for that class of matrices and I …",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℂ, Function.Periodic f 1 → IntervalIntegrable f volume 0 1 →\n      (∃ B : ℝ, ∀ x ∈ Icc (0 : ℝ) 1, ‖f x‖ ≤ B) →\n      ∀ r : ℕ, 0 < r →\n        (∀ k : ℤ, coeff (average f r) k = coeff f ((r : ℤ) * k)) ∧\n        (∀ x ∈ Icc (0 : ℝ) 1, ‖average f r x - coeff f 0‖ ≤ gap f r) ∧\n        (∀ (n : ℕ) (u v : Fin n → ℂ),\n          ‖compressed f r u v‖ ≤ gap f r *\n            Real.sqrt (∑ i, ‖u i‖ ^ 2) * Real.sqrt (∑ i, ‖v i‖ ^ 2)) ∧\n        (∀ L : ℝ, (∀ x ∈ Icc (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1,\n          ‖f x - f y‖ ≤ L * |x - y|) → gap f r ≤ L / (r : ℝ))",
+  "solution": {
+    "problem_id": "mo-110994",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203897",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:34:19Z"
+}

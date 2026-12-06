@@ -1,0 +1,36 @@
+{
+  "id": "mo-130998",
+  "title": "the \"three-point\" characterization of holomorphy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/130998",
+  "module": "OMAStatements.S_mo_130998",
+  "file": "statements/mo-130998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to know the source of the following \"folkloric\" fact about holomorphic functions.\n It seems well described by the phrase:\n The three-point characterization of holomorphy. \n If F is a self-map of the open unit disk D and for every three points in D there exists\n a holomorphic self-map f of D which agrees with F at each of these three points,then F is \n holomorphic in D.\n There is an \"easy\",but clever proof using only Schwarz' Lemma and Montel's compactness\n Theorem.",
+  "lean": "theorem main :\n    ∀ F : ℂ → ℂ, MapsTo F (ball 0 1) (ball 0 1) →\n      (∀ z ∈ ball (0 : ℂ) 1, ∀ u ∈ ball (0 : ℂ) 1, ∀ v ∈ ball (0 : ℂ) 1,\n        ∃ g : ℂ → ℂ, DifferentiableOn ℂ g (ball 0 1) ∧\n          MapsTo g (ball 0 1) (ball 0 1) ∧ g z = F z ∧ g u = F u ∧ g v = F v) →\n      DifferentiableOn ℂ F (ball 0 1)",
+  "solution": {
+    "problem_id": "mo-130998",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203889",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:34:24Z"
+}

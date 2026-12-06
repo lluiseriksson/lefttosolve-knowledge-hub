@@ -1,0 +1,36 @@
+{
+  "id": "mo-287826",
+  "title": "Multivariate solution to Lambert W / product-log function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287826",
+  "module": "OMAStatements.S_mo_287826",
+  "file": "statements/mo-287826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider solving the following system for $x$\n\\begin{align*}\na - b e^{\\theta x} - cx = 0\n\\end{align*}\nAccording to your favorite computer algebra program, one possible (and the simplest) is \n\\begin{align*}\nx = \\frac{a}{c} - \\frac{W(b \\theta \\exp(a\\theta/c)/c)}{\\theta}\n\\end{align*}\nwhere $W$ is the product-log function, or Lambert $W$ function along the 0 branch. Is there an analogous solution to\n\\begin{align*}\n\\textbf{a} - \\textbf{b} e^{\\boldsymbol{\\theta}^\\intercal \\textbf{x}} - \\textbf{C}\\textbf{x} = \\textbf{0}\n\\end{align*}\nwhere $\\textbf{a}, \\textbf{b}, \\boldsymbol{\\theta}, \\textbf{x} \\in \\mathbb{R}^n$ and $\\textbf{C} \\in \\mathbb{R}^{n\\times n}$? If it helps, I'm willing to accept $\\textbf{C}$ to be a diagonal matrix, therefore we have almost separate systems except for the pesky $\\boldsymbol{\\theta}^\\intercal \\mathbf{x}$.",
+  "lean": "theorem main : ∀ (n : ℕ) (a b θ : Fin n → ℝ) (C : Matrix (Fin n) (Fin n) ℝ), IsUnit C.det →\n    ∀ x : Fin n → ℝ,\n      (a - Real.exp (θ ⬝ᵥ x) • b - C.mulVec x = 0 ↔\n        ∃ w : ℝ, w * Real.exp w = (θ ⬝ᵥ C⁻¹.mulVec b) * Real.exp (θ ⬝ᵥ C⁻¹.mulVec a) ∧\n          x = C⁻¹.mulVec (a - Real.exp (θ ⬝ᵥ C⁻¹.mulVec a - w) • b))",
+  "solution": {
+    "problem_id": "mo-287826",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181869",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:34:21Z"
+}

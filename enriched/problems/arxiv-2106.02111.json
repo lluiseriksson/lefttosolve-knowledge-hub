@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2106.02111",
+  "title": "Efficient $\\mathbb{Z}_2$ synchronization on $\\mathbb{Z}^d$ under symmetry-preserving side information",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2106.02111",
+  "module": "OMAStatements.S_arxiv_2106_02111",
+  "file": "statements/arxiv-2106.02111.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2106.02111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $ p_c(d)=\\tilde{p}_c(d)$ for all $d \\ge 2$.\n\nWe consider $\\mathbb{Z}_2$-synchronization on the Euclidean lattice. Every vertex of $\\mathbb{Z}^d$ is assigned an independent symmetric random sign $θ_u$, and for every edge $(u,v)$ of the lattice, one observes the product $θ_uθ_v$ flipped independently with probability $p$. The task is to reconstruct products $θ_uθ_v$ for pairs of vertices $u$ and $v$ which are arbitrarily far apart. Abbé, Massoulié, Montanari, Sly and Srivastava (2018) showed that synchronization is possible if and only if $p$ is below a critical threshold $\\tilde{p}_c(d)$, and efficiently so for $p$ small enough. We augment this synchronization setting with a model of side information preserving the sign symmetry of $θ$, and propose an \\emph{efficient} algorithm which synchronizes a randomly chosen pair of far away vertices on average, up to a differently defined critical threshold $p_c(d)$. We conjecture that $ p_c(d)=\\tilde{p}_c(d)$ for all $d \\ge 2$. Our strategy is to \\emph{renormalize} the synchronization model in order to reduce the effective noise parameter, and then apply a variant of the multiscale algorithm of AMMSS. The success of the renormalization procedure is conditional on a plausible but unproved assumption about the regularity of the free energy of an Ising spin glass model on $\\mathbb{Z}^d$.",
+  "lean": "theorem main : ∀ (d : ℕ) (α t : ℝ), 2 ≤ d → 0 < α → 2 * (d : ℝ) * α < 1 →\n    0 ≤ t → t < 1 → IsUnit (jacobian d α t)",
+  "solution": {
+    "problem_id": "arxiv-2106.02111",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203875",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:35Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-158546",
+  "title": "Unramified Galois cohomology of number fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/158546",
+  "module": "OMAStatements.S_mo_158546",
+  "file": "statements/mo-158546.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158546.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to understand unramified Galois cohomology of number fields a bit better. \n\nSet-up: Let $k$ be a number field and $S$ a finite set of places of $k$ which contains all the archimedean places. Fix an algebraic closure $\\bar k$ of $k$ and denote by $k_S$ the maximal field extension of $k$ which is unramified outside of $S$. Let $G$ be an algebraic group over $k$, not necessarily finite nor abelian (this is important for the application which I have in mind.)\n\nI shall say that a class $c \\in H^1(k,G(\\bar k))$ is unramified at a place $v$ of $k$ if it lies in \n$$\\ker\\left(H^1(k,G(\\bar k)) \\to H^1(I_v,G(\\bar k)\\right),$$\nwhere $I_v$ denotes the inertia group at $v$. I shall denote by $H^1_S(k,G(\\bar k))$ the collection of elements of $H^1(k,G(\\bar k))$ which are unramified outside of all places of $S$. \n\nThis looks like it should be closely related to $H^1(k_S/k, G(k_S))$. My question is as follows\n\n How are $H^1_S(k,G(\\bar k))$ and $H^1(k_S/k, G(k_S))$ related? For example, are they equal? Is one naturally contained in the other?\n\nI'm willing to enlarge the set of places $S$ if necessary to include any \"bad\" primes.",
+  "lean": "theorem main :\n  ∀ {Γ Q A B : Type*} [Group Γ] [Group Q] [Group A] [Group B]\n    [TopologicalSpace Γ] [TopologicalSpace Q] [TopologicalSpace A] [TopologicalSpace B]\n    [DiscreteTopology A] [DiscreteTopology B]\n    (q : Γ →* Q) (hq : Topology.IsQuotientMap q)\n    (a : Γ →* MulAut A) (b : Q →* MulAut B)\n    (ha : ∀ t : A, Continuous (fun x : Γ => a x t))\n    (ι : B →* A) (hi : Function.Injective ι)\n    (fixed : ∀ t : A, (∃ u : B, ι u = t) ↔ ∀ n ∈ q.ker, a n t = t)\n    (equiv : ∀ (x : Γ) (u : B), a x (ι u) = ι (b (q x) u))\n    (V : Type*) (I : V → Subgroup Γ) (hI : ∀ v, I v ≤ q.ker),\n    (∀ d : Q → B, IsCocycle b d →\n      IsCocycle a (fun x => ι (d (q x))) ∧\n        ∀ v, TrivialOn a (fun x => ι (d (q x))) (I v)) ∧\n    (∀ d e : Q → B, IsCocycle b d → IsCocycle b e →\n      ((∃ t : A, ∀ x : Γ, ι (e (q x)) = t⁻¹ * ι (d (q x)) * a x t) ↔\n      (∃ u : B, ∀ y : Q, e y = u⁻¹ * d y * b y u))) ∧\n    (∀ c : Γ → A, IsCocycle a c →\n      ((∃ d : Q → B, IsCocycle b d ∧\n        ∃ t : A, ∀ x : Γ, ι (d (q x)) = t⁻¹ * c x * a x t) ↔\n      TrivialOn a c q.ker))",
+  "solution": {
+    "problem_id": "mo-158546",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203837",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:24:55.357423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:40Z"
+}

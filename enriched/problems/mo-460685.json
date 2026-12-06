@@ -1,0 +1,37 @@
+{
+  "id": "mo-460685",
+  "title": "Economic equilibrium and tropical geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/460685",
+  "module": "OMAStatements.S_mo_460685",
+  "file": "statements/mo-460685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a famous saying in economics: When everyone pursues his or her own interests, there is an invisible hand that brings the market to equilibrium. However, this is not always the case. Here is an example. Consider a market with two firms $f_1, f_2$, and two workers $w_1, w_2$. Firm $f_1$ derives $6$ from hiring both workers and does not want to hire only one worker. Firm $f_2$ values each worker at $4$ in the absence of the other but does not want to hire both. Both workers care only about their wages. There is no equilibrium in this market. If firm $f_1$ hires both workers at an expenditure of no more than 6, then there must be a worker earning a wage no more than 3. This worker will go to firm $f_2$ since firm $f_2$ is willing to pay a wage between 3 and 4, then the other worker will be fired by firm $f_1$ and come to compete for firm $f_2$'s offer. The competition will lead to a market wage of less than 3, and we then return to the beginning: Firm $f_1$ will hire both workers at an expenditure of no more than 6.\n\nThe existence of equilibria is a central question in economics. Recent studies found that tropical geometry is useful in this problem in which firms' maximum …",
+  "lean": "theorem main : ∀ c : ℝ, c ≤ 4 → ∀ p a, ¬ IsEquilibrium c p a",
+  "solution": {
+    "problem_id": "mo-460685",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181840",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:24:55.466151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-57310",
+  "title": "quotients of triangle groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/57310",
+  "module": "OMAStatements.S_mo_57310",
+  "file": "statements/mo-57310.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $(p,q,r)$ triangle group is the group with presentation $[a,b | a^p=b^q=(ab)^r=1]$. Has anyone classified the (infinite) quotients of the $(2,4,4)$ triangle group?",
+  "lean": "theorem main : a^2 = 1 ∧ b^4 = 1 ∧ (a*b)^4 = 1 ∧\n    ∀ n : ℕ, ((a*b^2)^n) (0,0) = (-(n:ℤ),-(n:ℤ))",
+  "solution": {
+    "problem_id": "mo-57310",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203896",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:33:51Z"
+}

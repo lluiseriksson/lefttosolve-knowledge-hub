@@ -1,0 +1,36 @@
+{
+  "id": "mo-254378",
+  "title": "Analytic solution to two component, first order, linear PDE system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254378",
+  "module": "OMAStatements.S_mo_254378",
+  "file": "statements/mo-254378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to obtain analytic solutions to the following PDE system:\n\\begin{equation}\n\\rho_t + D(\\lambda)\\,\\rho_\\lambda = A(\\lambda) \\rho, \\tag{1}\n\\end{equation}\nwith $\\rho = (\\rho_0,\\rho_1)^T$, $D$ is the diagonal matrix\n\\begin{equation}\n D(\\lambda) = \\begin{pmatrix} -(1+a)\\lambda & 0 \\\\ 0 & p_b-\\lambda\\end{pmatrix},\n\\end{equation}\nand the matrix $A$ depends on $\\lambda$ alone, through component functions of the form $ \\frac{\\lambda^2 + a \\lambda + b}{c \\lambda + d}$.\n\nI am aware of the fact that questions of this type have been asked before on MathOverflow. However, system $(1)$ has certain features which make it, in my opinion, worthwhile to devote a new question to it.\n\n• System $(1)$ is non-homogeneous (i.e. $A \\neq 0$), so it cannot be interpreted as a conservation equation.\n\n• The left hand side of $(1)$ is in diagonal form, while $A$ has no nonzero components. In other words, $D$ and $A$ are not simultaneously diagonalizable.\n\nWhile I am aware of the fact that 'There is no generally applicable method of characterstics for first order systems' (@Igor Khavkine's comment on this question), I would hope that the characteristic surface spanned by the two characteristics …",
+  "lean": "theorem main : ∀ (a p l r : ℝ) (b c d e : I → I → ℝ) (g : Trace), l ≤ r →\n    (∀ i j x, x ∈ Set.Icc l r → d i j*x+e i j ≠ 0) →\n    (∀ i, ContinuousOn (g i) (Set.Icc l r)) →\n    let A₀ := rationalCoeff b c d e\n    let A : Coeff := fun i j x ↦ A₀ i j (clip l r x)\n    let G : Trace := fun i x ↦ g i (clip l r x)\n    let S := series a p A G\n    (∃ K C : ℝ, 0 ≤ K ∧ 0 ≤ C ∧ ∀ n i t x,\n      ‖term a p A G n i (t,x)‖ ≤ (K * |t|)^n / (n.factorial : ℝ) * C) ∧\n    (∀ i z, Summable (fun n ↦ term a p A G n i z)) ∧\n    (∀ i, Continuous (S i)) ∧\n    (∀ i x, S i (0,x) = G i x) ∧\n    (∀ i ξ t, HasDerivAt (fun s ↦ S i (s,flow a p i s ξ))\n      (row A S i (t,flow a p i t ξ)) t) ∧\n    (∀ i t x, x ∈ Set.Icc l r → DifferentiableAt ℝ (S i) (t,x) →\n      fderiv ℝ (S i) (t,x) (1,velo a p i x) = row A₀ S i (t,x)) ∧\n    (∀ (D : Set (ℝ × ℝ)), IsCompact D →\n      (∀ z ∈ D, 0 ≤ z.1 ∧ z.2 ∈ Set.Icc l r) →\n      (∀ z ∈ D, ∀ i s, s ∈ Set.Icc 0 z.1 →\n        (s,flow a p i (s-z.1) z.2) ∈ D) →\n      ∀ U : Field, (∀ i, Continuous (U i)) →\n      (∀ i x, (0,x) ∈ D → U i (0,x) = g i x) →\n      (∀ z ∈ D, ∀ i, DifferentiableAt ℝ (U i) z ∧\n        fderiv ℝ (U i) z (1,velo a p i z.2) = row A₀ U i z) →\n      ∀ i z, z ∈ D → U i z = S i z) ∧\n    (∀ (σ ξ : ℝ) (v : I → ℝ), ξ ∈ Set.Icc l r →\n      (∀ i x, x ∈ Set.Icc l r → velo a p i x ≠ 0) →\n      let B : Coeff := fun i j s ↦\n        (A₀ i j (clip l r (ξ+s)) - (if i=j then σ else 0)) /\n          velo a p i (clip l r (ξ+s))\n      let V : Field := fun i z ↦ Real.exp (σ*z.1) * ∑' n, modeTerm B v n i (z.2-ξ)\n      (∀ i x, Summable (fun n ↦ modeTerm B v n i (x-ξ))) ∧\n      (∀ i, V i (0,ξ) = v i) ∧\n      (∀ i t x, x ∈ Set.Icc l r → DifferentiableAt ℝ (V i) (t,x) ∧\n        fderiv ℝ (V i) (t,x) (1,velo a p i x) = row A₀ V i (t,x)))",
+  "solution": {
+    "problem_id": "mo-254378",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202534",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:34:04Z"
+}

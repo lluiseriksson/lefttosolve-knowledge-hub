@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.23078",
+  "title": "Maximal proper extremal subset in the crystal basis of a finite-dimensional irreducible module",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2609.23078",
+  "module": "OMAStatements.S_arxiv_2609_23078",
+  "file": "statements/arxiv-2609.23078.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.23078.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this complement consists of all nonzero elements obtained by successively applying the lowering Kashiwara operators to a distinguished element, which is constructed from the lowest element of the crystal basis.\n\nThe notion of extremal subsets was introduced by Assaf, Dranowski, and González as a natural generalization of Demazure crystals. In this paper, we show that the crystal basis of a finite-dimensional irreducible module over a quantum group of finite type has a unique maximal proper extremal subset, whose complement is the set of elements that generate the whole crystal basis as an extremal subset. We conjecture that this complement consists of all nonzero elements obtained by successively applying the lowering Kashiwara operators to a distinguished element, which is constructed from the lowest element of the crystal basis. We prove this conjecture in type A.",
+  "lean": "theorem main : ∀ {B I : Type*} [Finite B] (string : I → B → Set B) (head : I → B → B)\n    (head_mem : ∀ i b, head i b ∈ string i b) (lowest : B)\n    (reachable : ∀ x, Relation.ReflTransGen\n      (fun u v => ∃ i b, u ∈ string i b ∧ u ≠ head i b ∧ v ∈ string i b) lowest x),\n    ∃! A, IsGreatest {A : Set B | Extremal string head A ∧ A ≠ Set.univ} A",
+  "solution": {
+    "problem_id": "arxiv-2609.23078",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203877",
+    "points": 40,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:34:01Z"
+}

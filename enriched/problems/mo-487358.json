@@ -1,0 +1,36 @@
+{
+  "id": "mo-487358",
+  "title": "Can axioms be eliminated from solutions to judgmental equations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487358",
+  "module": "OMAStatements.S_mo_487358",
+  "file": "statements/mo-487358.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487358.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We work in dependent type theory without equality reflection.\n\nLet $T, U$ be closed types, and $l, r : T \\to U$ be closed functions. Assume that $T$ is inhabited, i.e. there exists a closed term $t_0 : T$. If there is a term in the inconsistent context $x : \\bot \\vdash t : T$ such that $x : \\bot \\vdash l(t) = r(t)$, can we find a closed term $t' : T$ such that the equation $l(t) = r(t)$ still holds?\n\nAnother way of phrasing this question is if adding axioms without computational content can nevertheless create new solutions to previously unsolvable judgmental equations. It feels like the answer should be no, that adding stuck terms won't help get new computational behavior.\n\nThe restriction to inhabited $T$ is necessary to avoid trivialities such as $T = U = \\bot$, $l, r = \\mathtt{id}$, with solution $x : \\bot \\vdash t' = x$.",
+  "lean": "theorem main : Nonempty T ∧\n    (∃ h : ∀ x : Empty, l (t x) = r (t x), h = fun x => Eq.refl (l (t x))) ∧\n    ¬ (∃ s : T, l s = r s)",
+  "solution": {
+    "problem_id": "mo-487358",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203876",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:28:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:34:03Z"
+}
