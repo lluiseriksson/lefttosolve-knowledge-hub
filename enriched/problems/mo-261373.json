@@ -1,0 +1,37 @@
+{
+  "id": "mo-261373",
+  "title": "Convex support of an exponential family and its mean parameter space $\\mathcal{M}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/261373",
+  "module": "OMAStatements.S_mo_261373",
+  "file": "statements/mo-261373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question comes up in studying mean parametrization of exponential families of distributions. (See Brown's 1986 book on the subject.) \n\nLet $\\nu$ be a (Borel) measure on $\\mathbb R^d$. Let $p(\\cdot)$ denote a generic probability density w.r.t $\\nu$, and let\n\\begin{align}\n\\mathcal M &:= \\Big\\{ \\int x p(x) d\\nu(x):\\; \\int p(x) d\\nu(x) = 1\\Big\\} \\\\&:= \\Big\\{ \\int x d P:\\; P(\\mathbb R^d) = 1, \\quad P \\ll \\nu\\Big\\}\n\\end{align}\nbe the set of realizable means by probability measures absolutely continuous w.r.t. $\\nu$.\n\nNow, let $\\text{supp}(\\nu)$ be the support of $\\nu$, the smallest closed set whose complement has $\\nu$-measure zero. Let \n$$\n\\mathcal K = \\overline{\\text{conv}}(\\text{supp}(\\nu))\n$$ \nwhere $\\overline{\\text{conv}}$ denotes the closed convex hull of a set. Brown calls $\\mathcal K$ the convex support of $\\nu$. (Is this a standard terminology?) \n\nIt seems that $\\mathcal M$ and $\\mathcal K$ are close, say $\\mathcal M \\subset \\mathcal K \\subset \\overline{\\mathcal M}$ (?) and the two could only be different over the boundaries of the two set. Any references shedding light on the relationship, esp. what happens at the boundary of these sets, is appreciated. (There seems to be …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (ν : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))),\n      MeasureTheory.SigmaFinite ν →\n        meanSpace ν ⊆ convexSupport ν ∧\n        convexSupport ν ⊆ closure (meanSpace ν) ∧\n        interior (convexSupport ν) ⊆ meanSpace ν",
+  "solution": {
+    "problem_id": "mo-261373",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209734",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:59Z"
+}

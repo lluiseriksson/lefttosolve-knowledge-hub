@@ -1,0 +1,36 @@
+{
+  "id": "mo-382704",
+  "title": "Dimension of pre-image of variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/382704",
+  "module": "OMAStatements.S_mo_382704",
+  "file": "statements/mo-382704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is related to Andreas Gathmann's Algebraic Geometry notes (see https://www.mathematik.uni-kl.de/~gathmann/class/alggeom-2002/alggeom-2002-c4.pdf). There is a step in the proof of Corollary 4.2.7 I cannot understand. He starts with a morphism of varieties $f:X\\to Y$, and, after remarking that WLOG we can assume $Y\\subset\\mathbb{A}^m$ is affine, he takes a polynomial $f$ that vanishes somewhere on $Y$ but not everywhere, and takes $X'$ to be the pre-image under $f$ of some irreducible component of $Y\\cap Z(f)$.\n\nOn page 57, he claims that $\\mathrm{dim}(X')=\\mathrm{dim}(X)-1$. Of course this is intuitively true, but can someone explain how this can be seen using the previous discussion on Dimension in the notes?",
+  "lean": "theorem main :\n    Polynomial.eval (0 : ℂ) (Polynomial.X : Polynomial ℂ) = 0 ∧\n    Polynomial.eval (1 : ℂ) (Polynomial.X : Polynomial ℂ) ≠ 0 ∧\n    {x : ℂ | Polynomial.eval ((fun _ : ℂ => (0 : ℂ)) x) (Polynomial.X : Polynomial ℂ) = 0} = Set.univ ∧\n    Module.finrank ℂ ℂ = 1",
+  "solution": {
+    "problem_id": "mo-382704",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209753",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:02Z"
+}

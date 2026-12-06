@@ -1,0 +1,37 @@
+{
+  "id": "mo-262185",
+  "title": "Surjective homomorphisms of non-connected Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262185",
+  "module": "OMAStatements.S_mo_262185",
+  "file": "statements/mo-262185.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262185.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\psi\\colon B\\to C$\nbe a homomorphism of real Lie groups, where the group $C$ is connected.\nLet $B^0$ denote the identity component of $B$, and we set $\\pi_0(B)=B/B^0$, then $\\pi_0(B)$ is a discrete group.\n\n Question 1. Assume that the homomorphism $\\psi$ is surjective.\n What conditions on $\\pi_0(B)$ will imply that $\\psi(B^0)=C$ ?\n\nCounter-example. If $C$ is any nontrivial connected Lie group,\nand we take for $B$ the abstract group $C$ with discrete topology,\nthen the natural homomorphism $\\psi\\colon B\\to C$ is surjective, but $B^0=\\{1_B\\}$, hence $\\psi(B^0)=\\{1_C\\}\\ne C$.\n\n Lemma.\n Let $B$ be a Lie group such that $\\pi_0(B)$ is finite,\n and let $\\psi\\colon B\\to C$ be a surjective homomorphism of Lie groups.\n Then $\\psi(B^0)=C^0$.\n\nProof.\nLet $\\mu$ be a left-invariant measure on $C$.\nIf $\\psi(B^0)\\ne C$, then $\\mu(\\psi(B^0))=0$,\nhence $0\\le\\mu(\\psi(B))\\le\\#\\pi_0(B)\\cdot\\mu(\\psi(B^0))=0$,\nand we obtain that $\\mu(\\psi(B))=0$, which contradicts the assumption $\\psi(B)=C$.\nThus $\\psi(B_0)=C$.\n\n Question 2. Does the condition that $\\pi_0(B)$ is countable imply that $\\psi(B^0)=C$ ?",
+  "lean": "theorem main :\n    ∀ (d e : ℕ) (B C : Type*) [Group B] [TopologicalSpace B] [T2Space B]\n      [IsTopologicalGroup B] [ChartedSpace (EuclideanSpace ℝ (Fin d)) B]\n      [LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ B]\n      [Group C] [TopologicalSpace C] [T2Space C] [IsTopologicalGroup C]\n      [ChartedSpace (EuclideanSpace ℝ (Fin e)) C]\n      [LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin e)) ∞ C] [ConnectedSpace C]\n      [Countable (B ⧸ Subgroup.connectedComponentOfOne B)] (ψ : B →* C),\n      ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, EuclideanSpace ℝ (Fin e)) ∞ ψ →\n      Function.Surjective ψ → ψ '' connectedComponent (1 : B) = Set.univ",
+  "solution": {
+    "problem_id": "mo-262185",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209719",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:43Z"
+}

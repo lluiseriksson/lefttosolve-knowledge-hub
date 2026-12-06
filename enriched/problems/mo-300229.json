@@ -1,0 +1,36 @@
+{
+  "id": "mo-300229",
+  "title": "Spliting of division algebras over a ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300229",
+  "module": "OMAStatements.S_mo_300229",
+  "file": "statements/mo-300229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D$ be a central division algebra over $\\mathbb{Q}_p$, of dimension $n^2$. For example, let $D=E_n(\\Pi)$, where $E_n$ is the unramified degree extension of $\\mathbb{Q}_p$ such that $\\Pi^n=p$ and $\\Pi(x)=\\varphi(x)\\Pi$. Let $R$ be any commutative $\\mathbb{Q}_p$-algebra. Assume there is only one isomorphic class of simple $D\\otimes_{\\mathbb{Q}_p}R$-module such that it is a free $R$-module of rank $n$. Is $D\\otimes_{\\mathbb{Q}_p}R$ necessarily split, i.e $D\\otimes_{\\mathbb{Q}_p}R\\simeq M_n(R)$? We know $R^n$ has only one possible $M_n(R)$-module structure up to isomorphic, but is the converse true?",
+  "lean": "theorem main : ∀ (p n : ℕ) [Fact p.Prime]\n    (D : Type*) [DivisionRing D] [Algebra ℚ_[p] D] [Algebra.IsCentral ℚ_[p] D]\n    [FiniteDimensional ℚ_[p] D] (hd : Module.finrank ℚ_[p] D = n ^ 2)\n    (R : Type*) [CommRing R] [Algebra ℚ_[p] R]\n    (h : ∃ ρ : (R ⊗[ℚ_[p]] D) →ₐ[R] Module.End R (Fin n → R),\n      simpleAction ρ ∧\n        ∀ σ : (R ⊗[ℚ_[p]] D) →ₐ[R] Module.End R (Fin n → R),\n          simpleAction σ → ∃ e : (Fin n → R) ≃ₗ[R] (Fin n → R),\n            ∀ (a : R ⊗[ℚ_[p]] D) (v : Fin n → R), e (ρ a v) = σ a (e v)),\n    Nonempty ((R ⊗[ℚ_[p]] D) ≃ₐ[R] Matrix (Fin n) (Fin n) R)",
+  "solution": {
+    "problem_id": "mo-300229",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91869",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:22:55.57571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:09Z"
+}

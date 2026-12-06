@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.20515",
+  "title": "Integrability of homogeneous exact magnetic flows on spheres",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.20515",
+  "module": "OMAStatements.S_arxiv_2504_20515",
+  "file": "statements/arxiv-2504.20515.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.20515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the restricted magnetic systems on $S^{n-1}$ are integrable for all $n$.\n\nWe consider motion of a material point placed in a constant homogeneous magnetic field in $\\mathbb R^n$ and also motion restricted to the sphere $S^{n-1}$. While there is an obvious integrability of the magnetic system in $\\mathbb R^n$, the integrability of the system restricted to the sphere $S^{n-1}$ is highly non-trivial. We prove complete integrability of the obtained restricted magnetic systems for $n\\le 6$. The first integrals of motion of the magnetic flows on the spheres $S^{n-1}$, for $n=5$ and $n=6$, are polynomials of the degree $1$, $2$, and $3$ in momenta. We prove noncommutative integrability of the obtained magnetic flows for any $n\\ge 7$ when the systems allow a reduction to the cases with $n\\le 6$. We conjecture that the restricted magnetic systems on $S^{n-1}$ are integrable for all $n$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (m : ℝ) (_hm : 0 < m) (A : Matrix (Fin n) (Fin n) ℝ)\n      (_hA : Aᵀ = -A) (q p : ℝ → Fin n → ℝ)\n      (I : Set ℝ) (_hI : Convex ℝ I)\n      (_hq : ∀ t ∈ I, q t ⬝ᵥ q t = 1) (_hp : ∀ t ∈ I, p t ⬝ᵥ q t = 0)\n      (_qdot : ∀ t ∈ I, ∀ i, HasDerivWithinAt (fun s => q s i) (m⁻¹ * p t i) I t)\n      (_pdot : ∀ t ∈ I, ∀ i, HasDerivWithinAt (fun s => p s i)\n        ((A *ᵥ p t) i + multiplier m A (q t) (p t) * q t i) I t)\n      (t u : ℝ) (_ht : t ∈ I) (_hu : u ∈ I),\n      firstIntegral m A (q t) (p t) = firstIntegral m A (q u) (p u)",
+  "solution": {
+    "problem_id": "arxiv-2504.20515",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209715",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:00Z"
+}

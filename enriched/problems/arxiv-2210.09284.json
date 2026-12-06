@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2210.09284",
+  "title": "Large sets avoiding infinite arithmetic / geometric progressions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2210.09284",
+  "module": "OMAStatements.S_arxiv_2210_09284",
+  "file": "statements/arxiv-2210.09284.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2210.09284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We pose the question if every measurable subset of the real line with positive measure contains a similar copy of an infinite geometric progression.\n\nWe study some variants of the Erdős similarity problem. We pose the question if every measurable subset of the real line with positive measure contains a similar copy of an infinite geometric progression. We construct a compact subset $E$ of the real line such that $0$ is a Lebesgue density point of $E$, but $E$ does not contain any (non-constant) infinite geometric progression. We give a sufficient density type condition that guarantees that a set contains an infinite geometric progression. By slightly improving a recent result of Bradford, Kohut and Mooroogen arXiv:2205.04786, we construct a closed set $F\\subset[0,\\infty)$ such that the measure of $F\\cap[t,t+1]$ tends to $1$ at infinity but $F$ does not contain any infinite arithmetic progression. We also slightly improve a more general recent result by Kolountzakis and Papageorgiou arXiv:2208.02637 for more general sequences. We give a sufficient condition that guarantees that a given Cantor type set contains at least one infinite geometric progression with any quotient between $0$ and $1$. This can be applied to most symmetric Cantor sets of positive measure.",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε →\n    ∃ E : Set ℝ, MeasurableSet E ∧ E ⊆ Set.Ici 0 ∧\n      (∀ b Δ : ℝ, Irrational Δ → ¬ ∀ n : ℕ, b + n * Δ ∈ E) ∧\n      ∀ t : ℝ, 0 ≤ t →\n        ENNReal.ofReal (1 - ε) ≤ MeasureTheory.volume (E ∩ Set.Icc t (t + 1))",
+  "solution": {
+    "problem_id": "arxiv-2210.09284",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209742",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:01Z"
+}

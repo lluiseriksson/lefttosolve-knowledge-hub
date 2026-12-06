@@ -1,0 +1,36 @@
+{
+  "id": "mo-332926",
+  "title": "Points of continuity of Kullback-Leibler divergence with respect to weak convergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332926",
+  "module": "OMAStatements.S_mo_332926",
+  "file": "statements/mo-332926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that the Kullback-Leibler \n$D(\\mu||\\nu) := - \\int_K\\log\\big(\\frac{d \\nu}{d \\mu}\\big) \\, d\\mu,$\nover probability measures on a compact $K$ subset of $\\mathbb{R}^d$, is only weakly lower semicontinuous. \n\nWhat I was wondering is whether there are simple characterisations, or at least sufficient conditions for couple of measures to be points of (sequential) continuity. \n\nIn the specific problem I have in mind, I'm particularly interested in continuity with respect to $\\nu$: I have a sequence $\\nu_n$ weakly converging to $\\nu$ and I would want to understand cases depending on $\\nu$ which allow to infer that the sequence $D(\\mu, \\nu_n)$ converges to $D(\\mu, \\nu)$.",
+  "lean": "theorem main :\n    ∀ {K : Type} [TopologicalSpace K] [TopologicalSpace.MetrizableSpace K] [CompactSpace K]\n      [MeasurableSpace K] [BorelSpace K] (μ ν : ProbabilityMeasure K)\n      (S : Finset K) (_ : (μ : Measure K) (↑S : Set K)ᶜ = 0)\n      (_ : ∀ x ∈ S, IsOpen ({x} : Set K) ∧ 0 < ν {x})\n      (νs : ℕ → ProbabilityMeasure K) (_ : Tendsto νs atTop (𝓝 ν)),\n        Tendsto (fun n => klDiv (μ : Measure K) (νs n : Measure K))\n          atTop (𝓝 (klDiv (μ : Measure K) (ν : Measure K)))",
+  "solution": {
+    "problem_id": "mo-332926",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209747",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:01Z"
+}

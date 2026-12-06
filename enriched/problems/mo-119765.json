@@ -1,0 +1,36 @@
+{
+  "id": "mo-119765",
+  "title": "Kronecker-structured matrix kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/119765",
+  "module": "OMAStatements.S_mo_119765",
+  "file": "statements/mo-119765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B\\in\\mathbb{C}^{n\\times 3n}$ be two matrices, and denote the Kronecker matrix product by $\\otimes$. The matrix\n$$\nM=\n\\begin{bmatrix} A \\otimes I_n \\\\\\\\ I_n \\otimes B\\end{bmatrix}\n$$\nhas size $2n^2 \\times 3n^2$, therefore in the generic case its kernel has dimension $n^2$.\n\n Is there a simple characterization of this kernel, or a way to compute it by exploiting this structure? \n\nThis problem comes from a numerical linear algebra problem (two-parameter eigenvalues problems). Do matrices with this structure appear in other fields, or do they ring a bell to you?\n\nIt looks appealing to look for vectors in this kernel in the form $v=a \\otimes b \\otimes c$, with $a,c\\in\\mathbb{C}^{n}$, $b\\in\\mathbb{C}^{3}$, since in this way they would be compatible with both Kronecker product structures. We normalize by restricting one entry of each of $a,b,c$ to be $1$, so we are left with $(n-1) + 2 + (n-1) = 2n$ unknowns. The condition $Mv=0$ is equivalent to $M(a\\otimes b)=0$ and $N(b\\otimes c)=0$, which are precisely $2n$ equations. So it looks like we should have several complex solutions in the generic case. Is there a viable way to compute them?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (N n) (N n × T) ℂ) (B : Matrix (N n) (T × N n) ℂ),\n    (∀ v, (stacked A B).mulVec v = 0 ↔\n      (∀ j, A.mulVec (fun p => v (p,j)) = 0) ∧\n      (∀ i, B.mulVec (fun p => v ((i,p.1),p.2)) = 0)) ∧\n    (∀ b : T → ℂ, b ≠ 0 →\n      ((∃ a c : N n → ℂ, a ≠ 0 ∧ c ≠ 0 ∧ (stacked A B).mulVec (pureVec a b c) = 0) ↔\n        (leftPencil A b).det = 0 ∧ (rightPencil B b).det = 0))",
+  "solution": {
+    "problem_id": "mo-119765",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91819",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:21:18.060441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:44Z"
+}

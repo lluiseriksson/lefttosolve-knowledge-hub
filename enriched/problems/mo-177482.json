@@ -1,0 +1,36 @@
+{
+  "id": "mo-177482",
+  "title": "Is there an infinite J-group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/177482",
+  "module": "OMAStatements.S_mo_177482",
+  "file": "statements/mo-177482.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177482.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a group $G$ let $\\operatorname{Sub}(G)$ be the lattice of all its subgroups. \nA subgroup interval is an interval in the lattice $\\operatorname{Sub}(G)$.\n\nA group $G$ is called a J-group iff $\\operatorname{Sub}(G)$ satisfies Jordan-Dedekind chain condition. Sometimes there is another definition of Jordan-Dedekind chain condition. But I mean the wikipedia definition which is the second definition in this post. \n\nQuestion. Is there an infinite J-group?\n\nQuestion origin: A very old monograph (about lattice of subgroups, 1950s) by Michio Suzuki said that it is unknown if there are any infinite J-groups.",
+  "lean": "theorem main :\n    ∃ G : Subgroup ℂˣ, Infinite G ∧ ∀ H K : Subgroup G, H ≤ K ∨ K ≤ H",
+  "solution": {
+    "problem_id": "mo-177482",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209668",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:16.696868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:05Z"
+}

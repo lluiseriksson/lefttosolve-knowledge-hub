@@ -1,0 +1,37 @@
+{
+  "id": "mo-347840",
+  "title": "When is the exponential of a map proper?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/347840",
+  "module": "OMAStatements.S_mo_347840",
+  "file": "statements/mo-347840.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347840.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact Hausdorff space. Then if $f: A \\to B$ is a map between discrete spaces, the induced map $f^\\ast: X^B \\to X^A$ is proper.\n\nQuestion: Are there other classes of map $f: A \\to B$ such that $f^\\ast: X^B \\to X^A$ is proper for every compact Hausdorff space $X$?\n\nNotes:\n\n• Part of what I find puzzling about the state of affairs is that when $A$ and $B$ are discrete, we don't need to assume that $f$ itself is proper in order to conclude that $f^\\ast$ is proper.\n\n• Of course, in order for the question to make sense, we should probably assume that $A$ and $B$ are exponentiable (locally compact Hausdorff is fine). For all I know, though, it may be the case that there are spaces $A$ which are not exponentiable in general, but for which $X^A$ exists for every compact Hausdorff space; the question would make sense for $A,B$ of this form as well.\n\n• I'm not certain that restricting $X$ to be compact Hausdorff is the most interesting thing to do, so I'd be interested in this question for other $X$'s as well.",
+  "lean": "theorem main :\n    ∃ (A B : Type) (tA : TopologicalSpace A) (tB : TopologicalSpace B),\n      letI := tA\n      letI := tB\n      LocallyCompactSpace A ∧ LocallyCompactSpace B ∧ T2Space A ∧ T2Space B ∧\n        ¬ DiscreteTopology A ∧ ¬ DiscreteTopology B ∧\n        ∃ f : C(A, B), ∀ (X : Type*) [TopologicalSpace X] [CompactSpace X] [T2Space X]\n          (K : Set C(A, X)), IsCompact K →\n            IsCompact ((fun g : C(B, X) => g.comp f) ⁻¹' K)",
+  "solution": {
+    "problem_id": "mo-347840",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209645",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:07Z"
+}

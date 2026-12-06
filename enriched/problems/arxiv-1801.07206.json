@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1801.07206",
+  "title": "Pseudo-backstepping and its application to the control of Korteweg-de Vries equation from the right endpoint on a finite domain",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1801.07206",
+  "module": "OMAStatements.S_arxiv_1801_07206",
+  "file": "statements/arxiv-1801.07206.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1801.07206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show that this approach works if the main equation includes only the third order term, while the same problem remains open if the main equation involves the first order and/or the nonlinear term(s).\n\nIn this paper, we design Dirichlet-Neumann boundary feedback controllers for the Korteweg-de Vries (KdV) equation that act at the right endpoint of the domain. The length of the domain is allowed to be critical. Constructing backstepping controllers that act at the right endpoint of the domain is more challenging than its left endpoint counterpart. The standard application of the backstepping method fails, because corresponding kernel models become overdetermined. In order to deal with this difficulty, we introduce the pseudo-backstepping method, which uses a pseudo-kernel that satisfies all but one desirable boundary condition. Moreover, various norms of the pseudo-kernel can be controlled through a parameter in one of its boundary conditions. We prove that the boundary controllers constructed via this pseudo-kernel still exponentially stabilize the system with the cost of a low exponential rate of decay. We show that a single Dirichlet controller is sufficient for exponential stabilization with a slower rate of decay. We also consider a second order feedback law acting at the right Dirichlet boundary condition. We show that …",
+  "lean": "theorem main : ∀ (L : ℝ), 0 < L → ∀ (lam : ℝ) (k : State L)\n    (w : ℝ → State L) (q D : ℝ → ℝ),\n    let E := fun t => ‖w t‖ ^ 2\n    let α := lam - ‖k‖ ^ 2 / 2\n    ContinuousOn E (Set.Ici 0) →\n    (∀ t > 0, HasDerivAt E (D t) t) →\n    (∀ t > 0, D t / 2 + lam * E t ≤\n      -(q t) ^ 2 / 2 + q t * inner ℝ k (w t)) →\n    (∀ t > 0, D t / 2 + α * E t ≤ 0) ∧\n      ∀ t ≥ 0, E t ≤ E 0 * Real.exp (-2 * α * t)",
+  "solution": {
+    "problem_id": "arxiv-1801.07206",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209573",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:15.978431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:06Z"
+}

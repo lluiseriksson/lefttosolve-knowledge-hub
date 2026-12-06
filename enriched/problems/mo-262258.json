@@ -1,0 +1,37 @@
+{
+  "id": "mo-262258",
+  "title": "A variance computation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262258",
+  "module": "OMAStatements.S_mo_262258",
+  "file": "statements/mo-262258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can you help me compute a variance?\n\nLet $(x_{i,j})_{(i,j)\\in\\mathbb{N}^2}$ be random variables with these two properties:\n\n• for any $(i,j)\\in\\mathbb{N}, x_{i,j} = \\overline{x_{j,i}}$ \n\n• for any $(i,j) \\neq (l,k)$ or $(k,l)$ the variables $x_{i,j}$ and $x_{l,k}$ are independent.\n\nIs there a formula which helps to compute the following variance, for even $k$, by interchanging $\\mathbb{V}$ and $\\Sigma$?\n\n$$\\mathbb{V}\\left[ \\sum_{i_1,\\dots,i_k=1}^n x_{i_1,i_2} x_{i_2,i_3} \\dots x_{i_{k-1},i_k} x_{i_k,i_1} \\right]$$\n\nIt corresponds to the variance of the trace, $\\mathbb{V}\\left[\\text{Tr}\\left(X^k\\right)\\right]$ of a Hermitian random matrix $X=[x_{i,j}]_{(i,j)\\in\\{1,\\dots,n\\}^2}$.\n\nI am looking for an extension of the formula for interchanging $\\mathbb{V}$ and $\\Sigma$ by decomposing the initial sum into many independent sums:\n\n$$\\mathbb{V}\\left[ \\sum_{i,j=1}^n x_{i,j} \\ x_{j,i} \\right] = \\sum_{i=1}^n \\mathbb{V}\\left[|x_{ii}|^2\\right] + 2\\sum_{1\\leq i<j\\leq n} \\mathbb{V}\\left[ x_{i,j} \\ x_{j,i} \\right]$$\n\nThank you for your help.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (n : ℕ) (x : Fin n → Fin n → Ω → ℂ),\n      (∀ i j ω, x j i ω = star (x i j ω)) →\n      (∀ k : ℕ, Even k → (∀ w : Fin k → Fin n, MemLp (walk x w) 2 μ) →\n        variance (fun ω => ∑ w : Fin k → Fin n, walk x w ω) μ =\n          ∑ a : Fin k → Fin n, ∑ b : Fin k → Fin n, covariance (walk x a) (walk x b) μ) ∧\n      ((∀ p : Fin n × Fin n, MemLp (square x p) 2 μ) →\n        (∀ p q : Fin n × Fin n, p.1 ≤ p.2 → q.1 ≤ q.2 → p ≠ q →\n          IndepFun (square x p) (square x q) μ) →\n        variance (fun ω => ∑ i : Fin n, ∑ j : Fin n, (x i j ω * x j i ω).re) μ =\n          ∑ p ∈ (Finset.univ : Finset (Fin n × Fin n)).filter (fun p => p.1 ≤ p.2),\n            (if p.1 = p.2 then 1 else 4) * variance (square x p) μ)",
+  "solution": {
+    "problem_id": "mo-262258",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209643",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:57Z"
+}

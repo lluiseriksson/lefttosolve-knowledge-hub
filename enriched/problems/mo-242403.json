@@ -1,0 +1,36 @@
+{
+  "id": "mo-242403",
+  "title": "Do any of these integrals have closed forms in terms of special functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242403",
+  "module": "OMAStatements.S_mo_242403",
+  "file": "statements/mo-242403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been looking at nonelementary integrals of the form $\\frac{1}{f(x) + g(x)}$, where $f$ and $g$ are simple but different enough to be interesting. Mathematica can't evaluate any of these integrals, even in terms of known special functions:\n\n$$\\int \\frac{dx}{e^x - x}$$\n$$\\int \\frac{dx}{x e^x -1}$$\n$$\\int \\frac{dx}{x + \\log(x)}$$\n$$\\int \\frac{dx}{\\log(x) + \\log(x + 1)}$$\n\nHave integrals like these been investigated much? I've tried several other integrals of this form without success. I can't get anywhere by hand, and I can't find any research on integrals like these. I had a hunch that introducing Lambert W functions might help, but it doesn't seem to.",
+  "lean": "theorem main :\n    ∀ a b : ℝ, a ≤ b →\n      (∀ c l β M q : ℝ, 0 ≤ M → 0 ≤ q → q < 1 →\n        (∀ x ∈ Icc a b, |Real.exp (l*x)/2| ≤ M) →\n        (∀ x ∈ Icc a b, |(1+ratio c β x)/2| ≤ q) →\n        CertifiedSeries a b M q (∫ x in a..b, quotient c l β x) (lowTerm c l β a b)) ∧\n      (∀ c l β M q : ℝ, c ≠ 0 → (∀ x ∈ Icc a b, x ≠ 0) →\n        0 ≤ M → 0 ≤ q → q < 1 →\n        (∀ x ∈ Icc a b, |-Real.exp (l*x)/ratio c β x| ≤ M) →\n        (∀ x ∈ Icc a b, |(ratio c β x)⁻¹| ≤ q) →\n        CertifiedSeries a b M q (∫ x in a..b, quotient c l β x) (highTerm c l β a b)) ∧\n      (∀ r : ℝ, r ≠ 1 → |(1+r)/2| < 1 ∨ (r ≠ 0 ∧ |r⁻¹| < 1)) ∧\n      (∀ M q : ℝ, 0 < a → 0 ≤ M → 0 ≤ q → q < 1 →\n        (∀ x ∈ Icc a b, x ≠ 1) →\n        (∀ x ∈ Icc a b, |1/(Real.sqrt 2 * Real.log x)| ≤ M) →\n        (∀ x ∈ Icc a b, |(1-4*x)/2| ≤ q) →\n        CertifiedSeries a b M q (∫ x in a..b, logarithmKernel x) (logLowTerm a b)) ∧\n      (∀ M q : ℝ, 0 < a → 0 ≤ M → 0 ≤ q → q < 1 →\n        (∀ x ∈ Icc a b, x ≠ 1) →\n        (∀ x ∈ Icc a b, |1/(2*Real.sqrt x * Real.log x)| ≤ M) →\n        (∀ x ∈ Icc a b, |-1/(4*x)| ≤ q) →\n        CertifiedSeries a b M q (∫ x in a..b, logarithmKernel x) (logHighTerm a b)) ∧\n      (∀ x : ℝ, 0 < x → |(1-4*x)/2| < 1 ∨ |-1/(4*x)| < 1) ∧\n      (∀ x : ℝ, 1/(Real.exp x-x) = quotient 1 (-1) (-1) x ∧\n        1/(x*Real.exp x-1) = -quotient 1 0 1 x) ∧\n      ((∀ t ∈ Icc a b, Real.exp t+t ≠ 0) →\n        (∫ x in Real.exp a..Real.exp b, 1/(x+Real.log x)) =\n          ∫ t in a..b, quotient (-1) 0 (-1) t) ∧\n      (0 < a → (∀ t ∈ Icc (logChange a) (logChange b), t ≠ 1) →\n        (∫ x in a..b, 1/(Real.log x+Real.log (x+1))) =\n          ∫ t in logChange a..logChange b, logarithmKernel t) ∧\n      (∀ l : ℝ, ∀ k : ℤ, (1 ≤ k ∨ ∀ x ∈ Icc a b, x ≠ 0) →\n        (k:ℝ)*moment l (k-1) a b + l*moment l k a b =\n          b^k*Real.exp (l*b) - a^k*Real.exp (l*a)) ∧\n      (∀ k : ℕ, moment 0 k a b = (b^(k+1)-a^(k+1))/(k+1)) ∧\n      (∀ l : ℝ, l ≠ 0 → moment l 0 a b = (Real.exp (l*b)-Real.exp (l*a))/l) ∧\n      ((∀ x ∈ Icc a b, x ≠ 0) → moment 0 (-1) a b = Real.log (b/a)) ∧\n      (∀ l : ℝ, l ≠ 0 → (∀ x ∈ Icc a b, x ≠ 0) →\n        moment l (-1) a b = eiDifference (l*a) (l*b))",
+  "solution": {
+    "problem_id": "mo-242403",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206845",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:56Z"
+}

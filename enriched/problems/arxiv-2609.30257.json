@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.30257",
+  "title": "A quasisymmetric analog of Grassmannian Schubert varieties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.30257",
+  "module": "OMAStatements.S_arxiv_2609_30257",
+  "file": "statements/arxiv-2609.30257.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.30257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that it is isomorphic to a similar $H$-group constructed by Baker--Richter.\n\nWe show that the cohomology rings of toric Richardson varieties in the Grassmannian are finite truncations of the ring of quasisymmetric functions. We exhibit an affine paving of each such variety whose cell closures give rise to the basis of fundamental quasisymmetric functions. We similarly interpret the homology of these varieties in terms of the ring of noncommutative symmetric functions and show that the expansion of the homological class of any torus-invariant subvariety into the affine paving basis agrees with the expansion of a corresponding generalized noncommutative ribbon function into the ribbon basis. By taking the direct limit of all toric Richardson varieties, we obtain an ind-variety equipped with a weak $H$-group structure whose cohomology is the Hopf algebra of quasisymmetric functions. We conjecture that it is isomorphic to a similar $H$-group constructed by Baker--Richter. As a byproduct, we deduce that the $f$-vectors of shard polytopes are log-concave, making the first progress on a question of Ferroni--Schröter for matroid base polytopes.",
+  "lean": "theorem main : ∀ u v t, fundamentalProductSupport u v t →\n    u.Sublist t ∧ v.Sublist t",
+  "solution": {
+    "problem_id": "arxiv-2609.30257",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209708",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:46Z"
+}

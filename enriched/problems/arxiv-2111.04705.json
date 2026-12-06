@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.04705",
+  "title": "On the Finite-Sample Performance of Measure Transportation-Based Multivariate Rank Tests",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.04705",
+  "module": "OMAStatements.S_arxiv_2111_04705",
+  "file": "statements/arxiv-2111.04705.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.04705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Extending to dimension 2 and higher the dual univariate concepts of ranks and quantiles has remained an open problem for more than half a century.\n\nExtending to dimension 2 and higher the dual univariate concepts of ranks and quantiles has remained an open problem for more than half a century. Based on measure transportation results, a solution has been proposed recently under the name center-outward ranks and quantiles which, contrary to previous proposals, enjoys all the properties that make univariate ranks a successful tool for statistical inference. Just as their univariate counterparts (to which they reduce in dimension one), center-outward ranks allow for the construction of distribution-free and asymptotically efficient tests for a variety of problems where the density of some noise or innovation remains unspecified. The actual implementation of these tests involves the somewhat arbitrary choice of a grid. While the asymptotic impact of that choice is nil, its finite-sample consequences are not. In this note, we investigate the finite-sample impact of that choice in the typical context of the multivariate two-sample location problem.",
+  "lean": "theorem main : ∀ (n₁ n₂ d : ℕ) (Ω : Type) [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (score : GridIndex n₁ n₂ → Fin d → ℝ)\n    (assignment : Ω → Equiv.Perm (GridIndex n₁ n₂)),\n    0 < n₁ → 0 < n₂ →\n    IsUnit (scoreCovariance μ (groupDifference score assignment)).det →\n    ∀ ω, statistic μ (groupDifference score assignment) ω =\n      statistic μ (pooledContrast score assignment) ω",
+  "solution": {
+    "problem_id": "arxiv-2111.04705",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209712",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:53Z"
+}

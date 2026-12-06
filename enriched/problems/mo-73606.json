@@ -1,0 +1,37 @@
+{
+  "id": "mo-73606",
+  "title": "Lattices in Hermitian spaces over local fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/73606",
+  "module": "OMAStatements.S_mo_73606",
+  "file": "statements/mo-73606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a $p$-adic field, $E / F$ a quadratic extension, and $n \\ge 1$. Let $V = E^n$ with the obvious diagonal Hermitian form, \n$$ \\langle (u_1, \\dots, u_n), (v_1, \\dots, v_n) \\rangle = \\sum_{i = 1}^n u_i \\overline{v_i}, $$\nwhere the bar is the nontrivial Galois automorphism of $E / F$.\n\nLet $\\mathcal{L}$ be the $\\mathcal{O}_E$-span of the basis vectors. This is a Hermitian integral lattice; that is, $\\langle x, x \\rangle \\in \\mathcal{O}_F$ for all $x \\in \\mathcal{L}$. If $E / F$ is unramified, it is clearly maximal with respect to this property; but if $E / F$ is ramified this is not always the case (I think it is never the case for $n \\ge 3$). \n\nIf $\\mathcal{L}'$ is a maximal integral lattice containing $\\mathcal{L}$, are the stabilisers of $\\mathcal{L}$ and $\\mathcal{L}'$ in the unitary group $U(V)$ attached to $V$ equal? If not, do they have the same volume (i.e. Haar measure)?\n\n(According to Gan, Hanke and Yu, \"On an exact mass formula of Shimura\", the group $U(V)$ acts transitively on the maximal lattices $\\mathcal{L}'$, so their stabilisers are all conjugate. Hence the answer to my second question doesn't depend on the choice of $\\mathcal{L}'$, although the first might.)",
+  "lean": "theorem main : StabilizersEqualClaim ∨ StabilizerVolumesEqualClaim",
+  "solution": {
+    "problem_id": "mo-73606",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209634",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:57Z"
+}

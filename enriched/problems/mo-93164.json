@@ -1,0 +1,37 @@
+{
+  "id": "mo-93164",
+  "title": "Finding a maximal tableau for a sum of Jucys-Murphy Elements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/93164",
+  "module": "OMAStatements.S_mo_93164",
+  "file": "statements/mo-93164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X \\in \\mathbb{C}[S_n]$ be an element of the group algebra of $S_n$ expressible as the sum of some Jucys-Murphy elements. Then let $\\lambda$ be any irreducible representation of $S_n$, with the usual basis given by the standard Young tableaux of shape $\\lambda$. Each of these tableaux is of course an eigenvector for the action of $X$, with the eigenvalue easily computable from the contents of the relevant boxes.\n\nMy question is this: Given a particular $X$ and $\\lambda$, is there an easy combinatorial way to construct the tableau $T$ that will have the maximal eigenvalue for the action of $X$? (Again, for the moment, I only care about $X$ that are sums of Jucys-Murphy elements - i.e. each has coefficient 0 or 1. Allowing arbitrary linear combinations of them would seem much harder....)\n\nIdeally, it would be nice if there were a way to \"build up\" this tableau by adding the boxes $1, \\ldots n$ in order, or by placing the numbers in the tableau from $n$ on down to 1, but I'm not convinced this is possible.",
+  "lean": "theorem main :\n    ∀ (S : Shape), Diagram S → ∀ A : Finset (Fin S.card),\n      let w := selectedWeight A\n      let l := plan w S\n      StandardTableau S l ∧ (∀ v, StandardTableau S v → score w v ≤ score w l) ∧\n      ∀ ρ : Equiv.Perm (Fin S.card) →* Module.End ℂ ({v : List Box // StandardTableau S v} → ℂ),\n        YoungContentRule ρ (fun t j => labelContent t.val j) →\n        (selectedAction ρ A).HasEigenvalue ((score w l : ℤ) : ℂ) ∧\n        ∀ z : ℂ, (selectedAction ρ A).HasEigenvalue z →\n          z.im = 0 ∧ z.re ≤ (score w l : ℝ)",
+  "solution": {
+    "problem_id": "mo-93164",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207166",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:56Z"
+}

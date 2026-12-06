@@ -1,0 +1,36 @@
+{
+  "id": "mo-357764",
+  "title": "A question about Holder exponents of a function at different points in its domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357764",
+  "module": "OMAStatements.S_mo_357764",
+  "file": "statements/mo-357764.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357764.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $f(x)$ is continuous on $[0,1]$. We make an agreement that if there exists an interval $[a,b]\\subseteq[0,1]$ including point $y$ such that $f(x)$ satisfies $\\alpha$-Holder condition on $[a,b]$, $f(x)$ satisfies $\\alpha$-Holder condition at $y$. Define\n$$A(y)=\\sup\\{\\alpha : f(x) \\text{ satisfies $\\alpha$-Holder condition at $y$}\\}.$$\nWhat will the graph of $A(y)$ look like on $[0,1]$ for various $f(x)$, for example for functions of unbounded variation? Are there some constraints for $A(y)$?",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ), ContinuousOn f (Icc 0 1) → ∀ r : ℝ≥0∞,\n    {x : ℝ | r < sSup {s : ℝ≥0∞ | ∃ α : ℝ≥0, s = ↑α ∧ certifies f x α}} =\n    ⋃ (a : ℝ) (b : ℝ)\n      (_ : 0 ≤ a ∧ a < b ∧ b ≤ 1 ∧\n        ∃ (α C : ℝ≥0), r < (α : ℝ≥0∞) ∧ HolderOnWith C α f (Icc a b)),\n      Icc a b",
+  "solution": {
+    "problem_id": "mo-357764",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209735",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-291645",
+  "title": "The inverse of sum of two positive matrices with almost orthogonal supports",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/291645",
+  "module": "OMAStatements.S_mo_291645",
+  "file": "statements/mo-291645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested to find an approximate formula for \n$$A (A+B)^{-1} A\\ ,$$\nfor two positive matrices $A$ and $B$ whose supports are almost orthogonal. \nIf the support of $A$ and $B$ are orthogonal then, \n$$A (A+B)^{-1} A=A .$$ \n\nThe question is how this formula is modified if the support of $A$ and $B$ are almost orthogonal. More specifically, let $A$ and $B$ be two positive matrices with trace one, i.e. two density operators. Suppose the $l_1$-norm of $A-B$ is larger than or equal to $2-\\epsilon$, i.e. \n$$\\|A-B\\|_1\\ge 2-\\epsilon\\ $$\n where $\\epsilon \\ge 0.$ Then, for $\\epsilon=0$, the support of $A$ and $B$ are orthogonal, which implies$A (A+B)^{-1} A=A .$ \n\nThe $\\textbf{question}$ is how this formula is corrected for nonzero, but small $\\epsilon>0$. Can we find a bound on $\\|A (A+B)^{-1} A-A \\|$?",
+  "lean": "theorem main : ∀ (R : Type*) [Ring R] (a b c : R),\n    a*b = 0 → b*a = 0 → (a+b)*c = 1 → c*(a+b) = 1 →\n    a*c*a = a",
+  "solution": {
+    "problem_id": "mo-291645",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209695",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:16.42591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:44:05Z"
+}

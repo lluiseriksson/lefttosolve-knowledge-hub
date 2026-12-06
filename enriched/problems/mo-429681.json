@@ -1,0 +1,36 @@
+{
+  "id": "mo-429681",
+  "title": "Naive construction of modular forms of rational weights",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429681",
+  "module": "OMAStatements.S_mo_429681",
+  "file": "statements/mo-429681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are some half-integral weight modular forms like Jacobi's theta functions and it can be interpreted as automorphic representations on metaplectic groups (double cover of symplectic groups). I always wondered why there's no 1/3-weight modular forms, and I found that many people already asked about it in MO. So what I found is that Patterson constructed an analogue of theta function for 3-fold cover of $\\mathrm{GL}_{2}$, which is used to prove equidistributionality of angular components of cubic Gauss sums (Heath-Brown-Patterson).\n\nWhat suddenly come to my mind is to construct such modular forms of rational weight as a formal series, and proving its modularity later. For example, the most celebrated example,\n$$\n\\theta(z) = \\sum_{n\\in \\mathbb{Z}} q^{n^2} = 1 + 2q + 2q^{4} + 2q^{9} + \\cdots\n$$\nis a 1/2-weight modular form of level 4, and we can formally take square root of this to get\n$$\n\\theta(z)^{1/2} = (1 + 2q + 2q^{4} + 2q^{9} + \\cdots)^{1/2} = 1 + \\sum_{n\\geq 1}b_{n}q^{n}\n$$\nfor some $\\{b_{n}\\}_{n \\geq 1}$, and expect this to be a weight 1/4 modular form. We can compute $b_{n}$ and the first few terms are (if I wrote the code correctly)\n$$\n1 + q - \\frac{1}{2}q^{2}+ …",
+  "lean": "theorem main : (X : ℤ[X])^3 ∣ (2 + 2*X - X^2)^2 - (4 + 8*X)",
+  "solution": {
+    "problem_id": "mo-429681",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209722",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:33:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:43:52Z"
+}
