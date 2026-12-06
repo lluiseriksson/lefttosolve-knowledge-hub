@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-06T12:24Z`  
+**Updated (UTC):** `2026-12-06T15:29Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -89,6 +89,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **38 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive finite pigeonhole `exists_free_color_lt` via decidable `findMissing` and `NoDup` erasure, universal projective-plane non-criticality `(q+1)q = n-1 < n` via `projective_plane_max_degree_lt_n`, large-block residual neighbor budget $|B|(n-|B|)$, bitmask `decide` certs for Fano $\mathrm{PG}(2,2)$, $\mathrm{AG}(2,3)$ $4$-coloring, $\mathrm{PG}(2,3)$, active `LTS` $n=11$ $|b|=5$ $8$-coloring despite deg $19$, and $n=7$ small-first $8>7$ trap vs size-descending $\le 7$).
     - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_erdos19_efl.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`STS(13)` degeneracy gap, Chang--Lawler core decomposition, $b \ge n-6$ envelope, incidence Gram diagonal/off-diagonal law).
     - Tests: **66/66** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`).
+17. **`https://github.com/lluiseriksson/ramsey-r45-gluing-kernel`** (`RamseyNumbers.ramsey_number_four_five`)
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **26 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive handshake lemma `handshake_sumDegrees_eq_two_mul`, odd-order odd-regular impossibility `odd_order_odd_regular_impossible`, Greenwood--Gleason parity drop `r45_parity_drop_upper_31`, $N=25$ degree window `[7..13]` & odd-regular exclusion, exhaustive kernel `decide` classification of all $4{,}096$ $\mathbb{Z}_{24}$ circulants isolating the exact 4-element Kalbfleisch orbit `z24_circulant_census_exact_4_survivors`, dual $(4,5;24)$ lower-bound witnesses `z24_circulant` & `bicirc24`, and `LTS` `L8`/`G16` validations).
+    - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_ramsey_r45.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (witness ladder $C_5\dots B_{24}$, 4,095 circulant taxonomy, `pysat` UNSAT 25th-vertex non-extendability of $B_{24}$, $L_8$ automorphism group order `16`, induced `(3,5;11)` and `(4,4;12)` splits).
+    - Tests: **65/65** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`).
 
 ---
 
@@ -106,7 +110,7 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
 Check `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md` and `bridges/REMAINING_GAPS.md` first, or pick immediately from these open/partial frontier targets:
 - **`mo-512924` ($\mathbb{F}_p$-nullity of Ramanujan graphs):** Direct bridge to `covering-spectral-gap-dichotomy` & `orth-matrix-rep-phase-transition` (`1 open step remaining: mo-512924.R1.H2`).
 - **`arxiv-2107.05744` (Structure of dense Sidon sets):** `1 open step remaining: arxiv-2107.05744.R3.H1`.
-- **`RamseyNumbers.ramsey_number_four_five` / `AlspachConjecture.alspach_conjecture.variants.even` / `Erdos470.erdos_470.variants.odd_weird_10_pow_21`:** High-leverage active trees in `LATEST_DIGEST.md` (with `Erdos19.erdos_19` now published in #16).
+- **`AlspachConjecture.alspach_conjecture.variants.even` / `Erdos470.erdos_470.variants.odd_weird_10_pow_21` / `arxiv-2402.01471` / `arxiv-2608.04760`:** High-leverage active trees in `LATEST_DIGEST.md` (with `RamseyNumbers.ramsey_number_four_five` now published in #17).
 - **AIRR Site Publication:** Run isolated dual-model screening (`Google/hydrogen` + `Google/carbon`) per `airr-frontier-24x7` skill to publish Waves on sovereign `ssh://ovh-compute/srv/airr/arr-research.git` via `airr-publish` (**NEVER** push to `github.com/arr-research/*`).
 
 ---
