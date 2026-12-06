@@ -1,0 +1,36 @@
+{
+  "id": "mo-255679",
+  "title": "concretely checking descent data condition in moduli stack of elliptic curves (simple question)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255679",
+  "module": "OMAStatements.S_mo_255679",
+  "file": "statements/mo-255679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand in a very down to earth way how the definition of stack (really, prestack, i.e. Homs form a sheaf) allows for the presence of twists; specifically in the example of the moduli stack $\\mathcal{M}_{1,1}$ of elliptic curves, thought of a pseudofunctor $\\mathcal{M}_{1,1}:(Sch_{et}) \\to (Groupoids)$ from schemes to groupoids; (with some choice of cleavage). \n\nConcretely, let $E_a$ and $E_b$ be the elliptic curves (over $\\mathbb{Q}$) with Weierstrass equations $x^3-x =2y^2$ and $x^3-x=y^2$ respectively. The curves $E_a$ and $E_b$ are not isomorphic over $\\mathbb{Q}$, but become isomorphic over $K:=\\mathbb{Q}[\\sqrt{2}]$, and let $$i:E_a' \\to E_b'$$ (where $E_j'$ denotes a pullback of $E_j$ along $\\mathrm{Spec}(K) \\to \\mathrm{Spec} \\mathbb{Q}$) be the isomorphism $(x, y) \\mapsto (x, \\sqrt{2}y)$. So $i$ is a morphism in the groupoid $\\mathcal{M}_{1,1}(K)$ and I'm trying to understand why it doesn't satisfy the prestack condition to descend to an isomorphism in $\\mathcal{M}_{1,1}(\\mathbb{Q})$. Let $pr_1, pr_2:\\mathrm{Spec}( K \\otimes_{\\mathbb{Q}} K) \\to \\mathrm{Spec}(K)$ be the two projections. Let $(E_a')_1$ denote $pr_1^*E_a'$ and so on. Pulling back $i$ via …",
+  "lean": "theorem main : ¬ (∀ (R : Type) [CommRing R] (g : T →+* R) (p : Chart R 2),\n    pull R (g.comp incl₁.toRingHom) p = pull R (g.comp incl₂.toRingHom) p)",
+  "solution": {
+    "problem_id": "mo-255679",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205785",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:06:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:14:25Z"
+}

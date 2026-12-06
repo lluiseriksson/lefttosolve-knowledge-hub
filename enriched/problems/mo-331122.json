@@ -1,0 +1,37 @@
+{
+  "id": "mo-331122",
+  "title": "Coloring triples in trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331122",
+  "module": "OMAStatements.S_mo_331122",
+  "file": "statements/mo-331122.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions\n\nLet us say a tree is a partially ordered set $(P, \\leqslant )$ such that for any $t\\in P$, the ancestor set $\\{s\\in P: s\\leqslant t\\}$ is finite and linearly ordered. We let $MAX(P)$ denote the set of $\\leqslant$-maximal members in the tree $P$. It is assumed that every subset of a tree is ordered with the same order as the original tree, so that each subset of a tree is also a tree. Now we can define the derived tree $P'=P\\setminus MAX(P)$. We can then define the transfinite derivatives $$P^0=P,$$ $$P^{\\xi+1}=(P^\\xi)',$$ and if $\\xi$ is a limit ordinal, $$P^\\xi=\\bigcap_{\\zeta<\\xi}P^\\zeta.$$ We say $P$ is well-founded if there exists an ordinal $\\xi$ such that $P^\\xi=\\varnothing$. In this case, we let $\\text{rank}(P)$ be the minimum $\\xi$ such that $P^\\xi=\\varnothing$. We say a tree is ill-founded if it is not well-founded, but in this question we do not care about those. \n\nRamsey-type questions\n\nFor a tree $P$ and $n\\in\\mathbb{N}$, let $\\langle P\\rangle^p$ denote the set of linearly ordered subsets of $P$ with cardinality $p$. For an ordinal $\\xi$, does there exist an (and if there does, what is the minimum such) ordinal $\\zeta=\\zeta(\\xi, p, k)$ such that for any …",
+  "lean": "theorem main :\n    ∀ (ξ : Ordinal.{0}) (p k : ℕ), 0 < k →\n      ∃ ζ : Ordinal.{0},\n        ∀ (P : Type) [PartialOrder P], IsTree P →\n          (∃ η : Ordinal.{0}, treeDeriv P Set.univ η = ∅) →\n          ζ ≤ treeRank P Set.univ →\n          ∀ f : ChainOfSize P p → Fin k,\n            ∃ Q : Set P,\n              (∃ η : Ordinal.{0}, treeDeriv P Q η = ∅) ∧\n              treeRank P Q = ξ ∧\n              ∃ c : Fin k, ∀ s : ChainOfSize P p, (↑s.1 : Set P) ⊆ Q → f s = c",
+  "solution": {
+    "problem_id": "mo-331122",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210440",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:14:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-369864",
+  "title": "$L^\\infty$ Transport Equation Estimate: Characteristics of the Milne Problem on a Finite Slab",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369864",
+  "module": "OMAStatements.S_mo_369864",
+  "file": "statements/mo-369864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cross-posted from MSE here.\n\nI'm trying to justify equation (3.43) on page 18 of this paper by Lei Wu and Yan Guo on diffusion approximation of the radiative transport equation.\n\nConsider the following penalized transport equation:\n\n$$\\begin{cases}\n\\lambda f_\\lambda + \\sin\\phi\\frac{\\partial f_\\lambda}{\\partial\\eta} + F(\\eta)\\cos\\phi\\frac{\\partial f_\\lambda}{\\partial\\phi} + f_\\lambda = H(\\eta,\\phi)\\\\\nf_\\lambda(0,\\phi) = h(\\phi) & \\text{ for }\\sin\\phi < 0\\\\\nf_\\lambda(L,\\phi) = f_\\lambda(L,-\\phi).\n\\end{cases}$$\n\nAssume everything is as nice as necessary; in particular, $h$ and $H$ are bounded. Here $\\eta\\in[0, L]$ and $\\phi\\in S^1$. Now let $V(\\eta)$ be a function such that $F(\\eta) = -\\partial_\\eta V(\\eta)$.\n\nLet $\\mathbf{x}(s) = (\\phi(s),\\eta(s))$ be the characteristic curve corresponding to the PDE. Using the method of characteristics, we deduce that the characteristic curve $\\mathbf{x}(s)$ satisfies $\\mathbf{\\dot{x}}(s) = (\\phi'(s),\\eta'(s))= (F(\\eta(s)\\cos\\phi(s), \\sin\\phi(s))$. Simple computation shows that along this curve, the quantity $\\cos(\\phi(s))e^{-V(\\eta(s))} \\equiv E$ remains constant. This proves (3.42) in the paper.\n\nThe authors then claim that along such a curve, …",
+  "lean": "theorem main :\n    ∀ (V φ η : ℝ → ℝ), Differentiable ℝ V → Differentiable ℝ φ → Differentiable ℝ η →\n      (∀ s, deriv φ s = -deriv V (η s) * Real.cos (φ s)) →\n      (∀ s, deriv η s = Real.sin (φ s)) →\n        ∀ s t, Real.cos (φ s) * Real.exp (-V (η s)) = Real.cos (φ t) * Real.exp (-V (η t))",
+  "solution": {
+    "problem_id": "mo-369864",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205391",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:06:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:15:02Z"
+}

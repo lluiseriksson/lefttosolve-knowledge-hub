@@ -1,0 +1,36 @@
+{
+  "id": "mo-154088",
+  "title": "Two questions on the fibered category of enriched categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/154088",
+  "module": "OMAStatements.S_mo_154088",
+  "file": "statements/mo-154088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a bicomplete closed symmetric monoidal category $\\mathcal V$, denote by $\\operatorname{Cat}(\\mathcal V)$ the category of small $\\mathcal V$-enriched categories. The object set functor \n$$\\operatorname{Ob}\\colon\\operatorname{Cat}(\\mathcal V)\\longrightarrow\\operatorname{Set}$$\nis a Grothendieck bifibration. \n\nQuestion 1: Does this bifibration satisfy the Beck-Chevalley condition?\n\nA lax symmetric monoidal functor $G\\colon \\mathcal W\\rightarrow \\mathcal V$ between such monoidal categories induces a cartesian functor\n$$G\\colon \\operatorname{Cat}(\\mathcal W)\\longrightarrow \\operatorname{Cat}(\\mathcal V)$$\nin the obvious way.\n\nIf it fits into an adjoint pair $F\\colon\\mathcal V\\rightleftarrows\\mathcal W\\colon G$ then $F$ is colax monoidal, so it doesn't give rise to a functor between categories of enriched categories in a straightforward way as above. Nevertheless, there is an adjoint pair\n$$F^{cat}\\colon \\operatorname{Cat}(\\mathcal V)\\rightleftarrows \\operatorname{Cat}(\\mathcal W)\\colon G$$\nwhere $F^{cat}$ need not be defined by $F$ on morphisms. \n\nQuestion 2: Is $F^{cat}$ a fibered left adjoint?\n\nI mean in the sense of Definition 8.4.1 of Borceux's 2nd book.\n\nIf any of the …",
+  "lean": "theorem main : ¬ BC ∧ ¬ Fib",
+  "solution": {
+    "problem_id": "mo-154088",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205515",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:06:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:15:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-206584",
+  "title": "Splitting over infinite generated abelian subgroup?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206584",
+  "module": "OMAStatements.S_mo_206584",
+  "file": "statements/mo-206584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a group is CSA if all its maximal abelian subgroups are malnormal.\n\nQuestion 1: Can a finitely generated CSA group splits (as graph of groups) over an infinitely generated abelian subgroups?\n\nIf so, is there an explicit example?\n\nQuestion 2: what are the known classes of finitely generated groups that do not split over infinitely generated subgroup?\n\nThanks.",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G), fg (⊤ : Subgroup G) ∧ csa G ∧\n    ∃ (V : Type) (T : SimpleGraph V) (ρ : G →* Equiv.Perm V) (u v : V),\n      T.IsTree ∧ T.Adj u v ∧\n      (∀ g x y, T.Adj x y ↔ T.Adj (ρ g x) (ρ g y)) ∧\n      (∀ x y, T.Adj x y → ∃ g, (ρ g u = x ∧ ρ g v = y) ∨ (ρ g u = y ∧ ρ g v = x)) ∧\n      (∀ g, ¬(ρ g u = v ∧ ρ g v = u)) ∧ (∀ x, ∃ g, ρ g x ≠ x) ∧\n      ∃ A : Subgroup G, (∀ g, g ∈ A ↔ ρ g u = u ∧ ρ g v = v) ∧\n        abelian A ∧ ¬fg A",
+  "solution": {
+    "problem_id": "mo-206584",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210453",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:05:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:14:34Z"
+}

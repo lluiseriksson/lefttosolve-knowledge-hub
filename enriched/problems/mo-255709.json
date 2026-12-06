@@ -1,0 +1,37 @@
+{
+  "id": "mo-255709",
+  "title": "I've found a representation of the Itō-Stratonovich correction term and don't understand the used notion of a \"trace\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255709",
+  "module": "OMAStatements.S_mo_255709",
+  "file": "statements/mo-255709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Stratonovich SPDE $$X_t=X_0+\\int_0^tb(s,X_s)\\:{\\rm d}s+\\int_0^t\\sigma(s,X_s)\\circ{\\rm d}W_s\\tag 1$$ in a separable $\\mathbb R$-Hilbert space $H$ with $W$ being a $Q$-Wiener process on a separable $\\mathbb R$-Hilbert space $U$. I've frequently read that the Itō-Stratonovich correction term would be of the form $$\\frac 12{\\rm D}\\sigma(t,x)\\sigma(t,x)\\operatorname{tr}Q\\;,\\tag 2$$ see, for example, A Wong-Zakai theorem for stochastic PDEs (page 2). That doesn't make sense to me, cause the correction term should be the integrand of the drift and hence take values in $H$ while ${\\rm D}\\sigma(t,x)\\in\\mathfrak L(H,\\mathfrak L(U_0,H))$ ($\\mathfrak L(A,B)$ denotes the space of bounded linear operators from $A$ to $B$ and $U_0:=Q^{1/2}U$), $\\sigma(t,x)\\in\\text{HS}L(U_0,H)$ (Hilbert-Schmidt operators from $U_0$ to $H$) and my understanding of the symbol sequence $\\operatorname{tr}Q$ is $$\\operatorname{tr}Q:=\\sum_{n\\in\\mathbb N}\\langle Qe_n,e_n\\rangle_U$$ for some orthonormal basis $(e_n)_{n\\in\\mathbb N}$ of $U$. Thus, the element $(2)$ is in $\\mathfrak L(U_0,\\mathfrak L(U_0,H))$.\n\nSo, what am I missing? Maybe they have a different understanding of $\\operatorname{tr}Q$ than I have.",
+  "lean": "theorem main :\n    ∀ {ι U H : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]\n      [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (e : HilbertBasis ι ℝ U) (Q : U →L[ℝ] U) (q : ι → ℝ)\n      (σ : U →L[ℝ] H) (D : H →L[ℝ] U →L[ℝ] H),\n      (∀ j, Q (e j) = q j • e j) → (∀ j, 0 ≤ q j) → Summable q →\n      let f := fun j => Real.sqrt (q j) • e j\n      let a := fun j => D (σ (f j)) (f j)\n      Summable (fun j => ‖a j‖) ∧\n      (1 / 2 : ℝ) • (∑' j, a j) =\n        (1 / 2 : ℝ) • (∑' j, D (σ (Q (e j))) (e j)) ∧\n      ‖(1 / 2 : ℝ) • (∑' j, a j)‖ ≤ (1 / 2 : ℝ) * (‖D‖ * ‖σ‖) * (∑' j, q j) ∧\n      ∀ ℓ : H →L[ℝ] ℝ,\n        ℓ ((1 / 2 : ℝ) • (∑' j, a j)) = (1 / 2 : ℝ) * (∑' j, q j * ℓ (D (σ (e j)) (e j)))",
+  "solution": {
+    "problem_id": "mo-255709",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205787",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:15:14Z"
+}

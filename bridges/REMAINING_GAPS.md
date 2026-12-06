@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T16:03:52Z` (Cycle #331).
+Updated `2026-12-06T16:15:26Z` (Cycle #332).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -34,6 +34,8 @@ Updated `2026-12-06T16:03:52Z` (Cycle #331).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
+- **`erdos-222`** (1 open steps remaining; repos: covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation)
+  - Open step: `erdos-222.R1.H1`
 - **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
   - Open step: `Erdos881.erdos_881.R1.H2`
 - **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, unitary-multiplicative-finite-free-info, erdos-142-ap-free-behrend-barriers)
@@ -62,16 +64,14 @@ Updated `2026-12-06T16:03:52Z` (Cycle #331).
   - Open step: `oeis-a272084.R1.H2`
 - **`oeis-a338139`** (1 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, vinogradov-two-source-extractors-certificates)
   - Open step: `oeis-a338139.R1.H2`
-- **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
-  - Open step: `oeis-a377236.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `342` steps solved in last 24h (`3958` total solved steps)
+- **`Erdos1052.erdos_1052`**: `341` steps solved in last 24h (`3958` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `102` steps solved in last 24h (`1031` total solved steps)
 - **`Erdos101.erdos_101`**: `92` steps solved in last 24h (`1244` total solved steps)
 - **`Erdos396.erdos_396`**: `79` steps solved in last 24h (`1002` total solved steps)
-- **`arxiv-2402.01471`**: `60` steps solved in last 24h (`61` total solved steps)
+- **`arxiv-2402.01471`**: `71` steps solved in last 24h (`72` total solved steps)
 - **`arxiv-2608.04760`**: `54` steps solved in last 24h (`54` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
 - **`Erdos19.erdos_19`**: `28` steps solved in last 24h (`38` total solved steps)
@@ -92,8 +92,8 @@ Updated `2026-12-06T16:03:52Z` (Cycle #331).
 - **`mo-258842`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`arxiv-2201.09556`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`mo-190458`**: `4` steps solved in last 24h (`4` total solved steps)
+- **`Erdos1029.erdos_1029`**: `3` steps solved in last 24h (`17` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `3` steps solved in last 24h (`203` total solved steps)
 - **`oeis-a163511`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a194433`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a340708`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`HasseWeil.exists_hasMeromorphicContinuation`**: `3` steps solved in last 24h (`3` total solved steps)

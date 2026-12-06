@@ -1,0 +1,37 @@
+{
+  "id": "mo-466328",
+  "title": "Is every pointwise-weakly continuous one-parameter group of automorphisms of B(H) given by a Hamiltonian?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466328",
+  "module": "OMAStatements.S_mo_466328",
+  "file": "statements/mo-466328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal H$ be a Hilbert space, $\\mathscr B(\\mathcal H)$ be the von Neumann algebra of all bounded operators on $\\mathcal H$, and let $\\sigma $ be a one-parameter group\nof automorphisms of $\\mathscr B(\\mathcal H)$, meaning simply that $\\sigma $ is a group homomorphism\n$$\n \\sigma :{\\mathbb R}\\to \\text{Aut}\\big (\\mathscr B(\\mathcal H)\\big ),\n $$\nwhere $\n\\text{Aut}(\n\\mathscr B(\\mathcal H)\n)\n$ is the group formed by all *-automorphisms of $\\mathscr B(\\mathcal H)$.\n\nIn quantum mechanics such one-parameter groups are crucial ingredients since they are seen as the time evolution of observables and they almost always have the\nform\n$$\n \\sigma _t(A) = e^{itH}Ae^{-itH},\\quad (t\\in {\\mathbb R}),\\quad (A\\in \\mathscr B(\\mathcal H)),\n $$\nwhere $H$ is a (possibly unbounded, densely defined) self-adjoint operator on $\\mathcal H$, sometimed called\nthe Hamiltonian of the system.\n\nIt is almost foklore that all \"nice\" one-parameter groups are of the above form, and in fact Blackadar states precisely this\nin Theorem (I.7.4.10)\n[B. Blackadar, Operator Algebras Theory of C*-Algebras and von Neumann Algebras, Operator Algebras and Non-Commutative\nGeometry III, Encyclopaedia of Mathematical …",
+  "lean": "theorem main :\n    ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (σ : ℝ → (H →L[ℂ] H) ≃⋆ₐ[ℂ] (H →L[ℂ] H)),\n      (∀ (s t : ℝ) (A : H →L[ℂ] H), σ (s + t) A = σ s (σ t A)) →\n      (∀ (A : H →L[ℂ] H) (ξ η : H), Continuous fun t : ℝ => inner ℂ (σ t A ξ) η) →\n      ∃ U : ℝ → H →L[ℂ] H,\n        (∀ t : ℝ, U t ∈ unitary (H →L[ℂ] H)) ∧\n        (∀ s t : ℝ, U (s + t) = U s * U t) ∧\n        (∀ ξ : H, Continuous fun t : ℝ => U t ξ) ∧\n        ∀ (t : ℝ) (A : H →L[ℂ] H), σ t A = U t * A * star (U t)",
+  "solution": {
+    "problem_id": "mo-466328",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210421",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:14:36Z"
+}

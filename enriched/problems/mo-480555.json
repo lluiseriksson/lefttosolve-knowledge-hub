@@ -1,0 +1,37 @@
+{
+  "id": "mo-480555",
+  "title": "Are algebras with rational structures dense in varieties of real Lie nilpotent algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480555",
+  "module": "OMAStatements.S_mo_480555",
+  "file": "statements/mo-480555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One says that a real nilpotent Lie algebra has $\\mathbb Q$-structure if it has a basis with rational structure constants. It is well known that there are nilpotent Lie algebras without $\\mathbb Q$-structures. I am trying to answer the following questions:\n\n• Are nilpotent Lie algebras with $\\mathbb Q$-structures dense among nilpotent Lie algebras (in Euclidean topology)?\n\n• Another related question. Let $L$ be a real finite dimensional linear space with a fixed basis $e_1,\\dots,e_2$. Let $C_{i,j}^k$ be the structure constant of some nilpotent Lie algebra structure on $L$. Is it true that for any $\\epsilon>0$ there is a nilpotent Lie algebra with rational structure constants $\\smash{\\tilde C}_{i,j}^k$ such that $|C_{i,j}^k-\\smash{\\tilde C}_{i,j}^k|<\\epsilon$.\n\nIt is clear that 2. implies 1. Also the answer on 2. is \"Yes\" for positively graded nilpotent Lie algebras. Probably, the question is some how related with Rigid nilpotent Lie algebras. Indeed, if there is a rigid nilpotent Lie algebra without $\\mathbb Q$-structure, then the answer on 1. es negative.\n\nAdded. As YCor comented, the question Q1 and Q2 is actually equivalent….\n\nMy motivation is the following theorem (due to …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (c : Tensor ℝ d), NilpotentLieBracket c →\n      ∀ ε : ℝ, 0 < ε → ∃ q : Tensor ℚ d,\n        NilpotentLieBracket (fun i j k => (q i j k : ℝ)) ∧\n          ∀ i j k, |c i j k - (q i j k : ℝ)| < ε",
+  "solution": {
+    "problem_id": "mo-480555",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210446",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:05:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:15:04Z"
+}

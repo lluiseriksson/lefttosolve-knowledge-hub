@@ -1,0 +1,36 @@
+{
+  "id": "mo-358769",
+  "title": "What does it mean for a form to have a meromorphic extension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358769",
+  "module": "OMAStatements.S_mo_358769",
+  "file": "statements/mo-358769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the article \"a remark on a non-vanishing theorem of P. Deligne and G. D. Mostow.\" by Esnault and Viehweg, they consider the following setup. $X$ is an $n$-dimensional smooth complex manifold, and $D\\subset X$ is a normal crossings divisor. We denote $U=X\\setminus D$. We have a form $\\omega\\in H^0(U,\\Omega_U^n\\otimes L)$, for some rank 1 local system $L$ on $U$. The condition they need is then that $\\omega$ has a meromorphic extension to $X$. They don't define what this means though?\n\nMy guess is that it means that if we take a general point $p\\in D_i$, a component of $D$, and coordinates $x_1,\\dots,x_n$ in which $D_i=\\{x_1=0\\}$, that we can then write\n$$\\omega = \\frac{f}{x_1^m}dx_1\\wedge\\dots\\wedge dx_n \\otimes e,$$\nwhere $e$ is a multivalued section of $L$ around $p$, $f$ is holomorphic, and $m$ is some integer. Is this indeed the meaning?",
+  "lean": "theorem main : ∀ (a : ℂ) (h : ℂ → ℂ),\n    DifferentiableOn ℂ h {w | w.re < 0} →\n    (∀ w : ℂ, w.re < 0 → h (w + 2 * (Real.pi : ℂ) * I) =\n      exp (a * (2 * (Real.pi : ℂ) * I)) * h w) →\n    ((∃ (g : ℂ → ℂ) (r : ℝ), MeromorphicAt g 0 ∧ 0 < r ∧ r ≤ 1 ∧\n        ∀ w : ℂ, ‖exp w‖ < r → h w = exp (a*w) * g (exp w)) ↔\n     (∃ (f : ℂ → ℂ) (m : ℤ) (r : ℝ), AnalyticAt ℂ f 0 ∧ 0 < r ∧ r ≤ 1 ∧\n        ∀ w : ℂ, ‖exp w‖ < r → h w = f (exp w) / (exp w)^m))",
+  "solution": {
+    "problem_id": "mo-358769",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205862",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:15:10Z"
+}

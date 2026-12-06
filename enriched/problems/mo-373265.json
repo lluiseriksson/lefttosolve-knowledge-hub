@@ -1,0 +1,37 @@
+{
+  "id": "mo-373265",
+  "title": "Non-linear weak*-continuous left inverses",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373265",
+  "module": "OMAStatements.S_mo_373265",
+  "file": "statements/mo-373265.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373265.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T\\colon X\\to Y$ be a continuous linear surjection between Frechet spaces. Then it is possible to use Michael's selection theorem to show that there exists a continuous (non-linear) function $g\\colon Y\\to X$ such that $g\\circ T = {\\rm id}_X$.\n\nI am wondering whether it is possible to obtain a weak$\\ast$-continuous counterpart of this theorem. Namely, what if $X$ and $Y$ are strong biduals of Frechet spaces and $T$ is weak*-continuous. Can we produce such a $g$ that would be weak$\\ast$-continuous?\n\nThe relevant result I quoted is Corollary 7.1 in Bessaga and Pełczyński's, Selected topics in infinite-dimensional topology.",
+  "lean": "theorem main :\n    ∀ (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]\n      (T : StrongDual ℝ (StrongDual ℝ E) →L[ℝ] StrongDual ℝ (StrongDual ℝ F)),\n      Function.Surjective T →\n      Continuous (fun x : WeakDual ℝ (StrongDual ℝ E) =>\n        (T x : WeakDual ℝ (StrongDual ℝ F))) →\n      ∃ g : WeakDual ℝ (StrongDual ℝ F) → WeakDual ℝ (StrongDual ℝ E),\n        Continuous g ∧ ∀ x, g (T x) = x",
+  "solution": {
+    "problem_id": "mo-373265",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205781",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:06:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:14:59Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-492908",
+  "title": "Connection and then Dirac operator on the hypersurface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492908",
+  "module": "OMAStatements.S_mo_492908",
+  "file": "statements/mo-492908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The connections are related as $D_{u}v = \\nabla_{u}v + K(u,v) n$ where, $u, v \\in T_{p}\\Sigma$, $\\Sigma$ is the hypersurface, K(u,v) is the second fundamental form, n is the normal to the boundary. D is the Levi-Civita connection. I have two questions\n\n• How to write it explicitly, for example, of the $S^{1}$ embedded in the $\\mathbb{R}^{2}$. I can compute the second fundamental form and mean curvature for the $S^{1}$ and find the Levi-Civita connection too.\n\n• From this, how can I derive the Dirac operator on the boundary? I know this will require a spin connection. eq 7 of this reference mentions it. But it is too abstract for me to understand, and I did not find any examples to understand it. Any help or reference suggestions will be much appreciated.",
+  "lean": "theorem main : (∀ t : ℝ, HasDerivAt normal (tangent t) t ∧ ‖normal t‖ = 1 ∧\n  ∀ (a : ℝ) (b : ℝ → ℝ), DifferentiableAt ℝ b t →\n    (a:ℂ)*deriv (fun u => (b u : ℂ)*tangent u) t =\n    ↑(a*deriv b t)*tangent t - ↑(a*b t)*normal t) ∧\n  (∀ (ψ : ℝ → ℂ) (t : ℝ), spinConnection ψ t = deriv ψ t + I*ψ t/2 ∧\n    dirac ψ t = -I*deriv ψ t + ψ t/2) ∧\n  (∀ (f : ℝ → ℂ) (t : ℝ), DifferentiableAt ℝ f t →\n    dirac (fun u => frame u * f u) t = frame t * (-I * deriv f t)) ∧\n  (∀ t : ℝ, frame (t + 2*Real.pi) = -frame t)",
+  "solution": {
+    "problem_id": "mo-492908",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205869",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:14:37Z"
+}

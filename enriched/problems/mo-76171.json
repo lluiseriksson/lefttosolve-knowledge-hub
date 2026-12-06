@@ -1,0 +1,36 @@
+{
+  "id": "mo-76171",
+  "title": "Stochastic Green-Gauss Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/76171",
+  "module": "OMAStatements.S_mo_76171",
+  "file": "statements/mo-76171.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76171.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a stochastic analog for the Green-Gauss theorem? I'm looking for an expression that relates the flux (or statistical moments of the flux) through a random surface to the divergence of the random field.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (n : ℕ) (a b : Ω → Space n) (F : Ω → Space n → Space n),\n    Measurable a → Measurable b → Measurable (Function.uncurry F) →\n    (∀ᵐ ω ∂μ, a ω ≤ b ω ∧ Differentiable ℝ (F ω) ∧ IntegrableOn (divAt (F ω)) (Icc (a ω) (b ω))) →\n    (∀ᵐ ω ∂μ, flux (a ω) (b ω) (F ω) = divVolume (a ω) (b ω) (F ω)) ∧\n    ∀ p : ℕ, Integrable (fun ω => flux (a ω) (b ω) (F ω) ^ p) μ →\n      (∫ ω, flux (a ω) (b ω) (F ω) ^ p ∂μ) = ∫ ω, divVolume (a ω) (b ω) (F ω) ^ p ∂μ",
+  "solution": {
+    "problem_id": "mo-76171",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205531",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:15:12Z"
+}
