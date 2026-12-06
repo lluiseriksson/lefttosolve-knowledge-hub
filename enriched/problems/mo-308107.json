@@ -1,0 +1,36 @@
+{
+  "id": "mo-308107",
+  "title": "Dirichlet eta function and Stirling Permutations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308107",
+  "module": "OMAStatements.S_mo_308107",
+  "file": "statements/mo-308107.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Stirling permutations of order $k$ is a permutation of the multiset $1, 1, 2, 2, ..., k, k$. The Dirichlet $\\eta$-function is a function closely related to the Riemann $\\zeta$-function.\n\nAccording to OEIS A156919, the Stirling permutations were discovered while studying certain properties of the Dirichlet eta function.\n\nUnfortunatly, that statement is not explained any further, and a literature search lead to zero connections between these two objects.\n\n What is the connection between the Stirling permutations and the Dirichlet $\\eta$-function?\n\nAny hint or reference to the literature would be much apprechiated.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 0 < k →\n      (∀ n : ℕ, (diagonalPolynomial k).eval (n : ℝ) = (Nat.stirlingSecond (n + k) n : ℝ)) ∧\n      (∀ t : ℝ, |t| < 1 →\n        HasSum (fun n : ℕ => (Nat.stirlingSecond (n + k) n : ℝ) * t ^ n)\n          ((descentPolynomial k).eval t / (1 - t) ^ (2 * k + 1))) ∧\n      (descentPolynomial k).eval (-1) =\n        -(2 : ℝ) ^ (2 * k + 1) *\n          (∑ j ∈ Finset.range (2 * k + 1), (diagonalPolynomial k).coeff j * etaValue j)",
+  "solution": {
+    "problem_id": "mo-308107",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24050#proofs/mo-308107.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:44:25.892799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:14:06Z"
+}

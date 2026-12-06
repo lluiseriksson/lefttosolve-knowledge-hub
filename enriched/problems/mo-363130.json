@@ -1,0 +1,36 @@
+{
+  "id": "mo-363130",
+  "title": "When is the dual of a limit the same as the colimit of the duals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363130",
+  "module": "OMAStatements.S_mo_363130",
+  "file": "statements/mo-363130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We all know that the dual of the colimit of a diagram in the category of chain complexes (and similar categories) is the limit of the duals diagram. This follows immediately from the general fact that the $\\hom$ functor sends colimits in the first slot to limits. I am confronted with a situation where I would like the opposite to be true, which sparked my interest about the most general context where this would happen.\n\nConsider a diagram $D$ in the full subcategory category of chain complexes given by chain complexes \"of finite type\", by which I will mean chain complexes that have degrees bounded below (or: bounded above) and that are finite dimensional in every degree. In particular, these chain complexes have the property that they are isomorphic to their double duals through the canonical inclusion $v\\mapsto\\langle-, v\\rangle$.\n\nSuppose that this diagram $D$ has a limit $\\lim D$ in the category of chain complexes and that this limit is in the full subcategory of chain complexes of finite type. Examples would be finite products (trivial in what I want to do) or kernels (which interest me much more).\n\nThen, the dual of the limit of the diagram is the colimit of the dual of the …",
+  "lean": "theorem main : ∀ {K J : Type} [Field K] [SmallCategory J] (c : ComplexShape ℤ)\n      (D : J ⥤ HomologicalComplex (ModuleCat.{0} K) c) (L : Cone D),\n    (∀ j n, FiniteDimensional K ((D.obj j).X n)) →\n    (∀ n, FiniteDimensional K (L.pt.X n)) →\n    Nonempty (IsLimit L) →\n    Nonempty (IsColimit ((complexDual K c).mapCocone L.op))",
+  "solution": {
+    "problem_id": "mo-363130",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22931#proofs/mo-363130.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:44:06.168661+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:14:08Z"
+}

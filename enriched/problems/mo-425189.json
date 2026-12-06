@@ -1,0 +1,37 @@
+{
+  "id": "mo-425189",
+  "title": "A path with zero increments and positive area",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425189",
+  "module": "OMAStatements.S_mo_425189",
+  "file": "statements/mo-425189.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying rough paths from the 2007 St Flour lecture notes and I came across the example at the end of chapter one of the sequence of paths $X(n):[0,2\\pi]\\to \\mathbb R^2$ given by $X_t(n) = \\frac{1}{n} (\\cos(n^2t),\\sin(n^2t))$, which for each $n$ enclose an area of $\\pi$ but converge to the zero path $\\mathbf{0}$ in the uniform norm $\\|\\cdot\\|_{\\infty,[0,2\\pi]}$. To compute the area in the sense I'm referring to, the area of a loop ($\\frac{\\pi}{n^2}$) must be multiplied by the winding number (number of loops, which is $n^2$).\n\nIt can also be shown that the $2$-variation $\\|\\cdot\\|_{2,[0,2\\pi]}$ of $X(n)$ is bounded. By using Lemma 1.13 and the fact that $X(n)\\to \\mathbf{0}$ in the uniform norm, it can be shown that $X(n)$ in fact converges to $\\mathbf{0}$ in the $p$-variation norm $\\|\\cdot\\|_{\\mathcal{V}^p([0,2\\pi])}:= \\|\\cdot\\|_{p,[0,2\\pi]} + $$ \\|\\cdot\\|_{\\infty,[0,2\\pi]}$ for any $p>2$. Hence, the book concludes that the map sending $X\\in \\mathcal{V}^p([0,2\\pi])$ (where $\\mathcal{V}^p([0,2\\pi])$ is the space of paths with finite $p$-variation) to $A^X_{2\\pi}:=\\frac{1}{2}[\\int_{0<u_1<u_2<2\\pi} (\\dot{X_{u_1}}\\otimes \\dot{X_{u_2}})du_1 du_2-\\int_{0<u_1<u_2<2\\pi} …",
+  "lean": "theorem main : ∀ n : ℕ, n ≠ 0 → ∀ t : ℝ,\n    (Real.cos ((n : ℝ)^2*t)/(n : ℝ))^2 +\n      (Real.sin ((n : ℝ)^2*t)/(n : ℝ))^2 = 1/(n : ℝ)^2",
+  "solution": {
+    "problem_id": "mo-425189",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210551",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:36.746042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:14:19Z"
+}

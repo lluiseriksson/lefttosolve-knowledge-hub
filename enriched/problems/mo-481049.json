@@ -1,0 +1,36 @@
+{
+  "id": "mo-481049",
+  "title": "Distribution of Brownian motion conditional on linear growth",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481049",
+  "module": "OMAStatements.S_mo_481049",
+  "file": "statements/mo-481049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W$ be a standard $d$-dimensional Brownian motion with $W_0 = 0$ almost surely.\n\nFix a constant $\\lambda > 0$ and timeframe $T > 0$, and consider the event\n\n$$ E_T := \\{|B_s| \\geq \\lambda s\\ \\text{ for all } 0 \\leq s \\leq T\\}.$$\n\nQuestion: Can we describe the distribution of $W$ on $C[0, T]$ conditional on $E_T$?\n\nNote that $|B_s| \\sim \\sqrt s$ with high probability, so this linear growth is in fact a rare event on large time frames.",
+  "lean": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)\n      (B : ℝ → Ω → ℝ) (s t : ℝ), 0 < s → 0 < t →\n      cov[B s⁻¹, B t⁻¹; μ] = min s⁻¹ t⁻¹ →\n      cov[fun ω => s*B s⁻¹ ω, fun ω => t*B t⁻¹ ω; μ] = min s t) ∧\n    (∀ (W : ℝ → ℝ) (T rate : ℝ), 0 < T →\n      ((∀ s : ℝ, 0 < s → s ≤ T → rate*s ≤ W s) ↔\n        ∀ t : ℝ, T⁻¹ ≤ t → rate ≤ t*W t⁻¹)) ∧\n    (∀ k a : ℝ, 0 < k → 0 < a →\n      (∫ u in Ioi a, tiltedKernel k a u) / Gamma (k+1) =\n        (∫ u in Ioi a, exp (-u)*u^(k-1)) / Gamma k)",
+  "solution": {
+    "problem_id": "mo-481049",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179377#proofs/mo-481049.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:36:57.882458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:14:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-484851",
+  "title": "Poisson summation formula for Dirichlet character on congruence class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484851",
+  "module": "OMAStatements.S_mo_484851",
+  "file": "statements/mo-484851.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $q,r\\in \\mathbb{N}$, and $\\chi$ be primitive Dirichlet character mod $q$ with $(q,r)\\neq 1$, $(b,r)=1$. $F$ is a smooth function.\n\nThen what we will get after applying the Poisson summation on the flowing sum\n$$ \\sum_{n\\equiv b(mod\\,\\, r)} \\chi(n) F\\left(\\frac{n}{X}\\right) = ?$$",
+  "lean": "theorem main : ∀ (q r : ℕ) (_hq : 0 < q) (_hr : 0 < r)\n    (b : ℤ) (χ : DirichletCharacter ℂ q) (F : 𝓢(ℝ, ℂ)) (X : ℝ) (hX : 0 < X),\n    let L := q * r\n    let c : ℝ := L / X\n    let f : ℝ → ℂ := fun u => F (c * u)\n    (∑' n : ℤ, if n % (r : ℤ) = b % (r : ℤ) then χ (n : ZMod q) * F (n / X) else 0) =\n      ∑ a : Fin L, if (a : ℤ) % (r : ℤ) = b % (r : ℤ) then\n        χ ((a : ℕ) : ZMod q) *\n          ∑' k : ℤ, 𝓕 f k * fourier k ((((a : ℕ) : ℝ) / (L : ℝ)) : UnitAddCircle)\n      else 0",
+  "solution": {
+    "problem_id": "mo-484851",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22846#proofs/mo-484851.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:44:00.992686+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:14:11Z"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "mse-1855226",
+  "title": "Is there a finite list of identites in the language of $(\\mathbb{N},0,1,+,\\times,\\mathrm{gcd},\\mathrm{lcm})$ that generates all the others?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 51,
+  "fame": 26,
+  "points": 38,
+  "ref": "https://math.stackexchange.com/questions/1855226/is-there-a-finite-list-of-identites-in-the-language-of-mathbbn-0-1-times",
+  "module": "OMAStatements.S_mse_1855226",
+  "file": "statements/mse-1855226.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-1855226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Phi$ denote the set of all identities satisfied by $(\\mathbb{N},0,1,+,\\times,\\mathrm{gcd},\\mathrm{lcm}).$\n\n Question. Is $\\Phi$ finitely axiomatizable? If so, I'd like to see a list of identities.\n\nNoteworthy elements of $\\Phi$:\n\n• $(\\mathbb{N},0,1,+,\\times)$ is a commutative semiring\n\n• $(\\mathbb{N},1,0,\\mathrm{gcd},\\mathrm{lcm})$ is a bounded distributive lattice (with bottom $1$ and top $0$)\n\n• $\\mathrm{gcd}(a,b+a) = \\mathrm{gcd}(a,b)$\n\n• $\\gcd(a+b,\\operatorname{lcm}(a,b))=\\gcd(a,b)$\n\n• $\\mathrm{gcd}(a,b)\\mathrm{lcm}(a,b) = ab$\n\nThe second last identity above actually follows from the preceeding one's; see Bill's answer here.",
+  "lean": "theorem main :\n    ∃ E : Finset (Term × Term),\n      (∀ e ∈ E, Satisfies natAlg e) ∧\n      ∀ (α : Type) (A : Alg α),\n        (∀ e ∈ E, Satisfies A e) →\n        ∀ e : Term × Term, Satisfies natAlg e → Satisfies A e",
+  "solution": {
+    "problem_id": "mse-1855226",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210540",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:37.329307+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mse-1855226.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∃ E : Finset (Term × Term),\n    (∀ e ∈ E, Satisfies natAlg e) ∧\n    ∀ (α : Type) (A : Alg α),\n      (∀ e ∈ E, Satisfies A e) →\n      ∀ e : Term × Term,\n        (∀ p : Term → Prop,\n          (∀ x, p (Term.var x)) → p Term.zero → p Term.one →"
+    },
+    {
+      "id": "mse-1855226.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∃ E : Finset (Term × Term),\n    (∀ e ∈ E, Satisfies natAlg e) ∧\n    ∀ (α : Type) (A : Alg α),\n      (∀ e ∈ E, Satisfies A e) →\n      (∀ e : Term × Term,\n        (∀ p : Term → Prop,\n          (∀ x, p (Term.var x)) → p Term.zero → p Term.one "
+    }
+  ],
+  "enriched_utc": "2026-12-06T19:14:15Z"
+}

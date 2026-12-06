@@ -1,0 +1,36 @@
+{
+  "id": "mo-468796",
+  "title": "Structure of well-ordered commutative monoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468796",
+  "module": "OMAStatements.S_mo_468796",
+  "file": "statements/mo-468796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,+)$ be a commutative monoid. Let $<$ be a well-ordering on $M$, where\n\n• $\\forall a\\in M,\\ 0\\leq a$\n\n• $\\forall a,b,c\\in M,\\ a<b\\Rightarrow a+c<b+c$\n\nThe first condition means $M$ will be part of the positive cone in its Grothendieck group (after extending the ordering to the group in the obvious way).\n\nIt is well-known that the second condition is equivalent over commutative semigroups to the conjunction of cancellativity and torsion-freeness (where torsion-freeness is understood in the commutative semigroup sense, that if $s^n=t^n$ for some integer $n\\geq 1$, then $s=t$).\n\nTaken together, the two conditions tell us that this well-ordering extends the usual algebraic pre-ordering on monoids given by: $a\\preceq b$ exactly when $\\exists c,\\ a+c=b$.\n\nMy question regards any known structure theorems for this situation, even if we restrict ourselves to considering the case when $M$ is countable. Specifically, I'm wondering what can be said if $(M,<)$ is not Archimedean.\n\nThe fact that $<$ is a well-ordering significantly limits possible structure. We also know that $M$ embeds in a $\\mathbb{Q}$-vector space (although I'm not sure that $<$ extends to that vector space).\n\n(By the …",
+  "lean": "theorem main :\n    ∀ (M : Type) [AddCommMonoid M] [LinearOrder M] [IsOrderedCancelAddMonoid M]\n      [WellFoundedLT M], (∀ a : M, 0 ≤ a) →\n      ∃ (Γ : Type) (_ : LinearOrder Γ) (e : M →+ Lex (HahnSeries Γ ℝ)),\n        StrictMono e ∧ ∀ a, 0 ≤ e a",
+  "solution": {
+    "problem_id": "mo-468796",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23672#proofs/mo-468796.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:54.472898+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:13:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-347262",
+  "title": "Compute irreducibles of monoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347262",
+  "module": "OMAStatements.S_mo_347262",
+  "file": "statements/mo-347262.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347262.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $n > 0$ and $w \\in \\mathbb{Z}^n$. Is there an efficient algorithm to compute the set of irreducible elements of the monoid $M_w = \\{x \\in \\mathbb{N}^n \\mid \\langle x,w\\rangle = 0 \\}$? \n\nHere, $\\langle x,w\\rangle$ is the standard inner product, and an element $x \\in M_w$ is irreducible iff $x \\neq a+b$ for all non-zero $a,b \\in M_w$.\n\nThis question is a cross-post from Mathematics.",
+  "lean": "theorem main : ∀ M : ℕ,\n    (∀ x : Triple, Atom M x ↔ x ∈ generators M) ∧\n    (generators M).card = M+1",
+  "solution": {
+    "problem_id": "mo-347262",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210572",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:36.397103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:14:20Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T19:03:10Z` (Cycle #347).
+Updated `2026-12-06T19:14:33Z` (Cycle #348).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -30,6 +30,8 @@ Updated `2026-12-06T19:03:10Z` (Cycle #347).
   - Open step: `Erdos12.erdos_12.parts.iii.R1.H2`
 - **`oeis-a113917`** (1 open steps remaining; repos: aqft-split-inclusion-series, pascal-repeated-entries-sharp-density, respaldo-aqft-split-inclusion-series, split-graph-2pebbling, submodular-base-polytope-geometry, sunflower-base-certificates)
   - Open step: `oeis-a113917.R1.H2`
+- **`mse-1855226`** (1 open steps remaining; repos: jsp-000656-list-chromatic-random)
+  - Open step: `mse-1855226.R1.H2`
 - **`oeis-a293659`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, submodular-base-polytope-geometry, sunflower-base-certificates)
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
@@ -62,8 +64,6 @@ Updated `2026-12-06T19:03:10Z` (Cycle #347).
   - Open step: `oeis-a270559.R1.H2`
 - **`oeis-a272084`** (1 open steps remaining; repos: openai-tape-int-mult-certificates)
   - Open step: `oeis-a272084.R1.H2`
-- **`oeis-a338139`** (1 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, vinogradov-two-source-extractors-certificates)
-  - Open step: `oeis-a338139.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 

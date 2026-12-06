@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-06T19:03:09Z",
-  "cycle": 347,
-  "count": 8889,
+  "updated_utc": "2026-12-06T19:14:32Z",
+  "cycle": 348,
+  "count": 8904,
   "items": [
     {
       "problem_id": "mo-277981",
@@ -9915,6 +9915,40 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-468796",
+      "title": "Structure of well-ordered commutative monoids",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:45:54.472898+00:00",
+      "pr_url": "https://lefttosolve.com/r/23672#proofs/mo-468796.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_468796",
+      "proofFile": "proofs/mo-468796.lean",
+      "lean_preview": "theorem main :\n    ∀ (M : Type) [AddCommMonoid M] [LinearOrder M] [IsOrderedCancelAddMonoid M]\n      [WellFoundedLT M], (∀ a : M, 0 ≤ a) →\n      ∃ (Γ : Type) (_ : LinearOrder Γ) (e : M →+ Lex (HahnSeries Γ ℝ)),\n        StrictMono e ∧ ∀ a, 0 ≤ e a",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid",
+        "ring"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "pde-semigroup-robin-blowup-timestepping",
+        "turan-parity-cone",
+        "matrix-logdet-means-resolvent-perron",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-278445",
       "title": "Are polynomials with non-($S_n$ or $A_n$) Galois groups discrete?",
       "outcome": "pending",
@@ -9985,6 +10019,107 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2604.07237",
+      "title": "Generalised diagonal dimension and applications to large-scale geometry",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:45:05.312632+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207163",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2604_07237",
+      "proofFile": "proofs/arxiv-2604.07237.lean",
+      "lean_preview": "theorem main : ∀ (X : Type*) [MetricSpace X] (d : ℕ),\n    (∀ R : ℝ, 0 < R → ∃ N : ℕ, ∀ x : X, (Metric.closedBall x R).encard ≤ N) →\n    (∀ r : ℝ, 0 < r → ∃ (U : Fin (d + 1) → Set X) (N : ℕ),\n      (∀ x : X, ∃ i, x ∈ U i) ∧\n      (∀ i (C : (stepGraph r (U i)).ConnectedComponent), C.supp.encard ≤ N)) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "c*-algebra",
+        "csp",
+        "graph",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "functional-operator-fredholm-geometry",
+        "asymptotic-spectrum-geometry-certificates",
+        "harmonic-uncertainty-frame-geometry",
+        "jacobi-christoffel-toda-geometry",
+        "openai-tensor-asymptotic-spectrum-certificates"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 142
+    },
+    {
+      "problem_id": "arxiv-2101.00482",
+      "title": "Euler characteristics of homogeneous and weighted-homogeneous hypersurfaces",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:45:05.291427+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210780",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2101_00482",
+      "proofFile": "proofs/arxiv-2101.00482.lean",
+      "lean_preview": "theorem main : ∀ {k ι : Type*} [Field k] [Fintype ι]\n    (w : ι → ℕ) (e : ℕ) (F : MvPolynomial ι k), F.IsWeightedHomogeneous w e →\n    (∑ i : ι, w i • (X i * pderiv i F)) = e • F ∧\n    ((e : k) ≠ 0 →\n      Ideal.span (insert F (Set.range fun i ↦ pderiv i F)) =\n        Ideal.span (Set.range fun i ↦ p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "euler",
+        "ideal",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "c89c-ramsey-k6-bilinear-refinement",
+        "recoverability-geometry-markov-v2",
+        "coding-theory-delsarte-ml-geometry",
+        "dynamical-contraction-symplectic-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "affine-subspace-even-quadratic"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "arxiv-2412.12530",
+      "title": "On the Bäcklund transform and the stability of the line soliton of the KP-II equation on $\\mathbb R^2$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:45:05.263013+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210794",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2412_12530",
+      "proofFile": "proofs/arxiv-2412.12530.lean",
+      "lean_preview": "theorem main : ∀ (lam : ℝ), 0 < lam →\n    miuraMinus lam (kink lam) = 0 ∧ miuraPlus lam (kink lam) = soliton lam",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hadwiger-3d-quantitative-stability-and-sharp-regimes",
+        "hitting-time-index-certificates",
+        "local-certification-phase-boundary",
+        "nevo-peeva-gapfree-regularity-certificates",
+        "gkls-leaky-manifold-impossibility-v2",
+        "gowers-long-certified-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
     },
     {
       "problem_id": "arxiv-2402.02638",
@@ -10124,6 +10259,39 @@
       ],
       "top_repo_score": 10,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-184838",
+      "title": "On the ratio of Gilbreath sequences",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:45:03.763236+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210792",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_184838",
+      "proofFile": "proofs/mo-184838.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, (seqs (2 * n + 1)).length = (n.factorial) ^ 2 ∧\n      (seqs (2 * n + 2)).length = n.factorial * (n + 1).factorial) ∧\n    (List.range' 5 6).map (fun n => ((seqs n).filter (fun d => decide (IsGilbreath d))).length) =\n      [4, 11, 32, 124, 492, 2433]",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "affine-subspace-even-quadratic",
+        "bessel-ratio-riccati-hierarchy-v3",
+        "jsp-000656-list-chromatic-random"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "arxiv-1808.03373",
@@ -10288,6 +10456,131 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-227735",
+      "title": "Has anyone studied a transport equation of this form?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:44:59.341059+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210767",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_227735",
+      "proofFile": "proofs/mo-227735.lean",
+      "lean_preview": "theorem main : ∀ a b x y t : ℝ,\n    L a b x y 0 = a * x + b * y ∧\n    HasDerivAt (fun s => L a b x y s) (max a b) t ∧\n    HasDerivAt (fun s => L a b s y t) a x ∧\n    HasDerivAt (fun s => L a b x s t) b y",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "gauge-twisted-quantum-max-cut",
+        "jsp-000419-random-poly-max",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "optimal-transport-sinkhorn-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "arxiv-2206.12057",
+      "title": "Single-colored ADO-3 invariant is a specialization of Links-Gould invariant for closures of 5-braids",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:44:59.30724+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207245",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2206_12057",
+      "proofFile": "proofs/arxiv-2206.12057.lean",
+      "lean_preview": "theorem main : ∀ t : ℂ, t ≠ 0 →\n    let R := adoMatrix t radical\n    R ^ 3 = -(root ^ 2) • (1 : Matrix (Fin 9) (Fin 9) ℂ) +\n      (root ^ 2 / t ^ 2 - 1 + t ^ 2) • R ^ 2 +\n      (root ^ 2 / t ^ 2 - root ^ 2 + t ^ 2) • R",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "openai-strongly-polynomial-lp-certificates",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "mo-308107",
+      "title": "Dirichlet eta function and Stirling Permutations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:44:25.892799+00:00",
+      "pr_url": "https://lefttosolve.com/r/24050#proofs/mo-308107.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_308107",
+      "proofFile": "proofs/mo-308107.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℕ, 0 < k →\n      (∀ n : ℕ, (diagonalPolynomial k).eval (n : ℝ) = (Nat.stirlingSecond (n + k) n : ℝ)) ∧\n      (∀ t : ℝ, |t| < 1 →\n        HasSum (fun n : ℕ => (Nat.stirlingSecond (n + k) n : ℝ) * t ^ n)\n          ((descentPolynomial k).eval t / (1 - t) ^ (2 * k + 1))) ∧\n     ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "polynomial",
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "vinogradov-two-source-extractors-certificates",
+        "riemann-resolvent-programme"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-363130",
+      "title": "When is the dual of a limit the same as the colimit of the duals?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:44:06.168661+00:00",
+      "pr_url": "https://lefttosolve.com/r/22931#proofs/mo-363130.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_363130",
+      "proofFile": "proofs/mo-363130.lean",
+      "lean_preview": "theorem main : ∀ {K J : Type} [Field K] [SmallCategory J] (c : ComplexShape ℤ)\n      (D : J ⥤ HomologicalComplex (ModuleCat.{0} K) c) (L : Cone D),\n    (∀ j n, FiniteDimensional K ((D.obj j).X n)) →\n    (∀ n, FiniteDimensional K (L.pt.X n)) →\n    Nonempty (IsLimit L) →\n    Nonempty (IsColimit ((comp",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "null-cone-gravity-sharp-resummation-tauberian",
+        "turan-parity-cone",
+        "aqft-split-inclusion-series",
+        "erdos-1033-triangle-degree-sum",
+        "erdos86-c4-full-q4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
       "problem_id": "mo-383403",
       "title": "Summation form of the Hasse-Weil zeta function?",
       "outcome": "pending",
@@ -10321,6 +10614,38 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-484851",
+      "title": "Poisson summation formula for Dirichlet character on congruence class",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:44:00.992686+00:00",
+      "pr_url": "https://lefttosolve.com/r/22846#proofs/mo-484851.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_484851",
+      "proofFile": "proofs/mo-484851.lean",
+      "lean_preview": "theorem main : ∀ (q r : ℕ) (_hq : 0 < q) (_hr : 0 < r)\n    (b : ℤ) (χ : DirichletCharacter ℂ q) (F : 𝓢(ℝ, ℂ)) (X : ℝ) (hX : 0 < X),\n    let L := q * r\n    let c : ℝ := L / X\n    let f : ℝ → ℂ := fun u => F (c * u)\n    (∑' n : ℤ, if n % (r : ℤ) = b % (r : ℤ) then χ (n : ZMod q) * F (n / X) else 0) =\n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "fourier"
+      ],
+      "matched_repos": [
+        "nonabelian-fourier-coxeter-ricci",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-405828",
@@ -10359,6 +10684,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-481049",
+      "title": "Distribution of Brownian motion conditional on linear growth",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:36:57.882458+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179377#proofs/mo-481049.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_481049",
+      "proofFile": "proofs/mo-481049.lean",
+      "lean_preview": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)\n      (B : ℝ → Ω → ℝ) (s t : ℝ), 0 < s → 0 < t →\n      cov[B s⁻¹, B t⁻¹; μ] = min s⁻¹ t⁻¹ →\n      cov[fun ω => s*B s⁻¹ ω, fun ω => t*B t⁻¹ ω; μ] = min s t) ∧\n    (∀ (W : ℝ → ℝ) (T rate : ℝ), 0 < T →\n      ((∀ s : ℝ, 0 < s → s ≤ T →",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "frame"
+      ],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "paper136-almost-linear-sssp-barriers",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "heisenberg-large-davenport",
+        "linear-swap-regret-polyhedral-certificates",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-476989",
@@ -12211,6 +12568,38 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mse-1855226",
+      "title": "Is there a finite list of identites in the language of $(\\mathbb{N},0,1,+,\\times,\\mathrm{gcd},\\mathrm{lcm})$ that generates all the others?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T16:20:37.329307+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210540",
+      "fields": [
+        "Number Theory",
+        "Logic & Foundations"
+      ],
+      "difficulty": 51,
+      "module": "OMAStatements.S_mse_1855226",
+      "proofFile": "proofs/mse-1855226.lean",
+      "lean_preview": "theorem main :\n    ∃ E : Finset (Term × Term),\n      (∀ e ∈ E, Satisfies natAlg e) ∧\n      ∀ (α : Type) (A : Alg α),\n        (∀ e ∈ E, Satisfies A e) →\n        ∀ e : Term × Term, Satisfies natAlg e → Satisfies A e",
+      "open_steps_remaining": [
+        "mse-1855226.R1.H2"
+      ],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "jsp-000656-list-chromatic-random"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 107
+    },
+    {
       "problem_id": "mo-365392",
       "title": "Prime gap transform",
       "outcome": "pending",
@@ -12246,6 +12635,34 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-404475",
+      "title": "growth rate of quadratic exponential sums with monomial coefficients",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:20:36.823905+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210543",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_404475",
+      "proofFile": "proofs/mo-404475.lean",
+      "lean_preview": "theorem main : ∀ d : ℕ,\n    (∑ n ∈ Finset.Icc (1 : ℕ) 2, (n : ℂ) ^ d *\n      Complex.exp (2 * Real.pi * Complex.I * ((n : ℂ) ^ 2 / (2 * 2)))) = Complex.I + (2 : ℂ) ^ d",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "direct-sum-spectral-fanout-memory-v2",
+        "erdos-1033-triangle-degree-sum",
+        "ternary-cap-set-growth-certificates",
+        "turan-even-mod3",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-436352",
       "title": "Brouwer fixed point theorem for non-Hausdorff spaces",
       "outcome": "pending",
@@ -12277,6 +12694,41 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-425189",
+      "title": "A path with zero increments and positive area",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:20:36.746042+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210551",
+      "fields": [
+        "Operator Theory",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_425189",
+      "proofFile": "proofs/mo-425189.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, n ≠ 0 → ∀ t : ℝ,\n    (Real.cos ((n : ℝ)^2*t)/(n : ℝ))^2 +\n      (Real.sin ((n : ℝ)^2*t)/(n : ℝ))^2 = 1/(n : ℝ)^2",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "monotone-splitting-cayley-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-216166",
@@ -12414,6 +12866,38 @@
       ],
       "top_repo_score": 14,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-347262",
+      "title": "Compute irreducibles of monoid",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:20:36.397103+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210572",
+      "fields": [
+        "General Algebra",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_347262",
+      "proofFile": "proofs/mo-347262.lean",
+      "lean_preview": "theorem main : ∀ M : ℕ,\n    (∀ x : Triple, Atom M x ↔ x ∈ generators M) ∧\n    (generators M).card = M+1",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "monoid"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "extension-complexity-cartesian-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-455928",

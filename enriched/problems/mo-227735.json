@@ -1,0 +1,36 @@
+{
+  "id": "mo-227735",
+  "title": "Has anyone studied a transport equation of this form?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227735",
+  "module": "OMAStatements.S_mo_227735",
+  "file": "statements/mo-227735.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L\\colon \\mathbb{R}^2 \\times \\mathbb{R}^+\\to \\mathbb R$ satisfy\n$$\n \\frac{\\partial L}{\\partial t} (x,t) = \\max\\left\\{ \\frac{\\partial L}{\\partial x_1}, \\frac{\\partial L}{\\partial x_2} \\right\\}\n$$\nwith some initial data $L(x,0) = L_0(x)$. I'm looking for results about this equation.",
+  "lean": "theorem main : ∀ a b x y t : ℝ,\n    L a b x y 0 = a * x + b * y ∧\n    HasDerivAt (fun s => L a b x y s) (max a b) t ∧\n    HasDerivAt (fun s => L a b s y t) a x ∧\n    HasDerivAt (fun s => L a b x s t) b y",
+  "solution": {
+    "problem_id": "mo-227735",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210767",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:44:59.341059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:14:03Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-06T19:03:10Z` (Cycle #347). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-06T19:14:33Z` (Cycle #348). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (4550 enriched items)
+## Domain: `algebra_complexity_coding_info` (4559 enriched items)
 
 - **`arxiv-2406.19506`** (`pending` / `proof`, 2026-12-06) — Symmetric powers of null motivic Euler characteristic
   - Repos: `choi-tensor-power-positivity-and-indecomposability`, `monotone-splitting-cayley-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/arxiv-2406.19506.json`
@@ -62,7 +62,7 @@ Updated `2026-12-06T19:03:10Z` (Cycle #347). Each entry includes the Lean 4 theo
   - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-decomposition-reconfig-certificates-v2`, `polynomial-master-equations-certificates`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a333097.json`
   - Lean: `theorem main :     ∀ p n k : ℕ, p.Prime → 5 ≤ p → 1 ≤ n → 1 ≤ k →       ∃ z : ℤ, a (n * p ^ k) - a (n * p ^ (k - 1)) = ((p : ℚ) ^ (3 * k)) * (z : ℚ)`
 
-## Domain: `analytic_number_theory_arithmetic` (2529 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (2533 enriched items)
 
 - **`arxiv-2406.19506`** (`pending` / `proof`, 2026-12-06) — Symmetric powers of null motivic Euler characteristic
   - Repos: `choi-tensor-power-positivity-and-indecomposability`, `monotone-splitting-cayley-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/arxiv-2406.19506.json`
@@ -110,7 +110,7 @@ Updated `2026-12-06T19:03:10Z` (Cycle #347). Each entry includes the Lean 4 theo
 - **`OeisA234642.conjecture.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-06) — Step H1 of OeisA234642.conjecture.R1.H1
   - Repos: `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/OeisA234642.conjecture.R1.H1.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (1790 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1791 enriched items)
 
 - **`mo-456910`** (`pending` / `proof`, 2026-12-06) — Degeneracy and the "Linear Degeneracy Testing" problem
   - Repos: `erdos-1-sum-distinct-n9`, `openai-omega-nine-fourths-lower-bound-certificates`, `harmonic-uncertainty-frame-geometry`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/mo-456910.json`
@@ -160,7 +160,7 @@ Updated `2026-12-06T19:03:10Z` (Cycle #347). Each entry includes the Lean 4 theo
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R3.H3.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-06) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R3.H3.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R3.H3.R1.H2.R41.H3.json`
 
-## Domain: `general` (1407 enriched items)
+## Domain: `general` (1411 enriched items)
 
 - **`mo-277981`** (`pending` / `proof`, 2026-12-06) — Identifying poisoned wines, with a twist
   - Repos: `unary-tracker-t-count-lower-bounds`, `ac0-not-in-bqac0-qpoly-certificates`, `erdos-128-one-fortieth`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-277981.json`
@@ -214,7 +214,7 @@ Updated `2026-12-06T19:03:10Z` (Cycle #347). Each entry includes the Lean 4 theo
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `delegation-downward-closed-certificates`, `downward-closed-delegation-certificates-v2`, `game-equilibrium-offset-oscillation-geometry` | Detail: `enriched/problems/mo-379594.json`
   - Lean: `theorem main : ∃ (X : Type) (A : Set (Set X)),     (∀ S : Set (Set X), S ⊆ A → ⋃₀ S ∈ A) ∧ OneWins A ∧ SFin A`
 
-## Domain: `spectral_matrix_operator_pde` (2739 enriched items)
+## Domain: `spectral_matrix_operator_pde` (2744 enriched items)
 
 - **`arxiv-2406.19506`** (`pending` / `proof`, 2026-12-06) — Symmetric powers of null motivic Euler characteristic
   - Repos: `choi-tensor-power-positivity-and-indecomposability`, `monotone-splitting-cayley-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/arxiv-2406.19506.json`
