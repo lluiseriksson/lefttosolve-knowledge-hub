@@ -1,0 +1,36 @@
+{
+  "id": "mo-151489",
+  "title": "Generating function for the characteristic function of prime numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/151489",
+  "module": "OMAStatements.S_mo_151489",
+  "file": "statements/mo-151489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What do we know about the generating function of $\\chi(n)$ (A010051)\n$$\n f(x) = \\sum_{n=0}^\\infty \\chi(n)x^n = \\sum_{p\\text{ prime}} x^p\n$$\nfor $\\chi(n)$ the characteristic function of the primes:\n\n$$\n \\chi(n) = \n \\begin{cases}\n 1, & \\text{if $n$ is prime}\\\\\n 0, & \\text{otherwise}\n \\end{cases}\n$$\nAre there some references I could take a look at?",
+  "lean": "theorem main :\n    let F : ℂ⟦X⟧ := PowerSeries.mk fun n => if n.Prime then 1 else 0\n    ¬ ∃ P Q : Polynomial ℂ, Q.coeff 0 ≠ 0 ∧ (Q : ℂ⟦X⟧) * F = (P : ℂ⟦X⟧)",
+  "solution": {
+    "problem_id": "mo-151489",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206846",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:53.909085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:27Z"
+}

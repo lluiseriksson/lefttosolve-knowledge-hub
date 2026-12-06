@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.08343",
+  "title": "Modules with Non-Cyclic Socle and the Extension Property",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.08343",
+  "module": "OMAStatements.S_arxiv_2010_08343",
+  "file": "statements/arxiv-2010.08343.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.08343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More generally, it was later shown that having a cyclic socle is sufficient for satisfying the property, while the necessity remained an open question.\n\nIn 2009, J. Wood proved that Frobenius bimodules have the extension property for symmetrized weight compositions. More generally, it was later shown that having a cyclic socle is sufficient for satisfying the property, while the necessity remained an open question. In this thesis, a partial converse is proved. For a significant class of finite module alphabets, the cyclic socle condition is shown necessary for satisfying the extension property. The idea is to use a new weight function to return to the original case of Hamming weight.",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] [Finite F] (k r : ℕ) (A : Matrix (Fin k) (Fin r) F),\n      let G := fromCols (1 : Matrix (Fin k) (Fin k) F) A\n      let H := fromCols (-Aᵀ) (1 : Matrix (Fin r) (Fin r) F)\n      Function.Surjective H.mulVec ∧\n        ∀ c : Fin k ⊕ Fin r → F, H *ᵥ c = 0 ↔ ∃ x : Fin k → F, x ᵥ* G = c",
+  "solution": {
+    "problem_id": "arxiv-2010.08343",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206804",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:56.342401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:41Z"
+}

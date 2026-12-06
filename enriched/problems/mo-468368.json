@@ -1,0 +1,36 @@
+{
+  "id": "mo-468368",
+  "title": "What is known about $\\operatorname{gap}(A) = \\|A\\| - r(A)$ for bounded operators on Hilbert spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468368",
+  "module": "OMAStatements.S_mo_468368",
+  "file": "statements/mo-468368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The gap of a bounded linear operator on a Hilbert space is defined as $$\\operatorname{gap}(A) := \\|A\\| - r(A),$$\nwhere $r(A)$ denotes the spectral radius of $A$. A natural question to ask is - for which operators is $\\operatorname{gap}(A) > 0$ (vs. $\\operatorname{gap}(A) = 0$)? A simple but not satisfying fact is that $\\operatorname{gap}(A) = 0$ for all normal operators $A$. Even after a detailed search, I could find just one paper that studies gaps to some extent (here.)\n\nThanks!",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (A : H →L[ℂ] H),\n      0 < ‖A‖ - (spectralRadius ℂ A).toReal ↔\n        ∃ n : ℕ, 0 < n ∧ ‖A ^ n‖ < ‖A‖ ^ n",
+  "solution": {
+    "problem_id": "mo-468368",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206849",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:53.757797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:28Z"
+}

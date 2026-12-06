@@ -1,0 +1,37 @@
+{
+  "id": "mo-424394",
+  "title": "Permutahedra Euler characteristic polynomials from cumulant-moment relation, a combinatorial proof?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/424394",
+  "module": "OMAStatements.S_mo_424394",
+  "file": "statements/mo-424394.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424394.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the formal Taylor series, or e.g.f.,\n\n$f(x) = 1 + \\sum_{n \\geq 1} m_n \\; \\frac{x^n}{n!}$,\n\nthe classical formal cumulants $c_n$ are generated from the formal moments $m_n$ via\n\n$ \\sum_{n \\geq 1} c_n(m_1,...,m_n) \\; \\frac{x^n}{n!} = \\ln[f(x)]$.\n\nIt's straightforward to show analytically that\n\n$$\\frac{\\partial}{\\partial m_k} \\; c_n = \\binom{n}{k} \\; p_{n-k},$$\n\nwhere $p_n(m_1,m_2,...,m_n)$ are the refined Euler characteristics partition polynomials, or signed refined face polynomials, of the permutohedra. (By convention the binomial coefficient vanishes for $k> n$.) The $p_n$ are designated $b_n$ in the examples in A133314 and are illustrated in the MO-Q \"Relating face polytopes of permutohedra to integer partitions\".\n\nThe first ten cumulant expansion polynomials $c_n(m_1, ...,m_n)$ are compiled by W. Lang in his pdf link in A127671.\n\nIs there a combinatorial proof of this differential identity?\n\nIn parentheses in the table at the bottom of p. 2 of \"The semi-classical approximation for modular operads\" by Ezra Getzler, you will find the unsigned $c_n$ of A127671 and A263634. They are related to combinatorial necklaces in the text just above the table. The log and necklaces are …",
+  "lean": "theorem main : ∀ n k : ℕ, 1 ≤ k →\n    MvPolynomial.pderiv k (cum n) = (n.choose k : R) * p (n - k)",
+  "solution": {
+    "problem_id": "mo-424394",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206689",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:46:03.747151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:22Z"
+}

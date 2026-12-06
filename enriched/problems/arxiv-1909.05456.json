@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.05456",
+  "title": "On the number of fixed points of automorphisms of vertex-transitive graphs of bounded valency",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.05456",
+  "module": "OMAStatements.S_arxiv_1909_05456",
+  "file": "statements/arxiv-1909.05456.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.05456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on these results we propose a conjecture on the number of fixed points of non-identity automorphisms of vertex-transitive graphs of bounded valency.\n\nThe main result of this paper is that, if $Γ$ is a finite connected $4$-valent arc-transitive graph, then either $Γ$ is part of a well-understood family of graphs, or every non-identity automorphism of $Γ$ fixes at most $1/3$ of the vertices. As a corollary, we get a similar result for $3$-valent vertex-transitive graphs. Based on these results we propose a conjecture on the number of fixed points of non-identity automorphisms of vertex-transitive graphs of bounded valency.",
+  "lean": "theorem main :\n    ∀ (G Ω : Type) [Group G] [MulAction G Ω] [Fintype Ω] [DecidableEq Ω],\n      MulAction.IsPretransitive G Ω →\n      ∀ (P : Finpartition (Finset.univ : Finset Ω)),\n        (∀ g : G, ∀ B ∈ P.parts, B.image (fun x => g • x) ∈ P.parts) →\n        ∀ g : G,\n          ((Finset.univ.filter (fun x : Ω => g • x = x)).card : ℚ) / Fintype.card Ω ≤\n            ((P.parts.filter (fun B => B.image (fun x => g • x) = B)).card : ℚ) /\n              P.parts.card",
+  "solution": {
+    "problem_id": "arxiv-1909.05456",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206679",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:46:05.576136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:29Z"
+}

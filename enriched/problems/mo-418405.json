@@ -1,0 +1,36 @@
+{
+  "id": "mo-418405",
+  "title": "Expansion in Schur function of negative binomial exponent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418405",
+  "module": "OMAStatements.S_mo_418405",
+  "file": "statements/mo-418405.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to know if there exist a known expansion or can be derived of the polynomial\n$$ \\prod_{i=1}^{m}\\prod_{j= 1}^{n}(1-z(x_i + y_i))^{-w} \\tag{*}$$\nin terms of Schur function. That is asking for (*) can be written in the from\n$$ \\sum_{\\lambda , \\nu} d_{\\lambda , \\nu} s_{\\lambda}({\\bf{x}})s_{\\mu}({\\bf{y}}) $$\nwhat is this $d_{\\lambda , \\nu}$ ? $\\lambda$, $\\mu$ are ranging over all partitions.\n\nLet me give you things that are close to the expression known in literature and can be found in I.G Macdonald Symmetric function and Hall polynomials.\n\n$$\\prod_{i=1}^{m}(1-x_i)^{-n} = \\sum_{\\lambda, \\ell({\\lambda})\\leq m} d_{\\lambda}(n)s_{\\lambda} \\,\\,\\, (n\\in \\mathbb{Z}_{\\geq 1})\\tag{**}$$\nwhere $$d_{\\lambda}(n) = \\prod_{(i,j)\\in \\lambda}\\frac{n+j-i}{h_{\\lambda}(i,j)} $$, $\\ell(\\lambda)$ denote the length of $\\lambda$, $h_{\\lambda}(i,j)$ is the hook length.\n\nIf $m=1$ we can see that that imply that the length of the partition lambda can be only 1, hence $\\lambda$ can be of the from $(k)$, where $k$ is a positive integer.\nhence\n$$(1-x_1)^{-n} = \\sum_{k\\geq 1}\\prod_{i=1}^{k}\\frac{(n + i-1)}{i} s_{k}(x_1)z^n $$\n\nThe other identity is given by\n\n$$ \\prod_{i=1}^{m}\\prod_{j= 1}^{n}(1+(x_i + …",
+  "lean": "theorem main : ∀ (m n d : ℕ) (w : ℂ),\n    (∀ l ∈ labels m n d, StrictMono l.1 ∧ StrictMono l.2) ∧\n    productCoeff d (algebraMap ℂ (CoordinateField m n) w) (xvar m n) (yvar m n) =\n      ∑ l ∈ labels m n d, algebraMap ℂ (CoordinateField m n) (schurCoeff d w l) *\n        schur (xvar m n) l.1 * schur (yvar m n) l.2",
+  "solution": {
+    "problem_id": "mo-418405",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206672",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:28.439816+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:34Z"
+}

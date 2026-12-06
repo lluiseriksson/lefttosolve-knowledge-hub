@@ -1,0 +1,36 @@
+{
+  "id": "mo-326711",
+  "title": "Homogeneous space for intersection of subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326711",
+  "module": "OMAStatements.S_mo_326711",
+  "file": "statements/mo-326711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a Lie group $G$ and two subgroups $P_1$ and $P_2$. We can then study the homogeneous spaces $M_1=G/P_1$ and $M_2=G/P_2$, and bundles on these spaces associated to representations of $P_1$ and $P_2$. For example, let us take representations $\\rho_1$ and $\\rho_2$ of the respective $P_i$ and imagine that we studied the associated bundles and maybe found some interesting structures.\n\nI now want to consider the homogeneous space $M_{12}=G/(P_1\\cap P_2)$. Now $\\rho_1\\otimes \\rho_2$ is naturally a representation of $P_1\\cap P_2$, and therefore there is an associated bundle on $M_{12}$. Furthermore, there are natural subspaces of $T M_{12}$ corresponding to $\\mathfrak{p}_i/(\\mathfrak{p}_1\\cap \\mathfrak{p}_2)$. In the case when $P_1$ is conjugate to $P_2$, one can interpret $M_{12}$ as a $G$-orbit in the configuration space of pairs of points in $M_1$. If there is only one orbit in this configuration space, then the subspaces $\\mathfrak{p}_i/(\\mathfrak{p}_1\\cap \\mathfrak{p}_2)$ span $TM_{12}$. \n\nI am working on a problem in this general setup (in my case I have three $P$'s and they are conjugate parabolic subgroups), but I imagine that this is some fairly standard …",
+  "lean": "theorem main :\n    (∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      (ι : Type v) (H : ι → Subgroup G) (x : ι → G),\n      ∃ e : (G ⧸ commonStabilizer H x) ≃ ↥(MulAction.orbit G (tuplePoint H x)),\n        Continuous e ∧\n        (∀ (g : G) (i : ι), (e (QuotientGroup.mk g)).val i = QuotientGroup.mk (g * x i)) ∧\n        ∀ (g : G) (z : G ⧸ commonStabilizer H x), (e (g • z)).val = g • (e z).val) ∧\n    (∀ (G : Type u) [Group G] (H K : Subgroup G),\n      (∀ y : (G ⧸ H) × (G ⧸ K), y ∈ MulAction.orbit G (identityPair H K)) ↔\n        ∀ g : G, ∃ h ∈ H, ∃ k ∈ K, h * k = g)",
+  "solution": {
+    "problem_id": "mo-326711",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206111",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.568002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:35Z"
+}

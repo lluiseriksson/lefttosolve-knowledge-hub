@@ -1,0 +1,37 @@
+{
+  "id": "mo-387043",
+  "title": "Eigenvalues of splitting scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387043",
+  "module": "OMAStatements.S_mo_387043",
+  "file": "statements/mo-387043.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387043.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In numerical analysis it is common to approximate a solution to a PDE\n\n$$u'(t) = (A+B) u(t), \\quad u(0)=u_0$$\n\nwhich is just given by $e^{t(A+B)}u_0$ by the splitting $e^{tB/2} e^{tA} e^{tB/2}u_0.$ Here, $A,B$ can be assumed to be self-adjoint matrices.\n\nWe shall furthermore assume that $A+B$ generates a contraction semigroup, i.e. $\\Vert e^{t(A+B)} \\Vert \\le 1,$ i.e. all eigenvalues of $A+B$ are negative.\n\nSince structure preserving schemes are important, I am looking for a criterion such that $$\\Vert e^{tB/2} e^{tA} e^{tB/2}\\Vert \\le C \\text{ for all }t \\in [0,\\infty).$$\n\nThere are obviously some conditions like $A,B$ individually having only non-positive eigenvalues etc..., that would do the job, but I am looking for a more intelligent criterion that takes into account the fact that this is really supposed to be an approximation of the exponential of $A+B$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) (hB : B.IsHermitian),\n      (∃ C : ℝ, ∀ t : ℝ, 0 ≤ t →\n        ‖exp ((t / 2) • B) * exp (t • A) * exp ((t / 2) • B)‖ ≤ C) ↔\n      ∀ i j, ((star (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ)) *\n        (hB.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ)) i j ≠ 0 →\n        hA.eigenvalues i + hB.eigenvalues j ≤ 0",
+  "solution": {
+    "problem_id": "mo-387043",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206913",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.409729+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:25Z"
+}

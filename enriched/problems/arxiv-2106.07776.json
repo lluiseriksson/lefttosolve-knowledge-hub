@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2106.07776",
+  "title": "Natural transformations between induction and restriction on iterated wreath product of symmetric group of order $2$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2106.07776",
+  "module": "OMAStatements.S_arxiv_2106_07776",
+  "file": "statements/arxiv-2106.07776.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2106.07776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A complete description of the category is an open problem.\n\nLet $\\mathbb{C}\\mathsf{A}_n = \\mathbb{C}[S_2\\wr S_2 \\wr\\cdots \\wr S_2]$ be the group algebra of $n$-step iterated wreath product. We prove some structural properties of $\\mathsf{A}_n$ such as their centers, centralizers, right and double cosets. We apply these results to explicitly write down Mackey theorem for groups $\\mathsf{A}_n$ and give a partial description of the natural transformations between induction and restriction functors on the representations of the iterated wreath product tower by computing certain hom spaces of the category of $\\displaystyle \\bigoplus_{m\\geq 0}(\\mathsf{A}_m, \\mathsf{A}_n)-$bimodules. A complete description of the category is an open problem.",
+  "lean": "theorem main :\n    ∀ (m n p q : Nat)\n    (hpm : p≤m) (hpn : p≤n) (hqm : q≤m) (hqn : q≤n) (hne : p≠q),\n    letI : Fintype (WreathTreeMixed.A p) := Fintype.ofFinite _\n    (∃ b : Module.Basis (WreathTreeMixed.MixedLabels m n p q) ℂ\n      (WreathHomBridge.equivariant ℂ\n        (WreathTreeMixed.spanBiset m n p hpm hpn) (WreathTreeMixed.spanBiset m n q hqm hqn)),\n      ∀ l (g : WreathTreeMixed.A m) (h : WreathTreeMixed.A n),\n        (b l).val (Finsupp.single\n          ((WreathTreeMixed.indBiset (WreathTreeMixed.towerInclusion hpm)).pair\n            (WreathTreeMixed.resBiset (WreathTreeMixed.towerInclusion hpn)) g h) 1) =\n        ∑ a : WreathTreeMixed.A p, Finsupp.single\n          ((WreathTreeMixed.indBiset (WreathTreeMixed.towerInclusion hqm)).pair\n            (WreathTreeMixed.resBiset (WreathTreeMixed.towerInclusion hqn))\n            (g*WreathTreeMixed.towerInclusion hpm a*\n              (WreathTowerMixedQuotient.mixedRepresentative m n p q hpm hpn hqm hqn l).1)\n            ((WreathTowerMixedQuotient.mixedRepresentative m n p q hpm hpn hqm hqn l).2*\n              (WreathTreeMixed.towerInclusion hpn a)⁻¹*h)) 1) ∧\n    Module.finrank ℂ (WreathHomBridge.equivariant ℂ\n      (WreathTreeMixed.spanBiset m n p hpm hpn) (WreathTreeMixed.spanBiset m n q hqm hqn)) =\n      WreathTreeMixed.N m*WreathTreeMixed.N n/(WreathTreeMixed.N p*WreathTreeMixed.N q)+\n        (WreathTreeMixed.c (min p q)-1)*WreathTreeMixed.P p m*WreathTreeMixed.P q n",
+  "solution": {
+    "problem_id": "arxiv-2106.07776",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199743",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.691042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:22Z"
+}

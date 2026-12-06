@@ -1,0 +1,37 @@
+{
+  "id": "mo-410566",
+  "title": "Matrix-free linear solve for nullspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/410566",
+  "module": "OMAStatements.S_mo_410566",
+  "file": "statements/mo-410566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-410566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for an algorithm to solve for the classic:\n\n$$A\\mathbf{x} = \\mathbf{b}$$\n\nI cannot compute $A$ directly, but rather can compute matrix-vector products $A\\mathbf{v}$ for any $\\mathbf{v}$.\n\nAt first, this appears to be a straightforward application of matrix-free solvers. Since I don't have any guarantees on symmetry or positive-definitness, this seems like a good application of the BICGSTAB algorithm.\n\nThe only problem is that I am interested in the special case where $\\mathbf{b} = \\mathbf{0}$, i.e. solving for a vector in the nullspace of $A$. Obviously, the trivial vector $\\mathbf{x}$ = $\\mathbf{0}$ is a solution, but not an interesting or useful one. Unfortunately, it's also one that matrix-free methods are prone to find.\n(It's also the min-norm solution, which I think is problematic as some solutions search for the min-norm solution.)\n\nIs there any trick I can use to extract a non-trivial solution $\\mathbf{x}$ with a matrix-free solver for general $A$?\n\n(Cross-post from math.stackexchange.com; I think this problem is a little more research-y than I originally thought)",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (A11 : Matrix (Fin m) (Fin m) ℝ) (a12 a21 : Fin m → ℝ) (α : ℝ),\n      A11.det ≠ 0 → (blockA A11 a12 a21 α).det = 0 →\n        ∀ v1 : Fin m → ℝ,\n          (blockA A11 a12 a21 α).mulVec (Sum.elim v1 (fun _ => 1)) = 0 ↔\n            A11.mulVec v1 + a12 = 0",
+  "solution": {
+    "problem_id": "mo-410566",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206882",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:56.396055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:25Z"
+}

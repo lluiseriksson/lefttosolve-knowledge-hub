@@ -1,0 +1,36 @@
+{
+  "id": "mo-264074",
+  "title": "Lower bounds for the singular values of submatrices of othogonal matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/264074",
+  "module": "OMAStatements.S_mo_264074",
+  "file": "statements/mo-264074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an $m \\times n$ matrix, $m\\geq n$, and let $A=U\\Sigma V^T$ be its singular value decomposition.\n\nLet us partition $A$ as $A=(A_1|A_2)$, where $A_1$ is of size $m \\times k$, and all columns of $A_2$ are linear combinations of the columns of $A_1$. The columns of $A_1$ are linearly independent, so rank$(A)=k$.\n\nLet us consider permutation matrices $\\Pi_{i,k}$ that switch columns $i$ and $k$, where $1 \\leq i\\leq k$. That is, permutations are restricted to the first $k$ columns. Let us partition $\\Pi_{i,k}$ and $V$ as $\\Pi_{i,k}=(\\Pi_1|\\Pi_2)$, $V=(V_1|V_2)$ where $\\Pi_1,V_1$ are of size $n\\times k-1$.\n\nFor each $\\Pi_{i,k}$, we consider a submatrix of $V$ defined as \n$$\nV_{i,k}'= \\Pi_2^TV_2\n$$\n\nIf we denote the smallest singular value of some matrix $M$ as $\\sigma_{min}(M)$, we consider the permutation $\\Pi_{i,k}$ such that $\\sigma_{min}(V_{i,k}')$ is maximized.\n\nCan we provide a lower bound for $\\sigma_{min}(V_{i,k}')$ ?\n\nThe following reference might be helpful. In \n\nHong, Yoo Pyo, and C-T. Pan. \"Rank-revealing factorizations and the singular value decomposition.\" Mathematics of Computation 58.197 (1992): 213-232.\n\na bound is given for general permutations $\\Pi$.\n\nThe …",
+  "lean": "theorem main :\n    ∀ (m n k : ℕ) (_ : n ≤ m) (hk : 0 < k) (hkn : k ≤ n),\n    ∃ c : ℝ, 0 < c ∧\n      ∀ (A : Matrix (Fin m) (Fin n) ℝ) (U : Matrix (Fin m) (Fin m) ℝ)\n        (V : Matrix (Fin n) (Fin n) ℝ) (s : Fin n → ℝ),\n        Uᵀ * U = 1 → Vᵀ * V = 1 →\n        Antitone s → (∀ j, 0 ≤ s j) → (∀ j, 0 < s j ↔ j.val < k) →\n        A = U * (Matrix.of fun (r : Fin m) (j : Fin n) => if r.val = j.val then s j else 0) * Vᵀ →\n        LinearIndependent ℝ (fun j : Fin k => A.col (Fin.castLE hkn j)) →\n        (∀ j, A.col j ∈ Submodule.span ℝ\n          (Set.range fun l : Fin k => A.col (Fin.castLE hkn l))) →\n        ∃ i : Fin k, ∀ x : Fin n → ℝ, (∀ j, j.val < k - 1 → x j = 0) →\n          c ^ 2 * ∑ j, x j ^ 2 ≤\n            ∑ r ∈ Finset.univ.filter (fun r : Fin n => k - 1 ≤ r.val),\n              (∑ j, V (Equiv.swap (Fin.castLE hkn i) ⟨k - 1, by omega⟩ r) j * x j) ^ 2",
+  "solution": {
+    "problem_id": "mo-264074",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206865",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:54.753238+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:26Z"
+}

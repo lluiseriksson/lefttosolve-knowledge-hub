@@ -1,0 +1,36 @@
+{
+  "id": "mo-447278",
+  "title": "A combinatorial triangle for the Bernoulli numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/447278",
+  "module": "OMAStatements.S_mo_447278",
+  "file": "statements/mo-447278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation: We informally call an infinite lower triangular matrix\n$\\operatorname{T}(n, k)$ of integers a combinatorial triangle of a sequence of integers or\nrational numbers if it can be obtained from it by some simple operation\n(e.g., by summation or alternating summation of the rows), in the case of a rational\nsequence with an additional normalization.\n\nFor example, the triangle of the Stirling set numbers is a combinatorial triangle\nfor the Bell numbers, Euler's triangle (Eulerian numbers) for the factorial\nnumbers, or Pascal's triangle for the powers of 2.\nOf course, there can be a multitude of triangles that give a combinatorial\ninterpretation of a sequence in this way.\nAre there such triangles for the Bernoulli numbers?\n\nConstruction: The first-order Eulerian numbers are defined as\n\n\\begin{equation}\n\\left\\langle n\\atop k \\right\\rangle = (k+1) \\left\\langle n-1\\atop k \\right\\rangle + (n-k) \\left\\langle n-1\\atop k-1 \\right\\rangle,\n\\end{equation}\n\nwith boundary conditions\n$\\left\\langle 0\\atop 0 \\right\\rangle=1$, $\\left\\langle n\\atop k \\right\\rangle =0$ for $k<0$ or $k > n$.\n\nFurther we set, for integer $0 \\le k \\le n$:\n\n\\begin{equation}\n \\left[ n \\atop k \\right] = …",
+  "lean": "theorem main : ∀ n : ℕ, n ≤ 30 →\n    bernoulli' n = ((∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ k * (T n k : ℤ) : ℤ) : ℚ) /\n      (((Finset.range (n + 1)).lcm fun k => k + 1 : ℕ) : ℚ)",
+  "solution": {
+    "problem_id": "mo-447278",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206838",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:56.319397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:36Z"
+}

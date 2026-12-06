@@ -1,0 +1,36 @@
+{
+  "id": "mo-435254",
+  "title": "Sum of Schur functions associated to self-conjugate partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/435254",
+  "module": "OMAStatements.S_mo_435254",
+  "file": "statements/mo-435254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $\\tau$-function $H^\\circ \\big(t ;\\vec{x} \\big)$ associated with counting simple Hurwitz numbers is the formal power series\n\n\\begin{equation}\n(\\dagger) \\quad H^\\circ \\big(t ;\\vec{x} \\big) \\, =\n\\,\n\\sum_{\\lambda} \n{\\mathrm{dim}(\\lambda) \\over {|\\lambda|!}}\ns_\\lambda\\big(\\vec{x}\\big) \\, \\mathrm{exp} \\big(\\mathrm{\\bf c}(\\lambda) \\, t\\big)\n\\end{equation}\n\nwhere the sum is taken over all integer partitions $\\lambda$, where $s_\\lambda\\big(\\vec{x}\\big)$ is the Schur function associated to $\\lambda$ in the variables $\\vec{x}=(x_1, x_2, x_3, \\dots)$,\nwhere $\\dim(\\lambda)$ is the number of standard tableaux of shape $\\lambda$, and $\\mathrm{\\bf c}(\\lambda):= \\sum_{\\Box \\, \\in \\, \\lambda} c(\\Box)$ is the sum of contents of $\\lambda$'s Young diagram.\n\nApplying the Pieri rule when $t = 0$ we get\n\n\\begin{equation}\n(\\dagger\\dagger) \\quad \\sum_{\\lambda} \n{\\mathrm{dim}(\\lambda) \\over {|\\lambda|!}}\ns_\\lambda\\big(\\vec{x}\\big) \\ = \\ \\mathrm{exp} \n\\big\\{ s_{\\Box}\\big(\\vec{x} \\big) \\big\\}\n\\end{equation}\n\nwhere $s_{\\Box} \\big(\\vec{x} \\big) = \\sum_{i \\geq 1} x_i$\nis the Schur function associated with the partition $\\Box = (1)$.\n\nOf course the exponential factor in $H^\\circ \\big(t ;\\vec{x} \\big)$\ndrops …",
+  "lean": "theorem main : ∀ {K : Type} [CommRing K] [Algebra ℚ K] {n : ℕ} (x : Fin n → K),\n    (∑ s : Diagram n, if transpose s = s then\n      algebraMap ℚ K ((Fintype.card (Filling (boxes (positions s)) (positions s)) : ℚ) /\n        (boxes (positions s)).factorial) * schur (List.ofFn x) s else 0) =\n    MvPolynomial.coeff (ones n) (kernel x).det",
+  "solution": {
+    "problem_id": "mo-435254",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206903",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.84029+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:23Z"
+}

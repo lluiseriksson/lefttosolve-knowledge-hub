@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2508.18895",
+  "title": "A Tensor Category Construction of the $W_{p,q}$ Triplet Vertex Operator Algebra and Applications",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2508.18895",
+  "module": "OMAStatements.S_arxiv_2508_18895",
+  "file": "statements/arxiv-2508.18895.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2508.18895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $\\mathcal{O}_{c_{p,q}}^0$ has enough projective objects and is the correct category of Virasoro modules for constructing logarithmic minimal models in conformal field theory.\n\nFor coprime $p,q\\in\\mathbb{Z}_{\\geq 2}$, the triplet vertex operator algebra $W_{p,q}$ is a non-simple extension of the universal Virasoro vertex operator algebra of central charge $c_{p,q}=1-\\frac{6(p-q)^2}{pq}$, and it is a basic example of a vertex operator algebra appearing in logarithmic conformal field theory. Here, we give a new construction of $W_{p,q}$ different from the original screening operator definition of Feigin-Gainutdinov-Semikhatov-Tipunin. Using our earlier work on the tensor category structure of modules for the Virasoro algebra at central charge $c_{p,q}$, we show that the simple modules appearing in the decomposition of $W_{p,q}$ as a module for the Virasoro algebra have $\\mathrm{PSL}_2$-fusion rules and generate a symmetric tensor category equivalent to $\\operatorname{Rep}\\mathrm{PSL}_2$. Then we use the theory of commutative algebras in braided tensor categories to construct $W_{p,q}$ as an appropriate non-simple modification of the canonical algebra in the Deligne tensor product of $\\operatorname{Rep}\\mathrm{PSL}_2$ with this Virasoro subcategory. As a consequence, we show that the automorphism group of …",
+  "lean": "theorem main : ∀ (p q : ℤ), 2 ≤ p → 2 ≤ q → IsCoprime p q →\n    ∀ (r s : ℤ), 1 ≤ r → 1 ≤ s →\n    ∃! a : ℤ × ℤ, 1 ≤ a.1 ∧ 1 ≤ a.2 ∧ a.2 ≤ q ∧ p * a.2 ≤ q * a.1 ∧\n      conformalWeight p q a.1 a.2 = conformalWeight p q r s",
+  "solution": {
+    "problem_id": "arxiv-2508.18895",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206800",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:57.997162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:18Z"
+}

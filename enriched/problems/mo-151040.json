@@ -1,0 +1,37 @@
+{
+  "id": "mo-151040",
+  "title": "Online estimation of covariance matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/151040",
+  "module": "OMAStatements.S_mo_151040",
+  "file": "statements/mo-151040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to dynamically estimate the (low-dimensional) covariance matrix ${\\mathbb E}[{\\bf x}_t{\\bf x}_t^\\top]$ of a stream of data points ${\\bf x}_t\\in{\\mathbb R}^N$ online, without any memory. For the mean $\\mu = {\\mathbb E}[{\\bf x}_t]$ this is comparably easy, the update equation is simply\n\n$$\\tau\\Delta\\mu = -\\mu + {\\bf x}_t$$\n\nwhere $\\tau$ is some time-constant over which I estimate the mean (it's a dynamic environment in which the mean changes slowly over time). Now I am wondering what the best and numerically stable way is to estimate the covariance matrix in a similar way? I came across\n\nhttp://www.johndcook.com/standard_deviation.html\n\non how to estimate the variance online (though not a dynamic estimator) and maybe there is something similar for the full problem of covariance matrices.\n\nThanks!",
+  "lean": "theorem main : ∀ (N : ℕ) (α : ℝ) (x : ℕ → Fin N → ℝ) (m : Fin N → ℝ)\n    (C : Matrix (Fin N) (Fin N) ℝ), 0 < α → α ≤ 1 → C.PosSemidef → ∀ t : ℕ,\n    let μ := (state α x m C t).1\n    let S := (state α x m C t).2\n    ((1 - α) ^ t + ∑ i ∈ Finset.Icc 1 t, α * (1 - α) ^ (t - i) = 1) ∧\n    (μ = (1 - α) ^ t • m + ∑ i ∈ Finset.Icc 1 t, (α * (1 - α) ^ (t - i)) • x i) ∧\n    (S = (1 - α) ^ t • (C + Matrix.vecMulVec (m - μ) (m - μ)) +\n        ∑ i ∈ Finset.Icc 1 t, (α * (1 - α) ^ (t - i)) • Matrix.vecMulVec (x i - μ) (x i - μ)) ∧\n    S.PosSemidef",
+  "solution": {
+    "problem_id": "mo-151040",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206723",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T10:46:03.840442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:31Z"
+}

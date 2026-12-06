@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.14648",
+  "title": "Learning the Uncertainty Sets for Control Dynamics via Set Membership: A Non-Asymptotic Analysis",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.14648",
+  "module": "OMAStatements.S_arxiv_2309_14648",
+  "file": "statements/arxiv-2309.14648.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.14648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Though good numerical performances have attracted applications of SME in the control literature, the non-asymptotic convergence rate of SME for linear systems remains an open question.\n\nThis paper studies uncertainty set estimation for unknown linear systems. Uncertainty sets are crucial for the quality of robust control since they directly influence the conservativeness of the control design. Departing from the confidence region analysis of least squares estimation, this paper focuses on set membership estimation (SME). Though good numerical performances have attracted applications of SME in the control literature, the non-asymptotic convergence rate of SME for linear systems remains an open question. This paper provides the first convergence rate bounds for SME and discusses variations of SME under relaxed assumptions. We also provide numerical results demonstrating SME's practical promise.",
+  "lean": "theorem main : ∀ {Ω : Type*} {nₓ n_z : ℕ}\n    (γ : Matrix (Fin (nₓ + 1)) (Fin n_z) ℝ) (z : Ω → Fin n_z → ℝ),\n    ∃ (b : Ω → ℝ) (j : Ω → Fin (nₓ + 1)),\n      @Measurable Ω ℝ (MeasurableSpace.comap z inferInstance) inferInstance b ∧\n      @Measurable Ω (Fin (nₓ + 1)) (MeasurableSpace.comap z inferInstance) inferInstance j ∧\n      ∀ ω, (b ω = -1 ∨ b ω = 1) ∧ ‖γ *ᵥ z ω‖ = b ω * (γ *ᵥ z ω) (j ω)",
+  "solution": {
+    "problem_id": "arxiv-2309.14648",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206108",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.730449+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:40Z"
+}

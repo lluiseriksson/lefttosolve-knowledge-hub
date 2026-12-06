@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2405.19506",
+  "title": "Towards higher Frobenius functors for symmetric tensor categories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2405.19506",
+  "module": "OMAStatements.S_arxiv_2405_19506",
+  "file": "statements/arxiv-2405.19506.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2405.19506.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This leads to families of functors relating to $Ver_{p^n}$ that we conjecture, and partially show, to exhibit the characteristic properties of the Frobenius functor relating to $Ver_p$. In particular, we conjecture some of these functors to detect categories that fibre over $Ver_{p^n}$.\n\nWe develop theory and examples of monoidal functors on tensor categories in positive characteristic that generalise the Frobenius functor from \\cite{Os, EOf, Tann}. The latter has proved to be a powerful tool in the ongoing classification of tensor categories of moderate growth, and we demonstrate the similar potential of the generalisations. More explicitly, we describe a new construction of the generalised Verlinde categories $Ver_{p^n}$ in terms of representation categories of elementary abelian $p$-groups. This leads to families of functors relating to $Ver_{p^n}$ that we conjecture, and partially show, to exhibit the characteristic properties of the Frobenius functor relating to $Ver_p$. In particular, we conjecture some of these functors to detect categories that fibre over $Ver_{p^n}$.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (W : Type) [Finite W] [Nonempty W]\n    (G : Subgroup (Equiv.Perm W)),\n    ((∃ H : Subgroup G, IsPGroup p H ∧ MulAction.IsPretransitive H W) ↔\n      (∃ n : ℕ, Nat.card W = p ^ n) ∧ MulAction.IsPretransitive G W) ∧\n    ((∃ n : ℕ, Nat.card W = p ^ n) → MulAction.IsPretransitive G W →\n      ∀ P : Sylow p G, MulAction.IsPretransitive (P : Subgroup G) W)",
+  "solution": {
+    "problem_id": "arxiv-2405.19506",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206768",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T10:45:59.633079+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:13Z"
+}

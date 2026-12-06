@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2201.00410",
+  "title": "Thresholds and more bands of A.C. spectrum for the Molchanov--Vainberg Schrödinger operator with a more general long range condition",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2201.00410",
+  "module": "OMAStatements.S_arxiv_2201_00410",
+  "file": "statements/arxiv-2201.00410.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2201.00410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the spectrum of $D+V$ in dimension 2 is void of singular continuous spectrum, and that consecutive thresholds constitute endpoints of a band of a.c. spectrum.\n\nThe existence of absolutely continuous (a.c.) spectrum for the discrete Molchanov-Vainberg Schrödinger operator $D+V$ on $\\ell^2(\\mathbb{Z}^d)$, in dimensions $d\\geq 2$, is further investigated for potentials $V$ satisfying the long range condition $n_i(V-τ_i ^κV)(n) = O(\\ln^{-q}(|n|))$ for some $q>2$, $κ\\in \\mathbb{N}$ even, and all $1 \\leq i \\leq d$, as $|n| \\to \\infty$. $τ_i ^κ V$ is the potential shifted by $κ$ units on the $i^{\\text{th}}$ coordinate. In this article \\textit{finite} linear combinations of conjugate operators are constructed. These lead to more bands of a.c.\\ spectrum being found. However, the new bands of a.c. spectrum are justified mainly by graphical evidence because the coefficients of the linear combinations are obtained by numerical polynomial interpolation. At the same time, an infinitely countable set of thresholds is rigorously identified (these will be defined exactly in the article). We conjecture that the spectrum of $D+V$ in dimension 2 is void of singular continuous spectrum, and that consecutive thresholds constitute endpoints of a band of a.c. spectrum.",
+  "lean": "theorem main : ∀ κ : ℕ, 2 ≤ κ → ∀ x y : ℝ, x ∈ Set.Icc (-1 : ℝ) 1 → y ∈ Set.Icc (-1 : ℝ) 1 →\n    ((∀ α β : ℕ, 1 ≤ α → 1 ≤ β →\n        (U ℝ ((α : ℤ) * κ - 1)).eval x * (U ℝ ((β : ℤ) * κ - 1)).eval y -\n          (U ℝ ((α : ℤ) * κ - 1)).eval y * (U ℝ ((β : ℤ) * κ - 1)).eval x = 0) ↔\n      ((U ℝ ((κ : ℤ) - 1)).eval x = 0 ∨ (U ℝ ((κ : ℤ) - 1)).eval y = 0 ∨\n        (T ℝ κ).eval x = (T ℝ κ).eval y))",
+  "solution": {
+    "problem_id": "arxiv-2201.00410",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206430",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:34Z"
+}

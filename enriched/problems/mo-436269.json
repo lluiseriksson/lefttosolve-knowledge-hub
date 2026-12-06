@@ -1,0 +1,37 @@
+{
+  "id": "mo-436269",
+  "title": "Dual representation of a transitive semilinear group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436269",
+  "module": "OMAStatements.S_mo_436269",
+  "file": "statements/mo-436269.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This seems like it should be known, but I couldn't find a reference.\n\nLet $V$ be a finite vector space and let $G$ be a group of semilinear maps on $V$ (i.e. linear composed with a field automorphism). Then $G$ acts naturally by semilinear maps on the dual space $V^*$ of linear maps from $V$ to $\\mathbb{F}$. Suppose $G$ acts transitively on $V \\setminus \\{0\\}$. Then certainly $G$ is transitive on codimension $1$ subspaces of $V^*$ (each is the annihilator of a nonzero element of $V$).\n\nIn which cases is $G$ transitive on $V^* \\setminus \\{0\\}$?",
+  "lean": "theorem main : ∀ (P K V G : Type)\n    [Field P] [Fintype P] [Field K] [Fintype K] [Algebra P K]\n    [FiniteDimensional P K] [Algebra.IsSeparable P K]\n    [AddCommGroup V] [Module K V] [Module P V] [IsScalarTower P K V] [Finite V]\n    [Group G] [Fintype G]\n    (ρ : G →* (V ≃ₗ[P] V)) (σ : G →* (K ≃ₐ[P] K)),\n    (∀ g a v, ρ g (a • v) = σ g a • ρ g v) →\n    (∀ u v : V, u ≠ 0 → v ≠ 0 → ∃ g, ρ g u = v) →\n    ∀ f h : Dual K V, f ≠ 0 → h ≠ 0 →\n      ∃ g, ∀ v, σ g (f (ρ g⁻¹ v)) = h v",
+  "solution": {
+    "problem_id": "mo-436269",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206682",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:46:05.544421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:30Z"
+}

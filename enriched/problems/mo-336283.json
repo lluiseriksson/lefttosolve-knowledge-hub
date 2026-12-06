@@ -1,0 +1,37 @@
+{
+  "id": "mo-336283",
+  "title": "Extension of probability space problem: Hilbert space valued process V.S. random field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336283",
+  "module": "OMAStatements.S_mo_336283",
+  "file": "statements/mo-336283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Maybe the question should be \"Understanding the measurability: Hilbert space valued process V.S. random field\"\n\nConsider the SPDE $${\\rm d}u+\\cdots{\\rm d}t=\\sigma(t,u){\\rm d}W.$$ \n\nConsider the Cauchy problem with $H^s$ initial data $u(0)=u_0(\\omega,x)\\in L^2(\\Omega;H^s)$ ($H^s$ is Sobolev space), then for some $\\tau>0$, there is an $\\mathcal{F}_t$ predictable $H^s$-valued process $u$ such that\n $u\\in C([0,\\tau];H^s)$, ${\\mathbb P}-a.s.$ and $u$ solves the equation almost surely. We consider the path wise solution so a probability space $(\\Omega, \\mathcal{F},{\\mathbb P},\\{\\mathcal{F}_t\\}_{t\\geq0}, W)$ is fixed in advance.\n\nThen we move to the global existence issue and then the question comes.\n\n• For the deterministic PDE, some conditions on $u_0$ can give a global solution. And that condition is not on the size of $\\|u_0\\|_{H^s}$, but on the point behavior of $u_0(x)$ (for example, $-3<\\partial_xu_0<3$ for all $x$). One can say that the condition is given when $u_0$ is viewed as a random field.\n\n• To extend the deterministic results to SPDE, how can we extent the probability space such that the solution $u$ can be also measured as a random field??? Or we need to solve the …",
+  "lean": "theorem main : ∀ {Ω X : Type} [MeasurableSpace Ω] [MeasurableSpace X]\n    (μ : Measure X) [SFinite μ] [TopologicalSpace.SeparableSpace (Lp ℝ 2 μ)]\n    (U : Ω → Lp ℝ 2 μ), Measurable[_, borel (Lp ℝ 2 μ)] U →\n  (∃ u : Ω × X → ℝ, Measurable u ∧ ∀ ω, (fun x => u (ω, x)) =ᵐ[μ] U ω) ∧\n  MeasurableSet {ω | ∀ᵐ x ∂μ, 0 ≤ U ω x} ∧\n  ∀ c : ℝ, MeasurableSet {ω | ∀ᵐ x ∂μ, U ω x < c}",
+  "solution": {
+    "problem_id": "mo-336283",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206408",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:30.429054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:38Z"
+}

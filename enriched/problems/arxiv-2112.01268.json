@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.01268",
+  "title": "On Parabolic Subgroups of Symplectic Reflection Groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.01268",
+  "module": "OMAStatements.S_arxiv_2112_01268",
+  "file": "statements/arxiv-2112.01268.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.01268.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using computational results required in the proof, we show the non-existence of symplectic resolutions for symplectic quotient singularities corresponding to three exceptional symplectic reflection groups, thus reducing further the number of cases for which the existence question remains open.\n\nUsing Cohen's classification of symplectic reflection groups, we prove that the parabolic subgroups, that is, stabilizer subgroups, of a finite symplectic reflection group are themselves symplectic reflection groups. This is the symplectic analogue of Steinberg's Theorem for complex reflection groups. Using computational results required in the proof, we show the non-existence of symplectic resolutions for symplectic quotient singularities corresponding to three exceptional symplectic reflection groups, thus reducing further the number of cases for which the existence question remains open. Another immediate consequence of our result is that the singular locus of the symplectic quotient singularity associated to a symplectic reflection group is pure of codimension two.",
+  "lean": "theorem main : ∀ (H V : Type) [Group H] [Fintype H] [AddCommGroup V] [Module ℂ V]\n    [FiniteDimensional ℂ V] (ρ : Representation ℂ H V) (ω : LinearMap.BilinForm ℂ V),\n    ω.IsAlt → ω.Nondegenerate → (∀ g x y, ω (ρ g x) (ρ g y) = ω x y) →\n    let U := ρ.invariants\n    let W := ω.orthogonal U\n    (ω.restrict U).Nondegenerate ∧ (ω.restrict W).Nondegenerate ∧\n      IsCompl U W ∧ (∀ (g : H) (x : V), x ∈ W → ρ g x ∈ W) ∧\n      (∀ W' : Submodule ℂ V, IsCompl U W' →\n        (∀ (g : H) (x : V), x ∈ W' → ρ g x ∈ W') → W' = W)",
+  "solution": {
+    "problem_id": "arxiv-2112.01268",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206933",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.703105+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:59:24Z"
+}
