@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2205.08197",
+  "title": "Refined and Generalized $\\hat{Z}$ Invariants for Plumbed 3-Manifolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2205.08197",
+  "module": "OMAStatements.S_arxiv_2205_08197",
+  "file": "statements/arxiv-2205.08197.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2205.08197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on numerical computations of the recovered $\\hat{Z}_a(q)$ for plumbings with two high-valency vertices, we propose a conjecture that the recovered $\\hat{Z}_a(q)$, if exists, is an invariant for all tree plumbed 3-manifolds.\n\nWe introduce a two-variable refinement $\\hat{Z}_a(q,t)$ of plumbed 3-manifold invariants $\\hat{Z}_a(q)$, which were previously defined for weakly negative definite plumbed 3-manifolds. We also provide a number of explicit examples in which we argue the recovering process to obtain $\\hat{Z}_a(q)$ from $\\hat{Z}_a(q,t)$ by taking a limit $ t\\rightarrow 1 $. For plumbed 3-manifolds with two high-valency vertices, we analytically compute the limit by using the explicit integer solutions of quadratic Diophantine equations in two variables. Based on numerical computations of the recovered $\\hat{Z}_a(q)$ for plumbings with two high-valency vertices, we propose a conjecture that the recovered $\\hat{Z}_a(q)$, if exists, is an invariant for all tree plumbed 3-manifolds. Finally, we provide a formula of the $\\hat{Z}_a(q,t)$ for the connected sum of plumbed 3-manifolds in terms of those for the components.",
+  "lean": "theorem main : ∀ (n ξ₁ ξ₂ e₃ e₄ e₅ e₆ X Y : ℤ),\n    e₃^2 = 1 → e₄^2 = 1 → e₅^2 = 1 → e₆^2 = 1 →\n    (ξ₁ = 1 ∨ ξ₁ = -1) → (ξ₂ = 1 ∨ ξ₂ = -1) →\n    ((∃! p : ℤ × ℤ, chamber ξ₁ ξ₂ p.1 p.2 ∧\n      linking p.1 p.2 e₃ e₄ e₅ e₆ = 1 - 4*n ∧\n      X = 10*p.2 - 5*e₅ - 2*e₆ ∧\n      Y = -390*p.1 + 300*p.2 + shift e₃ e₄ e₅ e₆) ↔\n    let v := (X + 5*e₅ + 2*e₆) / 10\n    let numerator := 300*v + shift e₃ e₄ e₅ e₆ - Y\n    3*X^2 - Y^2 = 26 - 1560*n ∧\n    (10 ∣ X + 5*e₅ + 2*e₆) ∧ (390 ∣ numerator) ∧\n    chamber ξ₁ ξ₂ (numerator / 390) v)",
+  "solution": {
+    "problem_id": "arxiv-2205.08197",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204607",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:01:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:09:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-171722",
+  "title": "Orbit-Stabilizer theorem for continuous groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/171722",
+  "module": "OMAStatements.S_mo_171722",
+  "file": "statements/mo-171722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The orbit-stabilizer relationship (also known as the orbit-stabilizer theorem) is very clear for finite groups. Is there an equivalent relation for continuous groups? \nAlso, is there a similar notion for monoid (or semigroup) actions on vector spaces?",
+  "lean": "theorem main :\n    (∀ (G X : Type) [Group G] [TopologicalSpace G] [CompactSpace G]\n      [TopologicalSpace X] [T2Space X] [MulAction G X] [ContinuousSMul G X] (x : X),\n      ∃ e : (G ⧸ stabilizer G x) ≃ₜ orbit G x,\n        ∀ g : G, (e (QuotientGroup.mk g) : X) = g • x) ∧\n    (∀ (M X : Type) [Monoid M] [TopologicalSpace M] [CompactSpace M]\n      [TopologicalSpace X] [T2Space X] [MulAction M X] [ContinuousSMul M X] (x : X),\n      ∃ e : Quotient (Setoid.ker (fun m : M => m • x)) ≃ₜ Set.range (fun m : M => m • x),\n        ∀ m : M, (e (@Quotient.mk' M (Setoid.ker (fun m : M => m • x)) m) : X) = m • x)",
+  "solution": {
+    "problem_id": "mo-171722",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202849",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:25:50.339179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:23Z"
+}

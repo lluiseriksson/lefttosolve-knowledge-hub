@@ -1,0 +1,36 @@
+{
+  "id": "mo-405203",
+  "title": "Approximate solution of nonlinear ODE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405203",
+  "module": "OMAStatements.S_mo_405203",
+  "file": "statements/mo-405203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Investigating some problem in optics I am faced with a nonlinear differential equation of the form\n$$ - y(x)\\frac{{{d^2}}}{{d{x^2}}}\\left( {\\frac{1}{{y(x)}}} \\right) + {y^2}(x) = f(x)$$\nwith initial conditions $y(0) = 0$ and $y'(0) = \\varepsilon $ where $\\varepsilon > 0$ is a small parameter and ${f(x)}$ is a function for which we can analytically solve (explicitly provide two independent solutions) of the linear equation $p''(x) + f(x)p(x) = 0$.\n\nIt can be seen that (because $y(x) \\to 0$ as $x \\to 0$) $\\frac{1}{{y(x)}}$ should satisfy in the limit $x \\to 0$\n$$\\frac{{{d^2}}}{{d{x^2}}}\\left( {\\frac{1}{{y(x)}}} \\right) + \\frac{{f(x)}}{{y(x)}} = 0$$\nand we know a solution of this equation, but the first problem arises here. In some cases, it is not uniquely determined by the initial conditions. For example, if $f(x) = 1 - 2{x^{ - 2}}$ we get\n$$y(x) \\to \\frac{{\\varepsilon x}}{{\\left( {1 + Cx} \\right)\\cos x + \\left( {x - C} \\right)\\sin x}}$$\nas $x \\to 0$ so I don't even understand how to solve it numerically.\n\nI tried to use this asymptotic ${y_0}(x)$ to get\n$$\\frac{{{d^2}\\psi }}{{d{x^2}}} + f(x)\\psi = \\frac{1}{{{y_0}(x) + \\psi (x)}}$$\nwith $\\psi (0) = \\psi '(0) = 0$ but failed to find …",
+  "lean": "theorem main :\n    (∀ (J : Set ℝ), IsOpen J → ∀ (f u v u' v' a b : ℝ → ℝ) (W : ℝ), W ≠ 0 →\n      (∀ x ∈ J, HasDerivAt u (u' x) x ∧ HasDerivAt v (v' x) x ∧\n        HasDerivAt u' (-f x*u x) x ∧ HasDerivAt v' (-f x*v x) x ∧\n        u x*v' x-u' x*v x = W) →\n      let P := fun x ↦ a x*u x+b x*v x\n      (∀ x ∈ J, P x ≠ 0 ∧ HasDerivAt a (-v x/(W*P x)) x ∧\n        HasDerivAt b (u x/(W*P x)) x) →\n      ∀ x ∈ J, -(1/P x)*deriv (deriv P) x+(1/P x)^2 = f x) ∧\n    (∀ (ε k R m : ℝ), 0 < ε → 0 < R → 0 < m →\n      (∀ x, |x| ≤ R → m ≤ den x (1,k)) →\n      8*ε^2*(1+R)^2*R ≤ m^2 →\n      ∃ z : ℝ → ℝ×ℝ, z 0 = (1,k) ∧\n        (∀ x, |x| < R → HasDerivAt z (reg ε x (z x)) x) ∧\n        Solves ε R (branch ε z) ∧\n        (∀ x, |x| ≤ R → m/2 ≤ den x (z x) ∧\n          |branch ε z x - approx ε k x| ≤\n            8*ε^3*(1+R)^2*|x|^2/m^3)) ∧\n    (∀ (ε : ℝ), 0 < ε → ∃ (R : ℝ) (Y : ℝ → ℝ → ℝ), 0 < R ∧\n      (∀ k ∈ Set.Icc (0:ℝ) 1, Solves ε R (Y k)) ∧\n      (∀ k ∈ Set.Icc (0:ℝ) 1, ∀ j ∈ Set.Icc (0:ℝ) 1,\n        (∀ᶠ x in nhds 0, Y k x = Y j x) → k=j))",
+  "solution": {
+    "problem_id": "mo-405203",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201423",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:05:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:09:06Z"
+}

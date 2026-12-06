@@ -1,0 +1,37 @@
+{
+  "id": "mo-376074",
+  "title": "Variations on Gauss' trick",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/376074",
+  "module": "OMAStatements.S_mo_376074",
+  "file": "statements/mo-376074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cross-posted from MSE. This question is inspired by these two:\n\n• Non-trivial values of error function erf(x)?\n\n• Where is the mass of a hypercube?\n\nUpon reading these two, I realized there might be a geometric way to compute the error function, by a variation on Gauss' famous integral trick for evaluating $\\int_{-\\infty}^{\\infty} e^{-x^2} dx$. Here's the idea:\n\nFor convenience, define $E(t) = \\int_0^t e^{-y^2} dy$. This is a rescaled $\\text{erf}$, which is helpful to eliminate some obnoxious constants in what follows. We have $$E(t)^n = \\left(\\int_0^t e^{-y^2} dy\\right)^n = \\left(t\\int_0^1 e^{-t^2 y^2} dy\\right)^n = t^n \\int_{[0,1]^n} e^{-t^2 ||\\vec{y}||^2} d^n y$$\nwhere the last expression is an integral over the n-dimensional unit hypercube. As with the usual Gauss trick, we will change variables to spherical coordinates, so the last integral becomes $$t^n \\int_0^{\\sqrt{n}} e^{-t^2 r^2} A_n(r) dr$$ where $A_n(r)$ is the measure of a sphere of radius $r$ intersected with the unit hypercube, i.e. $A_n(r) := \\left| S^{n-1} \\cap [0,1]^n\\right|$. So we have this interesting expression for the (rescaled) error function, $$\\boxed{E(t) = t\\left(\\int_0^{\\sqrt{n}} e^{-t^2 r^2} A_n(r) …",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (t : ℝ),\n    let C : Set (Fin n → ℝ) := Set.pi Set.univ (fun _ => Icc 0 1)\n    let R : (Fin n → ℝ) → ℝ := fun x => Real.sqrt (∑ i, (x i)^2)\n    let ν := Measure.map R (volume.restrict C)\n    (∫ y in (0:ℝ)..t, Real.exp (-y^2)) ^ n =\n      t^n * (∫ r in Icc 0 (Real.sqrt n), Real.exp (-t^2 * r^2) ∂ν) ∧\n    (∫ y in (0:ℝ)..t, Real.exp (-y^2)) =\n      t * Real.rpow (∫ r in Icc 0 (Real.sqrt n), Real.exp (-t^2 * r^2) ∂ν) (1 / (n:ℝ))",
+  "solution": {
+    "problem_id": "mo-376074",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204587",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:01:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:09:10Z"
+}

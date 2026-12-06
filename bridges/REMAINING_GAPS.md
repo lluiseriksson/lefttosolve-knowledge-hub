@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T06:57:51Z` (Cycle #283).
+Updated `2026-12-06T07:09:23Z` (Cycle #284).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,15 +67,15 @@ Updated `2026-12-06T06:57:51Z` (Cycle #283).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `178` steps solved in last 24h (`3924` total solved steps)
+- **`Erdos1052.erdos_1052`**: `181` steps solved in last 24h (`3925` total solved steps)
 - **`Erdos396.erdos_396`**: `64` steps solved in last 24h (`997` total solved steps)
 - **`Erdos101.erdos_101`**: `63` steps solved in last 24h (`1232` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `51` steps solved in last 24h (`1009` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `50` steps solved in last 24h (`1009` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
 - **`arxiv-2608.04760`**: `33` steps solved in last 24h (`33` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `26` steps solved in last 24h (`332` total solved steps)
 - **`Erdos19.erdos_19`**: `19` steps solved in last 24h (`29` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `19` steps solved in last 24h (`134` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `18` steps solved in last 24h (`134` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `14` steps solved in last 24h (`52` total solved steps)
 - **`Erdos107.erdos_107`**: `11` steps solved in last 24h (`21` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `8` steps solved in last 24h (`45` total solved steps)
@@ -92,8 +92,8 @@ Updated `2026-12-06T06:57:51Z` (Cycle #283).
 - **`Erdos151.erdos_151.variants.cliqueFree_four`**: `3` steps solved in last 24h (`50` total solved steps)
 - **`Erdos1160.erdos_1160`**: `3` steps solved in last 24h (`6` total solved steps)
 - **`mse-5049175`**: `3` steps solved in last 24h (`4` total solved steps)
-- **`TotalColoringConjecture.total_coloring_conjecture`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`ERH.extended_riemann_hypothesis`**: `3` steps solved in last 24h (`36` total solved steps)
 - **`Erdos1191.erdos_1191.parts.i`**: `3` steps solved in last 24h (`7` total solved steps)
 - **`InvariantSubspaceProblem.Invariant_subspace_problem`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`mo-306499`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`TwinPrimes.twin_primes`**: `3` steps solved in last 24h (`4` total solved steps)

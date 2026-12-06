@@ -1,0 +1,36 @@
+{
+  "id": "mo-481587",
+  "title": "Minimum eigenvalue of a symmetric matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/481587",
+  "module": "OMAStatements.S_mo_481587",
+  "file": "statements/mo-481587.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481587.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was solving a problem and got stuck on the following:\n\nLet $[p] = \\{1, \\ldots, p\\}$ where $p \\in \\mathbb{N}$. Let $P(n, r)$ denote the set of all injective functions from $[r]$ to $[n]$ and write a typical element as $\\sigma = [\\sigma(1), \\ldots, \\sigma(r)]$ where $1 \\leq \\sigma(i) \\leq n$ and $\\sigma(i)$'s are all distinct. The Hamming distance between two elements, $\\sigma, \\tau$ of $P(n, r)$, can be defined as the number of points in the domain they disagree on, i.e., the cardinality of $\\{i \\in [r] : \\sigma(i) \\neq \\tau(i)\\}$.\n\nOrder the elements of $P(n, r)$ as $\\{\\sigma_1, \\ldots, \\sigma_{^np_{r}}\\}$ and construct a matrix of dimension $^np_{r} \\times ^np_{r}$ whose $(i, j)$-th entry is $x^{d(i,j)}$ where $d(i,j)$ is the Hamming distance between $\\sigma_i$ and $\\sigma_j$. Let $f_{(n,r)}(x)$ be the minimum eigenvalue of the matrix.\n\nUsing the Cauchy Interlacing Theorem, I managed to prove that $f_{(n,r)}(x) = (1 - x)^r$ when $x \\in [0, 1]$. Now I am interested in $x \\in \\left(-\\frac{1}{n - 1}, 0\\right)$. I showed that $(1 - x)^{r-1}(1 + (r - 1)x)$ is an eigenvalue but am unable to check whether it is the minimum. I also think that in this interval\n$\nf_{(n,r)}(x) > …",
+  "lean": "theorem main :\n    ¬ (∀ n r : ℕ, 1 < r → r ≤ n → ∀ x : ℝ, -1 / ((n : ℝ) - 1) < x → x < 0 →\n        IsLeast (eigs n r x) ((1 - x) ^ (r - 1) * (1 + ((r : ℝ) - 1) * x))) ∧\n    ¬ (∀ n r : ℕ, 1 < r → r ≤ n → ∀ x : ℝ, -1 / ((n : ℝ) - 1) < x → x < 0 →\n        f n (r - 1) x < f n r x ∧ 1 + ((n : ℝ) - 1) * x < f n (r - 1) x)",
+  "solution": {
+    "problem_id": "mo-481587",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85718",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T01:02:01.361205+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:16Z"
+}

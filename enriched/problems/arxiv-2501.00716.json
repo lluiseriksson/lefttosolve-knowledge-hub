@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.00716",
+  "title": "In Search of a Hidden Curve",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.00716",
+  "module": "OMAStatements.S_arxiv_2501_00716",
+  "file": "statements/arxiv-2501.00716.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.00716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The quest of identifying the hidden curve for this case remains open.\n\nIt has been noticed since around 2007 that certain enumeration problems can be solved when an analytic or algebraic curve is identified. This curve is the key to the problem. In these lectures, a few such examples are presented. One is a detailed account on counting simple Hurwitz numbers, explaining how the problem was solved by discovering this key curve. The formula for the curve allows us to write the generating functions of Hurwitz numbers in terms of polynomials. This unexpected polynomiality produces, as a byproduct, straightforward and short proofs of the Witten-Kontsevich theorem and the $λ_g$-theorem of Faber-Pandharipande. An analogous enumeration problem associated with Catalan numbers is also presented, which has a simpler feature in terms of analysis. The asymptotic behavior of counting leads this time to the Euler characteristic of the moduli spaces of smooth curves. We then discuss another enumeration problem, the Apéry sequences. The quest of identifying the hidden curve for this case remains open. These curves, also known as spectral curves, are discovered via solving ordinary differential equations. The counting problem of geometric origin associated with the genus 0, one marked point case is encoded in the spectral curve. It is explained …",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (hxi n).natDegree = 2 * n + 1 ∧\n    (hxi n).coeff (2 * n + 1) = ((2 * n - 1).doubleFactorial : ℤ) ∧\n    3 * (hxi n).coeff (2 * n) = -((2 * n + 1).doubleFactorial : ℤ) ∧\n    (hxi n).coeff (n + 1) = (-1) ^ n * (n.factorial : ℤ) ∧\n    (∀ k ≤ n, (hxi n).coeff k = 0) ∧\n    (2 ≤ n → (hxi n).coeff (n + 2) =\n      -((n + 1) * (hxi (n - 1)).coeff (n + 1) + (-1) ^ n * (n.factorial : ℤ)))",
+  "solution": {
+    "problem_id": "arxiv-2501.00716",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204547",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:01:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:53Z"
+}

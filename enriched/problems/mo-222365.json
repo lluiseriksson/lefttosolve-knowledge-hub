@@ -1,0 +1,36 @@
+{
+  "id": "mo-222365",
+  "title": "Puzzling behaviour of a recursively defined sequence of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/222365",
+  "module": "OMAStatements.S_mo_222365",
+  "file": "statements/mo-222365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question arose in connection with another problem that I described earlier in Constructing a generating function using a series with all negative and positive powers of a variable. I had certain progress there, in particular I've got certain functional equation which allows to obtain a generating function by substitution of variables into a fixed point of certain operator. It was when trying to simplify the whole thing when the question occurred, and I decided it might be of independent interest so I am posting this.\n\nThere is a function of two variables which satisfies certain functional equation. It can be given as follows. Consider the following operator acting on functions of two variables:\n$$\n(\\mathbf T F)(z,q):=R_0(z,q)+qR_1(z,q)F(q,q)+q^2R_2(z,q)F(qz,q)+q^3R_3(z,q)F(2q^2,q)\n$$\nwith explicitly given rational functions $R_i(z,q)$ (I give them explicitly in the Appendix below). Then my generating function $\\Phi(z,t)$ is a fixed point of $\\mathbf T$, i. e. $\\mathbf T\\Phi=\\Phi$. Moreover it turns out that the process of iteratively applying $\\mathbf T$ starting from $\\Phi_0\\equiv0$, $\\Phi_{n+1}=\\mathbf T(\\Phi_n)$ converges in the sense that $\\Phi_n$ and $\\Phi_{n+1}$ …",
+  "lean": "theorem main :\n    (∀ (K : Type*) [Field K] (q : K), Regular q →\n      (a q q = q/(1-2*q) ∧\n        1-a q q = (1-3*q)/(1-2*q) ∧\n        c q q = -q^2*((1-2*q^2)/((1-2*q)*(1-3*q^2)))) ∧\n      (∀ (f : K → K) (z : K), RegularAt q z →\n        bad q f z - original q f z =\n          (c z q / c q q)*(f q-original q f q) ∧\n        good q f z - original q f z =\n          (a z q / (1-a q q))*(original q f q-f q) ∧\n        repaired q f z = original q f z) ∧\n      (∀ (f : K → K) (n : ℕ), ((bad q)^[n] f) q = f q) ∧\n      (∀ f : K → K, FixedOnRegular original q f → FixedOnRegular bad q f) ∧\n      (∀ f : K → K, FixedOnRegular good q f ↔ FixedOnRegular original q f) ∧\n      (∀ z : K, RegularAt q z →\n        (z-2*q)*r0Denominator z q*r0Denominator q q*bad q (fun _ => 0) z =\n          (z-2*q)*r0Denominator q q*r0Numerator z q +\n            q*r0Denominator z q*r0Numerator q q)) ∧\n    (∀ q : ℝ, 0 < q → q < 1/4 → Regular q) ∧\n    (¬ ∃ f : Series, BadFirstSeries f) ∧\n    (badDenominatorSeries.order = 2 ∧ goodDenominatorSeries.order = 0)",
+  "solution": {
+    "problem_id": "mo-222365",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:01:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:09:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-394192",
+  "title": "Harmonic interpolation with analytic initial condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394192",
+  "module": "OMAStatements.S_mo_394192",
+  "file": "statements/mo-394192.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394192.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n>1$ and $M\\subset \\mathbb{R}^n$ be a (sufficiently low dimensional) compact analytic submanifold.\n\nAssume that $f:\\mathbb{R}^n\\to \\mathbb{R}$ is an analytic function.\n\nIs there a Harmonic function $u:\\mathbb{R}^n\\to \\mathbb{R}$ with $u\\biggm|_M=f\\biggm|_M$?",
+  "lean": "theorem main :\n    ∀ (g : ℂ → ℝ), AnalyticOnNhd ℝ g Set.univ →\n      (∀ z, g z = 0 → fderiv ℝ g z ≠ 0) →\n      IsCompact (g ⁻¹' {0}) →\n      ∀ f : ℂ → ℝ, AnalyticOnNhd ℝ f Set.univ →\n        ∃ u : ℂ → ℝ, HarmonicOnNhd u Set.univ ∧ Set.EqOn u f (g ⁻¹' {0})",
+  "solution": {
+    "problem_id": "mo-394192",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204562",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:01:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:55Z"
+}

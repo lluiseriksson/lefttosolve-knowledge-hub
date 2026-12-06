@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.30886",
+  "title": "Near-Optimal Mixed Strategy for Zero-Sum Linear-Quadratic Differential Games",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.30886",
+  "module": "OMAStatements.S_arxiv_2605_30886",
+  "file": "statements/arxiv-2605.30886.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.30886.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Deriving analytic solutions for optimal mixed strategies in zero-sum linear-quadratic differential games (ZSLQDGs) remains an open problem.\n\nDeriving analytic solutions for optimal mixed strategies in zero-sum linear-quadratic differential games (ZSLQDGs) remains an open problem. In this paper, we analytically synthesize near-optimal mixed strategies for ZSLQDGs and establish rigorous performance certifications. Specifically, we construct a surrogate pure-strategy stochastic differential game (SDG) by matching the first two moments of the mixed strategies. This method achieves an $\\mathcal{O}(\\barπ^2)$ weak approximation of state distributions and expected costs with respect to the maximum commitment delay $\\barπ$. By analytically resolving the surrogate SDG, we derive closed-form optimal control laws for the matched moments. Crucially, we reveal that the surrogate game is governed by a Generalized Riccati Differential Equation (GRDE), which explicitly dictates a dynamic energy allocation law for variance injection. Building on these solutions, we propose a robust dual-routing architecture to execute the near-optimal mixed strategies. Furthermore, we certify that both the global value approximation error and the strategy suboptimality gaps are bounded by $\\mathcal{O}(\\barπ^{\\frac{1}{2}})$. Finally, numerical experiments on a …",
+  "lean": "theorem main : ∀ (n : ℕ) (Q : Matrix (Fin n) (Fin n) ℝ)\n    (v : Fin n → ℝ) (eig c : ℝ), Q.IsHermitian →\n    v ⬝ᵥ v = 1 → Q *ᵥ v = eig • v →\n    (eig • (1 : Matrix (Fin n) (Fin n) ℝ) - Q).PosSemidef →\n    0 ≤ c →\n    let candidate : Matrix (Fin n) (Fin n) ℝ := if 0 < eig then c • vecMulVec v v else 0\n    candidate.PosSemidef ∧ candidate.trace ≤ c ∧\n      (∀ S : Matrix (Fin n) (Fin n) ℝ, S.PosSemidef → S.trace ≤ c →\n        (Q * S).trace ≤ (Q * candidate).trace) ∧\n      (0 < eig → candidate.trace = c)",
+  "solution": {
+    "problem_id": "arxiv-2605.30886",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204590",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:01:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:47Z"
+}

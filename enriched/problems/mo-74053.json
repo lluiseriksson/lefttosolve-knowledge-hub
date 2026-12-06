@@ -1,0 +1,36 @@
+{
+  "id": "mo-74053",
+  "title": "Notion of distance for tangent vectors of a Riemannian manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/74053",
+  "module": "OMAStatements.S_mo_74053",
+  "file": "statements/mo-74053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following question. Assume we have a Riemannian manifold $M$ with the induced metric given by $d$. \n\nI am looking for a canonical way to compare two elements $v,w\\in T^n M$, where $T$ denotes the tangent bundle of a manifold. \n\nFor instance, for $n=0$, we can compare two elements $v,w\\in M$ by $d(v,w)$. \n\nFor $n=1$ we can compare two elements $v,w\\in TM$ by parallel transporting the vector $w$ to the basepoint $\\pi(v)$ of $v$ and setting $D(v,w):= d(\\pi(v),\\pi(w)) + \\|v-\\tilde w \\|$,\nwhere $\\tilde w$ denotes the result of parallel transport of the vector $w$.\n\nThis is how far I get, for $n=2$ I cannot think of a natural way to compare two points. Is there a natural notion of distance on $T^nM$ for $n>1$?",
+  "lean": "theorem main :\n    (∀ x y, 0 ≤ D x y) ∧\n    (∀ x y, D x y = D y x) ∧\n    (∀ x y, D x y = 0 ↔ x = y) ∧\n    (∀ x y z, D x z ≤ D x y + D y z)",
+  "solution": {
+    "problem_id": "mo-74053",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202792",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:17:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:27Z"
+}

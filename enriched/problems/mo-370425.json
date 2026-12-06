@@ -1,0 +1,36 @@
+{
+  "id": "mo-370425",
+  "title": "Wightman reconstruction theorem-details of the proof",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/370425",
+  "module": "OMAStatements.S_mo_370425",
+  "file": "statements/mo-370425.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370425.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First of all forgive me if this question is not well suited for this forum: it is motivated by physics however after all my concerns are mathematical so I hope it would be appropriate to post it here. I'm interested in understanding the proof of Wightman reconstruction theorem: the standard literature where this proof can be found is the book by Streater and Wightman ,,PCT, Spin and Statistics and all that''. However I found several problems in this proof and I would be grateful if someone can clarify those issues.\n\nFirst problem which I have is the equality $(f,g)=\\overline{(g,f)}$ (see page 119). Authors claim that this equality follows from hermicity condition namely that $W_n(f_1 \\otimes f_2 \\otimes ... \\otimes f_n)=\\overline{W_n(f_n \\otimes f_{n-1} \\otimes ... \\otimes f_1)}$ for simple tensors. However in the definition of this scalar product we sum terms of the form $W_n(\\overline{f_k} \\otimes g_{n-k})$ and I don't see why are we allowed to swap the first $k$ ,,variables'' with the other $n-k$ (we are allowed only to reverse all variables). Should we assume something more about our Wightman distributions?\n\nThe second problem which I have is somewhat similar:\n\nOn page 120 it …",
+  "lean": "theorem main : ∀ (A : Type) [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]\n    (W : A →ₗ[ℂ] ℂ),\n    ((∀ a : A, W (star a) = star (W a)) ∨\n      (∀ a : A, 0 ≤ (W (star a * a)).re ∧ (W (star a * a)).im = 0)) →\n    ∀ f g : A, W (star f * g) = star (W (star g * f))",
+  "solution": {
+    "problem_id": "mo-370425",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202518",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:05:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:50Z"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "mo-426636",
+  "title": "Convergence of the best constant in the $s$-fractional $L^p$ Sobolev inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426636",
+  "module": "OMAStatements.S_mo_426636",
+  "file": "statements/mo-426636.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426636.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that the fractional $L^p$ Sobolev inequality\n$$\n\\|f\\|_{L^{p^*_s}(\\mathbb R^n)}^p \\leq \\sigma_{n,p,s} (1-s) \\int_{\\mathbb R^n}\\int_{\\mathbb R^n} \\frac{|f(x)-f(y)|^p}{|x-y|^{n+sp}} dx dy\n$$\nwith $p^*_s = \\frac{np}{n-sp}$, $p \\in (1, n/s)$, holds for every smooth function with compact support in $\\mathbb R^n$.\n\n(see for example Theorem 1 in Maz’ya, V.; Shaposhnikova, T., On the Bourgain, Brezis, and Mironescu theorem concerning limiting embeddings of fractional Sobolev spaces, J. Funct. Anal. 195, No. 2, 230-238 (2002). ZBL1028.46050.)\n\nLet's assume that $\\sigma_{n,p,s}$ here is the best possible constant.\n\nIt is also known that\n$$\n\\lim_{s \\to 1^-} (1-s) \\int_{\\mathbb R^n}\\int_{\\mathbb R^n} \\frac{|f(x)-f(y)|^p}{|x-y|^{n+sp}} dx dy = \\alpha_{n,p} \\| \\nabla f \\|_{L^p{(\\mathbb R^n)}}^p\n$$\nwhere $\\alpha_{n,p}$ is a constant depending only on $n$ and $p$.\n\n(see, Bourgain, Jean; Brezis, Haim; Mironescu, Petru, Another look at Sobolev spaces, Menaldi, José Luis (ed.) et al., Optimal control and partial differential equations. In honour of Professor Alain Bensoussan’s 60th birthday. Proceedings of the conference, Paris, France, December 4, 2000. Amsterdam: IOS Press; Tokyo: …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : ℝ), 1 < p → p < n →\n    Tendsto (fun s : ℝ => sharp n p (critical n p s) (fractionalEnergy p s))\n      (𝓝[<] (1 : ℝ)) (𝓝 (sharp n p (critical n p 1) (gradientEnergy p) / bbmFactor n p))",
+  "solution": {
+    "problem_id": "mo-426636",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17678#proofs/mo-426636.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T02:18:08.721351+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-426636.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ) (p : ℝ), 1 < p → p < n →\n  let classicalRatios : Set ℝ := {r | ∃ f : Space n → ℝ,\n    (ContDiff ℝ ∞ f ∧ HasCompactSupport f) ∧ 0 < normPower p (critical n p 1) f ∧\n      r = gradientEnergy p f / normPower p (critical n p 1) f}\n  l"
+    },
+    {
+      "id": "mo-426636.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ) (p : ℝ), 1 < p → p < n →\n  let classicalRatios : Set ℝ := {r | ∃ f : Space n → ℝ,\n    (ContDiff ℝ ∞ f ∧ HasCompactSupport f) ∧ 0 < normPower p (critical n p 1) f ∧\n      r = gradientEnergy p f / normPower p (critical n p 1) f}\n  l"
+    }
+  ],
+  "enriched_utc": "2026-12-06T07:08:41Z"
+}

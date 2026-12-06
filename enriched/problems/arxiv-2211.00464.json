@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.00464",
+  "title": "On the zeroes of hypergraph independence polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 38,
+  "ref": "https://arxiv.org/abs/2211.00464",
+  "module": "OMAStatements.S_arxiv_2211_00464",
+  "file": "statements/arxiv-2211.00464.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.00464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for $k\\ge 3$, $k$-uniform linear hypergraphs have a much larger zero-free disk of radius $Ω(Δ^{- \\frac{1}{k-1}} )$.\n\nWe study the locations of complex zeroes of independence polynomials of bounded degree hypergraphs. For graphs, this is a long-studied subject with applications to statistical physics, algorithms, and combinatorics. Results on zero-free regions for bounded-degree graphs include Shearer's result on the optimal zero-free disk, along with several recent results on other zero-free regions. Much less is known for hypergraphs. We make some steps towards an understanding of zero-free regions for bounded-degree hypergaphs by proving that all hypergraphs of maximum degree $Δ$ have a zero-free disk almost as large as the optimal disk for graphs of maximum degree $Δ$ established by Shearer (of radius $\\sim 1/(e Δ)$). Up to logarithmic factors in $Δ$ this is optimal, even for hypergraphs with all edge-sizes strictly greater than $2$. We conjecture that for $k\\ge 3$, $k$-uniform linear hypergraphs have a much larger zero-free disk of radius $Ω(Δ^{- \\frac{1}{k-1}} )$. We establish this in the case of linear hypertrees.",
+  "lean": "theorem main : ∀ k : ℕ, 3 ≤ k → ∃ c : ℝ, 0 < c ∧\n    ∀ (V I : Type) [Fintype V] [Fintype I] [DecidableEq V]\n      (edges : I → Finset V) (d : ℕ), 0 < d →\n      (∀ i, (edges i).card = k) →\n      (∀ i j, i ≠ j → (edges i ∩ edges j).card ≤ 1) →\n      (∀ v, (Finset.univ.filter (fun i => v ∈ edges i)).card ≤ d) →\n      ∀ z : ℂ, ‖z‖ ^ (k - 1) * (d : ℝ) ≤ c → independence edges z ≠ 0",
+  "solution": {
+    "problem_id": "arxiv-2211.00464",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86517",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-06T02:54:06.51694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:35Z"
+}

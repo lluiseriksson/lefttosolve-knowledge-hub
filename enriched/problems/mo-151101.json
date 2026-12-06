@@ -1,0 +1,36 @@
+{
+  "id": "mo-151101",
+  "title": "Maximizing an integral over a convex region",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/151101",
+  "module": "OMAStatements.S_mo_151101",
+  "file": "statements/mo-151101.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151101.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ denote a compact, convex region in the plane containing the origin with unit area, and let $f$ be a probability distribution on $C$. Let $f^\\ast$ denote the distribution that maximizes the quantity $$\\mathcal{G}(f):=\\iint_C a\\sqrt{f(x)} + b\\|x\\|f(x)~dx $$ where $a$ and $b$ are given constants. I'm interested in bounding $\\mathcal{G}(f^\\ast)$ from above. Clearly, we know that $\\mathcal{G}(f^\\ast)\\leq a + b\\max_{x\\in C} \\|x\\|$ because we have $\\iint_C \\sqrt{f(x)}\\leq 1~dx$ and $\\iint_C \\|x\\|f(x)~dx\\leq \\max_{x\\in C} \\|x\\|$. Are there any tighter upper bounds for this expression?",
+  "lean": "theorem main : ∀ (C : Set Plane), IsCompact C → Convex ℝ C → 0 ∈ C →\n    volume C = 1 → ∀ (R : ℝ), 0 ≤ R → (∀ x ∈ C, ‖x‖ ≤ R) →\n    ∀ (a b : ℝ) (f : Plane → ℝ), (∀ᵐ x ∂volume.restrict C, 0 ≤ f x) →\n    IntegrableOn f C → (∫ x in C, f x) = 1 →\n    (∫ x in C, a * Real.sqrt (f x) + b * ‖x‖ * f x) ≤\n      max a 0 + max b 0 * R - max a 0 * (max b 0 * R) / (8 * (max a 0 + max b 0 * R))",
+  "solution": {
+    "problem_id": "mo-151101",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204521",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:01:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:52Z"
+}

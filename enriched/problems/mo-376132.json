@@ -1,0 +1,36 @@
+{
+  "id": "mo-376132",
+  "title": "elliptic pde question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376132",
+  "module": "OMAStatements.S_mo_376132",
+  "file": "statements/mo-376132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\Omega$ is a smooth bounded domain in $ R^N$ and suppose we have\n\n$$-\\Delta u(x) = (u(x)_+)^3 \\qquad \\mbox{ in } D$$\n\nand $$ -\\Delta u(x) = (u(x)_-)^3 \\qquad \\mbox{ in } \\Omega \\backslash \\overline{D}$$\n\nwhere $D$ is some unknown open set which is contained in $\\Omega$ (assume it has smooth boundary). Here $ u = u_+ + u_-$ and $ u_+, u_- \\ge 0$ (note $u_-$ is not quite the usual negative part of $u$).\nLet $\\Omega_+:=\\{x \\in \\Omega: u(x)>0 \\}$.\n\nQuestion. Suppose $u$ is somewhat nice (so assume $ u \\in H_0^1(\\Omega)$) and maybe a little more. Is $D=\\Omega_+$? (Of course if we take $u$ smooth then this might be trivial by using continuity of $ x \\mapsto \\Delta u(x)$ and the pde.)\n\nI have tried some (what i consider) natural approaches but I don't seem to be getting anywhere yet I think this is probably a trivial question.",
+  "lean": "theorem main : ∃ u up un : ℝ → ℝ,\n    ContDiff ℝ ⊤ u ∧ HasCompactSupport u ∧\n    (∀ x, 0 ≤ up x ∧ 0 ≤ un x ∧ u x = up x + un x) ∧\n    (∀ x ∈ Set.Ioo (-1 : ℝ) 1, -deriv (deriv u) x = (up x)^3) ∧\n    (∀ x ∈ Set.Ioo (-2 : ℝ) 2 \\ Set.Icc (-1 : ℝ) 1,\n      -deriv (deriv u) x = (un x)^3) ∧\n    Set.Ioo (-1 : ℝ) 1 ⊆ Set.Ioo (-2 : ℝ) 2 ∧\n    Set.Ioo (-1 : ℝ) 1 ≠ {x | u x > 0}",
+  "solution": {
+    "problem_id": "mo-376132",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200814",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T01:05:06.376691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:43Z"
+}

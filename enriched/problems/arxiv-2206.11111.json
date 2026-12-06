@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2206.11111",
+  "title": "Poisson boundary of group extensions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2206.11111",
+  "module": "OMAStatements.S_arxiv_2206_11111",
+  "file": "statements/arxiv-2206.11111.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2206.11111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our sufficient condition is also necessary.\n\nGiven a finitely generated group, the well-known Stability Problem asks whether the non-triviality of the Poisson-Furstenberg boundary (which is equivalent to the existence of non-constant bounded harmonic functions) depends on the choice of simple random walk on the group. This question was far from being understood even in the class of linear groups. Given an amenable group, e.g. a solvable group, there is no known characterisation, even a conjectural one, of when it admits a simple random walk with non-trivial boundary. We provide a characterisation of groups with non-trivial boundary for finitely generated linear groups of characteristic $p$. We prove in particular that the Stability Problem has a positive answer in this class of groups. For linear groups of characteristic $0$, we prove a sufficient condition for the triviality of the boundary which does not depend on the choice of a simple random walk. We conjecture that our sufficient condition is also necessary. Our arguments are based on a new comparison criterion for group extensions, on new $Δ$-restriction entropy estimates and a criterion for boundary non-triviality, and on a new \"cautiousness\" criterion for triviality of the boundary.",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (n : ℕ),\n    ∀ (M : Type) [AddCommGroup M] [Module (GroupRing k n) M]\n      [Module.Finite (GroupRing k n) M] (N : Submodule (GroupRing k n) M),\n    ringKrullDim (GroupRing k n ⧸ Module.annihilator (GroupRing k n) N) ≤\n      ringKrullDim (GroupRing k n ⧸ Module.annihilator (GroupRing k n) M)",
+  "solution": {
+    "problem_id": "arxiv-2206.11111",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202692",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T03:14:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:08:31Z"
+}
