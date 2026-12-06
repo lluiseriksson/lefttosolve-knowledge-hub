@@ -1,0 +1,36 @@
+{
+  "id": "mo-279406",
+  "title": "Formula for multiplication by $n$ on an elliptic curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279406",
+  "module": "OMAStatements.S_mo_279406",
+  "file": "statements/mo-279406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be an elliptic curve, given by a Weierstrass equation $y^2 + a_1 x y + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$.\n\nIf $P = (x, y)$ is a point on $E$ and $n$ is a (positive) integer, then the point $nP$ has coordinates $(x_n, y_n)$, which can be expressed as:\n$$x_n = \\frac{F_n(x)}{G_n(x)}, y_n = \\frac{U_n(x)}{V_n(x)}y,$$ where $F_n, G_n, U_n, V_n$ are polynomials in $x$.\n\nIt SEEMS that:\n\n• $F_n$ has degree $n^2$, leading coeffcient $1$, and all other coefficients are polynomials of $a_1, \\cdots, a_6$;\n\n• $G_n$ has degree $n^2 - 1$, leading coefficient $n^2$, and all other coefficients are polynomials of $a_1, \\cdots, a_6$;\n\n• $U_n$ and $V_n$ have same degree $m$, given by: $$ m = \\begin{cases} 3n^2/2, & 2 \\mid n; \\\\ 3(n^2 - 1)/2, & 2 \\nmid n.\\end{cases}$$\n\nI checked these results for some random curves and small values of $n$.\n\nBut how can I prove them?\n\nI tried to use the formal group attached to the elliptic curve. It gives some information, but I'm still far from a proof ...",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    (∃ F G : Polynomial (MvPolynomial (Fin 5) ℤ), ∀ (K : Type) [Field K] (W : WeierstrassCurve K),\n      W.Φ n = F.map (MvPolynomial.eval₂Hom (Int.castRingHom K) ![W.a₁, W.a₂, W.a₃, W.a₄, W.a₆]) ∧\n      W.ΨSq n = G.map (MvPolynomial.eval₂Hom (Int.castRingHom K) ![W.a₁, W.a₂, W.a₃, W.a₄, W.a₆])) ∧\n    ∀ (K : Type) [Field K] (W : WeierstrassCurve K),\n      (W.Φ n).natDegree = n ^ 2 ∧ (W.Φ n).leadingCoeff = 1 ∧\n      ((n : K) ≠ 0 → (W.ΨSq n).natDegree = n ^ 2 - 1 ∧ (W.ΨSq n).leadingCoeff = (n : K) ^ 2)",
+  "solution": {
+    "problem_id": "mo-279406",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207711",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-331136",
+  "title": "Adams operation on Q-construction of fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331136",
+  "module": "OMAStatements.S_mo_331136",
+  "file": "statements/mo-331136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a field that we want to compute its rational algebraic $K$-theory using the Quillen's $Q$-construction. Let $QF$ be the $Q$ construction of the category of finite dimensional vector spaces over $F$. There is a rank filtration on $QF$. Because of a theorem of Solomon-Tits that says the homotopy type of the Tits building of a vector space is bouquet of spheres, this rank filtration gives the following spectral sequence for computing the rational homology of $QF$:\n\n $E^1_{p,q}= H_q(GL_p(F^p),st(F^p))\\otimes \\mathbb{Q}=H_q((F^{\\times})^p,\\mathbb{Q})\\implies H_{p+q}(QF)\\otimes \\mathbb{Q}$\n\nFor details of the spectral sequence you can see Theorem 4.3.3 here. It is kind of saying that the rational homology of $QF$ which contains the rational homotopy groups as primitive elements is determined by only multiplicative group of $F$.\n\nAny integer $n$ acts on these homologies by raising the elements of $F^{\\times}$ to the power of $n$. Raising to the power of $n$ acts on $H_q((F^{\\times})^p,\\mathbb{Q})$ by multiplication by $n^q$. So for each $n$ you can split the $H_i(QF,\\mathbb{Q})$ into subspace that eigenvalue of the action of $n$ on those subspaces are $1,n,n^2,\\cdots , …",
+  "lean": "theorem main : (Function.Injective point ∧ ∀ v : V, v ≠ 0 ↔ ∃ i, point i = v) ∧\n  ¬ Nonempty ((St ⧸ rel) ≃ₗ[ℚ] ℚ)",
+  "solution": {
+    "problem_id": "mo-331136",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205087",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:42.231122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:51Z"
+}

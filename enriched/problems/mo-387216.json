@@ -1,0 +1,36 @@
+{
+  "id": "mo-387216",
+  "title": "Multiplication of two Pauli string",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387216",
+  "module": "OMAStatements.S_mo_387216",
+  "file": "statements/mo-387216.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387216.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Pauli string $P_i \\in \\{ I,X,Y,Z\\}^{\\otimes n} $\n\nExample: $P_0 = XXYIZ = X \\otimes X \\otimes Y \\otimes I \\otimes Z $.\n\nHere $I,X,Y,Z$ are Pauli matrices defined explicitly as:\n$$\nI = \\begin{pmatrix} 1 & 0\\\\ 0 & 1 \\end{pmatrix} \\hspace{1cm} X = \\begin{pmatrix} 0 & 1\\\\ 1 & 0 \\end{pmatrix} \\hspace{1cm} Y = \\begin{pmatrix} 0 & -i\\\\ i & 0 \\end{pmatrix} \\hspace{1cm} Z = \\begin{pmatrix} 1 & 0\\\\ 0 & -1 \\end{pmatrix}\n$$\n\nHow would you multiply $P_i \\cdot P_j$?\n\nActually, the question is more about how to determine the phase factor rather because one can get the matrix structure by inspecting the Pauli string. That is, suppose you are considering $P_1 = YXZ $ and $P_2 = XZZ $ then\n\n$$ P_1 \\cdot P_2 = k\\bigg[ (Y\\cdot X) \\otimes (X \\cdot Z) \\otimes(Z\\cdot Z)\\bigg]= k\\bigg[ZYI\\bigg] $$\n\nusing the fact that $YX = -iZ, \\ \\ XZ = iY, \\ \\ ZZ = I $. In this case, to get the right answer, which is $P_1 \\cdot P_2 = (YXZ) \\cdot (XZZ) = -ZYI $, we need to pick $k = -1$.\n\nNow, if we instead define $P_3 = XYZ$ and $P_4 = YZZ$ then\n\n$$P_3 \\cdot P_4 = k\\bigg[ (X \\cdot Y) \\otimes (Y \\cdot Z) \\otimes(Z \\cdot Z)\\bigg]= k\\bigg[-ZXI\\bigg] $$\nusing the fact that $X\\cdot Y = iZ$, $Y \\cdot Z = iX$, and $Z …",
+  "lean": "theorem main :\n    str3 PY PX PZ * str3 PX PZ PZ = -str3 PZ PY PI ∧\n    str3 PX PY PZ * str3 PY PZ PZ = -str3 PZ PX PI ∧\n    str3 PX PX PY * str3 PY PI PY = Complex.I • str3 PZ PX PI",
+  "solution": {
+    "problem_id": "mo-387216",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207917",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:09.483653+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:23Z"
+}

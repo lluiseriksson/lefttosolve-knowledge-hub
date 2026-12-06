@@ -1,0 +1,36 @@
+{
+  "id": "mo-415555",
+  "title": "Characterization of a Bochner/strongly measurable function solely as a random element",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415555",
+  "module": "OMAStatements.S_mo_415555",
+  "file": "statements/mo-415555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Be $(\\Omega, \\mathcal{A}, P)$ and $E$ a probability space and a Banach space respectively.\n\nThis paper of G.A. Edgar contains a proof that, for a function $X: \\Omega \\rightarrow E$, being weakly measurable is equivalent to being a $\\big(\\mathcal{A}, {\\mathcal{Ba}}(E,\\sigma(E, E^{\\,\\vee}))\\big)$-measurable function. ${\\mathcal{Ba}}(E,\\sigma(E, E^{\\,\\vee}))$ is the Baire $\\sigma$-algebra w.r.t. the weak topology on $E$.\n\nIf $X:\\Omega\\to E$ is a strongly/Bochner measurable function this is equivalent to being weakly measurable and separably valued or equivalent to being $(\\mathcal{A}, \\mathcal{B}(E))$-measurable and separably valued.\n\nQuestion:\nIf $X: \\Omega \\rightarrow E$ is a strongly/Bochner measurable function, does there exist a characterization of it solely as a random element i.e. an $(\\mathcal{A}, \\mathcal{E})$-measurable function for some $\\sigma$-algebra $\\mathcal{E}$ ? (Looks like the property 'separably valued' needs to be encoded into such a $\\sigma$-algebra)",
+  "lean": "theorem main : ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E],\n    (∃ m : MeasurableSpace E, ∀ (Ω : Type u) (mΩ : MeasurableSpace Ω),\n      ∀ (P : @Measure Ω mΩ), @IsProbabilityMeasure Ω mΩ P →\n        ∀ X : Ω → E, @StronglyMeasurable Ω E _ mΩ X ↔ @Measurable Ω E mΩ m X) ↔\n      SeparableSpace E",
+  "solution": {
+    "problem_id": "mo-415555",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207740",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:10.966478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:43Z"
+}

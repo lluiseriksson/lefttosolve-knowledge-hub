@@ -1,0 +1,36 @@
+{
+  "id": "mo-173212",
+  "title": "Asymptotic analysis involving a circular multiple integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/173212",
+  "module": "OMAStatements.S_mo_173212",
+  "file": "statements/mo-173212.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173212.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $t_1,\\ldots,t_m>0$, and $m\\ge 4$ be an even integer. Consider the function:\n$$\nf(a,b;\\mathbf{t})=\\int_0^{t_1}\\ldots\\int_0^{t_m} |x_1-x_m|^a |x_2-x_1|^b |x_3-x_2|^a |x_4-x_3|^b \\ldots |x_{m-1}-x_{m-2}|^a |x_{m}-x_{m-1}|^b d\\mathbf{x}.\n$$\n(It is finite when $a,b>-1$ and $a+b>2(1/m-1)$. See 1.)\n\nThe goal is to study the asymptotics of $f(a,b;\\mathbf{t})$ as $(a,b)\\rightarrow(0,-1)$.\n\nHeuristically, by first setting $a=0$, and then using the identity (for $b>-1$): \n$$\n\\int_0^{t_1}\\int_0^{t_2}|x_1-x_2|^{b} dx_1dx_2=\\frac{1}{(b+1)(b+2)} \\left( t_1^{b+2}+ t_2^{b+2}-|t_1-t_2|^{b+2} \\right),\n$$\none expects as $(a,b)\\rightarrow(0,-1)$ that\n$$\nf(a,b;\\mathbf{t})\\sim (b+1)^{-m/2} \\prod_{i=2,4,...m} \\left( t_i+ t_{i-1}-|t_{i}-t_{i-1}| \\right).\n$$\nBut I had a hard time justifying this (if it is correct) rigorously. The Dominated Convergence seems not directly applicable because as $b\\rightarrow -1$ the integrand is not bounded by an integrable function. \n\nCould any one offer some idea? Many thanks.",
+  "lean": "theorem main :\n    ∀ m : ℕ, 4 ≤ m → Even m → ∀ t : Fin m → ℝ, (∀ i, 0 < t i) →\n      Tendsto (fun p : ℝ × ℝ => (p.2 + 1) ^ (m / 2) * f m p.1 p.2 t)\n        (𝓝[{p : ℝ × ℝ | -1 < p.2}] ((0 : ℝ), (-1 : ℝ))) (𝓝 (C t))",
+  "solution": {
+    "problem_id": "mo-173212",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:42.871119+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:50Z"
+}

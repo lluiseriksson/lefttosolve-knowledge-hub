@@ -1,0 +1,36 @@
+{
+  "id": "mo-357689",
+  "title": "Interpolating multivariate polynomials from their partial derivatives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357689",
+  "module": "OMAStatements.S_mo_357689",
+  "file": "statements/mo-357689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P(x_1,\\dots,x_n)$ be a multivariate polynomial over a ground field $K$. For a multi-index $\\alpha=(a_1,\\dots,a_n)$ we denote the partial derivative $\\frac{\\partial^{a_1+\\dots+a_n}P}{\\partial x_1^{a_1}\\dots\\partial x_n^{a_n}}$ by $\\frac{\\partial^\\alpha P}{\\partial\\mathbf{x}^\\alpha}$. \n\nGiven points $\\mathbf{p}_1,\\dots,\\mathbf{p}_m\\in K^n$ and multi-indices $\\alpha_1,\\dots,\\alpha_m$ such that the pairs $(\\alpha_i,\\mathbf{p}_i)$ $(1\\leq i\\leq m)$ are pairwise distinct, I am interested in polynomials $P(x_1,\\dots,x_n)$ over $K$ that satisfy \n$$\n\\frac{\\partial^{\\alpha_i} P}{\\partial\\mathbf{x}^{\\alpha_i}}(\\mathbf{p}_i)=v_i\\quad (1\\leq i\\leq m)\n$$\n\nwhere $v_1,\\dots,v_m\\in K$ are chosen arbitrarily.\n\nQuestion: What is the minimum degree $d=d(\\alpha_1,\\dots,\\alpha_m)$ with the property that for any choice of the values $v_1,\\dots,v_m$ there exists a polynomial $P=P(x_1,\\dots,x_n)$ of degree at most $d$ that satisfies these equalities? \n\nNotice that each $\\frac{\\partial^{\\alpha_i} P}{\\partial\\mathbf{x}^{\\alpha_i}}(\\mathbf{p}_i)=v_i$ defines a hyperplane in the polynomial space since it is linear with respect to the coefficients of $P$. The intersection of these hyperplanes is the …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (n m d : ℕ)\n      (orders : Fin m → List (Fin n)) (points : Fin m → Fin n → K),\n      (∀ values : Fin m → K, ∃ p : MvPolynomial (Fin n) K,\n          p.totalDegree ≤ d ∧ jet orders points p = values) ↔\n      Module.finrank K (Submodule.span K\n        ((fun a : Fin n →₀ ℕ => jet orders points (monomial a 1)) ''\n          {a | a.sum (fun _ e => e) ≤ d})) = m",
+  "solution": {
+    "problem_id": "mo-357689",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207812",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:43.008053+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:47Z"
+}

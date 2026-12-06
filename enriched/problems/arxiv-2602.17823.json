@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.17823",
+  "title": "Duality methods in stochastic optimal control",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.17823",
+  "module": "OMAStatements.S_arxiv_2602_17823",
+  "file": "statements/arxiv-2602.17823.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.17823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These yield sharp bounds for the value function and also hold when the diffusion is controlled, a case left open by the literature so far.\n\nWe prove two duality descriptions of the value function for a generic stochastic optimal control problem. These yield sharp bounds for the value function and also hold when the diffusion is controlled, a case left open by the literature so far. We also give duality descriptions for singular control problems.",
+  "lean": "theorem main : ∀ (n : ℕ) (K : Set (State n)) (c h : State n → ℝ)\n    (D : State n → State n →L[ℝ] ℝ),\n    IsCompact K → (∀ κ ∈ K, ‖κ‖ = 1) → ContinuousOn c K →\n    (∀ κ ∈ K, 0 ≤ c κ) →\n    Continuous D → (∀ y, HasFDerivAt h (D y) y) →\n    (∀ y κ, κ ∈ K → D y κ ≤ c κ) →\n    ∀ (x κ : State n) (r : ℝ), κ ∈ K → 0 ≤ r →\n    h (x + r • κ) - h x - r * c κ =\n      (∫ q in (0 : ℝ)..r, (D (x + q • κ) κ - c κ)) ∧\n    (∫ q in (0 : ℝ)..r, (D (x + q • κ) κ - c κ)) ≤ 0",
+  "solution": {
+    "problem_id": "arxiv-2602.17823",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207763",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:08.821668+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-419060",
+  "title": "Existence of regular semisimple elements in linear group over local field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419060",
+  "module": "OMAStatements.S_mo_419060",
+  "file": "statements/mo-419060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ L $ be a finite extension of $p$-adic numbers $ \\mathbb{Q}_p $. Let $ \\text{GL}_{n}(L) $ denote the general linear group $ \\text{GL}_{n}(L) $ over $L$ equipped with the topology induced from the $p$-adic field $ L$. An element $ g\\in \\text{GL}_{n}(L) $ is called regular semisimple if it has pairwise distinct eigenvalues in the algebraic closure $ \\overline{\\mathbb{Q}}_{p} $ of $\\mathbb{Q}_p$. A linear group over $L$ is a subgroup of $ \\text{GL}_{n}(L) $.\n\nMy question is the following: When does a linear group $ \\Gamma $ have a regular semisimple element?\n\nAs pointed out in the comments, it is not the case only under the assumption that $ \\Gamma $ has no open solvable subgroup.",
+  "lean": "theorem main :\n    (∀ (K : Type) [NontriviallyNormedField K] [CharZero K] (n : ℕ)\n      (U : Set (Matrix (Fin n) (Fin n) K)), IsOpen U → 1 ∈ U →\n      ∃ d : Fin n → K, diagonal d ∈ U ∧ (diagonal d).det ≠ 0 ∧\n        (diagonal d).charpoly.Separable) ∧\n    (∀ (K : Type) [Field K] (n : ℕ), 0 < n → ∀ A : Matrix (Fin n) (Fin n) K,\n      ¬ (fromBlocks A 0 0 A).charpoly.Separable)",
+  "solution": {
+    "problem_id": "mo-419060",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207773",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:40.31291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:32Z"
+}

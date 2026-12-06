@@ -1,0 +1,37 @@
+{
+  "id": "mo-495855",
+  "title": "About solutions to constrained dynamical systems/flows",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495855",
+  "module": "OMAStatements.S_mo_495855",
+  "file": "statements/mo-495855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{F} : \\mathbb{R}^n \\to \\mathbb{R}^n$ be a (time-independent) vector field. Supposing reasonable hypotheses for $\\mathbf{F}$, it is well known that there always exists a solution $\\mathbf{x} : \\mathbb{R} \\to \\mathbb{R}^n$ to the initial value problem\n$$\n\\dot{\\mathbf{x}}(t) = \\mathbf{F}(\\mathbf{x}(t)), \\quad \\mathbf{x}(0) = \\mathbf{x}_0.\n$$\n\nNow let us consider a smooth $\\mathbf{G} : \\mathbb{R}^n \\to \\mathbb{R}$, $\\Sigma = \\mathbf{G}^{-1}(0)$ and $x_0 \\in \\Sigma$. I am very interested in what can be said about the constrained initial value problem:\n$$\n\\dot{\\mathbf{x}}(t) = \\mathbf{F}(\\mathbf{x}(t)), \\quad \\mathbf{x}(0) = \\mathbf{x}_0 \\ \\land \\mathbf{x}(t) \\in \\Sigma \\ \\forall t.\n$$\nThat is, we consider the same initial value problem as before, but with inital conditions on a regular hypersurface and imposing that the solution never leaves said hypersurface.\n\nOf course, it is very easy to construct examples where this problem admits no solution at all (i.e, $ \\mathbf{x}(t) \\notin \\Sigma \\ \\forall t > 0$ even though $\\mathbf{x}(0) \\in \\Sigma$). But I would like to know if there are any results in the literature along the lines of \"under these hypotheses for $G$ and $F$, …",
+  "lean": "theorem main : ∀ (n : ℕ) (F : V n → V n) (G : V n → ℝ) (x₀ : V n),\n    Differentiable ℝ G → G x₀ = 0 →\n    ((∃ x, Solves F x₀ x) →\n      (∃ C : ℝ, 0 ≤ C ∧\n        ∀ p, ‖fderiv ℝ G p (F p)‖ ≤ C * ‖G p‖) →\n      ∃ x, Solves F x₀ x ∧ ∀ t, G (x t) = 0) ∧\n    (fderiv ℝ G x₀ (F x₀) ≠ 0 →\n      ¬ ∃ x, Solves F x₀ x ∧ ∀ t, G (x t) = 0)",
+  "solution": {
+    "problem_id": "mo-495855",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204882",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:42.665444+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:40Z"
+}

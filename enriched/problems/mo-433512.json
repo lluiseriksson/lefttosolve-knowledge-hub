@@ -1,0 +1,37 @@
+{
+  "id": "mo-433512",
+  "title": "Largest eigenvalue of a Laplacian matrix to lower bound the prime counting function? (Recursive formula for prime pi?)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433512",
+  "module": "OMAStatements.S_mo_433512",
+  "file": "statements/mo-433512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L_n$ be the Laplacian matrix of the undirected graph $G_n = (V_n, E_n)$ (which is defined here: Why is this bipartite graph a partial cube, if it is? ) with sorted spectrum:\n\n$$\\lambda_1 (G_n) \\ge \\cdots \\ge \\lambda_n (G_n)$$\n\nand sorted degree-sequences:\n\n$$d_1(G_n) \\ge \\cdots \\ge d_n(G_n)$$\n\nSince $\\operatorname{deg}(v) = \\pi \\left( \\frac{n}{v} \\right) + \\omega(v)$ is maximized to $\\pi(n)$\nwith $v=1$, we must have $d_1(G_n) = \\pi(n)$.\nFrom theory (https://www.isid.ac.in/~rbb/laplacian.pdf) of the spectrum of the Laplacian matrix, we know that:\n\n$$\\lambda_1(G_n) \\ge d_1(G_n)+1$$\n\nand\n\n$$d_1(G_n) \\ge \\frac{1}{2} \\lambda_1(G_n)$$\n\nWe conclude that:\n\n$$\\lambda_1(G_n) -1 \\ge \\pi(n) \\ge \\frac{1}{2} \\lambda_1(G_n)$$\n\nIn particular this shows that\n\n$$\\pi(n) \\approx \\lambda_1(G_n)$$\n\nSince $L_n = M_n M_n^T$ where $M_n$ is the incidence matrix, it follows that:\n\n$$|M|_2 = \\sqrt{\\lambda_{\\max}(M_n^T M_n)} = \\sqrt{\\lambda_1(G_n)}$$\n\nso that we get:\n\n$$\\pi(n) \\approx |M_n|_2^2$$\n\nLet $v$ be an eigenvector to the eigenvalue $\\lambda$.\n\nSince $\\left < L_n x , x \\right > = \\sum_{ i \\approx j} (x_i-x_j)^2$,\n\nwe conclude that:\n\n$$\\lambda |v|^2 = \\lambda \\left< v,v \\right> = \\left < \\lambda …",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    Filter.Tendsto\n      (fun s : ℝ => 1 / (2 * (riemannZeta (s : ℂ)).re - 1) *\n        ∑ i ∈ Finset.Icc 2 n, 1 / (i : ℝ) ^ s * ((Nat.primeCounting (n / i) : ℝ) + e s i))\n      Filter.atTop (nhds (Nat.primeCounting n : ℝ))",
+  "solution": {
+    "problem_id": "mo-433512",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207795",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:09.061606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-49624",
+  "title": "Can we write unitary matrices as positive linear combinations of Hermitian matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/49624",
+  "module": "OMAStatements.S_mo_49624",
+  "file": "statements/mo-49624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-49624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The space $M_n:=M_n(\\mathbb{C})$ of complex $n\\times n$ matrices has the structure of a finite-dimensional complex vector space.\n\nThe space of Hermitian matrices forms a cone in this vector space $M_n$. (By a Hermitian matrix, I mean just a Hermitian symmetric matrix. I make no restrictions on being positive-definiteness.) Suppose you are given finitely many Hermitian matrices $A_1,\\ldots, A_k$. The conical hull $con(A_1,\\ldots, A_k)$ consists of all positive linear combinations of $A_1,\\ldots, A_k$.\n\nCan we find some conditions on $A_1,\\ldots, A_k$ such that the conical hull $con(A_1,\\ldots, A_k)$ contains at least one unitary matrix? I hope this is not too vague for MathOverflow.\n\nEdit: Let me add more background, as requested by Suvrit. Suppose I have linear forms $p_1,\\ldots, p_k$, i.e. homogeneous degree 1 polynomials in the variables $x_1,\\ldots, x_n$. I am given real coefficients $c_1,\\ldots, c_k$, which are either $1$ or $-1$. Taking linear combinations gives me a quadratic form $c_1\n|p_1|^2+\\cdots + c_k|p_k|^2$. I want to know when this quadratic form is a positive-definite form in the variables $x_1,\\ldots, x_n$.\n\nThe norms $|p_t|^2=\\sum a_{ij}x_i\\bar{x_j}$ are …",
+  "lean": "theorem main :\n    (∀ (n k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ), (∀ i, (A i).IsHermitian) →\n      ((∃ w : Fin k → ℝ, (∀ i, 0 < w i) ∧ combination A w ∈ Matrix.unitaryGroup (Fin n) ℂ) ↔\n        ∃ (w : Fin k → ℝ) (t : ℝ), (∀ i, 0 < w i) ∧ 0 < t ∧\n          combination A w * combination A w = (t : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ))) ∧\n    (∀ (n p q : ℕ) (P : Matrix (Fin p) (Fin n) ℂ) (N : Matrix (Fin q) (Fin n) ℂ),\n      (∀ x : Fin n → ℂ, x ≠ 0 → 0 < energy P x - energy N x) ↔\n      (∀ x : Fin n → ℂ, P *ᵥ x = 0 → x = 0) ∧\n      ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ x, energy N x ≤ ρ * energy P x)",
+  "solution": {
+    "problem_id": "mo-49624",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207938",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:10.455448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:44Z"
+}

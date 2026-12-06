@@ -1,0 +1,36 @@
+{
+  "id": "mo-478074",
+  "title": "Divergent/Unbounded random walks techniques",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478074",
+  "module": "OMAStatements.S_mo_478074",
+  "file": "statements/mo-478074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to prove the following biased random walk will be diverge. Suppose I have a random walk $S_n = X_1 + ... + X_n$, but $X_1,...,X_n$ are dependent variables. $X_1 \\sim$ Bernoulli($\\sigma(\\theta_1)$), where $\\theta_1= 0$. After sampling, I update $\\theta_2 = \\theta_1 + 2(\\sigma(\\theta_1) - X_1)$, where $\\sigma$ is a sigmoid function and $X_2\\sim$Bernoulli($\\theta_2)$. Generally, $\\theta_n = \\theta_{n-1}+2(\\sigma(\\theta_{n-1})-X_{n-1})$ and $X_n \\sim \\sigma(\\theta_n)$. From experiment, I observed that the random walk diverge, but very slowly, and I try to prove that it is in fact divergent.\n\nI have looked into this blog, which shows how to prove a asymetrical random walk will diverge using law of large numbers. However, I don't think it is transferable to this case since I have a non-i.i.d setting.\n\nWhat are typical approaches to prove unbounded/divergent non-i.i.d random walk? Any resources/exercises are very appriciated!",
+  "lean": "theorem main : ∀ (σ : ℝ → ℝ), Monotone σ → (∀ t, 0 < σ t ∧ σ t < 1) →\n    ∀ (μ : Measure Path) [IsProbabilityMeasure μ],\n    (∀ x n, μ.real (cylinder x (n+1)) = μ.real (cylinder x n) *\n      (if x n then σ (theta σ x n) else 1 - σ (theta σ x n))) →\n    ∀ᵐ x ∂μ, Tendsto (total x) atTop atTop",
+  "solution": {
+    "problem_id": "mo-478074",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206879",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:40.202562+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:52Z"
+}

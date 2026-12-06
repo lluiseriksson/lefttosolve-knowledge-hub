@@ -1,0 +1,37 @@
+{
+  "id": "mo-101969",
+  "title": "L^1-convergence of convolution exponential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/101969",
+  "module": "OMAStatements.S_mo_101969",
+  "file": "statements/mo-101969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a differential\nequation \n\n\\begin{eqnarray*}\n\\frac{d}{d\\tau}q^{\\tau}\\left(x\\right)=Aq^{\\tau}\\left(x\\right)+h\\star q^{\\tau}=Aq^{\\tau}\\left(x\\right)+\\int h\\left(x-u\\right)q^{\\tau}\\left(u\\right)du,\n\\end{eqnarray*}\n\nwhere $q^{\\tau}:R\\rightarrow R^{n}$ is an bounded, and integrable\nvector-valued function, $A\\in M_{n}$ is a square $n$-matrix, and $h:R\\rightarrow M_{n}$\nis a continuous, bounded, and integrable matrix valued function.\nSuppose that the real parts of the eigenvalues of matrices $A$, and\nfor each $t$, \n\\begin{eqnarray*}\nA+\\hat{h}\\left(t\\right)=A+\\int e^{itx}h\\left(x\\right)dx\n\\end{eqnarray*}\n\nare negative and uniformly bounded away from 0. \n\nBecause of the assumption on the eigenvalues\nof the Fourier coefficients, the Plancherel Theorem implies that $q^{\\tau}$ converges\nto 0 in $L^{2}$-norm when $\\tau\\rightarrow\\infty$. Is it possible\nthat $q^{\\tau}$ does not converge in $L^{1}$? The problem is that I do not\nknow how to bound the $L^{1}$-norm of the inverse Fourier transform. \n\nThe question can be phrased as a convergence of the convolution exponential\n\\begin{eqnarray*}\n\\exp_{\\star}\\left(\\left(A\\delta+h\\right)\\tau\\right) & = & …",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (q : ℝ → ℝ → Fin n → ℝ) (A : Matrix (Fin n) (Fin n) ℝ)\n      (h : ℝ → Matrix (Fin n) (Fin n) ℝ),\n      (∀ τ ∈ Set.Ici (0 : ℝ), ∀ x : ℝ,\n        HasDerivWithinAt (fun s => q s x) (A.mulVec (q τ x) + convolution h (q τ) x)\n          (Set.Ici 0) τ) ∧\n      (∀ τ ∈ Set.Ici (0 : ℝ), Bornology.IsBounded (Set.range (q τ)) ∧ Integrable (q τ)) ∧\n      Continuous h ∧ Bornology.IsBounded (Set.range h) ∧\n      (∀ i j : Fin n, Integrable (fun x => h x i j)) ∧\n      (∃ ε : ℝ, 0 < ε ∧\n        (∀ z ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ)), z.re ≤ -ε) ∧\n        (∀ t : ℝ, ∀ z ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ) + fourier h t), z.re ≤ -ε)) ∧\n      (¬ ∃ g : ℝ → Fin n → ℝ, Integrable g ∧\n        Tendsto (fun τ => ∫ x, ‖q τ x - g x‖) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-101969",
+    "handle": "artnoage",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206972",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:43.12553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:46Z"
+}

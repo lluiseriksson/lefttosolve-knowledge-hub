@@ -1,0 +1,37 @@
+{
+  "id": "mo-438478",
+  "title": "Characters of alternating groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438478",
+  "module": "OMAStatements.S_mo_438478",
+  "file": "statements/mo-438478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying certain properties of characters of alternating groups and I have found precisely three characters not satisfying it up to $A_{15}$. These are:\n\n• A character of dimension $3.696$ of $A_{12}$. As $S_{12}$ has no character of dimension $2 \\cdot 3.696 = 7.392$, it must correspond to the restriction of a character of $S_{12}$. There are precisely two characters of this dimension with partitions $(5,2,2,1,1,1)$ and $(6,3, 1,1,1)$ (transpose of each other).\n\n• A character of dimension $6.864$ of $A_{13}$. As $S_{13}$ has no character of dimension $2 \\cdot 6.864 = 13.728$, it must correspond to the restriction of a character of $S_{13}$. There are precisely two characters of this dimension with partitions $(4,2,2,2,1,1,1)$ and $(7,4,1,1)$ (transpose of each other).\n\n• A character of dimension $32.032$ of $A_{15}$. As $S_{15}$ has no character of dimension $2 \\cdot 32.032 = 64.064$, it must correspond to the restriction of a character of $S_{15}$. There are precisely two characters of this dimension with partitions $(3,3,2,2,2,1,1,1)$ and $(8,5,2)$ (transpose of each other).\n\nIs there anything special about these characters of the alternating/symmetric group?",
+  "lean": "theorem main :\n    (∀ l : List ℕ, IsPartition 12 l →\n      ((hookDim l = 3696 ↔ l = [6, 3, 1, 1, 1] ∨ l = [5, 2, 2, 1, 1, 1]) ∧ hookDim l ≠ 7392)) ∧\n    (∀ l : List ℕ, IsPartition 13 l →\n      ((hookDim l = 6864 ↔ l = [7, 4, 1, 1] ∨ l = [4, 2, 2, 2, 1, 1, 1]) ∧ hookDim l ≠ 13728)) ∧\n    (∀ l : List ℕ, IsPartition 15 l →\n      ((hookDim l = 32032 ↔ l = [8, 5, 2] ∨ l = [3, 3, 2, 2, 2, 1, 1, 1]) ∧\n        hookDim l ≠ 64064))",
+  "solution": {
+    "problem_id": "mo-438478",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207918",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:10.35975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:45Z"
+}

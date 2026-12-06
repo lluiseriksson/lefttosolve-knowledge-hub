@@ -1,0 +1,37 @@
+{
+  "id": "mo-398253",
+  "title": "Maximal common isotropic subspace for a finite family of skewforms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/398253",
+  "module": "OMAStatements.S_mo_398253",
+  "file": "statements/mo-398253.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a vector space of dimension $n$ over a field $F$. An alternating bilinear form $\\alpha\\colon V \\times V \\rightarrow F $ will be called a skewform. A subspace $W$ is isotropic for $\\alpha$ if $\\alpha(x,y) = 0$ for all $x,y \\in W$.\nMore generally, if $\\alpha = \\{\\alpha_{1}, \\alpha_{2},\\dotsc,\\alpha_{k}\\}$ is a collection of $k$ skew forms on $V$ then a subspace $ W $ is isotropic for $ \\alpha $ if it is isotropic for each $ \\alpha_{i} $.\nGiven a collection $ \\alpha $ of $k$ skewforms, let $ m(\\alpha) $ be the dimension of the largest isotropic subspace for $\\alpha$. Then we define $d(F,n,k) = \\min_{\\alpha} m(\\alpha) $.\n\nWe set $ s_{n}(F) $ to be that positive integer $r$ satisfying $d(F,n,r)= 1$ and $d(F,n,r-1) \\geq 2$.\nNow I am interested when $ F $ is $\\mathbb{Q}$. We know that $s_{2n}(\\mathbb{Q}) = 2n$ or $2n-1$ . My question is:\n\n• For which values of $2n$, $ s_{2n}(\\mathbb{Q} )= 2n-1 $? That is for which values of $2n$ there exists $2n-1$ skewforms which have no common isotropic subspaces of dimension $> 1$. Already I know that for $2n=4$ or $ 8 $, $ s_{2n}(\\mathbb{Q} )= 2n-1$.\n\n• What is the value of $s_{6}(\\mathbb{Q})$?",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] (V : Type) [AddCommGroup V] [Module F V] [FiniteDimensional F V]\n      (k : ℕ) (α : Fin k → V →ₗ[F] V →ₗ[F] F),\n      (∀ i x, α i x x = 0) → k + 2 ≤ Module.finrank F V →\n        ∃ W : Submodule F V, Module.finrank F W = 2 ∧\n          ∀ i, ∀ x ∈ W, ∀ y ∈ W, α i x y = 0",
+  "solution": {
+    "problem_id": "mo-398253",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207667",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:42.881524+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:50Z"
+}

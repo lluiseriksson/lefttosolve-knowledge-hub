@@ -1,0 +1,36 @@
+{
+  "id": "mo-206710",
+  "title": "What is the concentration of measure for Gaussian random variables which are independent, but are transformed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206710",
+  "module": "OMAStatements.S_mo_206710",
+  "file": "statements/mo-206710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This might be a too easy question for Mathoverflow, but Googling led to similar questions and answers here (though not the one I was looking for).\n\nThe question is split into two:\n\n• I have a matrix $X \\in \\mathbb{R}^{n \\times m}$ such that each $X_{ij}$ is a Gaussian with mean $0$ and variance $1$. We have $m > n$. All Gaussians are independent.\n\nI also have a vector $v \\in \\mathbb{R}^m$ such that $||v||_2 \\le \\epsilon$.\n\nWhat can we say about the concentration of $Xv$ around the 0 vector?\n\n$E[Xv] = 0$ and the variance should be rather small because $||v||_2 \\le \\epsilon$.\n\nBut what do I do in the general case? Can I have a statement of the following form:\n\n$$p(||Xv||_2 \\ge \\delta) \\le f(\\delta,\\epsilon,m,n)$$ for some function $f$?\n\nI would rather not use an application of Cauchy-Schwarz, relying on the fact that $||Xv|| \\le ||X||||v||_2$ (though if that's the only way, I would like to see that).\n\n• Same matrix $X$. $E[X^{\\top} X] = n I$ (though its rank is going to be smaller than $m$, because $n < m$). Is there a statement such as\n\n$$p(|| X^{\\top} X - n I || \\ge \\delta) \\le g(\\delta,m,n)?$$\n\n(concentration of $X^{\\top}X$ around $I$.) For now, it doesn't matter which matrix …",
+  "lean": "theorem main : ∀ (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n m : ℕ) (X : Fin n → Fin m → Ω → ℝ),\n    (∀ i j, P.map (X i j) = gaussianReal 0 1) →\n    iIndepFun (fun p : Fin n × Fin m => X p.1 p.2) P →\n    ∀ (v : Fin m → ℝ) (ε δ : ℝ), 0 < ε → 0 < δ →\n      Real.sqrt (∑ j, v j ^ 2) ≤ ε →\n      P.real {ω | δ ≤ Real.sqrt (∑ i, (∑ j, X i j ω * v j) ^ 2)} ≤\n        2 * n * Real.exp (-δ ^ 2 / (2 * n * ε ^ 2))",
+  "solution": {
+    "problem_id": "mo-206710",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207822",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:43.110928+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:47Z"
+}

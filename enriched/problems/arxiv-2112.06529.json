@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.06529",
+  "title": "Analysis of stability and instability for standing waves of the double power one dimensional nonlinear Schr{ö}dinger equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.06529",
+  "module": "OMAStatements.S_arxiv_2112_06529",
+  "file": "statements/arxiv-2112.06529.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.06529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we fill out the gaps left open by previous studies.\n\nFor the double power one dimensional nonlinear Schr{ö}dinger equation, we establish a complete classification of the stability or instability of standing waves with positive frequencies. In particular, we fill out the gaps left open by previous studies. Stability or instability follows from the analysis of the slope criterion of Grillakis, Shatah and Strauss. The main new ingredients in our approach are a reformulation of the slope and the explicit calculation of the slope value in the zero-frequency case. Our theoretical results are complemented with numerical experiments.",
+  "lean": "theorem main : ∀ p q : ℝ, 1 < p → p < q →\n    StrictMonoOn (h p q) (Set.Ioo 0 1) ∧\n      Set.BijOn (h p q) (Set.Ioo 0 1) (Set.Ioo 1 ((q - 1) / (p - 1)))",
+  "solution": {
+    "problem_id": "arxiv-2112.06529",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207893",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:13.535311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2208.10595",
+  "title": "Smooth limits of plane curves of prime degree and Markov numbers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2208.10595",
+  "module": "OMAStatements.S_arxiv_2208_10595",
+  "file": "statements/arxiv-2208.10595.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2208.10595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, if p is a prime number that is not a Markov number, we conjecture that any smooth projective limit of plane curves of degree p is a plane curve.\n\nFor prime degree hypersurfaces of dimension at least 3, Mori asked if every smooth proper limit is still a hypersurface. Interestingly in dimensions 1 and 2, this is not the case. For example, Griffin constructed explicit families of quintic curves that give counterexamples in dimension 1 (Horikawa constructed similar examples for quintics in dimension 2). In this paper we propose a conjecture explaining these examples using Hacking and Prokhorov's work on Q-Gorenstein limits of the projective plane. In particular, if p is a prime number that is not a Markov number, we conjecture that any smooth projective limit of plane curves of degree p is a plane curve. The main results are to prove this conjecture for degree 7 curves and to extend Griffin's counterexamples to all prime numbers that are also Markov numbers.",
+  "lean": "theorem main : ∀ a b c : ℕ, 0 < a → a ≤ b → b ≤ c →\n    a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c → 2 < c → a * b + 1 < c",
+  "solution": {
+    "problem_id": "arxiv-2208.10595",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207708",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:42.82186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:28:27Z"
+}
