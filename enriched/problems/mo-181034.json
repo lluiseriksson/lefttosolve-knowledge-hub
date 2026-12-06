@@ -1,0 +1,36 @@
+{
+  "id": "mo-181034",
+  "title": "Periodic group with bound on order of finite subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181034",
+  "module": "OMAStatements.S_mo_181034",
+  "file": "statements/mo-181034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked the same question previously on stackexchange without any answer (https://math.stackexchange.com/questions/923638/periodic-group-with-bounded-subgroups):\n\nI am looking for infinite periodic groups $G$ (by periodic I mean that every element has finite order), whose finite subgroups are not arbitrarily large. So there is a constant $M$ such that for any finite subgroup $H$ of $G$ one has $|H| \\leq M$.\n\nA class of groups that satisfy these requirements are the Tarski monster groups. Here one can take $M = p$ for some prime $p$.\n\nAre there any other notable examples or classes of examples?",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] (M : ℕ),\n    (∀ g : G, IsOfFinOrder g) →\n    (∀ H : Subgroup G, (H : Set G).Finite → Nat.card H ≤ M) →\n    ∀ g : G, g ^ M.factorial = 1",
+  "solution": {
+    "problem_id": "mo-181034",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210482",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:57.213381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:12Z"
+}

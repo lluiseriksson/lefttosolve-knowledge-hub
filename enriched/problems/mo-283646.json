@@ -1,0 +1,36 @@
+{
+  "id": "mo-283646",
+  "title": "Assertion of Local Martingale",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/283646",
+  "module": "OMAStatements.S_mo_283646",
+  "file": "statements/mo-283646.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283646.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading a proof of the Feynman-Kac representation theorem. The main step in the proof is to consider an \"interpolation martingale\" which has the form $$M_s := \\varphi(t-s, x+B_s)\\exp \\left( \\int_0^t \\psi(x+B_r) dr \\right).$$ The author claims that since $$dM_s = \\exp \\left( \\int_0^t \\psi(x+B_r) ds \\right) \\partial_x \\varphi(t-s,x+B_s) dB_s,$$ it follows that $M_s$ is a local martingale. \n\nI am not familiar with this condition. From my understanding, suppose we may write $M_t$ as $f(t,B_t)$. Then $M_t$ is a local martingale if and only if $$\\left( \\partial_t - \\frac{1}{2} \\partial_x^2 \\right) f(t,x)=0.$$ Can someone point out to me what the author is use here? Note that such an explicit representation of $M_s$, that is, of the form $f(t,B_t)$, I do not believe is possible. Perhaps I am wrong. Thanks in advance.",
+  "lean": "theorem main : ∀ t x : ℝ,\n    deriv (fun s : ℝ => x ^ 2 - s) t +\n      (deriv (deriv (fun y : ℝ => y ^ 2 - t)) x) / 2 = 0 ∧\n    deriv (fun s : ℝ => x ^ 2 - s) t -\n      (deriv (deriv (fun y : ℝ => y ^ 2 - t)) x) / 2 = -2",
+  "solution": {
+    "problem_id": "mo-283646",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210496",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:53.056044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:15Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-455928",
+  "title": "What properties do graphs avoiding large regular subgraphs have?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/455928",
+  "module": "OMAStatements.S_mo_455928",
+  "file": "statements/mo-455928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a positive integer $r$ and real $\\delta \\in (0,1)$.\n\nLet $G$ be an undirected graph on $n$ vertices. Suppose that $G$ does not contain an $r$-regular subgraph on at least $\\delta n$ vertices (i.e., $G$ does not have any \"large regular subgraph\"). What can we say about $G$?\n\nQuestion: What properties must such a graph $G$ have?\n\nFor example, must $G$ be sparse (can we get good upper bounds on the total number of edges in $G$)? Are there interesting structural properties $G$ must have? I would be interested in hearing about results in this vein even for some concrete small values of $r$, and fixed choices of $\\delta$.",
+  "lean": "theorem main : ∀ m k r : ℕ, 0 < r →\n    (Finset.univ : Edges m k).card = k*m^2 ∧\n    ∀ s : Edges m k,\n      (∀ i, leftDeg s i = 0 ∨ leftDeg s i = r) →\n      (∀ j, rightDeg s j = 0 ∨ rightDeg s j = r) →\n      (Finset.univ.filter (fun i => 0 < leftDeg s i)).card +\n        (Finset.univ.filter (fun j => 0 < rightDeg s j)).card ≤ 2*m",
+  "solution": {
+    "problem_id": "mo-455928",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210568",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:16Z"
+}

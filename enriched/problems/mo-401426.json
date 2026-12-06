@@ -1,0 +1,36 @@
+{
+  "id": "mo-401426",
+  "title": "Cumulants as coefficients of degree-n polynomial and conditions for real roots",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401426",
+  "module": "OMAStatements.S_mo_401426",
+  "file": "statements/mo-401426.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401426.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a $(n-1)$-degree polynomial, $P_{n-1}(z) = c_{n-1} z^{n-1} + c_{n-2} z^{n-2} + \\ldots + c_0$, defined by,\n\n\\begin{equation}\nP_{n-1}(z) = \\sum\\limits_{i=1}^n \\, \\prod\\limits_{j=1,j\\neq i}^n (z-x_j)\n\\end{equation}\n\nwhere $x_i$ are some real numbers, the coefficients are defined by,\n\\begin{align}\nc_{n-1} &= n, \\\\\nc_{n-2} &= -(n-1) \\sum_{i=1}^n x_i, \\\\\nc_{n-3} &= -\\frac{n-2}2 \\left(\\sum_{i=1}^n x^2_i - \\left(\\sum_{i=1}^n x_i\\right)^2 \\right), \\\\\nc_{n-4} &= -\\frac{n-3}{3!} \\left(2\\sum_{i=1}^n x^3_i - 3\\left(\\sum_{i=1}^n x^2_i\\right) \\left(\\sum_{i=1}^n x_i\\right) + \\left(\\sum_{i=1}^n x_i\\right)^3\\right)~, \\ \\cdots~,\n\\end{align}\nwhich look suspiciously same as cumulants but aren't because the sums are not weighted by $1/n$. Are these some other statistical measures that are related to moments/cumulants?\n\nAdditionally, when the coefficients of the polynomial obey see,\n\\begin{equation}\nc_i^2 - 4 c_{i-1} c_{i+1} \\ge 0~,\n\\end{equation}\nthen the of $P_{n-1}(z)=0$ are real.\n\nIn the above example since the coefficients seem to be related to the moments of $\\{x_i\\}$, is there a natural interpretation of these inequalities?\n\nThanks!",
+  "lean": "theorem main : ∀ (n : ℕ) (x : Fin n → ℝ), 0 < n →\n    (∀ i : ℕ, i < n →\n      (deletedProductSum x).coeff i =\n        (i + 1 : ℝ) * (-1) ^ (n - (i + 1)) * elementarySum x (n - (i + 1))) ∧\n    (∀ k : ℕ, 0 < k →\n      (k : ℝ) * elementarySum x k =\n        (-1 : ℝ) ^ (k + 1) * ∑ a ∈ (Finset.HasAntidiagonal.antidiagonal k).filter (fun a => a.1 < k),\n          (-1 : ℝ) ^ a.1 * elementarySum x a.1 * powerSum x a.2) ∧\n    (∀ i : ℕ, i + 2 < n →\n      let c := (deletedProductSum x).coeff\n      let e := elementarySum x\n      let k := n - (i + 3)\n      (0 ≤ c (i + 1) ^ 2 - 4 * c i * c (i + 2)) ↔\n        4 * (i + 1 : ℝ) * (i + 3 : ℝ) * e (k + 2) * e k ≤\n          (i + 2 : ℝ) ^ 2 * e (k + 1) ^ 2)",
+  "solution": {
+    "problem_id": "mo-401426",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207086",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:13:51.954051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:11Z"
+}

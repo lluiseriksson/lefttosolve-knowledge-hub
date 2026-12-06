@@ -1,0 +1,36 @@
+{
+  "id": "mo-301361",
+  "title": "Proof of $\\det\\partial_2^t∂_2 =m^2 ·k(G)$ for G, finite connected graph with reduced homology being 0",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301361",
+  "module": "OMAStatements.S_mo_301361",
+  "file": "statements/mo-301361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite connected graph. Let $K$ be a 2-dimensional complex such that $K^{(1)} = G$, $\\tilde{H}_2(K)=0$ and $\\tilde{H}_1(K)=\\Bbb Z_m$. Show that $\\det\\partial_2^t∂_2 =m^2 ·k(G).$\n\nOver the above statement, the $\\tilde{H}$ notates the reduced simplicial homology and $k(G)$ notates the number of spanning trees of given graph G. \n\nI can't figure out where to start to prove the square of boundary operator results to be same as $m^2\\cdot k(G)$?",
+  "lean": "theorem main : Matrix.det (boundary.transpose * boundary) = 3 ∧\n    ((Finset.univ : Finset (Fin 3)).powerset.filter (fun s => s.card = 2)).card = 3",
+  "solution": {
+    "problem_id": "mo-301361",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210529",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:10Z"
+}

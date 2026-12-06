@@ -1,0 +1,36 @@
+{
+  "id": "mo-467022",
+  "title": "Anti-concentration of polynomials on Haar measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467022",
+  "module": "OMAStatements.S_mo_467022",
+  "file": "statements/mo-467022.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467022.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\in\\mathbb{R}^n$ follow the Haar measure (i.e. uniformly distributed over the unit sphere), and $P$ be a degree-$d$ polynomial such that $\\mathrm{Var}[P(X)]=1$. Are there constants $c(n,d)>0$ and $c'(n,d)$ such that\n$$\\Pr[|P(X)|\\leq\\varepsilon]\\leq c'(n,d)\\cdot\\varepsilon^{c(n,d)}$$\nholds for every $\\varepsilon\\geq 0$?\n\nWhen $X$ consists of independent random variables, I'm aware of results that provide the above bound, and the constants even depend only on $d$ (for instance the Carbery-Wright inequality when $X$ follows the Gaussian distribution). On the other hand, when $P$ is homogeneous, we can reduce it to the Gaussian case as $X=G/\\|G\\|_2$ where $G$ is Gaussian and $\\|G\\|_2^2$ follows $\\chi^2(n)$ distribution, and a tail bound on the later will introduce dependence on $n$ to $c'(n,d)$.\n\nHowever, in the general case when $P$ is not homogeneous, are there any tools to prove such anti-concentration bounds?\n\nI would also like to note that in the actual problem I'm studying, $X$ follows the Haar measure on unitary group, but I think the unit sphere case would be a good starting point. Thanks in advance.",
+  "lean": "theorem main :\n    ∀ n d : ℕ, 2 ≤ n → ∃ c : ℝ, 0 < c ∧ ∃ c' : ℝ,\n      ∀ P : MvPolynomial (Fin n) ℝ, P.totalDegree = d →\n        variance (evalS P) (unifSphere n) = 1 →\n        ∀ ε : ℝ, 0 ≤ ε →\n          ((unifSphere n) {x | |evalS P x| ≤ ε}).toReal ≤ c' * ε ^ c",
+  "solution": {
+    "problem_id": "mo-467022",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210534",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:25:57Z"
+}

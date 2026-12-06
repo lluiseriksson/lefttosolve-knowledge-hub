@@ -1,0 +1,37 @@
+{
+  "id": "mo-309172",
+  "title": "Hopf algebra interpretation of hypergraph duality?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309172",
+  "module": "OMAStatements.S_mo_309172",
+  "file": "statements/mo-309172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The work of Aguiar and Ardila (https://arxiv.org/abs/1709.07504) on Hopf monoids for generalized permutohedra gives a Hopf monoid structure on the collection of hypergraphs; see sections 19 and 20 of that paper. (Apparently there is also a different Hopf structure on hypergraphs considered by Benedetti and Bergeron (https://arxiv.org/abs/1611.01657) and Benedetti, Bergeron, and Machacek (https://arxiv.org/abs/1712.08848), although I do not fully understand how the two structures differ. I would be interested in an answer to my question for either Hopf structure.)\n\nThere is an important duality of hypergraphs, considered for instance by Postnikov (https://arxiv.org/abs/math/0507163) in the context of generalized permutohedra, that can be described as follows. We first interpret our hypergraph as a bipartite graph, with the left part representing edges, the right part representing vertices, and a graph edge representing containment. Then we reverse the roles of the left and right parts of our bipartite graph, and biject back to a hypergraph.\n\nDoes this duality have a nice interpretation in terms of the Hopf monoid structure?\n\nEDIT: a recent paper posted to the arxiv …",
+  "lean": "theorem main :\n    (∀ (V E : Type) (R : Inc V E), tr (tr R) = R) ∧\n    (∀ (V E W F : Type) (R : Inc V E) (Q : Inc W F),\n      tr (prod R Q) = prod (tr R) (tr Q)) ∧\n    (∀ (V E : Type) (R : Inc V E) (A B : Set V) (C D : Set E),\n      cut (tr R) D C B A = (cut R A B C D).map (fun p => (tr p.2, tr p.1))) ∧\n    (∀ (V E : Type) (R : Inc V E) (A : Set V) (C : Set E),\n      NoCross R Aᶜ C ↔ C ⊆ inside R A) ∧\n    (∀ (V E : Type) (R : Inc V E) (A : Set V),\n      let C := inside R A\n      cut R A Aᶜ C Cᶜ = some (part R A C, part R Aᶜ Cᶜ) ∧\n      Cᶜ = neighbors (tr R) Aᶜ ∧\n      (∀ D : Set E, NoCross (tr R) Dᶜ Aᶜ ↔ neighbors (tr R) Aᶜ ⊆ D) ∧\n      cut (tr R) Cᶜ C Aᶜ A = some (tr (part R Aᶜ Cᶜ), tr (part R A C)))",
+  "solution": {
+    "problem_id": "mo-309172",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205489",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:50.788269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:17Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-382088",
+  "title": "Automorphism group of a putative strongly regular graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/382088",
+  "module": "OMAStatements.S_mo_382088",
+  "file": "statements/mo-382088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The smallest feasible parameters for which no strongly regular graph is known to exist are $(69,48,32,36)$, as per Brouwer's table. What is known on the automorphism group of such a graph?",
+  "lean": "theorem main :\n    (69-48-1)*36 = 48*(48-32-1) ∧\n    (2:ℤ)^2-(32-36)*2-(48-36)=0 ∧\n    (-6:ℤ)^2-(32-36)*(-6)-(48-36)=0 ∧\n    1+45+23=69 ∧ (48:ℤ)+45*2+23*(-6)=0",
+  "solution": {
+    "problem_id": "mo-382088",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210545",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:25:53Z"
+}

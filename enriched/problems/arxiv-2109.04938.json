@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2109.04938",
+  "title": "An Ennola duality for subgroups of groups of Lie type",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2109.04938",
+  "module": "OMAStatements.S_arxiv_2109_04938",
+  "file": "statements/arxiv-2109.04938.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2109.04938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If the representation has twice odd dimension, we conjecture that $α$ lies in some cyclotomic field.\n\nWe develop a theory of Ennola duality for subgroups of finite groups of Lie type, relating subgroups of twisted and untwisted groups of the same type. Roughly speaking, one finds that subgroups $H$ of $\\mathrm{GU}_d(q)$ correspond to subgroups of $\\mathrm{GL}_d(-q)$, where $-q$ is interpreted modulo $|H|$. Analogous results for types other than $\\mathrm A$ are established, including for exceptional types where the maximal subgroups are known, although the result for type $\\mathrm D$ is still conjectural. Let $M$ denote the Gram matrix of a non-zero orthogonal form for a real, irreducible representation of a finite group, and consider $α=\\sqrt{\\det(M)}$. If the representation has twice odd dimension, we conjecture that $α$ lies in some cyclotomic field. This does not hold for representations of dimension a multiple of $4$, with a specific example of the Janko group $\\mathrm J_1$ in dimension $56$ given. (This tallies with Ennola duality for representations, where type $\\mathrm D_{2n}$ has no Ennola duality with ${}^2\\mathrm D_{2n}$.)",
+  "lean": "theorem main : ∀ (n : ℕ) (K G V : Type*) [Field K] [Algebra ℚ K]\n    [IsCyclotomicExtension {n.succ} ℚ K] [Group G] [Finite G]\n    [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    (ρ : Representation ℂ G V) (e : K →ₐ[ℚ] ℂ)\n    (χ : G → K), (∀ g, e (χ g) = ρ.character g) →\n    ((∀ g, (ρ.character g).im = 0) ↔ -1 ∈ definingResidues n χ) ∧\n      (-1 ∈ definingResidues n χ ↔ ∀ u ∈ definingResidues n χ, -u ∈ definingResidues n χ)",
+  "solution": {
+    "problem_id": "arxiv-2109.04938",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210533",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:20:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:06Z"
+}

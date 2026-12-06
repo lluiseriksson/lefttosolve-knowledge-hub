@@ -1,0 +1,36 @@
+{
+  "id": "mo-199057",
+  "title": "local rings with finite type maximal ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/199057",
+  "module": "OMAStatements.S_mo_199057",
+  "file": "statements/mo-199057.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a local ring with a maximal ideal $\\mathfrak{m}$ finitely generated (not principal).\nIs there a sufficient condition for $A$ to be noetherian?\n\nFor example, we know that the completion $\\hat{A}$ will be noetherian(http://stacks.math.columbia.edu/tag/05GH). \n\nHow can we \"descend\"?",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [IsLocalRing A],\n    (IsLocalRing.maximalIdeal A).FG →\n    IsNoetherianRing (AdicCompletion (IsLocalRing.maximalIdeal A) A) →\n    Module.FaithfullyFlat A (AdicCompletion (IsLocalRing.maximalIdeal A) A) →\n    IsNoetherianRing A",
+  "solution": {
+    "problem_id": "mo-199057",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209627",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:18Z"
+}

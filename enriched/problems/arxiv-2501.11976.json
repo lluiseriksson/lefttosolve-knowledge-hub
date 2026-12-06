@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.11976",
+  "title": "Characterization of polynomial surfaces of revolution and polynomial quadrics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.11976",
+  "module": "OMAStatements.S_arxiv_2501_11976",
+  "file": "statements/arxiv-2501.11976.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.11976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a consequence, we give a complete picture of the real polynomiality of quadrics and we formulate a conjecture for the general case.\n\nIn this paper, we characterize the polynomiality of surfaces of revolution by means of the polynomiality of an associated plane curve. In addition, if the surface of revolution is polynomial, we provide formulas for computing a polynomial parametrization, over $\\mathbb{C}$, of the surface. Furthermore, we perform the first steps towards the analysis of the existence, and actual computation, of real polynomial parametrizations of surfaces of revolution. As a consequence, we give a complete picture of the real polynomiality of quadrics and we formulate a conjecture for the general case.",
+  "lean": "theorem main :\n    ∀ (F : Polys ℝ 2) (p a b : Polynomial ℝ),\n      Squarefree p →\n      ProperParametrizes F\n        ![Polynomial.aeval (MvPolynomial.X (0 : Fin 1)) (p * a ^ 2),\n          Polynomial.aeval (MvPolynomial.X (0 : Fin 1)) b] →\n      (∃ P : Fin 3 → Polys ℂ 2,\n        Parametrizes (MvPolynomial.map (algebraMap ℝ ℂ) (surfaceEquation F)) P) →\n      ((∃ P : Fin 3 → Polys ℝ 2, ProperParametrizes (surfaceEquation F) P) ↔\n        HasRealSurfacePoint (surfaceEquation F) ∧\n          ∀ x y : ℝ, p.eval x = 0 → p.eval y = 0 → x = y)",
+  "solution": {
+    "problem_id": "arxiv-2501.11976",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210491",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:57.211426+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:13Z"
+}

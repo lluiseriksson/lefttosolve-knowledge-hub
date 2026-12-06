@@ -1,0 +1,36 @@
+{
+  "id": "mo-212259",
+  "title": "integral schur function over standard simplex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/212259",
+  "module": "OMAStatements.S_mo_212259",
+  "file": "statements/mo-212259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T^d$ be the standard simplex,\n$$ T^d = \\left\\{(t_1,\\cdots,t_d)\\in\\mathbb{R}^{d}\\mid\\sum_{i = 1}^{d}{t_i} = 1 \\mbox{ and } t_i \\ge 0 \\mbox{ for all } i\\right\\} \n$$\n\nFor any partition $\\lambda\\vdash n$,The Schur function is defined \n\n$$\n\\displaystyle s_\\lambda(x_1, \\ldots, x_d) = \\frac{\\det\\Bigl(x_i^{d + \\lambda_j -j}\\Bigr)_{ij}}{\\det\\Bigl(x_i^{d-j}\\Bigr)_{ij}}.\n$$\n\nI would like to ask the value of the following integration, and the asymptotic behaviour of the integration,\n\n$$\n\\int _{T^d} ~~s_\\lambda(t) dt\n$$",
+  "lean": "theorem main : (∀ x y : ℝ, x ≠ y → (x^2-y^2)/(x-y) = x+y) ∧\n    (∫ t in (0 : ℝ)..1, (t+(1-t))) = 1",
+  "solution": {
+    "problem_id": "mo-212259",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210521",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:13:52.888256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-72039",
+  "title": "Stieltjes Transform of $F^{*}PF$ as a function of the Stieltjes Transform of $P$ where $F$ is drawn from an $n \\times n$ Gaussian-like random matrix distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/72039",
+  "module": "OMAStatements.S_mo_72039",
+  "file": "statements/mo-72039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to calculate the Stieltjes Transform of $F^{*}PF$ as a function of the Stieltjes Transform of $P$ where $F$ is drawn from an $n \\times n$ Gaussian-like random matrix distribution. I am looking for the solution to look like this:\n\nLet us call the Stieltjes Transform of $F^{*}PF$ to be $S_{F^{*}PF}=t(z)$. I want to show that\n\n\\begin{equation}\nt^2(z)=-\\frac{1}{z}S_P\\left(-\\frac{1}{t(z)}\\right) \\nonumber\n\\end{equation}\nwhere $S_P(z)$ is the Stieltjes Transform of $P.$\n\nI know I have to use Marcenko-Pasture Theorem but couldn't figure out how. \n\nI considered the Marcenko-Pasture Theorem and the iteration they talk about as $B_n=A_n+1/nX_m^{*}T_mX_m$ and compared this to $F^{*}PF$ which means $A_n$ is zero and $X_m=\\sqrt{n}F.$ Therefore,\n\n\\begin{equation}\nt(z)=-\\frac{1}{z-\\int \\frac{\\tau dH(\\tau)}{1+\\tau t(z)}}\n\\end{equation}\n\nI cannot go on from here.",
+  "lean": "theorem main : ∀ t z u : ℂ, t ≠ 0 → z ≠ 0 →\n  t = -(z-(1-u)/t)⁻¹ → t^2 = -(t*u)/z",
+  "solution": {
+    "problem_id": "mo-72039",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210504",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:57.079565+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:26:13Z"
+}
