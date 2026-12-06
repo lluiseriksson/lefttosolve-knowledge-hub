@@ -1,0 +1,37 @@
+{
+  "id": "mo-107202",
+  "title": "Minimum spanning tree of a random graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/107202",
+  "module": "OMAStatements.S_mo_107202",
+  "file": "statements/mo-107202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $n$ points arbitrarily located on the plane. Consider a random graph $G$ drawn from $G(n, \\frac12)$ on these points (i.e. the Erdos-Renyi random graph where every edge is selected with probability $\\frac12$). \n\nWhat is known about the geometry of the minimum spanning tree of such a graph? I am interested in pointers to any literature on this, but something like the following might be a concrete example:\n\nThm. With high probability, the Minimum Spanning Tree has weight within a factor of $\\alpha$ of the MST on the complete graph on the same points.",
+  "lean": "theorem main : ∀ a : ℝ, 0 < a →\n    ∃ C N : ℕ, 0 < C ∧ ∀ n : ℕ, N ≤ n →\n      ∃ p : Fin n → Plane, Function.Injective p ∧ (∀ i, p i 1 = 0) ∧\n        Nat.card (SimpleGraph (Fin n)) ≤\n          C * Nat.card {G : SimpleGraph (Fin n) // expensive a p G}",
+  "solution": {
+    "problem_id": "mo-107202",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208603",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:25Z"
+}

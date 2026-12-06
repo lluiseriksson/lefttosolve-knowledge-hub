@@ -1,0 +1,36 @@
+{
+  "id": "mo-300511",
+  "title": "Evaluating derivatives of Schur polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300511",
+  "module": "OMAStatements.S_mo_300511",
+  "file": "statements/mo-300511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an arbitrary partition $\\lambda$ and an integer $N$ (the number of variables), is there any further way to evaluate the following derivative of the Schur polynomial?\n\n\\begin{align}\nA &= \\frac{1}{2} \\left.\\left(x \\frac{d}{dx}\\right)^2 s_\\lambda(x, x^{-1}, \\underbrace{1, \\dotsc, 1}_{N-2})\\right|_{x = 1} \\\\\n&= \\frac{1}{N (N - 1)} \\sum_{\\sigma \\in S_{\\lambda_1}} \\mathop{\\mathrm{sgn}}(\\sigma) \\sum_{j = 1}^{\\lambda_1} (\\lambda'_j - j + \\sigma(j)) (N - \\lambda'_j + j - \\sigma(j)) \\prod_{i = 1}^{\\lambda_1} \\binom{N}{\\lambda'_i - i + \\sigma(i)}\n\\end{align}\n\nThe expression given is found just from explicitly differentiating the dual Jacobi–Trudi expression for the Schur polynomial.",
+  "lean": "theorem main : ∀ (r : ℕ) (p : Fin (r+2) → ℕ), Antitone p →\n    euler (euler (fun x : ℝ => tableauSchur (r+2) (letters x x⁻¹ r) p)) 1 / 2 =\n      ((∑ d ∈ range (p 0+1), multiplicity d r p * (d+2).choose 3 : ℕ):ℝ)",
+  "solution": {
+    "problem_id": "mo-300511",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208647",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.302198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:18Z"
+}

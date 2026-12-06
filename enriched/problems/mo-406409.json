@@ -1,0 +1,37 @@
+{
+  "id": "mo-406409",
+  "title": "Components of a Gram matrix and its eigenvalues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/406409",
+  "module": "OMAStatements.S_mo_406409",
+  "file": "statements/mo-406409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Gram Matrix is defined as $$\\sum_{i=1}^n X_iX_i^T,$$ where $X_i$ is drawn from the unit sphere based according to some continuous distribution (Relation between eigenvalues and the gram matrix for a discrete case counter example).\n\nConsider a $3$-D case:\n\nI know that $\\lambda_1 \\sim n$, $\\lambda_2 \\sim \\sqrt{n}$, $\\lambda_3 \\sim 1$ (these represent growth rates) and $\\lambda_1 \\ge \\lambda_2 \\ge \\lambda_3$. These growth rates of the eigenvalues tell me that there must be regions in $\\mathcal{S}^2$ which have been sampled more and regions which have been sampled less. (What's the physical meaning of the eigenvectors of the Gram/Kernel matrix?)\n\nMy question is :\n\nCan I say anything formally about which regions have been sampled more and which have been sampled less. (For example intuitively one can perhaps say any region in the direction of $U_1$ (eigenvector) has been sampled more and $U_3$ has been sampled less, but does this say anything about how $X_t$s were sampled?)",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X : Fin n → EuclideanSpace ℝ (Fin 3))\n      (v : EuclideanSpace ℝ (Fin 3)) (lam t : ℝ),\n      (∀ i, ‖X i‖ = 1) → ‖v‖ = 1 → 0 ≤ t → t ≤ 1 →\n      (∑ i, ⟪v, X i⟫_ℝ • X i) = lam • v →\n      ∃ k : ℕ,\n        k = Set.ncard {i : Fin n | t ≤ |⟪v, X i⟫_ℝ|} ∧\n        t ^ 2 * (k : ℝ) ≤ lam ∧ lam ≤ (k : ℝ) + t ^ 2 * (n - (k : ℝ))",
+  "solution": {
+    "problem_id": "mo-406409",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207659",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:42.897557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:33Z"
+}

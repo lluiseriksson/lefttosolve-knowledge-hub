@@ -1,0 +1,36 @@
+{
+  "id": "mo-463226",
+  "title": "$\\mathrm{Out}(G)\\times\\mathrm{ Out}(H)$ is a finite index subgroup of $\\mathrm{Out}(G\\times H)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463226",
+  "module": "OMAStatements.S_mo_463226",
+  "file": "statements/mo-463226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $G$ and $H$ are indecomposable centerlesss groups it is known that $\\mathrm{Aut}(G)\\times \\mathrm{Aut}(H)\\cong\\mathrm{Aut}(G\\times H)$ if $G\\ncong H$ and $\\mathrm{Aut}(G)\\times \\mathrm{Aut}(H)$ is an index $2$ subgroup of $\\mathrm{Aut}(G\\times H)$ if $G\\cong H$. Same holds for $\\mathrm{Out}$. My question is, are there any other known conditions on $G$ and $H$ that imply that $\\mathrm{Out}(G)\\times\\mathrm{ Out}(H)$ is a finite index subgroup of $\\mathrm{Out}(G\\times H)$?\n\nEdit: I'm trying to understand certain virtual properties of the outer automorphism group of a right-angled Artin group (RAAGs). In those groups, the defining graph $\\Gamma$ gives a canonical decomposition of the group $A_\\Gamma$ as a direct product of indecomposable groups. Hence, if for a decomposition of the form $A_\\Gamma=A_{\\Gamma_1}\\times\\dots\\times A_{\\Gamma_n}$ it holds that $\\mathrm{Out}(A_{\\Gamma_1})\\times\\dots\\times\\mathrm{Out}(A_{\\Gamma_n})$ has finite index in $\\mathrm{Out}(A_\\Gamma)$ the problem would be simplified a lot. If $A_\\Gamma$ is centerless the result holds by the above reason, but if $A_\\Gamma$ has non-trivial center there must be some copies of $\\mathbb{Z}$ in the decomposition and I …",
+  "lean": "theorem main : ∀ k a : ℕ, 1 ≤ k → 1 ≤ a →\n    ¬ (outProd (FreeGroup (Fin k)) (Multiplicative (Fin a → ℤ))).FiniteIndex",
+  "solution": {
+    "problem_id": "mo-463226",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208617",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.901346+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:36Z"
+}

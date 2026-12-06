@@ -1,0 +1,36 @@
+{
+  "id": "mo-90464",
+  "title": "Uniqueness of equilibrium from infinite strategies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/90464",
+  "module": "OMAStatements.S_mo_90464",
+  "file": "statements/mo-90464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I took the following game from the Peter Winkler collection (chapter \"Games\"):\n\nTwo numbers are chosen independently at random from the uniform distribution on [0,1]. Player A then looks at the numbers. She must decide which one of them to show to player B, who upon seeing it, guesses whether it's the larger or smaller of the two. If he guesses right, B wins, otherwise A wins. Payoff to a player is his/her winning probability.\n\nOne easily identifies the following mixed strategy Nash equilibrium:\n\n\"Player A shows the larger number with prob 1/2 and player B guesses 'larger' with prob 1/2\"\n\nThe book also suggests a smart pure strategy for A, which is in effect identical to her mixed strategy above (in the sense that locks her winning prob at 1/2 regardless of B's strategy): \n\n\"Player A shows the number which is closer to 1/2\" \n\nA little thought shows that B also has a pure strategy in like manner:\n\n\"Player B guesses larger iff the number he sees exceeds 1/2\"\n\nTogether these two strategies form a pure strategy Nash equilibrium.\n\nTo be clear, let me define a pure strategy for B as a function ${f}_{B}:[0,1]\\longmapsto \\{larger, smaller\\}$, i.e., he assigns \"larger\" or \"smaller\" to …",
+  "lean": "theorem main : ∃ (a : ℝ × ℝ → ℝ) (b : ℝ → Bool), IsEquilibrium a b ∧\n    ((∃ p ∈ (Icc (0 : ℝ) 1) ×ˢ (Icc (0 : ℝ) 1), a p ≠ closer p) ∨\n      (∃ x ∈ Icc (0 : ℝ) 1, b x ≠ threshold x))",
+  "solution": {
+    "problem_id": "mo-90464",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208642",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.433752+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:41Z"
+}

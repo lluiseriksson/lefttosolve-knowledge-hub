@@ -1,0 +1,37 @@
+{
+  "id": "mo-41520",
+  "title": "For Ising models on finite graphs, is the gradient of $Z$ (w.r.t. coupling and external field) easier to compute than $Z$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/41520",
+  "module": "OMAStatements.S_mo_41520",
+  "file": "statements/mo-41520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-41520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a graph $G$ with $n$ vertices, edgeset $E$, $\\mathcal{X}=\\{1,-1\\}^n$. The partition function of the spin-1/2 Ising model on $G$ is\n\n$$Z(J,h)=\\sum_{x\\in \\mathcal{X}} \\exp\\left(J \\sum_{(i,j)\\in E} x_i x_j + h \\sum_i x_i\\right)$$\n\nand its gradient with respect to the coupling and applied field is\n\n$$\\nabla Z(J,h)=\\left ( \\frac{\\partial}{\\partial J} Z, \\frac{\\partial}{\\partial h} Z \\right ).$$\n\nWe are interested in computing these quantities to some pre-determined finite precision. Computing $Z$ is hard in general, but easy in special cases, like when $|J|$ is small relative to average degree of the graph.\n\nWhat can we say about relative hardness of computing $\\nabla Z$?",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] (E : Finset (V × V)),\n    (∀ J h : ℝ, h ≠ 0 →\n      partition E J h =\n        (deriv (partition (isolated E) J) h -\n          (Real.exp h + Real.exp (-h)) * deriv (partition E J) h) /\n        (Real.exp h - Real.exp (-h))) ∧\n    (∀ J : ℝ, J ≠ 0 →\n      partition E J 0 =\n        (deriv (fun x => partition (oneEdge E) x 0) J -\n          (2 * Real.exp J + 2 * Real.exp (-J)) * deriv (fun x => partition E x 0) J) /\n        (2 * Real.exp J - 2 * Real.exp (-J))) ∧\n    partition E 0 0 = 2 ^ Fintype.card V",
+  "solution": {
+    "problem_id": "mo-41520",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208613",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.055493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:36Z"
+}

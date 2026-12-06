@@ -1,0 +1,36 @@
+{
+  "id": "mo-498843",
+  "title": "Determinant Spectrum of Laplacians for Connected graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498843",
+  "module": "OMAStatements.S_mo_498843",
+  "file": "statements/mo-498843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there formulas or computational results that show the spectrum of sub-determinant values of Laplacians for connected graphs? Specifically, if we have $N$ vertices and we have the set of all connected graphs for these vertices, what is the resulting distribution in $\\det L_{N-1}$ values where $L_{N-1}$ is the $(N-1) \\times (N-1)$ sub-matrix of the Laplacian?\n\nKirchoff’s tree theorem gives us the determinant of the sub-matrix of a laplacian in terms of spanning trees (or vice versa), with special known cases for a linear chain of nodes and fully connected nodes, but I’m unfamiliar with attempts to enumerate the spanning trees for all connected graphs for $N$ vertices.\n\nThis question seems related to spectral graph theory, but I am less interested in knowing the spectrum of eigenvalues for a single graph and more interested in knowing the spectrum of determinants across a set of graphs.",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      (∀ G ∈ connectedGraphs n, 0 < cofactor G) ∧\n      distributionPolynomial n = overlapPolynomial n",
+  "solution": {
+    "problem_id": "mo-498843",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208519",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:40.514664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:24Z"
+}

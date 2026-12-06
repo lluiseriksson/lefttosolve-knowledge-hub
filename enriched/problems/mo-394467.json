@@ -1,0 +1,36 @@
+{
+  "id": "mo-394467",
+  "title": "Spectral norm bound on adjacency matrix from an Erdos-Renyi graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394467",
+  "module": "OMAStatements.S_mo_394467",
+  "file": "statements/mo-394467.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G(n,p)$ be an Erdos-Renyi graph, where $p \\sim \\log^k(n) /n$ for small fixed integer $k$. If $A$ is the adjacency matrix, then I am looking for a sharp upper bound on $\\|A-\\mathbb{E}[A]\\|$ that holds with high probability, where $\\|\\cdot\\|$ is the spectral norm.\n\nThere are nice results from the random matrix theory community (e.g., Furedi+Komlos [1] and Vu [2]), which tell us the eigenvalues of $A-\\mathbb{E}[A]$ follow the semicircle law. In particular, see Theorem 1.4 of [2]. However, how sharp are those bounds when $p \\sim \\log^k(n) /n$? What are the best known upper bounds for $\\|A-\\mathbb{E}[A]\\|$ when $p \\sim \\log^k(n) /n$?\n\nI am also interested in upper bounds when A is replaced by the Laplacian (i.e., diagonal matrix with the degrees of the vertices minus A).\n\nThank you very much in advance!\n\nREFERENCES:\n\n[1] Furedi+Komlos, The eigenvalues of random symmetric matrices, 1981. https://faculty.math.illinois.edu/~z-furedi/PUBS/furedi_komlos_cca1981_random_eig.pdf\n\n[2] Vu, Spectral norms of random matrices, 2007. (https://link.springer.com/content/pdf/10.1007/s00493-007-2190-z.pdf)",
+  "lean": "theorem main : exists C : Real, 0 < C /\\\n    forall (n : Nat) (p : Real), 2 <= n -> 0 <= p -> p <= 1 ->\n    let d := (n : Real)*p\n    1 <= d -> d^5 <= (n : Real) ->\n    let B := 2*Real.sqrt d + C*Real.sqrt (Real.log (n : Real))\n    (Finset.univ.sum (fun b : Bits n => weight n p b * symNorm n (centered n p b)) <= B) /\\\n    (forall u : Real, 0 < u ->\n      prob n p (fun b => B+u < symNorm n (centered n p b)) <= 2*Real.exp (-(u^2)/C)) /\\\n    (forall u t : Real, 0 < u -> 0 < t ->\n      prob n p (fun b => B+u+t < symNorm n (lap n p b)) <=\n        2*Real.exp (-(u^2)/C) + 2*(n : Real)*Real.exp (-(t^2)/(2*(d+t/3))))",
+  "solution": {
+    "problem_id": "mo-394467",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199385",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:39.195161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:16Z"
+}

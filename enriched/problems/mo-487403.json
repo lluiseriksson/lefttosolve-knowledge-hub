@@ -1,0 +1,36 @@
+{
+  "id": "mo-487403",
+  "title": "Vanishing linear combination of cubed arctangents",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487403",
+  "module": "OMAStatements.S_mo_487403",
+  "file": "statements/mo-487403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We can verify that, for example,\n$$15\\arctan^2(1)-10\\arctan^2(2)-2\\arctan^2(3)+3\\arctan^2(7)=0.$$\nThere are also other vanishing linear combinations (with non-zero integer coefficients) of squared arctangents of positive integers (see https://oeis.org/A263920).\n\nIs there a vanishing linear combination (with non-zero integer coefficients) of cubed arctangents of positive integers? Computer search with moderate coefficients doesn't produce any results.",
+  "lean": "theorem main :\n    15 * Real.arctan 1 ^ 2 - 10 * Real.arctan 2 ^ 2 - 2 * Real.arctan 3 ^ 2 +\n      3 * Real.arctan 7 ^ 2 = 0",
+  "solution": {
+    "problem_id": "mo-487403",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208657",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.165885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:42Z"
+}

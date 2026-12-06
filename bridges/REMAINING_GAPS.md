@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T13:03:44Z` (Cycle #315).
+Updated `2026-12-06T13:14:54Z` (Cycle #316).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,12 +67,12 @@ Updated `2026-12-06T13:03:44Z` (Cycle #315).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `265` steps solved in last 24h (`3949` total solved steps)
+- **`Erdos1052.erdos_1052`**: `275` steps solved in last 24h (`3949` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `87` steps solved in last 24h (`1031` total solved steps)
-- **`Erdos101.erdos_101`**: `84` steps solved in last 24h (`1242` total solved steps)
-- **`Erdos396.erdos_396`**: `64` steps solved in last 24h (`1001` total solved steps)
+- **`Erdos101.erdos_101`**: `85` steps solved in last 24h (`1242` total solved steps)
+- **`Erdos396.erdos_396`**: `67` steps solved in last 24h (`1001` total solved steps)
 - **`arxiv-2608.04760`**: `54` steps solved in last 24h (`54` total solved steps)
-- **`arxiv-2402.01471`**: `43` steps solved in last 24h (`44` total solved steps)
+- **`arxiv-2402.01471`**: `48` steps solved in last 24h (`49` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
 - **`Erdos19.erdos_19`**: `28` steps solved in last 24h (`38` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `16` steps solved in last 24h (`332` total solved steps)
@@ -92,8 +92,8 @@ Updated `2026-12-06T13:03:44Z` (Cycle #315).
 - **`arxiv-2201.09556`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`mo-190458`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`OeisA232616.conjecture_3`**: `4` steps solved in last 24h (`5` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `3` steps solved in last 24h (`45` total solved steps)
+- **`oeis-a071234`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`mo-494950`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `3` steps solved in last 24h (`102` total solved steps)
 - **`ERH.extended_riemann_hypothesis`**: `3` steps solved in last 24h (`37` total solved steps)
-- **`oeis-a338059`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`oeis-a373611`**: `3` steps solved in last 24h (`3` total solved steps)

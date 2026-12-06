@@ -1,0 +1,36 @@
+{
+  "id": "mo-72411",
+  "title": "Bound on how many 2-colored graphs have maxredclique $i$, maxblueclique $j$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/72411",
+  "module": "OMAStatements.S_mo_72411",
+  "file": "statements/mo-72411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $i,j$. I want a bound $F(i,j)$ on the following:\n\n$\\sum_{n=1}^\\infty$ (the number of 2-colorings of the edges of $K_n$ such that\n the MAX RED clique is size exactly $i$ (that's an $i$ not a 1)\n and the MAX BLUE clique is of size exactly $j$.\n\nCaveats:\n\n1) If $n=3$ then coloring (1,2) RED, (2,3) RED, (1,3) BLUE\nis counted\nDIFF from coloring (2,3) RED, (3,1) RED, (1,2) BLUE.\n\n2) The sum does not really go to infinity since when\n$n\\ge$ RAMSEY$(i+1,j+1)$ it will be 0.\n\n3) It might be that having MAX RED CLIQUE $\\le i$ and\nMAX BLUE CLIQUE $\\le j$\ndoesn't change things much and is easier to compute.",
+  "lean": "theorem main : ∀ i j : ℕ,\n    let R := (i + j).choose i\n    (∀ n ≥ R, count i j n = 0) ∧\n      (∑' n : ℕ, count i j (n + 1)) ≤\n        ∑ n ∈ Finset.range (R - 1), 2 ^ (n + 1).choose 2",
+  "solution": {
+    "problem_id": "mo-72411",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208575",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.110265+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:43Z"
+}

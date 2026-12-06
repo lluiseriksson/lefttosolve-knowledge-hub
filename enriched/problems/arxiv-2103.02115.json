@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.02115",
+  "title": "Rank bias for elliptic curves mod $p$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.02115",
+  "module": "OMAStatements.S_arxiv_2103_02115",
+  "file": "statements/arxiv-2103.02115.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.02115.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, for a fixed prime $p$, rational elliptic curves with higher rank tend to have more points mod $p$. We show that there is an analogous bias for modular forms with respect to root numbers, and conjecture that the order of the rank bias for elliptic curves is greater than that of the root number bias for modular forms.",
+  "lean": "theorem main : ∀ (k : ℕ) (t : ℤ) (n : ℕ), 2 ≤ k →\n    t ^ 2 < 4 * (n : ℤ) →\n    ‖traceFactor k t n‖ < 2 * (4 * (n : ℝ)) ^ (((k : ℝ) - 1) / 2)",
+  "solution": {
+    "problem_id": "arxiv-2103.02115",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207783",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:43.5016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:34Z"
+}

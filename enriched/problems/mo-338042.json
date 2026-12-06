@@ -1,0 +1,36 @@
+{
+  "id": "mo-338042",
+  "title": "Bound of Coefficients of Fourier Series of Composition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338042",
+  "module": "OMAStatements.S_mo_338042",
+  "file": "statements/mo-338042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(x) = \\sum_{n=0}^\\infty f_ne^{inx} + \\bar{f_n}e^{-inx}$ and $g(x) = \\sum_{n=0}^\\infty g_ne^{inx} + \\bar{g_n}e^{-inx}$ where $f:\\mathbb{R} \\to \\mathbb{R}$ and $g:\\mathbb{R} \\to \\mathbb{R}$. Both functions are uniformly continuous.\n\nSuppose $f$ and $g$ are in $C^k$ with $|f_n|,|g_n| = O(n^{-k})$. Suppose\n$$f\\circ g(x) = h(x) = \\sum_{n=0}^\\infty h_ne^{inx} + \\bar{h_n}e^{-inx}$$\n\nIs there a better asymptotic approximation to $|h_n|$ than $O(n^{-k})$.\nCan you give a bound if they are 1-Holder continuous? What if they are $\\alpha$-Holder Continuous for $\\alpha > 0$\n\nIs there anything better you can say about the Fourier coefficient decay of $f(f(x))$ or $f^k(x)$ in general.",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (f g : ℝ → ℝ),\n      Function.Periodic f (2 * Real.pi) → Function.Periodic g (2 * Real.pi) →\n      ContDiff ℝ k f → ContDiff ℝ k g →\n      Tendsto (fun n : ℕ => (n : ℝ) ^ k * ‖coeff (fun x => (f (g x) : ℂ)) n‖)\n        atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-338042",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208570",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.97176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:27Z"
+}

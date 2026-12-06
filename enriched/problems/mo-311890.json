@@ -1,0 +1,37 @@
+{
+  "id": "mo-311890",
+  "title": "Analytic continuation of an NLS soliton",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311890",
+  "module": "OMAStatements.S_mo_311890",
+  "file": "statements/mo-311890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The attractive nonlinear Schroedinger equation $i \\partial_t \\psi = - \\frac {1} {2} \\Delta \\psi - |\\psi|^{p-1} \\psi$ in the $H^1$-subcritical case $1 < p$, $\\frac {d} {2} + \\frac {2} {p-1} < 1$ has a soliton solution\n\n$$ \\psi (t, x) = e^{i t/2} Q (|x|) $$\n\nwhere $Q : [0, \\infty) \\to \\mathbb {R}$ is a solution to the ordinary differential equation\n\n$$ (1) \\qquad Q'' (r) + \\frac {d-1} {r} Q' (r) + 2 Q (r)^p - Q (r) = 0 $$\n\nsatisfying $Q' (0) = 0$, where $Q (0) > 0$ is the unique initial value such that the solution satisfies $Q > 0$ and $\\lim _{x \\to \\infty} Q (x) = 0$.\n\nI want to evaluate oscillatory integrals involving $Q$, in particular in order to understand the asymptotics of the Fourier transform of $\\psi (t, \\cdot)$. Using the saddle-point method, this requires understanding analytic continuations of $Q$. What is known about this analytic continuation? In particular, what is the point where it can't be analytically extended which has the smallest imaginary part, and what is the nature of the singularity there?\n\nHere's what I figured out:\n\nObvious $Q$ can be extended to an even function on all of $\\mathbb {R}$.\n\nAn analytic continuation of $Q$ is still a solution to the …",
+  "lean": "theorem main :\n    ContDiff ℝ 2 Q ∧ (∀ x, deriv (deriv Q) x + 2 * Q x ^ 3 - Q x = 0) ∧ deriv Q 0 = 0 ∧\n      (∀ x, 0 < Q x) ∧ Tendsto Q atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-311890",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208604",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.438272+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:40Z"
+}

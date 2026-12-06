@@ -1,0 +1,37 @@
+{
+  "id": "mo-428193",
+  "title": "Two equivalent definitions of semisimplicity of group representations, proof by Zorn's lemma, a “counterexample” from the Fourier transform theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/428193",
+  "module": "OMAStatements.S_mo_428193",
+  "file": "statements/mo-428193.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428193.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a representation $A$ of a group $G$ in a complex vector space ${\\mathbb{V}}$:\n\n$$\n A:~~G~\\longrightarrow~\\operatorname{GL}({\\mathbb{V}})~~,\n $$\nand let ${\\mathbb{V}}$ be decomposable into a finite or infinite direct sum\n$$\n {\\mathbb{V}}~=~\\bigoplus_i {\\mathbb{V}}_i\n $$\nof invariant subspaces carrying irreducibles $A_i$ :\n$$\nA(G)~{\\mathbb{V}}_i\\subseteq{\\mathbb{V}}_i~~,\\qquad A(G)~=~\n\\bigoplus_i A_i(G)~~.\n $$\n\nComplete (algebraic) reducibility can be defined in two ways.\n\nDEFINITION 1.\n\nA representation $A$ is completely reducible if it splits into a (finite or infinite) direct sum of irreducibles.\n\nDEFINITION 2.\n\nA representation $A$ is completely reducible if any of its subrepresentations has a complementary subrepresentation.\n\nIn topology, these definitions are not equivalent, but in algebra they are. A proof of the fact that $~$DEF 1 $~\\Longrightarrow~$ DEF 2$~$ can be found at Two definitions of complete algebraic reducibility are equivalent by Zorn's lemma. Does this equivalence stay for topological spaces?.\nNow, the converse statement.\n\nTHEOREM: $~~~$DEF 2 $~~\\Longrightarrow~$ DEF 1\n\nBased on Zorn's lemma, the proof is simple but a bit lengthy. So I provide it in …",
+  "lean": "theorem main : ∀ (G V : Type) [Group G] [AddCommGroup V] [Module ℂ V]\n    (ρ : Representation ℂ G V), Def1 ρ ↔ Def2 ρ",
+  "solution": {
+    "problem_id": "mo-428193",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208618",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.964321+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:27Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-429367",
+  "title": "Jacobi formula for matrices: variations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429367",
+  "module": "OMAStatements.S_mo_429367",
+  "file": "statements/mo-429367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Jacobi’s formula says: $\\frac{d}{dt}\\text{det}(A(t))=\\text{det}(A(t)) \\cdot \\text{tr}(\\text{Ad}(A(t))\\cdot\\frac{d}{dt}(A(t))$.\n\nExists maybe a variation of the Jacobi’s formula where $\\text{det}(\\frac{d}{dt}(A(t))$ is involved (For a relation between $\\frac{d}{dt}\\text{det}(A(t))$, $\\text{det}(A(t))$ and $\\text{det}(\\frac{d}{dt}(A(t))$?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : ℝ → Mat n) (B : Mat n) (t : ℝ),\n    (∀ i j, HasDerivAt (fun s => A s i j) (B i j) t) →\n    ∃ P : Polynomial ℝ,\n      (∀ u : ℝ, P.eval u = (A t + u • B).det) ∧\n      P.coeff 0 = (A t).det ∧\n      P.coeff 1 = deriv (fun s => (A s).det) t ∧ P.coeff n = B.det",
+  "solution": {
+    "problem_id": "mo-429367",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208579",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.120328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-245106",
+  "title": "Asymptotic Growth of Markov Chain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/245106",
+  "module": "OMAStatements.S_mo_245106",
+  "file": "statements/mo-245106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked the following question one week ago at math.stackexchange but didn't receive a response, so I want to give it here another try:\nI'm interested in the following problem: We have got a time-discrete Markov chain $(X_n)$ with state space $S=\\mathbb{R}^d_+$. The transition kernel is discrete in the sense, that for each $s \\in S$ there is a finite subset $S′ \\subset S$, such that $P[X_{n+1} \\in S′|X_n=s]=1$. Furthermore, we can assume that there exists a constant $c$, such that for all $n$ we have $\\|X_{n+1}−X_n\\|≤c$. We also know, that there is a drift away from the origin, which tends to zero as $\\|s\\|$ increases.\n\nI want to show, that $E[\\|X_n\\|]$ is in $o(n)$ (i.e., it behaves in a sublinear way). Could you give me some ideas how to show this statement?\n\nTo illustrate the question I give a concrete example: Assume $X_0=0$\nand $X_{n+1}=\\max(0,X_n+\\frac{2}{\\sqrt{X_n}}+Y_{n+1})$, where the $Y_i$ are i.i.d. with probability distribution $P[Y_i=−1]=P[Y_i=1]=1/2$. This Markov chain behaves like a classical random walk if $X_n$ is very large, so $E[X_n]$ should behave like $O(\\sqrt{n})$.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (K : Kernel (State d) (State d)) (μ : Measure (State d)),\n      IsMarkovKernel K → IsProbabilityMeasure μ →\n      (∀ x, ∃ s : Finset (State d), K x (s : Set (State d)) = 1) →\n      (∃ c : ℝ, ∀ n, ∀ᵐ x ∂lawAt K μ n, ∀ᵐ y ∂K x, stepDist x y ≤ c) →\n      (∀ x, 0 < drift K x) →\n      (∀ ε : ℝ, 0 < ε → ∃ R : ℝ, ∀ x, R ≤ radius x → drift K x ≤ ε) →\n      Tendsto (fun n : ℕ ↦ meanRadius (lawAt K μ n) / (n : ℝ≥0∞)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-245106",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208500",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:39.092904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-427457",
+  "title": "From time-dependent Hamiltonians to time-dependent symplectic/Poisson structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/427457",
+  "module": "OMAStatements.S_mo_427457",
+  "file": "statements/mo-427457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,\\{.,.\\})$ be a smooth Poisson manifold, and let $H\\in C^\\infty(M\\times\\mathbb{R},\\mathbb{R})$.\n\nQuestion: Does there exist $H_0\\in C^\\infty(M,\\mathbb{R})$ and smooth parameter-dependent Poisson bracket $\\{.,.\\}_t$ on $M$ such that the following holds?\n$$\n\\{H(.,t),f\\}=\\{H_0,f\\}_t,\\quad\\forall t\\in\\mathbb{R},\\quad\\forall f\\in C^\\infty(M,\\mathbb{R}).\n$$\nAn essentially equivalent formulation. Let $(M,\\omega)$ be a smooth symplectic manifold, and let $H\\in C^\\infty(M\\times\\mathbb{R},\\mathbb{R})$.\n\nQuestion: Does there exist $H_0\\in C^\\infty(M,\\mathbb{R})$ and a smooth parameter-dependent symplectic form $\\omega_t$ on $M$ such that the following holds?\n$$\nX^\\omega_{H(.,t)}=X^{\\omega_t}_{H_0},\n$$\nHere $X$ denotes the Hamiltonian vector field.\n\nDiscussion: Basically, I am trying to throw the time dependence from the Hamiltonian to the Poisson structure/symplectic form. It seems to be doable, but I am not completely sure. So instead of reinventing the wheel, I am wondering if someone knows a good reference.\n\nIf the answer is negative in this generality, I would appreciate some (hopefully mild) sufficient conditions rather than a pathological counterexample.\n\nA reference would be …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]\n      (B₀ : SmoothFun n M →ₗ[ℝ] SmoothFun n M →ₗ[ℝ] SmoothFun n M),\n      IsPoissonBracket n M B₀ →\n      ∀ H : M × ℝ → ℝ, ContMDiff ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ) ∞ H →\n        ∃ (H₀ : SmoothFun n M)\n          (B : ℝ → SmoothFun n M →ₗ[ℝ] SmoothFun n M →ₗ[ℝ] SmoothFun n M),\n          (∀ t, IsPoissonBracket n M (B t)) ∧\n          (∀ f g : SmoothFun n M,\n            ContMDiff ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ) ∞ (fun p : M × ℝ => B p.2 f g p.1)) ∧\n          (∀ (t : ℝ) (Ht : SmoothFun n M), (∀ x, Ht x = H (x, t)) →\n            ∀ f : SmoothFun n M, B₀ Ht f = B t H₀ f)",
+  "solution": {
+    "problem_id": "mo-427457",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208478",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:38.744372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:40Z"
+}

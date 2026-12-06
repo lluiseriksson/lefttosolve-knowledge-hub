@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.06676",
+  "title": "Existence and computation of generalized Wannier functions for non-periodic systems in two dimensions and higher",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.06676",
+  "module": "OMAStatements.S_arxiv_2003_06676",
+  "file": "statements/arxiv-2003.06676.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.06676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the assumption we make is equivalent to vanishing of topological obstructions to the existence of ELWFs in the special case where the material is crystalline.\n\nExponentially-localized Wannier functions (ELWFs) are an orthonormal basis of the Fermi projection of a material consisting of functions which decay exponentially fast away from their maxima. When the material is insulating and crystalline, conditions which guarantee existence of ELWFs in dimensions one, two, and three are well-known, and methods for constructing the ELWFs numerically are well-developed. We consider the case where the material is insulating but not necessarily crystalline, where much less is known. In one spatial dimension, Kivelson and Nenciu-Nenciu have proved ELWFs can be constructed as the eigenfunctions of a self-adjoint operator acting on the Fermi projection. In this work, we identify an assumption under which we can generalize the Kivelson-Nenciu-Nenciu result to two dimensions and higher. Under this assumption, we prove that ELWFs can be constructed as the eigenfunctions of a sequence of self-adjoint operators acting on the Fermi projection. We conjecture that the assumption we make is equivalent to vanishing of topological obstructions to the existence of ELWFs in the special case where the material is crystalline. We …",
+  "lean": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (B C : H →L[ℂ] H), 0 ≤ B →\n    ‖B * C - C * B‖ ≤ ‖B‖ * ‖C‖ ∧ (0 ≤ C → ‖B * C - C * B‖ ≤ ‖B‖ * ‖C‖ / 2)",
+  "solution": {
+    "problem_id": "arxiv-2003.06676",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207444",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:39.341807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:39Z"
+}

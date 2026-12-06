@@ -1,0 +1,37 @@
+{
+  "id": "mo-105711",
+  "title": "Gaussian Elimination in terms of Group Action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/105711",
+  "module": "OMAStatements.S_mo_105711",
+  "file": "statements/mo-105711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gaussian elimination makes determinant of a matrix polynomial-time computable. The reduction of complexity in computing the determinant, which is otherwise sum of exponential terms, is due to presence of alternate negative signs (lack of which makes computing permanent is #P-hard $ ie. harder then NP-C problems). This leads to some sort of symmetry in determinant, eg exchange of a pair of rows or columns just reverses the signs. I read somewhere, probably in connections with holographic algorithms introduced by Valiant, that Gaussian elimination could be explained in terms of group action and this in turns leads to generic techniques in complexity reduction.\n\nAlso, i feel that almost all source of complexity reduction for any computational problem is some sort of symmetry present. Is it true? Can we rigorously formalize this in terms of group theory?",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (n : ℕ),\n  ∃! F : Matrix (Fin n) (Fin n) K → K,\n    (∀ d : Fin n → K, F (diagonal d) = ∏ i, d i) ∧\n    ∀ (t : TransvectionStruct (Fin n) K) (A : Matrix (Fin n) (Fin n) K),\n      F (t.toMatrix * A) = F A ∧ F (A * t.toMatrix) = F A",
+  "solution": {
+    "problem_id": "mo-105711",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208663",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:29Z"
+}

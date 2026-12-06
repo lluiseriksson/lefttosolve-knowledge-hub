@@ -1,0 +1,37 @@
+{
+  "id": "mo-153578",
+  "title": "Which groups are the unitary group of a $C^*$-algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/153578",
+  "module": "OMAStatements.S_mo_153578",
+  "file": "statements/mo-153578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Which groups are the unitary group of a $C^*$-algebra?\n\nDoes anyone know anything in this direction?",
+  "lean": "theorem main : ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],\n    (∃ (A : Type u) (_ : CStarAlgebra A), Nonempty (G ≃ₜ* unitary A)) ↔\n      admitsUnitarySeminorm (G := G)",
+  "solution": {
+    "problem_id": "mo-153578",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208493",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:44.696441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:14:29Z"
+}
