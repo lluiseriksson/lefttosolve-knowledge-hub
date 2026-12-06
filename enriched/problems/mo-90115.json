@@ -1,0 +1,37 @@
+{
+  "id": "mo-90115",
+  "title": "Partial order on partitions and symmetric group algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90115",
+  "module": "OMAStatements.S_mo_90115",
+  "file": "statements/mo-90115.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90115.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a natural number. Consider a set $\\Lambda_n$ of partitions of $n$ into a sum of natural numbers, like $n = \\lambda_1 + \\cdots +\\lambda_k$ (A set of small lambdas representing a partition is considered to be unordered).\n\nThere is a natural partial order on $\\Lambda_n$. Namely, we say that $\\lambda \\ge \\lambda'$ if $\\lambda$ is a refinement of $\\lambda'$. For example for $n=3$ the partition $1+1+1$ is a refinement of the partition $2+1$, so $1+1+1 \\ge 2+1$.\n\nFrom the other hand we know, that elements of $\\Lambda_n$ are in 1-to-1 correspondence with a set of elements of a certain basis of the centre of a complex group algebra of the symmetric group $S_n$. This centre has a nice structure of a commutative Frobenius algebra.\n\nIs there a way to find out whether two partitions, represented as basis elements of the above mentioned algebra are comparable? \n\nEdit: May be I was not very precise. I mean the following. Consider, we have a concrete commutative Frobenius algebra with a concrete basis. Now we want to describe some partial order on this basis in the inner terms of the algebra (product, trace) only. That problem arose in the following context. I wanted 1) to describe all …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (e : Class n ≃ Class n),\n      (∀ a b c, coefficient n (e a) (e b) (e c) = coefficient n a b c) →\n      (∀ a, classTrace n (e a) = classTrace n a) →\n      ∀ a b, Refines (parts n (e a)) (parts n (e b)) ↔ Refines (parts n a) (parts n b)",
+  "solution": {
+    "problem_id": "mo-90115",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-90115.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:33:14.394685+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-124475",
+  "title": "What is the graphical version of the circle parking story?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124475",
+  "module": "OMAStatements.S_mo_124475",
+  "file": "statements/mo-124475.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical parking function story is as follows: we have cars $v_1,\\ldots,v_n$ who approach a line of spaces marked $0,\\ldots,n-1$ in order. Each car $v_i$ has space preference $a_i$. A car will drive until it reaches its preferred spot; if its preferred spot is empty, it will park there, otherwise it will park in the first empty spot after this space. If there is no empty spot after its preferred space, the car cannot park. A parking function is a list $(a_1,\\ldots,a_n)$ such that all the cars get to park.\n\nSay we add car $v_0$, space $-1$, and dictate that $v_0$ always prefers spot $-1$. A reformulation of the parking story is now as follows. Repeat the following as long as you can: look through the cars $v_i$ that have yet to park in order, and park the first one you come to whose preference is less than the number of cars that have yet parked. It is easy to see that if all the cars park, this gives the same parking order as above, and if the process here fails (i.e. not all cars park), then the process above fails as well.\n\nNow it is pretty clear how to translate this to graphs. For background on the Abelian sandpile model, see http://arxiv.org/abs/1112.6163. Let $G$ be a …",
+  "lean": "theorem main : ∀ n ≤ 6, ∀ a : List ℕ, a.length = n → (∀ x ∈ a, x < n) →\n    reform n a = classical n a",
+  "solution": {
+    "problem_id": "mo-124475",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207451",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:57Z"
+}

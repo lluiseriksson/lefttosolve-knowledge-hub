@@ -1,0 +1,37 @@
+{
+  "id": "mo-249206",
+  "title": "A problem on automatic groups and geodesic paths on the Cayley graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249206",
+  "module": "OMAStatements.S_mo_249206",
+  "file": "statements/mo-249206.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma = \\langle S \\mid R \\rangle$ be a finitely generated group, with the neutral element $e \\not \\in S= S^{-1}$.\n\nLet $\\ell : \\Gamma \\to \\mathbb{N}$ be the world length related to $S$. \n\nFor any $g \\in \\Gamma$ and for any $s \\in S$, let $p_s(g)$ be the number of geodesic paths from $g$ to $e$ beginning by the edge $[g,gs]$ in the Cayley graph $\\mathcal{G}(S,R)$. Next, let $p(g) = \\sum_{s \\in S}p_s(g)$. \n\nThe marked group $(\\Gamma, S)$ belongs to the class $\\mathcal{C}$ if:\n\n $\\forall g \\in \\Gamma$, $\\exists \\lambda_g > 0$ such that $\\forall s \\in S$, $\\forall h \\in \\Gamma \\setminus \\{e,g^{-1} \\}$\n\n$$| \\frac{p_s(g \\cdot h)}{p(g \\cdot h)}-\\frac{p_s(h)}{p(h)}| \\le \\frac{\\lambda_g}{\\ell(h)} $$ Meaning: this property means that the left multiplication by $g$, almost preserves the proportion of geodesics from a given element $h$ to $e$, for a given direction $[h,hs]$. \n\nQuestion: Are the automatic groups of class $\\mathcal{C}$? \n\nNote that the property of being automatic is independent on the choice of the set of generators.\n\nBonus question: Is the property of being $\\mathcal{C}$, also independent on the choice of the set of generators? \n\nMotivation: the class $\\mathcal{C}$ …",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G),\n      ∃ S T : Finset G, IsMarking S ∧ IsMarking T ∧ Automatic (G := G) ∧\n        PolynomialGrowth S ∧ ¬ InClassC S ∧ InClassC T",
+  "solution": {
+    "problem_id": "mo-249206",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-249206.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:52.617418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:46Z"
+}

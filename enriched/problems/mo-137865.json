@@ -1,0 +1,36 @@
+{
+  "id": "mo-137865",
+  "title": "Estimate term in Ramanujan Lost Notebook (classic analytic number theory)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/137865",
+  "module": "OMAStatements.S_mo_137865",
+  "file": "statements/mo-137865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is the fault of Igor Rivin, who asked about sums of divisor functions. I will put in links eventually. What I would like to know is the size of the right hand side in Ramanujan's formula (381), see original and a rendition FROM HERE in the second jpeg below. The quotes from Ramanujan are in (including some sign corrections) Nicolas and Robin, The Ramanujan Journal, Volume 1, Issue 2, June 1997, pages 119-153, Highly Composite Numbers by Srinivasa Ramanujan.\n\nThe questions are about the surprising size of the thing. For $s = 1/2$, formula 380, as a function of $N$ it is still larger than any power of $\\log N$. Note that the construction \"generalised superior highly composite numbers\" always gives something smaller than any root $N^\\alpha$ for $\\alpha > 0$.\n\nQuestion (A): is there a subinterval of the given $1/2 < s < 1$ for which the right-hand side of (381) has comparable growth to some $(\\log N)^\\beta$ for some $0 < \\beta < \\infty$?\n\nQuestion (B): how do we get down to the really tiny growth for $s=1$, dominant term $\\log \\log N? $ Note that this was later improved in Robin's Criterion.\n\nBetween (330) and (332) we find\n$$ S_s(x) = - s \\sum \\; \\frac{x^{\\rho - s}}{\\rho (\\rho - …",
+  "lean": "theorem main : ∃ a b : ℝ, 1 / 2 ≤ a ∧ a < b ∧ b ≤ 1 ∧\n    ∀ s ∈ Set.Ioo a b, ∃ β : ℝ, 0 < β ∧\n      maxOrder s =Θ[Filter.atTop] fun N : ℕ => Real.log N ^ β",
+  "solution": {
+    "problem_id": "mo-137865",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207459",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:18.529048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:52Z"
+}

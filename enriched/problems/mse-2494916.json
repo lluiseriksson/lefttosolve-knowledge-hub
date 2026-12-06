@@ -1,0 +1,36 @@
+{
+  "id": "mse-2494916",
+  "title": "Consequences of the Classification of Finite Simple Groups",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 26,
+  "points": 42,
+  "ref": "https://math.stackexchange.com/questions/2494916/consequences-of-the-classification-of-finite-simple-groups",
+  "module": "OMAStatements.S_mse_2494916",
+  "file": "statements/mse-2494916.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-2494916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ (g : P) (hg : Equiv.Perm.sign g = 1),\n    ∃ a b : P, Equiv.Perm.sign a = 1 ∧ Equiv.Perm.sign b = 1 ∧\n      a*b*a⁻¹*b⁻¹ = g",
+  "solution": {
+    "problem_id": "mse-2494916",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207457",
+    "points": 42,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:18.766044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:51Z"
+}

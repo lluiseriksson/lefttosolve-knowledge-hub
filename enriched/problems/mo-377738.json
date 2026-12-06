@@ -1,0 +1,37 @@
+{
+  "id": "mo-377738",
+  "title": "The diversity of Riemannian metrics adapted to a given foliation، A Krein Millman view point(2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377738",
+  "module": "OMAStatements.S_mo_377738",
+  "file": "statements/mo-377738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by this answer to the linked question we add a more bounded conditions to this post. This question is asked seperately because the previous one had a complete answer so we did not revise it.\n\nLet $X$ be a Kronecker vector field on the two dimensional torus $\\mathbb{T}^2$. The torus is equiped with the standard metric and the corresponding Hodge operator is denoted by $*$.\n\nLet $K$ be the space of all 1- forms $\\alpha$ of class $C^1$ on $\\mathbb{T}^2$ which satisfy $d\\alpha=0,\\;\\alpha(X)=1$ and $|*\\alpha(X)|\\leq 1$. The later norm is the usual supnorm of the space of functions.\nThen $K$ is a convex $C^1$- closed subset of all $C^1$ 1-forms on $\\mathbb{T}^2$.\n\nIs $K$ a compact subset of the space of 1-forms with respect to $C^1$ topology? If the answer is affirmative. according to the Krein Millman theorem, what is a presise description of its extreme points of $K$?\n\nDoes the topological structure of $K$ depends on chosing the vector field $X$ tangent to our initial Kronecker foliation of torus? Does the topological structure of $K$ depend on the slope of our Kronecker foliation?\n\nMotivation:\n\nA motivation for this question is the following:\n\nIn this post and some other …",
+  "lean": "theorem main : ∀ s : ℝ, Irrational s →\n    IsCompact (admissible s) ∧\n    (TorusForm.coeff '' admissible s).extremePoints ℝ =\n      {(constantForm (coefficients s (-1))).coeff, (constantForm (coefficients s 1)).coeff} ∧\n    Nonempty (↥(admissible s) ≃ₜ ↥(Set.Icc (-1 : ℝ) 1))",
+  "solution": {
+    "problem_id": "mo-377738",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-377738.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:59.814643+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:53Z"
+}

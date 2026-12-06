@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.20196",
+  "title": "Rigidity of symmetric holomorphic functions on infinite-dimensional sequence spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Complex Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.20196",
+  "module": "OMAStatements.S_arxiv_2609_20196",
+  "file": "statements/arxiv-2609.20196.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.20196.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The method has a sharp boundary: a precise obstruction prevents the elementary argument from reaching the finitely many exceptional coordinates of a non-constant point, so unconditional rigidity on general eventually-constant domains remains open. We record the vector-valued corollary and discuss the motivating application to holomorphic cross-sections of the zero-set map, isolating the lifting problem that remains open.\n\nWe study holomorphic functions on permutation-invariant subsets of an infinite-dimensional sequence space that are invariant under all finite permutations of coordinates. Working on domains modeled on the space $\\czero$ of null sequences, we show that permutation symmetry forces the first differential to vanish along every constant tail: the coordinate derivatives agree there and an averaging argument annihilates their common value. This yields rigidity---constancy---on domains of constant sequences, and more generally on any $\\cc$-chain-connected domain on which the differential vanishes on the finitely supported directions. The method has a sharp boundary: a precise obstruction prevents the elementary argument from reaching the finitely many exceptional coordinates of a non-constant point, so unconditional rigidity on general eventually-constant domains remains open. In the other direction, an explicit …",
+  "lean": "theorem main : ∀ (X : Set (ℕ → ℂ)) (f : (ℕ → ℂ) → ℂ)\n    (D : (ℕ → ℂ) → c00 →L[ℂ] ℂ),\n    LocallyBoxOpen X → PermutationInvariant X f → AdmissiblyHolomorphic X f D →\n    ∀ x ∈ X, ∀ c : ℂ, (∃ N : ℕ, ∀ j ≥ N, x j = c) →\n      ∀ i : ℕ, x i = c → D x (coord i) = 0",
+  "solution": {
+    "problem_id": "arxiv-2609.20196",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207410",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:18.597239+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:44:01Z"
+}

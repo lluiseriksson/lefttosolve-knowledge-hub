@@ -1,0 +1,37 @@
+{
+  "id": "mo-301132",
+  "title": "What is a good way to measure how much the geometry of the fibers of a family vary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/301132",
+  "module": "OMAStatements.S_mo_301132",
+  "file": "statements/mo-301132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a moduli problem and $Y\\to X$ be its universal object. For the sake of concreteness, take your favourite moduli problem on curves admitting a fine moduli space $X$ and let $Y$ be its universal curve.\n\nNow consider an isotrivial family in such moduli problem $Z\\to S$, that is such that its image in the moduli space is only a point. \n\nThen the two families, $Y\\to X$ and $Z\\to S$, are somehow the two extremes of some spectrum: on one side a family that varies \"as much as possible\", namely a moduli space, on the other a family that varies \"as little as possible\", namely something that is (almost) a product of a constant object by the basis.\n\nMy question is: what is a good object (geometric invariant, sheaf, or whatever this may be) that measures the complexity of the geometry of a family, locally on the basis—that is, that determines whether the family is more in the \"isotrivial direction\" or more in the \"moduli space\" direction?\n\nI expect this to have appeared in algebraic geometry, in differential geometry, and maybe in topology as well, so it should be something quite natural, of course taking the suitable notion of \"family\" in every instance.",
+  "lean": "theorem main :\n    ∀ (E M P : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [NormedAddCommGroup M] [NormedSpace ℝ M]\n      [NormedAddCommGroup P] [NormedSpace ℝ P]\n      [FiniteDimensional ℝ E] [FiniteDimensional ℝ M] [FiniteDimensional ℝ P],\n    ∀ (c : E → M) (x : E), DifferentiableAt ℝ c x →\n      (∀ m : M, (∀ᶠ y in nhds x, c y = m) →\n        LinearMap.range (fderiv ℝ c x).toLinearMap = ⊥) ∧\n      LinearMap.range (fderiv ℝ (id : M → M) (c x)).toLinearMap = ⊤ ∧\n      (∀ (g : P → E) (p : P), DifferentiableAt ℝ g p → g p = x →\n        LinearMap.range (fderiv ℝ (c ∘ g) p).toLinearMap =\n          (LinearMap.range (fderiv ℝ g p).toLinearMap).map (fderiv ℝ c x).toLinearMap)",
+  "solution": {
+    "problem_id": "mo-301132",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205571",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:19.248523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-74165",
+  "title": "Is a point that is incident to several circles not on the same sphere necessarily singular?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/74165",
+  "module": "OMAStatements.S_mo_74165",
+  "file": "statements/mo-74165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an irreducible polynomial $f \\in R[x,y,z]$, and a point $p$ that is in the zero-set $Z$ of $f$. My question is, given the following properties of $p$, is it necessarily a singular point of $f$. There is a set of (one dimensional) circles, all passing through $p$ and fully contained in $Z$. Moreover, all of these circles, except for a single circle $c$, are fully contained in the same sphere $\\sigma$. In case that it matters, I am only interested in the case where all of the circles that are on $\\sigma$ also have a second point $b$ in common. Intuitively, it seems to me that $a$ has to be singular because of the additional circle $c$. How can I verify or contradict this? \n\nPerhaps one way to answer this is by answering the follow-up question: If the zero set (of an irreducible $f$) contains several circles on the same sphere, all passing through two common points $a,b$, must the sphere be contained in the zero-set? I think that the answer is positive if the number of circles is sufficiently large, at least proportional to the degree of $f$, but I would like to know the answer when the number of circles is at least some (large) constant.\n\nI apologize in advance in case this …",
+  "lean": "theorem main : ∀ (f : MvPolynomial (Fin 3) ℝ), Irreducible f →\n    ∀ (p b center : Point) (radius : ℝ) (circles : Set (Set Point)) (exception : Set Point),\n      b ≠ p → 0 < radius → exception ∈ circles →\n      (circles \\ {exception}).Nontrivial →\n      (∀ c ∈ circles, IsCircle c ∧ p ∈ c ∧ ∀ x ∈ c, eval x f = 0) →\n      (∀ c ∈ circles \\ {exception}, b ∈ c ∧ c ⊆ Sphere center radius) →\n      ¬ exception ⊆ Sphere center radius →\n      ∀ i, eval p (pderiv i f) = 0",
+  "solution": {
+    "problem_id": "mo-74165",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-74165.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:33:12.572889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:44:00Z"
+}

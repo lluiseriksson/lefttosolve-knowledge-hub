@@ -1,0 +1,36 @@
+{
+  "id": "mo-339464",
+  "title": "chromatic class of graphs of order $n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/339464",
+  "module": "OMAStatements.S_mo_339464",
+  "file": "statements/mo-339464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{G}(n)$ be the isomorphism class of simple graphs of order $n$. We say two graphs in $\\mathcal{G}(n)$ are chromatic equivalent if their chromatic polynomials have an equal linear coefficient. The resulting equivalence classes $\\chi(n)$ under this relation are called the chromatic class of order $n$.\n\nI have the following questions :\n\n• What is the cardinality of $\\chi(n)$?\n\n• What are some references to study about $\\chi(n)$?\n\nFor small numbers, the cardinality of $\\chi(n)$ is equal to 1,1,2,5,12,37,121, . . . \nBut except for a first few terms, it is not matching with any sequence in OEIS.\n\nThank you.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (E : Finset (Fin n × Fin n)), E ⊆ possibleEdges n →\n      ∀ k : ℕ, (chromaticPolynomial E).eval (k : ℤ) =\n        (Nat.card ((graph E).Coloring (Fin k)) : ℤ)) ∧\n    (List.range 8).map classCount = [1, 1, 2, 3, 6, 13, 38, 122]",
+  "solution": {
+    "problem_id": "mo-339464",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207407",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:18.274449+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:52Z"
+}

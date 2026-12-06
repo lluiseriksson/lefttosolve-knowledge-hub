@@ -1,0 +1,37 @@
+{
+  "id": "mo-385605",
+  "title": "The optimality of Kalman filtering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385605",
+  "module": "OMAStatements.S_mo_385605",
+  "file": "statements/mo-385605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that the Kalman filter estimates the state of the following system recursively.\n$$x_{k+1}=Ax_k+w_k, \\ \\ w_k \\sim \\mathcal{N}(0,Q)$$\n$$y_k=Cx_k+v_k, \\ \\ v_k \\sim \\mathcal{N}(0,W)$$\n\nIn the case of Gaussian process and measurement noises, suppose $P_k$ is the posterior estimation error covariance matrix of the Kalman filter, $\\tilde{P}_k$ is the estimation error covariance matrix of an arbitrary estimator (maybe nonlinear). Since Kalman filter is an MMSE estimator, we know\n\n$$Trace(\\tilde{P}_k-P_k) \\geq 0$$\n\nNow I wonder whether a more strong conclusion is true, i.e.,\n\n$$\\tilde{P}_k-P_k \\succeq 0$$\n\nwhich means that $\\tilde{P}_k-P_k$ is always positive semi-definite. For an arbitrary linear filter, I know this is true; but I am not sure for an arbitrary nonlinear estimator. Any reference paper is appreciated.",
+  "lean": "theorem main :\n    ∀ (n p : ℕ) (Ω : Type) [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (x : Fin n → Ω → ℝ) (Y : Ω → Fin p → ℝ) (g : Fin n → (Fin p → ℝ) → ℝ),\n      (∀ i, MemLp (x i) 2 P) → Measurable Y → (∀ i, Measurable (g i)) →\n      (∀ i, MemLp (fun ω => g i (Y ω)) 2 P) →\n      ((Matrix.of fun i j => ∫ ω, (x i ω - g i (Y ω)) * (x j ω - g j (Y ω)) ∂P)\n        - (Matrix.of fun i j => ∫ ω,\n            (x i ω - (P[x i | MeasurableSpace.comap Y inferInstance]) ω)\n              * (x j ω - (P[x j | MeasurableSpace.comap Y inferInstance]) ω) ∂P)).PosSemidef",
+  "solution": {
+    "problem_id": "mo-385605",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207439",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:18.572298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:51Z"
+}

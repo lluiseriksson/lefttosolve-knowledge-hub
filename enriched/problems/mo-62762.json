@@ -1,0 +1,36 @@
+{
+  "id": "mo-62762",
+  "title": "\"Strongly finite rings\" or similar term for a condition implying IBN",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/62762",
+  "module": "OMAStatements.S_mo_62762",
+  "file": "statements/mo-62762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While (once again) perusing T.Y. Lam's excellent GTM 189 \"Lectures on Modules and Rings\" I compared the various conditions given that typically imply IBN, e.g. the (left) strong rank condition, stably finite etc. One condition on a ring $R$, even stronger than both of the aforesaid, would be that all the (left) finitely generated free modules over $R$ are cohopfian. For instance, this is clearly the case, and in a strong form, when $R$ is (left) artinian (and hence is not completely without interest; free modules over such rings satisfy just about all the important fundamental properties of vector spaces over skew fields). My question: have such rings been graced with a name, and is the notion left/right independent or not ? (The term \"strongly finite\" or such like, I believe, is used by functional analysts in a different sense.) Thanks in advance for any tips ! Kind regards, Stephan.",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R], LeftCoHopfianForFree R ↔ RightCoHopfianForFree R",
+  "solution": {
+    "problem_id": "mo-62762",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-62762.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:33:10.699703+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:48Z"
+}

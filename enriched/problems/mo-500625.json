@@ -1,0 +1,37 @@
+{
+  "id": "mo-500625",
+  "title": "When is the domain of a closed operator $T: X\\to Y$ Borel, if $X$ and $Y$ are Banach spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500625",
+  "module": "OMAStatements.S_mo_500625",
+  "file": "statements/mo-500625.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Existence of closed operators with arbitrary dense domain of a given Banach space, it is shown by some descriptive set theory results that if $T: D(T)\\subset X\\to X$ is a closed operator on a separable Banach space, then $D(T)$ must be Borel in $X$. As Nate pointed out in response to an older version of this question, it is not essential in that argument that $T$ is an unbounded operator on a fixed Banach space. Suppose now that $T:D(T)\\subset X \\to Y$ is an unbounded operator between two different Banach spaces. How does the answer to this question change as the criterion of separability is relaxed individually for $X$ and/or $Y$? If they do break down, are there reasonable counterexamples involving classical inseparable Banach spaces such as $L^\\infty$?",
+  "lean": "theorem main :\n    PositiveClaim.{u, v} ∧\n      TopologicalSpace.SeparableSpace H ∧\n      ¬ TopologicalSpace.SeparableSpace Y ∧ Counterexample H ∧\n      ¬ TopologicalSpace.SeparableSpace (H × Y) ∧ Counterexample (H × Y)",
+  "solution": {
+    "problem_id": "mo-500625",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-500625.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:33:06.746746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:49Z"
+}

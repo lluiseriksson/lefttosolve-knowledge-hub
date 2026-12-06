@@ -1,0 +1,37 @@
+{
+  "id": "mo-263068",
+  "title": "Pinching of an ODE on a simple Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/263068",
+  "module": "OMAStatements.S_mo_263068",
+  "file": "statements/mo-263068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak g$ be a real simple Lie algebra with the positive definite Killing metric $(\\cdot,\\cdot)$. Let $R\\in Sym^2(\\mathfrak g)$ be a self-adjoint operator $R\\colon \\mathfrak g\\to\\mathfrak g$. Define self-adjoint operator $R^\\#$ as\n$$\n(R^\\#x,x):=\\sum_{i,j}([Re_i,R e_j],x)([e_i,e_j],x),\n$$\nwhere $\\{e_i\\}^{\\dim\\mathfrak g}_{i=1}$ is an orthonormal basis of $\\mathfrak g$. \n\nIn coordinates it can be defined as\n$$\n(R^\\#)^{i j}=c_{mn}^i c_{ps}^j R^{mp}R^{ns},\n$$\nwhere the summation convention is used.\n\nStudying certain metric flows on homogeneous manifolds I came across the following ODE for $R$:\n$$\n\\partial_t R=R^\\#.\n$$\n\nI would like to know the answer to the following question.\n\nQuestion. Assume that at the initial moment the operator $R=R(0)$ is positive, i.e, $(Rx,x)>0$ for all nonzero $x\\in \\mathfrak g$. Solution to the ODE in this case exist only up to some time $t_{max}$ and $\\lim_{t\\to t_{max}}|R(t)|^2=+\\infty$. Is it true that $R(t)$ pinch towards the identity operator $Id$, i.e.,\n$$\n\\lim_{t\\to t_{max}} R(t)/|R(t)|=Id?\n$$\n\nOr one might ask a simpler question: what are scale-static solutions of this equation, i.e., positive operators satisfying\n$$\n\\lambda R=R^\\#\n$$\nfor a …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (c : StructureConstants n), CompactSimple c →\n      ∀ (T : ℝ), 0 < T → ∀ (R : ℝ → Endomorphism n),\n        (∀ t ∈ Set.Ico 0 T, selfAdjoint c (R t)) →\n        positive c (R 0) →\n        (∀ t ∈ Set.Ico 0 T, ∀ a b, HasDerivAt (fun x => R x a b) (sharp c (R t) a b) t) →\n        Tendsto (fun t => ‖R t‖) (𝓝[<] T) atTop →\n        ∀ a b, Tendsto (fun t => R t a b / ‖R t‖) (𝓝[<] T)\n          (𝓝 (if a = b then ‖(1 : Endomorphism n)‖⁻¹ else 0))",
+  "solution": {
+    "problem_id": "mo-263068",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-263068.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:55.579048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:47Z"
+}

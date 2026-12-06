@@ -1,0 +1,36 @@
+{
+  "id": "mo-47118",
+  "title": "Quotients of topological groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/47118",
+  "module": "OMAStatements.S_mo_47118",
+  "file": "statements/mo-47118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The issues that arise when moving from topological groups to topological groupoids are (at least to me) both subtle and interesting. Recently, I was reading a paper of R. Brown and J.P.L. Hardy from 1974 which lists the following as an open problem:\n\nProblem: Find a topological groupoid $G$ and a totally disconnected normal subgroupoid $N$ such that $G\\rightarrow G/N$ (the map of morphism spaces) is not an open map.\n\nOf course, this is not an issue with topological groups and normal subgroups.\n\nHas this problem been settled? It has been a while and seems pretty accessible so I would imagine some progress has been made. If such $G$ and $N$ do exist, are there reasonable conditions we can place on them that do make $G\\rightarrow G/N$ an open map?\n\nI will make a couple of clarifications based on David's comment.\n\nClarification: Totally disconnected in this context is not topological. It means that $N(x,y)=\\emptyset$ when $x\\neq y$ so the components of $N$ (as a groupoid, not a space) are groups. R. Brown talks about these and quotient groupoids (but not topological groupoids) in \"Topology and Groupoids.\"\n\nAs David points out, the problem refers to whether or not the morphism …",
+  "lean": "theorem main :\n    ∃ (Ob Mor : Type) (_ : TopologicalSpace Ob) (_ : TopologicalSpace Mor)\n      (G : TopGroupoid Ob Mor) (N : TDNormalSubgroupoid G),\n      ¬ IsOpenMap (Quot.mk (cosetRel G N))",
+  "solution": {
+    "problem_id": "mo-47118",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207478",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:58Z"
+}

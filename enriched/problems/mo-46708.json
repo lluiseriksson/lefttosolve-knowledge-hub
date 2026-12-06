@@ -1,0 +1,36 @@
+{
+  "id": "mo-46708",
+  "title": "\"sum over labelings\" representations of graph polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/46708",
+  "module": "OMAStatements.S_mo_46708",
+  "file": "statements/mo-46708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-46708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It seems that there's a general way to go from \"recursive\" definition of a graph polynomials to \"subset expansion\" formulas.\n\nFurthermore, polynomials with subset expansion formulas often have a representation as a sum over all possible vertex labelings of some \"local interactions\" model.\n\nFor instance, generating function for Eulerian subgraphs becomes Ising model partition function, generating function of independent sets becomes partition function of the hard-core model and Potts model has both \"sum over labelings\" and \"sum over subgraphs\" representation.\n\n• Are there other interesting examples of graph polynomials with \"sum over labelings\" representation?\n\n• When is it possible to get this representation of a graph polynomial? More specifically, to represent it as a sum over labelings of some quantity that is a product of functions each depending only on the variables corresponding to some edge of the graph. IE, if a graph has edges (1,2),(2,3) the term being summed over has to factor into f(x1,x2)*g(x2,x3)\n\nMotivation: there's a general algorithm to efficiently compute \"sum over labelings\" for functions decomposing over graph or hyper-graph of bounded tree-width, and it's …",
+  "lean": "theorem main :\n    (∀ f : GraphParameter, HasUniformEdgeModel f ↔\n      ∃ q : ℕ, f 1 ⊥ = (q : ℝ) ∧ 0 ≤ f 4 (SimpleGraph.cycleGraph 4) ∧\n        ∀ N : ℕ, ∃ W : Fin q → Fin q → ℝ,\n          (∀ i j, W i j = W j i ∧\n            |W i j| ≤ Real.sqrt (Real.sqrt (f 4 (SimpleGraph.cycleGraph 4)))) ∧\n          ∀ (n : ℕ) (G : SimpleGraph (Fin n)), n ≤ N →\n            |spinValue W G - f n G| ≤ 1 / ((N : ℝ) + 1)) ∧\n    (∀ (n q : ℕ) (v : ℝ) (G : SimpleGraph (Fin n)),\n      randomCluster (q : ℝ) v n G =\n        spinValue (fun i j : Fin q => 1 + (if i = j then v else 0)) G) ∧\n    (∀ q v : ℝ, HasUniformEdgeModel (randomCluster q v) ↔ ∃ m : ℕ, q = (m : ℝ)) ∧\n    (∀ (n : ℕ) (G : SimpleGraph (Fin n)) (w : Edge n → ℝ),\n      matchingSpinValue G w = matchingValue G w)",
+  "solution": {
+    "problem_id": "mo-46708",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207469",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:16.878103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:46Z"
+}

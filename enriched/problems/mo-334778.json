@@ -1,0 +1,36 @@
+{
+  "id": "mo-334778",
+  "title": "Closed form expression for $Tr\\left[ (\\mathbf{DW})^k \\right]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334778",
+  "module": "OMAStatements.S_mo_334778",
+  "file": "statements/mo-334778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the $N \\times N$ diagonal matrices $\\mathbf{D}$ and $\\mathbf{W}$ as defined below\n\n$\n\\begin{split}\n\\mathbf{DW} &=\n\\left[\n \\begin{array}{cccc}\n \\beta_{1} & 0 & \\cdots & 0 \\\\\n 0 & \\beta_{2} & \\cdots & 0\\\\\n \\vdots & \\vdots & \\ddots & \\vdots \\\\\n 0 & 0 & \\cdots & \\beta_{N} \\\\\n \\end{array} \n \\right]\n%\n\\left[\n \\begin{array}{cccc}\n M & \\sum_{m=0}^{M-1}{\\mbox{e}^{-i m \\pi \\theta_{1,2}}} & \\cdots & \\sum_{m=0}^{M-1}{\\mbox{e}^{-i m \\pi \\theta_{1,N}}} \\\\\n \\sum_{m=0}^{M-1}{\\mbox{e}^{-i m \\pi \\theta_{2,1}}} & M & \\cdots & \\sum_{m=0}^{M-1}{\\mbox{e}^{-i m \\pi \\theta_{2,N}}}\\\\\n \\vdots & \\vdots & \\ddots & \\vdots \\\\\n \\sum_{m=0}^{M-1}{\\mbox{e}^{-i m \\pi \\theta_{N,1}}} & \\sum_{m=0}^{M-1}{\\mbox{e}^{-i m \\pi \\theta_{N,2}}} & \\cdots & M \\\\\n \\end{array} \n \\right]\n \\end{split}\n$\n\nwhere $\\theta_{i,j} = \\theta_{j,i}$ and $\\theta_{i,j} = 0$ when $i = j$. \n\nI would like to know if there is a closed form for \n\\begin{equation}\nTr\\left[ (\\mathbf{DW})^k \\right],\n\\end{equation}\nwhere $Tr[.]$ is the matrix trace operator and $k$ is an integer greater than or equal to 1.\n\nSo far I have been able to manually find up to $Tr\\left[ (\\mathbf{DW})^3 \\right]$ but it gets too cumbersome for $k \\geq 4$. But perhaps, …",
+  "lean": "theorem main : ∀ (N M k : ℕ) (β : Fin N → ℂ) (θ : Fin N → Fin N → ℝ),\n    let A := phaseMatrix N M β θ\n    let P := (X : Polynomial ℂ) ^ k %ₘ A.charpoly\n    (A ^ k).trace = ∑ j ∈ Finset.range N, P.coeff j * (A ^ j).trace",
+  "solution": {
+    "problem_id": "mo-334778",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207445",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:17.882526+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:44:02Z"
+}

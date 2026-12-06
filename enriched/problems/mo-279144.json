@@ -1,0 +1,36 @@
+{
+  "id": "mo-279144",
+  "title": "Is -1 a sum of Hermitian squares in associative *-envelopes of formally real Jordan algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279144",
+  "module": "OMAStatements.S_mo_279144",
+  "file": "statements/mo-279144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $J$ be an unital Jordan algebra (over $\\mathbb{R}$) - recall that this means that $J$ is an unital $\\mathbb{R}$-algebra (whose product we denote by $\\bullet$) satisfying $x\\bullet y=y\\bullet x$ and $(x^{\\bullet 2}\\bullet y)\\bullet x=x^{\\bullet 2}\\bullet(y\\bullet x)$ (where $x^{\\bullet 2}=x\\bullet x$) for all $x,y\\in J$. We assume that:\n\n• $J$ is special, i.e. $J\\subset A$ is a $\\mathbb{R}$-vector subspace of some associative unital $\\mathbb{R}$-algebra $A$ such that $x\\bullet y=\\frac{1}{2}(xy+yx)$ for all $x,y\\in J$, where $xy$ denotes the associative product of $x$ and $y$ in $A$, and the units of $A$ and $J$ coincide.\n\n• $A$ as above may be chosen to be a $*$-algebra - that is, a $\\mathbb{C}$-algebra endowed with an involution $*:x\\mapsto x^*$ (i.e. an anti-linear map from $A$ into itself satisfying $(xy)^*=y^*x^*$ and $(x^*)^*=x$ for all $x,y\\in A$) - such that $x^*=x$ for all $x\\in J$. In other words, $J$ is a Jordan subalgebra of the Jordan algebra of the Hermitian (i.e. self-adjoint) elements of $A$.\n\n• $J$ is formally real, i.e. if $x_1,\\ldots,x_n\\in J$ satisfy $x_1^{\\bullet 2}+\\cdots+x_n^{\\bullet 2}=0$, then $x_1=\\cdots=x_n=0$. If $A$ as in (1.-2.) above is …",
+  "lean": "theorem main :\n    ∃ (E : Envelope) (n : ℕ) (x : Fin n → E.A),\n      letI := E.ring\n      letI := E.starRing\n      (∑ i, star (x i) * x i) = -1",
+  "solution": {
+    "problem_id": "mo-279144",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-279144.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:56.829676+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:54Z"
+}

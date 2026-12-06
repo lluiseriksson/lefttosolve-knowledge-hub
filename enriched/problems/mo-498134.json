@@ -1,0 +1,36 @@
+{
+  "id": "mo-498134",
+  "title": "Duality for \"sum of squares\" tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498134",
+  "module": "OMAStatements.S_mo_498134",
+  "file": "statements/mo-498134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a symmetric tensor in $\\left( \\mathbb{R}^d \\right)^{\\otimes n}$ such that the polynomial $$\\sum_{i_1,i_2, \\ldots i_n}T_{i_1i_2 \\ldots i_n} x_{i_1}^2 x_{i_2}^2 \\ldots x_{i_n}^2$$ is a sum of squares polynomial. Clearly, the set of all such tensors form a convex cone, which we call $\\Sigma^n_d$. I want to know if there is any description of the the dual cone of these set of tensors, i.e., $$(\\Sigma^n_d)^* = \\left\\{ Q \\in \\operatorname{Sym}((\\mathbb{R}^d)^{\\otimes n}) \\mid \\langle Q,T\\rangle \\geq 0 \\right\\}$$ where $\\langle Q,T\\rangle = \\sum\\limits_{i_1,i_2, \\ldots i_n}Q_{i_1i_2 \\ldots i_n}T_{i_1i_2 \\ldots i_n}$ is the Euclidean inner product.",
+  "lean": "theorem main :\n    ∀ (d n : ℕ) (q : Exponent d n → ℝ),\n      (∀ t : Exponent d n → ℝ, IsSOS t → 0 ≤ ∑ a, q a * t a) ↔\n        ∀ f : Exponent d n → ℝ, 0 ≤ ∑ a, q a * squareCoeff f (twice a)",
+  "solution": {
+    "problem_id": "mo-498134",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-498134.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:33:05.400857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:53Z"
+}

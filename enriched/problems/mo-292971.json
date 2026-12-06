@@ -1,0 +1,36 @@
+{
+  "id": "mo-292971",
+  "title": "Bounds on the tensor and border rank ratios of tensor unfoldings?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292971",
+  "module": "OMAStatements.S_mo_292971",
+  "file": "statements/mo-292971.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292971.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $T_1 \\in \\mathbb{C}^{d_1 \\times \\cdots \\times d_k}$ as an order-$k$ tensor of the format $(d_1, \\cdots , d_k)$. Now, let $T_2$ be an unfolding of $T_1$ that is obtained by merging $\\mathbb{C}^{d_i}$ and $\\mathbb{C}^{d_j}$ into a single vector space $\\mathbb{C}^{d_id_j}$, i.e. $T_2$ is an order-$(k-1)$ tensor of the format $(d_1, \\cdots , d_id_j, \\cdots , d_k)$, for $i,j \\in [k]$. The question is what are the best general lower and upper bounds on the ratio $\\frac{R(T_1)}{R(T_2)}$, where $R(T_l)$ denotes the tensor rank of $T_l$, $l=1,2$? Same question can also be asked about $\\frac{\\underline{R}(T_1)}{\\underline{R}(T_2)}$, where $\\underline{R}$ denotes the border rank?",
+  "lean": "theorem main : ∀ (m n s : ℕ), 0 < m → 0 < n → ∀ (d : Fin s → ℕ), (∀ j, 0 < d j) →\n    (∀ r : ℕ, Split m n r (atoms d) ⊆ Merged m n r (atoms d) ∧\n      Merged m n r (atoms d) ⊆ Split m n (r * min m n) (atoms d) ∧\n      closure (Split m n r (atoms d)) ⊆ closure (Merged m n r (atoms d)) ∧\n      closure (Merged m n r (atoms d)) ⊆ closure (Split m n (r * min m n) (atoms d))) ∧\n    (∃ T ∈ Split m n 1 (atoms d), T ∉ closure (Merged m n 0 (atoms d))) ∧\n    (∃ T ∈ Merged m n 1 (atoms d), ∀ r < min m n, T ∉ closure (Split m n r (atoms d)))",
+  "solution": {
+    "problem_id": "mo-292971",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207474",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:46Z"
+}

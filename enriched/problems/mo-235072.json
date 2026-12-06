@@ -1,0 +1,37 @@
+{
+  "id": "mo-235072",
+  "title": "Functional equations about Conway's box function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/235072",
+  "module": "OMAStatements.S_mo_235072",
+  "file": "statements/mo-235072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conway's box function is the inverse of Minkowski's question mark function. It maps the dyadic rationals on the unit interval to the rationals using the Stern-Brocot tree (Farey sequence). \nThe question is are there functional equations known about the function, which would allow recursive computation?",
+  "lean": "theorem main :\n    box [] = 1/2 ∧\n    (∀ w, box (false :: w) = box w / (1 + box w)) ∧\n    (∀ w, box (true :: w) = 1 / (2 - box w)) ∧\n    Function.Injective dyadic ∧\n    (∀ n k : ℕ, k < 2^n → ∃ w, dyadic w = ((2*k+1 : ℕ) : ℚ) / 2^(n+1))",
+  "solution": {
+    "problem_id": "mo-235072",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207501",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:56Z"
+}

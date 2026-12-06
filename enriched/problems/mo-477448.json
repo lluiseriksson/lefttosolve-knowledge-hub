@@ -1,0 +1,36 @@
+{
+  "id": "mo-477448",
+  "title": "Embedding of a nilpotent algebraic group in upper triangular matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477448",
+  "module": "OMAStatements.S_mo_477448",
+  "file": "statements/mo-477448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a polynomial group law on $G=\\mathbb{R}^n$ which gives it a structure of a nilpotent algebraic group.\n\n• Is it true that there exists an embedding of $G$ into the group of upper-triangular matrices with $1$-s on the diagonal?\n\n• If the answer to the previous question is \"yes\", is there an algorithm of finding such an embedding explicitly ( having a group law on $G$)?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (groupLaw : Group (Fin n → ℝ)),\n      PolynomialGroupLaw n groupLaw →\n      @Group.IsNilpotent (Fin n → ℝ) groupLaw →\n      ∃ m : ℕ, 0 < m ∧ HasUnitriangularEmbedding n m groupLaw",
+  "solution": {
+    "problem_id": "mo-477448",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207461",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:18.119894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:44:02Z"
+}

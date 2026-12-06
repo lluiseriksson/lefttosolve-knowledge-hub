@@ -1,0 +1,36 @@
+{
+  "id": "mo-477949",
+  "title": "Cluster minimizing sum of cost of clusters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477949",
+  "module": "OMAStatements.S_mo_477949",
+  "file": "statements/mo-477949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a dataset $X,$ having $p$ features, organize the units $x_i \\in X $ into fixed number of clusters $g,$ with fixed cluster size $B.$\n\nClustering policy: minimize the sum of a linear combination of the average of the features inside the clusters.\nThat is $x_i \\in R^p $ we must find $[X_1,X_2,\\ldots,X_g]$ st.:\n$$\\min\\sum_{s \\in {1,\\ldots,g}}\\sum_{x_i \\in X_s}\\sum^p_{j=1}w^T_j\\frac{\\sum^B_{k=1}x_{kj}}{B}$$\nwhere w is the vector of the weight of the linear combination on the averages of the feature inside the clusters.\n\nI'm wondering how to solve such a problem, keeping in mind that my dataset is very big (50k units) and also lots of clusters must be found. In particular:\n$n = 50000, p=3, g=500$.\n\nI tried approaching the problem as suggested here https://www.quora.com/Which-clustering-algorithms-can-be-run-on-a-dataset-of-3-million-samples, so I wrote my implementation of online k-means. However still for a single iterations it takes more than 20 minutes.\n\nWhat is a good approach to the problem?",
+  "lean": "theorem main :\n    ∀ (g B p : ℕ), 0 < B →\n      ∀ (x : Fin (g * B) → Fin p → ℝ) (w : Fin p → ℝ)\n        (e : Fin g × Fin B ≃ Fin (g * B)),\n        cost x w e = ∑ i : Fin (g * B), ∑ j : Fin p, w j * x i j",
+  "solution": {
+    "problem_id": "mo-477949",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207437",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:32:17.645629+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:44:03Z"
+}

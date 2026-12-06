@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.06707",
+  "title": "Real Zeros of SONC Polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.06707",
+  "module": "OMAStatements.S_arxiv_1909_06707",
+  "file": "statements/arxiv-1909.06707.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.06707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In strong contrast to our case, the determination of both $B_{n+1,2d}$ and $B'_{n+1,2d}$ for general $n$ and $d$ is still an open question.\n\nWe provide a complete and explicit characterization of the real zeros of sums of nonnegative circuit (SONC) polynomials, a recent certificate for nonnegative polynomials independent of sums of squares. As a consequence, we derive an exact determination of the number $B''_{n+1,2d}$ for all $n$ and $d$. $B''_{n+1,2d}$ is defined to be the supremum of the number of zeros of all homogeneous $n+1$-variate polynomials of degree $2d$ in the SONC cone. The analogously defined numbers $B_{n+1,2d}$ and $B'_{n+1,2d}$ for the nonnegativity cone and the cone of sums of squares were first introduced and studied by Choi, Lam, and Reznick. In strong contrast to our case, the determination of both $B_{n+1,2d}$ and $B'_{n+1,2d}$ for general $n$ and $d$ is still an open question. Moreover, we initiate the study of the exposed faces of the SONC cone. In particular, we explicitly consider small dimensions and analyze dimension bounds on the exposed faces. When comparing the exposed faces of the SONC cone with those of the nonnegativity cone we observe dimensional differences between them.",
+  "lean": "theorem main :\n    ({x | f1 x = 0} = {![1 / √2, 1 / √2], ![-(1 / √2), -(1 / √2)]} ∧\n      {x | x ≠ 0 ∧ g1 x = 0} =\n        cone {![1, 1 / √2, 1 / √2], ![1, -(1 / √2), -(1 / √2)]}) ∧\n    ({x | f2 x = 0} = {![1, 1], ![1, -1], ![-1, 1], ![-1, -1]} ∧\n      {x | x ≠ 0 ∧ g2 x = 0} =\n        cone {![1, 1, 1], ![1, 1, -1], ![1, -1, 1], ![1, -1, -1], ![0, 0, 1]}) ∧\n    ({x | f3 x = 0} = {![1, 1], ![1, -1], ![-1, 1], ![-1, -1]} ∧\n      {x | x ≠ 0 ∧ g3 x = 0} =\n        cone {![1, 1, 1], ![1, 1, -1], ![1, -1, 1], ![1, -1, -1], ![0, 1, 0], ![0, 0, 1]})",
+  "solution": {
+    "problem_id": "arxiv-1909.06707",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207536",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:44:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-409036",
+  "title": "Compact expression for triples of subsets with total sum zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409036",
+  "module": "OMAStatements.S_mo_409036",
+  "file": "statements/mo-409036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking whether there is any compact way to write the following: Suppose we have an abelian group $G$. For a subset $A\\subset G$ let $S_A$ be the sum of its elements. I want to find the number of triples of $k$-element subsets $(A,B,C)$ with $S_A+S_B+S_C=0$.\n\nThere is an obvious way to do it by just summing over any triple $(x,y,z)\\in G$ with $x+y+z=0$ and writing how many sets have $S_A=x$, $S_B=y$, $S_C=z$ (there are expressions for these counts in the literature), but this does not lead to a nice compact expression, or at least I do not see the simplifications.",
+  "lean": "theorem main :\n    (∀ (G : Type) [AddCommGroup G] [Fintype G] (k : ℕ),\n      Nat.card (Triples G k) = (((generating (G := G)).coeff k) ^ 3).coeff 0) ∧\n    (∀ (G : Type) [AddCommGroup G] [Infinite G] (k : ℕ),\n      Cardinal.mk (Triples G k) = if k = 0 then 1 else Cardinal.mk G)",
+  "solution": {
+    "problem_id": "mo-409036",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207489",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:58Z"
+}

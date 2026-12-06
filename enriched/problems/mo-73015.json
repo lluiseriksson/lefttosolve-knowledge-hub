@@ -1,0 +1,36 @@
+{
+  "id": "mo-73015",
+  "title": "Taylor approximation of a function of a random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/73015",
+  "module": "OMAStatements.S_mo_73015",
+  "file": "statements/mo-73015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a random variable $X$ and a smooth function $g$. We want to calculate the expectation value $\\mathbb{E}(g(X))$. To be able to write down at least an approximate solution, we perform a Taylor expansion $g_T$ of $g$ up to second order around the mean of $X$ and use $\\mathbb{E}(g_T(X))$ as the approximation.\n\nNow, what would be a reasonable estimate of how good this approximation is? Or an estimate that tells me for which $X$ the truncation after second order is justified? \n\nWhereas for a real valued function this is clear, in this case I am looking for an adequate statistical dispersion measure. I have simulation data, so can I could actually calculate the measure and then want to make an appropriate approximation to get an analytical insight into my system.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : Ω → ℝ), MemLp X 3 μ → ∀ (g : ℝ → ℝ), ContDiff ℝ ⊤ g → ∀ M : ℝ,\n    (∀ᵐ ω ∂μ, ∀ t ∈ Set.uIcc (∫ z, X z ∂μ) (X ω), |iteratedDeriv 3 g t| ≤ M) →\n    let m := ∫ z, X z ∂μ\n    |(∫ ω, g (X ω) ∂μ) - (∫ ω, quadraticTaylor g m (X ω) ∂μ)| ≤\n      M / 6 * ∫ ω, |X ω - m| ^ 3 ∂μ",
+  "solution": {
+    "problem_id": "mo-73015",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207504",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:43:56Z"
+}
