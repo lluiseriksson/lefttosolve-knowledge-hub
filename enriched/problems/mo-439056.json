@@ -1,0 +1,36 @@
+{
+  "id": "mo-439056",
+  "title": "What is the analogue of a Block-Cut Tree Decomposition in directed graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/439056",
+  "module": "OMAStatements.S_mo_439056",
+  "file": "statements/mo-439056.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected, undirected graph. We define a block $B$ to be a maximal $2$-connected induced subgraph in $G$. It is easy to see that any two distinct blocks are either disjoint or overlap at a single vertex (called a \"cut-vertex\"). Moreover, it is well known that the blocks of $G$ and their cut vertices form a tree structure.\n\nNow, switch gears and let $G$ be a strongly connected, directed graph. Suppose we define a \"block\" $B$ in this setting to be a maximal $2$-strongly connected induced subgraph in $G$. That is, $B$ is a block in $G$ if it is a maximal subset of vertices in $G$, with the property that for any distinct $s, t\\in B$, there are two disjoint paths from $s$ to $t$ in the induced subgraph on $B$ (note that we can swap the roles of $s$ and $t$, so that two disjoint paths from $t$ to $s$ must also exist in $B$).\n\nMy Question:\nIn this directed setting, do the blocks (and perhaps some equivalent notion of cut-vertices) also admit a tree structure (analogous to the undirected case)? If not, do they at least admit some interesting structure?\n\nIf found, I'd also appreciate any references to the literature on obtaining some sort of block-cut decomposition for …",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [Nonempty V] (G : Digraph V),\n    Std.Irrefl G.Adj → (∀ s t, Relation.ReflTransGen G.Adj s t) →\n    (blockCutGraph G).IsTree",
+  "solution": {
+    "problem_id": "mo-439056",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/20841#proofs/mo-439056.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:44.190468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:08Z"
+}

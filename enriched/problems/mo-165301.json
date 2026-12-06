@@ -1,0 +1,36 @@
+{
+  "id": "mo-165301",
+  "title": "Questions about some finite p-groups of coclass 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/165301",
+  "module": "OMAStatements.S_mo_165301",
+  "file": "statements/mo-165301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two questions about a specific type of finite $p$-groups that i've seen in an interesting work on automorphisms of finite p-groups. \n\nLet $G$ a finite $p$-group of order $p^{n}$ such that:\n\n- $G$ is two generated $p$-group of coclass $2$ and $p \\neq 2$;\n\n- $G$ is not regular, $G$ is not powerful;\n\n- $C_{G}(Z(\\Phi(G)) = \\Phi(G)$;\n\n- $Z_{2}(G) / Z(G) \\cong C_{p} \\times C_{p}$. \n\nFrom these assumptions we have that $cl(G) \\geq p$; $Z(G) \\cong C_{p}$; $Z_{3}(G)/Z_{2}(G)\\cong C_{p}$; $G/Z_{2}(G)$ is of maximal class.\n\nSo if one looks to the upper central series this group is almost a maximal class group except for the quotient $Z_{2}(G)/Z(G)$. \n\nIs it true that $\\Omega_{1}(Z_{2}(G))$ is contained in $\\gamma_{3}(G)$?\n\nIs it true that the Frattini subgroup coincides with $Z_{n-3}(G)$?",
+  "lean": "theorem main : ∀ (p n : ℕ), Nat.Prime p → p ≠ 2 →\n    ∀ (G : Type*) [Group G] [Finite G], Nat.card G = p ^ n →\n    Group.rank G = 2 → Group.nilpotencyClass G + 2 = n →\n    ¬ HallRegularAt p G → ¬ PowerfulAtOddPrime p G →\n    Subgroup.centralizer\n      (((Subgroup.center (frattini G)).map (frattini G).subtype : Subgroup G) : Set G) =\n        frattini G →\n    Nonempty (((Subgroup.upperCentralSeries G 2).map (QuotientGroup.mk' (Subgroup.center G))) ≃*\n      (Multiplicative (ZMod p) × Multiplicative (ZMod p))) →\n    Subgroup.closure {g : G | g ∈ Subgroup.upperCentralSeries G 2 ∧ g ^ p = 1} ≤\n        (⊤ : Subgroup G).lowerCentralSeries 2 ∧\n      frattini G = Subgroup.upperCentralSeries G (n - 3)",
+  "solution": {
+    "problem_id": "mo-165301",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207654",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:06:45.831833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:20Z"
+}

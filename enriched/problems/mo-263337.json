@@ -1,0 +1,36 @@
+{
+  "id": "mo-263337",
+  "title": "First isomorphism theorem for maps between Hilbert modules?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/263337",
+  "module": "OMAStatements.S_mo_263337",
+  "file": "statements/mo-263337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let \n\n• $X$ be a compact Hausdorff topological space,\n\n• $H,K$ be Hilbert modules over the $C^*$-algebra $C(X)$,\n\n• $T:H\\rightarrow K$ be a bounded $C(X)$-linear map such that ran($T$) is a Hilbert module over $C(X)$. \n\nThen is there an analogue of the First Isomorphism Theorem saying that ran($T$) is isomorphic as a Hilbert module to the Hilbert module $H/\\ker T$ over $C(X)$?",
+  "lean": "theorem main : ∀ {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n    {H K : Type*} [NormedAddCommGroup H] [NormedAddCommGroup K]\n    [Module C(X, ℂ) H] [Module C(X, ℂ) K] [Module ℂ H] [Module ℂ K]\n    [CStarModule C(X, ℂ) H] [CStarModule C(X, ℂ) K] [CompleteSpace H] [CompleteSpace K]\n    (T : H →ₗ[C(X, ℂ)] K) (_hT : ∃ C : ℝ, ∀ x, ‖T x‖ ≤ C * ‖x‖)\n    [Module ℂ (LinearMap.range T)] [IsScalarTower ℂ C(X, ℂ) (LinearMap.range T)]\n    [CStarModule C(X, ℂ) (LinearMap.range T)] [CompleteSpace (LinearMap.range T)],\n    ∃ (e : (H ⧸ LinearMap.ker T) ≃ₗ[C(X, ℂ)] LinearMap.range T)\n      (n : NormedAddCommGroup (H ⧸ LinearMap.ker T)),\n      letI := n\n      letI : Module ℂ (H ⧸ LinearMap.ker T) :=\n        Module.compHom _ (algebraMap ℂ C(X, ℂ))\n      ∃ innerStructure : CStarModule C(X, ℂ) (H ⧸ LinearMap.ker T),\n        letI := innerStructure\n        (∀ x : H, (e (Submodule.Quotient.mk x) : K) = T x) ∧\n        (∀ x y, ⟪x, y⟫_C(X, ℂ) = ⟪e x, e y⟫_C(X, ℂ)) ∧\n        Isometry e ∧ @CompleteSpace _ n.toPseudoMetricSpace.toPseudoEMetricSpace.toUniformSpace",
+  "solution": {
+    "problem_id": "mo-263337",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21280#proofs/mo-263337.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T12:00:57.473978+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:03Z"
+}

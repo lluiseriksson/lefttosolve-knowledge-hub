@@ -1,0 +1,37 @@
+{
+  "id": "mo-372590",
+  "title": "Existence theorem for symmetric nondegenerate forms over a ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372590",
+  "module": "OMAStatements.S_mo_372590",
+  "file": "statements/mo-372590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There exists a rich theory for inner product spaces (i.e. vector spaces with a symmetric nondegenerate bilinear form) over fields, and it can be discussed in the context of local rings and free modules. Furthermore, there exists a very nice result using cohomology in a paper of Jardine\n\nhttps://www.uwo.ca/math/faculty/jardine/preprints/preprint-coh-inv.pdf\n\nthat talks about these objects up to isomorphisms and relates it to the absolute Galois group of a field. This has made me wonder if there exists a “criterion” or existence theorem for such structures on a module over a commutative Unitas ring. For instance, if one has a Noetherian algebra over a field of characteristic prime to two and the module of Kahler differentials is finitely generated projective, then when does it have a symmetric nondegenerate bilinear form? Such conditions ensure that its isomorphic to its dual, so when one works with say a smooth variety, its canonical bundle has 2-torsion, does there exists geometric conditions that ensure there exists such a form? Ideally, it would be nice to have a statement that says under certain assumptions that there exists a nondegenerate symmetric bilinear form on a finitely …",
+  "lean": "theorem main : ∀ (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]\n    [Module.Invertible R M],\n    (∃ B : M →ₗ[R] M →ₗ[R] R, (∀ x y, B x y = B y x) ∧ Function.Bijective B) ↔\n      Nonempty (M ⊗[R] M ≃ₗ[R] R)",
+  "solution": {
+    "problem_id": "mo-372590",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21085#proofs/mo-372590.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:00:19.893818+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:28Z"
+}

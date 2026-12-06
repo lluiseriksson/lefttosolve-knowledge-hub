@@ -1,0 +1,37 @@
+{
+  "id": "mo-300462",
+  "title": "On the injective dimension of $A$ as a bimodule",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/300462",
+  "module": "OMAStatements.S_mo_300462",
+  "file": "statements/mo-300462.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300462.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Note: I modified the question and instead of looking at simple modules in the question, I look at all indecomposable modules.)\n\nLet $A$ be a finite dimensional algebra over a field $K$ given by an acyclic quiver with relations and assume for simplicity that it has finite global dimension and the field is algebraically closed. It is well known that the projective dimension of the regular module as a bimodule equals the global dimension of the algebra. But what is the injective dimension of the regular module as a bimodule? It seems noone has studied that.\n\nQuestion:\n\nDo we have that the injective dimension of $A$ as an bimodule is equal to $\\max \\{ projdim(M)+injdim(M) | M$ is an indecomposable right A-module $ \\}$ ?\n\nIf not, do we at least have that the injective dimension of $A$ is bounded by $\\max \\{ projdim(M)+injdim(M) | M$ is an indecomposable right A-module $ \\}$ ?\n\nIt is true for all Nakayama algebras with a linear quiver and at most 6 simple modules, which are altogether 64 algebras (where the value of the injective dimension varies quite alot).\n\n(By the way is the injective dimension of $A$ equal to the projective dimension of $D(A)$ as a bimodule? Im confused about this)",
+  "lean": "theorem main :\n    ∀ (k A : Type u) [Field k] [IsAlgClosed k] [Ring A] [Algebra k A]\n      [Module.Finite k A]\n      [EnoughProjectives (ModuleCat.{u} A)]\n      [EnoughInjectives (ModuleCat.{u} A)]\n      [EnoughProjectives (ModuleCat.{u} Aᵐᵒᵖ)]\n      [EnoughInjectives (ModuleCat.{u} Aᵐᵒᵖ)]\n      [EnoughInjectives (ModuleCat.{u} (TensorProduct k A (MulOpposite A)))],\n      (∃ n : ℕ, ∀ (M : ModuleCat.{u} A), HasProjectiveDimensionLE M n) →\n        IsAcyclicExtQuiver (k := k) (A := A) →\n          injectiveDimension (regularBimodule k A) ≤\n            ⨆ (M : {N : ModuleCat.{u} Aᵐᵒᵖ //\n                Module.Finite k N ∧ IsIndecomposable N}),\n              projectiveDimension M.1 + injectiveDimension M.1",
+  "solution": {
+    "problem_id": "mo-300462",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/23682#proofs/mo-300462.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T12:00:01.313653+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:29Z"
+}

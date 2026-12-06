@@ -1,0 +1,37 @@
+{
+  "id": "mo-361420",
+  "title": "Alternate proof of uniqueness of integral curves to vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361420",
+  "module": "OMAStatements.S_mo_361420",
+  "file": "statements/mo-361420.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361420.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a continuous vector field on an open set $U \\subset \\mathbb{R}^n$ and let $p_0 \\in U$. There are many ways to construct local integral curves of $V$ through $p_0$, i.e. differentiable maps $\\gamma\\colon (-\\epsilon,\\epsilon) \\rightarrow U$ with $\\gamma(0) = p_0$ whose derivatives equal $V$. This is another way of stating the existence of solutions to a system of first order ODE's given an initial value.\n\nIf $V$ is Lipshitz, then such integral curves are unique. Is there a direct way of seeing this, perhaps with a stronger smoothness assumption (e.g. $V$ being $C^{\\infty}$)? The usual proof gives both existence and uniqueness by recasting this as an integral equation and showing that the solution to the integral equation is a fixed point for a contracting map on some appropriate space of functions. This has always seemed a little magical to me, in contrast to some of the more geometric arguments for existence of integral curves (but in contrast to existence, I don't know any other proofs of uniqueness).",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (U : Set (Space n)) (_ : IsOpen U) (V : Space n → Space n)\n      (K : ℝ≥0) (_ : LipschitzOnWith K V U) (ε : ℝ) (_ : 0 < ε)\n      (p : Space n) (_ : p ∈ U) (f g : ℝ → Space n),\n      (∀ t ∈ Ioo (-ε) ε, f t ∈ U ∧ HasDerivAt f (V (f t)) t) →\n      (∀ t ∈ Ioo (-ε) ε, g t ∈ U ∧ HasDerivAt g (V (g t)) t) →\n      f 0 = p → g 0 = p → EqOn f g (Ioo (-ε) ε)",
+  "solution": {
+    "problem_id": "mo-361420",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21282#proofs/mo-361420.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:01:05.71482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:22Z"
+}

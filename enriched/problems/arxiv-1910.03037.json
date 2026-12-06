@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1910.03037",
+  "title": "Non-openness of v-adic Galois representation for A-motives",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1910.03037",
+  "module": "OMAStatements.S_arxiv_1910_03037",
+  "file": "statements/arxiv-1910.03037.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1910.03037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We clarify the rank one case for $A$-motives and show that the image of Galois is open if and only if the virtual dimension is prime to the characteristic of the ground field.\n\nDrinfeld-modules and $A$-motives are the function field analogous of elliptic curves and abelian varieties. For the latter one can construct the $l$-adic Galois representation and can ask if its image is open. For Drinfeld-modules this question was answered by Pink and his coauthors. We clarify the rank one case for $A$-motives and show that the image of Galois is open if and only if the virtual dimension is prime to the characteristic of the ground field.",
+  "lean": "theorem main : ∀ {k : Type*} [Field k] [Finite k], ringChar k ≠ 2 →\n    let squares := (powMonoidHom 2 : kˣ →* kˣ).range\n    let seriesSquares := (powMonoidHom 2 : (PowerSeries k)ˣ →* (PowerSeries k)ˣ).range\n    let reduction := Units.map ((PowerSeries.constantCoeff (R := k)).toMonoidHom)\n    seriesSquares = squares.comap reduction ∧ seriesSquares.index = 2",
+  "solution": {
+    "problem_id": "arxiv-1910.03037",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206705",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T12:06:07.194516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:16:56Z"
+}

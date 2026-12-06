@@ -1,0 +1,36 @@
+{
+  "id": "mo-448440",
+  "title": "proper retract of a limit group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448440",
+  "module": "OMAStatements.S_mo_448440",
+  "file": "statements/mo-448440.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A finitely generated group $G$ is called limit group if, for any finite subset $S\\subset G$, there exists a homomorphism $f:G\\to F$ (where $F$ is a free group of finite rank) so that the restriction of $f$ to $S$ is injective.\n\nLet $H$ be a proper retract of $G$, i.e., a subgroup of $H\\lneq G$ for which there exists a homomorphism $r:G\\to H$ such that $r(h)=h$, for all $h\\in H$.\n\nBy Louder's theorem, there is a function $D(n)$ such that if $F_n \\to L_1 \\to \\cdots \\to L_k$ is a sequence of proper epimorphism of limit groups, where $F_n$ is a free group with $n$-generator, then $k\\leq D(n)$. Let $G$ be a limit group. In particular, take $L_1$ equal to $G$ which is a finitely presented (as a limit group) then there exists an integer $k_G$ such that for every sequence with proper retrctions $G=L_1 \\to G_2 \\to \\cdots \\to G_k$, we have $k\\leq k_G$. If $H$ is a proper retract of a limit group $G$, then is $k_H \\lneq k_G$?",
+  "lean": "theorem main : ∀ (G : Type) [Group G], IsLimitGroup G →\n    BddAbove (retractChainLengths (⊤ : Subgroup G)) →\n    ∀ (H : Subgroup G), H < ⊤ → ∀ (r : G →* H), (∀ h : H, r h = h) →\n      retractChainLength H < retractChainLength (⊤ : Subgroup G)",
+  "solution": {
+    "problem_id": "mo-448440",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20744#proofs/mo-448440.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:16.81716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:18Z"
+}

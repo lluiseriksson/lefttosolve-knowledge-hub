@@ -1,0 +1,37 @@
+{
+  "id": "mo-389546",
+  "title": "When are the 3-colorings of vertex subsets uncorrelated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389546",
+  "module": "OMAStatements.S_mo_389546",
+  "file": "statements/mo-389546.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389546.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,E)$ be a simple, undirected, vertex 3-colourable graph, and call the set of its proper vertex 3-colourings $C$.\n\nFor any subset of vertices, $A\\subset V$, define $C_A$ as the set of distinct assignments of colours to vertices in $A$ that are induced by the 3-colourings in $C$.\n\nSuppose we choose two disjoint subsets of vertices, $A\\subset V$ and $B\\subset V$. We can ask when $C_A$ and $C_B$ are uncorrelated, in the sense that:\n\n$$C_{A\\cup B} \\cong C_A \\times C_B $$\n\nThat is to say, restricting our choice of 3-colourings of $G$ to those that induce one particular 3-colouring of $A$ will still leave us with all of the original possibilities for 3-colourings of $B$ that are listed in $C_B$, and vice versa.\n\n• Does this property have a standard name in the literature?\n\n• Are there any results on sufficient conditions for the 3-colourings of vertex subsets to be uncorrelated in this sense?\n\nI suspect that determining this in general will be hard, but there might be some special cases where simple conditions have been found.\n\nTo give an example of the kind of phenomenon that interests me, in the graph below one subset of vertices has been marked in black, and another in …",
+  "lean": "theorem main :\n    ∀ {V : Type} (G : SimpleGraph V) (A B L S : Set V),\n      A ⊆ L \\ S →\n      B ⊆ Lᶜ \\ S →\n      (∀ ⦃v w⦄, G.Adj v w → v ∉ S → w ∉ S → (v ∈ L ↔ w ∈ L)) →\n      (∀ ⦃v w⦄, G.Adj v w → v ∈ S → w ∉ S) →\n      (∀ v ∈ S, ∃ a b : V, ∀ w, G.Adj v w → w = a ∨ w = b) →\n      ∀ f g : G.Coloring (Fin 3),\n        ∃ h : G.Coloring (Fin 3), Set.EqOn h f A ∧ Set.EqOn h g B",
+  "solution": {
+    "problem_id": "mo-389546",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20755#proofs/mo-389546.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:20.329281+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:16:54Z"
+}

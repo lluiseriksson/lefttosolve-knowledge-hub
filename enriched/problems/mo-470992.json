@@ -1,0 +1,37 @@
+{
+  "id": "mo-470992",
+  "title": "Commutativity of a diagram between complete embeddings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470992",
+  "module": "OMAStatements.S_mo_470992",
+  "file": "statements/mo-470992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathbb{P}_0$, $\\mathbb{P}_1$ and $\\mathbb{P}_2$ are separative posets such that $\\mathbb{P}_2$ projects into $\\mathbb{P}_1$ and $\\mathbb{P}_1$ projects into $\\mathbb{P}_0$, i.e. there are projections of the form $\\pi_{2,1}:\\mathbb{P}_2\\rightarrow\\mathbb{P}_1$ and $\\pi_{1,0}:\\mathbb{P}_1\\rightarrow\\mathbb{P}_0$. For $i\\in\\{0,1,2\\}$, let $\\mathbb{B}_i$ be the boolean completion of $\\mathbb{P}_i$. Using the composition $\\pi_{2,0}:=\\pi_{1,0}\\circ\\pi_{2,1}$, one can define a complete embedding $i$ from $\\mathbb{B}_0$ to $\\mathbb{B}_2$, by setting $$i(p_0)=\\bigvee\\{p_2\\in\\mathbb{P}_2\\mid\\pi_{2,0}(p_2)\\leq p_0\\},$$ for all $p_0\\in\\mathbb{P}_0$. I wonder whether this complete embedding admits some kind of factorization. More specifically, suppose $j:\\mathbb{B}_0\\rightarrow\\mathbb{B}_1$ is an arbitrary complete embedding.\n\nQuestion. Can we find a complete embedding $k:\\mathbb{B}_1\\rightarrow\\mathbb{B}_2$ such that $k\\circ j=i$?\n\nI see the question is very general and the answer could be no, since there are no information on $j$. So I would like to see if the question has a positive answer under the following additional assumptions.\n\nLet $\\dot g_0$ be a $\\mathbb{P}_1$-name such …",
+  "lean": "theorem main : ∃ (p : Fin 3 → Bool) (q : Fin 3 → Fin 3)\n      (j : CompleteLatticeHom (Set Bool) (Set (Fin 3))),\n    Function.Surjective p ∧ Function.Surjective q ∧ Function.Injective j ∧\n    ¬ ∃ k : CompleteLatticeHom (Set (Fin 3)) (Set (Fin 3)),\n      Function.Injective k ∧\n      ∀ S : Set Bool, k (j S) = (p ∘ q) ⁻¹' S",
+  "solution": {
+    "problem_id": "mo-470992",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21183#proofs/mo-470992.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:00:55.896249+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-278530",
+  "title": "Identifying a Banach space-valued functions' integral notion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278530",
+  "module": "OMAStatements.S_mo_278530",
+  "file": "statements/mo-278530.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Teschl's book on Mathematical Methods in Quantum Mechanics (https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf) in section 4.1 a notion of an integral for Banach space-valued functions is introduced. I would like to know if this notion is known under a specific name and how it relates to other notions of integration, especially the Bochner integral. Furthermore, I would like to know what its advantages are (besides that it is easy to define).\n\nOne wants to integrate functions from a compact interval I into a Banach space X.\n\nFirst, simple functions are defined as usual in the Lebesgue theory (i.e. a function that takes only a finite number of values, where each preimage is Borel measurable). The set of simple functions is denoted $S(I, X)$. The integral for such functions is defined as usual. The completion of $S(I, X)$ w.r.t. the sup-norm is called $R(I, X)$, the space of regulated functions. The integral on this space is defined as the unique continuous extension by means of the B.L.T. theorem. An improper integral over the entire real axis is defined as a principal value (in a way that appears rather ugly to me).\n\nApparently, this integral notion has some quite …",
+  "lean": "theorem main : ∀ {α E : Type} [MeasurableSpace α] [NormedAddCommGroup E]\n      [NormedSpace ℝ E] [CompleteSpace E]\n      (μ : Measure α) [IsFiniteMeasure μ]\n      (f : α → E) (s : ℕ → SimpleFunc α E),\n    TendstoUniformly (fun n x => s n x) f atTop →\n    Integrable f μ ∧\n      Tendsto (fun n => (s n).integral μ) atTop (𝓝 (∫ x, f x ∂μ))",
+  "solution": {
+    "problem_id": "mo-278530",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21281#proofs/mo-278530.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:01:04.587048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:02Z"
+}

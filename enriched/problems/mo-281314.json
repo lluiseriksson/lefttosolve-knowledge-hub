@@ -1,0 +1,37 @@
+{
+  "id": "mo-281314",
+  "title": "Finite Flat Group Schemes are Syntomic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281314",
+  "module": "OMAStatements.S_mo_281314",
+  "file": "statements/mo-281314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group scheme which is finite and flat over a base $S$. Then is $G$ always syntomic over $S$, i.e. is $G$ a local complete intersection over $S$?\n\nThis reduces immediately to the case where $S = \\text{Spec} \\ k$, where $k$ is a field (by considering the fibres). Here it is well known to be true for the case where $k$ is perfect. Does it hold in general?",
+  "lean": "theorem main : ∀ {S G : Scheme.{u}} (f : G ⟶ S) [GrpObj (Over.mk f)]\n    [IsFinite f] [Flat f] [LocallyOfFinitePresentation f], IsSyntomic f",
+  "solution": {
+    "problem_id": "mo-281314",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12020#proofs/mo-281314.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:00:18.982825+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:28Z"
+}

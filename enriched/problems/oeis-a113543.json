@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a113543",
+  "title": "A113543: Numbers both squarefree and triangle-free.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 25,
+  "points": 26,
+  "ref": "https://oeis.org/A113543",
+  "module": "OMAStatements.S_oeis_a113543",
+  "file": "statements/oeis-a113543.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a113543.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The cardinality (count, enumeration) of these through n equals n - card{squarefree numbers <= n} - card{trianglefree numbers <= n} + card{numbers <= n which are both square and triangular} = n - card{numbers <= n in A005117} - card{numbers <=n in A112886} + card{numbers <= n in A001110}. \"There is no known polynomial time algorithm for recognizing squarefree integers or for computing the squarefree part of an integer. In fact, this problem may be no easier than the general problem of integer factorization (obviously, if an integer can be factored completely, is squarefree iff it contains no duplicated factors). This problem is an important unsolved problem in number theory\" [Weisstein]. Conjecture: there is no polynomial time algorithm for recognizing numbers which are both squarefree and triangle-free.",
+  "lean": "theorem main : ∀ n : ℕ,\n    countUpTo IsA113543 n =\n      n - countUpTo (fun m : ℕ => Squarefree m) n\n        - countUpTo (fun m : ℕ => TriangleFree m) n\n        + countUpTo SquareTriangular n",
+  "solution": {
+    "problem_id": "oeis-a113543",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205179",
+    "points": 26,
+    "contributors": null,
+    "created_at": "2026-12-06T12:05:22.480119+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:20Z"
+}

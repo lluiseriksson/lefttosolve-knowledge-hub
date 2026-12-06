@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.01466",
+  "title": "On the transmission eigenvalues for scattering by a clamped planar region",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.01466",
+  "module": "OMAStatements.S_arxiv_2502_01466",
+  "file": "statements/arxiv-2502.01466.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.01466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture monotonicity with respect to the measure of the scatterer from our numerical experiments.\n\nIn this paper, we consider a new transmission eigenvalue problem derived from the scattering by a clamped cavity in a thin elastic material. Scattering in a thin elastic material can be modeled by the Kirchhoff--Love infinite plate problem. This results in a biharmonic scattering problem that can be handled by operator splitting. The main novelty of this transmission eigenvalue problem is that it is posed in all of $\\mathbb{R}^2$. This adds analytical and computational difficulties in studying this eigenvalue problem. Here, we prove that the eigenvalues can be recovered from the far field data as well as discreteness of the transmission eigenvalues. We provide some numerical experiments via boundary integral equations to demonstrate the theoretical results. We also conjecture monotonicity with respect to the measure of the scatterer from our numerical experiments.",
+  "lean": "theorem main :\n    ∀ (D₁ D₂ : Set Plane), AnalyticRegion D₁ → AnalyticRegion D₂ →\n      volume D₁ < volume D₂ → ∀ k > 0, IsSubcritical D₂ k → IsSubcritical D₁ k",
+  "solution": {
+    "problem_id": "arxiv-2502.01466",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/21102#proofs/arxiv-2502.01466.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T12:00:47.061584+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:18Z"
+}

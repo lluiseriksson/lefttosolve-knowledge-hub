@@ -1,0 +1,36 @@
+{
+  "id": "mo-204080",
+  "title": "A tensor equation related to an invariant of a diffeomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204080",
+  "module": "OMAStatements.S_mo_204080",
+  "file": "statements/mo-204080.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204080.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an $n$-dimensional differentiable manifold, $f : U\n\\rightarrow V$ a diffeomorphism between open neighbourhoods $U$, $V$\nof $M$ with $f(x)=x$ for some $x \\in U$, and let $R$, $S$, $T$ be\ntensor fields on $M$ of type $(p,q+1)$, $(p,q)$ and $(1,2)$ with $p+q\n\\geq 1$, respectively, such that\n$$\n f^*S\n = S\n$$\nand\n$$\n f^* R - R = \\sum_{i=1}^{p} \\mathrm{C}_{q+1}^{i} (S \\otimes T) - \\sum_{j=1}^{q} \\mathrm{C}^{p+1}_j (S \\otimes T)\n$$\nwhere $\\mathrm{C}^i_j$ denotes the contraction with respect to the\n$i$th contravariant index and the $j$th covariant index and $f^*$\ndenotes the pullback mapping induced by $f$. Suppose also that $f^* R\n- R$ does not vanish at any point of $U$. Does it follow that there\nexists a tensor field, say $Q$, on $M$ such that $f^* Q - Q = T$ on $U$\nor is it possible to describe additional conditions on $S$ which are necessary / sufficient for such a\nconclusion to hold?",
+  "lean": "theorem main : ∃ (f : E →L[ℝ] E) (S : VectorField) (R : OneField) (T : TwoField),\n    Function.Involutive f ∧ f 0 = 0 ∧ ContDiff ℝ ∞ f ∧\n    ContDiff ℝ ∞ S ∧ ContDiff ℝ ∞ R ∧ ContDiff ℝ ∞ T ∧\n    (∀ x, pullVector f S x = S x) ∧ (∀ x a b, T x a b = T x b a) ∧\n    (∀ x a, pullOne f R x a - R x a = T x (S x) a) ∧\n    (∀ x, ∃ a, pullOne f R x a - R x a ≠ 0) ∧\n    ¬ ∃ Q : TwoField, ∀ x a b, pullTwo f Q x a b - Q x a b = T x a b",
+  "solution": {
+    "problem_id": "mo-204080",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20776#proofs/mo-204080.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:29.829075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:11Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-300699",
+  "title": "Growth models with lookahead",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300699",
+  "module": "OMAStatements.S_mo_300699",
+  "file": "statements/mo-300699.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a connected graph $G$ with a connected subgraph $H$, we can consider the uniform distribution on the set of all sequences $H_0, H_1, \\dots, H_r$ where $r = |E(G) \\setminus E(H)|$, $H_0 = H$, $H_r = G$, each $H_i$ ($0 \\leq i \\leq r$) is connected, and for each $0 \\leq i < r$, $H_{i+1}$ is obtained from $H_i$ by adding an edge (and perhaps one new vertex if the added edge has one endpoint not in $H_i$). Is anything known about this sort of growth process? \n\nNote that this is not the same process as the one in which $H_{i+1}$ is obtained from $H_i$ from choosing uniformly at random from among all the edges of $G$ not present in $H_i$ that have at least one endpoint in $H_i$. In the process I'm asking about, some of those edges will be more probable than others -- specifically, the ones that lead to there being more choices further down the road. Hence my (loose) use of the term \"lookahead\".\n\nThis question was inspired by discussions arising from Counting \"connected\" edge orderings (shellings) of the complete graph . Certainly the case in which $G$ is a complete graph and $H$ consists of a single edge is likely to be tractable. \n\nI am especially interested in the case where $G$ …",
+  "lean": "theorem main :\n    ∃ p q : ℝ, p ∈ Set.Icc 0 1 ∧ q ∈ Set.Icc 0 1 ∧ 2*p + 4*q = 1 ∧\n      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 3 ≤ N ∧\n        ∀ G : Finset Edge, seed ∈ G → (orders G).Nonempty → containsSquare G N →\n          ∀ e : Edge, e ≠ seed → touches e seed = true →\n            |firstProbability G e - (if e.2 then p else q)| < ε",
+  "solution": {
+    "problem_id": "mo-300699",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193408",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:05:26.00946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:21Z"
+}

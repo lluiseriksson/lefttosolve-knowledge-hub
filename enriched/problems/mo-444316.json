@@ -1,0 +1,37 @@
+{
+  "id": "mo-444316",
+  "title": "Energy bounds (or the lack thereof) for a functional between almost Hermitian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444316",
+  "module": "OMAStatements.S_mo_444316",
+  "file": "statements/mo-444316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $(M,g,J_M)$ and $(N,h,J_N)$ are two almost Hermitian manifolds. For a differentiable function $f:M\\to N$ define its pseudoholomorphic energy to be\n\n$E_+(f)=\\frac{1}{4}\\int_M |Df+J_N Df J_M|^2dV_g$\n\nThe name comes from the fact that if $E_+(f)=0$ then $f$ is pseudoholomorphic in the sense that $J_N Df=Df J_M$. Many authors (Lichnerowicz is one of the earliest I know of) have considered this energy in the context of $N$ being almost-Kahler ($d\\omega_N=0$) and $M$ being balanced ($d^*\\omega_M=0$) where it differs from the Dirichlet energy $E(f)=\\frac{1}{2}\\int_M|Df|^2dV_g$ by a constant depending on the homotopy class of $f$. The Dirichlet energy is THE energy you need to control when analyzing $f$ to apply various estimates and get compactness/convergence results. I've always wanted to apply $E_+$ in non-Kahler settings. So here is a question.\n\nFind a compact Riemann surface $(\\Sigma,g,J)$, a compact almost Hermitian $(N,h,J_N)$, and a sequence of maps $f_n:\\Sigma\\to N$ such that the $f_n$ are homotopic to each other, $E_+(f_n)$ is bounded but $E(f_n)\\to\\infty$.\n\nNecessarily $N$ must be non-Kahler. In fact $h$ can't be bounded above and below by a Kahler metric, because …",
+  "lean": "theorem main :\n    ∃ (K L m : ℕ) (_ : 1 ≤ m)\n      (S : CompactAlmostHermitian K 2)\n      (N : CompactAlmostHermitian L (2 * m))\n      (f : ℕ → (Fin K → ℝ) → (Fin L → ℝ)),\n      (∀ n, ContDiffOn ℝ ∞ (f n) S.nbhd) ∧\n      (∀ n, Set.MapsTo (f n) S.carrier N.carrier) ∧\n      (∀ n, AreHomotopicOn S.carrier N.carrier (f n) (f 0)) ∧\n      (∃ C : ℝ, ∀ n, pseudoHolomorphicEnergy S N (f n) ≤ C) ∧\n      Filter.Tendsto (fun n => dirichletEnergy S N (f n)) Filter.atTop Filter.atTop",
+  "solution": {
+    "problem_id": "mo-444316",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21199#proofs/mo-444316.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:55.865892+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:17:30Z"
+}
