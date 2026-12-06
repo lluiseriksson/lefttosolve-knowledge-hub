@@ -1,0 +1,36 @@
+{
+  "id": "mo-435903",
+  "title": "any ideas on how to solve matrix equation like this $X A_i Y = B_i$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435903",
+  "module": "OMAStatements.S_mo_435903",
+  "file": "statements/mo-435903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "the objective function is like\n\n$$\\operatorname*{argmin}_{X,Y} = \\sum_i \\|X A_i Y - B_i\\|_F^2$$, and $A_i$ is a diagonal matrix\n\nI've tried gradient-descent, but as it turns out not well, I wonder if there are any closed-form solutions. THX:)",
+  "lean": "theorem main :\n    ∃ (m r s n : ℕ) (A : Fin n → Matrix (Fin r) (Fin r) ℝ)\n      (B : Fin n → Matrix (Fin m) (Fin s) ℝ),\n      (∀ i j k, j ≠ k → A i j k = 0) ∧\n      ¬ ∃ X Y, ∀ X' Y', loss A B X Y ≤ loss A B X' Y'",
+  "solution": {
+    "problem_id": "mo-435903",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206537",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:28Z"
+}

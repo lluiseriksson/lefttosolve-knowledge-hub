@@ -1,0 +1,36 @@
+{
+  "id": "mo-194573",
+  "title": "Elements of order 3 normalizing no non-identity 2-subgroups in Almost Simple Groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/194573",
+  "module": "OMAStatements.S_mo_194573",
+  "file": "statements/mo-194573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is partly motivated by a situation which arises in modular representation theory. A finite group $G$ is said to be almost simple if $G$ has a unique minimal normal subgroup which is a non-Abelian simple group. Such a group $G$ has $S \\leq G \\leq {\\rm Aut}(S)$ for some non-Abelian finite simple group $S$. The question then is whether such an almost simple group $G$ can contain an element $x$ of order $3$ which normalizes no non-identity $2$-subgroup of $G$? Note that if there is such an such an $x,$ then $x$ can lie in no subgroup of $G$ which is cyclic of order $6$, isomorphic to $A_{4}$, or isomorphic to $S_{4}.$ \n\nLater edit: Two simple groups which might be considered \"near misses\" are ${\\rm PSL}(2,9) \\cong A_{6}$ and ${\\rm PSL}(2,27)$. For example, ${\\rm PSL}(2,27)$ has only one maximal subgroup of order divisible by $6,$ which is isomorphic to $A_{4}.$ If we look directly at $A_{6}$, the fact that there is an unusual copy of $A_{5}$ containing the element $(123)(456)$ produces a non-trivial $2$-group normalized by $(123)(456)$ ( though the fact that all elements of order $3$ in ${\\rm PSL}(2,9)$ are conjugate within ${\\rm PGL}(2,9)$ gives a more satisfying …",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G) (_ : Finite G), IsAlmostSimple G ∧\n    ∃ x : G, orderOf x = 3 ∧\n      ∀ P : Subgroup G, IsPGroup 2 P → P ≠ ⊥ → x ∉ Subgroup.normalizer (P : Set G)",
+  "solution": {
+    "problem_id": "mo-194573",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209859",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-331142",
+  "title": "Smallest class of linear algebraic groups that is closed under intersections and contains all reductive groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/331142",
+  "module": "OMAStatements.S_mo_331142",
+  "file": "statements/mo-331142.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331142.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field. Consider a class $C$ of linear algebraic groups over $k$ such that \n\n• every reductive group is in $C$.\n\n• If $H_1 \\hookrightarrow G$, $H_2 \\hookrightarrow G$ such that $H_i, G \\in C$, then $H_1 \\cap H_2 \\in C$.\n\nCan we describe the smallest class satisfying the property? Do any/every solvable group lie in it ?\n\nMotivation: the intersection of two reductive subgroups inside a reductive group may not be reductive.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [IsAlgClosed k],\n      ∃ (i : SL(2, k) →* SL(3, k)) (u : Multiplicative k →* SL(3, k)),\n        (∀ A, i A = block A) ∧\n        (∀ x : k, u (Multiplicative.ofAdd x) = root x) ∧\n        Function.Injective i ∧ Function.Injective u ∧\n        ∀ M : SL(3, k),\n          ((∃ A, i A = M) ∧ (∃ B, upper k * i B * (upper k)⁻¹ = M)) ↔\n            ∃ x, u x = M",
+  "solution": {
+    "problem_id": "mo-331142",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206563",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:33Z"
+}

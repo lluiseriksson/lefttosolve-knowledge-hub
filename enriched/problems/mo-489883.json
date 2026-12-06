@@ -1,0 +1,36 @@
+{
+  "id": "mo-489883",
+  "title": "Did anybody study the endomorphism rings of infinite (co)powers in additive categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489883",
+  "module": "OMAStatements.S_mo_489883",
+  "file": "statements/mo-489883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be an additive category, $M\\in C$. Then the endomorphism ring $R'$ of a finite power $M'$ of $M$ is the corresponding matrix ring over the endomorphism ring $R$ of $M$ itself.\n\nNow let $M'$ be some infinite (co)power of $M$ (that is, the product or coproduct in $C$ of some fixed infinite number of copies of $M$; the question is more or less self-dual). Then $R$ does not 'usually' determine $R'$. However, the universal property of powers definitely gives some knowledge on $R'$; in particular, one can define some operations on $R'$ that correspond to obvious endomorphisms of powers. So, I have a rather vague question: did anybody study endomorphism rings of this sort and (possibly) introduce some formalism for them? I am mostly interested in the case where $C$ is a triangulated category closed with respect to small products and coproducts. Any references or suggestions would be very welcome!",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] [Preadditive C] {ι : Type*} (M : C)\n  [HasProduct (fun _ : ι => M)] [HasCoproduct (fun _ : ι => M)],\n  let P := ∏ᶜ (fun _ : ι => M)\n  let S := ∐ (fun _ : ι => M)\n  ∃ (rows : (P ⟶ P) ≃+ (ι → (P ⟶ M))) (cols : (S ⟶ S) ≃+ (ι → (M ⟶ S))),\n    (∀ a i, rows a i = a ≫ Pi.π (fun _ : ι => M) i) ∧\n    (∀ a i, cols a i = Sigma.ι (fun _ : ι => M) i ≫ a) ∧\n    (∀ a b i, rows (a ≫ b) i = Pi.lift (rows a) ≫ rows b i) ∧\n    (∀ a b i, cols (a ≫ b) i = cols a i ≫ Sigma.desc (cols b))",
+  "solution": {
+    "problem_id": "mo-489883",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206490",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:32Z"
+}

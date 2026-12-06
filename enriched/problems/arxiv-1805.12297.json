@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.12297",
+  "title": "Conormal Varieties on the Cominuscule Grassmannian - II",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.12297",
+  "module": "OMAStatements.S_arxiv_1805_12297",
+  "file": "statements/arxiv-1805.12297.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.12297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by the system of defining equations, we conjecture a type-independent equality, namely $T^*_XX_w=π^{-1}(X_w)\\capμ^{-1}(μ(T^*_XX_w))$.\n\nLet $X_w$ be a Schubert subvariety of a cominuscule Grassmannian $X$, and let $μ:T^*X\\rightarrow\\mathcal N$ be the Springer map from the cotangent bundle of $X$ to the nilpotent cone $\\mathcal N$. In this paper, we construct a resolution of singularities for the conormal variety $T^*_XX_w$ of $X_w$ in $X$. Further, for $X$ the usual or symplectic Grassmannian, we compute a system of equations defining $T^*_XX_w$ as a subvariety of the cotangent bundle $T^*X$ set-theoretically. This also yields a system of defining equations for the corresponding orbital varieties $μ(T^*_XX_w)$. Inspired by the system of defining equations, we conjecture a type-independent equality, namely $T^*_XX_w=π^{-1}(X_w)\\capμ^{-1}(μ(T^*_XX_w))$. The set-theoretic version of this conjecture follows from this work and previous work for any cominuscule Grassmannian of type A, B, or C.",
+  "lean": "theorem main :\n    ∀ {K : Type*} [Field K] [IsAlgClosed K] {n k d : ℕ},\n      k ≤ d → d ≤ n → ∀ (w : Equiv.Perm (Fin n))\n      (U : Submodule K (Fin n → K)), Module.finrank K U = k →\n      let schubert := ∀ i ∈ Finset.Icc 1 n,\n        rankCount w i k ≤ Module.finrank K (U ⊓ coordinateFlag K n i : Submodule K _)\n      let relaxed := ∀ i ∈ Finset.Icc 1 n,\n        rankCount w i d - (d - k) ≤\n          Module.finrank K (U ⊓ coordinateFlag K n i : Submodule K _)\n      (schubert → relaxed) ∧\n        (StrictAntiOn (permutationValue w) (Set.Iio d) → relaxed → schubert)",
+  "solution": {
+    "problem_id": "arxiv-1805.12297",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206473",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:27Z"
+}

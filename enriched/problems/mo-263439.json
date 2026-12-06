@@ -1,0 +1,36 @@
+{
+  "id": "mo-263439",
+  "title": "Compact subgroups of general linear groups over affinoid algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263439",
+  "module": "OMAStatements.S_mo_263439",
+  "file": "statements/mo-263439.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263439.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a finite extension of $\\mathbb{Q}_p$ and let $(A,A^0)$ be a $k$-affinoid algebra, where $A^0$ is the subring of power bounded elements. Suppose given a compact subgroup, L, of $GL_n(A)$, is it true that there exists an element $g \\in GL_n(A)$ such that $gLg^{-1} \\subset GL_n(A^0)$?\n\nThis is true in the (well known) case of $A$ a finite extension of $\\mathbb{Q}_p$. I tried to reproduce the same argument in the general case but I ran into problems at some point. Basically, we want to consider the submodule $T = \\sum_{g \\in L/G} g \\cdot (A^0)^n$, where $G$ is a suitable open subgroup of $L$. In the case of a local field this is easily seen to be an $A^0$-lattice but I am not sure that it also holds for a general affinoid.\n\nAny suggestions will be of great interest to me.",
+  "lean": "theorem main : ∀ (A : Type) [NormedRing A] (S : Submonoid A),\n  IsCompact (S : Set A) → ∃ C : ℝ, ∀ x ∈ S, ∀ n : ℕ, ‖x^n‖ ≤ C",
+  "solution": {
+    "problem_id": "mo-263439",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209855",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.01586",
+  "title": "Spectral Theory of the Nazarov-Sklyanin Lax Operator",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.01586",
+  "module": "OMAStatements.S_arxiv_2211_01586",
+  "file": "statements/arxiv-2211.01586.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.01586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that the ${\\mathcal L}$-eigenfunctions $ψ_λ^s {\\in F[w]}$ {with eigenvalue $[s]$ and constant term} $ψ_λ^s|_{w=0} = j_λ$ are polynomials in the rescaled power sum basis $V_μ w^l$ of $F[w]$ with integer coefficients.\n\nIn their study of Jack polynomials, Nazarov-Sklyanin introduced a remarkable new graded linear operator ${\\mathcal L} \\colon F[w] \\rightarrow F[w]$ where $F$ is the ring of symmetric functions and $w$ is a variable. In this paper, we (1) establish a cyclic decomposition $F[w] \\cong \\bigoplus_λ Z(j_λ, {\\mathcal L})$ into finite-dimensional ${\\mathcal L}$-cyclic subspaces in which Jack polynomials $j_λ$ may be taken as cyclic vectors and (2) prove that the restriction of ${\\mathcal L}$ to each $Z(j_λ, {\\mathcal L})$ has simple spectrum given by the anisotropic contents $[s]$ of the addable corners $s$ of the Young diagram of $λ$. Our proofs of (1) and (2) rely on the commutativity and spectral theorem for the integrable hierarchy associated to ${\\mathcal L}$, both established by Nazarov-Sklyanin. Finally, we conjecture that the ${\\mathcal L}$-eigenfunctions $ψ_λ^s {\\in F[w]}$ {with eigenvalue $[s]$ and constant term} $ψ_λ^s|_{w=0} = j_λ$ are polynomials in the rescaled power sum basis $V_μ w^l$ of $F[w]$ with integer coefficients.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∑ l ∈ Finset.range (n + 1), Fintype.card (Nat.Partition l)) =\n        ∑ la : Nat.Partition n, (addable la).ncard ∧\n      ∑ la : Nat.Partition n, (addable la).ncard =\n        ∑ nu : Nat.Partition (n + 1), (removable nu).ncard",
+  "solution": {
+    "problem_id": "arxiv-2211.01586",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209916",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:21Z"
+}

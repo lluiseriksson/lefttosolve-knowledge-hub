@@ -1,0 +1,36 @@
+{
+  "id": "mo-498751",
+  "title": "On some structure in diophantine approximations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498751",
+  "module": "OMAStatements.S_mo_498751",
+  "file": "statements/mo-498751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider approximating the fraction $\\frac{827}{991}$ with fractions with other denominators.\nDefine the best approximation error $$\\epsilon: \\mapsto \\min_{0<<}\\left| \\frac{}{}−\\frac{827}{991} \\right|,$$\nwhere the minimum is over integers.\n\nThis function $\\epsilon$ is visualized in the plot below.\n\nThe plot shows much structure:\n\n• first, there appear to be a superposition of several continuous curves. Indeed, $\\epsilon(6k+r) = \\epsilon_r(6k+r)$, where $\\epsilon_r$ is continuous and $r=0, 1, 2, 3, 4, 5$. Each of these is a different colour in the plot.\n\n• second, the local minimizers of these curves are: $139,284,423,568,707,852,991,1130,1275,1414,1559,1698,1843,1982$. We\ncan verify that the convergents of $827/991$ are $1,1,6,139,284,991$. Each of these local minimisers are a linear combination of them. For example, $852=3 \\times 284$ and $423 = 139 + 284$.\n\nI have several questions involving understanding this behaviour sufficiently to apply it to other fractions\n(such as $\\frac{610}{987}$, an approximate of Fibonacci’s ratio):\n\n• First, why are there $6$ curves appearing in the plot?\n\n• Second, what is a formula to generate the local minimisers? This seems to somehow be …",
+  "lean": "theorem main :\n    (∀ r : Fin 6, ContinuousOn (branch r) (Set.Ioi 0)) ∧\n    (∀ b : ℕ, 2 ≤ b → err b = branch ⟨b%6,Nat.mod_lt _ (by decide)⟩ b) ∧\n    (∀ b : ℕ, 8 ≤ b → (localMinimum b ↔\n      b%991 ∈ ([0,139,284,423,568,707,852] : List ℕ)))",
+  "solution": {
+    "problem_id": "mo-498751",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208662",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:29Z"
+}

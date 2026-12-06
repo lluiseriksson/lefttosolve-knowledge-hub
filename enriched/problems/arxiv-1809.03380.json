@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.03380",
+  "title": "Optimal Stochastic Vehicle Path Planning Using Covariance Steering",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.03380",
+  "module": "OMAStatements.S_arxiv_1809_03380",
+  "file": "statements/arxiv-1809.03380.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.03380.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, if a path planner can consider the closed-loop evolution of the system uncertainty, it can compute less conservative but still feasible paths.\n\nThis work addresses the problem of vehicle path planning in the presence of obstacles and uncertainties, which is a fundamental problem in robotics. While many path planning algorithms have been proposed for decades, many of them have dealt with only deterministic environments or only open-loop uncertainty, i.e., the uncertainty of the system state is not controlled and, typically, increases with time due to exogenous disturbances, which leads to the design of potentially conservative nominal paths. In order to deal with disturbances and reduce uncertainty, generally, a lower-level feedback controller is used. We conjecture that, if a path planner can consider the closed-loop evolution of the system uncertainty, it can compute less conservative but still feasible paths. To this end, in this work we develop a new approach that is based on optimal covariance steering, which explicitly steers the state covariance for stochastic linear systems with additive noise under non-convex state chance constraints. The proposed framework is verified using simple numerical simulations.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    {n m r s : ℕ} (A : Matrix (Fin n) (Fin r) ℝ) (B : Matrix (Fin n) (Fin m) ℝ)\n    (D : Matrix (Fin n) (Fin s) ℝ) (K : Matrix (Fin m) (Fin n) ℝ)\n    (x₀ : Ω → Fin r → ℝ) (W : Ω → Fin s → ℝ) (μ₀ : Fin r → ℝ) (V : Fin m → ℝ)\n    (hx : Integrable x₀ P) (hw : Integrable W P)\n    (hμ : (∫ ω, x₀ ω ∂P) = μ₀) (hW : (∫ ω, W ω ∂P) = 0) ,\n    let Y := fun ω => A *ᵥ (x₀ ω - μ₀) + D *ᵥ W ω\n    let U := fun ω => V + K *ᵥ Y ω\n    let X := fun ω => A *ᵥ x₀ ω + B *ᵥ U ω + D *ᵥ W ω\n    (∫ ω, X ω ∂P) = A *ᵥ μ₀ + B *ᵥ V ∧\n      ∀ ω, X ω - (∫ ω', X ω' ∂P) = (1 + B * K) *ᵥ Y ω",
+  "solution": {
+    "problem_id": "arxiv-1809.03380",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209924",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:18Z"
+}

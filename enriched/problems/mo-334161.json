@@ -1,0 +1,36 @@
+{
+  "id": "mo-334161",
+  "title": "Queries on distribution of prime divisors by magnitude?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334161",
+  "module": "OMAStatements.S_mo_334161",
+  "file": "statements/mo-334161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Erdos-Kac law state a typical number of magnitude $n$ has $\\log\\log n$ prime factors and we know probability of square free integers is $\\frac{6}{\\pi^2}$.\n\n • What is the probability distribution of square free $(a,b)$ balanced integers $n$ where if $p|n$ and $q|n$ we have $ap<q<bp$? What balancing parameters gets to $\\frac1{O(\\log n)}$ probability?\n\nI would think a typical square free odd number is $(1-\\epsilon,1+\\epsilon)$ balanced for a constant $\\epsilon\\in(0,1)$ with probability close to $\\frac{6}{\\pi^2}$.\n\n • What is the probability distribution of square free $(a,b)$ balanced integers $n$ where we know there is an integer $r|n$ with magnitude $n^{0.25\\pm\\epsilon'}$ where $\\epsilon'\\in(0,0.25)$?",
+  "lean": "theorem main : ∀ a b : ℝ, 0 < a → a < 1 → 1 < b →\n  Tendsto (fun X : ℕ => count (Balanced a b) X * Real.log X / X) atTop (𝓝 1) ∧\n    ∀ ε : ℝ, 0 < ε → ε < 1/4 → bothOrders a b ε",
+  "solution": {
+    "problem_id": "mo-334161",
+    "handle": "artnoage",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209877",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:21Z"
+}

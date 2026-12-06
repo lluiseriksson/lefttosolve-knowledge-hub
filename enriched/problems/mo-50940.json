@@ -1,0 +1,36 @@
+{
+  "id": "mo-50940",
+  "title": "Choosing tau for elliptic curves over the rational numbers with prescribed ramification data",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/50940",
+  "module": "OMAStatements.S_mo_50940",
+  "file": "statements/mo-50940.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-50940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $r>2$ and let $b_1,b_2,\\ldots,b_r$ be in $\\mathbf{P}^1(\\mathbf{Q})$. Let $B$ be the divisor $$B:= \\sum [b_i].$$ We consider this data to be fixed. For $d>1$, we define $\\textrm{Ell}(b_1,b_2,\\ldots,b_r,d)$ as the set of (isomorphism classes of) elliptic curves $E$ over $\\mathbf{Q}$ that admit a finite morphism $f:E\\longrightarrow \\mathbf{P}^1_\\mathbf{Q}$ of degree $d$ which is etale outside $\\{b_1,b_2,\\ldots,b_r\\} \\subset \\mathbf{P}^1(\\mathbf{Q})$. \n\nQuestion 1. Let $E$ be in $\\textrm{Ell}(b_1,b_2,\\ldots,b_r,d)$ and choose a finite morphism $f:E\\longrightarrow \\mathbf{P}^1_\\mathbf{Q}$ of degree $d$ which is etale outside $\\{b_1,b_2,\\ldots,b_r\\} \\subset \\mathbf{P}^1(\\mathbf{Q})$. Let $X$ be the analytification of $E_\\mathbf{C}$. There exists a $\\tau$ in the complex upper half plane such that $X = \\mathbf{C}/\\mathbf{Z}+\\tau\\mathbf{Z}$. Can we choose $\\tau$ (or $q=e^{2\\pi i \\tau}$) using the data $(b_1,b_2,\\ldots,b_r,d,f)$? \n\nQuestion 2. It follows from Faltings's theorem that the set $\\textrm{Ell}(b_1,b_2,\\ldots,b_r,d)$ is finite. Is there a more elementary proof of this? \n\nEDIT: Let me describe how the elliptic curve is given (in the set-up I have in mind).\n\nLet $U$ be an open …",
+  "lean": "theorem main : ∀ a b c : ℚ, a ≠ b → a ≠ c → b ≠ c → (fixedBranchClasses a b c).Finite",
+  "solution": {
+    "problem_id": "mo-50940",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206543",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:30Z"
+}

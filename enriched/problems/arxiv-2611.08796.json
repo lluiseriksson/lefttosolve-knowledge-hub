@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.08796",
+  "title": "Constructing Casimirs for the quantum reflection equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.08796",
+  "module": "OMAStatements.S_arxiv_2611_08796",
+  "file": "statements/arxiv-2611.08796.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.08796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We put forward a conjecture that, adopting a natural ansatz for a quantum deformation of a Casimir of a classical algebra, self-adjointness implies commutativity.\n\nWe explore the quantum reflection equation in the case of a full-dimensional $n\\times n$ matrix $\\mathbb A$. Using the technique of $q$-determinants, we find closed expressions for the quantum Pfaffian (in the case of even $n$) and for new quantum Casimirs that are ratios of special quantum (Sklyanin) minors of $\\mathbb A$. Special attention is paid to the self-adjointness property of the newly constructed Casimirs. We put forward a conjecture that, adopting a natural ansatz for a quantum deformation of a Casimir of a classical algebra, self-adjointness implies commutativity. We also explore the relationship to networks of quantum cluster variables.",
+  "lean": "theorem main : ∀ (n : ℕ) (q s : ℂ), s ^ 2 = q → q ≠ 0 → q ≠ 1 → q ≠ -1 →\n    Algebra.adjoin ℂ {a : Triangular n q s |\n      ∃ (i j : Fin n) (h : i < j), i.val + 1 = j.val ∧ a = entry q s i j h} = ⊤",
+  "solution": {
+    "problem_id": "arxiv-2611.08796",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209755",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:25Z"
+}

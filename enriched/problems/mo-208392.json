@@ -1,0 +1,36 @@
+{
+  "id": "mo-208392",
+  "title": "Root-theoretic formulation of characteristic polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208392",
+  "module": "OMAStatements.S_mo_208392",
+  "file": "statements/mo-208392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a finite dimensional simple Lie algebra of rank $n$ over $\\mathbb{C}$. Let $G$ denote the corresponding simple simply connected algebraic group. By Chevalley's Theorem, $\\mathbb{C}[\\mathfrak{g}]^G$ is a polynomial algebra with generators $P_1,\\cdots, P_n$ of degrees $d_1,\\cdots, d_n$. \n\nEven though the generators $P_i$ are not unique, sometimes there are nice choices. For instance, in type $A$, we can take the coefficient of the characteristic polynomial. Let us denote these invariant polynomials by $c_1,\\cdots, c_n$. \n\nQuestion: Are there analogues of these polynomials for general types? Said differently, can we give a purely root theoretic definition of the $c_i$'s, one which produces an invariant polynomial (of degree $d_i$) for every root system (of rank $n$)? \n\nNote: Of course some choices/variants of the coefficient of characteristic polynomials also give us invariant polynomials in other classical types. But I'm looking for a construction that works uniformly for all types.",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ),\n    A.det = A.charpoly.roots.prod ∧ A.trace = A.charpoly.roots.sum",
+  "solution": {
+    "problem_id": "mo-208392",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209884",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:21Z"
+}

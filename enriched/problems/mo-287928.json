@@ -1,0 +1,36 @@
+{
+  "id": "mo-287928",
+  "title": "Find eigenvalues with given multiplicity in presence of errors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/287928",
+  "module": "OMAStatements.S_mo_287928",
+  "file": "statements/mo-287928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A^0$ a $3 \\times 3$ real symmetric matrix with eigenvalues $\\lambda_1^0 = \\lambda_2^0 \\neq \\lambda_3^0$. Hence, $\\lambda_1^0$ has multiplicity $2$.\n\nIn real-world applications, I will have a perturbed matrix $A=A^0 + \\Delta A $.\n\nHence, I will find 3 different eigenvalues, but, if the errors are \"small\", two of them will be similar: $\\lambda_1 \\simeq \\lambda_2 \\neq \\lambda_3$.\n\nIs it possible to find the \"best\" approximation of the \"original\" eigenvalue $\\lambda_1^0$?\n\nThe first idea I came up was to use the average of $\\lambda_1$ and $\\lambda_2$, but I would like to have a sort of optimality criterion.",
+  "lean": "theorem main : ∀ (A : Matrix (Fin 3) (Fin 3) ℝ) (hA : A.IsHermitian) (σ : Equiv.Perm (Fin 3)),\n    let a := hA.eigenvalues (σ 0)\n    let b := hA.eigenvalues (σ 1)\n    let c := hA.eigenvalues (σ 2)\n    (a-b)^2 ≤ (a-c)^2 → (a-b)^2 ≤ (b-c)^2 →\n      errorSq ![a,b,c] ((a+b)/2) c ![0,0,1] = (a-b)^2/2 ∧\n      ∀ (μ ν : ℝ) (w : Fin 3 → ℝ), (∑ i, w i ^ 2) = 1 →\n        (a-b)^2/2 ≤ errorSq ![a,b,c] μ ν w",
+  "solution": {
+    "problem_id": "mo-287928",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206450",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:32Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-303109",
+  "title": "Davies' definition of elliptic operators in \"Heat Kernels and Spectral Theory\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303109",
+  "module": "OMAStatements.S_mo_303109",
+  "file": "statements/mo-303109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to find my way through Davies' book, and one of the difficult points is his choice of what \"elliptic operator\" means in his text. This is the first time that I encounter some of the concepts in the text, so I apologize if something below if wrong (any mistake is mine, not Davies').\n\nOne begins with a smooth matrix function $x \\mapsto(a_{ij} (x))$ (Davies takes it to be measurable, but I don't need this) that is positive-definite and symmetric, from which one constructs the quadratic form\n\n$$Q(f) = \\int \\limits _U \\sum _{i,j} a_{ij} \\frac {\\partial f} {\\partial x_i} \\frac {\\partial \\bar f} {\\partial x_j}$$\n\nfor $f \\in C_c ^\\infty (U)$ (the smooth compactly-supported functions on the open subset $U \\subset \\mathbb R^n$).\n\nAssume that $\\lambda > 0$ is a continuous function on $U$ and that $a > \\lambda$ (i.e. $a - \\lambda I_n$ is a positive-definite matrix function). Theorem 1.2.6 guarantees that $Q$ is closable on $f \\in C_c ^\\infty (U)$, therefore, according to theorem 1.2.1, there exists a self-adjoint operator $H \\ge 0$ such that\n\n$$Q(f) = \\begin{cases}\n\\langle \\sqrt H f, \\sqrt H f \\rangle, & f \\in \\operatorname{Dom} \\sqrt H \\cap \\overline{ C_c ^\\infty (U) } \\\\\n\\infty, …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (U : Set (Fin n → ℝ))\n        (A : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ),\n      IsOpen U →\n      ContinuousOn A U →\n      (∀ x ∈ U, ∀ v : Fin n → ℝ, v ≠ 0 →\n        0 < ∑ i : Fin n, v i * ((A x).mulVec v) i) →\n      ∀ K : Set (Fin n → ℝ), K ⊆ U → IsCompact K →\n        ∃ c C : ℝ,\n          0 < c ∧ c ≤ C ∧\n            ∀ x ∈ K, ∀ v : Fin n → ℝ,\n              c * (∑ i : Fin n, v i * v i) ≤\n                ∑ i : Fin n, v i * ((A x).mulVec v) i ∧\n              (∑ i : Fin n, v i * ((A x).mulVec v) i) ≤\n                C * (∑ i : Fin n, v i * v i))\n    ∧\n    (∀ (n : ℕ) (U : Set (Fin n → ℝ))\n        (A : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ),\n      IsOpen U →\n      ContinuousOn A U →\n      (∀ K : Set (Fin n → ℝ), K ⊆ U → IsCompact K →\n        ∃ c C : ℝ,\n          0 < c ∧ c ≤ C ∧\n            ∀ x ∈ K, ∀ v : Fin n → ℝ,\n              c * (∑ i : Fin n, v i * v i) ≤\n                ∑ i : Fin n, v i * ((A x).mulVec v) i ∧\n              (∑ i : Fin n, v i * ((A x).mulVec v) i) ≤\n                C * (∑ i : Fin n, v i * v i)) →\n      ∀ x ∈ U, ∀ v : Fin n → ℝ, v ≠ 0 →\n        0 < ∑ i : Fin n, v i * ((A x).mulVec v) i)\n    ∧\n    (∀ (n : ℕ) (U : Set (Fin n → ℝ))\n        (A : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ)\n        (lam : (Fin n → ℝ) → ℝ),\n      IsOpen U →\n      ContinuousOn A U →\n      ContinuousOn lam U →\n      (∀ x ∈ U, 0 < lam x) →\n      (∀ x ∈ U, ∀ v : Fin n → ℝ,\n        lam x * (∑ i : Fin n, v i * v i) ≤\n          ∑ i : Fin n, v i * ((A x).mulVec v) i) →\n      ∀ K : Set (Fin n → ℝ), K ⊆ U → IsCompact K →\n        ∃ c C : ℝ,\n          0 < c ∧ c ≤ C ∧\n            ∀ x ∈ K, ∀ v : Fin n → ℝ,\n              c * (∑ i : Fin n, v i * v i) ≤\n                ∑ i : Fin n, v i * ((A x).mulVec v) i ∧\n              (∑ i : Fin n, v i * ((A x).mulVec v) i) ≤\n                C * (∑ i : Fin n, v i * v i))\n    ∧\n    (ContinuousOn (fun x : ℝ => Matrix.diagonal (fun _ : Fin 1 => x))\n        (Set.Ioo (0 : ℝ) 1) ∧\n      (∀ x ∈ Set.Ioo (0 : ℝ) 1, ∀ v : Fin 1 → ℝ, v ≠ 0 →\n        0 < ∑ i : Fin 1, v i *\n          ((Matrix.diagonal (fun _ : Fin 1 => x)).mulVec v) i) ∧\n      ¬ ∃ c : ℝ,\n        0 < c ∧\n          ∀ x ∈ Set.Ioo (0 : ℝ) 1, ∀ v : Fin 1 → ℝ,\n            c * (∑ i : Fin 1, v i * v i) ≤\n              ∑ i : Fin 1, v i *\n                ((Matrix.diagonal (fun _ : Fin 1 => x)).mulVec v) i)",
+  "solution": {
+    "problem_id": "mo-303109",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206443",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:10Z"
+}

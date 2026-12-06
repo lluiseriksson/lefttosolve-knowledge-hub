@@ -1,0 +1,36 @@
+{
+  "id": "mo-294898",
+  "title": "Graph over unit vectors with adjacent vertices a fixed angle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294898",
+  "module": "OMAStatements.S_mo_294898",
+  "file": "statements/mo-294898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a set of points on the plane you can construct\nunit distance graph\nby taking the points as vertices, and setting two points as adjacent if the distance between the two points is one.\n\nI am curious about something analogous to this on a sphere.\n\nIs there anything known about, for a fixed angle $\\theta$ and dimension $n$, the graph whose vertices are the unit vectors in $\\mathbb{R}^n$ with a pair of vertices adjacent if only if the angle between the two vectors are exactly $\\theta$. I will refer to this as $G(n, \\theta)$.\n\nI am wondering if there are any bounds on the chromatic number of $G(n, \\theta)$? I know for example that it contains $K_{n-1}$ because, if you set $\\alpha = \\sqrt{\\cos{\\theta}}$ and $\\beta = \\sqrt{1-\\cos{\\theta}}$ the vectors\n\n• $(\\alpha, \\beta, 0, 0,\\ldots, 0)$\n\n• $(\\alpha, 0, \\beta, 0, \\ldots, 0)$\n\n• ...\n\n• $(\\alpha, 0, 0, \\ldots, \\beta)$\n\nare all adjacent.\n\nIf you set $n = N^2 + N + 1$ and $\\theta = \\arccos{\\frac{1}{N+1}}$, then you can get $K_n$ by having the dimensions correspond to the points in a projective plane of size $n$, and having the unit vectors correspond to the $n$ lines with $N+1$ non-zero entries each $\\frac{1}{\\sqrt{N+1}}$ for each point …",
+  "lean": "theorem main : ∀ (P L : Type) [Membership P L] [Fintype P] [Fintype L] [ProjectivePlane P L]\n    [∀ (p : P) (l : L), Decidable (p ∈ l)],\n    Fintype.card P = ProjectivePlane.order P L ^ 2 + ProjectivePlane.order P L + 1 ∧\n    Fintype.card L = ProjectivePlane.order P L ^ 2 + ProjectivePlane.order P L + 1 ∧\n    Function.Injective (vec P L) ∧ (∀ l : L, ∑ p, vec P L l p ^ 2 = 1) ∧\n    ∀ l l' : L, l ≠ l' →\n      ∑ p, vec P L l p * vec P L l' p = 1 / ((ProjectivePlane.order P L : ℝ) + 1)",
+  "solution": {
+    "problem_id": "mo-294898",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206399",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:18Z"
+}

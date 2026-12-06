@@ -1,0 +1,36 @@
+{
+  "id": "mo-378574",
+  "title": "Proving that the Riemann zeta function is zero free on Re=1 using the prime number theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378574",
+  "module": "OMAStatements.S_mo_378574",
+  "file": "statements/mo-378574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is $\\frac{-\\zeta'(s)}{\\zeta(s)}+\\frac{-s}{s-1}$ an analytic continuation, holomorphic for $Re\\ s > 0,\\ s\\neq 1$, of $f(s)=s\\int_{1}^{\\infty}\\frac{\\psi(x)-x}{x^{s+1}}\\mathrm{d}x$?\n\nIf so: Let $s_{0}$ such that $Re\\ s_{0} = 1,\\ s_{0}\\neq 1$.\n\nCan I conclude\n\n\\begin{align}\n\\lim_{s\\to s_{0}}(s-s_{0})f(s) = \\lim_{s\\to s_{0}}(s-s_{0})\\left[\\frac{-\\zeta'(s)}{\\zeta(s)}+\\frac{-s}{s-1}\\right]\n\\end{align}\n?\n\nBonus: Under the wrong assumption that $s_{0}$ is a root of order m of the zeta function, I would expect $\\lim_{s\\to s_{0}}(s-s_{0})\\frac{-\\zeta'(s)}{\\zeta(s)} = -m$. The book I'm reading asks me to prove $\\lim_{s\\to s_{0}}(s-s_{0})f(s) = m$ contrary to what I just \"showed\". What am I doing wrong?\n\nWrite $s_{0}=1+it_{0}$. Then combining the above result with the fact that\n\\begin{align}\n\\lim_{\\sigma\\to 1^{+}}(\\sigma - 1)f(\\sigma + it_{0}) = 0,\n\\end{align}\na result obtained using the prime number theorem, results in a contradiction which proves that the prime number theorem implies $\\zeta(1+it)\\neq 0,\\ t\\neq 1$.\n\nThanks a lot in advance!\n\nEdit: Removed the original question as suggested. Also: $s_{0}$ is supposed to be a root of order m, forgot that detail.",
+  "lean": "theorem main : ∀ s : ℂ, 1 ≤ s.re → s ≠ 1 → riemannZeta s ≠ 0",
+  "solution": {
+    "problem_id": "mo-378574",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209881",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:17Z"
+}

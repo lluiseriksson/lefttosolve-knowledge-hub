@@ -1,0 +1,37 @@
+{
+  "id": "mo-283320",
+  "title": "Representation theory of SU(2) as a discrete group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283320",
+  "module": "OMAStatements.S_mo_283320",
+  "file": "statements/mo-283320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The representation theory of the Lie group $SU(2)$ is well understood, easy to describe, and in fact central to the classical theory of representation theory of compact Lie groups. \n\nBut what happens if we ignore the smooth structure and even the topology on $SU(2)$ and simply see it as a discrete group? (I will write $SU(2)^{\\delta}$ for this group in the following.) Three related questions one might ask are the following. \n\n(1) Is there a 2-dimensional representation $SU(2)^{\\delta} \\to SL_2(\\mathbb C)$ that is not conjugate to the inclusion $SU(2)^{\\delta} \\to SU(2) \\subset SL_2(\\mathbb C)$? \n\n(2) Are there conditions on a representation that guarantee that it will be continuous/smooth?\n\n(3) Is it possible to describe the complex irreducible representations of $SU(2)^{\\delta}$?",
+  "lean": "theorem main : ∃ ρ : Matrix.specialUnitaryGroup (Fin 2) ℂ →* Matrix.SpecialLinearGroup (Fin 2) ℂ,\n    Function.Injective ρ ∧\n    ¬ ∃ P : GL (Fin 2) ℂ, ∀ g : Matrix.specialUnitaryGroup (Fin 2) ℂ,\n      ((ρ g : Matrix.SpecialLinearGroup (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =\n        (P : Matrix (Fin 2) (Fin 2) ℂ) * (g : Matrix (Fin 2) (Fin 2) ℂ) *\n          ((P⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ)",
+  "solution": {
+    "problem_id": "mo-283320",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207331",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:18:12Z"
+}
