@@ -1,0 +1,36 @@
+{
+  "id": "mo-74227",
+  "title": "Popular subsets in an intersecting family with a minimality condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/74227",
+  "module": "OMAStatements.S_mo_74227",
+  "file": "statements/mo-74227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following problem came from some joint research with Kevin Ford and Regis de la Breteche. We believe a confirmation of the question presented at the end of this post will allow us to sharpen our results.\n\nWe are considering families $F$ of sets which satisfy three properties. First, each family $F$ is intersecting; that is, for all $A_1, A_2\\in F$, we have that $A_1\\cap A_2$ is non-empty. Second, each family is finite, and each set in $F$ is finite as well, with the maximum cardinality of sets $A\\in F$ called the size of $F$. And third, each $F$ satisfies the following minimality condition: if $A\\in F$ and $A'$ is a proper, non-empty subset of $A$, then the family of sets $F \\cup {A'} \\setminus {A}$ is not intersecting.\n\nIt can be shown quite quickly that if $F$ has size $n$, then $|F|\\le n^n$.\n\nIt is easy to construct a great many such families. If one has a family $F$ of size $n$ and a set $B=\\{ b_1, b_2 , \\dots, b_{n+1} \\}$ that does not intersect any set of $F$, then one can create a new family $F'$ that contains the set $B$ and new sets of the form $A\\cup \\{b_i \\}$, $1\\le i \\le n+1$, where each $b_i$ and each set $A$ is part of at least one set of this type. One can start …",
+  "lean": "theorem main :\n    ∀ (α : Type) [DecidableEq α] (F : Finset (Finset α)), IsIntersecting F → IsMinimal F →\n      ∀ k : ℕ, 1 ≤ k → k ≤ size F →\n        ∃ C : Finset α, C.card = k ∧\n          (F.card : ℝ) / 100 ^ k ≤ ((F.filter (fun A => C ⊆ A)).card : ℝ)",
+  "solution": {
+    "problem_id": "mo-74227",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91795",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:13:02.706954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:55:06Z"
+}

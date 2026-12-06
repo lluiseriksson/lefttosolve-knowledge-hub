@@ -1,0 +1,36 @@
+{
+  "id": "mo-207654",
+  "title": "Four kinds of generalized hypergeometric formulas for $\\pi$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/207654",
+  "module": "OMAStatements.S_mo_207654",
+  "file": "statements/mo-207654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given,\n\n$$\\begin{array}{|c|c|c|c|}\n\\hline\nn&a_n&b_n&c_n\\\\\n\\hline\n1 & 6541681608 & 163096908 & -640320^3\\\\\n\\hline\n2 & 85840 & 4492 & -14112^2\\\\\n\\hline\n3 & 28302 & 1654 & -300^3\\\\\n\\hline\n4 & 48 & 8 & -2^9\\\\\n\\hline\n\\end{array}$$\n\nusing those $a_n,\\, b_n,\\, c_n$, how do we rigorously show that the corresponding four Ramanujan-type pi formulas,\n\n$$\\begin{aligned}\n\\frac{1}{\\pi}&=\\sum_{n=0}^\\infty (-1)^n \\frac{(6n)!}{(3n)!n!^3}\\frac{a_1n+b_1}{(-c_1)^{n+1/2}}\\\\\n\\frac{1}{\\pi}&=\\sum_{n=0}^\\infty (-1)^n \\frac{(4n)!}{n!^4}\\frac{a_2n+b_2}{(-c_2)^{n+1/2}}\\\\\n\\frac{1}{\\pi}&=\\sum_{n=0}^\\infty (-1)^n \\frac{(2n)!(3n)!}{n!^5}\\frac{a_3n+b_3}{(-c_3)^{n+1/2}}\\\\\n\\frac{1}{\\pi}&=\\sum_{n=0}^\\infty (-1)^n \\frac{(2n)!^3}{n!^6}\\frac{a_4n+b_4}{(-c_4)^{n+1/2}}\n\\end{aligned}$$\n\ncan be transformed to,\n\n$$\\pi = \\frac{\\sqrt{-c_1}}{b_1\\Big(\\,_3F_2\\big(\\tfrac{1}{6},\\tfrac{5}{6},\\tfrac{1}{2};1,1;\\frac{1728}{c_1}\\big)+120\\frac{a_1}{b_1\\,c_1} \\,_3F_2\\big(\\tfrac{7}{6},\\tfrac{11}{6},\\tfrac{3}{2};2,2;\\frac{1728}{c_1}\\big) \\Big)}$$\n\n$$\\pi = \\frac{\\sqrt{-c_2}}{b_2\\Big(\\,_3F_2\\big(\\tfrac{1}{4},\\tfrac{3}{4},\\tfrac{1}{2};1,1;\\frac{256}{c_2}\\big)+24\\frac{a_2}{b_2\\,c_2} …",
+  "lean": "theorem main :\n    ∀ i : Fin 4,\n      let r := alpha i\n      let z := scale i / C i\n      HasSum (fun n : ℕ => factorialRatio i n * (1 / C i)^n *\n        (A i * n + B i) / Real.sqrt (-C i))\n        ((B i * hypergeom r (1-r) (1/2) 1 1 z +\n          (A i * (scale i * r * (1-r) * (1/2)) / C i) *\n            hypergeom (r+1) (2-r) (3/2) 2 2 z) / Real.sqrt (-C i))",
+  "solution": {
+    "problem_id": "mo-207654",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207486",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:13:59.789438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:55:03Z"
+}

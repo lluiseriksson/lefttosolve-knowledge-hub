@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1907.09547",
+  "title": "Stochastic algorithms with geometric step decay converge linearly on sharp functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1907.09547",
+  "module": "OMAStatements.S_arxiv_1907_09547",
+  "file": "statements/arxiv-1907.09547.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1907.09547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this work, we ask whether geometric step decay similarly improves stochastic algorithms for the class of sharp nonconvex problems.\n\nStochastic (sub)gradient methods require step size schedule tuning to perform well in practice. Classical tuning strategies decay the step size polynomially and lead to optimal sublinear rates on (strongly) convex problems. An alternative schedule, popular in nonconvex optimization, is called \\emph{geometric step decay} and proceeds by halving the step size after every few epochs. In recent work, geometric step decay was shown to improve exponentially upon classical sublinear rates for the class of \\emph{sharp} convex functions. In this work, we ask whether geometric step decay similarly improves stochastic algorithms for the class of sharp nonconvex problems. Such losses feature in modern statistical recovery problems and lead to a new challenge not present in the convex setting: the region of convergence is local, so one must bound the probability of escape. Our main result shows that for a large class of stochastic, sharp, nonsmooth, and nonconvex problems a geometric step decay schedule endows well-known algorithms with a local linear rate of convergence to global minimizers. This guarantee applies to the stochastic projected subgradient, proximal point, and prox-linear algorithms. As an …",
+  "lean": "theorem main : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℝ)\n    (X U : Set (EuclideanSpace ℝ (Fin n))) (η μ γ m : ℝ),\n    X ⊆ U → Convex ℝ X → IsOpen U →\n    ConvexOn ℝ U (fun x => f x + η / 2 * ‖x‖ ^ 2) →\n    0 < η → 0 < μ → 0 < γ → γ < 2 →\n    (∀ z ∈ X, m ≤ f z) →\n    let S := {z ∈ X | f z = m}\n    S.Nonempty → IsClosed S →\n    (∀ z ∈ X, μ * Metric.infDist z S ≤ f z - m) →\n    ∀ x ∈ X, x ∉ S → Metric.infDist x S ≤ γ * μ / η →\n      ENNReal.ofReal ((1 - γ / 2) * μ) ≤\n        Metric.infEDist 0 {v | ∃ a ∈ weakSubgrad f U η x, ∃ b ∈ normalCone X x, a + b = v}",
+  "solution": {
+    "problem_id": "arxiv-1907.09547",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209461",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:55.740063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:54:55Z"
+}

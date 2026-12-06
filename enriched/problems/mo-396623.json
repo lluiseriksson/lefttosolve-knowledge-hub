@@ -1,0 +1,37 @@
+{
+  "id": "mo-396623",
+  "title": "Nonlinear variation of constants formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396623",
+  "module": "OMAStatements.S_mo_396623",
+  "file": "statements/mo-396623.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396623.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we wish to solve $x'(t)=f(x(t))+g(x(t)), \\; x(0)=x_0\\in X,$ where $X$ is an infinite dimensional Banach space and $f , g : X \\rightarrow X $ are two nonlinear functions. Furthermore, suppose we know how to solve the unperturbed system $y'(t)=f(y(t)),\\; y(0)=y_0$, let's say that $y(t)=\\phi(y_0,t)$, for some function $\\phi$ of $t$ and $y_0$. In the case where $\\dim X<\\infty,$ one can express the solution $x(t)$ in term of $\\phi$ via the so called nonlinear variation of constants formula (due to V. M. Alekseev, (1961). \"An estimate for the perturbations of the solutions of ordinary differential equations\" Vestnik Moskov Un. Ser, 1, 28-36).\n\nIs there an analogous formula to variation of parameters in the case $\\dim X=+\\infty$ ?",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      (f g : E → E) (φ : E × ℝ → E) (D : E × ℝ → (E × ℝ →L[ℝ] E))\n      (x : ℝ → E) (t : ℝ),\n      (∀ y, φ (y, 0) = y) →\n      (∀ p, HasFDerivAt φ (D p) p) →\n      (∀ y s, D (y, s) (0, 1) = D (y, s) (f y, 0)) →\n      (∀ s ∈ Set.uIcc 0 t, HasDerivAt x (f (x s) + g (x s)) s) →\n      IntervalIntegrable (fun s => D (x s, t - s) (g (x s), 0)) volume 0 t →\n      x t = φ (x 0, t) + ∫ s in 0..t, D (x s, t - s) (g (x s), 0)",
+  "solution": {
+    "problem_id": "mo-396623",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209485",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:55.400788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:54:56Z"
+}

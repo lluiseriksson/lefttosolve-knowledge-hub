@@ -1,0 +1,36 @@
+{
+  "id": "mo-217798",
+  "title": "What is the relation (if any) between Clifford algebras and Azumaya algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/217798",
+  "module": "OMAStatements.S_mo_217798",
+  "file": "statements/mo-217798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose the base field is $\\mathbb{C}$ and the Clifford algebra is the classical one (i.e. associated to a quadratic form in $n$ variables). It seems that there are relations between Clifford algebras and Azumaya algebras? \n\nI guess this from an indirect source, that is, the results of Kuznetsov on derived categories of quadrics and Caldararu's result on twisted derived categories . A quick search shows that when $n=3$, Clifford algebra is also an Azumaya algebra (see the paper \"On the Clifford algebra of a binary cubic form\" for example). However, is there any result about the general case?",
+  "lean": "theorem main :\n    (∀ (V : Type u) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n      (Q : QuadraticForm ℂ V),\n      (IsAzumaya ℂ (CliffordAlgebra Q) ↔\n        (QuadraticMap.associated Q).SeparatingLeft ∧ Even (Module.finrank ℂ V)) ∧\n      ((QuadraticMap.associated Q).SeparatingLeft →\n        IsAzumaya (Subring.center (CliffordAlgebra Q)) (CliffordAlgebra Q) ∧\n        (IsAzumaya ℂ (CliffordAlgebra.even Q) ↔\n          Module.finrank ℂ V = 0 ∨ Odd (Module.finrank ℂ V)) ∧\n        (Even (Module.finrank ℂ V) →\n          Nonempty (CliffordAlgebra Q ≃ₐ[ℂ]\n            Matrix (Fin (2 ^ (Module.finrank ℂ V / 2)))\n              (Fin (2 ^ (Module.finrank ℂ V / 2))) ℂ) ∧\n          (2 ≤ Module.finrank ℂ V →\n            Nonempty (CliffordAlgebra.even Q ≃ₐ[ℂ]\n              Matrix (Fin (2 ^ (Module.finrank ℂ V / 2 - 1)))\n                (Fin (2 ^ (Module.finrank ℂ V / 2 - 1))) ℂ ×\n              Matrix (Fin (2 ^ (Module.finrank ℂ V / 2 - 1)))\n                (Fin (2 ^ (Module.finrank ℂ V / 2 - 1))) ℂ))) ∧\n        (Odd (Module.finrank ℂ V) →\n          Nonempty (CliffordAlgebra Q ≃ₐ[ℂ]\n            Matrix (Fin (2 ^ (Module.finrank ℂ V / 2)))\n              (Fin (2 ^ (Module.finrank ℂ V / 2))) ℂ ×\n            Matrix (Fin (2 ^ (Module.finrank ℂ V / 2)))\n              (Fin (2 ^ (Module.finrank ℂ V / 2))) ℂ) ∧\n          Nonempty (Subalgebra.center ℂ (CliffordAlgebra Q) ≃ₐ[ℂ] ℂ × ℂ) ∧\n          Nonempty (CliffordAlgebra.even Q ≃ₐ[ℂ]\n            Matrix (Fin (2 ^ (Module.finrank ℂ V / 2)))\n              (Fin (2 ^ (Module.finrank ℂ V / 2))) ℂ))))",
+  "solution": {
+    "problem_id": "mo-217798",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209521",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:55.35832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:54:57Z"
+}

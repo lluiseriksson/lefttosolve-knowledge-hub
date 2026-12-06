@@ -1,0 +1,37 @@
+{
+  "id": "mo-140950",
+  "title": "Null sets in PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/140950",
+  "module": "OMAStatements.S_mo_140950",
+  "file": "statements/mo-140950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the weak formulation: find $u \\in L^2(0,T;V)$ with $u' \\in L^2(0,T;V')$ such that for all $v \\in L^2(0,T;V)$,\n$$\\langle u'(t), v(t) \\rangle_{V',V} + \\langle Au(t), v(t) \\rangle_{V',V} = \\langle f(t), v(t) \\rangle_{V',V}$$\nholds for almost every $t \\in [0,T].$ Here $A:V \\to V'$ is some operator (eg. Laplacian).\n\nPresumably the null set on which this equation doesn't hold is the same for every $v.$ What would happen in the null set is different for every $v$? How would the theory change? \n\nI have never seen null sets being discussed, except for one line in Zeidler where he says the null sets are the same. A similar question was asked here: https://math.stackexchange.com/questions/418693/need-explanation-of-passage-about-lebesgue-bochner-space",
+  "lean": "theorem main :\n    ∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]\n      (T : ℝ) (R : ℝ → (V →L[ℝ] ℝ)),\n      let μ := volume.restrict (Set.Icc 0 T)\n      (SeparableSpace V ∨ AEStronglyMeasurable R μ) →\n      ((∀ v : ℝ → V, MemLp v 2 μ → ∀ᵐ t ∂μ, R t (v t) = 0) ↔\n        ∃ N : Set ℝ, MeasurableSet N ∧ μ N = 0 ∧ ∀ t ∉ N, ∀ v : V, R t v = 0)",
+  "solution": {
+    "problem_id": "mo-140950",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208151",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:14:06.038536+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:54:59Z"
+}

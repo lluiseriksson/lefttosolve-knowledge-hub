@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a046160",
+  "title": "A046160: Bends of spheres in Soddy's bowl of integers which are tangent to the unit sphere and a single 2-sphere.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 40,
+  "points": 41,
+  "ref": "https://oeis.org/A046160",
+  "module": "OMAStatements.S_oeis_a046160",
+  "file": "statements/oeis-a046160.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a046160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Martin Fuller, Mar 28 2026: Apart from the first term, the definition corresponds to Fig 2 in Soddy's paper, and to this text opposite the figure: \"successive rings I, 3 ; II, 6, 5 ; III, 11, 9, 9 ; IV, 18, 15, 14, 15 ; V, 27, 23, 21, 21, 23 ; VI, 38, 33, 30, 29, 30, 33 and so on.\" The list of all bends in the bowl is given by A045506. The smallest number in A045506 not in A046159 or A046160 is 8; this sphere is not shown in Fig 2 but would be tangent to (5,3,3,-1), outside the displayed spheres, each side of the equator. Conjecture: the list of bends of all spheres not in the plane is A049636 \"Congruent to 0 or 2 mod 3, but not equal to 0 or 3.\"",
+  "lean": "theorem main : ∀ b : ℤ, occursOffPlane b ↔\n    0 < b ∧ b ≠ 3 ∧ (b % 3 = 0 ∨ b % 3 = 2)",
+  "solution": {
+    "problem_id": "oeis-a046160",
+    "handle": "AdamOl135",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165546",
+    "points": 41,
+    "contributors": null,
+    "created_at": "2026-12-06T14:14:00.465955+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a046160.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ b : ℤ, 0 < b → b ≠ 3 → (b%3=0 ∨ b%3=2) →\n    ∃ (w : List (Fin 5)) (i : Fin 5), 3*(w.length:ℤ) ≤ 4*(b+1)+9 ∧ columnAfter bends w i = b"
+    },
+    {
+      "id": "oeis-a046160.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ (w : List (Fin 5)) (i : Fin 5), columnAfter weightedHeights w i = 0 →\n    3 < columnAfter bends w i → columnAfter bends w i % 4 = 3 →\n    ∃ (v : List (Fin 5)) (j : Fin 5), 3*(v.length:ℤ) ≤ 4*(columnAfter bends w i+1)+9 ∧\n      columnAfter"
+    }
+  ],
+  "enriched_utc": "2026-12-06T14:55:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-234514",
+  "title": "A new theorem in projective geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/234514",
+  "module": "OMAStatements.S_mo_234514",
+  "file": "statements/mo-234514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question: I am looking for a proof of problem as following:\n\nIntroduction: When I research a theorem as following:\n\nTheorem 1: Let $ABC$ be a triangle, let $(S)$ be a circumconic of $ABC$, let $P$ be a point on the plane. Let the lines $AP, BP, CP$ meet the conic again at $A', B', C'$. Let $D$ be a point on the polar of point $P$ with respect to $(S)$ or $D$ lies on the conic $(S)$. Let $A_0= DA' \\cap BC$, $B_0= DB' \\cap AC$; $C_0= DC' \\cap AB$. Then $A_0, B_0, C_0$ are collinear. Further more four points $A_0, B_0, C_0, P$ are collinear if only if $D$ lie on the conic.\n\n1-Nguyen Ngoc Giang, A proof of Dao theorem, Global Journal of Advanced Research on Classical and Modern Geometries, ISSN: 2284-5569, Vol.4, (2015), Issue 2, page 102-105\n\nI found a nice result adding to configuration of theorem 1 as following: \n\nProblem: In the case D lies on the conic $(S)$. Let $AP$ meets $BC$ at $P_a$. Let the line through $D$ and parallel to $AP$, this line meets $BC$ at $D_a$. Let $D'_a$ on the ray $DD_a$ such that $\\frac{\\overline{DD_a}}{\\overline{DD'_a}}=\\frac{\\overline{A'P_a}}{\\overline{A'P}}$. Define $D'_b, D'_c$ cyclically. Then seven points $A_0, B_0, C_0, D'_a, D'_b, D'_c$ and $P$ …",
+  "lean": "theorem main :\n    ∀ (P D : Point) (u v w : ℝ),\n      P 0 + P 1 + P 2 = 1 → D 0 + D 1 + D 2 = 1 →\n      u ≠ 0 → v ≠ 0 → w ≠ 0 → quad 0 1 2 u v w D = 0 →\n      ∀ (W : ∀ i, SideConstruction P D i),\n        (∀ i, quad 0 1 2 u v w (second P i (W i).a) = 0) →\n        let constructed := fun X : Point ↦ X = P ∨\n          ∃ i, X = sideIntersection D (second P i (W i).a) (W i).t ∨ X = (W i).shifted\n        ∀ M N, constructed M → constructed N → det 0 1 2 P M N = 0",
+  "solution": {
+    "problem_id": "mo-234514",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21533#proofs/mo-234514.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:17.111518+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:55:08Z"
+}
