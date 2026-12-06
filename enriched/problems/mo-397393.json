@@ -1,0 +1,37 @@
+{
+  "id": "mo-397393",
+  "title": "Number of involutions in finite reductive groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/397393",
+  "module": "OMAStatements.S_mo_397393",
+  "file": "statements/mo-397393.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397393.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected split reductive group over $\\mathbb{Z}$. Let $n$ be a positive integer. Let $i_n(q)$ be the number of elements of $G(\\mathbb{F}_q)$ satisfying $x^n=1$.\n\nQuestion: Is there a \"nice\" case-free formula for $i_n(q)$? Is it always a polynomial in $q$?\n\nThe \"best hope\" is a formula akin to Steinberg's formula for the number of elements of $G(\\mathbb{F}_q)$ (cf. Section 7.3 of these notes). Can this best hope be realised?\n\nFor instance, suppose $n=2$. Then we are considering the number of involutions in finite reductive groups. A case by case analysis shows that there exists polynomials $P, R\\in \\mathbb{Z}[t]$ such that $i_2(q)=P(q)$ for all even $q$ and $i_2(q)=R(q)$ for all odd $q$, cf. this paper. However, I do not know a case-free proof of this fact. Nor do I know a case free expression for these polynomials.\n\nRemark 1. If it helps, we can assume that the characteristic is large enough.\n\nRemark 2. Aforementioned result of Steinberg amounts to giving an expression for $|\\mathrm{Hom}(\\mathbb{Z}, G(\\mathbb{F}_q)|$. The above question asks for an expression for $|\\mathrm{Hom}(\\mathbb{Z}/n, G(\\mathbb{F}_q)|$.",
+  "lean": "theorem main :\n    ¬ ∃ (P : Polynomial ℝ) (N : ℕ),\n      ∀ (K : Type) [Field K] [Fintype K],\n        N < ringChar K →\n        (Nat.card {A : Matrix.SpecialLinearGroup (Fin 2) K // A ^ 3 = 1} : ℝ) =\n          P.eval (Fintype.card K : ℝ)",
+  "solution": {
+    "problem_id": "mo-397393",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205154",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:03.387442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:17Z"
+}

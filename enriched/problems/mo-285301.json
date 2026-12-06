@@ -1,0 +1,37 @@
+{
+  "id": "mo-285301",
+  "title": "maximum independent set in d-regular graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/285301",
+  "module": "OMAStatements.S_mo_285301",
+  "file": "statements/mo-285301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anyone know whether the maximum independent set problem is NP-hard in triangle free d-regular graphs and if it's NP-hard for all d larger than some threshold t? Can anyone provide a reference also?",
+  "lean": "theorem main : ∀ (n t a : ℕ) (G : Fin n → Finset (Fin n)),\n    SimpleTriangleFree G → (∀ v, (G v).card ≤ 3) → IsIndependenceNumber G a →\n    SimpleTriangleFree (neighbors t G) ∧\n    (∀ x, ((neighbors t G) x).card = t+3) ∧\n    Fintype.card (Output t G) =\n      (t+1)*n + Fintype.card (Hole t G) * (2*(t+3)+1) ∧\n    IsIndependenceNumber (neighbors t G) ((t+1)*a + Fintype.card (Hole t G)*(t+3))",
+  "solution": {
+    "problem_id": "mo-285301",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17513#proofs/mo-285301.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:01:41.435135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:10Z"
+}

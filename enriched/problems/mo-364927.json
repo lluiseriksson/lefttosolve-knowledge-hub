@@ -1,0 +1,37 @@
+{
+  "id": "mo-364927",
+  "title": "Characterization of algebraic integers providing a prime ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364927",
+  "module": "OMAStatements.S_mo_364927",
+  "file": "statements/mo-364927.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha$ be an algebraic integer and let $\\mathcal{O}_{\\mathbb{Q}(\\alpha)}$ be the ring of integers of $\\mathbb{Q}(\\alpha)$.\n\nQuestion: How to characterize an algebraic integer $\\alpha$ such that $\\alpha \\mathcal{O}_{\\mathbb{Q}(\\alpha)}$ is a prime ideal of $\\mathcal{O}_{\\mathbb{Q}(\\alpha)}$?\n\nExample: if $\\alpha \\in \\mathbb{Z}$, then $\\mathcal{O}_{\\mathbb{Q}(\\alpha)} = \\mathbb{Z}$, so that $\\alpha \\mathcal{O}_{\\mathbb{Q}(\\alpha)}$ is a prime ideal iff $\\alpha$ is a prime number (up to a sign).",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K] (a : 𝓞 K),\n    (Ideal.span ({a} : Set (𝓞 K))).IsPrime ↔\n      a = 0 ∨ ∃ P : Ideal (𝓞 K), P.IsPrime ∧ P ≠ ⊥ ∧ a ∈ P ∧\n        (Algebra.norm ℤ a).natAbs = Ideal.absNorm P",
+  "solution": {
+    "problem_id": "mo-364927",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184188",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:12:57Z"
+}

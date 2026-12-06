@@ -1,0 +1,36 @@
+{
+  "id": "mo-506763",
+  "title": "Conditions for continuity: eigenfunctions of the Dirichlet Laplacian divided by a function approaching 0 on the boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506763",
+  "module": "OMAStatements.S_mo_506763",
+  "file": "statements/mo-506763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\eta_1, \\eta_2, \\dots$ are the eigenfunctions of the Dirichlet Laplacian on a Lipschitz domain $\\Omega$. For fixed $J$ and for some function $\\phi \\in C_0(\\overline{\\Omega})$, I would like $\\frac{\\eta_j}{\\phi}$ to be continuous on $\\Omega$ for $j \\leq J$. Furthermore, defining $f = \\frac{\\eta_j}{\\phi}$ on the interior of $\\Omega$, and $f_j(y_0) = \\lim_{y \\to y_0}\\frac{\\eta_j(y)}{\\phi(y)}$ for $y_0 \\in \\partial \\Omega$, I would like $f$ to be continuous on $\\overline{\\Omega}$. My question is: what conditions are sufficient (and perhaps also necessary) on $\\phi$ for $f_j$ to be continuous on $\\overline{\\Omega}$ for all $j \\leq J$?\n\nIf we set $\\phi = \\eta_1$, then this is clearly true for some domains where we know the eigenfunctions explicitly, such as circular and rectangular domains in $\\mathbb{R}^2$. What might also be critically relevant are $C^1$ bounds on the eigenfunctions of the Laplacian. I'm aware of the Hassell-Tao bounds that give bounds on the $L^2(\\partial \\Omega)$ norm of the derivative of the eigenfunctions in terms of the eigenvalues, but this doesn't quite give the conditions I need.",
+  "lean": "theorem main : ∀ {X : Type*} [MetricSpace X] {Ω : Set X}, IsOpen Ω → Ωᶜ.Nonempty →\n    ∀ {J : ℕ} (η : Fin J → X → ℝ), (∀ j, ContinuousOn (η j) (closure Ω)) →\n    (∀ j x, x ∈ frontier Ω → η j x = 0) →\n    (∃ φ, Admissible Ω η φ) ∧ ∀ φ, Admissible Ω η φ → ∀ j, ∃ f : X → ℝ,\n      ContinuousOn f (closure Ω) ∧ (∀ x ∈ Ω, f x = η j x / φ x) ∧\n      ∀ x ∈ frontier Ω, f x = 0 ∧ Tendsto (fun y => η j y / φ y) (𝓝[Ω] x) (𝓝 (f x))",
+  "solution": {
+    "problem_id": "mo-506763",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205859",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:10.196931+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:12:59Z"
+}

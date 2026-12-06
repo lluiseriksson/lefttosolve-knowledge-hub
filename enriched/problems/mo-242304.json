@@ -1,0 +1,37 @@
+{
+  "id": "mo-242304",
+  "title": "Enumerating a class of polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242304",
+  "module": "OMAStatements.S_mo_242304",
+  "file": "statements/mo-242304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How many equivalence classes of $\\Bbb F_2[x,y]$ polynomials with $x$ degree $n_x$ and $y$ degree $n_y$ are there such that each $y^i$ coefficient (polynomial in $\\Bbb Z[x]$) is distinct and $x^i$ coefficient (polynomial in $\\Bbb Z[y]$) is distinct?\n\nTwo polynomials are equivalent if there is a member of $S_{n_x+1}\\times S_{n_y+1}$ changes permutes coefficient of one polynomial to other.\n\n Is there a way to give the standard basis for these polynomials (are these a vector space in any sense)?\n\n Consider $0/1$ as integers how are these classes organized under $GL_{n_x}(\\Bbb R)\\times GL_{n_y}(\\Bbb R)$ action (muliply coefficient matrix on left and right)?\n\nIs there a $c>0$ such that if $n_y>n_x^c$ then there is no such polynomial for large enough $n_x$, $n_y$?",
+  "lean": "theorem main : ∀ (m n : ℕ) (M : Fin m → Fin n → Bool),\n    Function.Injective M → Function.Injective (fun j i => M i j) →\n      m ≤ 2^n ∧ n ≤ 2^m",
+  "solution": {
+    "problem_id": "mo-242304",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170687",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:03.140793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:18Z"
+}

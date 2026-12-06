@@ -1,0 +1,36 @@
+{
+  "id": "mo-260502",
+  "title": "Reading off the Fourier coefficients whether a function is everywhere locally bounded except for finitely many points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260502",
+  "module": "OMAStatements.S_mo_260502",
+  "file": "statements/mo-260502.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we consider an $L^2$-function\n\n$f:[0,1]\\rightarrow \\mathbb{R}_{\\ge 0}$.\n\nHow does the property \"$f$ is a.e. bounded by a rational function\" translate in terms of the Fourier coefficients?\n\nI should say: I don't really care about whether there is a rational function all too specifically. I just want to ensure that my function is everywhere locally bounded except for finitely many points, and some growth control at these exceptional points - e.g. in the form of a rational function; but other types of growth estimates would also be welcome, e.g. anything like knowing a bound of the shape\n\n$f \\le \\frac{1}{x-\\frac{1}{2}}$ or $f \\le -\\log(x)$\n\nwould be great.",
+  "lean": "theorem main : ∀ c : ℤ → ℂ, Summable (fun n => ‖c n‖) →\n    (∀ x : ℝ, ‖∑' n : ℤ, c n * Complex.exp (((2 * Real.pi * (n : ℝ) * x : ℝ) : ℂ) * Complex.I)‖\n      ≤ ∑' n : ℤ, ‖c n‖) ∧\n    (∀ f : ℝ → ℂ, (∀ᵐ x ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ), f x = ∑' n : ℤ, c n * Complex.exp (((2 * Real.pi * (n : ℝ) * x : ℝ) : ℂ) * Complex.I)) →\n      ∀ᵐ x ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ), ‖f x‖ ≤ ∑' n : ℤ, ‖c n‖)",
+  "solution": {
+    "problem_id": "mo-260502",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202825",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:09.046173+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:04Z"
+}

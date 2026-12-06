@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.03065",
+  "title": "Mathematical research with GPT-5: a Malliavin-Stein experiment",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.03065",
+  "module": "OMAStatements.S_arxiv_2509_03065",
+  "file": "statements/arxiv-2509.03065.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.03065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To the best of our knowledge, the derivation of such quantitative rates had remained an open problem, in the sense that it had never been addressed in the existing literature.\n\nOn August 20, 2025, GPT-5 was reported to have solved an open problem in convex optimization. Motivated by this episode, we conducted a controlled experiment in the Malliavin--Stein framework for central limit theorems. Our objective was to assess whether GPT-5 could go beyond known results by extending a \\emph{qualitative} fourth-moment theorem to a \\emph{quantitative} formulation with explicit convergence rates, both in the Gaussian and in the Poisson settings. To the best of our knowledge, the derivation of such quantitative rates had remained an open problem, in the sense that it had never been addressed in the existing literature. The present paper documents this experiment, presents the results obtained, and discusses their broader implications.",
+  "lean": "theorem main : ∃ α : ℝ,\n    ∫ n, S α n ^ 2 ∂(poissonMeasure 1) = 1 ∧\n    ∫ n, S α n ^ 4 ∂(poissonMeasure 1) = 3 ∧\n    ∫ n, S α n ^ 3 ∂(poissonMeasure 1) ≠ 0",
+  "solution": {
+    "problem_id": "arxiv-2509.03065",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205850",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:03.263838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:18Z"
+}

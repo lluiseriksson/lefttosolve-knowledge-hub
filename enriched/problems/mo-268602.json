@@ -1,0 +1,36 @@
+{
+  "id": "mo-268602",
+  "title": "\"Monomorphicness\" of a natural morphism induced by a monoidal functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/268602",
+  "module": "OMAStatements.S_mo_268602",
+  "file": "statements/mo-268602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathcal{C},\\otimes,I_\\mathcal{C})$ and $(\\mathcal{D},\\otimes,I_\\mathcal{D})$ be left-closed monoidal categories with internal-hom denoted by $[X,Y]$ and $F:\\mathcal{C}\\to\\mathcal{D}$ be a monoidal functor. \n\nIt is straightforward to see that there are morphisms $\\phi:F([X,Y])\\to [F(X),F(Y)]$ in $\\mathcal{D}$, which are natural in $X$ and $Y$. What are sufficient conditions on $F$ (or possibly the categories in question) to ensure that $\\phi$ is a monomorphism for all $X,Y$ in $\\mathcal{C}$?\n\nAs a motivating example, observe the case where $\\mathcal{C}$ is a Cartesian closed category of topological spaces and $F:\\mathcal{C}\\to\\mathbf{Set}$ is the forgetful functor.",
+  "lean": "theorem main : ∀ {C : Type uC} {D : Type uD} [Category.{vC} C] [Category.{vD} D]\n    [MonoidalCategory C] [MonoidalCategory D] [MonoidalClosed C] [MonoidalClosed D]\n    (F : C ⥤ D) [F.Monoidal] [F.Faithful],\n      IsSeparator (𝟙_ D) →\n      (∀ A : C, Function.Surjective (fun p : 𝟙_ C ⟶ A => ε F ≫ F.map p)) →\n      ∀ X Y : C, Mono (comparison F X Y)",
+  "solution": {
+    "problem_id": "mo-268602",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204732",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.758571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:19Z"
+}

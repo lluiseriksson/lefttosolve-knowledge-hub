@@ -1,0 +1,36 @@
+{
+  "id": "mo-322505",
+  "title": "Bayesian methods in online setting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322505",
+  "module": "OMAStatements.S_mo_322505",
+  "file": "statements/mo-322505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine the following (very concrete) model: We have a series of random variables $x_k$ with values in $\\lbrace 0, 1\\rbrace$. We assume $x_k \\mid p_k \\sim \\operatorname{Alt}(p_k),$ where $p_0 \\sim R(0,1)$ has uniform distribution on interval $[0,1]$ and $p_k$ for $k>0$ is defined as $p_k = \\sigma(\\operatorname{logit}(p_{k-1}) + \\varepsilon_k),$ where $\\varepsilon_k \\sim \\mathcal{N}(0,1)$ are normally distributed independent errors and $\\sigma, \\operatorname{logit}$ are the logistic resp. logit functions. \n\nWe observe only $x_0, \\dots, x_n$ and the goal is to get the posterior distribution of $p_n$. Now it is quite straightforward to write down the prior and likelihood of this model, thus we have the unnormalized posterior from which we can sample using some MCMC algorithm. \n\nNow the problem is that in my case (and I guess in many other general cases) I get the observations in real time / online and I would like to have this distribution for each incoming observation (and I would like to have it fast). Is there some method to that can do this efficiently for example by reusing some previously calculated samples? \n\nNaive approach would be for example this: Imagine I want 1000 …",
+  "lean": "theorem main :\n    (∀ b : Bool, ∀ x y d : ℝ, 0 ≤ d → |x-y| ≤ d →\n      0 < likelihood b x ∧ likelihood b x ≤ 1 ∧\n      likelihood b x ≤ Real.exp d*likelihood b y ∧\n      likelihood b y ≤ Real.exp d*likelihood b x) ∧\n    (∀ (u z z' : ℕ → ℝ) (obs : ℕ → Bool) (δ : ℝ), 0 ≤ δ → |z 0-z' 0| ≤ δ →\n      (∀ t, z (t+1)=z t+u t) → (∀ t, |z' (t+1)-(z' t+u t)| ≤ δ) →\n      (∀ n, |z n-z' n| ≤ δ*((n:ℝ)+1)) ∧\n      (∀ n, pathWeight obs z n ≤ Real.exp (accumulatedError δ n)*pathWeight obs z' n ∧\n        pathWeight obs z' n ≤ Real.exp (accumulatedError δ n)*pathWeight obs z n)) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (a b f g : Ω → ℝ) (h ε : ℝ),\n      1 ≤ h → Integrable a μ → Integrable b μ →\n      Integrable (fun ω => a ω*f ω) μ → Integrable (fun ω => b ω*f ω) μ →\n      Integrable (fun ω => b ω*g ω) μ →\n      (∀ᵐ ω ∂μ, 0 ≤ a ω ∧ 0 ≤ b ω ∧ a ω ≤ h*b ω ∧ b ω ≤ h*a ω) →\n      (∀ᵐ ω ∂μ, 0 ≤ f ω ∧ f ω ≤ 1 ∧ 0 ≤ g ω ∧ g ω ≤ 1 ∧ |f ω-g ω| ≤ ε) →\n      0 < (∫ ω, a ω ∂μ) →\n      0 < (∫ ω, b ω ∂μ) ∧\n      |posteriorMean μ a f-posteriorMean μ b g| ≤ ε+(h-1)/(h+1)) ∧\n    (∀ retained lost x y overflow : ℝ, 0 < retained → 0 ≤ lost → lost ≤ overflow →\n      0 ≤ x → x ≤ retained → 0 ≤ y → y ≤ lost →\n      |(x+y)/(retained+lost)-x/retained| ≤ overflow/(retained+overflow))",
+  "solution": {
+    "problem_id": "mo-322505",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179245#proofs/mo-322505.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:14.434955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:12Z"
+}

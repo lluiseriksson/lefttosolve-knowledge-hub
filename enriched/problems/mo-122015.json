@@ -1,0 +1,37 @@
+{
+  "id": "mo-122015",
+  "title": "On the group actions on Hurwitz surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/122015",
+  "module": "OMAStatements.S_mo_122015",
+  "file": "statements/mo-122015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-122015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a Hurwitz surface, $G=\\text{Aut}(C)$ and $N$ is a proper normal subgroup of $G$. Is there a simple argument (without using of classification theorems) for the fact that $N$ acts on $C$ freely?\n\nI found this fact here see Section 3.",
+  "lean": "theorem main :\n    ∀ {G C : Type} [Group G] [MulAction G C], HurwitzMonodromy G C →\n      ∀ (N : Subgroup G) [N.Normal], N ≠ ⊤ →\n        ∀ (x : C) (g : G), g ∈ N → g • x = x → g = 1",
+  "solution": {
+    "problem_id": "mo-122015",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205966",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.173413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:08Z"
+}

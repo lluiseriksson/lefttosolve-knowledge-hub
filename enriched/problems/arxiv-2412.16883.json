@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.16883",
+  "title": "MCMC-Net: Accelerating Markov Chain Monte Carlo with Neural Networks for Inverse Problems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.16883",
+  "module": "OMAStatements.S_arxiv_2412_16883",
+  "file": "statements/arxiv-2412.16883.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.16883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the method can be applied to any problem with a sufficiently expensive likelihood function.\n\nIn many computational problems, using the Markov Chain Monte Carlo (MCMC) can be prohibitively time-consuming. We propose MCMC-Net, a simple yet efficient way to accelerate MCMC via neural networks. The key idea of our approach is to substitute the true likelihood function of the MCMC method with a neural operator based surrogate. We extensively evaluate the accuracy and speedup of our method on three different PDE-based inverse problems where likelihood computations are computationally expensive, namely electrical impedance tomography, diffuse optical tomography, and quantitative photoacoustic tomography. MCMC-Net performs similar to the classical likelihood counterpart but with a significant speedup. We conjecture that the method can be applied to any problem with a sufficiently expensive likelihood function. We also analyze MCMC-Net in a theoretical setting for the different use cases. We prove a universal approximation theorem-type result to show that the proposed network can approximate the mapping resulting from forward model evaluations to a desired accuracy. Furthermore, we establish convergence of the surrogate posterior to the true posterior under Hellinger distance.",
+  "lean": "theorem main : ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]\n    (d : ℕ) (y : EuclideanSpace ℝ (Fin d))\n    (G : X → EuclideanSpace ℝ (Fin d)) (Gε : ℝ → X → EuclideanSpace ℝ (Fin d)),\n    Measurable G → (∀ ε, Measurable (Gε ε)) →\n    (∀ ε > 0, eLpNorm (Gε ε - G) 2 μ ≤ ENNReal.ofReal ε) →\n    Tendsto (fun ε => hellinger μ y G (Gε ε)) (𝓝[>] (0 : ℝ)) (𝓝 0)",
+  "solution": {
+    "problem_id": "arxiv-2412.16883",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205931",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.199028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-450690",
+  "title": "Differential entropy of random Gibbs measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450690",
+  "module": "OMAStatements.S_mo_450690",
+  "file": "statements/mo-450690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a question I have been wondering about for a while, which I have thus far not been able to resolve. The problem revolves around random Gibbs measures. I am not very well-versed in the more theoretical side of probability theory, so I apologize for any messy terminology.\n\nLet $S$ be a finite set. Let $w$ be a vector of $m$ real numbers taking values in a set $E$, and let $J(x \\mid w)$ be a non-negative function linear in $w$, assigning a value to each $x \\in S$. Finally, let $\\lambda \\geq 0$ be a constant. We define for each $w$ and $\\lambda$ a Gibbs measure on $S$ as\n\n$$\n\\pi_\\lambda(x \\mid w) = \\frac{e^{-\\lambda J(x, w)}}{\\sum_{y \\in S} e^{-\\lambda J(y, w)}} = \\frac{e^{-\\lambda J(x, w)}}{Z_\\lambda(w)},\n$$\n\nwhere $Z_\\lambda(w) = \\sum_{y \\in S} e^{-\\lambda J(x, w)}$.\n\nNow suppose that $w$ is not fixed, but is a random variable $W$ sampled from some density $\\mu$. Then $\\pi_\\lambda(x \\mid W)$ is a random Gibbs measure. We can then define the joint density of $x$ and $W$:\n\n$$\n\\pi_\\lambda(x, w) = \\pi_\\lambda(x \\mid w)\\mu(w).\n$$\n\nI want to know what happens to the differential entropy of the joint random variables $(X, W)$:\n\n$$\nH_\\mu(\\pi_\\lambda) = -\\int_E\\sum_{x \\in S} …",
+  "lean": "theorem main : ∀ (S : Type) [Fintype S] [Nonempty S] (m : ℕ) (a : S → Fin m → ℝ),\n    (∀ x, ∀ w ∈ cube m, 0 ≤ J a x w) → ∀ lam : ℝ, 0 ≤ lam → Ha a lam ≤ Hq a lam",
+  "solution": {
+    "problem_id": "mo-450690",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205807",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:03.012194+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:08Z"
+}

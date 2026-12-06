@@ -1,0 +1,36 @@
+{
+  "id": "mo-468831",
+  "title": "Decomposing an endomorphism as a tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468831",
+  "module": "OMAStatements.S_mo_468831",
+  "file": "statements/mo-468831.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468831.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\End{End}$Let $f$ be an endomorphism of the finite-dimensional vector space $V$, over the field $K$. The question of whether $f$ is decomposable, that is, whether $V$ can be written as the direct sum $U\\oplus W$ of two nontrivial subspaces which are stable under $f$, is perfectly understood. (If you can compute and factor the characteristic polynomial over $K$, you're done.) (Edit: the previous sentence is a little overstatement; but computing the Smith normal form of the matrix $f - X\\cdot I$, with coefficients in $K[X]$, gives a full answer.)\n\nI have recently realized that I know absolutely nothing of the analogous question when one replaces $\\oplus$ by $\\otimes$. That is, given $f$, can we decide whether we can find two vector spaces $U$ and $W$ both of dim $>1$, and an isomorphism $\\phi : U\\otimes W \\to V$, such that $\\phi^{-1}\\circ f \\circ \\phi$ is of the form $\\alpha\\otimes \\beta$ for $\\alpha\\in \\End(U)$ and $\\beta\\in \\End(W)$ ?\n\nMuch as in the case of $\\oplus$, one can ask for abstract reasons why the decomposition should exist or not, but also for a practical way of constructing $U$, $W$, $\\phi$.\n\nOne can give many necessary conditions (starting with …",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K)\n    {r s : ℕ} (e : Fin n ≃ Position r s), 1 < r → 1 < s →\n    let A' := Matrix.reindex e e A\n    let splits := ∃ P : (Matrix (Position r s) (Position r s) K)ˣ,\n      ∃ B : Matrix (Fin r) (Fin r) K, ∃ D : Matrix (Fin s) (Fin s) K,\n        ∀ i j, flatten ((↑P⁻¹ : Matrix _ _ K) * A' * (↑P : Matrix _ _ K)) i j = B i.1 i.2 * D j.1 j.2\n    (splits ↔ (zeroLocus K (Ideal.span (equations A'))).Nonempty) ∧\n    (∀ [IsAlgClosed K], splits ↔ Ideal.span (equations A') ≠ ⊤)",
+  "solution": {
+    "problem_id": "mo-468831",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205959",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.804732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:07Z"
+}

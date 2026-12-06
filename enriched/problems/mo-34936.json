@@ -1,0 +1,37 @@
+{
+  "id": "mo-34936",
+  "title": "Modeling free Lie algebras with matrix algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/34936",
+  "module": "OMAStatements.S_mo_34936",
+  "file": "statements/mo-34936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-34936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am approximating some algebraic expressions of operators from a free Lie algebra. It is possible but messy to collect all independent operator objects of a given degree (same as grading?) that appears in such expressions. These are collectively referred to as the \"Hall basis\". [See here ]\n\nI would like to find a shortcut in terms of matrix algebras. In particular I was wondering if there is a matrix algebra of $n$-dimensional matrices in which any member can be written as a sum of commutators of up to degree $d$. I think $n$ will grow exponentially with $d$. \n\nI am trying to use such a method to streamline some calculations in the dynamics of open quantum systems were such expansions (e.g. Magnus expansion ) occur naturally but are hard to work with. I think the solution must have to do with triangular matrices but I might be missing something. Perhaps the same thing can be done with a little overhead by rephrasing in terms of products and nil-potency as opposed to commutators. Any pointers in helpful directions are much appreciated!",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [CharZero K] (d : ℕ),\n    ¬ ∃ n : ℕ, 0 < n ∧ ∀ A : Matrix (Fin n) (Fin n) K,\n      ∃ l : List (Σ k : ℕ, Word K n k),\n        (∀ w ∈ l, 2 ≤ w.1 ∧ w.1 ≤ d) ∧ (l.map (fun w => w.2.value)).sum = A",
+  "solution": {
+    "problem_id": "mo-34936",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205868",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:03.344139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:12:54Z"
+}

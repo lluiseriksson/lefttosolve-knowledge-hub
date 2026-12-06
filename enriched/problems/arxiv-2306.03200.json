@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.03200",
+  "title": "Severi curves of rational elliptic surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.03200",
+  "module": "OMAStatements.S_arxiv_2306_03200",
+  "file": "statements/arxiv-2306.03200.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.03200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these Severi curves are eventually reducible, and we formulate a precise conjecture for their degrees in $\\mathbb{P}^2$, featuring a divisor sum formula for collision multiplicities of branch points.\n\nWe study Severi curves parametrizing rational bisections of elliptic fibrations associated to general pencils of plane cubics. Our main results show that these Severi curves are connected and reduced, and we give an upper bound on their geometric genus using quasi-modular forms. We conjecture that these Severi curves are eventually reducible, and we formulate a precise conjecture for their degrees in $\\mathbb{P}^2$, featuring a divisor sum formula for collision multiplicities of branch points.",
+  "lean": "theorem main : ∀ v : Fin 8 → ℤ, InE8 v → ¬ In2E8 v →\n    ((∃ u, InE8 u ∧ In2E8 (u - v) ∧ e8norm u = 2) ∧\n        ∀ u, InE8 u → In2E8 (u - v) → e8norm u % 4 = 2) ∨\n      ((∃ u, InE8 u ∧ In2E8 (u - v) ∧ e8norm u = 4) ∧\n        ∀ u, InE8 u → In2E8 (u - v) → e8norm u % 4 = 0)",
+  "solution": {
+    "problem_id": "arxiv-2306.03200",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205717",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T10:02:13.907602+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:09Z"
+}

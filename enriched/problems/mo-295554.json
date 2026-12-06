@@ -1,0 +1,36 @@
+{
+  "id": "mo-295554",
+  "title": "Banach space properties defined by compact operators, strictly singular operators and strictly cosingular operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295554",
+  "module": "OMAStatements.S_mo_295554",
+  "file": "statements/mo-295554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y$ be Banach spaces. We denote by $\\mathcal{L}(X,Y)$ the space of all operators from $X$ into $Y$, $\\mathcal{K}(X,Y)$ by the space of all the compact operators from $X$ into $Y$, $S(X,Y)$ by the space of all strictly singular operators from $X$ to $Y$ and $SC(X,Y)$ by the space of all strictly cosingular operators from $X$ to $Y$.\n\nIt was proved in Theorem 2.4.10 [F. Albiac and N. Kalton, Topics in Banach space theory] that for every Banach space $Y$, one has $\\mathcal{K}(c_{0}, Y)=S(c_{0},Y)$.\n\nDefinition 1. We say that a Banach space $X$ has the Bessaga-Pełczyński property I (this name is used temporarily here) if $\\mathcal{K}(X,Y)=S(X,Y)$ for every Banach space $Y$.\n\nQuestion 1. Is there any Banach space enjoying the Bessaga-Pełczyński property I besides $c_{0}$?\n\nQuestion 2. Is the Bessaga-Pełczyński property I interesting? \n\nDefinition 2. We say that a Banach space $Y$ has the Bessaga-Pełczyński property II if $\\mathcal{K}(X,Y)=SC(X,Y)$ for every Banach space $X$.\n\nIt was proved by Pełczyński in 1965 that $l_{1}$ has the Bessaga-Pełczyński property II.\n\nQuestion 3. Is there any Banach space enjoying the Bessaga-Pełczyński property II besides $l_{1}$?\n\nThank you!",
+  "lean": "theorem main :\n    (∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X),\n      ¬ FiniteDimensional ℝ X ∧ IsEmpty (X ≃L[ℝ] ZeroAtInftyContinuousMap ℕ ℝ) ∧\n        PropertyI.{0, v} X) ∧\n    (∃ (Y : Type) (_ : NormedAddCommGroup Y) (_ : NormedSpace ℝ Y) (_ : CompleteSpace Y),\n      ¬ FiniteDimensional ℝ Y ∧ IsEmpty (Y ≃L[ℝ] lp (fun _ : ℕ => ℝ) 1) ∧\n        PropertyII.{0, v} Y)",
+  "solution": {
+    "problem_id": "mo-295554",
+    "handle": "zaileron",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195271",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:04.206977+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:05Z"
+}

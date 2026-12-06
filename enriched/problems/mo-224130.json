@@ -1,0 +1,37 @@
+{
+  "id": "mo-224130",
+  "title": "Classification of Lebesgue-Rokhlin spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/224130",
+  "module": "OMAStatements.S_mo_224130",
+  "file": "statements/mo-224130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently trying to grasp some ideas on Lebesgue-Rokhlin spaces from Bogachev, \"Measure Theory\", vol. 2.\nSuch spaces are also known as standard probability spaces but the definitions are not unique in the literature.\n\nLet us restrict to probability measures.\n\nTheorem 9.4.7: If $(M, \\mathcal{M}, \\mu)$ is Lebesgue-Rokhlin then it is isomorphic mod0 to $([0,1], \\mathcal{B}[0,1], \\nu)$ where $\\nu = c \\lambda + \\sum_{n=1}^\\infty \\alpha_n \\delta_{1/n}$ where $\\alpha_n = \\mu(a_n)$ and $a_n$ is the countable family of atoms of $\\mu$.\n\nNow every Borel probability measure on $[0,1]$ can be decomposed into an absolutely continuous part, a singular continuous part and an atomic part. In the above theorem I am somehow missing the singular continuous part. Is it not explicitely mentioned or what is the intuition that one only considers the absolutely continuous part and the atomic part? Is it \"hidden\" behind the Lebesgue measure?",
+  "lean": "theorem main : ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ],\n    IsoModZero μ (volume.restrict (Set.Icc (0 : ℝ) 1))",
+  "solution": {
+    "problem_id": "mo-224130",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205849",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:03.429677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:16Z"
+}

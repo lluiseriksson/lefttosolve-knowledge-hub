@@ -1,0 +1,36 @@
+{
+  "id": "mo-357338",
+  "title": "FLT and integral points on elliptic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357338",
+  "module": "OMAStatements.S_mo_357338",
+  "file": "statements/mo-357338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For integers $x,y,z,t,n$ define $S_n : xy(x+y)=t^n$.\n\nFor $ n > 2$, Fermat's Last Theorem implies there are no integral\nsolution on $S_n$ with $x,y$ coprime and $xy(x+y) \\ne 0$ since $x,y,x+y$ are\nn-th powers.\n\nFor fixed $t,n$, $S_n$ is elliptic curve and it might have infinitely\nmany rational solutions.\n\n Q1 Do we have elementary constraints on the coprime solutions\n of $S_n$?\n\nPartial results.\n\nSolving symbolically, for $y=y_0^n$ we have $4t^n y_0^n + y_0^{4n}=y_1^2$\nover the integers.\n\nHomogenize $S_n$ to get $S'_n : xy(x+y)=t^n z^3$\nand fix $t,n$.\n\n$S'_n$ has the long Weierstrass model $v^2-t^n v = u^3$\nand the projective Weierstrass model $E_n : w v( v-t^n w)= u^3$.\n\nThe map from $S'_n$ to $E_n$ is $(z,x,(x+y)/t^n)$\nand the inverse map is $(v,-v+t^n w,-u)$\n\nThe short Weierstrass model is $v^2=u^3+16 t^{2n}$.\n\n Q2 For $n > 6,t >1$, are there coprime integer solutions $u,v$\n to the short Weierstrass model?",
+  "lean": "theorem main : ∀ (x y t : ℤ) (n : ℕ), 0 < n → IsCoprime x y → x*y*(x+y) = t^n →\n (2^n ∣ x ∧ ¬ 2 ∣ y ∧ ¬ 2 ∣ x+y) ∨ (2^n ∣ y ∧ ¬ 2 ∣ x ∧ ¬ 2 ∣ x+y) ∨ (2^n ∣ x+y ∧ ¬ 2 ∣ x ∧ ¬ 2 ∣ y)",
+  "solution": {
+    "problem_id": "mo-357338",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205725",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:10Z"
+}

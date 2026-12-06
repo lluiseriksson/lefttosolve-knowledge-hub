@@ -1,0 +1,36 @@
+{
+  "id": "mo-360529",
+  "title": "Condition on a function to have a Fourier transform in $L^{2-\\varepsilon}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360529",
+  "module": "OMAStatements.S_mo_360529",
+  "file": "statements/mo-360529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that in general the Fourier transform of $L^p(\\mathbb{R})$ functions for $p>2$ are not even function. However, for regular enough functions, the regularitytransfers into decay for $\\hat f$ and with sufficient decay one obtains $\\hat f \\in L^{2-\\varepsilon}$ for some sufficiently small $\\varepsilon >0$. \n\n Is there a condition, which does not require regularity (neither $H^s$ or $\\mathcal{C}^{\\alpha}$ regularity) for functions $f \\in L^1 \\cap L^{\\infty}$ to ensure $\\hat f \\in L^{2-\\varepsilon}$ for some small $\\varepsilon >0$? \n\nFor example, take $f=1_{[0,1]} \\in L^1\\cap L^{\\infty}$, then $\\hat f (\\xi)=\\frac{\\sin \\xi}{\\xi} \\in L^{1+\\varepsilon}$. Is there a general class of function with such properties?",
+  "lean": "theorem main :\n    ∀ {ι : Type*} (s : Finset ι) (a b : ι → ℝ) (c : ι → ℂ)\n      (f : ℝ → ℂ),\n      (∀ x, f x = ∑ i ∈ s, (Ioc (a i) (b i)).indicator (fun _ => c i) x) →\n      ∀ p : ℝ, 1 < p → MemLp (𝓕 f) (ENNReal.ofReal p)",
+  "solution": {
+    "problem_id": "mo-360529",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205897",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.979244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-487637",
+  "title": "There exists an automorphism $g$ of $\\mathrm{PSL}_2(K)$ such that g has no fixed point and such that $[g,\\mathrm{PSL}_2(K)]=\\mathrm{PSL}_2(K)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487637",
+  "module": "OMAStatements.S_mo_487637",
+  "file": "statements/mo-487637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an algebraically closed field of finite characteristic (of Morley rank 1 in my case).\nIt is known that $\\operatorname{Aut}(\\operatorname{PSL}_2(K))$ is given by the semi-direct product of $\\operatorname{PSL}_2(K)$ and $\\operatorname{Aut}(K)$ i.e. $g=\\_^{B}\\circ \\phi$ where $B$ is a matrix in $\\operatorname{PSL}_2(K)$ and $\\phi$ an automorphism of $K$.\n\nMy question is: Does there exist an automorphism $g$ such that $g$ has no fixed point (except for the identity) and such that, for any $B\\in \\operatorname{PSL}_2(K)$, there exists $A\\in \\operatorname{PSL}_2(K)$ such that $g(A)\\cdot A^{-1}=B$ ?\n\nI have already excluded some cases: if $g=\\_^{B}\\circ \\phi$, $\\phi$ cannot be the identity and $B$ cannot be an upper (or lower) triangular matrix, but I don't know how to verify this in general.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [IsAlgClosed K], ringChar K ≠ 0 →\n      ¬ ∃ g : (Matrix.SpecialLinearGroup (Fin 2) K ⧸\n            Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) K)) ≃*\n          (Matrix.SpecialLinearGroup (Fin 2) K ⧸\n            Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) K)),\n        (∀ A, g A = A → A = 1) ∧ (∀ B, ∃ A, g A * A⁻¹ = B)",
+  "solution": {
+    "problem_id": "mo-487637",
+    "handle": "LordMike",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165145",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:03.139504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:19Z"
+}

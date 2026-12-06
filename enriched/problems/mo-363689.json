@@ -1,0 +1,36 @@
+{
+  "id": "mo-363689",
+  "title": "The action of a subgroup of the torsion group of elliptic curves on integral points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/363689",
+  "module": "OMAStatements.S_mo_363689",
+  "file": "statements/mo-363689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be an elliptic curve given in long Weierstraß form with all coefficients $a_1,a_2,a_3,a_4,a_6 \\in \\mathbb{Z}$. It is known that the rational points $E(\\mathbb{Q})$ form a group which has a finite torsion subgroup $T$.\n\n• Question:\n\nWhat is known about the action of the following subgroup $\\hat{T} \\le T$ on the integral points $E(\\mathbb{Z})$:\n\n$$\\hat{T} := \\{ t \\in T | t + E(\\mathbb{Z}) \\subset E(\\mathbb{Z}) \\}$$\n\n?\n\nI have found one elliptic curve where this $\\hat{T}$ is not the trivial group:\n\nhttps://www.lmfdb.org/EllipticCurve/Q/210/e/6\n\nFor this curve:\n\n$$T := \\left[\\left(0 : 1 : 0\\right), \\left(4 : 58 : 1\\right), \\left(64 : 418 : 1\\right), \\left(-26 : 148 : 1\\right), \\left(28 : -14 : 1\\right), \\left(-26 : -122 : 1\\right), \\left(64 : -482 : 1\\right), \\left(4 : -62 : 1\\right), \\left(-36 : 18 : 1\\right), \\left(34 : -122 : 1\\right), \\left(-8 : -122 : 1\\right), \\left(244 : -3902 : 1\\right), \\left(\\frac{31}{4} : -\\frac{31}{8} : 1\\right), \\left(244 : 3658 : 1\\right), \\left(-8 : 130 : 1\\right), \\left(34 : 88 : 1\\right)\\right]\n$$\n\nand\n\n$$\\hat{T}:= \\left[\\left(0 : 1 : 0\\right), \\left(\\frac{31}{4} : -\\frac{31}{8} : 1\\right)\\right]$$\n\nI must admit, that in most cases where I …",
+  "lean": "theorem main : W.Δ ≠ 0 ∧\n    ∃ (ht : W.toAffine.Nonsingular (3 / 4) (-3 / 8)) (h₁ : W.toAffine.Nonsingular 1 1)\n      (h₂ : W.toAffine.Nonsingular 1 (-2)) (h₃ : W.toAffine.Nonsingular 35 188)\n      (h₄ : W.toAffine.Nonsingular 35 (-223)),\n      WeierstrassCurve.Affine.Point.some _ _ ht + WeierstrassCurve.Affine.Point.some _ _ ht = 0 ∧\n      WeierstrassCurve.Affine.Point.some _ _ ht + WeierstrassCurve.Affine.Point.some _ _ h₁ =\n        WeierstrassCurve.Affine.Point.some _ _ h₄ ∧\n      WeierstrassCurve.Affine.Point.some _ _ ht + WeierstrassCurve.Affine.Point.some _ _ h₂ =\n        WeierstrassCurve.Affine.Point.some _ _ h₃ ∧\n      WeierstrassCurve.Affine.Point.some _ _ ht + WeierstrassCurve.Affine.Point.some _ _ h₃ =\n        WeierstrassCurve.Affine.Point.some _ _ h₂ ∧\n      WeierstrassCurve.Affine.Point.some _ _ ht + WeierstrassCurve.Affine.Point.some _ _ h₄ =\n        WeierstrassCurve.Affine.Point.some _ _ h₁",
+  "solution": {
+    "problem_id": "mo-363689",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205158",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:05.980228+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:00Z"
+}

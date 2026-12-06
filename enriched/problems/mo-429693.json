@@ -1,0 +1,37 @@
+{
+  "id": "mo-429693",
+  "title": "On the relation between ellipticity and Fredholmness as properties of linear PDE's on Fréchet spaces of smooth sections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429693",
+  "module": "OMAStatements.S_mo_429693",
+  "file": "statements/mo-429693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a compact manifold equipped with finite rank vector bundles $E$ and $F$ with spaces of $C^{\\infty}$ sections denoted $\\Gamma(E)$ and $\\Gamma(F)$ respectively. It is standard that a psuedodifferential operator $P:\\Gamma(E)\\rightarrow \\Gamma(F)$ of order $n$ determines a Fredholm operator $H_s(E)\\rightarrow H_{s-n}(F)$ between $L^2$ Sobolev spaces of sections for any $s\\in\\mathbb{R}$ if and only if the operator $P$ is elliptic; see for instance section 19.5 of volume III of Hörmander's book.\n\nWhat can be said about the invertibility of the symbol of $P$ if this operator is (merely) assumed to be Fredholm as an operator $\\Gamma(E)\\rightarrow\\Gamma(F)$ on $C^{\\infty}$ sections?\n\nSince I am interested in differential operators primarily, let me ask the following.\n\n• Suppose that a differential operator $P:\\Gamma(E)\\rightarrow\\Gamma(F)$ is Fredholm as a continuous map among Fréchet spaces of $C^{\\infty}$ sections, is it then true that $P$ is elliptic?\n\nI know that parametrices for certain classes of non-elliptic hypoelliptic and subelliptic operators can be constructed, but as far as I am aware, for such operators to determine Freholm operators, one needs to have them act on …",
+  "lean": "theorem main : ∃ A : Mat, A ≠ 0 ∧ A.det = 0 ∧\n    ∃ P : V ≃L[ℝ] V, ∀ f, P f = act A f",
+  "solution": {
+    "problem_id": "mo-429693",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205867",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:09.362394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.20245",
+  "title": "Finding a Maximum Restricted $t$-Matching via Boolean Edge-CSP",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.20245",
+  "module": "OMAStatements.S_arxiv_2310_20245",
+  "file": "statements/arxiv-2310.20245.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.20245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The polynomial solvability of this generalized problem remains an open question.\n\nThe problem of finding a maximum $2$-matching without short cycles has received significant attention due to its relevance to the Hamilton cycle problem. This problem is generalized to finding a maximum $t$-matching which excludes specified complete $t$-partite subgraphs, where $t$ is a fixed positive integer. The polynomial solvability of this generalized problem remains an open question. In this paper, we present polynomial-time algorithms for the following two cases of this problem: in the first case the forbidden complete $t$-partite subgraphs are edge-disjoint; and in the second case the maximum degree of the input graph is at most $2t-1$. Our result for the first case extends the previous work of Nam (1994) showing the polynomial solvability of the problem of finding a maximum $2$-matching without cycles of length four, where the cycles of length four are vertex-disjoint. The second result expands upon the works of Bérczi and Végh (2010) and Kobayashi and Yin (2012), which focused on graphs with maximum degree at most $t+1$. Our algorithms are obtained from exploiting the discrete structure of restricted $t$-matchings and employing an algorithm for the Boolean edge-CSP.",
+  "lean": "theorem main : ∀ {V D K : Type*} {E : K → Type*} [Fintype K] [∀ k, Fintype (E k)]\n    (t : ℕ) (b : V → ℕ) (inside : K → V → Bool) (residual : D → V → Bool)\n    (incident : (k : K) → E k → V → Bool)\n    (supported : ∀ k e v, incident k e v = true → inside k v = true)\n    (bounded : ∀ v, b v ≤ t),\n    (∃ (d : Finset D) (star : (k : K) → {v : V // inside k v = true} → Finset (Fin t)),\n      (∀ v, degree residual d v + ∑ k, starDegree (inside k) (star k) v = b v) ∧\n      (∀ k, ∃ F : Finset (E k), F ≠ Finset.univ ∧\n        (∀ v, degree (incident k) F v ≤ b v) ∧\n        (∀ v, degree (incident k) F v = starDegree (inside k) (star k) v))) ↔\n    (∃ (d : Finset D) (F : (k : K) → Finset (E k)),\n      (∀ k, F k ≠ Finset.univ) ∧\n      (∀ v, degree residual d v + ∑ k, degree (incident k) (F k) v = b v))",
+  "solution": {
+    "problem_id": "arxiv-2310.20245",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206152",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.914369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:06Z"
+}

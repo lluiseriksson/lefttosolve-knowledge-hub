@@ -1,0 +1,37 @@
+{
+  "id": "mo-486040",
+  "title": "Spaces Admitting Geodesic \"Tilings\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486040",
+  "module": "OMAStatements.S_mo_486040",
+  "file": "statements/mo-486040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d)$ be a uniquely geodesic intrinsic metric space, for any $N\\in \\mathbb{N}_+$ let $\\Delta_N:=\\{w\\in [0,1]^N: \\,\\sum_{n=1}^N\\, w_n=1\\}$.\n\nBackground:\nLet $\\eta:\\Delta_N\\times X^n \\to X$ be a map similar to the mixing function in Definition 3.1; i.e. any $\\{x_n\\}_{n=1}^N\\subseteq X$, the map\n$\\eta(\\cdot,(x_n)_{n=1}^N)$ is uniformly continuous and satisfies\n$$\n\\eta(e_n)=x_n\\mbox{ for }n=1,\\dots,N\n$$\nwhere $\\{e_n\\}_{n=1}^N\\subset \\Delta_N$ is the standard basis of $\\mathbb{R}^N$. (Note, such an $\\eta$ is similar in flavour to a geodesic bicombing of an geodesic metric space).\n\nDefinitions:\nThe $\\eta$-convex hull of a finite set $\\{x_n\\}_{n=1}^N$ (of distinct) points in $X$ is defined by\n$$\n\\operatorname{co}_{\\eta}((x_n)_{n=1}^N):=\\{\\eta(w,(x_n)_{n=1}^N):\\,w\\in \\Delta_N\\}.\n$$\nThe relative interior of the $\\eta$-convex hull is\n$$\n\\operatorname{rco}_{\\eta}((x_n)_{n=1}^N):=\\{\\eta(w,(x_n)_{n=1}^N):\\,w\\in \\Delta_N\\mbox{ and } 0<w_n<1 \\mbox{ for } n=1,\\dots,N\\}.\n$$\nWe will say that $X$ admits an $(\\eta,N)$-tiling if there exist $(X_m)_{m=1}^M:=\\{(x_{n,m})_{n=1}^N\\}_{m=1}^M$ in $X$ such that\n$$\nX\\subseteq \\cup_{m=1}^M\\, \\operatorname{co}_{\\eta}((x_{n,m})_{n=1}^N)\n$$\nand for each …",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [Nonempty X] (n : ℕ),\n    0 < n →\n    (∀ x y : X, ∃! c : unitInterval → X, IsConstantSpeedGeodesic x y c) →\n    (AdmitsTiling X n ↔ if n = 1 then Finite X else Nonempty (Fin n ↪ X))",
+  "solution": {
+    "problem_id": "mo-486040",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205747",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:10.373647+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:13Z"
+}

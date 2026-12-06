@@ -1,0 +1,37 @@
+{
+  "id": "mo-138371",
+  "title": "Probability of two vertices being connected in a random graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/138371",
+  "module": "OMAStatements.S_mo_138371",
+  "file": "statements/mo-138371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a random directed graph with $N$ vertices where each vertex $v$ has exactly one link to some vertex (maybe to itself) $u$ with known probability $a_{vu}$. What is the probability of undirected path existence between any two vertices $v$ and $u$ in such a graph? In particular I'm interested in relatively efficient algorithm for estimating this probabilities for all pairs of vertices.\n\nThis could be seen as transforming each link in this graph into undirected edge and then asking for being in the same connected component.\n\nAlthough this problem seems to be quite common I could find it's instances only for some particular random graph models which didn't helped me.\n\nI managed to get the probability of directed path existence, probably this could be used somehow, but definitely it's far from the answer since such a chain v -> x <- u is connected in my terms but there is no directed path between $v$ and $u$.",
+  "lean": "theorem main :\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (a : V → V → ℝ) (u : V),\n      allMass a = connectedTotal a + ∑ S : Finset V, if u ∈ S ∧ S ≠ univ then\n        connectedTotal (restrictMatrix a S) * allMass (restrictMatrix a Sᶜ) else 0) ∧\n    ∀ (n : ℕ) (a : Vertex n → Vertex n → ℝ), (∀ i j, 0 ≤ a i j) →\n      (∀ i, ∑ j, a i j = 1) →\n      ((∀ f, 0 ≤ mass a f) ∧ (∑ f : Vertex n → Vertex n, mass a f) = 1) ∧\n      (∀ P : Setoid (Vertex n),\n        (∑ f : Vertex n → Vertex n, if component f = P then mass a f else 0) =\n        ∑ Q ∈ Iic P, IncidenceAlgebra.mu ℝ Q P * internalMass a Q) ∧\n      (∀ u v : Vertex n, pairProbability a u v = ∑ S : Finset (Vertex n),\n        if v ∈ S ∧ u ∈ S then\n          connectedTotal (restrictMatrix a S) * allMass (restrictMatrix a Sᶜ) else 0)",
+  "solution": {
+    "problem_id": "mo-138371",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205375",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:09.18523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:03Z"
+}

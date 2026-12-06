@@ -1,0 +1,36 @@
+{
+  "id": "mo-362060",
+  "title": "No common roots of complex polynomial and of its derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362060",
+  "module": "OMAStatements.S_mo_362060",
+  "file": "statements/mo-362060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our specific context\nHere is our specific contour integral\n\n$$\\int_{\\Gamma_{0}}F\\big(\\sum_{w:p_{z}(w)=0}\\frac{1}{w^{a}}\\frac{1}{n+\\sum_{j=1}^{m}\\frac{v_{j}}{w-v_{j}}} \\big)\\frac{dz}{z},$$\n\nwhere F is an analytic nonlinear function with very nice bounds (eg. some determinant quantity) and \n\n$$R_{z}:=\\{w\\in \\mathbb{C}: p_{z}(w):=w^{n-m}\\prod_{i=1}^{m}(w-v_{i})-z^{n}=0\\}$$\n\nfor naturals $n>m>0, a>0$ and complex $v_{i}\\in \\mathbb{C}$. \n\nFor this contour integral to be well-defined the contour $\\Gamma_{0}$ has to contain the pole $z=0$ and also it has to prohibit the factor \n$$\\frac{1}{n+\\sum_{j=1}^{m}\\frac{v_{j}}{w-v_{j}}} $$\n\nfrom blowing up. That is, $\\Gamma_{0}$ must be chosen so that for any $z\\in \\Gamma_{0}$, the $p_{z}(w)$ and the above factor don't share any common roots. We call this a well-defined choice.\nSo we have the extra freedom to have any contour shapes we want that will achieve this goal. Here is our full question for our work:\n\n $Q_0$: Is it possible to make two well-defined choices of contour $\\Gamma_{0,1},\\Gamma_{0,2}$ that satisfy the following property: for $z\\in \\Gamma_{0,1}$ the $w\\in R_{z}$ satisfies\n $$|v_{j}|>|w|, \\text{ for all }1\\leq j\\leq m$$\n for $z\\in …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (v : Fin m → ℂ), 0 < m → m < n →\n      (criticalValues n m v).Monic ∧ (criticalValues n m v).natDegree = m ∧\n        ∀ z : ℂ, z ≠ 0 →\n          ((∀ w : ℂ, (shiftedPoly n m v z).IsRoot w →\n            ¬ (shiftedPoly n m v z).derivative.IsRoot w) ↔\n            (criticalValues n m v).eval (z ^ n) ≠ 0)",
+  "solution": {
+    "problem_id": "mo-362060",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205901",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.75366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:13:07Z"
+}
