@@ -1,0 +1,36 @@
+{
+  "id": "mo-263670",
+  "title": "Does a nontrivial notion of integral under logarithmic deformations of $\\mathbb{R}_+$ exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/263670",
+  "module": "OMAStatements.S_mo_263670",
+  "file": "statements/mo-263670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nThe upper and lower Maslov dequantizations are respectively the limits $h \\downarrow 0$ and $h \\uparrow 0$ of deformations of the semifield $(\\mathbb{R}_+,+,\\cdot)$ defined for $0 \\ne h \\in \\mathbb{R}$ by the map\n\\begin{equation}\n\\Phi_h(x) := h \\log x\n\\end{equation}\nwhich sends $\\mathbb{R}_+$ to $\\mathbb{R} \\cup \\{-\\sigma(h) \\cdot \\infty\\}$.\nSince the map $\\Phi_h$ is invertible, it defines deformed addition and multiplication operations: i.e., \n\\begin{equation}\n\\label{eq:MaslovArithmetic}\nu +_h v := \\Phi_h (\\Phi_h^{-1}(u) + \\Phi_h^{-1}(v)); \\quad u \\cdot_h v := \\Phi_h (\\Phi_h^{-1}(u) \\cdot \\Phi_h^{-1}(v)).\n\\end{equation}\nExplicitly, we have\n\\begin{equation}\nu +_h v := h \\log \\left ( e^{u/h} + e^{v/h} \\right ); \\quad u \\cdot_h v := h \\log \\left ( e^{u/h} \\cdot e^{v/h} \\right ) \\equiv u+v.\n\\end{equation}\nNow writing $\\lozenge$ for $\\vee$ when $h > 0$ and $\\wedge$ when $h < 0$, it is easy to see that $(\\sum_{(h)})_{j \\in [n]} u_j := u_1 +_h \\dots +_h u_n = h \\log \\sum_{j \\in [n]} e^{u_j/h} = \\lozenge_j u_j + h \\log \\sum_j e^{(u_j-\\lozenge_k u_k)/h}$. Clearly, as $h \\rightarrow 0$, this tends to $\\lozenge_j u_j$. This is manifested in the figure below:\n\nThere is a …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (u : Fin (n + 1) → ℝ),\n      (∀ h : ℝ, 0 < h → h * Real.log (∑ j, Real.exp (u j / h)) =\n          univ.sup' univ_nonempty u +\n            h * Real.log (∑ j, Real.exp ((u j - univ.sup' univ_nonempty u) / h))) ∧\n      (∀ h : ℝ, h < 0 → h * Real.log (∑ j, Real.exp (u j / h)) =\n          univ.inf' univ_nonempty u +\n            h * Real.log (∑ j, Real.exp ((u j - univ.inf' univ_nonempty u) / h))) ∧\n      Tendsto (fun h : ℝ => h * Real.log (∑ j, Real.exp (u j / h))) (𝓝[>] 0)\n        (𝓝 (univ.sup' univ_nonempty u)) ∧\n      Tendsto (fun h : ℝ => h * Real.log (∑ j, Real.exp (u j / h))) (𝓝[<] 0)\n        (𝓝 (univ.inf' univ_nonempty u))",
+  "solution": {
+    "problem_id": "mo-263670",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180696",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:57.434046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:55Z"
+}

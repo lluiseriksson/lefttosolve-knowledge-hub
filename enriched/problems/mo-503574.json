@@ -1,0 +1,36 @@
+{
+  "id": "mo-503574",
+  "title": "Simplicial approximation theorem for infinite simplicial complexes, with suitable hypotheses?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503574",
+  "module": "OMAStatements.S_mo_503574",
+  "file": "statements/mo-503574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$, $L$ be simplicial complexes. Assume they are connected, and perhaps uniformly locally finite. Metrise their realisations $|K|$, $|L|$ with the standard PL-metric, where each simplex is isometric to the standard Euclidean simplex of the same dimension.\n\nLet $f : |K| \\to |L|$ be a continuous map. Assume that, say, $f$ is $K$-coarsely Lipschitz for some $K$. That is, we have that\n$$\nd(f(x), f(y)) \\leq K (1 + d(x,y))\n$$\nfor all $x,y \\in |K|$.\n\nThen, for all $\\varepsilon > 0$, does there exist $n, m \\in \\mathbb N$ such that if we pass to the $n$-th and $m$-th barycentric subdivisions $K^{(n)}$, $L^{(m)}$ of $K$ and $L$, we have that $f$ lies within distance $\\varepsilon$ in the $\\sup$ metric from some simplicial map $|g| : |K^{(n)}| \\to |L^{(m)}|$?\n\nI believe the answer is yes, as the coarse-Lipschitz condition should probably weed out the usual counterexamples. I'm particularly interested to know if there is any reference to this (or something like this) the literature, as I could not find anything myself.\n\nMany thanks!",
+  "lean": "theorem main :\n    ∃ (f : ℝ → ℝ) (C ε : ℝ), Continuous f ∧ Set.MapsTo f Set.univ (Set.Icc 0 1) ∧\n      0 < C ∧ 0 < ε ∧\n      (∀ x y, dist (f x) (f y) ≤ C * (1 + dist x y)) ∧\n      ∀ (n m : ℕ) (g : ℝ → ℝ), IsSimplicialRealization n m g →\n        ¬ ∀ x, dist (f x) (g x) ≤ ε",
+  "solution": {
+    "problem_id": "mo-503574",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191083",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:54.891353+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:16:00Z"
+}

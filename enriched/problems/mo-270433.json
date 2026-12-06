@@ -1,0 +1,36 @@
+{
+  "id": "mo-270433",
+  "title": "Simplicial approximation of a fibration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/270433",
+  "module": "OMAStatements.S_mo_270433",
+  "file": "statements/mo-270433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the simplicial approximation of Serre or Hurewicz fibrations (or even fibre bundles). Let's assume $E$ and $B$ are finite simplicial complexes (or their associated geometric realizations) (therefore compact spaces) and $p\\colon E \\to B$ is a fibration (in the topological sense, I mean, the homotopy lifting property is satisfied). \n\nAre there any sufficient conditions which guarantee that a simplicial approximation of $p$, $\\widetilde{p}\\colon E\\to B$, is also a fibration? or at least that all the fibres of $\\widetilde{p}$ have the same homotopy type and the same homotopy type of the fibers of $p$ (in the case of Hurewicz fibrations)? And in the case of fiber bundles?\n\nI am both interested in arguments or references where you think some information about these topics could be provided. I am also interested in counterexamples which show under which conditions what I ask is not possible.\n\nJust to clarify: my definition of simplicial map that for every simplex of $E$, it takes its vertices to the vertices of a simplex of $B$, and it is affine on each simplex. (See for example Bredon's Topology and Geometry.)\n\nThanks in advance and any help would be appreciated.",
+  "lean": "theorem main : (∀ (Z : Type) [TopologicalSpace Z], Lifts id Z) ∧ ∃ q : C(I,I), (∀ x, (q x : ℝ) = values x) ∧ Approximates q id ∧ ¬ Lifts q Unit ∧ ¬ PathConnectedSpace {x : I // q x = 1}",
+  "solution": {
+    "problem_id": "mo-270433",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205575",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:25.229067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:40Z"
+}

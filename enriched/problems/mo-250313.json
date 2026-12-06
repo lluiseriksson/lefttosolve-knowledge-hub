@@ -1,0 +1,36 @@
+{
+  "id": "mo-250313",
+  "title": "How to translate multi-segments to Drinfeld polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/250313",
+  "module": "OMAStatements.S_mo_250313",
+  "file": "statements/mo-250313.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250313.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\hat{H}_m=\\hat{H}_m(q)$ be the Iwahori-Hecke algebra of $GL_m$, see for example, Section 2. The simple $\\hat{H}_m$-modules are parametrized by Zelevinsky's multi-segments, See Section 2.2 of the paper. \n\nThere is a quantum Schur-Weyl duality between quantum affine algebras and affine Hecke algebras, see for example. So I think $U_q(\\widehat{sl}_n)$-modules will correspond to $\\hat{H}_m$-modules for some $n$.\n\nThe irreducible $U_q(\\widehat{sl}_n)$-modules are parametrized by Drinfeld polynomials. Given a simple $U_q(\\widehat{sl}_n)$-module $V$ with Drinfeld polynomial $\\pi(u)=(\\pi_1(u), \\ldots, \\pi_n(u))$. Let $V'$ be the correpsonding $\\hat{H}_m$-module. What is the multi-segment of $V'$?\n\nThank you very much.",
+  "lean": "theorem main : ∀ n ≥ 2, ∀ m, ∀ s t : Multiset Seg, admissible n m s → admissible n m t → drinfeld n s = drinfeld n t → s = t",
+  "solution": {
+    "problem_id": "mo-250313",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205566",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:57.412417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:57Z"
+}

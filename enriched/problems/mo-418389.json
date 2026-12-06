@@ -1,0 +1,36 @@
+{
+  "id": "mo-418389",
+  "title": "Let $T$ be a strongly cartesian monad on a presheaf category $\\hat C$. Then is $\\hat C$ comonadic over $\\operatorname{Alg} T$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/418389",
+  "module": "OMAStatements.S_mo_418389",
+  "file": "statements/mo-418389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Alg{Alg}\\newcommand{\\Set}{\\mathit{Set}}\\newcommand{\\Set}{\\mathit{Set}}\\newcommand{\\Ab}{\\mathit{Ab}}$Let $C$ be a small category, and let $T$ be a strongly cartesian monad on the presheaf category $\\hat C$. Let $\\Alg(T)$ be the category of algebras for $T$. Then the adjunction between $F : \\hat C \\rightleftarrows \\Alg(T) : U$ is (by definition) monadic. Is it also comonadic? That is, I'm asking the following\n\nQuestion 1: In the above situation, does the \"free $T$-algebra\" functor $F : \\hat C \\to \\Alg(T)$ exhibit $\\hat C$ as the category of coalgebras for the induced comonad $FU$ on $\\Alg(T)$?\n\nWhen $T$ is the free category monad on the category of directed graphs, the answer is yes. That is, directed graphs are comonadic over categories. Likewise (but slightly outside the scope of the above question because the monad is not strongly cartesian), the free abelian group functor $\\Set \\to \\Ab$ is comonadic.\n\nQuestion 2: Supposing the answer to Question 1 is yes, and I want to get greedy, is there a larger \"nice\" class of monads for which the canonical monadic adjunction is also comonadic?\n\nI just realized that the definition I'm using is kind of buried in the nlab …",
+  "lean": "theorem main : ∀ (C : Type u) [SmallCategory C] (T : Monad (Cᵒᵖ ⥤ Type u)),\n    (∀ (J : Type u) [SmallCategory J] [IsConnected J], PreservesLimitsOfShape J T.toFunctor) →\n    (∀ ⦃X Y : Cᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y), IsPullback f (T.η.app X) (T.η.app Y) (T.map f)) →\n    (∀ ⦃X Y : Cᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),\n      IsPullback (T.map (T.map f)) (T.μ.app X) (T.μ.app Y) (T.map f)) →\n    (Comonad.comparison T.adj).IsEquivalence",
+  "solution": {
+    "problem_id": "mo-418389",
+    "handle": "czm111111",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205520",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:57.850015+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:53Z"
+}

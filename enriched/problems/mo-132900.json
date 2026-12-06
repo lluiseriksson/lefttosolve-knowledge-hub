@@ -1,0 +1,36 @@
+{
+  "id": "mo-132900",
+  "title": "Derived category of toroidal varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/132900",
+  "module": "OMAStatements.S_mo_132900",
+  "file": "statements/mo-132900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question comes from the first reduction step of Theorem 4.2 of Kawamata's paper on K-equivalent implies D-equivalent on toroidal varieties. But my question has little to do with this theorem.\n\nA variety $X$ is called toroidal variety if for every closed point $x\\in X$, there is a closed point $p$ in an affine toric variety $W$, such that there exists an isomorphism of complete local rings:$$\\widehat{\\mathcal{O}_{W,p}} \\cong \\widehat{\\mathcal{O}_{X,x}}.$$\n\nSuppose one wants to prove the derived equivalent of $D^b(Coh(X))$ and $D^b(Coh(Y))$, where $X,Y$ are toroidal varieties. Why it is enough to reduce to the case where $X,Y$ are toric varieties?\n\nKawamata gave an explanation which is unclear for me. He claimed \"since the set of all the point sheaves span the derived categories, our assertion can be proved analytic locally.\"\nI know that $k(x)$ form a spanning class of $D^b(Coh(X))$, and I guess he want to use the result that \n\n If $F: D_1 \\to D_2$ is a functor between triangulated categories, and $F$ has left and right adjoints, if $\\Omega$ is a spanning class of $D_1$, then $F$ is an equivalent iff $Hom(A,B[l]) \\cong Hom(F(A),F(B)[l]), \\forall A, B \\in \\Omega.$ \n\nHowever, I …",
+  "lean": "theorem main : ∀ {C D : Type u} [Category.{v} C] [Category.{v} D]\n    {I J : Type u} (P : I → C) (Q : J → D) (hp : detects P) (hq : detects Q)\n    (U : I → Type u) (V : J → Type u) [∀ i, Category.{v} (U i)] [∀ j, Category.{v} (V j)]\n    (r : ∀ i, C ⥤ U i) (s : ∀ j, D ⥤ V j)\n    (hr : ∀ i (X : C), Function.Bijective (fun g : P i ⟶ X => (r i).map g))\n    (hs : ∀ j (Y : D), Function.Bijective (fun g : Q j ⟶ Y => (s j).map g))\n    (F : C ⥤ D) (G : D ⥤ C) (a : F ⊣ G)\n    (hu : ∀ i X, IsIso ((r i).map (a.unit.app X)))\n    (hc : ∀ j Y, IsIso ((s j).map (a.counit.app Y))), F.IsEquivalence",
+  "solution": {
+    "problem_id": "mo-132900",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205527",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:25.529907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:35Z"
+}

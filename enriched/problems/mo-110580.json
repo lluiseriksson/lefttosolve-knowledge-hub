@@ -1,0 +1,37 @@
+{
+  "id": "mo-110580",
+  "title": "Almost universal properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/110580",
+  "module": "OMAStatements.S_mo_110580",
+  "file": "statements/mo-110580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-110580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that a small category $C$ has sets of objects and arrows that carry the structure of, say, Polish spaces, in some appropriately compatible way. For example $C$ might be an internal category in some category of Polish spaces (with continuous morphisms? Borel morphisms?).\n\nThen it might make sense to study categorical limits that only hold generically (according to some choosen ideal or $\\sigma$-ideal). \n\nFor example, even if $C$ does not have products, a priori one might still hope for an almost product $A \\times_{\\rm almost} B$ for objects $A$ and $B$ such that for, say, merely a co-meager set of triples $(C,f:C\\rightarrow A,g:C\\rightarrow B)$ there exists a unique map from $C$ to $A \\times_{\\rm almost} B$ so that the appropriate diagram commutes.\n\nFor now I'm only asking for: trenchant examples and/or pointers to the literature where anything along these lines arises.",
+  "lean": "theorem main : ∃ (R : ℝ → ℝ → Prop) (hr : ∀ x, R x x)\n    (ht : ∀ {x y z}, R x y → R y z → R x z),\n    IsGδ {q : ℝ × ℝ | R q.1 q.2} ∧\n    Continuous (fun x : ℝ => (⟨(x,x), hr x⟩ : Arrows R)) ∧\n    Continuous (fun q : {q : Arrows R × Arrows R // q.1.val.2 = q.2.val.1} =>\n      (⟨(q.val.1.val.1,q.val.2.val.2), ht q.val.1.property\n        (q.property.symm ▸ q.val.2.property)⟩ : Arrows R)) ∧\n    ∃ a b p : ℝ, R p a ∧ R p b ∧\n      (∀ᶠ q : Cones R a b in residual (Cones R a b), R q.val.1.val.1 p) ∧\n      ¬ ∃ t, R t a ∧ R t b ∧ ∀ x, R x a → R x b → R x t",
+  "solution": {
+    "problem_id": "mo-110580",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205539",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:25.406051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:38Z"
+}

@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-06T09:05:15Z",
-  "cycle": 294,
-  "count": 7154,
+  "updated_utc": "2026-12-06T09:16:19Z",
+  "cycle": 295,
+  "count": 7169,
   "items": [
     {
       "problem_id": "mo-275035",
@@ -1514,6 +1514,105 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-105250",
+      "title": "Measuring contact between algebraic varieties",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:35:26.794871+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205579",
+      "fields": [
+        "Algebraic Geometry",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_105250",
+      "proofFile": "proofs/mo-105250.lean",
+      "lean_preview": "theorem main : ∀ {R : Type*} [CommRing R] [IsLocalRing R] [IsRegularLocalRing R],\n    ringKrullDim R = 3 → ∀ F G : R,\n    F ∈ IsLocalRing.maximalIdeal R → G ∈ IsLocalRing.maximalIdeal R →\n    F ∉ IsLocalRing.maximalIdeal R ^ 2 → G ∉ IsLocalRing.maximalIdeal R ^ 2 →\n    ∀ k : ℕ,\n    let I := Ideal.sp",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-132900",
+      "title": "Derived category of toroidal varieties",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:35:25.529907+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205527",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_132900",
+      "proofFile": "proofs/mo-132900.lean",
+      "lean_preview": "theorem main : ∀ {C D : Type u} [Category.{v} C] [Category.{v} D]\n    {I J : Type u} (P : I → C) (Q : J → D) (hp : detects P) (hq : detects Q)\n    (U : I → Type u) (V : J → Type u) [∀ i, Category.{v} (U i)] [∀ j, Category.{v} (V j)]\n    (r : ∀ i, C ⥤ U i) (s : ∀ j, D ⥤ V j)\n    (hr : ∀ i (X : C), Fu",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "qst-resolvent-monotones-complete-convertibility",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-110580",
+      "title": "Almost universal properties",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:35:25.406051+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205539",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_110580",
+      "proofFile": "proofs/mo-110580.lean",
+      "lean_preview": "theorem main : ∃ (R : ℝ → ℝ → Prop) (hr : ∀ x, R x x)\n    (ht : ∀ {x y z}, R x y → R y z → R x z),\n    IsGδ {q : ℝ × ℝ | R q.1 q.2} ∧\n    Continuous (fun x : ℝ => (⟨(x,x), hr x⟩ : Arrows R)) ∧\n    Continuous (fun q : {q : Arrows R × Arrows R // q.1.val.2 = q.2.val.1} =>\n      (⟨(q.val.1.val.1,q.val.",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "universal-extraction-sharp-constants",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "equiangular-lines-dim18-20-certificates",
+        "jsp-000493-determined-lines",
+        "real-equiangular-lines-18-20-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "arxiv-2204.13202",
       "title": "Hilbert's 13th Problem for Algebraic Groups",
       "outcome": "pending",
@@ -1550,6 +1649,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 136
+    },
+    {
+      "problem_id": "mo-270433",
+      "title": "Simplicial approximation of a fibration",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:35:25.229067+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205575",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_270433",
+      "proofFile": "proofs/mo-270433.lean",
+      "lean_preview": "theorem main : (∀ (Z : Type) [TopologicalSpace Z], Lifts id Z) ∧ ∃ q : C(I,I), (∀ x, (q x : ℝ) = values x) ∧ Approximates q id ∧ ¬ Lifts q Unit ∧ ¬ PathConnectedSpace {x : I // q x = 1}",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "quantum-entropic-metric-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "boolean-fourier-arrow-geometry",
+        "coding-krawtchouk-chi2-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-376135",
@@ -1656,6 +1787,41 @@
       "priority_score": 115
     },
     {
+      "problem_id": "mo-283223",
+      "title": "Metrics $g_1\\leqslant g_2$ implies the Ricci flow $g_1(t)\\leqslant g_2(t)$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:30:59.938425+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205570",
+      "fields": [
+        "Differential Geometry",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_283223",
+      "proofFile": "proofs/mo-283223.lean",
+      "lean_preview": "theorem main : (∀ (a b : ℝ), 0 < a → 0 < b → ∀ u v w,\n      2 * metric (a,b) (conn a b u v) w = metric (a,b) (bracket u v) w -\n        metric (a,b) (bracket v w) u + metric (a,b) (bracket w u) v) ∧\n    ∃ p q, Flow p ∧ Flow q ∧ Ordered (p 0) (q 0) ∧ ¬ Ordered (p 1) (q 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "rack",
+        "riemann"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "nonabelian-su2-ade-ricci-curvature-chasms",
+        "pauli-weyl-quantum-ricci-curvature",
+        "heisenberg-su3-ricci-curvature-chasms",
+        "bound-entanglement-quantum-ricci-curvature",
+        "exact-complete-carlen-maas-depolarizing"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-445155",
       "title": "Difference between the topological entropy and Hausdorff dimension for multifractal formalism",
       "outcome": "pending",
@@ -1723,6 +1889,67 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "oeis-a347186",
+      "title": "A347186: Ziggurat sequence (see Comments lines for definition).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:30:59.490861+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181376",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a347186",
+      "proofFile": "proofs/oeis-a347186.lean",
+      "lean_preview": "theorem main : a 1 = 1 ∧ a 2 = 4 ∧ a 3 = 6 ∧ a 4 = 16",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "equiangular-lines-dim18-20-certificates",
+        "jsp-000493-determined-lines",
+        "real-equiangular-lines-18-20-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-213162",
+      "title": "variation on an exact sequence of logarithmic differentials",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:30:59.223467+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205586",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_213162",
+      "proofFile": "proofs/mo-213162.lean",
+      "lean_preview": "theorem main :\n    ∀ {R : Type} [CommRing R] [IsDomain R] (n p : ℕ)\n      (h : Finset (Fin n)) (x : Fin n → R),\n      (∀ i ∈ h, Prime (x i)) →\n      (∀ i ∈ h, ∀ j ∈ h, i ≠ j → ¬ x i ∣ x j) →\n      let W := {w : Finset (Fin n) // w.card = p}\n      let e := fun w : W => ∏ i ∈ h \\ w.val, x i\n      let ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "dynamical-contraction-symplectic-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-70185",
@@ -1820,6 +2047,104 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-418389",
+      "title": "Let $T$ be a strongly cartesian monad on a presheaf category $\\hat C$. Then is $\\hat C$ comonadic over $\\operatorname{Alg} T$?",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:30:57.850015+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205520",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_418389",
+      "proofFile": "proofs/mo-418389.lean",
+      "lean_preview": "theorem main : ∀ (C : Type u) [SmallCategory C] (T : Monad (Cᵒᵖ ⥤ Type u)),\n    (∀ (J : Type u) [SmallCategory J] [IsConnected J], PreservesLimitsOfShape J T.toFunctor) →\n    (∀ ⦃X Y : Cᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y), IsPullback f (T.η.app X) (T.η.app Y) (T.map f)) →\n    (∀ ⦃X Y : Cᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "alphabeta-monadic-continuations-certificates-v2",
+        "envy-free-five-agent-certificates",
+        "finite-free-otto-villani",
+        "free-prob-sparse-hamiltonian-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "strongly-poly-lp-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-263670",
+      "title": "Does a nontrivial notion of integral under logarithmic deformations of $\\mathbb{R}_+$ exist?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:30:57.434046+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180696",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_263670",
+      "proofFile": "proofs/mo-263670.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (u : Fin (n + 1) → ℝ),\n      (∀ h : ℝ, 0 < h → h * Real.log (∑ j, Real.exp (u j / h)) =\n          univ.sup' univ_nonempty u +\n            h * Real.log (∑ j, Real.exp ((u j - univ.sup' univ_nonempty u) / h))) ∧\n      (∀ h : ℝ, h < 0 → h * Real.log (∑ j, Real.exp (u j / h)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "openai-fft-logarithmic-exponent-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "erdos-1033-triangle-degree-sum",
+        "q-deformed-discrete-ricci-curvature",
+        "tape-multiplication-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-250313",
+      "title": "How to translate multi-segments to Drinfeld polynomials?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T08:30:57.412417+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205566",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_250313",
+      "proofFile": "proofs/mo-250313.lean",
+      "lean_preview": "theorem main : ∀ n ≥ 2, ∀ m, ∀ s t : Multiset Seg, admissible n m s → admissible n m t → drinfeld n s = drinfeld n t → s = t",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "schur"
+      ],
+      "matched_repos": [
+        "schur-weyl-qudit-maxcut-plateaus",
+        "pauli-weyl-quantum-ricci-curvature",
+        "polynomial-master-equations-certificates",
+        "quantum-entropic-metric-geometry",
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 123
     },
     {
       "problem_id": "arxiv-2304.13221",
@@ -1927,6 +2252,63 @@
       ],
       "top_repo_score": 8,
       "priority_score": 121
+    },
+    {
+      "problem_id": "mo-503574",
+      "title": "Simplicial approximation theorem for infinite simplicial complexes, with suitable hypotheses?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:30:54.891353+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191083",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_503574",
+      "proofFile": "proofs/mo-503574.lean",
+      "lean_preview": "theorem main :\n    ∃ (f : ℝ → ℝ) (C ε : ℝ), Continuous f ∧ Set.MapsTo f Set.univ (Set.Icc 0 1) ∧\n      0 < C ∧ 0 < ε ∧\n      (∀ x y, dist (f x) (f y) ≤ C * (1 + dist x y)) ∧\n      ∀ (n m : ℕ) (g : ℝ → ℝ), IsSimplicialRealization n m g →\n        ¬ ∀ x, dist (f x) (g x) ≤ ε",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "tropical-kleene-spectral-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-328342",
+      "title": "How to draw tropical curves?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:30:54.82447+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205555",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_328342",
+      "proofFile": "proofs/mo-328342.lean",
+      "lean_preview": "theorem main : ∀ {n : ℕ} (m : Fin n → Term),\n    Function.Injective (fun i => ((m i).u, (m i).v)) →\n    ∀ p : ℝ × ℝ,\n      (∃ i j : Fin n, i ≠ j ∧ value (m i) p = value (m j) p ∧\n        ∀ k : Fin n, value (m k) p ≤ value (m i) p) ↔\n      ∃ i j : Fin n, i ≠ j ∧\n        let cs := constraints m i j\n  ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "unary-tracker-t-count-lower-bounds",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "tropical-kleene-spectral-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-379702",
@@ -2065,6 +2447,38 @@
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-207694",
+      "title": "O-Minimal sentences in $L_{\\omega_1,\\omega}$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:26:44.807622+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205491",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_207694",
+      "proofFile": "proofs/mo-207694.lean",
+      "lean_preview": "theorem main :\n    (∀ {A B : Type} [LinearOrder A] [LinearOrder B] [DenselyOrdered B] [NoMinOrder B] [NoMaxOrder B] [Nonempty B] {n : ℕ} (a : Fin n → A) (b : Fin n → B), Diagram a b → ∀ x, ∃ y, Diagram (Fin.snoc a x) (Fin.snoc b y)) ∧\n    (∀ {A B : Type} [LinearOrder A] [LinearOrder B] [DenselyOrder",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "frame"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "grh-lean-linear-window-sharp-bounds",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "extensive-form-nfce-sharp-gap-and-hardness"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -2311,6 +2725,34 @@
       "priority_score": 109
     },
     {
+      "problem_id": "mo-154835",
+      "title": "Generalized Radon transform (Relaxed sufficient condition for invertibility)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:26:44.190039+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205517",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_154835",
+      "proofFile": "proofs/mo-154835.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (D : Set (E n)),\n    Dense {v : E n | ∃ w ∈ D, ∃ r : ℝ, v = r • w} →\n    ∀ (μ ν : Measure (E n)) [IsFiniteMeasure μ] [IsFiniteMeasure ν],\n    (∀ w ∈ D, μ.map (fun x => inner ℝ x w) = ν.map (fun x => inner ℝ x w)) → μ = ν",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "coding-discrete-information-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-297061",
       "title": "what is the relationship between the complexity of a function and the complexity of it's graph set?",
       "outcome": "pending",
@@ -2372,6 +2814,42 @@
       ],
       "top_repo_score": 6,
       "priority_score": 94
+    },
+    {
+      "problem_id": "mo-275278",
+      "title": "Triviality of Semisimple Hopf Algebras of Cyclic Dimension",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T08:24:41.421888+00:00",
+      "pr_url": "https://lefttosolve.com/r/18250#proofs/mo-275278.lean",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_275278",
+      "proofFile": "proofs/mo-275278.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, n ≤ 561 →\n    (Nat.Coprime n (Nat.totient n) ∧ n.primeFactors.card = 3 ↔\n      n = 255 ∨ n = 345 ∨ n = 435 ∨ n = 455 ∨ n = 561)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "euler",
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "parity-entropy-code-tensorization-v3",
+        "primal-dual-2ecss-certificates",
+        "unitary-multiplicative-finite-free-info",
+        "envy-free-cake5-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "arxiv-2410.21057",

@@ -1,0 +1,37 @@
+{
+  "id": "mo-283223",
+  "title": "Metrics $g_1\\leqslant g_2$ implies the Ricci flow $g_1(t)\\leqslant g_2(t)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/283223",
+  "module": "OMAStatements.S_mo_283223",
+  "file": "statements/mo-283223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let M be a complete,n dimensional Riemannian manifold without boundary. Suppose $g_1,g_2$ are two metrics on M and $g_1\\leqslant g_2$. Suppose that there exists $T>0$ such that for $i=1,2$, the Ricci flow $\\frac{\\partial g}{\\partial t}=-2 Ric$ with initial condition $g(0)=g_i$ exist for $t\\in [0,T]$. Do we have $g_1(t)\\leqslant g_2(t)$ for $t\\in (0,T]$?\n\nWhen n=2, the metric can be written in the conformal coordinates\n$$\ng_i(t)=e^{2u_i(t)}(dr^2+r^2 d\\theta^2).\n$$\n$u_i(t)$ satisfies the parabolic equation \n$$\n\\frac{\\partial u_i}{\\partial t}=e^{-2u_i}\\Delta u_i=-K_i\n$$\nwhere $K_i$ are the Gauss curvature. We have $u_1(0)\\leqslant u_2(0)$, we need to prove $u_1(t)\\leqslant u_2(t)$. \n\nLet $v(t)=\\min_{x\\in \\mathbb{R}^2} u_2(t,x)-u_1(t,x)$, suppose the minimum are attained at $x_t$, then $\\Delta(u_2-u_1)|_{x_t} \\leqslant 0$ and thus\n$$\n\\frac{\\partial v}{\\partial t} \\leqslant (e^{-2u_2}-e^{-2u_1})\\Delta u_1|_{x_t}.\n$$\nIt seems that we can't expect that $\\frac{\\partial v}{\\partial t}\\leqslant 0$. So how can we prove $u_1(t)\\leqslant u_2(t)$ ?",
+  "lean": "theorem main : (∀ (a b : ℝ), 0 < a → 0 < b → ∀ u v w,\n      2 * metric (a,b) (conn a b u v) w = metric (a,b) (bracket u v) w -\n        metric (a,b) (bracket v w) u + metric (a,b) (bracket w u) v) ∧\n    ∃ p q, Flow p ∧ Flow q ∧ Ordered (p 0) (q 0) ∧ ¬ Ordered (p 1) (q 1)",
+  "solution": {
+    "problem_id": "mo-283223",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205570",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:59.938425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:42Z"
+}

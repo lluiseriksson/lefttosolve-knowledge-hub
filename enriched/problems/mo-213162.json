@@ -1,0 +1,36 @@
+{
+  "id": "mo-213162",
+  "title": "variation on an exact sequence of logarithmic differentials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/213162",
+  "module": "OMAStatements.S_mo_213162",
+  "file": "statements/mo-213162.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-213162.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective complex variety and $D$ a divisor with simple normal crossings on $X$, with irreducible components $D_i$. If $D_1$ is one of these (smooth) irreducible components, then one has an exact sequence of sheaves \n$$\n0 \\to \\Omega^p_X(\\log D)(-D_1) \\to \\Omega^p_X(\\log(D-D_1)) \\to \\Omega^p_{D_1}(\\log (D-D_1)_{|D_1}) \\to 0 \n$$ (This is explained e.g. in section 2 of the book by Esnault and Viehweg).\n\nI'm wondering what happens if you remove several irreducible components at the same time. That is, let $H$ a reduced divisor with irreducible components some of the $D_i$. Is there a similar exact sequence relating $\\Omega^p_X(\\log D)(-H)$ and $\\Omega^p_X(\\log(D-H))$? Of course the problem is that $H$ is not smooth anymore, so I don't know how to make sense of the last term... Thanks for your help!",
+  "lean": "theorem main :\n    ∀ {R : Type} [CommRing R] [IsDomain R] (n p : ℕ)\n      (h : Finset (Fin n)) (x : Fin n → R),\n      (∀ i ∈ h, Prime (x i)) →\n      (∀ i ∈ h, ∀ j ∈ h, i ≠ j → ¬ x i ∣ x j) →\n      let W := {w : Finset (Fin n) // w.card = p}\n      let e := fun w : W => ∏ i ∈ h \\ w.val, x i\n      let Q := (w : W) → R ⧸ Ideal.span {e w}\n      let T := (i : {i // i ∈ h}) →\n        (w : {w : W // i.val ∉ w.val}) → R ⧸ Ideal.span {x i.val}\n      ∃ (a : (W → R) →ₗ[R] (W → R)) (b : (W → R) →ₗ[R] Q)\n        (c : Q →ₗ[R] T),\n        (∀ u w, a u w = e w * u w) ∧\n        (∀ u w, b u w = Ideal.Quotient.mk (Ideal.span {e w}) (u w)) ∧\n        (∀ u i w, c (b u) i w = Ideal.Quotient.mk (Ideal.span {x i.val}) (u w.val)) ∧\n        Function.Injective a ∧ Function.Exact a b ∧ Function.Surjective b ∧\n        Function.Injective c",
+  "solution": {
+    "problem_id": "mo-213162",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205586",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:59.223467+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:15:47Z"
+}
