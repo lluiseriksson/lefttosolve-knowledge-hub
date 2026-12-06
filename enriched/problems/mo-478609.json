@@ -1,0 +1,37 @@
+{
+  "id": "mo-478609",
+  "title": "Convergence of graph geodesics to geodesics on metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478609",
+  "module": "OMAStatements.S_mo_478609",
+  "file": "statements/mo-478609.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478609.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d)$ be a compact length space metric space $\\mathbb{X}_{\\delta}$ be a $\\delta$-packing on $X$ and, for every $k\\in \\mathbb{N}_+$, let $G_{k,\\delta}=(\\mathbb{X}_{\\delta},\\mathcal{E}_k,W_k)$ where\n$$\n\\{x,y\\}\\in \\mathcal{E}_k \\text{ iff } d(x,y)\\le k\\delta\n$$\nand where\n$$\nW(\\{x,y\\})=k\\delta \\text{ iff } (k-1)\\delta < d(x,y)\\le k\\delta\n.\n$$\n\nLet $d_{k,\\delta}$ denote the shortest path distance on $G_k$ given by\n$$\nd_{k,\\delta}(x,y) := \\min \\sum_{((u_i,u_{i+1}))_{i=1}^L;\\,x=u_1;\\,u^{L+1}=y}\\, W(u_i,u_{i+1})\n$$\nwhere we minimize over all paths from $x$ to $y$.\n\nDoes $(G_{k,\\delta},d_{k,\\delta})$ coverage to $(X,d)$ in the Gromov-Hausdorff (or some other meaningful) sense?\n\nIntuitively I'm asking: How many nearby points do I need to connect, to ensure that I can \"consistently\" approximate a metric space by a sequence of graph \"discretizations\"?",
+  "lean": "theorem main : ∀ (k : ℕ), 2 ≤ k →\n    ∃ d : ℝ, 1 < d ∧ ∀ (N : ℕ), 0 < N →\n      ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / (N : ℝ) ∧\n        (∀ i j : ℕ, i ≤ N → j ≤ N → i ≠ j → δ < gridDist N i j) ∧\n        (∀ x ∈ Icc (0 : ℝ) 1, ∃ i : ℕ, i ≤ N ∧ dist x ((i : ℝ) / N) < δ) ∧\n        Walk k N δ 0 N d ∧\n        ∀ w, Walk k N δ 0 N w → d ≤ w",
+  "solution": {
+    "problem_id": "mo-478609",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206322",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.839511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:40Z"
+}

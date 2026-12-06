@@ -1,0 +1,37 @@
+{
+  "id": "mo-302098",
+  "title": "Number of surjections of a given complexity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302098",
+  "module": "OMAStatements.S_mo_302098",
+  "file": "statements/mo-302098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition: \n\nThe complexity of a surjection $\\{1,\\ldots,n+k\\}\\rightarrow \\{1,\\ldots,n\\}$ is defined in the following way. First think of this map as the tuple $(f(1),\\ldots,f(n+k))$. For two numbers $1\\le i<j\\le n$ first delete all entries in this tuple that are not $i$ or $j$ and afterwards eliminate all repititions of $i$ and $j$, i.e. whenever a number appears several times in a row, delete all but one of those repititions. Define $c_{i,j}$ as the length of the new tuple minus 1.\n\nThe complexity of $f$ is the maximum of $c_{i,j}$ over all choices of $i,j$.\n\nExample: The complexity of $(1,2,1,3,1,2)$ is three, and it is obtained at the choices $i=1,j=2$:\n\nDeleting all non 1,2's in $(1,2,1,3,1,2)$ yields $(1,2,1,1,2)$. There is ony one repitition and removing it means we have to delete one $1$, which gives $(1,2,1,2)$. \n\nQuestion: For given numbers $n,k,c$ what is the number of surjections $\\{1,\\ldots,n+k\\}\\rightarrow \\{1,\\ldots,n\\}$ of complexity $\\le c$?\n\nMotivation:(Feel free to ignore it) This notion of complexity was defined in Multivariable cochains and little n-cubes by McClure and Smith.\n\nFor example one can form a chain complex, where $C^{k}$ is the free $R$-module on …",
+  "lean": "theorem main : (∀ m ∈ Finset.Icc 1 3, m ∈ [1, 2, 1, 3, 1, 2]) ∧ (∀ x ∈ [1, 2, 1, 3, 1, 2], x ∈ Finset.Icc 1 3) ∧\n    complexity 3 [1, 2, 1, 3, 1, 2] = 3 ∧ c [1, 2, 1, 3, 1, 2] 1 2 = 3",
+  "solution": {
+    "problem_id": "mo-302098",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210109",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:29Z"
+}

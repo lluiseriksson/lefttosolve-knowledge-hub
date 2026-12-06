@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2106.08084",
+  "title": "Asymptotic analysis of domain decomposition for optimal transport",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2106.08084",
+  "module": "OMAStatements.S_arxiv_2106_08084",
+  "file": "statements/arxiv-2106.08084.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2106.08084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Global optimality of the limit trajectories remains an interesting open problem, even when global optimality is established at finite scales.\n\nLarge optimal transport problems can be approached via domain decomposition, i.e. by iteratively solving small partial problems independently and in parallel. Convergence to the global minimizers under suitable assumptions has been shown in the unregularized and entropy regularized setting and its computational efficiency has been demonstrated experimentally. An accurate theoretical understanding of its convergence speed in geometric settings is still lacking. In this article we work towards such an understanding by deriving, via $Γ$-convergence, an asymptotic description of the algorithm in the limit of infinitely fine partition cells. The limit trajectory of couplings is described by a continuity equation on the product space where the momentum is purely horizontal and driven by the gradient of the cost function. Convergence hinges on a regularity assumption that we investigate in detail. Global optimality of the limit trajectories remains an interesting open problem, even when global optimality is established at finite scales. Our result provides insights about the efficiency of the domain decomposition algorithm at finite resolutions and in combination with coarse-to-fine schemes.",
+  "lean": "theorem main : ∀ {d : ℕ} {f : Space d → ℝ}, IntegrableOn f (cube d) volume →\n    ∀ᵐ x ∂(volume.restrict (cube d)),\n      LebesguePointOnCube f x ∧\n      ∀ (E : ℕ → Set (Space d)), (∀ n, MeasurableSet (E n) ∧ E n ⊆ cube d) →\n        (∃ (a : ℝ) (r : ℕ → ℝ), 0 < a ∧ Tendsto r atTop (𝓝 0) ∧\n          ∀ n, 0 < r n ∧ E n ⊆ ball x (r n) ∧\n            a * volume.real (ball x (r n)) ≤ volume.real (E n)) →\n        Tendsto (fun n => ⨍ y in E n, f y ∂volume) atTop (𝓝 (f x))",
+  "solution": {
+    "problem_id": "arxiv-2106.08084",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206338",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.746045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:24Z"
+}

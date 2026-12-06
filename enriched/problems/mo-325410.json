@@ -1,0 +1,36 @@
+{
+  "id": "mo-325410",
+  "title": "Is there a fast way to compute the lowest eigenvalue of this symmetric PD matrix in this specific scenario?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325410",
+  "module": "OMAStatements.S_mo_325410",
+  "file": "statements/mo-325410.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider \n\n$$C = A^H D A + M$$\n\nwhere\n\n• $A$ is a $m \\times m$ unitary matrix.\n\n• $D$ is a $m \\times m$ diagonal matrix with entries either $0$ or $1$. \nThe number of $1$'s is $n \\ll m$.\n\n• $M$ is a $m \\times m$ diagonal matrix with all real non-negative entries, with atleast one positive entry.\n\nIt is known that $C$ is a symmetric positive definite matrix. Is there a fast way to compute the lowest eigenvalue (need not compute the eigenvector) of $C$? \n\nEspecially given $n \\ll m$ and $m$ being very large I cannot afford to compute all $m$ eigenvalues. Also I would like to avoid storing a $m \\times m$ matrix in memory if possible.\n\nPS : Inverse iteration, or Power iteration methods are generic and I don't find them taking any advantage of this specific scenario. So is Rayleigh Quotient method. Appreciate some leads for an efficient algorithm.",
+  "lean": "theorem main : ∀ (m n : ℕ) (e : Fin n ↪ Fin m)\n    (A : Matrix (Fin m) (Fin m) ℂ) (d : Fin m → ℝ),\n    let C := Aᴴ * selected e * A + diagonal (fun i => (d i : ℂ))\n    let U := rows e A\n    (∀ t : ℂ, (∀ i, t ≠ (d i : ℂ)) →\n      C.charpoly.eval t = (∏ i, (t - (d i : ℂ))) *\n        (1 - U * diagonal (fun i => (t - (d i : ℂ))⁻¹) * Uᴴ).det) ∧\n    ∀ p : Polynomial ℂ, (∀ t : ℂ, (∀ i, t ≠ (d i : ℂ)) →\n      p.eval t = (∏ i, (t - (d i : ℂ))) *\n        (1 - U * diagonal (fun i => (t - (d i : ℂ))⁻¹) * Uᴴ).det) →\n      p = C.charpoly",
+  "solution": {
+    "problem_id": "mo-325410",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210068",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.670394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:37Z"
+}

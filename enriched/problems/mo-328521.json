@@ -1,0 +1,37 @@
+{
+  "id": "mo-328521",
+  "title": "Sub Banach spaces (Banach algebras) of the disc algebra which are invariant under the differentiation operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328521",
+  "module": "OMAStatements.S_mo_328521",
+  "file": "statements/mo-328521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question the disc algebra $\\mathcal{A}(\\mathbb{D})$ is the Banach algebra of all holomorphic functions on the unit open disc $\\mathbb{D} \\subset \\mathbb{C}$ which have a continuous extension to the closure $\\bar{D}$ of the open disc.\n\nQuestions: Is there a complete classification of all Banach subspaces of the disc algebra $\\mathcal{A}(\\mathbb{D})$ which are invariants under the differentiation operator?\nIs there a complete classification of such Banach subspaces for which the differentiation operator is a bounded operator?\n\nIs there a complete classification of all Banach sub algebras of $\\mathcal{A}(\\mathbb{D})$ which are invariant under the differentiation operator?\n\nHaving these questions in my mind, I arrived at this question:\n\nIs there a holomorphic function on open unit disc with this property?",
+  "lean": "theorem main :\n    ∀ (V : Submodule ℂ DiskFn), IsClosed (V : Set DiskFn) →\n      (Invariant V ↔ ∃ (n : ℕ) (A : Vec n →L[ℂ] Vec n) (v : Vec n),\n        V = Submodule.span ℂ (Set.range (coordinate A v))) ∧\n      (Invariant V → ∃ D : V →L[ℂ] V, ∀ f : V, IsDerivative f (D f)) ∧\n      (Invariant V → (∀ f ∈ V, ∀ g ∈ V, f*g ∈ V) →\n        ∀ f ∈ V, ∃ c : ℂ, ∀ z : Disk, f z = c)",
+  "solution": {
+    "problem_id": "mo-328521",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206317",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.455818+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:38Z"
+}

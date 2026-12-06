@@ -1,0 +1,37 @@
+{
+  "id": "mo-414524",
+  "title": "Multiple Fourier series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414524",
+  "module": "OMAStatements.S_mo_414524",
+  "file": "statements/mo-414524.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the book by Elias M.Stein and Guido Weiss \"Introduction to Fourier Analysis on Euclidean Spaces\" one states in page 268 the following theorem:\n\nTheorem 1: The trigonometric series\n$$\\underset{m\\in \\mathbb{Z}^n, m\\neq 0}\\sum |m|^{-(n/2)+1/2}e^{2\\pi i m\\cdot x}$$\ndiverges almost everywhere. More particularly,\n$$\\underset{R\\rightarrow\\infty}\\limsup \\,\\,\\bigg|\\underset{0<|m|<R}\\sum |m|^{-(n/2)+1/2}e^{2\\pi i m\\cdot x}\\bigg|=\\infty$$\n\nWe have noted in the previous theorem for $m=(m_{1},\\cdots,m_n)\\in\\mathbb{Z}^n$ and $x=(x_{1},\\cdots,x_n)\\in\\mathbb{R}^n$:\n\n$$|m|^{2}=m_{1}^{2}+\\cdots+m_{n}^{2}$$\n$$m\\cdot x=m_{1}x_{1}+\\cdots+m_{n}x_{n}.$$\nMy question is: For a real number $\\alpha>0$ consider the trigonometric series\n$$\\underset{m\\in \\mathbb{Z}^{n}, m\\neq 0}\\sum \\frac{e^{2\\pi i m\\cdot x}}{|m|^{\\alpha}}.$$\nFor what value of $\\alpha$ the previous series is convergent?\n\nThe convergence mode we adopt and wish I call spherical convergence is the following: The previous series is convergent for $\\alpha$ if\n$$\\underset{R\\rightarrow\\infty}\\lim {\\underset{0<|m|\\leq R}\\sum \\frac{e^{2\\pi i m\\cdot x}}{|m|^{\\alpha}} }$$\nexits.\n\nThe question is already well elucidated for $n=1$. For $n>1$ the …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ x : Fin n → ℝ, ∀ α : ℝ, 0 < α →\n    ((n : ℝ) / 2 - 1 / 2 < α → ∃ L : ℂ, Tendsto (fun R : ℝ => S n x α R) atTop (𝓝 L)) ∧\n    (α < (n : ℝ) / 2 - 1 / 2 → Tendsto (fun R : ℝ => ‖S n x α R‖) atTop atTop)",
+  "solution": {
+    "problem_id": "mo-414524",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210070",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.76201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:36Z"
+}

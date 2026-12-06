@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.07521",
+  "title": "Polynomiality of $\\mathbb{Z}_2$ Hurwitz-Hodge Integrals",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.07521",
+  "module": "OMAStatements.S_arxiv_2010_07521",
+  "file": "statements/arxiv-2010.07521.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.07521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture concerning the log-concavity of the coefficients of these polynomials.\n\nUsing Atiyah-Bott localization on the space of stable maps to the stack quotient $[\\mathbb{P}^1/\\mathbb{Z}_2]$, we find recursions that determine all Hodge integrals with descendent insertions at one marked point on the hyperelliptic locus $\\overline{\\mathcal{H}}_{g, 2g + 2} \\subseteq \\overline{\\mathcal{M}}_{g, 2g + 2}$. The initial conditions required for our recursions are gravitational descendents at one marked point, which are known to be $\\frac{1}{2}$. We discover a new structure concerning these intersection numbers: for a fixed monomial of $λ$-classes, the resulting family of hyperelliptic Hodge integrals is polynomial in $g$. We formulate a conjecture concerning the log-concavity of the coefficients of these polynomials. Lastly, we turn our recursions into a non-linear system of partial differential equations for the generating functions of hyperelliptic Hodge integrals.",
+  "lean": "theorem main : ∀ n k : ℕ, k ≤ n →\n    ∑ p ∈ Finset.HasAntidiagonal.antidiagonal (2 * (n - k)),\n        (-1 : ℤ) ^ (n - p.1) * (n.choose p.1 : ℤ) * (n.choose p.2 : ℤ) =\n      (-1 : ℤ) ^ k * (n.choose k : ℤ)",
+  "solution": {
+    "problem_id": "arxiv-2010.07521",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210083",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:08.454245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:34Z"
+}

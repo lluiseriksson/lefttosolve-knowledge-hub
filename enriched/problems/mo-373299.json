@@ -1,0 +1,37 @@
+{
+  "id": "mo-373299",
+  "title": "Infection on a complete graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373299",
+  "module": "OMAStatements.S_mo_373299",
+  "file": "statements/mo-373299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a complete graph on $2n$ vertices with one \"infected\" vertex.\n\nAt each time step, we form a matching of the vertices. Then the vertices paired with infected vertices will also become infected. (If both the vertices which got paired are already infected (or not infected) nothing changes, and if exactly one of the vertices is infected, both of them will become infected)\n\nYou cannot pair a vertex to a vertex that you already paired before. (This constraint seems to make the problem hard)\n\nIt's easy to see that in at most $2n-1$ time steps the whole graph is infected and if you want to infect the graph very fast, you can do it in $\\approx \\log n$ steps.\n\nQuestion: But if we were to chose the matchings in a way that it takes the maximum amount of time for the whole graph to be infected, how long can we wait?\n\nThe problem seems to depend a lot on the nature of the number $2n$, the number of vertices. For instance, I have an algorithm that gives you $T=N^2-2N+1$ time steps if you start with $N^2$ vertices by splitting the graph into $N$ groups of $N$ vertices and using both matchings inside a group and externally between groups. For $2p$ vertices with prime $p$, I can get …",
+  "lean": "theorem main :\n    (∀ m1 m2 m3 : Fin 6 → Fin 6, IsPM m1 → IsPM m2 → IsPM m3 →\n      (∀ v, m1 v ≠ m2 v) → (∀ v, m1 v ≠ m3 v) → (∀ v, m2 v ≠ m3 v) →\n      step m3 (step m2 (step m1 {0})) = Finset.univ) ∧\n    (∃ m1 m2 m3 : Fin 6 → Fin 6, IsPM m1 ∧ IsPM m2 ∧ IsPM m3 ∧\n      (∀ v, m1 v ≠ m2 v) ∧ (∀ v, m1 v ≠ m3 v) ∧ (∀ v, m2 v ≠ m3 v) ∧\n      step m2 (step m1 {0}) ≠ Finset.univ ∧ step m3 (step m2 (step m1 {0})) = Finset.univ)",
+  "solution": {
+    "problem_id": "mo-373299",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210081",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.047446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:39Z"
+}

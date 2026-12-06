@@ -1,0 +1,37 @@
+{
+  "id": "mo-467201",
+  "title": "Fourier series but different waveform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467201",
+  "module": "OMAStatements.S_mo_467201",
+  "file": "statements/mo-467201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a nondegenerate smooth simple closed convex curve $f: [0,2\\pi]\\to \\mathbb C \\setminus \\{0\\}$ with winding number (around origin) $1$, and $f$ have zero mean. Let $f_n: [0,2\\pi]\\to \\mathbb C \\setminus \\{0\\}$ be such that $f_n(t) := f(nt)$ for $n\\in \\mathbb Z$ (viewing $f$ as a $2\\pi$-periodic function on $\\mathbb R$). I have several questions concerning the sequence $(f_n)$.\n\n• Is $(f_n)$ linearly independent?\n\n• Is $(f_n)$ total in $L^p([0,2\\pi])$ for some $p$?\n\n• Does $(f_n)$ form a Schauder basis of $L^p([0,2\\pi])$ for some $p$?\n\nThis sequence is exactly the basis of Fourier series if $f(t)=\\exp(it)$. The general case can be seen as an extension of Fourier series.\n\nA well-known intuition for Fourier series is that it represents the transition from time-domain to frequency-domain. This intuition naturally leads to the question: Does the particular waveform of $\\exp(it)$ matter so much? Can we decompose a periodic function into waves of other shapes?\n\nIndeed the complex exponential function is so special, that the resulting Fourier series has many good properties such as othogonality and convolution theorem, which obviously can't be extended to the general case. However, I …",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℂ),\n      Continuous f →\n      Function.Periodic f (2 * Real.pi) →\n      (∀ t : ℝ, f t ≠ 0) →\n      Set.InjOn f (Set.Ico 0 (2 * Real.pi)) →\n      (∫ t in (0 : ℝ)..(2 * Real.pi), f t) = 0 →\n      LinearIndependent ℂ (fun n : ℤ => fun t : ℝ => f (n * t))",
+  "solution": {
+    "problem_id": "mo-467201",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209964",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.328571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:42Z"
+}

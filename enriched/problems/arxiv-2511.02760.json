@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2511.02760",
+  "title": "$\\mathcal{Z}$-stable Graph Algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.02760",
+  "module": "OMAStatements.S_arxiv_2511_02760",
+  "file": "statements/arxiv-2511.02760.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2511.02760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our divisibility condition and Condition (K) are equivalent to $\\mathcal{Z}$-stability of the graph algebra.\n\nWe introduce a divisibility-type condition for directed graphs that is necessary for $\\mathcal{Z}$-stability of the corresponding graph $C^*$-algebra. We prove that this condition is sufficient if either the graph $E$ has no cycles or the algebra $C^*(E)$ has finitely many ideals. Under the further assumption that $E$ is a finite graph, we provide a complete characterization of $\\mathcal{Z}$-stability of $C^*(E)$. We conjecture that our divisibility condition and Condition (K) are equivalent to $\\mathcal{Z}$-stability of the graph algebra. We prove that it is equivalent to $C^*(E)$ being pure, verifying the Generalized Toms--Winter Conjecture for graph algebras with finitely many ideals.",
+  "lean": "theorem main : ∀ (r s : E → V) (H : Set V),\n    (∀ a, r a ∈ H → s a ∈ H) →\n    (∀ v, (∃ a, r a = v) → (∀ a, r a = v → s a ∈ H) → v ∈ H) →\n    (HasDistinctDetours r s Set.univ ↔\n      HasDistinctDetours r s H ∧ HasDistinctDetours r s Hᶜ)",
+  "solution": {
+    "problem_id": "arxiv-2511.02760",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210082",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.794563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:35Z"
+}

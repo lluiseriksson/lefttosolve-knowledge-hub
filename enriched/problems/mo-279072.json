@@ -1,0 +1,36 @@
+{
+  "id": "mo-279072",
+  "title": "Categorifying the Cauchy kernel as a filtration of $\\operatorname*{Sym}\\left( F\\otimes G\\right) $ over any commutative ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/279072",
+  "module": "OMAStatements.S_mo_279072",
+  "file": "statements/mo-279072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question 1 (short version). Let $R$ be a commutative ring with unity. Let\n $F$ and $G$ be two $R$-modules. Let $n\\in\\mathbb{N}$. Is it true that the\n $n$-th symmetric power $\\operatorname*{Sym}\\nolimits^{n}\\left( F\\otimes\nG\\right) $ has a filtration by $R$-submodules such that the associated graded\n $R$-module of this filtration is isomorphic to $\\bigoplus\\limits_{\\lambda\n\\vdash n}F^{\\lambda}\\otimes G^{\\lambda}$, where the $F^{\\lambda}$ and\n $G^{\\lambda}$ are the standard Schur functors (defined below) of $F$ and $G$ ?\n\nCaveats. I do not require $F$ and $G$ to be free; this is the point of\nthe question. Also, what I call \"standard Schur functors\" here is the\n\"construction in linear algebra\" in Section 8.1 of Fulton's Young tableaux\nbook. They may and may not be called Schur functors or Weyl functors\n(or something different) in the literature.\n\n Question 2. What is an up-to-date place to learn about Schur functors and\n their relations (identities, complexes, filtrations etc.) and their\n applications to characteristic-free invariants from a concrete and\n combinatorial perspective? I am aware of the\n three\n classical\n papers by\n Akin, Buchsbaum and (partly) Weyman, but I cannot help …",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (F G : Type) [AddCommGroup F] [AddCommGroup G]\n      [Module R F] [Module R G] (n : ℕ) (shape : Nat.Partition n),\n      let M := filtration R (fun s => shape = s ∨ before shape s) F G\n      let N := (filtration R (before shape) F G).comap M.subtype\n      ∃ e : (Schur R shape F ⊗[R] Schur R shape G) ≃ₗ[R] (M ⧸ N),\n        ∀ (f : Tableau shape F) (g : Tableau shape G), ∃ hx : bidet R f g ∈ M,\n          e (TensorProduct.tmul R ((relations R shape F).mkQ (columnTensor R f))\n            ((relations R shape G).mkQ (columnTensor R g))) = N.mkQ ⟨bidet R f g, hx⟩",
+  "solution": {
+    "problem_id": "mo-279072",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206295",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.523488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:20Z"
+}

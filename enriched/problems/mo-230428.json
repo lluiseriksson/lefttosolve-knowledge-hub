@@ -1,0 +1,37 @@
+{
+  "id": "mo-230428",
+  "title": "Factoring a multiset into a product of two multisets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/230428",
+  "module": "OMAStatements.S_mo_230428",
+  "file": "statements/mo-230428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a multiset $S$ of $mn$ numbers, how hard is to find multisets $A$ and $B$, of $m$ and $n$ numbers respectively, such that\n$$ S = \\{ xy \\mid x\\in A, y\\in B \\}~~~~\\text{(multiset sense)}, $$\nor prove that there are none?\n\nFor example, if I give you $S=\\{6,8,15,15,20,20\\}, m=2,n=3$, you will tell me $A=\\{3,4\\}$, $B=\\{2,5,5\\}$.\n\nI used the vague word \"numbers\" to mean anything you like. Choose \"positive integers\", \"integers\", \"real numbers\", \"elements of my favourite quasigroup\" as you please. Personally I think \"real numbers\" grabs the essence of the problem, as the subtask of factoring integers is a distraction. Assume you can do exact arithmetic in constant time per basic operation.\n\nIf you are working in a ring, the task looks the same as that of arranging the $mn$ numbers in an $m\\times n$ matrix so that the rank is 1. \n\nIf your numbers are \"positive reals\", then you can take logarithms to convert the multiplication into addition, in which case the question is a bit like this one. But I don't care about finding all factorizations, just whether there is none or more than none.\n\nI don't any more have an application for this. I just thought it might disturb your sleep like it …",
+  "lean": "theorem main : (({3, 4} : Multiset ℕ) ×ˢ ({2, 5, 5} : Multiset ℕ)).map (fun x => x.1 * x.2) =\n      ({6, 8, 15, 15, 20, 20} : Multiset ℕ) ∧\n    Multiset.card ({3, 4} : Multiset ℕ) = 2 ∧ Multiset.card ({2, 5, 5} : Multiset ℕ) = 3 ∧\n    Multiset.card ({6, 8, 15, 15, 20, 20} : Multiset ℕ) = 2 * 3",
+  "solution": {
+    "problem_id": "mo-230428",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210116",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:31Z"
+}

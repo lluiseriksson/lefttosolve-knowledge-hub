@@ -1,0 +1,37 @@
+{
+  "id": "mo-403768",
+  "title": "Geometric characterisation of polynomials between normed spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403768",
+  "module": "OMAStatements.S_mo_403768",
+  "file": "statements/mo-403768.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X, \\| \\cdot \\|_X)$ $(Y, \\| \\cdot \\|_Y)$ be normed space. A function $f \\colon X \\to Y$ shall be called an $n$-th degree (single variable) polynomial ($n \\in \\mathbb{N}\\cup \\{ 0\\})$ if there exist:\n\n• $(n+1)$-tuple of tensors $(T_i)_{i=0}^n$ such that for all $i \\in \\{ 0, \\ldots,n\\}$ $T_i$ is a continuous $i$-linear map (, so $T_0$ is a constant (here, possibly non-zero,) function).\n\n• $x \\in X$\n\nsuch that for all $y \\in X$ we have: $$f(y) = \\sum_{i=0}^n T_i( y-x, \\ldots, y-x).$$\n\nNow, for a normed space $(V, \\| \\cdot \\|_V)$, let:\n\n\\begin{cases}\nB_0^V &= \\{ b \\in C([0,1]; V) \\mid \\text{ b is constant}\\},\\\\\nB_n^V &= \\left\\{ [0,1] \\ni t \\mapsto (1-t)b_1(t) + tb_2(t)\\mid b_1, b_2 \\in B_{n-1}^V \\right\\}, \\text{ for } n \\in \\mathbb{N}.\n\\end{cases}\nThen, a function $f \\colon X \\to Y$ shall be called $k$-th order segmental if\n$$\nf \\circ B_1^X = \\{ f \\circ b \\mid b \\in B_1^X \\} \\subseteq B_{k}^Y.\n$$\n\nIt is not hard to see that every $n$-th degree polynomial $f \\colon X \\to Y$ is a continuous (I think, even smooth) $n$-th order segmental function.\n\nQuestion\n\nI'm more interested if there is a similar implication in the other direction, i.e., if one were to impose sufficient regularity …",
+  "lean": "theorem main : ∀ {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (n : ℕ) (f : X → Y),\n    ContDiff ℝ (n : ℕ∞ω) f →\n    (∀ b ∈ segmentCurves X 1, f ∘ b ∈ segmentCurves Y n) →\n    ∃ x : X, ∃ T : (i : ℕ) → ContinuousMultilinearMap ℝ (fun _ : Fin i => X) Y,\n      ∀ y : X, f y = ∑ i ∈ Finset.range (n + 1), T i (fun _ => y - x)",
+  "solution": {
+    "problem_id": "mo-403768",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209994",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.253328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:44Z"
+}

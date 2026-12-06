@@ -1,0 +1,37 @@
+{
+  "id": "mo-369240",
+  "title": "Ellenberg and Gijswijt's result on arithmetic progressions in subsets of $\\mathbb{F}_q^n$ and a generalisation to sets of linear equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369240",
+  "module": "OMAStatements.S_mo_369240",
+  "file": "statements/mo-369240.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ellenberg and Gijswijt showed that the largest subset of $\\mathbb{F}_q^n$ with no three terms in arithmetic progression has size $c^n$ where $c<q$.\n\nEllenberg and Gijswijt actually proved a generalisation:\n\nLet $x_1, x_2, x_3\\in S \\subset \\mathbb{F}_q^n$ then\n\n$a_1x_1+a_2x_2+a_3x_3=0$ with $a_1+a_2+a_3=0$ has no solutions (excluding the trivial $x_1=x_2=x_3$) $\\implies$ $|S|<c^n$ where $c<q$.\n\n(Choosing $(a_1,a_2,a_3)=(1,-2,1)$ gives the case of AP's)\n\nMy question is:\n\nHow do the above bounds for |S| improve if we add additional equations and ask that all of them individually have no solutions?\n\nSpecifically consider a set of equations $$a_{i1}x_1+a_{i2}x_2+a_{i3}x_3=0,$$ $1 \\leq i \\leq m$ with $a_{i1}+a_{i2}+a_{i3}=0$, distinct (up to multiplication by a constant) and the $a_{ij}$'s all non-zero.\n\nIf $x_i\\in S \\subset \\mathbb{F}_q^n$. How large can $|S|$ be if none of the above equations have a (non-trivial) solution?\n\nNote that my condition is not that the system of equations as a whole has no solution but rather the much stronger assertion that none of the equations of the system individually can be satisfied non-trivially.\n\nAny guesses, heuristics, plausible conjectures are …",
+  "lean": "theorem main : (∀ (F : Type) [Field F] [Fintype F] (n k : ℕ) (T : Finset F),\n    0 ∉ T → 1 ∉ T →\n    ((∃ S : Finset (Point F n), S.card = k ∧ avoids T S) ↔ 0 < exactCount n k T)) ∧\n  (∀ (n : ℕ) (S : Finset (Point (ZMod 11) n)),\n    avoids ({3,4,5,7,8,9} : Finset (ZMod 11)) S ↔ avoids {3} S)",
+  "solution": {
+    "problem_id": "mo-369240",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206320",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:06.807491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:39Z"
+}

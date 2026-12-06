@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.08431",
+  "title": "Second derivatives of $p$-adic $L$-functions and the Shafarevich--Tate group of rank-two CM elliptic curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.08431",
+  "module": "OMAStatements.S_arxiv_2609_08431",
+  "file": "statements/arxiv-2609.08431.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.08431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The one case that the criterion of Coates, Liang and Sujatha left open, $p = 577$ for $y^2 = x^3 + 34x$, is settled by the new criterion.\n\nFor an elliptic curve $E/\\mathbb{Q}$ of rank two with complex multiplication, Coates, Liang and Sujatha gave a criterion for the vanishing of $Sha(E/\\mathbb{Q})[p^\\infty]$ at a good ordinary prime $p$ and applied it to five such curves for $p < 30{,}000$. We prove a cyclotomic criterion of the same kind: outside an explicit set of primes, the normalised second Taylor coefficient of the Mazur-Tate-Teitelbaum $p$-adic $L$-function at the central point is a $p$-adic unit if and only if the cyclotomic $p$-adic regulator is a unit and $Sha(E/\\mathbb{Q})[p^\\infty] = 0$, and, by the theory of Bannai and Kobayashi, if and only if an explicit combination of three critical Hecke $L$-values of weight $2p - 1$ has valuation exactly two. Following the algorithm of Stein and Wuthrich, we compute the regulator for the same five curves at every good ordinary prime below $30{,}000$: it is a unit at all but three of the $8{,}050$ primes outside the excluded set. The one case that the criterion of Coates, Liang and Sujatha left open, $p = 577$ for $y^2 = x^3 + 34x$, is settled by the new criterion. A Lean 4 formalisation of the first equivalence, assuming stated results from the literature, is provided.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (A B : PowerSeries R),\n      PowerSeries.coeff 0 B = 0 → PowerSeries.coeff 1 B = 0 →\n        PowerSeries.coeff 2 (A * B) = PowerSeries.constantCoeff A * PowerSeries.coeff 2 B",
+  "solution": {
+    "problem_id": "arxiv-2609.08431",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210018",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.160912+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:17Z"
+}

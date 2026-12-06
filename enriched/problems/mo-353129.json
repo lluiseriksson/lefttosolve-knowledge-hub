@@ -1,0 +1,36 @@
+{
+  "id": "mo-353129",
+  "title": "Eigenvector of Hadamard matrix functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353129",
+  "module": "OMAStatements.S_mo_353129",
+  "file": "statements/mo-353129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\in\\mathbb{R}^{n\\times n}$ with SVD $X=UDV^T$. Are there known results regarding the eigenvectors of $Y=X^{\\odot g}$? I am mainly interested in simple functions such as $g(z)=z^2$, i.e. $Y_{ij}=X^2_{ij}$. \n\nI have tried finding it in Topics in Matrix Analysis without any luck so far.\n\nAny help will be greatly appreciated!",
+  "lean": "theorem main : ∀ {n : ℕ} (X U V : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ),\n    X = U * Matrix.diagonal d * V.transpose →\n    let Y : Matrix (Fin n) (Fin n) ℝ := fun i j => X i j ^ 2\n    let A := leftFactor U d\n    let B := rightFactor V\n    (∀ (l : ℝ) (x : Fin n → ℝ),\n      Y *ᵥ x = l • x ↔ A *ᵥ (B *ᵥ x) = l • x) ∧\n    (∀ (l : ℝ), l ≠ 0 → ∀ (x : Fin n → ℝ),\n      (x ≠ 0 ∧ Y *ᵥ x = l • x) ↔\n        ∃ z : Fin n × Fin n → ℝ,\n          z ≠ 0 ∧ (B * A) *ᵥ z = l • z ∧ x = l⁻¹ • (A *ᵥ z))",
+  "solution": {
+    "problem_id": "mo-353129",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206244",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:29:25Z"
+}
