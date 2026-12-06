@@ -1,0 +1,36 @@
+{
+  "id": "mo-201589",
+  "title": "Flatness and intersection of fibers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/201589",
+  "module": "OMAStatements.S_mo_201589",
+  "file": "statements/mo-201589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-201589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X \\to Y$ be a flat, proper, surjective morphism between noetherian schemes. Assume $Y$ is irreducible and smooth over $\\mathbb{C}$. Suppose that $X$ is the union of two schemes $X_1$ and $X_2$ both flat, proper and surjective over $Y$. Is there any known condition under which the scheme theoretic intersection, $X_1.X_2$ is flat over $Y$ (for example, if the generic fibers of the morphisms $X_1 \\to Y$ and $X_2 \\to Y$ do not intersect)?",
+  "lean": "theorem main :\n    ∀ (A : Type) [CommRing A] [Algebra (Polynomial ℂ) A]\n      [Module.Finite (Polynomial ℂ) A] [Module.Flat (Polynomial ℂ) A]\n      (I J : Ideal A),\n      Function.Injective (algebraMap (Polynomial ℂ) A) → I ⊓ J = ⊥ →\n      Function.Injective (algebraMap (Polynomial ℂ) (A ⧸ I)) →\n      Function.Injective (algebraMap (Polynomial ℂ) (A ⧸ J)) →\n      Module.Flat (Polynomial ℂ) (A ⧸ I) → Module.Flat (Polynomial ℂ) (A ⧸ J) →\n      (∃ r : Polynomial ℂ, r ≠ 0 ∧ algebraMap (Polynomial ℂ) A r ∈ I ⊔ J) →\n      Module.Flat (Polynomial ℂ) (A ⧸ (I ⊔ J))",
+  "solution": {
+    "problem_id": "mo-201589",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206379",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.321403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:42Z"
+}

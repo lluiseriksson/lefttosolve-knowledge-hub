@@ -1,0 +1,37 @@
+{
+  "id": "mo-199855",
+  "title": "Estimate self crossings of a curve parameterized by a trigonometric polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/199855",
+  "module": "OMAStatements.S_mo_199855",
+  "file": "statements/mo-199855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given z on the unit circle, let $P(z)= \\sum\\limits_{k=-D}^D p_k z^k $.\nCan one estimate the number of self crossings of the following curve with an analytic expression in terms of the coefficients $\\{p_k\\}$?\n$$\n P(e^{i * \\theta}), \\theta \\in [0, 2pi)\n$$",
+  "lean": "theorem main : ∀ (D : ℕ) (p : Fin (2 * D + 1) → ℂ),\n    (∀ z w : ℂ, ‖z‖ = 1 → ‖w‖ = 1 → z ≠ w →\n      (curve D p z = curve D p w ↔\n        (difference D (numerator D p)).eval₂ (evalRingHom z) w = 0 ∧\n        (difference D (conjugateNumerator D p)).eval₂ (evalRingHom z) w = 0)) ∧\n    (crossingValues D p).encard ≤\n      (if crossingResultant D p = 0 then ⊤ else ((crossingResultant D p).natDegree : ℕ∞))",
+  "solution": {
+    "problem_id": "mo-199855",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206392",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.6265+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:29Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-409658",
+  "title": "Do compact inverse-property loops (or just compact Moufang loops) have invariant uniformities and bi-invariant Haar measure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409658",
+  "module": "OMAStatements.S_mo_409658",
+  "file": "statements/mo-409658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "So, the overall question is in the title: Does a compact topological loop with the inverse property have a Haar measure that is simultaneously left and right invariant? (And we can restrict to Moufang loops if that's necessary but I don't think it ought to be.) But I want to break it down in to several parts.\n\nFor background: It's known, due to Stehlikova et al. 2011, that Haar measure generalizes from locally compact groups, to locally compact inverse-property loops (which includes Moufang loops), provided they meet a certain condition that I'll get to in a moment; that paper shows existence and a later paper of theirs shows uniqueness (up to the usual multiplicative constant).\n\nI want to be able to talk about picking an element at random from a compact Moufang loop (or, more generally, a compact inverse-property loop, since I think that ought to be sufficient so we may as well be general). For compact groups this makes sense, because compact groups are unimodular. So I similarly want compact inverse-property loops to have bi-invariant Haar measure.\n\nSo we can break down the question as follows:\n\n• Do compact inverse-property loops always have Haar measure, with no other …",
+  "lean": "theorem main :\n    ∀ {L : Type} [IPLoop L] [UniformSpace L] [CompactSpace L] [T2Space L]\n      [ContinuousMul L] [ContinuousInv L] [MeasurableSpace L] [BorelSpace L],\n      HasLeftInvariantUniformity L ∧ ∃ μ : Measure L, IsBiInvariantHaarMeasure μ",
+  "solution": {
+    "problem_id": "mo-409658",
+    "handle": "JJYYY-JJY",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206292",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.161598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:44Z"
+}

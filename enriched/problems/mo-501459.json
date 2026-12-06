@@ -1,0 +1,37 @@
+{
+  "id": "mo-501459",
+  "title": "Nemytskii operator on $L^2$ space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501459",
+  "module": "OMAStatements.S_mo_501459",
+  "file": "statements/mo-501459.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\mathcal{F},\\mu)$ be a measure space and consider a function\n$f \\colon \\mathbb{R} \\times \\Omega \\to \\mathbb{R}.$\n\nFor the problem I work on, a seemingly good hypothesis to place on $f$ is that $\\omega\n\\mapsto f(\\cdot, \\omega)$ is strongly $\\mu$-measurable with values in\n$\\bigl( BC(\\mathbb{R}), \\| \\cdot \\|_{\\infty } \\bigr)$, that is, realisations of function $s \\mapsto f(s,\\omega)$ are bounded and\ncontinuous on $\\mathbb{R}$.\n\nStrong $\\mu$-measurability implies that there exists a sequence of simple functions\n$\\{ f_k \\}_{k \\geq 0}$, where $\\omega \\mapsto f_k(\\cdot,\\omega)$, with values in $BC(\\mathbb{R})$ such that\n$$\n \\| f(\\cdot, \\omega) - f_k(\\cdot, \\omega) \\|_{\\infty } \\to 0, \\qquad \\text{for $\\mu$-almost every $\\omega$}\n$$\n\nI now must construct a superposition operator as follows: let $D$, be a bounded open\nset of $\\mathbb{R}^n$, with the standard Lebesgue measure, pose $X = L^2(D)$, and consider the\nfollowing superposition (Nemytskii) operator\n$$\n [F(u,\\omega)](x) = f(u(x),\\omega), \\qquad (x,\\omega) \\in D \\times \\Omega.\n$$\n\nAre statement S1-S2, written below, true? I am asking because there seems to be an\nenormous literature on superposition operators, and I can't …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (D : Set (EuclideanSpace ℝ (Fin n))), IsOpen D → Bornology.IsBounded D →\n      ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → BoundedContinuousFunction ℝ ℝ),\n        AEStronglyMeasurable f μ →\n        ∀ u : Lp ℝ 2 (volume.restrict D),\n          ∃ y : Ω → Lp ℝ 2 (volume.restrict D),\n            (∀ ω, (y ω : EuclideanSpace ℝ (Fin n) → ℝ) =ᵐ[volume.restrict D]\n              fun x => f ω (u x)) ∧\n            AEStronglyMeasurable y μ) ∧\n    ¬ (∀ (n : ℕ) (D : Set (EuclideanSpace ℝ (Fin n))), IsOpen D → Bornology.IsBounded D →\n      ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → BoundedContinuousFunction ℝ ℝ),\n        AEStronglyMeasurable f μ →\n        (∀ᵐ ω ∂μ, ∃ K : ℝ, ∀ u v : Lp ℝ 2 (volume.restrict D),\n          eLpNorm (fun x => f ω (u x) - f ω (v x)) 2 (volume.restrict D) ≤\n            ENNReal.ofReal K * eLpNorm (fun x => u x - v x) 2 (volume.restrict D)) →\n        ∀ᵐ ω ∂μ, ∃ (a : Lp ℝ 2 (volume.restrict D))\n            (b : Lp ℝ 2 (volume.restrict D) →ₗ[ℝ] Lp ℝ 2 (volume.restrict D)),\n          ∀ u : Lp ℝ 2 (volume.restrict D),\n            (fun x => f ω (u x)) =ᵐ[volume.restrict D] fun x => a x + b u x)",
+  "solution": {
+    "problem_id": "mo-501459",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206333",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.384681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:30Z"
+}

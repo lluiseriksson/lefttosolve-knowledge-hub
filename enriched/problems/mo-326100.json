@@ -1,0 +1,36 @@
+{
+  "id": "mo-326100",
+  "title": "Connected components in flat families",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326100",
+  "module": "OMAStatements.S_mo_326100",
+  "file": "statements/mo-326100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\rightarrow S$ be a proper flat family of schemes with non-empty geometrically reduced fibers and $S$ Noetherian integral scheme. Is it true that $X$ has finitely many subschemes such that the restriction of $f$ to each of them is a proper and flat family of schemes over $S$ with non-empty geometrically connected and geometrically reduced fibers?",
+  "lean": "theorem main :\n    ∀ (A B : Type) [CommRing A] [IsDomain A] [IsNoetherianRing A]\n      [CommRing B] [Algebra A B] [Module.Finite A B] [Module.Flat A B],\n      (∀ (K : Type) [Field K] [Algebra A K], Nontrivial (B ⊗[A] K) ∧ IsReduced (B ⊗[A] K)) →\n      ∃ I : Ideal B, I ≠ ⊤ ∧ Module.Flat A (B ⧸ I) ∧\n        ∀ (K : Type) [Field K] [IsAlgClosed K] [Algebra A K],\n          IsConnected (Set.univ : Set (PrimeSpectrum ((B ⧸ I) ⊗[A] K)))",
+  "solution": {
+    "problem_id": "mo-326100",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206286",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.766851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:48Z"
+}

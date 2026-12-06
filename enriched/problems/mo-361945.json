@@ -1,0 +1,36 @@
+{
+  "id": "mo-361945",
+  "title": "For which values of $ x$ we have $\\sum\\limits_{n=0}^{\\infty}x^{\\tan(n!)-n!}$ converges?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361945",
+  "module": "OMAStatements.S_mo_361945",
+  "file": "statements/mo-361945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The copy of this question is posted here\n\nI have tried to to determine values of real $x$ for which $\\sum\\limits_{n=0}^{\\infty}x^{\\tan(n!)-n!}$ converges but I can't , Presumably the set of values $\\{ n! \\bmod 2\\pi\\mathbb Z\\}$ is dense in $[0,2\\pi]$ then $\\tan(n!)$ will be large arbitrarily infinitely often, and the difference $\\tan(n!)-n!$ would be probably small. However I don't know anything about limit of the fraction $\\frac{\\tan(n!)}{n!}$ for large $n$, And I have used Stiriling formula but it weren't helpful, This really forbide me to determine how $x$ values should be to get the titled series converge, then my question is :\n\nQuestion:\nFor which values of real number $x$ we have $\\sum\\limits_{n=0}^{\\infty}x^{\\tan(n!)-n!}$ converges ? We may avoid trivial case $x=0$ , In particular how we prove the set of values $\\{ n! \\bmod 2\\pi\\mathbb Z\\}$ is dense in $[0,2\\pi]$ ?\n\nNote:I have used this trick for approximation : $n! = e(-1)^{n+1}/(n+1) + O(1/n^2) (\\mod \\mathbb Z)$ implies that $\\tan(\\pi n!)-n!=\\pi e((-1)^{n+1}/(n+1) + O(1/n^2)) -\\frac{1}{\\pi})(\\mod \\mathbb Z)$ but this what could saying to me ? Probably conditional convergence could be happen here .\n\nAddedendum\n\nI'm …",
+  "lean": "theorem main : (∀ x : ℝ, 0<x → x≤1 → ¬conv x) ∧\n  (∀ x y : ℝ, 1<x → x≤y → conv x → conv y) ∧\n  ((∀ᶠ n : ℕ in atTop, exponent n ≤ -(n:ℝ)) → ∀ x : ℝ, 1<x → conv x)",
+  "solution": {
+    "problem_id": "mo-361945",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206294",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.30665+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:43Z"
+}

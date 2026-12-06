@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1910.02916",
+  "title": "On the upper tail problem for random hypergraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1910.02916",
+  "module": "OMAStatements.S_arxiv_1910_02916",
+  "file": "statements/arxiv-1910.02916.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1910.02916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a formula for the large deviation rate, i.e., the first order asymptotics of the log-probability that the number of copies of fixed subgraph $H$ in a sparse Erdős--Rényi random $k$-uniform hypergraph exceeds its expectation by a constant factor.\n\nThe upper tail problem in a random graph asks to estimate the probability that the number of copies of some fixed subgraph in an Erdős--Rényi random graph exceeds its expectation by some constant factor. There has been much exciting recent progress on this problem. We study the corresponding problem for hypergraphs, for which less is known about the large deviation rate. We present new phenomena in upper tail large deviations for sparse random hypergraphs that are not seen in random graphs. We conjecture a formula for the large deviation rate, i.e., the first order asymptotics of the log-probability that the number of copies of fixed subgraph $H$ in a sparse Erdős--Rényi random $k$-uniform hypergraph exceeds its expectation by a constant factor. This conjecture turns out to be significantly more intricate compared to the case for graphs. We verify our conjecture when the fixed subgraph $H$ being counted is a clique, as well as when $H$ is the 3-uniform 6-vertex 4-edge hypergraph consisting of alternating faces of an octahedron, where new techniques are required.",
+  "lean": "theorem main : ∀ δ : ℝ, 0 < δ →\n    sInf (feasibleVols δ) = min (Real.sqrt (9 + 3 * δ) - 3) (Real.sqrt δ) ∧\n    (δ ≤ gain ((Real.sqrt (9 + 3 * δ) - 3) / 3) 0 0 ∧\n      vol ((Real.sqrt (9 + 3 * δ) - 3) / 3) 0 0 = Real.sqrt (9 + 3 * δ) - 3) ∧\n    (δ ≤ gain 0 0 (δ ^ ((1:ℝ) / 6)) ∧ vol 0 0 (δ ^ ((1:ℝ) / 6)) = Real.sqrt δ)",
+  "solution": {
+    "problem_id": "arxiv-1910.02916",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206359",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.453206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:23Z"
+}

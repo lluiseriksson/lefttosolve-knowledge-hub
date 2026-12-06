@@ -1,0 +1,36 @@
+{
+  "id": "mo-360793",
+  "title": "Automated rewriting of string diagrams in symmetric monoidal categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/360793",
+  "module": "OMAStatements.S_mo_360793",
+  "file": "statements/mo-360793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Many algebraic structures, such as Frobenius algebras, or quasi-triangular Hopf algebras, can be formulated in an arbitrary symmetric monoidal category. They are given by a collection of morphisms, and a collection of axioms, which are equations between two different string diagrams.\n\nThere are many theorems which hold for any symmetric monoidal category, such as that the antipode of a quasi-triangular Hopf algebra is involutive. Such theorems are themselves equations between two string diagrams. They can be proven by a sequence of axioms translating the one string diagram into the other. Applying an axiom $A=B$ to a string diagram $X$ means identifying $A$ with a part of $X$, and replacing this part by $B$.\n\nAre there any implementations for algorithms which automatically find such a sequence proving an algebraic statement?\n\nI'm aware that something very similar is known as \"double-pushout graph rewriting\", for which some implementations exist. However, there is a subtle difference between string diagrams and graphs: Whereas in a string diagram, each morphism has different input and output components (e.g., the multiplication of an algebra has a \"left\" and a \"right\" input, and we …",
+  "lean": "theorem main : ∀ (P : Presentation) (q : Equation),\n    (∀ fuel t, search P q fuel = some t → replay P t = some q ∧ Derives P q) ∧\n    (Derives P q ↔ ∃ fuel t, search P q fuel = some t)",
+  "solution": {
+    "problem_id": "mo-360793",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206262",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.382587+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:41Z"
+}

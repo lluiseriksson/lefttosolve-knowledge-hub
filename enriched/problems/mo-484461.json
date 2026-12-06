@@ -1,0 +1,37 @@
+{
+  "id": "mo-484461",
+  "title": "Coxeter polynomial of bouncing Dyck paths",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484461",
+  "module": "OMAStatements.S_mo_484461",
+  "file": "statements/mo-484461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand Gjergji Zaimi's answer in the post What are the periodic Dyck paths?. I am currently asking myself (in the proof of the theorem) why is $$det(xI_n−ϕ_D)=1+xdet(xI_n−1−ϕ_{D′})$$ where D is a bouncing Dyck path with series [c_1,...,c_n] and D' has series [c_2,...,c_n]. So far I have that $$det(xI_n-\\phi_D)=xdet(xI_n-\\phi_{D'})+(-1)^{j+1}det((xI_n-\\phi_D)_{j\\,1})$$ So I need to prove that $1=(-1)^{j+1}det((xI_n-\\phi_D)_{j\\,1})$. Using Gjergji Zaimis idea: \"One needs to show that there is a unique permutation not fixing 1, that has nonzero contribution in the determinant expansion\", we get that $$det((xI_n-\\phi_D)_{j\\,1})=\\sum_{\\sigma \\in S_{n-1}} sgn(\\sigma ) \\prod_{i=1}^{n-1}a_{i\\, \\sigma(i)}.$$ At this point, I can't really figure out how to proceed. I was thinking that I could use $ϕ_D=A_n+Y_D−X^T_D$ but this is not true for all Dyck paths (or even bouncing ones).",
+  "lean": "theorem main : ∀ blocks : List ℕ, (∀ a ∈ blocks, 0 < a) →\n    (coxeter (series blocks)).charpoly =\n      1 + Polynomial.X * (coxeter (series blocks).tail).charpoly",
+  "solution": {
+    "problem_id": "mo-484461",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206273",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.092421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:24Z"
+}

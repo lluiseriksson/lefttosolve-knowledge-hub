@@ -1,0 +1,37 @@
+{
+  "id": "mo-330578",
+  "title": "Can a nonlinear dynamical system be rewritten in terms of constraints?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330578",
+  "module": "OMAStatements.S_mo_330578",
+  "file": "statements/mo-330578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is based on thoughts after reading to a specific section in the paper \"On Contraction Analysis for Nonlinear Systems\" by W. Lohmiller and JJ. Slotine, Section 4.2 Constrained Systems. Those interested in answering my question should probably read this section first.\n\nQuestion\n\n Suppose I have an $n$ dimensional nonlinear dynamical system \n $$x'(t)=f(x) \\quad x\\in \\mathbb{R}^n $$\n with converges to a $m$-dimensional submanifold $\\mathcal{M}=\\{x:g(x)=0\\}$ for any initial condition ($\\mathcal{M}$ is not invariant for all $t$, but all attracting invariant subsets and equilibrium points of the system are in $\\mathcal{M}$. I am mentioning this specifically because the background I have I read on constrained systems assumes $\\mathcal{M}$ is invariant which is not the case here). Can I rewrite the system in terms of $n-1$ dimensional ODE with a constraint, such that the ode system has the same dynamics, is of the form of Section 4.2? That is \n $$z'=\\underbrace{f(z)}_{\\text{constrained dynamics $z=g(x)$}}+\\underbrace{n}_{\\text{Superimposed flow normal to the manifold}} $$ \n\nBackground to my question\n\nAfter reading a review on numerical methods for Lypunov functions and \"On …",
+  "lean": "theorem main :\n  (∀ p, orbit 0 p = p) ∧\n  (∀ p t, HasDerivAt (fun s => orbit s p) (field (orbit t p)) t) ∧\n  (∀ p, Filter.Tendsto (fun t => orbit t p) Filter.atTop (nhds (0,0))) ∧\n  (0,0) ∈ M ∧ (∀ p, field p = 0 → p ∈ M) ∧\n  (∀ K : Set Plane, IsCompact K → (∀ t : ℝ, 0 ≤ t → orbit t '' K = K) → K ⊆ M) ∧\n  ¬ ∃ (decode : ℝ → Plane) (init : Plane → ℝ) (evolve : ℝ → ℝ → ℝ),\n    (∀ u, decode u ∈ M) ∧\n    ∀ p ∈ M, ∀ t : ℝ, 0 ≤ t → decode (evolve t (init p)) = orbit t p",
+  "solution": {
+    "problem_id": "mo-330578",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205975",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.205322+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:51Z"
+}

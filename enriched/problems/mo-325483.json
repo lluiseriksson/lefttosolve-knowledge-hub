@@ -1,0 +1,37 @@
+{
+  "id": "mo-325483",
+  "title": "When is a map of topological spaces homotopy equivalent to an algebraic map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/325483",
+  "module": "OMAStatements.S_mo_325483",
+  "file": "statements/mo-325483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is simple, but I don't expect there are any simple answers.\n\nLet $X$ and $Y$ be a pair of schemes, and let $X(\\mathbb{C})$ and $Y(\\mathbb{C})$ denote their respective spaces complex points. Suppose we are given spaces $X'\\simeq X(\\mathbb{C})$ and $Y'\\simeq Y(\\mathbb{C})$, where $\\simeq$ denotes weak equivalence of spaces. \n\nWhat is known about necessary or sufficient conditions for a map $f':X'\\to Y'$ to be homotopy equivalent to a map coming from a morphism $f:X\\to Y$ of schemes?\n\nI am specifically interested in showing that a particular map of spaces is not homotopy equivalent to a map coming from a morphism of schemes.",
+  "lean": "theorem main :\n    (∀ (T U : Type) [TopologicalSpace T] [TopologicalSpace U]\n        (g h : C(T, U)), g.Homotopic h → components g = components h) ∧\n    (∀ (A B T U : Type) [CommRing A] [CommRing B] [TopologicalSpace T] [TopologicalSpace U]\n        (g : C(T, U)) (a : ZerothHomotopy T ≃ ZerothHomotopy (Points A))\n        (b : ZerothHomotopy U ≃ ZerothHomotopy (Points B)),\n        (∃ f : Aff A ⟶ Aff B, ∀ t, b (components g t) = components (evalPoints f) (a t)) →\n        ∀ x, b (components g (a.symm (components (conjugate A) x))) =\n          components (conjugate B) (b (components g (a.symm x)))) ∧\n    (∃ p : Points R, ¬ ∃ (a b : ZerothHomotopy (Points R) ≃ ZerothHomotopy (Points R))\n        (f : Aff R ⟶ Aff R), ∀ t,\n          b (components (ContinuousMap.const (Points R) p) t) = components (evalPoints f) (a t))",
+  "solution": {
+    "problem_id": "mo-325483",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206272",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.356052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:53Z"
+}

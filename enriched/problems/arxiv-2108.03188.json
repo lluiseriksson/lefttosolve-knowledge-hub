@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2108.03188",
+  "title": "Plethysms of Chromatic and Tutte Symmetric Functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2108.03188",
+  "module": "OMAStatements.S_arxiv_2108_03188",
+  "file": "statements/arxiv-2108.03188.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2108.03188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, it does not admit a simple combinatorial interpretation, and finding coefficients of Schur function plethysms is a major open question.\n\nPlethysm is a fundamental operation in symmetric function theory, derived directly from its connection with representation theory. However, it does not admit a simple combinatorial interpretation, and finding coefficients of Schur function plethysms is a major open question. In this paper, we introduce a graph-theoretic interpretation for any plethysm based on the chromatic symmetric function. We use this interpretation to give simple proofs of new and previously known plethystic identities, as well as chromatic symmetric function identities.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [Algebra ℚ R]\n    (p q : ℕ → R) (n : ℕ),\n    (coeff n (symmetricSeries (p + q) true) =\n      ∑ ij ∈ antidiagonal n,\n        coeff ij.1 (symmetricSeries p true) * coeff ij.2 (symmetricSeries q true)) ∧\n    (coeff n (symmetricSeries (p + q) false) =\n      ∑ ij ∈ antidiagonal n,\n        coeff ij.1 (symmetricSeries p false) * coeff ij.2 (symmetricSeries q false))",
+  "solution": {
+    "problem_id": "arxiv-2108.03188",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206387",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.826755+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:28Z"
+}

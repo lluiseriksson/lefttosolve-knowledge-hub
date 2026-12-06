@@ -1,0 +1,37 @@
+{
+  "id": "mo-289246",
+  "title": "What are the analogs of a Levi/Parabolic/Borel/Bruhat over the field with 1 element?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289246",
+  "module": "OMAStatements.S_mo_289246",
+  "file": "statements/mo-289246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is inevitably an imprecise question, but there are already several questions like this on the site so I thought i'd try anyway.\n\nIf I understand correctly, for any reductive algebraic group $G$ the points of $G$ over the field with one element should be $G(\\mathbb{F}_1) = W$ where $W$ is the Weyl group of $G$. My question, stated briefly (and generally), is the following:\n\nFor a reductive group there are several notions which make sense over any base field, what are the analogs of these for $W$:\n\n• Parabolic subgroups\n\n• Levi subgroups\n\n• Borel subgroups\n\n• Bruhat decomposition\n\nI will be satisfied with an answer for the case $G=GL_n$ so let's consider this case in a little more detail:\n\nIn this case: $GL_n(\\mathbb{F}_1)=W=\\Sigma_n$. It seems to me like the only reasonable notion of a Levi subgroup of $\\Sigma_n$ would be a Young subgroup $\\Sigma_{\\lambda} := \\Sigma_{\\lambda_1} \\times \\dots \\times \\Sigma_{\\lambda_l}$ for some partition $\\lambda = (\\lambda_1,...,\\lambda_l)$. Is this correct? If so what are the corresponding parabolic subgroups?\n\nFollowing this line of thought we get that the maximal torus should be trivial (which is somehow reasonable). Should the Borel be the …",
+  "lean": "theorem main : (∀ (k : ℕ) (_ : 0 < k) (d : Fin k → ℕ) (_ : ∀ i, 0 < d i),\n    let ι := Equiv.Perm.sigmaCongrRightHom (fun i => Fin (d i))\n    Function.Injective ι ∧ ι.range = flagGroup (fun x : (Σ i, Fin (d i)) => x.1)) ∧\n    ∀ n : ℕ, 0 < n → borel n = ⊥ ∧\n      (∀ w, cell n w = {w}) ∧ (⋃ w, cell n w) = Set.univ",
+  "solution": {
+    "problem_id": "mo-289246",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206339",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.240084+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:49Z"
+}

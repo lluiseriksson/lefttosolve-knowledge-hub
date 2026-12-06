@@ -1,0 +1,36 @@
+{
+  "id": "mo-369853",
+  "title": "Are there differently normalized forms of the dual of the Turan-Kubilius innequality?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369853",
+  "module": "OMAStatements.S_mo_369853",
+  "file": "statements/mo-369853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Elliot's fabulous book \"Probabilistic Number Theory I\", and they present that upon dualizing a variant of the Turan-Kubilius inequality one obtains that\n\n$$\\sum_{p\\leq x}p \\left|\\sum_{\\substack{n\\leq x \\\\ n\\equiv{0} \\mathrm{mod}{p}}}a_n-p^{-1}\\sum_{n\\leq x}a_n\\right|^2 \\leq 16x\\sum_{n\\leq x}|a_n|^2$$\n\nThere are many inequalities which state essentially this same thing with only the bound $p<x$ changing, like for instance\n\n$$\\sum_{p\\leq x^{1/2}}p \\left|\\sum_{\\substack{n\\leq x \\\\ n\\equiv{0} \\mathrm{mod}{p}}}a_n-p^{-1}\\sum_{n\\leq x}a_n\\right|^2 \\leq (x+36x(\\log x)^{-1})\\sum_{n\\leq x}|a_n|^2$$\n\nHere is my question: Is there any known inequality of the type\n$$\\sum_{p\\leq B(x)}p^2 \\left|\\sum_{\\substack{n\\leq x \\\\ n\\equiv{0} \\mathrm{mod}{p}}}a_n-p^{-1}\\sum_{n\\leq x}a_n\\right|^2 \\leq F(x)\\sum_{n\\leq x}|a_n|^2$$\nor\n$$\\sum_{p\\leq B(x)}p \\left|\\sum_{\\substack{n\\leq x \\\\ n\\equiv{0} \\mathrm{mod}{p}}}a_n-p^{-1}\\sum_{n\\leq x}a_n\\right| \\leq F(x)\\sum_{n\\leq x}|a_n|^2$$\nwhere the power of $p$ and the power of the term $\\left|\\sum_{\\substack{n\\leq x \\\\ n\\equiv{0} \\mathrm{mod}{p}}}a_n-p^{-1}\\sum_{n\\leq x}a_n\\right|$ are the same?\n\nThe result that I want to show is …",
+  "lean": "theorem main :\n    ∀ (a : ℕ → ℂ) (M : ℝ), 0 ≤ M → (∀ n, ‖a n‖ ≤ M) →\n      ∀ x Q : ℕ, 0 < x → 1 < Q →\n        let err := (∑ p ∈ Q.primesLE,\n          ‖(p : ℂ) / (x : ℂ) * ∑ k ∈ Finset.Icc 1 (x / p), a (p * k) -\n            (1 / (x : ℂ)) * ∑ k ∈ Finset.Icc 1 x, a k‖) / (Q : ℝ)\n        err ≤ 2 * M * ((Nat.primeCounting Q : ℝ) / Q) ∧\n          err ≤ 2 * M * (Real.log 4 / Real.log (Real.sqrt Q) + Real.sqrt Q / Q)",
+  "solution": {
+    "problem_id": "mo-369853",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205967",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.918458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:21Z"
+}

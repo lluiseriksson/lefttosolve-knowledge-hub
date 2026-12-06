@@ -1,0 +1,36 @@
+{
+  "id": "mo-483919",
+  "title": "Inequalities for norm of centered Gaussian and uncentered Gaussian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483919",
+  "module": "OMAStatements.S_mo_483919",
+  "file": "statements/mo-483919.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483919.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g$ denote a standard Gaussian vector in $\\mathbb{R}^n$, and $\\|\\cdot\\|$ a norm.\n\nLet $x \\in \\mathbb{R}^n$ and define\n$$\nF(x) = \\mathbb{E}[\\|x + g\\| - \\|g\\|].\n$$\nI am wondering if it is possible to have a sharp, up to multiplicative constants independent of dimension, characterization of this quantity.\n\nFor the case that $\\|\\cdot\\| = \\|\\cdot\\|_2$ is the Euclidean norm, it is possible to show that\n$$\nF(x) = \\Theta\\Big(\\, \\min\\Big\\{\\frac{\\|x\\|_2^2}{\\sqrt{n}}, \\|x\\|_2\\Big\\}\\Big)\n$$\nwhere the $\\Theta(\\cdot)$ notation is only hiding universal constants.\n\nThus, my question is for a general norm. Is there an analogous characterization? One obvious fact, due to the triangle inequality, is that for $x \\geq 2 \\mathbb{E} \\|g\\|$, we have,\n$$\n\\|x\\|/2 \\leq F(x) \\leq \\|x\\|. \n$$\nHence, the question is really for $x$ near zero (specifically $x \\ll \\mathbb{E} \\|g\\|$).\n\nI suspect that for a general norm, it may require some type of geometric arguments.",
+  "lean": "theorem main :\n    (∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]\n      (N : (ℝ × E) → ℝ), IsNorm N →\n      let μ := (gaussianReal 0 1).prod (stdGaussian E)\n      (∀ t : ℝ, increment μ N (t, 0) =\n        (∫ g, Real.exp (t * g.1 - t ^ 2 / 2) * N g ∂μ) - ∫ g, N g ∂μ) ∧\n      Tendsto (fun t : ℝ => increment μ N (t, 0) / t ^ 2)\n        (nhdsWithin 0 {0}ᶜ) (𝓝 ((∫ g, (g.1 ^ 2 - 1) * N g ∂μ) / 2))) ∧\n    (∀ t K : ℝ, 0 < t → 0 < K →\n      let γ := gaussianReal 0 1\n      let μ := γ.prod (γ.prod γ)\n      ∃ N : (ℝ × ℝ × ℝ) → ℝ, IsNorm N ∧\n        N (t, 0, 0) = t ∧ N (0, t, 0) = t ∧\n        0 < increment μ N (t, 0, 0) ∧ 0 ≤ increment μ N (0, t, 0) ∧\n        K * increment μ N (0, t, 0) < increment μ N (t, 0, 0))",
+  "solution": {
+    "problem_id": "mo-483919",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206277",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.33083+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:42Z"
+}

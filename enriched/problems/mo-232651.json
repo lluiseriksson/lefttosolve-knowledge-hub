@@ -1,0 +1,37 @@
+{
+  "id": "mo-232651",
+  "title": "Tangent complex of dgla/ twisted dgla",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/232651",
+  "module": "OMAStatements.S_mo_232651",
+  "file": "statements/mo-232651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a theorem which says if we twist an $L_\\infty$ quasi-isomorphism between dgla's by a Maurer-Cartan element, we'll get a new $L_\\infty$ quasi-isomorphism. \n\nLet $(\\mathfrak{g}, d, [-,-])$ be a DGLA. A degree one element $\\omega \\in \\mathfrak{g}$ is called a MC element (or a Maurer-Cartan solution) if\n$$\nd\\omega + \\frac{1}{2}[\\omega, \\omega] = 0\n$$ \nFor a MC element $\\omega$, the corresponding tangent complex/twisted DGLA structure on $\\mathfrak{g}$ is defined by\n$$\nd_\\omega = d + [\\omega, - ], \\qquad [-,-]_\\omega = [-,-].\n$$\n\nAssume that $\\mathcal{F}: \\mathfrak{g} \\to \\mathfrak{g}'$ is an $L_\\infty$-morphism between DGLA's and that $\\omega$ is a MC element in $\\mathfrak{g}$. Let $\\omega'$ be the formal element in $\\mathfrak{g}'$ given by\n$$\n\\omega' = \\sum_{j=1}^\\infty \\frac{1}{j!} \\mathcal{F}_j(\\omega^j).\n$$\nThere are convergence issues. But if it is convergent, then $\\omega'$ is a Maurer-Cartan solution in $\\mathfrak{g}'$, and hence $\\mathfrak{g}_\\omega := (\\mathfrak{g}, d_\\omega, [-,-]_\\omega)$, $\\mathfrak{g}_{\\omega'}' := (\\mathfrak{g}',d_{\\omega'}', [-,-]_{\\omega'}')$ are both DGLA's. With these DGLA's, one can consider the twisted $L_\\infty$-morphism …",
+  "lean": "theorem main : ∀ (A B C D : Type) [AddCommGroup A] [Module ℚ A] [AddCommGroup B] [Module ℚ B] [AddCommGroup C] [Module ℚ C] [AddCommGroup D] [Module ℚ D] (G : Two A B) (H : Two C D) (F : Strict G H) (w : B), QI G.d H.d F.f F.g → QI (tw G w) (tw H (F.g w)) F.f F.g",
+  "solution": {
+    "problem_id": "mo-232651",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206380",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.558855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:35Z"
+}

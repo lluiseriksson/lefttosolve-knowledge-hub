@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.01615",
+  "title": "On the behavior of $1$-Laplacian Ratio Cuts on nearly rectangular domains",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.01615",
+  "module": "OMAStatements.S_arxiv_2001_01615",
+  "file": "statements/arxiv-2001.01615.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.01615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, unless $Ω_0$ is an isosceles right triangle, these sets converge to the set of rectangles with eccentricity bounded by 2 in the Gromov-Hausdorff distance as long as they have a certain distance to the boundary $\\partial Ω_0$.\n\nGiven a connected set $Ω_0 \\subset \\mathbb{R}^2$, define a sequence of sets $(Ω_n)_{n=0}^{\\infty}$ where $Ω_{n+1}$ is the subset of $Ω_n$ where the first eigenfunction of the (properly normalized) Neumann $p-$Laplacian $ -Δ^{(p)} φ= λ_1 |φ|^{p-2} φ$ is positive (or negative). For $p=1$, this is also referred to as the Ratio Cut of the domain. We conjecture that, unless $Ω_0$ is an isosceles right triangle, these sets converge to the set of rectangles with eccentricity bounded by 2 in the Gromov-Hausdorff distance as long as they have a certain distance to the boundary $\\partial Ω_0$. We establish some aspects of this conjecture for $p=1$ where we prove that (1) the 1-Laplacian spectral cut of domains sufficiently close to rectangles of a given aspect ratio is a circular arc that is closer to flat than the original domain (leading eventually to quadrilaterals) and (2) quadrilaterals close to a rectangle of aspect ratio $2$ stay close to quadrilaterals and move closer to rectangles in a suitable metric. We also discuss some numerical aspects and pose many open questions.",
+  "lean": "theorem main : ∀ a ε p q : ℝ,\n    Tendsto (fun θ : ℝ ↦ (radius a ε p q θ) ^ 2 * θ / 2 -\n      ((q - p) ^ 2 + (topEdge a ε p) ^ 2) / 4 * Real.cot (θ / 2))\n      (𝓝[≠] 0) (𝓝 0) ∧\n    Tendsto (fun θ : ℝ ↦ radius a ε p q θ * θ) (𝓝[≠] 0)\n      (𝓝 √((q - p) ^ 2 + (topEdge a ε p) ^ 2))",
+  "solution": {
+    "problem_id": "arxiv-2001.01615",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206258",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.401386+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:32Z"
+}

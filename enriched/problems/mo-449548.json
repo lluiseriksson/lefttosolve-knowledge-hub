@@ -1,0 +1,36 @@
+{
+  "id": "mo-449548",
+  "title": "Some elementary geometric inequalities of spinorial origin",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449548",
+  "module": "OMAStatements.S_mo_449548",
+  "file": "statements/mo-449548.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449548.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let there be given $\\psi_a \\in S^3 \\subset \\mathbb{C}^2$ and $v_a \\in S^2 \\subset \\mathbb{R}^3$ for $a = 1, \\ldots, 4$, which are assumed to satisfy the following relations:\n\n$$ \\psi_a \\psi_a^* = \\frac{1}{2}\\left(\\mathbf{1} + \\sum_{i=1}^3 v_{ai} \\sigma_i\\right) $$\n\nfor $a = 1, \\ldots, 4$, where $\\psi_a^*$ is the complex conjugate transpose of $\\psi_a$, $\\mathbf{1}$ is the $2$ by $2$ identity matrix, $v_a = (v_{a1}, v_{a2}, v_{a3})^T$, with the $v_{ai}$ being real numbers and $\\sigma_1$, $\\sigma_2$ and $\\sigma_3$ are the Pauli matrices.\n\nDefine\n$$ \\langle \\psi_1 \\odot \\psi_3, \\psi_2 \\odot \\psi_4 \\rangle = \\langle \\psi_1, \\psi_2 \\rangle \\langle \\psi_3, \\psi_4 \\rangle + \\langle \\psi_1, \\psi_4 \\rangle \\langle \\psi_3, \\psi_2 \\rangle, $$\n\nwhere $\\langle ., . \\rangle$ is the standard hermitian inner product on $\\mathbb{C}^2$, assumed to be complex antilinear in the first argument and complex linear in the second argument (closer to Dirac's notation, rather than the usual convention in math circles), $\\odot$ denotes the symmetric tensor product (over $\\mathbb{C}$).\n\nA calculation shows that\n$$ 4 | \\langle \\psi_1 \\odot \\psi_3, \\psi_2 \\odot \\psi_4 \\rangle |^2 = 2 (1 + (v_1, v_2))(1 + (v_3, …",
+  "lean": "theorem main : ∀ v : Fin 4 → EuclideanSpace ℝ (Fin 3), (∀ a, ‖v a‖ = 1) →\n    ∀ f : ℝ, f = 2 * (1 + ⟪v 0, v 1⟫_ℝ) * (1 + ⟪v 2, v 3⟫_ℝ) + 2 * (1 + ⟪v 0, v 3⟫_ℝ) * (1 + ⟪v 1, v 2⟫_ℝ)\n        - (1 - ⟪v 0, v 2⟫_ℝ) * (1 - ⟪v 1, v 3⟫_ℝ) →\n    (∀ ψ : Fin 4 → EuclideanSpace ℂ (Fin 2),\n      (∀ a, (Matrix.of fun i j => ψ a i * conj (ψ a j)) = (1 / 2 : ℂ) •\n        !![(1 + v a 2 : ℂ), v a 0 - v a 1 * Complex.I; v a 0 + v a 1 * Complex.I, 1 - v a 2]) →\n      4 * ‖⟪ψ 0, ψ 1⟫_ℂ * ⟪ψ 2, ψ 3⟫_ℂ + ⟪ψ 0, ψ 3⟫_ℂ * ⟪ψ 2, ψ 1⟫_ℂ‖ ^ 2 = f) ∧\n    0 ≤ f ∧\n    (f = 0 ↔ ‖v 0 + v 1‖ * ‖v 2 + v 3‖ = ‖v 0 + v 3‖ * ‖v 1 + v 2‖ ∧\n      ‖v 0 - v 2‖ * ‖v 1 - v 3‖ = 2 * (‖v 0 + v 1‖ * ‖v 2 + v 3‖))",
+  "solution": {
+    "problem_id": "mo-449548",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206332",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.504856+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:36Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-22687",
+  "title": "Nonlinear conjugate gradient update strategy by Dai and Yuan",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/22687",
+  "module": "OMAStatements.S_mo_22687",
+  "file": "statements/mo-22687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-22687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Nocedal and Wright book \"Numerical Optimization\", they describe on \npage 123 (formula 5.49) an update strategy for the beta parameter in \nthe nonlinear conjugate gradient optimization, which was proposed by \nDai and Yuan (SIAM Journal on Optimization, 10 (1999), pp. 177-182). \nNocedal and Wright say that this strategy when used from 2nd iteration \nonwards guarantees global convergence. However, they don't mention \nwhat should be done during the first iterations. Is my guess, that it \ndoesn't really matter which strategy used initially, correct?",
+  "lean": "theorem main :\n    ∀ (f g : ℝ → ℝ), (∀ x, HasDerivAt f (g x) x) →\n      (∃ m : ℝ, ∀ x, m ≤ f x) →\n      (∃ L : ℝ, 0 ≤ L ∧ ∀ x y, |g x - g y| ≤ L * |x - y|) →\n      ∀ (c₁ c₂ x₀ a₀ : ℝ), 0 < c₁ → c₁ < c₂ → c₂ < 1 →\n        g x₀ ≠ 0 → StrongWolfe f g c₁ c₂ x₀ (-g x₀) a₀ →\n        ∀ β₁ : ℝ,\n          let d₀ := -g x₀\n          let x₁ := x₀ + a₀ * d₀\n          let d₁ := -g x₁ + β₁ * d₀\n          g x₁ = 0 ∨ ∃ a₁ : ℝ, StrongWolfe f g c₁ c₂ x₁ d₁ a₁ ∧\n            d₁ * (g (x₁ + a₁ * d₁) - g x₁) ≠ 0",
+  "solution": {
+    "problem_id": "mo-22687",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206394",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:02.541244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:35:36Z"
+}
