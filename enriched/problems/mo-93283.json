@@ -1,0 +1,36 @@
+{
+  "id": "mo-93283",
+  "title": "Joint distribution of Ito integral and its quadratic varation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/93283",
+  "module": "OMAStatements.S_mo_93283",
+  "file": "statements/mo-93283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Any idea on solving the joint distribution of\n$X_T=\\int_0^T \\alpha_t dZ_t$ and $Y_T=\\int_0^T \\alpha_t^2 dt$ ? Here $X_T$ is an Ito integral and $Z_t$ is a standard Brownian process. When $\\alpha_t$ and $Z_t$ are independent, it's easy to show $X_T$ is a conditional normal random variable given $Y_T$, but it's not the case when $\\alpha_t$ and $Z_t$ are correlated.",
+  "lean": "theorem main : (G.prod G) (hit (-1)) = 0 ∧ 0 < (G.prod G) (hit 1)",
+  "solution": {
+    "problem_id": "mo-93283",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13150#proofs/mo-93283.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:50:00.436921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:21Z"
+}

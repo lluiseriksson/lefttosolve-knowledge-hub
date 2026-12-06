@@ -1,0 +1,36 @@
+{
+  "id": "mo-293941",
+  "title": "Numerical approximation of the $\\ell_p$ surface area",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293941",
+  "module": "OMAStatements.S_mo_293941",
+  "file": "statements/mo-293941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What numerical method can approximately compute the $(n-1)$-dimensional surface area of the $\\ell_p$ ball $\\{x\\in\\mathbb R^n: \\sum_{i=1}^n |x_i|^p=1\\}$, for $p\\in[1,\\infty)$? Ideally the method should handle $n$ and $p$ both in the range of 5 to 10.\n\nOne approach begins with the definition \nof surface area as $$\n\\lim_{\\varepsilon\\to 0^+} \\frac{\\mu_n(B_p + \\varepsilon B_2)-\\mu_n(B_p)}{\\varepsilon},\n$$\nwhere $B_p$ and $B_2$ are unit $\\ell_p$ and $\\ell_2$ balls, using Monte Carlo to estimate the volume of both bodies. This method fails numerically, because when $\\varepsilon\\to 0^+$ the two volumes are very close to each other.\n\nAnother approach uses Cauchy's integration formula, which states that\nthe volume of $\\partial B_p$ is equal to\n$$\n\\frac{1}{\\mu_{n-1}(B_2)}\\int_{S_2}\\mu_{n-1}(B _p|u) du,\n$$\nwhere $\\mu_{n-1}(B_p|u)$ is the volume of $B_p$ projecting onto the orthogonal complement of $u$. However, this projection seems difficult to numerically approximate.\n\nWhat approaches would provide a better approximation?",
+  "lean": "theorem main : ∀ (d : ℕ) (p : ℝ), 1≤p →\n    (∀ (x : X d) (y : ℝ), (x ∈ patch p ∧ y=height p x) ↔\n      (0<y ∧ (∀ i, 0<x i ∧ x i<y) ∧ y^p+∑ i,(x i)^p=1)) ∧\n    (∀ x ∈ patch (d:=d) p, ∀ i, slope p x i = -((x i/height p x)^(p-1))) ∧\n    (∀ x : X d, weight p x ∈ Icc 0 (sqrt (d+1))) ∧\n    (∀ i : Fin d, volume {x : X d | x i=0 ∨ (0<x i ∧ (x i)^p=residual p x)}=0) ∧\n    (∀ N : ℕ, 0<N →\n      (∫ sample, estimate (d:=d) (N:=N) p sample ∂Measure.pi (fun _ => cube d)) = area d p ∧\n      variance (estimate (N:=N) p) (Measure.pi (fun _ => cube d)) ≤\n        (copies d)^2*(d+1)/(4*N))",
+  "solution": {
+    "problem_id": "mo-293941",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12581#proofs/mo-293941.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:19.590095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:35Z"
+}

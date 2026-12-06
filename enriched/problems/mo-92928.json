@@ -1,0 +1,36 @@
+{
+  "id": "mo-92928",
+  "title": "Geometric mean of affine matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/92928",
+  "module": "OMAStatements.S_mo_92928",
+  "file": "statements/mo-92928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nI'd like to compute the geometric mean of several affine transformations (e.g. represented by 4x4 affine matrices). Going a step back, what's the geometric mean of n 3x3 matrices (with det > 0, basically representing rotations,scaling, shearing but no flips or projections).\n\nI have seen many definitions for pos def. matrices and some work on SO(3) but not for linear or affine transforms.",
+  "lean": "theorem main :\n(¬ ∃ a b c d : ℝ, a*a+b*c= -1 ∧ a*b+b*d=0 ∧ c*a+d*c=0 ∧ c*b+d*d= -2) ∧\n(∀ (G : Type) [Group G] (t : G), t≠1 → t*t=1 →\n ¬ ∃ m : G → G → G, (∀ a b, m a b=m b a) ∧\n   (∀ g a b, m (g*a) (g*b)=g*m a b)) ∧\n(∀ (p q : ℝ), 0<p → 0<q → ∃! m : ℝ, 0 < m ∧ m*m=p*q) ∧\n(∀ (X : Type) [MetricSpace X] [ProperSpace X] (n : ℕ) [NeZero n] (p : Fin n → X),\n  ∃ m : X, ∀ z, (∑ i, dist m (p i)^2) ≤ ∑ i, dist z (p i)^2)",
+  "solution": {
+    "problem_id": "mo-92928",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13222#proofs/mo-92928.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:40.256808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:28Z"
+}

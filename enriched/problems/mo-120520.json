@@ -1,0 +1,36 @@
+{
+  "id": "mo-120520",
+  "title": "Presentation of tree decompositions (and related concepts) in terms of continuous maps?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/120520",
+  "module": "OMAStatements.S_mo_120520",
+  "file": "statements/mo-120520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A tree decomposition of a graph $G$ is commonly defined in terms of a tree $T$ with the following structure:\n\n• Each vertex $t \\in V(T)$ is associated to a set $X_t \\subseteq V(G)$;\n\n• The union $\\displaystyle\\bigcup X_t$ over $t \\in V(T)$ is the whole vertex set $V(G)$;\n\n• For each $v \\in V(G)$, the set $Y_v := \\bigl\\{ t \\in V(T) \\;\\;\\big|\\;\\; v \\in X_t \\bigr\\}$ induces a connected subgraph of $T$;\n\n• For each edge $uv \\in E(G)$, there exists $t \\in T$ such that $\\{u,v\\} \\subseteq X_t\\,$.\n\nThis definition feels to me as though it is secretly involving a notion of continuity: not of a function between a graph $G$ and a tree $T$, but instead of a function $\\tau$ that maps (non-empty) sets of vertices $X \\subseteq V(G)$ to (non-empty) sets of vertices $Y \\subseteq V(T)$, in which connectivity is preserved.\n\nThis is not a notion of continuity precisely in terms of preserving open sets, but perhaps one can make this connection by coming up with a suitably clever notion of an \"open set\" in a graph, e.g. involving closed edges. The property which I'm singling out as being suggestive of continuity is in this case the preservation of connectivity of subsets.\n\nMy question is: have people …",
+  "lean": "theorem main : ∀ {V T : Type} (G : SimpleGraph V) (tree : SimpleGraph T) (Y : V → Set T),\n  bagAxioms G tree Y ↔ ∃ F : Face V G → Set T,\n    (∀ v, F (.vert v) = Y v) ∧ (∀ a, subtree tree (F a)) ∧\n    (∀ (v : V) (a : Face V G), v ∈ support a → F a ⊆ F (.vert v)) ∧\n    (∀ u v h, F (.edge u v h) = F (.edge v u h.symm))",
+  "solution": {
+    "problem_id": "mo-120520",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13146#proofs/mo-120520.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:56.27439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:22Z"
+}

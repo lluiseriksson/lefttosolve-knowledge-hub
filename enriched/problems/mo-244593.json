@@ -1,0 +1,37 @@
+{
+  "id": "mo-244593",
+  "title": "Random polyominoes containing $2\\times2$ squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244593",
+  "module": "OMAStatements.S_mo_244593",
+  "file": "statements/mo-244593.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244593.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The construction quoted in the question \"How to sample a uniform random polyomino?\" claims to produce a \"uniform random polyomino\". But apart from the mentioned possibility of getting stuck, it also seems to me that the polyominoes obtained by this construction tend to contain less $2\\times2$ squares than average. This is because if three cells of such a square are already selected during the construction, there seem to be fairly high chances that the fourth cell already has a number smaller than the last picked one (and thus can never be picked). E.g. after having chosen 1 and 3 in the given example, the only chance to obtain a $2\\times2$ square here is to pick 4 and then 8. And there are only quite few other $2\\times2$ squares at all which might be obtained similarly at some stage of this (admittedly very particular) construction. \n\nMy impression may be wrong, but in any case, without clinging to the quoted construction, it makes me wondering about the following: \n\n • For a uniformly sampled $n$-polyomino, what is in fact the expected number of $2\\times2$ squares it contains? Or at least, what about its asymptotics as $n$ grows? \n\n • Is the distribution of the number of …",
+  "lean": "theorem main :\n    (∀ k b, k < 3 → mean k b = 0) ∧\n    (∀ k b, mean (k+3) b = (squareSeed k b).card / ((sample (k+3) b).card : ℚ)) ∧\n    (∀ k t b, frequency (k+3) t b * t =\n      ((squareSeed k b).filter (fun A => (anchors square A).card=t)).card) ∧\n    (∀ k t b, 0 < frequency k t b ↔ t < k+1 ∧ 4*(k+1) ≤ (k+2-t)^2)",
+  "solution": {
+    "problem_id": "mo-244593",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25741#proofs/mo-244593.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:47.798154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:26Z"
+}

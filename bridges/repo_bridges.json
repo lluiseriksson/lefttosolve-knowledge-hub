@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-06T18:30:04Z",
-  "cycle": 344,
-  "count": 8804,
+  "updated_utc": "2026-12-06T18:40:46Z",
+  "cycle": 345,
+  "count": 8819,
   "items": [
     {
       "problem_id": "mo-33275",
@@ -6246,6 +6246,32 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-93283",
+      "title": "Joint distribution of Ito integral and its quadratic varation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:50:00.436921+00:00",
+      "pr_url": "https://lefttosolve.com/r/13150#proofs/mo-93283.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_93283",
+      "proofFile": "proofs/mo-93283.lean",
+      "lean_preview": "theorem main : (G.prod G) (hit (-1)) = 0 ∧ 0 < (G.prod G) (hit 1)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "affine-subspace-even-quadratic",
+        "jsp-000419-random-poly-max",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-391358",
       "title": "Ornstein-Ulhenbeck like semigroup for the orthogonal group with a hypercontractive inequality",
       "outcome": "pending",
@@ -6315,6 +6341,38 @@
         "entropic-games-qre-geometry",
         "frame-erasure-grassmannian-geometry",
         "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-120520",
+      "title": "Presentation of tree decompositions (and related concepts) in terms of continuous maps?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:49:56.27439+00:00",
+      "pr_url": "https://lefttosolve.com/r/13146#proofs/mo-120520.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_120520",
+      "proofFile": "proofs/mo-120520.lean",
+      "lean_preview": "theorem main : ∀ {V T : Type} (G : SimpleGraph V) (tree : SimpleGraph T) (Y : V → Set T),\n  bagAxioms G tree Y ↔ ∃ F : Face V G → Set T,\n    (∀ v, F (.vert v) = Y v) ∧ (∀ a, subtree tree (F a)) ∧\n    (∀ (v : V) (a : Face V G), v ∈ support a → F a ⊆ F (.vert v)) ∧\n    (∀ u v h, F (.edge u v h) = F (.",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "hypercube-vertex-q4-q5",
+        "hypercube-vertex-turan-q5",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "biased-graph-lorentzian-wall-chasm",
+        "continuous-delay-quantized-passive-memory-v2"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -6392,6 +6450,41 @@
       "priority_score": 117
     },
     {
+      "problem_id": "arxiv-1905.12123",
+      "title": "Higher Correlations and the Alternative Hypothesis",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:49:37.188809+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210737",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1905_12123",
+      "proofFile": "proofs/arxiv-1905.12123.lean",
+      "lean_preview": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (a : ℝ) (ha : 0 < a) (ha' : a ≤ 1) (m : Ω → ℤ → ℕ)\n    (hm : ∀ x, Measurable fun ω => m ω x)\n    (hpair : ∀ x y : ℤ, (∫⁻ ω, jointCount m x y ω ∂μ) =\n      ENNReal.ofReal (a ^ 2 *\n        Matrix.det !![s",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "matrix-logdet-means-resolvent-perron",
+        "higher-dim-sparse-rulers",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 127
+    },
+    {
       "problem_id": "oeis-a007508",
       "title": "A007508: Number of twin prime pairs below 10^n.",
       "outcome": "pending",
@@ -6421,6 +6514,33 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-438502",
+      "title": "Composition of 3-braids to obtain braids with trivial closure",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:49:35.029268+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192348",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_438502",
+      "proofFile": "proofs/mo-438502.lean",
+      "lean_preview": "theorem main : ¬ ∃ c : B3, TrivialClosure c ∧\n    TrivialClosure (c * (s1 * s2⁻¹ * s1 * s2⁻¹ * s1))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-390751",
@@ -6490,6 +6610,38 @@
       ],
       "top_repo_score": 10,
       "priority_score": 124
+    },
+    {
+      "problem_id": "mo-351761",
+      "title": "CBB inequality and two comparison triangles / 4-point condition for CBB spaces",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:49:20.267942+00:00",
+      "pr_url": "https://lefttosolve.com/r/12887#proofs/mo-351761.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_351761",
+      "proofFile": "proofs/mo-351761.lean",
+      "lean_preview": "theorem main :\n    (∀ c s a b A B δ : ℝ, c^2+s^2=1 → 0<s → 0≤δ →\n      let v := (b-c*a)/s\n      let w := (B-c*A)/s\n      a^2+v^2≤1 → A^2+w^2≤1 →\n      let m := maximumDot a v A w\n      IsLeast (comparisons c s a b A B) (arccos m) ∧\n        (arccos m ≤ δ ↔ π ≤ δ ∨ cos δ ≤ m)) ∧\n    (∀ α β : ℝ, 0≤α → ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "quantum-wasserstein-qec-geometry",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-401951",
@@ -6599,6 +6751,144 @@
       ],
       "top_repo_score": 12,
       "priority_score": 138
+    },
+    {
+      "problem_id": "mo-244593",
+      "title": "Random polyominoes containing $2\\times2$ squares",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:47.798154+00:00",
+      "pr_url": "https://lefttosolve.com/r/25741#proofs/mo-244593.lean",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_244593",
+      "proofFile": "proofs/mo-244593.lean",
+      "lean_preview": "theorem main :\n    (∀ k b, k < 3 → mean k b = 0) ∧\n    (∀ k b, mean (k+3) b = (squareSeed k b).card / ((sample (k+3) b).card : ℚ)) ∧\n    (∀ k t b, frequency (k+3) t b * t =\n      ((squareSeed k b).filter (fun A => (anchors square A).card=t)).card) ∧\n    (∀ k t b, 0 < frequency k t b ↔ t < k+1 ∧ 4*(k",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "jsp-000419-random-poly-max",
+        "paper153-sample-abundance-sharp-thresholds",
+        "erdos-128-one-fortieth",
+        "finite-sample-spectral-certificates",
+        "jsp-000468-hypercube-random",
+        "respaldo-finite-sample-spectral-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-92928",
+      "title": "Geometric mean of affine matrices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:40.256808+00:00",
+      "pr_url": "https://lefttosolve.com/r/13222#proofs/mo-92928.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_92928",
+      "proofFile": "proofs/mo-92928.lean",
+      "lean_preview": "theorem main :\n(¬ ∃ a b c d : ℝ, a*a+b*c= -1 ∧ a*b+b*d=0 ∧ c*a+d*c=0 ∧ c*b+d*d= -2) ∧\n(∀ (G : Type) [Group G] (t : G), t≠1 → t*t=1 →\n ¬ ∃ m : G → G → G, (∀ a b, m a b=m b a) ∧\n   (∀ g a b, m (g*a) (g*b)=g*m a b)) ∧\n(∀ (p q : ℝ), 0<p → 0<q → ∃! m : ℝ, 0 < m ∧ m*m=p*q) ∧\n(∀ (X : Type) [MetricSpace X] ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "curve-isoperimetric-csf-geometry",
+        "affine-subspace-even-quadratic",
+        "coding-krawtchouk-chi2-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-445514",
+      "title": "Intersection numbers of moduli spaces and noncrossing partitions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:37.527838+00:00",
+      "pr_url": "https://lefttosolve.com/r/13221#proofs/mo-445514.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_445514",
+      "proofFile": "proofs/mo-445514.lean",
+      "lean_preview": "theorem main : (∀ (n : ℕ) (p : MvPolynomial ℕ ℚ) (m : ℕ →₀ ℕ),\n      coeff m (C (n.factorial : ℚ) * scale p) =\n      (n.factorial : ℚ) * factor m * coeff m p) ∧\n    (∀ {ι : Type} [Fintype ι] (sizes : ι → ℕ),\n      (∏ i, (sizes i).factorial) * Nat.multinomial univ sizes =\n      (∑ i, sizes i).factori",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "monotone-splitting-cayley-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-383355",
+      "title": "Form on symmetric functions and their q,t- analogues",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:35.947444+00:00",
+      "pr_url": "https://lefttosolve.com/r/13220#proofs/mo-383355.lean",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_383355",
+      "proofFile": "proofs/mo-383355.lean",
+      "lean_preview": "theorem main : ∀ q t : ℝ, 0 < q → q < 1 → 0 < t → t < 1 →\n    (∀ a : ℕ → ℝ, a 0 = 1 →\n      (∀ n, (1-q^(n+1))*a (n+1) = (1-t*q^n)*a n) → a = coeff q t) ∧\n    2*g q t 2/((g q t 1)^2+g q t 2) = mix q t ∧\n    0 < twist q t ∧ twist q t < 1 ∧ twist q q = q ∧ twist 0 t = 0 ∧\n    (mix (twist q t) t = mix q",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hall",
+        "polynomial",
+        "ring",
+        "schur"
+      ],
+      "matched_repos": [
+        "paper150-higher-dim-partitions",
+        "c89c-ramsey-k6-bilinear-refinement",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "hypercube-two-parity-conjecture",
+        "nonlinear-choi-schur-weyl-chasm",
+        "schur-multiplier-ricci-hadamard-bezout"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
     },
     {
       "problem_id": "mo-337221",
@@ -6741,6 +7031,39 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-477503",
+      "title": "Maximum coverage of an orthogonal polygon using $k$ rectangles",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:28.104427+00:00",
+      "pr_url": "https://lefttosolve.com/r/12589#proofs/mo-477503.lean",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_477503",
+      "proofFile": "proofs/mo-477503.lean",
+      "lean_preview": "theorem main : ∀ (P : Finset Box) (k : ℕ),\n    ((winning P k).Nonempty ∧ ∀ F ∈ winning P k,\n      F.card ≤ k ∧ (∀ b∈F, valid b ∧ region b ⊆ shape P) ∧\n      areaScore F = volume.real (shape F) ∧\n      ∀ G : Finset Box, G.card ≤ k → (∀ b∈G, valid b ∧ region b ⊆ shape P) →\n        volume.real (shape G",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "recoverability-geometry-markov-v2"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-455284",
       "title": "Algorithm to dissect a polygon into a minimum amount of rectangles, conditioned on a maximum overlap",
       "outcome": "pending",
@@ -6775,6 +7098,41 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-449900",
+      "title": "Rolling a sphere on a fractal curve",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:24.767281+00:00",
+      "pr_url": "https://lefttosolve.com/r/12586#proofs/mo-449900.lean",
+      "fields": [
+        "Differential Geometry",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_449900",
+      "proofFile": "proofs/mo-449900.lean",
+      "lean_preview": "theorem main : ∃ q : ℍ, ‖q‖=1 ∧ q.imI=0 ∧\n    rotation q ∈ specialOrthogonalGroup (Fin 3) ℝ ∧\n    Tendsto (fun n => rolling n 0 1) atTop (𝓝 (rotation q)) ∧\n    ∀ (n : ℕ) (i j : Fin 3), |rolling n 0 1 i j - rotation q i j| ≤ 18/5*(4/9:ℝ)^n",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "boolean-fourier-arrow-geometry",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-423694",
       "title": "Biased ensemble in the unitary group",
       "outcome": "pending",
@@ -6806,6 +7164,98 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "mo-310957",
+      "title": "Hölder isoperimetric problem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:21.629828+00:00",
+      "pr_url": "https://lefttosolve.com/r/12583#proofs/mo-310957.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_310957",
+      "proofFile": "proofs/mo-310957.lean",
+      "lean_preview": "theorem main : ∀ a : ℝ, 1/2<a → a<1 → constructs a ∧\n    ∀ f, wins a f → ¬ ∃ L : ℝ, ∀ x y, ‖f y-f x‖ ≤ L*|y-x|",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "quantum-entropic-metric-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-306651",
+      "title": "Intersections of Sierpinski carpets with lines",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:20.700272+00:00",
+      "pr_url": "https://lefttosolve.com/r/12582#proofs/mo-306651.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_306651",
+      "proofFile": "proofs/mo-306651.lean",
+      "lean_preview": "theorem main : ((exponent : ℝ≥0∞) ≤ worst ∧ worst ≤ radialExp) ∧\n    (∀ z ∈ Ioo (0:ℝ) 1 ×ˢ Ioo (0:ℝ) 1, (exponent : ℝ≥0∞) ≤ smallest z) ∧\n    (∀ᵐ z : Point, smallest z ≤ vertExp) ∧ vertExp < radialExp",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "erdos128-matching-intersection",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "real-equiangular-lines-18-20-certificates",
+        "equiangular-lines-dim18-20-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "mo-293941",
+      "title": "Numerical approximation of the $\\ell_p$ surface area",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:48:19.590095+00:00",
+      "pr_url": "https://lefttosolve.com/r/12581#proofs/mo-293941.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_293941",
+      "proofFile": "proofs/mo-293941.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (p : ℝ), 1≤p →\n    (∀ (x : X d) (y : ℝ), (x ∈ patch p ∧ y=height p x) ↔\n      (0<y ∧ (∀ i, 0<x i ∧ x i<y) ∧ y^p+∑ i,(x i)^p=1)) ∧\n    (∀ x ∈ patch (d:=d) p, ∀ i, slope p x i = -((x i/height p x)^(p-1))) ∧\n    (∀ x : X d, weight p x ∈ Icc 0 (sqrt (d+1))) ∧\n    (∀ i : Fin d, v",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal"
+      ],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "coding-discrete-information-geometry",
+        "markov-perturbation-variance-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-363511",
@@ -46756,6 +47206,34 @@
       ],
       "top_repo_score": 9,
       "priority_score": 135
+    },
+    {
+      "problem_id": "mo-268473",
+      "title": "A gradient trajectory connecting boundary components in an annulus",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:26:54.604896+00:00",
+      "pr_url": "https://lefttosolve.com/r/11941#proofs/mo-268473.lean",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_268473",
+      "proofFile": "proofs/mo-268473.lean",
+      "lean_preview": "theorem main :\n    ∀ (f : Plane → ℝ) (U : Set Plane), IsOpen U → annulus ⊆ U →\n    ContDiffOn ℝ ∞ f U →\n    (∀ x ∈ annulus, gradient f x = 0 →\n      1 < ‖x‖ ∧ ‖x‖ < Real.sqrt 2 ∧ IsLocalMin f x) →\n    IsDiscrete {x | x ∈ annulus ∧ gradient f x = 0} →\n    JoinsBoundaries f",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "critical-steering-certificates",
+        "d4-ym-gradient-flow",
+        "local-certification-phase-boundary",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "envy-free-five-agent-certificates",
+        "equiangular-lines-dim18-20-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-484625",

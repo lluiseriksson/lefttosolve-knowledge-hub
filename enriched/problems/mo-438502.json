@@ -1,0 +1,36 @@
+{
+  "id": "mo-438502",
+  "title": "Composition of 3-braids to obtain braids with trivial closure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438502",
+  "module": "OMAStatements.S_mo_438502",
+  "file": "statements/mo-438502.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a 3-braid $b=\\sigma_1\\sigma_2^{-1}\\sigma_1\\sigma_2^{-1}\\sigma_1$ (which has non-trivial closure), can we find a 3-braid $c$, which has trivial closure (closure results in any trivial knot or link), such that $cb$ has a trivial closure?\n\nMy thinking so far:\nFrom this answer(and the comments), we know that a 3-braid with trivial closure must be in the form $gag^{-1}$, where $a\\in\\{\\sigma_1\\sigma_2,\\sigma_1^{-1}\\sigma_2^{-1},\\sigma_1\\sigma_2^{-1},\\sigma_1,e\\}$, $g$ is any 3-braid. $e$ denotes identity.\n\nSo we have $c=g_1a_1g_1^{-1}$, $cb=g_2a_2g_2^{-1}$, hence $g_1a_1g_1^{-1}b=g_2a_2g_2^{-1}$. I am not sure if this is useful, or we need something else to show it.",
+  "lean": "theorem main : ¬ ∃ c : B3, TrivialClosure c ∧\n    TrivialClosure (c * (s1 * s2⁻¹ * s1 * s2⁻¹ * s1))",
+  "solution": {
+    "problem_id": "mo-438502",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192348",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:35.029268+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:24Z"
+}

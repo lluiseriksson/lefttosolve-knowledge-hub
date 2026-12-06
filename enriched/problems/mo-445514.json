@@ -1,0 +1,37 @@
+{
+  "id": "mo-445514",
+  "title": "Intersection numbers of moduli spaces and noncrossing partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/445514",
+  "module": "OMAStatements.S_mo_445514",
+  "file": "statements/mo-445514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The coefficients of the monomials $u_1^{e_1}u_2^{e_2} \\ldots u_n^{e_n}$ of the partition polynomials (ParPs) $[M=M1]$ on pg. 831 of The Handbook of Mathematical Functions by Abramowitz and Stegun are given by $\\frac{n!}{(2!)^{e_2}(3!)^{e_3}\\ldots (n!)^{e_n}}$, e.g.,\n\n$$M_4(u_1,u_2,u_3,u_4) = u_4 + 4 u_1 u_3+ 6 u_2^2 + 12 u_1^2 u_2 + 24u_1^4 .$$\n\nThe monomials encode partitions of $n$, i.e., $n = 1e_1 +2e_2 + \\cdots + ne_n$ for each monomial of $M_n(u_1,...,u_n)$.\n\nThese coefficients appear on p. 311 of Counting Surfaces by Eynard as enumerating the intersection numbers associated with cotangent bundles of $\\overline{M}_{0,m}$, the compact moduli space of stable curves of genus $0$, with $m$ marked points (see pgs. 252-3 of Eynard). They also occur as coefficients of the Jack symmetric functions $J_[n]^\\alpha$ and the expansions of $(x_1 + x_2 + \\cdots +x_{n+1})^n$ in the monomial symmetric polynomials (see A036038 and the MOPS link pg. 4, therein).\n\nThe coefficients of the same monomials of the ParPs $[N]$ enumerating noncrossing partitions and several other geometric constructs (see OEIS A134264 and this MO-Q) are given by $\\frac{n!}{[n+1-(e_1+e_2+\\cdots +e_n)]! (e_1)! (e_2)! ... …",
+  "lean": "theorem main : (∀ (n : ℕ) (p : MvPolynomial ℕ ℚ) (m : ℕ →₀ ℕ),\n      coeff m (C (n.factorial : ℚ) * scale p) =\n      (n.factorial : ℚ) * factor m * coeff m p) ∧\n    (∀ {ι : Type} [Fintype ι] (sizes : ι → ℕ),\n      (∏ i, (sizes i).factorial) * Nat.multinomial univ sizes =\n      (∑ i, sizes i).factorial)",
+  "solution": {
+    "problem_id": "mo-445514",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13221#proofs/mo-445514.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:37.527838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:30Z"
+}

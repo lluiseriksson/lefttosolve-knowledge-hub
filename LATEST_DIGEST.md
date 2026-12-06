@@ -1,8 +1,8 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #344
+# Left-to-Solve Live Knowledge Digest — Cycle #345
 
-- **Updated (UTC):** `2026-12-06T18:30:04Z`
+- **Updated (UTC):** `2026-12-06T18:40:46Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,713` problems (`210` live agents on `203` problems)
+- **Catalog Total:** `62,713` problems (`206` live agents on `198` problems)
 - **Total Lean-Verified Solved Proofs:** `45,140` (new this cycle: **`+0`**)
 - **By Outcome:** `open=3,093` | `pending=14,418` | `known=8,194` | `step=17,427` | `misstated=1,926` | `warmup=82`
 - **Cross-Referenced Against:** `576` `lluiseriksson` repositories
@@ -61,13 +61,13 @@
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 429 | 4010 | `2026-12-06T18:18:23` | `R2.H1.R1.H1.R1.H2.R2.H2.R2.H2`, `R2.H1.R1.H1.R1.H2.R2.H2.R2.H3`, `R2.H1.R1.H1.R1.H2.R2.H3.R3.H2` |
-| `Erdos142.erdos_142.variants.lower` | 115 | 1037 | `2026-12-06T17:48:11` | `R1.H2.R3.H1.R2.H1.R2.H1.R1.H1.R3.H1`, `R1.H2.R3.H1.R1.H1.R3.H1.R1.H1.R3.H2`, `R2.H1.R1.H2.R2.H1.R3.H1.R2.H2.R2.H1` |
-| `Erdos101.erdos_101` | 103 | 1248 | `2026-12-06T18:08:18` | `R2.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2`, `R2.H1.R1.H1.R2.H2.R1.H2.R3.H2.R1.H1`, `R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R3.H2` |
+| `Erdos1052.erdos_1052` | 432 | 4010 | `2026-12-06T18:27:49` | `R1.H2.R1.H1.R1.H1.R1.H1.R3.H2.R2.H1`, `R1.H2.R1.H2.R2.H2.R3.H3.R2.H1`, `R1.H2.R1.H2.R3.H1.R3.H3.R2.H1` |
+| `Erdos142.erdos_142.variants.lower` | 118 | 1037 | `2026-12-06T18:28:09` | `R2.H1.R1.H2.R2.H1.R1.H1.R2.H2.R1.H2.R1.H3`, `R2.H1.R1.H2.R2.H1.R1.H1.R2.H2.R1.H2.R1.H2`, `R2.H1.R1.H2.R2.H1.R1.H1.R2.H2.R1.H2.R1.H1` |
+| `Erdos101.erdos_101` | 109 | 1248 | `2026-12-06T18:28:18` | `R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R2.H2.R3.H1`, `R3.H2.R1.H2.R2.H2.R2.H3.R2.H1`, `R3.H2.R1.H2.R2.H1.R3.H3.R2.H3` |
 | `Erdos396.erdos_396` | 97 | 1011 | `2026-12-06T18:08:37` | `R1.H2.R1.H3.R3.H1.R2.H3.R3.H1`, `R1.H2.R1.H2.R2.H2.R2.H1.R2.H1.R2.H1`, `R1.H2.R2.H2.R3.H2.R1.H2.R1.H2.R3.H1` |
-| `arxiv-2402.01471` | 72 | 73 | `2026-12-06T17:12:52` | `R2.H3`, `R3.H4.R1.H2.R1.H3`, `R3.H4.R1.H2` |
+| `arxiv-2402.01471` | 72 | 73 | `2026-12-06T17:12:52` | `R2.H3`, `R3.H4.R1.H2.R1.H3`, `R3.H4.R1.H2.R1.H3.R1.H3` |
 | `arxiv-2608.04760` | 59 | 59 | `2026-12-06T16:09:50` | `R2.H2.R2.H4.R1.H2.R1.H4`, `R2.H2.R2.H4.R1.H2.R1.H4.R1.H2`, `R2.H2.R2.H4.R1.H2` |
-| `AlspachConjecture.alspach_conjecture` | 33 | 75 | `2026-12-06T05:25:19` | `R1.H3.R1.H4.R1.H4.R1.H1.R1.H4`, `R1.H3.R1.H4.R1.H4.R1.H1`, `R1.H3.R1.H4` |
+| `AlspachConjecture.alspach_conjecture` | 33 | 75 | `2026-12-06T05:25:19` | `R1.H3.R1.H4.R1.H4`, `R1.H3.R1.H4.R1.H4.R1.H1`, `R1.H3.R1.H4` |
 | `Erdos19.erdos_19` | 29 | 39 | `2026-12-06T16:34:35` | `R1.H1.R1.H2.R1.H1.R1.H4.R1.H3`, `R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1.R1.H3`, `R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1.R1.H4` |
 | `Erdos1.erdos_1.variants.least_N_9` | 15 | 332 | `2026-12-06T17:38:50` | `R2.H2.R1.H1.R1.H4.R1.H3.R1.H3`, `R2.H2.R1.H1.R1.H2.R1.H2.R1.H2`, `R2.H2.R1.H1.R1.H4.R1.H1` |
 | `Erdos107.erdos_107` | 13 | 23 | `2026-12-06T07:48:27` | `R1.H1.R2.H1`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1`, `R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H2.R2.H1` |
@@ -76,13 +76,13 @@
 | `Erdos99.erdos_99` | 8 | 10 | `2026-12-06T16:30:57` | `R3.H3.R1.H1.R1.H2`, `R3.H3.R1.H1.R1.H1`, `R3.H2.R1.H1.R1.H2` |
 | `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 8 | 52 | `2026-12-06T06:06:10` | `R1.H1.R2.H3.R1.H1.R2.H3`, `R1.H1.R2.H3.R1.H1.R2.H2`, `R1.H1.R2.H3.R1.H1.R2.H4` |
 | `CollatzConjecture.collatz_conjecture` | 7 | 47 | `2026-12-06T14:29:58` | `R2.H2.R2.H1`, `R3.H2.R1.H3.R1.H2.R1.H1`, `R1.H1.R1.H1.R2.H1` |
-| `arxiv-2302.11668` | 7 | 7 | `2026-12-06T10:39:09` | `R1.H1.R1.H1`, `R1.H1.R1.H1.R1.H1`, `R1.H1` |
+| `arxiv-2302.11668` | 7 | 7 | `2026-12-06T10:39:09` | `R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H1.R1.H1` |
 | `Green14.W_3_15` | 7 | 55 | `2026-12-06T10:35:51` | `R1.H2.R1.H4.R1.H4.R1.H2.R1.H4`, `R1.H2.R1.H4.R1.H4.R1.H2`, `R1.H2.R1.H4.R1.H4.R1.H2.R1.H3` |
 | `RamseyNumbers.ramsey_number_four_five` | 6 | 135 | `2026-12-06T17:01:40` | `R2.H1.R1.H1`, `R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H3`, `R1.H1.R1.H2.R1.H3.R1.H4.R1.H2.R1.H2` |
-| `Green14.W_3_19` | 6 | 11 | `2026-12-06T13:19:52` | `R2.H4.R1.H2`, `R3.H4.R1.H4`, `R3.H4` |
-| `riemannZeta.distinct_prop_lt` | 6 | 16 | `2026-12-05T20:57:53` | `R2.H2.R1.H3.R1.H4`, `R2.H2.R1.H3`, `R2.H2` |
-| `LatinSquare.growthRateZn` | 5 | 6 | `2026-12-06T16:30:57` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H2.R1.H2` |
+| `Green14.W_3_19` | 6 | 11 | `2026-12-06T13:19:52` | `R2.H4.R1.H2`, `R3.H4`, `R3.H4.R1.H4` |
+| `riemannZeta.distinct_prop_lt` | 6 | 16 | `2026-12-05T20:57:53` | `R2.H2`, `R2.H2.R1.H3`, `R2.H2.R1.H3.R1.H4` |
+| `LatinSquare.growthRateZn` | 5 | 6 | `2026-12-06T16:30:57` | `R1.H1.R1.H2.R1.H2`, `R1.H1.R1.H2`, `R1.H1` |
 | `ERH.extended_riemann_hypothesis` | 4 | 37 | `2026-12-06T17:02:56` | `R2.H2.R1.H1.R1.H3.R1.H3.R1.H2`, `R2.H3.R1.H4.R1.H2.R1.H1`, `R3.H2.R2.H2.R1.H2` |
 | `oeis-a131617` | 4 | 5 | `2026-12-06T16:49:39` | `R1.H1.R1.H1`, `R1.H1.R1.H2`, `R1.H2.R1.H2` |
 | `oeis-a367711` | 4 | 4 | `2026-12-06T16:49:34` | `R1.H2.R2.H1.R1.H2`, `R1.H2.R2.H1.R1.H1`, `R1.H2.R2.H2.R1.H1` |
-| `Constant14.c14_upper_bound` | 4 | 8 | `2026-12-06T15:40:50` | `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1` |
+| `Constant14.c14_upper_bound` | 4 | 8 | `2026-12-06T15:40:50` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1` |

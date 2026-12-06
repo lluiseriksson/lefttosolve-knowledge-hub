@@ -1,0 +1,36 @@
+{
+  "id": "mo-310957",
+  "title": "Hölder isoperimetric problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/310957",
+  "module": "OMAStatements.S_mo_310957",
+  "file": "statements/mo-310957.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310957.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $S_r$ the usual circle of radius $r$, with the path metric ($d(x,y) = r\\theta$, where $\\theta$ is the angle between the vectors $x$ and $y$), and let $\\alpha \\in (1/2,1)$. Consider the collection of mappings $f: S_r \\rightarrow \\mathbb{R}^2$ satisfying $|f(x) - f(y)| \\leq d(x,y)^\\alpha$ for all $x,y \\in \\mathbb{R}^2$ (no other assumptions on $f$). It makes sense to talk about the area enclosed by $f(S_r)$, basically by taking the integral over $\\mathbb{R}^2$ of the winding number relative to $f(S_r)$. Notice that the constraints on $\\alpha$ imply that $f(S_r)$ has zero area. \n\nThe question then is: what mapping $f$ maximizes this enclosed area? Thinking about the problem for a few minutes would suggest that this would be a circle, as in the classical isoperimetric problem, though with a different radius (which, it seems, is usually impossible to write down explicitly). \n\nThe problem seems difficult. The difficulty is that it's inherently global: starting from a given $f$, one can usually expand at a point $x$ without violating the Hölder condition locally, though this might violate the Hölder condition for $x$ relative to a point far away. \n\nI'm curious if it this …",
+  "lean": "theorem main : ∀ a : ℝ, 1/2<a → a<1 → constructs a ∧\n    ∀ f, wins a f → ¬ ∃ L : ℝ, ∀ x y, ‖f y-f x‖ ≤ L*|y-x|",
+  "solution": {
+    "problem_id": "mo-310957",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12583#proofs/mo-310957.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:21.629828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:40:32Z"
+}
