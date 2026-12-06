@@ -1,0 +1,37 @@
+{
+  "id": "mo-225408",
+  "title": "Categorical description of dense homomorphisms of topological algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/225408",
+  "module": "OMAStatements.S_mo_225408",
+  "file": "statements/mo-225408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be topological associative algebras (no matter, in which sense, for example, over $\\mathbb C$, with identity, and with separately continuous multiplication). Let us say that a (continuous) homomorphism $\\varphi:A\\to B$ is dense, if its image $\\varphi(A)$ is dense in $B$.\n\n Is it possible to describe this property (of density of homomorphisms) in terms of the category of topological associative algebras?\n\nFor example, if we assume that $A$ and $B$ are just locally convex spaces then a morphism (a linear continuous map) $\\varphi:A\\to B$ is dense (i.e. $\\varphi(A)$ is dense in $B$), if and only if $\\varphi$ is an epimorphism in the category of locally convex spaces. \n\nNot all epimorphisms in the categories of topological algebras are dense, but I suppose there must be a description of density in this situation as well. Does anybody know it?",
+  "lean": "theorem main :\n    ∀ (R A B : Type) [CommRing R] [Ring A] [Ring B] [Algebra R A] [Algebra R B]\n      [TopologicalSpace A] [TopologicalSpace B]\n      [IsSemitopologicalSemiring A] [IsSemitopologicalSemiring B]\n      (f : A →A[R] B),\n      DenseRange f ↔\n        ∀ (S : Subalgebra R B), IsClosed (S : Set B) →\n          (∃ g : A →A[R] S, S.valA.comp g = f) → S = ⊤",
+  "solution": {
+    "problem_id": "mo-225408",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23867#proofs/mo-225408.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:46:23.090053+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:25Z"
+}

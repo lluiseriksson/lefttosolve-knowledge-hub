@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.14769",
+  "title": "Rigidity of nonconvex polyhedra with respect to edge lengths and dihedral angles",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.14769",
+  "module": "OMAStatements.S_arxiv_2307_14769",
+  "file": "statements/arxiv-2307.14769.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.14769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we propose two conjectures: the first suggests that Condition (iii) can be removed, and the second concerns the rigidity of spherical nonconvex polygons.\n\nWe prove that every three-dimensional polyhedron is uniquely determined by its dihedral angles and edge lengths, even if nonconvex or self-intersecting, under two plausible sufficient conditions: (i) the polyhedron has only convex faces and (ii) it does not have partially-flat vertices, and under an additional technical requirement that (iii) any triple of vertices is not collinear. The proof is consistently valid for Euclidean, hyperbolic and spherical geometry, which takes a completely different approach from the argument of the Cauchy rigidity theorem. Various counterexamples are provided that arise when these conditions are violated, and self-contained proofs are presented whenever possible. As a corollary, the rigidity of several families of polyhedra is also established. Finally, we propose two conjectures: the first suggests that Condition (iii) can be removed, and the second concerns the rigidity of spherical nonconvex polygons.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 3 ≤ n →\n      ∀ (P Q : SphericalPolygon n) (given : Finset (Fin n)), given.card = n - 3 →\n        (∀ i ∈ given, lengthCos P i = lengthCos Q i) →\n        (∀ i, turn P i = turn Q i) →\n        Congruent P Q",
+  "solution": {
+    "problem_id": "arxiv-2307.14769",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95676",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T18:38:19.478405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:09Z"
+}

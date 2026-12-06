@@ -1,0 +1,36 @@
+{
+  "id": "mo-386211",
+  "title": "Index and weight of Weierstrass $\\sigma$-function as a Jacobi form, versus a statement in a note by Zagier",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386211",
+  "module": "OMAStatements.S_mo_386211",
+  "file": "statements/mo-386211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n$$\\sigma_L(w; \\tau):=\\frac{w}{\\exp\\left(\\sum_{k\\ge 2} 2G_k(q)\\frac{w^k}{k!}\\right)}$$\nbe the version of the Weierstrass $\\sigma$-function which is used to orient $\\text{tmf}$; here $w=2\\pi i z$, $q=\\exp(2\\pi i \\tau)$, $G_k=\\frac{(k-1)!}{2(2\\pi i)^k}E_k$ (nonzero only for even $k$) is the modular Eisenstein series normalized to have constant Fourier coefficient $-B_k/2k$ for $k\\ge 4$, and $G_2$ analogously is the quasimodular weight-$2$ Eisenstein series which transforms as\n$$G_2\\left(\\frac{a\\tau+b}{c\\tau + d}\\right)=(c\\tau+d)^2G_2(\\tau)+\\frac{ic(c\\tau+d)}{4\\pi}$$\nunder the action of $\\text{SL}_2(\\mathbb{Z})$.\n\nI'm somewhat confused about this seemingly straightforward issue: what is the weight and index of $\\sigma_L$ as a Jacobi form?\n\nRecall that a Jacobi form of weight $k$ and index $m$ for $\\Gamma = \\text{SL}_2(\\mathbb{Z})$ is a holomorphic function $(\\tau, z)\\mapsto \\phi(\\tau, z)$ on $\\mathcal{H}\\times \\mathbb{C}$ satisfying a modular transformation property\n\n$$\\phi\\left(\\frac{a\\tau + b}{c\\tau +d}, \\frac{z}{c\\tau+d}\\right)= (c\\tau+d)^k \\exp(2\\pi i m c z^2/(c\\tau +d))\\phi(\\tau, z)$$\n\nand also an elliptic transformation property I won't mention since I won't be using it …",
+  "lean": "theorem main : ∀ (γ : SL(2, ℤ)) (τ : ℍ) (z : ℂ),\n    sigmaL (γ • τ) (z / denom γ τ) =\n      (denom γ τ)⁻¹ * Complex.exp (π * Complex.I * γ 1 0 * z ^ 2 / denom γ τ) *\n        sigmaL τ z",
+  "solution": {
+    "problem_id": "mo-386211",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24329#proofs/mo-386211.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:29.334686+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-151603",
+  "title": "From Selberg integral to Dyson integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/151603",
+  "module": "OMAStatements.S_mo_151603",
+  "file": "statements/mo-151603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is about the derivation from Selberg integral to Dyson integral in this paper:\n\nSelberg integral :\n$$ S_n(\\alpha,\\beta,\\gamma) :=\n\\int_0 ^1 \\cdots \\int_0 ^1 \n \\prod_{j=1}^n t_j^{\\alpha-1}(1-t_j)^{\\beta-1}\n\\prod_{1\\leqslant j<k\\leqslant n} \\lvert {t_j - t_k} \\rvert ^{2\\gamma}\ndt_1\\cdots d t_n \n=\n\\prod_{j=0}^{n-1} \\frac{\\Gamma (\\alpha+j\\gamma)\n\\Gamma(\\beta+j\\gamma)\\Gamma(1+(j+1)\\gamma)}\n{\\Gamma(\\alpha+\\beta+(n+j-1)\\gamma)\\Gamma(1+\\gamma)}.\n $$\n\nDyson integral:\n\n$$ C_n(\\gamma) := \\frac{1}{(2\\pi)^n} \\int_{-\\pi}^{\\pi} \\cdots \\int_{-\\pi}^{\\pi}\n\\prod_{1 \\leqslant j<k \\leqslant n}\n|e^{i \\theta_j} - e^{i \\theta_k}|^{2\\gamma} \nd \\theta_1 \\cdots d\\theta_n $$\n\nDue to R. Askey,\nthe Selberg integral can be used to express the Dyson integral\ndirectly.\n\nAskey's observation is based on the easily established general\nidentity:\n\n$$ \\int_0^1 \\cdots \\int_0^1\n(t_1\\cdots t_n)^{z-1}\nf(t_1,\\dots,t_n) \\, d t_1 \\cdots d t_n \\\\\n=\\left( \\frac{1}{2\\sin \\pi z} \\right)^n\n\\int_{-\\pi}^{\\pi} \\cdots \\int_{-\\pi}^{\\pi}\ne^{iz(\\theta_1+\\cdots+\\theta_n)}\nf(- e^{i\\theta_1} ,\\dots, - e^{i\\theta_n})\n\\, d\\theta_1 \\cdots d \\theta_n, $$\nwhich is valid for $f$ a Laurent polynomial and $\\Re(z)$ large\nenough so that …",
+  "lean": "theorem main :\n    (∀ (n g : ℕ) (z : Fin n → ℂ), (∀ i, ‖z i‖ = 1) →\n      pairs (fun i j => (z i-z j)^(2*g)) =\n        (-1:ℂ)^(n.choose 2*g) * (∏ i, z i)^((n-1)*g) *\n        pairs (fun i j => (‖z i-z j‖:ℂ)^(2*g))) ∧\n    (∀ (n : ℕ) (w : ℝ → ℂ) (s : ℂ),\n      Integrable (signedBody (n:=n) w s) (cube n) →\n      (∫ x, signedBody w s x ∂cube n) =\n        ((∑ σ : Equiv.Perm (Fin n), Complex.exp (Real.pi * Complex.I * s) ^ countNeg σ) /\n          n.factorial) * ∫ x, absoluteBody w s x ∂cube n)",
+  "solution": {
+    "problem_id": "mo-151603",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12576#proofs/mo-151603.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:14.159875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:17Z"
+}

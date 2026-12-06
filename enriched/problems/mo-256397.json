@@ -1,0 +1,36 @@
+{
+  "id": "mo-256397",
+  "title": "Partitioning a sphere with a random tessellation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/256397",
+  "module": "OMAStatements.S_mo_256397",
+  "file": "statements/mo-256397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a $d$-dimensional sphere of radius $1$. I now tessellate the space with $d$-dimensional cubes of side $L$ and uniform distribution of the origin of the tessellation. Thus the size of the tessellation is fixed but its shift is random.\n\nA finite number of cubes will contain some portion of the surface of the sphere. Let's call this fractions $f_i$. I want to know the expected value of the maximum of those fractions. \n\nMathematically, I want to know $E[\\max f_i]$ as a function of d and L.\n\nFor example the image above depicts a (non-random) tessellation with $d=2$, $L=1$. The maximum fraction is achieved at any of the non-corner squares. Notice that if we translate the tessellation this maximum fraction will change.\n\nAnother example with a random shifting and $L= 0.59$:\n\nKnowing the exact answer would be great, but if you don't know it, do you have any intuition on how those quantities will affect? For instance it's obvious that for it should be increasing with L and I have the intuition that it should be decreasing with $d$ but I don't know the speeds.\n\nThanks a lot!",
+  "lean": "theorem main : ∀ (d : ℕ) (L : ℝ), 0 < L →\n    let expected := (∫ s, largest d L s ∂cube d) / (cube d).real univ\n    Tendsto (fun k : ℕ => gridAverage d (k+1) L) atTop (𝓝 expected) ∧\n    (2 ≤ L → expected = ∫ u : Sphere d, ∏ j, (1-|((u:Space d) j)|/L) ∂uniform d)",
+  "solution": {
+    "problem_id": "mo-256397",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12579#proofs/mo-256397.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:17.315852+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:12Z"
+}

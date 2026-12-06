@@ -1,0 +1,36 @@
+{
+  "id": "mo-484529",
+  "title": "Projective modules over locally finite categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484529",
+  "module": "OMAStatements.S_mo_484529",
+  "file": "statements/mo-484529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the following conjecture true or not?\n\nConjecture：\n\nLet $R$ be a locally finite-dimensional category, $M$\na projective left $R$-module of the form\n\\begin{equation}\n\\label{eq:ind-decomp}\nM = \\oplus_{i \\in I} R_{x_i}\n\\end{equation}\nfor some small set $I$ and $(x_i)_{i \\in I} \\in R_0^I$.\nThen every direct summand $P$ of $M$ has an indecomposable decomposition.",
+  "lean": "theorem main :\n    LocallyFiniteDimensional K C →\n      ∀ (M P : C ⥤ ModuleCat.{v} K),\n        Projective M →\n        IsCoproductOfRepresentables K C M →\n        IsDirectSummand K C P M →\n        HasIndecomposableDecomposition K C P",
+  "solution": {
+    "problem_id": "mo-484529",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24799#proofs/mo-484529.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:38:25.137346+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:10Z"
+}

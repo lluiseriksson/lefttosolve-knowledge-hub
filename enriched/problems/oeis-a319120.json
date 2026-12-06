@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a319120",
+  "title": "A319120: T(n, k) = binomial(n - k - 1, k)*binomial(2*n - 2*k, n)/(n + 1), for n >= 1 and 0 <= k <= floor((n - 1)/2), triangle read by rows.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A319120",
+  "module": "OMAStatements.S_oeis_a319120",
+  "file": "statements/oeis-a319120.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a319120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let L(u,v) be the set of integer partitions whose Young diagrams fit inside a u by v rectangle. Given lambda in L(u,v), let E(lambda) be the number of partitions whose Young diagrams fit inside the Young diagram of lambda. Also, for 1 <= i <= v, let xi(lambda)-1 be the number of parts of lambda of length v+1-i. Let x{v+1}(lambda) = u+v+1-Sum{i=1..v} xi(lambda) so that (x1(lambda), ..., x{v+1}(lambda)) is a composition of u+v+1 into v+1 parts. Let F(lambda) = Product{i=1..v+1} Catalan(xi(lambda)). Conjecturally, T(n,k) = Sum_{lambda in L(n-2k-1)} E(lambda) * F(lambda). · Conjecturally, T(n,k) is the number of permutations pi of [n] such that s(pi) has k descents and avoids the patterns 231, 312, and 321, where s is West's stack-sorting map. · Conjecturally, T(n,k) is the number of permutations pi of [n] that avoid the 4 patterns 4312, 4321, 4231, 3241 (more succinctly, that avoid 32x1 for",
+  "lean": "theorem main :\n    ∀ n k : ℕ, 1 ≤ n → k ≤ (n - 1) / 2 →\n      (defantCount n k : ℚ) = T n k ∧ (callanCount n k : ℚ) = T n k",
+  "solution": {
+    "problem_id": "oeis-a319120",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24552#proofs/oeis-a319120.lean",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-06T18:38:12.462225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:11Z"
+}

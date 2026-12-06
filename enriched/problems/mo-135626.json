@@ -1,0 +1,36 @@
+{
+  "id": "mo-135626",
+  "title": "Should the number of small solutions in Roth's theorem be bounded uniformly, assuming the target is an algebraic integer?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/135626",
+  "module": "OMAStatements.S_mo_135626",
+  "file": "statements/mo-135626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider, on the one hand, algebraic integers $\\alpha$ and their rational approximants to within a varying exponent $\\kappa > 2$; and on the other hand, smooth projective geometrically irreducible curves $C$ of fixed genus $g > 1$ over a varying number field $K$. The following remarkable feature on the number of solutions is shared by the quantitative Roth and Faltings theorems.\n\n• In Roth's theorem, for any choice of archimedean place (complex embedding of $\\overline{\\mathbb{Q}}$), the (logarithmic) heights of the small solutions of $|\\alpha - p/q| < q^{-\\kappa}$ --- those which have too small a height to be of any use in the proof by contradiction --- are bounded linearly in the absolute height $h(\\alpha)$ and the chosen valuation $|\\alpha|$ of $\\alpha$, but neither on the degree $d:=\\deg{\\alpha} = [\\mathbb{Q}(\\alpha):\\mathbb{Q}]$ nor on the approximation exponent $\\kappa$. By Northcott's theorem, the number of small solutions is bounded in terms of $d$ and $h(\\alpha)$ alone; and by Mumford's height gap principle, it can also be shown to be at most $C_3(\\kappa)(1+\\log^+{h(\\alpha)}+\\log^+{|\\alpha|})$. On the other hand, the bound for the number of large solutions depends on $d$ …",
+  "lean": "theorem main :\n    ∀ κ : ℝ, 2 < κ → ∀ N : ℕ, ∃ Q : ℕ, 0 < Q ∧\n      ∀ conjugateThreshold : ℝ, ∃ a b : ℤ, b ≠ 0 ∧\n        let α : ℝ := a + b * Real.sqrt 2\n        0 < α ∧ α < 1 ∧ IsIntegral ℤ α ∧ (minpoly ℚ α).natDegree = 2 ∧\n          conjugateThreshold < |(a : ℝ) - b * Real.sqrt 2| ∧\n          ∃ r : Fin N → ℚ, Function.Injective r ∧\n            ∀ i : Fin N, (r i).den ≤ Q ∧ IsRothApproximation κ α (r i)",
+  "solution": {
+    "problem_id": "mo-135626",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23757#proofs/mo-135626.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:46:02.321059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:25Z"
+}

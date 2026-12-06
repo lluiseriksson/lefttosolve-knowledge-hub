@@ -1,0 +1,36 @@
+{
+  "id": "mo-420634",
+  "title": "Extending effective Cartier divisors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420634",
+  "module": "OMAStatements.S_mo_420634",
+  "file": "statements/mo-420634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a non-singular, quasi-projective variety (over $\\mathbb{C}$) of dimension at least $3$, $D_1, D_2$ are integral effective divisors in $X$ with $D_1 \\cap D_2$ of codimension $2$ in $X$. Let $C \\subset D_1$ be an integral closed subscheme in $D_1$ of codimension $1$. Note that, as $C$ is irreducible and contained in $D_1$, we have $C \\cap (D_2 \\backslash D_1 \\cap D_2)=\\emptyset$. Does there exist an effective Cartier divisor $D \\subset X$ containing $C$ such that $D \\cap (D_2 \\backslash D_1 \\cap D_2)=\\emptyset$ and $D \\cap D_1$ is of codimension $2$ in $X$? Moreover, if $C$ is non-singular can we get such a $D$ which is also non-singular?\n\nIf necessary, assume that $D_1, D_2$ and $D_1 \\cap D_2$ are non-singular as well.",
+  "lean": "theorem main :\n    ∃ (d : ℕ) (f : MvPolynomial (Fin 4) ℂ), 0 < d ∧ f.IsHomogeneous d ∧\n      (∀ y t : ℂ, value f 0 y 0 t = 0) ∧\n      (∀ x z t : ℂ, x ≠ 0 → value f x 0 z t ≠ 0) ∧\n      (∃ y z t : ℂ, value f 0 y z t ≠ 0) ∧ smooth f",
+  "solution": {
+    "problem_id": "mo-420634",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/24325#proofs/mo-420634.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:39.463453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:22Z"
+}

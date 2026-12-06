@@ -1,0 +1,36 @@
+{
+  "id": "mo-308344",
+  "title": "Partitioning the vertices of a graph into induced trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308344",
+  "module": "OMAStatements.S_mo_308344",
+  "file": "statements/mo-308344.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for previous work regarding graphs whose vertices can be assigned colours (not necessarily a proper colouring) in such a way that each colour class induces a tree.\n\nIn particular I am most interested in results for planar graphs.\n\nI have searched quite hard and there is a fairly extensive body of work on vertex-arboricity and linear vertex arboricity which relate to colouring a graph so that each colour class is a forest or a disjoint union of paths. (Rather than using the phrase \"colouring the vertices\", the vertex-arboricity etc is often defined as \"partitioning the vertices\" but of course they are the same thing.)\n\nThere are numerous extensions of the vertex-arboricity concept where the colour classes have to be nearly equal size, or when other restrictions are placed on the monochromatic subgraphs. In fact, put any of the words {equitable, list, star, critical, fractional} in front of \"vertex-arboricity\" and there is a paper on it. \n\nThe other relevant thing that came up was the phrase Yutsis graphs which refer to graphs that can be partitioned into two induced trees. However there are perhaps two or three papers on these, and they focussed primarily on cubic …",
+  "lean": "theorem main :\n    ∀ {V : Type*} [Fintype V] (G : SimpleGraph V),\n      G.Connected → ∀ rotation : Equiv.Perm G.Dart,\n      (∀ d e : G.Dart, InSameOrbit rotation d e ↔ d.fst = e.fst) →\n      ∀ (f : ℕ) (positiveFaces : 0 < f) (face : G.Dart → Fin f),\n      Function.Surjective face →\n      (∀ d e : G.Dart, InSameOrbit (faceStep rotation) d e ↔ face d = face e) →\n      Fintype.card V + f = G.edgeSet.ncard + 2 →\n    (∃ A : Set V, (G.induce A).IsTree ∧ (G.induce Aᶜ).IsTree) ↔\n    ∃ (order : Equiv.Perm (Fin f)) (dart : Fin f → G.Dart),\n      Function.Injective (fun i => (dart i).edge) ∧\n        ∀ i : Fin f, face (dart i) = order i ∧\n          face (dart i).symm = order ⟨(i.val + 1) % f, Nat.mod_lt _ positiveFaces⟩",
+  "solution": {
+    "problem_id": "mo-308344",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/24798#proofs/mo-308344.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:38:23.804969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:03Z"
+}

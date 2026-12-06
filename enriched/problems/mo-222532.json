@@ -1,0 +1,36 @@
+{
+  "id": "mo-222532",
+  "title": "Bound on principal angle of uniform random subspaces of different dimensions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/222532",
+  "module": "OMAStatements.S_mo_222532",
+  "file": "statements/mo-222532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This paper derives the distribution of the largest principal angle between two subspaces sampled (independently) uniformly from the Grassmanian manifold of $p$-dimensional subspaces in $\\mathbb{R}^d$, for $2p<d$. Is a bound known for the case that the two subspaces may have different dimensions? To phrase it more precisely, since principal angles become problematic there, I'm looking for a high probability lower bound on the smallest non-zero singular value of $U^TV$ where $U\\in\\mathbb{R}^{d\\times k}$ and $V\\in\\mathbb{R}^{d\\times m}$ are distributed according to the respective Haar measures, and the bound would preferably be tight especially in the regime that $d$ is significantly larger than $m$, and $k\\leq m$. Ideally, the bound would be exact, i.e., non-asymptotic.\n\nEquivalently, I'm looking for a lower bound on the eigenvalues of some $k$ by $k$ principal submatrix of $\\Phi$, where $\\Phi\\in\\mathbb{R}^{d\\times d}$ is a uniform $m$-dimensional orthogonal projection.\n\nThanks.",
+  "lean": "theorem main : ∀ (k d : ℕ) (V : Submodule ℝ (Space d)) [MeasurableSpace (Rot d)]\n    [MeasurableMul (Rot d)] (P : Measure (Rot d)) [IsProbabilityMeasure P] [P.IsMulRightInvariant]\n    (U : Space k →ₗᵢ[ℝ] Space d), 0 < k → k ≤ Module.finrank ℝ V →\n    Measurable (fun z : Rot d × UnitS d => point z.1.toLinearIsometry z.2) →\n    ∀ p lo hi δ : ℝ, 0 < lo → lo < p → p < hi → hi < 1 → 0 < δ → δ < 1 →\n    P {R | ∃ u : UnitS k, ‖V.starProjection (R (U (u:Space k)))‖ <\n      sqrt lo - δ * sqrt hi / (1-δ)} ≤\n      ENNReal.ofReal ((1+2/δ)^k) * (tailFactor (Module.finrank ℝ V) (Module.finrank ℝ Vᗮ) p lo +\n        tailFactor (Module.finrank ℝ V) (Module.finrank ℝ Vᗮ) p hi)",
+  "solution": {
+    "problem_id": "mo-222532",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12578#proofs/mo-222532.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:16.266487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:12Z"
+}

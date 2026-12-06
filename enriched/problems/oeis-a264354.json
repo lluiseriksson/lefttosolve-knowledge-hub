@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a264354",
+  "title": "A264354: Even nonsquare D values which admit proper solutions to the Pell equation x^2 - D*y^2 = +8.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A264354",
+  "module": "OMAStatements.S_oeis_a264354",
+  "file": "statements/oeis-a264354.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a264354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The proper positive fundamental solution (x1(n), y1(n)) of the first class is given by (2*A261247(n), A261248(n)) for D(n) = a(n), n >= 1. If there are two classes the proper positive fundamental solution (x2(n), y2(n)) for the second class is given by (A264357(n), A264386(n)) for D(n). If the fundamental solutions of the two classes coincide then there is only one class (the ambiguous case) for these D(n) values. It is conjectured that there are no more than two classes. For the computation of (x2(n), y2(n)) from (x1(n), -y1(n)) by application of the matrix M(n) for D(n) see a comment under A263012.",
+  "lean": "theorem main :\n    ∀ D : ℤ, 0 < D → Even D → ¬ IsSquare D →\n      ∀ s : Fin 3 → ℤ × ℤ, (∀ i, ProperSol D (s i)) →\n        ∃ i j : Fin 3, i ≠ j ∧ SameClass D (s i) (s j)",
+  "solution": {
+    "problem_id": "oeis-a264354",
+    "handle": "dogaozden",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95665",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T18:38:05.437902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T18:51:11Z"
+}
