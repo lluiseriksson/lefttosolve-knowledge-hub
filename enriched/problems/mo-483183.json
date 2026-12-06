@@ -1,0 +1,37 @@
+{
+  "id": "mo-483183",
+  "title": "Finite groups of Lie type",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483183",
+  "module": "OMAStatements.S_mo_483183",
+  "file": "statements/mo-483183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Table $22.1$ Finite groups of Lie type from \"Linear algebraic groups and finite groups of Lie type\" by Malle and Testerman:\n\nFor the type $A$: $G_{sc}^{F}=\\operatorname{SL}_{n}(q)$ and $G_{ad}^{F}=\\operatorname{PGL}_{n}(q)$. Then it states \"other isogeny types\": $Z_{d/e}.\\operatorname{PSL}_{n}(q).Z_{e}$ where $e|d$ and $d=\\gcd(n,q-1)$ where $F$ is a Steinberg endomorphism.\n\nI got confused by the \"other isogeny types\". For example, when $n=4, q=5$, there are three possibilities: $$e=2, d=4: G_{1}:=Z_{2}.\\operatorname{PSL}_{4}(5).Z_{2};\\\\ \ne=1, d=4: G_{2}:=Z_{4}.\\operatorname{PSL}_{4}(5); \\\\\ne=4, d=4: G_{3}:=\\operatorname{PSL}_{4}(5).Z_{4}.$$\n\nI suppose $G_{3}=\\operatorname{PGL}(4,5)$. What are $G_{1}$ and $G_{2}$? How to construct these two?",
+  "lean": "theorem main : ∃ t : K, t ^ 4 = -1 ∧\n  (∀ A : M K, (A.det = 1 ∧ same (F A) A) ↔\n    (∃ B : M k, B.det = 1 ∧ A = liftM B) ∨\n    (∃ B : M k, B.det = -1 ∧ A = t • liftM B)) ∧\n  (∀ A : M K, (A.det = 1 ∧ F A = A) ↔ ∃ B : M k, B.det = 1 ∧ A = liftM B)",
+  "solution": {
+    "problem_id": "mo-483183",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-483183.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:02.797588+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-482705",
+  "title": "Euler factors from bad primes and the Beilinson-Bloch vanishing conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/482705",
+  "module": "OMAStatements.S_mo_482705",
+  "file": "statements/mo-482705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The vanishing part of the Beilinson-Bloch conjecture asserts that for a smooth projective variety $X$ over a number field $K$, $\\dim_{\\mathbb{Q}} \\operatorname{CH}^i(X) \\otimes_{\\mathbb{Z}} \\mathbb{Q} = \\operatorname{ord}_{s=i} L(H^{2i-1}(X_{\\overline{K}}, \\mathbb{Q}_\\ell), s)$, where $\\operatorname{CH}$ is the Chow group. I am wondering what exactly the $L$-function needs to be to make the conjecture plausible. I assumed that the $L$-function was supposed to be the Artin $L$-function on the Galois representation $H^{2i-1}(X_{\\overline{K}}, \\mathbb{Q}_\\ell)$, plus factors at infinite primes. However I have seen related situations and special cases in the literature in which it suffices to consider the Euler product defining the Artin $L$-function only over good primes, i.e. finite places of $K$ where the inertia acts trivially. For instance this suffices in the special case $i = 1$. Does it suffice to consider the Euler product only over good primes for general $X$ and $i$? Is this at least conjecturally the case?\n\nEDIT: I see that a conjecture due to Serre (stated as conjecture 5.45 in \"Zeta functions of varieties and motives\" by Bruno Kahn) implies that the Euler factors at bad …",
+  "lean": "theorem main :\n    ∀ (i : ℕ) (types : Finset (ℕ × ℕ)) (multiplicity : ℕ × ℕ → ℕ),\n      0 < i → (∀ a ∈ types, a.1 + a.2 + 1 = 2 * i) →\n      let arch := infinityFactor types multiplicity\n      AnalyticAt ℂ arch (i : ℂ) ∧ arch (i : ℂ) ≠ 0 ∧\n      (∀ F : ℂ → ℂ, MeromorphicAt F (i : ℂ) →\n        meromorphicOrderAt (fun s => F s * arch s) (i : ℂ) =\n          meromorphicOrderAt F (i : ℂ)) ∧\n      (∀ (m : ℕ) (norm : Fin m → ℕ) (denominator : Fin m → Polynomial ℂ),\n        (∀ j, 2 ≤ norm j) →\n        (∀ j, (denominator j).eval\n          (Complex.exp (-(i : ℂ) * ((Real.log (norm j : ℝ)) : ℂ))) ≠ 0) →\n        let bad := finiteFactor norm denominator\n        AnalyticAt ℂ bad (i : ℂ) ∧ bad (i : ℂ) ≠ 0 ∧\n        ∀ F : ℂ → ℂ, MeromorphicAt F (i : ℂ) →\n          meromorphicOrderAt (fun s => F s * bad s * arch s) (i : ℂ) =\n            meromorphicOrderAt F (i : ℂ))",
+  "solution": {
+    "problem_id": "mo-482705",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205182",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:51.400034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:43Z"
+}

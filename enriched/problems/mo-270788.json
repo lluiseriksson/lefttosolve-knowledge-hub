@@ -1,0 +1,37 @@
+{
+  "id": "mo-270788",
+  "title": "What is the relationship between Frobenius extensions and Separable extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/270788",
+  "module": "OMAStatements.S_mo_270788",
+  "file": "statements/mo-270788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R\\to S$ be an extension of possibly non-commutative rings. I am interested in the relationship between $R\\to S$ being Frobenius and it being separable.\n\nIf it is a Frobenius extension, then there is certain canonical ideal $\\Gamma\\subseteq Z(S)$ that (among other things) has the property that Frobenius extensions with $\\Gamma=Z(S)$ are automatically separable.\n\nIf $S$ is not an arbitrary extension of some arbitrary $R$ but a $K$-algebra for some field $K$, then a reverse holds: Every separable $K$-extension is automatically a Frobenius algebra (even a symmetric algebra) with $\\Gamma=Z(S)$.\n\nMy question is, whether this holds more generally:\n\n Is every separable extension $R\\to S$ automatically a Frobenius extension? (modulo some technical conditions like $S$ being projective over $R$)\n\nJust for completeness sake, a quick recap of why I think this should be true.\n\n$R\\to S$ is Frobenius if there exists a $R$-$R$-linear form $\\tau: S\\to S$ and $x_i, y_i\\in S$ such that $s=\\sum_i \\tau(sx_i)y_i$.\n\n(The Casimir element $\\Omega:=\\sum_i x_i\\otimes y_i\\in S\\otimes S$ is independent of the choice of $x_i, y_i$ and only mildly dependend of the choice of $\\tau$.)\n\nEvery Frobenius …",
+  "lean": "theorem main : ¬ ∀ (R S : Type) [Ring R] [Ring S] (f : R →+* S), Function.Injective f → IsSeparableExt f →\n    LeftFGProjective f → RightFGProjective f → IsFrobeniusExt f",
+  "solution": {
+    "problem_id": "mo-270788",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177051#proofs/mo-270788.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:53:41.526047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:42Z"
+}

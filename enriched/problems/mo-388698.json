@@ -1,0 +1,36 @@
+{
+  "id": "mo-388698",
+  "title": "Action of finite group vs action of the associated constant group scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/388698",
+  "module": "OMAStatements.S_mo_388698",
+  "file": "statements/mo-388698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Aut{Aut}\\newcommand{\\Sch}{\\mathrm{Sch}}$Let $X$ be a scheme over an arbitrary scheme $S$, let $G$ be a finite group and let $G_S$ be the constant group scheme over $S$ associated to $G$.\n\n• Given a group morphism $G\\to \\Aut_{\\Sch/S}(X)$, how does one define the action of the constant group scheme $G_S$ on $X$?\n\n• Given an action of the constant group scheme $G_S$ on $X$, how does one define the group morphism $G\\to \\Aut_{\\Sch/S}(X)$?",
+  "lean": "theorem main : ∀ {S X : Scheme.{u}} (π : X ⟶ S) (G : Type u) [Group G] [Finite G],\n    ∃ e : (G →* CategoryTheory.Aut (Over.mk π)) ≃ SchemeAction π G,\n      ∀ ρ g, component π g ≫ (e ρ).val = (ρ g).hom.left",
+  "solution": {
+    "problem_id": "mo-388698",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205064",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:49.922863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:46Z"
+}

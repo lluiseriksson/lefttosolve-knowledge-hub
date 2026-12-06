@@ -1,0 +1,36 @@
+{
+  "id": "mo-304514",
+  "title": "Modular $S$-matrix for an extended affine Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304514",
+  "module": "OMAStatements.S_mo_304514",
+  "file": "statements/mo-304514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a refinement of this old question of mine. In order to find an answer, I've been working my way through q-alg/9511026, which contains all the information I need.\n\nIn this paper, the authors associate to an affine Lie algebra $\\mathfrak g$ the so-called orbit algebra $\\check g$, whose highest weights seem to be in one-to-one correspondence with the orbits of $\\mathfrak g$-weights under the action of some element of $\\mathcal O(\\mathfrak g)$, the outer automorphism group of $\\mathfrak g$. I am having troubles to understand the correspondence precisely, though, and it would be great if someone could spell out the details for me.\n\nLet me quote the relevant definitions. Given $\\omega\\in\\mathcal O(\\mathfrak g)$ the generator under consideration, and $H^i$ the generators of a Cartan sub-algebra of $\\mathfrak g$, the authors define\n$$\nP_\\omega\\colon\\ \\sum_i v_i H^i\\mapsto \\sum_{[i]} N_i v_i \\check H^{[i]}\\tag{4.3}\n$$\nwhere $\\check H^{[i]}$ generate a Cartan sub-algebra of $\\check{\\mathfrak g}$, and where $N_i$ is the length of the orbit of $i$ under $\\omega$.\n\nI'm not entirely sure I understand the expression above (I have a vague idea of what it's meant to represent, but the …",
+  "lean": "theorem main :\n    ∀ (I J : Type) [Fintype I] [Fintype J] [DecidableEq J]\n      (q : I → J), Function.Surjective q →\n    (∀ v : I → ℂ, invariantCartan q v → ∀ i : I,\n      orbitCartan q v (q i) = (∑ k : I, if q k = q i then (1 : ℂ) else 0) * v i) ∧\n    (∀ w : J → ℂ, ∃! v : I → ℂ, invariantCartan q v ∧ orbitCartan q v = w) ∧\n    (∀ (b : J → ℂ) (d : ℂ), ∃! a : I → ℂ,\n      invariantCartan q a ∧\n      ∀ (v : I → ℂ), invariantCartan q v → ∀ t : ℂ,\n        evalWeight a v + d * t = evalWeight b (orbitCartan q v) + d * t) ∧\n    (∀ b : J → ℂ, dominant (b ∘ q) ↔ dominant b) ∧\n    (∀ a : I → ℂ, dominant a →\n      (invariantCartan q a ↔ ∃! b : J → ℂ, dominant b ∧ a = b ∘ q))",
+  "solution": {
+    "problem_id": "mo-304514",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205090",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:48.188204+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:04:57Z"
+}

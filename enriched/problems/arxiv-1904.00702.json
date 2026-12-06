@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1904.00702",
+  "title": "Intersection multiplicity of a sparse curve and a low-degree curve",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1904.00702",
+  "module": "OMAStatements.S_arxiv_1904_00702",
+  "file": "statements/arxiv-1904.00702.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1904.00702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether this intersection multiplicity can be polynomially bounded in the number of monomials of $F$ and $G$, and we briefly review some connections between sparse polynomials and algebraic complexity theory.\n\nLet $F(x, y) \\in \\mathbb{C}[x,y]$ be a polynomial of degree $d$ and let $G(x,y) \\in \\mathbb{C}[x,y]$ be a polynomial with $t$ monomials. We want to estimate the maximal multiplicity of a solution of the system $F(x,y) = G(x,y) = 0$. Our main result is that the multiplicity of any isolated solution $(a,b) \\in \\mathbb{C}^2$ with nonzero coordinates is no greater than $\\frac{5}{2}d^2t^2$. We ask whether this intersection multiplicity can be polynomially bounded in the number of monomials of $F$ and $G$, and we briefly review some connections between sparse polynomials and algebraic complexity theory.",
+  "lean": "theorem main : ∀ (F : ℂ[X]) (z : ℂ), F ≠ 0 → z ≠ 0 → F.IsRoot z →\n    F.rootMultiplicity z ≤ F.support.card - 1",
+  "solution": {
+    "problem_id": "arxiv-1904.00702",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205152",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:49.164125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:49Z"
+}

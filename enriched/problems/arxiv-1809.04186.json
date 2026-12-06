@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.04186",
+  "title": "Satellites of Infinite Rank in the Smooth Concordance Group",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.04186",
+  "module": "OMAStatements.S_arxiv_1809_04186",
+  "file": "statements/arxiv-1809.04186.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.04186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that satellite operations are either constant or have infinite rank in the concordance group.\n\nWe conjecture that satellite operations are either constant or have infinite rank in the concordance group. We reduce this to the difficult case of winding number zero satellites, and use $SO(3)$ gauge theory to provide a general criterion sufficient for the image of a satellite operation to generate an infinite rank subgroup of the smooth concordance group $\\mathcal{C}$. Our criterion applies widely; notably to many unknotted patterns for which the corresponding operators on the topological concordance group are zero. We raise some questions and conjectures regarding satellite operators and their interaction with concordance.",
+  "lean": "theorem main : ∀ (n m k : ℚ), n * k = m * (m - 1) →\n    let V := seifertMatrix n m k\n    let A := V + V.transpose\n    A⁻¹ = -!![2 * k, 1 - 2 * m; 1 - 2 * m, 2 * n] ∧\n      ∀ x y : ℚ, let v : Fin 2 → ℚ := ![x, y]\n        let linking := -(v ⬝ᵥ (A⁻¹ *ᵥ v))\n        linking = 2 * (k * x ^ 2 + (1 - 2 * m) * x * y + n * y ^ 2) ∧\n          (n ≠ 0 → k ≠ 0 →\n            (linking = 0 ↔ k * x = m * y ∨ k * x = (m - 1) * y))",
+  "solution": {
+    "problem_id": "arxiv-1809.04186",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205303",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:49.088372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:14Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-162186",
+  "title": "Complexity of counting words of given length in regular or context-free language",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/162186",
+  "module": "OMAStatements.S_mo_162186",
+  "file": "statements/mo-162186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a regular or context-free language over \nalphabet $\\{0,1\\}$.\n\nWhat is the complexity of counting words of length $n$ in $L$?\n\nIs it possible to efficiently find if for given $n$\nall words of length $n$ are in $L$?\n\nIf one can construct DFA for regular language I\nbelieve it is equivalent to counting paths in graph,\nbut constructing DFA might not be tractable I\nsuppose.\n\n$L$ might be ambiguous.\n\nAdded\n\nThe language is given as grammar\nand assume constructing DFA is intractable.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (clauses : List (Fin n → Bool)),\n      regexNodes (dnfRegex clauses) ≤ clauses.length * (4 * n + 2) + 1 ∧\n      ∀ word : List Bool, word ∈ (dnfRegex clauses).matches' ↔\n        ∃! assignment : Fin n → Bool, word = List.ofFn assignment ∧\n          ∃ clause ∈ clauses, ∀ i, clause i = true → assignment i = true",
+  "solution": {
+    "problem_id": "mo-162186",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205174",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:48.184441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:31Z"
+}

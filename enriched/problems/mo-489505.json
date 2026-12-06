@@ -1,0 +1,36 @@
+{
+  "id": "mo-489505",
+  "title": "Hausdorff Measure on the Affine Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489505",
+  "module": "OMAStatements.S_mo_489505",
+  "file": "statements/mo-489505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal A(n,k)$ the space of all affine $k$-planes in $\\mathbb{R}^n$, with invariant measure $\\lambda_{n,k}$ (often referred to as the affine Grassmannian). One can decompose $\\lambda_{n,k}$ by noting that every affine $k$-plane can be viewed as a $k$-dimensional subspace $V$ with a translation vector contained in $V^\\perp$. I.e., we can view $\\lambda_{n,k}$ as $\\gamma_{n,k} \\times \\mathcal H^{n-k}$, where $\\gamma_{n,k}$ is the invariant measure on the space of $k$-dimensional subspaces (i.e. the standard Grassmannian $\\mathcal G(n,k)$) and $\\mathcal H^{n-k}$ is the $n-k$-dimensional Hausdorff measure on $\\mathbb{R}^{n-k}$. Note that the affine Grassmannian has a natural metric on it, and thus we can define $s$-dimensional Hausdorff measures on it.\n\nOne can notice that $\\mathcal H^{(k+1)(n-k)}$ on $\\mathcal A(n,k)$ is, up to some constant, the same as $\\lambda_{n,k}$ (by more or less noting they give the same measure to an $r$-ball). I was wondering if a similar statement should hold for $\\mathcal H^s$ for $0<s<(k+1)(n-k)$. In particular, can one think of $\\mathcal H^s$ as (up to some constant) $\\mathcal H^{t_1} \\times \\mathcal H^{t_2}$ where\n\n• $t_1 + t_2 = s$ and $t_1 \\leq …",
+  "lean": "theorem main : ¬ ∃ (a b : ℝ) (c : ENNReal), 0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧ a + b = 1 ∧ 0 < c ∧ ∀ (A B : Set ℝ), MeasurableSet A → MeasurableSet B → μH[1] (A ×ˢ B) = c * μH[a] A * μH[b] B",
+  "solution": {
+    "problem_id": "mo-489505",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-489505.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:34.169801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:16Z"
+}

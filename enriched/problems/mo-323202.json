@@ -1,0 +1,36 @@
+{
+  "id": "mo-323202",
+  "title": "Equal principal minors of matrix plus rank-1 and inverse",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323202",
+  "module": "OMAStatements.S_mo_323202",
+  "file": "statements/mo-323202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an invertible real matrix $A$ and real column vectors $b$ and $c$.\n\n For which $A$, $b$ and $c$ are all corresponding principal minors of $B = A-bc^T$ and\n $A^{-1}$ equal?\n\nAccording to a result by Loewy, this is true if $B$ and $A^{-1}$ are diagonally similar with transpose (plus some extra conditions). We can assume that both $A$ and $A^{-1}$ are adjacency matrices of fully connected graphs, i.e., all entries are non-zero.\n\nMy main interests are:\n\n• For which matrices $A$ is the problem solvable?\n\n• Given a matrix $A$, how obtain $b$ and $c$ ? \n\n• As a general characterization of $A$ might be difficult, I am particularly interested in a solution of the form $A = O G$, with diagonal matrix $G \\neq I$ and orthogonal $O$. Can you think of a class of matrices $O$ which simplifies this problem?\n\nMotivation:\nThe problem arises in control theory, where transfer function from a state-space formulation is:\n\n$$\nH(z) = \\frac{\\det(A) \\det(D(z) - (A - bc^T))}{\\det(D(z) - A)},\n$$ \nwhere $D(z) = diag([z^{m_1},\\dots,z^{m_n}])$ for integer $m_i$. The goal is now to choose $A$, $b$ and $c$ such that $|H(z)|=1$ for all $z$. This is true if the numerator and denominator of $H(z)$ are …",
+  "lean": "theorem main : ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℝ),\n    IsUnit A.det →\n    ((∃ b c : ι → ℝ, ∀ s : Finset ι,\n          (principal (A - vecMulVec b c) s).det = (principal A⁻¹ s).det) ↔\n      ∃ X : Matrix ι ι ℝ,\n        (∀ i j k l, X i j * X k l = X i l * X k j) ∧\n        (∀ s : Finset ι,\n          ∑ i : s, ∑ j : s, (principal A s).adjugate j i * X i j =\n            (principal A s).det - (principal A⁻¹ s).det))",
+  "solution": {
+    "problem_id": "mo-323202",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205298",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:55.739494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:08Z"
+}

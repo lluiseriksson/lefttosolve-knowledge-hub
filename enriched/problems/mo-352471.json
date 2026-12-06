@@ -1,0 +1,37 @@
+{
+  "id": "mo-352471",
+  "title": "Multiplicative structure of the K-theory of Severi-Brauer varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352471",
+  "module": "OMAStatements.S_mo_352471",
+  "file": "statements/mo-352471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a well-known result by Quillen stating that if $X_A$ is the Severi-Brauer variety of a central simple algebra $A$ of degree $d$ over a field $k$, then its (Quillen) K-theory decomposes as\n$$K_\\bullet(X_A) \\simeq \\bigoplus_{i=0}^{d-1}K_\\bullet(A^{\\otimes i}).$$\n\nIn every text I've seen mentioning it, the decomposition is stated at the level of $K_n$, and is just taken as a decomposition of abelian groups. But since $X_A$ is a scheme, $K_\\bullet(X_A)$ is a graded-commutative ring, and this induces a multiplicative structure on $\\bigoplus_{i=0}^{d-1} K_\\bullet(A^{\\otimes i})$.\n\nIt seems almost compelling that this structure should come from\n$$K_p(A^{\\otimes i})\\otimes K_q(A^{\\otimes j})\\to K_{p+q}(A^{\\otimes i+j})\\to K_{p+q}(A^{\\otimes r})$$\nwhere $r\\equiv i+j$ modulo $d$, and the last map is the isomorphism given by Morita equivalence.\n\nNonetheless, I couldn't see any reference to that fact in the literature I've read. Is it a \"folklore\" result? Is is actually stated/proved somewhere and I've missed it?\n\nActually, even in the split case, where we get $K_\\bullet(\\mathbb{P}^{d-1} _k)\\simeq K_\\bullet(k)^d$, I haven't seen stated that this gives an isomorphism with the group …",
+  "lean": "theorem main : L ^ 2 = 2 * L - 1 ∧ L ^ 2 ≠ 1",
+  "solution": {
+    "problem_id": "mo-352471",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-352471.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:27.602878+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:21Z"
+}

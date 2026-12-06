@@ -1,0 +1,37 @@
+{
+  "id": "mo-318808",
+  "title": "Local polynomials of Frobenius-semisimple Weil representations which are tensor products of an Artin representation and an unramified character",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/318808",
+  "module": "OMAStatements.S_mo_318808",
+  "file": "statements/mo-318808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-318808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a local field and $\\rho: W_K \\to \\operatorname{GL}(V)$ be a Weil representation. The for any finite extension $F/K$, we define the local polynomial\n$$\nP(\\rho|_F,T) = \\det{(1 - \\operatorname{Frob}^{-1}_F T \\, | \\, \\rho^{I_F})}\n$$\nwhere\n\n• $\\rho^{I_F} = \\{ x \\in V \\, | \\, \\rho_\\sigma(x) = x \\text{ for all } \\sigma \\in I_F \\}$ is the subspace of inertia invariants,\n\n• $\\operatorname{Frob}_F$ is a Frobenius element,\n\n• $I_F$ denotes the inertia subgroup of the absolute Galois group $G_F$.\n\nLet us say that $\\rho$ is a twist, meaning $\\rho = A \\otimes \\psi$ where $A$ is an Artin representation and $\\psi$ is an unramified character.\n\nOne can show that if $\\rho$ is Frobenius-semisimple, i.e. $\\rho(\\operatorname{Frob}_K)$ is diagonalizable, and a finite extension $F/K$ such that $\\rho|_F$ is unramified, we obtain \n$$\nP(\\rho|_F,T) = (1-\\mu^{-f}T)^n\n$$\nwhere\n\n• $n = \\dim{\\rho}$,\n\n• $\\mu = \\psi(\\operatorname{Frob}_K)$ and\n\n• $f = f(F/K)$, the inertial degree of $F/K$.\n\nProblem: I read in \"Euler Factors determine local Weil Representations\" by Tim and Vladimir Dokchitser (more specifically, in the Proof of Theorem 1 (Step 4)) that the roots of $P(\\rho|_L, T)$ lie in the equivalence …",
+  "lean": "theorem main : ∀ (W V : Type) [Group W] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    (A : W →* (V ≃ₗ[ℂ] V)) (hA : Set.Finite (Set.range A))\n    (d : W →* Multiplicative ℤ) (μ : ℂˣ) (I : Subgroup W)\n    (hI : ∀ i ∈ I, d i = 1) (g : W) (f : ℕ) (hf : 0 < f) (hg : (d g).toAdd = (f : ℤ)),\n    let S : Submodule ℂ V := ⨅ i : I, LinearMap.ker ((A i).toLinearMap - LinearMap.id)\n    let B := (((μ : ℂ) ^ (d g⁻¹).toAdd) • (A g⁻¹).toLinearMap)\n    ∀ (stable : ∀ v ∈ S, B v ∈ S) (t : ℂ), localValue S B stable t = 0 →\n      ∃ m : ℕ, 0 < m ∧ (t / (μ : ℂ)^f)^m = 1",
+  "solution": {
+    "problem_id": "mo-318808",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-318808.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:06.71005+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:04:52Z"
+}

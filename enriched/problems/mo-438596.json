@@ -1,0 +1,36 @@
+{
+  "id": "mo-438596",
+  "title": "Dunford-Pettis like properties for Banach spaces of operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438596",
+  "module": "OMAStatements.S_mo_438596",
+  "file": "statements/mo-438596.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438596.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a Banach space and $A\\subseteq B(E)$ be a Banach subspace of operators on $E$.\nSuppose $A$ satisfies the property (RCC) given below:\n$$\n\\left.\\begin{array}{l}\n(x_n)\\subseteq A \\textrm{ bounded} \\\\\n\\xi_n\\to 0\\textrm{ weakly in }E\\\\\n\\end{array}\\right\\}\n\\Rightarrow x_n\\xi_n\\to 0\\textrm{ weakly in }E. \\hspace{2cm}\\textrm{(RCC)}\n$$\n\nProperty (RCC) is equivalent to\n\n• The map $\\phi_g:E\\to A^*$, $\\phi_g \\xi = \\xi\\otimes g$ is completely continuous for each $g\\in E^*$, where $\\langle x, \\xi\\otimes g\\rangle = g(x\\xi)$ for each $x\\in A$.\n\n• $\\{x^*g: x\\in A, \\|x\\|\\leq 1\\}\\subseteq E^*$ is an $L$-set for $E$, for each $g\\in E^*$.\n\nWe can show that if $A$ contains all rank-1 operators, then $A$ has property (RCC) if and only if $E$ has the Schur property. Clearly, if $E$ has the Schur property, then every subspace of $B(E)$ has property (RCC).\n\nAs an example, $A=\\{\\hat{a}: a=(a_n)\\in c_0\\}\\subseteq B(\\ell^2)$ where $(\\hat{a}\\xi)_n = a_n\\xi_n$ for each $\\xi=(\\xi_n)\\in\\ell^2$ has the property (RCC) above.\n\nQuestion: Let $E$ be reflexive, let $A\\subseteq B(E)$ be irreducible (in the sense that $A\\xi = E$ for each $\\xi\\in E$) with property (RCC). Suppose $A$ is maximal wrt. (RCC) in the …",
+  "lean": "theorem main : ∀ (K E : Type*) [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] [CompleteSpace E] [Nontrivial E], ReflexiveSeq K E → ∀ A : Submodule K (E →L[K] E), IsClosed (A : Set (E →L[K] E)) → (∀ x : E, x ≠ 0 → ∀ y : E, ∃ T ∈ A, T x = y) → RCC A → (∀ B : Submodule K (E →L[K] E), IsClosed (B : Set (E →L[K] E)) → A ≤ B → RCC B → A = B) → DP K A",
+  "solution": {
+    "problem_id": "mo-438596",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-438596.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:58:43.765284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:20Z"
+}

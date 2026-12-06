@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2009.10383",
+  "title": "Consistency of a nonparametric least squares estimator in integer-valued GARCH models",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2009.10383",
+  "module": "OMAStatements.S_arxiv_2009_10383",
+  "file": "statements/arxiv-2009.10383.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2009.10383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a least squares estimator for this function and show that it is consistent with a rate that we conjecture to be nearly optimal.\n\nWe consider a nonparametric version of the integer-valued GARCH(1,1) model for time series of counts. The link function in the recursion for the variances is not specified by finite-dimensional parameters, but we impose nonparametric smoothness conditions. We propose a least squares estimator for this function and show that it is consistent with a rate that we conjecture to be nearly optimal.",
+  "lean": "theorem main : ∀ (M L1 L2 : ℝ) (m g h : ℝ → ℕ → ℝ), 0 ≤ M → 0 ≤ L1 → 0 ≤ L2 → L1 + L2 < 1 →\n    InClass M L1 L2 m → InClass M L1 L2 g → InClass M L1 L2 h →\n    ∀ (t : ℕ) (y : ℕ → ℕ) (ynext : ℕ),\n      |f m g t y ynext - f m h t y ynext| ≤ 2 * ((ynext:ℝ) + M) / (1 - L1) * supDist M g h",
+  "solution": {
+    "problem_id": "arxiv-2009.10383",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205112",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:49.762973+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:48Z"
+}

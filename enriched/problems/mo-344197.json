@@ -1,0 +1,36 @@
+{
+  "id": "mo-344197",
+  "title": "Elliptic boundary value problem for vector valued forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/344197",
+  "module": "OMAStatements.S_mo_344197",
+  "file": "statements/mo-344197.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U \\subset R^n$ be a regular bounded domain having the topology of a ball. Then, the boundary value problem for $\\omega\\in \\Omega^2(U)$,\n$$\nd\\omega = 0\n\\qquad\n\\delta\\omega = \\sigma\n\\qquad\n\\mathfrak{t}(\\omega) = 0\n$$\nis solvable provided that $\\delta\\sigma=0$; here $\\mathfrak{t}(\\omega)$ is the tangential component of $\\omega$ on $\\partial U$,\n$$\n\\mathfrak{t}(\\omega)(X,Y) = \\omega(P_\\parallel(X),P_\\parallel(Y)).\n$$ \nA solution exists also if the Dirichlet boundary condition is replaced by the Neumann condition $\\mathfrak{n}(\\omega) = 0$.\n\nThis statement remains correct if this system is for a vector-valued 2-form $\\omega\\in\\Omega^2(U;TU)$ (solve the boundary value problem for each component $\\omega^i$). Note that in this case $d$ and $\\delta$ have to be replaced with the covariant exterior differential and co-differential $d^\\nabla$ and $\\delta^\\nabla$, but the connection here is flat.\n\nA vector-value 2-form $\\omega$ can be decomposed in a collar neighborhood of $\\partial U$ into a normal and a tangential component. Let $r$ be the distance from the boundary in a collar neighborhood, then we can define\n$$\n\\omega^\\perp(X,Y) = (\\omega(X,Y),\\partial_r)\\partial_r,\n$$\nand …",
+  "lean": "theorem main : ∀ A B : E → E, ContDiff ℝ ∞ A → ContDiff ℝ ∞ B →\n    (∀ x ∈ Metric.ball (0:E) 1, D 0 A x + D 1 B x = 0) →\n    ∃ f : E → E, ContinuousOn f (Metric.closedBall 0 1) ∧ DifferentiableOn ℝ f (Metric.ball 0 1) ∧\n      (∀ x ∈ Metric.ball (0:E) 1, D 1 f x = A x ∧ -D 0 f x = B x) ∧\n      ∀ x ∈ Metric.sphere (0:E) 1, inner ℝ (f x) x = 0",
+  "solution": {
+    "problem_id": "mo-344197",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-344197.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:21.405931+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:36Z"
+}

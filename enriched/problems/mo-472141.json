@@ -1,0 +1,37 @@
+{
+  "id": "mo-472141",
+  "title": "How can the maximal ideal space of the Fourier Stieltjes algebra be non-separable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472141",
+  "module": "OMAStatements.S_mo_472141",
+  "file": "statements/mo-472141.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472141.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been asking a fair few (probably elementary) questions about abstract harmonic analysis lately. By means of explanation, I am just feeling around the subject at the moment and trying to build up some intuition for familiar examples. It is easy to find very long and dense works that deal with the subject in full generality. Harder to find works that deal with specific examples.\n\nThe Fourier-Stieltjes algebra $F(\\mathbb R)$ of $\\mathbb R$ is the set of all functions of the form\n\n$$x \\mapsto \\int e^{-i \\lambda x} d \\mu(\\lambda)$$\n\nas $\\mu$ ranges over the set of finite Borel measures. The product is pointwise multiplication.\n\nBochner's theorem says this algebra is ismorphic to the space of measures with convolution as the product.\n\nThe Gelfand spectrum $\\sigma F (\\mathbb R)$ is the set of multiplicative linear functionals $F(\\mathbb R) \\to \\mathbb C$ equipped with the topology of pointwise convergence.\n\nNow $F (\\mathbb R)$ is contained in the algebra $C_b(\\mathbb R)$ of all bounded continuous functions on $\\mathbb R$. The Gelfand spectrum of $C_b(\\mathbb R)$ is the Stone-Cech compactification $\\beta \\mathbb R$. It contains a copy of $\\mathbb R$ with each $x \\in \\mathbb R$ …",
+  "lean": "theorem main : (StoneCech ℝ ≃ₜ (B →ₐ[ℂ] ℂ)) → ¬ SeparableSpace (F →ₐ[ℂ] ℂ) → Continuous restrictChar ∧ ∃ φ : F →ₐ[ℂ] ℂ, ∀ χ : B →ₐ[ℂ] ℂ, restrictChar χ ≠ φ",
+  "solution": {
+    "problem_id": "mo-472141",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-472141.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:58:57.336813+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:34Z"
+}

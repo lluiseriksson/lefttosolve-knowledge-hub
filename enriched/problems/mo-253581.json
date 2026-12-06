@@ -1,0 +1,36 @@
+{
+  "id": "mo-253581",
+  "title": "the Yoneda embedding for finite groups and surjections from a free group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253581",
+  "module": "OMAStatements.S_mo_253581",
+  "file": "statements/mo-253581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_2$ be the free group of rank 2, and let $G$ be a finite 2-generated group. To any such $G$, we may associate the set of surjections\n$$G(F_2) := Surj(F_2,G)$$\nwhich admits a natural action of $Aut(F_2)$. Furthermore, any surjection $p : G\\twoheadrightarrow G'$ induces a natural map\n$$p_* : \\underbrace{Surj(F_2,G)}_{G(F_2)}\\longrightarrow \\underbrace{Surj(F_2,G')}_{G'(F_2)}$$\nwhich by Gaschutz' lemma is a surjection of $Aut(F_2)$-sets.\n\nI wish to understand if:\n\n• Every $Aut(F_2)$-equivariant automorphism $G(F_2)\\rightarrow G(F_2)$ actually comes from an automorphism $\\alpha\\in Aut(G)$.\n\n• Every $Aut(F_2)$-equivariant surjection $G(F_2)\\rightarrow G'(F_2)$ actually comes from a surjection $G\\rightarrow G'$.\n\n• Same as (1), but now looking at $Aut(F_2)$-orbits. Ie, can you have an $Aut(F_2)$-equivariant automorphism of an $Aut(F_2)$-orbit of $G(F_2)$ that doesn't come from an automorphism $\\alpha\\in Aut(G)$?\n\n• Same as (2), but looking at $Aut(F_2)$-orbits. Ie, can you have an $Aut(F_2)$-equivariant surjection from an $Aut(F_2)$-orbit of $G(F_2)$ to an orbit of $G'(F_2)$ that doesn't come from a surjection $G\\rightarrow G'$?\n\n• Are (1),(2),(3), or (4) true if we restrict the …",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G) (_ : Finite G)\n      (φ : Equiv.Perm {f : FreeGroup (Fin 2) →* G // Function.Surjective f}),\n      (∀ (σ : MulAut (FreeGroup (Fin 2)))\n          (f g : {f : FreeGroup (Fin 2) →* G // Function.Surjective f}),\n          g.1 = f.1.comp σ.toMonoidHom → (φ g).1 = (φ f).1.comp σ.toMonoidHom) ∧\n      ¬ ∃ α : MulAut G, ∀ f, (φ f).1 = α.toMonoidHom.comp f.1",
+  "solution": {
+    "problem_id": "mo-253581",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205183",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:50.013726+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:12Z"
+}

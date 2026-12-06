@@ -1,0 +1,36 @@
+{
+  "id": "mo-284374",
+  "title": "How often does the gradient of a solution to elliptic equation vanish on the boundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284374",
+  "module": "OMAStatements.S_mo_284374",
+  "file": "statements/mo-284374.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284374.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by an inverse coefficient problem, for which it is useful to find solutions to a particular PDE so that the gradient of the solution does not vanish at all, or at least too often.\n\nSuppose $\\Omega \\subset \\mathbb{R}^d$ with $d \\ge 2$ is a bounded open set with at least $C^1$ boundary. Suppose $f \\colon \\partial \\Omega \\to \\mathbb{R}$ is at least $C^1$ smooth. We can assume that $\\partial \\Omega$ is connected.\n\nConsider the $p$-conductivity equation\n$$\n\\nabla \\cdot (\\sigma |\\nabla u|^{p-2} \\nabla u) = 0\n$$\nwith the Dirichlet boundary conditions $f$.\nSuppose that $\\Omega$, $f$ and $\\sigma$ are smooth enough so that we have $u \\in C^1(\\overline{\\Omega})$.\nHere $\\sigma \\in L^\\infty(\\Omega)$ is bounded from below by a positive constant; $\\sigma$ is called the conductivity. We suppose it is continuous, at least near the boundary.\n\nFor non-constant boundary values $f$, at how many points can we have $\\nabla u = 0$? In particular, $f$ might be constant on a large part of $\\partial \\Omega$.\n\nAlmost two-to-one boundary values\n\nIn two dimensions we can easily select boundary values so that the boundary can be divided into two parts; on one part, the boundary data …",
+  "lean": "theorem main : ∀ u : E → ℝ, ContDiff ℝ ⊤ u → (∀ x ∈ Metric.ball (0:E) 1, lap u x = 0) → (∃ a ∈ Metric.sphere (0:E) 1, ∃ b ∈ Metric.sphere (0:E) 1, u a ≠ u b) → {x ∈ Metric.sphere (0:E) 1 | fderiv ℝ u x = 0}.Countable",
+  "solution": {
+    "problem_id": "mo-284374",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-284374.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:49.015003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:38Z"
+}

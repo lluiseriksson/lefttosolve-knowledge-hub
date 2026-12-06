@@ -1,0 +1,37 @@
+{
+  "id": "mo-251030",
+  "title": "There is an analogous to the inerpolation theorem of Aronszajn-Gagliardo for multilinear operators in Banach spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/251030",
+  "module": "OMAStatements.S_mo_251030",
+  "file": "statements/mo-251030.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Aronszajn-Gagliardo theorem states that on the category $\\mathcal B$ of Banach spaces, given $A$ an interpolation space with respect to the couple $\\overline A$ there exists an exact interpolation functor $F$ on $\\mathcal B$ such that $F(\\overline A)=A$.\n\ni.e. If $T:\\overline A\\to\\overline B$ then $T:F(\\overline A)\\to F(\\overline B)$ with $\\|T\\|_{F(\\overline A),F(\\overline B)}\\leq\\max\\{\\|T\\|_{A_0,B_0},\\|T\\|_{A_1,B_1}\\}$.\n\nThere is an analogous result in the context of multilinear operators on Banach spaces?",
+  "lean": "theorem main : LinearExact average ∧ ∃ A : Couple, ¬ ∃ F : Assignment,\n    F A = average A ∧ BilinearExact F",
+  "solution": {
+    "problem_id": "mo-251030",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-251030.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:09.037474+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:27Z"
+}

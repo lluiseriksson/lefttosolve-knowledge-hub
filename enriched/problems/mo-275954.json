@@ -1,0 +1,36 @@
+{
+  "id": "mo-275954",
+  "title": "How can we show that the quadratic covariation of a Hilbert space valued martingale takes values in the space of nonnegative operators?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/275954",
+  "module": "OMAStatements.S_mo_275954",
+  "file": "statements/mo-275954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n• $(\\Omega,\\mathcal A,\\operatorname P)$ be a probability space\n\n• $(\\mathcal F_t)_{t\\ge0}$ be a complete filtration of $\\mathcal A$\n\n• $H$ be a separable $\\mathbb R$-Hilbert space\n\n• $(e_n)_{n\\in\\mathbb N}$ be an orthonormal basis of $H$\n\n• $X$ be an $L^2$-bounded almost surely continuous $H$-valued $\\mathcal F$-martingale on $(\\Omega,\\mathcal A,\\operatorname P)$ with $X_0=0$ almost surely and $$X^n:=\\langle X,e_n\\rangle_H\\;\\;\\;\\text{for }n\\in\\mathbb N$$\n\nWe can show that $([X^m,X^n]_te_m\\otimes e_n)_{(m,\\:n)\\in\\mathbb N^2}\\subseteq\\text{HS}(H)$ is summable for all $t\\ge0$ almost surely and $$A_t:=\\sum_{(m,\\:n)\\in\\mathbb N^2}[X^m,X^n]_te_m\\otimes e_n\\;\\;\\;\\text{for }t\\ge0$$ is self-adjoint for all $t\\ge0$ almost surely.\n\n How can we show that $A_t$ is a nonnegative operator, i.e. $$\\langle A_tx,x\\rangle_H\\ge0\\;\\;\\;\\text{for all }x\\in H\\;,\\tag1$$ for all $t\\ge0$ almost surely?\n\nLet $x\\in H$. Basic results about summability and the quadratic covariation yield $$\\langle A_tx,x\\rangle_H=\\sum_{m\\in\\mathbb N}\\sum_{n\\in\\mathbb N}\\left[\\langle X,\\langle x,e_m\\rangle_He_m\\rangle_H,\\underbrace{\\langle X,\\langle x,e_n\\rangle_He_n\\rangle_H}_{=:\\:Y^n}\\right]_t\\tag2$$ for all $t\\ge0$ …",
+  "lean": "theorem main : ∀ (Ω H : Type*) [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    (e : HilbertBasis ℕ ℝ H) (F : Filtration ℝ≥0 m) (X : ℝ≥0 → Ω → H)\n    (A : ℝ≥0 → Ω → H →L[ℝ] H),\n    (∀ s : Set Ω, P s = 0 → MeasurableSet[F 0] s) → Martingale X F P →\n    (∃ C : ℝ≥0, ∀ t, eLpNorm (X t) 2 P ≤ C) →\n    (∀ᵐ w ∂P, X 0 w = 0 ∧ Continuous (fun t => X t w)) →\n    (∀ᵐ w ∂P, ∀ t i j, ContinuousAt (fun u => ⟪A u w (e i), e j⟫_ℝ) t) →\n    (∀ (t : ℝ≥0) (s : Finset ℕ), ∃ ns : ℕ → ℕ, StrictMono ns ∧\n      ∀ᵐ w ∂P, ∀ i ∈ s, ∀ j ∈ s, Tendsto (fun l => ∑ k ∈ Finset.range (2^(ns l)),\n        inc X e t w (ns l) k i * inc X e t w (ns l) k j) atTop (𝓝 ⟪A t w (e i), e j⟫_ℝ)) →\n    ∀ᵐ w ∂P, ∀ t x, 0 ≤ ⟪A t w x, x⟫_ℝ",
+  "solution": {
+    "problem_id": "mo-275954",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-275954.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:23.46045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:04:59Z"
+}

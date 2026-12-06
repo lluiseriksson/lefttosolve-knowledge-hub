@@ -1,0 +1,37 @@
+{
+  "id": "mo-185363",
+  "title": "Better Sobolev inequality holds in this case when assuming doubling and Poincare inequality?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/185363",
+  "module": "OMAStatements.S_mo_185363",
+  "file": "statements/mo-185363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Polish space and let $m$ be a locally finite Borel measure on $X$.\n\nLet $\\epsilon$ be a strongly local, regular Dirichlet form on $L^2(X,m)$ with Domain $V :=\\{f\\in L^2(X,m):\\epsilon(f)<\\infty\\}$ dense in $L^2(X,m)$. Any such form can be written as \n$$\n\\epsilon(u,v)=\\int_X d\\Gamma(u,v)\n$$\nWhere $\\Gamma$ is a positive semidefinite, symmetric bilinear form on $V$ with values in the signed Radon measures on $X$.\n\nThe nature notion of a (pseudo-) distance on $X$ associated to $\\epsilon$ is the intrinsic $\\rho$ defined by\n$$\n\\rho(x,y)~:=~\\sup\\{|f(x)-f(y)|: f \\in V_{loc}\\cap C(X), \\Gamma(f) \\le m\\}.\n$$\n\nFor the sequel, assume that $\\rho$ is a metric on X inducing the given topology. \n\nFix an arbitrary subset $Y\\subset X$. \n Then Sturm's paper \"Analysis on local Dirichlet spaces III\" says: If the \n\nCompleteness property (For all balls $B_{2r}(x)$ the closed balls $\\bar{B}_r(x) $ are compact). \n\nDoubling property \n\nWeak Poincare inequality i.e.\n There exists a constant $C_p=C_p(Y)$ such that for all balls $B_{2r}(x) \\subset Y$ and $u\\in V$\n $$\n \\int_{B_r(x)}\\left|u(y)-\\frac{1}{m(B_r(x))} \\int_{B_r(x)}u\\, d m\\right|\\, d m(y) \\le C r^2 \\int_{B_2r(x)} \\Gamma(u)\\, d m\n $$holds on …",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [Nontrivial X] [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ] [Measure.IsOpenPosMeasure μ] (N : ℝ), 2 < N → ∀ (V : Submodule ℝ (X → ℝ)) (E : (X → ℝ) → ℝ),\n (∀ f : C(X, ℝ), ∀ ε : ℝ, 0 < ε → ∃ g : C(X, ℝ), (g : X → ℝ) ∈ V ∧ ∀ x, |g x - f x| < ε) →\n (∀ u ∈ V, (fun x => min 1 (max 0 (u x))) ∈ V) →\n (∀ c : ℝ, (fun _ : X => c) ∈ V → E (fun _ : X => c) = 0) →\n (¬ ∃ C : ℝ, ∀ u ∈ V, HasCompactSupport u → lhs μ N u ≤ C * factor μ N * E u) ∧\n (¬ ∃ C : ℝ, ∀ u ∈ V, ∀ k : ℝ, lhs μ N (fun x => max (u x-k) 0) ≤ C * factor μ N * E (fun x => max (u x-k) 0))",
+  "solution": {
+    "problem_id": "mo-185363",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-185363.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:15.215243+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:54Z"
+}

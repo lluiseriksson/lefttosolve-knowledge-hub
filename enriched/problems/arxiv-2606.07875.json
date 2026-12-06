@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.07875",
+  "title": "Endpoint Structure in Three-Dimensional Navier--Stokes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.07875",
+  "module": "OMAStatements.S_arxiv_2606_07875",
+  "file": "statements/arxiv-2606.07875.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.07875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Frequency anti-concentration, the accumulating heat-chain passage, and retention of a singular witness remain open; no unconditional regularity theorem is claimed.\n\nWe study possible singular endpoints of the three-dimensional incompressible Navier--Stokes equations by parabolic rescaling. Weak limits can lose information through pressure, nonlinear products, concentration, spatial tails, or symmetry, so we keep these quantities as part of one augmented endpoint state and use a fixed whole-space pressure representative throughout the shrinking chain. We prove compact endpoint realization, nonoverlapping assignment of positive defects, two-generation inheritance, rotational alternatives, and a high-critical kinetic normalization centered at the original singular point. We show that positive rotational distance alone does not coerce a productive rotational Reynolds stress, and we give an explicit conditional compactness theorem under which frequency-tight amplitude-fast records pass strongly to a nonzero ancient Euler profile. We then study a possible Euler limit that is invisible under positive heat evolution. Exact heat-orbit nullity forces cancellation separately on each interaction-energy shell and isotropic covariance on every Fourier sphere; independently, any nonzero $L^2$ field normalized along its long heat orbit loses …",
+  "lean": "theorem main :\n    ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (S S₀ : EuclideanSpace ℝ (Fin 2) →L[ℝ] H) (ρ η : ℝ),\n    0 < ρ → (∀ v, ρ * ‖v‖ ^ 2 ≤ ‖S₀ v‖ ^ 2) → ‖S - S₀‖ ≤ η →\n    (∀ v, (max (Real.sqrt ρ - η) 0) ^ 2 * ‖v‖ ^ 2 ≤ ‖S v‖ ^ 2) ∧\n    (η < Real.sqrt ρ → Function.Injective S)",
+  "solution": {
+    "problem_id": "arxiv-2606.07875",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205128",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:52Z"
+}

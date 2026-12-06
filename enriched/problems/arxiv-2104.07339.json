@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.07339",
+  "title": "On several notions of complexity of polynomial progressions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.07339",
+  "module": "OMAStatements.S_arxiv_2104_07339",
+  "file": "statements/arxiv-2104.07339.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.07339.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these four notions are equivalent, which would give a purely algebraic criterion for determining the smallest Host-Kra factor or the smallest Gowers norm controlling a given progression.\n\nFor a polynomial progression $$(x,\\; x+P_1(y),\\; \\ldots,\\; x+P_{t}(y)),$$ we define four notions of complexity: Host-Kra complexity, Weyl complexity, true complexity and algebraic complexity. The first two describe the smallest characteristic factor of the progression, the third one refers to the smallest-degree Gowers norm controlling the progression, and the fourth one concerns algebraic relations between terms of the progressions. We conjecture that these four notions are equivalent, which would give a purely algebraic criterion for determining the smallest Host-Kra factor or the smallest Gowers norm controlling a given progression. We prove this conjecture for all progressions whose terms only satisfy homogeneous algebraic relations and linear combinations thereof. This family of polynomial progressions includes, but is not limited to, arithmetic progressions, progressions with linearly independent polynomials $P_1,\\; \\ldots,\\; P_t$ and progressions whose terms satisfy no quadratic relations. For progressions that satisfy only linear relations, such as $$(x,\\; x+y^2,\\; x+2y^2,\\; x+y^3,\\; x+2y^3),$$ we derive several …",
+  "lean": "theorem main : ∀ (s : ℕ) (a : Fin s → ℝ) (Q : Fin s → MvPolynomial (Fin 2) ℚ),\n    (∀ i, a i ≠ 0) → LinearIndependent ℚ Q →\n    (∀ x y : ℕ, ∃ r : ℚ, ∑ i, a i * aeval ![(x : ℝ), (y : ℝ)] (Q i) = r) →\n    ∀ i, ∃ r : ℚ, a i = r",
+  "solution": {
+    "problem_id": "arxiv-2104.07339",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205055",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:49.231882+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:05Z"
+}

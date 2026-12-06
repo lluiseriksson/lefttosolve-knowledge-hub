@@ -1,0 +1,36 @@
+{
+  "id": "mo-180550",
+  "title": "Half Laplacian; (definitions of) and regularity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180550",
+  "module": "OMAStatements.S_mo_180550",
+  "file": "statements/mo-180550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question regarding the half Laplacian $ (-\\Delta )^\\frac{1}{2}$ on some smooth bounded domain $ \\Omega$ in $R^N$. I am attempting to clarify some confusion with the various definitions. Let $ \\phi_k(x)$ denote the $L^2$ normalized eigenfunctions of $ -\\Delta $ on $ H_0^1(\\Omega)$ with eigenvalues $ \\lambda_k$ and assume $ \\phi_1 >0$. \n\nExample 1. Note that $ (-\\Delta)^\\frac{1}{2} \\phi_1(x) = \\lambda_1^\\frac{1}{2} \\phi_1(x) $ in $ \\Omega$ with zero Dirichlet boundary condition. Also note that the right hand side is positive and that $ \\phi_1$ is smooth on the closure of $ \\Omega$. \n\nExample 2. Let $B$ denote the unit ball in $ R^N$ centered at the origin. Let $ 0 \\le f(x) $ be smooth and compactly supported in say $B_\\frac{1}{2}$ and not identically zero. Now consider the Green function for this operator (with zero Dirichlet boundary conditions) (see for instance \" COMPARISON AND REGULARITY RESULTS FOR THE FRACTIONAL\nLAPLACIAN VIA SYMMETRIZATION METHODS \" page 10, on the archive). If one writes out $u(x)=\\int_{B_\\frac{1}{2}} G(x,y) f(y) dy$ and using the explicit form of the Green function they see that $ u$ should behave roughly like square root of the distance to the …",
+  "lean": "theorem main : ∀ x ∈ Ioo (-1 : ℝ) 1, ∀ y ∈ Ioo (-1 : ℝ) 1, x ≠ y →\n    spectralGreen x y = restrictedGreen x y",
+  "solution": {
+    "problem_id": "mo-180550",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-180550.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:55:12.518183+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:40Z"
+}

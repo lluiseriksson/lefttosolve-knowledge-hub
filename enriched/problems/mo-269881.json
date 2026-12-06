@@ -1,0 +1,36 @@
+{
+  "id": "mo-269881",
+  "title": "Question about the precise statement of Leray spectral sequences and a simple example",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269881",
+  "module": "OMAStatements.S_mo_269881",
+  "file": "statements/mo-269881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On Bott's paper \"Homogeneous vector bundles\" there is the following statement of Leray spectral sequence:\n\n Let $X$ and $Y$ be paracompact and locally compact spaces and $f : Y \\to X$ be a proper map. Let $\\mathscr F$ be a sheaf over $Y$ with cohomology of $Y$ with coefficients in $\\mathscr F$ denoted by $H^*(Y;\\mathscr F)$. Let $\\mathscr H^q_V = H^q(f^{-1}(V); \\mathscr F|_{ f^{-1}(V) })$ be the associated Leray pre-sheaf. Consider the sheaf $H^q$ whose fiber at each point $x \\in X$ is given by the inductive limit of $H^q_V$ with $V \\ni x$.\n\n Theorem: Then there exist a spectral sequence $E_r$, with $$ E^{p,q}_2 = H^p(X; \\mathscr H^q),$$ whose final term is associated to $H^*(Y; \\mathscr F)$. \n\n (*) In particular, if $\\mathscr H^q$ is 0 except for $q = k$, the spectral sequence is trivial and therefore $$ H^p(Y; \\mathcal F) =\n H^{p-k}(X; \\mathscr H^k).$$\n\nI have two questions:\n\n1) Is it not true that $\\mathscr H^0$ is always different from zero? If this is true, then the condition (*) does not make sense to me.\n\n2) To understand this sequence I am doing some computations on the following example: Let $X = Y = S^1 = \\{z = e^{i\\theta} : \\theta \\in \\mathbb{R}\\}$ and let $f : S^1 \\to …",
+  "lean": "theorem main :\n    ((∀ (V : Set PUnit) (_ : IsOpen V) (s : Sec ((fun _ : Circle => PUnit.unit) ⁻¹' V)),\n       Odd _ s → ∀ z, s z = 0) ∧\n      ∃ (U : Set Circle) (_ : IsOpen U) (s : Sec U), Odd U s ∧ ∃ z, s z ≠ 0) ∧\n    ¬ ∃ e : ∀ (U : Set Circle), IsOpen U → Sec U ≃ PairSec U,\n      ∀ U V hU hV (h : U ⊆ V) s, e U hU (res h s) = pres h (e V hV s)",
+  "solution": {
+    "problem_id": "mo-269881",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-269881.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:18.712084+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:25Z"
+}

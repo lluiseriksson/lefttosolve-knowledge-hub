@@ -1,0 +1,36 @@
+{
+  "id": "mo-338374",
+  "title": "Explicit description of the smallest class of groups, that contains all finite simple groups and is closed under semidirect products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338374",
+  "module": "OMAStatements.S_mo_338374",
+  "file": "statements/mo-338374.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338374.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\Pi$ is the smallest class of groups satisfying the following conditions:\n\n• All finite simple groups lie in $\\Pi$\n\n• If $G \\cong H \\rtimes K$ and both $H$ and $K$ are in $\\Pi$, then $G$ is also in $\\Pi$\n\nDoes there exist some sort of explicit characterization of all groups lying in $\\Pi$?\n\nAll I currently know, is that all groups in $\\Pi$ are finite, and generalised quaternion groups are examples of finite groups not in $\\Pi$. Also, finite abelian groups lie in $\\Pi$ iff they are direct products of elementary abelian $p$-groups.",
+  "lean": "theorem main : ∀ G : GrpCat.{0}, Generated G ↔ HasSplitSeries G",
+  "solution": {
+    "problem_id": "mo-338374",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205211",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:56.263416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:06Z"
+}

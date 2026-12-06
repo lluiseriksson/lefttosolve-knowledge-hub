@@ -1,0 +1,36 @@
+{
+  "id": "mo-261702",
+  "title": "Do we have classical Riemann-Hilbert correspondence for infinite dimensional flat vector bundles?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/261702",
+  "module": "OMAStatements.S_mo_261702",
+  "file": "statements/mo-261702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be an $n$-dimensional vector bundle on a manifold $M$ and $\\nabla: \\Gamma(E)\\to \\Omega^1(M,E)$ be a flat connection on $E$. Classical Riemann-Hilbert correspondence tells us that ker$\\nabla$ is locally an $n$-dimensional vector space and it gives a local system on $M$.\n\nNow if we drop the condition that $E$ is finite dimensional, do we still get an infinite dimensional local system in the same way?",
+  "lean": "theorem main : ∀ (v : ℝ[X]), ∃ (r : ℝ) (p : ℝ → ℝ[X]), 0 < r ∧ p 0 = v ∧\n    ∀ t ∈ Ioo (-r) r, ∀ x : ℝ, HasDerivAt (fun s => (p s).eval x) (x * (p t).eval x) t",
+  "solution": {
+    "problem_id": "mo-261702",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-261702.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:11.869837+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:05:01Z"
+}
