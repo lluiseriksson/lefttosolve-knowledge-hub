@@ -1,0 +1,36 @@
+{
+  "id": "mo-159999",
+  "title": "Must the coordinates of a polynomial iteration have about the same size?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/159999",
+  "module": "OMAStatements.S_mo_159999",
+  "file": "statements/mo-159999.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Original post. The following statements seem plausible (not to say intuitively obvious), but I do not see how to prove them. \n\nLet us say that a polynomial mapping of $\\mathbb{C}^2$ is reducible if either it takes the shape $(x,y) \\mapsto (f(x),B(x,y))$ or the shape $(x,y) \\mapsto (A(x,y),g(y))$, where $f,g$ are univariate polynomials.\n\n(a) Consider $F : \\mathbb{C}^2 \\to \\mathbb{C}^2$ a polynomial map. Write $F^{\\circ N} = (A_N,B_N)$ coordinate-wise. If $F$ is not reducible, must\n$$\n\\frac{\\log{\\deg{A_N}}}{\\log{\\deg{B_N}}} \\to 1?\n$$\n(b) Assume now $F$ is defined over the algebraic numbers $\\bar{\\mathbb{Q}}$, and let $h$ denote the absolute logarithmic Weil height. Consider $P \\in \\mathbb{A}^2(\\bar{\\mathbb{Q}})$ having Zariski-dense orbit under $F$. If $F$ is not reducible, must\n$$\n\\frac{\\log{h(A_N(P))}}{\\log{h(B_N(P))}} \\to 1?\n$$\n\nAdded. The following remark suggest that (b) might be non-trivial even for morphisms of $\\mathbb{P}^2$ or $\\mathbb{P}^1 \\times \\mathbb{P}^1$. Here is a counterpart of question (b) for abelian varieties which, to my knowledge, has not been given attention in the published literature. \n\nLet $A/\\bar{\\mathbb{Q}}$ be an abelian variety and $\\lambda : A …",
+  "lean": "theorem main : ∀ F : Fin 2 → MvPolynomial (Fin 2) ℂ,\n    Nonreducible F →\n      Filter.Tendsto\n        (fun k => Real.log (totalDegree (coordinates F k 0) : ℝ) /\n          Real.log (totalDegree (coordinates F k 1) : ℝ))\n        Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-159999",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202896",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:29.70014+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:43Z"
+}

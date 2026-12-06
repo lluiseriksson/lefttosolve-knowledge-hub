@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2210.09051",
+  "title": "Unipotent Elements and Twisting in Link Homology",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2210.09051",
+  "module": "OMAStatements.S_arxiv_2210_09051",
+  "file": "statements/arxiv-2210.09051.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2210.09051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the restricted map forms half of a homotopy equivalence between these varieties, and thus, induces a weight-preserving isomorphism between their compactly-supported cohomologies.\n\nLet $\\mathcal{U}$ be the unipotent variety of a complex reductive group $G$. Fix opposed Borel subgroups $B_\\pm \\subseteq G$ with unipotent radicals $U_\\pm$. The map that sends $x_+x_- \\mapsto x_+x_-x_+^{-1}$ for all $x_\\pm \\in U_\\pm$ restricts to a map from $U_+U_- \\cap gB_+$ into $\\mathcal{U} \\cap gB_+$, for any $g$. We conjecture that the restricted map forms half of a homotopy equivalence between these varieties, and thus, induces a weight-preserving isomorphism between their compactly-supported cohomologies. Noting that the map is equivariant with respect to certain actions of $B_+ \\cap gB_+g^{-1}$, we prove for type $A$ that an equivariant analogue of this isomorphism exists. Curiously, this follows from a certain duality in Khovanov-Rozansky homology, a tool from knot theory.",
+  "lean": "theorem main :\n    Set.MapsTo twist (cell 1) (cell 2) ∧\n    Set.MapsTo untwist (cell 2) (cell 1) ∧\n    Set.LeftInvOn untwist twist (cell 1) ∧\n    Set.RightInvOn untwist twist (cell 2) ∧\n    ∀ b x : ℂ, upper b * lower x ∈ cell 1 →\n      twist (upper b * lower x) = upper b * lower x * upper (-b)",
+  "solution": {
+    "problem_id": "arxiv-2210.09051",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203068",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:19Z"
+}

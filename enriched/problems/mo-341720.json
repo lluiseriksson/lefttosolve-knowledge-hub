@@ -1,0 +1,36 @@
+{
+  "id": "mo-341720",
+  "title": "Sufficient conditions for unitarity of a representation of a Lie Superalgebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/341720",
+  "module": "OMAStatements.S_mo_341720",
+  "file": "statements/mo-341720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a Lie superalgebra with triangular decomposition:\n\\begin{equation}\n\\mathfrak{g} = \\mathfrak{g}^{+} \\oplus \\mathfrak{g}^{0} \\oplus \\mathfrak{g}^{-}\n\\end{equation}\n\nI've seen it stated in a few places that a sufficient condition for unitarity of a lowest weight representation of a lie superalgebra formed from quotienting out null states is just checking that all states in\n\\begin{equation}\nU(\\mathfrak{g}_1^{+})v_{\\lambda}\n\\end{equation}\nhave positive norm, where $v_{\\lambda}$ is the lowest weight state, and $\\mathfrak{g}_1^{+}$ are the fermionic raising operators. I'm using the candidate inner product given by setting $<v_{\\lambda}, v_{\\lambda}> =1$ and computing all other norms in the inner product by using the (anti)commutation relations of the algebra. \n\nAn example paper for reference: https://arxiv.org/pdf/hep-th/0201076.pdf (section 2.6). \n\nI can't see why this is true. All I can see is that this condition would imply that there is a basis of the Verma module, each of which with positive norm.",
+  "lean": "theorem main :\n    comm H E = 2 • E ∧\n    comm H F = -2 • F ∧\n    comm E F = H ∧\n    F *ᵥ v = 0 ∧\n    H *ᵥ v = -v ∧\n    (E *ᵥ v) ≠ 0 ∧\n    star E * J = -(J * F) ∧\n    star H * J = J * H ∧\n    (∀ z : ℂ, z ≠ 0 → 0 < q (z • v)) ∧\n    q v = 1 ∧\n    q (E *ᵥ v) = -1 ∧\n    J.det ≠ 0",
+  "solution": {
+    "problem_id": "mo-341720",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202932",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:56Z"
+}

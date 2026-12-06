@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2207.08423",
+  "title": "On the necessity of sufficient LMI conditions for time-delay systems arising from Legendre approximation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2207.08423",
+  "module": "OMAStatements.S_arxiv_2207_08423",
+  "file": "statements/arxiv-2207.08423.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2207.08423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the convergence is still an open question that will be answered for the first time in this paper.\n\nThis work is dedicated to the stability analysis of time-delay systems with a single constant delay using the Lyapunov-Krasovskii theorem. This approach has been widely used in the literature and numerous sufficient conditions of stability have been proposed and expressed as linear matrix inequalities (LMI). The main criticism of the method that is often pointed out is that these LMI conditions are only sufficient, and there is a lack of information regarding the reduction of the conservatism. Recently, scalable methods have been investigated using Bessel-Legendre inequality or orthogonal polynomial-based inequalities. The interest of these methods relies on their hierarchical structure with a guarantee of reduction of the level of conservatism. However, the convergence is still an open question that will be answered for the first time in this paper. The objective is to prove that the stability of a time-delay system implies the feasibility of these scalable LMI, at a sufficiently large order of the Legendre polynomials. Moreover, the proposed contribution is even able to provide an analytic estimation of this order, giving rise to a necessary and sufficient LMI for the stability of time-delay systems.",
+  "lean": "theorem main : ∀ (n m : ℕ) (h a b : ℝ), 0 < n → 0 < m → 0 < h →\n    a ∈ Set.Icc (-h) 0 → b ∈ Set.Icc (-h) 0 →\n    kernel n m ((h - a) / (2 * h)) ((h + b) / (2 * h)) =\n      kernel n m ((h - b) / (2 * h)) ((h + a) / (2 * h))",
+  "solution": {
+    "problem_id": "arxiv-2207.08423",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203067",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:50Z"
+}

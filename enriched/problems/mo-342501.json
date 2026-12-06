@@ -1,0 +1,36 @@
+{
+  "id": "mo-342501",
+  "title": "Existence of uniformly continuous right inverse of bounded linear (surjective) maps between Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342501",
+  "module": "OMAStatements.S_mo_342501",
+  "file": "statements/mo-342501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a known description of pairs of Banach spaces $(E,F)$ such that each continuous linear map from $E$ onto $F$ has a uniformly continuous right inverse? In his famous paper in Fund Math (2008), Kalton shows that the quotient map from the space of bounded sequences onto its quotient by the closed subspace of null sequences does not have this property. Same question may be asked for Lipschitz right inverse.",
+  "lean": "theorem main : ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]\n  (f : E →L[ℝ] ℝ), Function.Surjective f →\n  ∃ g : ℝ →L[ℝ] E, Function.RightInverse g f ∧ UniformContinuous g",
+  "solution": {
+    "problem_id": "mo-342501",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202961",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:39Z"
+}

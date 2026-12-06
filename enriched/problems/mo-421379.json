@@ -1,0 +1,37 @@
+{
+  "id": "mo-421379",
+  "title": "What is a closed monoidal metric space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421379",
+  "module": "OMAStatements.S_mo_421379",
+  "file": "statements/mo-421379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This recent MSE question started a conversation with the OP of that post about what are some categorical notions casted in the category of metric spaces, regarded as enriched categories over $[0,\\infty]^{op}$.\n\nDoing some digging here on MO, I found this thread particularly enlightening. Let me rephrase it slightly more generally.\n\nLet $\\cal V$ be a quantale, whose operation is denoted $\\otimes$.\n\nThen, the category of $\\cal V$-categories has\n\n• objects the sets $X,Y,\\dots$ equipped with a reflexive, transitive $\\cal V$-relation;\n\n• 1-cells the \"maps\" of $\\cal V$-categories, i.e. the right adjoint $\\cal V$-relations;\n\n• 2-cells the natural transformations (families of elements $d(fx,gx)$ of the quantale, one for every object $x\\in X$ such that... well, I don't want to write the definition).\n\nWhat I'm doing here is taking the bicategory ${\\cal V}\\text{-Rel}$ of $\\cal V$-profunctors/relations as primitive and working backwards to retrieve categories inside ${\\cal V}\\text{-Rel}$. This point of view is central in -for example- monoidal topology and -I suspect- has a wide intersection with quantaloid theory, because the standard example of a quantaloid is precisely V-Rel.\n\nThe …",
+  "lean": "theorem main : ∀ {X : Type*} (d : X → X → ℝ≥0∞) (mul : X → X → X) (e : X)\n    (refl : ∀ x, d x x = 0) (tri : ∀ x y z, d x z ≤ d x y + d y z)\n    (tensor : ∀ a b x y, d (mul a x) (mul b y) ≤ d a b + d x y)\n    (assoc : ∀ a b c, d (mul (mul a b) c) (mul a (mul b c)) = 0 ∧ d (mul a (mul b c)) (mul (mul a b) c) = 0)\n    (unit : ∀ a, (d (mul e a) a = 0 ∧ d a (mul e a) = 0) ∧ (d (mul a e) a = 0 ∧ d a (mul a e) = 0)),\n    (∃ R : X → X → X, (∀ a y z, d (R a y) (R a z) ≤ d y z) ∧\n      (∀ a x, d x (R a (mul a x)) = 0) ∧ (∀ a y, d (mul a (R a y)) y = 0)) ↔\n    ∀ a y, ∃ r, ∀ x, d (mul a x) y = d x r",
+  "solution": {
+    "problem_id": "mo-421379",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202981",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:40Z"
+}

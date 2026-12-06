@@ -1,0 +1,36 @@
+{
+  "id": "mo-430232",
+  "title": "Corollaries of Kleene's Theorem (Regular Languages)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/430232",
+  "module": "OMAStatements.S_mo_430232",
+  "file": "statements/mo-430232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Kleene's theorem that finite automata (specifically, nondeterministic) are expressively equivalent to regular expressions seems to be a powerful and not immediately obvious tool for untangling the state diagrams of NFAs (by translating an NFA to a regular expression and back).\n\nHas this been found to have applications within pure mathematics? I could imagine it having something interesting to say, for instance, about the generation of monoids.\n\nThis has been difficult to search for, on account of so many theorems being named after Kleene.",
+  "lean": "theorem main : ∀ {α G : Type*} [Finite α] [Group G] (letter : α → G),\n    Function.Surjective (evalWord letter) →\n    (Language.IsRegular {w | evalWord letter w = 1} ↔ Finite G)",
+  "solution": {
+    "problem_id": "mo-430232",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203027",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:59Z"
+}

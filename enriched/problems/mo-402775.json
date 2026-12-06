@@ -1,0 +1,37 @@
+{
+  "id": "mo-402775",
+  "title": "Want a minimal subgroup, whose orbits cover a submanifold, that is contained in a maximal subgroup which leaves the submanifold invariant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402775",
+  "module": "OMAStatements.S_mo_402775",
+  "file": "statements/mo-402775.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402775.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say we have a Lie group $G$ acting transitively on smooth manifold $M$ and take a submanifold $S\\subseteq M$. It seems to me that there should be some minimal subgroup $G'\\subseteq G$ such that $S\\subseteq G'x$ for all $x\\in S$, as well as some maximal subgroup $G''\\subseteq G$ such that $S$ is invariant under the action of $G''$ (i.e., $G''S\\subseteq S$). Are there any meaningful conditions we can put on $S$, on $G$, etc., in order to guarantee that such a $G'$ and $G''$ exist such that $G'\\subseteq G''$? In other words, when does there exist a subgroup of $G$ which acts transitively on $S$?\n\nIf there is some Riemannian structure on $M$, can we say more in the case that $G$ acts by isometries?\n\nIf anyone has a good reference for group actions inherited by submanifolds, I would be hugely appreciative! Thank you!",
+  "lean": "theorem main :\n    (∀ {G M : Type*} [Group G] [MulAction G M] (S : Set M),\n      preserves S (setStabilizer S : Subgroup G) ∧\n      (∀ H : Subgroup G, preserves S H → H ≤ setStabilizer S) ∧\n      ((∃ H : Subgroup G, preserves S H ∧ covers S H) ↔\n        covers S (setStabilizer S : Subgroup G))) ∧\n    (∀ {G M N : Type*} [Group G] [MulAction G M] [MulAction G N]\n      (h : ∀ x y : M, ∃ g : G, g • x = y)\n      (f : M → N) (hf : ∀ (g : G) (x : M), f (g • x) = g • f x) (b : N),\n      ∃ H : Subgroup G, preserves (f ⁻¹' {b}) H ∧ covers (f ⁻¹' {b}) H) ∧\n    (¬ ∃ H : AddSubgroup ℝ,\n      (∀ g ∈ H, ∀ x ∈ Set.Ioo (0 : ℝ) 1, g + x ∈ Set.Ioo (0 : ℝ) 1) ∧\n      ∀ x ∈ Set.Ioo (0 : ℝ) 1, ∀ y ∈ Set.Ioo (0 : ℝ) 1, ∃ g ∈ H, g + x = y)",
+  "solution": {
+    "problem_id": "mo-402775",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203024",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:58Z"
+}

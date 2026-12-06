@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.06062",
+  "title": "On multiplying curves in the Kauffman bracket skein algebra of the thickened four-holed sphere",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.06062",
+  "module": "OMAStatements.S_arxiv_1805_06062",
+  "file": "statements/arxiv-1805.06062.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.06062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Further, we conjecture the existence of a positive basis for the algebra.\n\nBased on the presentation of the Kauffman bracket skein module of the torus given by the third author in previous work, Charles D. Frohman and Răzvan Gelca established a complete description of the multiplicative operation leading to a famous product-to-sum formula. In this paper, we study the multiplicative structure of the Kauffman bracket skein algebra of the thickened four-holed sphere. We present an algorithm to compute the product of any two elements of the algebra, and give an explicit formula for some families of curves. We surmise that the algorithm has quasi-polynomial growth with respect to the number of crossings of a pair of curves. Further, we conjecture the existence of a positive basis for the algebra.",
+  "lean": "theorem main : ∀ (n₁ d₁ n₂ d₂ p q : ℚ), 0 < d₁ → 0 < d₂ → 0 < q →\n    |n₂ * q - d₂ * p| ≤\n        (q / d₁) * |n₂ * d₁ - n₁ * d₂| + (d₂ / d₁) * |n₁ * q - d₁ * p| ∧\n      (|n₂ * d₁ - n₁ * d₂| = 1 → |n₁ * q - d₁ * p| ≤ d₁ → q ≤ d₁ →\n        |n₂ * q - d₂ * p| ≤ 1 + d₂)",
+  "solution": {
+    "problem_id": "arxiv-1805.06062",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202970",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:44Z"
+}

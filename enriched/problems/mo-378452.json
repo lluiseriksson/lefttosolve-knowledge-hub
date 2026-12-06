@@ -1,0 +1,36 @@
+{
+  "id": "mo-378452",
+  "title": "Can Robinson arithmetic prove any interesting theorems?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/378452",
+  "module": "OMAStatements.S_mo_378452",
+  "file": "statements/mo-378452.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The motivation for my question is I'm curious whether studying Robinson arithmetic can be fruitful in the same sense as studying group theory. Robinson arithmetic is so weak that there are many structures that satisfy its axioms, just like there are many structures that satisfy the group axioms. But are there any interesting theorems we can prove about all such structures?\n\nBy interesting, I mean something that wouldn't be obvious to someone who has just learned how to count, but not because the statement is absurdly long and complex.\n\nSince Robinson arithmetic is $\\Sigma_1$-complete, I'm excluding $\\Sigma_1$ statements.",
+  "lean": "theorem main : ∀ (Q : QModel) (n : ℕ),\n    (∀ x y, represents Q n x y → ∃ a b : ℕ, x = num Q a ∧ y = num Q b ∧ a^2 + b^2 = n) ∧\n    ((∃ x y, represents Q n x y) ↔ ∀ p ∈ n.primeFactors, p % 4 = 3 → Even (padicValNat p n))",
+  "solution": {
+    "problem_id": "mo-378452",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202974",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:31.316156+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:24Z"
+}

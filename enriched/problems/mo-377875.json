@@ -1,0 +1,37 @@
+{
+  "id": "mo-377875",
+  "title": "Quotients by algebraic group actions at the level of the Grothendieck ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377875",
+  "module": "OMAStatements.S_mo_377875",
+  "file": "statements/mo-377875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SGro{SGro}\\DeclareMathOperator\\Gro{Gro}\\DeclareMathOperator\\GL{GL}$For an algebraically closed field $K$, the Grothendieck semiring of $K$ consists of, say, quasi-projective $K$-varieties, modulo piecewise isomorphisms (with constructible pieces). The class of the variety $X$ is denoted $[X]$. Addition is disjoint union, and product is variety cartesian product. The Grothendieck ring the corresponding \"enveloping ring\". Denote them $\\SGro_K$ and $\\Gro_K$.\n\nLet $G$ be a linear (reductive?) algebraic group acting on a quasi-projective variety $X$. My question is whether there is a well-defined element, which I'd denote \"$G\\backslash [X]$\" in $\\SGro_K$, or at least in $\\Gro_K$ (with some properties described below).\n\nRoughly speaking, the issue with quotients is that they behave poorly in the category of varieties. For instance, if the multiplicative group $K^*$ acts on $K$ by multiplication, then the ring of invariants is trivial, so in some sense the variety quotient is a point, but on the other hand the set-theoretic quotient consists of 2 points (2 orbits), and if one splits $K$ into its invariant subsets $K^*$ and $\\{0\\}$, the quotient is now a pair of …",
+  "lean": "theorem main : ∀ {A : Type v} (cls : Type u → A),\n    (∀ X Y : Type u, [Finite X] → [Finite Y] → Nat.card X ≠ Nat.card Y →\n      cls X ≠ cls Y) →\n    ¬ ∃ Q : A → A, RespectsFiniteQuotients cls\n      (ULift.{u} (Multiplicative (ZMod 2))) Q",
+  "solution": {
+    "problem_id": "mo-377875",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202910",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:00Z"
+}

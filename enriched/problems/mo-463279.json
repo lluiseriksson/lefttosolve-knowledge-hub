@@ -1,0 +1,36 @@
+{
+  "id": "mo-463279",
+  "title": "What can be said about the free-forgetful adjunction of monad algebras with respect to topoi?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463279",
+  "module": "OMAStatements.S_mo_463279",
+  "file": "statements/mo-463279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a monad T on a topos E, if T has a right adjoint, then the Eilenberg-Moore category of algebras of T is equivalent to the co-Eilenberg-Moore category of co-algebras for the right adjoint comonad and thus a topos because the right adjoint will be left exact.\n\nThe cofree-forgetful adjunction of a left exact comonad is a geometric morphism, Cofree, $\\mathit{E} \\rightarrow \\mathit{T\\mbox{-}Coalg}$.\nWhat can we say about the free-forgetful adjunction arising for the monad with a right adjoint?\nHere one might hazard a guess that $\\mathit{Forget}$ will be a geometric morphism, but for that we would need the $\\mathit{Free}$ functor to preserve finite limits. Does it? Or is $Forget$ a logical functor, given it is a right adjoint and thus preserves limits, does it also preserve power objects?\n\nThe question can be said compactly follows: Is $\\mathit{Forget}$ a geometric morphism? Is either $\\mathit{Forget}$ or $\\mathit{Free}$ a logical morphism? Or are they some other special morphism of topoi?\n\nWere the properties of the free-forgetful adjunction with respect to the topos structure explicitly stated somewhere in the literature?",
+  "lean": "theorem main :\n  (∀ X (A : Act), Nonempty (Map (Free X) A ≃ (X → A.X))) ∧\n  (∀ X Y : Type, Nonempty (((Free X).X → Y) ≃ (X → Bool → Y))) ∧\n  (¬ (∀ A : Act, Nonempty (Unique (Map A (Free Unit))))) ∧\n  (∀ Ω : Act, (∀ A : Act, Nonempty (Map A Ω ≃ Sub A)) → ¬ Nonempty (Ω.X ≃ Set Unit))",
+  "solution": {
+    "problem_id": "mo-463279",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202984",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:30.287361+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:07Z"
+}

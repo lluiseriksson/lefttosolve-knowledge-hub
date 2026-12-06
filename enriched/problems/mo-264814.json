@@ -1,0 +1,36 @@
+{
+  "id": "mo-264814",
+  "title": "What's known about $X$ when $|X(n) + X(n)| < kn$, $n \\in \\mathbb{N}$, absolute constant $k$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264814",
+  "module": "OMAStatements.S_mo_264814",
+  "file": "statements/mo-264814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an infinite sequence of integers$$x_1 < x_2 < x_3 < \\ldots,$$and let $X(n)$ be the set$$\\{x_1, x_2, \\ldots, x_n\\}.$$\n\nQuestion. What is known about $X$ when we have$$|X(n) + X(n)| < kn$$for all $n \\in \\mathbb{N}$ and an absolute constant $k$?",
+  "lean": "theorem main : ∀ (a d : ℤ) (n : ℕ), 0 < d →\n  (((Finset.range (n+1)).product (Finset.range (n+1))).image\n    (fun ij => (a+d*ij.1)+(a+d*ij.2))).card = 2*n+1",
+  "solution": {
+    "problem_id": "mo-264814",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202989",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:31.92939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:24Z"
+}

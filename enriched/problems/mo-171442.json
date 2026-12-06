@@ -1,0 +1,37 @@
+{
+  "id": "mo-171442",
+  "title": "Showing $\\langle \\frac{\\partial b(v)}{\\partial t}, v \\rangle_{H^{-1}(\\Omega), H^1(\\Omega)} = \\frac{d}{dt}\\int_{\\Omega}\\Psi^*(b(v))$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/171442",
+  "module": "OMAStatements.S_mo_171442",
+  "file": "statements/mo-171442.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171442.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $b$ be continuous and increasing with $b(0) = 0$. Define $\\Psi(t) = \\int_0^t b(s)\\;ds$ and $\\Psi^*(s) = \\sup_{r \\in \\mathbb{R}} (sr-\\Psi(r))$.\n\n(Note $\\Psi^*(b(s)) + \\Psi(s) = sb(s)$).\n\n Let $v \\in L^2(0,T;H^1_0(\\Omega))$ with $\\frac{\\partial b(v)}{\\partial t} \\in L^2(0,T;H^{-1}(\\Omega))$. Then\n $$\\langle \\frac{\\partial b(v)}{\\partial t}, v \\rangle_{H^{-1}(\\Omega), H^1(\\Omega)} = \\frac{d}{dt}\\int_{\\Omega}\\Psi^*(b(v)).$$\n\nThis result follows by (the more general) Lemma 1.5 of the famous Quasilinear Elliptic-Parabolic Differential Equations paper by Alt and Luckhaus. The authors prove it by discretising in time.\n\nDoes anyone know an alternative proof (where no discretisation is used)? Using density of smooth functions does not help. Let us assume $b$ and $b^{-1}$ are differentiable if necessary.",
+  "lean": "theorem main : ∀ b : ℝ → ℝ, Continuous b → Monotone b → b 0 = 0 →\n    ∀ s : ℝ, PsiStar b (b s) + Psi b s = s * b s",
+  "solution": {
+    "problem_id": "mo-171442",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203046",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:54Z"
+}

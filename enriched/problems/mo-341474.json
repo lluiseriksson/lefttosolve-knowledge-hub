@@ -1,0 +1,36 @@
+{
+  "id": "mo-341474",
+  "title": "Partitioning polygons into acute isosceles triangles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/341474",
+  "module": "OMAStatements.S_mo_341474",
+  "file": "statements/mo-341474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Given an $N$-vertex polygon (not necessarily convex). It is to be cut into the least number of acute isosceles triangles.\n\nBased on this MathSE discussion, one can think of a method to get $\\sim 16N$ acute isosceles triangles for any given $N$-gon (given below).\nEven if the method is valid, it the bound of $16N$ acute isosceles triangles a tight one?\n\nThe method:\n\n• triangulate the $N$-gon into $\\sim N$ triangles (actually $N-2$ triangles).\n\n• Divide each triangle into $2$ right triangles (yielding a total of $2N$ right triangles) and then partition each right triangle into $2$ isosceles triangles by joining the midpoint of its hypotenuse to the opposite vertex - note that except when the right triangle is itself isosceles, one of these $2$ isosceles triangles is acute and the other is obtuse. So, at the end of this step, we have $2N$ acute isosceles triangles and $2N$ obtuse isosceles triangles.\n\n• Now, partition each of the $2N$ obtuse isosceles triangles into $7$ acute pieces as described in the above linked page. By the symmetry of the input obtuse isosceles triangle, it appears that each of the $7$ acute triangles is also isosceles. Thus we have a total of $2N + 7 …",
+  "lean": "theorem main : ∀ A B C : EuclideanSpace ℝ (Fin 2), A ≠ C → B ≠ C → ∠ A C B = Real.pi / 2 →\n    (dist (midpoint ℝ A B) A = dist (midpoint ℝ A B) C ∧\n      dist (midpoint ℝ A B) B = dist (midpoint ℝ A B) C) ∧\n    (dist C A ≠ dist C B →\n      (IsAcute A (midpoint ℝ A B) C ∧ IsObtuse B (midpoint ℝ A B) C) ∨\n      (IsObtuse A (midpoint ℝ A B) C ∧ IsAcute B (midpoint ℝ A B) C))",
+  "solution": {
+    "problem_id": "mo-341474",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202903",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:16Z"
+}

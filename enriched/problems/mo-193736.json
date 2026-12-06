@@ -1,0 +1,36 @@
+{
+  "id": "mo-193736",
+  "title": "Universal property of categorical quotients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/193736",
+  "module": "OMAStatements.S_mo_193736",
+  "file": "statements/mo-193736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-193736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm approaching the arguments in Mumford's book Geometric Invariant Theory and i have a question which i hope is not too naive..\n\nI've read that, given a group scheme $G/S$ acting on $X/S$, we say that $\\pi:X\\rightarrow Y$ is a categorical quotient if:\n\n1) $\\pi$ is invariant with respect to the action of $G/S$\n\n2) $\\pi$ is \"universal\", i.e. for every $\\tau:X\\rightarrow Z$ invariant with respect to the action of $G/S$, there exists a unique $\\psi:Y\\rightarrow Z$ such that $\\tau=\\psi\\pi$\n\nNow i have trouble understanding the definition of Orbit space quotient (i.e. categorical quotient in which geometric fibers are exactly the orbits of the geometric points of $X$).\n\nIn particular my question is: if a Orbit space quotient exists then shouldn't it be that every categorical quotient is an orbit space quotient (due to the universal property)? Because if i take $\\tau:X\\rightarrow Z$ an orbit space quotient then two geometric points $Spec(\\overline{k(z_1)})\\rightarrow Z$, $Spec(\\overline{k(z_2)})\\rightarrow Z$ have two geometric fibers $X_{\\overline{z_1}}$, $X_{\\overline{z_2}}$ which are exactly the orbits $G_{x_1}$ and $G_{x_2}$ of two points $x_1$ and $x_2$ of $X$. But then, if …",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] {D X Y Z : C}\n    (geometric : C → Prop) (pr act : D ⟶ X) (π : X ⟶ Y) (τ : X ⟶ Z),\n    CategoricalQuotient pr act π → CategoricalQuotient pr act τ →\n    HasOrbitFibers geometric pr act τ →\n      HasOrbitFibers geometric pr act π ∧ ∃! e : Y ≅ Z, π ≫ e.hom = τ",
+  "solution": {
+    "problem_id": "mo-193736",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203008",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:02Z"
+}

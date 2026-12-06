@@ -1,0 +1,37 @@
+{
+  "id": "mo-373147",
+  "title": "List total chromatic number of complete graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373147",
+  "module": "OMAStatements.S_mo_373147",
+  "file": "statements/mo-373147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since for an odd integer $n$, a complete graph on $n$ vertices is list-edge-$n$ choosable, and the total chromatic number is $n$, it is easy to see that the list total chromatic number is bounded above by $n+2$ by a greedy algorithm.\n\nMy question is, can the bound be reduced further to obtain, say the that the list total chromatic number is $n+1$, or the optimal $n$? I was thinking along the lines of the list total chromatic number can be bounded above by $\\text{max(list chromatic index, total chromatic number)}+1$ for any graph. Any counterexamples to this fact? Thanks beforehand.",
+  "lean": "theorem main : ∀ n : ℕ, Odd n → IsLeast {k : ℕ | TotalColorable n k} n",
+  "solution": {
+    "problem_id": "mo-373147",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202931",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:25.802045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:37Z"
+}

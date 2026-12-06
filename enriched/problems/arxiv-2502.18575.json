@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.18575",
+  "title": "Colored Jones Polynomials and the Volume Conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.18575",
+  "module": "OMAStatements.S_arxiv_2502_18575",
+  "file": "statements/arxiv-2502.18575.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.18575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From an analysis of 2-colored and 3-colored Jones polynomials, we conjecture the best phase for $n$-colored Jones polynomials, and use this hypothesis to motivate an improved statement of the volume conjecture.\n\nUsing the vertex model approach for braid representations, we compute polynomials for spin-1 placed on hyperbolic knots up to 15 crossings. These polynomials are referred to as 3-colored Jones polynomials or adjoint Jones polynomials. Training a subset of the data using a fully connected feedforward neural network, we predict the volume of the knot complement of hyperbolic knots from the adjoint Jones polynomial or its evaluations with 99.34% accuracy. A function of the adjoint Jones polynomial evaluated at the phase $q=e^{ 8 πi / 15 }$ predicts the volume with nearly the same accuracy as the neural network. From an analysis of 2-colored and 3-colored Jones polynomials, we conjecture the best phase for $n$-colored Jones polynomials, and use this hypothesis to motivate an improved statement of the volume conjecture. This is tested for knots for which closed form expressions for the $n$-colored Jones polynomial are known, and we show improved convergence to the volume.",
+  "lean": "theorem main : ∀ s : ℚ,\n    let q := s ^ 2\n    let H₂ := Matrix.diagonal ![1, q, q, q ^ 2]\n    let H₃ := Matrix.diagonal ![1, q, q ^ 2, q, q ^ 2, q ^ 3, q ^ 2, q ^ 3, q ^ 4]\n    q * Matrix.trace (H₂ * fundamentalGenerator s ^ 3) / (1 + q) =\n        q + q ^ 3 - q ^ 4 ∧\n      q ^ 2 * Matrix.trace (H₃ * adjointGenerator s ^ 3) / (1 + q + q ^ 2) =\n        q ^ 2 * (1 + q ^ 3 - q ^ 5 + q ^ 6 - q ^ 7 - q ^ 8 + q ^ 9)",
+  "solution": {
+    "problem_id": "arxiv-2502.18575",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203006",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-292734",
+  "title": "Is there any nice way to compute transfer homomorphism in a $p$-group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292734",
+  "module": "OMAStatements.S_mo_292734",
+  "file": "statements/mo-292734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a $p$-group and $H$ be a subgroup of $G$. Set $V$ be a pretransfer map from $G$ to $H$. \n\nThat is, $$V(g)=\\prod_{t\\in T} tg(t.g)^{-1}=\\prod_{t\\in T_0}tg^n_tt^{-1} $$\n\nCan we say that the image $V(G)$ is contained in a (special subgroup) of $H$? Possible under some assumption on the structure of $H$. For example if $H$ is a regular $p$-group what can we say about the image $V(G)$?",
+  "lean": "theorem main : ∀ (p : ℕ) (G : Type) [Group G] [Finite G],\n    p.Prime → IsPGroup p G →\n    ∀ (H : Subgroup G) [IsMulCommutative H], H ≤ Subgroup.center G →\n      ∃ k : ℕ, H.index = p ^ k ∧\n        (∀ g : G, ((MonoidHom.transfer (MonoidHom.id H) g : H) : G) = g ^ (p ^ k)) ∧\n        Set.range (fun g : G => ((MonoidHom.transfer (MonoidHom.id H) g : H) : G)) =\n          Set.range (fun g : G => g ^ (p ^ k)) ∧\n        (Monoid.exponent G ∣ p ^ k →\n          MonoidHom.transfer (MonoidHom.id H) = (1 : G →* H))",
+  "solution": {
+    "problem_id": "mo-292734",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202976",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:31.608372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:46:47Z"
+}

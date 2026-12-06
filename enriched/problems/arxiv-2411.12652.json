@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2411.12652",
+  "title": "The motivic structures $\\mathsf{LS}_{12}$ and $\\mathsf{S}_{16}$ in the cohomology of moduli spaces of curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2411.12652",
+  "module": "OMAStatements.S_arxiv_2411_12652",
+  "file": "statements/arxiv-2411.12652.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2411.12652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As applications, we prove new nonvanishing results for the middle cohomology groups of $\\mathcal{M}_9$ and $\\mathcal{M}_{11}$ and give evidence to support the conjecture that the dimension fo $H^{2g + k}_c(\\mathcal{M}_g)$ grows at least exponentially with $g$ for almost all $k$.\n\nWe study the appearances of $\\mathsf{LS}_{12}$ and $\\mathsf{S}_{16}$ in the weight-graded compactly supported cohomology of moduli spaces of curves. As applications, we prove new nonvanishing results for the middle cohomology groups of $\\mathcal{M}_9$ and $\\mathcal{M}_{11}$ and give evidence to support the conjecture that the dimension fo $H^{2g + k}_c(\\mathcal{M}_g)$ grows at least exponentially with $g$ for almost all $k$.",
+  "lean": "theorem main : ∀ {ι : Type*} (s : Finset ι) (C : ι → Component) (g n : ℕ),\n    (g : ℤ) = 1 + (∑ i ∈ s, (C i).genus) →\n    (n : ℤ) = (∑ i ∈ s, ((C i).numbered : ℤ)) →\n    (∑ i ∈ s, ((C i).omega : ℤ)) = 11 →\n    3 * (g : ℤ) + 2 * n - 25 = (∑ i ∈ s, (C i).excess) ∧\n      ∀ i ∈ s, 0 ≤ (C i).excess",
+  "solution": {
+    "problem_id": "arxiv-2411.12652",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201016",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T03:36:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:21Z"
+}

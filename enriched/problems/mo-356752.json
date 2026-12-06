@@ -1,0 +1,36 @@
+{
+  "id": "mo-356752",
+  "title": "Some questions about Hitchin's self-duality paper",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/356752",
+  "module": "OMAStatements.S_mo_356752",
+  "file": "statements/mo-356752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading this paper (The self-duality equations on a Riemann surface by N. Hitchin; DOI: 10.1112/plms/s3-55.1.59), and I don't understand a few things in page 67. In proof of Theorem 2.1 after Equation 2.4, he gives the relation for $F(B)s$ as\n\n$$F(B)s=F(A)s-(\\deg L)\\omega s+ \\frac12 \\deg(∧^2V)\\omega s.$$\n\nIn the proof, he obtains a connection $B$ on $L^*V$ using a connection $A$ on $V$, and a connection with curvature $(\\deg L)\\omega$. I am thinking of $L^*V$ as a pull back of $V$, or am I wrong? If I understand what is the explicit form of this connection, I may get the curvature $F(B)$, and eventually above relation. Or is there any other way to get the above result?\n\nI tried a lot but couldn't understand how he obtains the result above for $F(B)s$. This formula is very essential in the proof, because he uses this information in Theorem 2.1 to give a condition for stability that is discussed in the third section of the paper.\nI will be very glad if somebody could explain me how to derive this result.\n\nI have another small question which maybe related to the above question:\nInitially in the top of page 67 he says \"Fixing a connection $A_0$ on $∧^2V$, we find that a …",
+  "lean": "theorem main :\n ∀ (Cx Cy dC : Matrix (Fin 2) (Fin 2) ℂ)\n (ax ay da omega : ℂ) (degL degV : ℤ),\n da = (degL : ℂ) * omega →\n dC.trace = (degV : ℂ) * omega →\n let Ax := Cx - (Cx.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)\n let Ay := Cy - (Cy.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)\n let FA := dC - (dC.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + (Ax * Ay - Ay * Ax)\n let Bx := Cx - ax • (1 : Matrix (Fin 2) (Fin 2) ℂ)\n let By := Cy - ay • (1 : Matrix (Fin 2) (Fin 2) ℂ)\n let FB := dC - da • (1 : Matrix (Fin 2) (Fin 2) ℂ) + (Bx * By - By * Bx)\n FA.trace = 0 ∧\n FB = FA - (((degL : ℂ) * omega) • 1) + (((degV : ℂ) / 2 * omega) • 1) ∧\n ∀ s : Fin 2 → ℂ, FB.mulVec s = FA.mulVec s - ((degL : ℂ) * omega) • s + ((degV : ℂ) / 2 * omega) • s",
+  "solution": {
+    "problem_id": "mo-356752",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202956",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T03:33:24.375187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:47:10Z"
+}
