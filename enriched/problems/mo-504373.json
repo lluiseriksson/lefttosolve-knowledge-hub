@@ -1,0 +1,37 @@
+{
+  "id": "mo-504373",
+  "title": "Dirichlet series that gives power of $\\pi$ at positive even integer",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/504373",
+  "module": "OMAStatements.S_mo_504373",
+  "file": "statements/mo-504373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(s)$ be a Dirichlet series with algebraic coefficients, and suppose that:\n\n• it admits a meromorphic continuation to $\\mathbb{C}$;\n\n• there exists $d \\in \\mathbb{N}$ such that $f(2n) \\in\n \\overline{\\mathbb{Q}} \\pi^{2nd}$ for all $n \\in \\mathbb{N}$;\n\nWhat are examples of Dirichlet series satisfying (1)–(2)?\n\nI am aware of two examples with fundamentally different natures, both generalizing Riemann zeta.\n\n• from a totally real field. If $K$ is a totally real number field, then the Dedekind zeta function $\\zeta_K(s)$ satisfies (1)–(2) with $d = [K : \\mathbb{Q}]$ (Siegel–Klingen).\nVariants include partial zeta functions $\\zeta_{K,C}(s)$ for ideal classes, and certain totally real Artin L-functions.\n\n• from Lie algebras / groups. Another class is the Witten zeta function, defined for a simple Lie algebra $\\mathfrak{g}$ by\n$$\\zeta_\\mathfrak{g}(s) = \\sum_{\\rho} \\frac{1}{(\\dim \\rho)^s},\\qquad \\rho\\in\\{ \\text{irreducible representations of } \\mathfrak{g}\\}.$$\nUsing Weyl's dimension formula, they can be written as explicit multiple Dirichlet series. For example:\n\n\\begin{align}\\label{aux_10}\n\\zeta_{A_2}(s) &= 2^s \\sum_{n,m\\geq 1} \\frac{1}{m^sn^s(m+n)^s}, \\nonumber \\\\\n\\zeta_{B_2}(s) &= …",
+  "lean": "theorem main :\n    ∀ (a : ℕ → ℂ) (F : ℂ → ℂ),\n      (∀ n, IsAlgebraic ℚ (a n)) →\n      MeromorphicOn F Set.univ →\n      (∃ σ : ℝ, ∀ s : ℂ, σ < s.re → LSeriesSummable a s ∧ F s = LSeries a s) →\n      (∃ d : ℕ, 1 ≤ d ∧ ∀ n : ℕ, 1 ≤ n →\n        ∃ α : ℂ, IsAlgebraic ℚ α ∧\n          Tendsto F (𝓝[≠] (2 * (n : ℂ))) (𝓝 (α * (Real.pi : ℂ) ^ (2 * n * d)))) →\n      (∀ z : ℂ, z.im ≠ 0 → ∃ w : ℂ, Tendsto F (𝓝[≠] z) (𝓝 w)) →\n      ∀ n : ℕ, 1 ≤ n → Tendsto F (𝓝[≠] (-(2 * (n : ℂ)))) (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-504373",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210274",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:37.169977+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:34Z"
+}

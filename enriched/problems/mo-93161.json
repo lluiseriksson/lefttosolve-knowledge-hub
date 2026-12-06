@@ -1,0 +1,37 @@
+{
+  "id": "mo-93161",
+  "title": "Stochastic control / geometric mean",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/93161",
+  "module": "OMAStatements.S_mo_93161",
+  "file": "statements/mo-93161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following problem:\n\nGiven $\\Omega$ and $U$ two symmetric definite positive matrices, choose a matrix $K$ to minimize the expectation $x' \\Omega x + x'K'UKx$ when $x$ follows the invariant distribution of the Ornstein-Uhlenbeck process:\n\n$dx_t = -K x_t dt + \\Sigma dW_t$.\n\nThe intuition of the problem is straightforward: there is a penalty on $x$ for the metric associated to $\\Omega$ and a penalty on $Kx$ for the metric associated to $U$.\n\nThe solution of this problem is $K^* = U^{-1}(U \\sharp \\Omega )$ with $U \\sharp \\Omega$ the geometric mean of $U$ and $\\Omega$.\n\nI can get this result by a convoluted way: expressing the variance of the invariant distribution of $x$ as a function of $K$ and $\\Sigma$ (it gives the Algebraic Riccati equation as a constraint) and then solving the optimization problem under this constraint.\n\nGiven that the solution involves the mean of my two matrices $U$ and $\\Omega$ for the Riemannian metric on positive definite matrices, I am looking for more elegant proofs of this result: something along the lines of \"the total cost is the sum of two costs which correspond to some distances in a well defined space and by minimizing the sum of these …",
+  "lean": "theorem main : ∀ (n m : ℕ) (Ω U : Matrix (Fin n) (Fin n) ℝ) (Sg : Matrix (Fin n) (Fin m) ℝ),\n    Ω.PosDef → U.PosDef →\n    (∃ P₀, IsInvariantMoment (Kstar U Ω) Sg P₀) ∧\n    (∀ P₀, IsInvariantMoment (Kstar U Ω) Sg P₀ → ∀ K P, IsInvariantMoment K Sg P →\n      cost Ω U (Kstar U Ω) P₀ ≤ cost Ω U K P) ∧\n    ((Sg * Sgᵀ).PosDef → ∀ P₀, IsInvariantMoment (Kstar U Ω) Sg P₀ → ∀ K P,\n      IsInvariantMoment K Sg P → cost Ω U K P = cost Ω U (Kstar U Ω) P₀ → K = Kstar U Ω)",
+  "solution": {
+    "problem_id": "mo-93161",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211045",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:31:59.626317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:44Z"
+}

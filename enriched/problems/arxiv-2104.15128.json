@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.15128",
+  "title": "A Norm Functor for Quadratic Algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.15128",
+  "module": "OMAStatements.S_arxiv_2104_15128",
+  "file": "statements/arxiv-2104.15128.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.15128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture a relationship between discriminant algebras and this new norm functor.\n\nGiven commutative, unital rings $A$ and $B$ with a ring homomorphism $A\\to B$ making $B$ free of finite rank as an $A$-module, we can ask for a \"trace\" or \"norm\" homomorphism taking algebraic data over $B$ to algebraic data over $A$. In this paper we we construct a norm functor for the data of a quadratic algebra: given a locally-free rank-$2$ $B$-algebra $D$, we produce a locally-free rank-$2$ $A$-algebra $\\mathrm{Nm}_{B/A}(D)$ in a way that is compatible with other norm functors and which extends a known construction for étale quadratic algebras. We also conjecture a relationship between discriminant algebras and this new norm functor.",
+  "lean": "theorem main : ∀ {A B ι : Type*} [CommRing A] [CommRing B] [Algebra A B]\n    [Fintype ι] [DecidableEq ι] (b : Module.Basis ι A B) (T N : B),\n    Algebra.norm A T ^ 2 - 4 * ((normPolynomial b T N).divX.eval (-4)) =\n      Algebra.norm A (T ^ 2 - 4 * N)",
+  "solution": {
+    "problem_id": "arxiv-2104.15128",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211009",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T17:31:59.51734+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:44Z"
+}

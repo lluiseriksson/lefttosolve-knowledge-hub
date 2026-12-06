@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1808.06438",
+  "title": "On the polymatroidal property of monomial ideals with a view towards orderings of minimal generators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1808.06438",
+  "module": "OMAStatements.S_arxiv_1808_06438",
+  "file": "statements/arxiv-1808.06438.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1808.06438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture that the polymatroidal ideals can be characterized with linear quotients property with respect to the reverse lexicographical ordering of the minimal generators induced by every ordering of variables.\n\nWe prove that a monomial ideal $I$ generated in a single degree, is polymatroidal if and only if it has linear quotients with respect to the lexicographical ordering of the minimal generators induced by every ordering of variables. We also conjecture that the polymatroidal ideals can be characterized with linear quotients property with respect to the reverse lexicographical ordering of the minimal generators induced by every ordering of variables. We prove our conjecture in many special cases.",
+  "lean": "theorem main :\n    ∀ (n d : ℕ) (G : Finset (Exponents n)),\n      (∀ u ∈ G, ∑ i, u i = d) →\n      (Polymatroidal G ↔ ∀ rank : Fin n → ℕ, Function.Injective rank → LinearQuotients G rank)",
+  "solution": {
+    "problem_id": "arxiv-1808.06438",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94623",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T17:32:27.350329+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:18Z"
+}

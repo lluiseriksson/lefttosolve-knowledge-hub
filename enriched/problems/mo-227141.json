@@ -1,0 +1,36 @@
+{
+  "id": "mo-227141",
+  "title": "Atomic parts of lexicographic products of vertex-transitive graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/227141",
+  "module": "OMAStatements.S_mo_227141",
+  "file": "statements/mo-227141.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227141.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $H_1$ and $H_2$ are connected, vertex-transitive graphs, $H_1$ is not the complete graph, and $|V(H_2)| \\ge 2$. Then, the lexigraphic product $G=H_1 \\circ H_2$ is vertex-transitive, $0 < \\kappa(G) < \\delta(G)$, and the atomic parts of $G$ are all isomorphic to $H_2$. This remark is mentioned in (Watkins, \"Connectivity of Transitive Graphs\", JCT 1970, p. 28). \n\nMy question is on the last part of the remark on the atomic parts of $G$. I can prove that the atomic parts of $G$ are all isomorphic to $H_2$ under the additional assumption that $\\kappa(H_1) = \\delta(H_1)$ (and it seems to me this condition is also necessary), as follows. By definition of the lexicographic product, $G$ can be constructed by taking $|V(H_1)|$ copies of $H_2$, and each vertex in the $i$th copy of $H_2$ is joined to each vertex in the $jth$ copy of $H_2$ iff $ij$ is an edge of $H_1$. Thus, any minimum cutset $C$ of $G$ is the vertex set of one or more copies of $H_2$, in fact, of $\\kappa(H_1)$ copies of $H_2$. Removing $C$ from $G$ disconnects $G$ into parts, each of which consist of copies of $H_2$. There exists a part which is a single copy of $H_2$ iff $H_1$ has a part consisting of a single …",
+  "lean": "theorem main :\n    ∀ (V₁ V₂ : Type) [Fintype V₁] [Fintype V₂]\n      (H₁ : SimpleGraph V₁) (H₂ : SimpleGraph V₂),\n      H₁.Connected →\n      H₂.Connected →\n      IsVertexTransitive H₁ →\n      IsVertexTransitive H₂ →\n      H₁ ≠ ⊤ →\n      2 ≤ Fintype.card V₂ →\n      ∀ A : Set (V₁ × V₂),\n        IsAtomicPart (lexProd H₁ H₂) A →\n        Nonempty ((lexProd H₁ H₂).induce A ≃g H₂)",
+  "solution": {
+    "problem_id": "mo-227141",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94547",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:22:33.644435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:16Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-402827",
+  "title": "Next smooth number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402827",
+  "module": "OMAStatements.S_mo_402827",
+  "file": "statements/mo-402827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to find the next $n \\in \\mathbb{N}$ such that\n\n$$s < n = \\prod_{p_i \\in \\mathbb{P}_B} {p_i}^{a_i}$$\n\nWhere $\\mathbb{P}_B$ is the set of primes not greater than $B$\nI know that we can generate the factors of these numbers recursively with complexity less than\n\n$$ \\prod_{p_i \\in \\mathbb{P}_B} \\frac{log(s)}{log(p_i)}$$\n\nIf we restrict the search to the values such that $n < z$, we have $\\sum a_i \\log(p_i) < \\log(z)$, or\n$\\sum a_i \\log(p_i)/log(z) < 1$.\n\naccordingly to wikipedia the volume of under a standard $n-$simlex $1/(n+1)!$, so we reduce the number of candidates to\n\n$$ \\frac{1}{\\pi(B)!}\\prod_{p_i \\in \\mathbb{P}_B} \\frac{log(z)}{log(p_i)}$$\n\nIn particular we know that there is one power of $p_i$ between $n$ and $n p_i$, and the formula becomes\n\n$$ \\frac{2^{\\pi(B)}}{\\pi(B)!}\\prod_{p_i \\in \\mathbb{P}_B} \\frac{log(s)}{log(p_i)} = \\frac{(2\\log(s))^{\\pi(B)}}{\\pi(B)!}\\prod_{p_i \\in \\mathbb{P}_B} \\frac{1}{log(p_i)}$$\n\n• What would be the complexity for the factor set algorithm?\n\n• Are there standard algorithms for this problem?",
+  "lean": "theorem main : ∀ s B, 2 ≤ B →\n    s < next s B ∧\n    (∃ a : P B → ℕ, value a = next s B) ∧\n    (∀ a : P B → ℕ, s < value a → next s B ≤ value a) ∧\n    Fintype.card (Box s B) = ∏ p : P B, (Nat.log (p : ℕ) (cap s) + 1) ∧\n    (candidates s B).card ≤ ∏ p : P B, (Nat.log (p : ℕ) (cap s) + 1)",
+  "solution": {
+    "problem_id": "mo-402827",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211046",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:32:01.969704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:45Z"
+}

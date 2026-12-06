@@ -1,0 +1,36 @@
+{
+  "id": "mo-444795",
+  "title": "Is totality a (large) cocompleteness condition?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444795",
+  "module": "OMAStatements.S_mo_444795",
+  "file": "statements/mo-444795.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444795.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A locally small category $A$ is called total if its Yoneda embedding $A \\to [A^\\circ, \\mathbf{Set}]$ has a left adjoint. Such categories are necessarily small-cocomplete (since the presheaf category contains, in particular, the small presheaves), but this is a stronger condition than small-cocompleteness in general.\n\nIt is natural to want to view totality as a cocompleteness condition. This is conceptually how totality is often introduced, and is justified to some extent by the following result of Kelly (Theorem 5.3).\n\nTheorem (Kelly). The following are equivalent for a locally small category $A$.\n\n• $A$ is total.\n\n• For each presheaf $\\phi \\colon A^\\circ \\to \\mathbf{Set}$, $A$ admits the weighted colimit $\\phi * 1_A$.\n\n• For each presheaf $\\phi \\colon K^\\circ \\to \\mathbf{Set}$ and functor $d \\colon K \\to A$, $A$ admits the weighted colimit $\\phi * d$ if and only if $\\mathbf{Set}$ admits the weighted colimit $(\\phi * d)(a, d{-})$ for each $a \\in A$.\n\nHowever, these conditions characterise total categories under a class of weights and diagrams; in other words, the colimits admitted by a total category $A$ are defined in terms of $A$. This is in contrast to free cocompletions, where …",
+  "lean": "theorem main :\n    ∃ Φ : WeightClass.{0}, ∀ (A : Type 1) [Category.{0} A],\n      IsCocompleteFor Φ A ↔ IsTotal A",
+  "solution": {
+    "problem_id": "mo-444795",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211038",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:31:59.385403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:45Z"
+}

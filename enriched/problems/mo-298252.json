@@ -1,0 +1,37 @@
+{
+  "id": "mo-298252",
+  "title": "Dynamics for approximating harmonic functions on graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/298252",
+  "module": "OMAStatements.S_mo_298252",
+  "file": "statements/mo-298252.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A harmonic function on a graph is a function on its vertices such that the value at every vertex is the average of the values at its neighbors.\n\nConsider the following method for approximating a harmonic function on a graph, given some initial values on each vertex: at each step, pick a random vertex, and replace its value by the average value of its neighbors.\n\nDoes this dynamical system have a name? Perhaps something like \"Voter Model\"? I recall something like \"Relaxation\" but an internet search gave irrelevant results. Are there texts that deal with this dynamical system? How much is known about it? \n\nI'm interested specifically in the approximation of the value at time $t$ of an arbitrary vertex in the infinite grid $\\mathbb{Z}^2$, given some initial conditions. This is a continuous-time random variable, and one can ask whether its expected value at time $t$ is continuous / differentiable / differentiable twice etc.",
+  "lean": "theorem main : (∀ (f : Site → ℝ) (x : Site) (R : NNReal) (z : ℂ),\n    ‖z‖ < (R : ℝ) →\n    Summable (fun k : ℕ => walk (fun y => |f y|) k x / k.factorial * (R : ℝ)^k) →\n    AnalyticAt ℂ (mean f x) z) ∧\n    (∀ (f : Site → ℝ), (∃ C : ℝ, ∀ y, |f y| ≤ C) →\n      ∀ (x : Site) (z : ℂ), AnalyticAt ℂ (mean f x) z)",
+  "solution": {
+    "problem_id": "mo-298252",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206008",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:37.131328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:36Z"
+}

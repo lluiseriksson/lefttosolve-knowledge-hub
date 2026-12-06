@@ -1,0 +1,37 @@
+{
+  "id": "mo-368717",
+  "title": "Associativity equation for topological rings and logarithms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368717",
+  "module": "OMAStatements.S_mo_368717",
+  "file": "statements/mo-368717.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a topological ring of characteristic zero. Assume that $R$ is commutative. Let $G :R \\times R \\to R$ be a continuous function satisfying $G(G(x,y),z)=G(x,G(y,z))$ and $G(0,x)=x$, for all $x,y,z \\in R$.\n\nIf we assume that $G$ is a convergent power series then $G$ is also a formal group law and the Honda's argument(cf. Hazewinkel, \"Formal Groups and Applications\", Chapter 1, 5.8, p.37) proves that G admits a logarithm, i.e. $G(x,y)=h^{-1}(h(x)+h(y))$.\n\nQuestion : Does $G$ admit a logarithm if it is only continuous?\n\nEDIT Assuming that $G$ is continuous, what are the additional assumptions that should be made on $R$ and $G$ to guarantee the existence of logarithms?",
+  "lean": "theorem main : ∃ G : ℝ → ℝ → ℝ,\n    Continuous (fun p : ℝ × ℝ => G p.1 p.2) ∧\n    (∀ x y z, G (G x y) z = G x (G y z)) ∧\n    (∀ x, G 0 x = x) ∧\n    ¬ ∃ h : ℝ → ℝ, Function.Injective h ∧\n      ∀ x y, h (G x y) = h x + h y",
+  "solution": {
+    "problem_id": "mo-368717",
+    "handle": "Genbox",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92893",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:17:57.948289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:38Z"
+}

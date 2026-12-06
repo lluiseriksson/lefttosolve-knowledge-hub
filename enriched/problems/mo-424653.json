@@ -1,0 +1,37 @@
+{
+  "id": "mo-424653",
+  "title": "The cyclic analogue of the gonality of the superelliptic curve $s^n = t^m + 1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/424653",
+  "module": "OMAStatements.S_mo_424653",
+  "file": "statements/mo-424653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For naturals $n$, $m > 1$ consider the superelliptic curve $C\\!: s^n = t^m + 1$, for simplicity, over an algebraically closed field of zero characteristic or large characteristic $p \\nmid n$, $m$. I am especially interested in the case $n = 6$ and $m \\leqslant 6$.\n\nLet's define the cyclic analogue\n$$\n \\gamma_c := \\min\\{ \\deg(\\chi) \\mid \\chi\\!: C \\to \\mathbb{P}^1 \\textrm{ is a cyclic (i.e., Kummer) cover} \\}\n$$\nof the gonality $\\gamma$ of the curve $C$. Trivially, $\\gamma \\leqslant \\gamma_c \\leqslant \\delta := \\min\\{n, m\\}$. Under what conditions $\\gamma_c = \\delta$ and vice versa ? If this question is very difficult in general, I would be grateful for your answer at least in my particular case.",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] (n m : ℕ) (hn : 0 < n) (hm : 0 < m) (ζ η s t : K) (hζ : ζ^n = 1) (hη : η^m = 1),\n    ((ζ*s)^n = (η*t)^m + 1 ↔ s^n = t^m + 1) ∧\n      ζ⁻¹*(ζ*s) = s ∧ η⁻¹*(η*t) = t",
+  "solution": {
+    "problem_id": "mo-424653",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210266",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.674332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:37Z"
+}

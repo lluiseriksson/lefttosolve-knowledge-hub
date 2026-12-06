@@ -1,0 +1,36 @@
+{
+  "id": "mo-448544",
+  "title": "Equivalence of bounded gradient flow solutions and uniformly bounded gradient descent trajectories for definable functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/448544",
+  "module": "OMAStatements.S_mo_448544",
+  "file": "statements/mo-448544.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448544.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading paper [1] by C. Josz regarding the global convergence of the gradient method. The main result is the following:\n\n$\\textbf{Theorem}$: For a definable differentiable function $f : \\mathbb{R}^n \\rightarrow \\mathbb{R}$ with locally Lipschitz gradients, the following statements are equivalent:\n\n• For all initial conditions $x_0 \\in \\mathbb{R}$, there exist $\\bar{\\alpha} > 0$ and $c > 0$ such that the sequence $(x_k)_{k \\geq 0}$ defined by $x_{k+1} = x_k - \\alpha_k x_k $, where $\\alpha_k $ are arbitrary in $[0, \\bar{\\alpha}]$ satisfies $\\| x_k \\| \\leq c, \\forall k \\geq 0$.\n\n• For all $ T \\in (0, \\infty]$ and differentiable solution of the gradient flow $x^\\prime(t) = -\\nabla f(x(t)), \\forall t \\in (0, T)$, there exists $c > 0$ such that the solution is bounded, i.e. $\\| x(t) \\| \\leq c, \\forall t \\in [0, T)$.\n\n• For any $X \\subset \\mathbb{R}^n$ bounded, there exist $\\bar{\\alpha} > 0$ and $c > 0$ such that for any $x_0 \\in X$, the sequence $(x_k)_{k \\geq 0}$ (defined as in 1.) satisfies $\\sum_{k=1}^\\infty \\| x_{k+1} - x_k \\| \\leq c $.\n\nIn order to prove this theorem, the following Lemma is used:\n\n$\\textbf{Lemma}$: If a locally Lipschitz definable function has bounded …",
+  "lean": "theorem main :\n    ∃ n : ℕ, ∃ f : EuclideanSpace ℝ (Fin n) → ℝ,\n      ConvexOn ℝ Set.univ f ∧ Differentiable ℝ f ∧ LocallyLipschitz (gradient f) ∧\n      Stmt1 f ∧ ¬ Stmt3 f",
+  "solution": {
+    "problem_id": "mo-448544",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25809#proofs/mo-448544.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:03:45.620378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:39Z"
+}

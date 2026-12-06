@@ -1,0 +1,36 @@
+{
+  "id": "mo-284165",
+  "title": "Group acting freely on tree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284165",
+  "module": "OMAStatements.S_mo_284165",
+  "file": "statements/mo-284165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A tree is a connected acyclic (symmetric) graph. A group acts freely on a graph if there are no inversion of edges and stabilizers of vertices are trivial.\nThe Bass-Serre Theorem states that A group is free if and only if it\nacts freely on a tree.\n\nAn ordered tree is a partially ordered set $(T,\\leq)$ such that \n\n1) for all $t\\in T$, the set $\\{u: u\\leq t\\}$ is totally ordered, and\n\n2) every pair of elements has a lower bound. \n\nFor instance, every totally ordered set is a tree.\n\nAre there versions of the Basse-Serre Theorem in the case where a group acts freely on an ordered tree?",
+  "lean": "theorem main :\n    ∃ (G T : Type) (_ : Group G) (_ : PartialOrder T) (_ : MulAction G T),\n      Nonempty T ∧ OrderedTree T ∧\n      (∀ g : G, ∀ u v : T, u ≤ v ↔ g • u ≤ g • v) ∧\n      (∀ (g : G) (t : T), g • t = t → g = 1) ∧ ¬ IsFreeGroup G",
+  "solution": {
+    "problem_id": "mo-284165",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205921",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:52.240766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:44:30Z"
+}
