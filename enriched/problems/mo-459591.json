@@ -1,0 +1,37 @@
+{
+  "id": "mo-459591",
+  "title": "Is the test function topology a Mackey topology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459591",
+  "module": "OMAStatements.S_mo_459591",
+  "file": "statements/mo-459591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a physicist, and I have lately been thinking about distributions as they appear in quantum field theory. In the standard development of the theory of distributions, one considers the space $C^{\\infty}_{c}(\\mathbb{R}^d)$ of compactly supported smooth functions, and puts a topology on this space making it a topological vector space, where a net $\\phi_{\\alpha}$ converges to zero iff all $\\phi_{\\alpha}$ have support in a common compact set $K$ on which $\\phi_{\\alpha}$ and all its derivatives converge uniformly to zero. With this topology, sometimes called the canonical LF topology, the space of test functions is renamed $\\mathcal{D}(\\mathbb{R}^d)$ following the notation introduced by Schwartz.\n\nThere has been plenty said, on mathoverflow and elsewhere, about the intuitive motivation behind this choice of topology. From my perspective as a physicist and the applications I have in mind, none of these explanations is quite satisfactory. However, there is a standard result in the theory of distributions that I do find conceptually compelling: a linear map $\\Lambda : \\mathcal{D}(\\mathbb{R}^d) \\to \\mathbb{C}$ is a distribution if and only if it can be written as a weak-* limit of …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (t : TopologicalSpace (TestSpace d)),\n      @IsTopologicalAddGroup (TestSpace d) t _ →\n      @ContinuousSMul ℂ (TestSpace d) _ _ t →\n      @LocallyConvexSpace ℝ (TestSpace d) _ _ _ _ t →\n      (∀ Λ : TestSpace d →ₗ[ℂ] ℂ, @Continuous (TestSpace d) ℂ t _ Λ ↔ Continuous Λ) →\n      (inferInstance : TopologicalSpace (TestSpace d)) ≤ t",
+  "solution": {
+    "problem_id": "mo-459591",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208264",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:47:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:30Z"
+}

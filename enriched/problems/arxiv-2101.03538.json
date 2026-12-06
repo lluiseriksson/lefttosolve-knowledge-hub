@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.03538",
+  "title": "Pseudo links and singular links in the Solid Torus",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.03538",
+  "module": "OMAStatements.S_arxiv_2101_03538",
+  "file": "statements/arxiv-2101.03538.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.03538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also introduce the cyclotomic and generalized singular Hecke algebras of type B, $S\\mathcal{H}_{1, n}$, and we present two sets that we conjecture that they form linear bases for $S\\mathcal{H}_{1, n}$.\n\nIn this paper we introduce and study the theories of pseudo links and singular links in the Solid Torus, ST. Pseudo links are links with some missing crossing information that naturally generalize the notion of knot diagrams, and that have potential use in molecular biology, while singular links are links that contain a finite number of self-intersections. We consider pseudo links and singular links in ST and we set up the appropriate topological theory in order to construct invariants for these types of links in ST. In particular, we formulate and prove the analogue of the Alexander theorem for pseudo links and for singular links in ST. We then introduce the mixed pseudo braid monoid and the mixed singular braid monoid, with the use of which, we formulate and prove the analogue of the Markov theorem for pseudo links and for singular links in ST. \\smallbreak Moreover, we introduce the pseudo Hecke algebra of type A, $P\\mathcal{H}_n$, the cyclotomic and generalized pseudo Hecke algebras of type B, $P\\mathcal{H}_{1, n}$, and discuss how the pseudo braid monoid (cor. the mixed pseudo braid monoid) can be represented by …",
+  "lean": "theorem main :\n    ∀ (q : ℂˣ) (n d : ℕ), 0 < n → ∀ prime : Bool,\n      Submodule.span ℂ (candidates q n d prime) = component q n d",
+  "solution": {
+    "problem_id": "arxiv-2101.03538",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208360",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T12:47:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:17Z"
+}

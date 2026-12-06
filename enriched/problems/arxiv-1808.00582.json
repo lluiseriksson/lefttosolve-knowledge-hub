@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1808.00582",
+  "title": "The Delta square conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1808.00582",
+  "module": "OMAStatements.S_arxiv_1808_00582",
+  "file": "statements/arxiv-1808.00582.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1808.00582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a formula for the symmetric function $\\frac{[n-k]_t}{[n]_t}Δ_{h_m}Δ_{e_{n-k}}ω(p_n)$ in terms of decorated partially labelled square paths.\n\nWe conjecture a formula for the symmetric function $\\frac{[n-k]_t}{[n]_t}Δ_{h_m}Δ_{e_{n-k}}ω(p_n)$ in terms of decorated partially labelled square paths. This can be seen as a generalization of the square conjecture of Loehr and Warrington (Loehr, Warrington 2007), recently proved by Sergel (Sergel 2017) after the breakthrough of Carlsson and Mellit (Carlsson, Mellit 2018). Moreover, it extends to the square case the combinatorics of the generalized Delta conjecture of Haglund, Remmel and Wilson (Haglund, Remmel, Wilson 2015), answering one of their questions. We support our conjecture by proving the specialization $m=q=0$, reducing it to the same case of the Delta conjecture, and the Schröder case, i.e. the case $\\langle \\cdot ,e_{n-d}h_d\\rangle$. The latter provides a broad generalization of the $q,t$-square theorem of Can and Loehr (Can, Loehr 2006). We give also a combinatorial involution, which allows to establish a linear relation among our conjectures (as well as the generalized Delta conjectures) with fixed $m$ and $n$. Finally, in the appendix, we give a new proof of the Delta conjecture at $q=0$.",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ μ : Nat.Partition n,\n    ∑ s ∈ Finset.range (n + 1), (-X 1 : MvPolynomial (Fin 2) ℚ) ^ s * (cellWeights μ).esymm (n - s) =\n      if μ = Nat.Partition.indiscrete n then ∏ i ∈ Finset.range n, (X 0 ^ i - X 1 : MvPolynomial (Fin 2) ℚ)\n      else 0",
+  "solution": {
+    "problem_id": "arxiv-1808.00582",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208204",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:30Z"
+}

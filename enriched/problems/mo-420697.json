@@ -1,0 +1,36 @@
+{
+  "id": "mo-420697",
+  "title": "Convex body with prescribed normals (i.e. the Gauss map of the boundary)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420697",
+  "module": "OMAStatements.S_mo_420697",
+  "file": "statements/mo-420697.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420697.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{S}$ be the unit Euclidean sphere in $\\mathbf{R}^n$. I write $u \\bullet v$ for the scalar product of two vectors and $A \\sim B$ for the set-theoretic difference of sets.\n\nAssume $g : \\mathbf{S} \\to \\mathbf{S}$ is a smooth diffeomorphism and $h : \\mathbf{R}^n \\sim \\{0\\} \\to \\mathbf{S}$ is its $0$-homogeneous extension, i.e., $h(x) = g(x/|x|)$ for $x \\in \\mathbf{R}^n \\sim \\{0\\}$. Assume $h$ is monotone in the sense that\n$$\n\\bigl[ \\mathbf{R} \\ni t \\mapsto h(x + tv) \\bullet v \\bigr] \\quad \\text{is non-decreasing for each $x,v \\in \\mathbf{R}^n \\sim \\{0\\}$} \\,.\n$$\n\nWhat else do we need to assume on $g$ to ensure the existence of a bounded convex body $C$ such that for each $v \\in \\mathbf{S}$ the exterior normal vector to $C$ at the point $\\partial C \\cap \\{tv : t > 0 \\}$ equals $g(v)$?\n\nEquivalently:\n\nWhat more do we need to assume on $g$ to ensure the existence of a convex positively $1$-homogeneous function $\\phi : \\mathbf{R}^n \\sim \\{0\\} \\to \\mathbf{R} \\sim \\{0\\}$ (i.e. a possibly non-symmetric norm) such that $\\operatorname{grad} \\phi(v) \\in \\{ t g(v) : t > 0 \\}$ for $v \\in \\mathbf{S}$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (g : SphereDiffeomorph n), MonotoneRadialExtension g →\n      ∃ C : Set (E n), IsCompact C ∧ Convex ℝ C ∧ (0 : E n) ∈ interior C ∧\n        HasPrescribedNormals g C",
+  "solution": {
+    "problem_id": "mo-420697",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208263",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:47:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:21Z"
+}

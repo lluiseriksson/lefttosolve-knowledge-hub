@@ -1,0 +1,37 @@
+{
+  "id": "mo-426750",
+  "title": "Arbitrary-dimensional expanders?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/426750",
+  "module": "OMAStatements.S_mo_426750",
+  "file": "statements/mo-426750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Rephrasing expansion (slightly). Consider the following slightly tweaked version of the usual definition of a (spectral) expander graph.\n\n(We write a weighted graph as $(V,\\beta)$, where the weight $\\beta$ is a real-valued function on two-element subsets of $V$. The adjacency operator of a weighted graph is defined in the usual way.)\n\nA weighted graph $\\Gamma=(V,\\beta)$ is an weighted $\\eta$-expander if the ($L^2$-to-$L^2$) operator norm of $\\textrm{Ad}_\\Gamma$ is $\\leq \\eta$.\n\n... or, what is the same, if all the eigenvalues of $\\textrm{Ad}_\\Gamma$ have absolute value of $\\leq \\epsilon$. Or, equivalently, if, for all $f,g:V\\to \\mathbb{C}$,\n$$|\\langle f,\\textrm{Ad}_\\Gamma g\\rangle|\\leq \\eta |f|_2 |g|_2.$$\n\nThe usual definition of expander graph corresponds to this definition as follows: a regular graph $\\Gamma$ of degree $D$ on $N$ vertices is a $\\delta$-expander graph (that is, it has a spectral gap $\\delta$) if, for $\\frac{D}{N-1} K_N$ the complete graph with weight $\\frac{D}{N-1}$ on every edge, the weighted graph $$\\Gamma-\\frac{D}{N-1} K_N$$\nis a weighted $D (1-\\delta)$-expander.\n\n(The weighted version of the definition has several advantages, not the least one being that it …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 0 < d → ∃ δ : ℝ, 0 < δ ∧\n      ∀ (V S : Type) [Fintype V] [Fintype S] [Nonempty S]\n        (K : Complex d V S) (β : S → ℝ) (η : ℝ),\n        K.IsWeightedExpander β η → η ≤ |∑ s, β s| / 2 → K.HasOverlap δ",
+  "solution": {
+    "problem_id": "mo-426750",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/21035#proofs/mo-426750.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:48.771297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:26Z"
+}

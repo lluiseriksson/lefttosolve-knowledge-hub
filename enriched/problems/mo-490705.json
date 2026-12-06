@@ -1,0 +1,37 @@
+{
+  "id": "mo-490705",
+  "title": "On the coverage of permutations by argsort of polynomial evaluations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/490705",
+  "module": "OMAStatements.S_mo_490705",
+  "file": "statements/mo-490705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s = (s_1, s_2, \\ldots, s_N) \\in \\mathbb{R}^N$ be a fixed vector with distinct elements.\n\nWe define the label $l(s) = (l_1, \\ldots, l_N) \\in \\{1, \\ldots, N\\}^N$ as the argsort of $s$, i.e., the permutation such that:\n$$\ns_{l^{-1}(1)} < s_{l^{-1}(2)} < \\cdots < s_{l^{-1}(N)}.\n$$\n\nLet $\\mathcal{P}_0$ be the set of binomial polynomials with zero constant term. That is,\n$$\n\\mathcal{P}_0 := \\left\\{ \\sum_{k=1}^d a_k x^k \\middle|\\; a_k \\in \\{0,1\\},\\ d \\in \\mathbb{N} \\right\\}$$\n\nDefine\n$$\n\\mathcal{P}_s := \\left\\{ \\big(p(s_1), \\ldots, p(s_N)\\big) \\;\\middle|\\; p \\in \\mathcal{P}_0 \\right\\},\n$$\n\nQuestion. For every $N$,\nIs there any sequence $s$ with $N$ elements such that the set\n$$\n\\{ l(y) \\mid y \\in \\mathcal{P}_s \\}\n$$\ncover all permutations of $\\{1, 2, \\dots, N\\}$?",
+  "lean": "theorem main :\n    ∀ N : ℕ, ∃ s : Fin N → ℝ, Function.Injective s ∧\n      ∀ σ : Equiv.Perm (Fin N), ∃ K : Finset ℕ, (∀ k ∈ K, 1 ≤ k) ∧\n        ∀ i j : Fin N, evalP K (s i) < evalP K (s j) ↔ σ i < σ j",
+  "solution": {
+    "problem_id": "mo-490705",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90941",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:38:49.211913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:14Z"
+}

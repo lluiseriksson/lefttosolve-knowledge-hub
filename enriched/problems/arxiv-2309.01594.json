@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.01594",
+  "title": "Lepage Equivalents and the Variational Bicomplex",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.01594",
+  "module": "OMAStatements.S_arxiv_2309_01594",
+  "file": "statements/arxiv-2309.01594.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.01594.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these global vertical tensors may also be used to define global homotopy operators.\n\nWe show how to construct, for a Lagrangian of arbitrary order, a Lepage equivalent satisfying the closure property: that the Lepage equivalent vanishes precisely when the Lagrangian is null. The construction uses a homotopy operator for the horizontal differential of the variational bicomplex. A choice of symmetric linear connection on the manifold of independent variables, and a global homotopy operator constructed using that connection, may then be used to extend any global Lepage equivalent to one satisfying the closure property. In the second part of the paper we investigate the rôle of vertical endomorphisms in constructing such Lepage equivalents. These endomorphisms may be used directly to construct local homotopy operators. Together with a symmetric linear connection they may also be used to construct global vertical tensors, and these define infinitesimal nonholonomic projections which in turn may be used to construct Lepage equivalents. We conjecture that these global vertical tensors may also be used to define global homotopy operators.",
+  "lean": "theorem main : IsHomotopyOnContactGenerators proposedWeight",
+  "solution": {
+    "problem_id": "arxiv-2309.01594",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206805",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:23Z"
+}

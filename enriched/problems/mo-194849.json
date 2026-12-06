@@ -1,0 +1,37 @@
+{
+  "id": "mo-194849",
+  "title": "Invariant generalized sections of dual vector bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/194849",
+  "module": "OMAStatements.S_mo_194849",
+  "file": "statements/mo-194849.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194849.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume X is a real smooth manifold with an action of the real Lie group G. Let E be a G-vector bundle over X. Consider the spaces of generalized sections over X of E, and of E^* (fiberwise dual). My question is: do the spaces of G-invariants of those two spaces have equal dimension?\nOf course one should assume something about the nature of the action of G on X, in particular so that both dimensions are finite. If G acts transitively, an invariant secion is automatically smooth, and this is a correct and easy statement . What if G acts with finitely many orbits which are geometrically reasonable? What if we are in an algebraic variety-algebraic group setting?",
+  "lean": "theorem main :\n    (∀ g h : Multiplicative (ℝ × ℝ), rho (g * h) = (rho g).comp (rho h)) ∧\n    (rho 1 = LinearMap.id) ∧\n    Module.finrank ℝ ↥(invariants rho) ≠\n      Module.finrank ℝ ↥(dualInvariants rho)",
+  "solution": {
+    "problem_id": "mo-194849",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208167",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:23Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.24256",
+  "title": "Gromov-Witten invariants and membrane indices of fivefolds via the topological vertex",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.24256",
+  "module": "OMAStatements.S_arxiv_2603_24256",
+  "file": "statements/arxiv-2603.24256.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.24256.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the existence of almost integer invariants governing the all-genus equivariant Gromov-Witten theory of Calabi-Yau fivefolds with a torus action.\n\nWe conjecture the existence of almost integer invariants governing the all-genus equivariant Gromov-Witten theory of Calabi-Yau fivefolds with a torus action. We prove the conjecture for skeletal, locally anti-diagonal torus actions by establishing a vertex formalism evaluating the Gromov-Witten invariants via the topological vertex of Aganagic, Klemm, Marino and Vafa. We apply the formalism in several examples.",
+  "lean": "theorem main : ∀ {n : ℕ} (parts : Fin n → ℕ) (e a b c d : ℂ)\n    (p q f g : ℤ),\n    (∀ i, 0 < parts i) → e ≠ 0 →\n    ((a = (-1 : ℂ) ^ p * c + (f : ℂ) * e ∧ b = (-1 : ℂ) ^ q * d + (g : ℂ) * e) ∨\n     (a = (-1 : ℂ) ^ p * d + (f : ℂ) * e ∧ b = (-1 : ℂ) ^ q * c + (g : ℂ) * e)) →\n    (∀ i x, x ∈ ({a, b, c, d} : Set ℂ) →\n      sin (π * ((parts i : ℂ) / e * x)) ≠ 0) →\n    edgeFactor parts e a b c d =\n      (-1 : ℂ) ^ ((p + q) * (n : ℤ) + (f + g) * (∑ i, (parts i : ℤ))) *\n        (a * b * c * d) ^ (-(n : ℤ)) / ∏ i, (parts i : ℂ)",
+  "solution": {
+    "problem_id": "arxiv-2603.24256",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18946#proofs/arxiv-2603.24256.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:10:58.418044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-123556",
+  "title": "Expected distance of a random point to the convex hull of N other points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/123556",
+  "module": "OMAStatements.S_mo_123556",
+  "file": "statements/mo-123556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_1, \\cdots, X_N$ be i.i.d. $d$-dimensional random vectors, the exact distribution of $X$ is not very important in my application (as long as it continuous) so pick the one that works best, but ideally multivariate normal. Then let $Y$ be another $d$-dimensional random vector from a distribution that share the same central moments as the first distribution (i.e. the first distribution with shifted mean). Could one then find:\n\n$$E\\left(\\min_{\\alpha_1,\\cdots,\\alpha_N}\\left\\|Y-\\sum_{i=1}^N\\alpha_i X_i\\right\\|\\right)\\quad s.t. \\sum_{i=1}^N \\alpha_i = 1 \\wedge \\alpha_i\\geq 0$$\n\nor maybe bounds on it? Or maybe the probability $P\\left(\\min_{\\alpha_1,\\cdots,\\alpha_N}\\left\\|Y-\\sum_{i=1}^N\\alpha_i X_i\\right\\|=0\\right)$?\n\nEDIT:\n\nActually what's really of interest is the relation between $E\\left(\\min_{a\\in C}\\|Y-a\\|\\right)$ and $E\\left(\\min_{a\\in C}\\|X_0-a\\|\\right)$ where $C=Conv(X_1, \\cdots, X_N)$ and $X_0$ is distributed as $X_i$. Ideally I would like to prove that the first is weakly bigger than the second (my intuition tells me it should be true when the central moments are the same).\n\nRight now I'm thinking along these lines. Let $\\mu_X$ denote the mean of $X_i$, then let …",
+  "lean": "theorem main : ∀ (d N : ℕ), 0 < d → 0 < N →\n    ∀ (cov : Matrix (Fin d) (Fin d) ℝ), cov.PosDef → ∀ shift : Vec d,\n      Integrable (fun X => hullDist X 0) (joint N cov) ∧\n      Integrable (fun X => hullDist X shift) (joint N cov) ∧\n      (∫ X, hullDist X 0 ∂(joint N cov)) ≤ (∫ X, hullDist X shift ∂(joint N cov))",
+  "solution": {
+    "problem_id": "mo-123556",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208299",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:24Z"
+}

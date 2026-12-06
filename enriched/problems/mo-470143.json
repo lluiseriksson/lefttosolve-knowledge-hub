@@ -1,0 +1,36 @@
+{
+  "id": "mo-470143",
+  "title": "Bound from above and from below the probability that a 1-D centered random walk remains at each step inside a square root boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470143",
+  "module": "OMAStatements.S_mo_470143",
+  "file": "statements/mo-470143.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470143.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W_n = \\sum_{i = 1}^{n}X_i$ be a random walk on $\\mathbb{R}$, where the increments $X_i$ are i.i.d., symmetric around the origin ($X\\sim -X$), such that $-1\\leq |X(\\omega)| \\leq 1$ $\\forall\\omega\\in\\Omega$, $\\mathbb{E}(X) = 0$ and $Var(X) = \\mathbb{E}(X^2) = \\sigma^2 = \\frac{1}{2}$.\n\nLet $n\\in\\mathbb{N}$ and $I_n$ be defined as:\n$$\nI_n = \\bigcap_{k = 1}^{n} \\Bigl[\\frac{|W_k|}{\\sqrt{k}} \\leq 1\\Bigr]\n$$\n\nI would like to find a function $g:\\mathbb{N}\\to\\mathbb{R}$ such that $g(n) > 0$ , $\\lim_{n\\to\\infty} g(n) = 0$ and\n$$\nP(I_{n-1})-P(I_n) \\geq g(n)\n$$\nfor all sufficiently large $n \\geq n_0$.\n\nOf course $P(I_{n-1})-P(I_n) \\geq 0$ since $I_n\\subseteq I_{n-1}$, and $\\lim_{n\\to\\infty} P(I_n) = 0$.\n\nThis question is intimately connected with this one: old question.\nAlso, I would like to better understand the connection between random walks on the real line and the brownian motion, since the replies to the other question use a lot this idea.\n\nThe title is referring to the fact that if we're able to bound from above and from below $P(I_n)$ then we can bound from above the expression we're interesting at.\n\nI wonder if there are some famous inequalities I miss while researching similar …",
+  "lean": "theorem main : ∀ (μ : Measure ℝ), IsProbabilityMeasure μ →\n    Measure.map (fun x : ℝ => -x) μ = μ →\n    (∀ᵐ x ∂μ, |x| ≤ 1) →\n    (∫ x, x ∂μ) = 0 →\n    (∫ x, x ^ 2 ∂μ) = 1 / 2 →\n    ∃ (g : ℕ → ℝ) (n₀ : ℕ), Tendsto g atTop (𝓝 0) ∧\n      ∀ n ≥ n₀, 0 < g n ∧ g n ≤ loss μ n",
+  "solution": {
+    "problem_id": "mo-470143",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208156",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:17Z"
+}

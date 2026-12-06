@@ -1,0 +1,36 @@
+{
+  "id": "mo-448862",
+  "title": "Metric on line bundle defined fiberwise",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448862",
+  "module": "OMAStatements.S_mo_448862",
+  "file": "statements/mo-448862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\mathcal{O}_X)$ be an analytic space, and let $L$ be a line bundle on $X$. Intuitively, a metric $||\\cdot||$ is a continuous choice of a metric for each fiber of the line bundle, which is a complex vector space of dimension $1$. The formal definition is as follows:\n\nGiven a line bundle $L$ over $X$, we define a (continuous) metric $||\\cdot||$ on $L$ as being the datum, for any open set $U \\subseteq X$ and any section $s \\in \\Gamma(U,L)$, of a continuous function $||s||_{U}:U\\to \\mathbb{R}^{\\ge 0}$, satisfying the following properties:\n\n(1) For any open set $V \\subseteq U$, $||s||_V$ is the restriction to $V$ of the function $||s||_U$;\n\n(2) For any function $f \\in \\mathcal{O}_X(U)$, $||fs||=|f|\\cdot||s||$;\n\n(3) If $s$ is a local frame on $U$, then $||s||$ doesn’t vanish at any point of $U$.\n\nWe would expect, by our intuition, that $||\\cdot||$ induces a metric on each fiber $L\\mid_x=L_x\\otimes_{\\mathcal{O}_{X,x}} \\mathfrak{m}_x$. Using (1), it is easy to see that $||\\cdot||$ induces a metric on the stalk $L_x$. However, it is not clear to me if this metric is also well-defined on the fibers. For example, let $[(s,U)]_x\\in L_x$ be such that it is zero in $L\\mid_x$. I cannot …",
+  "lean": "theorem main : ∀ (A M : Type*) [CommRing A] [Algebra ℂ A] [IsLocalRing A]\n    [AddCommGroup M] [Module A M] (ev : A →ₐ[ℂ] ℂ),\n    (∀ a, ev a = 0 ↔ a ∈ IsLocalRing.maximalIdeal A) →\n    ∀ (e : A ≃ₗ[A] M) (N : M → ℝ),\n      (∀ a m, N (a • m) = ‖ev a‖ * N m) → 0 < N (e 1) →\n      (∃! F : ℂ → ℝ, FiberNorm F ∧ ∀ m, F (ev (e.symm m)) = N m) ∧\n      (∀ m, N m = 0 ↔ ev (e.symm m) = 0)",
+  "solution": {
+    "problem_id": "mo-448862",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20842#proofs/mo-448862.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:45.046093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:27Z"
+}

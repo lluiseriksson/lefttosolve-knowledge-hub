@@ -1,0 +1,37 @@
+{
+  "id": "mo-366542",
+  "title": "A stronger Cauchy-Schwarz in infinite dimensional Hilbert spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366542",
+  "module": "OMAStatements.S_mo_366542",
+  "file": "statements/mo-366542.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this MSE and question and this MO question, stronger variants of the classical Cauchy-Schwarz inequality have been suggested in finite dimensional spaces. Can we find similar results for infinite dimensional Hilbert spaces such as $L^2$?",
+  "lean": "theorem main : ∀ (𝕜 : Type*) [RCLike 𝕜]\r\n    (E : Type*) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]\r\n    (x y : E), y ≠ 0 →\r\n    let gap := ‖(inner 𝕜 y x) • y - (inner 𝕜 y y) • x‖ ^ 2 / ‖y‖ ^ 2\r\n    ‖inner 𝕜 y x‖ ^ 2 + gap = ‖y‖ ^ 2 * ‖x‖ ^ 2 ∧\r\n      0 ≤ gap ∧ (0 < gap ↔ ¬ ∃ c : 𝕜, x = c • y)",
+  "solution": {
+    "problem_id": "mo-366542",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163925",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-75395",
+  "title": "Upper bound on the number of shortest vectors in a lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/75395",
+  "module": "OMAStatements.S_mo_75395",
+  "file": "statements/mo-75395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-75395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Lattice $L$ (e.g. by its Gram-Matrix or via a basis) I would like to know whether there is an upper bound on the number of shortest vectors in $L$. Available information on $L$ includes dimension, rank as well as an upper and a lower bound on the minimum of $L$.\n\nThe question arises in the following context: The group of automorphisms of $L$ ($Aut(L)$) acts on the set of shortest vectors of $L$ and an upper bound on the cardinality of this set would yield some information on which stabilizers are to be expected.",
+  "lean": "theorem main : ∀ (n : ℕ) (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (L : Submodule ℤ E) (b : Module.Basis (Fin n) ℤ L),\n    let S := {x : L // x ≠ 0 ∧ ∀ y : L, y ≠ 0 → ‖(x : E)‖ ≤ ‖(y : E)‖}\n    Finite S ∧ Nat.card S ≤ 2 * (2 ^ n - 1)",
+  "solution": {
+    "problem_id": "mo-75395",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208241",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:31Z"
+}

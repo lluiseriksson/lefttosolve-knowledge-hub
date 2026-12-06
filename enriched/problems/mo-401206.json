@@ -1,0 +1,36 @@
+{
+  "id": "mo-401206",
+  "title": "Extension of morphism to its projective closure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401206",
+  "module": "OMAStatements.S_mo_401206",
+  "file": "statements/mo-401206.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an affine variety and $Y$ be a projective variety over a field $k$ and $\\phi: X \\to Y$ is a morphism between varieties. Let $\\bar{X}$ be the projective closure of $X$ ($\\bar{X}$ is obtained as follows: if $X \\subset \\mathbb{A}^n$, embed $X$ in $\\mathbb{P}^n$, then $\\bar{X}$ is closure of $X$ in $\\mathbb{P}^n$). Then is it always possible to extend $\\phi$ from $\\bar{X} \\to Y$.\n\nI think we can extend $\\phi$ by homogenizing the polynomials defining $\\phi$. But I cannot show whether the points of infinity of $X$ are zeros of homogenization of $\\phi$. I think projective closure of an affine variety has some universal property via this, any such morphism to projective variety has the unique extension (like compactification of a topological space). We can assume the underlying field is algebraically closed. May be I am completety wrong. Please explain this.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [IsAlgClosed K] (n m : ℕ)\n      (X : Set (Affine K n)) (Y : Set (Proj K m)) (f : Affine K n → Proj K m),\n      affineVariety X → projectiveVariety Y → Set.MapsTo f X Y → affineRegularOn X f →\n      ∃ F : Proj K n → Proj K m, Set.MapsTo F (projectiveClosure X) Y ∧\n        projectiveRegularOn (projectiveClosure X) F ∧ ∀ x ∈ X, F (chart x) = f x",
+  "solution": {
+    "problem_id": "mo-401206",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/20840#proofs/mo-401206.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:43.361555+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:28Z"
+}

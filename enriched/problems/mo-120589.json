@@ -1,0 +1,36 @@
+{
+  "id": "mo-120589",
+  "title": "Power free values of reducible polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/120589",
+  "module": "OMAStatements.S_mo_120589",
+  "file": "statements/mo-120589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Browning in this paper proves that if $f \\in \\mathbb{Z}[x]$ is an irreducible polynomial of degree $d \\geq 3$ and $k$ is an integer $\\geq 3d/4 + 1/4$, then we have $$\\#\\{n \\in \\mathbb{Z} \\cap [1, X] : f(n) \\text{ is $k$-free}\\}\\sim C_{1}(k, f)X$$ as $X \\rightarrow \\infty$ where $$C_{1}(k, f) = \\prod_{p}\\left(1 - \\frac{\\varrho(p^{k})}{p^{k}}\\right)$$\nand $\\varrho_{f}(n) = \\#\\{a \\pmod{n}: f(a) \\equiv 0 \\pmod{n}\\}$. Is there anywhere that gives a similar asymptotic for the case when $f$ is reducible?",
+  "lean": "theorem main :\n    ∀ f g : ℤ[X], Irreducible f → Irreducible g → ¬ Associated f g →\n      {p : ℕ | p.Prime ∧ ∃ n : ℤ, (p : ℤ) ∣ f.eval n ∧ (p : ℤ) ∣ g.eval n}.Finite",
+  "solution": {
+    "problem_id": "mo-120589",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208179",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:13Z"
+}

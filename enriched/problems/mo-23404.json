@@ -1,0 +1,36 @@
+{
+  "id": "mo-23404",
+  "title": "Expected distance between two points with missing coordinates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/23404",
+  "module": "OMAStatements.S_mo_23404",
+  "file": "statements/mo-23404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-23404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the expected distance between two points when one of the points has some unknown (or missing) coordinate values?\n\nThe two points are in the same finite dimensional real space. Assume that the probability density function that describes the missing coordinates varies uniformly between $[-1,1]$.\n\nHere is an Adobe PDF file showing the solution for a point that has either one or two unknown coordinate values. I would appreciate any information leading to a solution for the general case of $m$ missing coordinates, or useful lower and upper bounds for the expected distance between these two points.",
+  "lean": "theorem main : ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {k m : ℕ} (known : Fin k → ℝ) (target : Fin m → ℝ) (U : Ω → Fin m → ℝ),\n    (∀ i, MeasurePreserving (fun w => U w i) μ uniform) →\n    ‖differences known target 0‖ ≤ (∫ w, ‖differences known target (U w)‖ ∂μ) ∧\n      (∫ w, ‖differences known target (U w)‖ ∂μ) ≤\n        Real.sqrt (‖differences known target 0‖ ^ 2 + (m : ℝ) / 3)",
+  "solution": {
+    "problem_id": "mo-23404",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21065#proofs/mo-23404.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:52.024003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-449997",
+  "title": "Regarding rigid graphs in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449997",
+  "module": "OMAStatements.S_mo_449997",
+  "file": "statements/mo-449997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Quoting from the book (page 272) Graphs and Geometry by Lovasz, we have the following theorems regarding the characterization of rigid graphs in the pane.\n\nTheorem 1: A graph $G$ is rigid in the plane if and only if for every decomposition $G=G_1\\cup\\cdots \\cup G_k$ into the union of graphs with at least one edge, we have $$\\sum_i (2|V(G_i)|-3)\\geq 2n-3,$$ where $V(G_i)$ denotes the set of vertices of $G_i$ and $n$ is the number of vertices of $G$.\n\nTheorem 2: Let $G$ be a multigraph on $n$ nodes. $G$ contains $k$ edge-disjoint spanning trees of $G$ if and only if for every partition $\\mathcal{P}$ of $V(G)$, the number of edges connecting different classes is at least $k(|\\mathcal{P}|-1)$.\n\nIt is stated (without proof) in the book that we have the following corollary of the above theorems.\n\nCorollary: A graph is rigid in the plane if and only if every graph obtained by doubling an edge of $G$ contains two edge disjoint spanning trees.\n\nI would like to know how the Corollary follows from Theorem 1 and Theorem 2. May be this is easy but I am unable to see how. Any help will be appreciated.",
+  "lean": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    IsRigidInPlane G ↔ ∀ e ∈ G.edgeSet, HasTwoEdgeDisjointSpanningTrees (doubled G e)",
+  "solution": {
+    "problem_id": "mo-449997",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208238",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:15Z"
+}

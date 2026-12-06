@@ -1,0 +1,36 @@
+{
+  "id": "mo-194343",
+  "title": "Prime factors of $\\sum_{i\\in I} \\zeta_p^i$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/194343",
+  "module": "OMAStatements.S_mo_194343",
+  "file": "statements/mo-194343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a rational prime $p>3$, denote by $\\zeta$ a fixed primitive root of unity of degree $p$, and let ${\\mathbb K}={\\mathbb Q}(\\zeta)$ be the $p$th cyclotomic field. Consider the set of all non-zero elements of $\\mathbb K$ of the form $a_0+a_1\\zeta+\\dotsb+a_{p-2}\\zeta^{p-2}$ with $a_0,\\dotsc,a_{p-2}\\in\\{0,1\\}$. There are finitely many such elements; hence, the set of all their (ideal) prime divisors is finite, too. Can anything intelligent be said about this set? Say, what are the rational primes lying below these ideal primes?\n\nThanks in advance for any insights!",
+  "lean": "theorem main : ∀ (p : ℕ), p.Prime → 3 < p →\n    ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {p} ℚ K]\n      (z : 𝓞 K), IsPrimitiveRoot z p →\n      (∀ l : ℕ, l.Prime → (Occurs (p := p) z l ↔ l ∣ normProduct (p := p) z)) ∧\n        ¬ Occurs (p := p) z p",
+  "solution": {
+    "problem_id": "mo-194343",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208216",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:07Z"
+}

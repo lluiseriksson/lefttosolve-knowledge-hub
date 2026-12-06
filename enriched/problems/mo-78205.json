@@ -1,0 +1,37 @@
+{
+  "id": "mo-78205",
+  "title": "Is there an ellipsoid with given outer normals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/78205",
+  "module": "OMAStatements.S_mo_78205",
+  "file": "statements/mo-78205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Pick two points $(x,0)$ and $(0,y)$ (say $x>0$ and $y>0$). Pick a unit vector $u = (u_1,u_2)$, $v = (v_1, v_2)$, and attach one to each of the points. Provided $u$ and $v$ are \"nice\" ($v$ needs to lie \"between\" $(u_1,u_2)$ and $(-u_1,u_2)$ in the appropriate sense -- in their convex hull if $u_2 > 0$, outside of it if $u_2 < 0$, and $v_1 > 0$ if $u_2 = 0$), there exists a unique ellipse with major axes parallel to the coordinate axes, passing through the two points, and with the unit vectors as its unit outer normals. (I think.)\n\nIs there a generalization of this statement to higher dimensions?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (x : Fin (n + 1) → ℝ) (u : Fin (n + 1) → Fin (n + 1) → ℝ),\n      (∀ i, 0 < x i) → (∀ i, ∑ j, u i j ^ 2 = 1) →\n      ((∃ a c t : Fin (n + 1) → ℝ, ∃ r : ℝ, 0 < r ∧\n        (∀ j, 0 < a j) ∧\n        ∀ i, 0 < t i ∧ (∑ j, a j * (axis x i j - c j) ^ 2) = r ∧\n          ∀ j, a j * (axis x i j - c j) = t i * u i j) ↔\n      ∃ a b t : Fin (n + 1) → ℝ, ∃ s : ℝ,\n        (∀ j, 0 < a j) ∧\n        ∀ i, 0 < t i ∧ a i * x i ^ 2 + 2 * b i * x i = s ∧\n          ∀ j, a j * axis x i j + b j = t i * u i j)",
+  "solution": {
+    "problem_id": "mo-78205",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208096",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:44:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:31Z"
+}

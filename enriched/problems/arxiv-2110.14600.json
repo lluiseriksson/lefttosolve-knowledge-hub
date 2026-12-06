@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2110.14600",
+  "title": "Folded quantum integrable models and deformed W-algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2110.14600",
+  "module": "OMAStatements.S_arxiv_2110_14600",
+  "file": "statements/arxiv-2110.14600.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2110.14600.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture, and verify in a number of cases, that the spaces of states of the folded integrable model can be identified with finite-dimensional representations of $U_q({}^L\\hat{\\mathfrak g})$, where $^L\\hat{\\mathfrak g}$ is the (twisted) affine Kac-Moody algebra Langlands dual to $\\hat{\\mathfrak g}$.\n\nWe propose a novel quantum integrable model for every non-simply laced simple Lie algebra ${\\mathfrak g}$, which we call the folded integrable model. Its spectra correspond to solutions of the Bethe Ansatz equations obtained by folding the Bethe Ansatz equations of the standard integrable model associated to the quantum affine algebra $U_q(\\hat{\\mathfrak g'})$ of the simply-laced Lie algebra ${\\mathfrak g}'$ corresponding to ${\\mathfrak g}$. Our construction is motivated by the analysis of the second classical limit of the deformed ${\\mathcal W}$-algebra of ${\\mathfrak g}$, which we interpret as a \"folding\" of the Grothendieck ring of finite-dimensional representations of $U_q(\\hat{\\mathfrak g'})$. We conjecture, and verify in a number of cases, that the spaces of states of the folded integrable model can be identified with finite-dimensional representations of $U_q({}^L\\hat{\\mathfrak g})$, where $^L\\hat{\\mathfrak g}$ is the (twisted) affine Kac-Moody algebra Langlands dual to $\\hat{\\mathfrak g}$. We discuss the analogous …",
+  "lean": "theorem main : ∀ {V : Type} [Fintype V] (σ : Equiv.Perm V),\n    (orderOf σ = 2 ∨ orderOf σ = 3) →\n    ∃ e : (Quotient (orbitSetoid σ) → ℤ) ≃+ invariantWeights σ,\n      ∀ w i, (e w : V → ℤ) i = w (Quotient.mk (orbitSetoid σ) i)",
+  "solution": {
+    "problem_id": "arxiv-2110.14600",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18873#proofs/arxiv-2110.14600.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:10:37.834925+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:52:20Z"
+}
