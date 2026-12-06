@@ -1,0 +1,37 @@
+{
+  "id": "mo-203891",
+  "title": "Do J-holomorphic curves \"very nearly\" fail to be an immersion near the bubbling points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203891",
+  "module": "OMAStatements.S_mo_203891",
+  "file": "statements/mo-203891.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203891.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u_{t}: \\mathbb{P}^1 \\longrightarrow \\mathbb{P}^2$ be a family \nof degree $2$ maps defined (for $t$ small and non zero) by \n$$u_t([X,Y]) := [X^2, t Y^2, XY].$$ \nNote that as $t$ goes to zero, $u_t$ converges outside $p:= [0,1]$ \nto the degree one map $v_1$ given by\n$$ v_1([X,Y]):= [X,0,Y].$$ \nNote that the map $u_t$ is an immersion for all $t \\neq 0$. \n\n$\\textbf{Question:}$ Suppose $p_{s} :=[s,1]$ is a point close to $p = [0,1]$ \n(i.e. $s$ is small). Is it correct to say that for small \n$t$ and $s$, the map $u_t$ $\\textbf{very nearly}$ fails to be an immersion at \n$p_s$? \nThe word ''very nearly'' is to be made sense in some appropriate \nmetric. \n\nMy reason for asking this question is as follows. Suppose we denote the coordinates in $\\mathbb{P}^2$ by $[x,y,z]$. The sequence of maps $u_t$ \nhas the image defined by the curve \n$$ xy -t z=0.$$ \nNaively we expect a pair of straight lines in the limit as $t$ goes to \nzero. This idea can be made very precise using the idea of Gromov Convergence \n(as explained in the book \"J-Holomorphic Curves and Symplectic Topology\" by \nMcDuff and Salamon). \n\nThe precise statement is that the limit of the curves $u_t$ converges to \na stable map whose …",
+  "lean": "theorem main : ∀ s t : ℂ, ‖s‖ ≤ 1 → ‖t‖ ≤ 1 → t ≠ 0 →\n  (1/9 : ℝ) ≤ stretch (fun w => w^2) (fun _ => t) id s",
+  "solution": {
+    "problem_id": "mo-203891",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205240",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:32:05.992493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:26Z"
+}

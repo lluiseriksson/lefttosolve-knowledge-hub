@@ -1,0 +1,36 @@
+{
+  "id": "mo-73157",
+  "title": "Examples when Chirikov's Resonance Overlap Criterion fails to predict the onset of Chaos",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/73157",
+  "module": "OMAStatements.S_mo_73157",
+  "file": "statements/mo-73157.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a Hamiltonian system Chirikov's resonance overlap criterion approximately predicts the onset of chaotic behavior. In a system where resonances overlap, the strengths of the resonances and their frequency differences can be used to approximate diffusion coefficients. The overlap criterion is easy to estimate and so often used to gain intuition on physical systems. \n\nI was surprised to hear that there are dynamical systems that appear to satisfy a resonance overlap criterion but do not exhibit chaotic behavior. \n\nAre there simple clear examples of such systems? I am curious as to what types of systems these might be --- it would be handy if I could show that any particular system is not likely to be in this class.\n\nI posted on math.se a few days ago but unfortunately have no responses.",
+  "lean": "theorem main : ∀ A : ℝ, 1 < A →\n    ({p : ℝ | p^2 = 1} = {(-1 : ℝ), 1}) ∧\n    (1 < width A (-1) ∧ 1 < width A 1) ∧\n    (energy A 0 0 0 > 0 ∧ energy A 0 Real.pi 0 < 0) ∧\n    ∀ q p : ℝ → ℝ, Orbit A q p →\n      (∀ t, energy A t (q t) (p t) = energy A 0 (q 0) (p 0)) ∧\n      ¬ ∃ n m : ℕ, let T := 2 * Real.pi; energy A 0 (q (n*T)) (p (n*T)) > 0 ∧ energy A 0 (q (m*T)) (p (m*T)) < 0",
+  "solution": {
+    "problem_id": "mo-73157",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-73157.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:50.101195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:42Z"
+}

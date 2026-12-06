@@ -1,0 +1,37 @@
+{
+  "id": "mo-360395",
+  "title": "Extension Sobolev functions across of lower dimensional subset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360395",
+  "module": "OMAStatements.S_mo_360395",
+  "file": "statements/mo-360395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question may be well-known to experts, but I am trying to get myself a rigorous proof. Consider open set $\\Omega=B^n_1(0)\\setminus B_1^k(0)$ in $\\mathbb{R}^n$. If function $u$ is in $H^1(\\Omega)$, can we make it in $H^1(B_1^n(0))$ by arbitrarily adding value on $B_1^k(0)$. I think this problem can be similarly stated in a more general setting instead of balls.\n\nWhat I have tried: take any $f\\in C_c^\\infty(B_1^n)$ and define a cutoff function $\\varphi_\\epsilon$ that is 1 when distance r from $B_1^k$ is bigger than $\\epsilon$ and decreasing in the $\\epsilon$-neighborhood with derivative smaller than $1/\\epsilon$, then\n$$-\\int_{B^n_1} (\\varphi_\\epsilon f)_iu=\\int_{B^n_1}(\\varphi_\\epsilon f)u_i.$$\nThen I want to use the DCT to take the limit as $\\epsilon\\rightarrow 0$\n\nTwo questions: (1) On the RHS: it seems that we need $u_i$ is bounded, but we don't have this. Maybe we can use that $\\int_\\Omega u_i^2$ is bounded, $u_i$ is integrable by holder inequality? However, it is not even defined on $B_1^k$, can we just assume it is defined because we are using integration here?\n\n(2) The LHS becomes $-\\int_{B_1^n}(\\varphi_\\epsilon)_ifu-\\int_{B^n_1}\\varphi_\\epsilon f_iu$. In terms of the …",
+  "lean": "theorem main : ∀ u, H1 slit u → ∃ v, H1 disk v ∧ EqOn v u slit",
+  "solution": {
+    "problem_id": "mo-360395",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205615",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:32:11.547044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-420681",
+  "title": "When is a Borel isomorphism $f: X \\to \\mathbb{R}$ continuous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420681",
+  "module": "OMAStatements.S_mo_420681",
+  "file": "statements/mo-420681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider standard Borel space $X$ such that there exists a Borel isomorphism $f:X\\to \\mathbb{R}$. Under what conditions on $X$ are we ensured that there exists a continuous Borel isomorphism $f:X\\to \\mathbb{R}$?\n\nFor instance, if $X$ is a Polish group, then any Borel homomorphism from $X$ to a separable metric space is continuous. (See Wikipedia.) However, is there some way to ensure that there exists a Borel isomorphism $f:X \\to \\mathbb{R}$ which is also a group homomorphism?\n\nA trivial example would be to consider $X = (\\mathbb{R}, +)$. Are there any less stringent assumptions on $X$ such that such a continuous $f$ exists? Or are there perhaps some examples of such $X$?\n\nI've found the related question A question about pushforward measures and continuous Borel isomorphisms, but it's not clear to me how Akin's paper Good measures on Cantor spaces referenced in Taras Banakh's answer relates to this question.",
+  "lean": "theorem main : ∀ (s : ℕ → Set ℝ), (∀ i, MeasurableSet (s i)) →\n  Pairwise (fun i j => Disjoint (s i) (s j)) → (⋃ i, s i) = univ →\n  ∃ e : (Σ i, s i) ≃ᵐ ℝ, Continuous e",
+  "solution": {
+    "problem_id": "mo-420681",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17583#proofs/mo-420681.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:24:06.263558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:35Z"
+}

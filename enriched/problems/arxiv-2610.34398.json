@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.34398",
+  "title": "Lifting $τ$-exceptional sequences",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.34398",
+  "module": "OMAStatements.S_arxiv_2610_34398",
+  "file": "statements/arxiv-2610.34398.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.34398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture connections with known bijections for representations of quivers over local algebras and for Nakayama algebras.\n\nWe study the behaviour of $τ$-exceptional sequences under passage from a finite-dimensional algebra $Λ$ to a factor algebra $Λ/I$. Assuming that $Λ$ is $τ$-tilting finite and that $I\\subseteq \\operatorname{rad}Λ$, we construct, for every $r$ less than or equal to the number of simple $Λ$-modules, an injective map from the $τ$-exceptional sequences of length $r$ over $Λ/I$ to those over $Λ$. The construction is recursive and is based on lifting indecomposable $τ$-rigid modules and comparing their associated $τ$-perpendicular categories. At each stage, we construct a right exact functor between the relevant $τ$-perpendicular categories which, after identifying them with module categories, is naturally isomorphic to extension of scalars along a quotient $Γ\\toΓ/J$, where $J\\subseteq \\operatorname{rad}Γ$. These functors send each lifted term to an object in the additive closure of the corresponding original term. Finally, we conjecture connections with known bijections for representations of quivers over local algebras and for Nakayama algebras.",
+  "lean": "theorem main :\n    ∀ (k R : Type u) [Field k] [Ring R] [Algebra k R] [Module.Finite k R]\n    (T T₀ : ModuleCat.{u} R)\n    (_ : Module.Finite k ((ModuleCat.restrictScalars (algebraMap k R)).obj T))\n    (g : ModuleCat.of R R ⟶ T₀) (hg : IsLeftApprox (Add T) g),\n    IsLeftApprox (Gen T) g",
+  "solution": {
+    "problem_id": "arxiv-2610.34398",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205282",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:49.706413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:44Z"
+}

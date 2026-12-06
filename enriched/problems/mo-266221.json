@@ -1,0 +1,36 @@
+{
+  "id": "mo-266221",
+  "title": "Weak convergence of sum of log normal random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266221",
+  "module": "OMAStatements.S_mo_266221",
+  "file": "statements/mo-266221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S_t$ be the Geometric Brownian Motion, we know that \n $$dS_t=rS_tdt+\\sigma S_tdW_t, t\\in [0,T], S_0>0, r>0,\\sigma>0$$\nand the distribution of $S_t$ is known explicitly. Please see the link above for the density function of $S_t$. Let $h(.)$ be a bounded continuous function (as nice as you want), and consider the discretely monitored $S_{t_1},S_{t_2},\\ldots, S_{t_n}$ with log-normal distribution of $S_t$.\nAssume that we have \n$$S^{k}_{t_i}\\Longrightarrow S_{t_i},\\quad\\text{weakly as}\\quad k\\to\\infty,$$\nwhere $S_{t_i}$ is log-normally distributed.\n\nMy question here : Do we have the following weak convergence\n$$\n\\displaystyle\\sum_{i=1}^{n}h(S^{k}_{t_i})\n\\Longrightarrow \\displaystyle\\sum_{i=1}^{n}h(S_{t_i}),\\quad\\text{as}\\quad k\\to\\infty?\n$$\nIn other words, do we have \n$$(S_{t_1}^k,\\ldots,S_{t_n}^k)\\Longrightarrow (S_{t_1},\\ldots,S_{t_n}) \\quad\\text{as}\\quad k\\to\\infty?$$\nWe note the above is not true in general but I am not sure for the log-normal random variable case. It would be nice if some one could give me some ideas or hints. Thank you so much for your time. I truly appreciate it.",
+  "lean": "theorem main :\n    (∀ i, sample.map (coupled i) = sample.map (monitored i)) ∧\n    (∃ h : C(ℝ, ℝ), (∀ x, 0 ≤ h x ∧ h x ≤ 1) ∧\n      sample.map (fun z => h (coupled false z) + h (coupled true z)) ≠\n      sample.map (fun z => h (monitored false z) + h (monitored true z)))",
+  "solution": {
+    "problem_id": "mo-266221",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205683",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:32:09.00644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:22Z"
+}

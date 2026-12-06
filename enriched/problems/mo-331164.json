@@ -1,0 +1,36 @@
+{
+  "id": "mo-331164",
+  "title": "Geometric obstruction for local existance of Killing fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331164",
+  "module": "OMAStatements.S_mo_331164",
+  "file": "statements/mo-331164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,\\langle\\cdot,\\cdot\\rangle)$ be a pseudo-Riemannian manifold and $\\nabla$ its Levi-Civita connection. If one defines the connection $\\overline{\\nabla}$ in $TM\\oplus {\\rm End}(TM)$ by $$\\overline{\\nabla}_X(Y,F) = (\\nabla_XY- F(X), \\nabla_XF - R(X,Y)),$$then for any Killing field $\\xi$ on $M$, we have that $(\\xi, \\nabla\\xi)$ is a $\\overline{\\nabla}$-parallel section of $TM\\oplus {\\rm End}(TM)$, and in particular this gives a proof that if $M$ is connected, then a Killing field is determined by its $1$-jet at any point (this is actually an exercise in Moroianu's Lectures in Kähler Geometry). \n\nMy question is not about this. Flatness of $\\overline{\\nabla}$ would imply that given any $x \\in M$ and $v \\in T_pM$, there is a $\\overline{\\nabla}$-parallel section in a neighborhood of $x$ that realizes $v$. Motivated by that, I would like to compute the curvature $\\overline{R}(X,Y)(Z,F)$. It has two components. The vector component vanishes (by a straightforward application of Bianchi's identity), while I get $$\\begin{align*}\n & R(X,Y)F - \\nabla_{X}R(Y,Z) + \\nabla_{Y}R(X,Z) - R(X,\\nabla_{Y}Z) \\\\ &\\hspace{3cm} + R(Y,\\nabla_{X}Z) + R(X,F(Y)) - R(Y,F(X)) + R([X,Y],Z)\n \\end{align*}$$for …",
+  "lean": "theorem main : ∀ (D : V →+ EndV V) (br : V → V → V),\n (∀ x y, br x y = D x y - D y x) →\n (∀ x y z, R D br x y z + R D br y z x + R D br z x y = 0) →\n (∀ x y z, dR D br x y z - dR D br y x z + dR D br z x y = 0) →\n ∀ x y z (F : EndV V),\n barD D br x (barD D br y (z,F)) - barD D br y (barD D br x (z,F)) - barD D br (br x y) (z,F) =\n (0, dR D br z x y + comm (R D br x y) F + R D br x (F y) - R D br y (F x))",
+  "solution": {
+    "problem_id": "mo-331164",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205613",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:32:05.512538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:20Z"
+}

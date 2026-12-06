@@ -1,0 +1,36 @@
+{
+  "id": "mo-293366",
+  "title": "Modules of algebras with idempotents and the Stone-von Neumann theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293366",
+  "module": "OMAStatements.S_mo_293366",
+  "file": "statements/mo-293366.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Stone-von Neumann theorem tells us that all unitary irreducible representations of the integrated/exponentiated/Weyl form of the canonical commutation relations (CCR) algebra in finite dimensions are unitarily equivalent. (More generally, one may think of unitary irreducible central representations of the finite-dimensional Heisenberg group, that is, the ones where the center acts by a non-zero non-trivial scalar.)\n\nFor the sake of simplicity consider the one-dimensional case, i.e. $2\\cdot 1$ parameters. See below for the definitions.\n\nThere are various proofs of this unicity result but von Neumann gave a clever argument by noticing that the linear combination\n$$\nP_{\\varphi}=\\int\\mathrm{d}\\sigma\\,\\mathrm{d}\\tau\\, \\varphi(\\sigma,\\tau)S(\\sigma,\\tau)\\,,\\quad \\varphi(\\sigma,\\tau)=\\frac{1}{2\\pi}e^{-\\frac{\\sigma^2+\\tau^2}{4}}\\,,\\quad \\sigma\\,,\\tau \\in\\mathbb{R}\\,,\n$$ is a self-adjoint projection operator in any representation of the integrated CCR algebra. (In fact, it satisfies more: $P_\\varphi S(\\sigma,\\tau)P_\\varphi=e^{-\\frac{\\sigma^2+\\tau^2}{4}}P_\\varphi$, giving you projection for $\\sigma=\\tau=0$.) Irreducibility requires $P_\\varphi$ to be a rank-one projection. Then, …",
+  "lean": "theorem main :\n    ∀ {k A M N : Type*} [Field k] [Ring A] [Algebra k A]\n      [AddCommGroup M] [Module A M] [Module k M] [IsScalarTower k A M]\n      [AddCommGroup N] [Module A N] [Module k N] [IsScalarTower k A N]\n      [Nontrivial M] [Nontrivial N]\n      [IsSimpleModule A M] [IsSimpleModule A N],\n      ∀ (e : A), e * e = e →\n      (∀ a : A, ∃ c : k, e * a * e = algebraMap k A c * e) →\n      (∃ m : M, e • m ≠ 0) → (∃ n : N, e • n ≠ 0) →\n      Nonempty (M ≃ₗ[A] N)",
+  "solution": {
+    "problem_id": "mo-293366",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:24.180644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:16Z"
+}

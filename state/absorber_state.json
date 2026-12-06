@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 296,
-  "last_cycle_utc": "2026-12-06T09:27:31Z",
-  "last_total_solved": 42095,
+  "cycles_run": 297,
+  "last_cycle_utc": "2026-12-06T09:39:21Z",
+  "last_total_solved": 42110,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 12171,
+    "pending": 12180,
     "misstated": 1926,
     "known": 8127,
     "warmup": 82,
-    "step": 16696
+    "step": 16702
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -14887,6 +14887,7 @@
     "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H2",
     "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H3",
     "OeisA247824.conjecture_2.R2.H4.R1.H2",
+    "OeisA247824.conjecture_2.R2.H4.R2.H1",
     "OeisA247824.conjecture_2.R2.H4.R2.H3",
     "OeisA247824.conjecture_2.R2.H4.R2.H4",
     "OeisA248123.conjecture",
@@ -15923,6 +15924,7 @@
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R1.H1.R1.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R1.H1.R2.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R1.H2",
+    "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R1.H2.R2.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R2.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R3.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R3.H2",
@@ -19481,6 +19483,7 @@
     "mo-194805",
     "mo-194842",
     "mo-194847",
+    "mo-194860",
     "mo-194868",
     "mo-194878",
     "mo-194894",
@@ -19672,6 +19675,7 @@
     "mo-203799",
     "mo-203833",
     "mo-203840",
+    "mo-203891",
     "mo-203958",
     "mo-203964",
     "mo-203975",
@@ -21036,6 +21040,7 @@
     "mo-26615",
     "mo-266203",
     "mo-266207",
+    "mo-266221",
     "mo-266235",
     "mo-266237",
     "mo-266356",
@@ -21166,6 +21171,7 @@
     "mo-271255",
     "mo-271262",
     "mo-271267",
+    "mo-271268",
     "mo-271281",
     "mo-271310",
     "mo-271382",
@@ -22582,6 +22588,7 @@
     "mo-32985",
     "mo-329900",
     "mo-329929",
+    "mo-329997",
     "mo-330018",
     "mo-330037",
     "mo-330082",
@@ -22618,6 +22625,7 @@
     "mo-331060.R1.H1",
     "mo-331096",
     "mo-331156",
+    "mo-331164",
     "mo-331165",
     "mo-331175",
     "mo-331201",
@@ -23435,6 +23443,7 @@
     "mo-360317",
     "mo-360350",
     "mo-360388",
+    "mo-360395",
     "mo-360434",
     "mo-360441",
     "mo-360481",
@@ -23969,12 +23978,14 @@
     "mo-37923",
     "mo-379251",
     "mo-379382",
+    "mo-379487",
     "mo-379512",
     "mo-379520",
     "mo-379540",
     "mo-379558",
     "mo-379702",
     "mo-379712",
+    "mo-379804",
     "mo-379975",
     "mo-380035",
     "mo-380103",
@@ -34044,6 +34055,7 @@
     "oeis-a225114",
     "oeis-a225127",
     "oeis-a225128",
+    "oeis-a225128.R1.H1",
     "oeis-a225128.R1.H2",
     "oeis-a225129",
     "oeis-a225130",
@@ -38407,6 +38419,7 @@
     "oeis-a308726",
     "oeis-a308727",
     "oeis-a308728",
+    "oeis-a308728.R1.H2",
     "oeis-a308733",
     "oeis-a308750",
     "oeis-a308758",
@@ -39518,6 +39531,7 @@
     "oeis-a338042",
     "oeis-a338043",
     "oeis-a338059",
+    "oeis-a338059.R1.H2",
     "oeis-a338059.R2.H2",
     "oeis-a338075",
     "oeis-a338076",
@@ -39765,6 +39779,7 @@
     "oeis-a345051",
     "oeis-a345053",
     "oeis-a345079",
+    "oeis-a345079.R1.H3",
     "oeis-a345096",
     "oeis-a345128",
     "oeis-a345135",
@@ -42280,21 +42295,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 197,
-      "utc": "2026-12-05T10:35:18Z",
-      "total_solved": 38382,
-      "new_absorbed": 23,
-      "enriched_now": 36,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 9871,
-        "misstated": 1918,
-        "known": 7950,
-        "warmup": 82,
-        "step": 15868
-      }
-    },
-    {
       "cycle": 198,
       "utc": "2026-12-05T10:46:18Z",
       "total_solved": 38428,
@@ -43777,6 +43777,21 @@
         "known": 8127,
         "warmup": 82,
         "step": 16696
+      }
+    },
+    {
+      "cycle": 297,
+      "utc": "2026-12-06T09:39:21Z",
+      "total_solved": 42110,
+      "new_absorbed": 15,
+      "enriched_now": 30,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 12180,
+        "misstated": 1926,
+        "known": 8127,
+        "warmup": 82,
+        "step": 16702
       }
     }
   ]

@@ -1,0 +1,36 @@
+{
+  "id": "mo-90573",
+  "title": "Classification of limits under volume preserving mean curvature flow?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90573",
+  "module": "OMAStatements.S_mo_90573",
+  "file": "statements/mo-90573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that if you start with a domain $\\Omega \\subset \\mathbb{R}^d$ which is uniformly convex, then it converges exponentially fast to the ball when evolved under volume preserving mean curvature flow (VPMCF).\n\nIn $\\mathbb{R}^2$, if one starts with a smooth simply connected domain, then after a finite amount of time it will become convex, and converge to the ball.\n\nQuestion: If $\\Omega \\subset \\mathbb{R}^d$ is smooth and connected, does it converge (perhaps after surgery) to a constant mean curvature (CMC) surface? Is it possible to classify the type of CMC surface it converges to based on the intial domain $\\Omega$? I am hoping mostly for direction to the appropriate literature in this case, as mathscinet is flooded with papers on the subject.\n\nUpdate: I would like to know in particular, on the torus $\\mathbb{T}^2$, if I start with a set $\\Omega \\subset \\mathbb{T}^2$ which satisfies $|\\Omega|=1/2$, and I evolve it under VPMCF, does it eventually converge to the stripe pattern?",
+  "lean": "theorem main : ∃ r : ℝ → ℝ, (∀ t, 0 < r t ∧ r t < 1/2 ∧ Real.pi * (r t)^2 = 1/2) ∧\n    (∀ t s : ℝ, HasDerivAt (fun u => curve r u s)\n      (((((∫ a in (0:ℝ)..(2*Real.pi), (1/r t)*r t) / (2*Real.pi*r t)) - 1/r t)) • (Real.cos s, Real.sin s)) t) ∧\n    ¬ ∃ a b v w : ℝ, (v ≠ 0 ∨ w ≠ 0) ∧ ∀ s : ℝ, approached r (a+s*v,b+s*w)",
+  "solution": {
+    "problem_id": "mo-90573",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-90573.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:52.761955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:40Z"
+}

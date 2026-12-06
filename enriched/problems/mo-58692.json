@@ -1,0 +1,36 @@
+{
+  "id": "mo-58692",
+  "title": "intersection theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/58692",
+  "module": "OMAStatements.S_mo_58692",
+  "file": "statements/mo-58692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-58692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $X$ is a smooth 3-fold (over $\\mathbb C$). Let $V$ be a smooth divisor on $X$ and let $S_1,S_2$ be prime divisors on $X$. Assume that given a curve $C$ on $X$ not contained in $V$, then \n$a:=C\\cdot V>0$ (intersection product of C and V) and assume that the multiplicity of $S_i$ along the generic point of C is $b>0$. \n\nMy question is: how to bound (from below) the intersection multiplicity of the free components of $S_{1|V}$ and $S_{2|V}$ at a given point of $C\\cap V$ (here $S_{i|V}$ is the restriction of $S_i$ on $V$)?\n\nSince it is a local problem, we may assume that $C\\cap V$ is a single point $p\\in V$. If we assume that $S_1,S_2$ and $T$ meet exactly at $p$, then I believe that the answer is easy, as I would expect that\n$$I_p(V;S_{1|V},S_{2|V})=I_p(X;S_1,S_2,V)\\ge b^2 C\\cdot V=a\\cdot b^2$$ \n\nAssuming that this is correct, my question is, is there a way to get a similar bound assuming that $S_1$ and $S_2$ meet in a curve contained in $V$? \n\nIn other words, I am assuming that $S_{i|V}=B_i\\cup B$ where $B$,$B_1$ and $B_2$ are curves on $V$ (not necessarily reduced or irreducible) such that $B_1\\cap B_2$ is a finite set of points (we may assume $B_1\\cap B_2=p$).\n\nBesides …",
+  "lean": "theorem main : ∀ m : ℕ, 0 < m → G₁ (X ^ m) X = G₂ m (X ^ m) X →\n    (ip m : ℤ) ≥ (a m : ℤ) * ((b : ℤ) - (c : ℤ)) ^ 2",
+  "solution": {
+    "problem_id": "mo-58692",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-58692.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:47.818106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:50Z"
+}

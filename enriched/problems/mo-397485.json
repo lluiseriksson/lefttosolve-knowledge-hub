@@ -1,0 +1,37 @@
+{
+  "id": "mo-397485",
+  "title": "Vacuum state generating functional",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397485",
+  "module": "OMAStatements.S_mo_397485",
+  "file": "statements/mo-397485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Theorem 1 of this paper Segal stablish a relation between states and generating functionals.\nHe assert that in order to $\\mu$ be a generating functional must satisfy\n$$\n\\sum_{j,k\\in F} \\mu (z_j-z_k)e^{iB(z_j\\cdot z_k)}\\bar{\\alpha}_k\\alpha_j\\ge 0\n$$\nThen, as an example he show the functional\n$$\n\\mu(z)= e^{-\\frac{1}{4}|z|^2}\n$$\nis the zero-interaction vacuum generating functional.\n\nThe question is: Why this functional satisfies the desidered condition?",
+  "lean": "theorem main : ∀ (H : Type*) [hH : NormedAddCommGroup H] [hI : InnerProductSpace ℂ H]\n    [hC : CompleteSpace H] (n : ℕ) (z : Fin n → H) (a : Fin n → ℂ),\n    0 ≤ ∑ j, ∑ k, vacuum (z j - z k) * phase (z j) (z k) * conj (a k) * a j",
+  "solution": {
+    "problem_id": "mo-397485",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89358",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:44:39.580564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-499935",
+  "title": "Is there an analog of Gleason's slice theorem in the diffeological setting?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499935",
+  "module": "OMAStatements.S_mo_499935",
+  "file": "statements/mo-499935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact Lie group acting freely on the right of a Hausdorff space $X$, then a result of Gleason (1950) on the existence of slices implies that the quotient map $X\\to X/G$ is a principal $G$-bundle (in the sense that it admits local sections).\n\nSuppose now that $G$ (still compact Lie) acts freely on the right of a diffeological space $X$. Is it the case that the quotient map $X\\to X/G$ (which is a subduction) is a diffeological principal $G$-bundle admitting smooth local sections?",
+  "lean": "theorem main : SmoothAction ∧ FreeAction ∧ OrbitQuotient ∧ Subduction ∧ ¬ LocalSection",
+  "solution": {
+    "problem_id": "mo-499935",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-499935.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:36.880505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:38:53Z"
+}
