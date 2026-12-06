@@ -1,0 +1,36 @@
+{
+  "id": "mo-501946",
+  "title": "Is there a 'determinant' of a two-variable function when treated as a linear map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501946",
+  "module": "OMAStatements.S_mo_501946",
+  "file": "statements/mo-501946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A two variable real function $F(y,x)$, defined on $[c,d] \\times [a,b]$, can be thought of as a linear map between functions of different domains by:\n$$\ng(y) = \\int^a_bF(y,x)f(x)dx\n$$\nThis has very obvious analogies with matrix transformations on discrete vector spaces\n$$\ng_i = \\sum_j^n F_{ij}f_j\n$$\nIs there an analogous 'determinant' for $F(x,y)$ like there is with $\\det (F_{ij})$?",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X] [CompactSpace X]\n    [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ] (m n : ℕ)\n    (u v : Fin m → C(X, ℝ)) (u' v' : Fin n → C(X, ℝ)),\n    (∀ x y, ∑ i, u i y * v i x = ∑ i, u' i y * v' i x) →\n    kernelDet μ u v = kernelDet μ u' v'",
+  "solution": {
+    "problem_id": "mo-501946",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203662",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:57:48Z"
+}

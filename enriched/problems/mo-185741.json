@@ -1,0 +1,37 @@
+{
+  "id": "mo-185741",
+  "title": "Are convolution algebras ever \"topologically noetherian\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/185741",
+  "module": "OMAStatements.S_mo_185741",
+  "file": "statements/mo-185741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For finite groups $G$, we have the group ring $k[G]$, and we can think of $G$-representations as $k[G]$-modules. It is known that for $G$ virtually polycyclic, $k[G]$ is a Noetherian ring, which means that if $V$ is a finitely generated $G$-rep, then all its submodules are also finitely generated.\n\nIf $G$ is a topological group with an interesting topology, then $k[G]$ is almost never what you actually want to look at, since it ignores the topology on $G$. Indeed, what we care about are continuous representations of $G$, and there are various continuous group algebras in this case - $C(G)$, $L^{1,2,∞}(G)$, the algebra of Radon measure $M(G)$, and many variants - with multiplication again given by convolution.\n\nHere the analogous property should be \"topologically Noetherian\". We want a topologically Noetherian module to be one all of whose closed submodules are topologically finitely generated, and a topologically Noetherian ring to be one all of whose t.f.g. modules are top. Noeth. I'm pretty sure this reduces to the usual property of ACC on closed ideals, but if there's any subtlety, this seems like the right definition.\n\nSo, are any of the various group algebras (absolutely …",
+  "lean": "theorem main :\n    letI := coeffTopology\n    ∀ (M : Type) [AddCommGroup M] [Module (PowerSeries (ZMod 2)) M]\n      [TopologicalSpace M] [T2Space M] [ContinuousAdd M]\n      [ContinuousSMul (PowerSeries (ZMod 2)) M],\n      (∃ s : Finset M, closure (Submodule.span (PowerSeries (ZMod 2)) (↑s : Set M) : Set M) = Set.univ) →\n      ∀ N : Submodule (PowerSeries (ZMod 2)) M, IsClosed (N : Set M) →\n        ∃ s : Finset M, closure (Submodule.span (PowerSeries (ZMod 2)) (↑s : Set M) : Set M) = (N : Set M)",
+  "solution": {
+    "problem_id": "mo-185741",
+    "handle": "ciinob",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203650",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:57:40Z"
+}

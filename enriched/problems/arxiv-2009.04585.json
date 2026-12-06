@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2009.04585",
+  "title": "Stringy invariants and toric Artin stacks",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2009.04585",
+  "module": "OMAStatements.S_arxiv_2009_04585",
+  "file": "statements/arxiv-2009.04585.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2009.04585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a formula for the motivic measure for $\\mathcal{X}$ in terms of the Gorenstein measure for $X$ and a function measuring the degree to which $π$ is non-separated. We also conjecture that if the stabilizers of $\\mathcal{X}$ are special groups in the sense of Serre, then almost all arcs of $X$ lift to arcs of $\\mathcal{X}$, and we explain how in this case, our conjectures imply a formula for the stringy Hodge numbers of $X$ in terms of a certain motivic integral over the arcs of $\\mathcal{X}$.\n\nWe propose a conjectural framework for computing Gorenstein measures and stringy Hodge numbers in terms of motivic integration over arcs of smooth Artin stacks, and we verify this framework in the case of fantastacks, which are certain toric Artin stacks that provide (non-separated) resolutions of singularities for toric varieties. Specifically, let $\\mathcal{X}$ be a smooth Artin stack admitting a good moduli space $π: \\mathcal{X} \\to X$, and assume that $X$ is a variety with log-terminal singularities, $π$ induces an isomorphism over a nonempty open subset of $X$, and the exceptional locus of $π$ has codimension at least 2. We conjecture a formula for the motivic measure for $\\mathcal{X}$ in terms of the Gorenstein measure for $X$ and a function measuring the degree to which $π$ is non-separated. We also conjecture that if …",
+  "lean": "theorem main : ∀ {ι N : Type*} [Fintype ι] [AddCommGroup N]\n    (v : ι → N) (q : N →+ ℤ) (hq : ∀ i, 0 < q (v i)) (w : N),\n    {a : ι → ℕ | ∑ i, a i • v i = w}.Finite",
+  "solution": {
+    "problem_id": "arxiv-2009.04585",
+    "handle": "User0000003",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203710",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:57:37Z"
+}

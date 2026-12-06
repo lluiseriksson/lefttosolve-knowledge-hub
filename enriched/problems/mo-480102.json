@@ -1,0 +1,37 @@
+{
+  "id": "mo-480102",
+  "title": "How do you go about making ranges (for integer variables) independent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480102",
+  "module": "OMAStatements.S_mo_480102",
+  "file": "statements/mo-480102.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Basic question: say you have a sum\n$$\\sum_{n_1 n_2 \\dotsb n_k \\leq x} f(n_1,\\dotsc,n_k),$$\nwhere $f$ decomposes in some sense (say: $f(n_1,\\dotsc,n_k) = g(n_1) + \\dotsb + g(n_k)$, or $f(n_1,\\dotsc,n_k) = g(n_1)\\dotsb g(n_k)$, etc.). Obviously we'd like to make the ranges of $n_1,\\dotsc,n_k$ independent - letting each $n_i$ take values in a range $[y_i, c y_i]$, say. I would like to see some different ways to go about it.\n\n(I've edited this question: I originally asked \"what is your favorite way to go about it?\", but was told that was too subjective. At any rate: any analytic number theorist has a way to do the above; I would simply like to see what different people do, with a special interest in ways that have the merit of simplicity or elegance, and keep that merit when used to prove actual bounds, perhaps even explicit bounds, as opposed to just showing that something tends to zero when divided by the trivial bound. I know \"simplicity\" and \"elegance\" are subjective, but one would think that a simple or elegant procedure can just be described objectively.)\n\nPersonally, I think it is nice to use the equality $$\\int_{1/c}^\\infty 1_{(t,ct]}(x) \\frac{dt}{t} = \\log c,$$\nvalid for …",
+  "lean": "theorem main : ∀ (k N M : ℕ) (c X : ℝ)\n    (label : Fin N → Fin M) (upper : Fin M → ℝ)\n    (w : Fin k → Fin N → ℝ),\n    1 ≤ c →\n    (∀ a, (a.val + 1 : ℝ) ≤ upper (label a) ∧ upper (label a) ≤ c * (a.val + 1 : ℝ)) →\n    let x := fun a : Fin k → Fin N => ∏ i, ((a i).val + 1 : ℝ)\n    let approx := ∑ b : Fin k → Fin M,\n      if (∏ i, upper (b i)) ≤ X then\n        ∏ i, ∑ a : Fin N, if label a = b i then w i a else 0\n      else 0\n    |(∑ a : Fin k → Fin N, if x a ≤ X then ∏ i, w i (a i) else 0) - approx| ≤\n      ∑ a : Fin k → Fin N, if X < c ^ k * x a ∧ x a ≤ X then |∏ i, w i (a i)| else 0",
+  "solution": {
+    "problem_id": "mo-480102",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201332",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:57:42Z"
+}

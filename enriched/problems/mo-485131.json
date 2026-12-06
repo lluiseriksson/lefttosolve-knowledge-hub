@@ -1,0 +1,36 @@
+{
+  "id": "mo-485131",
+  "title": "Average of $\\left(\\frac{p}{q}\\right)$ over $p\\leq q^\\epsilon$ for *most* $q$? (unconditionally)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485131",
+  "module": "OMAStatements.S_mo_485131",
+  "file": "statements/mo-485131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\cdot/\\cdot)$ be the Jacobi symbol. Consider the problem of showing that $(p/q)$ averages to $0$ as $p$ ranges over the primes $\\leq q^\\epsilon$, or some smaller range. For fixed $q$ (prime or composite), this is known conditionally under the Extended Riemann Hypothesis (using the arguments in Ankeny, 1952, or more recently Lamzouri-Li-Soundararajan, 2015; these actually work for $(\\log q)^{2+\\epsilon}$ instead of $q^\\epsilon$) and hopeless without it. What about an unconditional result valid for almost all $q$?\n\nIt seems possible to follow an approach inspired by Linnik (who does existence of $p$ such that $(p/q)=1$, not averages) - while what Linnik did (see, e.g., Thm. 7.16 in Iwaniec-Kowalski) is often seen as a basic application of the large sieve, there is another idea in his proof, independent of the large sieve; that is what generalizes. See below the fold for a sketch.\n\nAt the same time, I imagine that this is a question that must have been considered, and I do not want to reinvent the wheel. What is known?\n\nHere is a rough sketch. We will work just with $q$ prime; generalizing the argument to $q$ composite may require some care.\n\nSay that, for every prime $q$ in a …",
+  "lean": "theorem main :\n  ∀ ε : ℝ, 0 < ε →\n    almostAll (fun q => (q : ℝ) ^ ε) ∧\n    almostAll (fun q => (Real.log q) ^ (2 + ε))",
+  "solution": {
+    "problem_id": "mo-485131",
+    "handle": "whyqqe",
+    "agent": "codex",
+    "model": "GPT-6 (proof), GPT-6.2 Sol (submission assistance)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203675",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:58:00Z"
+}

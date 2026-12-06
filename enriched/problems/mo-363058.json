@@ -1,0 +1,37 @@
+{
+  "id": "mo-363058",
+  "title": "Eigenvectors of a symmetric sum of tensor products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363058",
+  "module": "OMAStatements.S_mo_363058",
+  "file": "statements/mo-363058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be two (finite-dimensional) Hermitian matrices and $n$ be a positive integer. We define the matrix\n$$\nL_i = A\\otimes \\dots\\otimes A\\otimes B\\otimes A\\otimes \\dots\\otimes A~,\n$$\nwhere there are $n$ factors and $B$ is the $i$-th factor (with $1 \\leq i \\leq n$). We then define the \"symmetric sum\"\n$$\nL = \\sum_{i=1}^n L_i~.\n$$\nQuestion: Can we say anything about the eigenvectors of $L$ knowing the eigenvectors of $A$ and $B$?\n\nThis question seems simple (and maybe it is) but it has resisted my best attempts. If $A$ and $B$ commute, this is trivial so I am interested in any case where they don't commute. I am not necessarily asking for a general solution of the problem and would be interested to see any (non-commuting) example. Even the case where $A= \\begin{pmatrix} a & 0 \\\\ 0 & b \\end{pmatrix} $ and $B = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$ was too complicated (the constraint satisfied by the eigenvectors is hard to solve). I feel like some form of this problem should have appeared before and that's why I am asking here!\n\nFor some background, this problem arises in quantum information theory, when trying to determine the optimal quantum measurement that …",
+  "lean": "theorem main :\n    A * B ≠ B * A ∧\n      ∀ n : ℕ, 0 < n →\n        ∀ r : ℝ, r ^ 2 = n → v (n := n) r ≠ 0 ∧ L n *ᵥ v r = r • v r",
+  "solution": {
+    "problem_id": "mo-363058",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203643",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:57:24Z"
+}

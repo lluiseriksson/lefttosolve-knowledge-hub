@@ -1,0 +1,37 @@
+{
+  "id": "mo-274992",
+  "title": "One-dimensional integral equation uniquely solvable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/274992",
+  "module": "OMAStatements.S_mo_274992",
+  "file": "statements/mo-274992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-274992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently met a question similar to this one and I would like to post it here, because I basically found nothing:\n\nWe define the (possibly unbounded) integral operator $T:D(T) \\subset C_0(\\mathbb{R}) \\rightarrow C_0(\\mathbb{R})$\n\n$$(Tf)(q):=\\int_{0}^{\\infty} K(q,p)f(p) dp.$$\n\nThe kernel function $K \\in C_0((0,\\infty) \\times (0,\\infty))$ (the continuous functions converging to zero) has a constant sign.\n\nI would like to know: Are there any known non-trivial sufficient conditions such that \n\n$$Tf=f$$ has at most one non-trivial solution (up to multiples).\n\nEdit: I changed the ambient space to $C_0(\\mathbb{R})$ which should simplify the question only and added that $K$ should have a constant sign.",
+  "lean": "theorem main : ∀ (K : ℝ → ℝ → ℝ) (a b : ℝ → ℝ) (r : ℝ),\n    0 ≤ r → r < 1 →\n    IntegrableOn b (Ioi (0 : ℝ)) →\n    (∀ q, IntegrableOn (K q) (Ioi (0 : ℝ))) →\n    (∀ q, (∫ p in Ioi (0 : ℝ), |K q p - a q * b p|) ≤ r) →\n    ∀ f g : C₀(ℝ, ℝ), fixed K f → fixed K g → f ≠ 0 →\n      ∃ c : ℝ, g = c • f",
+  "solution": {
+    "problem_id": "mo-274992",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203674",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:57:58Z"
+}

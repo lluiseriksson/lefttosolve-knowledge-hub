@@ -1,0 +1,37 @@
+{
+  "id": "mo-438422",
+  "title": "Are there results that relate the restriction of the heat semigroup in $\\mathbb{R}^n$ and the semigroup in a domain?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438422",
+  "module": "OMAStatements.S_mo_438422",
+  "file": "statements/mo-438422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm thinking about the following situation:0 suppose that\n$$\nS_{\\Omega}(t)f = \\int_{\\Omega} K_{\\Omega}(x,y,t)f(y)dy\n$$ where $K_\\Omega(x,y ,t)$ is the Dirichlet heat kernel in the domain $\\Omega$.\n It is well known that\n$$\nK_{\\Omega}(x,y,t) \\leq K_{\\mathbb{R}^n} (x,y,t)\\quad \\forall x,y \\in \\Omega, t > 0,\n$$\nso in general\n$$(f\\ge0)\\Longrightarrow\\left(\nS_{\\Omega}(t)f \\leq S_{\\mathbb{R}^n}(t)\\tilde{f}\\right),\n$$ where $\\tilde{f}$ is defined as $f$ in $\\Omega$ and $0$ in $\\mathbb{R}^n \\setminus \\Omega$ ($\\tilde{f}$ is the zero extension of $f$).\n\nQuestions. I'm wondering if equality is possible in some situation, i.e. could it happen that $$\nS_{\\Omega}(t)f = S_{\\mathbb{R}^n}(t)\\tilde{f}\n$$ for a domain $\\Omega\\subsetneq \\Bbb R^n$?\n Are there any papers, results about it?",
+  "lean": "theorem main : ∀ x y t : ℝ, 0 < x → 0 < y → 0 < t →\n    0 ≤ G t (x-y) - G t (x+y) ∧\n    G t (x-y) - G t (x+y) < G t (x-y)",
+  "solution": {
+    "problem_id": "mo-438422",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203701",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:51:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:57:26Z"
+}
