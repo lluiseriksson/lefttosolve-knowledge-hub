@@ -1,0 +1,36 @@
+{
+  "id": "mo-362508",
+  "title": "If a stochastic flow is Fréchet differentiable in the spatial parameter, does the induced transition semigroup preserve differentiability?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362508",
+  "module": "OMAStatements.S_mo_362508",
+  "file": "statements/mo-362508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\mathcal A,\\operatorname P)$ be a probability space, $(E,\\mathcal E)$ be a measurable space, $X:\\Omega\\times[0,\\infty)\\times E\\to E$ be $(\\mathcal A\\otimes\\mathcal B([0,\\infty))\\otimes\\mathcal E,\\mathcal E)$-measurable and $$X^x_t:=X(\\;\\cdot\\;,t,x)\\;\\;\\;\\text{for }(t,x)\\in[0,\\infty)\\times E.$$ It's easy to see that $$\\kappa_t(x,B):=\\operatorname P\\left[X^x_t\\in B\\right]\\;\\;\\;\\text{for all }(x,B)\\in E\\times\\mathcal E$$ is a Markov kernel and $$(\\kappa_tf)(x):=\\int\\kappa_t(x,{\\rm d}y)f(y)=\\operatorname E\\left[f(X^x_t)\\right]\\tag1$$ for all $\\mathcal E$-measurable $f:E\\to\\mathbb R$ with $(\\kappa|f|)(x)<\\infty$ for all $(t,x)\\in[0,\\infty)$.\n\n (1): If $X(\\omega,t,\\;\\cdot\\;)$ is Fréchet differentiable, are we able to show that $\\kappa_tf$ is Fréchet differentiable for all Fréchet differentiable $f:E\\to\\mathbb R$?\n\n (2): What can we conclude (and how is this related to the former assumption) if $$E\\ni x\\mapsto C^0([0,\\infty),L^p(\\operatorname P,E))\\;,\\;\\;\\;x\\mapsto X(\\;\\cdot\\;,\\;\\cdot\\;,x)\\tag2$$ is Fréchet differentiable?",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (X : Ω → NNReal → E → E),\n    Measurable (fun p : Ω × NNReal × E => X p.1 p.2.1 p.2.2) →\n    (∀ ω t, Differentiable ℝ (X ω t)) →\n    ∀ f : E → ℝ, Differentiable ℝ f →\n    (∀ t x, Integrable (fun ω => f (X ω t x)) P) →\n    ∀ t, Differentiable ℝ (fun x => ∫ ω, f (X ω t x) ∂P)",
+  "solution": {
+    "problem_id": "mo-362508",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142061",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:44:41.351434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:36Z"
+}

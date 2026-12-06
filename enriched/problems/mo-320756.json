@@ -1,0 +1,36 @@
+{
+  "id": "mo-320756",
+  "title": "Kleisli category with equalizers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320756",
+  "module": "OMAStatements.S_mo_320756",
+  "file": "statements/mo-320756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading Hosseini's paper on \"Equalizers in Kleisli Categories\", yet I couldn't figure it out an example of a Kleisli category with (all) equalizers with the extra requirement of not being equivalent to the category of algebras.\nLook, for instance, that his example of sets and partial maps is equivalent to the category of algebras.",
+  "lean": "theorem main :\n    ∃ (C : Type 1) (_ : Category.{0} C) (T : Monad C),\n      HasEqualizers (Kleisli T) ∧ IsEmpty (Kleisli T ≌ T.Algebra)",
+  "solution": {
+    "problem_id": "mo-320756",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209420",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:44:41.241231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:55Z"
+}

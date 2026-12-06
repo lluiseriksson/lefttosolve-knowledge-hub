@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.02778",
+  "title": "Near-optimal multiple testing in Bayesian linear models with finite-sample FDR control",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.02778",
+  "module": "OMAStatements.S_arxiv_2211_02778",
+  "file": "statements/arxiv-2211.02778.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.02778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In fact, designing procedures to discover more relevant variables with finite-sample FDR control is a largely open question, even within the arguably simplest linear models.\n\nIn high dimensional variable selection problems, statisticians often seek to design multiple testing procedures that control the False Discovery Rate (FDR), while concurrently identifying a greater number of relevant variables. Model-X methods, such as Knockoffs and conditional randomization tests, achieve the primary goal of finite-sample FDR control, assuming a known distribution of covariates. However, whether these methods can also achieve the secondary goal of maximizing discoveries remains uncertain. In fact, designing procedures to discover more relevant variables with finite-sample FDR control is a largely open question, even within the arguably simplest linear models. In this paper, we develop near-optimal multiple testing procedures for high dimensional Bayesian linear models with isotropic covariates. We introduce Model-X procedures that provably control the frequentist FDR from finite samples, even when the model is misspecified, and conjecturally achieve near-optimal power when the data follow the Bayesian linear model. Our proposed procedure, PoEdCe, incorporates three key ingredients: Posterior Expectation, distilled Conditional …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (A B : (Fin d → Bool) → ℝ) (penalty₁ penalty₂ : ℝ),\n      0 < penalty₁ → penalty₁ < penalty₂ → ∀ x₁ x₂ : Fin d → Bool,\n      (∀ x, A x - penalty₁ * B x ≤ A x₁ - penalty₁ * B x₁) →\n      (∀ x, A x - penalty₂ * B x ≤ A x₂ - penalty₂ * B x₂) → B x₂ ≤ B x₁",
+  "solution": {
+    "problem_id": "arxiv-2211.02778",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210844",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.552035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:43Z"
+}

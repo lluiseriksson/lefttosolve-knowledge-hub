@@ -1,0 +1,36 @@
+{
+  "id": "mo-484483",
+  "title": "How are ideals that generate isomorphic algebras related?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484483",
+  "module": "OMAStatements.S_mo_484483",
+  "file": "statements/mo-484483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the tensor algebra $T(V)$ for a finite-dimensional vector space $V$, and ideals $I_1,I_2\\in T(V)$ (I only care about quadratic ones, if that matters), how are $I_1$ and $I_2$ related if I have that\n$$T(V)/I_1\\simeq T(V)/I_2, $$\nand they have the same Hilbert-Poincaré series, i.e., they are isomorphic as graded algebras?",
+  "lean": "theorem main :\n    ∀ (k V : Type) [Field k] [AddCommGroup V] [Module k V]\n      (I J : Ideal (TensorAlgebra k V)) [I.IsTwoSided] [J.IsTwoSided],\n      Quadratic I → Quadratic J →\n      ∀ E : (TensorAlgebra k V ⧸ I) ≃ₐ[k] (TensorAlgebra k V ⧸ J),\n      let jI := (Ideal.Quotient.mkₐ k I).toLinearMap.comp (ι k)\n      let jJ := (Ideal.Quotient.mkₐ k J).toLinearMap.comp (ι k)\n      -- A graded isomorphism maps the degree-one component onto itself.\n      (jI.range.map E.toLinearMap = jJ.range) →\n      ∃ e : V ≃ₗ[k] V, ∃ F : TensorAlgebra k V ≃ₐ[k] TensorAlgebra k V,\n        (∀ v : V, F (ι k v) = ι k (e v)) ∧\n        (∀ a : TensorAlgebra k V, Ideal.Quotient.mkₐ k J (F a) =\n          E (Ideal.Quotient.mkₐ k I a)) ∧\n        I.map F.toRingHom = J",
+  "solution": {
+    "problem_id": "mo-484483",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209463",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:48:13.665421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:52Z"
+}

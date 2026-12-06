@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.12308",
+  "title": "Entropic characterization of optimal rates for learning Gaussian mixtures",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.12308",
+  "module": "OMAStatements.S_arxiv_2306_12308",
+  "file": "statements/arxiv-2306.12308.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.12308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Minimax estimation rate for this class (under Hellinger, TV and KL divergences) is a long-standing open question, even in one dimension.\n\nWe consider the question of estimating multi-dimensional Gaussian mixtures (GM) with compactly supported or subgaussian mixing distributions. Minimax estimation rate for this class (under Hellinger, TV and KL divergences) is a long-standing open question, even in one dimension. In this paper we characterize this rate (for all constant dimensions) in terms of the metric entropy of the class. Such characterizations originate from seminal works of Le Cam (1973); Birge (1983); Haussler and Opper (1997); Yang and Barron (1999). However, for GMs a key ingredient missing from earlier work (and widely sought-after) is a comparison result showing that the KL and the squared Hellinger distance are within a constant multiple of each other uniformly over the class. Our main technical contribution is in showing this fact, from which we derive entropy characterization for estimation rate under Hellinger and KL. Interestingly, the sequential (online learning) estimation rate is characterized by the global entropy, while the single-step (batch) rate corresponds to local entropy, paralleling a similar result for the Gaussian sequence model recently discovered by Neykov (2022) and Mourtada (2023). …",
+  "lean": "theorem main : ∀ M t : ℝ, 1 ≤ M → 0 ≤ t →\n    t ≤ Real.exp (8 * M ^ 2) →\n    t * Real.log t - t + 1 ≤ 9 * M ^ 2 * (Real.sqrt t - 1) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2306.12308",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210760",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T16:53:22.852926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:49Z"
+}

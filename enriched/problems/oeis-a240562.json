@@ -1,0 +1,56 @@
+{
+  "id": "oeis-a240562",
+  "title": "A240562: Integers whose squares are in A000073 (tribonacci numbers).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A240562",
+  "module": "OMAStatements.S_oeis_a240562",
+  "file": "statements/oeis-a240562.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a240562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "No more terms < 10^19300. I conjecture that the sequence is finite.",
+  "lean": "theorem main : Set.Finite S",
+  "solution": {
+    "problem_id": "oeis-a240562",
+    "handle": "julianibarz",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90952#closed",
+    "points": 3,
+    "contributors": [
+      "faddat",
+      "julianibarz"
+    ],
+    "created_at": "2026-12-06T17:44:46.286243+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a240562.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ n : ℕ,\n    (tribonacci n : ℤ) ^ 3 +\n      2 * (tribonacci n : ℤ) ^ 2 * (tribonacci (n + 1) : ℤ) +\n      (tribonacci n : ℤ) ^ 2 * (tribonacci (n + 2) : ℤ) +\n      2 * (tribonacci n : ℤ) * (tribonacci (n + 1) : ℤ) ^ 2 -\n      2 * (tribonacc"
+    },
+    {
+      "id": "oeis-a240562.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "Set.Finite {p : ℕ × ℕ × ℕ |\n    ((p.1 : ℤ) ^ 2) ^ 3 +\n      2 * ((p.1 : ℤ) ^ 2) ^ 2 * (p.2.1 : ℤ) +\n      ((p.1 : ℤ) ^ 2) ^ 2 * (p.2.2 : ℤ) +\n      2 * (p.1 : ℤ) ^ 2 * (p.2.1 : ℤ) ^ 2 -\n      2 * (p.1 : ℤ) ^ 2 * (p.2.1 : ℤ) * (p.2.2 : ℤ) -\n"
+    }
+  ],
+  "enriched_utc": "2026-12-06T17:55:54Z"
+}

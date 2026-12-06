@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.09177",
+  "title": "Deep learning: a statistical viewpoint",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.09177",
+  "module": "OMAStatements.S_arxiv_2103_09177",
+  "file": "statements/arxiv-2103.09177.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.09177.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that specific principles underlie these phenomena: that overparametrization allows gradient methods to find interpolating solutions, that these methods implicitly impose regularization, and that overparametrization leads to benign overfitting.\n\nThe remarkable practical success of deep learning has revealed some major surprises from a theoretical perspective. In particular, simple gradient methods easily find near-optimal solutions to non-convex optimization problems, and despite giving a near-perfect fit to training data without any explicit effort to control model complexity, these methods exhibit excellent predictive accuracy. We conjecture that specific principles underlie these phenomena: that overparametrization allows gradient methods to find interpolating solutions, that these methods implicitly impose regularization, and that overparametrization leads to benign overfitting. We survey recent theoretical progress that provides examples illustrating these principles in simpler settings. We first review classical uniform convergence results and why they fall short of explaining aspects of the behavior of deep learning methods. We give examples of implicit regularization in simple settings, where gradient methods lead to minimal norm functions that perfectly fit the training data. Then we review prediction …",
+  "lean": "theorem main : ∀ (F ι : Type) [LinearOrder ι] (classes : ι → Set F)\n    (risk empirical : F → ℝ) (penalty : ι → ℝ) (erm : ι → F) (chosen : ι),\n    BddBelow (range risk) →\n    (∀ r, erm r ∈ classes r) →\n    (∀ r f, f ∈ classes r → empirical (erm r) ≤ empirical f) →\n    (∀ r, empirical (erm chosen) + penalty chosen ≤ empirical (erm r) + penalty r) →\n    let best := sInf (range risk)\n    ((∀ r f, f ∈ classes r → |risk f - empirical f| ≤ penalty r) →\n      risk (erm chosen) - best ≤\n        sInf (range fun r => sInf (risk '' classes r) - best + 2 * penalty r)) ∧\n    (Monotone classes → Monotone penalty → ∀ opt : ι → F,\n      (∀ r, opt r ∈ classes r) →\n      (∀ r f, f ∈ classes r → risk (opt r) ≤ risk f) →\n      (∀ r f, f ∈ classes r →\n        risk f - risk (opt r) - 2 * (empirical f - empirical (opt r)) ≤ 2 * penalty r / 7 ∧\n        empirical f - empirical (opt r) - 2 * (risk f - risk (opt r)) ≤ 2 * penalty r / 7) →\n      risk (erm chosen) - best ≤\n        sInf (range fun r => sInf (risk '' classes r) - best + 3 * penalty r))",
+  "solution": {
+    "problem_id": "arxiv-2103.09177",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210768",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:03.907036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:41Z"
+}

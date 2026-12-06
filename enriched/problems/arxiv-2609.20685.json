@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.20685",
+  "title": "Phase transitions in non-Hermitian spherical integrals",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.20685",
+  "module": "OMAStatements.S_arxiv_2609_20685",
+  "file": "statements/arxiv-2609.20685.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.20685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by the Hermitian spherical-integral mechanism and by the Coulomb-gas picture, we formulate conjectures for one-eigenvalue large deviations and boundary fluctuations.\n\nWe study the large-$N$ asymptotics of a constrained spherical integral for non-Hermitian random matrices, in which the norms and mutual scalar product of two vectors are fixed. In the delocalized regime, the asymptotics are governed by the non-Hermitian transforms $\\mathcal R_1$ and $\\mathcal R_2$. At saddle-point level, the constrained integral exhibits a transition to a localized regime controlled by the largest singular value of a shifted matrix and by the overlap of its associated left and right singular vectors. Motivated by the Hermitian spherical-integral mechanism and by the Coulomb-gas picture, we formulate conjectures for one-eigenvalue large deviations and boundary fluctuations. Throughout, our analysis is carried out in the spirit of mathematical physics.",
+  "lean": "theorem main : ∀ (N : ℕ) (hN : 0 < N) (s : Fin N → ℝ) (ω : ℝ)\n    (hs : ∀ i, 0 ≤ s i) (hω : ∀ i, s i < ω)\n    (u v : Fin N → EuclideanSpace ℂ (Fin N)),\n    Orthonormal ℂ u → Orthonormal ℂ v →\n    ‖((N : ℂ)⁻¹) * ∑ i, ((s i / (ω ^ 2 - s i ^ 2) : ℝ) : ℂ) *\n        inner ℂ (u i) (v i)‖ ≤\n      ((N : ℝ)⁻¹) * ∑ i, ω / (ω ^ 2 - s i ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-2609.20685",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210773",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:04.879534+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-345471",
+  "title": "Questions about Deligne's tensor product of abelian categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345471",
+  "module": "OMAStatements.S_mo_345471",
+  "file": "statements/mo-345471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be abelian categories, then $A \\times B$ is an abelian category. Also denote $Ab$ to be the category of abelian groups or any abelian category.\n\nIf want to study a bi-additive (also called bilinear) functor $$F(-,-): A\\times B \\rightarrow Ab$$ , which is right exact in each variable, then Deligne's tensor product $A\\boxtimes B$ which is an abelian category allows us to study bi-additive functor F on $A\\times B$ by studying an additive right exact functor $$\\overline{F}:A\\boxtimes B \\rightarrow Ab$$.\n\nMore precisely, we have a functor $\\boxtimes: A \\times B \\rightarrow A\\boxtimes B$ such that for any $F$ described above, then there exists a unique additive right exact functor $\\overline{F}: A\\boxtimes B \\rightarrow Ab$ such that $F= \\overline{F} \\circ \\boxtimes$.\n\nI have a few questions regarding this construction.\n\n1) Is $\\boxtimes$ essentially surjective? (put any conditions if you want)\n\n2) For $A$= the oppositive category of finite typed commutative group schemes over a field $k$ and $B$= the category of finite typed commutative group schemes over $k$. Does $A \\boxtimes B$ exist? If yes, can we describe its objects if $\\boxtimes$ is not essentially …",
+  "lean": "theorem main :\n    ∃ (A B D : Type 1) (_ : LargeCategory A) (_ : LargeCategory B) (_ : LargeCategory D)\n      (_ : Abelian A) (_ : Abelian B) (_ : Abelian D)\n      (T : A × B ⥤ D),\n      IsDeligneTensorProduct T ∧ ¬ T.EssSurj",
+  "solution": {
+    "problem_id": "mo-345471",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192597",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:44:46.980048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-343532",
+  "title": "Monotone coupling between \"two-sided Gumbel\" distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/343532",
+  "module": "OMAStatements.S_mo_343532",
+  "file": "statements/mo-343532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in finding a monotone coupling between two random variables. Let $\\alpha_1>\\alpha_2$, $b<a$. Define the following two (non-normalized) densities on the whole real line:\n\\begin{align*}\n f_{12}(x)&:=\\exp\n \\left\\{ \\alpha_2(a-x)+\\alpha_1(x-b)-e^{a-x}-e^{x-b} \\right\\},\\\\\n f_{21}(x)&:=\\exp\n \\left\\{ \\alpha_1(a-x)+\\alpha_2(x-b)-e^{a-x}-e^{x-b} \\right\\}.\n\\end{align*}\n\nUPDATE. here's how these densities look like ($f_{12}$ is the rightmost one):\n\nTrivially, $\\int_{\\mathbb{R}}f_{12}(x)dx=\\int_{\\mathbb{R}}f_{21}(x)dx$.\nMoreover, one can check that \nfor all $y$, we have\n\\begin{equation*}\n \\int_x^{\\infty}f_{12}(y)dy \\ge \n \\int_x^{\\infty}f_{21}(y)dy.\n\\end{equation*}\n\nThen there should exist a monotone coupling\nbetween $f_{12}$ and $f_{21}$.\nThat is, we should be able to find a \nfamily of probability measures with densities $p_x(y)\\ge0$\nsuch that:\n\\begin{equation*}\n \\int_{-\\infty}^x p_x(y)dy=1,\\qquad \n \\int_y^\\infty f_{12}(x)p_x(y)dx=f_{21}(y)\n\\end{equation*}\nfor all $x$ and $y$, respectively.\n\nWhen $\\alpha_1-\\alpha_2=1$, one such family is given by \n\\begin{equation*}\n p^{(1)}_x(y)=\\exp\\left\\{ a-y-e^{a-y}+e^{a-x} \\right\\}\\mathbf{1}_{y\\le x}.\n\\end{equation*}\n\nMy question is: Can …",
+  "lean": "theorem main : ∀ α₁ α₂ a b : ℝ, α₂ < α₁ → b < a → α₁ - α₂ = 1 →\n    (∀ x y : ℝ, 0 ≤ p a x y) ∧\n    (∀ x : ℝ, ∫ y in Set.Iic x, p a x y = 1) ∧\n    (∀ y : ℝ, ∫ x in Set.Ioi y, f12 α₁ α₂ a b x * p a x y = f21 α₁ α₂ a b y)",
+  "solution": {
+    "problem_id": "mo-343532",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209612",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:21.193732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:46Z"
+}

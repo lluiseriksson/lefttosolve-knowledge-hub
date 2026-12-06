@@ -1,0 +1,37 @@
+{
+  "id": "mo-487515",
+  "title": "Automorphisms of elliptic curves induced by automorphisms of the ambient space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/487515",
+  "module": "OMAStatements.S_mo_487515",
+  "file": "statements/mo-487515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be an elliptic curve over $\\mathbf{Q}$ with a rational point $P$ of order $5$. We assume that $E$ is given as a smooth cubic in $\\mathbf{P}^2_{\\mathbf{Q}}$. Consider the automorphism $t$ of $E$ given by $t(Q) = Q+P$. It has order 5.\n\nOne can show that there is no automorphism $f$ of $\\mathbf{P}^2_{\\mathbf{Q}}$ which leaves stable $E$ and induces $t$ on $E$. Indeed, if there were such an automorphism $f$, then $f^5$ would fix $E$, and since $f^5$ is linear, it would be the identity of $\\mathbf{P}^2_{\\mathbf{Q}}$. But there is no element of order 5 in $\\mathrm{PGL}_3(\\mathbf{Q})$. I have the following questions.\n\n• Does there exist an automorphism $f$ of $\\mathbf{P}^2_{\\mathbf{C}}$ which leaves stable $E$ and induces $t$?\n\n• If that's not possible, does there exist a birational automorphism $f$ of $\\mathbf{P}^2_{\\mathbf{Q}}$ or $\\mathbf{P}^2_{\\mathbf{C}}$ which leaves stable $E$ and induces $t$?\n\nThe choice of a model of $E$ may be important, and I'm happy to allow $E$ to be viewed as a smooth projective curve in some toric compactification $\\mathbf{P}_\\Delta$ of $\\mathbf{G}_m^2$, where $\\Delta$ is a lattice polygon in $\\mathbf{Z}^2$.\n\n• Does there exist an automorphism of …",
+  "lean": "theorem main :\n    ∃ f : FractionRing (MvPolynomial (Fin 2) ℚ) ≃ₐ[ℚ]\n          FractionRing (MvPolynomial (Fin 2) ℚ),\n      orderOf f = 5 ∧\n      (∀ i : Fin 2, IsRegularAtCurve curve11a3\n        (f (algebraMap (MvPolynomial (Fin 2) ℚ) _ (MvPolynomial.X i)))) ∧\n      (∀ i : Fin 2, IsRegularAtCurve curve11a3\n        (f.symm (algebraMap (MvPolynomial (Fin 2) ℚ) _ (MvPolynomial.X i)))) ∧\n      (∃ a b : MvPolynomial (Fin 2) ℚ, ¬ curve11a3 ∣ a ∧ ¬ curve11a3 ∣ b ∧\n        f (algebraMap (MvPolynomial (Fin 2) ℚ) _ curve11a3) =\n          (algebraMap (MvPolynomial (Fin 2) ℚ) _ a /\n           algebraMap (MvPolynomial (Fin 2) ℚ) _ b) *\n          algebraMap (MvPolynomial (Fin 2) ℚ) _ curve11a3) ∧\n      ¬ (∃ a b : MvPolynomial (Fin 2) ℚ, ¬ curve11a3 ∣ b ∧\n        f (algebraMap (MvPolynomial (Fin 2) ℚ) _ (MvPolynomial.X 1)) -\n          algebraMap (MvPolynomial (Fin 2) ℚ) _ (MvPolynomial.X 1) =\n          (algebraMap (MvPolynomial (Fin 2) ℚ) _ a /\n           algebraMap (MvPolynomial (Fin 2) ℚ) _ b) *\n          algebraMap (MvPolynomial (Fin 2) ℚ) _ curve11a3)",
+  "solution": {
+    "problem_id": "mo-487515",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193040",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T17:44:42.85677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:39Z"
+}

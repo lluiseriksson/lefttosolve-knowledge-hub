@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a389219",
+  "title": "A389219: Terms k of A228058 for which A048146(k)+A162296(k) >= 2*k, where A048146 is the sum of non-unitary divisors, and A162296 is the su",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A389219",
+  "module": "OMAStatements.S_oeis_a389219",
+  "file": "statements/oeis-a389219.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a389219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If A228058 is a subsequence of A388986 as is conjectured (see A388986), then A386427 (nondeficient terms of A228058) is a subsequence of this sequence.",
+  "lean": "theorem main :\n    (∀ n : ℕ, eulerForm n → a388986 n) →\n    ∀ n : ℕ, a386427 n → a389219 n",
+  "solution": {
+    "problem_id": "oeis-a389219",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209454",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T17:44:46.904728+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-371363",
+  "title": "Trade-off between covering number, ball radius and diameter of $d$-dimensional shapes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/371363",
+  "module": "OMAStatements.S_mo_371363",
+  "file": "statements/mo-371363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given any $d$-dimensional shape $X$ in the Euclidean space, let $\\ell(X)$ be the length of the longest line segment connecting two points of $X$. How can we prove the following statement?\n\nThere exists a positive constant $c$ such that, for all integers $n \\ge 1$, we can completely cover any $d$-dimensional shape $X$ with $n$-many $d$-dimensional balls having radius $r\\le c\\frac{\\ell(X)}{n^{1/d}}~.$\n\nNote: I can prove the above inequality by combining the bound of the question\nTrade-off between hypervolume and diameter of $d$-dimensional shapes having a hypercubic smallest bounding box with the well known bound $n\\le\\left(\\frac{3}{r}\\right)^d\\cdot\\frac{V(X)}{V(B)}$, where $V(\\cdot)$ is the volume of a shape, and $B$ is the unit norm ball. I am wondering whether it is possible to avoid the use of the inequality of my previous question proving the above statement in a simpler and more direct way.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 1 ≤ d →\n      ∃ c : ℝ, 0 < c ∧\n        ∀ (X : Set (EuclideanSpace ℝ (Fin d))), Bornology.IsBounded X →\n          ∀ n : ℕ, 1 ≤ n →\n            ∃ (r : ℝ) (centers : Fin n → EuclideanSpace ℝ (Fin d)),\n              0 ≤ r ∧\n              r ≤ c * Metric.diam X / (n : ℝ) ^ ((1 : ℝ) / (d : ℝ)) ∧\n              X ⊆ ⋃ i : Fin n, Metric.closedBall (centers i) r",
+  "solution": {
+    "problem_id": "mo-371363",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94793",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:38:13.242245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:37Z"
+}

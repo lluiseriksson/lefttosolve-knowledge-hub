@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2004.12259",
+  "title": "Evolving Pinched Submanifolds of the Sphere by Mean Curvature Flow",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2004.12259",
+  "module": "OMAStatements.S_arxiv_2004_12259",
+  "file": "statements/arxiv-2004.12259.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2004.12259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we sharpen the Chern-do Carmo-Kobayashi curvature condition for surfaces in the four sphere - this curvature condition is sharp for minimal surfaces and we conjecture it to be sharp for curvature flows in the sphere.\n\nIn this paper, we prove convergence of the high codimension mean curvature flow in the sphere to either a round point or a totally geodesic sphere assuming a pinching condition between the norm squared of the second fundamental form and the norm squared of the mean curvature and the background curvature of the sphere. We show that this pinching is sharp for dimension $n\\geq 4$ but is not sharp for dimension $n=2,3$. For dimension $n=2$ and codimension $2$, we consider an alternative pinching condition which includes the normal curvature of the normal bundle. Finally, we sharpen the Chern-do Carmo-Kobayashi curvature condition for surfaces in the four sphere - this curvature condition is sharp for minimal surfaces and we conjecture it to be sharp for curvature flows in the sphere.",
+  "lean": "theorem main : ∀ H a b c : ℝ,\n    let u := H / 2 + a\n    let v := H / 2 - a\n    let normA := u ^ 2 + v ^ 2 + 2 * (b ^ 2 + c ^ 2)\n    let normTraceFreeA := 2 * (a ^ 2 + b ^ 2 + c ^ 2)\n    let normalCurvature := 2 * a * c\n    H * (u * (u ^ 2 + b ^ 2 + c ^ 2) + v * (v ^ 2 + b ^ 2 + c ^ 2))\n      - ((u ^ 2 + v ^ 2) ^ 2 + 2 * (u * b - v * b) ^ 2 +\n          (2 * (b ^ 2 + c ^ 2)) ^ 2)\n      - 4 * normalCurvature ^ 2 =\n        (H ^ 2 - normA) * normTraceFreeA - 2 * normalCurvature ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2004.12259",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210784",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:02.314459+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:52Z"
+}

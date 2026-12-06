@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2205.07144",
+  "title": "Network change point localisation under local differential privacy",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2205.07144",
+  "module": "OMAStatements.S_arxiv_2205_07144",
+  "file": "statements/arxiv-2205.07144.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2205.07144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Under node LDP constraint, a gap exists between our upper bound and lower bound and we leave it as an interesting open problem.\n\nNetwork data are ubiquitous in our daily life, containing rich but often sensitive information. In this paper, we expand the current static analysis of privatised networks to a dynamic framework by considering a sequence of networks with potential change points. We investigate the fundamental limits in consistently localising change points under both node and edge privacy constraints, demonstrating interesting phase transition in terms of the signal-to-noise ratio condition, accompanied by polynomial-time algorithms. The private signal-to-noise ratio conditions quantify the costs of the privacy for change point localisation problems and exhibit a different scaling in the sparsity parameter compared to the non-private counterparts. Our algorithms are shown to be optimal under the edge LDP constraint up to log factors. Under node LDP constraint, a gap exists between our upper bound and lower bound and we leave it as an interesting open problem.",
+  "lean": "theorem main : ∀ (α ρ q₀ q₁ : ℝ),\n    0 ≤ α → α ≤ 1 → 0 ≤ ρ → ρ ≤ 1 → α * ρ ≤ 1 / 2 → 0 ≤ q₀ →\n    Real.exp (-α) * q₀ ≤ q₁ → q₁ ≤ Real.exp α * q₀ →\n    (q₁ - q₀) * ρ / 2 + q₀ ≥ q₀ / 2",
+  "solution": {
+    "problem_id": "arxiv-2205.07144",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210843",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.594649+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:47Z"
+}

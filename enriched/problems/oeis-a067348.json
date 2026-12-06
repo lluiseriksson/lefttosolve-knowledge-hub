@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a067348",
+  "title": "A067348: Even numbers n such that binomial(n, [n/2]) is divisible by n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A067348",
+  "module": "OMAStatements.S_oeis_a067348",
+  "file": "statements/oeis-a067348.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a067348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: sequence contains most of 2*A000384(k). Exceptions are k = 8, 18, 20, 23, 35, ...",
+  "lean": "theorem main :\n    Filter.Tendsto\n      (fun N : ℕ =>\n        (((Finset.Icc 1 N).filter (fun k => ¬ IsTerm (2 * hex k))).card : ℝ) / N)\n      Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "oeis-a067348",
+    "handle": "Sebaci",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211076",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T17:48:13.11533+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:55:53Z"
+}
