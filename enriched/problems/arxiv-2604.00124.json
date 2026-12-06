@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2604.00124",
+  "title": "BPS Lie algebras, perverse filtrations and shuffle algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2604.00124",
+  "module": "OMAStatements.S_arxiv_2604_00124",
+  "file": "statements/arxiv-2604.00124.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2604.00124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our results also give a partial description of the perverse filtration for arbitrary potential, which we conjecture is complete in the case of tripled quivers with canonical cubic potential.\n\nWe give an explicit description of the BPS Lie algebra of any quiver with zero potential, by relating the perverse filtration on the cohomological Hall algebra with certain limit conditions on polynomials. Our results also give a partial description of the perverse filtration for arbitrary potential, which we conjecture is complete in the case of tripled quivers with canonical cubic potential.",
+  "lean": "theorem main :\n    (∀ {L R K : Type*} [Fintype L] [Fintype R] [Field K]\n      (P : Finset (Equiv.Perm (L ⊕ R))) (weight : (L ⊕ R → K) → K)\n      (f : (L → K) → K) (g : (R → K) → K) (z : L ⊕ R → K),\n      multiplyBySum (shuffle P weight f g) z =\n        shuffle P weight (multiplyBySum f) g z + shuffle P weight f (multiplyBySum g) z) ∧\n    (∀ {ι R : Type*} [Fintype ι] [CommRing R] [Nontrivial R] (pairing : ι → ι → ℤ) (d : ℤ)\n      (f : MvPolynomial ι R), 1 ≤ d → inFiltration pairing d f →\n        inFiltration pairing (d + 2) (f * ∑ i, MvPolynomial.X i))",
+  "solution": {
+    "problem_id": "arxiv-2604.00124",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204536",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:34:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:21Z"
+}

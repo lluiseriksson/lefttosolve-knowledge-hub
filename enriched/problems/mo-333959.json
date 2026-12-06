@@ -1,0 +1,37 @@
+{
+  "id": "mo-333959",
+  "title": "Polynomial equations parametrized by binary forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333959",
+  "module": "OMAStatements.S_mo_333959",
+  "file": "statements/mo-333959.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333959.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the equation\n$$\\displaystyle Ax^p + By^q = Cz^r, A,B,C \\in \\mathbb{Z}, \\gcd(x,y,z) = 1, p,q,r \\geq 2.$$\n\nWhen $p^{-1} + q^{-1} + r^{-1} > 1$, the above equation is called spherical and satisfies an identity of the form\n\n$$\\displaystyle x = f(u,v), y = g(u,v), z = h(u,v)$$\n\nwhere $f,g,h$ are binary forms with complex coefficients. Beukers showed that all solutions to the equation are parametrized by a finite family of such binary forms with integer coefficients.\n\nWe now consider the equation\n\n$$\\displaystyle x^r + y^2 = Cz^2, \\gcd(x,y,z) = 1, C \\in \\mathbb{Z}, r \\geq 3.$$\n\nThis equation is spherical, and if it has one integer solution then it will have infinitely many due to the existence of a polynomial parametrization (by binary forms). Suppose that it does indeed have a solution and we have a parametrization $x = f, y = g, z = h$ as above. What can we say about the discriminants of $f,g,h$?",
+  "lean": "theorem main :\n    ∀ (r : ℕ) (C : ℤ) (f : Fin 3 → ℤ) (g h : Fin (r + 1) → ℤ),\n      3 ≤ r →\n      C ≠ 0 →\n      (∀ u v : ℂ, evalForm (toComplex f) u v ^ r + evalForm (toComplex g) u v ^ 2 =\n        (C : ℂ) * evalForm (toComplex h) u v ^ 2) →\n      (∀ u v : ℂ, evalForm (toComplex g) u v = 0 → evalForm (toComplex h) u v = 0 →\n        u = 0 ∧ v = 0) →\n      let Df := binaryDisc 2 (toComplex f)\n      let Dg := binaryDisc r (toComplex g)\n      let Dh := binaryDisc r (toComplex h)\n      (∃ q : ℚ, q ≠ 0 ∧ Df = (q : ℂ) ^ 2 * (C : ℂ)) ∧\n      Dg = (-1 : ℂ) ^ (r * (r - 1) / 2 + r - 1) *\n        ((r : ℂ) ^ r / (4 : ℂ) ^ (r - 1)) * Df ^ (r * (r - 1) / 2) ∧\n      Dh = (-1 : ℂ) ^ (r * (r - 1) / 2) *\n        ((r : ℂ) ^ r / (4 * (C : ℂ)) ^ (r - 1)) * Df ^ (r * (r - 1) / 2)",
+  "solution": {
+    "problem_id": "mo-333959",
+    "handle": "FransDevelopment",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198352",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:34:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:41:56Z"
+}

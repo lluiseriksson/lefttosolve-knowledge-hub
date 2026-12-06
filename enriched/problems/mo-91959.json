@@ -1,0 +1,36 @@
+{
+  "id": "mo-91959",
+  "title": "Counting Selections of Entries such having an Extremal  Permutation of length n^2+1",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91959",
+  "module": "OMAStatements.S_mo_91959",
+  "file": "statements/mo-91959.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91959.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S_{n^2+1}$ be permutations of length $n^2+1$. By Erdos-Szekeres Theorem. any $s \\in S_{n^2+1}$ would have a monotone subsequence(increasing or decreasing)of length $n+1$.\nSay a permutation $s$ of length $n^2+1$ is an extremal permutation if it contains exactly $1$ monotone subsequence of length $n+1$.\n\nWe say for $E_{n+1}$ denoting a set of $n+1$ entries of $S$. We say an entries set $E_{n+1}$ having a extremal permutation $s_{n^2+1}$ if the very monotone subsequence of length $n+1$ of such $s_{n^2+1}$ is located at this $E_{n+1}$.\n\nFor example:\nLet $E_4=\\{1,2,3,8\\}$\n\nThis $E_4$ has an extremal permutations $s_{10}=(4,3,2,7,6,10,9,1,5,8)$. The monotone subsequence is $(4,3,2,1)$ which is located at $E_4=(1,2,3,8)$.\n\nI can prove that there are many $E_{n+1}$ that do not have an extremal permutation $s_{n^2+1}$.Also I have made a polynomial time algorithm to decide if such $E_{n+1}$ have or not have such extremal permutation.\n\nThe problem is:\n Considering the all ${n^2+1 \\choose n+1} $ entries set $E_{n+1}$s how can we count \n\nTHE NUMBER OF SUCH $E$s HAVING AN EXTREMAL PERMUTATION?\n\nFirst ,let's consider a simpler case. I have proved that if $1$ is in $E_{n+1}$, then $2$ must …",
+  "lean": "theorem main : ∀ s : Equiv.Perm (Fin 5), ∀ f : Fin 3 → Fin 5,\n    MonoAt s f → (∀ g : Fin 3 → Fin 5, MonoAt s g → g = f) →\n    (∃ i, f i = 0) → ∃ i, f i = 1",
+  "solution": {
+    "problem_id": "mo-91959",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204531",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:34:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.14588",
+  "title": "Fractional Korn's inequalities without boundary conditions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.14588",
+  "module": "OMAStatements.S_arxiv_2302_14588",
+  "file": "statements/arxiv-2302.14588.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.14588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the inequalities remain valid for vector fields defined over any Lipschitz domain.\n\nThis work establishes fractional analogues of Korn's first and second inequalities for vector fields in fractional Sobolev spaces defined over a bounded domain. The validity of the inequalities require no additional boundary condition, extending existing fractional Korn's inequalities that are only applicable for Sobolev vector fields satisfying zero Dirichlet boundary conditions. The domain of definition is required to have a $C^1$-boundary or, more generally, a Lipschitz boundary with small Lipschitz constant. We conjecture that the inequalities remain valid for vector fields defined over any Lipschitz domain. We support this claim by presenting a proof of the inequalities for vector fields defined over planar convex domains.",
+  "lean": "theorem main : ∀ (lam : ℝ) (_hlam : 0 < lam) (M : NNReal),\n    ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (f : Horizontal n → ℝ) (_hf : LipschitzWith M f)\n      (x y : Horizontal n) (a b : ℝ), f x < a → f y < b →\n      separation x y a b ≤ C * separation x y (f x + (f x - a) / lam) b",
+  "solution": {
+    "problem_id": "arxiv-2302.14588",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204544",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-457964",
+  "title": "What is the Fourier transform in modular representation theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457964",
+  "module": "OMAStatements.S_mo_457964",
+  "file": "statements/mo-457964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a finite group $G$ there is the Fourier transform $\\displaystyle \\hat{f}(\\rho)=\\sum_{g \\in G} f(g)\\rho(g)$ with inverse $$\\displaystyle f(g)=\\frac{1}{|G|}\\sum_{\\rho}d_{\\rho}\\operatorname{Tr}\\left(\\rho(g^{-1})\\hat{f}(\\rho)\\right).$$\n\nThis follows from the decomposition of the group algebra $\\mathbb{C}G \\cong \\bigoplus_{i}V_i$ where $V_i$ are the irreducible representations of $G$ over $\\mathbb{C}$, the map given by $\\sum_g a_g g \\mapsto \\sum_g a_g\\rho_i(g): V_i \\mapsto V_i$.\n\nIn modular representation theory, there is the decomposition $R=kG \\cong \\bigoplus_i B_i$ where each $B_i$ is an indecomposable ideal and the composition factors of each $B_i$ are an equivalence class of simple modules. One can also decompose the identity as $1=e_1+\\dotsb+e_n$ into primitive central orthogonal idempotents and write $R=\\bigoplus_iRe_i$.\n\nIs the Fourier transform for $kG$ just the obvious map? That is, $B_i=Re_i$ is an $R$-module and so a $k$-vector space, so we can write $\\rho_i: Re_i \\mapsto Re_i$ and $\\sum_g a_g g \\mapsto \\sum_g a_g\\rho_i(g): B_i \\rightarrow B_i$?",
+  "lean": "theorem main : ∀ (k G ι : Type) [Field k] [Group G] [Fintype G] [Fintype ι]\n    (p : ℕ) [Fact p.Prime] [CharP k p], p ∣ Fintype.card G →\n    ∀ e : ι → MonoidAlgebra k G,\n      (∀ i x, e i * x = x * e i) →\n      (∀ i, e i * e i = e i) →\n      (∀ i, primitiveCentral (e i)) →\n      (∀ i j, i ≠ j → e i * e j = 0) →\n      ∑ i, e i = 1 →\n      ∃ F : MonoidAlgebra k G ≃ (∀ i, block (e i)),\n        (∀ f i, (F f i).val = fourierCoordinate f (e i)) ∧\n        (∀ v, F.symm v = ∑ i, (v i).val) ∧\n        (∀ f g i, (F (f * g) i).val = (F f i).val * (F g i).val)",
+  "solution": {
+    "problem_id": "mo-457964",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203040",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:34:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:36Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.06011",
+  "title": "Excursion decomposition of the XOR-Ising model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.06011",
+  "module": "OMAStatements.S_arxiv_2602_06011",
+  "file": "statements/arxiv-2602.06011.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.06011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for $α\\in [1/2,\\sqrt{3}/2)$ the continuum excursion decompositions arise as the scaling limit of those of the Ashkin-Teller polarisation field along its critical line.\n\nWe study the excursion decomposition of the two-dimensional critical XOR-Ising model with either $+$ or free boundary conditions. In the first part, we construct the decomposition directly in the continuum. This construction relies on the identification of the XOR-Ising field with the cosine or sine of a Gaussian free field (GFF) $φ$ multiplied by $α= 1/\\sqrt{2}$, and is obtained by an appropriate exploration of two-valued level sets of the GFF. More generally, the same construction applies to the fields $:\\! \\cos(αφ) \\!:$ and $:\\! \\sin(αφ) \\!:$ for any $α\\in (0,1)$. In the second part, we show that the continuum excursion decomposition arises as the scaling limit of the double random current decomposition of the critical XOR-Ising model on the square lattice. To this end, we exploit the rich Markovian structure of the discrete decomposition and strengthen the convergence of the double random current height function to the continuum GFF by establishing joint convergence with its cosine and sine. We conjecture that for $α\\in [1/2,\\sqrt{3}/2)$ the continuum excursion decompositions arise as the scaling limit of those of the Ashkin-Teller polarisation field along its critical line.",
+  "lean": "theorem main : ∀ {V C : Type*} [Fintype V] [Fintype C] [DecidableEq V]\n    [DecidableEq C] (cluster : V → C) (A : Finset V),\n    (∑ spins : C → Bool, ∏ v ∈ A, sign (spins (cluster v))) =\n      if ∀ c, Even ((A.filter fun v => cluster v = c).card) then\n        (2 : ℤ) ^ Fintype.card C else 0",
+  "solution": {
+    "problem_id": "arxiv-2602.06011",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204582",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:53Z"
+}

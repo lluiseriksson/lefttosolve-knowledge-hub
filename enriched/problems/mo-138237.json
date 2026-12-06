@@ -1,0 +1,36 @@
+{
+  "id": "mo-138237",
+  "title": "Obtaining each set (hyperedge) in a set system (hypergraph) as a union of sets in a smaller set sytem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/138237",
+  "module": "OMAStatements.S_mo_138237",
+  "file": "statements/mo-138237.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138237.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a set and $E$ a set of subsets of $V$. I'd like to know the proper terminology for the following concept.\n\nLet me call it \"generator\". A generator is a set $F$ of subsets of $V$ such that every $e \\in E$ is the union of elements of $F$. (No intersections allowed.)\n\n(One is then interested in finding properties of \"generators\" of $(V,E)$, e.g., for finite $V$, the minimum cardinality of a \"generator\" $F$.)",
+  "lean": "theorem main :\n    ∀ {V : Type} (E : Set (Set V)) (k : ℕ),\n      (∃ F : Fin k → Set V, ∀ e ∈ E, ∃ I : Set (Fin k), e = ⋃ i ∈ I, F i) ↔\n      ∃ L : Fin k → Set V, ∃ R : Fin k → Set E,\n        ∀ (x : V) (e : E), x ∈ e.val ↔ ∃ i, x ∈ L i ∧ e ∈ R i",
+  "solution": {
+    "problem_id": "mo-138237",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204578",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:32Z"
+}

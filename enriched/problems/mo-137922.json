@@ -1,0 +1,37 @@
+{
+  "id": "mo-137922",
+  "title": "Algorithm for Low Discrepancy Sequence of Hamilton Cycles in Complete Graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/137922",
+  "module": "OMAStatements.S_mo_137922",
+  "file": "statements/mo-137922.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137922.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there deterministic algorithms that generate a sequence of Hamilton Tours that is superior to a sequence of randomly chosen tours, when applied to the TSP (by applying to the TSP, I understand summing up a tour's edge weights)? \n\nWhether Low Discrepancy is better that Random Generation is decided via the index of the Optimal Tour in the Low Discrepancy sequence of all tours.\n\nIf it is more likely to encounter the Optimal Tour in the Low Discrepancy sequence earlier than in the Random Generation sequence, then Low Discrepancy is conidered superior.\n\nThat measure of superiority is only one concrete example; other ways of defining it are also possible, while eventually yielding a different decision.\n\nBackground of my question is to learn whether similar improvements as in multidimensional integration are possible when switching from Monte Carlo to Low Discrepancy.\n\nNote however, that multidimensional integration only serves as an example for the beneficial use of Low Discrepancy but is otherwise considered as being completely unrelated to TSP\n\nI also appreciate any further information as well, like how to define a discrepancy measure for tours, estimates for performance gains, …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ), 4 ≤ n → 1 ≤ m →\n      ∀ e : Fin (m + 1) ≃ Tour n,\n        ∃ w : Sym2 (Fin n) → ℕ,\n          (∀ a, w a = 1 ∨ w a = 2) ∧\n          (∀ i : Fin (m + 1), i ≠ Fin.last m →\n            cost w (e (Fin.last m)) < cost w (e i)) ∧\n          let earlier := Finset.univ.filter (fun π : Equiv.Perm (Fin (m + 1)) =>\n            π (Fin.last m) < Fin.last m)\n          0 < earlier.card ∧\n          (m + 1) * earlier.card = m * Fintype.card (Equiv.Perm (Fin (m + 1)))",
+  "solution": {
+    "problem_id": "mo-137922",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204580",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:38Z"
+}

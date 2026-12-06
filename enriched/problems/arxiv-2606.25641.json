@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.25641",
+  "title": "Towards Hodge-Riemann relations for non-Archimedean analogs of valuations on convex sets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.25641",
+  "module": "OMAStatements.S_arxiv_2606_25641",
+  "file": "statements/arxiv-2606.25641.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.25641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper, we formulate a conjecture concerning a more general mixed versions of the hard Lefschetz theorem and the Hodge-Riemann relations.\n\nIn [8], a non-Archimedean analogue of the space of translation-invariant even valuations on convex sets was introduced. In [7], motivated by a further analogy with the classical theory, this space was equipped with two multiplicative structures, the product and the convolution. Both structures satisfy Poincare duality and the (non-mixed) hard Lefschetz theorem. In this paper, we formulate a conjecture concerning a more general mixed versions of the hard Lefschetz theorem and the Hodge-Riemann relations. We prove the non-mixed Hodge-Riemann relations in degree 1 for the product and, equivalently, in codegree 1 for the convolution.",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] [IsLocalRing R] (n : ℕ),\n    (∀ v : Fin n → R, Primitive v → ProjectiveLine (Submodule.span R {v})) ∧\n    (∀ P : Submodule R (Fin n → R), ProjectiveLine P →\n      ∃ v, Primitive v ∧ Submodule.span R {v} = P) ∧\n    (∀ v w : Fin n → R, Primitive v → Primitive w →\n      (Submodule.span R {v} = Submodule.span R {w} ↔\n        ∃! u : Rˣ, (u : R) • v = w))",
+  "solution": {
+    "problem_id": "arxiv-2606.25641",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204569",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.10741",
+  "title": "Dilation Operators in Besov Spaces over Local Fields",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.10741",
+  "module": "OMAStatements.S_arxiv_2111_10741",
+  "file": "statements/arxiv-2111.10741.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.10741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In case of local fields, the limig case is still open.\n\nWe consider a dilation operator on Besov spaces $(B^s_{r,t}(K))$ over local fields and estimate an operator norm on such a field for $s > σ_r = \\text{max}\\big(\\frac{1}{r} -1,~0\\big)$ which depends on the constant $k$ unlike the case of Euclidean spaces. In $\\mathbb{R}^n$, it is independent of constant. A constant $k$ appears for liming case $s=0$ and $s=σ_r$. In case of local fields, the limig case is still open. Further we also estimate the localization property of Besov spaces over local fields.",
+  "lean": "theorem main : ∀ {K : Type*} [NontriviallyNormedField K] [LocallyCompactSpace K]\n    [IsUltrametricDist K] (π : K) (hπ : π ≠ 0) (hsmall : ‖π‖ < 1),\n    (𝓝 (0 : K)).HasBasis (fun _ : ℤ => True) (fractionalBall π) ∧\n    (∀ k : ℤ, fractionalBall π (k + 1) ⊆ fractionalBall π k) ∧\n    (∀ k : ℤ, IsOpen (fractionalBall π k) ∧ IsClosed (fractionalBall π k) ∧\n      IsCompact (fractionalBall π k)) ∧\n    (⋃ k : ℤ, fractionalBall π k) = univ ∧\n    (⋂ k : ℤ, fractionalBall π k) = {0}",
+  "solution": {
+    "problem_id": "arxiv-2111.10741",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204552",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:28Z"
+}

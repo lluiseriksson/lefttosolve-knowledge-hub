@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.06610",
+  "title": "Fisher entropic Fokker-Planck model of monatomic rarefied gases",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.06610",
+  "module": "OMAStatements.S_arxiv_2509_06610",
+  "file": "statements/arxiv-2509.06610.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.06610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Despite the intuitive advantage, rigorous and efficient Fokker-Planck approximations of the Boltzmann equation remain an open problem.\n\nParticle-based stochastic approximations of the Boltzmann equation are popular tools for simulations of non-equilibrium gas flows, for which the Navier-Stokes-Fourier equations fail to provide accurate description. However, these numerical methods are computationally demanding, especially in the near-continuum regime, where the collisions become overwhelming. On the other hand, the Fokker-Planck kinetic models offer an efficient alternative, as the binary collisions are described by a diffusive process. Despite the intuitive advantage, rigorous and efficient Fokker-Planck approximations of the Boltzmann equation remain an open problem. On one hand, the moment projection of the Fokker-Planck operator should be consistent with that of the Boltzmann operator. On the other hand, the Fokker-Planck model should be constructed in such a way that the H-theorem is satisfied. The central aim of this study is fulfilling these two categorically different constraints, i.e. moment matching and entropy dissipation, within a flexible and tractable Fokker-Planck framework. To this end, we introduce a Fisher information-based entropic constraint and demonstrate that, with a suitable polynomial expansion of the …",
+  "lean": "theorem main : ∀ (ev : Fin 3 → ℝ) (p μ τ : ℝ),\n    (∀ i, 0 < ev i) → (∑ i, ev i) = 3 → (∃ i, ev i ≠ 1) →\n    0 < p → 0 < μ → 0 < τ →\n    (-(p / (2 * μ)) * (∑ i, (1 / ev i - 1)) =\n      -(1 / τ) * (∑ i, (1 / ev i - 1) ^ 2 * ev i) ↔ τ = 2 * μ / p)",
+  "solution": {
+    "problem_id": "arxiv-2509.06610",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204599",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:54Z"
+}

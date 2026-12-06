@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.00102",
+  "title": "A characterization of the product of the rational numbers and complete Erdős space",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.00102",
+  "module": "OMAStatements.S_arxiv_2103_00102",
+  "file": "statements/arxiv-2103.00102.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.00102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An interesting open question that is left open is whether $σ{\\mathfrak{E}_c}^ω$, the $σ$-product of countably many copies of $\\mathfrak{E}_c$, is homeomorphic to $\\mathbb{Q}\\times\\mathfrak{E}_c$.\n\nErdős space $\\mathfrak{E}$ and complete Erdős space $\\mathfrak{E}_c$ have been previously shown to have topological characterizations. In this paper, we provide a topological characterization of the topological space $\\mathbb{Q}\\times\\mathfrak{E}_c$, where $\\mathbb{Q}$ is the space of rational numbers. As a corollary, we show that the Vietoris hyperspace of finite sets $\\mathcal{F}(\\mathfrak{E}_c)$ is homeomorphic to $\\mathbb{Q}\\times\\mathfrak{E}_c$. We also characterize the factors of $\\mathbb{Q}\\times\\mathfrak{E}_c$. An interesting open question that is left open is whether $σ{\\mathfrak{E}_c}^ω$, the $σ$-product of countably many copies of $\\mathfrak{E}_c$, is homeomorphic to $\\mathbb{Q}\\times\\mathfrak{E}_c$.",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X] [CompactSpace X]\n    (F : Set X) (V : ℕ → Set X) (α : X → ℝ),\n    IsClosed F → (∀ n, IsClopen (V n) ∧ (V n).Nonempty) →\n    Pairwise (fun i j => Disjoint (V i) (V j)) → (⋃ n, V n) = Fᶜ →\n    (∀ x, 0 < α x) → (∀ x ∈ F, α x = 1) →\n    Tendsto (fun n => logBound α (V n)) atTop (𝓝 0) →\n    (∀ n, ContinuousOn α (V n)) → Continuous α",
+  "solution": {
+    "problem_id": "arxiv-2103.00102",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204563",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:30Z"
+}

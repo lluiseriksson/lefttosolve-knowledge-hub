@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.11672",
+  "title": "Polynomial relations among kappa classes on the moduli space of curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.11672",
+  "module": "OMAStatements.S_arxiv_2112_11672",
+  "file": "statements/arxiv-2112.11672.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.11672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture vanishing of these polynomials in a range depending on $g$ and $n$.\n\nWe construct an infinite collection of universal -- independent of $(g,n)$ -- polynomials in the Miller-Morita-Mumford classes $κ_m\\in H^{2m}( \\overline{\\cal M}_{g,n},\\bq)$, defined over the moduli space of genus $g$ stable curves with $n$ labeled points. We conjecture vanishing of these polynomials in a range depending on $g$ and $n$.",
+  "lean": "theorem main : ∀ (a b : ℂ) (L : PowerSeries ℂ), constantCoeff L = 0 →\n    (exponential L = 1 + C a * X - C b * X ^ 2 * derivative ℂ L ↔\n      ∀ n : ℕ, coeff n (exponential (-L)) =\n        (-1 : ℂ) ^ n * ∏ m ∈ Finset.range n, (a + b * (m : ℂ)))",
+  "solution": {
+    "problem_id": "arxiv-2112.11672",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204554",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:09Z"
+}

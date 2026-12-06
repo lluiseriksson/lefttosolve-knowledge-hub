@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.11461",
+  "title": "Global regularity for some axisymmetric Euler flows in $\\mathbb{R}^{d}$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.11461",
+  "module": "OMAStatements.S_arxiv_2212_11461",
+  "file": "statements/arxiv-2212.11461.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.11461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider axisymmetric Euler flows without swirl in $\\mathbb{R}^{d}$ with $d\\geq 4$, for which the global regularity of smooth solutions is an open problem.\n\nWe consider axisymmetric Euler flows without swirl in $\\mathbb{R}^{d}$ with $d\\geq 4$, for which the global regularity of smooth solutions is an open problem. When $d = 4$, we obtain global regularity under the assumption that the initial vorticity satisfies some decay at infinity and is vanishing at the axis. Assuming further that the initial vorticity is of one sign guarantees global regularity for $d\\leq 7$.",
+  "lean": "theorem main : ∀ (d : ℕ), 3 ≤ d →\n    (∫ θ in (0 : ℝ)..Real.pi, Real.cos θ * Real.sin θ ^ (d - 3)) = 0 ∧\n      (∫ θ in (0 : ℝ)..Real.pi,\n        Real.cos θ * Real.sin θ ^ (d - 3) * (1 - Real.cos θ)) < 0",
+  "solution": {
+    "problem_id": "arxiv-2212.11461",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204510",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T07:34:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:34Z"
+}

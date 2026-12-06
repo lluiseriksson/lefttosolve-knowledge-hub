@@ -1,0 +1,36 @@
+{
+  "id": "mo-472093",
+  "title": "Random solutions to non-Lipschitz ODEs, optimal transport, and general solutions to the continuity equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/472093",
+  "module": "OMAStatements.S_mo_472093",
+  "file": "statements/mo-472093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Cedric Villani’s book “Optimal Transport: old and new” and I am stuck on one paragraph (see page 26/27 in this book). He speaks about random solutions to an ODE and I simply cannot figure out what he means with a random solution to an ODE defined by a vector field. I understand the part about weak solutions to ODEs (I am familiar with that) but I struggle to understand what a random solution to an ODE should be. Could you tell me how a random solution is defined and what he means with that?\n\nLet me specify: let $\\xi:\\mathbb{R}^d\\times\\mathbb{R}\\to\\mathbb{R}^d$ be a vector field. As we don't assume that $\\xi$ is Lipschitz-continuous, the ODE\n$$\n\\frac{d}{dt}x(t)=\\xi(x(t),t)\n$$\ndoes not necessarily have a unique solution. Cellani nows talks about $T_t(x)$ as a random solution to the above ODE with starting condition $x$. Could somebody rigorously define to me what a random solution is? Does it mean that the solution satisfies the ODE in a weak sense? In particular, I am curious: How can one simulate a solution in this case?",
+  "lean": "theorem main : ∀ (d : ℕ) (_ : 0 < d) (v : E d → ℝ → E d)\n    (K : Kernel (E d) (PathSpace d)) [IsMarkovKernel K],\n    (∀ x, ∀ᵐ p ∂K x, Sol v x p) →\n    ∃ F : E d → unitInterval → PathSpace d, Measurable (Function.uncurry F) ∧\n      ∀ x, Measure.map (F x) volume = K x ∧ ∀ᵐ u ∂volume, Sol v x (F x u)",
+  "solution": {
+    "problem_id": "mo-472093",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204481",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:31:00.793757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:41:58Z"
+}

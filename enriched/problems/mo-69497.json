@@ -1,0 +1,37 @@
+{
+  "id": "mo-69497",
+  "title": "Geometric interpretation of integrals of coordinate rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/69497",
+  "module": "OMAStatements.S_mo_69497",
+  "file": "statements/mo-69497.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-69497.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X$ is an affine scheme over the field $k$ than algebraic invariants of the coordinate ring $k[X]$ usually have a geometric interpretation in terms of $X$ (and vice versa). As an example, the minimal primes of $k[X]$ correspond to the irreducible components of $X$. \n\nNow suppose $G$ is a finite group scheme over $k$. Thus $k[G]$ is a finite dimensional Hopf algebra and by a well-known theorem of Larson-Sweedler, $k[G]$ has a non-zero integral, i.e. an element $a_0 \\in k[G], a_0 \\neq 0$ such that $a\\cdot a_0 = \\epsilon(a)a_0$ for all $a \\in k[G]$, where $\\epsilon: k[G] \\to k$ is the augementation induced by the identity $e: \\operatorname{Spec}(k) \\to G$. \n\nIs there a colorful geometric interpretation of this integral ?",
+  "lean": "theorem main : ∀ (k A : Type*) [Field k] [CommRing A] [Algebra k A]\n    (ε : A →ₐ[k] k),\n    letI : Module A k := Module.compHom k ε.toRingHom\n    let I : Submodule k A :=\n      { carrier := {b | ∀ a : A, a * b = ε a • b}\n        zero_mem'",
+  "solution": {
+    "problem_id": "mo-69497",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204449",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:30:54.766028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:48Z"
+}

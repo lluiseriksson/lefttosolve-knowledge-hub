@@ -1,0 +1,37 @@
+{
+  "id": "mo-325574",
+  "title": "Uniform versus non-uniform group stability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325574",
+  "module": "OMAStatements.S_mo_325574",
+  "file": "statements/mo-325574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Group stability considers the question of whether \"almost\"-homomorphisms are \"close to\" true homomorphisms. Here, \"almost\" and \"close to\" are made rigorous using a group metric. \n\nMore precisely, suppose we have a group $\\Gamma$, and a family $\\{G_n\\}$ of groups equipped with a bi-invariant metric $d_n$. An almost (or asymptotic) homomorphism from $\\Gamma$ to the family $\\{G_n\\}$ is a sequence of maps\n$$\\phi_n: \\Gamma \\to G_n$$\nsuch that for all $x,y \\in \\Gamma$,\n$$d_n\\left( \\phi_n(xy), \\phi_n(x)\\phi_n(y) \\right) \\longrightarrow 0$$\nas $n \\to \\infty$. The group $\\Gamma$ is said to be stable with respect to $\\{G_n\\}$ if any such almost homomorphism is close to a sequence of homomorphisms. That is, given any almost homomorphism $\\{\\phi_n\\}$, there exists a sequence $\\{\\psi_n:\\Gamma \\to G_n\\}$ of homomorphisms such that for all $x \\in \\Gamma$,\n$$d_n\\left(\\psi_n(x),\\phi_n(x) \\right) \\longrightarrow 0$$\nas $n \\to \\infty$. \n\nThis phenomenon of stability can also be interpreted as a lifting problem by combining all the groups $G_n$ into a direct product. Consider the direct product $\\mathcal{G}=G_1 \\times G_2 \\times \\dots$ and let $N$ be its subset of elements $(g_1,g_2,\\dots)$ such that …",
+  "lean": "theorem main :\n    ∀ (Γ : Type) (G : ℕ → Type) [AddGroup Γ] [∀ n, AddGroup (G n)]\n      [∀ n, MetricSpace (G n)],\n      (∀ n (a x y : G n), dist (a + x) (a + y) = dist x y) →\n      (∀ n (a x y : G n), dist (x + a) (y + a) = dist x y) →\n      (∀ φ : ∀ n, Γ → G n,\n        (∀ x y, Tendsto (fun n => dist (φ n (x + y)) (φ n x + φ n y)) atTop (𝓝 0)) →\n        ∃ ψ : ∀ n, Γ →+ G n, ∀ x,\n          Tendsto (fun n => dist (ψ n x) (φ n x)) atTop (𝓝 0)) →\n      ∀ φ : ∀ n, Γ → G n,\n        (∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x y,\n          dist (φ n (x + y)) (φ n x + φ n y) < ε) →\n        ∃ ψ : ∀ n, Γ →+ G n, ∀ ε : ℝ, 0 < ε →\n          ∀ᶠ n in atTop, ∀ x, dist (ψ n x) (φ n x) < ε",
+  "solution": {
+    "problem_id": "mo-325574",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204613",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:38:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:15Z"
+}

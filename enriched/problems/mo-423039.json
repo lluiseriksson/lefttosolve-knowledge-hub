@@ -1,0 +1,37 @@
+{
+  "id": "mo-423039",
+  "title": "Compact groupoid presentations for closed 2-orbifolds (or finite graphs of finite groups)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/423039",
+  "module": "OMAStatements.S_mo_423039",
+  "file": "statements/mo-423039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A result of Noohi says that if $\\mathsf{X}$ and $\\mathsf{Y}$ are topological stacks and $\\mathsf{Y}$ admits a groupoid presentation $\\mathcal{G}$ in which both $\\mathcal{G}_0$ and $\\mathcal{G}_1$ are compact, then the mapping stack $\\operatorname{Map}(\\mathsf{Y},\\mathsf{X})$ is again a topological stack.\n\nIf $\\mathsf{Y}$ is (the stack associated to) a closed, good 2-orbifold or a finite graph of finite groups, then $\\mathsf{Y}$ is presented by the action groupoid of a finite group on a compact space (i.e. a closed surface or a finite graph), so Noohi's result applies.\n\nMy question arises from the observation that the \"usual\" ways to write down an étale groupoid representing either a closed 2-orbifold or a finite graph of finite groups do not yield groupoids where even the object space is compact. For example, for an orbifold, the object space is usually a disjoint union of open subsets of $\\mathbb{R}^n$. If you're clever you can get away with finitely many open sets, but the open sets are certainly not compact.\n\nMy question is: is there a variation on the standard construction of a groupoid associated to an orbifold or a graph of groups that yields a compact space of objects and …",
+  "lean": "theorem main : ∀ (O A Q : Type*) [TopologicalSpace O] [TopologicalSpace A]\n    [TopologicalSpace Q] [LocallyCompactSpace O] [CompactSpace Q]\n    (s t : A → O) (q : O → Q),\n    IsLocalHomeomorph t → IsProperMap (fun a => (s a, t a)) →\n    IsOpenMap q → Function.Surjective q →\n    (∀ x y, q x = q y ↔ ∃ a, s a = x ∧ t a = y) →\n    ∃ K : Set O, IsCompact K ∧ IsCompact {a : A | s a ∈ K ∧ t a ∈ K} ∧\n      ∀ x : O, ∃ U : Set O, IsOpen U ∧ x ∈ U ∧\n        ∃ σ : U → {a : A // s a ∈ K}, Continuous σ ∧ ∀ y : U, t (σ y).1 = y.1",
+  "solution": {
+    "problem_id": "mo-423039",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204502",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:30:57.880034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:02Z"
+}

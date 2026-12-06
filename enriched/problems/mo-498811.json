@@ -1,0 +1,37 @@
+{
+  "id": "mo-498811",
+  "title": "Lebesgue vs Riemann numerically",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/498811",
+  "module": "OMAStatements.S_mo_498811",
+  "file": "statements/mo-498811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : [0,T] \\to \\mathbb R$ be a continuous function. We are interested in computing the integral\n$$\nI_{\\mathrm{Riemann}} := \\int_0^T f(t)\\,dt,\n$$\nwhich is the standard Riemann integral. Alternatively, one may view this as a Lebesgue-type integral over time:\n$$\nI_{\\mathrm{Lebesgue}} := \\int_{\\mathbb R} x \\, \\lambda_f(dx),\n$$\nwhere $\\lambda_f$ is the occupation measure of $f$, defined as\n$$\n\\lambda_f(A) := \\int_0^T \\mathbf{1}_{\\{f(t) \\in A\\}}\\,dt.\n$$\nIn other words, $\\lambda_f$ measures the time spent by $f$ in each subset of $\\mathbb R$.\n\nI wonder if there are typical cases where it is better to use the Lebesgue integral approach numerically?\n\nHere are my attemps.\n\nFrom a numerical standpoint, both versions of the integral can be approximated:\n\n• The Riemann approach discretizes time: sample $f(t_n)$ at discrete time points $t_n = n\\Delta t$, then approximate the integral by\n$$\n\\hat{I}_{\\mathrm{Riemann}} := \\sum_{n=0}^{N-1} f(t_n) \\Delta t.\n$$\n\n• The Lebesgue approach discretizes the value axis of $f$ by partitioning $\\mathbb R$ into bins $B_k = [b_k, b_{k+1})$ of width $h_k \\leq h$, and replacing $f(t)$ with the midpoint $\\bar x_k = (b_k + b_{k+1})/2$ whenever $f(t) \\in B_k$. …",
+  "lean": "theorem main : ∀ N : ℕ, 0 < N →\n    Continuous (wave N) ∧\n    (∀ t : ℝ, wave N t ∈ Ico (0 : ℝ) 1) ∧\n    occupation N (Ico 0 1) = 1 ∧\n    (∫ t in (0 : ℝ)..1, wave N t) = 1 / 2 ∧\n    (∫ x, x ∂occupation N) = 1 / 2 ∧\n    valueRule N = 1 / 2 ∧ timeRule N = 3 / 4 ∧\n    |valueRule N - (∫ t in (0 : ℝ)..1, wave N t)| = 0 ∧\n    |timeRule N - (∫ t in (0 : ℝ)..1, wave N t)| = 1 / 4",
+  "solution": {
+    "problem_id": "mo-498811",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204493",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:30:54.98532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:26Z"
+}

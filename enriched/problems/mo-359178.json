@@ -1,0 +1,36 @@
+{
+  "id": "mo-359178",
+  "title": "Hilbert scheme of points concentrated in a given point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359178",
+  "module": "OMAStatements.S_mo_359178",
+  "file": "statements/mo-359178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that if $X$ is a smooth surface, then the Hilbert scheme of points $X^{[n]}$ is also smooth. What about the subscheme $S_p$ of $X^{[n]}$ consisting of all schemes of finite length $Z$ such that $Supp \\ Z=\\{p\\}$? (Here $p\\in X$ is a fixed point.) Is this scheme still smooth?",
+  "lean": "theorem main : ∃ A B : Mat (J 2), punctual A B ∧\n    ¬ ∃ C D : Mat (J 3), punctual C D ∧ C.map red = A ∧ D.map red = B",
+  "solution": {
+    "problem_id": "mo-359178",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204530",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:34:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:43Z"
+}

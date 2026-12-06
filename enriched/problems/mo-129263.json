@@ -1,0 +1,37 @@
+{
+  "id": "mo-129263",
+  "title": "Variant of an Expander graph: Probability that S random points cast a shadow/projection of size at most S/2 on each face of a cube.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/129263",
+  "module": "OMAStatements.S_mo_129263",
+  "file": "statements/mo-129263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an integer cube of size $\\sqrt{k} \\times \\sqrt{k} \\times \\sqrt{k}$, where $k$ is an asymptotically large perfect square number. Place k points in this cube at uniformly random locations, i.e., for each point choose its co-ordinates uniformly at random $(r_0,r_1,r_2)$ where $ 0 \\leq r_i < \\sqrt{k}$. \n\nFor an arbitrarily small number $\\alpha >0$. Let $E$ be an event that there exists a subset of points of size $S = \\alpha k$ such that the projection of these S points on every face of the cube, is of size at most $S/2$.\n\nWhat is an upper bound on the probability of event $E$, i.e., P(E)?\n\nCaution: If you start with a fixed set of size $S$, you would need to consider all possible subsets of $k$ points of size $S$. The event $E$ is defined as there exists a subset of size $S$ in $k$ points which are randomly placed.",
+  "lean": "theorem main :\n    ∀ i ∈ U, ∀ j ∈ U, i ≠ j →\n      prob (fun A => i ∈ A) = 1 / 3 ∧ prob (fun A => i ∈ A ∧ j ∈ A) = 1 / 3 * (1 / 3)",
+  "solution": {
+    "problem_id": "mo-129263",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204508",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:34:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:41:54Z"
+}

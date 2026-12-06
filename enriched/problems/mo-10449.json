@@ -1,0 +1,36 @@
+{
+  "id": "mo-10449",
+  "title": "Artin-Schreier Theorem for Rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/10449/artin-schreier-theorem-for-rings",
+  "module": "OMAStatements.S_mo_10449",
+  "file": "statements/mo-10449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-10449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ (A B : Type) [CommRing A] [Finite A] [CommRing B] [Nontrivial B] [Algebra A B] [Module.Finite A B],\n    ∃ p : Polynomial B, p.Monic ∧ ∀ b : B, p.eval b ≠ 0",
+  "solution": {
+    "problem_id": "mo-10449",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204494",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:31:00.753515+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:42:46Z"
+}
