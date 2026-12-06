@@ -1,0 +1,36 @@
+{
+  "id": "mo-229297",
+  "title": "tail bounds for sum of n iid variables divided by power of n",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/229297",
+  "module": "OMAStatements.S_mo_229297",
+  "file": "statements/mo-229297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_i, 1\\leq i\\leq n$ be i.i.d. random variables with finite moments. Then $Y_n :=\\frac{1}{n^{1+\\delta}}\\sum_{i=1}^nX_i$ goes to 0 almost surely for any $\\delta >0$. What are some good non-asymptotic tail bounds for $Y_n$, without assuming that $X_i$'s are subexponential?\n\n(Berry-Esseen is one option that I know of.)",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (n : ℕ) (X : Fin n → Ω → ℝ) (δ t : ℝ),\n      0 < n → 0 < δ → 0 < t →\n      (∀ i, MemLp (X i) 2 μ) →\n      Set.Pairwise Set.univ (fun i j => IndepFun (X i) (X j) μ) →\n      μ {ω | t ≤ |(∑ i, X i ω) / (n : ℝ) ^ (1 + δ) -\n          (∑ i, ∫ u, X i u ∂μ) / (n : ℝ) ^ (1 + δ)|} ≤\n        ENNReal.ofReal ((∑ i, variance (X i) μ) / ((n : ℝ) ^ (1 + δ) * t) ^ 2)",
+  "solution": {
+    "problem_id": "mo-229297",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207652",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:52:53.463948+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:57Z"
+}

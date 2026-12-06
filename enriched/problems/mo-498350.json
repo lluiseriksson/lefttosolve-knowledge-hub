@@ -1,0 +1,37 @@
+{
+  "id": "mo-498350",
+  "title": "Proof of skew inequality for convex functions of Gaussian measure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/498350",
+  "module": "OMAStatements.S_mo_498350",
+  "file": "statements/mo-498350.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498350.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a standard $n$-dimensional Gaussian random variable, and $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$.\n\nIt is known (see Remark 2.4.2 in this paper) that if $f$ is convex, then\n$$\n\\mathbb{E} f(X) \\geq \\mathrm{med}(f(X)). \n$$\nAbove, $\\mathrm{med}(Z)$ denotes the (largest) median of $Z$.\n\nIs there a simple/direct proof of this inequality?",
+  "lean": "theorem main : forall (n : Nat) (f : (Fin n -> Real) -> Real) (m : Real),\n    ConvexOn Real Set.univ f -> IsGreatest (medianSet n f) m ->\n    lintegral (standardGaussian n) (fun x => ENNReal.ofReal (m - f x)) <=\n      lintegral (standardGaussian n) (fun x => ENNReal.ofReal (f x - m))",
+  "solution": {
+    "problem_id": "mo-498350",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20748#proofs/mo-498350.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:54:56.580122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:53Z"
+}

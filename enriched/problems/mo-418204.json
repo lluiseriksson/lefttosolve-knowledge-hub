@@ -1,0 +1,36 @@
+{
+  "id": "mo-418204",
+  "title": "Show that $\\mathbb{P}[ a V\\le Z| V+Z]=\\mathbb{P}[aV \\ge Z| V+Z] \\text{ a.s.} $ iff $V=\\frac{1}{\\sqrt{a}}Z'$ where $Z'$ is standard normal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/418204",
+  "module": "OMAStatements.S_mo_418204",
+  "file": "statements/mo-418204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a pair of independent random variables $(V,Z)$ where $Z$ is standard normal. Now suppose that the following equality holds: for a given $a>0$\n\\begin{align}\n\\mathbb{P}[ a V\\le Z| V+Z]=\\mathbb{P}[aV \\ge Z| V+Z] \\text{ a.s.}\n\\end{align}\n\nQuestion: Can we show that the above is true if and only if $V=\\frac{1}{\\sqrt{a}}Z'$ where $Z'$ is standard normal independent of $Z$?\n\nTo show the forward direction note that if we choose $V=\\frac{1}{\\sqrt{a}}Z'$, we get\n\\begin{align}\n\\mathbb{P} \\left[ \\sqrt{a} Z'- Z \\le 0| \\frac{1}{\\sqrt{a}}Z'+Z \\right]=\\mathbb{P} \\left[\\sqrt{a} Z'- Z \\ge 0| \\frac{1}{\\sqrt{a}}Z'+Z \\right] \\text{ a.s.}\n\\end{align}\n\nNow note that $ \\sqrt{a} Z'- Z$ and $\\frac{1}{\\sqrt{a}}Z'+Z$ are independent, to see this observe that\n\\begin{align}\n\\mathbb{E} \\left[(\\sqrt{a} Z'- Z)(\\frac{1}{\\sqrt{a}}Z'+Z)\\right]=0,\n\\end{align}\nand recall that uncorolated is equivalent to independence for gaussian random variables.\n\nConsequently, we have that\n\\begin{align}\n\\mathbb{P}[ \\sqrt{a} Z'- Z \\le 0]=\\mathbb{P}[\\sqrt{a} Z'- Z \\ge 0] \n\\end{align}\nwhich is true by summary.\n\nThe other direction appears to be hard or not true. I am not sure.\n\nI was thinking of re-writing the equality …",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)\n    [MeasureTheory.IsProbabilityMeasure P] (V Z : Ω → ℝ), Measurable V → Measurable Z →\n    ProbabilityTheory.IndepFun V Z P → P.map Z = ProbabilityTheory.gaussianReal 0 1 →\n    ∀ a : NNReal, 0 < a →\n      (MeasureTheory.condExp (MeasurableSpace.comap (fun ω => V ω + Z ω) inferInstance) P\n          ({ω | (a : ℝ) * V ω ≤ Z ω}.indicator (fun _ => (1 : ℝ))) =ᵐ[P]\n        MeasureTheory.condExp (MeasurableSpace.comap (fun ω => V ω + Z ω) inferInstance) P\n          ({ω | Z ω ≤ (a : ℝ) * V ω}.indicator (fun _ => (1 : ℝ))) ↔\n      P.map V = ProbabilityTheory.gaussianReal 0 a⁻¹)",
+  "solution": {
+    "problem_id": "mo-418204",
+    "handle": "StanislavHronek94",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20808#proofs/mo-418204.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:58:02.540083+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:59Z"
+}

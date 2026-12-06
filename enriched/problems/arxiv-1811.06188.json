@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1811.06188",
+  "title": "Gaitsgory's central sheaves via the diagrammatic Hecke category",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1811.06188",
+  "module": "OMAStatements.S_arxiv_1811_06188",
+  "file": "statements/arxiv-1811.06188.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1811.06188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the complex associated to the standard representation can be flattened to a central complex in finite type A, which is the complex sought after in a conjecture of Gorsky-Negut-Rasmussen.\n\nWe initiate the study of Gaitsgory's central sheaves using complexes of Soergel bimodules, in extended affine type A. We conjecture that the complex associated to the standard representation can be flattened to a central complex in finite type A, which is the complex sought after in a conjecture of Gorsky-Negut-Rasmussen.",
+  "lean": "theorem main : ∀ (n : ℕ) (τ : MulAut (AffineBraid n)) (weight : Fin (n + 2) → ℤ),\n    translation τ weight ∈\n      (SemidirectProduct.inl : AffineBraid n →* CylindricalBraid n τ).range ↔\n    (∑ i, weight i) = 0",
+  "solution": {
+    "problem_id": "arxiv-1811.06188",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19909#proofs/arxiv-1811.06188.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T11:54:58.922146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:06:00Z"
+}

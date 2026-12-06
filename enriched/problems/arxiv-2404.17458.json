@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.17458",
+  "title": "Pullback of symplectic forms to the space of circle patterns",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.17458",
+  "module": "OMAStatements.S_arxiv_2404_17458",
+  "file": "statements/arxiv-2404.17458.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.17458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We further conjecture that the pullback of the symplectic forms is non-degenerate and defines a symplectic structure on the space of circle patterns.\n\nWe consider circle patterns on surfaces with complex projective structures. We investigate two symplectic forms pulled back to the deformation space of circle patterns. The first one is Goldman's symplectic form on the space of complex projective structures on closed surfaces. The other is the Weil-Petersson symplectic form on the Teichmüller space of punctured surfaces. We show that their pullbacks to the space of circle patterns coincide. It is applied to prove the smoothness of the deformation space, which is an essential step to the conjecture that the space of circle patterns is homeomorphic to the Teichmüller space of the closed surface. We further conjecture that the pullback of the symplectic forms is non-degenerate and defines a symplectic structure on the space of circle patterns.",
+  "lean": "theorem main : ∀ {F E : Type*} [Fintype F] [Fintype E]\n    (edge : F × Fin 3 ≃ E × Bool) (a b : E → ℝ),\n    faceForm edge a b = 2 * ∑ e : E, a e * shear edge b e ∧\n    faceForm edge a b = -2 * ∑ e : E, b e * shear edge a e",
+  "solution": {
+    "problem_id": "arxiv-2404.17458",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19890#proofs/arxiv-2404.17458.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T11:54:32.919052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:55Z"
+}

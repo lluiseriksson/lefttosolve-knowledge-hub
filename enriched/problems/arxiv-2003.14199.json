@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.14199",
+  "title": "Nonconvex Consensus ADMM for Cooperative Lane Change Maneuvers of Connected Automated Vehicles",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.14199",
+  "module": "OMAStatements.S_arxiv_2003_14199",
+  "file": "statements/arxiv-2003.14199.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.14199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Although agent dynamics render the underlying optimal control problem nonconvex, we propose a problem reformulation that allows to derive convergence guarantees.\n\nConnected and automated vehicles (CAVs) offer huge potential to improve the performance of automated vehicles (AVs) without communication capabilities, especially in situations when the vehicles (or agents) need to be cooperative to accomplish their maneuver. Lane change maneuvers in dense traffic, e.g., are very challenging for non-connected AVs. To alleviate this problem, we propose a holistic distributed lane change control scheme for CAVs which relies on vehicle-to-vehicle communication. The originally centralized optimal control problem is embedded into a consensus-based Alternating Direction Method of Multipliers framework to solve it in a distributed receding horizon fashion. Although agent dynamics render the underlying optimal control problem nonconvex, we propose a problem reformulation that allows to derive convergence guarantees. In the distributed setting, every agent needs to solve a nonlinear program (NLP) locally. To obtain a real-time solution of the local NLPs, we utilize the optimization engine OpEn which implements the proximal averaged Newton method for optimal control (PANOC). Simulation results prove the efficacy and real-time capability of our approach.",
+  "lean": "theorem main :\n    ∀ {A N : ℕ} (box : Set (Trajectory A N)) (pred : Fin A → Finset (Fin A))\n      (distance : ℝ) (localCost : Fin A → (Fin N → Fin 6 → ℝ) → ENNReal),\n    let central := fun x : Trajectory A N =>\n      headwayCost pred distance (positions x) + ∑ i, localCost i (x i)\n    let consensus := fun p : Trajectory A N × Positions A N =>\n      headwayCost pred distance p.2 + ∑ i, localCost i (p.1 i)\n    let feasible := {p : Trajectory A N × Positions A N | p.1 ∈ box ∧ positions p.1 = p.2}\n    ∀ x : Trajectory A N,\n      central x = consensus (x, positions x) ∧\n      (x ∈ box ∧ IsMinOn central box x ↔\n        (x, positions x) ∈ feasible ∧ IsMinOn consensus feasible (x, positions x))",
+  "solution": {
+    "problem_id": "arxiv-2003.14199",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207635",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T11:52:50.161573+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:06:01Z"
+}

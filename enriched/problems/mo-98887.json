@@ -1,0 +1,36 @@
+{
+  "id": "mo-98887",
+  "title": "Wasserstein distance between two diffusion processes.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/98887",
+  "module": "OMAStatements.S_mo_98887",
+  "file": "statements/mo-98887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know if there exists a formula to compute the $L^2$-Wasserstein distance between the laws $P_1$ and $P_2$ in path space of two diffusion processes:\n$$dx_t=f_1(x_t)dt + \\sigma_1(x_t)dB^1_t$$\n$$dy_t=f_2(y_t)dt + \\sigma_2(y_t)dB^2_t$$\nthat is:\n\n$$W(P_1,P_2):=\\inf_{couplings} \\mathbb{E}\\left[\\int_0^T |x_t - y_t|^2dt\\right]^{1/2}$$\nif my understanding of the Wasserstein metric is correct. By formula, I mean something that would depend only on functions $f_1,f_2,\\sigma_1,\\sigma_2$ and not on the processes $x_t$ and $y_t$.\n\nAs an example it is easy to compute it in the case $f_1=f_2=0$, $\\sigma_1=1,\\sigma_2=2$ for instance (write two correlated Brownian motions with correlation $\\rho$ and minimize over $\\rho$). In the general case I am lost. Any idea?",
+  "lean": "theorem main :\n    (∀ (T C D : ℝ) (μ ν : Measure Path) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν],\n      0 < T → 0 ≤ C → 0 ≤ D → IncrementBound T C μ → IncrementBound T D ν →\n      ∀ n : ℕ, 0 < n →\n        |transport μ ν (pathCost T) -\n          transport (gridLaw T n μ) (gridLaw T n ν) (gridCost T n)| ≤\n            (Real.sqrt C + Real.sqrt D) * T / Real.sqrt (2 * (n : ℝ))) ∧\n    (∀ (T : ℝ) (W : Measure Path) [IsProbabilityMeasure W],\n      0 < T →\n      (∀ t ∈ Set.Icc 0 T, Integrable (fun f : Path => (f t) ^ 2) W ∧\n        (∫ f : Path, f t ∂W) = 0 ∧ (∫ f : Path, (f t) ^ 2 ∂W) = t) →\n      ∀ x y b c σ τ : ℝ, 0 ≤ σ → 0 ≤ τ →\n        transport (constantLaw W x b σ) (constantLaw W y c τ) (pathCost T) =\n          Real.sqrt (∫ t in (0 : ℝ)..T, ((x - y) + (b - c) * t) ^ 2 + (σ - τ) ^ 2 * t))",
+  "solution": {
+    "problem_id": "mo-98887",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207614",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:52:48.060256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:46Z"
+}

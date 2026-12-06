@@ -1,0 +1,37 @@
+{
+  "id": "mo-474637",
+  "title": "Are \"equi-expressivity\" relations always congruences on Post's lattice?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474637",
+  "module": "OMAStatements.S_mo_474637",
+  "file": "statements/mo-474637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a clone $\\mathcal{C}$ over the set $\\{\\top,\\perp\\}$, let $\\mathsf{FOL}^\\mathcal{C}$ be the version of first-order logic with (symbols corresponding to) elements of $\\mathcal{C}$ replacing the usual Booleans; note that I will always include $\\forall,\\exists$, and $=$. If $\\mathcal{C}$ is a proper subclone of $\\mathcal{D}$ then $\\mathsf{FOL}^\\mathcal{C}$ is strictly less expressive than $\\mathsf{FOL}^\\mathcal{D}$. However, if we restrict the structures under consideration, the picture can change; e.g. while $\\{\\wedge,\\vee\\}$ is not functionally complete in general it is if we restrict attention to the structure $(\\mathbb{N};+,1)$ or similar. See this MSE post of mine for details.\n\nFor $\\mathfrak{M}$ a structure and $\\mathcal{C},\\mathcal{D}$ clones on $\\{\\top,\\perp\\}$, let $\\mathcal{C}\\sim_\\mathfrak{M}\\mathcal{D}$ iff every $\\mathsf{FOL}^\\mathcal{C}$-definable relations on $\\mathfrak{M}$ is $\\mathsf{FOL}^\\mathcal{D}$-definable and vice-versa (allowing parameters from $\\mathfrak{M}$ throughout). My general question is which equivalence relations are of the form $\\sim_\\mathfrak{M}$ for some $\\mathfrak{M}$, but I suspect that's intractable (EDIT: as Emil Jerabek observes, this …",
+  "lean": "theorem main :\n    ∀ (L : FirstOrder.Language.{0, 0}) (M : Type) [Nonempty M] [L.Structure M]\n      (C₁ C₂ D₁ D₂ : BoolOpFam),\n      IsClone C₁ → IsClone C₂ → IsClone D₁ → IsClone D₂ →\n      EquiExpressive L M C₁ C₂ → EquiExpressive L M D₁ D₂ →\n      EquiExpressive L M (cloneMeet C₁ D₁) (cloneMeet C₂ D₂) ∧\n      EquiExpressive L M (cloneJoin C₁ D₁) (cloneJoin C₂ D₂)",
+  "solution": {
+    "problem_id": "mo-474637",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/20387#proofs/mo-474637.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:56:14.553949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:06:00Z"
+}

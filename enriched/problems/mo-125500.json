@@ -1,0 +1,36 @@
+{
+  "id": "mo-125500",
+  "title": "Have you seen this one parameter family of distributions before?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/125500",
+  "module": "OMAStatements.S_mo_125500",
+  "file": "statements/mo-125500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a one parameter family of distributions. Choose some parameter $\\lambda > 0$ and define the measure $\\nu_\\lambda$ which is absolutly continuous with respect to the Lebsegue measure with the following density:\n\n$$\nd\\nu_\\lambda(x)= \\frac{4\\sqrt{2}}{\\lambda \\sqrt{\\pi}} e^{-\\frac{1}{2} \\lambda^2} \\sinh (2 \\lambda x) x e^{-2x^{2}} dx \\text{ for } x>0\n$$\n\nThis arises in a paper I am working on and was curious if it is a well known distribution.\n\nOther facts about $\\nu_\\lambda$:\n\n• It lies somewhere between a $\\chi_3$ distribution (at $\\lambda = 0$) and a Gaussian distribution (at $\\lambda = \\infty$ after some normalization)\n\n• It arises as the distribution of $\\max_{0\\leq s\\leq 1} B^{\\lambda}(s)- \\frac{1}{2}B^\\lambda(1)$ where $B^{\\lambda}$ is a Brownian motion with drift $\\lambda$. (Drift $-\\lambda$ would work too!)",
+  "lean": "theorem main :\n    ∀ l : ℝ, 0 < l →\n      (∀ x : ℝ, 0 < x → 0 ≤ f l x) ∧ IntegrableOn (f l) (Set.Ioi 0) ∧\n        ∫ x in Set.Ioi (0 : ℝ), f l x = 1",
+  "solution": {
+    "problem_id": "mo-125500",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207611",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:52:53.288185+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:58Z"
+}

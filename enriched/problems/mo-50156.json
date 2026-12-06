@@ -1,0 +1,36 @@
+{
+  "id": "mo-50156",
+  "title": "$\\ell^p$ version of singular values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/50156",
+  "module": "OMAStatements.S_mo_50156",
+  "file": "statements/mo-50156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-50156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am embarrassed to pose this question. It is a generalization of a question asked less than 24 hours ago by an unknown (Google), which has been deleted since then, presumably by its author themself.\n\nLet $M\\in M_n(\\mathbb R)$ be given. A version of the question can be written for non-square matrices. Complex entries may be considered as well. Its singular values $s_1\\ge s_2\\ge \\cdots\\ge s_n(\\ge0)$ are given by the Rayleigh-Weyl formula\n$$s_k=\\inf_{\\dim F=n+1-k}\\sup_{\\quad x\\in F|x\\ne0} \\frac{\\|Mx\\|_2}{\\|x\\|_2}=\\sup_{\\dim F=k}\\inf_{\\quad x\\in F|x\\ne0} \\frac{\\|Mx\\|_2}{\\|x\\|_2},$$\n\nwhere $\\|\\cdot\\|_p$ stands for the $\\ell^p$-norm over $\\mathbb R$.\n\nWhen $p\\in[1,+\\infty]$, $\\ell^p$ version of the singular values, denoted $s_{k,p}(M)$, could be defined the same way, but replacing the $\\ell^2$-norm by the $\\ell^p$ one. When $p=2$, we know $s_k(M)=s_k(M^T)$. Hence the question:\n\nIs there a relation between $s_{k,p}(M)$ and $s_{k,p'}(M^T)$, when $p$ and $p'$ are conjugate exponent ?\n\nA first attempt, unsuccessful, is to pretend that given $F$ or dimension $k$, there exists a $G$ of the same dimension such that for every $x\\in F$, one has\n$$\\|x\\|_{p}=\\sup_{y\\in G|y\\neq …",
+  "lean": "theorem main : ∀ V : Submodule ℝ Vec, Module.finrank ℝ V = 2 →\n    ∃ W : Submodule ℝ Vec, Module.finrank ℝ W = 2 ∧\n      ∀ x ∈ V, ‖x‖ = sSup (pairing x '' testBall W)",
+  "solution": {
+    "problem_id": "mo-50156",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207579",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-06T11:52:53.764389+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:56Z"
+}

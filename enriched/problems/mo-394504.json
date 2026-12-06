@@ -1,0 +1,37 @@
+{
+  "id": "mo-394504",
+  "title": "Effect of dualization of density",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394504",
+  "module": "OMAStatements.S_mo_394504",
+  "file": "statements/mo-394504.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394504.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D\\subset X$ be a dense subset of a complete separable locally convex space $X$ over $\\mathbb{R}$. Though the question seems simple enough, I can't seem to find the answer in the literature:\n\n• If $D$ is a dense subspace of $X$, then do the continuous duals $D'$ and $X'$ coincide?\n\n• More generally, if $D$ is not a linear subspace, can we give any meaning to its \"dual\" $D'$ and if so, how does this object relate to $X$?",
+  "lean": "theorem main :\n    ∀ (X : Type*) [AddCommGroup X] [UniformSpace X] [IsUniformAddGroup X]\n      [Module ℝ X] [ContinuousSMul ℝ X] [LocallyConvexSpace ℝ X]\n      [CompleteSpace X] [TopologicalSpace.SeparableSpace X],\n      (∀ D : Submodule ℝ X, Dense (D : Set X) →\n        Function.Bijective (fun f : X →L[ℝ] ℝ => f.comp D.subtypeL)) ∧\n      (∀ D : Set X, Dense D →\n        let S := Submodule.span ℝ D\n        let value (f : S →L[ℝ] ℝ) (x : D) := f ⟨x, Submodule.subset_span x.property⟩\n        Function.Injective value ∧\n        Set.range value = Set.range (fun f : X →L[ℝ] ℝ => fun x : D => f x))",
+  "solution": {
+    "problem_id": "mo-394504",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207644",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:52:50.137821+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:06:02Z"
+}

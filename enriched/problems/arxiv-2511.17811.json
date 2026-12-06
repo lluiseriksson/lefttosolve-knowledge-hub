@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2511.17811",
+  "title": "Invariant and Coinvariant Morse Homologies for Orbifolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.17811",
+  "module": "OMAStatements.S_arxiv_2511_17811",
+  "file": "statements/arxiv-2511.17811.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2511.17811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the homology of the coinvariant chain complex computes the singular homology of the underlying topological space with $\\mathbb{Z}$-coefficients, thereby refining the construction by Cho-Hong, which recovers the homology over $\\mathbb{Q}$.\n\nIn this note, we construct invariant and coinvariant Morse chain complexes with integer coefficients for any compact effective orbifold. We show that the homologies of these two chain complexes are invariants of the orbifold. We conjecture that the homology of the coinvariant chain complex computes the singular homology of the underlying topological space with $\\mathbb{Z}$-coefficients, thereby refining the construction by Cho-Hong, which recovers the homology over $\\mathbb{Q}$. In contrast, the homology of the invariant Morse chain complex is sensitive to the orbifold structure.",
+  "lean": "theorem main : ∀ {P : Type*} [Fintype P] [DecidableEq P]\n    (stabilizerOrder : P → ℤ) (positive : ∀ p, 0 < stabilizerOrder p)\n    (coinvariant : Matrix P P ℤ)\n    (divides : ∀ q p, coinvariant q p ≠ 0 → stabilizerOrder p ∣ stabilizerOrder q)\n    (squareZero : coinvariant * coinvariant = 0),\n    invariantDifferential stabilizerOrder coinvariant *\n      invariantDifferential stabilizerOrder coinvariant = 0",
+  "solution": {
+    "problem_id": "arxiv-2511.17811",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19893#proofs/arxiv-2511.17811.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:54:35.48135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:06:01Z"
+}

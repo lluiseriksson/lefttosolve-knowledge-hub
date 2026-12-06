@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2511.02111",
+  "title": "Families of Arcs in 4-Manifolds and Maps of Configuration Spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.02111",
+  "module": "OMAStatements.S_arxiv_2511_02111",
+  "file": "statements/arxiv-2511.02111.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2511.02111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We use this framework extensively in Chapter 4 to show explicitly that $G(p,q,r)$ is trivial in $π_3T_3\\mathsf{Emb}_\\partial(I,M)$ (however, we conjecture that it is non-trivial in $π_3T_4\\mathsf{Emb}_\\partial(I,M)$).\n\nIn this thesis we construct 3-parameter families $G(p,q,r)$ of embedded arcs with fixed boundary in a 4-manifold. We then analyze these elements of $π_3\\mathsf{Emb}_\\partial(I,M)$ using embedding calculus by studying the induced map from the embedding space to ``Taylor approximations\" $T_k\\mathsf{Emb}_\\partial(I,M)$. We develop a diagrammatic framework inspired by cubical $ω$-groupoids to depict $G(p,q,r)$ and related homotopies. We use this framework extensively in Chapter 4 to show explicitly that $G(p,q,r)$ is trivial in $π_3T_3\\mathsf{Emb}_\\partial(I,M)$ (however, we conjecture that it is non-trivial in $π_3T_4\\mathsf{Emb}_\\partial(I,M)$). In Chapter 5 we use the Bousfield-Kan spectral sequence for homotopy groups of cosimplicial spaces to show that the rational homotopy group $π^{\\mathbb{Q}}_3\\mathsf{Emb}_\\partial(I,S^1 \\times B^3)$ is $\\mathbb{Q}$. This thesis extends work by Budney and Gabai which proves analogous results for $π_2\\mathsf{Emb}_\\partial(I,M)$.",
+  "lean": "theorem main : ∀ (n : ℕ) {X : Type*} [TopologicalSpace X]\n    (h : C((Fin n → I) × I, X)),\n    ∃ twist : C((Fin n → I) × I × I × I, X),\n      (∀ u x y, twist (u, x, y, 0) = h (u, x)) ∧\n      (∀ u x y, twist (u, x, y, 1) = h (u, y)) ∧\n      (∀ u y t, twist (u, 0, y, t) = h (u, y * t)) ∧\n      (∀ u y t, twist (u, 1, y, t) = h (u, fold y (σ t))) ∧\n      (∀ u x t, twist (u, x, 0, t) = h (u, x * σ t)) ∧\n      (∀ u x t, twist (u, x, 1, t) = h (u, fold x t))",
+  "solution": {
+    "problem_id": "arxiv-2511.02111",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19892#proofs/arxiv-2511.02111.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:54:34.646414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:54Z"
+}

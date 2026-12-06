@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.22672",
+  "title": "Curvature positivity for Kähler and quasi-Kähler flag manifolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.22672",
+  "module": "OMAStatements.S_arxiv_2506_22672",
+  "file": "statements/arxiv-2506.22672.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.22672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Next we prove a series of restrictions for a quasi-Kähler flag manifold to have Griffiths semi-positive curvature, and we conjecture that in fact, there are no such metrics for non-integrable almost-complex structures.\n\nIn this paper, we study the notions of Griffiths and dual-Nakano positivity for the curvature of the Chern connection on Kähler and quasi-Kähler flag manifolds, as well as for the complex projective space. In this setting, we prove that every flag manifold endowed with a complex structure admits a metric of dual-Nakano semi-positive curvature, and we give a full classification of Kähler flag manifolds with Griffiths semi-positive curvature. Next we prove a series of restrictions for a quasi-Kähler flag manifold to have Griffiths semi-positive curvature, and we conjecture that in fact, there are no such metrics for non-integrable almost-complex structures. Lastly, we give a full classification on invariant metrics on the complex projective space with Griffiths and dual-Nakano semi-positive curvature.",
+  "lean": "theorem main : ∀ F : Flag (V := V),\n    QuasiKahler F → GriffithsSemipositive F → Integrable F",
+  "solution": {
+    "problem_id": "arxiv-2506.22672",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19891#proofs/arxiv-2506.22672.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:54:33.601063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:05:47Z"
+}
