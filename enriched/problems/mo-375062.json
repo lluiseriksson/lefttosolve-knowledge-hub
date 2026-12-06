@@ -1,0 +1,36 @@
+{
+  "id": "mo-375062",
+  "title": "Convergence of the probability that hitting times being infinity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375062",
+  "module": "OMAStatements.S_mo_375062",
+  "file": "statements/mo-375062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X^n=(X^n_t)_{t\\ge 0}$ and $X=(X_t)_{t\\ge 0}$ be RCLL (right-continuous with left limits) processes such that\n\n$$\\lim_{n\\to\\infty}X^n=X,\\quad \\quad \\mbox{almost surely},$$\n\nwhere this convergence holds under \"suitable topology\" (e.g. Skorokhod topology). Define the hitting times $\\tau_n:=\\inf\\{t\\ge 0: X^n_t\\le 0\\}$ and $\\tau:=\\inf\\{t\\ge 0: X_t\\le 0\\}$. My question is, under which additional conditions, one may ensure $\\lim_{n\\to\\infty}\\mathbb P(\\tau_n=\\infty)=\\mathbb P(\\tau=\\infty)$? The above topology can be changed to any suitable topology.\n\nAny answers, references and comments are highly appreciated!\n\nPS : If we take $X^n_t = 1 + \\alpha^n t + W_t$ and $X_t = 1 + \\alpha t + W_t$ with $\\lim_{n\\to\\infty} \\alpha^n=\\alpha>0$, where $(W_t)_{t\\ge 0}$ is a standard Brownian motion. Then the desired convergence holds, but both $\\lim_{t\\to\\infty}X^n_t$ and $\\lim_{t\\to\\infty}X_t$ do not exist. Therefore, I am very curious what kind of properties at $t=\\infty$ may ensure the above convergence.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (Xn : ℕ → Ω → ℝ≥0 → ℝ) (X : Ω → ℝ≥0 → ℝ),\n      (∀ n ω, CadlagPath (Xn n ω)) → (∀ ω, CadlagPath (X ω)) →\n      (∀ n, MeasurableSet (NeverHits (Xn n))) → MeasurableSet (NeverHits X) →\n      (∀ᵐ ω ∂μ, ∀ ε : ℝ, 0 < ε →\n        ∀ᶠ n in atTop, ∀ t, |Xn n ω t - X ω t| ≤ ε * (1 + (t : ℝ))) →\n      (∀ᵐ ω ∂μ,\n        (∃ c : ℝ, 0 < c ∧ ∀ t : ℝ≥0, c * (1 + (t : ℝ)) ≤ X ω t) ∨\n          ∃ t, X ω t < 0) →\n      Tendsto (fun n => μ (NeverHits (Xn n))) atTop (𝓝 (μ (NeverHits X)))",
+  "solution": {
+    "problem_id": "mo-375062",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17445#proofs/mo-375062.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:20:42.223375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:47Z"
+}

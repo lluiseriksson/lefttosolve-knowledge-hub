@@ -1,0 +1,36 @@
+{
+  "id": "mo-251568",
+  "title": "Algorithm to compute Matrix Sign Rank?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/251568",
+  "module": "OMAStatements.S_mo_251568",
+  "file": "statements/mo-251568.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The (generalised) sign-rank of a (generalised) sign pattern $S\\in \\{+,-,0\\}^{n\\times m}$\nis the minimum rank of all matrices with the same sign pattern, i.e.\n$$\n\\min\\left\\{\\operatorname{rank}(M)\\ :\\ M\\in \\mathbf{R}^{n\\times m} \\text{ and } \\operatorname{sign}(M_{i,j}) = S_{i,j}\\text{ for all }i,j\\right\\}\n$$\n\nThis problem is known to be as hard as the existential theory of reals. Has there been any advances in computing this value, either exactly, or an approximation algorithm, or even a heuristic that is good in practice?",
+  "lean": "theorem main : forall (n m : Nat) (s : Fin n -> Fin m -> Int) (t : Real),\n    (forall i j, s i j = -1 \\/ s i j = 0 \\/ s i j = 1) ->\n    ((exists X : Mat n m, margin n m s X /\\ nuclearLe n m X t) <->\n      (exists (X : Mat n m) (U : Mat n n) (V : Mat m m),\n        margin n m s X /\\ blockPSD n m X U V /\\\n        Finset.univ.sum (fun i : Fin n => U i i) +\n          Finset.univ.sum (fun j : Fin m => V j j) <= 2*t))",
+  "solution": {
+    "problem_id": "mo-251568",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205421",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:06Z"
+}

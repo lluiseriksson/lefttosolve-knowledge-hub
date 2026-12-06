@@ -1,0 +1,36 @@
+{
+  "id": "mo-512682",
+  "title": "Galois cohomology of unit groups in concrete number fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512682",
+  "module": "OMAStatements.S_mo_512682",
+  "file": "statements/mo-512682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to compute the first Galois cohomology group $H^1(G, E)$ of the unit group $E = \\mathcal{O}_L^\\times$ for a specific degree $6$ number field $L$ with Galois group $G \\cong S_3$.\n\nLet $L = \\mathbb{Q}(\\alpha)$ where $\\alpha$ is a root of the polynomial:\n$$f(x) = x^6 - 4640x^4 + 5382400x^2 - 11256677.$$\n\nThere are 5 fundamental units of $L$, which can be easily computed in e.g. Sage.\nThe norms of these fundamental units are all $1$. Furthermore, the discriminant of $L$ is $\\Delta_L = 1163^3 \\cdot 9679^3$, and the prime ideals lying above the ramified primes $1163$ and $9679$ are principal.\n\nI fixed a presentation for the Galois group: $G = \\langle \\sigma, \\tau \\mid \\sigma^2=1, \\tau^2=1, (\\sigma\\tau)^3=1 \\rangle$. By applying these generators to the basis of the unit group and solving for the exponents, I obtained the corresponding action matrices on $E$:\n\n$$S = \\begin{pmatrix} 1 & -1 & 0 & 0 & 1 \\\\ 0 & -1 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & -1 & 0 \\\\ 0 & 0 & 0 & -1 & 0 \\\\ 0 & 0 & 0 & 0 & -1 \\end{pmatrix}, \\quad T = \\begin{pmatrix} -1 & 0 & 0 & 0 & 0 \\\\ -1 & 1 & 0 & 0 & 0 \\\\ 0 & 0 & -1 & 0 & 0 \\\\ 0 & 0 & -1 & 1 & 0 \\\\ 0 & 0 & 0 & 0 & -1 \\end{pmatrix}$$\n\nwhere we have that $S^2 = …",
+  "lean": "theorem main : ∀ f : DihedralGroup 3 → (Fin 5 → ℤ),\n    (∀ g h, f (g * h) = f g + (ρ g).mulVec (f h)) →\n    ∃ m : Fin 5 → ℤ, ∀ g, f g = (ρ g).mulVec m - m",
+  "solution": {
+    "problem_id": "mo-512682",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6-astra",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/7983#proofs/mo-512682.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:21:39.131252+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:28:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-437994",
+  "title": "Using the Rogers-Selberg identities to solve certain septics?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437994",
+  "module": "OMAStatements.S_mo_437994",
+  "file": "statements/mo-437994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the Ramanujan theta function $f(a,b)$ and the Rogers-Selberg identities,\n\n\\begin{align}\nU_1 &= \\frac{f(-q,-q^6)}{f(-q^2)} = \\sum_{n=0}^\\infty \\frac {q^{2n^2+2n}} {(q^2;q^2)_n\\,(-q;q)_{2n+1}} = \\prod_{n=1}^\\infty (1-q^{7n-1})(1-q^{7n-6})\\,x_7\\\\\nU_2 &= \\frac{f(-q^2,-q^5)}{f(-q^2)} = \\sum_{n=0}^\\infty \\frac {q^{2n^2+2n}} {(q^2;q^2)_n\\,(-q;q)_{2n}} \\,=\\, \\prod_{n=1}^\\infty (1-q^{7n-2})(1-q^{7n-5})\\,x_7\\\\ \nU_3 &= \\frac{f(-q^3,-q^4)}{f(-q^2)} = \\sum_{n=0}^\\infty \\frac {q^{2n^2}} {(q^2;q^2)_n\\,(-q;q)_{2n}} \\,=\\, \\prod_{n=1}^\\infty (1-q^{7n-3})(1-q^{7n-4})\\,x_7 \n\\end{align}\n\nwhere $x_7 = \\frac{(1-q^{7n})}{(1-q^{2n})}$. (Caveat: I've reversed the naming convention in Mathworld since this seems more \"natural\".) First let,\n\n\\begin{align}\na &= -q^{61/168}\\,U_1\\\\\nb &= \\; q^{13/168}\\;U_2\\\\\nc &= q^{-11/168}\\,U_3\n\\end{align}\n\nsuch that,\n\n$$a^3b+b^3c+c^3a = 0$$\n\nso the integer $168$ reflects the order of the Klein quartic curve above. Then given the Dedekind eta function $\\eta(\\tau)$, define,\n\n\\begin{align}\nV_1 &= \\frac{\\eta(7\\tau)}{\\eta(\\tau)} \\left(\\frac{\\eta(2\\tau)}{\\eta(7\\tau)}\\right)^3 \\left(-q^{61/168}\\,U_1\\right)^3\\\\\nV_2 &= \\frac{\\eta(7\\tau)}{\\eta(\\tau)} …",
+  "lean": "theorem main :\n    mul (mul (mul (U 2) (U 2)) (U 2)) (U 3) =\n      add (mul (U 1) (mul (mul (U 3) (U 3)) (U 3))) (shift 1 (mul (mul (mul (U 1) (U 1)) (U 1)) (U 2)))",
+  "solution": {
+    "problem_id": "mo-437994",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205378",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-395961",
+  "title": "The exponential derivative operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395961",
+  "module": "OMAStatements.S_mo_395961",
+  "file": "statements/mo-395961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thank you very much for the interesting responses in my previous question The Quotient exponential operator.\nI have another complicated formula related to the previous one in the following\n$$\n\\exp\\left[-x\\bigg(\\frac{d}{dx}\\bigg)^{2}+\\frac{d}{dx}\\right]\\big(f(x)\\big).\n$$\n\nI would like to develop this equation and decompose it using a reference or a Book: I have found this kind of operators in G. Dattoli and A. Torre's works. I inform everyone that the two researchers produce many papers and Books in the fields of Physics and mathematics, so that is very difficult to search and find the required response within their large numbers of papers. If someone can help me I will be very grateful.\nRespectful regards.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (p : R[X]),\n      L (L p) = X ^ 2 * derivative (derivative (derivative (derivative p))) ∧\n        derivative (B p) - B (derivative p) = -derivative (derivative p)",
+  "solution": {
+    "problem_id": "mo-395961",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201949",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:28:53Z"
+}

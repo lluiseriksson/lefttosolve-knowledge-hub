@@ -1,0 +1,36 @@
+{
+  "id": "mo-483445",
+  "title": "Multiplicative functions and Dirichlet characters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483445",
+  "module": "OMAStatements.S_mo_483445",
+  "file": "statements/mo-483445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying Dirichlet characters and modular functions as part of my research, specifically working through concepts found in the paper \"An explicit hybrid estimate for $L(1/2 + it)$\" by Ghaith A. Hiary [ 1 ] (MR 3580112, Zbl 1401.11121, arXiv). In the course of my studies, in the proof of Lemma 3.3 of that paper I encountered the following identity that I am attempting to prove:\n$$\n\\chi(1 + C_1 x) = \\prod_{j=1}^{\\omega} \\chi_j(1 + C_1(p_j^{a_j}) x)= \\exp\\left( \\frac{2 \\pi i \\tilde{L} x}{D_1} \\right),\n$$\nThe following conditions are given:\n$$\n\\begin{cases}\n\\chi_j(1 + C_1(p_j^{a_j}) x) = \\exp\\left( \\dfrac{2 \\pi i \\tilde{L}_j x}{D_1(p_j^{a_j})} \\right),\\\\\n\\tilde{L} = q \\displaystyle \\sum_{j=1}^{\\omega} \\frac{\\tilde{L}_j}{p_j^{a_j}}.\n\\end{cases}\n$$\nwhere\n\n• $L_j$ is integer for all $j$,\n\n• $ C_1(q) \\cdot D_1(q) = q $,\n\n• $ C_1(p_j^{a_j}) = p_j^{\\lceil a_j / 2 \\rceil} $,\n\n• $ D_1(p_j^{a_j}) = p_j^{\\lceil a_j / 2 \\rceil - a_j} $,\n\n• and finally both $ C_1 $ and $ D_1 $ are multiplicative functions.\n\nWe need to prove that\n$$\n\\exp\\left( 2\\pi i x C_1(q) \\sum_{j=1}^{\\omega} \\frac{\\tilde{L}_j}{p_j^{a_j}} \\right) = \\exp\\left( 2\\pi i x \\sum_{j=1}^{\\omega} \\frac{\\tilde{L}_j}{D_1(p_j^{a_j})} …",
+  "lean": "theorem main : ¬ ∀ (k : ℕ) (p a : Fin k → ℕ) (L : Fin k → ℤ) (x : ℤ),\n    (∀ j, (p j).Prime ∧ 0 < a j) → Function.Injective p →\n    Complex.exp (2 * Real.pi * I * x * (∏ j, localC (p j) (a j)) *\n      (∑ j, (L j : ℂ) / primePower (p j) (a j))) =\n    Complex.exp (2 * Real.pi * I * x *\n      (∑ j, (L j : ℂ) / localD (p j) (a j)))",
+  "solution": {
+    "problem_id": "mo-483445",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17369#proofs/mo-483445.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:20:15.406677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:10Z"
+}

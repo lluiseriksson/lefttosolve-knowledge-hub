@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2210.10990",
+  "title": "Convergence Analysis of Discrete Conformal Transformation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2210.10990",
+  "module": "OMAStatements.S_arxiv_2210_10990",
+  "file": "statements/arxiv-2210.10990.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2210.10990.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The convergence of minimizing discrete conformal energy when the discrete mesh size tends to zero is an open problem.\n\nContinuous conformal transformation minimizes the conformal energy. The convergence of minimizing discrete conformal energy when the discrete mesh size tends to zero is an open problem. This paper addresses this problem via a careful error analysis of the discrete conformal energy. Under a weak condition on triangulation, the discrete function minimizing the discrete conformal energy converges to the continuous conformal mapping as the mesh size tends to zero.",
+  "lean": "theorem main : ∀ {m : ℕ}\n    (f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin m))\n    (v : Fin 3 → EuclideanSpace ℝ (Fin 2)) (C : ℝ≥0),\n    AffineIndependent ℝ v →\n    AffineIndependent ℝ (f ∘ v) →\n    (∀ x ∈ convexHull ℝ (Set.range v), DifferentiableAt ℝ f x) →\n    LipschitzOnWith C (jacobian f) (convexHull ℝ (Set.range v)) →\n    ∀ x ∈ convexHull ℝ (Set.range v),\n      Metric.infDist (f x) (affineSpan ℝ (Set.range (f ∘ v))) ≤\n        C * Metric.diam (convexHull ℝ (Set.range v)) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2210.10990",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205431",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:39Z"
+}

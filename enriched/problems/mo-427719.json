@@ -1,0 +1,37 @@
+{
+  "id": "mo-427719",
+  "title": "Shift Operators and the Weyl Algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427719",
+  "module": "OMAStatements.S_mo_427719",
+  "file": "statements/mo-427719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about the action of a shift operator $E$ on polynomials $Ep(x) = p(x+1)$ in the context of linear differential operators in one variable with polynomial coefficients, i.e. differential operators of the form $Y_n = \\sum_{i=0}^n p_{n,i}(x) \\partial_x^i$, where $p_{n,i}(x) \\in \\mathbb{C}[x]$.\n\nGiven a sequence $a = (a_1 =1, a_2, \\dotsc)$ of complex numbers whose first entry is $1$, does there exist a sequence $\\{Y_n\\}_{n \\in \\mathbb{N}}$ of linear differential operators with polynomial coefficients with $Y_0 = \\mathrm{id}$ such that $EY_n = \\sum_{k=1}^n B_{n,k}(a_1, \\dotsc, a_{n-k+1}) Y_k$, where the shift operator acts as $EY_n =\\sum_{i=0}^n p_{n,i}(x+1) \\partial_x^i$ and $B_{n,k}$ are the partial exponential Bell polynomials.\n\nI have read already about the work of Roman and Rota on umbral calculus, and also the more recent work of Shapiro, Sprugnoli, Wang, etc on Riordan arrays, which I think are relevant. However I still can't seem to find a way to answer this, let alone compute the array of polynomials.\n\nUpdate:\n\nBy assuming $Y_1= \\partial_x $ and $Y_n = (a_{n,n-1}x^{n-1} + \\dotsb a_{n, 1}x) \\partial_x$ for $n >1$ (where $a_{n,i} \\in \\mathbb{C}$) then the …",
+  "lean": "theorem main : ∀ a : ℕ → ℂ, a 1 = 1 →\n    ∃ P : ℕ → Polynomial ℂ,\n      (∀ n, P n = ∑ j ∈ range n, C (entry a j n) * binomialPolynomial j) ∧\n      P 1 = 1 ∧\n      (∀ n, 1 < n → (P n).eval 0 = 0) ∧\n      (∀ n, (P n).natDegree ≤ n - 1) ∧\n      ∀ n, 0 < n → ∀ x : ℂ,\n        (P n).eval (x + 1) = (P n).eval x +\n          ∑ k ∈ range n, bell a n k * (P k).eval x",
+  "solution": {
+    "problem_id": "mo-427719",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205396",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:01Z"
+}

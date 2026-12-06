@@ -1,0 +1,36 @@
+{
+  "id": "mo-229904",
+  "title": "odd length Chevalley relations (in rank two)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/229904",
+  "module": "OMAStatements.S_mo_229904",
+  "file": "statements/mo-229904.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The unipotent radicals $\\text{N}$ of the Borel subgroups of the complex algebraic groups of type $A_2$, $B_2$, and $G_2$ can each be abstractly presented using two one-parameter subgroups $x_1, x_2: \\Bbb{C} \\longrightarrow \\text{N}$ subject to \nthe following defining relations, namely:\n\n\\begin{equation} \\begin{array}{llc} x_1(a)\\, x_2(b) \\, x_1(c) &= \\ x_2 \\Bigg( \\displaystyle {bc \\over {a+c}} \\Bigg) \\, x_1 \\Big(a + b\\Big) \\, x_2 \\Bigg( {ab \\over {a+c}}\\Bigg) &\\text{for type $A_2$} \\\\ \\\\\nx_1(a) \\, x_2(b) \\, x_1(c) \\, x_2(d) &= \\ x_2 \\Bigg(\\displaystyle {bc^2d \\over {\\pi_2}} \\Bigg) \\, x_1 \\Bigg( {\\pi_2 \\over {\\pi_1}} \\Bigg) \\,\nx_2 \\Bigg( {\\pi_1^2 \\over \\pi_2} \\Bigg) \\, x_1 \\Bigg( {abc \\over \\pi_1} \\Bigg)&\\text{for type $B_2$} \\\\ \\\\\n&\\text{where} \\ \\pi_1 = ab + \\big(a +c \\big)d & \\\\ &\\text{and} \\ \\pi_2 = a^2b + \\big(a +c \\big)^2d & \\end{array} \\end{equation}\n\nFor $G_2$ a six term relation is valid which converts a factorisation $x_1(a)x_2(b)x_1(c)x_2(d)x_1(e)x_2(f)$ into a product of the form $x_2(A)x_1(B)x_2(C)x_1(D)x_2(E)x_1(F)$ where $A$, $B$, $C$, $D$,\n$E$, and $F$ are subtraction-free rational expressions in the\ncomplex parameters $a$, $b$, $c$, $d$, $e$, and $f$ ---\nsee the …",
+  "lean": "theorem main :\n    (¬ ∀ a b c : ℂ, a + c ≠ 0 →\n        x₁ a * x₂ b * x₁ c = x₂ (b * c / (a + c)) * x₁ (a + b) * x₂ (a * b / (a + c))) ∧\n      ∀ a b c : ℂ, a + c ≠ 0 →\n        x₁ a * x₂ b * x₁ c = x₂ (b * c / (a + c)) * x₁ (a + c) * x₂ (a * b / (a + c))",
+  "solution": {
+    "problem_id": "mo-229904",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201963",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:31Z"
+}

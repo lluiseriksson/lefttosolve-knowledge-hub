@@ -1,0 +1,37 @@
+{
+  "id": "mo-105512",
+  "title": "Correspondence between eigenvalue distributions of random unitary and random orthogonal matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 42,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/105512",
+  "module": "OMAStatements.S_mo_105512",
+  "file": "statements/mo-105512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the course of a physics problem (arXiv:1206.6687), I stumbled on a curious correspondence between the eigenvalue distributions of the matrix product $U\\bar{U}$, with $U$ a random unitary matrix and $\\bar{U}$ its complex conjugate, on the one hand, and the random orthogonal matrix $O$ with determinant $-1$, on the other hand. The random matrices $U$ and $O$ are uniformly distributed with respect to the Haar measure on the unitary group $U(N)$ and the orthogonal group $O(N+1)$.\n\nOne eigenvalue of $O$ is fixed at $-1$ (to ensure that det $O=-1$). The other $N$ eigenvalues have a distribution $p_O$ which was known since Girko (1985). We calculated the distribution $p_{U\\bar{U}}$ of the eigenvalues of $U\\bar{U}$ (which we did not find in the literature --- has anyone seen it before?). We discovered to our surprise that $p_{U\\bar{U}}=p_O$. This holds for both $N$ even and odd (in the latter case both $U\\bar{U}$ and $O$ have an eigenvalue fixed at $+1$).\n\nQuestion: Is there a more direct route to arrive at this identity between the two eigenvalue distributions, without going through a separate calculation of each one? (You can find two such separate calculations in the Appendix of …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n    letI : MeasurableSpace (Unitary n) := borel (Unitary n)\n    letI : MeasurableSpace (Orthogonal (n + 1)) := borel (Orthogonal (n + 1))\n    ∀ (μ : Measure (Unitary n)) (ν : Measure (Orthogonal (n + 1))),\n      μ.IsHaarMeasure → IsProbabilityMeasure μ →\n      ν.IsHaarMeasure → IsProbabilityMeasure ν →\n      let negative : Set (Orthogonal (n + 1)) := {O | O.val.det = -1}\n      let unitaryCoefficients (U : Unitary n) (k : Fin (n + 2)) :=\n        ((Polynomial.X + 1) * (U.val * U.val.map (star : ℂ → ℂ)).charpoly).coeff k.val\n      let orthogonalCoefficients (O : Orthogonal (n + 1)) (k : Fin (n + 2)) :=\n        (O.val.map (fun x : ℝ => (x : ℂ))).charpoly.coeff k.val\n      Measure.map unitaryCoefficients μ =\n        Measure.map orthogonalCoefficients ((ν negative)⁻¹ • ν.restrict negative)",
+  "solution": {
+    "problem_id": "mo-105512",
+    "handle": "ChimdinduDenalexOrakwue",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163422",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:28:51Z"
+}

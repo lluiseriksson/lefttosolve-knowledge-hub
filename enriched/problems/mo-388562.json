@@ -1,0 +1,36 @@
+{
+  "id": "mo-388562",
+  "title": "Occupation time of SDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/388562",
+  "module": "OMAStatements.S_mo_388562",
+  "file": "statements/mo-388562.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $b:\\mathbb{R}^d\\to\\mathbb{R}^d$ be locally Lipschitz and assume that, for any $x\\in\\mathbb{R}^d$ and any $f\\in C^{\\infty}([0,1],\\mathbb{R}^d)$, the equation\n$$\nX_t^{x,f}=x+\\int_0^t b(X_s^{x,f})\\,ds+\\int_0^t f(s)\\,ds+W_t,\\qquad t\\in [0,1],\n$$\nhas a pathwise unique strong solution (this is for example the case if $\\langle b(x)-b(y),x-y\\rangle\\leq C-D|x-y|^2$ and $|b(x)|\\leq C(1+|x|^N)$ for some $C,D,N>0$). Here, $W$ is a $d$-dimensional Brownian motion. Is the following statement true? It is true for a globally Lipschitz drift $b$, but what about the locally Lipschitz case?\n\nFor any $R>0$, there are $a,b>0$ such that\n$$\n\\mathbb{P}\\left(\\int_0^1 1_{\\{|X^{x,f}_s|>R\\}}\\,ds\\geq b\\right)\\geq a,\n$$\nuniformly in $x\\in\\mathbb{R}^d$ and $f\\in C^{\\infty}([0,1],\\mathbb{R}^d)$ (both deterministic).",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d →\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (W : ℝ≥0 → Ω → E d) (drift : E d → E d),\n      IsVectorBrownian P W → LocallyLipschitz drift →\n      (∀ (x : E d) (f : ℝ → E d), ContDiffOn ℝ ⊤ f (Set.Icc 0 1) →\n        ∃ X, IsSolution P W drift x f X) →\n      ∀ R : ℝ, 0 < R → ∃ a b : ℝ, 0 < a ∧ 0 < b ∧\n        ∀ (x : E d) (f : ℝ → E d), ContDiffOn ℝ ⊤ f (Set.Icc 0 1) →\n        ∀ X, IsSolution P W drift x f X →\n          a ≤ (P {ω | b ≤ ∫ t in (0 : ℝ)..1, if R < ‖X t ω‖ then (1 : ℝ) else 0}).toReal",
+  "solution": {
+    "problem_id": "mo-388562",
+    "handle": "catyeo18",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205428",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:43Z"
+}

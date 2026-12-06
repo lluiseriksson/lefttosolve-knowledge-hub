@@ -1,0 +1,36 @@
+{
+  "id": "mo-422857",
+  "title": "Zero-curvature formulation of the Camassa-Holm hierarchy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422857",
+  "module": "OMAStatements.S_mo_422857",
+  "file": "statements/mo-422857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the book of Gesztesy and Holden (see the following article of the same authors), they state that the (stationary) Camassa-Holm hierarchy may be cast as a zero-curvature equation\n\\begin{align}\n-V_{n,x}+\\left[U,V_n\\right]=0\\,,\n\\end{align}\nwhere\n\\begin{align}\nU=\\begin{pmatrix}\n-1 & 1\\\\\n\\frac{4u-u_{xx}}{z} & 1\n\\end{pmatrix}\\,,\\quad V_n(z)=\\begin{pmatrix}\n-G_n(z) & F_n(z)\\\\\n\\frac{H_n(z)}{z} & G_n(z)\n\\end{pmatrix}\\,,\n\\end{align}\nwith $z$ an arbitrary constant and $F_n$, $G_n$ and $H_n$ are functions that has to be specified. Replacing the latter matrices into the zero-curvature equation, one readily obtains the following equations\n\\begin{align}\nF_{n,x}&=2(G_n-F_n)\\,,\\\\\nzG_{n,x}&=(4u-u_{xx})F_n-H_n\\,,\\\\\nH_{n,x}&=2H_n-2(4u-u_{xx})G_n\\,.\n\\end{align}\nThe authors say that if we make the following polynomial ansatz with respect to $z$,\n\\begin{align}\nF_n(z)=\\sum_{l=0}^n f_{n-l}z^l\\,,\\quad G_n(z)=\\sum_{l=0}^n g_{n-l}z^l\\,,\\quad H_n(z)=\\sum_{l=0}^n h_{n-l}z^l\\,,\n\\end{align}\nit is possible to obtain the following recursive relation for $f_l$\n\\begin{align}\nf_0=1\\,,\\quad f_{l,x}=-2\\left(4-\\partial_{xx}\\right)^{-1}\\left[2(4u-u_{xx})f_{l-1,x}+(4u_x-u_{xxx})f_{l-1}\\right]\\,,\\quad …",
+  "lean": "theorem main : ∀ (n : ℕ) (u : ℝ → ℝ) (f g h : ℕ → ℝ → ℝ),\n    ContDiff ℝ (⊤ : ℕ∞) u →\n    (∀ l, ContDiff ℝ (⊤ : ℕ∞) (f l)) → (∀ l, ContDiff ℝ (⊤ : ℕ∞) (g l)) →\n    (∀ l, ContDiff ℝ (⊤ : ℕ∞) (h l)) →\n    (∀ x, f 0 x = 1) →\n    (∀ z x : ℝ, deriv (fun y => ∑ l ∈ Finset.range (n + 1), f (n - l) y * z ^ l) x\n        = 2 * (∑ l ∈ Finset.range (n + 1), g (n - l) x * z ^ l\n              - ∑ l ∈ Finset.range (n + 1), f (n - l) x * z ^ l)) →\n    (∀ z x : ℝ, z * deriv (fun y => ∑ l ∈ Finset.range (n + 1), g (n - l) y * z ^ l) x\n        = (4 * u x - deriv (deriv u) x) * ∑ l ∈ Finset.range (n + 1), f (n - l) x * z ^ l\n          - ∑ l ∈ Finset.range (n + 1), h (n - l) x * z ^ l) →\n    (∀ z x : ℝ, deriv (fun y => ∑ l ∈ Finset.range (n + 1), h (n - l) y * z ^ l) x\n        = 2 * ∑ l ∈ Finset.range (n + 1), h (n - l) x * z ^ l\n          - 2 * (4 * u x - deriv (deriv u) x) * ∑ l ∈ Finset.range (n + 1), g (n - l) x * z ^ l) →\n    ∀ l, 1 ≤ l → l ≤ n → ∀ x : ℝ,\n      4 * deriv (f l) x - deriv (deriv (deriv (f l))) x\n        = -2 * (2 * (4 * u x - deriv (deriv u) x) * deriv (f (l - 1)) x\n            + (4 * deriv u x - deriv (deriv (deriv u)) x) * f (l - 1) x)",
+  "solution": {
+    "problem_id": "mo-422857",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/7803#proofs/mo-422857.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:22:11.829748+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:45Z"
+}

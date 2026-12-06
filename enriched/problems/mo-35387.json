@@ -1,0 +1,36 @@
+{
+  "id": "mo-35387",
+  "title": "Given a function $f(t): \\mathbb{R}\\to\\mathbb{R}^n$, can 2D, or $n$D discrete Fourier transforms be used on $f(t)$ to perform frequency analysis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/35387",
+  "module": "OMAStatements.S_mo_35387",
+  "file": "statements/mo-35387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator{\\R}{\\mathbb{R}}$Frequency analysis is often performed on wave forms (1D DFT = discrete Fourier transform), and images (2D DFT), where the function in question often takes the form:\n\n$f(t): \\R \\to \\R$\n\n$f(x,y): \\R^2 \\to \\R$\n\n$f(x_1, x_2, \\ldots, x_n): \\R^n \\to \\R$\n\nHowever, note that in all 3 cases $f$ maps to a single real value. If, however, f takes the form:\n\n$f(t): \\R \\to \\R^n$\n\n... it isn't clear to me whether the Fourier transform can be used to perform any kind of frequency analysis that would provide any information across dimensions.\n\nIf the dimensions are spatially correlated, eg, the sample $f_1(t_0)$ is physically adjacent to $f_2(t_0)$, and circularly adjacent to $f_n(t_0)$, then intuitively it would make sense to use the 2D DFT to perform the desired analysis. This interpretation, in essence, transforms f into the form $f(t,x): \\R^2 \\to \\R$.\n\nHowever, if no such relationship can be imposed on the set $\\lbrace f_i\\rbrace$, does there exist an analog of the FFT/DFT for this sort of problem?\n\nTo put this another way: if $f(t): \\R \\to \\R^n$, and $f(t)$ is transformed in a similar fashion -- eg, $f(t,i): \\R^2 \\to \\R$, where $i$ indexes into the …",
+  "lean": "theorem main : ∀ (N : ℕ) [NeZero N] {ι : Type*} (signal : ZMod N → ι → ℂ) (a b : ι) (k : ZMod N),\n  ZMod.dft (fun lag : ZMod N => ∑ t : ZMod N, signal (t + lag) a * star (signal t b)) k =\n    ZMod.dft signal k a * star (ZMod.dft signal k b)",
+  "solution": {
+    "problem_id": "mo-35387",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17405#proofs/mo-35387.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:20:40.19113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:07Z"
+}

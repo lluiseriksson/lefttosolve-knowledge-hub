@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.08346",
+  "title": "A Rigidity Result for Minimal Rotation Hypersurfaces of 5D Spaces of Constant Curvature",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.08346",
+  "module": "OMAStatements.S_arxiv_2304_08346",
+  "file": "statements/arxiv-2304.08346.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.08346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show this for hypersurfaces of 5-dimensional spaces of constant curvature but we conjecture that this should generalize to a similar result in other dimensions.\n\nIn this paper we show that a particular extrinsic pointwise hypersurface invariant is always non-positive on minimal hypersurfaces of constant curvature spaces and vanishes identically if and only if the hypersurface is rotational. We show this for hypersurfaces of 5-dimensional spaces of constant curvature but we conjecture that this should generalize to a similar result in other dimensions.",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 3 ≤ n) (k : Fin n → ℝ), (∑ i, k i = 0) →\n    invariant k ≤ 0 ∧ (invariant k = 0 ↔\n      ∃ i : Fin n, ∃ c : ℝ, ∀ j : Fin n, j ≠ i → k j = c)",
+  "solution": {
+    "problem_id": "arxiv-2304.08346",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205438",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:21Z"
+}

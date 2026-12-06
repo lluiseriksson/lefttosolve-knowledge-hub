@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2405.09741",
+  "title": "Infinite differentiability of the free energy for a Derrida-Retaux system",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2405.09741",
+  "module": "OMAStatements.S_arxiv_2405_09741",
+  "file": "statements/arxiv-2405.09741.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2405.09741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, in the mathematical review, it is still unknown whether the free energy is infinitely differentiable at the critical point.\n\nWe consider a recursive system which was introduced by Derrida and Retaux (J. Stat. Phys. ${\\bf 156}$ (2014) 268-290) as a toy model to study the depinning transition in presence of disorder. Derrida and Retaux predicted the free energy $F_\\infty(p)$ of the system exhibit quite an unusual physical phenomenon which is an infinite order phase transition. Hu and Shi (J. Stat. Phys. ${\\bf 172}$ (2018) 718-741) studied a special situation and obtained other behavior of the free energy, while insisted on $p=p_c$ being an essential singularity. Recently, Chen, Dagard, Derrida, Hu, Lifshits and Shi (Ann. Probab. ${\\bf 49}$ (2021) 637-670) confirmed the Derrida-Retaux conjecture under suitable integrability condition. However, in the mathematical review, it is still unknown whether the free energy is infinitely differentiable at the critical point. So that, we continue to study the infinite differentiability of the free energy in this paper.",
+  "lean": "theorem main :\n    ∀ (ν : PMF ℕ) (p : ℝ≥0) (hp : p ≤ 1), ν 0 = 0 →\n      ∀ (hc : 0 < tailMass ν) (n : ℕ),\n        ⌊Real.logb (5 / 4) (1 / tailMass ν)⌋₊ + 1 ≤ n →\n        mass (binaryStep^[n] (initial ν p hp)) 1 ≤ 1 / 2",
+  "solution": {
+    "problem_id": "arxiv-2405.09741",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205425",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:41Z"
+}

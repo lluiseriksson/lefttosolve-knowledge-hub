@@ -1,0 +1,37 @@
+{
+  "id": "mo-288295",
+  "title": "Behaviour of the Gaussian kernel matrix at small scales",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288295",
+  "module": "OMAStatements.S_mo_288295",
+  "file": "statements/mo-288295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two questions about the behavior of the Gaussian Kernel matrix at small scales. I had asked a similar question in math.stackexchange but did not get any response. https://math.stackexchange.com/questions/2559201/behavior-of-the-determinant-of-the-gaussian-kernel-matrix-near-0\n\nLet $x_1,x_2,\\dots,x_p$ be distinct points in $\\mathbb{R}^d$ in general position where $p \\geq 2$. Let $K(\\lambda) = ( \\exp(-\\lambda\\|x_i - x_j\\|^2) )_{1\\leq i,j \\leq p}$ denote the Gaussian kernel matrix for $x_i$'s with scale parameter $\\lambda > 0$ and let $\\Delta(\\lambda) := \\det K(\\lambda)$. \n\nFor a general $p$:\n\n• $\\Delta(\\lambda)$ is an analytic function of $\\lambda$, and its first $p-2$ derivatives vanish. What is the smallest value of $k$ for which $\\Delta^{(k)}(0) \\neq 0?$ We can see $k=1$ when $p=2$.\n\n• Is there a $t$ such that $\\lim_{\\lambda \\to 0^+} \\lambda^t (K(\\lambda))^{-1}$ exists and is not zero? We can see $t=1$ when $p=2$.",
+  "lean": "theorem main : ∀ (d : ℕ) (x : Fin 2 → EuclideanSpace ℝ (Fin d)), x 0 ≠ x 1 →\n    IsLeast {k : ℕ | iteratedDeriv k (fun l : ℝ => (gaussKernel x l).det) 0 ≠ 0} 1",
+  "solution": {
+    "problem_id": "mo-288295",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205401",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:28:57Z"
+}

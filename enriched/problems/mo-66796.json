@@ -1,0 +1,36 @@
+{
+  "id": "mo-66796",
+  "title": "A question on M. Mignotte's Paper: \"Petho's Cubics\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/66796",
+  "module": "OMAStatements.S_mo_66796",
+  "file": "statements/mo-66796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading the paper \"Petho's Cubics\" by M. Mignotte (appeared in Publ. Math. Debrecen, 56/3-4 (2000)) unfortunately I don't understand section 4 of the paper. I am hoping someone could help me out here. \n\nIn this paper the author considers a family of cubics:\n$$\\Phi_n (x,y) = x^3 - nx^2y - (n+1)xy^2 - y^3$$\nin section 4 (at the very end of the paper) the author uses the following Lemma:\n\n Lemma. Let $\\Lambda = u \\alpha + v \\beta + \\gamma$, where $\\alpha, \\beta$ and $\\gamma$ are non-zero real numbers and where $u$ and $v$ are rational integers, with $|u| \\leqslant A$. Let $Q>0$ be a real number. Suppose that $\\theta_1$ and $\\theta_2$ satisfy:\n $$ |\\theta_1 - \\tfrac{\\alpha}{\\beta} | < \\frac{1}{100Q^2}, \\qquad \\text{and} \\qquad |\\theta_2 - \\tfrac{\\gamma}{\\beta} | < \\frac{1}{Q^2}.$$\n Let $\\tfrac{p}{q}$ be a rational number with $1 \\leqslant q \\leqslant Q$ and $|\\theta_1 - \\tfrac{p}{q} |< \\tfrac{1}{q^2}$ and suppose that $q\\|q\\theta_2\\| \\geqslant 1.01A + 2$, then:\n $$ |\\Lambda| \\geqslant \\frac{|\\beta|}{Q^2}.$$\n\nin order to show that for small values of $n$ with $n \\geqslant 10$ the cubic has no non-trivial solutions. What I don't understand is that how this Lemma could be …",
+  "lean": "theorem main : ∀ (α β γ θ₁ θ₂ A Q : ℝ) (u v p : ℤ) (q : ℕ),\n    α ≠ 0 → β ≠ 0 → γ ≠ 0 → |(u : ℝ)| ≤ A → 0 < Q →\n    |θ₁ - α / β| < 1 / (100 * Q ^ 2) → |θ₂ - γ / β| < 1 / Q ^ 2 →\n    1 ≤ q → (q : ℝ) ≤ Q → |θ₁ - (p : ℝ) / q| < 1 / (q : ℝ) ^ 2 →\n    (q : ℝ) * |(q : ℝ) * θ₂ - round ((q : ℝ) * θ₂)| ≥ 1.01 * A + 2 →\n    |(u : ℝ) * α + (v : ℝ) * β + γ| ≥ |β| / Q ^ 2",
+  "solution": {
+    "problem_id": "mo-66796",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202067",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-511601",
+  "title": "Is this graph-coloring principle provable without choice?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/511601",
+  "module": "OMAStatements.S_mo_511601",
+  "file": "statements/mo-511601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Crossposted from math.SE.)\n\nConsider the following principle over $\\mathsf{ZF}$:\n\nPrinciple $\\mathsf{AltC}$. Take a nonempty DAG $G$ that is leafless (every vertex has at least one successor) and well-founded (every nonempty subset of vertices has a $\\to$-minimal vertex; every nonempty subgraph has a root; every vertex can be assigned an ordinal rank $\\operatorname{rank}(v)=\\sup\\{\\operatorname{rank}(u)+1\\mid u\\to v\\}$). Then $G$ can be partitioned into red and blue vertices, such that there is at least one red vertex, and every red vertex has a blue successor with a red successor. (As a corollary, there are infinitely many red and blue vertices in a valid coloring.)\n\nWe can easily prove $\\mathsf{AltC}$ using dependent choice: from any starting vertex $v_0$, we can choose an infinite path $v_0\\to v_1\\to v_2\\to\\dots$, then color $\\{v_0,v_2,v_4,\\dots\\}$ red and all other vertices blue.\n\nBut can we prove $\\mathsf{AltC}$ in $\\mathsf{ZF}$ alone, without any form of choice?\n\nNote that the well-foundedness condition on $G$ is very important here. If we weaken it to \"there exists no infinite descending $\\to$-chain in $G$\", then there are highly symmetric permutation models where a valid …",
+  "lean": "theorem main :\n    ∃ (V : Type) (E : V → V → Prop) (ρ : V → ℕ), Nonempty V ∧ (∀ v, ∃ w, E v w) ∧\n      WellFounded E ∧ (∀ v, IsLUB {n | ∃ u, E u v ∧ n = ρ u + 1} (ρ v)) ∧\n        ¬ Valid E (fun v => Even (ρ v))",
+  "solution": {
+    "problem_id": "mo-511601",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201967",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:28:44Z"
+}

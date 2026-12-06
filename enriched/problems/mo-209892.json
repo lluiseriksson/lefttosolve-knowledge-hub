@@ -1,0 +1,37 @@
+{
+  "id": "mo-209892",
+  "title": "Digraph weak connectivity in $O(V)$ space and $O(V+E)$ time",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/209892",
+  "module": "OMAStatements.S_mo_209892",
+  "file": "statements/mo-209892.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A digraph is called weakly connected if its underlying undirected graph is connected.\n\nYou are given a digraph $G$ with $V$ vertices and $E$ edges as a read-only data structure consisting of lists of the out-neighbours of each vertex. You are also given $O(V)$ words of working memory, where a word is just large enough to hold an integer of magnitude $O(E)$.\n\nCan you test $G$ for weak connectivity in $O(V+E)$ time?\n\nNote that you are not given lists of the in-neighbours of each vertex and you don't have enough space to construct them.\n\nUsing the standard union-find algorithm, it can be done in $O(V+E\\,\\alpha(E))$ time for $\\alpha$ being some Ackermann function inverse. Can you do better?",
+  "lean": "theorem main : ∀ (n : ℕ) (rows : Rows n),\n    (answer (run rows).labels = true ↔ WeaklyConnected rows) ∧\n    (run rows).work + n ≤ 20 * (n + edgeCount rows + 1) ∧\n    workingWords n ≤ 40 * (n + 1)",
+  "solution": {
+    "problem_id": "mo-209892",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205432",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:23:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:29:12Z"
+}
