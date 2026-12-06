@@ -1,0 +1,36 @@
+{
+  "id": "mo-382834",
+  "title": "How to enumerate branched covers of $\\mathbb{P}^1$ branched over $0,1$ and $\\infty$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/382834",
+  "module": "OMAStatements.S_mo_382834",
+  "file": "statements/mo-382834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup: Let $u:\\Sigma \\to X$ be a holomorphic map of closed Riemann surfaces with branch points $P \\subset X$. For each branch point $p \\in P$, we have a partition $\\Gamma_p$ of $\\text{deg}(u)$ given by the set of ramification numbers $\\text{ram}(u,s)$ of the points $s$ mapping to $p$.\n$$\n\\Gamma_p := \\{\\text{ram}(u,s) \\; : \\; u(s) = p\\}\n$$\nIn this post, I'll refer to the set of partitions $\\Gamma := \\{\\Gamma_p\\}_{p \\in P}$ as the partition data of $u$.\n\nNow consider the special case $X = \\mathbb{P}^1$ is the Riemann sphere and $P = \\{0,1,\\infty\\} \\subset \\mathbb{P}^1$. Fix a degree $d$ and partition data $\\Gamma$. Here is question that seems like it might be elementary to me, but perhaps it's hard.\n\nMain Question: Is there an explicit, closed formula for the following sum? Or even a relatively simple recursive formula?\n$$\nN(\\Gamma) := \\sum_u \\frac{1}{|\\text{Aut}(u)|}\n$$\nHere the sum is over all isomorphic classes of maps $u:\\mathbb{P}^1 \\to \\mathbb{P}^1$ with the specified branch and partition data, and $\\text{Aut}(u)$ is the group of biholomorphisms $f:\\mathbb{P}^1 \\to \\mathbb{P}^1$ with $u \\circ f = u$.\n\nGroup Action Formulation: Using Hurwitz realizability, the Main Question is …",
+  "lean": "theorem main : ∀ (d : ℕ) (a b c : Multiset ℕ),\n    (((pairs d a b c).filter (fun u => ∀ i, reaches u.1 u.2 i)).card : ℤ)\n     = ∑ u ∈ pairs d a b c, ∑ D ∈ (traps u.1 u.2).powerset, (-1 : ℤ)^D.card",
+  "solution": {
+    "problem_id": "mo-382834",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13280#proofs/mo-382834.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:26.952556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-8255",
+  "title": "Convex n-polytope general position vectors to general position vectors of tetrahedron",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/8255",
+  "module": "OMAStatements.S_mo_8255",
+  "file": "statements/mo-8255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-8255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question in a comment to this question, but got no response. I thought that perhaps it needed more exposure, so I made it a question in itself.\n\nDefine a set of general position vectors $v_i$ given in the following way:\n\nConsider a convex $n$-polytope, $P_n$, with $f_i$ the set of $(n-1)$-polytopes \"faces\".\n\nAssociate the vector $v_i$ to the face $f_i$ such that $\\left|\\left|v_i\\right|\\right|=V_{f_i}^{n-1}$ the $(n-1)$-volume of $f_i$. Each vector $v_i$ has basepoint given by the center of mass of the associated face. $f_i$ and is normal to that face.\n\n I have two questions:\n\n • Is this notation strange? Are these notions defined elsewhere that I\n don't know about and perhaps I should\n reference?\n\n • Now consider a triangulation of $P_n$ into $n$-tetrahedron, given by\n $T^j$. Each of these tetrahedron has a set of general position vectors $\\lbrace v^j_i\\rbrace$. Can we determine these general position vectors from the initial general position vectors? In particular can we characterize triangulations of this type by relations on the general position vectors of the tetrahedron?\n\nNote: In case you are wondering the motivation of this question, let me make it a little …",
+  "lean": "theorem main :\n(∀ a b c d : V, face b c d - face a c d + face a b d - face a b c = 0) ∧\n(∀ a b c p : V, face a b p + face b c p + face c a p = face a b c) ∧\n(∀ a b c : V, face b a c = -face a b c) ∧\n(∀ (n : ℕ) [NeZero n] (p x : Fin n → ℝ), (∀ i, 0<p i) →\n (∑ i, p i)=1 → (∀ i, 0≤x i) → (∑ i, x i)=1 → ∃ k : Fin n, ∃ t : ℝ,\n  0≤t ∧ t≤1 ∧ x k-t*p k=0 ∧ (∀ i, 0≤x i-t*p i) ∧ (∑ i, (x i-t*p i))=1-t) ∧\n(∀ t u : ℝ, 0<t → t<1/2 → 0<u → u<1/2 → t≠u → face o e (apex t) ≠ face o e (apex u))",
+  "solution": {
+    "problem_id": "mo-8255",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13259#proofs/mo-8255.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:49:43.41674+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:36Z"
+}

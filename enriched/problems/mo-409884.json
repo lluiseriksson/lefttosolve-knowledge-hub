@@ -1,0 +1,37 @@
+{
+  "id": "mo-409884",
+  "title": "Can the injective envelope ever be injective for $*$-homomorphisms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409884",
+  "module": "OMAStatements.S_mo_409884",
+  "file": "statements/mo-409884.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409884.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The answers to the question \"Is the injective envelope functorial\" resoundingly remind us that the injective envelope of a C$^*$-algebra really belongs in the category of completely positive maps.\n\nMy question then is whether there is ever a non-trivial exception:\n\nSuppose $\\mathcal A$ is unital C$^*$-algebra such that every unital $*$-homomorphism $\\phi : \\mathcal A \\rightarrow \\mathcal B$ extends to a unital $*$-homomorphism $\\Phi : I(\\mathcal A) \\rightarrow I(\\mathcal B)$.\n\nDoes this imply $\\mathcal A = I(\\mathcal A)$ or can one find a non-trivial exception?\n\nFeel free to simplify this by fixing the target $\\mathcal B$, maybe make it $B(\\mathcal H)$.",
+  "lean": "theorem main :\n    ∀ (A : Type u) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n      (IA : Type u) [CStarAlgebra IA] [PartialOrder IA] [StarOrderedRing IA]\n      (ιA : A →⋆ₐ[ℂ] IA), IsInjectiveEnvelope ιA →\n      (∀ (B : Type u) [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]\n        (IB : Type u) [CStarAlgebra IB] [PartialOrder IB] [StarOrderedRing IB]\n        (ιB : B →⋆ₐ[ℂ] IB), IsInjectiveEnvelope ιB →\n        ∀ φ : A →⋆ₐ[ℂ] B, ∃ Φ : IA →⋆ₐ[ℂ] IB, ∀ a, Φ (ιA a) = ιB (φ a)) →\n      Function.Surjective ιA",
+  "solution": {
+    "problem_id": "mo-409884",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/28290#proofs/mo-409884.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:44:49.880387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:47Z"
+}

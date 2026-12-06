@@ -1,0 +1,37 @@
+{
+  "id": "mo-181100",
+  "title": "The distribution of maximum of fraction Brownian motion over finite time interval",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181100",
+  "module": "OMAStatements.S_mo_181100",
+  "file": "statements/mo-181100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\{B_t^H,\\ t\\geq 0\\}$ is a fractional Brownian motion with Hurst exponent $H$, I wonder if there are explicit expressions for the joint distribution of \n$(\\sup_{0\\leq t\\leq T}B_t^H,B_T^H)$, where $T$ is a fixed constant. I search this problem by google scholar, but only find some asymptotic results. No explicit results provided. Thanks for your attention.",
+  "lean": "theorem main : ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (T H : ℝ) (hT : 0 ≤ T) (_hH : H ∈ Set.Ioo 0 1) (X : Ω → C(Time T, ℝ)),\n  (∀ t, Measurable (fun ω => X ω t)) → standardFBM H P X →\n  ∀ q : ℕ → Time T, DenseRange q → ∀ a b : ℝ,\n  Tendsto (fun n => (multivariateGaussian 0 (cov H (sampleTimes q (lastTime T hT) n)))\n      (rectangle n a b)) atTop\n    (𝓝 (P {ω | (⨆ t : Time T, X ω t) ≤ a ∧ X ω (lastTime T hT) ≤ b}))",
+  "solution": {
+    "problem_id": "mo-181100",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13291#proofs/mo-181100.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:49:52.087537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:36Z"
+}

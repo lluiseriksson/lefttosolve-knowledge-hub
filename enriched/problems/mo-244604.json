@@ -1,0 +1,37 @@
+{
+  "id": "mo-244604",
+  "title": "Minimal algebraic degree of symmetric unit distance embedding of Heawood graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244604",
+  "module": "OMAStatements.S_mo_244604",
+  "file": "statements/mo-244604.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244604.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking at embeddings of the Heawood graph in the plane as unit distance graph. Apparently the first such embedding was given by Gerbracht, 2009 and has algebraic (over the rationals) coordinates of maximum degree $79$ . I thought it would be nice to have an embedding that also realizes at least one of the $336$ symmetries of the graph. \n\nIf we add the symmetry given by mirroring on the central vertical line (on the drawing on the top left), we get a system where the number of equations is one less than the number of variables. When adding one additional constraint we can find pretty solutions, for example:\n\n• Adding $x_3+x_5=0$, pic top right, solutions of max degree $3$\n\n• Adding $x_1+x_{11}=0$, pic bottom left, solutions of max degree $21$\n\n• Adding $x_8+x_{10}=0$, pic bottom right, solutions max degree $36$\n\nHere $x_i$ denote coordinates of the $x$-axes and the solutions files provide numerical solutions up to $50$ digits of the algebraic number together with their minimal polynomials.\n\nThe embedding 1. has the lowest degree, but is not a faithful unit distance graph, since the non-edge $(1,12$) has distance $1$. (The other two embeddings are faithful). For embedding 3. …",
+  "lean": "theorem main : ∃ (drawing : Drawing) (degree : ℕ), degree < 21 ∧\n    AvoidsEdgeInteriors drawing ∧ IsFaithful drawing ∧ RealizesSymmetry drawing ∧\n      AlgebraicDegreeAtMost drawing degree",
+  "solution": {
+    "problem_id": "mo-244604",
+    "handle": "wzwzwz9394",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28264#proofs/mo-244604.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:44:45.610394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:30Z"
+}

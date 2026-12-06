@@ -1,0 +1,37 @@
+{
+  "id": "mo-483625",
+  "title": "Question about lattice with dense projection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483625",
+  "module": "OMAStatements.S_mo_483625",
+  "file": "statements/mo-483625.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H\\subset \\operatorname{GL}(n,\\mathbb{C})$ be a connected, semisimple algebraic group defined over $\\mathbb{Q}$. Fix a number field $K$ with $[K:\\mathbb{Q}]=3$ that is not totally real. Denote its ring of integers by $\\mathcal{O}_{K}$. The Borel-Harish Chandra theorem says that $H(\\mathcal{O}_{K})$ embeds as a lattice in $H(\\mathbb{R})\\times H(\\mathbb{C})$. Is it true that the projection of $H(\\mathcal{O}_{K})$ into the first factor $H(\\mathbb{R})$ is dense?\n\nEdit: I am asking because I am trying to understand the proof of Theorem 3 in \"Dense subgroups with property (T) in Lie groups\" by de Cornulier https://ems.press/journals/cmh/articles/1565. In the last paragraph of the first step, this Borel-Harish-Chandra construction shows up. It is somehow essential that the projection into $H(\\mathbb{R})$ is dense, since the aim of the paper is to construct dense subgroups with property (T).\n\nAlso, I got quite confused reading about these things. Theorem 3.7 of http://constantinkogler.com/Files/Topics_on_Linear_Groups.pdf claims that the projections of $H(\\mathcal{O}_{K})$ into both factors are dense. But if $H(\\mathbb{R})$ is compact, then the projection of $H(\\mathcal{O}_{K})$ in …",
+  "lean": "theorem main : ∀ (ι : Type) [Fintype ι] [DecidableEq ι]\n    (S : Set (MvPolynomial (ι × ι) ℚ)) (G : Subgroup (GL ι ℂ)),\n    matrixSet G = zeroLocus S → zariskiConnected (matrixSet G) → semisimple G →\n    ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = 3 →\n      ¬ NumberField.IsTotallyReal K →\n      ∀ σ : K →+* ℝ, zeroLocus (F := ℝ) S ⊆\n        closure (σ.mapMatrix '' integralPoints (K := K) S)",
+  "solution": {
+    "problem_id": "mo-483625",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/14098#proofs/mo-483625.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:37.691091+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:46Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-486103",
+  "title": "A direct proof of the isomorphism $Ext^n(M_1, M_2)\\simeq HH^n(A, Hom_F(M_1, M_2))$ without projective resolutions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486103",
+  "module": "OMAStatements.S_mo_486103",
+  "file": "statements/mo-486103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an associative algebra over a field $F$. Let $M_1, M_2$ be two left $A$-modules. The $n$-th order extension of $M_1$ by $M_2$ is the $n$-tuple $(U_1, ..., U_n)$ of left $A$-modules that fit in the exact sequence\n$$0 \\to M_2 \\to U_1 \\to \\cdots \\to U_n \\to M_1 \\to 0$$\nAn equivalence relation among two $n$-th order extensions may be defined via commutative diagrams connecting two such exact sequences with identity maps on $M_1$ and $M_2$. The set of equivalence classes is denoted by $\\text{Ext}^n(M_1, M_2)$.\n\nI am looking for a direct proof of the isomorphism\n$$\\text{Ext}^n(M_1, M_2) \\simeq HH^n(A, \\text{Hom}_{F}(M_1, M_2))$$\nfor $n\\geq 2$, where $HH^n(A, \\text{Hom}_{F}(M_1, M_2))$ stands for the $n$-th Hochschild cohomology associated with the $A$-bimodule $\\text{Hom}_F(M_1, M_2)$ with the following left and right actions:\n$$(a \\cdot f): m_1 \\mapsto a\\cdot f(m_1), (f \\cdot a): m_1 \\mapsto f(a\\cdot m_1)$$\nI wish to avoid the use of projective resolutions or Tor-functor.\n\nGiven an $n$-th order extension, by splitting the exact sequences I can easily construct a map sending the $n$-tuple $(U_1, ..., U_n)$ to an $n$-cocycle. What confuses me is the construction of the …",
+  "lean": "theorem main :\n    ∀ (F : Type u) [Field F] (A : Type u) [Ring A] [Algebra F A]\n      (M₁ M₂ : ModuleCat.{u} A) (n : ℕ), 2 ≤ n →\n      ∃ e : YonedaExt M₂ M₁ (n - 1) ≃ Hochschild F M₁ M₂ (n - 1),\n        (∀ x y z, BaerSum x y z ↔ e z = e x + e y) ∧\n        (∀ (c : F) x y, YonedaSMul F c x y ↔ e y = c • e x)",
+  "solution": {
+    "problem_id": "mo-486103",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14099#proofs/mo-486103.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:38.593064+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:42Z"
+}

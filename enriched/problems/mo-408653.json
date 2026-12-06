@@ -1,0 +1,37 @@
+{
+  "id": "mo-408653",
+  "title": "Chapter 2 Section 2 in Macdonald's Symmetric Functions and Hall Polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408653",
+  "module": "OMAStatements.S_mo_408653",
+  "file": "statements/mo-408653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Throughout this post $R$ denotes a discrete valuation ring with residue field $R/\\frak{m}$ being finite. I'm reading Macdonald's exposition on the Hall Algebra on page 183 and trying to make sense of it. Let $H(R)$ denote the Hall Algebra.\n\nI can understand how he constructs it using a free $\\mathbb{Z}$-module on a basis $\\mathcal{B} = \\{b_{\\lambda} \\hspace{2pt} | \\hspace{2pt} \\lambda \\textrm{ is a partition} \\}$ as well as the multiplication operation that is defined on the basis elements and extended the natural way which gives it the commutative ring structure.\n\nHe then goes on to make the claim (which he labels as 2.3) that $H(R)$ is generated as a $\\mathbb{Z}$-algebra by the set $X = \\{u_{(1^{r})} \\hspace{2pt} | \\hspace{2pt} r \\in \\mathbb{Z}^{+}\\}$ and I'm quite confused by how he is trying to prove this. The proof goes as follows.\n\nPick a partition $\\lambda$ (which corresponds to an element $b_{\\lambda} \\in \\mathcal{B}$) and consider $\\lambda^{*} = (\\lambda^{*}_{1}, \\lambda^{*}_{2}, ... , \\lambda^{*}_{s})$ where $\\lambda^{*}$ is the conjugate partition of $\\lambda$. He makes use of the product\n\n\\begin{align*}\nu_{(1^{\\lambda^{*}_{1}})} \\cdot u_{(1^{\\lambda^{*}_{2}})} \\cdot …",
+  "lean": "theorem main : ∀ {A : Type} [CommRing A] [Algebra ℤ A]\n    (b g w : ℕ → A) (c : ℕ → ℕ → ℤ),\n    Algebra.adjoin ℤ (Set.range b) = ⊤ →\n    (∀ n, w n ∈ Algebra.adjoin ℤ (Set.range g)) →\n    (∀ n, w n = b n + ∑ j ∈ range n, (algebraMap ℤ A (c n j)) * b j) →\n    (∀ n, b n ∈ Algebra.adjoin ℤ (Set.range g)) ∧\n      Algebra.adjoin ℤ (Set.range g) = ⊤",
+  "solution": {
+    "problem_id": "mo-408653",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13256#proofs/mo-408653.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:49:39.953802+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:27Z"
+}

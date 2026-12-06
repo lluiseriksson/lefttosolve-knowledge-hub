@@ -1,0 +1,36 @@
+{
+  "id": "mo-79998",
+  "title": "Weil's descent criteria for covers from the critereon for varieties?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/79998",
+  "module": "OMAStatements.S_mo_79998",
+  "file": "statements/mo-79998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have read several articles which use a version of the Weil decent criterion for covers, but the reference is always to Weil's original paper (1956 - The field of definition of a variety). I would like to know how one makes the transition. Note that when I say covers I mean a morphism between covers $(f:V\\rightarrow W), (f':V'\\rightarrow W)$ is a $g:V\\rightarrow V'$ commuting with the covering maps.\n\nFor reference, here is the theorem from Weil's paper, which I simplified assuming Galois:\n\nLet $k/k_0$ be a finite, Galois extension, $H=Gal(k/k_0)$. Let $V$ be a projective variety defined over $k$. Elements of $H$ have a natural action on varieties and morphisms defined over $k$ (for example by acting on the coefficients if we embed into projective space). Suppose for each $\\sigma, \\tau \\in H$, we have an isomorphism $f_{\\tau,\\sigma}:\\sigma(V)\\rightarrow \\tau(V)$. Then we have a model $V_0$ over $k_0$ for $V$ if the following are satisfied:\n\n(i) $f_{\\tau,\\rho}=f_{\\tau,\\sigma}\\circ f_{\\sigma,\\rho}$ for all $\\sigma,\\tau,\\rho\\in H$.\n\n(ii) $f_{\\tau \\omega, \\sigma \\omega}=\\omega(f_{\\tau,\\sigma})$ for all $\\sigma,\\tau\\in H$, $\\omega \\in Gal(k_0^{sep}/k_0)$.\n\nNow I suspect that to make …",
+  "lean": "theorem main : ∀ (K L : Type u) [Field K] [Field L] [Algebra K L]\n    [FiniteDimensional K L] [IsGalois K L]\n    (V W : Scheme.{u}) (v : V ⟶ Spec (CommRingCat.of L)) (w : W ⟶ Spec (CommRingCat.of L)),\n    IsVariety v → IsVariety w → IsProjective v →\n    ∀ (f : V ⟶ W), f ≫ w = v →\n    ∀ (V₀ : Model (fieldMap K L) v) (W₀ : Model (fieldMap K L) w)\n      (Γ₀ : Model (fieldMap K L) v),\n    IsVariety V₀.map → IsVariety W₀.map → IsVariety Γ₀.map →\n    Equivariant K L V₀.map W₀.map (V₀.iso.hom ≫ f ≫ W₀.iso.inv) →\n    Equivariant K L Γ₀.map V₀.map (Γ₀.iso.hom ≫ V₀.iso.inv) →\n    ∃ (j : Γ₀.scheme ⟶ pullback V₀.map W₀.map) (f₀ : V₀.scheme ⟶ W₀.scheme)\n      (hf₀ : f₀ ≫ W₀.map = V₀.map)\n      (h₁ : (j ≫ pullback.fst V₀.map W₀.map) ≫ V₀.map = Γ₀.map)\n      (h₂ : (j ≫ pullback.snd V₀.map W₀.map) ≫ W₀.map = Γ₀.map),\n      IsClosedImmersion j ∧ IsIso (j ≫ pullback.fst V₀.map W₀.map) ∧\n      j ≫ pullback.snd V₀.map W₀.map = (j ≫ pullback.fst V₀.map W₀.map) ≫ f₀ ∧\n      baseChangeMap (fieldMap K L) Γ₀.map V₀.map (j ≫ pullback.fst V₀.map W₀.map) h₁ ≫\n          V₀.iso.hom = Γ₀.iso.hom ∧\n      baseChangeMap (fieldMap K L) V₀.map W₀.map f₀ hf₀ ≫ W₀.iso.hom =\n          V₀.iso.hom ≫ f ∧\n      baseChangeMap (fieldMap K L) Γ₀.map W₀.map (j ≫ pullback.snd V₀.map W₀.map) h₂ ≫\n          W₀.iso.hom = Γ₀.iso.hom ≫ f",
+  "solution": {
+    "problem_id": "mo-79998",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14103#proofs/mo-79998.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:42.356929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:39Z"
+}

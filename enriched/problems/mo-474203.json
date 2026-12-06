@@ -1,0 +1,36 @@
+{
+  "id": "mo-474203",
+  "title": "Why a function induced by the infimum of the arclength of curves is Lipschitz?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474203",
+  "module": "OMAStatements.S_mo_474203",
+  "file": "statements/mo-474203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I have read a paper \"Weighted Trudinger-type Inequalities\" written by Stephen M. Buckley and Julann O'Shea and published by Indiana University Mathematics Journal in 1999, MR1722194, Zbl 0965.46024. I have some questions of pp. 95-96 of this paper.\n\nNow let me state the background of this paper. Let $\\Omega\\subset \\mathbb{R}^n\\ (n\\geqslant 2)$ be a domain (i.e., open connected set). Given a point $x_0\\in \\Omega$. Let $\\{S_i\\}_{i=0}^j,\\ j\\geqslant 2$ be a pairwise disjoint collection of open subsets of $\\Omega$ with $x_0\\in S_0$.\nDefine\n$$\n l_i(y)=\\inf_{\\lambda\\in \\mathcal{F}_{y,x_0}}\\mathrm{len} (\\lambda\\cap S_i),\\quad y\\in \\Omega,\\quad 0<i<j,\n$$\nwhere $\\mathcal{F}_{y,x_0}$ is the set of all rectifiable curves in $\\Omega$ joining $y$ and $x_0$, and $\\mathrm{len}(\\lambda\\cap S_i)$ stands for the arc length of $\\lambda$ lying in $S_i$. Then $l_i$ is Lipschitz and\n$$\n\\tag{$*$}\\label{*}\n |\\nabla l_i|\\leqslant 1.\n$$\n\nMy questions are:\n\n• Why $l_i$ is Lipschitz?\n\n• Why \\eqref{*} holds?\n\n• Why $\\nabla l_i$ is supported on $S_i$?\n\nFor those questions, I am sure that $l_i$ is locally Lipschitz with constant $1$ on $\\Omega$, that is, any point in $\\Omega$ has a neighborhood on …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (Ω S : Set (EuclideanSpace ℝ (Fin n))) (b : EuclideanSpace ℝ (Fin n)),\n      IsOpen Ω → IsOpen S → S ⊆ Ω → b ∈ Ω →\n      (∀ x ∈ Ω, ∃ r > 0, ball x r ⊆ Ω ∧ LipschitzOnWith 1 (ell Ω S b) (ball x r)) ∧\n      (∀ x ∈ Ω, ‖fderiv ℝ (ell Ω S b) x‖ ≤ 1) ∧\n      (∀ᵐ x ∂volume.restrict Ω, DifferentiableAt ℝ (ell Ω S b) x) ∧\n      (∀ᵐ x ∂volume.restrict (Ω \\ S), fderiv ℝ (ell Ω S b) x = 0) ∧\n      (∀ x ∈ Ω \\ closure S, fderiv ℝ (ell Ω S b) x = 0)) ∧\n    (∃ (Ω S : Set ℂ) (b : ℂ), IsOpen Ω ∧ Bornology.IsBounded Ω ∧ IsConnected Ω ∧\n      IsOpen S ∧ S ⊆ Ω ∧ b ∈ Ω \\ S ∧ ∀ C : ℝ≥0, ¬ LipschitzOnWith C (ell Ω S b) Ω)",
+  "solution": {
+    "problem_id": "mo-474203",
+    "handle": "brownjasonlee",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12442#proofs/mo-474203.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:46.041944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:33Z"
+}

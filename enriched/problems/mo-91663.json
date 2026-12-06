@@ -1,0 +1,36 @@
+{
+  "id": "mo-91663",
+  "title": "good covers and simplicial maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91663",
+  "module": "OMAStatements.S_mo_91663",
+  "file": "statements/mo-91663.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91663.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a paracompact topological space and choose a good cover $U_i$ of $X$. Remember that a good cover is one that consists of open subsets, such that each set $U_i$ is contractible and all finite intersections $U_{i_1} \\cap U_{i_2} \\cap \\dots \\cap U_{i_k}$ are either empty or contractible. \n\nThis induces a simplicial topological space $U_{\\bullet}$. Let $Z_{\\bullet}$ be another simplicial topological space. I keep reading that any continuous map\n$$\nf \\colon |U_{\\bullet}| \\to |Z_{\\bullet}|\n$$\nis homotopic to a simplicial one (e.g. in the sketched proof of theorem 4.5 here). Is there any reference for this? How do I prove this?",
+  "lean": "theorem main : ∀ (X ι : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X]\n    (U : ι → Set X), IsGoodCover U →\n    ∀ (Z : SimplicialObject TopCat.{u}) (f : C(Realization (Cech U), Realization Z)),\n      ∃ g : Cech U ⟶ Z, f.Homotopic (realizeMap g)",
+  "solution": {
+    "problem_id": "mo-91663",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/12831#proofs/mo-91663.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:47.206681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:39Z"
+}

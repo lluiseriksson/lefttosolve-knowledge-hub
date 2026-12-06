@@ -1,0 +1,36 @@
+{
+  "id": "mo-277981",
+  "title": "Identifying poisoned wines, with a twist",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/277981",
+  "module": "OMAStatements.S_mo_277981",
+  "file": "statements/mo-277981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This is a joint musing with Andrew Gordon and Wyatt Mackey)\n\nThere is a classic, elementary riddle, discussed before on MO and math.SE: suppose you have 1000 bottles of wine, and one is poisoned. The poison is slow-acting, and will not cause any negative effects until 24 hours after consumed. How many taste-testers (for the sake of humanity, let's say they are rats) do you need to determine which bottle is poisoned by the end of the 24 hours? There is a natural generalization to this problem, which is discussed here: what if there are two poisoned bottles? What about three? \n\nThe accepted answer of Sergey Norin cites a paper of Frankl and Furedi that develops theory to give a constructible solution of 43 taste-testers for the case of 1000 bottles, 2 of which are poisoned. \n\nApparently, there are also some sources out there that give the exact lower bound at 19 testers.\n\nOur version of the problem extends the original one in a different direction: suppose there is one poisoned bottle and one bottle with antidote, so that any taste-tester who consumes wine from both the poison and antidote bottles will show no adverse effects. Then what is the fewest number of testers needed to …",
+  "lean": "theorem main :\n    (∀ n, IsLeast {k | ∃ rows : Fin k → Pool n, Works rows} (testNumber n false)) ∧\n    (∀ n, IsLeast {k | ∃ rows : Fin k → Pool n, Identifies true rows} (testNumber n true)) ∧\n    (∀ n ≤ 7, IsLeast {k | ∃ rows : Fin k → Pool n, Works rows} (n - 1)) ∧\n    IsLeast {k | ∃ rows : Fin k → Pool 8, Works rows} 6 ∧\n    IsLeast {k | ∃ rows : Fin k → Pool 9, Works rows} 7 ∧\n    (∀ k, ∀ rows : Fin k → Pool 1000, Works rows → 17 ≤ k) ∧\n    BoundedWeightCount ∧ ProjectiveAnswer ∧ ProjectiveThousand ∧\n    (∀ n, 2 ≤ n → ∀ k, ∀ r : Fin k → Pool n,\n      ∃ p a : Fin n, p ≠ a ∧\n        ∀ i, symmetricPositive (r i) p a ↔ symmetricPositive (r i) a p)",
+  "solution": {
+    "problem_id": "mo-277981",
+    "handle": "AlexxRussell",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13048#proofs/mo-277981.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T18:51:02.012893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:42Z"
+}

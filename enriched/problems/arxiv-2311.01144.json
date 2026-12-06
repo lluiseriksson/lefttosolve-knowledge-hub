@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.01144",
+  "title": "On Stable Rationality of Polytopes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.01144",
+  "module": "OMAStatements.S_arxiv_2311_01144",
+  "file": "statements/arxiv-2311.01144.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.01144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this framework, we ask whether being non-stably rational is preserved under inclusions.\n\nNicaise--Ottem introduced the notion of (stably) rational polytopes and studied this using a combinatorial description of the motivic volume. In this framework, we ask whether being non-stably rational is preserved under inclusions. We prove this holds for a large class of polytopes, leading to a combinatorial strategy for studying stable rationality of hypersurfaces in toric varieties. As a result, we obtain new bounds for non-stably rational hypersurface in projective space, improving the ones given by Schreieder when the field has characteristic 0. We also obtain similar bounds for double covers of projective space and some new classes of non-stably rational varieties in products of projective space.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    (∑ s ∈ (Finset.univ : Finset (Fin n)).powerset.filter (fun s => s.card ≤ n - 2),\n      (n - s.card) / 2) = 2 ^ (n - 2) * (n - 1)",
+  "solution": {
+    "problem_id": "arxiv-2311.01144",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/6286#proofs/arxiv-2311.01144.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T18:50:40.981723+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:43Z"
+}

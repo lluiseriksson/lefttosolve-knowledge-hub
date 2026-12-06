@@ -1,0 +1,36 @@
+{
+  "id": "mo-69655",
+  "title": "$\\Delta^0_{\\alpha}$ universal sets does not exist",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/69655",
+  "module": "OMAStatements.S_mo_69655",
+  "file": "statements/mo-69655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-69655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am taking a course in descriptive set theory, and the exam is approaching on Sunday. In the framework of proving that for an uncountable Polish space $X$ the following holds: $\\Delta^0_\\alpha(X)\\subsetneqq\\Sigma^0_\\alpha(X),\\Pi^0_\\alpha(X)\\subsetneqq\\Delta^0_\\beta(X)$.\n\nWe did not only prove that there is a set which is $\\Sigma^0_\\alpha\\setminus\\Pi^0_\\alpha$ but also proved that for every uncountable Polish space there are no $\\Delta^0_\\alpha$-universal sets based on any Polish space.\n\nThe proof is very simple that for $X$ there is no universal set based on $X$ itself, as well for $\\alpha>2$ the proof is quite simple. For $\\alpha=2$ the proof given to us goes through great lengths in a rather complex proof.\n\nIs there a rather general and relatively simple statement which does not separate the cases $\\alpha=2$ and $\\alpha>2$? \n\n(I could not find the general theorem in either Kechris nor Moschovakis, but only for the case we wish to base the universal set on $X$)\n\nEdit: I am somewhat under the impression that this theorem has not been published before. My teacher claims that it is unlikely that a unified argument will hold for $\\alpha\\ge 2$ and separation must be made. I'm still …",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [PolishSpace X] [Uncountable X]\n      (Y : Type v) [TopologicalSpace Y] [PolishSpace Y]\n      (a : Ordinal.{0}), 1 < a → a < Ordinal.omega 1 →\n      ¬ ∃ U : Set (Y × X), DeltaUniversal a U",
+  "solution": {
+    "problem_id": "mo-69655",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14102#proofs/mo-69655.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:40.514772+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:40Z"
+}

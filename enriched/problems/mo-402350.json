@@ -1,0 +1,36 @@
+{
+  "id": "mo-402350",
+  "title": "Map between irreducible representations in basis given by Young tableaux",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402350",
+  "module": "OMAStatements.S_mo_402350",
+  "file": "statements/mo-402350.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402350.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a $n$-dimensional complex vector space.\n\nAssume we have a $\\mathbb C$-linear map $\\varphi:\\Gamma^{(a_1,\\dots,a_n)}V\\rightarrow \\Gamma^{(b_1,\\dots,b_n)}V$ between two irreducible representations of $SL_n$ that we know be given by the polar form $f\\in {\\rm Sym}^dV^*$ of a homogeneous polynomial $F$ (with $\\sum_ia_i=d+\\sum_ib_i$).\n\nEach irreducible representation admits a basis parametrized by semistandard tableaux (with values in $[1,n]$) so it should be possible to see $\\varphi$ in those basis but it is not easy to interpret the image in terms of tableaux.\n\nFor example, consider $\\varphi:\\Gamma^{(5,5,2,2)}V\\rightarrow \\Gamma^{(5,3,2,1)}V$ given by a $f\\in {\\rm Sym}^3V^*$ and the tableau $$\\begin{aligned}1 \\ 1\\ 1\\ 1\\ 1\\\\ 2\\ 2\\ 2\\ 2\\ 2\\\\ 3\\ 3\\ \\ \\ \\ \\ \\ \\ \\ \\ \\\\ 4\\ 4.\\ \\ \\ \\ \\ \\ \\ \\ \\end{aligned}$$ The associated element of $(\\wedge^4V)^{\\otimes 2}\\otimes \\wedge^2V\\otimes \\wedge^2V\\otimes \\wedge^2V$ is $(e_1\\wedge\\cdots\\wedge e_4)^{\\otimes 2}\\otimes (e_1\\wedge e_2)^{\\otimes 3}$ and its image should be $$\\begin{aligned}\\sum_{i=1}^4(-1)^if(e_i,e_1,e_1)det(V)\\otimes \\hat{e_i}\\otimes (e_1\\wedge e_2)\\otimes e_2\\otimes e_2 - \\sum_{i=1}^4(-1)^if(e_i,e_2,e_1)det(V)\\otimes …",
+  "lean": "theorem main : ∀ {R : Type} [CommRing R] (X : Fin 3 → Fin 4 → R),\n    let d1 := X 0 0\n    let d12 := X 0 0*X 1 1 - X 0 1*X 1 0\n    let d123 := X 0 0*X 1 1*X 2 2 - X 0 0*X 1 2*X 2 1 - X 0 1*X 1 0*X 2 2 + X 0 1*X 1 2*X 2 0 + X 0 2*X 1 0*X 2 1 - X 0 2*X 1 1*X 2 0\n    let d124 := X 0 0*X 1 1*X 2 3 - X 0 0*X 1 3*X 2 1 - X 0 1*X 1 0*X 2 3 + X 0 1*X 1 3*X 2 0 + X 0 3*X 1 0*X 2 1 - X 0 3*X 1 1*X 2 0\n    let d13 := X 0 0*X 1 2 - X 0 2*X 1 0\n    let d134 := X 0 0*X 1 2*X 2 3 - X 0 0*X 1 3*X 2 2 - X 0 2*X 1 0*X 2 3 + X 0 2*X 1 3*X 2 0 + X 0 3*X 1 0*X 2 2 - X 0 3*X 1 2*X 2 0\n    let d14 := X 0 0*X 1 3 - X 0 3*X 1 0\n    let d2 := X 0 1\n    let d23 := X 0 1*X 1 2 - X 0 2*X 1 1\n    let d234 := X 0 1*X 1 2*X 2 3 - X 0 1*X 1 3*X 2 2 - X 0 2*X 1 1*X 2 3 + X 0 2*X 1 3*X 2 1 + X 0 3*X 1 1*X 2 2 - X 0 3*X 1 2*X 2 1\n    let d24 := X 0 1*X 1 3 - X 0 3*X 1 1\n    let d3 := X 0 2\n    let d4 := X 0 3\n    d234*d12*d2*d2 = d124*d23*d2*d2 + (-1)*d123*d24*d2*d2 ∧\n    d234*d12*d1*d2 = d124*d13*d2*d2 + (-1)*d123*d14*d2*d2 + (-1)*d124*d12*d2*d3 + d123*d12*d2*d4 ∧\n    d234*d12*d1*d1 = d124*d13*d1*d2 + (-1)*d123*d14*d1*d2 + (-1)*d124*d12*d1*d3 + d123*d12*d1*d4 ∧\n    d134*d12*d2*d2 = d124*d13*d2*d2 + (-1)*d123*d14*d2*d2 ∧\n    d134*d12*d1*d2 = d124*d13*d1*d2 + (-1)*d123*d14*d1*d2 ∧\n    d134*d12*d1*d1 = d124*d13*d1*d1 + (-1)*d123*d14*d1*d1",
+  "solution": {
+    "problem_id": "mo-402350",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13270#proofs/mo-402350.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:49:49.74688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:45Z"
+}

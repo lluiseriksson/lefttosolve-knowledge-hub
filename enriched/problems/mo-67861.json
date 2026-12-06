@@ -1,0 +1,37 @@
+{
+  "id": "mo-67861",
+  "title": "Differential forms on the simplex which are \"constant towards the boundary\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67861",
+  "module": "OMAStatements.S_mo_67861",
+  "file": "statements/mo-67861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta^k$ the standard $k$-dimensional simplex, $\\Delta^k=\\{(x^0,\\dots,x^k)\\in \\mathbb{R}^{k+1}|\\sum_{i=0}^kx^i=1\\}$, and let $\\Omega^\\bullet(\\Delta^k)$ be the de Rham complex of smooth differential forms on $\\Delta^k$ (as usual a differential form is smooth on $\\Delta^k$ if it admits a smooth extension to an neighborhood of $\\Delta^k$). It is well known, dating back at least to Poincare', that $\\Omega^\\bullet(\\Delta^k)$ is an acyclic complex (in strictly positive degree).\n\nNow consider the following graded subspace $\\Omega^\\bullet_{ctb}(\\Delta^k)$ of $\\Omega^\\bullet(\\Delta^k)$: for any point $p$ in $\\Delta^k$, let $\\Delta_p$ be the lowest dimensional simplicial subset of $\\Delta^k$ the point $p$ belongs to and let $\\pi_p$ the orthogonal projection on the linear subspace determined by the $\\Delta_p$; and say that a differential form $\\omega$ is \"constant towards the boundary\" if for any point $p$ in $\\Delta^k$ there is a neighborhood $U$ of $p$ such that $\\omega=\\pi_p^*(\\omega\\vert_{\\Delta_p})$ on $U$ (these differential forms are called \"differential forms with sitting instants\" in Cech cocycles for differential characteristic classes).\n\nSince the de Rham differential …",
+  "lean": "theorem main : ∀ k n : ℕ, ∀ w : Form k (n + 1), Smooth w →\n    ConstantTowardsBoundary w → (∀ x ∈ simplex k, extDeriv w x = 0) →\n    ∃ a : Form k n, Smooth a ∧ ConstantTowardsBoundary a ∧\n      (∀ x ∈ simplex k, extDeriv a x = w x)",
+  "solution": {
+    "problem_id": "mo-67861",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14101#proofs/mo-67861.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T18:48:39.487709+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:40Z"
+}

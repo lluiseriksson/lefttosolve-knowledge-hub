@@ -1,0 +1,37 @@
+{
+  "id": "mo-456910",
+  "title": "Degeneracy and the \"Linear Degeneracy Testing\" problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456910",
+  "module": "OMAStatements.S_mo_456910",
+  "file": "statements/mo-456910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Affine Degeneracy problem is about deciding whether $n$ given points in $\\mathbb{R}^d$ (or $\\mathbb{Q}^d$) are \"in general position\". i.e. there is no $d+1$ tuple of points which lies in a $d-1$ dimensional hyper-surface.\n\nThis problem is obviously very hard. For example, J. Erickson and R. Seidel in \"Better Lower Bounds on Detecting Affine and Spherical Degeneracies\" proved a lower bound complexity of $\\Omega(n^d)$ on the geometry decision-tree model.\n\nInterestingly, I've found that there is another problem, named as \"Linear Degeneracy Testing\" (LDT), which is widely claimed to be closely related to the Affine Degeneracy problem, but has a smaller decision-tree complexity because it reduces to a easier Subset Sum problem (still NP-Complete, though).\n\nThe Linear Degeneracy Testing problem can be formulated as follows:\n\nGiven a $d$-variate linear function $f(t_1,t_2,\\ldots,t_d)=a_1t_1+a_2t_2+\\ldots+a_dt_d$ with each $a_i$ being constant and $n$ numbers $x_1,x_2,\\ldots,x_n$. Decide whether there is a $d$-tuple of distinct $(i_1,i_2,\\ldots,i_d)$ such that $f(x_{i_1},x_{i_2},\\ldots,x_{i_d})=0$.\n\nOn the other hand, despite of the widely held claim, I failed to establish any …",
+  "lean": "theorem main :\n(∀ (I H : Type) [DecidableEq I] (v : Finset I) (on : H → Finset I) (d : ℕ), 0 < d →\n (∀ s, s ⊆ v → s.card=d → ∃! h, s ⊆ on h) →\n (bad v on d ↔ ∃ s t : Finset I, s ⊆ v ∧ t ⊆ v ∧ s.card=d ∧ t.card=d ∧ s≠t ∧\n   ∃ h, s ⊆ on h ∧ t ⊆ on h)) ∧\n(∀ (I : Type) (f g : I → ℝ) (i : I),\n (∀ a b : ℝ, (∀ j, a*f j+b*g j=0) → a=0 ∧ b=0) →\n ∃ a b : ℝ, (∃ j, a*f j+b*g j≠0) ∧ a*f i+b*g i=0 ∧\n   ∀ j, f j=0 → g j=0 → a*f j+b*g j=0)",
+  "solution": {
+    "problem_id": "mo-456910",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13258#proofs/mo-456910.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T18:49:41.375158+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:02:37Z"
+}
