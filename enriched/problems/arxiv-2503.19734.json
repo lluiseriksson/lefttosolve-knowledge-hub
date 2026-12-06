@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.19734",
+  "title": "Spectral Shift Functions of Lamé Operators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.19734",
+  "module": "OMAStatements.S_arxiv_2503_19734",
+  "file": "statements/arxiv-2503.19734.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.19734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The search for spectral shift functions of operators remains an open area of research.\n\nThe search for spectral shift functions of operators remains an open area of research. In this paper, the Kreĭn's spectral shift functions are computed for the Lamé operator in the Weierstrass form and the Brioschi-Halphen operator through Green functions obtained by applying the technique of Fourier transform of distributions.",
+  "lean": "theorem main : ∀ (k : ℕ), 0 < k → ∀ (f : Space k → ℝ≥0∞), Measurable f →\n    (∀ A : Set (sphere (0 : Space k) 1), MeasurableSet A →\n      surface k A = k * volume (Ioo (0 : ℝ) 1 • (Subtype.val '' A))) ∧\n    (∫⁻ x, f x) =\n      ∫⁻ r in Ioi (0 : ℝ), ENNReal.ofReal (r ^ (k - 1)) *\n        (∫⁻ u, f (r • (u : Space k)) ∂surface k)",
+  "solution": {
+    "problem_id": "arxiv-2503.19734",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204137",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:50.094744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:41Z"
+}

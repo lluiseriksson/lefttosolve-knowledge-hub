@@ -1,0 +1,36 @@
+{
+  "id": "mo-344844",
+  "title": "A complete Tate Huber ring is Banachizable (maybe not)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344844",
+  "module": "OMAStatements.S_mo_344844",
+  "file": "statements/mo-344844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have questions of technical nature.\n\nA complete Tate Huber ring is a complete topological (commutative) ring $A$ admitting an open subring $A_0$ whose topology is the $\\varpi A_0$-adic topology, for some $\\varpi \\in A_0$ which is a unit in $A$.\n\nI think that a Banachizable ring (complete topological ring $A$ whose topology is given by a non-archimedean submultiplicative valuation $| \\cdot | : A \\to \\mathbb{R}^{\\times}_{>0} \\cup \\{ 0 \\}$) is a complete Tate Huber ring if and only if there exists a unit $\\varpi \\in A$ with $| \\varpi | < 1$.\n\nConversely, suppose that $A$ is a complete Tate Huber ring. Fix an open bounded subring $A_0 \\subset A$ and a pseudo-uniformizer $\\varpi \\in A_0$ (as above). I then try to define a submultiplicative valuation $| \\cdot | : A \\to \\mathbb{R}^{\\times}_{>0} \\cup \\{ 0 \\}$ by sending $a$ to the infimum of $e^{n/m}$ where $m \\in \\mathbb{Z}_{\\ge 0}, n \\in \\mathbb{Z}$ such that $a^m \\varpi^n \\in A_0$. Then all properties of a submultiplicative valuation seem to be satisfied except $|a+b|\\leq sup(|a|,|b|)$.\n\nQuestion: Is the last property satisfied as well, or for some examples it is not satisfied?\n\nAlso, supposing that this is satisfied, it seems that …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (A₀ : Subring R) (π : Rˣ),\n    (π : R) ∈ A₀ →\n    (∀ x : R, ∃ k : ℕ, (↑(π ^ (k : ℤ)) : R) * x ∈ A₀) →\n    (∀ x : R, (∀ k : ℕ, (↑(π ^ (-(k : ℤ))) : R) * x ∈ A₀) → x = 0) →\n    let ρ (x : R) := sInf {r : ℝ | ∃ (m : ℕ+) (k : ℤ),\n      (↑(π ^ k) : R) * x ^ (m : ℕ) ∈ A₀ ∧ r = Real.exp ((k : ℝ) / (m : ℝ))}\n    IsNonarchimedean ρ ∧\n      ((∃ x : R, x ≠ 0 ∧ IsNilpotent x) → ¬ ∃ B : Subring R,\n        (∃ N : ℕ, ∀ x ∈ B, (↑(π ^ (N : ℤ)) : R) * x ∈ A₀) ∧\n        (∀ (x : R) (m : ℕ), 0 < m → x ^ m ∈ B → x ∈ B))",
+  "solution": {
+    "problem_id": "mo-344844",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204088",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:54.772073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:27Z"
+}

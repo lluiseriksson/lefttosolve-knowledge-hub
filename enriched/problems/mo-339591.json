@@ -1,0 +1,37 @@
+{
+  "id": "mo-339591",
+  "title": "Type II singularities for 3D Ricci flow",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339591",
+  "module": "OMAStatements.S_mo_339591",
+  "file": "statements/mo-339591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that type II singularities of the Ricci flow can exist on closed 3-manifolds (e.g. on $S^3$), but on the other hand it seems to me that ODE comparison combined with Hamilton's tensor maximum principle implies that in 3D Ricci flow, there can be no type II singularities.\n\nPlease explain where the following argument is flawed:\n\nIn 3D Ricci flow, the Ricci tensor evolves by\n$$\n\\frac{\\partial R_{ij}}{\\partial t}=\\Delta R_{ij}-Q_{ij},\n$$\nwhere $Q_{ij}=6R_{ij}^2-3RR_{ij}+(R^2-2g^{kl}R_{kl}^2)g_{ij}$ (see Hamilton's 1982 paper, section 8). Writing the Ricci tensor as a diagonal matrix $R_{ij}=\\mathrm{diag}(\\lambda,\\mu,\\nu)$, $Q_{ij}$ is also diagonal and the top left entry is \n$$\n2\\lambda^2-\\mu^2-\\nu^2-\\lambda\\mu-\\lambda \\nu+2\\mu\\nu,\n$$\nThe other entries are obtained by permuting $\\lambda, \\mu,\\nu$.\n\nClaim 1: Now, for any solution of the ODE system\n$$\n\\frac{d}{dt}(\\lambda,\\mu,\\nu)=-Q(\\lambda,\\mu,\\nu),\n$$\nthere exist constants $C,T>0$ (determined by the initial conditions) such that the solution can blow up no faster than $\\frac{C}{T-t}$ (the type I rate). (This is because $Q$ is quadratic in $\\lambda,\\mu,\\nu$.)\n\nDefine the closed subset $\\mathcal{Z}$ of the product space of …",
+  "lean": "theorem main :\n    ∀ a₀ : ℝ, 0 < a₀ →\n    ∃ a b : ℝ → ℝ,\n      a 0 = a₀ ∧ b 0 = 2 / a₀ ∧\n      ∀ t : ℝ, 0 ≤ t → t < a₀ / 4 →\n        0 < a t ∧ HasDerivAt a (-2 * 2) t ∧\n        HasDerivAt b (-Q (b t) (b t) (b t)) t ∧\n        HasDerivAt (fun s => 2 / a s)\n          (-Q (2 / a t) (2 / a t) (2 / a t) + 2 * (2 / a t)^2) t ∧\n        (0 < t → b t < 2 / a t)",
+  "solution": {
+    "problem_id": "mo-339591",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204141",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:53.217251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:33Z"
+}

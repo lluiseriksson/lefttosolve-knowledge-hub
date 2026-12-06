@@ -1,0 +1,36 @@
+{
+  "id": "mo-226289",
+  "title": "symmetric systems of polynomial equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/226289",
+  "module": "OMAStatements.S_mo_226289",
+  "file": "statements/mo-226289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a polynomial $p(x_1,...,x_N)$ in $N$ complex variables, and I wish to solve $p(x_{\\pi(1)},...,x_{\\pi(N)})=0$ for all permutations $\\pi \\in S_N$. Clearly this is overdetermined for generic $p$, but suppose $p$ is symmetric under exchange of all but one variable. Then this gives $N$ distinct equations, and so generically one expects a discrete set of solutions. Are there any general techniques for solving such a system of equations? I'm most interested in simply counting the number of solutions (up to permutations).",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (p : MvPolynomial (Fin n) ℂ[X]), p.IsSymmetric →\n      ∃ q : MvPolynomial (Fin n) ℂ[X], ∀ x : Fin (n + 1) → ℂ,\n        (∀ σ : Equiv.Perm (Fin (n + 1)),\n          Polynomial.eval (x (σ 0))\n            (MvPolynomial.aeval (fun i : Fin n => Polynomial.C (x (σ i.succ))) p) = 0) ↔\n        (∏ z ∈ Finset.univ.image x, (Polynomial.X - Polynomial.C z)) ∣\n          MvPolynomial.eval (complementCoeffs x) q",
+  "solution": {
+    "problem_id": "mo-226289",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204106",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:30Z"
+}

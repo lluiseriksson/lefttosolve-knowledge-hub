@@ -1,0 +1,36 @@
+{
+  "id": "mo-338461",
+  "title": "About the geometry of the set of weights that is strongly linked to $\\lambda$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338461",
+  "module": "OMAStatements.S_mo_338461",
+  "file": "statements/mo-338461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define $\\eta\\uparrow\\lambda$ if $\\eta=\\lambda$ or $\\eta=s_\\alpha\\cdot\\lambda<\\lambda$ for some $\\alpha\\in\\Phi^+$. More generally, $\\eta\\uparrow\\lambda$ if $\\eta=\\lambda$ or $\\eta=s_{\\alpha_1}s_{\\alpha_2}\\cdots s_{\\alpha_r}\\cdot\\lambda\\uparrow s_{\\alpha_2}\\cdots s_{\\alpha_r}\\cdot\\lambda\n\\uparrow \\cdots \\uparrow s_{\\alpha_r}\\lambda\\uparrow\\lambda$ for some $\\alpha_1, \\alpha_2,\\cdots, \\alpha_r\\in\\Phi^+$.\n\nLet $\\lambda\\in\\mathfrak{h}^*$ and $X(\\lambda)$={$\\eta$$\\in\\mathfrak{h}^*$$:\\eta\\uparrow\\lambda\\}$.\n\nI would like to ask whether there is any geometry about $X(\\lambda)$ or the convex hull of $X(\\lambda)$.",
+  "lean": "theorem main : ∀ [InnerProductSpace ℝ E] (α : ι → E) (lam : E),\n  X (𝕜 := 𝕜) α lam ⊆ Metric.sphere (-rho (𝕜 := 𝕜) α) ‖lam + rho (𝕜 := 𝕜) α‖ ∧\n  (convexHull ℝ (X (𝕜 := 𝕜) α lam)).extremePoints ℝ = X (𝕜 := 𝕜) α lam",
+  "solution": {
+    "problem_id": "mo-338461",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204135",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:09.729947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-215895",
+  "title": "Algorithm for 2-coloring classes of 3-uniform hypergraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/215895",
+  "module": "OMAStatements.S_mo_215895",
+  "file": "statements/mo-215895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all and thanks in advance for your efforts. \n\nI'm interested in 2-coloring 3-uniform hypergraphs. I know that in general, the problem of deciding if a 3-uniform hypergraph is 2-colorable is NP-hard. I wonder if there are any (non-trivial) subclasses of 3-uniform hypergraphs for which there exists a polynomial algorithm for 2-coloring. For example, are there some $H_1,...,H_k$ for which the class of $(H_1,...,H_k)$-free 3-uniform hypergraphs has a polynomial algorithm for 2-coloring? Are there any results of this type? \n\nThanks, \nLior",
+  "lean": "theorem main : ∀ edges : Finset (Finset ℕ),\n  (∀ e ∈ edges, ∃ i : ℕ, e = {i, i+1, i+2}) →\n  ∃ color : ℕ → ℕ, (∀ i, color i = 0 ∨ color i = 1) ∧\n    (∀ e ∈ edges, ∃ a ∈ e, ∃ b ∈ e, color a ≠ color b)",
+  "solution": {
+    "problem_id": "mo-215895",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204119",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:54.507392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:50Z"
+}

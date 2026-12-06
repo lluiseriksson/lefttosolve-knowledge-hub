@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2209.04910",
+  "title": "Orbits of the class $\\mathcal{O}_6$ of lines external with respect to the twisted cubic in $\\mathrm{PG}(3,q)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2209.04910",
+  "module": "OMAStatements.S_arxiv_2209_04910",
+  "file": "statements/arxiv-2209.04910.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2209.04910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose an approach to obtain orbits of the class named $\\mathcal{O}_6$, whose complete classification is an open problem.\n\nIn the projective space $\\mathrm{PG}(3,q)$, we consider orbits of lines under the stabilizer group of the twisted cubic. In the literature, lines of $\\mathrm{PG}(3,q)$ are partitioned into classes, each of which is a union of line orbits. We propose an approach to obtain orbits of the class named $\\mathcal{O}_6$, whose complete classification is an open problem. For all even and odd $q$ we describe a family of orbits of $\\mathcal{O}_6$ and their stabilizer groups. The orbits of this family include an essential part of all $\\mathcal{O}_6$ orbits.",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n    Fintype.card F % 2 = 1 →\n      (Fintype.card F % 3 = 2 → ∀ x : F, 3 * x ^ 2 + 1 ≠ 0) ∧\n      (Fintype.card F % 3 = 1 →\n        (Finset.univ.filter (fun x : F => 3 * x ^ 2 + 1 = 0)).card = 2)",
+  "solution": {
+    "problem_id": "arxiv-2209.04910",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204102",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:50.015462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:57Z"
+}

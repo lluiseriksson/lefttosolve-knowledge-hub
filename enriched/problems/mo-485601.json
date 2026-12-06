@@ -1,0 +1,37 @@
+{
+  "id": "mo-485601",
+  "title": "What (if anything) does the laplacian have to do with cochain homotopies?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485601",
+  "module": "OMAStatements.S_mo_485601",
+  "file": "statements/mo-485601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a bit puzzled by an uncanny resemblance between two different concepts.\n\nThe first is the notion of homotopy of two maps from a cochain complex to itself. If $f_0, f_1 : (C^*, d) \\to (C^*,d)$ are two cochain maps, we say that $f_0 \\sim f_1$ iff $\\exists \\delta : C^* \\to C^{*-1}$ such that $f_0 - f_1 = d \\circ \\delta + \\delta \\circ d$. In this case, $f_0, f_1$ induce the same maps on cohomology.\n\nThe second is the Laplacian operator $\\Delta$ on a Riemannian manifold $M$. Let $d$ be the exterior differential on the cochain of differential forms on $M$, and $\\delta$ be the codifferential. Then the Laplacian is given by $\\Delta = (d + \\delta) \\circ (d+\\delta) = d \\delta + \\delta d$.\n\nThus the expression $d \\delta + \\delta d$ occurs in both homotopy theory and Riemannian geometry. Is this just a coincidence or is there a deeper reason for this?",
+  "lean": "theorem main : ∀ (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    [FiniteDimensional ℝ V] (d : V →ₗ[ℝ] V), d.comp d = 0 →\n    let δ := d.adjoint\n    let L := d.comp δ + δ.comp d\n    d.comp L = L.comp d ∧\n    (∀ z, d z = 0 → L z = d (δ z)) ∧\n    (∀ z, d z = 0 → ∃! h, L h = 0 ∧ ∃ y, z = h + d y)",
+  "solution": {
+    "problem_id": "mo-485601",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204138",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:47Z"
+}

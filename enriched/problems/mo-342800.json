@@ -1,0 +1,37 @@
+{
+  "id": "mo-342800",
+  "title": "Model structures on groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342800",
+  "module": "OMAStatements.S_mo_342800",
+  "file": "statements/mo-342800.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342800.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me preface by saying that I'm very inexperienced with model categories. I was thinking about the following example, and I'm now wondering whether it fits into the theory of model stuctures:\nConsider the category of Lie groupoids, $Gpd$, with smooth homomorphisms as morphisms. I want to think about the following example. Let $X$ be a smooth manifold, and $G$ a Lie group. Since $G$ only has one object, and $X$ only has identity arrows, $Hom(X,G)$ is simply a point. However, we might suspect that the 'right answer' should be principal $G$-bundles over $X$. There are 2 ways to achieve this.\n\n1) Choose a good cover $\\mathcal{U} = \\{U_{i} \\}$ for $X$, and replace $X$ with a Morita equivalent groupoid $C(\\mathcal{U})$, whose space of objects is the disjoint union of the open sets $U_{i}$, whose morphism space is the disjoint union of the double intersections $U_{i} \\cap U_{j}$, and where an arrow $x \\in U_{i} \\cap U_{j}$ goes from the point $x \\in U_{j}$ to the point $x \\in U_{i}$. A morphism in $Hom(C(\\mathcal{U}), G)$ consists of the data of smooth maps $g_{ij} : U_{i} \\cap U_{j} \\to G$, which satisfy $g_{ij} g_{jk} = g_{ik}$; in other words, Cech data for a principal bundle.\n\n2) …",
+  "lean": "theorem main : ¬ ∃ (M : Type) (t : TopologicalSpace M),\n    ∃ (_ : @SecondCountableTopology M t) (ι : ℝ → M),\n      ∀ b : ℝ → Bool, ∃ f : M → Bool,\n        @Continuous M Bool t ⊥ f ∧ f ∘ ι = b",
+  "solution": {
+    "problem_id": "mo-342800",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:21Z"
+}

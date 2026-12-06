@@ -1,0 +1,36 @@
+{
+  "id": "mo-73471",
+  "title": "Lower bound for p-adic distance between roots",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/73471",
+  "module": "OMAStatements.S_mo_73471",
+  "file": "statements/mo-73471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a formal power series with coefficients in the ring of integers of a finite extension of ${\\mathbb Q}_p$. Is there a simple algorithm to compute a positive lower bound for $|\\alpha - \\beta|$ for the distinct roots $\\alpha, \\beta$ of $f$ in ${\\mathbb C}_p$? Here, ${\\mathbb C}_p$ denotes the field of complex $p$-adic numbers and $|\\cdot|$ denotes the absolute value on ${\\mathbb C}_p$ extending the usual $p$-adic absolute value on ${\\mathbb Q}_p$.",
+  "lean": "theorem main : ¬ ∃ B : PowerSeries (Padic 2) → ℝ,\n    ∀ f, (∀ n, ‖PowerSeries.coeff n f‖ ≤ 1) →\n      0 < B f ∧\n        ∀ x y : PadicComplex 2, IsRoot f x → IsRoot f y → x ≠ y →\n          B f ≤ ‖x - y‖",
+  "solution": {
+    "problem_id": "mo-73471",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204152",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:10.391611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:45Z"
+}

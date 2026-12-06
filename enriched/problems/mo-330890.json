@@ -1,0 +1,36 @@
+{
+  "id": "mo-330890",
+  "title": "Consequences of Ramsey-numbers of hypergraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330890",
+  "module": "OMAStatements.S_mo_330890",
+  "file": "statements/mo-330890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that the (2-color) Ramsey-numbers for $3$-uniform hypergraphs are between roughly $2^{n^2}$ and $2^{2^n}$, and the situation is similar to $k$-uniform hypergraphs for every $k\\ge 3$. (A recent paper.)\n\n Are there any consequences of these Ramsey-number being close to either the above upper or the lower bound?\n\nHere I don't mean the obvious consequence that we get about the Ramsey-numbers that come from the stepping-up lemma, but some possible solutions to conjectures/complexity results etc.",
+  "lean": "theorem main : ∀ k n : ℕ, 2 ≤ k → k ≤ n →\n    (∀ R N : ℕ, n ≤ R → R ≤ N → RamseyAt k n R → ∀ c : Finset (Fin N) → Bool,\n      N.choose R ≤ (monoSets k n c).card * (N - n).choose (R - n)) ∧\n    (∀ h : ℕ, ¬ RamseyAt k n h → ∀ m : ℕ,\n      ∃ c : Finset (Fin h × Fin m) → Bool,\n        (monoSets k n c).card ≤ (h * m.choose 2) * (h * m - 2).choose (n - 2))",
+  "solution": {
+    "problem_id": "mo-330890",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204153",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:10.895192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:32Z"
+}

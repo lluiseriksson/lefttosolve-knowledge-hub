@@ -1,0 +1,37 @@
+{
+  "id": "mo-487279",
+  "title": "A possible number theoretical interpretation and probability description for certain random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487279",
+  "module": "OMAStatements.S_mo_487279",
+  "file": "statements/mo-487279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S=\\{1,2,3,\\dotsc\\}$ be the sample space of all natural numbers with the probability measure $\\mu(n)=\\frac{1}{2^n}$. For every natural number $k$ we define a random variable $X_k$ as follows:\n$$X_k(n)=\\gcd(n,k).$$\n\nWhat can be said about the random variable\n\n$$X= \\lim_{k\\to \\infty} \\frac{X_1+X_2+\\dotsb+X_k}{k}? $$\n\nThe convergence is meant \"convergence in measure\".\n\nIs there a name for this random variable in probability theory? Is there a well known number theoretical property or interpretation for this random variable? What is the precise probability distribution of $X$, its mean and variance?",
+  "lean": "theorem main :\n    IsProbabilityMeasure law ∧ TendstoInMeasure law averages atTop gcdMean ∧\n    Measure.map gcdMean law = Measure.sum (fun i => weight i • Measure.dirac (gcdMean i)) ∧\n    Integrable gcdMean law ∧ (∫ i, gcdMean i ∂law) = mean ∧\n    Integrable (fun i => (gcdMean i - mean) ^ 2) law ∧\n    (∫ i, (gcdMean i - mean) ^ 2 ∂law) =\n      ∑' i, (weight i).toReal * (gcdMean i - mean) ^ 2",
+  "solution": {
+    "problem_id": "mo-487279",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183037",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:19Z"
+}

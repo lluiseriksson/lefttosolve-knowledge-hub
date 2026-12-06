@@ -1,0 +1,36 @@
+{
+  "id": "mo-454235",
+  "title": "Linear system with matrix as a variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/454235",
+  "module": "OMAStatements.S_mo_454235",
+  "file": "statements/mo-454235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following two linear systems:\n\n$$\\begin{bmatrix} u_{11} & u_{12} \\end{bmatrix} A = 0$$\n$$\\begin{bmatrix} u_{21} & u_{22} \\end{bmatrix} B = 0$$\n\nBoth $A,B$ are $2 \\times 2$ matrices with a non-trivial kernel.\n\nObviously I can treat $(u_{11}, u_{12}, u_{21}, u_{22})$ as a four-dimensional vector. However I'm interested in solutions that form a unitary matrix. In the case of a vector, if a linear system has a non-trivial kernel, then there is at least one solution with norm $1$.\n\nMore generally, if I consider a linear system:\n$$U T = 0$$\nwith $U$ as $n \\times n$ matrix and $T$ as $n \\times n \\times n$ tensor, what are the conditions for a unitary solution to exist?\n\nI'm not familiar with tensors and tensor linear systems, so references/notes on them are welcome.",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Fin n → Matrix (Fin n) (Fin n) ℂ),\n    (∃ U : Matrix (Fin n) (Fin n) ℂ, Uᴴ * U = 1 ∧ ∀ i, U i ᵥ* A i = 0) ↔\n    (∃ P : Fin n → Matrix (Fin n) (Fin n) ℂ,\n      (∀ i, (P i).PosSemidef ∧ (P i).rank ≤ 1 ∧ P i * A i = 0) ∧\n      ∑ i, P i = 1)",
+  "solution": {
+    "problem_id": "mo-454235",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183106",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:34Z"
+}

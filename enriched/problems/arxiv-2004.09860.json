@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2004.09860",
+  "title": "Gradient discretization of two-phase flows coupled with mechanical deformation in fractured porous media",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2004.09860",
+  "module": "OMAStatements.S_arxiv_2004_09860",
+  "file": "statements/arxiv-2004.09860.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2004.09860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here, we describe the model together with its numerical discretization, and we prove a convergence result assuming the non-degeneracy of the phase mobilities and that the discrete solutions remain physical in the sense that, roughly speaking, the porosity does not vanish and the fractures remain open.\n\nWe consider a two-phase Darcy flow in a fractured porous medium consisting in a matrix flow coupled with a tangential flow in the fractures, described as a network of planar surfaces. This flow model is also coupled with the mechanical deformation of the matrix assuming that the fractures are open and filled by the fluids, as well as small deformations and a linear elastic constitutive law. The model is discretized using the gradient discretization method [26], which covers a large class of conforming and non conforming schemes. This framework allows for a generic convergence analysis of the coupled model using a combination of discrete functional tools. Here, we describe the model together with its numerical discretization, and we prove a convergence result assuming the non-degeneracy of the phase mobilities and that the discrete solutions remain physical in the sense that, roughly speaking, the porosity does not vanish and the fractures remain open. This is, to our knowledge, the first convergence result for this type of models …",
+  "lean": "theorem main : ∀ (S : ℝ → ℝ) (L : ℝ≥0),\n    Monotone S → LipschitzWith L S → (∀ x, S x ∈ Set.Icc 0 1) →\n    ∀ (oldCapillary newNonwet newWet dt : ℝ), 0 < dt →\n    let newCapillary := newNonwet - newWet\n    let nonwetIncrement := (S newCapillary - S oldCapillary) / dt\n    let wetIncrement := ((1 - S newCapillary) - (1 - S oldCapillary)) / dt\n    newNonwet * nonwetIncrement + newWet * wetIncrement = newCapillary * nonwetIncrement ∧\n      (capillaryEnergy S newCapillary - capillaryEnergy S oldCapillary) / dt ≤\n        newCapillary * nonwetIncrement",
+  "solution": {
+    "problem_id": "arxiv-2004.09860",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204105",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:49.536345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:59Z"
+}

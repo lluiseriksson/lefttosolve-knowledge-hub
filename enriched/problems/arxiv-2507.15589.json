@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2507.15589",
+  "title": "Tightness of approximations to metrics on non-simple conformal loop ensemble gaskets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2507.15589",
+  "module": "OMAStatements.S_arxiv_2507_15589",
+  "file": "statements/arxiv-2507.15589.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2507.15589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the geodesic (resp. resistance) metric describes the scaling limit of the chemical distance (resp. resistance) metric associated with discrete models that converge in the limit to CLE$_κ$ for $κ\\in (4,8)$ (e.g., critical percolation for $κ=6$).\n\nWe study a class of approximation schemes aimed at constructing conformally covariant metrics defined in the gasket of a conformal loop ensemble (CLE$_κ$) for $κ\\in (4,8)$. This is the range of parameter values so that the loops of a CLE$_κ$ intersect themselves, each other, and the domain boundary. Its gasket is the closure of the union of the set of points not surrounded by a loop. The class of approximation schemes includes approximations to the geodesic metric and to the resistance metric. We show that the laws of these approximations are tight, and that every subsequential limit is a non-trivial metric on the CLE$_κ$ gasket satisfying a natural list of properties. Subsequent work of the second two authors will show that the limits exist and are conformally covariant both in the setting of the geodesic and resistance metrics. We conjecture that the geodesic (resp. resistance) metric describes the scaling limit of the chemical distance (resp. resistance) metric associated with discrete models that converge in the limit to CLE$_κ$ for $κ\\in (4,8)$ (e.g., critical percolation for $κ=6$).",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (N : ℕ) (X : Fin N → Ω → ℝ) (p r : ℝ), 1 ≤ N → 0 ≤ r →\n    (∀ i, Measurable (X i)) → (∀ i w, X i w = 0 ∨ X i w = 1) →\n    (∀ i, p ≤ μ.real {w | X i w = 1}) →\n    p - r ≤ μ.real {w | r * N ≤ ∑ i, X i w}",
+  "solution": {
+    "problem_id": "arxiv-2507.15589",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204156",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:23Z"
+}

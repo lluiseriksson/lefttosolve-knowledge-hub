@@ -1,0 +1,36 @@
+{
+  "id": "mo-275306",
+  "title": "Relationship between the Hurst exponent and the alpha parameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/275306",
+  "module": "OMAStatements.S_mo_275306",
+  "file": "statements/mo-275306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about the relationship between the Hurst exponent $H$ and the $\\alpha$ parameter in the autocorrelation function when long memory is present. As we know in this case the decay of the autocorrelation function is a power law \n\n$p(k)=Ck^{-\\alpha}$\n\nand according to many sources, the $\\alpha$ parameter is related to $H$ as\n\n$H=1-\\dfrac{\\alpha}{2}$ or $\\alpha=2-2H$\n\nCan someone what's the origin of this relationship? or where can I find more information?",
+  "lean": "theorem main : ∀ (alpha N : ℝ) (ha0 : 0 < alpha) (ha1 : alpha < 1) (hN : 0 < N),\n    N * (∫ x in (0 : ℝ)..N, x ^ (-alpha)) -\n        (∫ x in (0 : ℝ)..N, x ^ (1-alpha)) =\n      N ^ (2-alpha) / ((1-alpha)*(2-alpha))",
+  "solution": {
+    "problem_id": "mo-275306",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204129",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:54.995908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:26Z"
+}

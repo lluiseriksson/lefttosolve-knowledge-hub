@@ -1,0 +1,36 @@
+{
+  "id": "mo-249370",
+  "title": "Is this property a new large cardinal notion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249370",
+  "module": "OMAStatements.S_mo_249370",
+  "file": "statements/mo-249370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a cardinal $\\kappa$, $\\kappa$-complete lattices are lattices that have joins and meets of less than $\\kappa$ elements (in particular they are bounded). In what follows we shall restrict to the case in which $\\kappa$ is inaccessible. In this case the usual distributive lattices have a corresponding $\\kappa$-distributive analogue that I considered in my thesis, in which we have a special distributivity property. We say that a lattice is $\\kappa$-distributive if, 1) $a \\wedge \\bigvee_{i<\\gamma}b_i=\\bigvee_{i<\\gamma}a \\wedge b_i$ (for $\\gamma<\\kappa$, which holds whenever the lattice is a Heyting algebra), and 2) if for every $\\gamma<\\kappa$ and all elements $\\{a_f: f \\in \\gamma^{\\beta}, \\beta<\\gamma\\}$ such that \n\n$$a_{f} \\leq \\bigvee_{g \\in \\gamma^{\\beta+1}, g|_{\\beta}=f} a_{g}$$\nfor all $f \\in \\gamma^{\\beta}, \\beta<\\gamma$, and \n\n$$a_{f} = \\bigwedge_{\\alpha<\\beta}a_{f|_{\\alpha}}$$\nfor all limit $\\beta$, $f \\in \\gamma^{\\beta}, \\beta<\\gamma$, we have that \n\n$$a_{\\emptyset} \\leq \\bigvee_{f \\in \\gamma^{\\gamma}} \\bigwedge_{\\beta<\\gamma}a_{f|_{\\beta}}.$$\n\nIn words, condition 2) says that if for each $\\gamma<\\kappa$ we have in the lattice a tree of type $\\gamma^\\gamma$ (whose …",
+  "lean": "theorem main : ¬ ∃ F : Set unitInterval, IsCompletePrimeFilter F",
+  "solution": {
+    "problem_id": "mo-249370",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183133",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:06:12.177019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:01Z"
+}

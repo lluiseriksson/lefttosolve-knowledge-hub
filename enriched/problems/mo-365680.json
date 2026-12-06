@@ -1,0 +1,36 @@
+{
+  "id": "mo-365680",
+  "title": "Expressing the elementary symmetric polynomials in the $(x_i-x_j)^2$ variables in term of the elementary polynomials in the $x_k$ variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/365680",
+  "module": "OMAStatements.S_mo_365680",
+  "file": "statements/mo-365680.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365680.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n>1$ be an integer and let $P$ be a multivariate symmetric polynomial in $n(n-1)/2$ variables.\n\nLet us define the multivariate polynomial $Q_P$ in n variables as:\n\n$Q_P(x_1,...,x_n)=P\\left(\\{(x_i-x_j)^2\\}_{i>j}\\right)$\n\n(The order of the variablesing inside $P$ shouldn't matter thanks to its symmetry).\n\nIt turns out that $Q_P$ is a symmetric polynomial, and so I should be able to express it in term of the elementary symmetric polynomials in n variables.\n\nIn the particular case of $P$ being itself a elementary symmetric polynomial in $n(n-1)/2$ variables, is there an expression for the decomposition of $Q_P$ in term of elementary symmetric polynomials in n variables?\n\nThe only vaguely related thing I found is the expression of the subdiscriminants as determinants of symmetric matrices with entries equals to power sums of the $x_i$ variables (and the power sums can be related to the elementary symmetric polynomials) (see Basu: Algorithms in Real Algebraic Geometry)\n\nbut subdiscriminants don't seem to form a basis for the space of symmetric polynomials in the $n(n-1)/2$ variables (but maybe they can be completed to form one? Or the determinant technique can be adapted?)",
+  "lean": "theorem main : ∀ (n : ℕ), 1 < n → ∀ (k : ℕ), k ≤ Fintype.card (LowerPair n) →\n    MvPolynomial.aeval (fun i : Fin n => MvPolynomial.esymm (Fin n) ℤ (i + 1))\n      (expression n k) =\n    MvPolynomial.aeval\n      (fun p : LowerPair n => (MvPolynomial.X p.val.1 - MvPolynomial.X p.val.2) ^ 2)\n      (MvPolynomial.esymm (LowerPair n) ℤ k)",
+  "solution": {
+    "problem_id": "mo-365680",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204136",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:02:54.687186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:10:28Z"
+}

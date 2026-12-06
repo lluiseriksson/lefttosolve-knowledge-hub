@@ -1,0 +1,36 @@
+{
+  "id": "mo-352069",
+  "title": "A minimality problem for a class of Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/352069",
+  "module": "OMAStatements.S_mo_352069",
+  "file": "statements/mo-352069.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question is related to the previous question Minimality properties of James' space; I post it as a new question since the system does not allow me to add a comment.\n\nQuestion Consider the following class of non-Hilbertian spaces:\n $X_{p,2}=(\\sum_{n=1}^\\infty \\oplus\\ell^p_n)_2$, $1\\le p\\le \\infty$, $p\\neq 2$.\n Is it true that the only infinite dimensional Banach space that is isomorphically embedded into anyone of them is the Hilbert space?\n\nNotice that all these spaces are subspaces of the space $\\mathcal{J}$.",
+  "lean": "theorem main :\n    ∀ (Y : Type u) [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y],\n      ¬ FiniteDimensional ℝ Y →\n      (∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], p ≠ 2 →\n        ∃ (S : Y →L[ℝ] Xp2 p) (c : ℝ), 0 < c ∧ ∀ y : Y, c * ‖y‖ ≤ ‖S y‖) →\n      Nonempty (Y ≃L[ℝ] lp (fun _ : ℕ => ℝ) 2)",
+  "solution": {
+    "problem_id": "mo-352069",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24331#proofs/mo-352069.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:50:03.362051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:09:43Z"
+}
