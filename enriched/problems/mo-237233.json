@@ -1,0 +1,37 @@
+{
+  "id": "mo-237233",
+  "title": "intuitive connection between The KdV equations and the Virasoro bott group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237233",
+  "module": "OMAStatements.S_mo_237233",
+  "file": "statements/mo-237233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this on stack exchange but had no joy, perhaps someone here can answer : The Euler Arnold equation expresses equations (usually from mathematical physics) as geodesic equations on a Lie group. For the famous $KdV$ equations these equations are given on the Virasoro-Bott group, a central extension of the group of diffeomorphisms of the circle. Since then other equations of fluid mechanics have been constructed on this group (with a different metric).\n\nit is easy to understand, intuitively, why an equation of fluid dynamics would be a geodesic equation on a group of diffeomorphisms, but I don't see where the central extension comes in. How was this discovered? What was the motivation for using the central extension of such a lie group to describe these equations?",
+  "lean": "theorem main : ∀ (u v : ℝ → ℝ) (a : ℝ), ContDiff ℝ 3 u → ContDiff ℝ 1 v → Function.Periodic u 1 → Function.Periodic (deriv (deriv u)) 1 → Function.Periodic v 1 →\n (∫ x in (0:ℝ)..1, u x * (u x * deriv v x - v x * deriv u x)) + a * (∫ x in (0:ℝ)..1, deriv (deriv u) x * deriv v x) = ∫ x in (0:ℝ)..1, (-3 * u x * deriv u x - a * deriv (deriv (deriv u)) x) * v x",
+  "solution": {
+    "problem_id": "mo-237233",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205500",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:26:44.417761+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-106100",
+  "title": "The real group orbits on the flag variety always contains the holomorphic directions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/106100",
+  "module": "OMAStatements.S_mo_106100",
+  "file": "statements/mo-106100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a real semisimple Lie group and $\\mathfrak{g}$ be its complexified Lie algebra. We have the flag variety $\\mathcal{B}$ of $\\mathfrak{g}$ which is the set of all Borel subalgebras of $\\mathfrak{g}$. $\\mathcal{B}$ is naturally a complex manifold so at each point $\\mathfrak{b}\\in \\mathcal{B} $ the complexified tangent space $ T^{\\mathbb{C}}_{\\mathfrak{b}}\\mathcal{B}$ decomposes into the holomorphic and anti-holomorphic subspaces.\n$$\nT^{\\mathbb{C}} _{\\mathfrak{b}}\\mathcal{B}=T^{\\text{hol}} _{\\mathfrak{b}}\\mathcal{B}\\oplus T^{\\text{anti-hol}} _{\\mathfrak{b}}\\mathcal{B}.\n$$\n\nThe real group $G$ acts on $\\mathcal{B}$ by conjugation at each Borel subalgebra. We know that in general this action is not transitive. Let $S$ be an orbit of this action. It is a real submanifold of $\\mathcal{B}$ so at a point $\\mathfrak{b}\\in S\\subset \\mathcal{B} $ we have\n$$\nT^{\\mathbb{R}} _{\\mathfrak{b}}S\\subset T^{\\mathbb{R}} _{\\mathfrak{b}}\\mathcal{B}\n$$\nhence there complexifications also have\n$$\nT^{\\mathbb{C}} _{\\mathfrak{b}}S\\subset T^{\\mathbb{C}} _{\\mathfrak{b}}\\mathcal{B}.\n$$\n\nMy question is: is it true that $T^{\\text{hol}} _{\\mathfrak{b}}\\mathcal{B}\\subset T^{\\mathbb{C}} _{\\mathfrak{b}}S$, …",
+  "lean": "theorem main :\n    let orbit : Set ℂ := {z | ∃ g : Matrix.SpecialLinearGroup (Fin 2) ℝ,\n      (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 ≠ 0 ∧\n      z = ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 : ℂ) /\n        ((g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℂ)}\n    let velocities : Set (ℂ × ℂ) := {p | ∃ c : ℝ → ℂ, ∃ v : ℂ,\n      c 0 = 0 ∧ (∀ᶠ t in nhds (0 : ℝ), c t ∈ orbit) ∧\n      HasDerivAt c v 0 ∧ p = (v, star v)}\n    ({p : ℂ × ℂ | p.2 = 0} : Set (ℂ × ℂ)) ⊆ (Submodule.span ℂ velocities : Set (ℂ × ℂ))",
+  "solution": {
+    "problem_id": "mo-106100",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205536",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:14Z"
+}

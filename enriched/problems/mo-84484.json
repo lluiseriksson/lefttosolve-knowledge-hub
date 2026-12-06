@@ -1,0 +1,36 @@
+{
+  "id": "mo-84484",
+  "title": "Computational complexity of integration in two dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/84484",
+  "module": "OMAStatements.S_mo_84484",
+  "file": "statements/mo-84484.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84484.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an algorithm for solving a certain problem that requires that I compute two-dimensional integrals as a subroutine, and I'd like to make some kind of statement about its running time. Suppose $S$ is a simply connected region in the plane whose boundary is composed of $n$ line segments and $m$ arcs of some type (say, arcs of a circle, ellipse, or parabola). I'd like to numerically approximate the integral of some function $f(x)$ over $S$. What's the \"computational complexity\", in big-O notation, of computing this within a given error $\\epsilon$? Clearly this depends on lots of factors, such as the curvature of the arcs and the derivatives of the function $f(x)$ but I haven't had much success in pinning down anything concrete. By way of comparison, the wikipedia page for Simpson's rule\n\nhttp://en.wikipedia.org/wiki/Simpson%27s_rule#Error\n\nsays that the error committed by the composite Simpson's rule is bounded (in absolute value) by\n\n$\\frac{h^4}{180} (b-a) M$\n\nwhere $h$ is the step size and $M = \\max_{\\xi\\in[a,b]}|f^{(4)}(\\xi)|$, and therefore the complexity of computing such an integral within precision $\\epsilon$ is $M^{1/4}(b-a)^{5/4}\\epsilon^{-1/4}$. Can I make any similar …",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε →\n    ¬ ∃ A : ((ℝ × ℝ) → ℝ) → ℝ,\n      (∃ P : Finset (ℝ × ℝ), ∀ f : (ℝ × ℝ) → ℝ,\n        (∀ p ∈ P, f p = 0) → A f = A 0) ∧\n      (∀ f : (ℝ × ℝ) → ℝ, IntegrableOn f (Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1) →\n        |(∫ x in (Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1), f x) - A f| ≤ ε)",
+  "solution": {
+    "problem_id": "mo-84484",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205543",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:40:44Z"
+}

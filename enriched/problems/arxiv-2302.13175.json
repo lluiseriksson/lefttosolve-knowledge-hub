@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.13175",
+  "title": "Computing excluded minors for classes of matroids representable over partial fields",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.13175",
+  "module": "OMAStatements.S_arxiv_2302_13175",
+  "file": "statements/arxiv-2302.13175.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.13175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that there are no other excluded minors for the class of 2-regular matroids; whereas, on the other hand, we show that there is a 16-element excluded minor for the class of dyadic matroids.\n\nWe describe an implementation of a computer search for the \"small\" excluded minors for a class of matroids representable over a partial field. Using these techniques, we enumerate the excluded minors on at most 15 elements for both the class of dyadic matroids, and the class of 2-regular matroids. We conjecture that there are no other excluded minors for the class of 2-regular matroids; whereas, on the other hand, we show that there is a 16-element excluded minor for the class of dyadic matroids.",
+  "lean": "theorem main : ∀ (k : ℕ) (J : Ideal (MvPolynomial (Fin k) ℤ)) [J.IsMaximal],\n    Finite (MvPolynomial (Fin k) ℤ ⧸ J)",
+  "solution": {
+    "problem_id": "arxiv-2302.13175",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202746",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T08:31:00.77436+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:36Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-459324",
+  "title": "Is there a category theoretic definition of a cryptographic commitment scheme?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/459324",
+  "module": "OMAStatements.S_mo_459324",
+  "file": "statements/mo-459324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to come up with a composeable framework for cryptographic commitment schemes, where inclusion proofs can be combined in different ways. I'm thinking this can be done with category theory, which is known for being able to describe how to combine things. The following is what I have so far, with my concrete questions at the bottom.\n\nCryptographic commitment schemes\n\nA cryptographic commitment scheme is roughly the following (omitting security parameters and non-determinism):\n\n• A set $\\mathcal{M}$ of messages that can be commited to\n\n• A set $\\mathcal{C}$ of commitments\n\n• A set $\\mathcal{\\Pi}$ of proofs\n\nAnd algorithms\n\n$\\require{AMScd}$\n\\begin{CD}\n\\mathcal{M} @>\\mathsf{Commit}>> \\mathcal{\\Pi} \\times \\mathcal{C}\\\\\n\\\\\n\\mathcal{M} \\times \\mathcal{\\Pi} \\times \\mathcal{C} @>\\mathsf{Verify}>> \\Omega\n\\end{CD}\n\nsuch that the following diagram commutes:\n\nHere, $\\Omega$ is the set $\\{True, False\\}$.\n\nThe commutative diagram just says that the $\\mathsf{Commit}$ algorithm produces commitments with proofs that verifies with the commitment and message.\n\nSimplifying\n\nWe can simplify the above construction by requiring that each proof comes with the corresponding message and …",
+  "lean": "theorem main :\n  (∀ (M C W : Type u) (commit : M → W × C) (verify : M → W → C → Bool),\n    (∀ m, verify m (commit m).1 (commit m).2 = true) →\n    ∃ S : Scheme M C, (∀ m, S.dst (S.honest m) = (commit m).2) ∧\n      ∀ m c, Nonempty (Fiber S m c ≃ {w : W // verify m w c = true})) ∧\n  (∀ {A B C : Type u} (S : Scheme A B) (T : Scheme B C),\n    ∃ U : Scheme A C, (∀ a, U.dst (U.honest a) = T.dst (T.honest (S.dst (S.honest a)))) ∧\n      (∀ a c, Nonempty (Fiber U a c ≃ Σ b, Fiber S a b × Fiber T b c)) ∧\n      (Binding S → Binding T → Binding U)) ∧\n  (∀ {A B C D : Type u} (S : Scheme A B) (T : Scheme C D),\n    ∃ U : Scheme (A × C) (B × D), (∀ x, U.dst (U.honest x) = (S.dst (S.honest x.1), T.dst (T.honest x.2))) ∧\n      (∀ x y, Nonempty (Fiber U x y ≃ Fiber S x.1 y.1 × Fiber T x.2 y.2)) ∧\n      (Binding S → Binding T → Binding U))",
+  "solution": {
+    "problem_id": "mo-459324",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205556",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-235978",
+  "title": "Weighted matching and spanning set in $2$-polymatroids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235978",
+  "module": "OMAStatements.S_mo_235978",
+  "file": "statements/mo-235978.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A $2$-polymatroid $P$ is a pair $(S, f)$, where $S$ is a finite set and $f: 2^{S} \\rightarrow \\mathbb{Z}$ is a function satisfying the following: \n\n• $f(\\varnothing) = 0$;\n\n• $f(X) \\leq f(Y)$, for any $X \\subseteq Y$;\n\n• $f(X \\cup Y) + f(X \\cap Y) \\leq f(X) + f(Y)$, for any $X, Y \\subseteq S$;\n\n• $f(\\{x\\}) \\leq 2$, for any $x \\in S$.\n\nA subset $X \\subseteq S$ is a matching of $P$ if $f(X) = 2|X|$ and it is a spanning set of $P$ if $f(X) = f(S)$. \n\nGeneralizing Gallai's identity, Lovasz showed that $\\nu(P) + \\rho(P) = f(S)$, where $\\nu(P)$ (resp. $\\rho(P)$) denotes the size of a maximum matching (resp. minimum spanning set) of $P$ (see, for example, Lovasz and Plummer book). This implies that finding a maximum matching is polynomially equivalent to finding a minimum spanning set. \n\nIs it known whether the weighted versions of the problems are equivalent?",
+  "lean": "theorem main :\n    ∀ {S : Type*} [Fintype S] [DecidableEq S] (P : TwoPolymatroid S),\n    (dualFun P ∅ = 0) ∧\n    (∀ X Y : Finset S, X ⊆ Y → dualFun P X ≤ dualFun P Y) ∧\n    (∀ X Y : Finset S,\n      dualFun P (X ∪ Y) + dualFun P (X ∩ Y) ≤ dualFun P X + dualFun P Y) ∧\n    (∀ x : S, dualFun P {x} ≤ 2) ∧\n    (∀ X : Finset S,\n      IsMatching (dualFun P) X ↔ IsSpanning (P.f) (Finset.univ \\ X)) ∧\n    (∀ X : Finset S,\n      IsSpanning (dualFun P) X ↔ IsMatching (P.f) (Finset.univ \\ X)) ∧\n    (∀ (w : S → ℤ) (X : Finset S),\n      weight w (Finset.univ \\ X) = weight w Finset.univ - weight w X) ∧\n    (∀ (w : S → ℤ) (t : ℤ),\n      (∃ X : Finset S, IsMatching (P.f) X ∧ weight w X = t) ↔\n      (∃ Y : Finset S,\n        IsSpanning (dualFun P) Y ∧ weight w Y = weight w Finset.univ - t)) ∧\n    (∀ (w : S → ℤ) (t : ℤ),\n      (∃ X : Finset S, IsSpanning (P.f) X ∧ weight w X = t) ↔\n      (∃ Y : Finset S,\n        IsMatching (dualFun P) Y ∧ weight w Y = weight w Finset.univ - t))",
+  "solution": {
+    "problem_id": "mo-235978",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198357",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:56.792353+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:40:57Z"
+}

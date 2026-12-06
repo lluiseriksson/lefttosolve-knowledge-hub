@@ -1,0 +1,36 @@
+{
+  "id": "mo-127912",
+  "title": "Heegner Points on $X_0(N)$ when some primes dividing $N$ are inert in the imaginary quadratic field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/127912",
+  "module": "OMAStatements.S_mo_127912",
+  "file": "statements/mo-127912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $K = \\mathbb{Q}(\\sqrt{-D})$ is a imaginary quadratic field with discriminant $-D$, then we get Heegner points on $X_0(N)$ as long as there exists $\\mathfrak{n} \\subset \\mathcal{O}_K$ such that $\\mathcal{O}_K/\\mathfrak{n} \\simeq \\mathbb{Z}/N$. For this to happen, we need all of the primes $p \\mid N$ to either split or ramify in $\\mathcal{O}_K$. Gross-Zagier was originally proved when the \"Heegner hypothesis\" is satisfied, i.e. all of the primes $p$ split. However, in applications, this hypothesis is not always satisfied. \n\nHowever, Heegner's original paper used $D \\equiv 3 \\pmod{8}$ and $N = 32$, so $2 \\mid N$ is inert. How do you get points on $X_0(N)$ in this situation? I couldn't find an English translation or summary of Heegner's paper, and am confused as to how this works.",
+  "lean": "theorem main :\n  (∀ (τ : ℂ) (a b : ℤ), 0 < τ.im → τ^2 = (a : ℂ) + b * τ → ∀ N : ℕ, 0 < N →\n    (∀ z, lat τ N z → lat τ 1 z) ∧\n    (∀ z, lat τ 1 z → ∃ k : ℤ, lat τ N (z - k * τ)) ∧\n    (∀ k : ℤ, lat τ N (k * τ) ↔ (N : ℤ) ∣ k) ∧\n    (∀ c : ℂ, (∀ z, lat τ N z → lat τ N (c*z)) ↔ lat τ N c)) ∧\n  (∀ (R : Type) [CommRing R] (ω : R) (a b : ℤ) (p N : ℕ),\n    Nat.Prime p → p ∣ N → ω ^ 2 = (a : R) + (b : R) * ω →\n    (∀ x : ZMod p, x ^ 2 ≠ (a : ZMod p) + (b : ZMod p) * x) →\n    ¬ ∃ I : Ideal R, Nonempty ((R ⧸ I) ≃+* ZMod N))",
+  "solution": {
+    "problem_id": "mo-127912",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205519",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:28Z"
+}

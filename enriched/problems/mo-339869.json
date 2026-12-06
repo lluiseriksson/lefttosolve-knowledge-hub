@@ -1,0 +1,37 @@
+{
+  "id": "mo-339869",
+  "title": "Classification of one dimensional (non-commutative) formal group laws over $k[\\epsilon]/(\\epsilon^n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339869",
+  "module": "OMAStatements.S_mo_339869",
+  "file": "statements/mo-339869.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's well-known that any one dimensional formal group law over a $\\mathbb Q$-algebra or a reduced ring is commutative, but there are one dimensioal non-commutative formal group laws over rings like $k[\\epsilon]/(\\epsilon^2)$, where $k$ is a characterestic $p>0$ algebraically closed field (for example, take $F(X,Y)=X+Y+\\epsilon XY^p$).\n\nIt's easy to classify one dimensional commutative formal group laws over $k[\\epsilon]/(\\epsilon^2)$ up to isomorphism by deformation theory. How about non-commutative ones? In other words, what is the full classification of one dimensional (non-commutative) formal group laws over $k[\\epsilon]/(\\epsilon^n)$ $(n>1)$ ?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p],\n      let F : MvPolynomial (Fin 3) (DualNumber k) → MvPolynomial (Fin 3) (DualNumber k) →\n          MvPolynomial (Fin 3) (DualNumber k) :=\n        fun a b => a + b + C DualNumber.eps * a * b ^ p\n      F (F (X 0) (X 1)) (X 2) = F (X 0) (F (X 1) (X 2)) ∧ F (X 0) 0 = X 0 ∧\n        F 0 (X 0) = X 0 ∧ F (X 0) (X 1) ≠ F (X 1) (X 0)",
+  "solution": {
+    "problem_id": "mo-339869",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180650",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:59.537858+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:40:52Z"
+}

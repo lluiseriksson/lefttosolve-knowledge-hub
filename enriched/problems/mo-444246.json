@@ -1,0 +1,37 @@
+{
+  "id": "mo-444246",
+  "title": "Cataland: Facets and partition polynomials of cluster complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/444246",
+  "module": "OMAStatements.S_mo_444246",
+  "file": "statements/mo-444246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Figure 25 on pg. 101 of \"Cataland: Why the Fuss?\" by Christian Stump, Hugh Thomas, and Nathan Williams depicts cluster complexes (CCs) associated with generalized $(m)$-Narayana / noncrossing partitions / parking functions for $m$ a negative integer in my nomenclature and positive in theirs.\n\nI have partition polynomials (ParPs) which give the number of facets of these CCs as the absolute value of the coefficients of the diagonals of the ParPs--see this MO-Q. However, from Fig. 25 it's evident that the facets can be separated into at least two distinct geometric shapes (if I interpret them correctly). Similar phenomena are associated with other closely related sets of ParPs as noted in the background section below.\n\nDoes anyone have illustrations of the lower order cluster complexes that clearly depict the distinct families of facets as well as the lower dimensional faces?\n\nBackground\n\nSimilar phenomena occur for the distinct types of facets--squares and pentagons--of the 3-dimensional associahedron, a convex polytope (see. e.g., this MO-Q), and the facets--squares and hexagons--of the 3-D permutahedron, another convex polytope. This bifurcation is reflected in the two distinct …",
+  "lean": "theorem main :\n    Function.Injective hex ∧ Function.Injective oct ∧\n    (∀ d, admissible 1 6 d ↔ ∃ i, hex i = d) ∧\n    (∀ d, admissible 2 8 d ↔ ∃ i, oct i = d) ∧\n    (∀ s, face hex s ↔ ∃ t ∈ central ∪ fans ∪ zigzags, s ⊆ t) ∧\n    (∀ s, face oct s ↔ ∃ t ∈ joined ∪ separated, s ⊆ t) ∧\n    (∀ s, s ∈ central ↔ face hex s ∧ s.card = 3 ∧ (∀ i ∈ s, i.val < 6)) ∧\n    (∀ s, s ∈ fans ↔ face hex s ∧ s.card = 3 ∧ (∃ v, ∀ i ∈ s, touches (hex i) v)) ∧\n    (∀ s, s ∈ zigzags ↔ face hex s ∧ s.card = 3 ∧ (∃ i ∈ s, 6 ≤ i.val) ∧\n      ¬ (∃ v, ∀ i ∈ s, touches (hex i) v)) ∧\n    (∀ s, s ∈ joined ↔ face oct s ∧ s.card = 2 ∧ (∃ v, ∀ i ∈ s, touches (oct i) v)) ∧\n    (∀ s, s ∈ separated ↔ face oct s ∧ s.card = 2 ∧ ¬ (∃ v, ∀ i ∈ s, touches (oct i) v))",
+  "solution": {
+    "problem_id": "mo-444246",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205549",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:31Z"
+}

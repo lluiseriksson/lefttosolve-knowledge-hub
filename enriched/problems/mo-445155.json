@@ -1,0 +1,36 @@
+{
+  "id": "mo-445155",
+  "title": "Difference between the topological entropy and Hausdorff dimension for multifractal formalism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/445155",
+  "module": "OMAStatements.S_mo_445155",
+  "file": "statements/mo-445155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading some results about multifractal formalism. I noticed that some results were proved for the Hausdorff dimension and some results for the topological entropy (in the sense of Bowen). I am familiar with both definitions, which are similar to each other, but I don't have any images of them in mind or a good intuition of them. Could you give me a good intuition or image about them? Thanks in advance.\n\nFor instance, we consider the following system: Let $T:\\Sigma \\to \\Sigma$ be a topologically mixing subshift of finite type and $f:\\Sigma \\to \\mathbb{R}$ be a Holder continuous function. Let $K_\\alpha$ be the set where $\\lim_{n\\to \\infty}\\frac{1}{n}S_{n}f(x)$ exists and is equal to $\\alpha$. I want to know how I should imagine $h_{\\text{top}}(K_{\\alpha})$ and $\\dim_{H}(K_{\\alpha})$ in my mind.",
+  "lean": "theorem main : ∀ {A : Type*} [Fintype A] (d : Seq A → Seq A → ℝ),\n    (∀ x y (n : ℕ), d x y ≤ Real.exp (-(n:ℝ)) ↔ ∀ a < n, x a = y a) →\n    ∀ (K : Set (Seq A)),\n    {s : ℝ | 0 < s ∧ bow d K s} = {s : ℝ | 0 < s ∧ haus d K s}",
+  "solution": {
+    "problem_id": "mo-445155",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205551",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:59.632687+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:40:49Z"
+}

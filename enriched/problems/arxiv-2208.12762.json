@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2208.12762",
+  "title": "Weights for $\\ell$-local compact groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2208.12762",
+  "module": "OMAStatements.S_arxiv_2208_12762",
+  "file": "statements/arxiv-2208.12762.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2208.12762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by Alperin's Weight Conjecture for simple groups of Lie-type, we conjecture that when $T$ is the unique maximal abelian subgroup of $S$ up to $\\mathcal{F}$-conjugacy and every element of $S$ is $\\mathcal{F}$-fused into $T$, the number of weights of $\\mathcal{F}$ is bounded above by the number of ordinary irreducible characters of its Weyl group.\n\nIn this note, we initiate the study of $\\mathcal{F}$-weights for an $\\ell$-local compact group $\\mathcal{F}$ over a discrete $\\ell$-toral group $S$ with discrete torus $T$. Motivated by Alperin's Weight Conjecture for simple groups of Lie-type, we conjecture that when $T$ is the unique maximal abelian subgroup of $S$ up to $\\mathcal{F}$-conjugacy and every element of $S$ is $\\mathcal{F}$-fused into $T$, the number of weights of $\\mathcal{F}$ is bounded above by the number of ordinary irreducible characters of its Weyl group. By combining the structure theory of $\\mathcal{F}$ with the theory of blocks with cyclic defect group, we are able to give a proof of this conjecture in the case when $\\mathcal{F}$ is simple and $|S:T| =\\ell$. We also propose and give evidence for an analogue of the height zero case of Robinson's Ordinary Weight conjecture in this setting.",
+  "lean": "theorem main : ∀ (S : Type) [Group S] (F : FusionGraphs S)\n    (T : Subgroup S) (s : Subgroup.center S) (φ : MulAut S),\n    φ.mapSubgroup T = T →\n    (∀ (P Q : Subgroup S) (R : Subgroup (S × S)),\n      (φ.prodCongr φ).mapSubgroup R ∈ F (φ.mapSubgroup P) (φ.mapSubgroup Q) ↔ R ∈ F P Q) →\n    (∀ (P Q : Subgroup S) (R : Subgroup (S × S)),\n      centralizerGraph F (φ s) (φ.mapSubgroup P) (φ.mapSubgroup Q)\n        ((φ.prodCongr φ).mapSubgroup R) ↔ centralizerGraph F s P Q R) ∧\n    (∀ R : Subgroup (S × S),\n      weylStabilizerGraph F T (φ s) ((φ.prodCongr φ).mapSubgroup R) ↔\n        weylStabilizerGraph F T s R)",
+  "solution": {
+    "problem_id": "arxiv-2208.12762",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204724",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:55.518016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:21Z"
+}

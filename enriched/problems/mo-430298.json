@@ -1,0 +1,37 @@
+{
+  "id": "mo-430298",
+  "title": "Matrix affine functions and matrix convex sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430298",
+  "module": "OMAStatements.S_mo_430298",
+  "file": "statements/mo-430298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this post I'm trying to understand a small but significant part of an article by Corran Webster and Soren Winkler regarding a matrix convex generalization of the Krein-Milman theorem. (see the paragraph before Proposition 3.5 in Section 3 of the original article).\n\nNow\n\n``It is now possible to identify $M_r(A(\\mathbf{K},\\mathbb{C}))$ and $A(\\mathbf{K},\\mathbb{M}_r)$, and we may thus use the ordering on $A(\\mathbf{K},\\mathbb{M}_r)$ to define a positive cone in $M_r(A(\\mathbf{K},\\mathbb{C}))$''\n\nHere, $\\mathbf{K}=(K_n)_{n=1}^{\\infty}$ is a compact matrix convex set over some locally convex vector space $V$ and $\\mathbb{M}_r=(M_n(M_r))_{n=1}^{\\infty}$. $A(\\mathbf{K},\\mathbb{C})$ is the set of matrix affine functions $F=(F_n)_{n=1}^{\\infty}$, where $F_n:K_n\\to M_n$, and $F_1$ is continuous.\n\nIt seemed quite natural at first glance but I am not sure how is the identification made. Given some $(F_{ij})\\in M_r(A(\\mathbf{K},\\mathbb{C}))$, I can try to define some $\\tilde{F}\\in A(K,\\mathbb{M}_r)$ by defining its first level. Namely $\\tilde{F}_1(k)=(F_{ij}(k))$ for all $k\\in K_1$. But trying to define it for $K_n$ for $n>1$ turns out harder then I thought (and this is something that was …",
+  "lean": "theorem main :\n    ∀ (V : Type) [AddCommMonoid V] [Module ℂ V] [TopologicalSpace V]\n      (K : ∀ n : ℕ+, Set (Matrix (Fin (n : ℕ)) (Fin (n : ℕ)) V))\n      (hK : MatrixConvexFamily K) (r : ℕ+),\n      (∀ n, IsCompact (K n)) →\n      ∃ e : Matrix (Fin (r : ℕ)) (Fin (r : ℕ)) (MatrixAffineMaps K hK ℂ) ≃\n          MatrixAffineMaps K hK (Matrix (Fin (r : ℕ)) (Fin (r : ℕ)) ℂ),\n        ∀ F n x i j a b, (e F).val n x i j a b = (F a b).val n x i j",
+  "solution": {
+    "problem_id": "mo-430298",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17584#proofs/mo-430298.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:22:42.536609+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:12Z"
+}

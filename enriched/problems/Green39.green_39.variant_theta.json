@@ -1,0 +1,54 @@
+{
+  "id": "Green39.green_39.variant_theta",
+  "title": "Green's Open Problem 39 — variant theta",
+  "source": "Green's 100 Open Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 47,
+  "fame": 78,
+  "points": 48,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.39",
+  "module": "FormalConjectures.GreensOpenProblems.«39»",
+  "file": "FormalConjectures/GreensOpenProblems/39.lean",
+  "line": 120,
+  "proofFile": "proofs/Green39.green_39.variant_theta.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Similar questions are interesting with $\\sqrt{p}$ replaced by $p^\\theta$ for any $\\theta \\le 1/2$. [Gr24]\n\nNOTE: using $C p^\\theta$ translates as stated makes the conjecture trivially false by the pigeonhole\nprinciple. Indeed for a set of size $p^\\theta$, we cover at most $C p^{2\\theta}$ elements, which is\nstrictly less than $p$ for $\\theta < 1/2$. We interpret the question as asking whether\n$O(p^{1-\\theta})$ translates suffice. This generalizes the main conjecture where\n$\\sqrt{p} = p^{1-1/2}$.",
+  "lean": "theorem green_39.variant_theta :\n    ∀ (θ : ℝ), 0 < θ → θ ≤ 1/2 →\n    ∃ C > 1, Tendsto\n      (fun p : {q : ℕ // q.Prime} ↦\n        let k := ⌊(p : ℝ) ^ θ⌋₊\n        let c := ⌊C * (p : ℝ) ^ (1 - θ)⌋₊\n        (proportionCoverable p k c : ℝ))\n      atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "Green39.green_39.variant_theta",
+    "handle": "jbasdekis7",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205595",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:29.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "Green39.green_39.variant_theta.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (θ : ℝ), 0 < θ → θ ≤ 1/2 → ∃ δ : ℝ, 0 < δ ∧\n    ∀ᶠ p : {q : ℕ // q.Prime} in atTop,\n      letI : NeZero p.val := ⟨p.property.ne_zero⟩\n      let S := Finset.powersetCard ⌊(p : ℝ) ^ θ⌋₊ (Finset.univ : Finset (ZMod p.val))\n      let efficien"
+    },
+    {
+      "id": "Green39.green_39.variant_theta.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (θ : ℝ), 0 < θ → θ ≤ 1/2 →\n    Tendsto (fun p : {q : ℕ // q.Prime} =>\n      letI : NeZero p.val := ⟨p.property.ne_zero⟩\n      let S := Finset.powersetCard ⌊(p : ℝ) ^ θ⌋₊ (Finset.univ : Finset (ZMod p.val))\n      let efficiency (A : Finset"
+    }
+  ],
+  "enriched_utc": "2026-12-06T08:41:53Z"
+}

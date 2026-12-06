@@ -1,0 +1,37 @@
+{
+  "id": "mo-221966",
+  "title": "Is there a nice form for the Frobenius characteristic of a border shape character?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/221966",
+  "module": "OMAStatements.S_mo_221966",
+  "file": "statements/mo-221966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\chi^V$ be the character of a border strip Specht module, i.e. a Specht \nmodule for a skew tableau that contains no $2 \\times 2$ square. I know that\nthe Frobenius characteristic of $\\chi^V$ is the skew-Schur function $s_{V}$.\nI then tried to express this skew Schur function as a product of complete \nhomogeneous polynomials $h_i$ using the Jacobi-Trudi identity. It turns out \nthat the matrix is nearly upper triangular, but there is a sub-diagonal of \n$1$'s. Is there a combinatorial interpretation for the expansion of the \nFrobenius characteristic of $\\chi^V$ in terms of the $h_i$? Is there a nice\nclosed form? It seems like the Jacobi-Trudi determinant has a lot of\npatterns ... .",
+  "lean": "theorem main :\n    ∀ (n N : ℕ) (D : Finset ℕ), D ⊆ Finset.Ioo 0 n →\n      ribbon n N D = ∑ T ∈ D.powerset, (-1) ^ (D \\ T).card * hProd n N T",
+  "solution": {
+    "problem_id": "mo-221966",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205441",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:26:44.531382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:40:59Z"
+}

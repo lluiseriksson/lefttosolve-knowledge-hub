@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.13221",
+  "title": "Nonlocality and Nonlinearity Implies Universality in Operator Learning",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.13221",
+  "module": "OMAStatements.S_arxiv_2304_13221",
+  "file": "statements/arxiv-2304.13221.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.13221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As the field is in its infancy basic questions about minimal requirements for universal approximation remain open.\n\nNeural operator architectures approximate operators between infinite-dimensional Banach spaces of functions. They are gaining increased attention in computational science and engineering, due to their potential both to accelerate traditional numerical methods and to enable data-driven discovery. As the field is in its infancy basic questions about minimal requirements for universal approximation remain open. It is clear that any general approximation of operators between spaces of functions must be both nonlocal and nonlinear. In this paper we describe how these two attributes may be combined in a simple way to deduce universal approximation. In so doing we unify the analysis of a wide range of neural operator architectures and open up consideration of new ones. A popular variant of neural operators is the Fourier neural operator (FNO). Previous analysis proving universal operator approximation theorems for FNOs resorts to use of an unbounded number of Fourier modes, relying on intuition from traditional analysis of spectral methods. The present work challenges this point of view: (i) the work reduces FNO to its core essence, resulting in a minimal architecture termed the ``averaging neural operator'' (ANO); and …",
+  "lean": "theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (M : ℝ → E →L[ℝ] E), M 0 = ContinuousLinearMap.id ℝ E →\n    (∃ C : ℝ, ∀ t ∈ Ici (0 : ℝ), ‖M t‖ ≤ C) →\n    (∀ u : E, ContinuousOn (fun t => M t u) (Ici (0 : ℝ))) →\n    ∀ (K : Set E), IsCompact K → ∀ (δ : ℝ), 0 < δ →\n    IsCompact (⋃ t ∈ Icc 0 δ, M t '' K)",
+  "solution": {
+    "problem_id": "arxiv-2304.13221",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204947",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:57.233712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:40:55Z"
+}

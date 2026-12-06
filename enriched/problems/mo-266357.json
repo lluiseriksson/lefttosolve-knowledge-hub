@@ -1,0 +1,37 @@
+{
+  "id": "mo-266357",
+  "title": "Derivative of rank $r$ approximation of matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266357",
+  "module": "OMAStatements.S_mo_266357",
+  "file": "statements/mo-266357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y \\in \\mathbb R^{n \\times c}$ and $r$ be an integer with $1 \\le r \\le \\operatorname{rank}(Y)$. Consider the problem\n\n$$\\text{minimize} \\|Y-X\\|_{\\text{Fro}}^2\\text{ over }X \\in \\mathbb R^{n \\times c} \\text{ subject to rank}(X) \\le r,$$\nwhich seeks a $n$-by-$c$ matrix of rank $r$ which is closest to $Y$ w.r.t the Frobenius norm.\nThe Eckart–Young–Mirsky theorem shows that the choice $X = \\hat{Y}(r) := Y\\Pi(r)$ solves this problem, where $\\Pi(r) := V(r)V(r)^T$ the projection onto the subspace spanned by the first $r$ principal vectors $V(r) : = [V_1,\\ldots,V_r] \\in \\mathbb R^{c \\times r}$ of $Y$.\n\nQuestion: What is $\\hat{df}(r) := \\operatorname{tr}\\left(\\frac{\\partial vec(\\hat{Y}(r))}{\\partial vec(Y)}\\right) = \\sum_{i,j,k,l} \\frac{\\partial \\hat{Y}_{ij}(r)}{\\partial Y_{kl}}$ ?\n\nMotivation: Such computations are necessary in applying SURE (Stein's Unbiased Risk Estimator) theory for tuning penalized least squares models, as a powerful alternative to cross-validation. Here \"df\" stands for \"degrees of freedom\" and is a measure of the complexity of the approximator model.\n\nObservation: It's not hard to show that\n$$\\hat{df}(r) \\ge \\hat{df}_{\\text{naive}}(r),$$\n\nwhere …",
+  "lean": "theorem main : ∀ F : Mat → Mat,\n    (∀ Y, (F Y).det = 0 ∧\n      ∀ X : Mat, X.det = 0 → errorSq Y (F Y) ≤ errorSq Y X) →\n    ¬ DifferentiableAt ℝ F (1 : Mat)",
+  "solution": {
+    "problem_id": "mo-266357",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205443",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:26:44.429046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:01Z"
+}

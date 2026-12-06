@@ -1,0 +1,36 @@
+{
+  "id": "mo-70185",
+  "title": "regularity of solutions of fractional laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/70185",
+  "module": "OMAStatements.S_mo_70185",
+  "file": "statements/mo-70185.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70185.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello, I am looking for boundary regularity of solutions of $(-\\Delta)^s u= f(x)$ in $\\Omega$ with Dirichlet boundary conditions and where $f $ is nice enough say $f\\in C^{1,\\alpha}(\\overline\\Omega)$. \nI have seen a result by Cabre for $s=1/2$ and $f=0$ on the boundary. He showed $u\\in C^{2,\\alpha}(\\overline\\Omega)$. So, my guess is in the fractional case for $f=0$ on the boundary we should be able to get $u\\in C^{1,\\alpha+2s}(\\overline\\Omega)$ for $s<1/2$ and $u\\in C^{1+2s,\\alpha}(\\overline\\Omega)$ for $s>=1/2$. But, I cannot prove it or find it in literature. Is anyone aware of that?\n\nMoreover, I have seen similar type results on the whole space. But, I am not sure how I can use them to prove boundary regularity for bounded domains.\n\nThanks.",
+  "lean": "theorem main : ∀ (U : ℝ → ℝ → ℝ) (f u : ℝ → ℝ), Extension U f → ContDiff ℝ ⊤ f → f (-1) = 0 → f 1 = 0 → (∀ x ∉ Ioo (-1) 1, u x = 0) → (∀ a ∈ Icc 0 π, u (cos a) = U a 0) → DifferentiableWithinAt ℝ u (Icc (-1) 1) 1",
+  "solution": {
+    "problem_id": "mo-70185",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205534",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:58.280644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:18Z"
+}

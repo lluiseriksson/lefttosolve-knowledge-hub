@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.04664",
+  "title": "Complete combinatorial characterization of greedy-drawable trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.04664",
+  "module": "OMAStatements.S_arxiv_2203_04664",
+  "file": "statements/arxiv-2203.04664.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.04664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, a combinatorial characterization of greedy-drawable trees of maximum degree 5 was left open.\n\nA (Euclidean) greedy drawing of a graph is a drawing in which, for any two vertices $s,t$ ($s \\neq t$), there is a neighbor vertex of $s$ that is closer to $t$ than to $s$ in the Euclidean distance. Greedy drawings are important in the context of message routing in networks, and graph classes that admit greedy drawings have been actively studied. Nöllenburg and Prutkin (Discrete Comput. Geom., 58(3), pp.543-579, 2017) gave a characterization of greedy-drawable trees in terms of an inequality system that contains a non-linear equation. Using the characterization, they gave a linear-time recognition algorithm for greedy-drawable trees of maximum degree $\\leq 4$. However, a combinatorial characterization of greedy-drawable trees of maximum degree 5 was left open. In this paper, we give a combinatorial characterization of greedy-drawable trees of maximum degree $5$, which leads to a complete combinatorial characterization of greedy-drawable trees. Furthermore, we give a characterization of greedy-drawable pseudo-trees.",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    G.IsTree → ∀ p : V → EuclideanSpace ℝ (Fin 2),\n      ((∀ s t, s ≠ t → ∃ u, G.Adj s u ∧ dist (p u) (p t) < dist (p s) (p t)) ↔\n      (∀ u v t, G.Adj u v → (G.deleteEdges {s(u, v)}).Reachable u t →\n        dist (p t) (p u) < dist (p t) (p v)))",
+  "solution": {
+    "problem_id": "arxiv-2203.04664",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205476",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T08:26:44.273844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:48Z"
+}

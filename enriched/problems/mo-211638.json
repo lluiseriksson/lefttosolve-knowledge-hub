@@ -1,0 +1,36 @@
+{
+  "id": "mo-211638",
+  "title": "Why should we regard $PL(M)$ as a simplicial group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/211638",
+  "module": "OMAStatements.S_mo_211638",
+  "file": "statements/mo-211638.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211638.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a manifold. If $M$ is smooth, it is clear what $\\text{Diff}(M)$ should be, namely it should be the set of diffeomorphisms of $M$ equipped with the topology in which a sequence of diffeomorphisms converges if they and all their derivatives converge. If $M$ is PL, I have seen many assertions that it is not reasonable to regard the set $PL(M)$ of PL homeomorphisms of $M$ as a space, but instead one should replace it by a simplicial group. Why is that? What pathologies are we trying to avoid?",
+  "lean": "theorem main : ¬ ∃ T : TopologicalSpace ℝ, ∀ a : ℝ → ℝ, @ContinuousOn ℝ ℝ usual usual a (Set.Icc 0 1) →\n    (@ContinuousOn ℝ ℝ usual T a (Set.Icc 0 1) ↔ PLTranslation a)",
+  "solution": {
+    "problem_id": "mo-211638",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205494",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:26:44.333623+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.05404",
+  "title": "About an extension of the Matsumoto-Yor property",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.05404",
+  "module": "OMAStatements.S_arxiv_2203_05404",
+  "file": "statements/arxiv-2203.05404.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.05404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question of characterization of GIG random matrices through this independence property remains open.\n\nIf $α,β>0$ are distinct and if $A$ and $B$ are independent non-degenerate positive random variables such that $$S=\\tfrac{1}{B}\\,\\tfrac{βA+B}{αA+B}\\quad \\mbox{and}\\quad T=\\tfrac{1}{A}\\,\\tfrac{βA+B}{αA+B} $$ are independent, we prove that this happens if and only if the $A$ and $B$ have generalized inverse Gaussian distributions with suitable parameters. Essentially, this has already been proved in Bao and Noack (2021) with supplementary hypothesis on existence of smooth densities. The sources of these questions are an observation about independence properties of the exponential Brownian motion due to Matsumoto and Yor (2001) and a recent work of Croydon and Sasada (2000) on random recursion models rooted in the discrete Korteweg - de Vries equation, where the above result was conjectured. We also extend the direct result to random matrices proving that a matrix variate analogue of the above independence property is satisfied by independent matrix-variate GIG variables. The question of characterization of GIG random matrices through this independence property remains open.",
+  "lean": "theorem main :\n    ∀ (r : ℕ) (α β : ℝ), 0 < α → 0 < β → α ≠ β →\n      ∀ x y : Matrix (Fin r) (Fin r) ℝ, x.PosDef → y.PosDef →\n        (F r α β x y).1.PosDef ∧ (F r α β x y).2.PosDef ∧\n          F r α β (F r α β x y).1 (F r α β x y).2 = (x, y)",
+  "solution": {
+    "problem_id": "arxiv-2203.05404",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205464",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T08:26:44.445532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:45Z"
+}

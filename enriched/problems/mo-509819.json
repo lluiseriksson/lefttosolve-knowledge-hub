@@ -1,0 +1,36 @@
+{
+  "id": "mo-509819",
+  "title": "What is the relation between the constructive Hilbert basis theorem and the theory of Gröbner bases?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/509819",
+  "module": "OMAStatements.S_mo_509819",
+  "file": "statements/mo-509819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gröbner bases are often praised for their effectiveness in providing algorithmic solutions to problems in commutative algebra which a priori don't have an obvious computational solution.\nFor example, the Hilbert basis theorem says that the polynomial ring $k[X_1, \\dots, X_n]$ over a field is Noetherian, so every ideal is finitely generated.\nIn particular, if $I, J$ are two finitely generated ideals, their intersection $I \\cap J$ is again finitely generated, but it is not obvious how to find generators for $I \\cap J$.\nThe theory of Gröbner bases allows one to compute generators for $I \\cap J$ from generators of $I$ and $J$.\n\nConstructive mathematics is also often praised for its quality that every constructive proof of an existence statement can be translated into an algorithm for computing witnesses of the existential statement.\nIn constructive algebra, there is the following variant of Hilbert's basis theorem:\n\nTheorem: Let $R$ be a ring such that\n\n• whenever $I_0 \\subset I_1 \\subset \\dots$ is an increasing sequence of finitely generated ideals, then there exists an $n \\in \\mathbb{N}$ such that $I_n = I_{n + 1}$ and\n\n• Whenever $I$ is a finitely generated ideal in $R$ and $f_1, …",
+  "lean": "theorem main : ∀ n : ℕ, IsNoetherianRing (MvPolynomial (Fin n) ℚ)",
+  "solution": {
+    "problem_id": "mo-509819",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181373",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:54.619388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:23Z"
+}

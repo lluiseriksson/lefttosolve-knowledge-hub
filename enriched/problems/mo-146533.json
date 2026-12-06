@@ -1,0 +1,36 @@
+{
+  "id": "mo-146533",
+  "title": "Local version of a slice (for a Lie group action)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146533",
+  "module": "OMAStatements.S_mo_146533",
+  "file": "statements/mo-146533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Upsilon: G \\times M \\to M$ be a smooth action of a Lie group $G$ on a manifold $M$. \n\nIsenberg and Marsden (1982) define a slice at $m \\in M$ as a submanifold $S \\subseteq M$ containing $m$ such that\n\n• $S$ is invariant under the induced action of $G_m$.\n\n• $(\\Upsilon_g S) \\cap S \\neq \\emptyset$ implies $g \\in G_m$.\n\n• There exists a local section $\\chi: G/G_m \\supseteq U \\to G$ defined in a neighborhood $U$ of the identity coset such that the map\n \\begin{equation}\n \\chi^S: U \\times S \\to M, \\qquad ([g], s) \\mapsto \\chi([g]) \\cdot s\n \\end{equation}\n is a diffeomorphism onto a neighborhood $V \\subseteq M$ of $m$. \n\nThe same definition can be found in KrieglMichor1997, with a short comment that the usual finite-dimensional definition is too rigid for infinite-dimensional applications. What are concrete examples where this weaker definition of a slice is required and the usual finite-dimensional version does not apply?",
+  "lean": "theorem main :\n    ContDiff ℝ ⊤ (fun z : G × M => act z.1 z.2) ∧\n    (∀ p : M, act 0 p = p) ∧\n    (∀ g h : G, ∀ p : M, act (g + h) p = act g (act h p)) ∧\n    (∀ g : G, act g (0 : M) = 0 ↔ g.1 = 0) ∧\n    (0 : M) ∈ S ∧\n    (∀ g : G, g.1 = 0 → ∀ p ∈ S, act g p ∈ S) ∧\n    (∀ g : G, (act g '' S ∩ S).Nonempty → g.1 = 0) ∧\n    (∃ e : (ℝ × N) ≃ₜ M,\n      (∀ t : ℝ, ∀ p : N, e (t, p) = act (t, 0) (0, p)) ∧\n      ContDiff ℝ ⊤ e ∧ ContDiff ℝ ⊤ e.symm) ∧\n    (∀ b : ℝ, fderiv ℝ (shear b) 0 = ContinuousLinearMap.id ℝ N) ∧\n    ¬ (∃ W : Set M, IsOpen W ∧ (0 : M) ∈ W ∧\n      ∀ p ∈ W, ∃ t : ℝ, ∃ v : M,\n        (∀ b : ℝ, act (0, b) v = v) ∧ p = act (t, 0) v)",
+  "solution": {
+    "problem_id": "mo-146533",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205508",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:57.925276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:40:31Z"
+}

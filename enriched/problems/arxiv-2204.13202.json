@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2204.13202",
+  "title": "Hilbert's 13th Problem for Algebraic Groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2204.13202",
+  "module": "OMAStatements.S_arxiv_2204_13202",
+  "file": "statements/arxiv-2204.13202.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2204.13202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question of whether $\\text{rd}_k(G)$ can be bigger than $1$ for any field $k$ and any algebraic group $G$ over $k$ (not necessarily connected) remains open.\n\nThe algebraic form of Hilbert's 13th Problem asks for the resolvent degree $\\text{rd}(n)$ of the general polynomial $f(x) = x^n + a_1 x^{n-1} + \\ldots + a_n$ of degree $n$, where $a_1, \\ldots, a_n$ are independent variables. The resolvent degree is the minimal integer $d$ such that every root of $f(x)$ can be obtained in a finite number of steps, starting with $\\mathbb C(a_1, \\ldots, a_n)$ and adjoining algebraic functions in $\\leq d$ variables at each step. Recently Farb and Wolfson defined the resolvent degree $\\text{rd}_k(G)$ of any finite group $G$ and any base field $k$ of characteristic $0$. In this setting $\\text{rd}(n) = \\text{rd}_{\\mathbb C}(S_n)$, where $S_n$ denotes the symmetric group. In this paper we define $\\text{rd}_k(G)$ for every algebraic group $G$ over an arbitrary field $k$, investigate the dependency of this quantity on $k$ and show that $\\text{rd}_k(G) \\leq 5$ for any field $k$ and any connected group $G$. The question of whether $\\text{rd}_k(G)$ can be bigger than $1$ for any field $k$ and any algebraic group $G$ over $k$ (not necessarily connected) remains open.",
+  "lean": "theorem main : ∀ (k K A : Type*) [Field k] [Field K] [Algebra k K]\n    [Ring A] [Algebra K A] [FiniteDimensional K A] (S : Finset A),\n    ∃ K₀ : IntermediateField k K, K₀.FG ∧\n      ∃ A₀ : Subalgebra K₀ A, (↑S : Set A) ⊆ A₀ ∧\n        ∃ e : (K ⊗[K₀] A₀) ≃ₐ[K] A, ∀ (x : K) (a : A₀), e (x ⊗ₜ a) = x • (a : A)",
+  "solution": {
+    "problem_id": "arxiv-2204.13202",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205493",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:41:34Z"
+}
