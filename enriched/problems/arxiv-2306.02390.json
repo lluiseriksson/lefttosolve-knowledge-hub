@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.02390",
+  "title": "The $(2,3)$-generation of the finite simple odd-dimensional orthogonal groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.02390",
+  "module": "OMAStatements.S_arxiv_2306_02390",
+  "file": "statements/arxiv-2306.02390.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.02390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The complete classification of the finite simple groups that are $(2,3)$-generated is a problem which is still open only for orthogonal groups.\n\nThe complete classification of the finite simple groups that are $(2,3)$-generated is a problem which is still open only for orthogonal groups. Here, we construct $(2, 3)$-generators for the finite odd-dimensional orthogonal groups $Ω_{2k+1}(q)$, $k\\geq 4$. As a byproduct we also obtain $(2,3)$-generators for $Ω_{4k}^+(q)$ with $k\\geq 3$ and $q$ odd, and for $Ω_{4k+2}^\\pm(q)$ with $k\\geq 4$ and $q\\equiv \\pm 1 \\pmod 4$.",
+  "lean": "theorem main : ∀ (F : Type) [Field F], (2 : F) ≠ 0 → ∀ a : F, a ≠ 0 →\n    xbar F a ^ 2 = 1 ∧ ybar F ^ 3 = 1 ∧ (ybar F).det = 1 ∧\n    (xbar F a).transpose * J F * xbar F a = J F ∧\n    (ybar F).transpose * J F * ybar F = J F ∧\n    (xbar F a * ybar F).trace = -(a + a⁻¹)",
+  "solution": {
+    "problem_id": "arxiv-2306.02390",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209582",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-132154",
+  "title": "Tensors as multilinear maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/132154",
+  "module": "OMAStatements.S_mo_132154",
+  "file": "statements/mo-132154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am aware that many books on differential geometry define tensors as multilinear maps. Namely\n$$\nV\\otimes W := L_2(V^* \\times W^*,\\Bbb F)\n$$\nI am also aware that this space is isomorphic to the tensor product in the finite dimensional case, but I am wondering if it is a good idea to think of tensor products as multilinear maps. Is there any reason why one would like to make this identification in the finite dimensional case? Or does this definition come from the idea that students new to the subject may have an easier time with this less abstract definition?\n\nThanks",
+  "lean": "theorem main :\n    ∀ (K V W : Type) [Field K]\n      [AddCommGroup V] [Module K V] [FiniteDimensional K V]\n      [AddCommGroup W] [Module K W] [FiniteDimensional K W],\n      Function.Bijective (evaluate (K := K) (V := V) (W := W)) ∧\n      (∀ (v : V) (w : W) (φ : Dual K V) (ψ : Dual K W),\n        evaluate (v ⊗ₜ[K] w) φ ψ = φ v * ψ w) ∧\n      ∀ (V' W' : Type) [AddCommGroup V'] [Module K V'] [AddCommGroup W'] [Module K W']\n        (a : V →ₗ[K] V') (b : W →ₗ[K] W') (t : V ⊗[K] W)\n        (φ : Dual K V') (ψ : Dual K W'),\n        evaluate (TensorProduct.map a b t) φ ψ =\n          evaluate t (φ.comp a) (ψ.comp b)",
+  "solution": {
+    "problem_id": "mo-132154",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209702",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:33:00Z"
+}

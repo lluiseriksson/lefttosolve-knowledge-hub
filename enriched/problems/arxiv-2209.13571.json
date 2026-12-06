@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2209.13571",
+  "title": "Uniformly Expanding Coupled Maps: Self-Consistent Transfer Operators and Propagation of Chaos",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2209.13571",
+  "module": "OMAStatements.S_arxiv_2209_13571",
+  "file": "statements/arxiv-2209.13571.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2209.13571.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An explicit family exhibits error of order $\\sqrt{\\log N}/N$ at times of order $\\log N$, proving that a uniform $O(N^{-1})$ bound is impossible in general; the optimal correction remains open.\n\nWe prove quantitative propagation of chaos in total variation, uniformly in time, for systems of $N$ deterministic uniformly expanding heterogeneously coupled maps. The local dynamics and interactions may vary between coordinates, so exchangeability is not required. Under assumptions (independent of the dimension) on expansion, regularity, and weak-coupling, we construct self-consistent transfer operators whose product evolutions approximate every fixed finite marginal. For a class of weakly dependent initial laws (containing products), the error is $O(N^{-1})$ on fixed time intervals and $O(\\log N/N)$ uniformly in time. The finite-time rate is optimal within this class. An explicit family exhibits error of order $\\sqrt{\\log N}/N$ at times of order $\\log N$, proving that a uniform $O(N^{-1})$ bound is impossible in general; the optimal correction remains open. The proof is based on ergodic theory: expansion preserves classes of regular, weakly dependent densities, while transfer-operator contraction controls error accumulation. These classes yield concentration estimates and allow direct comparison of densities, giving strong propagation …",
+  "lean": "theorem main : ∀ (q : ℕ), 5 ≤ q → ∀ (a b c d : ℕ),\n    (q ^ a + q ^ b = q ^ c + q ^ d ↔\n      (a = c ∧ b = d) ∨ (a = d ∧ b = c)) ∧\n    q ^ a ≠ q ^ b + q ^ c + q ^ d",
+  "solution": {
+    "problem_id": "arxiv-2209.13571",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209587",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:39Z"
+}

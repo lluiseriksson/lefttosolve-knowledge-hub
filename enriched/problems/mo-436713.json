@@ -1,0 +1,36 @@
+{
+  "id": "mo-436713",
+  "title": "When does a multiplicative subset of matrices have positive trace?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436713",
+  "module": "OMAStatements.S_mo_436713",
+  "file": "statements/mo-436713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_1, A_2,..., A_m$ be a collection of real $n \\times n$ matrices.\n\nWhat are some conditions (necessary or sufficient) on $A_1,...,A_m$ for any product $A_{i_1} A_{i_2} \\cdots A_{i_k}$ to have non-negative trace?\n\nOne sufficient condition is if there is some matrix $P$ so that $PA_iP^{-1}$ has positive entries for each $i$.\n\nHowever, this condition is not necessary: Let $A_1 = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}$ and $A_2 = \\begin{bmatrix} 1 & -1 \\\\ 0 & 1 \\end{bmatrix}.$ Then products of $A_1$ and $A_2$ are of the form $\\begin{bmatrix} 1 & a \\\\ 0 & 1 \\end{bmatrix}$ for $a \\in \\mathbb{Z}$, and thus have trace 2. But there is no matrix $P$ so that $P A_1 P^{-1}$ and $PA_2 P^{-1}$ have positive entries.\n\nThis question is inspired by the paper Proof of a conjecture on immanants of the Jacobi-Trudi matrix, where Greene shows that irreducible characters evaluated on certain elements of $\\mathbb{C}[\\mathfrak{S}_n]$ are non-negative by showing that the corresponding elements of the irreducible representation can be written as matrices with positive entries.\n\nEdit: The case with only one matrix isn't obvious to me. If $\\mathrm{Tr}(A^k) \\ge 0$ for all $k$, …",
+  "lean": "theorem main :\n    (∀ (m n : ℕ) (A : Fin m → Matrix (Fin n) (Fin n) ℝ)\n      (P : (Matrix (Fin n) (Fin n) ℝ)ˣ),\n      (∀ i, BlockTriangular ((P : Matrix _ _ ℝ) * A i * (↑(P⁻¹) : Matrix (Fin n) (Fin n) ℝ)) id ∧\n        ∀ j, 0 ≤ (((P : Matrix (Fin n) (Fin n) ℝ) * A i * (↑(P⁻¹) : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ) j j) →\n      ∀ w : List (Fin m), 0 ≤ ((w.map A).prod).trace) ∧\n    (∀ (m n : ℕ) (A : Fin m → Matrix (Fin n) (Fin n) ℂ) (w : List (Fin m)),\n      let z := ((w.map fun i => A i ⊗ₖ (A i).map star).prod).trace\n      z.im = 0 ∧ 0 ≤ z.re)",
+  "solution": {
+    "problem_id": "mo-436713",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209696",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1903.07042",
+  "title": "Numerical methods to compute a minimal realization of a port-Hamiltonian system",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1903.07042",
+  "module": "OMAStatements.S_arxiv_1903_07042",
+  "file": "statements/arxiv-1903.07042.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1903.07042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While a direct construction of pH models is still an open problem, we present three different indirect numerical methods for the realization of pH systems.\n\nPort-Hamiltonian (pH) systems are a very important modeling tool in almost all areas of systems and control, in particular in network based model of multi-physics multi-scale systems. They lead to remarkably robust models that can be easily interconnected. This paper discusses the derivation of pH models from time-domain input-output data. While a direct construction of pH models is still an open problem, we present three different indirect numerical methods for the realization of pH systems. The algorithms are implemented in MATLAB and their performance is illustrated via several numerical examples.",
+  "lean": "theorem main : ∀ (d a m : ℕ)\n    (S A₁₁ : Matrix (Fin d) (Fin d) ℝ) (A₁₂ : Matrix (Fin d) (Fin a) ℝ)\n    (A₂₁ : Matrix (Fin a) (Fin d) ℝ) (A₂₂ : Matrix (Fin a) (Fin a) ℝ)\n    (B₁ : Matrix (Fin d) (Fin m) ℝ) (B₂ : Matrix (Fin a) (Fin m) ℝ)\n    (C₁ : Matrix (Fin m) (Fin d) ℝ) (C₂ : Matrix (Fin m) (Fin a) ℝ)\n    (D : Matrix (Fin m) (Fin m) ℝ),\n    IsUnit S.det → IsUnit A₂₂.det →\n    ∀ (x dx : Fin d → ℝ) (w : Fin a → ℝ) (u y : Fin m → ℝ),\n      let Ared := S⁻¹ * (A₁₁ - A₁₂ * A₂₂⁻¹ * A₂₁)\n      let Bred := S⁻¹ * (B₁ - A₁₂ * A₂₂⁻¹ * B₂)\n      let Cred := C₁ - C₂ * A₂₂⁻¹ * A₂₁\n      let Dred := D - C₂ * A₂₂⁻¹ * B₂\n      ((S *ᵥ dx = A₁₁ *ᵥ x + A₁₂ *ᵥ w + B₁ *ᵥ u) ∧\n        (0 = A₂₁ *ᵥ x + A₂₂ *ᵥ w + B₂ *ᵥ u) ∧\n        (y = C₁ *ᵥ x + C₂ *ᵥ w + D *ᵥ u)) ↔\n      ((dx = Ared *ᵥ x + Bred *ᵥ u) ∧\n        (w = -(A₂₂⁻¹ *ᵥ (A₂₁ *ᵥ x + B₂ *ᵥ u))) ∧\n        (y = Cred *ᵥ x + Dred *ᵥ u))",
+  "solution": {
+    "problem_id": "arxiv-1903.07042",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207076",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:57Z"
+}

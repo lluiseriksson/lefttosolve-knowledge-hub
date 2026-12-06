@@ -1,0 +1,36 @@
+{
+  "id": "mo-291281",
+  "title": "When is a quotient of a power series ring over a field integrally closed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/291281",
+  "module": "OMAStatements.S_mo_291281",
+  "file": "statements/mo-291281.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the ring $R = \\mathbb{Q}[[x_1, \\dots, x_n]]$ and a prime ideal $\\mathfrak{p}$ of $R$, I would like to be able to say whether or not $R / \\mathfrak{p}$ is integrally closed. In particular, I'd like to know what conditions on $\\mathfrak{p}$ guarantee that $R/\\mathfrak{p}$ is an integrally closed domain.\n\nMore generally, is it known when a quotient of a regular local ring is an integrally closed domain?",
+  "lean": "theorem main : ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]\n    (p : Ideal R) [p.IsPrime],\n  ((∃ x : R, maximalIdeal R = p ⊔ Ideal.span {x}) → IsIntegrallyClosed (R ⧸ p)) ∧\n  (Ring.KrullDimLE 1 (R ⧸ p) → IsIntegrallyClosed (R ⧸ p) →\n    ∃ x : R, maximalIdeal R = p ⊔ Ideal.span {x})",
+  "solution": {
+    "problem_id": "mo-291281",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209703",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:52Z"
+}

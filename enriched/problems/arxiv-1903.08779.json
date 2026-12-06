@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1903.08779",
+  "title": "Effective upper bound of analytic torsion under Arakelov metric",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1903.08779",
+  "module": "OMAStatements.S_arxiv_1903_08779",
+  "file": "statements/arxiv-1903.08779.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1903.08779.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, it is not known if $h^{1}(X,L)\\ge 0$.\n\nGiven a choice of metric on the Riemann surface, the regularized determinant of Laplacian (analytic torsion) is defined via the complex power of elliptic operators: $$ \\det(Δ)=\\exp(-ζ'(0)) $$ In this paper we gave an asymptotic effective estimate of analytic torsion under Arakelov metric. In particular, after taking the logarithm it is asymptotically upper bounded by $g$ for $g>1$. The construction of a cohomology theory for arithmetic surfaces in Arakelov theory has long been an open problem. In particular, it is not known if $h^{1}(X,L)\\ge 0$. We view this as an indirect piece of evidence that if such a cohomology theory exists, the $h^{1}$ term may be effectively estimated.",
+  "lean": "theorem main : ∀ τ : ℂ, 0 < τ.im →\n    Real.log (τ.im ^ 2 * ‖ModularForm.eta τ‖ ^ 6) ≤\n      2 * Real.log τ.im - π * τ.im / 2 + 6 / (π * τ.im)",
+  "solution": {
+    "problem_id": "arxiv-1903.08779",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207052",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:56Z"
+}

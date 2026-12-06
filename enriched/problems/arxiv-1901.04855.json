@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1901.04855",
+  "title": "Linear inequalities in primes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1901.04855",
+  "module": "OMAStatements.S_arxiv_1901_04855",
+  "file": "statements/arxiv-1901.04855.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1901.04855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Many of the methods presented apply for arbitrary coefficients, not just for algebraic coefficients, and we formulate a conjecture concerning the pseudorandomness of sieve weights which, if resolved, would remove the algebraicity assumption entirely.\n\nIn this paper we prove an asymptotic formula for the number of solutions in prime numbers to systems of simultaneous linear inequalities with algebraic coefficients. For $m$ simultaneous inequalities we require at least $m+2$ variables, improving upon existing methods, which generically require at least $2m+1$ variables. Our result also generalises the theorem of Green-Tao-Ziegler on linear equations in primes. Many of the methods presented apply for arbitrary coefficients, not just for algebraic coefficients, and we formulate a conjecture concerning the pseudorandomness of sieve weights which, if resolved, would remove the algebraicity assumption entirely.",
+  "lean": "theorem main : ∀ δ : ℝ, 0 < δ → δ < 1 →\n    ∃ fp fm : ℝ → ℝ,\n      (∀ n : ℕ, ContDiff ℝ n fp) ∧ (∀ n : ℕ, ContDiff ℝ n fm) ∧\n      HasCompactSupport fp ∧ HasCompactSupport fm ∧\n      (∀ j : ℕ, ∃ B : ℝ, ∀ x, |iteratedDeriv j fp x| ≤ B) ∧\n      (∀ j : ℕ, ∃ B : ℝ, ∀ x, |iteratedDeriv j fm x| ≤ B) ∧\n      ∀ x : ℝ,\n        (Set.Icc δ (1 - δ)).indicator (fun _ => (1 : ℝ)) x ≤ fm x ∧\n        fm x ≤ (Set.Icc (0 : ℝ) 1).indicator (fun _ => (1 : ℝ)) x ∧\n        (Set.Icc (0 : ℝ) 1).indicator (fun _ => (1 : ℝ)) x ≤ fp x ∧\n        fp x ≤ (Set.Icc (-δ) (1 + δ)).indicator (fun _ => (1 : ℝ)) x",
+  "solution": {
+    "problem_id": "arxiv-1901.04855",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209670",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-242752",
+  "title": "Matroid Representation of the Antichains of a Poset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/242752",
+  "module": "OMAStatements.S_mo_242752",
+  "file": "statements/mo-242752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Introduction\n\nI am studying a problem in which the antichains of a poset are of key importance. They are naturally geometrically embedded as vectors in the space $\\mathbb{R}^P$, where $P$ is the poset, and I want to consider all the subsets of these vectors that are linearly independent in $\\mathbb{R}^P$. As such I already have a matroid representation of the antichains but I don't know what the corresponding independent sets are. My feeling is that there should be a natural description of independence in terms of the poset itself but I don't know what it is. I should mention that this question is very far from my usual area of research, so there may be a simple answer which I am not aware of. \n\nSetup and Embedding\n\nLet $(P, <)$ be a finite poset. One may make any assumptions about it that are necessary, I usually am thinking about a finite square box in $\\mathbb{Z}^2$ with the componentwise order. Letting $A$ be an antichain of $P$, I then embed $A$ into $\\mathbb{R}^P$ via its ``indicator function''\n$$\n\\mathbf{1}_A(\\mathbf{v}) = \n\\begin{cases}\n1, \\quad \\mathbf{v} \\in A, \\\\\n0, \\quad \\mathbf{v} \\not \\in A.\n\\end{cases}\n$$\nOn the vector space side a collection of these vectors is …",
+  "lean": "theorem main : ∀ {P : Type*} [Fintype P] [DecidableEq P] [PartialOrder P]\n    {ι : Type*} [Fintype ι] [DecidableEq ι] (A : ι → Finset P),\n    Function.Injective A → (∀ i, IsAntichain (· ≤ ·) (A i : Set P)) →\n    (LinearIndependent ℝ (indicatorVector ∘ A) ↔ (intersectionMatrix A).det ≠ 0)",
+  "solution": {
+    "problem_id": "mo-242752",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209671",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:47Z"
+}

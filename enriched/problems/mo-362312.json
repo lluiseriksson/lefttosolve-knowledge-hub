@@ -1,0 +1,36 @@
+{
+  "id": "mo-362312",
+  "title": "Bound the operator norm of the Fréchet derivative of a Lipschitz function in this setting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/362312",
+  "module": "OMAStatements.S_mo_362312",
+  "file": "statements/mo-362312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to find a bound for the operator norm of the Fréchet derivative of a Lipschitz continuous function in the following setting:\n\nLet\n\n• $E$ be a $\\mathbb R$-Banach space;\n\n• $v:E\\to[1,\\infty)$ be continuous;\n\n• $v_i:[0,\\infty)\\to[1,\\infty)$ be continuous and nondecreasing with $$v_1(\\left\\|x\\right\\|_E)\\le v(x)\\le v_2(\\left\\|x\\right\\|_E)\\;\\;\\;\\text{for all }x\\in E,\\tag1$$ $$v_1(r)\\xrightarrow{r\\to\\infty}\\infty\\tag2$$ and $$av_2(a)\\le c_1v_1^\\theta(a)\\;\\;\\;\\text{for all }a>0\\tag3$$ for some $c_1\\ge0$ and $\\theta\\ge1$;\n\nNow, let $$\\rho(x,y):=\\inf_{\\substack{c\\:\\in\\:C^1([0,\\:1],\\:E)\\\\ c(0)=x\\\\ c(1)=y}}\\int_0^1v\\left(c(t)\\right)\\left\\|c'(t)\\right\\|_E\\:{\\rm d}t\\;\\;\\;\\text{for }x,y\\in E.$$ Moreover, let $(\\delta,\\beta)\\in(0,\\infty)\\times[0,\\infty)$ and note that $$d:=1\\wedge\\frac\\rho\\delta+\\beta\\rho\\le\\left(\\frac1\\delta+\\beta\\right)\\rho\\tag4$$ is a metric equivalent to $\\rho$. Let $f:E\\to\\mathbb R$ be Fréchet differentiable with $f(0)=0$ $$|f|_{\\operatorname{Lip}(\\rho)}:=\\sup_{\\substack{x,\\:y\\:\\in\\:E\\\\x\\:\\ne\\:y}}\\frac{|f(x)-f(y)|}{\\rho(x,y)}\\le1\\tag5.$$\n\n I want to show that $$\\left\\|{\\rm D}f(x)\\right\\|_{E'}\\le\\left(\\frac1\\delta+\\beta\\right)v(x)\\tag6.$$\n\nUnfortunately, I'm struggling …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (v : E → ℝ) (v₁ v₂ : ℝ → ℝ) (c₁ θ δ β : ℝ) (f : E → ℝ),\n    Continuous v → ContinuousOn v₁ (Ici 0) → ContinuousOn v₂ (Ici 0) →\n    MonotoneOn v₁ (Ici 0) → MonotoneOn v₂ (Ici 0) →\n    (∀ a ≥ 0, 1 ≤ v₁ a ∧ 1 ≤ v₂ a) →\n    (∀ x, v₁ ‖x‖ ≤ v x ∧ v x ≤ v₂ ‖x‖) → Tendsto v₁ atTop atTop →\n    0 ≤ c₁ → 1 ≤ θ → (∀ a > 0, a * v₂ a ≤ c₁ * (v₁ a) ^ θ) →\n    0 < δ → 0 ≤ β → Differentiable ℝ f → f 0 = 0 →\n    (∀ (c c' : ℝ → E), ContinuousOn c (Icc 0 1) → ContinuousOn c' (Icc 0 1) →\n      (∀ t ∈ Ioo 0 1, HasDerivAt c (c' t) t) →\n      |f (c 1) - f (c 0)| ≤ ∫ t in (0 : ℝ)..1, v (c t) * ‖c' t‖) →\n    ∀ x, ‖fderiv ℝ f x‖ ≤ (1 / δ + β) * v x",
+  "solution": {
+    "problem_id": "mo-362312",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209564",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:37Z"
+}

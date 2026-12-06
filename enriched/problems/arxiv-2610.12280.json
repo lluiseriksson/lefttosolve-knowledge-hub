@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.12280",
+  "title": "Generalized linear cellular automata in groups and difference Galois theory II",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.12280",
+  "module": "OMAStatements.S_arxiv_2610_12280",
+  "file": "statements/arxiv-2610.12280.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.12280.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the first part of this series the $σ$-ring spanned by the periodic solutions of a generalized linear cellular automaton in a discrete group was shown to be Hopf--Galois, with pro-algebraic Galois group, while a Galois theory for the $σ$-ring spanned by the finite support solutions was left open, with parameterized difference Galois theory suggested as the tool.\n\nIn the first part of this series the $σ$-ring spanned by the periodic solutions of a generalized linear cellular automaton in a discrete group was shown to be Hopf--Galois, with pro-algebraic Galois group, while a Galois theory for the $σ$-ring spanned by the finite support solutions was left open, with parameterized difference Galois theory suggested as the tool. We apply that tool to automata over $\\mathbb Z$. The Fourier transform turns the automaton into a rank one equation $σ(\\hat x)=\\hatα\\hat x$ over a field on which $δ=z\\,d/dz$ acts, and we compute, and algorithmically decide, its parameterized Galois group: for genuine automata with symbols rational in the time variable it is either $\\mathbb{G}_m(\\mathbb C)$ or $\\mathbb{G}_m$, the dividing line being separability of the symbol, $\\hatα(z,t)=γ(z)ψ(t)$. Finally, the parameterized group in the time direction decides holonomy in the space direction; as a corollary, the Stirling numbers of the first kind are not spatially holonomic.",
+  "lean": "theorem main :\n    ∀ {K L : Type*} [Field K] [CommRing L]\n    (ι : K →+* L) (σ : K ≃+* K) (τ : L ≃+* L)\n    (δ : Derivation ℤ K K) (δL : Derivation ℤ L L)\n    (shiftComm : ∀ a, δ (σ a) = σ (δ a))\n    (extShiftComm : ∀ a, δL (τ a) = τ (δL a))\n    (shiftExtends : ∀ a, τ (ι a) = ι (σ a))\n    (derivExtends : ∀ a, δL (ι a) = ι (δ a)),\n    (∀ α : Kˣ, (∃ h : Kˣ, α = Units.map σ.toMonoidHom h / h) →\n      ∃ g : K, logDerivative δ α = σ g - g) ∧\n    (∀ (α : Kˣ) (x : Lˣ),\n      Units.map τ.toMonoidHom x = Units.map ι.toMonoidHom α * x →\n      τ (logDerivative δL x) - logDerivative δL x = ι (logDerivative δ α))",
+  "solution": {
+    "problem_id": "arxiv-2610.12280",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207247",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:30Z"
+}

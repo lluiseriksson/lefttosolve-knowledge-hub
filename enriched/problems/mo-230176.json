@@ -1,0 +1,36 @@
+{
+  "id": "mo-230176",
+  "title": "To determine if a 2 variable symmetric function is addition formula of one variable function or not?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/230176",
+  "module": "OMAStatements.S_mo_230176",
+  "file": "statements/mo-230176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since $$f(x+y)=f(y+x)$$, So an addition formula must be symmetric.\n\nIf we define $$f(x+y)=U(f(x),f(y))$$\n\nIf we define $f(x)=p$ and $f(y)=q$\n\n$$f(x+y)=U(p,q)$$\n\nand because of $f(x+y)=f(y+x)$, \n\n$$f(x+y)=U(f(x),f(y))=U(f(y),f(x))$$\n\nThus $U(p,q)$ is a two variable symmetric function\n\n$$U(p,q)=U(q,p)$$\n\nAn example:\n\n$$f(x+y)=f(x)f(y)(f(x)+f(y))$$ \n\n$U(x,y)=xy(x+y)$ kernel can be a candidate of an addition formula of $f(x)$ because it is a symmetric function.\n\nBut If we extend it for 3 components $f(x+y+z)$\n\n$$f(f^{-1}(x)+f^{-1}(y)+f^{-1}(z))=zxy(x+y)(z+xy(x+y))$$ \nThe result is asymmetrical, so $$f(x+y)=f(x)f(y)(f(x)+f(y))$$ cannot be an addition formula\n\nOther example is $tan(x)$ addition formula , It has symmetric kernel too\n$U(x,y)=\\frac{x+y}{1-xy}$\n and after 3 component adding, the result is also symmetric.\n\n$$tan(x+y+z)=\\frac{tan x+tan y+tan z -\\tan x\\tan y\\tan z}{1-(\\tan x \\tan y+\\tan x \\tan z +\\tan y \\tan z)}$$\n\nIs there a formula to determine if a symmetric function $U(x,y)$ is kernel of an addition formula of a function without testing as I made above to add 3 components to determine it manually ?\n\nThanks",
+  "lean": "theorem main : ∀ U : ℝ → ℝ → ℝ,\n    (∃ f : ℝ ≃ ℝ, ∀ x y : ℝ, f (x + y) = U (f x) (f y)) ↔\n    (∃ G : AddCommGroup ℝ,\n      (∀ x y, G.add x y = U x y) ∧\n      Nonempty (@Module ℚ ℝ (inferInstance : Semiring ℚ) G.toAddCommMonoid))",
+  "solution": {
+    "problem_id": "mo-230176",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209604",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:33:02Z"
+}

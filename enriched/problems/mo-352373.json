@@ -1,0 +1,37 @@
+{
+  "id": "mo-352373",
+  "title": "Sum of products of irreducible characters of the symmetric group over a subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352373",
+  "module": "OMAStatements.S_mo_352373",
+  "file": "statements/mo-352373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When trying to build a dual formulation for lattice gauge theories using Weingarten integration I am getting sums of the kind\n\n$$I^{m, n}_{\\mu, \\nu} (\\sigma, \\tau) = \\sum_{\\pi \\in S_n} \\chi_\\mu (\\pi \\sigma) \\chi_\\nu(\\pi \\tau), $$\n\nwhere $\\sigma$ and $\\tau$ are some fixed permutations in $S_m$ ($m \\geq n$), $\\mu$ and $\\nu$ are some irreducible representations of $S_m$ defined by the partitions of $m$, and $S_n$ is a subgroup of $S_m$ leaving the last $m - n$ elements in place.\n\nNow when $m = n$ the sum is trivial using the orthogonality rule for irreducible representations. Also when $\\sigma$ and $\\tau$ are in $S_n$, I can just use the Littlewood-Richardson rule to expand restrictions of $\\mu$ and $\\nu$ to $S_n$ into irreducible representations of $S_n$ and get the result. But can something be done in the general case?\n\nI guess the answer cannot be written in terms of $S_m$ characters of $\\sigma$ and $\\tau$ since fixing the $S_n$ subgroup breaks the permutation symmetry -- in particular\n$$ I^{m, n}_{\\mu, \\nu} (\\rho^{-1} \\sigma \\rho, \\rho^{-1} \\tau \\rho) = \\Sigma^{m, n}_{\\mu, \\nu} (\\sigma, \\tau) $$ \n\ndoes not necessary hold for every $\\rho \\in S_m$, (just for $\\rho$ in $S_n$). Still …",
+  "lean": "theorem main : ∀ (m n : ℕ) (h : n ≤ m)\n    (V W : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]\n    (ρ : Representation ℂ (Equiv.Perm (Fin m)) V)\n    (η : Representation ℂ (Equiv.Perm (Fin m)) W)\n    [ρ.IsIrreducible] [η.IsIrreducible],\n    let R : Representation ℂ (Equiv.Perm (Fin n)) (V ⊗[ℂ] W) :=\n      (ρ.tprod η).comp (initialPerm h)\n    ∃! p : V ⊗[ℂ] W →ₗ[ℂ] R.invariants,\n      (∀ x : R.invariants, p x = x) ∧\n      (∀ (i j : Fin n) (x : V ⊗[ℂ] W), p (R (Equiv.swap i j) x) = p x) ∧\n      ∀ σ τ : Equiv.Perm (Fin m),\n        ∑ π : Equiv.Perm (Fin n),\n          ρ.character (initialPerm h π * σ) * η.character (initialPerm h π * τ) =\n        (n.factorial : ℂ) * LinearMap.trace ℂ R.invariants\n          (p.comp ((TensorProduct.map (ρ σ) (η τ)).comp R.invariants.subtype))",
+  "solution": {
+    "problem_id": "mo-352373",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207248",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:54Z"
+}

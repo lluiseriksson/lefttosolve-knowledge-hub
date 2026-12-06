@@ -1,0 +1,37 @@
+{
+  "id": "mo-56144",
+  "title": "Can we count primes in residue classes quickly?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/56144",
+  "module": "OMAStatements.S_mo_56144",
+  "file": "statements/mo-56144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using combinatorial methods (due to Legendre, Lehmer, Meissel, Lagarias, Miller, Odlyzko, Deléglise, Rivat, and probably others) it's possible to count the number of primes up to $N$ quickly -- in time $O(N^{2/3})$ or even $O(N^{3/5})$. But suppose we wanted to count only the primes $p$ such that $p\\equiv x\\pmod m$. Is there a way to calculate this quickly, in time comparable to the above?\n\nOf course if $m$ were large it would be faster to count the primes directly, so you can assume that $m$ is small compared to $N$.\n\nDifferent methods (e.g. analytic) would also be of interest to me, but my understanding is that these are barely practical even at the largest numbers to which $\\pi(N)$ has been computed and are therefore not directly of interest to me.",
+  "lean": "theorem main : ∀ (q : ℕ) [NeZero q] (a : ZMod q), IsUnit a →\n    ∀ n : ℕ, ∃ p > n, p.Prime ∧ (p : ZMod q) = a",
+  "solution": {
+    "problem_id": "mo-56144",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209662",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:48Z"
+}

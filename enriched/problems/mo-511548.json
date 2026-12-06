@@ -1,0 +1,37 @@
+{
+  "id": "mo-511548",
+  "title": "Spherical functions on Grassmannian over finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511548",
+  "module": "OMAStatements.S_mo_511548",
+  "file": "statements/mo-511548.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511548.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{F}_q$ be a finite field with $q$ elements. The finite group $G=GL_n(\\mathbb{F}_q)$ acts naturally on the Grassmann manifolds $Gr_{k,n}(\\mathbb{F}_q)=G/P$ of $k$-dimensional subspaces in $\\mathbb{F}^n_q$.\n\nIt is well known that the corresponding representation of $G$ in the space of $\\mathbb{C}$-valued functions is multiplicity free, and in each irreducible subspace there a unique $P$-invariant function. Is it possible to describe explicitly each such function?\n\nFor $k=1,n-1$ it is easily to do.",
+  "lean": "theorem main :\n    ∀ {F : Type u} [Field F] [Fintype F] (n k : ℕ) (_hk : k ≤ n) (W₀ : Gr F n k),\n      ∃ W_sub : Fin (min k (n - k) + 1) → Subrepresentation (grassmannRep F n k),\n        (∀ j, (W_sub j).toRepresentation.IsIrreducible) ∧\n        iSupIndep (fun j => (W_sub j).toSubmodule) ∧\n        (⨆ j, (W_sub j).toSubmodule) = ⊤ ∧\n        (∀ i j, i ≠ j → IsEmpty ((W_sub i).toRepresentation.Equiv (W_sub j).toRepresentation)) ∧\n        (∀ j : Fin (min k (n - k) + 1), sphericalFun F n k W₀ j.1 ∈ W_sub j) ∧\n        (∀ j : Fin (min k (n - k) + 1), sphericalFun F n k W₀ j.1 W₀ = 1) ∧\n        (∀ j : Fin (min k (n - k) + 1), ∀ g ∈ stabilizerSubgroup W₀,\n          grassmannRep F n k g (sphericalFun F n k W₀ j.1) = sphericalFun F n k W₀ j.1) ∧\n        (∀ j : Fin (min k (n - k) + 1), ∀ f ∈ W_sub j,\n          (∀ g ∈ stabilizerSubgroup W₀, grassmannRep F n k g f = f) →\n          f = f W₀ • sphericalFun F n k W₀ j.1)",
+  "solution": {
+    "problem_id": "mo-511548",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209631",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:39Z"
+}

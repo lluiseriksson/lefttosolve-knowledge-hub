@@ -1,0 +1,36 @@
+{
+  "id": "mo-504932",
+  "title": "Lifting functors from representables to representing objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504932",
+  "module": "OMAStatements.S_mo_504932",
+  "file": "statements/mo-504932.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504932.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ and $D$ be two categories. The Yoneda lemma says that for each\nobject $Y\\in D$ and each functor $F\\colon D\\to \\mathrm{Sets}$, we have a\nbijection\n\n$$\n\\mathrm{Nat}(h_Y ,F)\\ \\longrightarrow\\ F(Y), \\qquad w\\ \\longmapsto\\ w_Y(1_Y),\n$$\n\nand in particular we have a fully faithful functor\n\n$$\nD^\\mathrm{op}\\ \\longrightarrow\\ \\mathrm{Fun}(D,\\mathrm{Sets}), \\qquad\nY\\ \\longmapsto\\ h_Y,\n$$\n\nwhich induces an equivalence between $D$ and the opposite subcategory of representable\nfunctors of $D$, which I denote by $\\mathrm{Rep}(D)$.\n\nMy question concerns a phenomenon widely used in algebra books, where they\ndefine tensor-product functors, localization functors, product functors, and\nsimilar constructions where the image of each object satisfies some universal property. For example, for the tensor-product functor\n$M\\otimes -$, i believe another way to define this functor is to consider\n\n$$\n(*)\\qquad \nA\\text{-}\\mathrm{Mod}\\ \\longrightarrow\\ \n\\mathrm{Fun}(A\\text{-}\\mathrm{Mod},\\mathrm{Sets}),\\qquad \nN \\ \\longmapsto\\ (P\\mapsto \\mathrm{Bil}(M\\times N,P)).\n$$\n\nIf we choose a representing object for each functor\n$P\\mapsto \\mathrm{Bil}(M\\times N,P)$ which we call $M\\otimes N$ and we\ncompose with …",
+  "lean": "theorem main : ∀ (C : Type u₁) [Category.{v₁} C] (D : Type u₂) [Category.{v₂} D]\n    (F : Cᵒᵖ ⥤ D ⥤ Type v₂),\n    (∀ X : Cᵒᵖ, ∃ Y : D, Nonempty (coyoneda.obj (Opposite.op Y) ≅ F.obj X)) →\n      (∃ G : C ⥤ D, Nonempty (G.op ⋙ coyoneda ≅ F)) ∧\n      (∀ G G' : C ⥤ D, Nonempty (G.op ⋙ coyoneda ≅ F) →\n        Nonempty (G'.op ⋙ coyoneda ≅ F) → Nonempty (G ≅ G'))",
+  "solution": {
+    "problem_id": "mo-504932",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209672",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:33:00Z"
+}

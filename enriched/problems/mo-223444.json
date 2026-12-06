@@ -1,0 +1,36 @@
+{
+  "id": "mo-223444",
+  "title": "Tensor of Relative Bases",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/223444",
+  "module": "OMAStatements.S_mo_223444",
+  "file": "statements/mo-223444.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223444.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $U,V,W$ are the cyclotomic fields $\\mathbb{Q}(\\zeta_{m_3})$, $\\mathbb{Q}_(\\zeta_{m_2})$, and $\\mathbb{Q}(\\zeta_{m_1})$ respectively, where $m_1 \\mid m_2 \\mid m_3$ so that $U/V/W$ is a tower of fields.\n\nIt is true that if $\\{u_i\\}$ is a $V$-basis for $U$ and $\\{v_i\\}$ is a $W$-basis for $V$ then $\\{u_i\\cdot v_j\\}$ is a $W$-basis for $U$. My question is about how I should view this fact in a more general setting. \n\nI found a statement about vector spaces that seems pretty close: if $A$ and $B$ are vector spaces over a field $F$ with ($F$-?)bases $\\{a_i\\}$ and $\\{b_i\\}$ respectively, then $\\{a_i\\otimes b_j\\}$ is an ($F$-?)basis for $A\\otimes B$.\n\nMy cyclotomic example almost fits into that setting: $U$ is a f.d. vector space over $V$ with basis $\\{u_i\\}$ and $V$ is a f.d. vector space over $W$ with basis $\\{v_i\\}$. We have $U\\otimes_V V\\cong U$ (since $m_2=gcd(m_2,m_3)$ and $m_3=lcm(m_2,m_3)$) under the isomorphism $(a\\otimes b) \\mapsto ab$, and, as I mentioned above, $\\{u_i \\otimes v_j\\}=\\{u_i\\cdot v_j\\}$ is a basis for $U\\otimes_V V$.\n\nThe problem is that the statement I found about vector spaces seems to apply when the bases for the vector spaces are $F$-bases, whereas I …",
+  "lean": "theorem main : ∀ (W V U : Type*) [CommRing W] [CommRing V] [Ring U]\n    [Algebra W V] [Algebra V U] [Algebra W U] [IsScalarTower W V U]\n    (ι κ : Type*) (u : Module.Basis ι V U) (v : Module.Basis κ W V),\n    ∃ b : Module.Basis (ι × κ) W U, ∀ i j, b (i, j) = u i * algebraMap V U (v j)",
+  "solution": {
+    "problem_id": "mo-223444",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209649",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:47Z"
+}

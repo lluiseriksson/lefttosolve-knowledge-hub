@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.11024",
+  "title": "Modular Covariants of Cyclic Groups of Order p",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.11024",
+  "module": "OMAStatements.S_arxiv_1806_11024",
+  "file": "statements/arxiv-1806.11024.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.11024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a similar set of covariants generates $k[V,W]^G$ freely over a homogeneous system of parameters for $k[V]^G$ when $W$ has arbitrary dimension.\n\nLet $G$ be a cyclic group of order $p$, let $k$ be a field of characteristic $p$, and let $V, W$ be $kG$-modules. We study the modules of covariants $k[V,W]^G = (S(V^*) \\otimes W)^G$. For $V$ indecomposable with dimension 2, and $W$ an arbitrary indecomposable module, we show $k[V,W]^G$ is a free $k[V]^G$-module (recovering a result of Broer and Chuai) and we give an explicit set of covariants generating $k[V,W]^G$ freely over $k[V]^G$. For $V$ indecomposable with dimension 3 and $W$ an indecomposable module with dimension at most 5, we show that $k[V,W]^G$ is a Cohen-Macaulay $k[V]^G$-module (again recovering a result of Broer and Chuai) and we give an explicit set of covariants which generate $k[V,W]^G$ freely over a homogeneous system of parameters for $k[V]^G$. We conjecture that a similar set of covariants generates $k[V,W]^G$ freely over a homogeneous system of parameters for $k[V]^G$ when $W$ has arbitrary dimension.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] (m : ℕ)\n    (σ : MvPolynomial (Fin m) k ≃ₐ[k] MvPolynomial (Fin m) k)\n    (f g : MvPolynomial (Fin m) k) (d e : ℕ),\n    f ≠ 0 → g ≠ 0 →\n    IsLeast {i | 0 < i ∧ (fun h => σ h - h)^[i] f = 0} d →\n    IsLeast {i | 0 < i ∧ (fun h => σ h - h)^[i] g = 0} e →\n    d + e - 1 ≤ p →\n    IsLeast {i | 0 < i ∧ (fun h => σ h - h)^[i] (f * g) = 0} (d + e - 1)",
+  "solution": {
+    "problem_id": "arxiv-1806.11024",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207061",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:41Z"
+}

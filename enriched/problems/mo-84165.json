@@ -1,0 +1,36 @@
+{
+  "id": "mo-84165",
+  "title": "Construction of mirror quintic family over $\\mathbb{A}^{1} \\setminus \\{0,1\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/84165",
+  "module": "OMAStatements.S_mo_84165",
+  "file": "statements/mo-84165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is about how to construct a Fermat pencil of quintics and the mirror family over $\\mathbb{A}\\setminus {0,1}$ as opposed to over $\\mathbb{A}^{1}\\setminus {0,\\mu_{5}}$, where $\\mu_{5}$ is the fifth roots of unity. Most sources say that you can do this, but don't say exactly how.\n\nLet me first recall the the standard things that people say about constructing the family of Calabi-Yaus mirror dual to a quintic 3-fold in $\\mathbb{P}^{4}$, and then I'll point out where I have a question (probably pretty simple). \n\nConsider first the pencil of quintics $\\mathcal{X}$ in $\\mathbb{P}^{4} \\times \\mathbb{A}^{1}$ with equation $z_{0}^{5} + ... + z_{4}^{5}+5\\psi z_{0}\\cdots z_{4}=0$. It is easy to check that this is smooth for $\\psi^{5} \\neq 1$, so away from $5$th roots of unity. Note that the pencil is somewhat redundant, since for any 5th root of unity $\\alpha$, \n$\\mathcal{X}_{\\psi}$ is isomorphic to $\\mathcal{X}_{\\alpha\\psi}$ via $[a_{0}:...:a_{4}] \\mapsto [\\alpha^{-1}a_{0}:...:a_{4}]$. \n\nAt this point, people usually say it is more natural to take a coordinate $\\lambda=\\psi^{5}$ for the pencil. \n\nI would like to interpret this in the following way: Consider the action of the …",
+  "lean": "theorem main : ∀ ψ : ℂ, ψ ^ 5 ≠ 1 → ∀ z : Fin 5 → ℂ, z ≠ 0 → eval z (F ψ) = 0 →\n    ∃ i, eval z (pderiv i (F ψ)) ≠ 0",
+  "solution": {
+    "problem_id": "mo-84165",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209590",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:57Z"
+}

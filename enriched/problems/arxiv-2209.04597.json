@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2209.04597",
+  "title": "Calabi-Yau varieties of large index",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2209.04597",
+  "module": "OMAStatements.S_arxiv_2209_04597",
+  "file": "statements/arxiv-2209.04597.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2209.04597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our examples have the largest possible index, with supporting evidence in low dimensions.\n\nCall a projective variety $X$ Calabi-Yau if its canonical divisor is ${\\bf Q}$-linearly equivalent to zero. The smallest positive integer $m$ with $mK_X$ linearly equivalent to zero is called the index of $X$. We construct Calabi-Yau varieties with the largest known index in high dimensions. In our examples, the index grows doubly exponentially with dimension. We conjecture that our examples have the largest possible index, with supporting evidence in low dimensions. The examples are obtained by mirror symmetry from our Calabi-Yau varieties with an ample Weil divisor of small volume. We also give examples for several related problems, including Calabi-Yau varieties with large orbifold Betti numbers or small minimal log discrepancy.",
+  "lean": "theorem main : ∀ (C : Finset ℕ) (d : ℕ), C.Nonempty → (∀ c ∈ C, 0 < c) →\n    (C : Set ℕ).Pairwise Nat.Coprime → 0 < d → (∀ c ∈ C, c ∣ d) →\n    ∑ j ∈ Finset.range d, ∏ c ∈ C, (if c ∣ j then (c : ℤ) - 1 else -1) = 0",
+  "solution": {
+    "problem_id": "arxiv-2209.04597",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209623",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:32:55Z"
+}
