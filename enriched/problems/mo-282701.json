@@ -1,0 +1,37 @@
+{
+  "id": "mo-282701",
+  "title": "Discrete set of critical points of a holomorphic map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282701",
+  "module": "OMAStatements.S_mo_282701",
+  "file": "statements/mo-282701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have originally posted this question on math.SE, but it received no attention, so I repost it here.\n\nLet $U$ be an open domain in $\\mathbb{C}^{n}$. Let $m\\ge n$ and let $F:U\\to C^{m}$ be a holomorphic map. \n\n What are the sufficient conditions for $F$ to have a discrete set of critical points?\n\nOne can show that if $F$ is an injection, then the set of critical points is thin, and so if $n=1$, this is sufficient. I am interested in a general case.\n\nThe set of critical points is an intersection of zero-sets of the Jacobians of projections of $F$, so I hope that there is some geometric condition on $F$, which would imply, that these submanifolds are positioned in the appropriate \"non-tangential\" way.\n\nThank you.",
+  "lean": "theorem main : ∀ (n m : ℕ) (U : Set (CSpace n)) (F : CSpace n → CSpace m),\n    n ≤ m → IsOpen U → DifferentiableOn ℂ F U →\n    (∀ x ∈ critical n m U F, ∃ (rows : Fin n → (Fin n ↪ Fin m))\n      (D : CSpace n ≃L[ℂ] CSpace n),\n      HasStrictFDerivAt (fun y i => minor F (rows i) y) (D : CSpace n →L[ℂ] CSpace n) x) →\n    DiscreteTopology (critical n m U F)",
+  "solution": {
+    "problem_id": "mo-282701",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207729",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.440423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:31Z"
+}

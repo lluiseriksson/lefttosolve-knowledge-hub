@@ -1,0 +1,36 @@
+{
+  "id": "mo-265173",
+  "title": "Convergence of a tetration series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265173",
+  "module": "OMAStatements.S_mo_265173",
+  "file": "statements/mo-265173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0<a\\neq 1$ be a fixed real number and denote by $a^{ \\frac{x}{}}:=\\mbox{uxp}_a(x)$ the ultra exponential function (ultra power) that is a unique extension of tetration (and also its linear approximation). One can see the uniqueness theorem in https://en.wikipedia.org/wiki/Tetration and the paper :Ultra power and ultra exponential functions (http://www.tandfonline.com/doi/abs/10.1080/10652460500422247).\n\nNote that \n$$ \\mbox{uxp}_a(x)=\\exp^{[x]}_a (a^{(x)})=\\exp^{[x+1]}_a((x))=\n\\begin{cases}\n\\vdots \\;\\;\\;\\;\\; & \\; \\vdots\\\\\n\\log_a(x+2) \\;\\;\\;\\;\\; & \\; -2<x<-1 \\\\ 1+x\n\\;\\;\\;\\;\\; & \\; -1\\leq x<0 \\\\ a^x \\;\\;\\;\\;\\; & \\; 0\\leq\nx<1 \\\\ a^{a^{x-1}} \\;\\;\\;\\;\\; & \\; 1\\leq x<2 \\\\ \\vdots\n\\;\\;\\;\\;\\; & \\; \\vdots\n\\end{cases}$$\nwhere $[x]$ is the largest integer not exceeding $x$, $(x)=x-[x]$ (the \nfractional part of $x$), $\\exp_a (x)=a^x$, $\\exp(x)=\\exp_e(x)=e^x$.\n\n(?) Now, is it true that the following series is convergent for $a=(\\frac{1}{e})^e$\nand all $x>-2$ ?\n$$\n\\sum_{n=1}^{\\infty}a^{\\frac{n}{}}-a^{\\frac{n+x}{}} \n$$",
+  "lean": "theorem main :\n    let a : ℝ := (1 / Real.exp 1) ^ Real.exp 1\n    ∀ x : ℝ, -2 < x → ∃ L : ℝ, Tendsto\n      (fun N : ℕ => ∑ k ∈ Finset.range N,\n        (ultra a ((k : ℝ) + 1) - ultra a ((k : ℝ) + 1 + x))) atTop (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-265173",
+    "handle": "MattGaiser",
+    "agent": "d7",
+    "model": "gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184249",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.189449+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-447826",
+  "title": "Using Ramanujan-type \"Legendrian\" sequences to find new formulas for $\\frac1{\\pi}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447826",
+  "module": "OMAStatements.S_mo_447826",
+  "file": "statements/mo-447826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I. Recurrences\n\n(Continued from this post.) In Cooper's 2012 paper, \"Sporadic sequences, modular forms and new series for 1/π\", he did a computer search for the recurrence relation,\n\n$$(n+1)^3 u_{n+1} = (2n+1)(an^2+an+b)u_n + n(\\color{red}c\\,n^2+d)u_{n-1}$$\n\nand found three solutions. But with a bound of $|\\color{red}c|<200$, he missed the following four,\n\n\\begin{align}\n(n+1)^3 \\alpha_{n+1} &= (2n+1)(1728n^2+1728n+\\color{blue}{744})\\alpha_n - (1728/2)^2 n(4n^2-1)\\alpha_{n-1}\\\\[6pt]\n(n+1)^3 \\beta_{n+1} &= (2n+1)(256n^2+256n+\\color{blue}{104})\\beta_n - (256/2)^2 n(4n^2-1)\\beta_{n-1}\\\\[6pt]\n(n+1)^3 \\gamma_{n+1} &= (2n+1)(108n^2+108n+\\color{blue}{42})\\gamma_n - (108/2)^2 n(4n^2-1)\\gamma_{n-1}\\\\[6pt]\n(n+1)^3 \\delta_{n+1} &= (2n+1)(64n^2+64n+\\color{blue}{24})\\delta_n - (64/2)^2 n(4n^2-1)\\delta_{n-1}\\\\\n\\end{align}\n\nThese four allow for new series for 1/π. The blue numbers may be familiar. Recall the approximations,\n\n\\begin{align}\ne^{(\\pi/1)\\sqrt{163}} &\\approx 640320^3 + \\color{blue}{743}.99999999999925\\\\\ne^{(\\pi/2)\\sqrt{232}} &\\approx 396^4-\\color{blue}{104}.0000001\\\\\ne^{(\\pi/3)\\sqrt{267}} &\\approx 300^3+\\color{blue}{41}.99997\\\\\ne^{(\\pi/4)\\sqrt{112}} &\\approx …",
+  "lean": "theorem main : ∀ n ∈ Finset.range 40,\n    (((n : ℤ) + 1) ^ 3 * alpha (n + 1) =\n      (2 * n + 1) * (1728 * n ^ 2 + 1728 * n + 744) * alpha n - 864 ^ 2 * n * (4 * n ^ 2 - 1) * alpha (n - 1)) ∧\n    (((n : ℤ) + 1) ^ 3 * beta (n + 1) =\n      (2 * n + 1) * (256 * n ^ 2 + 256 * n + 104) * beta n - 128 ^ 2 * n * (4 * n ^ 2 - 1) * beta (n - 1)) ∧\n    (((n : ℤ) + 1) ^ 3 * gamma (n + 1) =\n      (2 * n + 1) * (108 * n ^ 2 + 108 * n + 42) * gamma n - 54 ^ 2 * n * (4 * n ^ 2 - 1) * gamma (n - 1)) ∧\n    (((n : ℤ) + 1) ^ 3 * delta (n + 1) =\n      (2 * n + 1) * (64 * n ^ 2 + 64 * n + 24) * delta n - 32 ^ 2 * n * (4 * n ^ 2 - 1) * delta (n - 1))",
+  "solution": {
+    "problem_id": "mo-447826",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207717",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.460831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:20Z"
+}

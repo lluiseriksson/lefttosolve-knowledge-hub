@@ -1,0 +1,36 @@
+{
+  "id": "mo-495690",
+  "title": "On a problem of embedding a Frobenius group into a bigger Frobenius group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495690",
+  "module": "OMAStatements.S_mo_495690",
+  "file": "statements/mo-495690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p,q$ be distinct primes,\n$G$ a Frobenius group with kernel $K\\in \\mathrm{Syl}_{q}(G)$ and complement $P$ a cyclic group of order $p$.\nLet $V:=A/B$ be a chief factor of $G$ in $K$, and write $d:=\\dim_{\\mathbb{F}_q}(V)$.\nThen $V$ is a faithful irreducible $P$-module.\n\nAssume that $p=2$.\nLet $C$ be the multiplicative group of $\\mathrm{End}_{\\mathbb{F}_q[P]}(V)$.\nThen $V$ is also a faithful irreducible $C$-module where $C$ is a cyclic group of order $q^{d}-1$.\nSo, $C$ acts on every $G$-chief factor in $K$ and the action is a fixed-point-free action.\nSince $p=2$, $K$ is abelian.\nSo, $K\\rtimes C$ is a Frobenius group.\n\nAssume that $p>2$.\nLet $\\pi=\\{ r\\in \\pi(q^d-1)\\mid r\\geq p\\}$ where $\\pi(q^d-1)=\\{ \\text{prime divisors of}~q^d-1\\}$.\nLet $C$ be the Hall $\\pi$-subgroup of the multiplicative group of $\\mathrm{End}_{\\mathbb{F}_q[P]}(V)$.\nAs $P$ is a subgroup of $C$, $V$ is also a faithful irreducible $C$-module.\nAlso, $C$ acts on every $G$-chief factor in $K$ and the action is a fixed-point-free action.\n\nMy 1st Question is:\nIs it true that $G$ can be embedded in a Frobenius group $\\hat{G}$ with kernel $K$ and complement isomorphic to $C$?\n\nMy 2nd Question is: For two normal subgroups …",
+  "lean": "theorem main :\n    ∀ (p q : ℕ), p.Prime → q.Prime → [Fact q.Prime] → p ≠ q → 2 < p →\n    ∀ (G : Type) [Group G] [Fintype G] (K P : Subgroup G),\n      IsFrobeniusGroupWith G K P →\n      (∃ S : Sylow q G, (S : Subgroup G) = K) →\n      IsCyclic P → Nat.card P = p →\n      ∀ (A B : Subgroup G) [B.Normal], IsChiefFactorIn G K A B →\n      ∀ (V : Type) [AddCommGroup V] [Module (ZMod q) V] [Finite V]\n        (ρ : P →* (Module.End (ZMod q) V)ˣ)\n        (e : Multiplicative V ≃* (A ⧸ B.subgroupOf A)),\n        IsChiefFactorRep P A B q V ρ e →\n        ∀ (C : Subgroup (Subgroup.centralizer (Set.range ρ))),\n          IsHallPiSubgroup (IsPiPrime p q (Module.finrank (ZMod q) V)) C →\n          IsCyclic C →\n          ∃ (G_hat : Type) (_ : Group G_hat) (_ : Fintype G_hat)\n            (K_hat C_hat : Subgroup G_hat) (ι : G →* G_hat),\n            Function.Injective ι ∧\n            IsFrobeniusGroupWith G_hat K_hat C_hat ∧\n            Subgroup.map ι K = K_hat ∧\n            Nonempty (C_hat ≃* C)",
+  "solution": {
+    "problem_id": "mo-495690",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207573",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:31.243894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:12Z"
+}

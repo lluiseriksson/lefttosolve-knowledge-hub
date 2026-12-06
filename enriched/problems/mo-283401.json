@@ -1,0 +1,36 @@
+{
+  "id": "mo-283401",
+  "title": "Min-Cost Max-fractional matching",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/283401",
+  "module": "OMAStatements.S_mo_283401",
+  "file": "statements/mo-283401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been looking for a proof of the following statement. I think it follows from the proof of the integrality of the matching polytope but I am not so sure. \n\nGiven a bipartite graph $G=(A \\cup B, E)$ with edge weights $w: E \\mapsto R_+$, define a fractional incomplete assignment as $x: E \\mapsto [0,1]$ such that for each vertex $v \\in A$, $1/2 \\le \\sum_{u: (u,v) \\in E} x((u,v)) \\le 1$, define the cost of the assignment to be $\\sum_{(u,v) \\in E} x((u,v))\\cdot w((u,v))$.\n\nStatement:\nFor any fractional incomplete assignment $x$, there exists a mapping $y : E \\mapsto \\{0,1\\}$ such that for all $v \\in A$, $\\sum_{u: (u,v) \\in E} y((u,v)) \\le 1$ and $\\sum_{(u,v) \\in E} y((u,v)) = \\lfloor \\sum_{(u,v) \\in E} x((u,v))\\rfloor$ and the cost of $y$ is at most the cost of $x$ (I would be happy with constant factor higher here but I don't see why it should be the case).\n\nI apologie in advance if this sounds super trivial but I somehow cannot find a simple proof.\n\nNote: in the case of $x$ satisfying in addition: for each vertex $v \\in A$, $\\sum_{u: (u,v) \\in E} x((u,v)) = 1$, it is the assignment problem (or bipartite perfect matching) and the statement is well known.",
+  "lean": "theorem main :\n    ∀ (A : Type u) (B : Type v) [Fintype A] [Fintype B]\n      [DecidableEq A] [DecidableEq B] (E : Finset (A × B))\n      (w x : A × B → ℝ),\n      (∀ e ∈ E, 0 ≤ w e) →\n      (∀ e ∈ E, 0 ≤ x e) →\n      (∀ e ∈ E, x e ≤ 1) →\n      (∀ a : A, (1 / 2 : ℝ) ≤ ∑ e ∈ E.filter (fun e => e.1 = a), x e ∧\n        (∑ e ∈ E.filter (fun e => e.1 = a), x e) ≤ 1) →\n      ∃ F : Finset (A × B), F ⊆ E ∧\n        (∀ a : A, (F.filter (fun e => e.1 = a)).card ≤ 1) ∧\n        F.card = Nat.floor (∑ e ∈ E, x e) ∧\n        (∑ e ∈ F, w e) ≤ ∑ e ∈ E, x e * w e",
+  "solution": {
+    "problem_id": "mo-283401",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with claude-sonnet-5-5 subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164022",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.807634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:31Z"
+}

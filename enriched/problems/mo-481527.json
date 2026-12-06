@@ -1,0 +1,36 @@
+{
+  "id": "mo-481527",
+  "title": "Commutativity of pairs of reflective localizations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/481527",
+  "module": "OMAStatements.S_mo_481527",
+  "file": "statements/mo-481527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose there are two classes of morphisms $w_1, w_2$ in $C$ and two\ntwo reflective localizations $L_1: C \\overset{\\rightarrow}{\\hookleftarrow} C^\\text{$w_1$-local}: i_1$ and $L_2: C \\overset{\\rightarrow}{\\hookleftarrow} C^\\text{$w_2$-local}: i_2$. I am wondering when $L_1$ restricts to an adjunction $$L_1: C^\\text{$w_2$-local} \\overset{\\rightarrow}{\\hookleftarrow} C^\\text{$w_1$, $w_2$-local}.$$\nI think this holds when if the endofunctors $i_1\\circ L_1$ and $i_2 \\circ L_2$ of $C$ commute.\n\nQuestion: Is there an easily checkable criterion on $w_1$, $w_2$ to determine whether these endofunctors commute?\n\nAnother reasonable condition is to assume that for any morphism $f_1: X_1 \\rightarrow Y_1$ in $w_1$, the objects $X_1$, $Y_1$ are $w_2$-local. In this case, $f_1: X_1 \\rightarrow Y_1$ is a morphism in $C^\\text{$w_2$-local}$, and hence we can form $(C^\\text{$w_2$-local})^\\text{$w_1$-local}$ (which I believe is equivalent to $C^\\text{$w_1$, $w_2$-local}$) and produce the reflective localization\n$$\nC^\\text{$w_2$-local} \\overset{\\rightarrow}{\\hookleftarrow} (C^\\text{$w_2$-local})^\\text{$w_1$-local} = C^\\text{$w_1$, $w_2$-local}.\n$$\nHowever, I am not sure that this localization is the …",
+  "lean": "theorem main : ∀ {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]\n    (W₁ W₂ : MorphismProperty C) (i₁ : D₁ ⥤ C) (i₂ : D₂ ⥤ C)\n    [Reflective i₁] [Reflective i₂]\n    (h₁ : i₁.essImage = W₁.isLocal) (h₂ : i₂.essImage = W₂.isLocal)\n    (colocal₁ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W₁ f →\n      W₂.isLocal.isLocal.isColocal X ∧ W₂.isLocal.isLocal.isColocal Y)\n    (colocal₂ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W₂ f →\n      W₁.isLocal.isLocal.isColocal X ∧ W₁.isLocal.isLocal.isColocal Y),\n    Nonempty (((reflector i₁ ⋙ i₁) ⋙ (reflector i₂ ⋙ i₂)) ≅\n      ((reflector i₂ ⋙ i₂) ⋙ (reflector i₁ ⋙ i₁)))",
+  "solution": {
+    "problem_id": "mo-481527",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193216",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:34.082856+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-498158",
+  "title": "Is the spectrum of the Hodge-Laplacian unique for a simply connected simplicial complex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498158",
+  "module": "OMAStatements.S_mo_498158",
+  "file": "statements/mo-498158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine a 3-dimensional combinatorial simplicial complex, aka \"triangulation\", which is constructed by simply gluing together \"N\" tetrahedra via their faces. For simplicity assume that there are no multiple connections between tetrahedra (combinatorial) and there are no strange connections, e.g. no shared vertices of distant tetrahedra (no topological defects, simply connected).\n\nThe discrete Hodge-Laplacian (or k-Laplacians) of a simplicial complex is constructed as a direct some of all the discrete Laplacians of all the k-sectors (k=0 for vertices, k=1 for edges, k=2 for triangles and k=3 for tetrahedra). Due to the mixing of the sectors, there is an overlap in the eigenvalue spectrum of some of the structures (e.g. k=1 shares eigenvalues with k=0 and k=2 , similarly k=2 shares with k=3).\n\nI know, that there are isospectral complexes , which means, that two non-isomorphic triangulation agrees in their spectrum (coming from the their respective 1-skeleton Laplacian (k=0) or dual 1-skeleton Laplacian (k=3)) , however the full Hodge-Laplacian is more sensitive. Is there any example, where two non-isomorphic triangulations agree in their full Hodge-Laplacian spectrum for simple …",
+  "lean": "theorem main :\n    let A := joinEdge edgesA\n    let B := joinEdge edgesB\n    (PureThree A ∧ FaceConnected A ∧ SimplyConnectedSpace ↥(realization A)) ∧\n    (PureThree B ∧ FaceConnected B ∧ SimplyConnectedSpace ↥(realization B)) ∧\n    ¬ Isomorphic A B ∧\n    ∀ k : ℕ, (laplacian A k).charpoly = (laplacian B k).charpoly",
+  "solution": {
+    "problem_id": "mo-498158",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207582",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:14Z"
+}

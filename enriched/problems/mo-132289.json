@@ -1,0 +1,36 @@
+{
+  "id": "mo-132289",
+  "title": "Affine neighborhood of an $S$-valued point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/132289",
+  "module": "OMAStatements.S_mo_132289",
+  "file": "statements/mo-132289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How can we understand an affine neighborhood of an $S$-valued point on a scheme, and when does it exist?\n\nI am looking at page 111 of Haruzo Hida's Geometric Modular Forms and Elliptic Curves, and he says\n\n\"Since E/S is smooth, we have an affine open neighborhood U of 0 and ...\"; here, $0 : S \\rightarrow E$ is a morphism of schemes. He gives a property of smooth morphisms that was shown in section 1.9 for actual points. To me it is not obvious that this applies to general $S$-valued points - even the existence of an affine neighborhood seems unclear. Can anyone give me a reference for this?",
+  "lean": "theorem main :\n    (∀ (S X : Scheme.{0}) (s : S ⟶ X) (U : X.Opens), IsAffineOpen U →\n      ((∃ lift : S ⟶ U.toScheme, lift ≫ U.ι = s) ↔ Set.range s ⊆ U)) ∧\n    ∃ (S X : Scheme.{0}) (f : X ⟶ S) (s : S ⟶ X),\n      Smooth f ∧ s ≫ f = 𝟙 S ∧\n        ¬ ∃ U : X.Opens, IsAffineOpen U ∧ ∃ lift : S ⟶ U.toScheme, lift ≫ U.ι = s",
+  "solution": {
+    "problem_id": "mo-132289",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207292",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:31.247321+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:28Z"
+}

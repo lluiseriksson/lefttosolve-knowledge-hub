@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1810.09509",
+  "title": "Plane curves which are quantum homogeneous spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1810.09509",
+  "module": "OMAStatements.S_arxiv_1810_09509",
+  "file": "statements/arxiv-1810.09509.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1810.09509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $A(g,f)$ contains the coordinate ring $\\mathcal{O}(\\mathcal{C})$ of $\\mathcal{C}$ as a quantum homogeneous space, and prove this when each of $g$ and $f$ has degree at most 5 or is a power of the variable.\n\nLet $\\mathcal{C}$ be a decomposable plane curve over an algebraically closed field $k$ of characteristic 0. That is, $\\mathcal{C}$ is defined in $k^2$ by an equation of the form $g(x) = f(y)$, where $g$ and $f$ are polynomials of degree at least 2. We use this data to construct 3 pointed Hopf algebras, $A(x,a,g)$, $A(y,b,f)$ and $A(g,f)$, in the first two of which $g$ [resp. $f$] are skew primitive central elements, and the third being a factor of the tensor product of the first two. We conjecture that $A(g,f)$ contains the coordinate ring $\\mathcal{O}(\\mathcal{C})$ of $\\mathcal{C}$ as a quantum homogeneous space, and prove this when each of $g$ and $f$ has degree at most 5 or is a power of the variable. We obtain many properties of these Hopf algebras, and show that, for small degrees, they are related to previously known algebras. For example, when $g$ has degree 3 $A(x,a,g)$ is a PBW deformation of the localisation at powers of a generator of the downup algebra $A(-1,-1,0)$.",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] (g : k[X]), 2 ≤ g.natDegree → g.coeff 0 = 0 →\r\n    ∀ (lam : k), lam ≠ 0 →\r\n    theta lam '' (Ig g : Set (FreeAlgebra k (Fin 2))) = (Ig (g.comp (C lam * X)) : Set _) ∧\r\n      ∃ e : A0 g ≃ₐ[k] A0 (g.comp (C lam * X)),\r\n        ∀ y : FreeAlgebra k (Fin 2), e (y : A0 g) = (theta lam y : A0 (g.comp (C lam * X)))",
+  "solution": {
+    "problem_id": "arxiv-1810.09509",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199760",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:21Z"
+}

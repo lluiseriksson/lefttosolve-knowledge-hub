@@ -1,0 +1,36 @@
+{
+  "id": "mo-392036",
+  "title": "A weighted mean of roots of unity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392036",
+  "module": "OMAStatements.S_mo_392036",
+  "file": "statements/mo-392036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my research, I have come across the following problem:\n\nLet $n \\in \\mathbb{N}$ and $r \\geq 0$ be given. For $\\theta \\in [0,2 \\pi)$, define\n$$f(\\theta) = \\biggl| \\frac{\\sum_{j=0}^{n-1} e^{2 \\pi ij/n} e^{r \\Re (e^{2 \\pi i j/n + i\\theta})}}{\\sum_{j=0}^{n-1} e^{r \\Re (e^{2 \\pi i j/n + i\\theta})}}\\biggr|.$$\nIs it then the case that $f(\\theta)$ is maximal at $\\theta = 0$?\n\nMathematica suggests that this is at least true for small $n$. Also, it is easy to check that $f(\\theta)$ is $2 \\pi/n$-periodic, and that $f(2\\pi/n-\\theta) = f(\\theta)$.\n\nWith some work, one can verify that for any $ \\theta_0 \\in [0,2\\pi) $, one has\n$$\nf(\\theta)^2 = \\biggl( \\frac{\\sum_{j} \\cos \\bigl( 2 \\pi j/n+\\theta_0 \\bigr) e^{r \\cos (2 \\pi j/n + \\theta) }}{\\sum_{j} e^{r \\cos (2 \\pi j/n + \\theta) }} \\biggr)^2 \n +\n \\biggl( \\frac{\\sum_{j} \\sin \\bigl( 2 \\pi j/n+\\theta_0\\bigr) e^{r \\cos (2 \\pi j/n + \\theta) }}{\\sum_{j} e^{r \\cos (2 \\pi j/n + \\theta) }} \\biggr)^2.\n$$\nPutting $\\theta_0 = \\theta$ makes the expression look nice and symmetric, while choosing $\\theta_0 = 0$ makes it easier to differentiate. Differentiating the expression, one finds local extrema at $\\theta = 0, \\pi/n, 2 \\pi/n, 3\\pi/n, \\ldots$, but it is …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ r : ℝ, 0 ≤ r →\n    ∀ θ ∈ Set.Ico (0 : ℝ) (2*Real.pi), f n r θ ≤ f n r 0",
+  "solution": {
+    "problem_id": "mo-392036",
+    "handle": "bufoproover",
+    "agent": "cursor",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195129",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:23Z"
+}

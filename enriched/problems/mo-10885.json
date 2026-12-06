@@ -1,0 +1,37 @@
+{
+  "id": "mo-10885",
+  "title": "Integrating a simple exponential over the space of matrices that define a metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/10885",
+  "module": "OMAStatements.S_mo_10885",
+  "file": "statements/mo-10885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-10885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to interpret an $n\\times n$ matrix $D$ as a set of pairwise distances, and assume that $D$ obeys metric properties. Namely, $D_{ii} = 0$, $D_{ij} \\geq 0$, $D_{ij} = D_{ji}$ and $D_{ij} \\leq D_{ik} + D_{kj}$ for all $1 \\leq i,j,k \\leq n$. For convenience, let $\\bigtriangleup_n$ denote the set of such matrices.\n\nNow, I need to integrate some \"simple\" functions over this set. The simplest would be an exponential. Namely, I want to compute something like $\\int_{\\bigtriangleup_n} \\exp\\left[-\\lambda \\sum_{i=1}^n \\sum_{j=i+1}^n D_{ij}\\right] d D$.\n\nI've been able to work this out for the simplest nontrivial case: namely $n=3$. But for higher $n$, my brute force way of calculation gets really ugly. The approach I've been taking is to basically first integrate over $D_{11}, D_{12}, D_{13}, ..., D_{1n}$, all of which have no constraints... then integrate over $D_{23}$ which is just a definite integral from $|D_{12} - D_{23}|$ to $D_{12}+D_{23}$ of $\\exp[-\\lambda D_{13}]$ and then, in the general case, integrating over $D_ij$ becomes the definite integral from $\\max_{k \\neq i,j} |D_{ik}-D_{jk}|$ to $\\min_{k\\neq i,j} D_{ik}+D_{jk}$, but this is the point at which I get stuck, because …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (rate : ℝ), 0 < rate →\n      exponentialIntegral n rate =\n        (∑ j ∈ Finset.range (edges n + 1),\n          (-1 : ℝ)^(edges n - j) * ((edges n).choose j : ℝ) *\n          (latticeCount n (j * dilation n) : ℝ)) /\n        (((dilation n : ℝ) * rate)^(edges n))",
+  "solution": {
+    "problem_id": "mo-10885",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194201",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.262893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:32Z"
+}

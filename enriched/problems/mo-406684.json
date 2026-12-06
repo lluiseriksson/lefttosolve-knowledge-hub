@@ -1,0 +1,36 @@
+{
+  "id": "mo-406684",
+  "title": "Can one prove Rademacher’s theorem via the rising sun lemma?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/406684",
+  "module": "OMAStatements.S_mo_406684",
+  "file": "statements/mo-406684.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406684.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical Rademacher’s theorem states that Lipschitz continuous functions on $\\mathbb R^n$ are differentiable almost everywhere.\n\nIn dimension one, a stronger result holds - it can be shown that functions of bounded variation are almost everywhere differentiable. Most commonly this is done via the so called rising sun lemma which roughly speaking provides quantitative bounds on the measure of the sets of non differentiability.\n\nIn higher dimensions, the result for functions of bounded variation is no longer true, however I wonder if a suitable generalisation of the rising sun lemma would be able to prove the Rademacher’s theorem in higher dimensions.\n\nIn dimension 1, one shines the sun from the left and from the right, and brings it to a nadir and zenith. In higher dimensions, say 2, I have in mind to shine it from all possible directions in $S^1$, also raising and lowering the sun as needed, as in the proof in dimension 1.\n\nFor clarity, here is the question statement:\n\nQuestion: Can a suitable generalisation of the rising sun lemma be used to prove Rademacher’s theorem on almost everywhere differentiability of Lipschitz functions on $\\mathbb R^n$?",
+  "lean": "theorem main : ∀ (C : NNReal) (f : ℝ → ℝ), LipschitzWith C f →\n    ∀ᵐ x ∂(volume : Measure ℝ), DifferentiableAt ℝ f x",
+  "solution": {
+    "problem_id": "mo-406684",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209786",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:24Z"
+}

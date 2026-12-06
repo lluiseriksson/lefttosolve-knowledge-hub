@@ -1,0 +1,36 @@
+{
+  "id": "mo-386874",
+  "title": "Simplify Kantorovich–Rubinstein duality when distributions share a common marginal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386874",
+  "module": "OMAStatements.S_mo_386874",
+  "file": "statements/mo-386874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the product of two metric spaces $X\\times Y$, and two probability distributions $\\mu$ and $\\nu$ on this product space. By the Kantorovich-Rubinstein duality, I can write the Wasserstein-1-distance $\\mathcal{W}$ between $\\mu$ and $\\nu$ in terms of functions $f$ ranging over $\\mathrm{Lip}_1(X\\times Y)$:\n\n$$ \\mathcal{W} = {\\sup}_f\\big(\\mathbb{E}_{\\mu }[f(x,y)] - \\mathbb{E}_{\\nu }[f(x,y)]\\big) $$\n\nIf the marginals of $\\mu$ and $\\nu$ on $X$ coincide, does the same result hold for $f$ ranging over a larger class of functions such as \"functions continuous in $x$ and 1-Lipschitz in $y$\"?\n\nThis seems plausible, because if $\\mu(A\\times Y) = \\nu(A\\times Y)=:m(A)$ for any $A$ in the $\\sigma$-algebra of $X$, then I can rewrite\n\n$$ \\mathcal{W} = {\\sup}_f\\big(\\mathbb{E}_{m}[\\mathbb{E}_{\\mu(x,\\cdot)}[f(x,y)] - \\mathbb{E}_{\\nu(x,\\cdot)}[f(x,\\tilde{y})]]\\big)$$\n\nHaving the same $x$ in both terms of the inner difference makes me feel that the Lipschitz continuity of $f$ in $x$ does not play a big role.\n\nDoes anyone have a result like this or a hint for the right direction?\n\nSearching for keywords such as Wasserstein and marginal got me only hundreds of pages defining the Wasserstein metric.",
+  "lean": "theorem main : ∀ (X Y : Type) [MetricSpace X] [MetricSpace Y] [CompleteSpace X] [CompleteSpace Y]\n    [SecondCountableTopology X] [SecondCountableTopology Y]\n    [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y]\n    (μ ν : Measure (X × Y)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (z₀ : X × Y),\n    Integrable (fun z => dist z z₀) μ → Integrable (fun z => dist z z₀) ν →\n    μ.map Prod.fst = ν.map Prod.fst →\n    ∀ f : X × Y → ℝ, (∀ y, Continuous fun x => f (x, y)) →\n      (∀ x, LipschitzWith 1 fun y => f (x, y)) →\n      Integrable f μ → Integrable f ν →\n      ∀ ε > 0, ∃ g : X × Y → ℝ, LipschitzWith 1 g ∧\n        ∫ z, f z ∂μ - ∫ z, f z ∂ν ≤ ∫ z, g z ∂μ - ∫ z, g z ∂ν + ε",
+  "solution": {
+    "problem_id": "mo-386874",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130582",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:24Z"
+}

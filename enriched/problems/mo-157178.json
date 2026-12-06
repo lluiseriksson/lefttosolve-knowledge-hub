@@ -1,0 +1,36 @@
+{
+  "id": "mo-157178",
+  "title": "Adjoint orbit of two vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/157178",
+  "module": "OMAStatements.S_mo_157178",
+  "file": "statements/mo-157178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a simple compact real Lie group and let $\\mathfrak g$ be its Lie algebra. Let $u,v\\in \\mathfrak g$ be two distinct unit vectors and $H\\subset \\mathfrak g$ be a hyperplane with normal vector $w$. Given this data, can one always find an element $g\\in G$ such that $Ad_g u$ and $Ad_g v$ fall on different sides of $H$? (In other words, $(Ad_g u,w)(Ad_g v,w)<0$.)\n\nI know very little about Lie groups (this question came up in my research in model theory) and I am hoping that it might be easy for experts to answer.\n\nNote that if the scalar product of $u$ and $v$ is negative, then the answer is yes and follows from Schur’s orthogonality relations.",
+  "lean": "theorem main :\n    ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (G : Type*) [Group G] [TopologicalSpace G] [T2Space G] [CompactSpace G]\n      [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G],\n      (IsSimpleLieGroup G →\n        let L := TangentSpace 𝓘(ℝ, E) (1 : G)\n        ∀ B : LinearMap.BilinForm ℝ L,\n          ((B.IsSymm ∧ (∀ x : L, (x ≠ 0 → 0 < B x x))) →\n            ∀ u v : L,\n              ((u ≠ v ∧ B u u = 1 ∧ B v v = 1) →\n                ∀ (H : Submodule ℝ L) (w : L),\n                  ((w ≠ 0 ∧ H = LinearMap.ker (B w)) →\n                    ∃ g : G, B (adjoint (E := E) g u) w *\n                      B (adjoint (E := E) g v) w < 0))))",
+  "solution": {
+    "problem_id": "mo-157178",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207307",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:31.278469+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:27Z"
+}

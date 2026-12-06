@@ -1,0 +1,37 @@
+{
+  "id": "mo-172804",
+  "title": "Prime Hadamard matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/172804",
+  "module": "OMAStatements.S_mo_172804",
+  "file": "statements/mo-172804.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $n$ is a sufficiently large number. Is there a Hadamard matrix $H_{4n \\times 4n}=(h_{ij})$ with the last row and the last cloumn $J$ (thet is, for every $k$, $h_{k,4n}=1$ and $h_{4n, k}=1$) such that the resulting numbers in other rows ($\\overline{h_{k,1} ... h_{k, 4n}})_2$ and columns ($\\overline{h_{1,k} ... h_{4n,k}})_2$ are prime numbers, when the representation of numbers is in the basis $2$?\n\nNote that by prime numbers theorem, $\\Theta(1/n)$ of numbers less than $2^{4n}$ are prime. Also by theorems in Number Theory, for every natural numbers $\\alpha$ and $\\beta$ with $(\\alpha, \\beta)=1$, the density of prime numbers $p$ with $p \\equiv \\beta (\\bmod \\alpha)$ among all prime numbers, is $\\phi^{-1} (\\alpha)$.\nSince the above facts, I conjectured that\n$$\\lim (4n\\ln 2)^{8n-2} \\frac{ph(n)}{h(n)}$$\nexists and is equal to $1$; when $ph(n)$ is the number of Hadamard matrix of order $4n$ with our property; and $h(n)$ is the number of all Hadamard matrices of order $4n$ with the last row and column $J$.\n\nAny way, can one present an interesting comment about this definition of \"prime Hadamards\"?",
+  "lean": "theorem main : ∃ N : ℕ, ∀ n ≥ N, ∃ H : Matrix (Fin (4 * n)) (Fin (4 * n)) ℤ,\n    IsHadamard H ∧\n    (∀ k : Fin (4 * n), (k : ℕ) = 4 * n - 1 → ∀ j, H k j = 1 ∧ H j k = 1) ∧\n    (∀ k : Fin (4 * n), (k : ℕ) ≠ 4 * n - 1 →\n      (binVal (fun j => H k j)).Prime ∧ (binVal (fun j => H j k)).Prime)",
+  "solution": {
+    "problem_id": "mo-172804",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130635",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:12Z"
+}

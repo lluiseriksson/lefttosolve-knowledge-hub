@@ -1,0 +1,36 @@
+{
+  "id": "mo-492230",
+  "title": "On the expected quality of a rank-$1$ approximation of a complex Gaussian noise covariance matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492230",
+  "module": "OMAStatements.S_mo_492230",
+  "file": "statements/mo-492230.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am developing quality coefficients for a specific type of approximation of covariance matrices. I want to to specify meaningful lower bounds (or rather thresholds), for which I would like to use the quality that I can expect when the input data is pure noise.\n\nLet $X_1, \\dots, X_n \\sim \\mathcal{CN}(0,1)$ be independent standard complex normally distributed random variables and define ${\\bf X} := \\begin{bmatrix} X_1 & \\cdots & X_n \\end{bmatrix}^\\top$. Let $\\Omega \\subset \\mathbb{C}^n$ be a set of samples of $\\bf X$ and let\n\n$$ \\hat{{\\bf C}} := \\frac{1}{|\\Omega|}\\sum_{\\boldsymbol{\\omega} \\in \\Omega} \\boldsymbol{\\omega} \\, \\boldsymbol{\\omega}^* $$\n\nbe the sample covariance matrix of $\\bf X$. Let $\\hat{{\\bf \\Phi}}$ be the normalized matrix with entries $\\hat{\\Phi}_{ij} = \\exp(\\imath \\, \\hat{\\phi}_{ij})$ with $\\imath := \\sqrt{-1}$ and $\\hat{\\phi}_{ij} = \\arg \\hat{C}_{ij}$. I think the phases $\\hat{\\phi}_{ij}$ are then i.i.d. uniformly distributed. Now I want to approximate the phase information by an outer product, or from a different perspective, by a rank-$1$ matrix. Let\n\n$$ \\boldsymbol{\\Lambda} : {\\Bbb R}^n \\to {\\Bbb C}^n, \\qquad \\boldsymbol{\\theta} \\mapsto \\exp(\\imath …",
+  "lean": "theorem main : ∀ (n m J K : ℕ), 0 < J → 0 < K → ∀ w : Edge n → ℝ, (∀ e, 0 ≤ w e) →\n    |expectedOpt (m+1) w - quadrature m J K w| ≤\n      (∑ e, w e) * (8 * Real.sqrt (m+1 : ℕ) *\n        (Real.sqrt (((m+1 : ℕ) : ℝ) / (J:ℝ)) + Real.pi / (J:ℝ)) + 2*Real.pi/(K:ℝ))",
+  "solution": {
+    "problem_id": "mo-492230",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207542",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:31.177325+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:14Z"
+}

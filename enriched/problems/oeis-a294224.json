@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a294224",
+  "title": "A294224: Triangle read by rows: T(n,k) is the number of graphs with n vertices and skewness k (n >= 1 and k >= 0).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A294224",
+  "module": "OMAStatements.S_oeis_a294224",
+  "file": "statements/oeis-a294224.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a294224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Length of the n-th row kmax(n) is A000124(n-4) for n > 3 (conjectured).",
+  "lean": "theorem main : ∀ n : ℕ, 3<n →\n    IsGreatest {len : ℕ | ∃ g ⊆ (Finset.range n).powersetCard 2,\n      ∃ k, IsLeast (deletionCounts (Finset.range n) g) k ∧ len=k+1}\n      (1+(n-4)*((n-4)+1)/2)",
+  "solution": {
+    "problem_id": "oeis-a294224",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204877",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:30.247923+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:16Z"
+}

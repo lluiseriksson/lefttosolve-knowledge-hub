@@ -1,0 +1,36 @@
+{
+  "id": "mo-300050",
+  "title": "Finitely generated submodules of projectives lie inside f. g. projectives?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300050",
+  "module": "OMAStatements.S_mo_300050",
+  "file": "statements/mo-300050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a (not necessarily commutative) ring.\n\nIf $M$ is a finitely generated submodule of a projective module $P$, is there a finitely generated projective submodule $P'$ such that\n\n$M \\subseteq P' \\subseteq P$ ?\n\nKaplansky's \"Projective modules\" (Ann. of Math. Vol. 68, No. 2, pp. 372-377), Section 5, Lemma 3, answers this affirmatively in the situation $R$ commutative semi-hereditary. A few more positive results are known, e.g. work of Bass, but also negative ones and it appears in general one should expect this to fail.\n\nNonetheless, I wonder is there a clear criterion / philosophy / guideline what to expect for a given ring, e.g., are there sufficient criteria for the answer being negative?",
+  "lean": "theorem main : ∀ (R : Type) [Ring R] (P : Type) [AddCommGroup P] [Module R P],\n    Module.Projective R P → ∀ M : Submodule R P, M.FG →\n    ∃ P' : Submodule R P, P'.FG ∧ Module.Projective R P' ∧ M ≤ P'",
+  "solution": {
+    "problem_id": "mo-300050",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131759",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:23Z"
+}

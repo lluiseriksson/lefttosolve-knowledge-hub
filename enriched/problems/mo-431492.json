@@ -1,0 +1,36 @@
+{
+  "id": "mo-431492",
+  "title": "Finite groups with number of generators strictly less than number of relations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431492",
+  "module": "OMAStatements.S_mo_431492",
+  "file": "statements/mo-431492.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the finite cyclic group of order $n$, there is the standard presentation $\\langle a \\mid a^n\\rangle$. Also for $S_n$ (symmetric group), I know a few presentations where the number of relations is strictly bigger than the number of generators.\n\nI want to get examples of $G$, where $G$ is a finite group with the property that for any presentation of $G$ the number of relations is strictly bigger than the number of generators.\n\nMore generally, can one put some condition on a finite group $G$, so that for any presentation the number of relations is strictly bigger than the number of generators?",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G) (_ : Finite G),\n    ∀ (n : ℕ) (R : Set (FreeGroup (Fin n))), R.Finite →\n      Nonempty (PresentedGroup R ≃* G) → n < R.ncard",
+  "solution": {
+    "problem_id": "mo-431492",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141836",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:22Z"
+}

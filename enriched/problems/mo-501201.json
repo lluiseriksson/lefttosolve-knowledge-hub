@@ -1,0 +1,37 @@
+{
+  "id": "mo-501201",
+  "title": "The density of the direction of a random interval in a convex body",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/501201",
+  "module": "OMAStatements.S_mo_501201",
+  "file": "statements/mo-501201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K\\subset \\mathbb{R}^n$ be a convex body. We uniformly choose two points $X,Y$ in $K$ and denote the direction of $X-Y$ as $u$, where $u\\in \\mathbb{S}^{n-1}$, and $f(u)$ is the density of $u$. We construct another set $T=\\{ru\\mid u\\in \\mathbb{S}^{n-1},r\\in[-f(u)^{1/n},f(u)^{1/n}]\\}$, which is centered at the origin. Is $T$ also convex?",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ K : Set (EuclideanSpace ℝ (Fin n)),\n    IsCompact K → Convex ℝ K → (interior K).Nonempty →\n      (∃ f, Continuous f ∧ IsDirDensity K f) ∧\n        ∀ f, Continuous f → IsDirDensity K f → Convex ℝ (T f)",
+  "solution": {
+    "problem_id": "mo-501201",
+    "handle": "muhuuh",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193745",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:33.294166+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:27Z"
+}

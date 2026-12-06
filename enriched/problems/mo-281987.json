@@ -1,0 +1,37 @@
+{
+  "id": "mo-281987",
+  "title": "Train intersection problem with unequal speeds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/281987",
+  "module": "OMAStatements.S_mo_281987",
+  "file": "statements/mo-281987.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As shown in this question, it is trivial to schedule trains running either north-south or east-west in a square city along randomly placed (vertical and horizontal) tracks and ensure that two trains always meet at track intersections--so long as all trains have the same speed.\n\nWhat are the conditions on the number and placement of vertical and horizontal tracks and train speeds such that such intersections remain even though the trains have different speeds? Must all the train speeds be related by rational numbers?",
+  "lean": "theorem main : (∀ {H V : Type} [Nonempty H] [Nonempty V]\n    (y : H → ℝ) (x : V → ℝ) (u : H → ℝ) (v : V → ℝ)\n    (_hu : ∀ i, 0 < u i) (_hv : ∀ j, 0 < v j),\n    (∃ a : H → ℝ, ∃ b : V → ℝ,\n      ∀ i j, a i + x j / u i = b j + y i / v j) ↔\n    ∀ i i' j j', (x j - x j') * ((u i)⁻¹ - (u i')⁻¹) =\n      (y i - y i') * ((v j)⁻¹ - (v j')⁻¹)) ∧\n    (∃ y x u v : Fin 2 → ℝ, ∃ a b : Fin 2 → ℝ,\n      Function.Injective y ∧ Function.Injective x ∧\n      (∀ i, 0 < u i) ∧ (∀ j, 0 < v j) ∧\n      (∀ i j, a i + x j / u i = b j + y i / v j) ∧ Irrational (u 1 / u 0))",
+  "solution": {
+    "problem_id": "mo-281987",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209689",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.942575+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:33:30Z"
+}
