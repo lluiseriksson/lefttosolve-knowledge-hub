@@ -1,0 +1,36 @@
+{
+  "id": "mo-375164",
+  "title": "Determine unknown matrix function of particular form from known points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/375164",
+  "module": "OMAStatements.S_mo_375164",
+  "file": "statements/mo-375164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I encountered the following problem recently in a practical context.\n\nFix $n \\ge 1$.\nSuppose $f$ is an unknown function $\\mathbb C ^ {n \\times n} \\to \\mathbb C ^ {n \\times n}$ of the form\n$$ X \\mapsto B^{-1} (X - A) (D B^{-1} (X - A) + C)^{-1} $$\nfor some $A, B, C, D \\in \\mathbb C ^ {n \\times n}$ with $B,C$ invertible.\n\n• What is the minimum number of pairs $(X_i, f(X_i))$ needed to determine $f$?\n\n• Given such a list of pairs $(X_1, f(X_1)), \\dots, (X_k, f(X_k))$ and an $X$, how does one compute $f(X)$?\n\nI fear this problem may be too simple for MathOverflow, but it lies outside my area of expertise and I will accept a reference to somewhere dealing with this sort of problem.\nThank you.",
+  "lean": "theorem main : ∀ {n : ℕ}, 1 ≤ n →\n    ∀ (A B C D : Matrix (Fin n) (Fin n) ℂ), IsUnit B → IsUnit C →\n      (∃ X : Fin (minPoints n) → Matrix (Fin n) (Fin n) ℂ,\n        (∀ i, InDomain A B C D (X i)) ∧\n        (∀ P Q R S : Matrix (Fin n) (Fin n) ℂ,\n          (∀ i, mobius A B C D (X i) * (R * X i + S) = P * X i + Q) →\n          ∃ c : ℂ, P = c • B⁻¹ ∧ Q = c • (-(B⁻¹ * A)) ∧\n            R = c • (D * B⁻¹) ∧ S = c • (C - D * B⁻¹ * A)) ∧\n        (∀ P Q R S : Matrix (Fin n) (Fin n) ℂ,\n          (P ≠ 0 ∨ Q ≠ 0 ∨ R ≠ 0 ∨ S ≠ 0) →\n          (∀ i, mobius A B C D (X i) * (R * X i + S) = P * X i + Q) →\n          ∀ Z : Matrix (Fin n) (Fin n) ℂ, InDomain A B C D Z →\n            IsUnit (R * Z + S) ∧ mobius A B C D Z = (P * Z + Q) * (R * Z + S)⁻¹)) ∧\n      (∀ X : Fin (minPoints n - 1) → Matrix (Fin n) (Fin n) ℂ,\n        (∀ i, InDomain A B C D (X i)) →\n        ∃ A' B' C' D' : Matrix (Fin n) (Fin n) ℂ,\n          IsUnit B' ∧ IsUnit C' ∧\n          (∀ i, InDomain A' B' C' D' (X i) ∧\n            mobius A' B' C' D' (X i) = mobius A B C D (X i)) ∧\n          ∃ X0 : Matrix (Fin n) (Fin n) ℂ,\n            InDomain A B C D X0 ∧ InDomain A' B' C' D' X0 ∧\n            mobius A' B' C' D' X0 ≠ mobius A B C D X0)",
+  "solution": {
+    "problem_id": "mo-375164",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87707",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T05:14:59.258632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:14Z"
+}

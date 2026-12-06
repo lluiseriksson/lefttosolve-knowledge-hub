@@ -1,0 +1,37 @@
+{
+  "id": "mo-120602",
+  "title": "Convergence rate of iterated nonlinear equations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/120602",
+  "module": "OMAStatements.S_mo_120602",
+  "file": "statements/mo-120602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $i=1, \\dots, n$ ($n$ could be large) we have variables $x_i$ and $y_i$ relating to probability bounds s.t. $x_i, y_i \\geq 0, x_i+y_i \\leq 1 \\; \\forall i$. Each $i$ has a constant $\\theta_i$, and some of the pairs $(i,j)$ have a nonzero constant $w_{ij}$ (weight of interaction, positive or negative) in which case say $j \\in N(i)$.\n\nLet $W_i=\\sum_{j \\in N(i): w_{ij}>0} w_{ij}$ (sum of positive edges), $V_i=-\\sum_{j \\in N(i): w_{ij}<0} w_{ij}$ (minus sum of negative edges), $\\alpha_{ij} =\\exp (|W_{ij}|) -1$.\n\nWe initialize all $x_i, y_i =0$ then iteratively update as shown below via intermediate variables $\\{L_i,U_i\\}$. All iterations are monotonically nondecreasing, $x_i, y_i$ are bounded above hence converge, empirically typically rapidly. \n\n Can we prove something on the rate of convergence? (any pointers appreciated)\n\nThe problem may be easier if we restrict all $w_{ij}>0$, which would still be very helpful, in which case $V_i=0$ and just rewriting the pseudocode below, each iteration sets e.g. new $x_i \\leftarrow \\left(1 + \\frac{\\exp(-\\theta_i)}{\\prod_{j \\in N(i)} \\left(1 + \\frac{\\alpha_{ij} x_j}{1+\\alpha_{ij}(1-y_i)(1-x_j)} \\right) } \\right)^{-1}$.\n\n [code]",
+  "lean": "theorem main : ∀ (n : ℕ) (w : Fin n → Fin n → ℝ) (θ : Fin n → ℝ),\n    let F := step w θ\n    ∃ p ∈ box n, F p = p ∧ (∀ v ∈ box n, F v = v → p ≤ v) ∧\n      (∀ k : ℕ, (sweep F)^[k] 0 ≤ p) ∧\n      (∀ ε > 0, ∃ κ > 0, certificate F ε κ) ∧\n      (∀ ε κ : ℝ, 0 < ε → 0 < κ → certificate F ε κ → ∀ k : ℕ,\n        2*(n:ℝ) < (k:ℝ)*κ → ∀ i, p i - (sweep F)^[k] 0 i < ε) ∧\n      (∀ q : ℝ, 0 ≤ q → q < 1 → (∀ i, rowSlope w i ≤ q) → ∀ (k : ℕ) i,\n        p i - (sweep F)^[k] 0 i ≤ q^k)",
+  "solution": {
+    "problem_id": "mo-120602",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204177",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:29.469895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-135036",
+  "title": "Monotonicity preserving parabolic operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/135036",
+  "module": "OMAStatements.S_mo_135036",
+  "file": "statements/mo-135036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n$$\n\\mathcal{L}\\equiv\\sum_{i,j}^{n}a_{i,j}\\frac{\\partial^{2}}{\\partial x_{i}\\,\\partial x_{j}}+\\sum_{i}^{n}b_{i}\\frac{\\partial}{\\partial x_{i}}+c\n$$\nbe uniformly elliptic on $\\Omega\\equiv\\mathbb{R}^{n}\\times\\left(0,T\\right)$.\nLet\n$$\n\\mathcal{M\\equiv L}-\\frac{\\partial}{\\partial t}\n$$\nConsider the parabolic equality\n$$\n\\mathcal{M}u=f\\text{ on }\\Omega.\n$$\nLastly, suppose $u\\left(\\mathbf{x},0\\right)$ is monotone increasing\nin $\\mathbf{x}$ and that $f\\left(\\mathbf{x},t\\right)$ is monotone\ndecreasing in $\\mathbf{x}$ for all times $t$.\nA function $g:\\mathbb{R}^n \\rightarrow \\mathbb{R}$ is monotone increasing if for all $\\mathbf{x},\\mathbf{y}\\in\\mathbb{R}^n$, $g\\left(\\mathbf{x}\\right)\\leq g\\left(\\mathbf{y}\\right)$ whenever $\\mathbf{x}\\leq \\mathbf{y}$. Monotone decreasing is defined similarly.\n\nFirst, consider the case of $a_{i,j}$, $b_{i}$, $c$ being functions of $t$ only. Define $v\\left(\\mathbf{x},t\\right)=u\\left(\\mathbf{x}-\\epsilon,t\\right)$ (where $\\epsilon \\in \\mathbb{R}^n$ with $\\epsilon > 0$)\nand note that\n$$\n\\mathcal{M}v=f\\left(\\mathbf{x}-\\epsilon,t\\right)\\text{ on }\\Omega.\n$$\nLet $w=u-v$ so that …",
+  "lean": "theorem main :\n    let u : ℝ × ℝ → ℝ := fun p => 10 + (1 - p.2) * Real.arctan p.1;\n    let f : ℝ × ℝ → ℝ := fun p => -Real.arctan p.1;\n    let c : ℝ × ℝ → ℝ := fun p =>\n      (-2 * Real.arctan p.1 + 2 * p.1 * (1 - p.2) / (1 + p.1 ^ 2) ^ 2) /\n        (10 + (1 - p.2) * Real.arctan p.1);\n    (∀ x t, 0 < t → t < 3 →\n      deriv (deriv (fun y => u (y, t))) x + c (x, t) * u (x, t)\n        - deriv (fun s => u (x, s)) t = f (x, t)) ∧\n    Monotone (fun x => u (x, 0)) ∧\n    (∀ t, 0 < t → t < 3 → Antitone (fun x => f (x, t))) ∧\n    ¬ Monotone (fun x => u (x, 2))",
+  "solution": {
+    "problem_id": "mo-135036",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204188",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:34.250067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:45Z"
+}

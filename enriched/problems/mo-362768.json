@@ -1,0 +1,37 @@
+{
+  "id": "mo-362768",
+  "title": "Are the symmetric groups integrable as Hopf algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362768",
+  "module": "OMAStatements.S_mo_362768",
+  "file": "statements/mo-362768.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group. For $g,h \\in G$, let $[g,h]=g^{-1}h^{-1}gh$ be a commutator. The normal subgroup $G' = \\langle [g,h] \\ | \\ g,h \\in G \\rangle$ is called the commutator subgroup or derived subgroup. \n\nAn integral of $G$ is a group $H$ such that $H'\\simeq G$. The problem of the existence of an integral was first mention by B.H. Neumann is this paper (1956). A group without integral is called non-integrable. The smallest non-integrable finite group is the symmetric group $S_3$; moreover $S_n$ is non-integrable $\\forall n \\ge 3$. \n\nHere are two recent references about integrals of groups: Filom-Miraftab (2017) and Araújo-Cameron-Casolo-Matucci (2019). \n\nThe commutator subgroup is the smallest normal subgroup for which the quotient is commutative. This notion was extended to semisimple Hopf algebra by Burciu (here, 2012) and studied by Cohen-Westreich (see for ex. here). It is called commutator subalgebra. It is the smallest normal left coideal subalgebra for which the quotient is commutative. Then let call a semisimple Hopf algebra integrable if it is isomorphic to the commutator subalgebra of a semisimple Hopf algebra. \n\nQuestion: Are the Hopf algebras $\\mathbb{C}S_n$ integrable? …",
+  "lean": "theorem main : ∀ (H : Type) [Group H], IsEmpty (commutator H ≃* Equiv.Perm (Fin 3))",
+  "solution": {
+    "problem_id": "mo-362768",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183203",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:28.55625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-345832",
+  "title": "A combinatorial question about encoding the subsets of logarithmic-bounded cardinality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345832",
+  "module": "OMAStatements.S_mo_345832",
+  "file": "statements/mo-345832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k \\in \\mathbb N - \\{0\\}$ and $f(n) = \\binom n 0 + \\binom n 1 + \\dotsc + \\binom n {\\log^k n}$.\n\nOur question is:\n\n$f(n) = o(2^{\\log^{k+1} \\ (n)})$ or $f(n) = \\Theta(2^{\\log^{k+1} \\ (n)})$, which one exactly holds?\n\n(where $\\log(n) = \\lceil \\log_2(n) \\rceil$ is a function from $\\mathbb N$ to $\\mathbb N$.)\n\n$\\ $ \n\nThis question arose when we intended to encode some sets as strings surjectively\n\nDenote $[n] = \\{0, 1, 2,\\dotsc n-1\\}$ and let $g(n) = \\Theta(2^{\\log^{k+1} \\ (n)})$ be a function from $\\mathbb N$ to $\\mathbb N$.\n\nWe wonder whether there is a surjection from $\\{S \\mid S\\subseteq [n] \\text{ and } |S|\\leq \\log^k(n)\\}$ to $\\{0,1\\}^{\\leq g(n)}$, where $\\{0,1\\}^{\\leq g(n)}$ is the set of binary strings of length no larger than $g(n)$\n\nIf $f(n) = o(2^{\\log^{k+1} \\ (n)})$, no such surjection exists.\n\nIf $f(n) = \\Theta(2^{\\log^{k+1} \\ (n)})$, we may choose a precise $g(n)$ to make the surjection possible.",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k →\n    Asymptotics.IsLittleO Filter.atTop (fun n : ℕ => (f k n : ℝ))\n        (fun n : ℕ => (2 : ℝ) ^ (Nat.clog 2 n ^ (k + 1))) ∧\n      ¬ Asymptotics.IsTheta Filter.atTop (fun n : ℕ => (f k n : ℝ))\n        (fun n : ℕ => (2 : ℝ) ^ (Nat.clog 2 n ^ (k + 1)))",
+  "solution": {
+    "problem_id": "mo-345832",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85972",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T01:40:09.282488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:34Z"
+}

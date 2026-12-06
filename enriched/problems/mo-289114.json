@@ -1,0 +1,37 @@
+{
+  "id": "mo-289114",
+  "title": "Finding short linear combinations in abelian groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289114",
+  "module": "OMAStatements.S_mo_289114",
+  "file": "statements/mo-289114.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289114.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a finitely generated abelian group. Assume we are given a presentation of $M$, that is\n\\begin{equation*}\nM = \\frac{\\bigoplus_{i=1}^r \\mathbf{Z}g_i}{\\sum_{j=1}^s \\mathbf{Z} r_j}\n\\end{equation*}\nwhere the $g_i$ are the generators and the $r_j$ are the relations.\n\nLet $x$ be an element of $M$, given as a linear combination of the generators. I want to express $x$ as a linear combination of the generators of the shortest length (EDIT : the length of a linear combination $\\sum_{i=1}^r \\lambda_i g_i$ is the number of nonzero $\\lambda_i$'s). Is there an efficient algorithm to do this?\n\nIf that helps, I know that $M$ is torsion free and that $x$ generates the kernel of a family of linear operators on $M$ (given explicitly in terms of the generators).\n\nMy motivation for asking comes from the theory of modular symbols. If $M$ denotes the space of modular symbols of weight 2 on $\\Gamma_0(N)$ and $x_E^\\pm$ is the modular symbol associated to an elliptic curve $E/\\mathbf{Q}$ of conductor $N$, I want to express $x_E^\\pm$ as a short linear combination of the Manin symbols $\\{g_i 0, g_i \\infty\\}$ with $g_i \\in \\Gamma_0(N) \\backslash \\mathrm{SL}_2(\\mathbf{Z})$.",
+  "lean": "theorem main : ∀ (q : ℕ) (T : Finset (Finset (Fin (3*q)))), (∀ t ∈ T, t.card = 3) →\n let G := T ∪ (univ.image (fun i : Fin (3*q) => ({i} : Finset _)))\n (∃ C ⊆ T, ∀ i : Fin (3*q), (C.filter (fun t => i ∈ t)).card = 1) ↔\n (∃ S ⊆ G, S.card ≤ q ∧ ∃ a : Finset (Fin (3*q)) → ℤ, ∀ i : Fin (3*q), (∑ t ∈ S, if i ∈ t then a t else 0) = 1)",
+  "solution": {
+    "problem_id": "mo-289114",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204196",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:29.027044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:36Z"
+}

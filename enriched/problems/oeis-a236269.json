@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a236269",
+  "title": "A236269: First differences of Stanley sequence S(0,4) (A005487).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A236269",
+  "module": "OMAStatements.S_oeis_a236269",
+  "file": "statements/oeis-a236269.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a236269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While there are conjectures about formulas for S(0,m), m=1,2,3,6,9... (see A093682), m=4 is the first case where the first differences look almost random.",
+  "lean": "theorem main : ¬ BddAbove (a '' Set.Ici 1)",
+  "solution": {
+    "problem_id": "oeis-a236269",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183138",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:34.581067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:43Z"
+}

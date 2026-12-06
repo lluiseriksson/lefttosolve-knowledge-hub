@@ -1,0 +1,36 @@
+{
+  "id": "mo-123085",
+  "title": "Relation between the eigenspace of a covariance matrix and eigenspace of correlation matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/123085",
+  "module": "OMAStatements.S_mo_123085",
+  "file": "statements/mo-123085.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123085.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was discussing applying Principal Component Analysis to a covariance matrix versus applying PCA to the corresponding correlation matrix with a collegue. This led me to think about the following question.\n\nGiven a covariance matrix $\\Sigma \\in \\mathbb{R}^{n\\times n}$ of random variables $X_1, \\ldots, X_n$. From this covariance matrix we can calculate the correlation matrix $R \\in \\mathbb{R}^{n\\times n}$ through $$R_{ij} = \\frac{\\Sigma_{ij}}{\\sigma_{X_i}\\sigma_{X_j}}$$ where $\\sigma_{X_i}$ is the standard deviation of $X_i$. \n\nWhat can we say about the eigenspace of $\\Sigma$ in terms of $R$? Is there any way to relate the eigenvectors of $\\Sigma$ to those of $R$?\n\nIf this is a trivial question then I apologize, a Google search hasn't given me any answers.",
+  "lean": "theorem main : ∀ (n : ℕ) (S R : Matrix (Fin n) (Fin n) ℝ)\n    (d : Fin n → ℝ), (∀ i, 0 < d i) → (∀ i, S i i = d i ^ 2) →\n    (∀ i j, R i j = S i j / (d i * d j)) →\n    ∀ (l : ℝ) (u : Fin n → ℝ),\n      (R *ᵥ (diagonal d *ᵥ u) = l • (diagonal d *ᵥ u)) ↔\n      (S *ᵥ u = l • (diagonal (fun i => d i ^ 2) *ᵥ u))",
+  "solution": {
+    "problem_id": "mo-123085",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204201",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:02Z"
+}

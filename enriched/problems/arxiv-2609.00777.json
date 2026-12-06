@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.00777",
+  "title": "Universal murmuration and Hecke augmentation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.00777",
+  "module": "OMAStatements.S_arxiv_2609_00777",
+  "file": "statements/arxiv-2609.00777.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.00777.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that root number weighted averages of unitary normalized coefficients at primes and prime powers sample the same leading profile when placed at the effective position $p^k/X$, where $X$ is the conductor scale.\n\nPrime coefficients of elliptic curves exhibit murmurations, statistical patterns that support the prediction of arithmetic labels. We conjecture that root number weighted averages of unitary normalized coefficients at primes and prime powers sample the same leading profile when placed at the effective position $p^k/X$, where $X$ is the conductor scale. For weight $2$ newforms of squarefree level in the level aspect, we prove this principle for every fixed $k$ under suitable short-window and growth conditions, extending Zubrilina's prime case and the square-case analysis of Kundu and Müller. Experiments with elliptic curve isogeny class representatives show that the resulting prime power features improve root number prediction and give a smaller gain in distinguishing ranks $0$ and $1$.",
+  "lean": "theorem main : ∀ {Ω ι J₂ J₃ : Type*} (T : Finset Ω) (X : Ω → ι → Cell)\n    (p₂ : J₂ → ι) (p₃ : J₃ → ι),\n    (∀ i, (observed T (fun ω => X ω i)).Nonempty) →\n    let Z₂ ω j := numericMap H₂ (X ω (p₂ j))\n    let Z₃ ω j := numericMap H₃ (X ω (p₃ j))\n    let base i := impute T fun ω => X ω i\n    let h₂ j := impute T fun ω => Z₂ ω j\n    let h₃ j := impute T fun ω => Z₃ ω j\n    (MeasurableSpace.comap (fun ω => (X ω, Z₂ ω, Z₃ ω)) inferInstance =\n      MeasurableSpace.comap X inferInstance) ∧\n    affineSpan (Set.range base ∪ Set.range h₂) =\n      affineSpan (Set.range base ∪ Set.range (fun j =>\n        impute T fun ω => numericMap (fun x => x ^ 2) (X ω (p₂ j)))) ∧\n    affineSpan (Set.range base ∪ Set.range h₃) =\n      affineSpan (Set.range base ∪ Set.range (fun j =>\n        impute T fun ω => numericMap (fun x => x ^ 3) (X ω (p₃ j)))) ∧\n    (∀ (C : ι ⊕ J₂ ⊕ J₃ → Ω → ℝ) (m s : ι ⊕ J₂ ⊕ J₃ → ℝ),\n      (∀ j, s j ≠ 0) →\n      affineSpan (Set.range (fun j ω => (C j ω - m j) / s j)) = affineSpan (Set.range C))",
+  "solution": {
+    "problem_id": "arxiv-2609.00777",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204171",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:34.775593+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:42Z"
+}

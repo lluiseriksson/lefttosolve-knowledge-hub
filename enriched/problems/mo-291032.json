@@ -1,0 +1,36 @@
+{
+  "id": "mo-291032",
+  "title": "What is a Hilbertian stack?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291032",
+  "module": "OMAStatements.S_mo_291032",
+  "file": "statements/mo-291032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In describing spectral decompositions of some $L^2$ spaces, Moeglin-Waldspurger (Spectral Decomposition and Eisenstein Series) keep using the term \"Hilbertian stack\" (e.g. the Corollary in V.3.14) but give no definition. What do they mean?",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MeasurableSpace X] (μ : Measure X)\n      (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n      [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]\n      (F : HilbertianField X H),\n    ∃ S : Submodule ℂ (Lp H 2 μ), IsClosed (S : Set (Lp H 2 μ)) ∧\n      (∀ f : Lp H 2 μ, f ∈ S ↔ ∀ᵐ x ∂μ, F.P x (f x) = f x) ∧\n      (∀ f g : S, inner ℂ f g = ∫ x, inner ℂ ((f : Lp H 2 μ) x) ((g : Lp H 2 μ) x) ∂μ)",
+  "solution": {
+    "problem_id": "mo-291032",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204198",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:32.126274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:50Z"
+}

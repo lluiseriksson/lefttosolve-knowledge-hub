@@ -1,0 +1,37 @@
+{
+  "id": "mo-416285",
+  "title": "Solutions of the vector field $D=A\\frac{\\partial}{\\partial X}+B\\frac{\\partial}{\\partial Y}$ with $A,B\\in k[[X,Y]]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416285",
+  "module": "OMAStatements.S_mo_416285",
+  "file": "statements/mo-416285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the article Reduction of Singularities of the Differential Equation $Ady=Bdx$ by Arno van den Essen.\n\nLet $A,B\\in k[[X,Y]]$ be formal power series and $D$ the vector field $A\\frac{\\partial}{\\partial X}+B\\frac{\\partial}{\\partial Y}$. In the paper, a solution of $D$ at $(0,0)$ is defined as a nonzero nonunit formal power series $F\\in k[[X,Y]]$ such that $DF \\equiv 0 \\mod F $ in $k[[X,Y]]$.\n\nMy aim is to describe explicitly all the solutions of $D$ at $(0,0)$ for some particular values of $A$ and $B$, let's say $A=X(Y+X^2)$ and $B=Y^2(1+Y)$ for instance. Are there any results in the litterature to tackle this problem? And in the general case, is it possible to describe the solution set? These questions weren't adressed in the aforementioned paper (unless I didn't understand it correctly).",
+  "lean": "theorem main : Solution X ∧ Solution Y ∧ Solution (X*Y)",
+  "solution": {
+    "problem_id": "mo-416285",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204182",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:29.858706+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:53Z"
+}

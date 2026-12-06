@@ -1,0 +1,36 @@
+{
+  "id": "mo-361217",
+  "title": "Balanced Gray codes for powers of 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361217",
+  "module": "OMAStatements.S_mo_361217",
+  "file": "statements/mo-361217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "All of the binary 4-bit cyclic balanced Gray code sequences can be formed from simple reversals, bit-permutations, and circular shifts of the one Wikipedia example:\n\n [code] \n\nIs this also true for 8 bits? If not, what is the multiplicity?\n\nI'd like to know the multiplicity for 256 bits also if that's easy.",
+  "lean": "theorem main : ∀ t t' : Fin 256 → Fin 8, IsBalancedCyclicGray t → IsBalancedCyclicGray t' →\n    Equivalent t t'",
+  "solution": {
+    "problem_id": "mo-361217",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204191",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:29.332753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:55Z"
+}

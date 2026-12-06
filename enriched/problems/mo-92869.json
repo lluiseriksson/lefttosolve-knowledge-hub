@@ -1,0 +1,37 @@
+{
+  "id": "mo-92869",
+  "title": "Quick tests for Self complementary vertex transitive graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/92869",
+  "module": "OMAStatements.S_mo_92869",
+  "file": "statements/mo-92869.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there any quick tests to determine if a graph is Self complementary vertex transitive? That is if the graph is self complementary vertex transitive the answer should be yes.",
+  "lean": "theorem main : ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v w, ∃ e : G ≃g G, e v = w) → Nonempty (G ≃g Gᶜ) →\n    (Fintype.card V = 0 ∨ Fintype.card V % 4 = 1) ∧\n    ∀ v, 2 * G.degree v + 1 = Fintype.card V",
+  "solution": {
+    "problem_id": "mo-92869",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202247",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T01:53:58.644367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:23Z"
+}

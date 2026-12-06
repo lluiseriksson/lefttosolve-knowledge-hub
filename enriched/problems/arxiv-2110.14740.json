@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2110.14740",
+  "title": "Knot theory and cluster algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2110.14740",
+  "module": "OMAStatements.S_arxiv_2110_14740",
+  "file": "statements/arxiv-2110.14740.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2110.14740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, we conjecture that the collection of the $T(i)$ forms a cluster in the cluster algebra whose quiver is isomorphic to the opposite of the initial quiver, and that the resulting cluster automorphism is of order two.\n\nWe establish a connection between knot theory and cluster algebras via representation theory. To every knot diagram (or link diagram), we associate a cluster algebra by constructing a quiver with potential. The rank of the cluster algebra is $2n$, where $n$ is the number of crossing points in the knot diagram. We then construct $2n$ indecomposable modules $T(i)$ over the Jacobian algebra of the quiver with potential. For each $T(i)$, we show that the submodule lattice is isomorphic to the corresponding lattice of Kauffman states. We then give a realization of the Alexander polynomial of the knot as a specialization of the $F$-polynomial of $T(i)$, for every $i$. Furthermore, we conjecture that the collection of the $T(i)$ forms a cluster in the cluster algebra whose quiver is isomorphic to the opposite of the initial quiver, and that the resulting cluster automorphism is of order two.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (ℓ : ℕ),\n    -- H_ℓ V_ℓ = J_ℓ and V_ℓ H_ℓ = J_{ℓ-1}\n    (H K ℓ * V K ℓ = Jb K (ℓ + 1) ∧ V K ℓ * H K ℓ = Jb K ℓ) ∧\n    -- case (i): M_δ = J_{ℓ-1}, M_γ = M_β = M_α = I_ℓ; composites at a, b, c, d\n    (let Mδ := Jb K ℓ\n     let Mγ := (1 : Matrix (Fin ℓ) (Fin ℓ) K)\n     let Mβ := (1 : Matrix (Fin ℓ) (Fin ℓ) K)\n     let Mα := (1 : Matrix (Fin ℓ) (Fin ℓ) K)\n     Mα * Mβ * Mγ * Mδ = Jb K ℓ ∧ Mβ * Mγ * Mδ * Mα = Jb K ℓ ∧\n       Mγ * Mδ * Mα * Mβ = Jb K ℓ ∧ Mδ * Mα * Mβ * Mγ = Jb K ℓ) ∧\n    -- case (ii): M_δ = V_ℓ, M_γ = M_β = I_ℓ, M_α = H_ℓ; composites at a, b, c, d\n    (let Mδ := V K ℓ\n     let Mγ := (1 : Matrix (Fin ℓ) (Fin ℓ) K)\n     let Mβ := (1 : Matrix (Fin ℓ) (Fin ℓ) K)\n     let Mα := H K ℓ\n     Mα * Mβ * Mγ * Mδ = Jb K (ℓ + 1) ∧ Mβ * Mγ * Mδ * Mα = Jb K ℓ ∧\n       Mγ * Mδ * Mα * Mβ = Jb K ℓ ∧ Mδ * Mα * Mβ * Mγ = Jb K ℓ) ∧\n    -- case (iii): M_δ = V_ℓ, M_γ = I_ℓ, M_β = H_ℓ, M_α = I_{ℓ+1}; composites at a, b, c, d\n    (let Mδ := V K ℓ\n     let Mγ := (1 : Matrix (Fin ℓ) (Fin ℓ) K)\n     let Mβ := H K ℓ\n     let Mα := (1 : Matrix (Fin (ℓ + 1)) (Fin (ℓ + 1)) K)\n     Mα * Mβ * Mγ * Mδ = Jb K (ℓ + 1) ∧ Mβ * Mγ * Mδ * Mα = Jb K (ℓ + 1) ∧\n       Mγ * Mδ * Mα * Mβ = Jb K ℓ ∧ Mδ * Mα * Mβ * Mγ = Jb K ℓ) ∧\n    -- case (iv): M_δ = V_ℓ, M_γ = H_ℓ, M_β = M_α = I_{ℓ+1}; composites at a, b, c, d\n    (let Mδ := V K ℓ\n     let Mγ := H K ℓ\n     let Mβ := (1 : Matrix (Fin (ℓ + 1)) (Fin (ℓ + 1)) K)\n     let Mα := (1 : Matrix (Fin (ℓ + 1)) (Fin (ℓ + 1)) K)\n     Mα * Mβ * Mγ * Mδ = Jb K (ℓ + 1) ∧ Mβ * Mγ * Mδ * Mα = Jb K (ℓ + 1) ∧\n       Mγ * Mδ * Mα * Mβ = Jb K (ℓ + 1) ∧ Mδ * Mα * Mβ * Mγ = Jb K ℓ)",
+  "solution": {
+    "problem_id": "arxiv-2110.14740",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183267",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:28.952212+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:59Z"
+}

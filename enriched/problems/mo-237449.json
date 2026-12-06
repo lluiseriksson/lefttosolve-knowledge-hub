@@ -1,0 +1,36 @@
+{
+  "id": "mo-237449",
+  "title": "When a ring is a polynomial ring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237449",
+  "module": "OMAStatements.S_mo_237449",
+  "file": "statements/mo-237449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper (2.11) the authors show that if $k^*$ is a separable algebraic extension of $k$ and $x_1,x_2, \\ldots, x_n$ are indeterminates over $k^*$ and a normal one dimensional ring $A$ with $k \\subset A \\subset k^*[x_1,x_2,\\ldots,x_n]$ then $A$ has the form $k'[t]$ where $k'$ is the algebraic closure of $k$ in $A$.\n\nThe above is a very strict sufficient condition to ensure the polynomial property. Is there a general answer to the question:\n\nQ. When a ring $R$ is a polynomial ring over a field?",
+  "lean": "theorem main : ¬ Nonempty (Polynomial ℂ ≃ₐ[ℂ] LaurentPolynomial ℂ)",
+  "solution": {
+    "problem_id": "mo-237449",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202183",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T01:46:31.126698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a060305",
+  "title": "A060305: Pisano periods for primes: period of Fibonacci numbers mod prime(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 25,
+  "points": 32,
+  "ref": "https://oeis.org/A060305",
+  "module": "OMAStatements.S_oeis_a060305",
+  "file": "statements/oeis-a060305.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a060305.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assuming Wall's conjecture (which is still open) allows one to calculate A001175(m) when m is a prime power since for any k >= 1: A001175(prime(n)^k) = a(n)*prime(n)^(k-1). For example: A001175(2^k) = 3*2^(k-1) = A007283(k-1).",
+  "lean": "theorem main :\n    WallConjecture →\n      ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → pisano (prime n ^ k) = a n * prime n ^ (k - 1)",
+  "solution": {
+    "problem_id": "oeis-a060305",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88009",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T05:56:22.81605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:08Z"
+}

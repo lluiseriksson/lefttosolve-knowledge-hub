@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.10259",
+  "title": "Dual-grid parameter choice method with application to image deblurring",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.10259",
+  "module": "OMAStatements.S_arxiv_2504_10259",
+  "file": "statements/arxiv-2504.10259.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.10259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The balance between them is tuned using a positive regularization parameter, whose automatic choice remains an open question in general.\n\nVariational regularization of ill-posed inverse problems is based on minimizing the sum of a data fidelity term and a regularization term. The balance between them is tuned using a positive regularization parameter, whose automatic choice remains an open question in general. A novel approach for parameter choice is introduced, based on the use of two slightly different computational models for the same inverse problem. Small parameter values should give two very different reconstructions due to amplification of noise. Large parameter values lead to two identical but trivial reconstructions. Optimal parameter is chosen between the extremes by matching image similarity of the two reconstructions with a pre-defined value. Efficacy of the new method is demonstrated with image deblurring using measured data and two different regularizers.",
+  "lean": "theorem main : ∀ (p f : ℝ × ℝ → ℝ) (s : ℝ × ℝ),\n    blur p f = blur (fun x => p (x - s)) (fun x => f (x + s))",
+  "solution": {
+    "problem_id": "arxiv-2504.10259",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204149",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:01Z"
+}

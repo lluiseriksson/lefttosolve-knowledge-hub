@@ -1,0 +1,37 @@
+{
+  "id": "mo-303308",
+  "title": "What is the generator of the heat semigroup on non-complete manifolds?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303308",
+  "module": "OMAStatements.S_mo_303308",
+  "file": "statements/mo-303308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $M$ is a complete Riemannian manifold, it possesses a unique self-adjoint positive operator $-\\Delta$ on $L^2(M)$. If $M$ is not complete, though, it is known that the Laplace-Beltrami operator $-\\Delta$ has several self-adjoint extensions in $L^2(M)$. Nevertheless, the heat kernel is uniquely defined (by the minimality property), regardless of whether $M$ is complete or not.\n\n If $M$ is not complete, what is the self-adjoint extension of $-\\Delta$ that corresponds to the heat kernel (i.e. what is the self-adjoint extension that generates the heat semigroup)? Is it the Friedrichs extension? If so, where can I find a proof of this?\n\nI would be satisfied with an answer to the following, simpler question: if $M$ is complete and $U \\subset M$ is an open subset with negligible complementary, and $h_U$ and $h_M$ their corresponding heat kernels, what is the relationship between $h_U$ and $h_M \\big| _U$? By minimality, $h_U \\le h_M \\big| _U$; I expect them to be equal, though, at least as integral operators on $L^2 (U) = L^2 (M)$ - but I do not know whether this is true or how to prove it, because I do not know what extension of $-\\Delta_U$ corresponds to $h_U$.",
+  "lean": "theorem main : volume Uᶜ = 0 ∧ ∀ k, Minimal k → ∀ t > 0, ∀ x < 0,\n (∫ y in Icc (1:ℝ) 2, k t x y) < ∫ y in Icc (1:ℝ) 2, free t x y",
+  "solution": {
+    "problem_id": "mo-303308",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204168",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:14:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:20:59Z"
+}

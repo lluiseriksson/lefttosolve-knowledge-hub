@@ -1,0 +1,36 @@
+{
+  "id": "mo-35397",
+  "title": "Infinite direct products and derived subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/35397",
+  "module": "OMAStatements.S_mo_35397",
+  "file": "statements/mo-35397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G_1, G_2, \\dots, G_n, \\dots$ are groups (I use countable sequences, though the question is also applicable for uncountable collections of groups). Suppose G is the unrestricted external direct product of the $G_i$s. What is the derived subgroup (commutator subgroup) of G?\n\nI get two things:\n\n• The derived subgroup of G contains the restricted direct product of the derived subgroups of the $G_i$s, i.e., the set of elements with finitely many nonzero coordinates where each coordinate is in the derived subgroup of the corresponding group.\n\n• The derived subgroup of G is contained in the unrestricted direct product of the derived subgroup of the $G_i$s, i.e., the set of elements where all coordinates are in the derived subgroups of their respective groups.\n\nA more precise characterization of the derived subgroup seems to be: the set of those elements for which there exists some finite number c (depending on the element) such that every coordinate can be expressed as a product of at most c commutators in its coordinate group $G_i$.\n\nIs this characterization correct? Also, under what conditions does the derived subgroup become either of the two extremes (the restricted direct …",
+  "lean": "theorem main : ∀ {ι : Type*} (G : ι → Type*) [∀ i, Group (G i)]\n    (x : (i : ι) → G i),\n    x ∈ commutator ((i : ι) → G i) ↔\n      ∃ c : ℕ, ∀ i, x i ∈ (commutatorSet (G i)) ^ c",
+  "solution": {
+    "problem_id": "mo-35397",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87829",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:35:00.067366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:21:12Z"
+}
