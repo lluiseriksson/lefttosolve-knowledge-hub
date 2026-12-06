@@ -1,0 +1,37 @@
+{
+  "id": "mo-324534",
+  "title": "Classification of algebras of finite global dimension via determinants of certain 0-1-matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/324534",
+  "module": "OMAStatements.S_mo_324534",
+  "file": "statements/mo-324534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I restrict to the elementary problem that is equivalent to give a classification when Morita-Nakayama algebras have finite global dimension (see the end of this post for some background).\n\nA Morita-Nakayama algebra is a tuple $(w,v)$, where $v$ is a non-zero $n$-vector with entries either 0 or 1 and $w$ is a natural number with $2 \\leq w \\leq n$.\nWe say that two such Morita-Nakayama algebras $(w_1,v_1)$ and $(w_2,v_2)$ are isomorphic in case $w_1=w_2$ and $v_1$ is a cyclic shift of $v_2$.\nThe size $r$ of $v$ is the number of non-zero entries of $v$ and let $x_i$ for $i=1,2,..,r$ be the position of the $i$-th non-zero entry in $v$. For example $[0,1,0,1]$ has size 2 and $x_1=2 , x_2=4$.\n\nLet $T=(w,v)$ be a Morita-Nakayama algebra. We associate 3 matrices to $T$.\nThe first $n \\times n$ matrix $A_T=(a_{i,j})$ is defined as follows:\nWe have $a_{i,j}=1$ for $j=i,i+1,...,i+w-1$ modulo $n$ and $a_{i,j}=0$ else.\n\nThe second $n \\times r$ matrix $B_T$ is defined as having as $l$-th column the 0-1-vector with a 1 in position $x_l$ and zeros else.\n\nThe third $r \\times n$ matrix $C_T=(c_{i,j})$ is defined by\n$c_{i,j}=1$, if $j=x_i+w-1$ modulo $n$ and $c_{i,j}=0$ else.\n\nThe Cartan matrix $M_T$ …",
+  "lean": "theorem main :\n    ∀ n w : ℕ, 2 ≤ w → w ≤ n → 1 < Nat.gcd n w → (cyclicBand n w).det = 0",
+  "solution": {
+    "problem_id": "mo-324534",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207538",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:55:02Z"
+}

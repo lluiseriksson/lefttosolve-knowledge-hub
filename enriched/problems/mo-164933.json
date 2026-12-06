@@ -1,0 +1,36 @@
+{
+  "id": "mo-164933",
+  "title": "Regression with correlation structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/164933",
+  "module": "OMAStatements.S_mo_164933",
+  "file": "statements/mo-164933.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164933.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a theoretical question about regression models. \nLet's say I measured multiple responses from $n$ subjects and these responses are correlated with each other. For example, let's say I measured heart rate and body temperature from $n$ individuals with the following categorical factors: sex (male/female) and age (young/adult).\n\nIt's quite possible that heart rate and body temperature are correlated to some extent in any individual.\n\nIgnoring the correlation between heart rate and body temperature I'll model each response independently as:\n\n$y_{heart\\_rate} = X\\beta_{heart\\_rate} + \\epsilon_{heart\\_rate}$\n\n$y_{body\\_temperature} = X\\beta_{body\\_temperature} + \\epsilon_{body\\_temperature}$\n\nwhere $X$ is identical for the two models and is of dimensions $n \\times 2$, and:\n\n$\\epsilon_{heart\\_rate} \\sim N(0,\\sigma^2_{heart\\_rate})$\n\n$\\epsilon_{body\\_temperature} \\sim N(0,\\sigma^2_{body\\_temperature})$\n\nIf I do want to take the correlation into account I would define $X^*$ as a block diagonal matrix of $X$'s. I.e., \n$X^* =\n\\left( \\begin{array}{cc}\nX & 0 \\\\\n0 & X \\\\\n\\end{array} \\right)$\n\nand $\\epsilon^* \\sim N_2(0,\\left( \\begin{array}{cc}\n\\sigma^2_{heart\\_rate} & \\rho \\\\\n\\rho & …",
+  "lean": "theorem main :\n    ∀ (n p : ℕ) (X : Matrix (Fin n) (Fin p) ℝ) (S : Matrix (Fin 2) (Fin 2) ℝ)\n      (y : Fin 2 × Fin n → ℝ),\n      IsUnit (Xᵀ * X).det →\n      IsUnit S.det →\n      (∀ (k : Fin 2) (j : Fin p),\n        glsEstimate X S y (k, j) = olsEstimate X (fun i => y (k, i)) j) ∧\n      (∀ (k : Fin 2) (j₁ j₂ : Fin p),\n        glsCov X S (k, j₁) (k, j₂) = S k k * (Xᵀ * X)⁻¹ j₁ j₂)",
+  "solution": {
+    "problem_id": "mo-164933",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207520",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:55:04Z"
+}

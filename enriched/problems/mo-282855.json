@@ -1,0 +1,36 @@
+{
+  "id": "mo-282855",
+  "title": "Katetov ordering on ideals on $\\omega$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282855",
+  "module": "OMAStatements.S_mo_282855",
+  "file": "statements/mo-282855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a nonempty set ${\\cal I}\\subseteq {\\cal P}(\\omega)$ is a (set) ideal if\n\n• $B\\in{\\cal I}$ and $A\\subseteq B$ imply $A\\in{\\cal I}$, and\n\n• $A,B \\in {\\cal I}$ implies $A\\cup B\\in {\\cal I}$.\n\nBy $\\text{Id}(\\omega)$ we denote the set of all ideals on $\\omega$. The Katetov ordering on $\\text{Id}(\\omega)$ is defined by $${\\cal I} \\leq_K {\\cal J} :\\Leftrightarrow (\\exists f:\\omega\\to\\omega)(\\forall I\\in{\\cal I}) f^{-1}(I)\\in J .$$\n\nIt is easy to see that $\\leq_K$ is reflexive and transitive, but not anti-symmetric. Set ${\\cal I}\\simeq_K {\\cal J}$ if ${\\cal I}\\leq_K{\\cal J}$ and ${\\cal J}\\leq_K{\\cal I}$.\n\nQuestions.\n\n1) What are the cardinalities of the equivalence classes $[{\\cal I}]_{\\simeq_K}$ for ${\\cal I}\\in\\text{Id}(\\omega)$?\n\n2) What is the cardinality of the poset $\\text{Id}(\\omega)/\\simeq_K$?",
+  "lean": "theorem main : ∀ I : NatIdeal,\n    (I = ⊤ → Cardinal.mk (katetovClass I) = 1) ∧\n    (I ≠ ⊤ → Cardinal.mk (katetovClass I) = 2 ^ Cardinal.continuum)",
+  "solution": {
+    "problem_id": "mo-282855",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89803",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:44:11.656333+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:50Z"
+}

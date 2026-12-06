@@ -1,0 +1,36 @@
+{
+  "id": "mo-361212",
+  "title": "Lorentzian manifolds of negative spacelike sectional curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361212",
+  "module": "OMAStatements.S_mo_361212",
+  "file": "statements/mo-361212.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361212.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(M,g)$ is a simply connected Lorentzian manifold of signature $(-,+,\\ldots,+)$ and such that the sectional curvature of any space-like surface is non-positive. Is it true that there are no conjugate points or cut points along space-like geodesics?",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℝ, ContDiff ℝ ⊤ f → (∀ t, 0 < f t) →\n    SimplyConnectedSpace (ℝ × ℝ) → NonpositiveSpacelike f →\n    ∀ t x : ℝ → ℝ, SpacelikeGeodesic f t x →\n    ∀ a b : ℝ, a < b → ¬ ∃ A B : ℝ → ℝ, Jacobi f t x A B ∧\n      (A a, B a) = 0 ∧ (A b, B b) = 0 ∧\n      ∃ s ∈ Set.Ioo a b, (A s, B s) ≠ 0",
+  "solution": {
+    "problem_id": "mo-361212",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206428",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:28.583225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:55Z"
+}

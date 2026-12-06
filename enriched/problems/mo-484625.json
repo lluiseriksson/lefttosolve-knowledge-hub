@@ -1,0 +1,37 @@
+{
+  "id": "mo-484625",
+  "title": "For graphs - is there tensor category such that invertible objects correspond to Jacobian/sandpile group of a graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484625",
+  "module": "OMAStatements.S_mo_484625",
+  "file": "statements/mo-484625.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Categorical definition of the Picard group - is just group of invertible objects in tensor category. For example line bundles on manifolds - since they are 1 dimensional can be inverted.\n\nThere is definition of Jacobian/Picard (\"Sandpile\", \"Critical group\") of the graph which has been attracted quite an attention recent years (see e.g. links here). It is defined as cokernel of the Laplacian and it should be thought as a kind of tropical limit of Jacobian of curves when curves degenerate to graphs.\n\nQuestion 1: Can one attach some category (over Z) to graph such that its Picard group would be related to that Jacobian/Picard/Sanpile group ?\n(May be get just p-torsion in that way ? If general case is difficult ).\n\nQuestion 2: If we look on a graph as quiver (with e.g. bidirected edges) and will consider category \"quiver representations\" but over Z (e.g. Z-modules). Will that category have something to do with the question above ?",
+  "lean": "theorem main : ∀ (n : ℕ) (edges : Fin n → Fin n → ℕ),\n    (∀ v w, edges v w = edges w v) →\n    HasPicardPresentation (Fin n → ℤ) (principal edges) ∧\n    HasPicardPresentation (degreeZero n) ((principal edges).comap (degreeZero n).subtype)",
+  "solution": {
+    "problem_id": "mo-484625",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90021",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:24:51.90917+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:37Z"
+}

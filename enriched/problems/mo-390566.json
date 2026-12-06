@@ -1,0 +1,36 @@
+{
+  "id": "mo-390566",
+  "title": "When representations of reductive Lie group in a Banach space and in its Garding space have the same length?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/390566",
+  "module": "OMAStatements.S_mo_390566",
+  "file": "statements/mo-390566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a real reductive Lie group (e.g. $G=\\operatorname{GL}(n,\\mathbb{R})$). Let $\\rho$ be a continuous representation of $G$ in a Banach space $V$. Let $V^\\infty\\subset V$ be the subspace of smooth vectors equipped with the Garding topology. Let $\\rho^\\infty$ be the natural representation of $G$ in $V^\\infty$.\n\nUnder what precise technical conditions the representations $\\rho$ and $\\rho^\\infty$ have the same length?\n\nAs far as I understand this situation is rather typical in the theory.\n\nA reference would be very helpful.",
+  "lean": "theorem main :\n    ∀ {G E V S : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      [ChartedSpace E G] [IsManifold (𝓘(ℝ, E)) ∞ G]\n      [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]\n      [AddCommGroup S] [Module ℝ S] [TopologicalSpace S],\n    ∀ (r : G →* (V →ₗ[ℝ] V)) (s : G →* (S →ₗ[ℝ] S))\n      (j : S →ₗ[ℝ] V),\n    Function.Injective j → Continuous j →\n    Continuous (fun p : G × V => r p.1 p.2) →\n    (∀ g x, j (s g x) = r g (j x)) →\n    (∀ v, v ∈ Set.range j ↔ ContMDiff (𝓘(ℝ, E)) (𝓘(ℝ, V)) ∞ (fun g => r g v)) →\n    ∀ (A : ℕ → V →ₗ[ℝ] S), (∀ n, Continuous (A n)) →\n    (∀ v, Filter.Tendsto (fun n => j (A n v)) Filter.atTop (𝓝 v)) →\n    (∀ x, Filter.Tendsto (fun n => A n (j x)) Filter.atTop (𝓝 x)) →\n    (∀ n v, j (A n v) ∈ closure (↑(Submodule.span ℝ (Set.range (fun g => r g v))) : Set V)) →\n    (∀ n x, A n (j x) ∈ closure (↑(Submodule.span ℝ (Set.range (fun g => s g x))) : Set S)) →\n    topLength (P := ClosedInv r) = topLength (P := ClosedInv s)",
+  "solution": {
+    "problem_id": "mo-390566",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205924",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:37Z"
+}

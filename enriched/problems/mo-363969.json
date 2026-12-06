@@ -1,0 +1,37 @@
+{
+  "id": "mo-363969",
+  "title": "Ihara zeta function and closed paths and trails",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363969",
+  "module": "OMAStatements.S_mo_363969",
+  "file": "statements/mo-363969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be a finite graph. There seem to be two definitions of closed path in the literature. In one, a closed path is just a walk whose starting vertex is the same as the ending vertex. (Let us call that a closed walk.) In the other one, which we will follow, a closed path is a closed walk visiting vertices $v_0, v_1,\\dotsc,v_k=v_0$ with all $v_i$ distinct (except perhaps $v_k=v_0$.) Let us follow the second definition.\nA closed trail is a closed walk that does not repeat edges.\n\nA closed geodesic is a closed walk without backtracking or tails, i.e., $v_i\\ne v_{i+2 \\mod k}$ for all $i$, where $k$ is the length of the path, just as above. A closed geodesic is said to be prime if it is not equal to another closed geodesic repeated $d\\geq 2$ times.\n\nThe Ihara zeta function is defined to be\n$$\\zeta_\\Gamma(z) = \\prod_{[P]} (1- z^{|[P]|})^{-1},$$\nwhere $[P]$ runs over all prime closed geodesics. Here $|[P]|$ is the length of $P$.\n\nIs it possible to write $\\zeta_\\Gamma(z)$ as a product over (some) closed paths of given lengths (following the second definition)? Is it possible\nto write it as a product over closed trails?",
+  "lean": "theorem main :\n    let adjacent (i j : Fin 5) :=\n      (i ≠ j) ∧ ((i ≤ 2 ∧ j ≤ 2) ∨ ((i = 0 ∨ 3 ≤ i) ∧ (j = 0 ∨ 3 ≤ j)))\n    let Word := Σ n : ℕ, Fin (n + 1) → Fin 5\n    let cyc (w : Word) (i : ℕ) := w.2 ⟨i % (w.1 + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩\n    let prime (w : Word) :=\n      (∀ i : Fin (w.1 + 1), adjacent (cyc w i) (cyc w (i + 1))) ∧\n      (∀ i : Fin (w.1 + 1), cyc w i ≠ cyc w (i + 2)) ∧\n      ∀ d : Fin (w.1 + 1), 0 < d.val → d.val ∣ w.1 + 1 →\n        ∃ i : Fin (w.1 + 1), cyc w i ≠ cyc w (i + d.val)\n    let trail (w : Word) :=\n      Function.Injective fun i : Fin (w.1 + 1) => s(cyc w i, cyc w (i + 1))\n    ∃ p : Word, prime p ∧ ¬ trail p ∧\n      ∀ (S : Finset Word), (∀ w ∈ S, prime w ∧ trail w) →\n        ∀ z : ℝ, 0 < z → z < 1 →\n          (∏ w ∈ S, (1 - z ^ (w.1 + 1))⁻¹) <\n            ∏ w ∈ insert p S, (1 - z ^ (w.1 + 1))⁻¹",
+  "solution": {
+    "problem_id": "mo-363969",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207562",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:48Z"
+}

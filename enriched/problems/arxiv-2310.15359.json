@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.15359",
+  "title": "Optimal scenario for road evacuation in an urban environment",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.15359",
+  "module": "OMAStatements.S_arxiv_2310_15359",
+  "file": "statements/arxiv-2310.15359.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.15359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose an open source code implementing this approach in the Julia language.\n\nHow to free a road from vehicle traffic as efficiently as possible and in a given time, in order to allow for example the passage of emergency vehicles? We are interested in this question which we reformulate as an optimal control problem. We consider a macroscopic road traffic model on networks, semi-discretized in space and decide to give ourselves the possibility to control the flow at junctions. Our target is to smooth the traffic along a given path within a fixed time. A parsimony constraint is imposed on the controls, in order to ensure that the optimal strategies are feasible in practice. We perform an analysis of the resulting optimal control problem, proving the existence of an optimal control and deriving optimality conditions, which we rewrite as a single functional equation. We then use this formulation to derive a new mixed algorithm interpreting it as a mix between two methods: a descent method combined with a fixed point method allowing global perturbations. We verify with numerical experiments the efficiency of this method on examples of graphs, first simple, then more complex. We highlight the efficiency of our approach by comparing it to standard methods. We propose an open source code implementing this approach in the Julia language.",
+  "lean": "theorem main : ∀ {R : Type*} [Fintype R] [DecidableEq R]\n    (n : ℕ) (ν : ℝ) (hν : 0 < ν) (u : R → ℕ → ℝ) (r₀ : R)\n    (k : ℕ) (hk : k ≤ n),\n    HasDerivAt\n      (fun t ↦ totalVariation n ν (fun r j ↦ u r j + if r = r₀ ∧ j = k then t else 0))\n      ((if 0 < k then smoothSlope ν (u r₀ k - u r₀ (k - 1)) else 0) -\n        (if k < n then smoothSlope ν (u r₀ (k + 1) - u r₀ k) else 0)) 0",
+  "solution": {
+    "problem_id": "arxiv-2310.15359",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206174",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.612359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:59Z"
+}

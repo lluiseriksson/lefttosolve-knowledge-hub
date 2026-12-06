@@ -1,0 +1,37 @@
+{
+  "id": "mo-290624",
+  "title": "Min/max row-sum distribution of a symmetric matrix of uniform random variables over $[0,1]$ and fixed $1$s along diagonal and scattered $1$s",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290624",
+  "module": "OMAStatements.S_mo_290624",
+  "file": "statements/mo-290624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a $n\\times n$ symmetric random matrix such that\n\n • all diagonal elements are all fixed as $0$. \n\n • randomly select $k$ distinct cells in the upper triangle (excluding the diagonal), and then fix them as $1$. The elements in the lower triangle are set accordingly. Of course $k\\le \\frac{n^2-n}{2}$.\n\n • all other elements are independent uniform random variables over $[0,1]$.\n\nThe question is \n\n Any known result for the distribution of the minimum/maximum row sum?\n\nIt is easier to just look at one row. Let $c$ be the number of chosen cells to be fixed as $1$, then its distribution is $\\frac{{\\left( {\\begin{array}{*{20}{c}}\n {n - 1} \\\\ \n c \n\\end{array}} \\right)\\left( {\\begin{array}{*{20}{c}}\n {\\frac{{{n^2} - n}}{2} - (n - 1)} \\\\ \n {k - c} \n\\end{array}} \\right)}}{{\\left( {\\begin{array}{*{20}{c}}\n {\\frac{{{n^2} - n}}{2}} \\\\ \n k \n\\end{array}} \\right)}}$, which equals the probability of $c$ chosen cells in the first row. The sum of the remaining $n-1-c$ cells are i.i.d. uniform, and their sum is Irwin–Hall distribution. \n\nHowever, I have trouble to find the distribution for min/max row sum, as the row sums are not even independent.\n\nA related question is Bound for largest …",
+  "lean": "theorem main :\n    ∀ (p q k : ℕ), 0 < 2*p+q → k ≤ (edges p q).card → ∀ (upper : Bool) (t : ℝ),\n      average (p:=p) (q:=q) k (fun H y =>\n        Measure.pi (fun _ : Fin p => uniform01) {x | ∀ v, passes upper t (rowSum H y x v)}) =\n      average k (fun H y =>\n        if ∀ j : Fin q, passes upper t (otherSum H y (.inr (.inr j))) then\n          ∏ j : Fin p, factor upper (decide (paired j ∈ H)) t\n            (otherSum H y (.inl j)) (otherSum H y (.inr (.inl j)))\n        else 0)",
+  "solution": {
+    "problem_id": "mo-290624",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205301",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:38Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-474866",
+  "title": "Bounding norms of symplectic matrix factorisations and non-separable Hamiltonian flows",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474866",
+  "module": "OMAStatements.S_mo_474866",
+  "file": "statements/mo-474866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem setup: Let $e^{hJM}$ be the time-$h$ flow corresponding to the ODE $\\dot{x} = JMx$, with $M = \\left(\\begin{array}{cc}\n A & C\\\\\n C^T & B\\\\\n \\end{array}\\right)$ symmetric positive definite with $C\\ne0$, and $J = \\left(\\begin{array}{cc}\n 0 & -I\\\\\n I & 0\\\\\n \\end{array}\\right)$ the canonical symplectic matrix. Let $P_i=\\left(\\begin{array}{cc}\n A_i & 0\\\\\n 0 & 0\\\\\n \\end{array}\\right)$ and $Q_i=\\left(\\begin{array}{cc}\n 0 & 0\\\\\n 0 & B_i\\\\\n \\end{array}\\right)$ that may depend on $h$. The matrices $A,B,C,A_i,B_i\\in\\mathbb{R}^{n\\times n}$ are symmetric and square.\n\nQuestion: If $e^{hJM}$ can be expressed as a product of these \"shear\" maps, i.e.,\n$$e^{hJM} = \\prod_{i=1}^k e^{hJP_i}e^{hJQ_i}$$\nfor some $k$ then can you bound the norms $\\|JP_i\\|$ and $\\|JQ_i\\|$ from below by some value that may depend on $h$?\n\nComments:\n\n• Due to Lemma 1 in [2], there always exists a factorisation of the above form for $k=2$, if $A$ is non-singular. I.e., There always exists some $P_1, P_2, Q_1, Q_2$ s.t. $e^{hJM} = e^{hJP_1}e^{hJQ_1}e^{hJP_2}e^{hJQ_2}$.\n\n• It would be enough to prove this for the $n=1$ case (i.e., 2D symplectic matrices)\n\n• If $\\|P_0\\|+\\|Q_0\\|\\le \\ln{2}$ then the BCH formula for …",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n] (A B C : Coeff n) (h : ℝ)\n    (_hC : C.val ≠ 0) (_hM : (fromBlocks A.val C.val C.val.transpose B.val).PosDef)\n    (L : List (Pair n))\n    (hf : word h L = NormedSpace.exp (h • ((fromBlocks 0 (-1) 1 0 : Big n) *\n      fromBlocks A.val C.val C.val.transpose B.val))),\n    ∀ ε : ℝ, 0 < ε → ∃ K : List (Pair n),\n      word h K = NormedSpace.exp (h • ((fromBlocks 0 (-1) 1 0 : Big n) *\n        fromBlocks A.val C.val C.val.transpose B.val)) ∧\n      ∀ p ∈ K, ‖lower p.1‖ < ε ∧ ‖upper p.2‖ < ε",
+  "solution": {
+    "problem_id": "mo-474866",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207615",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:44Z"
+}

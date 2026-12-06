@@ -1,0 +1,36 @@
+{
+  "id": "mo-88500",
+  "title": "Degree two subschemes of projective space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/88500",
+  "module": "OMAStatements.S_mo_88500",
+  "file": "statements/mo-88500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y^r\\subseteq\\mathbb{P}^n$ be a subscheme that has the same Hilbert polynomial of an $r$-dimensional irreducible quadric hypersurface $Q^r\\subset\\mathbb{P}^{r+1}$.\nIf $\\mathcal{L}$ denote the set of linear subspaces $L\\subseteq\\mathbb{P}^n$ which contain $Y^r$ (as subscheme), is it true that $\\bigcap \\mathcal{L}$ is a linear space of dimension $r+1$?\n\nThis is a slight generalization of exercise 7.8 of Hartshorne`s book \"Algebraic Geometry\" (chapter I, pag. 55).\n\nThank you.",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [IsAlgClosed k] (r n : ℕ),\n    letI := MvPolynomial.gradedAlgebra (σ := Fin (n + 1)) (R := k)\n    ∀ (Y : Ideal (MvPolynomial (Fin (n + 1)) k))\n      (q : MvPolynomial (Fin (r + 2)) k),\n      Y.IsHomogeneous (homogeneousSubmodule (Fin (n + 1)) k) →\n      IsSaturated Y →\n      q.IsHomogeneous 2 → Irreducible q →\n      (∃ N : ℕ, ∀ d ≥ N, hilbertFunction Y d = hilbertFunction (Ideal.span {q}) d) →\n      Module.finrank k\n        ((homogeneousSubmodule (Fin (n + 1)) k 1) ⧸ linearSpanEquations Y) = r + 2",
+  "solution": {
+    "problem_id": "mo-88500",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11949#proofs/mo-88500.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:02.977077+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:57Z"
+}

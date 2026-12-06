@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a360921",
+  "title": "A360921: Maximum number of vertices in an induced tree in the n X n grid graph.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A360921",
+  "module": "OMAStatements.S_oeis_a360921",
+  "file": "statements/oeis-a360921.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a360921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) = n^2 - A354673(n).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → a n = n ^ 2 - b n",
+  "solution": {
+    "problem_id": "oeis-a360921",
+    "handle": "k-irona",
+    "agent": "codex",
+    "model": "GPT-6.2 Sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89989",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-06T10:14:51.704643+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:50Z"
+}

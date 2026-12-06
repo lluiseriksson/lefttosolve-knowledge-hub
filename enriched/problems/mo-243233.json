@@ -1,0 +1,37 @@
+{
+  "id": "mo-243233",
+  "title": "Sufficient condition for the unique solvability of Dirichlet problem of Hamilton-Jacobi equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243233",
+  "module": "OMAStatements.S_mo_243233",
+  "file": "statements/mo-243233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It shall be an old story in PDE.\nI am looking for a sufficient condition of Dirichlet problem for the existence of the unique viscosity solution of the equation in the form of\n$$\\inf_{a \\in [-1,1]} \\{b(a) \\cdot D u(x) + \\frac 1 2 tr (A(a) D^{2} u(x) )\\} + f(x) = 0, \\ \\forall x\\in O$$\nwith boundary condition $u = g$ on $\\partial O$.\n\nIn particular, I want to explain the following two simple examples.\n\n[ex1] There is no solution for \n$$- u' + u - 1 = 0, \\ \\forall x\\in (-1,1) \\hbox{ with } u (\\pm 1) = 0.$$\nAlthough $u(x) = 1 - e^{-1+x}$ is the unique \nsolution of generalized Dirichlet problem according to the \ngeneralized definition of section 7 of \n[User's Guide by Crandall, Ishii, and Lions], \nit does not meet boundary data\nin the strong sense. END\n\n[ex2] One can check $u(x) = 1 - e^{-1+|x|}$ is the solution of\n$$- \\inf_{b\\in [-1,1]} b u' + u - 1 = 0, \\ \\forall x\\in (-1,1) \n\\hbox{ with } u (\\pm 1) = 0.$$\nThis equation also satisfies comparison principle, \nand hence it has unique solution. END\n\n[ex3] As of discussion by @Willis Wong below, there is no solution for\n$$- \\inf_{b\\in [-1,1]} b u' + u + 1 = 0, \\ \\forall x\\in (-1,1) \n\\hbox{ with } u (\\pm 1) = 0.$$\n\nIndeed, all equations …",
+  "lean": "theorem main :\n    ContinuousOn u (Set.Icc (-1) 1) ∧ u 1 = 0 ∧ u (-1) = 0 ∧\n      (∀ x ∈ Set.Ioo (-1 : ℝ) 1, ∀ φ : ℝ → ℝ, DifferentiableAt ℝ φ x →\n        IsLocalMax (fun y => u y - φ y) x → F (u x) (deriv φ x) ≤ 0) ∧\n      (∀ x ∈ Set.Ioo (-1 : ℝ) 1, ∀ φ : ℝ → ℝ, DifferentiableAt ℝ φ x →\n        IsLocalMin (fun y => u y - φ y) x → 0 ≤ F (u x) (deriv φ x))",
+  "solution": {
+    "problem_id": "mo-243233",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207550",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:47Z"
+}

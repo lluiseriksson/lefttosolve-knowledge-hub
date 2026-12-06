@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.03310",
+  "title": "Pseudo-Holomorphic Hamiltonian Systems and Kähler Duality of Complex Coadjoint Orbits",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.03310",
+  "module": "OMAStatements.S_arxiv_2502_03310",
+  "file": "statements/arxiv-2502.03310.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.03310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Precisely speaking, we conjecture that double cotangent bundles naturally exhibit Kähler duality and that this Kähler duality transfers via reduction to complex coadjoint orbits.\n\nThis thesis is split up into two parts: The first one concerns (pseudo)-holomorphic Hamiltonian systems, while the second part is about Kähler structures of complex coadjoint orbits. We begin the first part by investigating basic properties of holomorphic Hamiltonian systems (HHSs) like maximal holomorphic trajectories and holomorphic Hamiltonian foliations. Afterwards, we use these notions to combine HHSs with two structures frequently studied in geometry, namely Lefschetz and almost toric fibrations, leading us to the notion of a holomorphic symplectic Lefschetz fibration. Following this examination, we formulate action functionals for HHSs. These action functionals are well-suited to find periodic orbits. However, it turns out that HHSs rarely exhibit periodic orbits. One possible obstruction for a HHS to possess periodic orbits is the integrability of the underlying complex structure. To circumvent this obstruction, we introduce the notion of pseudo-holomorphic Hamiltonian systems (PHHSs) which allow us to describe classical mechanics on almost complex manifolds. We show that PHHSs satisfy almost the same properties as HHSs. In the second part, we …",
+  "lean": "theorem main : ∀ {G : Type*} [Group G] (σ : G →* G) (hσ : Function.Involutive σ) (H : Subgroup G)\n    (hH : ∀ g ∈ H, σ g ∈ H),\n    ∃ descend : G ⧸ H → G ⧸ H,\n      ∃ includeFixed : fixedSubgroup σ ⧸ H.comap (fixedSubgroup σ).subtype → G ⧸ H,\n        (∀ g : G, descend (QuotientGroup.mk g) = QuotientGroup.mk (σ g)) ∧\n        Function.Involutive descend ∧\n        (∀ g : fixedSubgroup σ, includeFixed (QuotientGroup.mk g) =\n          QuotientGroup.mk (g : G)) ∧\n        Function.Injective includeFixed ∧\n        (Set.range includeFixed = {q | descend q = q} ↔\n          coboundary σ '' (H : Set G) = (H : Set G) ∩ Set.range (coboundary σ))",
+  "solution": {
+    "problem_id": "arxiv-2502.03310",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19506#proofs/arxiv-2502.03310.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:32.45538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:55Z"
+}

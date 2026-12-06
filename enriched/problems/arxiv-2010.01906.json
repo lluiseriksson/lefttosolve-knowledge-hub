@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.01906",
+  "title": "The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.01906",
+  "module": "OMAStatements.S_arxiv_2010_01906",
+  "file": "statements/arxiv-2010.01906.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.01906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a version of the categorical geometric Langlands conjecture that makes sense for any constructible sheaf theory (such as l-adic sheaves). We formulate a conjecture that makes precise the connection between the category of automorphic sheaves and the space of automorphic functions.\n\nWe define a new geometric object--the stack of local systems with restricted variation. We formulate a version of the categorical geometric Langlands conjecture that makes sense for any constructible sheaf theory (such as l-adic sheaves). We formulate a conjecture that makes precise the connection between the category of automorphic sheaves and the space of automorphic functions.",
+  "lean": "theorem main : ∀ {K L M W : Type*} [Field K] [LieRing L] [LieAlgebra K L]\n    [AddCommGroup M] [Module K M] [AddCommGroup W] [Module K W] [FiniteDimensional K W]\n    (e : L ≃ₗ[K] M × W) (A Ass : L) (D Dss : Module.End K M) (S N : Module.End K W),\n    (∀ x : L, e ⁅A, x⁆ = (D (e x).1, (S + N) (e x).2)) →\n    (∀ x : L, e ⁅Ass, x⁆ = (Dss (e x).1, S (e x).2)) →\n    Commute N S → IsNilpotent N →\n      (centralizerInLevi e A ↔ IsUnit (S + N)) ∧\n      (IsUnit (S + N) ↔ IsUnit S) ∧\n      (IsUnit S ↔ centralizerInLevi e Ass)",
+  "solution": {
+    "problem_id": "arxiv-2010.01906",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19885#proofs/arxiv-2010.01906.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:28:01.323924+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:55Z"
+}

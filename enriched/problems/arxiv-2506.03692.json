@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.03692",
+  "title": "An Efficient and Globally Optimal Algorithm for Nonconvex QCQP with One Equality Constraint",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.03692",
+  "module": "OMAStatements.S_arxiv_2506_03692",
+  "file": "statements/arxiv-2506.03692.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.03692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the development of a high-quality and efficient solution remains an open problem in the existing literature.\n\nIn this paper, we concentrate on a particular category of quadratically constrained quadratic programming (QCQP): nonconvex QCQP with one equality constraint. This type of QCQP problem optimizes a quadratic objective under a fixed second-order cost and has various engineering applications. It often serves as a subproblem in an iterative algorithm framework. However, the development of a high-quality and efficient solution remains an open problem in the existing literature. Traditionally, the Semidefinite Relaxation (SDR) technique is applied for an optimal solution with a prohibitively high order of time complexity. To improve computational efficiency, we propose a fast and non-iterative algorithm to reach a globally optimal solution. This algorithm consists of two consecutive stages: Simultaneous Diagonalization (SD) and Bisection Search (BS). The SD stage decouples the original problem through an affine mapping and the BS stage finds the optimal Lagrange multiplier by solving an equation induced from first- and second-order Karush-Kuhn-Tucker (KKT) conditions. In addition, we enrich the proposed algorithm with further extensions on the problem structure, namely, rank-deficient parameter, indefiniteness, …",
+  "lean": "theorem main : ∀ (ι : Type) [Fintype ι] [DecidableEq ι]\n    (T : (Matrix ι ι ℝ)ˣ) (a b₀ b₁ : ι → ℝ) (c₀ c₁ : ℝ)\n    (A₀ A₁ : Matrix ι ι ℝ),\n    A₀ = (T : Matrix ι ι ℝ) * diagonal a * (T : Matrix ι ι ℝ)ᵀ →\n    A₁ = (T : Matrix ι ι ℝ) * (T : Matrix ι ι ℝ)ᵀ →\n    (∃ x, x ⬝ᵥ (A₁ *ᵥ x) + 2 * (b₁ ⬝ᵥ x) + c₁ = 0) →\n    let d := (↑T⁻¹ : Matrix ι ι ℝ) *ᵥ b₁\n    let e := (↑T⁻¹ : Matrix ι ι ℝ) *ᵥ b₀\n    let y := fun x => (T : Matrix ι ι ℝ)ᵀ *ᵥ x + d\n    let c := d ⬝ᵥ d - c₁\n    let b := diagonal a *ᵥ d - e\n    let k := d ⬝ᵥ (diagonal a *ᵥ d) - 2 * (e ⬝ᵥ d) + c₀\n    Function.Bijective y ∧ 0 ≤ c ∧\n      ∀ x,\n        x ⬝ᵥ (A₁ *ᵥ x) + 2 * (b₁ ⬝ᵥ x) + c₁ = y x ⬝ᵥ y x - c ∧\n        x ⬝ᵥ (A₀ *ᵥ x) + 2 * (b₀ ⬝ᵥ x) + c₀ =\n          y x ⬝ᵥ (diagonal a *ᵥ y x) - 2 * (b ⬝ᵥ y x) + k",
+  "solution": {
+    "problem_id": "arxiv-2506.03692",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207528",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:50Z"
+}

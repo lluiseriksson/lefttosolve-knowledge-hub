@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.17488",
+  "title": "Faster Newton Methods for Convex and Nonconvex Optimization in Gradient Complexity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.17488",
+  "module": "OMAStatements.S_arxiv_2501_17488",
+  "file": "statements/arxiv-2501.17488.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.17488.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the tightness of these methods remains open.\n\nSecond-order optimization methods are computationally expensive for large-scale problems. Recently, Doikov, Chayti, and Jaggi (ICML 2023) proposed the LazyCRN method that reduces computation by studying the gradient complexity of second-order methods. Their method can achieve a gradient complexity of $\\mathcal{O}( \\bar d + \\bar d^{1/2} ε^{-3/2})$ and $\\mathcal{O}( \\bar d + \\bar d^{1/2} ε^{-1/2})$ for nonconvex and convex optimization, respectively, where $\\bar d$ is the effective dimension and $ε$ is the target precision. Very recently, Adil, Bullins, Sidford, and Zhang (NeurIPS 2025) improved the gradient complexity to $\\mathcal{O}( \\bar d + \\bar d^{1/3} ε^{-3/2} \\ln^{18} ε^{-1})$ for nonconvex optimization. However, the tightness of these methods remains open. In this work, we propose new methods that achieve an improved complexity of $\\mathcal{O}( \\bar d + \\bar d^{1/3} ε^{-3/2})$ and $\\mathcal{O}( (\\bar d + \\bar d^{13/21} ε^{-2/7}) \\ln \\bar d)$ for nonconvex and convex optimization, respectively, improving best-known results for both setups.",
+  "lean": "theorem main : ∀ {d : ℕ} {D η : ℝ} (_ : 0 < η)\n    (g h v Δ w u : EuclideanSpace ℝ (Fin d)),\n    let X := Metric.closedBall (0 : EuclideanSpace ℝ (Fin d)) D\n    Δ ∈ X → w ∈ X → u ∈ X →\n    IsMinOn (objective η h v) X Δ → IsMinOn (objective η g v) X w →\n    ⟪g, Δ - u⟫_ℝ ≤\n      (1 / (2 * η)) * ‖u - v‖ ^ 2 - (1 / (2 * η)) * ‖u - w‖ ^ 2 +\n      η * ‖h - g‖ ^ 2 - (1 / (2 * η)) * ‖Δ - v‖ ^ 2 -\n      (1 / (4 * η)) * ‖Δ - w‖ ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2501.17488",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207545",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:40Z"
+}

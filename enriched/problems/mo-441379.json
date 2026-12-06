@@ -1,0 +1,37 @@
+{
+  "id": "mo-441379",
+  "title": "Multidimensional van der Waerden, bounds for squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441379",
+  "module": "OMAStatements.S_mo_441379",
+  "file": "statements/mo-441379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $r$, let $f(r)$ be the smallest $N$ such that for any $r$-coloring $C:\\{1,\\dots,N\\}^2 \\to \\{1,\\dots,r\\}$, there exists $x,y,d\\neq 0$ such that $C((x,y)) = C((x+d,y))= C((x,y+d))=C((x+d,y+d))$.\n\nI know it is an open problem to get any \"reasonable\" bounds for the density analog to this question. But, I realized it may be open to even do this for colorings.\n\nI am aware that the methods from David Conlon's paper \"Monochromatic combinatorial lines of length three\", should imply that $f(r)$ is upper bounded by a tower of two's of height $O(r)$. But this works for the more general Hales-Jewett numbers. Is a better result known for squares?",
+  "lean": "theorem main : ∀ (r : ℕ) (C : ℕ × ℕ → Fin r), ∃ x y d : ℕ, 0 < d ∧ C (x, y) = C (x + d, y) ∧\n    C (x, y) = C (x, y + d) ∧ C (x, y) = C (x + d, y + d)",
+  "solution": {
+    "problem_id": "mo-441379",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207102",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:48:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:54:47Z"
+}
