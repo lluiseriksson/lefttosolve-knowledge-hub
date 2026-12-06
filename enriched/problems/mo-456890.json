@@ -1,0 +1,36 @@
+{
+  "id": "mo-456890",
+  "title": "A formal inquiry of geometric-problem solving",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456890",
+  "module": "OMAStatements.S_mo_456890",
+  "file": "statements/mo-456890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Lambda$ be a finite set. Let $\\mathcal{L}$ be a finite collection of lines on a plane $X$. Then, define $X^*(\\mathcal{L}) = \\bigcup_{L_\\alpha\\neq L_\\beta} L_{\\alpha}\\cap L_{\\beta}$ to be the set of all points of intersection of the lines in $\\mathcal{L}$ on the two-dimensional plane.\n\nLet $E \\subseteq X$ be a finite subset of points in the plane. Then, define $\\mathcal{L}^*(E) = \\{L(x,y) : x\\neq y ; x,y\\in X\\}$, where $L(x,y)$ is the line joining $x$ and $y$, to be the set of all possible lines generated from the set $E$.\n\nLet an angle emanating between $L_1$ and $L_2$ be called $Q_j(L_1,L_2) \\in [0,360]$, $L_1\\neq L_2$ where the index $j\\in \\{0,1\\}$ defines one of the two angles.\n\nLet $\\phi^*(\\mathcal{L}) := \\mathcal{L}^*(X^*(\\mathcal{L}))$ be the operator that maps finite sets of lines to finite sets of lines by the above operations.\n\ni) Does the sequence of compositions $\\{\\phi^{*k}(\\mathcal{L})\\}_{k\\in\\mathbb{N}}$ converge in a finite number of steps i.e. is it eventually constant?\n\nii) Suppose we are given the angles $Q_j(L_1,L_2), L_1\\neq L_2; L_1,L_2\\in \\mathcal{L};j \\in \\{0,1\\}$ on the plane. Then, suppose we have an additive (over adjacent angles on the plane) …",
+  "lean": "theorem main : ∃ L : Set (Set (ℝ × ℝ)), L.Finite ∧ (∀ l ∈ L, IsLine l) ∧\n    ¬ ∃ K : ℕ, ∀ k ≥ K, phi^[k] L = phi^[K] L",
+  "solution": {
+    "problem_id": "mo-456890",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209510",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T19:43:26.382284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:24Z"
+}

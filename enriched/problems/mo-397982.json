@@ -1,0 +1,37 @@
+{
+  "id": "mo-397982",
+  "title": "Bi-exact groups and amenable actions on their compactifications",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397982",
+  "module": "OMAStatements.S_mo_397982",
+  "file": "statements/mo-397982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As defined in C$^∗$-algebras and finite-dimensional approximations by Brown and Ozawa, a discrete countable group $\\Gamma$ is bi-exact if its action on $C(\\Delta\\Gamma):=C(\\bar\\Gamma)/c_0(\\Gamma)$ is amenable, where $ C(\\bar\\Gamma)=\\{f\\in\\ell^\\infty\\Gamma\\mid f-\\rho_t f\\in c_0(\\Gamma)\\ {\\rm for\\ any}\\ s\\in\\Gamma\\}$.\n\nThis might turn out to be trivial but I wonder if this is equivalent to requiring the action $\\Gamma\\curvearrowright\\bar\\Gamma$ to be amenable.\nOne direction is clear, i.e., if $\\bar\\Gamma$ is amenable then so is $\\Delta\\Gamma$.\nFor the converse, as $\\bar\\Gamma=\\Gamma\\sqcup \\Delta\\Gamma$, one may define $\\mu:\\Gamma\\ni t\\to\\delta_t\\in {\\rm Prob}(\\Gamma)$ and then \"paste\" it on the sequence of continuous maps $\\mu_n:\\Delta\\Gamma\\to{\\rm Prob}(\\Gamma)$ coming from the amenable action $\\Gamma\\curvearrowright\\Delta\\Gamma$.\nHowever, it's unclear to me whether the resulting maps $\\mu_n: \\bar\\Gamma\\to{\\rm Prob}(\\Gamma)$ is continuous or not.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Countable G] [TopologicalSpace G] [DiscreteTopology G],\n    (Amenable (onBoundary G) ↔ Amenable (onBar G)) ∧\n    ∀ μ : C(Boundary G, Prob G),\n      (∃ v : C(Bar G, Prob G), (∀ t : G, v (point G t) = dirac t) ∧\n        (∀ x : Boundary G, v x.val = μ x)) ↔ Finite G",
+  "solution": {
+    "problem_id": "mo-397982",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211403",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:46:41.101627+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:23Z"
+}

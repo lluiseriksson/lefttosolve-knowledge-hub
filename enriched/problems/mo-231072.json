@@ -1,0 +1,37 @@
+{
+  "id": "mo-231072",
+  "title": "Quantization of $S^2$ as $C^*$-algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/231072",
+  "module": "OMAStatements.S_mo_231072",
+  "file": "statements/mo-231072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The general context for the question - is belief that quantization of compact symplectic manifolds can be endowed with the structure of $C^*$-algebra (see MO230695). \nThe particular question is about the most simple example - sphere $S^2$ with the standard symplectic form. \n\nI think that corresponding $C^*$-algebra can be defined explicitly by generators and relations. However the difficulty is that not all the relations define the $C^*$-algebra (see MO151809) , so I wonder whether the relations below work ?\n\nQUESTION: do these relations define $C^*$-algebra:\n\n [code] \n\n$x_1, x_2 , x_3: x_i^*=x_i$ \n\n [code] \n\n$$ [x_1, x_2] = 2 i x_3, ~~ [x_2, x_3] = 2 i x_1 , ~~ [x_3, x_1] = 2 i x_2, $$\n\nthe fourth relation is sphere condition of radius R: \n $$ x_1^2 + x_2^2 + x_3^2 = R^2 - 1 .$$ \n\nI guess the norms of these elements should be equal to $R$. Is it correct ?\nWe have irrep of dim=R and can calculate everything there, may be it is helpful ?\n\nMOTIVATION:\nI need to explain why the relations above correspond to quantization (deformation quantization) of the standard $S^2$ with the standard symplectic form (scaled by $R$). \n\nHigh level words are the following:\nwe are representing $S^2$ as …",
+  "lean": "theorem main :\n    (∀ (R : ℝ) {A : Type} [CStarAlgebra A] (x₁ x₂ x₃ : A),\n      FuzzySphereRelations R x₁ x₂ x₃ →\n        ‖x₁‖ ≤ max 0 (|R| - 1) ∧ ‖x₂‖ ≤ max 0 (|R| - 1) ∧ ‖x₃‖ ≤ max 0 (|R| - 1)) ∧\n    (∀ (R : ℝ) {A : Type} [CStarAlgebra A] [Nontrivial A] (x₁ x₂ x₃ : A),\n      FuzzySphereRelations R x₁ x₂ x₃ →\n        ‖x₁‖ = |R| - 1 ∧ ‖x₂‖ = |R| - 1 ∧ ‖x₃‖ = |R| - 1 ∧\n        ‖x₁‖ ≠ R ∧ ‖x₂‖ ≠ R ∧ ‖x₃‖ ≠ R) ∧\n    (∀ (R : ℝ),\n      (∃ (A : Type) (_ : CStarAlgebra A) (_ : Nontrivial A) (x₁ x₂ x₃ : A),\n        FuzzySphereRelations R x₁ x₂ x₃) ↔\n        ∃ n : ℕ, 1 ≤ n ∧ |R| = (n : ℝ)) ∧\n    (∀ (n : ℕ) (_ : 1 ≤ n) (R : ℝ), |R| = (n : ℝ) →\n      ∀ {A : Type} [CStarAlgebra A] [Nontrivial A] (x₁ x₂ x₃ : A),\n        FuzzySphereRelations R x₁ x₂ x₃ →\n        (StarAlgebra.adjoin ℂ ({x₁, x₂, x₃} : Set A)).topologicalClosure = ⊤ →\n        Nonempty (A ≃⋆ₐ[ℂ] (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))))",
+  "solution": {
+    "problem_id": "mo-231072",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209077",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:43:27.314791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:35Z"
+}

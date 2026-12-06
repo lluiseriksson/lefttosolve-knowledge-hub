@@ -1,0 +1,36 @@
+{
+  "id": "mo-208230",
+  "title": "Regions on a sphere that avoid a fixed point set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/208230",
+  "module": "OMAStatements.S_mo_208230",
+  "file": "statements/mo-208230.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a finite set of points on a unit-radius sphere $S$\nin $\\mathbb{R}^3$.\nTreat $P$ as a fixed pattern that can be rigidly slid\naround $S$ as a unit (no reflection).\n\nLet $R$ be a subset of $S$.\nSay that $P$ fits in $R$ if there is some placement\nof $P$ such that each point of $P$ is strictly in the interior of $R$.\nFinally, say that $R$ avoids $P$\nif $P$ cannot fit in $R$.\n\nFor example, let $P$ be the $n{=}5$ points shown below;\nI've drawn in the convex hull (blue) and an enclosing circle (red)\nfor perspective.\nA hemisphere does not avoid $P$, \nbecause $P$ easily fits in a hemisphere.\n\nMy question is:\n\n Q. \n What is the largest-area region $R$ \n that avoids a given set $P$?\n\nHere area is the measure of $R$.\n\nThe convex hull of $P$ avoids $P$\n(above, the hull is the illustrated quadrilateral formed of (blue) geodesic arcs),\nbecause the vertices of the hull are not strictly interior to the hull.\nA larger region that avoids $P$ is the smallest enclosing\ndisk, whose boundary is outlined in red above.\nBut I believe this is not the largest $R$ that avoids this particular $P$,\nfor a slightly larger disk with an annular hole\nto \"capture\" the interior $5$th point\nhas larger …",
+  "lean": "theorem main : ∀ (α : Type) [MeasurableSpace α] (μ : Measure α)\n    (f : α → α) (s : Set α),\n    MeasurableSet (f ⁻¹' s) → Disjoint s (f ⁻¹' s) → μ (f ⁻¹' s) = μ s →\n    μ s + μ s ≤ μ Set.univ",
+  "solution": {
+    "problem_id": "mo-208230",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210488",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:53.027959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:29Z"
+}

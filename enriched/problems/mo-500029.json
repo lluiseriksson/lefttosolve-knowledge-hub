@@ -1,0 +1,36 @@
+{
+  "id": "mo-500029",
+  "title": "Detecting shears among equiaffine collineations of Moufang or Desarguesian planes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500029",
+  "module": "OMAStatements.S_mo_500029",
+  "file": "statements/mo-500029.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500029.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Pi=R\\times R$ be an affine plane over an alternative division ring $R$. Such a plane $\\Pi$ will be called a Moufang affine plane. For example, $\\Pi$ can be the affine plane over the Cayley octonions.\n\nA collineation $A:\\Pi\\to\\Pi$ of an affine plane $\\Pi$ is called a shear if $A$ fixes every point of some line $L$, and $A[L']=L'$ for every line $L'\\subseteq \\Pi$, disjoint with $L$.\nA collineation $A$ of an affine plane $\\Pi$ is called equiaffine if it can be written as the finite composition of shears.\n\nIf $R$ is a field, then a collineation of $\\Pi$ is equiaffine if and only if it preserves the area. This implies that an equiaffine collineation of $\\Pi$ is a shear if and only if it has a line of fixed points. I am interested whether the same fact holds for every alternative (or Desarguesian) plane.\n\nQuestion 1. Is an equiaffine collineation of an alternative plane a shear if and only if it has a line of fixed points?\n\nI admit that the answer to this question can be negative, so ask the same question for Desarguesian planes (i.e. affine planes over skew-fields).\n\nQuestion 2. Is an equiaffine collineation of a Desarguesian plane a shear if and only if it has a line of fixed …",
+  "lean": "theorem main :\n    (∀ (R : Type u) [NonAssocRing R], IsAlternativeDivisionRing R →\n      ∀ A : Equiv.Perm (R × R), IsCollineation A → IsEquiaffine A →\n        (IsShear A ↔ HasFixedLine A)) ∧\n    (∀ (R : Type u) [DivisionRing R],\n      ∀ A : Equiv.Perm (R × R), IsCollineation A → IsEquiaffine A →\n        (IsShear A ↔ HasFixedLine A))",
+  "solution": {
+    "problem_id": "mo-500029",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211335",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:43:26.191124+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:36Z"
+}

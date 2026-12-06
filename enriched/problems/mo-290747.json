@@ -1,0 +1,37 @@
+{
+  "id": "mo-290747",
+  "title": "An exponential sum like the Kloosterman sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290747",
+  "module": "OMAStatements.S_mo_290747",
+  "file": "statements/mo-290747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I encounter a tricky sum like the Kloosterman sum\n\n$${\\sum_{x \\mod P}}^\\ast e\\left(\\frac{ax+\\overline{x}}{P}+\\frac{lx^2}{P^2}\\right),$$\nwhere $l$ is a positive integer co-prime with $P$ and here $P$ is a prime number, $a$ is a positive integer co-prime with $P$. $\\overline{x}$ means $x\\overline{x}≡1(\\mod P)$.\n\nIf this sum can be bounded by sqauare-root $O(P^{\\frac{1}{2}+\\varepsilon})$? (which follows by invoking Weil bound for Kloosterman sums or some knowledge on exponential sums estimates developed by some experts like A. Adolphson, S. Sperber, E. Bombieri, N. Katz which part I am not familiar with, to be frankly) \nDid anyone ever saw this kind of sum before with a square module $P^2$ at the tail?\nPlease share some comments. Many thanks.\n\nNote that one has the estimate for the exponential sum: for $(a,p)=1$, and $\\chi$ a character modulo $P$\n$${\\sum_{x \\mod P}}^\\ast \\chi(x)e\\left(\\frac{ax+\\overline{x}}{P}\\right)\\ll P^{\\frac{1}{2}}.$$ In our case the exponential factor is of modulo $P^2$. By now I haven't fond any reference using the sophisticated knowledge on exponential sum in finite field to get a power-saving bound (noting the completing method would give the trivial bound …",
+  "lean": "theorem main : (∃ K : ℝ, 0 < K ∧ ∀ p a l : ℕ, p.Prime → 0 < a → 0 < l →\n    p.Coprime a → p.Coprime l → ‖total p a l (fun x => x)‖ ≤\n      K * (1+l) * Real.sqrt p * Real.log (2*p)) ∧\n  (∀ p a l : ℕ, p.Prime → 2 < p → p.Coprime a → p.Coprime l →\n    ∃ rep : ℕ → ℤ, (∀ x, Int.ModEq p (rep x) x) ∧\n      ((p : ℝ)-1) * Real.cos (Real.pi/p) ≤ ‖total p a l rep‖)",
+  "solution": {
+    "problem_id": "mo-290747",
+    "handle": "MK-Henry",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211427",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T19:46:41.130048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:15Z"
+}

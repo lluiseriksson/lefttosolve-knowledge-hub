@@ -1,0 +1,37 @@
+{
+  "id": "mo-510595",
+  "title": "Asymptotics for the number of longest increasing subsequences in a random permutation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510595",
+  "module": "OMAStatements.S_mo_510595",
+  "file": "statements/mo-510595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi\\in S_n$ be a uniformly random permutation, and let\n\n$$\nL_n(\\pi)=\\text{length of the longest increasing subsequence of }\\pi,\n$$\n\n$$\nM_n(\\pi)=\\#\\{\\text{distinct increasing subsequences of }\\pi\\text{ of length }L_n(\\pi)\\}.\n$$\n\nSo $M_n$ is the number of distinct LIS's of a random permutation.\n\nThe distribution and asymptotics of $L_n$ are of course very well understood via Robinson--Schensted/Plancherel; see for instance Stanley's survey cited below.\n\nWhat I would like to know is:\n\n• Is anything rigorous known about the asymptotic growth of $\\mathbb E M_n$?\n\n• In particular, is there any result of the form\n\n$$\n\\log \\mathbb E M_n \\asymp \\sqrt n\n\\quad\\text{or even}\\quad\n\\mathbb E M_n \\ge \\exp(c\\sqrt n)\n$$\n\nfor some $c>0$?\n\n• Is anything known about the distribution of $M_n$ itself (or of $\\log M_n$)?\n\nA few observations / partial results:\n\n• If $X_{n,k}$ denotes the number of increasing subsequences of length $k$, then\n$$\n \\mathbb E X_{n,k}=\\frac{1}{k!}\\binom{n}{k}.\n $$\nSince $M_n=X_{n,L_n}\\le \\sum_k X_{n,k}$, this gives the crude upper bound\n$$\n \\mathbb E M_n \\le \\sum_{k=0}^n \\frac{1}{k!}\\binom{n}{k}\n = \\exp\\bigl(2\\sqrt n+O(\\log n)\\bigr).\n $$\n\n• A simple block-decomposition …",
+  "lean": "theorem main :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Real.exp (c * Real.sqrt n) ≤ EM n",
+  "solution": {
+    "problem_id": "mo-510595",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210437",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:36.631511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:31Z"
+}

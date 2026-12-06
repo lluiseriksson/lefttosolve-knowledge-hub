@@ -1,0 +1,36 @@
+{
+  "id": "mo-217526",
+  "title": "Prime gap counts in short intervals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/217526",
+  "module": "OMAStatements.S_mo_217526",
+  "file": "statements/mo-217526.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217526.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since it is conjectured that the twin prime count at $n\\sim2 C_2\\ \\frac{n}{\\log^2n},$ where $C_2 = \\prod_{p\\ge 3} \\frac{p(p-2)}{(p-1)^2} = 0.66016 18158 \\dots,$ it follows that the twin prime count for a given range; ie, in the interval $[a,b]$, the twin prime count will be $\\sim2 C_2\\left( \\frac{b}{\\log^2b}- \\frac{a}{\\log^2a}\\right).$\n\nNow, plotting the $\\log$ of counts of gaps between adjacent primes: pairs $(p,p+2n),\\ n\\in \\mathbb{N}$ etc. (ie, with no primes inbetween) is clearly linear, with a \"tail\" of very low counts along the x-axis:\n\nthe above plot showing $\\log$ counts of pairs $(p,p+2n)$ in the interval $[10^6,2\\cdot 10^6],$ plotted with pgTIPS[10^6, 2*10^6] (code below).\n\nSince this tail can be arbitrarily long, depending on the interval chosen, eg pgTIPS[1425172824437000000, 1425172824437000000 + 10^7]:\n\nit seems that the \"tail\" does not fall within reasonable bounds of this question.\n\nHowever, it may be noted that a reasonable (under) estimate can be give as to the length of the $\\log$ linear count by\n\n$$\\log \\left(\\frac{(a+b)/2}{\\log \\left((a+b)/2\\right)}\\right) \\log \\left(\\frac{2 C_2\\ b}{\\log ^2(b)}-\\frac{2 C_2\\ a}{\\log ^2(a)}\\right)$$\n\nand can of course be …",
+  "lean": "theorem main : ∀ A : ℝ, 0 < A →\n  Tendsto (fun X => pairs 2 X / scale X) atTop (𝓝 A) →\n  Tendsto (fun X => pairs 6 X / scale X) atTop (𝓝 (2*A)) →\n  Tendsto (fun X => gaps 6 X / gaps 2 X) atTop (𝓝 2)",
+  "solution": {
+    "problem_id": "mo-217526",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211411",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T19:46:40.731617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:17Z"
+}

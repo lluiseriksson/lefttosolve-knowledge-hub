@@ -1,0 +1,36 @@
+{
+  "id": "mo-447594",
+  "title": "A regular $n$-gon contains a regular $m$-gon, with $n,m$ coprime, no sides coinciding. What is the maximum number of contact points between them?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447594",
+  "module": "OMAStatements.S_mo_447594",
+  "file": "statements/mo-447594.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447594.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A regular $n$-gon contains a regular $m$-gon, where $n$ and $m$ are coprime, with no sides coinciding.\n\nWhat is the maximum number of contact points between the $n$-gon and the $m$-gon?\n\n(I'm not asking for the maximum in terms of $n$ and $m$; I'm asking for the absolute maximum.)\n\nI made up this question. My guess is that the maximum is four, and that when this maximum is attained the polygons share a line of symmetry. (I made a simple example showing that four is attainable.)\n\nI made a desmos graph of a regular $6$-gon containing a regular $7$-gon. You can use the sliders to expand/rotate/translate them.\n\nI posted a similar question on MSE.",
+  "lean": "theorem main :\n    IsGreatest\n      {N : ℕ | ∃ (n m : ℕ) (c₁ c₂ : ℂ) (r₁ r₂ θ₁ θ₂ : ℝ),\n        3 ≤ n ∧ 3 ≤ m ∧ Nat.Coprime n m ∧ 0 < r₁ ∧ 0 < r₂ ∧\n        region c₂ r₂ θ₂ m ⊆ region c₁ r₁ θ₁ n ∧\n        (∀ i ∈ Finset.range n, ∀ j ∈ Finset.range m,\n          (side c₁ r₁ θ₁ n i ∩ side c₂ r₂ θ₂ m j).Subsingleton) ∧\n        N = (boundaryPoly c₁ r₁ θ₁ n ∩ boundaryPoly c₂ r₂ θ₂ m).ncard}\n      4",
+  "solution": {
+    "problem_id": "mo-447594",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210494",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:54.28648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:28Z"
+}

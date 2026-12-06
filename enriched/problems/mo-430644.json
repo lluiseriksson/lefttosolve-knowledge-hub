@@ -1,0 +1,37 @@
+{
+  "id": "mo-430644",
+  "title": "Dimension of the determinantal variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430644",
+  "module": "OMAStatements.S_mo_430644",
+  "file": "statements/mo-430644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a smooth projective curve of genus $g$ over the complex field, embedded into $\\mathbb{P}^r$ via a line bundle $L$ of degree $n>>0$. Let $D$ be a divisor of degree $d$ with $h^0(C,D)=s$. Let's write the basis of $H^0(C,D)$ as $\\{x_i\\}$ and that of $H^0(C,L-D)$ as $\\{y_j\\}$. Let $M=(x_iy_j)_{1\\leq i\\leq s,1\\leq j\\leq r+1-d}$ be the $s\\times (r+1-d)$ matrix whose entries are defined by the multiplication $H^0(C,D)\\otimes H^0(C,L-D)\\to H^0(C,L)$. How can we calculate the dimension of the variety defined by the vanishing of the maximal minors $I_s(M)$?\n\nThe only thing I know is that $I_s(M)$ vanishes on $(s-2)$-th order secant variety of the curve. In other words, the variety contains the $(s-2)$-th order secant variety. But generally they are not equal.",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] (a b c d : Fin 3 → R),\n    Matrix.det (Matrix.of (fun i j : Fin 3 => a i*b j + c i*d j)) = 0",
+  "solution": {
+    "problem_id": "mo-430644",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210478",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:52.466675+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:30Z"
+}

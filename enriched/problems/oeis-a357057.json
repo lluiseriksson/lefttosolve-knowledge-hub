@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a357057",
+  "title": "A357057: a(n) = A356886(2^n+1)/A356886(2^n-1).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A357057",
+  "module": "OMAStatements.S_oeis_a357057",
+  "file": "statements/oeis-a357057.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a357057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: This sequence has the pattern: a prime repeated, a run of m times primes standing alone, the next prime repeated, a run of m+1 times primes standing alone, ... . All primes will be repeated once or follow in sequence. We know that if A356886(2^n-1) = p1 then A356886(2^n+1) will be p1*p2. p2 will be the smallest possible prime such that p1*p2 is not yet in the sequence A356886, thus p2 = a(n). Let p1*pn be already in A356886 and pn < p2, then we know that p1*pn will be on a position A356886(2^n-(2^(k+1)-2)) with some k > 0. This should explain this pattern.",
+  "lean": "theorem main : ∃ (m : ℕ) (p : ℕ → ℕ), StrictMono p ∧\n    Set.range p = {q : ℕ | q.Prime ∧ 2 < q} ∧\n    ∀ j, term (blockStart m j) = p (primeStart m j) ∧\n      term (blockStart m j + 1) = p (primeStart m j) ∧\n      ∀ t < m + j, term (blockStart m j + 2 + t) = p (primeStart m j + 1 + t)",
+  "solution": {
+    "problem_id": "oeis-a357057",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209578",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T19:43:26.326393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:58:35Z"
+}
