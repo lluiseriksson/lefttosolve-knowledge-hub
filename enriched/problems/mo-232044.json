@@ -1,0 +1,37 @@
+{
+  "id": "mo-232044",
+  "title": "Is there an obstruction which classifies \"quasi-isomorphism but not chain equivalence\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/232044",
+  "module": "OMAStatements.S_mo_232044",
+  "file": "statements/mo-232044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a ring $R$ and let $C_\\bullet$, $D_\\bullet$ be (possibly unbounded) chain complexes of $R$-modules. Assume that $f_\\bullet:C_\\bullet \\to D_\\bullet$ is a quasi-isomorphism: that is to say, $f$ is a chain map whose induced maps on homology $H_\\bullet f: H_\\bullet C \\to H_\\bullet D$ are isomorphisms. Here's the question:\n\n Is there some (possibly cohomological or $K$-theoretic) obstruction to $f$ forming one-half of a chain homotopy equivalence between $C_\\bullet$ and $D_\\bullet$?\n\nNote that the question is explicitly not asking whether given two quasi-isomorphic chain complexes, there exists a chain homotopy equivalence. I'm interested in the prescribed quasi-isomorphism $f$ taking part in such an equivalence.\n\nWhat I know so far is that quasi isomorphism and chain equivalence coincide for bounded complexes of vector spaces, I have gone through this related MO question and hence Weibel's Chapter 10 (particularly Theorem 10.4.8). But neither of those appear to address this question directly.",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R] (C D : CochainComplex (ModuleCat R) ℤ) (f : C ⟶ D),\n      (∃ e : HomotopyEquiv C D, e.hom = f) ↔\n        Nonempty (Homotopy (𝟙 (CochainComplex.mappingCone f)) 0)",
+  "solution": {
+    "problem_id": "mo-232044",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209132",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:04.354889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:30Z"
+}

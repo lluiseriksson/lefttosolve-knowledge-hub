@@ -1,0 +1,36 @@
+{
+  "id": "mo-337493",
+  "title": "Proof that geodesics have zero curvature with Cartan's moving frames method",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/337493",
+  "module": "OMAStatements.S_mo_337493",
+  "file": "statements/mo-337493.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I tried to use Cartan's moving frames method to prove that any minimizing-length curve in $\\mathbb{R}^2$ has zero curvature. Here below is my idea of proof. I am asking for a proof-verification and for some specific doubts.\n\nThe set of all orthonormal frames could be identified with the euclidean plane group $E(2)$. We have the principal bundle $\\pi: E(2) \\to \\mathbb{R}^2$.\n\nWe fix two points $A, B \\in \\mathbb{R}^2$ and suppose that it exists a 1-manifold $C \\subseteq \\mathbb{R}^2$ such that $\\partial C = \\{A, B\\}$ and $C$ has minimal length.\n\nIt exists $f: C \\to E(2)$ such that $\\pi f = \\text{id}_C$ and $f^*\\omega^2 = 0$. This is the classic Frenet-Serret-Cartan frame associated to a curve and we have two possible choice for the orientation. We define $F = f(C) \\cong C$. We have that $\\int_C f^*\\omega^1$ is minimum because $C$ has minimal length.\n\nWe consider a variation with fixed end-points in $\\mathbb{R}^2$, i.e. a vector field $X \\in \\mathfrak{X}(\\mathbb{R}^2)$ such that $X_A = X_B = 0$. Let be $\\phi_t: \\mathbb{R}^2 \\to \\mathbb{R}^2$ the flow of $X$ for $t \\in (-\\epsilon, \\epsilon)$. We define the variations of $C$ as $C_t = \\phi_t(C) \\cong C$. For each $C_t$ it exists the …",
+  "lean": "theorem main : ∀ (U : Set (ℝ × ℝ)) (curve : ℝ × ℝ → ℂ) (orientation : ℝ),\n    IsOpen U → ContDiffOn ℝ ∞ curve U →\n    (∀ q ∈ U, tangent curve q ≠ 0) →\n    (orientation = 1 ∨ orientation = -1) →\n    ∃ e₁ e₂ : ℝ × ℝ → ℂ, ContDiffOn ℝ ∞ e₁ U ∧ ContDiffOn ℝ ∞ e₂ U ∧\n      (∀ q ∈ U, IsMovingFrame orientation (tangent curve q) (e₁ q) (e₂ q)) ∧\n      (∀ f₁ f₂ : ℝ × ℝ → ℂ,\n        (∀ q ∈ U, IsMovingFrame orientation (tangent curve q) (f₁ q) (f₂ q)) →\n        Set.EqOn f₁ e₁ U ∧ Set.EqOn f₂ e₂ U)",
+  "solution": {
+    "problem_id": "mo-337493",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209440",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:22Z"
+}

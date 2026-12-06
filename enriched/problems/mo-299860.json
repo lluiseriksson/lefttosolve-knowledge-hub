@@ -1,0 +1,37 @@
+{
+  "id": "mo-299860",
+  "title": "Length of fibers of $(\\mathbb{A}^n)^d\\to\\mathrm{Sym}^d(\\mathbb{A}^n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/299860",
+  "module": "OMAStatements.S_mo_299860",
+  "file": "statements/mo-299860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, consider the canonical morphism $f\\colon (\\mathbb{A}_k^n)^d\\to\\mathrm{Sym}^d\\mathbb{A}_k^n$. \nIs there an explicit bound on the length of fibers of $f$ in terms of $n,d,\\mathrm{char}(k)$? \n\n(For example, in case $n=2,d=2$, we know $f$ is induced by inclusion $$k[x_1x_2,x_2+x_2,y_1y_2,y_1+y_2,x_1y_1+x_2y_2]\\to k[x_1,y_1,x_2,y_2],$$ thus the fiber over $(O,O)$ if $k[x,y]/(x^2,y^2,2xy)$, which has length $4$ if $\\mathrm{char}(k)=2$ and length $3$ otherwise. But the calculation of invariant polynomials gets harder with larger $d$.)",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (n d : ℕ) (p : PrimeSpectrum (Invariants k n d)),\n      Module.Finite p.asIdeal.ResidueField (Fiber k n d p) ∧\n      Module.finrank p.asIdeal.ResidueField (Fiber k n d p) ≤ (Nat.factorial d) ^ n ∧\n      Module.length (Fiber k n d p) (Fiber k n d p) ≤ ((Nat.factorial d) ^ n : ℕ∞)",
+  "solution": {
+    "problem_id": "mo-299860",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209395",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:27Z"
+}

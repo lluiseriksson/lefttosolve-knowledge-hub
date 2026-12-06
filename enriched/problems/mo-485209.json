@@ -1,0 +1,37 @@
+{
+  "id": "mo-485209",
+  "title": "Solution to delay differential equation with periodic modulation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/485209",
+  "module": "OMAStatements.S_mo_485209",
+  "file": "statements/mo-485209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How to analytically solve the following delay differential equation with periodic modulation:\n$$\\frac{d}{dt}f(t)=-i\\cos(\\Omega t)f(t)-\\Gamma f(t-d)\\Theta(t-d)+e^{ikt}.$$ The initial condition is $f(0)=0$.\nI try to solve this function based on Laplace transformation, after that I obtain\n$$sf(s)=-\\frac{i}{2}[f(s+i\\Omega)+f(s-i\\Omega)]-\\Gamma f(s)e^{-ds}+\\frac{1}{s-ik}.$$\nBut it is difficult to obtain the solution $f(t)$ by making an inverse Laplace transform since the existance of nonlocal terms, i.e., $f(s\\pm i\\Omega)$. So, how can this challenge be addressed?",
+  "lean": "theorem main : ∀ (Ω Γ d k : ℝ), 0 < d →\n    Solves Ω Γ d k (solution Ω Γ d k) ∧\n      ∀ f, Solves Ω Γ d k f → Set.EqOn f (solution Ω Γ d k) (Set.Ici 0)",
+  "solution": {
+    "problem_id": "mo-485209",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207462",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:25Z"
+}

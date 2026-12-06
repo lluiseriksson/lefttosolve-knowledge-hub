@@ -1,0 +1,36 @@
+{
+  "id": "mo-477970",
+  "title": "Dual space and conditions for weak convergence in Orlicz Space not having $\\Delta_{2}$ property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/477970",
+  "module": "OMAStatements.S_mo_477970",
+  "file": "statements/mo-477970.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477970.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in conditions for weak convergence on Orlicz spaces where the corresponding Young function, $\\Phi:[0,\\infty) \\rightarrow [0,\\infty)$, does not have the $\\Delta_{2}$ condition, i.e. does not satisfy the following inequality:\n$$\n\\displaystyle \\sup_{t \\in [0,\\infty)} \\dfrac{\\Phi(2t)}{\\Phi(t)} < \\infty.\n$$\nI have been attempting to apply the following theorem for Kosaku Yosida's book, Functional Analysis (MR617913, Zbl 0435.46002, see Chapter 5, Section 1 Theorem 3 on page 121):\n\nTheorem 3. A sequence in a normed linear space $X$ converges weakly to an element $x_{\\infty} \\in X$ iff the following two conditions are satisfied:\n\n• $\\sup_{n} \\|x_{n}\\| < \\infty$, and\n\n• $\\lim_{n \\rightarrow \\infty} f(x_{n}) = f(x_{\\infty})$ for every $f$ from any strongly dense subset $D^{*}$ of $X^{*}$ (where $X^{*}$ denotes the dual of $X$).\n\nSo suppose I have a Orlicz Space $L^{\\Phi}(\\mu)$ where $(\\mathcal{X}, \\mu)$ is a finite measure space and $\\Phi$ is a Young function without the $\\Delta_{2}$ property. In particular, I am interested in the Young function $\\Phi(t) = e^{|t|} - 1$. Let $\\|x_{n}\\|$ be a sequence in $L^{\\Phi}(\\mu)$ satisfying condition i.): $\\sup_{n} \\|x_{n}\\| < …",
+  "lean": "theorem main :\n    ∀ φ : (ℝ →ₘ[μ] ℝ) →ₗ[ℝ] ℝ,\n      (∃ C : ℝ, ∀ f : ℝ →ₘ[μ] ℝ, (lux f).Nonempty → |φ f| ≤ C * lnorm f) →\n      ∃ g : ℝ →ₘ[μ] ℝ,\n        ∫⁻ x, ENNReal.ofReal (Ψ ((g : ℝ → ℝ) x)) ∂μ < ⊤ ∧\n        ∀ f : ℝ →ₘ[μ] ℝ, (lux f).Nonempty →\n          φ f = ∫ x, (f : ℝ → ℝ) x * (g : ℝ → ℝ) x ∂μ",
+  "solution": {
+    "problem_id": "mo-477970",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208934",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:27.837364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:32Z"
+}

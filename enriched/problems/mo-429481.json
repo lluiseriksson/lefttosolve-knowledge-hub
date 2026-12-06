@@ -1,0 +1,36 @@
+{
+  "id": "mo-429481",
+  "title": "Sections of the sum of two copies of the tangent bundle of the $2$-sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429481",
+  "module": "OMAStatements.S_mo_429481",
+  "file": "statements/mo-429481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $T$ is the tangent bundle of $S^2$, then $T\\oplus T$ is trivial of rank $4$. Indeed, $T\\oplus\\mathbb R=\\mathbb R^3$, so $T\\oplus T\\oplus\\mathbb R^2=\\mathbb R^6$ and $T\\oplus T$ is stably trivial: since its rank is larger than the dimension of the base $S^2$, it is in fact trivial.\n\nIt follows that while $T$ has no nowhere-zero sections, $T\\oplus T$ has four.\n\nIs there a natural way to write them down?",
+  "lean": "theorem main :\n    (∀ i j, ContDiff ℝ ⊤ (fun x : Fin 3 → ℝ => frame x i j)) ∧\n    ∀ x : Fin 3 → ℝ, x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 = 1 →\n      (∀ v, tangentPair x (frame x *ᵥ v)) ∧\n      (∀ w, tangentPair x w → ∃! v, frame x *ᵥ v = w)",
+  "solution": {
+    "problem_id": "mo-429481",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208690",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:16:02.629317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:35Z"
+}

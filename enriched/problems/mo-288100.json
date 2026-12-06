@@ -1,0 +1,36 @@
+{
+  "id": "mo-288100",
+  "title": "How sensitive is ML-estimation of the expected value if the covariance matrix is not correct?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288100",
+  "module": "OMAStatements.S_mo_288100",
+  "file": "statements/mo-288100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose, we have a random variable $Y \\sim \\mathrm{N}\\left( Ax, \\, \\Sigma \\right)$ and realisations $y$. I would like to estimate $x$, the parameter of the expected value.\nThe loglikelihood function is $$L(x) =- \\frac{1}{2} \\left[ \\ln \\left( \\left| \\Sigma \\right| \\right) + \\left( y - Ax \\right)^T \\left( \\Sigma \\right)^{-1} \\left( y - Ax \\right) + k \\ln(2 \\pi) \\right],$$ \nthus \n$$D_L(x) = \\left( y - Ax \\right)^T \\left( \\Sigma \\right)^{-1} A,$$ which leads to $$\\hat{x} = \\left[ A^T \\left( \\Sigma \\right)^{-1} A \\right]^{-1} A^T \\left( \\Sigma \\right)^{-1}y,$$ since the covariance matrix is self-adjoint.\n\nMy question is now: What happens if a small error matrix $E$ is added to $\\Sigma$? Is there anything I can say about the sensitivity apart from giving the formula \n$$\\hat{x}_E = \\left[ A^T \\left(\\Sigma +E\\right)^{-1} A \\right]^{-1} A^T \\left( \\Sigma+E \\right)^{-1}y?$$\nProbably, this was already done but I did not find any sources dealing with this problem in particular. I was thinking about the analyzing the eigenvalues. Is there any other way? Are there any sources you recommend?",
+  "lean": "theorem main : ∀ (n p : ℕ) (A : Matrix (Fin n) (Fin p) ℝ)\n    (S E : Matrix (Fin n) (Fin n) ℝ) (y : Fin n → ℝ),\n    S.PosDef → (S + E).PosDef → IsUnit (gram A S).det → IsUnit (gram A (S + E)).det →\n    let T := fit A S\n    let P := residualPrecision A S\n    let δ := fit A (S + E) *ᵥ y - T *ᵥ y\n    δ = -((T * E) *ᵥ (residualPrecision A (S + E) *ᵥ y)) ∧\n      (‖P * E‖ < 1 →\n        ‖δ‖ ≤ ‖T * E‖ * ‖P *ᵥ y‖ / (1 - ‖P * E‖) ∧\n        ‖δ + (T * E) *ᵥ (P *ᵥ y)‖ ≤\n          ‖T * E‖ * ‖P * E‖ * ‖P *ᵥ y‖ / (1 - ‖P * E‖))",
+  "solution": {
+    "problem_id": "mo-288100",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91538",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:01:53.876789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-390428",
+  "title": "Freeness of the action of the ground monoid in a monoidal category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390428",
+  "module": "OMAStatements.S_mo_390428",
+  "file": "statements/mo-390428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathcal{C}, \\otimes , 1)$ be a monoidal category, and let $\\mathrm{End}_{\\mathcal{C}} (1)$ be the ground monoid of $\\mathcal{C}$ - which is a commutative monoid. If $r_X : X \\otimes 1 \\to X$ denotes the right unit constrain of $\\mathcal{C}$, then $f \\cdot \\alpha := r_Y (f \\otimes \\alpha) r_X^{-1}$ defines a right action on $\\hom_{\\mathcal{C}} (X;Y)$.\n\nQuestion 1. When is this action free? That is, under what conditions $f \\cdot \\alpha = f$ implies $\\alpha = \\mathrm{id}_1$?\n\nQuestion 2. Is it possible to loosen the conditions on $\\hom_{\\mathcal{C}} (1;Y)$?\n\nFor instance, in the category of $k$-modules this action is not free even when $k$ is a field (see Maxime Ramzi's comment). When $k$ is a ring the situation is even worse because of torsion.\n\nEdit. More concretely, I'm trying to give sufficient conditions to mimic the following situation in the category of $k$-modules ($k$ a field): if $0 \\neq v \\in V$ and $\\lambda \\in k$, then $v = \\lambda v$ implies $\\lambda =1$.",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [MonoidalCategory C]\n    {X Y : C} (f : X ⟶ Y),\n    (∃ i : 𝟙_ C ⟶ X, Mono (i ≫ f)) →\n    ∀ (a : 𝟙_ C ⟶ 𝟙_ C),\n    (ρ_ X).inv ≫ (f ⊗ₘ a) ≫ (ρ_ Y).hom = f → a = 𝟙 (𝟙_ C)",
+  "solution": {
+    "problem_id": "mo-390428",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209429",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:24Z"
+}

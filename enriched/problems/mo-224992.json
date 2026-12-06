@@ -1,0 +1,36 @@
+{
+  "id": "mo-224992",
+  "title": "Some questions regarding an alteration of Grzegorczyk's theory of concatenation, $\\operatorname{TC}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224992",
+  "module": "OMAStatements.S_mo_224992",
+  "file": "statements/mo-224992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider Grzegorczyk's concatenation theory $\\operatorname{TC}$, a \"weak theory of words over the two letter alphabet $\\Sigma=\\{a,b\\}$\" (this from Grzegorczyk and Zdanowski's paper Undecidability and Concatenation, pp.72-91 in Andrzej Mostowski and Foundational Studies, A. Ehrenfeucht, V.W. Marek, M. Srebrny (eds.)).\n\n• TC1: $x{\\frown}(y\\frown z)=(x\\frown y)\\frown z$\n\n• TC2: $x{\\frown}y=z{\\frown}w \\Rightarrow \\\\ ((x=z \\land y=w) \\lor \\exists u((x{\\frown}u=z \\land y=u{\\frown}w) \\lor (x=z{\\frown}u \\land u{\\frown}y=w))$\n\n• TC3: $\\lnot (\\alpha =x \\frown y)$\n\n• TC4: $\\lnot (\\beta =x \\frown y)$\n\n• TC5: $\\lnot (\\alpha = \\beta )$, \n\n(where in TC3-5 $\\alpha$ and $\\beta$ denote the one letter words $a$ and $b$ respectively).\n\nIt should be noted that in the aforementioned paper Grzegorczyk and Zdanowski prove $\\operatorname{TC}$ essentially undecidable, however, they also note that $\\operatorname{TC}$ without $\\operatorname{TC5}$ has a decidable extension, e.g., from p.85 of the article:\n\n Indeed, if we drop TC5 then we can interpret all axioms in the model for arithmetic without zero $(\\omega \\setminus \\{0\\}, +, 1,1)$. By Presburger['s] theorem this model has a decidable theory.\n\nSuppose …",
+  "lean": "theorem main : ∃ (M : Type) (cat : M → M → M) (a b : M) (subtext : M → M → Prop),\n    (∀ x y z, cat x (cat y z) = cat (cat x y) z) ∧\n    (∀ x y z w, cat x y = cat z w →\n      (x = z ∧ y = w) ∨ ∃ u,\n        (cat x u = z ∧ y = cat u w) ∨ (x = cat z u ∧ cat u y = w)) ∧\n    (∀ x y, a ≠ cat x y) ∧\n    (∀ x y, b ≠ cat x y) ∧\n    (∀ x y, subtext x y ↔ y = x ∨ ∃ z w,\n      x = cat y z ∨ x = cat z y ∨ x = cat (cat z y) w)",
+  "solution": {
+    "problem_id": "mo-224992",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209116",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:04.120126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:31Z"
+}

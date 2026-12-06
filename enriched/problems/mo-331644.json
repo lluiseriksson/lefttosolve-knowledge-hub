@@ -1,0 +1,36 @@
+{
+  "id": "mo-331644",
+  "title": "Generalizing polynomial identities for rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331644",
+  "module": "OMAStatements.S_mo_331644",
+  "file": "statements/mo-331644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a ring $R$, a polynomial identity of $R$ is a polynomial (in non-commuting variables) $f(x_1,\\ldots,x_n)\\in \\mathbb{Z}[x_1,\\ldots, x_n]$ such that for any choice of $a_i\\in R$, $f(a_1,\\ldots, a_n)=0$.\n\nFor example, for all $n$, the standard (or symmetric) polynomial $S_{2n}(x_1,\\ldots,x_{2n})=\\sum_{\\sigma\\in S_{2n}}$sign$(\\sigma)x_{\\sigma(1)}\\cdots x_{\\sigma(2n)}$ is a polynomial identity for the ring $R=M_n(\\mathbb{C})$.\n\nI would like to understand how this idea might extend to considering, rather than polynomials in the $x_i$, polynomials in the $x_i$ and their inverses, i.e., an element of $\\mathbb{Z}\\langle x_1,\\ldots,x_n\\rangle$.\n\nObviously, to even be defined, one would need to restrict any 'generalized' polynomial identity to the units of $R$. An easy example is:\n\nExample: If $R^\\times$ is abelian, then $f(x,y) = 1 - xyx^{-1}y^{-1}$ is such a generalized polynomial identity. Similar statements can be made if $R^\\times$ is nilpotent, solvable, &c.\n\nI'm primarily interested in the situation of $R=M_n(\\mathbb{C})$, with $R^\\times=\\textrm{GL}_n(\\mathbb{C})$. Is anyone aware of previous work on this subject? Are there any 'obvious' such identities?\n\nMore optimistically, I …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      laurent (n*n+1) ≠ 0 ∧\n      (∀ X Y : Degree n → Mat n, (∀ i, IsUnit (X i - Y i)) →\n        alternatingProduct (fun i => (X i - Y i)⁻¹) = 0) ∧\n      (∃ X Y : Degree n → Mat n, ∀ i, IsUnit (X i - Y i))",
+  "solution": {
+    "problem_id": "mo-331644",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209409",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:20Z"
+}

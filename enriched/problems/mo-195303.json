@@ -1,0 +1,37 @@
+{
+  "id": "mo-195303",
+  "title": "Find subset of collection of sets whose intersection has minimum average value",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/195303",
+  "module": "OMAStatements.S_mo_195303",
+  "file": "statements/mo-195303.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195303.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a_1,\\ldots,a_n>0$, and let $S_1,\\ldots,S_d\\subset\\{1,\\ldots,n\\}$ (all non-empty). \nFor any $I\\subseteq\\{1,\\ldots,d\\}$, define $S(I)=\\bigcap_{i\\in I} S_i$.\nGiven some $1\\leq s < d$, consider the problem\n$$\n\\mathop{\\mathrm{minimize}}_{I\\subset\\{1,\\ldots,d\\}:\\,1\\leq|I|\\leq s} \\frac{\\sum_{j\\in S(I)} a_j}{\\left|S(I)\\right|},\n$$\nwhere $\\left|S(I)\\right|$ is the cardinality of $S(I)$, i.e., $\\frac{\\sum_{j\\in S(I)} a_j}{\\left|S(I)\\right|}$ is simply the average of the $a_j$ which are indexed by $j\\in S(I)$ (we let $\\frac{0}{0}=\\infty$, i.e., $I$ such that $S(I)=\\emptyset$ are not allowed, but if it makes things simpler we can assume that never happens).\n\nDoes this look familiar? I highly doubt there is a computationally tractable solution (as a function of both $n$ and $d$), but perhaps an approximation/convex relaxation? Seems like it could be related to some normalized weighted cut problem, but I don't see a straightforward exact equivalence.\n\nThis problem occurs as a sub-subroutine in a problem I'm trying to solve, and there may be further conditions I can squeeze out to make things simpler -- such as upper bounds on $a_j$, or on $|S_i|$, etc. If there are any conditions under …",
+  "lean": "theorem main : ∀ (U J : Type*) [Fintype U] [DecidableEq U] [Fintype J]\n    (cover : J → Finset U) (s : ℕ),\n    (∃ I : Finset J, I.Nonempty ∧ I.card ≤ s ∧ ∀ u : U, ∃ i ∈ I, u ∈ cover i) ↔\n    ∃ I : Finset J, I.Nonempty ∧ I.card ≤ s ∧\n      (∑ x ∈ retained cover I, weight x) / (retained cover I).card ≤ 1",
+  "solution": {
+    "problem_id": "mo-195303",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208897",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:05.024407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:29Z"
+}

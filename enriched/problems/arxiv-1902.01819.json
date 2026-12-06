@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1902.01819",
+  "title": "Polynomial Invariants, Knot Homologies, and Higher Twist Numbers of Weaving Knots $W(3,n)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1902.01819",
+  "module": "OMAStatements.S_arxiv_1902_01819",
+  "file": "statements/arxiv-1902.01819.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1902.01819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our investigations provide evidence for our conjecture that, asymptotically as $n$ grows large, the ranks of Khovanov homology groups of $W(3,n)$ are normally distributed.\n\nWe investigate several conjectures in geometric topology by assembling computer data obtained by studying weaving knots, a doubly infinite family $W(p,n)$ of examples of hyperbolic knots. In particular, we compute some important polynomial knot invariants, as well as knot homologies, for the subclass $W(3,n)$ of this family. We use these knot invariants to conclude that all knots $W(3,n)$ are fibered knots and provide estimates for some geometric invariants of these knots. Finally, we study the asymptotics of the ranks of their Khovanov homology groups. Our investigations provide evidence for our conjecture that, asymptotically as $n$ grows large, the ranks of Khovanov homology groups of $W(3,n)$ are normally distributed.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ q : ℚ, q ≠ 0 →\n    aeval q (Coef n 0) = q ^ (2 * n) * aeval q⁻¹ (Coef n 0) ∧\n    aeval q (Coef n 1) = -q ^ (2 * n - 1) * aeval q⁻¹ (Coef n 1) ∧\n    aeval q (Coef n 2) = -q ^ (2 * n - 1) * aeval q⁻¹ (Coef n 2) ∧\n    aeval q (Coef n 3) = q ^ (2 * n - 2) * aeval q⁻¹ (Coef n 3) ∧\n    aeval q (Coef n 4) = q ^ (2 * n - 2) * aeval q⁻¹ (Coef n 4)",
+  "solution": {
+    "problem_id": "arxiv-1902.01819",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209413",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:21Z"
+}

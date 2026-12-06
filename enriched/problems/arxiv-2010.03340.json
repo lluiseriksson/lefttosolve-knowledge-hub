@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.03340",
+  "title": "Subsequential tightness for branching random walk in random environment",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.03340",
+  "module": "OMAStatements.S_arxiv_2010_03340",
+  "file": "statements/arxiv-2010.03340.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.03340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question of tightness without the need for subsequences remains open.\n\nWe consider branching random walk in random environment (BRWRE) and prove the existence of deterministic subsequences along which their maximum, centered at its mean, is tight. This partially answers an open question in arXiv:1711.00852. The method of proof adapts an argument developed by Dekking and Host for branching random walks with bounded increments. The question of tightness without the need for subsequences remains open.",
+  "lean": "theorem main :\n    ∀ (mean : ℝ → ℝ) (L : ℕ) (η δ : ℝ),\n      0 < L → 0 ≤ η → η < 1 / (L : ℝ) → 0 < δ →\n      Monotone mean →\n      (∃ c : ℝ, 0 ≤ c ∧ ∀ n : ℕ,\n        mean (timeGrid L η n) - mean (timeGrid L η 0) ≤ c * (n : ℝ)) →\n      ∃ k : ℕ → ℕ, StrictMono k ∧\n        Filter.limsup (fun j : ℕ => timeGrid L η (k j) / (j : ℝ)) Filter.atTop\n          ≤ (1 + δ) / (L : ℝ) ∧\n        ∃ M : ℝ, ∀ j : ℕ,\n          let Δ := mean (timeGrid L η (k j) + 1 / (L : ℝ)) - mean (timeGrid L η (k j))\n          0 ≤ Δ ∧ Δ ≤ M",
+  "solution": {
+    "problem_id": "arxiv-2010.03340",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208889",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:27.390236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:32Z"
+}

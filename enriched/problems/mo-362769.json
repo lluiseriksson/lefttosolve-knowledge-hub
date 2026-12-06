@@ -1,0 +1,36 @@
+{
+  "id": "mo-362769",
+  "title": "Does is it change an auction's incentives when causing the winner to pay more makes losers pay less?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/362769",
+  "module": "OMAStatements.S_mo_362769",
+  "file": "statements/mo-362769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say there are three roommates moving into an apartment with three rooms. Two of the apartment's rooms are identical, but the third one is valued higher by all three parties (say it's bigger and has a private bathroom). To decide which one gets the big room, the roommates decide to hold an auction.\n\nIf the apartment's monthly rent is $p$ dollars in total, the idea behind the auction is to find a number $\\delta$ such that the winner of the auction pays $\\frac{p}{3} + \\delta$, while the two losers pay $\\frac{p}{3} - \\frac{\\delta}{2}$. In other words, the winner of the auction (who gets the big room) pays a bigger share of the rent compared to the two losers.\n\nDoes this type of auction—where the two losers benefit from the value of $\\delta$ being large—differ from traditional auctions, where it doesn't concern the losers what the winner pays? For example, does it still apply that if the price is decided using an English auction, that each bidder $i$ is incentivized to never bid higher than their value $v_i$? Intuitively, you might think that if the bidder $s$ with the second highest value $v_s$ for $\\delta$ is reasonably confident that the to-be winner $w$ has a much higher value …",
+  "lean": "theorem main : ∀ (i : Fin 3) (v : ℝ), 0 ≤ v → ∀ b : Fin 3 → ℝ, (∀ j, 0 ≤ b j) →\n    ∀ c : ℝ, v ≤ c → utility v (Function.update b i c) i ≤ utility v (Function.update b i v) i",
+  "solution": {
+    "problem_id": "mo-362769",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209421",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:39Z"
+}

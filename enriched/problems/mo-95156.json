@@ -1,0 +1,36 @@
+{
+  "id": "mo-95156",
+  "title": "Conditions for uniform limit of sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/95156",
+  "module": "OMAStatements.S_mo_95156",
+  "file": "statements/mo-95156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question roughly translates to seeing if the intersection of two limits of sets,\nis the same as the limit of the intersections. This is of course false in general, but what conditions needs to be fulfilled for this to be true? \nThis is the setting I am interested in:\n\nSuppose we have two sequences of polynomials, $P_n(x,y)$ and $Q_n(x,y)$ in two complex variables.\n\nSuppose that for each fixed $y^\\star$, set of zeros of $P_n(x,y^\\star)$ converge \nto a set $C(y^\\star)$, in the following sense:\nEach point $x \\in C(y^\\star)$ is a limit of a subsequence of zeros of $P_n(x,y^\\star)$ as $n \\rightarrow \\infty$.\n\nSimilarly, for each fixed $x^\\star$, set of zeros of $Q_n(x^\\star,y)$ converge to $C(x^\\star)$. Thus, for each fixed \n$(x^\\star,y^\\star)$, we have two limit sets $C(x^\\star)$ and $C(y^\\star).$\n\nNow, let $C$ be the set of points $(x,y) \\in \\mathbb{C}^2$ such that $x \\in C(y)$ and $y \\in C(x).$\n\nUnder what conditions do the zeros of the system $P_n(x,y)=Q_n(x,y)=0$ converge (in the above sense) to $C$?",
+  "lean": "theorem main :\n    ∀ (P Q : ℕ → Poly) (f g : ℕ → ℂ → ℂ) (F G : ℂ → ℂ) (a b : ℝ≥0),\n      a * b < 1 →\n      (∀ n, LipschitzWith a (f n)) → LipschitzWith a F →\n      (∀ n, LipschitzWith b (g n)) → LipschitzWith b G →\n      TendstoUniformly f F atTop → TendstoUniformly g G atTop →\n      (∀ n x y, value (P n) x y = 0 ↔ x = f n y) →\n      (∀ n x y, value (Q n) x y = 0 ↔ y = g n x) →\n      ∃ u : ℂ × ℂ, ∃ z : ℕ → ℂ × ℂ,\n        (∀ v : ℂ × ℂ, (v.1 = F v.2 ∧ v.2 = G v.1) ↔ v = u) ∧\n        (∀ n (v : ℂ × ℂ), (value (P n) v.1 v.2 = 0 ∧ value (Q n) v.1 v.2 = 0)\n          ↔ v = z n) ∧ Tendsto z atTop (𝓝 u)",
+  "solution": {
+    "problem_id": "mo-95156",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209418",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:39Z"
+}

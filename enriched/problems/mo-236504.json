@@ -1,0 +1,36 @@
+{
+  "id": "mo-236504",
+  "title": "Measuring similarity between curves or varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/236504",
+  "module": "OMAStatements.S_mo_236504",
+  "file": "statements/mo-236504.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236504.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I have been caught in the question: What kind of algebraic curves in $\\mathbb{R}^2$ can one get?\n\nFor instance, how do I know that there is no polynomial $P(x, y) \\in \\mathbb{R}[x, y]$ whose graph looks like the graph of the $y = \\cos x$? My intuition is that the graph $y = \\cos x$ has infinitely many turning points; which might differentiate it from graph of any polynomial. Obviously, one needs to define the meaning of \"two curves that look like each other\"; which is somewhat intuitive but might be very subjective. (Due to transcendence of $\\cos x$, no polynomial can achieve the graph identical to that of $y = \\cos x$.)\n\nI conjectured that the compact component of any graph of polynomials in $\\mathbb{R}[x, y]$ must have winding number 1 (more or less, circle-like). Unfortunately, this is easily seen to be false. Is there any known result along this direction?\n\nI once found an equation of form $P^2 + Q^2 = 1$, along the line of $(x^2 - y + y^4)^2 + (y^2 - x - x^4)^2 = 1$, whose graph looks fairly close to a rectangle. (Of course, there can be no polynomial whose graph is a rectangle due to sharp corners. I do not know of easy formal argument for this though one can work …",
+  "lean": "theorem main :\n    (∀ P : MvPolynomial (Fin 2) ℝ, (∀ x : ℝ, MvPolynomial.eval ![x, Real.cos x] P = 0) →\n        P = 0) ∧\n      ¬ ∃ P : MvPolynomial (Fin 2) ℝ,\n        ∀ x y : ℝ, MvPolynomial.eval ![x, y] P = 0 ↔ y = Real.cos x",
+  "solution": {
+    "problem_id": "mo-236504",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208905",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:31.484401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.09230",
+  "title": "On intermediate Lie algebra $E_{7+1/2}$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.09230",
+  "module": "OMAStatements.S_arxiv_2306_09230",
+  "file": "statements/arxiv-2306.09230.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.09230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the affine VOA $(E_{7+1/2})_k$ is rational if and only if the level $k$ is at most $5$, and provide some evidence from the viewpoint of MLDE.\n\n$E_{7+1/2}$ is an intermediate Lie algebra filling a hole between $E_7$ and $E_8$ in the Deligne-Cvitanović exceptional series. It was found independently by Mathur, Muhki, Sen in the classification of 2d RCFTs via modular linear differential equations (MLDE) and by Deligne, Cohen, de Man in representation theory. In this paper we propose some new vertex operator algebras (VOA) associated with $E_{7+1/2}$ and give some useful information at small levels. We conjecture that the affine VOA $(E_{7+1/2})_k$ is rational if and only if the level $k$ is at most $5$, and provide some evidence from the viewpoint of MLDE. We propose a conjectural Weyl dimension formula for infinitely many irreducible representations of $E_{7+1/2}$, which generates almost all irreducible representations of $E_{7+1/2}$ with level $k\\leq 4$. More concretely, we propose the affine VOA $E_{7+1/2}$ at level 2 and the rank-two instanton VOA associated with $E_{7+1/2}$. We compute the VOA characters and provide some coset constructions. These generalize the previous works of Kawasetsu for affine VOA $E_{7+1/2}$ at level 1 and of Arakawa--Kawasetsu at level $-5$. We then predict the conformal weights of affine VOA $E_{7+1/2}$ at level $3,4,5$.",
+  "lean": "theorem main :\n    (dimYstar 9 5 = 0 ∧ dimYstar 12 5 = 1 ∧ dimYstar 18 5 = 0 ∧ dimYstar 24 5 = -57 ∧\n      dimYstar 30 5 = -248) ∧\n    (dimYstar 9 6 = 0 ∧ dimYstar 12 6 = 0 ∧ dimYstar 18 6 = 0 ∧ dimYstar 24 6 = 0 ∧\n      dimYstar 30 6 = -1) ∧\n    (∀ k : ℕ, 7 ≤ k →\n      dimYstar 9 k = 0 ∧ dimYstar 12 k = 0 ∧ dimYstar 18 k = 0 ∧ dimYstar 24 k = 0 ∧\n        dimYstar 30 k = 0) ∧\n    dimYstar 4 3 = 7 ∧ dimYstar 9 4 = 26",
+  "solution": {
+    "problem_id": "arxiv-2306.09230",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209422",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:10:19Z"
+}
