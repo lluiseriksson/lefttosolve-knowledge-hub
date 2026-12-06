@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1907.07712",
+  "title": "Real and complex supersolvable line arrangements in the projective plane",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1907.07712",
+  "module": "OMAStatements.S_arxiv_1907_07712",
+  "file": "statements/arxiv-1907.07712.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1907.07712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This provides at least a little evidence for our conjecture that every nontrivial complex supersolvable line arrangement has at least one point of multiplicity 2, which in turn is a step toward the much stronger conjecture of Anzis and Tohǎneanu that every nontrivial complex supersolvable line arrangement with $s$ lines has at least $s/2$ points of multiplicity 2.\n\nWe study supersolvable line arrangements in ${\\mathbb P}^2$ over the reals and over the complex numbers, as the first step toward a combinatorial classification. Our main results show that a nontrivial (i.e., not a pencil or near pencil) complex line arrangement cannot have more than 4 modular points, and if all of the crossing points of a complex line arrangement have multiplicity 3 or 4, then the arrangement must have 0 modular points (i.e., it cannot be supersolvable). This provides at least a little evidence for our conjecture that every nontrivial complex supersolvable line arrangement has at least one point of multiplicity 2, which in turn is a step toward the much stronger conjecture of Anzis and Tohǎneanu that every nontrivial complex supersolvable line arrangement with $s$ lines has at least $s/2$ points of multiplicity 2.",
+  "lean": "theorem main :\n    ∀ A : Finset P2, 1 < A.card → ¬ IsPencil A → ¬ IsNearPencil A → IsSupersolvable A →\n      ∃ p, mult A p = 2",
+  "solution": {
+    "problem_id": "arxiv-1907.07712",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210506",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:57.653044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:09Z"
+}

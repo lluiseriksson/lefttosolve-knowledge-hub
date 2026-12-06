@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2401.04869",
+  "title": "On compactness of products of Toeplitz operators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2401.04869",
+  "module": "OMAStatements.S_arxiv_2401_04869",
+  "file": "statements/arxiv-2401.04869.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2401.04869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On the other hand, the reverse direction is closely related to the zero product problem for Toeplitz operators on the unit disc, which is still open.\n\nWe study compactness of product of Toeplitz operators with symbols continuous on the closure of the polydisc in terms of behavior of the symbols on the boundary. For certain classes of symbols $f$ and $g$, we show that $T_fT_g$ is compact if and only if $fg$ vanishes on the boundary. We provide examples to show that for more general symbols, the vanishing of $fg$ on the whole polydisc might not imply the compactness of $T_fT_g$. On the other hand, the reverse direction is closely related to the zero product problem for Toeplitz operators on the unit disc, which is still open.",
+  "lean": "theorem main : ∀ P : MvPolynomial (Fin 2) ℂ,\n    {ξ : ℂ | ‖ξ‖ = 1 ∧ polyFun P ξ = 0}.Infinite →\n    (∃ Q : MvPolynomial (Fin 2) ℂ, ∀ z : ℂ, polyFun P z = (1 - (‖z‖ : ℂ) ^ 2) * polyFun Q z) ∧\n      ∀ ξ : ℂ, ‖ξ‖ = 1 → polyFun P ξ = 0",
+  "solution": {
+    "problem_id": "arxiv-2401.04869",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96146",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-06T19:17:50.788201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:00Z"
+}

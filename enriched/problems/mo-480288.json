@@ -1,0 +1,36 @@
+{
+  "id": "mo-480288",
+  "title": "How dense are (very but not extremely) smooth numbers? Can they be found in most (not very) short intervals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480288",
+  "module": "OMAStatements.S_mo_480288",
+  "file": "statements/mo-480288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An integer is said to be $y$-smooth if it has no prime factors $>y$. Let $y$ be \"medium sized\", meaning $(\\log x)^{1+\\epsilon} < y < \\exp((\\log x)^{2/3})$ or so. (Why this range of values? See the note below.)\n\nCan one show that, for a positive proportion of all $x<n\\leq 2x$, there is a $y$-smooth number within distance $x^{0.99}$ (say) of $n$?\n\nBonus points if you can replace \"a $y$-smooth number\" by \"several $y$-smooth numbers\".\n\nNote: There is a rich literature on smooth numbers that I know only very superficially, but it seems to me it centers on larger $y$, for which one can give asymptotics for the number of smooth numbers in short intervals. A case in point is Theorem 5.2 in Hildebrand-Tenenbaum's Integers without large prime factors (which seems to cover roughly $y>\\exp((\\log x)^{2/3})$, if I am reading it correctly). I'm requiring $y>(\\log x)^{1+\\epsilon}$ because smooth numbers are very sparse otherwise (see Cor. 1.3 in Hildebrand-Tenenbaum).",
+  "lean": "theorem main :\n    (∀ a : ℝ, 1 < a → a < 100 / 99 →\n      Tendsto (fun x : ℕ => coveredProportion x (Real.log x ^ a))\n        atTop (nhds 0)) ∧\n    (∀ ε : ℝ, 0 < ε → ε < 1 / 99 →\n      ∃ y : ℕ → ℝ,\n        (∀ᶠ x : ℕ in atTop,\n          Real.log x ^ (1 + ε) < y x ∧\n          y x < Real.exp (Real.log x ^ (2 / 3 : ℝ))) ∧\n        Tendsto (fun x => coveredProportion x (y x)) atTop (nhds 0))",
+  "solution": {
+    "problem_id": "mo-480288",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206028",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:13:52.151624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:08Z"
+}

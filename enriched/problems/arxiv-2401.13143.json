@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2401.13143",
+  "title": "Are most Boolean functions determined by low frequencies?",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2401.13143",
+  "module": "OMAStatements.S_arxiv_2401_13143",
+  "file": "statements/arxiv-2401.13143.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2401.13143.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether most Boolean functions are determined by their low frequencies.\n\nWe ask whether most Boolean functions are determined by their low frequencies. We show a partial result: for almost every function $f: \\{-1,1\\}^p \\to \\{-1,1\\}$ there exists a function $f': \\{-1,1\\}^p \\to (-1,1)$ that has the same frequencies as $f$ up to dimension $(1/2-o(1))p$.",
+  "lean": "theorem main : ∀ (N n : ℕ) (x : Fin N → EuclideanSpace ℝ (Fin n)),\n    Set.ncard {I : Finset (Fin N) | Resilient x I} ≤\n      Set.ncard (Set.range (intersectionSubspace x))",
+  "solution": {
+    "problem_id": "arxiv-2401.13143",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96171",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-06T19:18:07.447907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:01Z"
+}

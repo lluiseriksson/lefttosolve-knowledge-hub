@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.05473",
+  "title": "Machine learning the dimension of a Fano variety",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.05473",
+  "module": "OMAStatements.S_arxiv_2309_05473",
+  "file": "statements/arxiv-2309.05473.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.05473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "They also give positive evidence for the conjecture that the quantum period of a Fano variety determines that variety.\n\nFano varieties are basic building blocks in geometry - they are `atomic pieces' of mathematical shapes. Recent progress in the classification of Fano varieties involves analysing an invariant called the quantum period. This is a sequence of integers which gives a numerical fingerprint for a Fano variety. It is conjectured that a Fano variety is uniquely determined by its quantum period. If this is true, one should be able to recover geometric properties of a Fano variety directly from its quantum period. We apply machine learning to the question: does the quantum period of X know the dimension of X? Note that there is as yet no theoretical understanding of this. We show that a simple feed-forward neural network can determine the dimension of X with 98% accuracy. Building on this, we establish rigorous asymptotics for the quantum periods of a class of Fano varieties. These asymptotics determine the dimension of X from its quantum period. Our results demonstrate that machine learning can pick out structure from complex mathematical data in situations where we lack theoretical understanding. They also give positive evidence for the conjecture that the quantum period of a Fano variety determines that variety.",
+  "lean": "theorem main : ∀ (N : ℕ) (w : Fin N → ℕ), 0 < N → (∀ i, 0 < w i) →\n    (∀ d : ℕ, ¬ (∑ i, w i) ∣ d → c w d = 0) ∧\n    Tendsto (fun k : ℕ => log (c w (k * ∑ i, w i)) - rhs w k) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "arxiv-2309.05473",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207500",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T16:13:54.009822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:04Z"
+}

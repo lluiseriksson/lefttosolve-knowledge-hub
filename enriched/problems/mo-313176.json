@@ -1,0 +1,37 @@
+{
+  "id": "mo-313176",
+  "title": "Finding an asymptotic solution for a first order ODE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/313176",
+  "module": "OMAStatements.S_mo_313176",
+  "file": "statements/mo-313176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given strictly concave function $f(t)$ that satisfies $f'(t)>0$, $f'(t)=o(1)$ (i.e. $\\lim\\limits_{t\\to\\infty}f'(t)=0$) , and $f'(t)=\\omega\\left(t^{-1}\\right)$ (i.e. $\\lim\\limits_{t\\to\\infty}tf'(t)=\\infty$) , we denote $F=\\exp\\left(f\\left(t\\right)\\right)$. Let $H(t)$ be a solution of\n$$ \\dot{H}=F $$\nCan we approximate H by F?\n\nSpecifically, I want to show that\n$$ \\lim_{s\\to\\infty}\\frac{H^{-1}(s)}{F^{-1}(s)}=1\\,, \\ \\ \\ \\ (a) $$\nwhere $F^{-1}$ and $H^{-1}$ are the inverse functions of $F$ and $H$, respectively.\n\nIf necessary I can add additional assumptions on $f(t)$, though I would like to keep it as general as possible.\n\n* In this question, $(a)$ was proved for $f'(t)=\\Omega(1)$ (without the assumption that $f(t)$ is strictly concave). I'm interested in the case that $f'(t)=o(1)$.",
+  "lean": "theorem main : ∀ f H : ℝ → ℝ,\n    StrictConcaveOn ℝ Set.univ f → Differentiable ℝ f → (∀ t, 0 < deriv f t) →\n    Tendsto (deriv f) atTop (𝓝 0) → Tendsto (fun t => t * deriv f t) atTop atTop →\n    (∀ t, HasDerivAt H (Real.exp (f t)) t) →\n    ∀ Finv Hinv : ℝ → ℝ,\n      (∀ᶠ s in atTop, Real.exp (f (Finv s)) = s) → (∀ᶠ s in atTop, H (Hinv s) = s) →\n      Tendsto (fun s => Hinv s / Finv s) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-313176",
+    "handle": "YevhenDiachenko0",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162981",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:13:52.447903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:07Z"
+}

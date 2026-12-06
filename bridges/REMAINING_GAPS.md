@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T19:25:26Z` (Cycle #349).
+Updated `2026-12-06T19:36:31Z` (Cycle #350).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-06T19:25:26Z` (Cycle #349).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `435` steps solved in last 24h (`4010` total solved steps)
-- **`Erdos101.erdos_101`**: `129` steps solved in last 24h (`1258` total solved steps)
+- **`Erdos1052.erdos_1052`**: `444` steps solved in last 24h (`4010` total solved steps)
+- **`Erdos101.erdos_101`**: `130` steps solved in last 24h (`1258` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `121` steps solved in last 24h (`1037` total solved steps)
-- **`Erdos396.erdos_396`**: `96` steps solved in last 24h (`1011` total solved steps)
+- **`Erdos396.erdos_396`**: `98` steps solved in last 24h (`1011` total solved steps)
 - **`arxiv-2402.01471`**: `72` steps solved in last 24h (`73` total solved steps)
 - **`arxiv-2608.04760`**: `59` steps solved in last 24h (`59` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
@@ -87,6 +87,7 @@ Updated `2026-12-06T19:25:26Z` (Cycle #349).
 - **`RamseyNumbers.ramsey_number_four_five`**: `6` steps solved in last 24h (`135` total solved steps)
 - **`Green14.W_3_19`**: `6` steps solved in last 24h (`11` total solved steps)
 - **`riemannZeta.distinct_prop_lt`**: `6` steps solved in last 24h (`16` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `5` steps solved in last 24h (`59` total solved steps)
 - **`LatinSquare.growthRateZn`**: `5` steps solved in last 24h (`6` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `4` steps solved in last 24h (`103` total solved steps)
 - **`ERH.extended_riemann_hypothesis`**: `4` steps solved in last 24h (`37` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-06T19:25:26Z` (Cycle #349).
 - **`oeis-a387947`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`Erdos128.erdos_128`**: `4` steps solved in last 24h (`20` total solved steps)
 - **`mo-258842`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`arxiv-2201.09556`**: `4` steps solved in last 24h (`4` total solved steps)

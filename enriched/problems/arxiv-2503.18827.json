@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.18827",
+  "title": "Depth of Artin-Schreier defect towers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.18827",
+  "module": "OMAStatements.S_arxiv_2503_18827",
+  "file": "statements/arxiv-2503.18827.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.18827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these are the only depth one Artin-Schreier defect towers and we present some examples supporting this conjecture.\n\nThe depth of a simple algebraic extension $(L/K,v)$ of valued fields is the minimal length of the Mac Lane-Vaquié chains of the valuations on $\\kx$ determined by the choice of different generators of the extension. In \\cite{NN25}, Nart and Novacoski characterized the defectless unibranched extensions of depth one. In this paper, we analyze this problem for towers of Artin-Schreier defect extensions. Under certain conditions on $(K,v)$, we prove that the towers obtained as the compositum of linearly disjoint defect Artin-Schreier extensions of $K$ have depth one. We conjecture that these are the only depth one Artin-Schreier defect towers and we present some examples supporting this conjecture.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime]\n    (K L ι : Type) [Field K] [Field L] [CharP K p] [CharP L p]\n    [Algebra (ZMod p) K] [Algebra (ZMod p) L] [Algebra K L]\n    [IsScalarTower (ZMod p) K L] [Fintype ι]\n    (a : ι → K) (α : ι → L),\n    (∀ i, (α i) ^ p - α i = algebraMap K L (a i)) →\n    ((∀ c : ι → ZMod p, (∑ i, c i • α i) ∈ Set.range (algebraMap K L) → c = 0) ↔\n     (∀ c : ι → ZMod p, (∑ i, c i • a i) ∈ Set.range (fun x : K => x ^ p - x) → c = 0))",
+  "solution": {
+    "problem_id": "arxiv-2503.18827",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205251",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:13:56.381273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:01Z"
+}

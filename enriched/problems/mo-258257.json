@@ -1,0 +1,36 @@
+{
+  "id": "mo-258257",
+  "title": "$\\mbox{Var}(\\sum \\delta\\{X_n > i_n\\} )$ i.f.o. correlation of $(X_n)_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258257",
+  "module": "OMAStatements.S_mo_258257",
+  "file": "statements/mo-258257.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\nSuppose we have an ergodic positive stochastic process $(X_n)_{n \\in \\mathbb{N}}$ (in particular I'm mainly interested in the case where $(X_n)_n$ is an aperiodic, irreducible, positive recurrent Markov Chain or an $AR(1)$ process but general results are always nice to have). Assume that we are far enough in time s.t. we can assume that each $X_n$ seperately is distributed according to the steady state of the chain, say $X$. I would like to say as much as possible about $\\mbox{Var}(\\sum_{n=1}^N \\delta\\{X_n > i_n\\} )$ i.f.o. correlation of $(X_n)_n$, i.e. $\\mbox{Corr}(X_n,X_{n-1})$. Here we use the noteation $\\delta\\{X_n > i_n\\}$ is one if $X_n > i_n$ and zero otherwise.\n\nStart of general solution\n\nWe have:\n$$\n\\mbox{Var}(\\sum_{n=1}^N \\delta\\{X_n > i_n\\} ) = \\sum_{n=1}^N \\mbox{Var}(\\delta\\{X_n > i_n\\}) + 2 \\sum_{1 \\leq n < m \\leq N} \\mbox{Cov}(\\delta\\{X_n > i_n\\}, \\delta\\{X_m > i_m\\})\n$$\nThe first part of this expression isn't influenced by the correlation between subsequent $X_n$ thus it remains to look at $\\mbox{Cov}(\\delta\\{X_n > i_n\\}, \\delta\\{X_m > i_m\\})$. It seems somewhat logical that as the correlation $\\mbox{Corr}(X_n,X_{n-1})$ increases the value of \n$$ \\sum_{1 …",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (P : Matrix (Fin k) (Fin k) ℝ) (π : Fin k → ℝ),\n      IsPosStochastic P → IsStationary π P → 0 < cov01 π P →\n      ∀ i j : ℕ, probAbove π i * probAbove π j ≤ jointAbove π P i j",
+  "solution": {
+    "problem_id": "mo-258257",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93619",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:09:57.657284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T19:36:09Z"
+}
