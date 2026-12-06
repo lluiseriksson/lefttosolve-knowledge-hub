@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.02043",
+  "title": "Lorentzian polynomials, Segre classes, and adjoint polynomials of convex polyhedral cones",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.02043",
+  "module": "OMAStatements.S_arxiv_2304_02043",
+  "file": "statements/arxiv-2304.02043.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.02043.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the same polynomials may be Lorentzian after a standard normalization operation.\n\nWe consider polynomials expressing the cohomology classes of subvarieties of products of projective spaces, and limits of positive real multiples of such polynomials. We study the relation between these covolume polynomials and Lorentzian polynomials. While these are distinct notions, we prove that, like Lorentzian polynomials, covolume polynomials have M-convex support and generalize the notion of log-concave sequences. In fact, we prove that covolume polynomials are `sectional log-concave', that is, the coefficients of suitable restrictions of these polynomials form log-concave sequences. We observe that Chern classes of globally generated bundles give rise to covolume polynomials, and use this fact to prove that certain polynomials associated with Segre classes of subschemes of products of projective spaces are covolume polynomials. We conjecture that the same polynomials may be Lorentzian after a standard normalization operation. Finally, we obtain a combinatorial application of a particular case of our Segre class result. We prove that the adjoint polynomial of a convex polyhedral cone contained in the nonnegative orthant, and sharing a face with it, is a covolume polynomial. This implies that these adjoint polynomials are …",
+  "lean": "theorem main : ∀ (d e k : ℕ) (v : Fin (d + 1 + e) → Point (d + 1))\n    (s : Fin k → Cell (d + 1) e),\n    (∀ i j, 0 ≤ v i j) →\n    (∀ j : Fin d, ∃ i, v i = fun ℓ => if ℓ = j.succ then 1 else 0) →\n    (∀ i, v i ∉ Cone v {j | j ≠ i}) →\n    Triangulation v s → LorentzianNormalization e (adjointCoefficient v s)",
+  "solution": {
+    "problem_id": "arxiv-2304.02043",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/21458#proofs/arxiv-2304.02043.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T04:19:14.121546+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-461305",
+  "title": "Monotone Characteristic Function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461305",
+  "module": "OMAStatements.S_mo_461305",
+  "file": "statements/mo-461305.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461305.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a continuous, symmetric random variable such that its characteristic function $\\phi_X$ is real, symmetric and with $\\lim_{t\\to\\infty}\\phi_X(t)=0$.\nWhat other properties must $X$ have in order to guarantee that $\\phi_X$ is monotone in the interval $(0,\\infty)$?",
+  "lean": "theorem main : ∀ (n : ℕ) (w : Fin n → ℝ) (v : Fin n → ℝ≥0),\n    (∀ i, 0 ≤ w i) → (∑ i, w i) = 1 → (∀ i, 0 < v i) →\n    (∀ t : ℝ, (charFun (mixture w v) t).im = 0) ∧\n    StrictAntiOn (fun t => (charFun (mixture w v) t).re) (Ioi 0) ∧\n    Tendsto (charFun (mixture w v)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-461305",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203436",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:23:02.901881+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:17Z"
+}

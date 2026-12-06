@@ -1,0 +1,37 @@
+{
+  "id": "mo-346180",
+  "title": "Saturation with respect to $f$ of an ideal $I$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346180",
+  "module": "OMAStatements.S_mo_346180",
+  "file": "statements/mo-346180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to wikipedia,\nthe saturation with respect to $f$ of an ideal $I$ in $R$ is the ideal $I:f^\\infty:=\\{g\\in R:\\exists k\\in\\mathbb{N}, f^kg\\in I\\}$.\n\nThe important property of the saturation, which ensures that it removes from the algebraic set defined by the ideal I the irreducible components on which the polynomial f is zero is the following: The primary decomposition of $I:f^\\infty$ consists in the components of the primary decomposition of $I$ that do not contain any power of $f$.\n\nDoes anyone have references/books about the proof of this important property?\n\nGiven any set $S$ of polynomials in $R$, we\ndenote by $V(S)$ the zero set, or variety of $S$:\n$V(S) = \\{(p_1,\\cdots,p_n) \\in k^n | f(p_1,\\cdots,p_n) = 0\\ \\text{for all } f \\in S\\}$. If $\\mathfrak{a}=\\langle S\\rangle$, then $V(\\mathfrak{a})=V(S)$. If $S=\\{f\\}$, then $V(S)=V(f)$.\n\nAccording to Proposition 3.13 of the note \"Grobner Bases: a Tutorial---Mike Stillman\":\n\nWe have $V(I:f^\\infty)=\\overline{V(I)\\backslash V(f)}$.\n\nDoes anyone have references/books contain a proof of this proposition?\n\nFinally,\n\ncan one prove the important property by the Proposition 3.13?",
+  "lean": "theorem main :\n    (∀ {R : Type*} [CommRing R] (I : Ideal R) (Q : Finset (Ideal R)) (f : R),\n      Q.inf id = I → (∀ J ∈ Q, J.IsPrimary) →\n      ∀ g : R, (∃ n : ℕ, f ^ n * g ∈ I) ↔\n        ∀ J ∈ Q, f ∉ J.radical → g ∈ J) ∧\n    (∀ {k σ : Type*} [Field k] [IsAlgClosed k] [Finite σ]\n      (I : Ideal (MvPolynomial σ k)) (f : MvPolynomial σ k),\n      zeroLocus k (vanishingIdeal k (zeroLocus k I \\ {x | aeval x f = 0})) =\n        {x : σ → k | ∀ g : MvPolynomial σ k, (∃ n : ℕ, f ^ n * g ∈ I) → aeval x g = 0})",
+  "solution": {
+    "problem_id": "mo-346180",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203427",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:23:03.597067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:15Z"
+}

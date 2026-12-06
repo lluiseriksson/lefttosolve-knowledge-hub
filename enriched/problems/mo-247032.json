@@ -1,0 +1,36 @@
+{
+  "id": "mo-247032",
+  "title": "Is multiplication by bounded, continuous functions bounded on $BMO$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247032",
+  "module": "OMAStatements.S_mo_247032",
+  "file": "statements/mo-247032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I first asked this here to no response.\n\nI know that if $f\\in L^\\infty$ then the multiplication operator $\\varphi\\mapsto\\varphi f$ is not bounded on $BMO$, see eg. here. The obvious counterexample is something like $f=1_{x\\geq0}$ and $\\varphi=\\log|x|$, since the $BMO$ness of $\\log|x|$ relies on the function diverging at zero from the left and right. But what happens if we assume $f$ is also continuous to rule out counterexamples like this one? Can we now say $\\|\\varphi f\\|_{BMO}\\leq\\|\\varphi\\|_{BMO}\\|f\\|_{L^\\infty}$?\n\nEdit: It was pointed out in the comments that this claim is false, but might be true of \"continuous\" is replaced with \"Lipschitz.\"",
+  "lean": "theorem main :\n    (∀ f : ℝ → ℝ, Continuous f → BddAbove (Set.range fun x => |f x|) →\n      ∃ C : ℝ≥0, ∀ g : ℝ → ℝ, LocallyIntegrable g volume → bmo g ≠ ⊤ →\n        bmo (fun x => g x * f x) ≤ (C : ℝ≥0∞) * bmo g) ∨\n    (∀ f : ℝ → ℝ, LipschitzWith 1 f → BddAbove (Set.range fun x => |f x|) →\n      ∃ C : ℝ≥0, ∀ g : ℝ → ℝ, LocallyIntegrable g volume → bmo g ≠ ⊤ →\n        bmo (fun x => g x * f x) ≤ (C : ℝ≥0∞) * bmo g)",
+  "solution": {
+    "problem_id": "mo-247032",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203479",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:24.730959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:42Z"
+}

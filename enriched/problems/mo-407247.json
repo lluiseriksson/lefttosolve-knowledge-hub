@@ -1,0 +1,37 @@
+{
+  "id": "mo-407247",
+  "title": "Are smooth functions with compact support a core for the Laplacian on compact manifolds with boundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407247",
+  "module": "OMAStatements.S_mo_407247",
+  "file": "statements/mo-407247.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $M$ is a complete Riemannian manifold and $L$ is the Friedrichs extension of the Laplacian $-\\Delta$, then it is known (first proven by Gaffney in the '50) that $C_0 ^\\infty (M)$ is a core for $L$. In particular, this is true for compact manifolds without boundary.\n\nIf $M$ is now compact, but with boundary, does the above still hold?",
+  "lean": "theorem main :\n    ¬ ∃ v : ℕ → ℝ → ℝ,\n      (∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (v n) ∧ HasCompactSupport (v n) ∧\n        tsupport (v n) ⊆ Set.Ioo (0 : ℝ) 1) ∧\n      Tendsto (fun n => eLpNorm (fun x => v n x - u x) 2\n        (volume.restrict (Set.Ioo (0 : ℝ) 1))) atTop (𝓝 0) ∧\n      Tendsto (fun n => eLpNorm (fun x => - iteratedDeriv 2 (v n) x - 2) 2\n        (volume.restrict (Set.Ioo (0 : ℝ) 1))) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-407247",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203466",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:24.291253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:18Z"
+}

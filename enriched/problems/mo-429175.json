@@ -1,0 +1,36 @@
+{
+  "id": "mo-429175",
+  "title": "Smallest combination in a pencil of quadrics giving an isotropic form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429175",
+  "module": "OMAStatements.S_mo_429175",
+  "file": "statements/mo-429175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B$ be integer ternary quadratic forms (in this context, this means that the associated symmetric matrices have integer coefficients) of discriminants $a,b \\in \\mathbb{Z}$, say. What is the best possible general bound for integers $u,v$ in terms of $a,b$ with the property that\n\n$$\\displaystyle u A - v B$$\n\nis isotropic over $\\mathbb{Q}$? That is, we require that the form $Q_{u,v} = uA - vB$ has a rational zero over $\\mathbb{Q}$.",
+  "lean": "theorem main : ∀ A B : Matrix (Fin 3) (Fin 3) ℤ,\n    ∃ u v : ℤ, (u ≠ 0 ∨ v ≠ 0) ∧ ∃ x : Fin 3 → ℚ, x ≠ 0 ∧\n      (∑ i : Fin 3, ∑ j : Fin 3,\n        x i * ((u : ℚ) * (A i j : ℚ) - (v : ℚ) * (B i j : ℚ)) * x j) = 0",
+  "solution": {
+    "problem_id": "mo-429175",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203497",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:24.441315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:44Z"
+}

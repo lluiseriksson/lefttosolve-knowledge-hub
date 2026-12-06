@@ -1,0 +1,36 @@
+{
+  "id": "mo-259278",
+  "title": "An explicit series representation for the analytic tetration with complex height",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 39,
+  "points": 54,
+  "ref": "https://mathoverflow.net/questions/259278/an-explicit-series-representation-for-the-analytic-tetration-with-complex-height",
+  "module": "OMAStatements.S_mo_259278",
+  "file": "statements/mo-259278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ (q : ℝ) (h₀ : 0 < q) (h₁ : q < 1),\n    StrictMono (tower q) ∧\n    (∀ n : ℕ, 0 ≤ Real.exp q-tower q n ∧\n      Real.exp q-tower q n ≤ q^n*(Real.exp q-1)) ∧\n    Tendsto (tower q) atTop (𝓝 (Real.exp q))",
+  "solution": {
+    "problem_id": "mo-259278",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203460",
+    "points": 54,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:25.359457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:36Z"
+}

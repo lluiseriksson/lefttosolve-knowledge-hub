@@ -1,0 +1,36 @@
+{
+  "id": "mo-460923",
+  "title": "A property of the Riemannian metric on the symmetric space $X_\\textsf{d}=\\textsf{SL}(d,\\Bbb R)/\\textsf{SO}(d)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460923",
+  "module": "OMAStatements.S_mo_460923",
+  "file": "statements/mo-460923.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460923.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the symmetric space $X_\\textsf{d}=\\textsf{SL}(d,\\Bbb R)/\\textsf{SO}(d)$. For any $M\\in X_d$, by transporting the Killing form on $T_I(X_d)$ (the space of symmetric matrices with trace zero) to $T_MX_d$, we have a Riemannian metric on $X_d$, which in turn gives a metric $d_{X_d}$ on $X_d$. Then $$d_{X_d}(I,M)=\\frac12\\sqrt{\\sum_{i=1}^n\\left(\\log\\sigma_i(M)\\right)^2}\\text{ for }M\\in X_d,$$ where $\\sigma_i(M)$ denote a singular value of $M$.\n\nNote that we have an action of $\\textsf{SL}(d,\\Bbb R)$ on $X_d$ given by $A(M):=AMA^T$ for $A\\in \\textsf{SL}(d,\\Bbb R)$ and $M\\in X_d$.\n\nQuestion: Is it true that $d_{X_d}(I, A(I))\\leq d_{X_d}(M,A(M))$ for all $A\\in \\textsf{SL}(d,\\Bbb R)$ and all $M\\in X_d$?\n\nReference: Anosov representations: informal lecture notes by Richard D. Canary.",
+  "lean": "theorem main : ∀ (n : ℕ) (A M : Mat n), A.det = 1 → InSymmetricSpace M →\n    distance 1 (A * 1 * A.transpose) ≤ distance M (A * M * A.transpose)",
+  "solution": {
+    "problem_id": "mo-460923",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203432",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:23:04.214266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:29Z"
+}

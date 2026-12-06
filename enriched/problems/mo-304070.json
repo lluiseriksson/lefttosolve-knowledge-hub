@@ -1,0 +1,36 @@
+{
+  "id": "mo-304070",
+  "title": "Is being a Frobenius algebra a rare condition for local algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/304070",
+  "module": "OMAStatements.S_mo_304070",
+  "file": "statements/mo-304070.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U_{r,l,q}$ be the set of finite dimensional local algebras $A$ over a finite field with $q$ elements such that $J/J^2$ is $r$-dimensional for a number $r \\geq 2$ and such that $J^l=0$ for the Jacobson radical $J$ (=unique maximal ideal) of $A$ for some $l \\geq 2$.\nLet $W_{r,l,q}$ be the subset of $U_{r,l,q}$ consisting of those algebras that are additionally Frobenius algebras (or equivalently Gorenstein algebras).\nLet $u_{r,l,q}$ be the cardinality of $U_{r,l,q}$ and $w_{r,l,q}$ the cardinality of $W_{r,l,q}$.\nQuestion:\n\n Is it true that $\\frac{w_{r,l,q}}{u_{r,l,q}}$ goes to zero for $l \\rightarrow \\infty $ for any $r,q$? Can one even give asymptotics for spcific values of $r$ and $q$?\n\nWhat if we restrict to commutative algebras?",
+  "lean": "theorem main : ∀ (K : Type) [Field K],\n    (∀ u v : Fin 4 → K, pairing K u v = pairing K v u) ∧\n    (∀ u v w : Fin 4 → K, pairing K (mul K u v) w = pairing K u (mul K v w)) ∧\n    (∀ u : Fin 4 → K, (∀ v, pairing K u v = 0) → u = 0)",
+  "solution": {
+    "problem_id": "mo-304070",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203419",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:23:05.733631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:23Z"
+}

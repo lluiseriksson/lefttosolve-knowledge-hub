@@ -1,0 +1,36 @@
+{
+  "id": "mo-355197",
+  "title": "Did anybody come across this Lie algebra representation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355197",
+  "module": "OMAStatements.S_mo_355197",
+  "file": "statements/mo-355197.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be – for the sake of simplicity – a complex Lie Algebra. Then we define the antisymmetric linear transformations as\n$$\n\\mathfrak{A(g)} =\\big\\{\\left.\\,\\alpha \\in \\mathfrak{gl(g)}\\,\\right|\\;[\\alpha(X),Y]+[X,\\alpha(Y)]=0\\text{ for all }X,Y\\in \\mathfrak{g}\\,\\big\\}\n$$\nwhich is again a Lie algebra, and via $X.\\alpha :=[\\operatorname{ad}X,\\alpha]$ a $\\mathfrak{g}$-module. \n\nIt can be shown by direct calculation, that $\\mathfrak{A(g)}=0$ for semisimple Lie algebras $\\mathfrak{g}$, and $\\mathfrak{A(g)}\\neq 0$ for solvable Lie algebras $\\mathfrak{g}$, where the one dimensional ideal is used. \n\nAs $\\mathfrak{A(g)}=\\mathfrak{gl(g)}$ for abelian Lie algebras $\\mathfrak{g}$, the complexity of $\\mathfrak{A(g)}$ somehow measures the complexity of $\\mathfrak{g}$ in reverse, which makes it interesting for solvable Lie algebras without center. Being a Lie algebra itself it also allows all combinations like a semidirect product with $\\mathfrak{g}$, iterations of $\\mathfrak{A}(.)$, or other funny things like defining $(X,Y)\\longmapsto \\alpha([X,Y])$ as new Lie product.\n\nWhere can I find more about this?",
+  "lean": "theorem main : ∀ α : LieAlgebra.SpecialLinear.sl (Fin 2) ℂ →ₗ[ℂ] LieAlgebra.SpecialLinear.sl (Fin 2) ℂ,\n    IsAntisymmetric α → α = 0",
+  "solution": {
+    "problem_id": "mo-355197",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203490",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:24.452941+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:33:59Z"
+}

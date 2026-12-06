@@ -1,0 +1,36 @@
+{
+  "id": "mo-445542",
+  "title": "Properties of the \"girth function\" of a matroid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/445542",
+  "module": "OMAStatements.S_mo_445542",
+  "file": "statements/mo-445542.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an independent set representation of a matroid $M=(E,\\mathcal{F})$ its ``rank function'' $r$ defined on the powerset of $E$ is:\n$$\n\\forall X \\subseteq E, \\quad r(X) = \\max_{Y \\subseteq X}\\{|Y|, Y \\in \\mathcal{F}\\}.\n$$\n\nThis is well-known, of course, and $r$ is submodular.\n\nNow I've been wondering for some time what happens if we define the ``girth function'' in a similar way, i.e. the girth of a subset $X \\subseteq E$ is the size of the minimum circuit inside $X$ or $\\infty$ otherwise. Formally:\n\n$$\n \\forall X \\subseteq E, \\quad g(X) = \\cases{\n\\min_{Y \\subseteq X}\\{|Y|, Y \\notin \\mathcal{F}\\}, \\\\\n\\infty, X \\in \\mathcal{F}.\n}\n$$\n\nBasically, I am interested in the girth of $M$ which is known to be HP-Hard. But I was hoping for some variant of submodularity which could be leveraged for an approximation algorithm.\n\nDoes this make any sense?",
+  "lean": "theorem main :\n    (∀ (E : Type) (M : Matroid E), Antitone (inducedGirth M)) ∧\n    (∃ (M : Matroid (Fin 3 ⊕ Fin 2)) (_ : M.E = Set.univ)\n      (A B C D : Finset (Fin 3 ⊕ Fin 2)),\n      inducedGirth M A + inducedGirth M B <\n        inducedGirth M (A ∪ B) + inducedGirth M (A ∩ B) ∧\n      inducedGirth M (C ∪ D) + inducedGirth M (C ∩ D) <\n        inducedGirth M C + inducedGirth M D)",
+  "solution": {
+    "problem_id": "mo-445542",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203481",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:24.718494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-218070",
+  "title": "What is the maximal number of partitions with this maximal intersection property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218070",
+  "module": "OMAStatements.S_mo_218070",
+  "file": "statements/mo-218070.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X = \\{ 1, \\dots, n = sk \\}$ be a finite set. Let $\\mathscr P, \\mathscr Q$ be equi-partitions of $X$ into $k$ sets of size $s$. Denote by $V(\\mathscr P, \\mathscr Q)$ the maximum size of intersection between sets in $\\mathscr P$ and sets in $\\mathscr Q$, i.e., \n\n$$\nV(\\mathscr P, \\mathscr Q) = \\max_{P \\in \\mathscr P, Q \\in \\mathscr Q} \\{ | P \\cap Q | \\}\n$$\n\nFix an integer $1 \\leq \\lambda \\leq s$ and let $v(\\lambda, s, k)$ be the size of the largest family of partitions $\\{ \\mathscr P_i \\}$ of $X$ such that for every $i < j$, $V(\\mathscr P_i, \\mathscr P_j) \\leq \\lambda$.\n\nI have not seen this studied in the literature on extremal combinatorics (though it is referenced as open in Table 2 of this 2004 paper of Bessiere et al.) I am interested in known bounds on $v(\\lambda, s, k)$, particularly any trivial lower bounds that follow from related quantities in extremal combinatorics. I have been thinking of some constructions for specific values of $\\lambda$ to lower bound the quantity, but for the sake of making this question direct I am only asking about the relation to the existing extremal combinatorics literature.",
+  "lean": "theorem main : ∀ (s k m ell : ℕ) (_ : 1 ≤ ell) (_ : ell ≤ s)\n    (p : Fin m → Fin (s * k) → Fin k)\n    (_distinct : ∀ i j, i ≠ j →\n      (Set.range fun a => {x | p i x = a}) ≠ (Set.range fun a => {x | p j x = a}))\n    (_blocks : ∀ i a, ((Finset.univ : Finset (Fin (s * k))).filter\n      fun x => p i x = a).card = s)\n    (_intersection : ∀ i j, i ≠ j → ∀ a b,\n      ((Finset.univ : Finset (Fin (s * k))).filter\n        fun x => p i x = a ∧ p j x = b).card ≤ ell),\n    m ≤ k ^ (s * k) ∧ m * k * s.choose (ell + 1) ≤ (s * k).choose (ell + 1)",
+  "solution": {
+    "problem_id": "mo-218070",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203473",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:25.12734+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:38Z"
+}

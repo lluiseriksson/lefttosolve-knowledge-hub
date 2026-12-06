@@ -1,0 +1,36 @@
+{
+  "id": "mo-385925",
+  "title": "When is a nilpotent Lie algebra isomorphic to the associated graded of its lower central series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/385925",
+  "module": "OMAStatements.S_mo_385925",
+  "file": "statements/mo-385925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "All Lie algebras in this question are finite-dimensional and defined over a field $k$ of characteristic $0$ which I'm happy to take to be $\\mathbb{R}$ or $\\mathbb{C}$.\n\n$\\DeclareMathOperator\\gr{gr}$Let $L$ be a nilpotent Lie algebra. It is then filtered by its lower central series, and we have an associated graded nilpotent Lie algebra $\\gr L$. It is definitely not the case that $L$ and $\\gr L$ have to be isomorphic; see Malcev Lie algebra and associated graded Lie algebra for some examples.\n\nQuestion: what kinds of conditions can I put on $L$ that ensure that it is isomorphic to $\\gr L$? E.g. if the field is $\\mathbb{R}$ are the there geometric/topological/algebraic conditions on the associated simply-connected nilpotent Lie group that ensure this?",
+  "lean": "theorem main : ∀ (k L : Type) [Field k] [LieRing L] [LieAlgebra k L],\n    (∀ x y z : L, ⁅x, ⁅y, z⁆⁆ = 0) →\n    let D := commutators k L\n    ∃ s : (L ⧸ D) →ₗ[k] L, ∃ e : L ≃ₗ[k] ((L ⧸ D) × D),\n      (∀ q, D.mkQ (s q) = q) ∧\n      (∀ x, (e x).1 = D.mkQ x) ∧\n      ∀ x y, (e ⁅x, y⁆).1 = 0 ∧\n        ((e ⁅x, y⁆).2 : L) = ⁅s (D.mkQ x), s (D.mkQ y)⁆",
+  "solution": {
+    "problem_id": "mo-385925",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203447",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:23:04.104423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:04Z"
+}

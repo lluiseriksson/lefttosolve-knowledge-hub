@@ -1,0 +1,37 @@
+{
+  "id": "mo-231938",
+  "title": "Centralizer of a dense subgroup in a maximal subgroup of a reductive group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231938",
+  "module": "OMAStatements.S_mo_231938",
+  "file": "statements/mo-231938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a reference to the following statement\n\"Let $G$ be a reductive algebraic group and $K$ a maximal compact subgroup of $G$. If $H$ is a dense subgroup in $K$, then the centralizer of $H$ in $G$ is equal to the centralizer of $K$ in $G$ and they are equal to the center of $G$.\"\nI have a proof but I think this is a known result, I can´t find a reference.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ),\n      (∀ U ∈ Matrix.unitaryGroup (Fin n) ℂ, A * U = U * A) ↔ ∃ c : ℂ, A = Matrix.scalar (Fin n) c",
+  "solution": {
+    "problem_id": "mo-231938",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203412",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:23:05.911012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:22Z"
+}

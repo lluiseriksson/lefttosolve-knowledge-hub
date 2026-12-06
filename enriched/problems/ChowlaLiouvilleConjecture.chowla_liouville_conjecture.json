@@ -1,0 +1,203 @@
+{
+  "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture",
+  "title": "Chowla's Conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 85,
+  "points": 102,
+  "ref": "https://en.wikipedia.org/wiki/Nilsequence#Equivalent_form_for_averaged_Chowla_and_Sarnak_conjectures",
+  "module": "FormalConjectures.Wikipedia.ChowlaLiouvilleConjecture",
+  "file": "FormalConjectures/Wikipedia/ChowlaLiouvilleConjecture.lean",
+  "line": 57,
+  "proofFile": "proofs/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Chowla's Conjecture** [Ch65, p. 96]: for every $k \\ge 1$ and every injective shift tuple\n`h : Fin k → ℕ`, the Cesàro average $\\frac{1}{N} \\sum_{n=1}^N \\prod_{i < k} \\lambda(n + h_i)$\ntends to $0$ as $N \\to \\infty$. This linear-shift correlation is the special case\n$f(x) = \\prod_{i < k} (x + h_i)$ of Chowla's polynomial conjecture [Ch65]. The hypothesis `1 ≤ k`\nexcludes the empty product $1$, and injectivity excludes repeated factors $\\lambda(n + h)^2 = 1$.",
+  "lean": "theorem chowla_liouville_conjecture (k : ℕ) (hk : 1 ≤ k) (h : Fin k → ℕ)\n    (hh : Function.Injective h) :\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 N, ∏ i : Fin k, (ArithmeticFunction.liouville (n + h i) : ℝ)) /\n          (N : ℝ))\n      Filter.atTop (nhds 0)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (f : ℕ → ℝ),\n    (∀ p : ℕ, p.Prime → Tendsto (fun N : ℕ => f (p * N) - f N) atTop (𝓝 0)) →\n    ∀ h : ℕ, 1 ≤ h → Tendsto (fun N : ℕ => f (h * N) - f N) atTop (𝓝 0)"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    ∀ c p : ℕ, 1 ≤ c → p.Prime →\n      Tendsto\n        (fun N : ℕ =>\n          (∑ n ∈ Finset.Icc 1 (p * N),\n            (ArithmeticFunction.liouville n : ℝ) *\n              "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (a : ℕ → ℝ) (u : ℕ → ℕ), (∀ n : ℕ, |a n| ≤ 1) →\n    1 ≤ u 0 → StrictMono u →\n    Filter.Tendsto (fun m : ℕ => (u (m + 1) : ℝ) / (u m : ℝ)) Filter.atTop (nhds 1) →\n    Filter.Tendsto (fun m : ℕ => (∑ n ∈ Finset.Icc 1 (u m), a n) / (u m : ℝ"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    ∃ u : ℕ → ℕ, 1 ≤ u 0 ∧ StrictMono u ∧\n      Filter.Tendsto (fun m : ℕ => (u (m + 1) : ℝ) / (u m : ℝ)) Filter.atTop (nhds 1) ∧\n      Filter.Tendsto\n        (fun m"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, ∀ p : ℕ, p.Prime → ∀ M : ℕ, 1 ≤ M →\n    (∑ n ∈ (Finset.Icc 1 (p * M)).filter (fun n => p ∣ n),\n      (ArithmeticFunction.liouville n : ℝ) *\n        ∏ i : Fin k, (ArithmeticFunction.liouville (n + p * g i) "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i : Fin k, 0 < g i) →\n    ∀ p : ℕ, p.Prime →\n      Filter.Tendsto\n        (fun M : ℕ =>\n          (∑ m ∈ Finset.Icc 1 M,\n            (ArithmeticFunction.liouville m : ℝ) *\n              ∏"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "(∀ (r : ℕ) (g : Fin (2 * r + 3) → ℕ), StrictMono g → (∀ i : Fin (2 * r + 3), 0 < g i) →\n    ∀ m : ℕ, 1 ≤ m → ∃ T : ℕ, ∀ t : ℕ, T ≤ t →\n      (m : ℤ) * |∑ n ∈ Finset.Icc 1 (t ^ 2),\n        ArithmeticFunction.liouville n *\n          ∏ i : Fin"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (r : ℕ) (g : Fin (2 * r + 3) → ℕ), StrictMono g → (∀ i : Fin (2 * r + 3), 0 < g i) →\n    ∀ m : ℕ, 1 ≤ m → ∃ T : ℕ, ∀ t : ℕ, T ≤ t →\n      (m : ℤ) * |∑ n ∈ Finset.Icc 1 (t ^ 2),\n        ArithmeticFunction.liouville n *\n          ∏ i : Fin "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (f : ℕ → ℝ), (∀ n : ℕ, 1 ≤ n → |f n| ≤ 1) →\n    (∀ ε : ℝ, 0 < ε → ∃ H : ℕ, 0 < H ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n      (∑ n ∈ Finset.Icc 1 N, |∑ h ∈ Finset.range H, f (n + h)|) ≤\n        ε * (H : ℝ) * (N : ℝ)) →\n    Filter.Tendsto (fun N : "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → Odd k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i : Fin k, 0 < g i) →\n    ∀ ε : ℝ, 0 < ε → ∃ H : ℕ, 0 < H ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n      (∑ n ∈ Finset.Icc 1 N,\n        |∑ h ∈ Finset.range H,\n          (ArithmeticFunction.li"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → Odd k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 N,\n          (ArithmeticFunction.liouville n : ℝ) *\n            ∏ i : Fin k, (ArithmeticFunction.liouville "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    ∀ c h : ℕ, 1 ≤ c → 1 ≤ h →\n    Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 (h * N),\n          (ArithmeticFunction.liouville n : ℝ) *\n            ∏ i : Fin k, "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    ∀ ε : ℝ, 0 < ε → ∀ a : ℕ, 1 ≤ a → ∃ L : ℕ, ∀ H₁ : ℕ, L ≤ H₁ → ∃ L' : ℕ, ∀ H₂ : ℕ, L' ≤ H₂ →\n      ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n        ∑ p ∈ (Finset.Ioc H₁ H₂).filter Nat"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    ∀ ε : ℝ, 0 < ε → ∃ L₁ : ℕ, ∀ H₁ : ℕ, L₁ ≤ H₁ → ∃ L₂ : ℕ, ∀ H₂ : ℕ, L₂ ≤ H₂ →\n      ∃ L₃ : ℕ, ∀ H₃ : ℕ, L₃ ≤ H₃ → ∃ L₄ : ℕ, ∀ H₄ : ℕ, L₄ ≤ H₄ → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → Odd k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 N,\n          (ArithmeticFunction.liouville n : ℝ) *\n            ∏ i : Fin k, (ArithmeticFunction.liouville "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    ∀ p : ℕ, p.Prime →\n    Tendsto\n      (fun M : ℕ ↦\n        (∑ n ∈ (Finset.Icc 1 (p * M)).filter (fun n => p ∣ n),\n          (ArithmeticFunction.liouville n : ℝ) *\n       "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    ∀ ε : ℝ, 0 < ε → ∃ q : ℕ, 0 < q ∧ ∀ R : ℕ, ∃ N₀ : ℕ, ∀ N a b : ℕ, N₀ ≤ N →\n      1 ≤ a → a ≤ R → 1 ≤ b → b ≤ R → a ≡ b [MOD q] →\n      |(∑ n ∈ Finset.Icc 1 N,\n          "
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → Even k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 N,\n          (ArithmeticFunction.liouville n : ℝ) *\n            ∏ i : Fin k, (ArithmeticFunction.li"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → Odd k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 N,\n          (ArithmeticFunction.liouville n : ℝ) *\n            ∏ i : Fin k, (ArithmeticFunction.lio"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "Filter.Tendsto\n    (fun N : ℕ ↦ (∑ n ∈ Finset.Icc 1 N, (ArithmeticFunction.liouville n : ℝ)) / (N : ℝ))\n    Filter.atTop (nhds 0)"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ d : ℕ, 1 ≤ d →\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 N,\n          (ArithmeticFunction.liouville n * ArithmeticFunction.liouville (n + d) : ℝ)) / (N : ℝ))\n      Filter.atTop (nhds 0)"
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i, 0 < g i) →\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (∑ n ∈ Finset.Icc 1 N,\n          (ArithmeticFunction.liouville n : ℝ) *\n            ∏ i : Fin k, (ArithmeticFunction.liouville ("
+    }
+  ],
+  "enriched_utc": "2026-12-06T04:34:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-151344",
+  "title": "How to perform this matrix integral?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/151344",
+  "module": "OMAStatements.S_mo_151344",
+  "file": "statements/mo-151344.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: some backgrouds added.\n\nIn quiver matrix model which is reviewed DV or CKR, the path integral reduce to the matrix integral\n$$Z \\sim \\int \\prod_{i=1}^r d\\Phi_i \\prod_{<a,b>} dQ_{ab} e^{-\\frac{1}{g_s} \\rm{Tr} W(\\Phi,Q)}$$\nwhere $Q_{ab}$ are complex $N_a\\times N_b$ matrces satisfying $Q_{ab}^\\dagger=Q_{ba}$, and $\\Phi_i$ are $N_i\\times N_i$ matrices. $W$ is given by\n$$W(\\Phi,Q) =\\sum_{i,j=1}^{r} s_{ij}Q_{ij} \\Phi_jQ_{ji} +\\sum_{i=1}^{r} W_i{\\Phi_i} $$\nwhere the constants $s_{ij}$ are antisymmetric, $s_{ij}=-s_{ji}$, they obey\n$s_{ij} = 1$ if $i < j$ and the nodes in the quiver diagram are linked, and $s_{ij} = 0$ otherwise. The notation $<a,b>$ for the range of the product denotes all pairs $(a, b)$ with $1 ≤ a, b ≤ r$ s.t. $s_{ab}\\neq 0$. In order to calculate the path integral, first integrate out $Q_{ab}$:\n$$ \\int \\prod_{(a,b)\\in E}[dQ_{ab}dQ_{ba}] \\exp \\sum_{(a,b)\\in E}-\\frac{s_{ab}}{g_s}\\rm{Tr} (Q_{ab}\\Phi_b Q_{ba}-Q_{ba}\\Phi_a Q_{ab})$$\nwhere$E=\\{(a,b)|1 ≤ a< b ≤ r\\}$\n\nMy question is how to integrat $Q$ out to obtain something like $$ \\det (\\Phi_a\\otimes 1-1\\otimes \\Phi_b)^{-1}$$. Thanks in advance.",
+  "lean": "theorem main :\n    ∀ (r : ℕ) (N : Fin r → ℕ) (linked : Fin r → Fin r → Prop) [DecidableRel linked],\n      (∀ i j, linked i j → linked j i) →\n      (∀ i, ¬linked i i) →\n      ∀ (Φ : (i : Fin r) → Matrix (Fin (N i)) (Fin (N i)) ℂ) (g_s : ℂ),\n        g_s ≠ 0 →\n        (∀ Q : (e : linkedEdges linked) → EdgeMat N e.1,\n          ∑ i : Fin r, ∑ j : Fin r,\n              (sCoeff linked i j : ℂ) *\n                Matrix.trace (fullQ linked Q i j * Φ j * fullQ linked Q j i) =\n            ∑ e : linkedEdges linked,\n              (sCoeff linked e.1.1 e.1.2 : ℂ) *\n                (Matrix.trace (Matrix.of (Q e) * Φ e.1.2 * (Matrix.of (Q e)).conjTranspose) -\n                  Matrix.trace ((Matrix.of (Q e)).conjTranspose * Φ e.1.1 * Matrix.of (Q e)))) ∧\n        ((∀ e : linkedEdges linked, EdgePosDef g_s (Φ e.1.1) (Φ e.1.2)) →\n          (∀ e : linkedEdges linked, (kronDiff (Φ e.1.1) (Φ e.1.2)).det ≠ 0) ∧\n          (∫ Q : (e : linkedEdges linked) → EdgeMat N e.1,\n              Complex.exp (∑ e : linkedEdges linked,\n                -((sCoeff linked e.1.1 e.1.2 : ℂ) / g_s) *\n                  (Matrix.trace (Matrix.of (Q e) * Φ e.1.2 * (Matrix.of (Q e)).conjTranspose) -\n                    Matrix.trace ((Matrix.of (Q e)).conjTranspose * Φ e.1.1 * Matrix.of (Q e))))) =\n            ∏ e : linkedEdges linked,\n              ((-(Real.pi : ℂ) * g_s) ^ (N e.1.1 * N e.1.2) *\n                (kronDiff (Φ e.1.1) (Φ e.1.2)).det⁻¹))",
+  "solution": {
+    "problem_id": "mo-151344",
+    "handle": "qwe75983",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203411",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:23:06.855407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:15Z"
+}

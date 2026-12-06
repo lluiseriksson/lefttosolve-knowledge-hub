@@ -1,0 +1,36 @@
+{
+  "id": "mo-256621",
+  "title": "essential self-adjointess for operators that can be factorized as $TT^*$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/256621",
+  "module": "OMAStatements.S_mo_256621",
+  "file": "statements/mo-256621.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256621.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y$ be Hilbert spaces, $D$ be a dense subspace of $X$, $T:D\\to Y$ be a linear operator, $\\tilde{D}:=T(D)$. Assume $T^*T:D\\to X$ to be essentially self-adjoint and the generated semigroup $(e^{-tT^*T})_{t\\ge 0}$ to leave $D$ invariant. If additionally $T^*(\\tilde{D})\\subset D$, does it follow that the operator $TT^*:\\tilde{D}\\to Y$ is essentially self-adjoint as well?",
+  "lean": "theorem main :\n    ∃ T : ℝ →L[ℝ] Target, Function.Injective T ∧\n      T.adjoint.comp T = ContinuousLinearMap.id ℝ ℝ ∧\n      EssentiallySelfAdjoint ((T.adjoint.comp T).toPMap ⊤) ∧\n      ¬ EssentiallySelfAdjoint ((T.comp T.adjoint).toPMap T.toLinearMap.range)",
+  "solution": {
+    "problem_id": "mo-256621",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203467",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:26:24.62187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:34:42Z"
+}
