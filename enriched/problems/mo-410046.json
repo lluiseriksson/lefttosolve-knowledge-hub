@@ -1,0 +1,37 @@
+{
+  "id": "mo-410046",
+  "title": "Expressing symmetric function in power-sum basis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/410046",
+  "module": "OMAStatements.S_mo_410046",
+  "file": "statements/mo-410046.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-410046.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to prove the following identity\n\\begin{equation}\n\\prod_{i=1}^{m}(1-x_{i}z)^{-u}\\prod_{j=1}^{n}(1-y_{i}z)^{-v} \\prod_{i=1}^{m}\\prod_{j=1}^{n}(1-(x_i +y_j)z)^{-w}\\\\ = \\sum_{\\lambda, \\mu}c_{\\lambda, \\mu, \\nu, \\eta}(u,v,w)\\frac{s_{\\lambda}({\\bf{x}})s_{\\mu}({\\bf{y}})}{h_{\\lambda}h_{\\mu}}z^{\\mid \\mu \\mid+ \\mid \\lambda \\mid} \\tag{*}\\label{star}\n\\end{equation}\nwhere\n$$ c_{\\lambda, \\mu, \\nu, \\eta}(u,v,w)= \\sum_{\\nu\\subset \\lambda, \\,\\eta\\subset\\mu\\\\ \\lvert \\nu\\rvert= \\lvert \\eta \\rvert} c_{\\lambda, \\mu}^{\\nu, \\eta}d_{\\nu, \\eta}P_{\\lambda / \\nu , \\mu / \\eta}(u,v,w,m,n)$$\nwhere $ c_{\\lambda, \\mu}^{\\nu, \\eta}\\in \\mathbb{Q}$ and $ d_{\\nu, \\eta}\\in \\mathbb{Q}[w]$ is a monic polynomial of degree $\\lvert \\nu \\rvert$ and\n$$ P_{\\lambda / \\nu , \\mu / \\eta}= \\prod_{(i,j)\\in \\lambda / \\nu}(u+nw +j-i)\\prod_{(i,j)\\in \\mu / \\eta}(v+mw+j-i)$$, $h_{\\lambda}$ denoting the hook length.\n\nFor the case $m=n=1$ we can prove this formula, but in general I can't see the proof. Initially I am trying the following approach, as the LHS of \\eqref{star} has an explicit form and we know\n\n$$ \\ln\\Big(\\prod_{i\\geq 1}\\frac{1}{1-x_i z}\\Big) = \\sum_{n\\geq 1}p_n ({\\bf{x}})\\frac{z^n}{n}$$\nwhere ${\\mathbf{x}}:= (x_1, …",
+  "lean": "theorem main : ∀ (n k : ℕ), (k : MvPolynomial (Fin n) ℚ) * esymm (Fin n) ℚ k =\n    (-1) ^ (k + 1) * ∑ a ∈ antidiagonal k with a.1 < k,\n      (-1) ^ a.1 * esymm (Fin n) ℚ a.1 * psum (Fin n) ℚ a.2",
+  "solution": {
+    "problem_id": "mo-410046",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210158",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.309974+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:58Z"
+}

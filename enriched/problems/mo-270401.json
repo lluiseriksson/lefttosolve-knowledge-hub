@@ -1,0 +1,36 @@
+{
+  "id": "mo-270401",
+  "title": "How to make a product of polynomials irreducible?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/270401",
+  "module": "OMAStatements.S_mo_270401",
+  "file": "statements/mo-270401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p(x,y),q(x,y)\\in \\mathbb{Q}[x,y]$. Assume that $p(0,0)=q(0,0)$. Is it generally possible to find a polynomial $r(x,y)\\in\\mathbb{Q}[x,y]$ irreducible in $\\mathbb{Q}[x,y]$ such that $\\mathbb{R}[x,y]/(r)\\simeq \\mathbb{R}[x,y]/(pq)$ as $\\mathbb{R}$-algebras. \n\nI need to generate polynomials having complicated singularities to test an algorithm. It will be nice if I can do it by prescribing the branches (polynomials $p,q$) and then to seek for an irreducible polynomial having the prescribed singularity.\n\nI will be also grateful for any relevant reference to the literature. Many thanks.",
+  "lean": "theorem main :\n    ∀ p q : MvPolynomial (Fin 2) ℚ,\n      MvPolynomial.eval (fun _ : Fin 2 => (0 : ℚ)) p =\n        MvPolynomial.eval (fun _ : Fin 2 => (0 : ℚ)) q →\n      ∃ r : MvPolynomial (Fin 2) ℚ, Irreducible r ∧\n        Nonempty ((MvPolynomial (Fin 2) ℝ ⧸\n          Ideal.span {MvPolynomial.map (algebraMap ℚ ℝ) r}) ≃ₐ[ℝ]\n          (MvPolynomial (Fin 2) ℝ ⧸\n          Ideal.span {MvPolynomial.map (algebraMap ℚ ℝ) (p * q)}))",
+  "solution": {
+    "problem_id": "mo-270401",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210139",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:51.768834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:47Z"
+}

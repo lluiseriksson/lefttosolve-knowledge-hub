@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2305.03654",
+  "title": "Uniqueness of traveling fronts in premixed flames with stepwise ignition-temperature kinetics and fractional reaction order",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2305.03654",
+  "module": "OMAStatements.S_arxiv_2305_03654",
+  "file": "statements/arxiv-2305.03654.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2305.03654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our findings allow conjecture that the velocity of the propagation of the flame front is a decreasing function of all of the parameters of the problem: ignition temperature, reaction order and an inverse of the Lewis number.\n\nIn this paper, we consider a reaction-diffusion system describing the propagation of flames under the assumption of ignition-temperature kinetics and fractional reaction order. It was shown in [3] that this system admits a traveling front solution. In the present work, we show that this traveling front is unique up to translations. We also study some qualitative properties of this solution using the combination of formal asymptotics and numerics. Our findings allow conjecture that the velocity of the propagation of the flame front is a decreasing function of all of the parameters of the problem: ignition temperature, reaction order and an inverse of the Lewis number.",
+  "lean": "theorem main : ∀ (R c θ α : ℝ), 0 < R → 0 < c → θ ∈ Ioo 0 1 → α ∈ Ioo 0 1 →\n    ∀ (u u₁ u₂ v : ℝ → ℝ),\n      ContinuousOn u (Icc (-R) 0) →\n      ContinuousOn u₁ (Icc (-R) 0) →\n      ContinuousOn v (Icc (-R) 0) →\n      (∀ s ∈ Ioo (-R) 0, HasDerivAt u (u₁ s) s) →\n      (∀ s ∈ Ioo (-R) 0, HasDerivAt u₁ (u₂ s) s) →\n      (∀ s ∈ Ioo (-R) 0, u₂ s - c * u₁ s = -(v s ^ α)) →\n      u (-R) = θ → u₁ (-R) = c * θ → u 0 = 1 → u₁ 0 = 0 →\n      (∫ s in (-R)..0, v s ^ α) = c ∧\n      (∫ s in (-R)..0, v s ^ α * Real.exp (-c * (s + R))) = c * θ",
+  "solution": {
+    "problem_id": "arxiv-2305.03654",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206137",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:32:11.779042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:54Z"
+}

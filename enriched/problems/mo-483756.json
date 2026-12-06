@@ -1,0 +1,36 @@
+{
+  "id": "mo-483756",
+  "title": "When the set inert primes of a number field described by congruence relations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/483756",
+  "module": "OMAStatements.S_mo_483756",
+  "file": "statements/mo-483756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that the following theorem:\n\nTheorem: If the set of splitting primes of a number field $F$ can be described by congruence relations. Then $F$ is an abelian extension of $\\mathbb{Q}$.\n\nI want to know about the inert version of this theorem. I mean:\n\nQuestion: Let $F$ be a number field (not necessarily Galois) such that at least an inert prime $p$ exists in $F$ and congruence relations can describe the set of inert primes of $F$. Does it imply that $F$ is a cyclic extension of $\\mathbb{Q}$?",
+  "lean": "theorem main :\n    ¬ (∀ (K : Type) [Field K] [NumberField K],\n      let inert := fun p : ℕ =>\n        (Ideal.span ({(p : NumberField.RingOfIntegers K)} :\n          Set (NumberField.RingOfIntegers K))).IsPrime\n      (∃ p : ℕ, p.Prime ∧ inert p) →\n      (∃ m : ℕ, 0 < m ∧ ∃ C : Set (ZMod m),\n        ∀ p : ℕ, p.Prime → (inert p ↔ (p : ZMod m) ∈ C)) →\n      IsGalois ℚ K ∧ IsCyclic (K ≃ₐ[ℚ] K))",
+  "solution": {
+    "problem_id": "mo-483756",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210140",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.619383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:49Z"
+}

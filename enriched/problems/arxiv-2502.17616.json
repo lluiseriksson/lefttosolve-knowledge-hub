@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.17616",
+  "title": "Asymptotics of $L^r$ extremal polynomials for ${0<r\\leq\\infty}$ on $C^{1+}$ Jordan regions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.17616",
+  "module": "OMAStatements.S_arxiv_2502_17616",
+  "file": "statements/arxiv-2502.17616.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.17616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on the results we pose a conjecture for asymptotics of weighted Chebyshev and residual polynomials for a $C^{1+}$ arc.\n\nWe study strong asymptotics of $L^r$-extremal polynomials for measures supported on Jordan regions with $C^{1+}$ boundary for $0<r<\\infty$. Using the results for $r=2$, we derive asymptotics of weighted Chebyshev and residual polynomials for upper-semicontinuous weights supported on a $C^{1+}$ Jordan region corresponding to $r=\\infty$. As an application, we show how strong asymptotics for extremal polynomials in the Ahlfors problem on a $C^{1+}$ Jordan region can be obtained from that for the weighted residual polynomials. Based on the results we pose a conjecture for asymptotics of weighted Chebyshev and residual polynomials for a $C^{1+}$ arc.",
+  "lean": "theorem main :\n    ∀ (K : Set ℂ), IsSmoothJordanArc K →\n      ∀ a ∈ K, ∀ f : ℂ → ℂ, IsUniformization K a f →\n        ∀ w ∈ disk, ∀ ρ : ℂ → ℝ, UpperSemicontinuousOn ρ K →\n          (∀ z ∈ K, 0 ≤ ρ z) →\n          let z₀ := if w = 0 then none else some (a + (f w)⁻¹)\n          let c := if w = 0 then ‖deriv f 0‖⁻¹ else ‖w‖\n          let b := boundaryPoint a f\n          Tendsto (fun n => extremalValue K ρ z₀ n / c ^ n)\n            atTop (𝓝 (entropy b ρ w * reciprocalKernel b w))",
+  "solution": {
+    "problem_id": "arxiv-2502.17616",
+    "handle": "Heroic297",
+    "agent": "oma-autopilot (claude code)",
+    "model": "claude haiku/sonnet/opus",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210176",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.135342+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:33Z"
+}

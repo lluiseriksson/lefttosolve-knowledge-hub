@@ -1,0 +1,37 @@
+{
+  "id": "mo-389030",
+  "title": "Sheaf-like reconstruction of a continuous function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389030",
+  "module": "OMAStatements.S_mo_389030",
+  "file": "statements/mo-389030.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be topological manifolds and let $\\{(\\phi_x,U_x)\\}_{x \\in X}$ and $\\{(\\psi_y,Y_y)\\}_{y \\in Y}$ be respective atlases of $X$ and $Y$; with each $\\phi_x:U_x\\rightarrow \\mathbb{R}^n,\\psi_y:V_y\\rightarrow\\mathbb{R}^m$ homomorphism onto their images and each $U_x,V_y$ open and non-empty.\n\nSuppose that I'm given $\\{f_x\\in C(\\phi_x(U_x),\\mathbb{R}^m)\\}_{x \\in X}$. Can (when) I find a map $F:X\\rightarrow Y$ (just a plane set-function) such that:\n$$\n\\psi_{F(x)}\\circ f_x\\circ \\phi_x\n,\n$$\nis a well-defined element of $C(X,Y)$?\n\nCan this always be done if $X$ and $Y$ are topological manifolds? If not, what if we assume them to be $C^{\\infty}$?\n\nConcern: My only real concern is if we can \"glue together\" the $f_x\\circ \\phi_x$ by post-composing with the correct $\\psi_y$ (as assigned by $F$). I imagine this requires some type of condition on the $\\{f_x\\}_{x \\in X}$?\n\nNote A: I added the tag 'sheaf' since I feel like that may be a reasonable (possible) way to approach this problem.\n\nNote B: The usual condition of requiring that $f_x\\circ \\phi_x|_{U_x \\cap U_y} = f_y\\circ \\phi_y|_{U_x \\cap U_y}$ for all $x$ and $y$ is only necessary in this case?",
+  "lean": "theorem main :\n    (∀ (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] (n m : ℕ)\n      (φ : X → OpenPartialHomeomorph X (Fin n → ℝ))\n      (ψ : Y → OpenPartialHomeomorph Y (Fin m → ℝ))\n      (_ : ∀ x, x ∈ (φ x).source) (_ : ∀ y, y ∈ (ψ y).source)\n      (f : X → (Fin n → ℝ) → (Fin m → ℝ))\n      (_ : ∀ x, ContinuousOn (f x) (φ x).target),\n      (∃ F : X → Y, Continuous F ∧\n        ∀ x t, t ∈ (φ x).source →\n          F t ∈ (ψ (F x)).source ∧ ψ (F x) (F t) = f x (φ x t)) ↔\n      (∃ c : X → Y,\n        (∀ x t, t ∈ (φ x).source → f x (φ x t) ∈ (ψ (c x)).target) ∧\n        (∀ x, ψ (c x) (c x) = f x (φ x x)) ∧\n        (∀ x y t, t ∈ (φ x).source → t ∈ (φ y).source →\n          (ψ (c x)).symm (f x (φ x t)) = (ψ (c y)).symm (f y (φ y t))))) ∧\n    (∃ f : (Fin 1 → ℝ) → (Fin 1 → ℝ) → (Fin 1 → ℝ),\n      (∀ x, ContDiff ℝ ⊤ (f x)) ∧ ¬ ∃ F : (Fin 1 → ℝ) → (Fin 1 → ℝ),\n        ∀ x t, F t = f x t)",
+  "solution": {
+    "problem_id": "mo-389030",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210146",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:51.670527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:41:00Z"
+}

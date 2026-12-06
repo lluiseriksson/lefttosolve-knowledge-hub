@@ -1,0 +1,37 @@
+{
+  "id": "mo-428037",
+  "title": "Entropy of a sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/428037",
+  "module": "OMAStatements.S_mo_428037",
+  "file": "statements/mo-428037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the paper Sign Changes in Hecke Eigenvalues by Matomaki and Radziwill, and in one place they mention the following,\n\nIt would be interesting to rule out the possibility of $\\lambda_f(n)$ regularly flipping its sign and thus to investigate the entropy of the sequence of sign of $\\lambda_f(n)$.\n\nMy Question : What is the meaning of entropy of sign of $\\lambda_f(n)$?\n\nThe only connection that I can make is the following. There is a notion of Nilsequences and nilmanifolds where you consider sequences arising from the orbit of a point in a (topological) dynamical system along with a continuous function. Then I guess it makes sense to consider the entropy of that system and somehow use it to define the entropy of a sequence, but I don't see how that features here.\n\nAny help is greatly appreciated.\n\nP.S. I am still in the process of learning about Nilsequences and Nilmanifolds (particularly the work of Green and Tao on the Mobius function). Answers that assume minimal amount of this theory will be greatly uselful.",
+  "lean": "theorem main :\n    ∀ σ : ℕ → Bool, ∃ L : ℝ,\n      Tendsto (fun k : ℕ => Real.logb 2 (f σ k) / k) atTop (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-428037",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210138",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.291397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:48Z"
+}

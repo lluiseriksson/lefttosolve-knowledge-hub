@@ -1,0 +1,37 @@
+{
+  "id": "mo-400701",
+  "title": "How large can the dimension of a 'Span of powers of a finite field basis' be?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/400701",
+  "module": "OMAStatements.S_mo_400701",
+  "file": "statements/mo-400701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime. For finite field $\\mathbb{F}_{p^k}$ and $d\\in\\mathbb{Z}^+$, I am considering the following quantity, where we interpret the field $\\mathbb{F}_{p^k}$ also as a $\\mathbb{F}_p$-vector space.\n\n$$M_{p^k}^{(d)}:=\\max_{\\{\\beta_1,\\cdots,\\beta_k\\}\\text{ is a basis of } \\mathbb{F}_{p^k}}\\Big\\{\\dim\\langle\\beta_1^d, \\cdots, \\beta_k^d \\rangle\\Big\\}$$\n\nFor fixed $p^k$ and $d$, is there any known results on exact value or bounds of this quantity? I am both interested in the general case and the special case of $d=2$. Any idea or comment will be very helpful. The following are some very basic facts that I have observed, but I could not go further.\n\n• When $d$ is a power of $p$, it holds that $M_{p^k}^{(d)}=k$, regarding a normal basis and Frobenius map.\n\n• $M_{p^k}^{(d)}\\ge \\lfloor \\frac{k-1}{d} \\rfloor + 1$, regarding first $(\\lfloor \\frac{k-1}{d} \\rfloor + 1)$ elements of a primitive element basis of the form $\\{1, \\beta, \\beta^2, \\cdots, \\beta^{k-1}\\}$.\n\n• If $\\gcd (d,p^k-1)=1$, then $M_{p^k}^{(d)}=k$, regarding a primitive element basis of the form $\\{1, \\beta, \\beta^2, \\cdots, \\beta^{k-1}\\}$. Indeed, $\\beta^d$ is a primitive element, and $\\{1, \\beta^d, \\beta^{2d}, \\cdots, …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (F : Type*) [Field F] [Finite F]\n    [Algebra (ZMod p) F] (d : ℕ), 0 < d →\n    IsGreatest\n      (Set.range fun b : Module.Basis (Fin (Module.finrank (ZMod p) F)) (ZMod p) F =>\n        Module.finrank (ZMod p) (Submodule.span (ZMod p) (Set.range fun i => b i ^ d)))\n      (Module.finrank (ZMod p) (Submodule.span (ZMod p) (Set.range fun x : F => x ^ d)))",
+  "solution": {
+    "problem_id": "mo-400701",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210191",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T15:32:11.720848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:55Z"
+}

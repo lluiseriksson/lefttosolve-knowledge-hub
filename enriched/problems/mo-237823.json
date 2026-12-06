@@ -1,0 +1,36 @@
+{
+  "id": "mo-237823",
+  "title": "Functions of form $f(z)/f(z^*)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237823",
+  "module": "OMAStatements.S_mo_237823",
+  "file": "statements/mo-237823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am doing my research in mathematical physics, and in the process I am getting functions of complex variable $z$ of form\n$F(z) = \\frac{f(z)}{f(z^*)}$\n\nIn my case $f$ doesn't have any interesting properties (except for being analytic). Also, $f(z)$ takes complex values on real axis, so $f(z^*) \\ne f(z)^*$ in general. Is there a name for the class of functions of form $F$? Are there any notable properties?",
+  "lean": "theorem main : ∀ (f : ℂ → ℂ) (z : ℂ), DifferentiableAt ℂ f z → DifferentiableAt ℂ f (star z) →\n  f z ≠ 0 → f (star z) ≠ 0 →\n  let F := fun w => f w / f (star w)\n  F z * F (star z) = 1 ∧\n  (DifferentiableAt ℂ F z ↔ deriv f (star z) = 0)",
+  "solution": {
+    "problem_id": "mo-237823",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206168",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:32:12.049248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:54Z"
+}

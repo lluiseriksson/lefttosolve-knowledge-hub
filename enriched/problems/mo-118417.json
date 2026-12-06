@@ -1,0 +1,36 @@
+{
+  "id": "mo-118417",
+  "title": "Isomorphic simple groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/118417",
+  "module": "OMAStatements.S_mo_118417",
+  "file": "statements/mo-118417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that $SL_{4}(\\mathbb{F}_2)\\cong A_8$. Obviously, this is equivalent to the existence of a subgroup of $Sl_4(\\mathbb{F}_2)$ of index $8$. How to find such a subgroup?",
+  "lean": "theorem main :\n    ∃ H : Subgroup (Matrix.SpecialLinearGroup (Fin 4) (ZMod 2)), H.index = 8",
+  "solution": {
+    "problem_id": "mo-118417",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210141",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.625136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:42Z"
+}

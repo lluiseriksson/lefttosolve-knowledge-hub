@@ -1,0 +1,36 @@
+{
+  "id": "mo-204206",
+  "title": "Are there any exact results for Hausdorff Measure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/204206",
+  "module": "OMAStatements.S_mo_204206",
+  "file": "statements/mo-204206.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The computation of the Hausdorff measure is extremely difficult due to the infimum appearing in its definition. This has made the calculation of the Hausdorff measure for nearly all fractals difficult or impossible. However, there are some good bounds, given by Baoguo Jia, for some exactly self-similar fractals such as the Sierpiński Triangle and Koch Curve. \n\nOne exception to this trend are the Cantor sets. Their Hausdorff measure has been explicitly computed.\n\nMy question is this. Are there any other non-trivial fractals that have known exact Hausdorff measures? Could any of these other fractals be used to help aid in the calculation of other Hausdorff measures?\n\nEdit: I'm still looking for answers, but now I know that techniques that can link the Hausdorff measure of specific fractals to more general ones will have very sophisticated arguments.",
+  "lean": "theorem main : ∀ n : ℕ, (Measure.hausdorffMeasure (n : ℝ) : Measure (Fin n → ℝ)) = volume",
+  "solution": {
+    "problem_id": "mo-204206",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210168",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.186585+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:59Z"
+}

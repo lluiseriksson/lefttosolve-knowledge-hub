@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.06069",
+  "title": "Non-semisimple link and manifold invariants for symplectic fermions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.06069",
+  "module": "OMAStatements.S_arxiv_2307_06069",
+  "file": "statements/arxiv-2307.06069.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.06069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using a quasi-Hopf algebra realisation of $\\mathcal{C}$, we find that the Lyubashenko-invariant of a lens space is equal to the order of its first homology group to the power $N$, a relation we conjecture to hold for all rational homology spheres.\n\nWe consider the link and three-manifold invariants from arXiv:1912.02063, which are defined in terms of certain non-semisimple finite ribbon categories $\\mathcal{C}$ together with a choice of tensor ideal and modified trace. If the ideal is all of $\\mathcal{C}$, these invariants agree with those defined by Lyubashenko in the 90's. We show that in that case the invariants depend on the objects labelling the link only through their simple composition factors, so that in order to detect non-trivial extensions one needs to pass to proper ideals. We compute examples of link and three-manifold invariants for $\\mathcal{C}$ being the category of $N$ pairs of symplectic fermions. Using a quasi-Hopf algebra realisation of $\\mathcal{C}$, we find that the Lyubashenko-invariant of a lens space is equal to the order of its first homology group to the power $N$, a relation we conjecture to hold for all rational homology spheres. For $N \\ge 2$, $\\mathcal{C}$ allows for tensor ideals $\\mathcal{I}$ with a modified trace which are different from all of $\\mathcal{C}$ and from the projective ideal. Using …",
+  "lean": "theorem main :\n    ∀ m : ℕ,\n    (!![1, 2; 0, 1] : Matrix (Fin 2) (Fin 2) ℂ) ^ m *\n      !![0, 2; -1 / 2, 0] = !![-(m : ℂ), 2; -1 / 2, 0]",
+  "solution": {
+    "problem_id": "arxiv-2307.06069",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206145",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:32:12.392533+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:51Z"
+}

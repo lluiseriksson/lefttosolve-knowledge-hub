@@ -1,0 +1,36 @@
+{
+  "id": "mo-393042",
+  "title": "Closure of finite support measures in the Wasserstein metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393042",
+  "module": "OMAStatements.S_mo_393042",
+  "file": "statements/mo-393042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up question to this question:\nClosure Wasserstein for pointmasses\n\nLet $(X,d)$ be a metric space, and let $W_1(X)$ be the space of probability measures $\\mu$ on $X$ having finite first moment with respect to $d$, i.e. $\\int_X d(x_0,x)\\,d\\mu(x)<+\\infty$ for some base-point $x_0\\in X$. Endow $W_1(X)$ with the Earthmover, a.k.a. 1-Wasserstein distance. What is the closure of the set of finitely supported probability measures in $W_1(X)$? Are there sufficient conditions for the latter set to be dense in $W_1(X)$?",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MetricSpace X] [MeasurableSpace X] [BorelSpace X]\n      (x₀ : X) (μ : Measure X) [IsProbabilityMeasure μ],\n      ((∫⁻ x, edist x x₀ ∂μ) < ∞) →\n      ((∀ ε : ℝ≥0∞, 0 < ε → ∃ (F : Finset X) (π : Measure (X × X)),\n        π.map Prod.fst = μ ∧ (∀ᵐ p ∂π, p.2 ∈ F) ∧\n          (∫⁻ p, edist p.1 p.2 ∂π) < ε) ↔\n      ∃ S : Set X, IsClosed S ∧ IsSeparable S ∧ (∀ᵐ x ∂μ, x ∈ S))",
+  "solution": {
+    "problem_id": "mo-393042",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210153",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.350722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:40:44Z"
+}
