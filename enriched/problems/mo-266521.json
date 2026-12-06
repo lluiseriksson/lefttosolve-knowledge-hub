@@ -1,0 +1,37 @@
+{
+  "id": "mo-266521",
+  "title": "Is recognizing if a Latin square is isotopic to its transpose more efficient than computing its symmetry group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266521",
+  "module": "OMAStatements.S_mo_266521",
+  "file": "statements/mo-266521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ihrig and Ihrig (2007) described a mathematical method for determining if a Latin square is isotopic to its transpose (where isotopic Latin squares vary by permuting the rows, columns and symbols). They don't go into the complexity of this method.\n\nI'm not really familiar with Ihrig$^2$'s work, but if I wanted to know if a Latin square is isotopic to its transpose, I'd compute its autoparatopism group using the McKay, Meynert, Myrvold (2006) method (which computes the automorphism group of a corresponding graph using Nauty) and look at the list of autoparatopisms one by one. This is basically the default way to do it.\n\nQuestion: Is recognizing if a Latin square is isotopic to its transpose more efficient than computing its symmetry group?\n\nI'm wondering if Ihrig$^2$'s method, or any other known method, is more efficient than the default way.",
+  "lean": "theorem main : ∀ (G : Type) [Group G],\n  (∀ a : G, Function.Bijective (fun b : G => a*b) ∧\n    Function.Bijective (fun b : G => b*a)) ∧\n  ∃ (row col sym : Equiv.Perm G), ∀ a b : G,\n    sym (a*b) = col b * row a",
+  "solution": {
+    "problem_id": "mo-266521",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203054",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:47Z"
+}

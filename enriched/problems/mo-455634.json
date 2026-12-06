@@ -1,0 +1,37 @@
+{
+  "id": "mo-455634",
+  "title": "Does symmetric product functor preserve fibrations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455634",
+  "module": "OMAStatements.S_mo_455634",
+  "file": "statements/mo-455634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that the symmetric product is a functor, cf: https://en.wikipedia.org/wiki/Symmetric_product_(topology)#Functioriality.\n\nMy question is, does it preserve fibrations in the category of topological spaces? More specifically, if $p: E \\to B$ is a Hurewicz fibration and $E$ and $B$ are nice enough topological spaces, then is $SP^{n}(p) : SP^{n}(E) \\to SP^{n}(B)$ a Serre fibration, where $SP^{n}(X) = X^{n}/\\Sigma_{n}$ and $SP^{n}(p)$ is the induced mapping, as in the notations of Wikipedia?",
+  "lean": "theorem main : ∀ (E B : Type) [TopologicalSpace E] [TopologicalSpace B]\n    [CompactSpace E] [T2Space E] [SecondCountableTopology E]\n    [CompactSpace B] [T2Space B] [SecondCountableTopology B] (p : E → B),\n    IsHurewiczFibration p → ∀ n : ℕ, IsSerreFibration (spMap n p)",
+  "solution": {
+    "problem_id": "mo-455634",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206709",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:55Z"
+}

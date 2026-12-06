@@ -1,0 +1,37 @@
+{
+  "id": "mo-361037",
+  "title": "Probability that a Voronoi cell contains exactly k random points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361037",
+  "module": "OMAStatements.S_mo_361037",
+  "file": "statements/mo-361037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider two independent point processes in the unit square $[0,1]^2$. The two point processes are identically independent and typically binomial/Poisson. One, say $\\Phi^*$, is used to generate a Voronoi tessellation of $N^*$ cells. The other one, $\\Phi$ with $N$ points, is used to build the statistics of the counts of points of $\\Phi$ in the Voronoi cells associated with $\\Phi^*,N^*$.\n\nGilbert's argument (Ann. Math. Stat., 1962) for a randomly picked given point in plane to be contained in a Voronoi cell of area $s$ is that, known the p.d.f. of cell areas -- be it $f(s)$ --, then the probability of $f(s|X=1)=sE[s]^{-1}f(s)$ where $X$ is a random variable that expresses the count of points in $s$. How can I generalize the argument to any $X$ value? In principle, if I consider $k$ points randomly drawn and independently, I thought of considering $f^k(s|X=1)$, but it does not match simulations. Any suggestion?",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ),\n      let μ := volume.restrict (Ioo (0 : ℝ) 1)\n      let normalize := fun u : ℝ → ℝ => fun s => u s / ∫ x, u x ∂μ\n      let post := fun w : ℝ → ℝ => normalize (fun s => f s * w s)\n      let poisson := fun (lam : ℝ) (k : ℕ) (s : ℝ) => Real.exp (-lam * s) * s ^ k\n      let binomial := fun (n k : ℕ) (s : ℝ) => s ^ k * (1 - s) ^ (n - k)\n      (∀ (lam : ℝ) (k : ℕ), 0 < lam →\n        (∫ s, f s * poisson lam 1 s ∂μ) ≠ 0 →\n        ∀ s ∈ Ioo (0 : ℝ) 1,\n          post (poisson lam k) s =\n            normalize (fun x => post (poisson lam 1) x * (x ^ k / x)) s) ∧\n      (∀ (n k : ℕ), 0 < n → k ≤ n →\n        (∫ s, f s * binomial n 1 s ∂μ) ≠ 0 →\n        ∀ s ∈ Ioo (0 : ℝ) 1,\n          post (binomial n k) s =\n            normalize (fun x => post (binomial n 1) x *\n              (x ^ k * (1 - x) ^ (n - k) / (x * (1 - x) ^ (n - 1)))) s)",
+  "solution": {
+    "problem_id": "mo-361037",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209797",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:55Z"
+}

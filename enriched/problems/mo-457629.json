@@ -1,0 +1,36 @@
+{
+  "id": "mo-457629",
+  "title": "When does the ΔY-family of a simple graph contain multigraphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457629",
+  "module": "OMAStatements.S_mo_457629",
+  "file": "statements/mo-457629.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457629.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a graph $G$, its ΔY-family is the smallest family of graphs that contains $G$ and is closed under ΔY- and YΔ-transformations.\n\nSince YΔ-transformations can introduce multi-edges, the ΔY-family of $G$ might consist of multigraphs even if $G$ itself is simple.\nHowever, for many notable graph classes, this does not happen. For example, the Petersen family is generated from $K_6$ and contains only simple graphs. The same is true for $K_7$. But it fails for $K_5$.\n\nQuestion: Is there a way to tell in advance whether $G$ generates a ΔY-family of only simple graphs?",
+  "lean": "theorem main : ∀ (m : ℕ) (G : Graph m), passes G = true ↔\n    ∀ H : Graph m, Relation.ReflTransGen Move G H → Simple H",
+  "solution": {
+    "problem_id": "mo-457629",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206713",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:39Z"
+}

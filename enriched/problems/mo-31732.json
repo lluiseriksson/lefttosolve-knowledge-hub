@@ -1,0 +1,36 @@
+{
+  "id": "mo-31732",
+  "title": "Folk Functorial Figuring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/31732",
+  "module": "OMAStatements.S_mo_31732",
+  "file": "statements/mo-31732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-31732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the CRM Proceedings & Lecture Notes Volume 50 \"A Celebration of the Mathematical Legacy of Raoul Bott\" Herbert Shulman writes (p. 48):\n\n \"[Bott] taught many of us to think functorially, like thinking of a group as a category with one object and a morphism for each element, a manifold as a category of pairs (open set, point in the open set), and a bundle as an equivalence class of functors. When someone asked him who invented functors, he said 'functors are prehistoric!'. He talked about 'folk' theorems... theorems everyone knew, but were never written down.\"\n\nAs I've highlighted in bold the latter two everyday examples of categories seem less well-known to me.\n\nThe manifold-as-category seems clear enough, the open set is meant to be a coordinate neighborhood of the point. A morphism between two objects is just the transition maps between coordinate neighborhoods. What seems more natural to me would be to associate a category to a given atlas on a manifold. This makes me wonder what the classifying space of these categories looks like. How do they behave as you pass to the maximal atlas? Does anyone know? Since the transition maps (the morphisms) are homeomorphisms/ …",
+  "lean": "theorem main : ∀ (A B : Set (Chart (M := M) (H := H))) (h : A ⊆ B),\n    (∀ p : M, ∃ e ∈ A, p ∈ e.source) →\n    (projection A).IsEquivalence ∧ (enlarge h).IsEquivalence ∧\n    Topology.IsQuotientMap (point (A := A))",
+  "solution": {
+    "problem_id": "mo-31732",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202959",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:46Z"
+}

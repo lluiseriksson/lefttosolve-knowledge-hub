@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.03531",
+  "title": "(GL_k x S_n)-modules and nabla of hook-indexed Schur functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.03531",
+  "module": "OMAStatements.S_arxiv_1909_03531",
+  "file": "statements/arxiv-1909.03531.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.03531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the two sets of variables case, we conjecture that the associated graded Frobenius characteristic corresponds to the effect of the operator Nabla on the corresponding hook-indexed Schur function, up to a usual renormalization.\n\nThe aim of this paper is to describe structural properties of spaces of diagonal rectangular harmonic polynomials in several sets (say $k$) of $n$ variables, both as $GL_k$-modules and $S_n$-modules. We construct explicit such modules associated to any hook shape partitions. For the two sets of variables case, we conjecture that the associated graded Frobenius characteristic corresponds to the effect of the operator Nabla on the corresponding hook-indexed Schur function, up to a usual renormalization. We prove identities that give indirect support to this conjecture, and show that its restriction to one set of variables holds. We further give indications on how the several sets context gives a better understanding of questions regarding the structures of these modules and the links between them.",
+  "lean": "theorem main : ∀ (n : ℕ) (a : Fin n)\n    (x θ : Fin n → MvPolynomial (Fin n ⊕ Fin n) ℚ),\n    let M := hookMatrix (fun i => Polynomial.C (x i) + Polynomial.X)\n      (fun i => Polynomial.C (θ i)) a.val\n    (Polynomial.derivative M.det).eval 0 =\n      if a.val + 1 < n then\n        ((a.val + 1 : ℕ) : MvPolynomial (Fin n ⊕ Fin n) ℚ) *\n          (hookMatrix x θ (a.val + 1)).det\n      else 0",
+  "solution": {
+    "problem_id": "arxiv-1909.03531",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206722",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:44Z"
+}

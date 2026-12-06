@@ -1,0 +1,36 @@
+{
+  "id": "mo-172220",
+  "title": "Normal generators of finite index subgroups in a free group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/172220",
+  "module": "OMAStatements.S_mo_172220",
+  "file": "statements/mo-172220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F=F(a,b)$ be the free group of rank $2$. \n\nQuestion 1: Given any positive integer $d$, can one always find elements $u_j,v_j,w_j \\in F$, $j=1,\\dots,d$, such that if $1 \\le j <k \\le d$ then the normal closure of the three elements $u_j^{-1}u_k$, $v_j^{-1}v_k$ and $w_j^{-1}w_k$ has finite index in $F$? \n\nThe last statement can be reformulated by saying that, for any pair of distinct indices $j,k$, the group $P_{jk}$, defined by the presentation $$\\langle a,b \\,\\|\\, u_j=u_k,v_j=v_k,w_j=w_k \\rangle ,$$ is finite.\n\nIntuitively, I would guess that the answer is negative, however, I do not see how to justify this. The pigeon hole principle can be used to show that the index of the normal closure must grow with $d$. \n\nIt is easy to ensure that the image of any given element $f \\in F$ has finite order in any $P_{jk}$: just take $u_j=f^j$ for $j=1,\\dots,d$. Similarly, by taking $u_j=a^j$, $v_j=b^j$ and $w_j=(ab)^j$ one can ensure that the images of $a,b$ and $ab$ all have finite orders in any $P_{jk}$. \n\nIf you think that three relators may not be enough, then I would also be happy with an answer to a more general question (Question 1 is a particular case of it for $n=3$):\n\nQuestion 2: …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [IsFreeGroup G] (H : Subgroup G), IsFreeGroup H",
+  "solution": {
+    "problem_id": "mo-172220",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209777",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:41Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-373013",
+  "title": "Étale stack on $\\text{Spec}(k)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373013",
+  "module": "OMAStatements.S_mo_373013",
+  "file": "statements/mo-373013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{F}:\\text{Ét}(\\text{Spec}(k))^{\\mathrm{op}}\\rightarrow \\text{Set}$ be an étale presheaf. The étale sheaf condition for the cover $\\text{Spec}(l)\\rightarrow \\text{Spec}(k)$ is\n$$\\mathcal{F}(k)\\cong \\text{Eq}\\left(\\mathcal{F}(l)\\rightarrow \\mathcal{F}(l\\otimes_k l)\\cong \\prod_{\\text{Gal}(l/k)}\\mathcal{F}(l)\\right)$$\nwhich reduces to\n$$\\mathcal{F}(k)=\\mathcal{F}(l)^{\\mathrm{Gal}(l/k)}.$$\n(Please apologize the notation $\\mathcal{F}(k):=\\mathcal{F}(\\text{Spec}(k))$) I'm trying to understand the analogue condition for $2$-sheaves on $\\text{Ét}(k)$. If $\\mathcal{F}:\\text{Ét}(\\text{Spec}(k))^{\\mathrm{op}}\\rightarrow \\text{Cat}$ is an $2$-functor, then the $2$-sheaf condition for $\\text{Spec}(l)\\rightarrow \\text{Spec}(k)$ is\n$$\\mathcal{F}(k)\\cong \\lim\\left(\\mathcal{F}(l)\\rightarrow \\mathcal{F}(l\\otimes_k l)\\rightarrow \\mathcal{F}(l\\otimes_k l\\otimes_k l)\\right)\\cong\n\\lim\\left(\\mathcal{F}(l)\\rightarrow \\prod_{\\text{Gal}(l/k)}\\mathcal{F}(l) \\rightarrow\\prod_{\\text{Gal}(l/k)^2}\\mathcal{F}(l)\\right).$$\nI don't know what this limit would be. A guess/hope would be that this limit would be the \"Galois invariant\"-subcategory of $\\mathcal{F}(l)$ n the sense that it would consist of all …",
+  "lean": "theorem main :\n    (∀ (k l : Type) [Field k] [Field l] [Algebra k l] [FiniteDimensional k l] [IsGalois k l],\n      Function.Bijective (galoisMapTwo k l) ∧\n      Function.Bijective (galoisMapThree k l) ∧\n      ((galoisMapTwo k l).restrictScalars k).comp (cech0 k l) = galoisFace0 k l ∧\n      ((galoisMapTwo k l).restrictScalars k).comp (cech1 k l) = galoisFace1 k l ∧\n      ((galoisMapThree k l).restrictScalars k).comp (cechThree0 k l) =\n        (galoisFaceThree0 k l).comp ((galoisMapTwo k l).restrictScalars k) ∧\n      ((galoisMapThree k l).restrictScalars k).comp (cechThree1 k l) =\n        (galoisFaceThree1 k l).comp ((galoisMapTwo k l).restrictScalars k) ∧\n      ((galoisMapThree k l).restrictScalars k).comp (cechThree2 k l) =\n        (galoisFaceThree2 k l).comp ((galoisMapTwo k l).restrictScalars k)) ∧\n    (∀ (C₀ C₁ C₂ : Type) [Category C₀] [Category C₁] [Category C₂]\n      (D : CechDiagram C₀ C₁ C₂) (T : Type) [Category T],\n      (pseudoConeEquivFunctor D T).IsEquivalence) ∧\n    (∀ (G C : Type) [Group G] [Category C] (A : StrictCatAction G C),\n      Nonempty (CechObj (galoisCechDiagram A) ≌ HfpObj A)) ∧\n    (bmu2Pullback.IsEquivalence ∧\n      (∀ ι A : Type, [CommRing A] → (bmu2PiFunctor ι A).IsEquivalence) ∧\n      (∀ u v : BMu2 ℂ, Nonempty (u ≅ v)) ∧\n      (∀ σ : ℂ ≃ₐ[ℝ] ℂ, (bmu2Action.act σ).obj ⟨1⟩ = ⟨1⟩) ∧\n      ¬ (hfpForget bmu2Action).Full ∧\n      (∃ X Y : HfpObj bmu2Action,\n        Nonempty ((hfpForget bmu2Action).obj X ≅ (hfpForget bmu2Action).obj Y) ∧ IsEmpty (X ≅ Y)) ∧\n      IsEmpty (HfpObj bmu2Action ≌ StrictFixedFullSub bmu2Action) ∧\n      IsEmpty (HfpObj bmu2Action ≌ IsoInvariantFullSub bmu2Action)) ∧\n    (∀ (S : Type) [Category S] (ι : S ⥤ SingleObj (Multiplicative (ZMod 2))),\n      Function.Injective ι.obj →\n      IsEmpty (HfpObj (trivialCatAction (ℂ ≃ₐ[ℝ] ℂ) (SingleObj (Multiplicative (ZMod 2)))) ≌ S))",
+  "solution": {
+    "problem_id": "mo-373013",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209767",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:06:02Z"
+}

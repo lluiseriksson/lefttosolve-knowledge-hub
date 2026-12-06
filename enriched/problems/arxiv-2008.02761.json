@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2008.02761",
+  "title": "A down-up chain with persistent labels on multifurcating trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2008.02761",
+  "module": "OMAStatements.S_arxiv_2008_02761",
+  "file": "statements/arxiv-2008.02761.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2008.02761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the existence of diffusive scaling limits generalising the \"Aldous diffusion\" by Forman et al.\n\nIn this paper, we propose to study a general notion of a down-up Markov chain for multifurcating trees with n labelled leaves. We study in detail down-up chains associated with the $(α, γ)$-model of Chen et al. (2009), generalising and further developing previous work by Forman et al. (2018, 2020) in the binary special cases. The technique we deploy utilizes the construction of a growth process and a down-up Markov chain on trees with planar structure. Our construction ensures that natural projections of the down-up chain are Markov chains in their own right. We establish label dynamics that at the same time preserve the labelled alpha-gamma distribution and keep the branch points between the k smallest labels for order $n^2$ time steps for all k larger than 2. We conjecture the existence of diffusive scaling limits generalising the \"Aldous diffusion\" by Forman et al. (2018+) as a continuum-tree-valued process and the \"algebraic α-Ford tree evolution\" by Löhr et al. (2018+) and by Nussbaumer and Winter (2020) as a process in a space of algebraic trees.",
+  "lean": "theorem main : ∀ {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y]\n    (π : X → Y) (μ : X → ℝ) (K : X → X → ℝ),\n    Function.Surjective π → (∀ x, 0 ≤ μ x) → (∑ x, μ x = 1) →\n    (∀ x z, 0 ≤ K x z) → (∀ x, ∑ z, K x z = 1) →\n    (∀ x x', π x = π x' → ∀ y, fibreMass π (K x) y = fibreMass π (K x') y) →\n    ∃ Q : Y → Y → ℝ, (∀ y z, 0 ≤ Q y z) ∧ (∀ y, ∑ z, Q y z = 1) ∧\n      (∀ x y, Q (π x) y = fibreMass π (K x) y) ∧\n      (∀ y, 0 ≤ fibreMass π μ y) ∧ (∑ y, fibreMass π μ y = 1) ∧\n      ∀ y ys,\n        fibreMass π (fun x => μ x * projectedTail π K x ys) y =\n          fibreMass π μ y * chainTail Q y ys",
+  "solution": {
+    "problem_id": "arxiv-2008.02761",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209763",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:57Z"
+}

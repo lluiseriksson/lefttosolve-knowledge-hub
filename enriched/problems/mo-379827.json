@@ -1,0 +1,37 @@
+{
+  "id": "mo-379827",
+  "title": "Continuous differentiations of functional algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/379827",
+  "module": "OMAStatements.S_mo_379827",
+  "file": "statements/mo-379827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be some algebra (infinite-dimensional) of analytic functions on $\\mathbb{C}^n$, and $D$ be some derivation of $A$, i.e. $D(fg)=Df \\cdot g + f \\cdot Dg)$ (so A may be considered as a differential algebra).\n\nWhen is this derivation continuous (in some natural topology on $A$)?\nAre there any useful sufficient conditions for the continuity of such derivations?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Alg n) (coord : Fin n → A),\n    (∀ i x, (coord i).val x = x i) →\n    (∀ f : A, Differentiable ℂ (f.val : V n → ℂ)) →\n    (∀ (f : A) (x : V n), ∃ (k : ℕ) (u v : Fin k → A),\n      (∀ j, (u j).val x = 0 ∧ (v j).val x = 0) ∧\n        remainder coord f x = ∑ j, u j * v j) →\n    ∀ (D : Derivation ℂ A A) (K : Set (V n)), IsCompact K →\n      ∃ L : Set (V n), IsCompact L ∧ ∃ C : ℝ, 0 ≤ C ∧\n        ∀ (f : A) (M : ℝ), 0 ≤ M → (∀ x ∈ L, ‖f.val x‖ ≤ M) →\n          ∀ x ∈ K, ‖(D f).val x‖ ≤ C * M",
+  "solution": {
+    "problem_id": "mo-379827",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207044",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:54Z"
+}

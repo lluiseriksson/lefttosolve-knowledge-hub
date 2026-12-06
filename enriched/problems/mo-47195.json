@@ -1,0 +1,36 @@
+{
+  "id": "mo-47195",
+  "title": "Regular maps between quasi-projective varieties defined over a global field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/47195",
+  "module": "OMAStatements.S_mo_47195",
+  "file": "statements/mo-47195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a global field, and $f: V \\to W$ be a regular map,\n where $V,W$ are quasi-projective varieties, and everything is defined\nover $K$. Is it true that $f(V(O_v)) \\subset W(O_v)$ for all but finitely many $v$? If yes, what is the idea of proof? \n\nThe way I understand V(O_v) is as follows. Let $V\\subset\\mathbb P^N$ be the the variety\n\\begin{equation}\\label{qvar}\n\\left(\\cap_{i=1}^r\\{f_i=0\\}\n\\right)\\setminus\\left(\\cap_{j=1}^s\\{g_j=0\\}\n\\right)\n\\end{equation}\nwhere $f_1,\\ldots,f_r$ and $g_1,\\ldots,g_s$ are homogeneous polynomials in $K[X_0,\\ldots,X_N]$. Assume each polynomials is in $O_v[X_0,\\ldots,X_N]$ with some coefficient lying in $O_v^*$. Then\n\\begin{equation}\nV(O_v)=\\left\\{[x_0:\\ldots:x_N]\n\\in\\mathbb P^N(K_v): \n\\begin{array}{l}\nx_i\\in O_v \\text{ for all } i\\\\\nx_{i_0}\\in O_v^* \\text{ for some } i_0\\\\\nf_i(x_0,\\ldots,x_N)=0 \\text{ for all } i\\\\\ng_j(x_0,\\ldots,x_N)\\in O_v^* \\text{ for all } j\n\\end{array}\n\\right\\},\n\\end{equation} \n\nAlthough $f$ can be locally given by polynomial maps, I don't know how the condtions such as $g_j(x_0,\\ldots,x_N)\\in O_v^*$ can be preseved?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsDomain R] [IsNoetherianRing R]\n      (X Y : Scheme)\n      (x : X ⟶ Scheme.Spec.obj (Opposite.op (CommRingCat.of R)))\n      (y : Y ⟶ Scheme.Spec.obj (Opposite.op (CommRingCat.of R))),\n      LocallyOfFinitePresentation x → QuasiCompact x → QuasiSeparated x →\n      LocallyOfFinitePresentation y → QuasiCompact y → QuasiSeparated y →\n      let K := FractionRing R\n      let toBase := Spec.map (CommRingCat.ofHom (algebraMap R K))\n      ∀ (f : pullback x toBase ⟶ pullback y toBase),\n        f ≫ pullback.snd y toBase = pullback.snd x toBase →\n        ∃ s : R, s ≠ 0 ∧\n          ∃ k : Localization.Away s →+* K,\n            k.comp (algebraMap R (Localization.Away s)) = algebraMap R K ∧\n            let toBaseOpen := Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away s)))\n            let toOpen := Spec.map (CommRingCat.ofHom k)\n            ∃ (iX : pullback x toBase ⟶ pullback x toBaseOpen)\n              (iY : pullback y toBase ⟶ pullback y toBaseOpen)\n              (g : pullback x toBaseOpen ⟶ pullback y toBaseOpen),\n              iX ≫ pullback.fst x toBaseOpen = pullback.fst x toBase ∧\n              iX ≫ pullback.snd x toBaseOpen = pullback.snd x toBase ≫ toOpen ∧\n              iY ≫ pullback.fst y toBaseOpen = pullback.fst y toBase ∧\n              iY ≫ pullback.snd y toBaseOpen = pullback.snd y toBase ≫ toOpen ∧\n              g ≫ pullback.snd y toBaseOpen = pullback.snd x toBaseOpen ∧\n              iX ≫ g = f ≫ iY",
+  "solution": {
+    "problem_id": "mo-47195",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209789",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:50:47.108539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:58Z"
+}

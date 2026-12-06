@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.20533",
+  "title": "Non-optimal domains for the helicity maximisation problem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.20533",
+  "module": "OMAStatements.S_arxiv_2510_20533",
+  "file": "statements/arxiv-2510.20533.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.20533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The existence of optimal domains remains an open problem.\n\nIn [J. Cantarella, D. DeTurck, H. Gluck and M. Teytel, J. Math. Phys. 41:5615 (2000)] the helicity isoperimetric problem which asks to find a smooth domain of fixed volume which maximises Biot-Savart helicity among all other smooth domains of fixed volume was initiated. It was shown that if an optimal domain exists, all of its boundary components must be tori. The present work extends these results by establishing additional geometric constraints which optimal domains, if they exist, must satisfy. This allows to rule out the optimality of a broad class of solid tori. The existence of optimal domains remains an open problem.",
+  "lean": "theorem main :\n    StrictMonoOn curvatureFactor (Set.Ioo (0 : ℝ) 1) ∧\n    (∀ z ∈ Set.Ioo (0 : ℝ) 1, 0 < curvatureFactor z ∧ curvatureFactor z < 1) ∧\n    (∀ (L R : ℝ) (κ : ℝ → ℝ), 0 < L → 0 < R →\n      ContinuousOn κ (Set.Icc 0 L) →\n      (∀ s ∈ Set.Icc 0 L, 0 < |κ s * R| ∧ |κ s * R| < 1) →\n      (2 * Real.pi * R ^ 2 / L ^ 2) *\n        (∫ s in 0..L, curvatureFactor ((κ s * R) ^ 2)) ≤ 2 * Real.pi * R ^ 2 / L)",
+  "solution": {
+    "problem_id": "arxiv-2510.20533",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209780",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T14:50:46.361234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:46Z"
+}

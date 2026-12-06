@@ -1,0 +1,36 @@
+{
+  "id": "mo-423661",
+  "title": "Eisenstein series evaluated at $2i$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423661",
+  "module": "OMAStatements.S_mo_423661",
+  "file": "statements/mo-423661.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423661.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the real analytic Eisenstein series defined by\n$$\nE(z,s) := \\sum_{\\gamma\\in\\Gamma_\\infty\\setminus\\Gamma} Im(\\gamma z)^s\n$$\nwhere as usual, $\\Gamma=SL(2,\\mathbb{Z})$ and $\\Gamma_\\infty$ is the subgroup of translations. Initially the Eisenstein series is defined on a suitable half plane (in the $s$ variable) and can be continued meromorphically to the whole complex plane. The varible $z$ belongs to the upper half plane.\n\nThe particular property that I am interested in is the evaluation of $E(z,s)$ at the so called CM points. In particular, for simplicity, let us consider $E(i,s)$. It is well known (and in fact easily computed) that\n$$\n\\zeta(2s)E(i,s) = \\zeta_{\\mathbb{Q}(i)}(s)\n$$\nwhere $\\zeta_{\\mathbb{Q}(i)}(s)$ is the Dedekind zeta function associated to the number field $\\mathbb{Q}(i)$.\n\nThis can be generalized to other special points to get the corresponding Epstein zeta functions. I am interested in understanding $E(2i,s)$. If we proceed to do the calculations as in the case of $E(i,s)$ we end with the sum\n\n$$\n\\sum_{(c,d)\\neq (0,0)} \\frac{1}{(4c^2+d^2)^s}.\n$$\n\nIs there any standard formula for such a sum?\n\nMy guess is that we will end up with the zeta function …",
+  "lean": "theorem main : ∀ s : ℂ, 1 < s.re →\n    ∑' p : ℤ × ℤ, (if p = 0 then (0 : ℂ) else ((4 * p.1 ^ 2 + p.2 ^ 2 : ℤ) : ℂ) ^ (-s)) =\n      (1 - (2 : ℂ) ^ (-s) + (2 : ℂ) ^ (1 - 2 * s)) / 2 *\n        ∑' p : ℤ × ℤ, (if p = 0 then (0 : ℂ) else ((p.1 ^ 2 + p.2 ^ 2 : ℤ) : ℂ) ^ (-s))",
+  "solution": {
+    "problem_id": "mo-423661",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206710",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:51Z"
+}

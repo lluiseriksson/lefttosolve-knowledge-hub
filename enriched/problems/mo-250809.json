@@ -1,0 +1,36 @@
+{
+  "id": "mo-250809",
+  "title": "When does a characteristic subgroup remain characteristic in the profinite completion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/250809",
+  "module": "OMAStatements.S_mo_250809",
+  "file": "statements/mo-250809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have a group $F$, and a characteristic subgroup $K\\le F$. Under what conditions on $F$ and $K$ is the closure $\\overline{K}$ inside the profinite completion $\\widehat{F}$ also characteristic?\n\nI'm mostly happy to assume that $F$ is finitely generated, though I'd like to know as much about this as possible.",
+  "lean": "theorem main : ∀ (G : GrpCat.{u}) (words : Set (List (ℕ × Bool))),\n    completedVerbal G words =\n      (Subgroup.closure (wordValues words : Set (completion G))).topologicalClosure ∧\n    ∀ e : completion G ≃* completion G, Continuous e → Continuous e.symm →\n      (completedVerbal G words).map e.toMonoidHom = completedVerbal G words",
+  "solution": {
+    "problem_id": "mo-250809",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206659",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-217688",
+  "title": "Basin of Attraction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/217688",
+  "module": "OMAStatements.S_mo_217688",
+  "file": "statements/mo-217688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a function $F$ which is defined as follows:\n$$\nF(x) = \\sum_{i=1}^N f(z_i^T x)\n$$\nwhere ${z_i}$ are known $m \\times 1$ vectors, $x$ is an $m \\times 1$ vector, and for $t\\in \\mathbb{R}$, $f(t) = \\frac{1}{1+e^{-t/\\sigma}}$ with a known $\\sigma$ (a sigmoid function). \n\nFor a local or global maximum of $F(x)$, I would like to characterize the basin of attraction---the set of all starting points from which a gradient ascent algorithm converges to the local maximum. \n\nI know that the gradient of $F$ is:\n$$\n\\nabla F = \\frac{1}{\\sigma} \\sum_i \\frac{e^{-z_i^Tx/\\sigma}}{(1+e^{-z_i^Tx/\\sigma})^2}z_i^T\n$$\nand the Hessian can also be easily derived.\n\nHow can I use the gradient and Hessian to come up with a simple condition for the basin of attraction of $x^*$, e.g., if $\\|x-x^*\\|^2<g$ for some $g$, then $x$ is in the basin of attraction of $x^*$?",
+  "lean": "theorem main : ∀ (m N : ℕ) (σ η : ℝ)\n    (z : Fin N → EuclideanSpace ℝ (Fin m)) (c : EuclideanSpace ℝ (Fin m))\n    (r : ℝ) (q : NNReal),\n    0 < σ → 0 < η → 0 < r → q < 1 → IsLocalMax (objective σ z) c →\n    (∀ y ∈ closedBall c r, DifferentiableAt ℝ (gradient (objective σ z)) y ∧\n      ‖ContinuousLinearMap.id ℝ _ + η • fderiv ℝ (gradient (objective σ z)) y‖₊ ≤ q) →\n    ∀ x ∈ closedBall c r, Tendsto\n      (fun n : ℕ => (fun y => y + η • gradient (objective σ z) y)^[n] x) atTop (𝓝 c)",
+  "solution": {
+    "problem_id": "mo-217688",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206715",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:06:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-446778",
+  "title": "Transformations of Ramanujan's 1/pi formulas $\\sum_{n=0}^{\\infty} s(n)\\frac{An+ B}{C^n}$ and Monster moonshine functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/446778",
+  "module": "OMAStatements.S_mo_446778",
+  "file": "statements/mo-446778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Someone with many papers on Ramanujan's work asked me how I managed to find the closed-forms for the binomial sums of level $10$ in a recent MO post. (A colleague of his wasn't able to find them.) I found about six general transformation methods, one of which is relevant to his question.\n\nI. Method 1\n\nGiven the binomial coefficient $\\binom{n}{k}$, some free parameters $p, r,$ and a sequence $s_1(n)$. Define a second sequence as,\n\n$$s_2(m) = \\sum_{n=0}^m (-r)^{m-pn} \\binom{m+pn}{m-pn} s_1(n)$$\n\nThen we have the transformation,\n\n$$\\sum_{n=0}^{\\infty} s_1(n)\\,\\frac{An+ B}{C^n}=\\frac{C^{1/p}}{\\alpha-r}\\sum_{m=0}^{\\infty} s_2(m)\\,\\frac{A/p\\,m+ B+D_1}{\\alpha^m}$$\n\nwhere we find $\\alpha$ and $D_1$ as,\n\n$$C^{1/p}=\\Big(\\sqrt{\\alpha}+\\frac{r}{\\sqrt{\\alpha}}\\Big)^2$$\n$$D_1 = \\frac{r\\,(A/p-2B)}{\\alpha+r}$$\n\nII. Level 2\n\nAs an example of the method, consider Ramanujan's formula,\n\n$$\\frac1{\\pi}=\\frac{2\\sqrt2}{99^2} \\sum_{k=0}^\\infty \\binom{2k}{k}^2\\binom{4k}{2k} \\frac{26390k+1103}{396^{4k}}$$\n\nso we have $A =26390, B=1103, C = 396^4.$ But we also have the known relation,\n\n$$j_{2A}=\\Big(\\sqrt{j_{2B}}+\\frac{64}{\\sqrt{j_{2B}}}\\Big)^2= 396^4$$\n\nwhere $j_M$ is one of the \"moonshine functions\" (which …",
+  "lean": "theorem main : Tendsto (fun k : ℕ => ∏ i ∈ Finset.range k,\n    ((2 : ℝ) * i + 2) / (2 * i + 1) * ((2 * i + 2) / (2 * i + 3))) atTop (𝓝 (Real.pi / 2))",
+  "solution": {
+    "problem_id": "mo-446778",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209771",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:50:44.41669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:45Z"
+}

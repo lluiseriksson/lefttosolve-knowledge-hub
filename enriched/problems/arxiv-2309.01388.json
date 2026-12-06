@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.01388",
+  "title": "Coherently complete algebraic stacks in positive characteristic",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.01388",
+  "module": "OMAStatements.S_arxiv_2309_01388",
+  "file": "statements/arxiv-2309.01388.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.01388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "With the long-term goal of proving local structure theorems of algebraic stacks in positive characteristic near points with reductive (but possibly non-linearly reductive) stabilizer, we conjecture that quotient stacks of the form $[\\mathrm{Spec}\\, A/G]$, with $G$ reductive and $A^G$ complete local, are coherently complete along the unique closed point.\n\nWith the long-term goal of proving local structure theorems of algebraic stacks in positive characteristic near points with reductive (but possibly non-linearly reductive) stabilizer, we conjecture that quotient stacks of the form $[\\mathrm{Spec}\\, A/G]$, with $G$ reductive and $A^G$ complete local, are coherently complete along the unique closed point. We establish this conjecture in two interesting cases: (1) $A^G$ is artinian and (2) $G$ acts trivially on $\\mathrm{Spec}\\, A$. We also establish coherent completeness results for graded unipotent group actions. In order to establish these results, we prove a number of foundational statements concerning cohomological and completeness properties of algebraic stacks -- including on how these properties ascend and descend along morphisms.",
+  "lean": "theorem main : ∀ {k A : Type*} [Field k] [CommRing A] [Algebra k A]\n    {m : ℕ} (g : Fin m → A) (l r : Fin m → ℤ)\n    (generates : Algebra.adjoin k (Set.range g) = ⊤)\n    (x x₀ : A →ₐ[k] k) (orbit : ℕ → A →ₐ[k] LaurentPolynomial k)\n    (weights : ∀ n i, orbit n (g i) = C (x (g i)) * T ((n : ℤ) * l i + r i))\n    (hasLimit : ∀ i, x (g i) ≠ 0 → 0 ≤ l i)\n    (limitValue : ∀ i, x₀ (g i) = if l i = 0 then x (g i) else 0)\n    (fixed : ∀ i, x₀ (g i) ≠ 0 → r i = 0),\n    ∃ N : ℕ, ∀ n ≥ N, ∃ extension : A →ₐ[k] Polynomial k,\n      Polynomial.toLaurentAlg.comp extension = orbit n ∧\n        (Polynomial.aeval (0 : k)).comp extension = x₀",
+  "solution": {
+    "problem_id": "arxiv-2309.01388",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206714",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:52Z"
+}

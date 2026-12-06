@@ -1,0 +1,37 @@
+{
+  "id": "mo-163381",
+  "title": "The class of bounded uniformly continuous functions in viscosity solution theory for Hamilton-Jacobi equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/163381",
+  "module": "OMAStatements.S_mo_163381",
+  "file": "statements/mo-163381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Dumb question: Usually in viscosity solution theory for Hamilton Jacobi equations (with convex, coercive Hamiltonians), solutions are said to be in the class $BUC(\\mathbb{R}^n)$ or $C^{0,1}(\\mathbb{R}^n)$. See for example, this paper or this paper on stochastic homogenization. I'm kind of confused because I can't see the viscosity solution being globally bounded even for trivial Hamilton Jacobi equations. Consider\n$$ u_t + |Du|_2 = 1, u(0) = 0,$$\nwhich has viscosity solution $u(x,t) = t$ by the Hopf-Lax formula. It's certainly Lipschitz, but not globally bounded. So does $u(x,t) \\in BUC(\\mathbb{R}^n \\times [0,\\infty))$ mean bounded, uniformly-continuous on any compact? I'm guessing it does, but it'll be nice to hear from an expert.",
+  "lean": "theorem main : ∀ n : ℕ,\n    let u : (EuclideanSpace ℝ (Fin n) × ℝ) → ℝ := Prod.snd\n    (∀ x t, HasDerivAt (fun s => u (x, s)) 1 t ∧\n      HasFDerivAt (fun y => u (y, t)) (0 : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) x) ∧\n    (∀ x, u (x, 0) = 0) ∧ LipschitzWith 1 u ∧\n    (∀ T ≥ 0, ∀ p ∈ (univ ×ˢ Icc 0 T : Set (EuclideanSpace ℝ (Fin n) × ℝ)),\n      ‖u p‖ ≤ T) ∧\n    ¬ BddAbove (u '' (univ ×ˢ Ici 0))",
+  "solution": {
+    "problem_id": "mo-163381",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206782",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:52Z"
+}

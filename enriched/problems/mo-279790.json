@@ -1,0 +1,36 @@
+{
+  "id": "mo-279790",
+  "title": "Field extensions (non-algebraic)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/279790",
+  "module": "OMAStatements.S_mo_279790",
+  "file": "statements/mo-279790.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279790.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let k be a field, and L/k a finitely generated field extensions. I would like to know if one can classify intermediate extensions L/K/k such that K/k has transcendence degree one. \n\nThis question comes from geometry, where given a birational class of a variety X over k (with function field L), one considers pencils on X parametrized by a curve C over k (with function field K).",
+  "lean": "theorem main : ∀ (k L : Type) [Field k] [Field L] [Algebra k L] [Algebra.EssFiniteType k L]\n    (K : IntermediateField k L),\n    (Algebra.trdeg k K = 1 ↔\n      ∃ t : K, Transcendental k t ∧ Algebra.IsAlgebraic (IntermediateField.adjoin k (Set.range fun _ : Unit => t)) K) ∧\n    (Algebra.trdeg k K = 1 → ∀ t : K, Transcendental k t →\n      Algebra.IsAlgebraic (IntermediateField.adjoin k (Set.range fun _ : Unit => t)) K)",
+  "solution": {
+    "problem_id": "mo-279790",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206657",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:49Z"
+}

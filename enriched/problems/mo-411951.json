@@ -1,0 +1,37 @@
+{
+  "id": "mo-411951",
+  "title": "Descent of codimension of a closed subscheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/411951",
+  "module": "OMAStatements.S_mo_411951",
+  "file": "statements/mo-411951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-411951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an affine integral normal scheme, $Z\\subset X$ a constructible closed subscheme of codimension $\\geq 2$. We can write $X$ as a limit of schemes $(X_{\\lambda})_{\\lambda\\in \\Lambda}$ of finite type over $\\mathbb{Z}$, and by [EGAIV3, 8.3.11], there is $\\lambda_0\\in \\Lambda$ and a constructible closed $Z_{\\lambda_0}\\subset X_{\\lambda_0}$ whose preimage is $Z$.\n\nMy question is: is it possible to descend the codimension of $Z$? Precisely, is there a $\\lambda_1\\in \\Lambda$ such that $Z_{\\lambda_1}\\subset X_{\\lambda_1}$ is constructible closed of codimension $\\geq 2$ whose preimage is $Z$? In fact, I only care about descending the codimension at a fixed point $x\\in Z$, so localizations are permitted.",
+  "lean": "theorem main :\n    ∀ (A : Type) [CommRing A] [IsDomain A] [IsIntegrallyClosed A]\n      (A₀ : Subalgebra ℤ A), A₀.FG →\n      ∀ (I₀ : Ideal A₀), I₀.FG →\n        I₀.map A₀.val.toRingHom ≠ ⊤ →\n        2 ≤ (I₀.map A₀.val.toRingHom).height →\n        ∃ (S : Subalgebra ℤ A) (h : A₀ ≤ S), S.FG ∧\n          2 ≤ (I₀.map (Subalgebra.inclusion h).toRingHom).height",
+  "solution": {
+    "problem_id": "mo-411951",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209781",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:54:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T15:05:54Z"
+}
