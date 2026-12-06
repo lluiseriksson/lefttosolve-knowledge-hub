@@ -1,0 +1,37 @@
+{
+  "id": "mo-114805",
+  "title": "Recursive formula for joint moments in free probability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/114805",
+  "module": "OMAStatements.S_mo_114805",
+  "file": "statements/mo-114805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathfrak{A}$ is an algebra (over $\\mathbb{C}$, let's say), $\\phi$ a linear functional on $\\mathfrak{A}$, and $A_1, A_2 \\subset \\mathfrak{A}$ subalgebras which are $\\phi$-freely independent. Then one can calculate the value of any \"moment\" $\\phi(x_1 \\dots x_n)$, where (WLOG) the $x_i$ are alternately in $A_1$ and $A_2$, even when the $x_i$ are not centered: Define the centered elements $\\mathring{x}_i = x_i - \\phi(x_i) \\mathbf{1}$, and then write\n$$\nx_1 \\dots x_n = \\big( \\mathring{x}_1 + \\phi(x_1) \\mathbf{1} \\big)\n\\dots \\big( \\mathring{x}_n + \\phi(x_n) \\mathbf{1} \\big).\n$$\nThe right-hand side can be expanded into $2^n$ terms, constants pulled out, and neighboring terms from the same subalgebra \"collapsed\"; when the dust settles, all remaining terms are shorter than $n$ in length, except for the term $\\mathring{x}_1 \\dots \\mathring{x}_n$, on which $\\phi$ vanishes by the free independence hypothesis. This technique is mentioned in Remark 1.5.6 of Free Random Variables, and an example of such a calculation appears on page 70 of Lectures on the Combinatorics of Free Probability.\n\nThe above description of how to calculate moments makes good enough sense, but it would be useful …",
+  "lean": "theorem main :\n    ∀ {A : Type*} [Ring A] [Algebra ℂ A] (φ : A →ₗ[ℂ] ℂ)\n      (S : Fin 2 → Subalgebra ℂ A), φ 1 = 1 → Free φ S →\n      (∀ w : Word A, w ≠ [] → w.IsChain (fun x y => x.1 ≠ y.1) →\n        (∀ p ∈ w, p.2 ∈ S p.1) →\n        φ (wordProduct w) =\n          -((properTerms φ w).map (fun p => p.1 * φ (wordProduct p.2))).sum) ∧\n      (∀ (w : Word A) p, p ∈ properTerms φ w → p.2.length < w.length) ∧\n      (∀ (u v : Word A) (i : Fin 2) (x y : A),\n        φ (wordProduct (u ++ (i, x) :: (i, y) :: v)) =\n          φ (wordProduct (u ++ (i, x * y) :: v)))",
+  "solution": {
+    "problem_id": "mo-114805",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203007",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:45:20.613221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:59:12Z"
+}

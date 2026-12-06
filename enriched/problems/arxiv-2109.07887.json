@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2109.07887",
+  "title": "Perverse sheaves on varieties with large fundamental groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2109.07887",
+  "module": "OMAStatements.S_arxiv_2109_07887",
+  "file": "statements/arxiv-2109.07887.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2109.07887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that any perverse sheaf on a compact aspherical Kähler manifold has non-negative Euler characteristic.\n\nWe conjecture that any perverse sheaf on a compact aspherical Kähler manifold has non-negative Euler characteristic. This extends the Singer-Hopf conjecture in the Kähler setting. We verify the stronger conjecture when the manifold X has non-positive holomorphic bisectional curvature. We also show that the conjecture holds when X is projective and in possession of a faithful semi-simple rigid local system. The first result is proved by expressing the Euler characteristic as an intersection number involving the characteristic cycle, and then using the curvature conditions to deduce non-negativity. For the second result, we have that the local system underlies a complex variation of Hodge structure. We then deduce the desired inequality from the curvature properties of the image of the period map.",
+  "lean": "theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V]\n    (J : V →ₗ[ℝ] V) (R : Curvature V)\n    (complex : ∀ x, J (J x) = -x)\n    (skew₁ : ∀ x y z w, R x y z w = -R y x z w)\n    (skew₂ : ∀ x y z w, R x y z w = -R x y w z)\n    (bianchi : ∀ x y z w, R x y z w + R y z x w + R z x y w = 0)\n    (kähler₁ : ∀ x y z w, R (J x) (J y) z w = R x y z w)\n    (kähler₂ : ∀ x y z w, R x y (J z) (J w) = R x y z w),\n    ((∀ x y, x ≠ 0 → (¬ ∃ a : ℝ, y = a • x) → R x y x y ≤ 0) →\n      ∀ x y, x ≠ 0 → y ≠ 0 → R x (J x) y (J y) ≤ 0) ∧\n    ((∀ x y, x ≠ 0 → (¬ ∃ a : ℝ, y = a • x) → R x y x y < 0) →\n      ∀ x y, x ≠ 0 → y ≠ 0 → R x (J x) y (J y) < 0)",
+  "solution": {
+    "problem_id": "arxiv-2109.07887",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202997",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T03:45:21.999372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:46Z"
+}

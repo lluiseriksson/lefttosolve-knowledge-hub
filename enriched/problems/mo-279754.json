@@ -1,0 +1,37 @@
+{
+  "id": "mo-279754",
+  "title": "Permanent of the symmetric group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/279754",
+  "module": "OMAStatements.S_mo_279754",
+  "file": "statements/mo-279754.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be the algebra corresponding to a representation-finite block of a Schur algebra.\nSee for example 6.1. of https://arxiv.org/pdf/1607.05965.pdf for quiver and relations and some relevance of this algebra.\nDefine the permanent of an algebra as the permanent of the Cartan matrix of that algebra (Not sure if someone considered that before, I just played a little with it).\nThe algebra $A$ is for example famous for having a double centraliser property with the symmetric group (Schur-Weyl duality).\nIn this case of representation-finite $A$ one has a minimal faithful projective-injective module $eA$ ($e$ an idempotent of $A$) such that $eAe$ is isomorphic to a block of the group algebra of the corresponding symmetric group. Let $B$ be this block.\nNow for the sequence $a_n$ of permanents of this block $A$ of the Schur algebra with $n$ simple modues i obtained the sequence of numerators of continued fractions convergent to $\\sqrt{2}$, see https://oeis.org/A001333.\nFor the sequence $b_n$ of permanents of the corresponding algebra $B$ via Schur-Weyl duality I got the sequence of denominators of continued fraction convergent to $\\sqrt{2}$, see https://oeis.org/A000129.\n\n(Here I mean …",
+  "lean": "theorem main : ∀ n ∈ Finset.Icc 2 6,\n    (cartanA n).permanent = a001333 n ∧ (cartanB (n - 1)).permanent = pell n",
+  "solution": {
+    "problem_id": "mo-279754",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203203",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:03.403877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:35Z"
+}

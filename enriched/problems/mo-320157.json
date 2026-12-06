@@ -1,0 +1,37 @@
+{
+  "id": "mo-320157",
+  "title": "Permutative Yang-Baxter monoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320157",
+  "module": "OMAStatements.S_mo_320157",
+  "file": "statements/mo-320157.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $f,g:X^{2}\\rightarrow X,T:X^{2}\\rightarrow X^{2}$ are mappings such that $T(x,y)=(f(x,y),g(x,y))$. An element\n$1\\in X$ is said to be an identity if $T(1,x)=(x,1),T(x,1)=(1,x)$. The mapping $T$ is said to satisfy the Yang-Baxter equation if\n$$(T\\times 1_{X})\\circ(1_{X}\\times T)\\circ(T\\times 1_{X})\n=(1_{X}\\times T)\\circ(T\\times 1_{X})\\circ(1_{X}\\times T).$$\n\nThe mapping $T$ is said to be permutative if $T$ satisfies the Yang-Baxter equation, $T$ has an identity $1$ and where for all $x,y\\in X$, there is some $n$ where $T^{n}(x,y)=(1,r)$ for some $r\\in X$. Observe that if $(X,T)$ is permutative, then the identity $1$ is unique.\n\nThe motivation behind the notion of a permutative Yang-Baxter monoid along with examples of such Yang-Baxter monoids come from the very large cardinals\nand some of the notions behind these very large cardinals extend to the Yang-Baxter monoids. Let $\\mathcal{E}_{\\lambda}$ be the set of all elementary embeddings $j:V_{\\lambda}\\rightarrow V_{\\lambda}$. Then $\\mathcal{E}_{\\lambda}$ can be endowed with an operation $*$ defined by $j*k=\\bigcup_{\\alpha<\\lambda}j(k|_{V_{\\alpha}})$. If $\\gamma$ is a limit ordinal with $\\gamma<\\lambda$, then define an …",
+  "lean": "theorem main :\n    ∀ (X : Type) (T : X × X → X × X) (one e : X),\n      Permutative T one → IsIdentity T e → e = one",
+  "solution": {
+    "problem_id": "mo-320157",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203149",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:45:20.690917+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:59:06Z"
+}

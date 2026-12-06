@@ -1,0 +1,37 @@
+{
+  "id": "mo-431355",
+  "title": "Evaluate action of $f(\\frac{d}{dx})$ using the Fourier/Laplace transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/431355",
+  "module": "OMAStatements.S_mo_431355",
+  "file": "statements/mo-431355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a function $f(x)$ that is numerically defined in $-1 \\leq x \\leq 1$ interval (assume $N$ samples). I am trying to compute the action of $f(d/dx)$ on a function $g(x)$ using the Fourier transform as follows:\n\n\\begin{equation}\nf(d/dx) g(x)=\\int_{-\\infty}^{\\infty} f(i\\omega)\\mathcal{G}(\\omega)e^{i\\omega x}dw,\n\\end{equation}\n\nwhere $\\mathcal{G}$ is the Fourier transform of $g(x)$. Say for instance, if $f(x)=x$, the above integral leads to $\\frac{d}{dx}g(x)$ as expected. I am however stuck in calculating $f(i\\omega)$ when $f$ is known numerically.\n\nQuestion: How to evaluate $f(i\\omega)$ given $N$ available samples?\n\nThank you for your help.\n\nUpdate: It is suggested in the comment section to fit a polynomial through the data to have an analytic expression for $f(x)$. The problem that I faced with this approach is that the polynomial explods when $\\omega$ gets large and I couldnot get anything meaningful from the integration above.",
+  "lean": "theorem main : ∀ (nodes : Finset ℝ) (ω : ℝ) (_hω : ω ≠ 0)\n    (f : ℂ → ℂ) (_hf : Differentiable ℂ f) (target : ℂ),\n    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧\n      (∀ x ∈ nodes, g (x : ℂ) = f (x : ℂ)) ∧\n      g (Complex.I * (ω : ℂ)) = target",
+  "solution": {
+    "problem_id": "mo-431355",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203031",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:04.023222+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:55Z"
+}

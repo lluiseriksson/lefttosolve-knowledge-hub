@@ -1,0 +1,36 @@
+{
+  "id": "mo-293357",
+  "title": "Gaps between integers with prescribed prime factors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293357",
+  "module": "OMAStatements.S_mo_293357",
+  "file": "statements/mo-293357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An old question in number theory is the behaviour of gaps between numbers which are sums of two squares. It is know that the gap between consecutive sums of two squares, say $s, s'$, is at most $O(s^{1/4})$. It is expected that for any $\\varepsilon > 0$, the gap is at most $O_\\varepsilon(s^{\\varepsilon})$. \n\nWe note that, up to square factors, sums of two squares are numbers which are only divisible by primes congruent to 1 modulo 4 and the prime 2. Therefore a natural extension of this question is the following:\n\nLet $\\mathcal{P}$ be a subset of the prime numbers, such that $\\mathcal{P}$ has positive natural density in the primes. Let $S'(\\mathcal{P})$ be the set of natural numbers $n$ such that $p | n$ if and only if $p \\in \\mathcal{P}$, and let $S(\\mathcal{P})$ be the set of numbers which are square multiples of elements in $S'(\\mathcal{P})$. Write\n\n$$\\displaystyle S(\\mathcal{P}) = \\{s_1 < s_2 < s_3 < \\cdots \\}.$$\n\nWhat can be said about the gaps $s_{n+1} - s_n$? \n\nNatural examples of $\\mathcal{P}$ are primes defined by congruence conditions (say, primes which are $5 \\pmod{6}$) or defined by splitting behaviour in a given number field. For example, we can define $\\mathcal{P}$ …",
+  "lean": "theorem main : ∃ C : ℝ, ∀ s s' : ℕ, 1 ≤ s → IsSumTwoSq s → IsSumTwoSq s' → s < s' →\n    (∀ u : ℕ, s < u → u < s' → ¬ IsSumTwoSq u) →\n    ((s' - s : ℕ) : ℝ) ≤ C * (s : ℝ) ^ ((1 : ℝ) / 4)",
+  "solution": {
+    "problem_id": "mo-293357",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203016",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:45:20.446445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:50Z"
+}

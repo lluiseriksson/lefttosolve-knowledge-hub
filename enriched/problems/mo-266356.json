@@ -1,0 +1,36 @@
+{
+  "id": "mo-266356",
+  "title": "Properties of cubic graphs characterizable by the 2-factor structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266356",
+  "module": "OMAStatements.S_mo_266356",
+  "file": "statements/mo-266356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Petersen's Theorem states that every cubic, bridgeless graph contains a perfect matching and a disjoint 2-factor. I read in a paper that a cubic graph is 3-edge colorable if and only if it has a 2-factor with even cycles only. \n\n What other properties of cubic graphs is characterizable by the 2-factor structure?",
+  "lean": "theorem main : ∀ (V E : Type) (incident : V → E → Prop) (color : E → Fin 3) (h : ∀ v c, ∃! e, incident v e ∧ color e = c),\n    (∀ v, ∃! e, incident v e ∧ color e = 0) ∧\n    (∀ v, ∃ e₁ e₂, e₁ ≠ e₂ ∧ incident v e₁ ∧ incident v e₂ ∧\n      ∀ e, (incident v e ∧ color e ≠ 0) ↔ e = e₁ ∨ e = e₂)",
+  "solution": {
+    "problem_id": "mo-266356",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203123",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:03.337647+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:59:00Z"
+}

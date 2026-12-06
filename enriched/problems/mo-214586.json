@@ -1,0 +1,36 @@
+{
+  "id": "mo-214586",
+  "title": "On $a+b+c= abc = n$, elliptic curves, and solvable Galois groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/214586",
+  "module": "OMAStatements.S_mo_214586",
+  "file": "statements/mo-214586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Solving $a+b+c = abc = 6$ in the rationals entails solving,\n\n$$-24a+36a^2-12a^3+a^4=z^2\\tag1$$\n\nwhich is birationally equivalent to an elliptic curve. It can be shown that if $a$ is a solution, then so is the transformation,\n\n$$f(a)=\\frac{-54a(-6+12a-6a^2+a^3)^2}\n{−216+1296a^2−2160a^3+1296a^4−108a^5−234a^6+108a^7−18a^8+a^9}$$\n\nThe irreducible nonic has a solvable Galois group with order $54$. (A related discussion is in this MSE post.) More generally, if $a+b+c = abc = n$ so,\n\n$$-4na+n^2a^2-2na^3+a^4=z^2\\tag2$$\n\nDefine $u=\\large{\\frac{-a^3+na^2+n}{a}}$. If $a$ is a solution to $(2)$, then so is,\n\n$$f(a) = \\frac{n(n^2-3u)^2}{u^3-9n^2u+n^2(n^2+27)}$$\n\nExpanding the denominator, one gets a nonic in $a$ with a solvable Galois group. (The particular example was just the case $n=6$.) Even more generally, given any elliptic curve,\n\n$$F(x) = y^2\\tag3$$\n\nand the transformation,\n\n$$f(x) = \\frac{g(x)}{h(x)}$$\n\n Question 1: If both $x$ and $f(x)$ are rational solutions to $(3)$, does that imply $g(x)$ and $h(x)$ have solvable Galois groups?\n\nIn response to a comment:\n\n Question 2: Define $(3)$ as an elliptic curve with an infinite number of distinct rational points. Assume the set $S$ of …",
+  "lean": "theorem main : ∀ a z : ℚ, D a ≠ 0 → z ^ 2 = Q a → ∃ w : ℚ, w ^ 2 = Q (N a / D a)",
+  "solution": {
+    "problem_id": "mo-214586",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203176",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:03.331394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:18Z"
+}

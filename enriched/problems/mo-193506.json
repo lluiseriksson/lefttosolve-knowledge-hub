@@ -1,0 +1,36 @@
+{
+  "id": "mo-193506",
+  "title": "Complexity of finding the maximum sum divided by product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/193506",
+  "module": "OMAStatements.S_mo_193506",
+  "file": "statements/mo-193506.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-193506.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the complexity of the following optimization problem?\n\nProblem.\nGiven $n$ pairs of positive reals $(a_i,b_i)_{i=1}^n$, choose a subset $S \\subseteq [n]$ to maximize\n$$\n\\frac{\\sum_{i\\in S} a_i}{\\Pi_{i\\in S} b_i}.\n$$\nHow do we efficiently solve it? Or is it NP-hard? Thanks a lot.",
+  "lean": "theorem main :\n    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] (a : ι → ℕ) (K : ℕ),\n      0 < K →\n      (Finset.univ.sum a = 2 * K) →\n      ((∃ S : Finset ι, S.sum a = K) ↔\n        (∃ S : Finset ι,\n          (S.sum (fun i => (a i : ℝ))) /\n            (S.prod (fun i => Real.exp ((a i : ℝ) / (K : ℝ))))\n            ≥ (K : ℝ) / Real.exp 1))",
+  "solution": {
+    "problem_id": "mo-193506",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203155",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:03.921441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:25Z"
+}

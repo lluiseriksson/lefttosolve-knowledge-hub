@@ -1,0 +1,37 @@
+{
+  "id": "mo-343811",
+  "title": "Does Levi operator always map one-word varieties to one-word varieties?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/343811",
+  "module": "OMAStatements.S_mo_343811",
+  "file": "statements/mo-343811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathfrak{U}$ is a group variety. Now let’s define $L(\\mathfrak{U})$ as the class of all such groups $G$, such that $\\forall g \\in G$ $\\langle \\langle g \\rangle \\rangle \\in \\mathfrak{U}$ (here $\\langle \\langle ... \\rangle \\rangle$ stands for normal closure). It is not hard to see, that $L(\\mathfrak{U})$ is closed under subgroups, quotients and direct products, and thus is a variety too. So $L$ is an operator on group varieties. If I am not mistaken, it is usually called Levi operator.\n\nIt is always true, that $\\mathfrak{U} \\subset L(\\mathfrak{U})$, however the converse is not true in general: for example, Levi operator maps the variety of abelian groups to the variety of $2$-Engel groups. The variety of all groups and the Burnside varieties are nevertheless preserved by it.\n\nNow, let’s call a variety of groups a one-word variety if it can be defined by one word (for example the varieties of groups of exponent dividing $m$ are defined by $x^m$, the variety of abelian groups is defined by $[x, y]$, etc.).\n\nMy question is:\n\n Does $\\mathfrak{U}$ being a one-word variety imply that $L(\\mathfrak{U})$ is one?\n\nFor Burnside varieties and the variety of abelian groups this is …",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G],\n      (∀ g : G, ∀ a ∈ Subgroup.normalClosure ({g} : Set G),\n          ∀ b ∈ Subgroup.normalClosure ({g} : Set G), a * b = b * a) ↔\n        ∀ x y : G, ⁅⁅x, y⁆, y⁆ = 1) ∧\n    ∃ (G : Type) (_ : Group G), (∀ x y : G, ⁅⁅x, y⁆, y⁆ = 1) ∧ ∃ x y : G, x * y ≠ y * x",
+  "solution": {
+    "problem_id": "mo-343811",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203206",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:43Z"
+}

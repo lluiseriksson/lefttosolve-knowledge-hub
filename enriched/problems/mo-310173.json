@@ -1,0 +1,36 @@
+{
+  "id": "mo-310173",
+  "title": "Efficient Matrix Precomputation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/310173",
+  "module": "OMAStatements.S_mo_310173",
+  "file": "statements/mo-310173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume two $n \\times n$ matrices $A$ and $B$ are known before hand and any precomputation can be done on them. Is there an efficient way to solve a set of linear problems:\n$$\n\\begin{split}\n(A+w_1 B) x_1 &= y_1, \\\\\n(A+w_2 B) x_2 &= y_2, \\\\\n&\\vdots\n\\end{split}\n$$\nwhere $w_1, w_2, \\dotsc$ are diagonal matrices (weights of a set of constraints), $x_1, x_2, \\dotsc$ are unknown vectors and $y_1, y_2, \\dotsc$ are right hand side vectors.\n\nIf $w_1 = w_2 = \\dotsb = w$, then we can LU decompose $A+w B$ and simply solve for all $x_i$. Now the problem is that $w_1, w_2, \\dotsc$ are different. So do I have to solve each problem individually or is there a more efficient way?",
+  "lean": "theorem main : ∀ (n k : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ)\n    (U : Matrix (Fin n) (Fin k) ℝ) (V : Matrix (Fin k) (Fin n) ℝ),\n    IsUnit A → IsUnit (1 + V * B * A⁻¹ * U) →\n    (A + U * V * B)⁻¹ = A⁻¹ - A⁻¹ * U * (1 + V * B * A⁻¹ * U)⁻¹ * V * B * A⁻¹",
+  "solution": {
+    "problem_id": "mo-310173",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203128",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T03:45:22.141724+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:44Z"
+}

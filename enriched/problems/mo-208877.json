@@ -1,0 +1,37 @@
+{
+  "id": "mo-208877",
+  "title": "How are the infinity norm of Fourier transforms of sign vectors distributed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/208877",
+  "module": "OMAStatements.S_mo_208877",
+  "file": "statements/mo-208877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow up to an earlier resolved question. Define the $n$-dimensional discrete Fourier transform via the matrix\n$$\nD_{s,t} := \\omega^{st},\n$$\nwhere $\\omega=\\exp(-2\\pi i/n)$. Notice that $D$ is $\\sqrt{n}$ times a unitary.\n\nObserve that for any $x$, it holds that $\\|Dx\\|_\\infty\\geq \\|x\\|_2$, and in particular if $x\\in\\{\\pm 1\\}^n$, $\\|Dx\\|_\\infty\\geq \\sqrt{n}$.\n\nThe earlier question was whether this bound is tight. The answer is a yes: there are explicit $x\\in\\{\\pm1\\}^n$ such that $\\|Dx\\|_\\infty =\\sqrt{n+1}$ when $n$ is a prime or power of two minus one.\n\nHere is the follow up question. Suppose $x$ is chosen uniformly at random from $\\{\\pm 1\\}^n$. How is $\\|Dx\\|_\\infty$ distributed? An easy martingale Chernoff bound + union bound argument shows that\n\n$$\n\\Pr_{x}\\left[\\|Dx\\|_\\infty \\geq (\\lambda +1)\\sqrt{n}\\right]\\leq ne^{-2\\lambda^2},\n$$\n\nwhich is useful when $\\lambda \\gg \\sqrt{\\log n}$ (and seems almost tight in this regime). Is it known, for instance, the probability that $\\|Dx\\|_\\infty\\leq 5\\sqrt{n}$? We know that this probability is at least $2^{-n}$, but is this the correct estimate? Should it be closer to $n^c /2^n$, higher, or lower?\n\nMany thanks!",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      (∀ t t' : Fin n, ∑ s : Fin n, ω n ^ ((t : ℕ) * (s : ℕ)) *\n          (starRingEnd ℂ) (ω n ^ ((t' : ℕ) * (s : ℕ))) = if t = t' then (n : ℂ) else 0) ∧\n      (∀ x : Fin n → ℂ, ∃ s : Fin n, Real.sqrt (∑ t, ‖x t‖ ^ 2) ≤ ‖dft n x s‖) ∧\n      (∀ x : Fin n → ℂ, (∀ t, x t = 1 ∨ x t = -1) →\n        ∃ s : Fin n, Real.sqrt n ≤ ‖dft n x s‖)",
+  "solution": {
+    "problem_id": "mo-208877",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203196",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:03.875834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:58:56Z"
+}

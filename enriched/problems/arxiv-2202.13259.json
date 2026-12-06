@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2202.13259",
+  "title": "Dual bounds for the positive definite functions approach to mutually unbiased bases",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2202.13259",
+  "module": "OMAStatements.S_arxiv_2202_13259",
+  "file": "statements/arxiv-2202.13259.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2202.13259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also propose a general dual certificate which we conjecture to certify that this method can never show that there exist strictly fewer than $d + 1$ MUBs in $\\mathbb{C}^d$.\n\nA long-standing open problem asks if there can exist 7 mutually unbiased bases (MUBs) in $\\mathbb{C}^6$, or, more generally, $d + 1$ MUBs in $\\mathbb{C}^d$ for any $d$ that is not a prime power. The recent work of Kolountzakis, Matolcsi, and Weiner (2016) proposed an application of the method of positive definite functions (a relative of Delsarte's method in coding theory and Lovász's semidefinite programming relaxation of the independent set problem) as a means of answering this question in the negative. Namely, they ask whether there exists a polynomial of a unitary matrix input satisfying various properties which, through the method of positive definite functions, would show the non-existence of 7 MUBs in $\\mathbb{C}^6$. Using a convex duality argument, we prove that such a polynomial of degree at most 6 cannot exist. We also propose a general dual certificate which we conjecture to certify that this method can never show that there exist strictly fewer than $d + 1$ MUBs in $\\mathbb{C}^d$.",
+  "lean": "theorem main : ∀ (V W : Type) [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]\n    [Nonempty V] [Nonempty W] (k : ℕ),\n    (∃ U, UnbiasedFamily V k U) → (∃ U, UnbiasedFamily W k U) →\n    ∃ U, UnbiasedFamily (V × W) k U",
+  "solution": {
+    "problem_id": "arxiv-2202.13259",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203154",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:03.954981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:59:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-490873",
+  "title": "Rings coming from partitions of finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490873",
+  "module": "OMAStatements.S_mo_490873",
+  "file": "statements/mo-490873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, and let $\\mathcal{P}$ be a partition of its elements. For each block $B\\in\\mathcal{P}$, define the block sum:\n$$\\widehat{B}=\\sum_{x\\in B}x\\in\\mathbb{Z}G$$\n\nLet $\\mathbb{Z}[\\mathcal{P}]=\\mathbb{Z}[\\widehat{B}]_{B\\in\\mathcal{P}}$ denote the $\\mathbb{Z}$-linear combinations of the block sums. We will say that $\\mathcal{P}$ is algebraic if $\\mathbb{Z}[\\mathcal{P}]$ is a subring of $\\mathbb{Z}G$ (not necessarily unitary).\n\nExamples of algebraic partitions:\n\n• $\\mathcal{P}=\\text{cl}(G)$, the partition of $G$ into conjugacy classes. More generally, if $A\\subseteq\\text{Aut}(G)$, then the partition of $G$ into orbits under the action of $A$ is algebraic.\n\n• Let $H\\subseteq G$ be a subgroup, and let $H\\times H$ act on $G$ via:\n$$g\\cdot (h_1,h_2)=h_1^{-1}gh_2$$\nThen the partition of $G$ into orbits under this action is algebraic. The algebra given by this partition is $\\mathbb{Z}[HgH]_{g\\in G}$ — the $\\mathbb{Z}$-span of the double cosets of $H$. I think this is called a Hecke algebra.\n\nSay we have a group $A$ that acts on $G$. Suppose that for every $a\\in A$, there are $a_1,a_2\\in A$ such that for every $x,y\\in G$:\n$$(xy)^a=x^{a_1}y^{a_2}$$\n\nIn this situation, the …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G],\n      (∀ (A : Set (MulAut G)) (f g : MonoidAlgebra ℤ G),\n        (∀ a ∈ A, ∀ x, f.coeff (a x) = f.coeff x) →\n        (∀ a ∈ A, ∀ x, g.coeff (a x) = g.coeff x) →\n        ∀ a ∈ A, ∀ x, (f * g).coeff (a x) = (f * g).coeff x) ∧\n      (∀ (H : Subgroup G) (f g : MonoidAlgebra ℤ G),\n        (∀ h₁ ∈ H, ∀ h₂ ∈ H, ∀ x, f.coeff (h₁ * x * h₂) = f.coeff x) →\n        (∀ h₁ ∈ H, ∀ h₂ ∈ H, ∀ x, g.coeff (h₁ * x * h₂) = g.coeff x) →\n        ∀ h₁ ∈ H, ∀ h₂ ∈ H, ∀ x, (f * g).coeff (h₁ * x * h₂) = (f * g).coeff x)",
+  "solution": {
+    "problem_id": "mo-490873",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203167",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:54:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:59:03Z"
+}

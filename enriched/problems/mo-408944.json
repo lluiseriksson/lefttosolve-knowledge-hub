@@ -1,0 +1,36 @@
+{
+  "id": "mo-408944",
+  "title": "Connected sets with large boundary in a multigraph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408944",
+  "module": "OMAStatements.S_mo_408944",
+  "file": "statements/mo-408944.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408944.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,E)$ be a connected, undirected graph. Define the boundary $\\partial S$ of a set $S\\subset V$ to be the set of all $v\\notin S$ joined to $S$ by an edge, i.e.\n$$\\partial S = \\{v\\not \\in S: \\exists v'\\in S s.t. {v,v'}\\in E\\}.$$\nWe know that, if there are at least $n$ vertices of degree $\\geq 3$ in $G$, then there is a set $S\\subset V$ such that the subgraph $G|_{S}$ is connected and $\\partial S$ has $\\geq n/4+2$ elements.\n\n(Proof: construct a spanning tree with $\\geq n/4+2$ leaves, as per Spanning trees: the last darn $1/4$ . Then take $S$ to be the set of internal nodes. Thanks to F. Petrov (Existence of connected component with large boundary?).)\n\nNow draw some arrows between adjacent vertices of $G$ - i.e., define a directed multigraph $G'=(V,E')$ with the same set of vertices $V$ as $G$, and such that, if $(v,w)$ is an edge of $G'$, then $\\{v,w\\}$ is an edge of $G$. Assume that $G'$ is strongly connected. (If it helps, assume as well that the out-degree of every vertex equals its in-degree.) Define the edge out-boundary $\\vec{\\partial} S$ of a set $S\\subset V$ to be the set of arrows coming out of it. It is not hard to prove (using the above) that there is a set …",
+  "lean": "theorem main :\n    ∀ (V E : Type) [Fintype V] [Fintype E] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj] (src dst : E → V),\n      G.Connected →\n      (∀ e, G.Adj (src e) (dst e)) →\n      (∀ v w, Relation.ReflTransGen (fun a b => ∃ e, src e = a ∧ dst e = b) v w) →\n      (∀ v, #{e : E | src e = v} = #{e : E | dst e = v}) →\n      let H : Finset V := univ.filter (fun v => 3 ≤ G.degree v)\n      let N := ∑ v ∈ H, (#{e : E | src e = v} + #{e : E | dst e = v})\n      ∃ S : Set V, (G.induce S).Connected ∧\n        N ≤ 2 * #H * Nat.card {e : E // src e ∈ S ∧ dst e ∉ S}",
+  "solution": {
+    "problem_id": "mo-408944",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202986",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:45:22.301381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T03:59:05Z"
+}
