@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.07733",
+  "title": "Optimal Exponent for Coalescence of Finite Geodesics in Exponential Last Passage Percolation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.07733",
+  "module": "OMAStatements.S_arxiv_1912_07733",
+  "file": "statements/arxiv-1912.07733.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.07733.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is motivated by a recent work of Basu, Sarkar, and Sly, where the same estimate was obtained for semi-infinite geodesics, and the optimal exponent for the finite case was left open.\n\nIn this note, we study the model of directed last passage percolation on $\\mathbb{Z}^2$, with i.i.d. exponential weight. We consider the maximum paths from vertices $\\left(0,\\lfloor k^{2/3} \\rfloor\\right)$ and $(\\lfloor k^{2/3} \\rfloor,0)$ to $(n,n)$, respectively. For the coalescing point of these paths, we show that the probability for it being $>kR$ far away from the origin is in the order of $R^{-2/3}$. This is motivated by a recent work of Basu, Sarkar, and Sly, where the same estimate was obtained for semi-infinite geodesics, and the optimal exponent for the finite case was left open. Our arguments also apply to other exactly solvable models of last passage percolation.",
+  "lean": "theorem main : ∀ (w : ℤ × ℤ → ℝ) (a b c d : ℤ) (p q : ℤ → ℤ),\n    a < b → c < d →\n    IsGeodesic w a b (p a) (p b) p → IsGeodesic w c d (q c) (q d) q →\n    trace a b p ∩ trace c d q = ∅ ∨\n      ∃ m n r, m ≤ n ∧ IsGeodesic w m n (r m) (r n) r ∧\n        trace a b p ∩ trace c d q = trace m n r",
+  "solution": {
+    "problem_id": "arxiv-1912.07733",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209094",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T13:35:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-292386",
+  "title": "Multiplicative subgroups of $GL(V)$ which are almost additively closed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292386",
+  "module": "OMAStatements.S_mo_292386",
+  "file": "statements/mo-292386.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292386.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit:\n\nAccording to comments of YCor and Vincent, I revise the question.I appreciate their comments:\n\nLet $G$ be a group.\nWe say that $G$ is a special group if it is isomorphic to a subgroup $H$ of $GL(V)=\\{T\\in End(V)\\mid \\text{T is invertible}\\}$, where $V$ is a real or complex vector space and $H$ is almost closed under addition of $End(V)$; that is, $H+H \\subseteq \\mathbb{R}H$ or $H+H \\subseteq \\mathbb{C}H$.\n\nWhich finite groups are not special? Which Lie groups are not special?",
+  "lean": "theorem main :\n    ∀ {K V G : Type} [Field K] [AddCommGroup V] [Module K V] [Group G]\n      (ρ : G →* (Module.End K V)ˣ), Function.Injective ρ →\n      (∀ g h, ∃ (c : K) (k : G), (↑(ρ g) : Module.End K V) + ↑(ρ h) = c • ↑(ρ k)) →\n      ∀ g h : G, g ≠ 1 → h ≠ 1 → g * g = 1 → h * h = 1 → g = h",
+  "solution": {
+    "problem_id": "mo-292386",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209155",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:53Z"
+}

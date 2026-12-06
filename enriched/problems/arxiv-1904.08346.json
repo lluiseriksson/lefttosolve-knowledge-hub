@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1904.08346",
+  "title": "Blob algebra and two-color Soergel calculus",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1904.08346",
+  "module": "OMAStatements.S_arxiv_1904_08346",
+  "file": "statements/arxiv-1904.08346.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1904.08346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this study, a possible explanation of this phenomenon is suggested by enunciating a conjecture that relates the endomorphism algebra of Bott--Samelson bimodules to certain subalgebras of the blob algebra obtained by idempotent truncation.\n\nIn 2003, Martin and Woodcock noticed a connection between the representation theory of the blob algebra and the Kazhdan--Lusztig polynomials associated with the infinite dihedral group. However, no conceptual explanation for this coincidence has yet been provided. In this study, a possible explanation of this phenomenon is suggested by enunciating a conjecture that relates the endomorphism algebra of Bott--Samelson bimodules to certain subalgebras of the blob algebra obtained by idempotent truncation. Evidence supporting this conjecture is provided.",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n →\n    Submodule.span ℂ (Set.range (squarefree (n := n))) = ⊤ ∧\n    Module.finrank ℂ (DotLine n) ≤ 2 ^ n",
+  "solution": {
+    "problem_id": "arxiv-1904.08346",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208848",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:27.136094+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:05Z"
+}

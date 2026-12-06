@@ -1,0 +1,36 @@
+{
+  "id": "mo-350314",
+  "title": "Approximate Multivariate Gaussian Integration by Parts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350314",
+  "module": "OMAStatements.S_mo_350314",
+  "file": "statements/mo-350314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $Z$ is a $\\mathcal{N}(0,1)$ random variable, $f$ smooth from $\\mathbb{R} \\to \\mathbb{R}$ we have the Gaussian integration by parts formula\n$$\n\\mathbb{E}(Zf(Z)) = \\mathbb{E} f'(Z).\n$$\n\nOne analog of the above in the multivariate case is when $Z$ is $\\mathcal{N}(0, \\Sigma)$, $f: \\mathbb{R}^n \\to \\mathbb{R}$ in which case \n$$\n\\mathbb{E}[Z_i f(Z)] = \\sum_j \\Sigma_{ij} \\mathbb{E}\\left[ \\frac{\\partial f}{\\partial x_j}(Z)\\right].\n$$\n\nNow suppose $Z$ is an arbitrary mean 0 variance 1 random variable. In the one-dimensional case we now have the \"approximate\" integration by parts formula \n$$\n|\\mathbb{E}(Zf(Z) - f'(Z))| < C \\|f''\\|_{\\infty} \\mathbb{E}(|Z|^3).\n$$\n\nIs there any known multivariate generalization of this formula? Crucially, in the proof I know of the multivariate gaussian case we use the fact that if the covariance of a Gaussian random vector is diagonal the components are independent to reduce to the 1-D case, but this doesn't seem possible in the general case.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (Z : Ω → Vector n) (f : Vector n → ℝ) (M : ℝ),\n      MemLp Z 3 μ →\n      (∫ ω, Z ω ∂μ) = 0 →\n      ContDiff ℝ 2 f →\n      (∀ x, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ M) →\n      ∀ i : Fin n,\n        |(∫ ω, Z ω i * f (Z ω) ∂μ) -\n          (∫ ω, fderiv ℝ f (Z ω) (∫ s, (Z s i) • Z s ∂μ) ∂μ)| ≤\n        2 * M * ∫ ω, ‖Z ω‖ ^ 3 ∂μ",
+  "solution": {
+    "problem_id": "mo-350314",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209169",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:35:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:07Z"
+}

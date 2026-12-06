@@ -1,0 +1,37 @@
+{
+  "id": "mo-441860",
+  "title": "Function on $\\mathbb{Z}/p^k \\mathbb{Z}$ with small Fourier transform?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441860",
+  "module": "OMAStatements.S_mo_441860",
+  "file": "statements/mo-441860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $f:\\mathbb{Z}/p^k \\mathbb{Z}\\to \\mathbb{C}$, define the Fourier transform $\\widehat{f}:\\mathbb{Z}/p^k \\mathbb{Z}\\to \\mathbb{C}$ in the usual way, viz., $\\widehat{f}(\\xi) = \\sum_x f(x) e(-\\xi x/p^k)$, where $e(t) = e^{2\\pi i t}$. What is an example of a function $f:\\mathbb{Z}/p^k \\mathbb{Z}\\to \\{-1,1\\}$ such that $|\\widehat{f}(\\xi)|\\ll p^{k/2}$ for all $\\xi$?\n\nFor $k=1$, there are lots of choices: we can let $f(\\xi) = \\left(\\frac{\\xi}{p}\\right)$ for $\\xi\\ne 0$, and $f(\\xi) = 1$ (say) for $\\xi = 0$, but other things (such as $f(\\xi) = \\left(\\frac{\\xi^3 + a \\xi + b}{p}\\right)$, or other algebraic-geometrical choices) also work.\n\nWhat I want is an explicit construction (preferrably one that is as \"clean\" as possible) for $k>1$. Existence is not hard.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ ξ : ZMod p,\n      ‖∑ x : ZMod p, fLeg p x * ZMod.stdAddChar (-(ξ * x))‖ ≤ Real.sqrt p + 1",
+  "solution": {
+    "problem_id": "mo-441860",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208901",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:28.723923+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:57Z"
+}

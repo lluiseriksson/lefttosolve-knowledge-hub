@@ -1,0 +1,36 @@
+{
+  "id": "mo-269516",
+  "title": "Characterizing all simple algebraic ring extensions of $\\mathbb{C}[x]$ having no prime elements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269516",
+  "module": "OMAStatements.S_mo_269516",
+  "file": "statements/mo-269516.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269516.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $w$ be an algebraic element over $\\mathbb{C}[x]$, with minimal polynomial $f(t)=c_mt^m+\\cdots+c_1t+c_0$, $c_i \\in \\mathbb{C}[x]$.\n\n Is it possible to characterize (in terms of the $c_j$'s) all algebraic elements $w$, such that $R=\\mathbb{C}[x][w]$ has no prime elements?\n\nPlease see this related question, in which the special case $k[x^2][x^3]$ is dealt with (notice that in this special case, $m=2$ with $c_2=1$, namely, $w$ is integral).",
+  "lean": "theorem main :\n    Prime (AdjoinRoot.root P - AdjoinRoot.of P (X ^ 2)) ∧\n      Ideal.span {AdjoinRoot.root P - AdjoinRoot.of P (X ^ 2)} =\n        Ideal.span {AdjoinRoot.of P X, AdjoinRoot.root P}",
+  "solution": {
+    "problem_id": "mo-269516",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209026",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:06.9793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:45Z"
+}

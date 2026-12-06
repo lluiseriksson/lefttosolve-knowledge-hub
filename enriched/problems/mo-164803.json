@@ -1,0 +1,36 @@
+{
+  "id": "mo-164803",
+  "title": "An introduction to sieve method and their application, Cojocaru & Murty",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/164803",
+  "module": "OMAStatements.S_mo_164803",
+  "file": "statements/mo-164803.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164803.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On page 188.\n\nLemma 10.2.3 is $\\sum_{\\substack{\\delta \\leq x \\\\ 2 \\nmid \\delta}}\\frac{\\mu^{2}(\\delta)}{\\phi_{1}(\\delta)} = A_{1}log(x) +A_{2} + O(\\frac{1}{x^{1/4}})$ for positive $A_{1}$, $A_{2}$.\n\nAnd $I = \\int_{3}^{x} (\\sum_{\\substack{\\delta \\leq t \\\\ 2 \\nmid \\delta}}\\frac{\\mu^{2}(\\delta)}{\\phi_{1}(\\delta)}) \\frac{1}{t (1+log(\\frac{x}{t}))} dt$ \n\nNow my question is how did they get the following equation by lemma 10.2.3?\n\n$I = -A_{1} \\int_{3}^{x} \\frac{dt}{t} + (A_{1}log(x)+A_{1}+A_{2})\\int_{3}^{x} \\frac{dt}{t(1+log(x)-log(t)} + O(\\frac{1}{x^{1/4}})$\n\nI have been stuck on this for a long while. Any help is appreciated. :)\n\nEdited",
+  "lean": "theorem main :\n    ∀ (A1 A2 : ℝ), 0 < A1 → 0 < A2 → ∀ S : ℝ → ℝ,\n      (∀ x : ℝ, 3 ≤ x → IntervalIntegrable S volume 3 x) →\n      (∃ C : ℝ, ∀ t : ℝ, 1 ≤ t → |S t - (A1 * Real.log t + A2)| ≤ C * t ^ (-(1 / 4 : ℝ))) →\n      (fun x => I S x - claimed A1 A2 x) =O[atTop] (fun x : ℝ => x ^ (-(1 / 4 : ℝ)))",
+  "solution": {
+    "problem_id": "mo-164803",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208936",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:26.943443+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-311533",
+  "title": "What is the sum of the binomial coefficients ${n\\choose p}$ over prime numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311533",
+  "module": "OMAStatements.S_mo_311533",
+  "file": "statements/mo-311533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about the asymptotics, lower and upper bound of the sum of the binomial coefficients\n\n$$\nS_n = {n\\choose 2} + {n\\choose 3} + {n\\choose 5} + \\cdots + {n\\choose p}\n$$\n\nwhere the sum runs over all primes $\\le n$?\n\nMy approach: I am working on a solution more of brute force in nature using Stirling's inequality\n\n$$\n\\sqrt{2\\pi}n^{n+\\frac{1}{2}}e^{-n + \\frac{1}{12n+1}} < n! < \\sqrt{2\\pi}n^{n+\\frac{1}{2}}e^{-n + \\frac{1}{12n}}\n$$\n\nand Axler's upper and lower bounds on the $n$-th prime. \n\nNote: I had posted this question in MSE and got a good answer with a lower bound which depends on a conjecture and an unconditional upper bound? I am reposting this question in MO with the hope to getting an unconditional lower bound as well as sharper upper and lower bounds.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    √(2 * π) * (n : ℝ) ^ ((n : ℝ) + 1 / 2) * exp (-(n : ℝ) + 1 / (12 * n + 1)) < (n.factorial : ℝ) ∧\n      (n.factorial : ℝ) < √(2 * π) * (n : ℝ) ^ ((n : ℝ) + 1 / 2) * exp (-(n : ℝ) + 1 / (12 * n))",
+  "solution": {
+    "problem_id": "mo-311533",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208984",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:26.744944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-186500",
+  "title": "Commutative decomposition for full-rank $A$ and low-rank $B$ matrices that do not commute",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186500",
+  "module": "OMAStatements.S_mo_186500",
+  "file": "statements/mo-186500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "1. Motivation \n\nConsider symmetric matrices $A,B\\in\\mathbb{R}^{n\\times n}$, and let $A$ be full-rank and $B$ be low-rank. The simultaneous block-diagonalization, defined as the following \n\n$$A=V_{1}\\hat{A}_{1}V_{1}^{T}+V_{2}\\hat{A}_{2}V_{2}^{T},\\qquad B=V_{1}\\hat{B}_{1}V_{1}^{T},$$\n\nis extremely useful because it simplifies the parabolic equation $\\frac{d}{dt}x=Ax+Bu$\n into two distinct and decoupled systems,\n\n$$\\frac{d}{dt}\\left(V_{1}^{T}x\\right) =\\hat{A}_{1}\\left(V_{1}^{T}x\\right)+\\hat{B}_{1}\\left(V_{1}^{T}u\\right),\\\\\n\\frac{d}{dt}\\left(V_{2}^{T}x\\right) =\\hat{A}_{2}\\left(V_{2}^{T}x\\right).$$\n\nAssuming commutivity, $AB=BA$, choosing $V_{1},V_{2}$ is a simple matter of partitioning the shared eigenspace of $A,B$. However, when A,B\n are non-commutative, their eigenspaces may be very different, and a block-diagonalization cannot be exactly achieved. We desire an approximation, in which the \"strength\" of the off-diagonal blocks is bounded with respect to the dominant diagonal blocks.\n\n$$\\|V_{1}^{T}AV_{2}\\|_{F}\\le\\alpha\\|V_{1}^{T}AV_{1}\\|_{F},\\qquad\\|V_{1}^{T}BV_{2}\\|_{F}\\le\\alpha\\|V_{1}^{T}BV_{1}\\|_{F}.$$\n\nHence we are motivated by the parabolic PDE context to pose the following …",
+  "lean": "theorem main : A.transpose = A ∧ B.transpose = B ∧\n    A.det = 2 ∧ B.det = 0 ∧ B ≠ 0 ∧ A*B ≠ B*A",
+  "solution": {
+    "problem_id": "mo-186500",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208960",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:04.253851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:04Z"
+}

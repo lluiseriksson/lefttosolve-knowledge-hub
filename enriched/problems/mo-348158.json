@@ -1,0 +1,36 @@
+{
+  "id": "mo-348158",
+  "title": "Classification of n-dimensional rook subgraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348158",
+  "module": "OMAStatements.S_mo_348158",
+  "file": "statements/mo-348158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $n$-dimensional rook graph is the Cartesian product $K_\\infty^n$. Letting $\\mathcal{G}_n$ be the family of (finite connected) induced subgraphs, my question is how to classify $\\mathcal{G}_n$, or at at least non-trivial families $\\mathcal{F}_n \\supseteq \\mathcal{G}_n \\supseteq \\mathcal{H}_n$.\n\nIt is known that $\\mathcal{G}_2$ is the family of line graphs of bipartite graphs, however for larger $n$, I am unsure how it extends. Currently, the best I have is letting $\\mathcal{F}_n$ be the family of connected graphs that do not have a star with $n+2$ nodes as an induced subgraph, and letting $\\mathcal{H}_n$ be the union of all Cartesian products of $K_i \\times \\mathcal{H}_{n-1}$ for all finite $i$.\n\nEdit: I’m also particularly interested in “constructable”/“nice” families. While I may be able to say $\\mathcal{G}_n$ is the family of graphs $G$ where the intersection graph of the maximal cliques of $G$ has an $n$-coloring, and every edge belongs to only one maximal clique, I find that definition very opaque and hard to work with. (I’m not sure $n$-colorability necessarily implies $G \\in \\mathcal{G}_n$, but my point still stands)",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n      ((∃ f : V ↪ (Fin n → ℕ), ∀ u v, G.Adj u v ↔ ∃! i, f u i ≠ f v i) ↔\n      (∃ color : EdgeColoring G n,\n        (∀ u v (h : G.Adj u v), color h.symm = color h) ∧\n        (∀ u v, (∀ i, (deleteColor color i).r u v) → u = v) ∧\n        (∀ u v, G.Adj u v ↔ ∃! i, ¬ (deleteColor color i).r u v)))",
+  "solution": {
+    "problem_id": "mo-348158",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209014",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:30.232527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:01Z"
+}

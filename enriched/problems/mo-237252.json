@@ -1,0 +1,37 @@
+{
+  "id": "mo-237252",
+  "title": "Extension property for unipotent linear groups over rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237252",
+  "module": "OMAStatements.S_mo_237252",
+  "file": "statements/mo-237252.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is my first question, so my apologies if it is too simple/poorly motivated.\n\nDuring the course of some recent research I came across a particular variant of the following problem.\n\nLet $G$ contain a normal unipotent subgroup $N$, where $R$ is a unital commutative ring of characteristic zero, $n\\geq 4$, and it is assumed that $G/N$ is unipotent. Is it true that $G$ is also unipotent? What if $N$ is isomorphic to a subgroup of $U(n,R)$; the group of upper uni-triangular matrices?\n\nIt is somewhat well known, and I believe has already been answered on this site, that for $G$ an algebraic group and $N$ a normal closed subgroup, then the answer is in the affirmative.\n\nUnfortunately, all of the literature I have read over the last few weeks points to results of this kind always being proven \nwhen replacing $R$ by an algebraically closed field or by a finite field, or only considering the case $n=3$. \n\nEven if the original question cannot be answered entirely, any non-trivial examples of such $R$ would be enlightening. Otherwise, I would be satisfied to know if there are any similarly general results if $G$ is not taken to be an algebraic group and/or $R$ is a ring of characteristic …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [CharZero R] (n : ℕ), 4 ≤ n →\n    ∀ (G : Subgroup (GL (Fin n) R)) (N : Subgroup G) [N.Normal],\n      IsUnip R N → IsUnip R (G ⧸ N) → IsUnip R G",
+  "solution": {
+    "problem_id": "mo-237252",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209162",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:35:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:52Z"
+}

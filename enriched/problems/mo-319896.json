@@ -1,0 +1,37 @@
+{
+  "id": "mo-319896",
+  "title": "Does the Hurwitz action of the braid group on rank-into-rank embeddings tend to increase the critical points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319896",
+  "module": "OMAStatements.S_mo_319896",
+  "file": "statements/mo-319896.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319896.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An algebraic structure $(X,*)$ is said to be self-distributive if it satisfies the identity $x*(y*z)=(x*y)*(x*z)$.\n\nSuppose that $X$ is a self-distributive algebra. Then the positive braid monoid $B_{n}^{+}$ acts on $X^{n}$ by letting\n$(x_{1},...,x_{n})\\cdot\\sigma_{i}=(x_{1},...,x_{i-1},x_{i}*x_{i+1},x_{i},x_{i+2},...,x_{n})$ and this action is called the Hurwitz action.\n\nRecall that an algebraic structure $(X,*)$ is left-cancellative if $x*y=x*z$ implies $y=z$. If $X$ is left-cancellative, then this action extends to a partial action of the braid group $B_{n}$ on $X^{n}$ by defining\n$(x_{1},...,x_{n})\\cdot bc^{-1}=(y_{1},...,y_{n})$ precisely when\n$(x_{1},...,x_{n})\\cdot b=(y_{1},...,y_{n})\\cdot c$, and this partial action is still called the Hurwitz action.\n\nLet $\\mathcal{E}_{\\lambda}^{+}$ be the set of all elementary embeddings $j:V_{\\lambda}\\rightarrow V_{\\lambda}$. Then $\\mathcal{E}_{\\lambda}^{+}$ can be endowed with a self-distributive operation $*$ defined by letting\n$j*k=\\bigcup_{\\alpha<\\lambda}j(k|_{V_{\\alpha}})$. The operation $*$ is not associative nor commutative though. The cardinal $\\lambda$ is the limit of countably many very large cardinals. For more information …",
+  "lean": "theorem main :\n    ∀ (X : Type) (op : X → X → X), (∀ x y z, op x (op y z) = op (op x y) (op x z)) →\n      ∀ n : ℕ,\n        (∀ (i : ℕ) (h : i + 2 < n) (x : Fin n → X),\n          s op i (by omega) (s op (i + 1) h (s op i (by omega) x)) =\n            s op (i + 1) h (s op i (by omega) (s op (i + 1) h x))) ∧\n        (∀ (i j : ℕ) (hi : i + 1 < n) (hj : j + 1 < n) (x : Fin n → X), i + 2 ≤ j →\n          s op i hi (s op j hj x) = s op j hj (s op i hi x))",
+  "solution": {
+    "problem_id": "mo-319896",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209001",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:28.436764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-42850",
+  "title": "formulate edge length problem as convex optimization problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/42850",
+  "module": "OMAStatements.S_mo_42850",
+  "file": "statements/mo-42850.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42850.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to us convex optimization to describe a problem in computational geometry.\n\nLet $E = (E_1, E_2,\\ldots , E_m) $ be a sequence of line segments in the plane, where $E_1$ and $E_m$ may be points and the rest are non-degenerate segments. A critical path on $E$ is a selection of points $(p_1,p_2,\\cdots ,p_m)$ with $p_i\\in E_i$ with edges $e_i=(p_i,p_{i+1})$ such that (1) all $e_i$ has the same length $l$ and (2) no other selection of points results in a path with edges that are not longer than $l$ and some that are shorter.\n\nFind the critical path using convex optimization (if it exists). Can you use the convex optimization problem to show that the solution is unique (in certain cases)? Can you find exact locations for the points $p_i$ in polynomial time?\n\nI have the impression that this is an elementary convex optimization problem, where points are restricted to segments, edge lengths must be minimized, and then check that the lengths are all the same (for existence).\n\nI have a formulation of the above as what appears to be a second-order cone problem (as far as I understand).\n\nThe segment $E_i$ can be described as $E_i = \\{(x,a_ix+b_i): x_{l,i} \\le x \\le x_{r,i}\\}$ and the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (left right : Fin (n+1) → Plane),\n      (∀ i, i ≠ 0 → i ≠ Fin.last n → left i ≠ right i) →\n      ((∃! q, minimax left right q) ↔ ∃ p t, critical left right p t)",
+  "solution": {
+    "problem_id": "mo-42850",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209095",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:07.153344+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:04Z"
+}

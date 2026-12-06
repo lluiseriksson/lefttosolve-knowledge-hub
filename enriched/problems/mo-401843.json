@@ -1,0 +1,36 @@
+{
+  "id": "mo-401843",
+  "title": "Extension groups in quotient categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401843",
+  "module": "OMAStatements.S_mo_401843",
+  "file": "statements/mo-401843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{A}$ be an abelian category and let $\\mathcal{B}$ be a Serre subcategory of $\\mathcal{A}$. We can form the quotient category $\\mathcal{A}/\\mathcal{B}$, and the canonical functor $Q:\\mathcal{A}\\to \\mathcal{A}/\\mathcal{B}$ is exact. As such, given $X$ and $Y$ two objects in $\\mathcal{A}$, there is a group morphism\n$$\nq:\\operatorname{Ext}^1_{\\mathcal{A}}(X,Y)\\to \\operatorname{Ext}^1_{\\mathcal{A}/\\mathcal{B}}(Q(X),Q(Y))\n$$\ninduced by $Q$ on the extension groups. Do we know something on the image or the kernel of $q$?",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [Abelian C]\n    (D : Type u') [Category.{v'} D] [Preadditive D]\n    (P : ObjectProperty C) [P.IsSerreClass] (Q : C ⥤ D)\n    [Q.IsLocalization P.isoModSerre] [Q.Additive]\n    (S : ShortComplex C), S.ShortExact →\n    ((∃ r : Q.obj S.X₃ ⟶ Q.obj S.X₂, r ≫ Q.map S.g = 𝟙 _) ↔\n    ∃ (X' : C) (s : X' ⟶ S.X₃) (f : X' ⟶ S.X₂),\n      P.isoModSerre s ∧ P (Abelian.image (f ≫ S.g - s)))",
+  "solution": {
+    "problem_id": "mo-401843",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209043",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:54Z"
+}

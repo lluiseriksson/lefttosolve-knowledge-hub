@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.01674",
+  "title": "From Three Dimensional Manifolds to Modular Tensor Categories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.01674",
+  "module": "OMAStatements.S_arxiv_2101_01674",
+  "file": "statements/arxiv-2101.01674.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.01674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a resulting premodular category is modular if and only if the three manifold is a $\\mathbb{Z}_2$-homology sphere and condensation of bosons in premodular categories leads to either modular or super-modular categories.\n\nUsing M-theory in physics, Cho, Gang, and Kim (JHEP 2020, 115 (2020) ) recently outlined a program that connects two parallel subjects of three dimensional manifolds, namely, geometric topology and quantum topology. They suggest that classical topological invariants such as Chern-Simons invariants of $\\text{SL}(2,\\mathbb{C})$-flat connections and adjoint Reidemeister torsions of a three manifold can be packaged together to produce a $(2+1)$-topological quantum field theory, which is essentially equivalent to a modular tensor category. It is further conjectured that every modular tensor category can be obtained from a three manifold and a semi-simple Lie group. In this paper, we study this program mathematically, and provide strong support for the feasibility of such a program. The program produces an algorithm to generate the potential modular $T$-matrix and the quantum dimensions of a candidate modular data. The modular $S$-matrix follows from essentially a trial-and-error procedure. We find modular tensor categories that realize candidate modular data constructed from Seifert fibered spaces …",
+  "lean": "theorem main : ∀ p r j l s : ℕ, 2 ≤ p → Odd r → Nat.Coprime r p →\n    1 ≤ j → j ≤ p - 1 → 1 ≤ l → l ≤ p - 1 → s ≤ 1 →\n    (Odd p → j ≠ l → Odd (j + l) → Tsum p r j l s = if j + l = p then (-1 : ℂ) ^ s * p else 0) ∧\n    (Odd p → j ≠ l → Even (j + l) → Tsum p r j l s = 0) ∧\n    (Odd p → j = l → Tsum p r j l s = -(p : ℂ)) ∧\n    (Even p → j ≠ l → Odd (j + l) → Tsum p r j l s = 0) ∧\n    (Even p → j ≠ l → Even (j + l) → Tsum p r j l s = if j + l = p then (-1 : ℂ) ^ s * p else 0) ∧\n    (Even p → j = l → s = 0 → Tsum p r j l s = if j + l = p then 0 else -(p : ℂ)) ∧\n    (Even p → j = l → s = 1 → Tsum p r j l s = if j + l = p then -2 * (p : ℂ) else -(p : ℂ))",
+  "solution": {
+    "problem_id": "arxiv-2101.01674",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209172",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:56Z"
+}

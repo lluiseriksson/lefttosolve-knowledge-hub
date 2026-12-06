@@ -1,0 +1,36 @@
+{
+  "id": "mo-265387",
+  "title": "Tensor product of bornological spaces and linear functionals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265387",
+  "module": "OMAStatements.S_mo_265387",
+  "file": "statements/mo-265387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is easy to see that the dual space of a bornological space $V$ (i.e. the space of bounded linear functionals) may be zero (just take any vector space with the power set as bornology). Hence in general, you cannot conclude that $v=0$ from the statement that $\\langle\\xi, v\\rangle = 0$ for all $\\xi \\in V^\\prime$: The dual space may not have \"enough\" linear functionals\n\nThe question is: Can we conclude $z=0$ for $z \\in V\\hat{\\otimes}V^\\prime$ from the statement that $\\langle A, z \\rangle = 0$?, where $\\hat{\\otimes}$ denotes the completed bornological tensor product. That is, does at least the space $V \\hat{\\otimes} V^\\prime$ have enough linear functionals in this sense?\n\nRemark: Note that the dual of the complete tensor product $V \\hat{\\otimes} V^\\prime$ is given by\n$$ (V \\hat{\\otimes} V^\\prime)^\\prime \\cong L(V,V^{\\prime\\prime}).$$\nThis makes the dual pretty accessible. I am not sure how to use this though.",
+  "lean": "theorem main :\n    ∀ (V : Type) [AddCommGroup V] [Module ℝ V] (f : V →ₗ[ℝ] ℝ),\n      (∀ S : Set V, Bornology.IsBounded (f '' S)) → f = 0",
+  "solution": {
+    "problem_id": "mo-265387",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209135",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-332753",
+  "title": "Groups that can occur as graph automorphisms of a fixed size graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332753",
+  "module": "OMAStatements.S_mo_332753",
+  "file": "statements/mo-332753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From theorem $4$ and corollary $1$ in this book we have that graph isomorphism has to do with automorphism group of a graph. We also know every group is the automorphism group of a graph by Frucht's theorem. However here I seek something stronger. I want to fix the size of graphs I seek automorphism group.\n\nGiven integer $m$ from $1$ to $n$\n\n• how many non-isomorphic subgroups of order $m$ can occur as automorphism group of a graph of size $n$?\n\n• How many distinct subgroups of $S_n$ can occur as automorphism groups of a graph of size $n$?\n\nIs there an easy way to understand 1. and 2. as I am only looking for asymptotics?\n\n• What is the minimum $f(n)$ needed to realize all distinct subgroups of $S_n$ as automorphism group of some graph of size $f(n)$?\n\n• Do any of 1.,2. and 3. change significantly if we are allowed directed graphs?",
+  "lean": "theorem main :\n    (∀ b c d, (aut b c d).card = 2 ∨ (aut b c d).card = 6) ∧\n    ((Finset.univ : Finset (Bool × Bool × Bool)).image\n      (fun p => aut p.1 p.2.1 p.2.2)).card = 4",
+  "solution": {
+    "problem_id": "mo-332753",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209144",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:43Z"
+}

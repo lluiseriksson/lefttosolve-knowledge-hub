@@ -1,0 +1,37 @@
+{
+  "id": "mo-159370",
+  "title": "Complete classification of complexity classes / infinite approaching sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159370",
+  "module": "OMAStatements.S_mo_159370",
+  "file": "statements/mo-159370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "http://en.wikipedia.org/wiki/Time_complexity#Table_of_common_time_complexities\n\nFor complexity as seen in the above link, complexity classes can be log, polynomial, exp, or composition of any of these function. It is tempting to see if all complexity classes can be made so. \n\nThis is certainly not the case because we have Ackermann function. Then is it possible to expand the list to find a set of functions and say \"all complexity classes can be made from compositions of functions from such a set\" ?\n\nPut the question in another way, consider the collection of all infinite approaching integer sequences, let me denote any sequence $a_n$ by a single letter $A$, define $A \\le B$ if $O(A) \\le O(B)$, then we get an ordered set of equivalence classes of sequences. The question is: how does this set look like? A dictionary ordered version of some power of $R$?",
+  "lean": "theorem main : ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι) (φ : Seq → Lex (ι → ℝ)),\n    Function.Surjective φ ∧ ∀ a b, (leO a b ↔ φ a ≤ φ b)",
+  "solution": {
+    "problem_id": "mo-159370",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209173",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:35:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:52Z"
+}

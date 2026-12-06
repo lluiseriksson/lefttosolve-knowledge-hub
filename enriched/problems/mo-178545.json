@@ -1,0 +1,37 @@
+{
+  "id": "mo-178545",
+  "title": "Duration and critical groups order in sandpile models and chip firing games",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/178545",
+  "module": "OMAStatements.S_mo_178545",
+  "file": "statements/mo-178545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The famous chip firing game (which is closely related to sandpile models) goes like this: \n\n Place chips at the vertices of a graph. REPEATEDLY: If a vertex $v$ of\n degree $d_{v}$ has at least $d_{v}$ chips, then it \"fires\" a chip\n along each of its incident edges. If there is vertex which can fire,\n the game is over.\n\nRemarkably, whether a game terminates only depends on the graph and the initial configuration of chips (and not on the vertices chose to fire during the game). Even more remarkably, the length of the game (the number of fired vertices) does not depend on the actual play but rather only on the graph and the initial configuration.\n\nTardos and Bjorner-Lovasz-Shor have given well-known bounds for the length of the game.\n\nOn the other hand, there is a vast literature which studies the \"critical group\" (aka \"sandpile group\") of a graph, which is strictly speaking for a slightly different but related game (the so-called dollar game). \n\n QUESTION: I am wondering if there is some connection between the duration of the\n chip firing game and the order of the critical group.\n\nThis is based on the vague intuition that the larger the group, the more opportunities the game has to …",
+  "lean": "theorem main : ∀ k : ℕ,\n    let P := SimpleGraph.pathGraph (k + 2)\n    let S := SimpleGraph.starGraph (0 : Fin (k + 2))\n    criticalOrder P = 1 ∧ criticalOrder S = 1 ∧\n      IsGreatest (lengths P k) ((k + 2).choose 3) ∧ IsGreatest (lengths S k) k",
+  "solution": {
+    "problem_id": "mo-178545",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208878",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:26.738141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:59Z"
+}

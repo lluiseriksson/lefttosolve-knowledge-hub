@@ -1,0 +1,37 @@
+{
+  "id": "mo-209918",
+  "title": "When does analytic in the operator norm imply analytic in the trace class norm?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209918",
+  "module": "OMAStatements.S_mo_209918",
+  "file": "statements/mo-209918.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a crosspost from MSE. It's been up there for a few weeks now. A 200 rep bounty yielded no results (or even comments). I'm hoping someone here has some helpful ideas. See this post for the original.\n\nConsider $U$ a nice compact region in $\\mathbb{C}$ with boundary $\\Gamma$. Let $S_1$ b the ideal of trace class operators on a separable complex Hilbert space $H$. We will let $\\|\\cdot \\|$ be the operator norm and $\\|\\cdot \\|_1$ be the trace norm. Suppose $W:U\\to S_1$ is complex analytic in the operator norm. \n\n Under what conditions is $W(\\lambda)$ analytic in the $\\| \\cdot \\|_1$ norm?\n\nI have proved that the following are equivalent when $W(\\lambda)$ is operator analytic:\n\n• $W(\\lambda)$ is continuous in the operator norm\n\n• for a fixed $M$, we have $\\|W(\\lambda)\\|_1 <M$ for each $\\lambda \\in \\Gamma$\n\n• tr $W(\\lambda)B$ is analytic for each bounded operator $B$.\n\n• $W(\\lambda)$ is analytic in the $\\|\\cdot\\|_1$ norm.\n\nI can provide some ideas for these proofs if that's be helpful.\n\nThis leads us to \n\n Question 1: What if we know that tr $W(\\lambda)$ is analytic?\n\nIs there a nice way to compare tr $W(\\lambda)$ with tr $W(\\lambda)B$? I would love an inequality like \n$$ |\\text{tr …",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (U : Set ℂ) (W : ℂ → (H →L[ℂ] H)),\n    IsOpen U → IsPreconnected U → AnalyticOnNhd ℂ W U →\n    (∀ z ∈ U, FiniteDimensional ℂ (LinearMap.range (W z : H →ₗ[ℂ] H))) →\n    ∃ N : ℕ, ∀ z ∈ U, Module.finrank ℂ (LinearMap.range (W z : H →ₗ[ℂ] H)) ≤ N",
+  "solution": {
+    "problem_id": "mo-209918",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209112",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:49Z"
+}

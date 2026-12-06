@@ -1,0 +1,36 @@
+{
+  "id": "mo-176749",
+  "title": "d-refining covering of normal space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/176749",
+  "module": "OMAStatements.S_mo_176749",
+  "file": "statements/mo-176749.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176749.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X$ is normal, it is well known that for any open-covering $(U_i)$ of $X$, there exist closed subspaces $F_i$ and $G_i$ and an open subspaces $O_i$ such that $$F_i\\subset O_i\\subset G_i\\subset U_i\\text{ with }X=\\bigcup F_i \\quad (*)$$\nLet $d\\geq 1$. A covering $(U_i)$ of $X$ is called $d$-covering if any $x\\in X$ is contained at least in $d$ sets among $U_i$.\n\nMy question is: For any open-covering $(U_i)$, one can find (or build) a $d$-covering $(F_i)$ such that (*) still true?\n\nThanks for your answers, any comments or/and references are welcome",
+  "lean": "theorem main : ∀ (X : Type) [TopologicalSpace X] [NormalSpace X] (ι : Type) [Fintype ι]\n    (U : ι → Set X), (∀ i, IsOpen (U i)) → (⋃ i, U i) = Set.univ →\n    ∀ d : ℕ, 1 ≤ d → Fintype.card ι ≤ d →\n    ∃ F O G : ι → Set X,\n      (∀ i, IsClosed (F i) ∧ IsOpen (O i) ∧ IsClosed (G i) ∧ F i ⊆ O i ∧ O i ⊆ G i ∧ G i ⊆ U i) ∧\n      (⋃ i, F i) = Set.univ ∧\n      ∀ x, d ≤ Set.ncard {i | x ∈ F i}",
+  "solution": {
+    "problem_id": "mo-176749",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209126",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:01Z"
+}

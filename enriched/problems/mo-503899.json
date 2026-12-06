@@ -1,0 +1,36 @@
+{
+  "id": "mo-503899",
+  "title": "When do θ-commuting CP maps preserve the Osterwalder–Schrader reflection positivity cone?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503899",
+  "module": "OMAStatements.S_mo_503899",
+  "file": "statements/mo-503899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When do θ-commuting CP maps preserve the Osterwalder–Schrader RP cone?\n\nLet $\\theta$ be a reflection across a hyperplane acting on a $*$-algebra $A$. Let $A_L \\subset A$ be the \"left\" subalgebra, and define the usual Osterwalder–Schrader reflection positivity cone as the norm-closure\n\n$$C_{RP} := \\overline{\\left\\{ \\sum_{j=1}^m (\\theta Z_j) Z_j : Z_j \\in A_L,\\ m < \\infty \\right\\}}.$$\n\nA state $\\langle \\cdot \\rangle$ is reflection positive (RP) if\n\n$$\\langle X \\rangle \\ge 0 \\quad \\text{for all } X \\in C_{RP}.$$\n\nNow let $K : A \\to A$ be a completely positive and unital map satisfying\n\n• (i) $K(A_L) \\subseteq A_L$ (left–preserving),\n\n• (ii) $K(\\theta Z) = \\theta(KZ)$ for all $Z \\in A_L$ (θ-commuting on the left).\n\nI would like to conclude that $K$ preserves the RP cone in the sense\n\n$$K(C_{RP}) \\subseteq C_{RP},$$\n\nso that, in particular, the pushed-forward state $\\langle \\cdot \\rangle \\circ K$ is again RP whenever $\\langle \\cdot \\rangle$ is.\n\nThe Problem\n\nA naive argument would try to use, for $Z \\in A_L$,\n\n$$K\\big((\\theta Z)Z\\big) \\stackrel{?}{=} (\\theta KZ) \\, KZ,$$\n\nbut this is false for a general CP unital map (there is no multiplicativity $K(XY) = K(X)K(Y)$ in general). So I do …",
+  "lean": "theorem main :\n    ∀ (A : Type*) [NormedRing A] [NormedAlgebra ℝ A] [StarRing A]\n      (θ : A →ₗ[ℝ] A) (L : Subalgebra ℝ A),\n      Function.Involutive θ →\n      ∀ (ι : Type*) [Fintype ι] (K : ι → A →⋆ₐ[ℝ] A) (w : ι → ℝ),\n        (∀ i, Continuous (K i)) →\n        (∀ i z, z ∈ L → K i z ∈ L) →\n        (∀ i z, z ∈ L → K i (θ z) = θ (K i z)) →\n        (∀ i, 0 ≤ w i) →\n        (∑ i, w i) = 1 →\n        ∀ x ∈ reflectionCone θ L, (∑ i, w i • K i x) ∈ reflectionCone θ L",
+  "solution": {
+    "problem_id": "mo-503899",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208825",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:36:49Z"
+}

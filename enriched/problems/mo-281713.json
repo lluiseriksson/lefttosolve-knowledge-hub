@@ -1,0 +1,36 @@
+{
+  "id": "mo-281713",
+  "title": "Bounding the distance between two matrix power sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281713",
+  "module": "OMAStatements.S_mo_281713",
+  "file": "statements/mo-281713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B$ be Hermitian matrices so that $0 \\le A,B < I$ and also\n$(1-\\varepsilon)(I-B)\\le I - A \\le (1+\\varepsilon)(I-B)$.\n\nFor every $t \\in \\mathbb{N}$, consider the matrix $A_{t} = \\sum_{i=0}^{t}A^{i}$ and likewise $B_{t} = \\sum_{i=0}^{t}B^{i}$. I am interested in how \"close\" $A_{t}$ and $B_{t}$ are, given that we know $A_{\\infty}$ and $B_{\\infty}$ are close.\n\nFormally, define $\\gamma_{i}$ as the minimal $\\gamma \\ge 1$ satisfying $A_{i} \\le \\gamma B_{i}$ (provided it exists). \nWe know that $\\gamma_{0} = 1$ and that $\\gamma_{t}$ approaches $1/(1-\\varepsilon)$.\n\nWhat about intermediate values? How does the sequence $\\gamma_{0},\\gamma_{1},\\ldots$ behave? For scalars, this sequence is monotone, but I did find (numerically) examples of $4 \\times 4$ matrices for which this sequence was not monotone, however the deviation from $\\gamma_{\\infty}$ was small.\n\nCan we, under some reasonable assumptions, bound $|\\gamma_{i}-\\gamma_{\\infty}|$ (with something smaller than a multiple of $i$)? Or, is there a natural example of $A$ and $B$ that behave badly in that sense?",
+  "lean": "theorem main : ∀ (n : ℕ) (A B : Mat n) (ε : ℝ), 0 ≤ A → 0 ≤ B →\n    ‖A‖ < 1 → ‖B‖ < 1 → 0 ≤ ε → ε < 1 →\n    (1 - ε) • (1 - B) ≤ 1 - A → 1 - A ≤ (1 + ε) • (1 - B) →\n    ∀ t : ℕ,\n      let g := gamma (partialSum A t) (partialSum B t)\n      let gTop := gamma (totalSum A) (totalSum B)\n      IsLeast (scales (partialSum A t) (partialSum B t)) g ∧\n      IsLeast (scales (totalSum A) (totalSum B)) gTop ∧\n      (1 - ‖A‖ ^ (t + 1)) * gTop ≤ g ∧ g ≤ gTop / (1 - ‖B‖ ^ (t + 1))",
+  "solution": {
+    "problem_id": "mo-281713",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208879",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:25.03955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:37:00Z"
+}
