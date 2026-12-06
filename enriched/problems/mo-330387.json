@@ -1,0 +1,36 @@
+{
+  "id": "mo-330387",
+  "title": "Convolution and approximate heat kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330387",
+  "module": "OMAStatements.S_mo_330387",
+  "file": "statements/mo-330387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following question: Let $A, B\\in C^\\infty((0,\\infty)\\times M\\times M)$, where $M$ is a compact manifold. Define\n\\begin{align}\n(A*B)(t,x,y) = \\int_0^t\\int_M A(t-s,x,z)B(s,z,y)dzds\n\\end{align}\nFor this to make sense a sufficient condition is that actually $A, B\\in C^\\infty([0,\\infty)\\times M\\times M)$. Suppose furthermore that $A(0,x,y) = \\delta(x-y)$. Then the following holds\n\\begin{align}\n(\\partial_t-\\Delta_x)(A*B)(t,x,y) = B(t,x,y) + ((\\partial_t-\\Delta_x)A*B)(t,x,y).\n\\end{align}\nSee for example Isaac Chavel: Eigenvalues in Riemannian Geometry, page 153, Lemma 2. My questions is: Could this identity hold without assuming continuity up to $t=0$, but instead integrability? For example if we assume that $A(t,x,y) = (4\\pi t)^{-n/2}e^{-d^2(x,y)/4t}$ and $B$ is integrable, could this identity still hold?",
+  "lean": "theorem main :\n    (∀ t ∈ Set.Icc (0 : ℝ) 1,\n      (∫ s in (0 : ℝ)..t, (Set.Iic (1 : ℝ)).indicator (fun _ : ℝ => (1 : ℝ)) s) = t) ∧\n    (∀ t ≥ (1 : ℝ),\n      (∫ s in (0 : ℝ)..t, (Set.Iic (1 : ℝ)).indicator (fun _ : ℝ => (1 : ℝ)) s) = 1) ∧\n    ¬ DifferentiableAt ℝ\n      (fun t : ℝ => ∫ s in (0 : ℝ)..t, (Set.Iic (1 : ℝ)).indicator (fun _ : ℝ => (1 : ℝ)) s) 1",
+  "solution": {
+    "problem_id": "mo-330387",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203223",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:57:39.446114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:38Z"
+}

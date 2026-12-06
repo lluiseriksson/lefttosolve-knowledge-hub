@@ -1,0 +1,36 @@
+{
+  "id": "mo-200752",
+  "title": "Geometric interpretation for partial trace?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/200752",
+  "module": "OMAStatements.S_mo_200752",
+  "file": "statements/mo-200752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This MO question asks for a geometric interpretation of the trace of a linear transformation. I'm wondering about a geometric interpretation of partial trace.\n\nGiven a linear transformation $f: X\\otimes U\\to Y\\otimes U,$ the partial trace is a linear transformaton $\\text{Tr}^U_{X,Y}\\;\\;(f):X\\to Y$ satisfying certain properties. Basically, if you think of $f$ as a matrix with $|X|\\times|Y|$-many $|U|\\times|U|$ blocks, then $\\text{Tr}(f)$ is given by taking the trace of each block.\n\nSo how can I visualize this operation? How can I tell a story about it, especially without resorting to a choice of bases?",
+  "lean": "theorem main : ∀ (K X Y U : Type) [Field K] [AddCommGroup X] [Module K X]\n    [AddCommGroup Y] [Module K Y] [AddCommGroup U] [Module K U]\n    [FiniteDimensional K U] (f : X ⊗[K] U →ₗ[K] Y ⊗[K] U)\n    (ι : Type) [Fintype ι] (b : Module.Basis ι K U) (x : X),\n    (TensorProduct.rid K Y)\n      (TensorProduct.map LinearMap.id (contractRight K U)\n        (TensorProduct.assoc K Y U (Module.Dual K U)\n          (TensorProduct.map f LinearMap.id\n            ((TensorProduct.assoc K X U (Module.Dual K U)).symm\n              (x ⊗ₜ[K] coevaluation K U 1))))) =\n    ∑ i, (TensorProduct.rid K Y)\n      (TensorProduct.map LinearMap.id (b.coord i) (f (x ⊗ₜ[K] b i)))",
+  "solution": {
+    "problem_id": "mo-200752",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203276",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:01:11.184551+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:46Z"
+}

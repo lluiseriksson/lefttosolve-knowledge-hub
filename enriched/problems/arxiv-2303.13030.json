@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2303.13030",
+  "title": "Quasi-homomorphisms of quantum cluster algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2303.13030",
+  "module": "OMAStatements.S_arxiv_2303_13030",
+  "file": "statements/arxiv-2303.13030.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2303.13030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $σ_i$ also preserves $r$-term ($r \\ge 4$) quantum Plücker relations of $\\mathbb{C}_q[{\\rm Gr}(k,n)]$ and other relations which cannot be derived from quantum quantum Plücker relations (if any).\n\nIn this paper, we study quasi-homomorphisms of quantum cluster algebras, which are quantum analogy of quasi-homomorphisms of cluster algebras introduced by Fraser. For a quantum Grassmannian cluster algebra $\\mathbb{C}_q[{\\rm Gr}(k,n)]$, we show that there is an associated braid group and each generator $σ_i$ of the braid group preserves the quasi-commutative relations of quantum Plücker coordinates and exchange relations of the quantum Grassmannian cluster algebra. We conjecture that $σ_i$ also preserves $r$-term ($r \\ge 4$) quantum Plücker relations of $\\mathbb{C}_q[{\\rm Gr}(k,n)]$ and other relations which cannot be derived from quantum quantum Plücker relations (if any). Up to this conjecture, we show that $σ_i$ is a quasi-automorphism of $\\mathbb{C}_q[{\\rm Gr}(k,n)]$ and the braid group acts on $\\mathbb{C}_q[{\\rm Gr}(k,n)]$.",
+  "lean": "theorem main : ∀ (m n : ℕ) {G H : Type*} [Group G] [Group H]\n    (f : G →* H) (q : G) (q' : H)\n    (x : Fin m → G) (Y : (Fin n → ℤ) → H)\n    (Λ : Matrix (Fin m) (Fin m) ℤ) (Λ' : Matrix (Fin n) (Fin n) ℤ)\n    (R : Matrix (Fin n) (Fin m) ℤ),\n    f q = q' →\n    Function.Injective (fun a : ℤ => q' ^ a) →\n    (∀ i j, x i * x j = q ^ (Λ i j) * (x j * x i)) →\n    (∀ a b, Y a * Y b = q' ^ (a ⬝ᵥ (Λ' *ᵥ b)) * (Y b * Y a)) →\n    (∀ i, f (x i) = Y (fun k => R k i)) →\n    Rᵀ * Λ' * R = Λ",
+  "solution": {
+    "problem_id": "arxiv-2303.13030",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203250",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T04:01:10.187002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:12:07Z"
+}

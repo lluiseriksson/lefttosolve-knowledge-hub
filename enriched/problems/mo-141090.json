@@ -1,0 +1,36 @@
+{
+  "id": "mo-141090",
+  "title": "The condition of maximality in branching rules of $SO$ group representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/141090",
+  "module": "OMAStatements.S_mo_141090",
+  "file": "statements/mo-141090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let the highest weight of a $SO(2n+1)$ representation be given as $(m_1,m_2,...,m_n)$ ($m_1\\geq m_2 \\geq .. \\geq m_n \\geq 0$) and the highest weight of a $SO(2n)$ representation be $(s_1,s_2,...,s_n)$ ($s_1\\geq s_2 \\geq .. \\geq \\vert s_n \\vert$).\n\nThe branching rule for the first to contain the second is given as, $m_1 \\geq s_1 \\geq m_2 \\geq s_2 \\geq m_3 \\geq s_3 \\geq ... \\geq m_n \\geq \\vert s_n \\vert$\n\nNow if for $SO(2n)$ I am interested in the representation, $(s,0,0,0..,0)$ then the branching rule would be that $m_1 \\geq s \\geq m_2 \\geq 0$ and all the $m$s and $s$s are zero. (...for $n=1$ one would use $\\vert m_2 \\vert$ in the above)\n\n• But there seems to be a condition of saying that the $SO(2n)$ representation is contained \"maximally\" in the required $SO(2n+1)$ representation - which sets $m_2 = s$ (or $\\vert m_2\\vert = s$ for $n=1$)\n\nI would like to understand what this condition is! \n(..hopefully there is some simple way of seeing this!...)\n\nIt seems that one can think of the $(s,0,..,0)$ representation as being given by symmetric traceless transverse tensors of rank $s$ and then this maximality condition is tantamount to the \"transverse\" condition...but I don't really …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (m : ℕ → ℤ), 2 ≤ n →\n      (∀ i < n, 0 ≤ m i) → (∀ i, i + 1 < n → m (i + 1) ≤ m i) →\n      (∀ s : ℤ, branches n m s ↔\n        m 1 ≤ s ∧ s ≤ m 0 ∧ ∀ i, 2 ≤ i → i < n → m i = 0) ∧\n      (∀ s : ℤ, branches n m s →\n        ((∀ t : ℤ, branches n m t → s ≤ t) ↔ m 1 = s) ∧\n        ((∀ t : ℤ, branches n m t → t ≤ s) ↔ m 0 = s))) ∧\n    (∀ (m : ℕ → ℤ) (s : ℤ), branches 1 m s ↔ -m 0 ≤ s ∧ s ≤ m 0)",
+  "solution": {
+    "problem_id": "mo-141090",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203259",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:01:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:52Z"
+}

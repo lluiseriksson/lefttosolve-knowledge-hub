@@ -1,0 +1,36 @@
+{
+  "id": "mo-499443",
+  "title": "A natural metric on commutative rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499443",
+  "module": "OMAStatements.S_mo_499443",
+  "file": "statements/mo-499443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring. For an element $r\\in R$, let $|r|$ denote the nilpotency degree of $r$. (If $r$ isn't nilpotent, we define $|r|=\\infty$.)\n\nFor a pair of elements $x,y\\in R$, define:\n$$d_e(x,y)=|x-y|-1$$\n(The subscript 'e' stands for 'elements'; later we will define a metric $d_i$ on the ideals of $R$.)\n\nThen:\n\n• $d_e(x,y)=0$ if and only if $x=y$\n\n• $d_e(x,y)=d_e(y,x)$\n\n• $d_e(x,z)\\leq d_e(x,y)+d_e(y,z)$.\n\nSo $d_e$ is a metric on $R$. Moreover, addition and multiplication are continuous with respect to this metric.\n\nWe can define a similar metric on the ideals of $R$. For an ideal $I\\subseteq R$, let $|I|$ denote the nilpotency degree of $I$. (If $I$ isn't nilpotent, again we define $|I|=\\infty$.) For ideals $I,J\\in R$, define:\n$$d_i(I,J)=\\min\\{|K|-1\\mid K\\subseteq R\\text{ is an ideal, and }I+K=J+K\\}$$\nOnce again,\n\n• $d_i(I,J)=0$ if and only if $I=J$\n\n• $d_i(I,J)=d_i(J,I)$\n\n• $d_i(I,K)\\leq d_i(I,J)+d_i(J,K)$\n\nSince a nilpotent ideal is contained in every maximal ideal, $d_i(R, I)=\\infty$ for every proper ideal $I$.\n\nMotivation:\n\nLet $k$ be an algebraically-closed field. Let $A$ be a finite-dimensional algebra over $k$, and let $U$ be a simple $A$-module. …",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R],\n      (∀ x y : R, de x y = 0 ↔ x = y) ∧ (∀ x y : R, de x y = de y x) ∧\n        ∀ x y z : R, de x z ≤ de x y + de y z",
+  "solution": {
+    "problem_id": "mo-499443",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203217",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T03:57:39.239378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:35Z"
+}

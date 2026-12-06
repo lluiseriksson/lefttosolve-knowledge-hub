@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.27055",
+  "title": "How far can symmetry help? Phase transitions and symmetry selection in sparse functional data analysis",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.27055",
+  "module": "OMAStatements.S_arxiv_2608_27055",
+  "file": "statements/arxiv-2608.27055.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.27055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The uniform lower bound rests on a positivity-preserving packing of the stationary sub-class; closing the gap is left open.\n\nIn sparse functional data analysis, where $n$ curves are each observed at $m$ random points, the covariance surface undergoes a sharp phase transition: if the covariance has smoothness $β$, the risk drops from the two-dimensional nonparametric rate to the parametric rate $n^{-1}$ once $m$ exceeds $m^*_n \\asymp n^{1/(2β)}$. We determine what a symmetry of the domain does to that transition. A cyclic group of order $q$ preserving process and design displaces the threshold to $n^{1/(2β)}q^{-1/2}$; the exponent is a square root because symmetry acts on the number of usable pairs, which enters the variance quadratically, while the parametric floor is untouched by group averaging. The displacement saturates: once the orbit is finer than the bandwidth the reduction factor is $\\min(q,c_K/h)$, by Poisson summation and positive definiteness of the kernel autocorrelation, and beyond that point the rate collapses to the one-dimensional nonparametric rate. Hence no rotation symmetry, even the full circle group, lowers the threshold below $n^{1/(4β)}$; this floor is attained from above by our estimator and from below, up to a polynomial factor, by our lower bounds. Symmetry thus takes one halfway on a logarithmic scale …",
+  "lean": "theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (P Q : E →ₗ[ℝ] E)\n    (hP : ∀ x y, ⟪P x, y⟫_ℝ = ⟪x, P y⟫_ℝ)\n    (hQ : ∀ x y, ⟪Q x, y⟫_ℝ = ⟪x, Q y⟫_ℝ)\n    (hPP : ∀ x, P (P x) = P x) (hQQ : ∀ x, Q (Q x) = Q x)\n    (hPQ : ∀ x, P (Q x) = Q x) (hQP : ∀ x, Q (P x) = Q x) (x y : E),\n    ‖P x - y‖ ^ 2 - ‖Q x - y‖ ^ 2 =\n      ‖(P - Q) x‖ ^ 2 - 2 * ⟪(P - Q) x, (P - Q) y⟫_ℝ",
+  "solution": {
+    "problem_id": "arxiv-2608.27055",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203256",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T04:01:11.515439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:12:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-139906",
+  "title": "A problem on graph theory and complex numbers!",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/139906",
+  "module": "OMAStatements.S_mo_139906",
+  "file": "statements/mo-139906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let ${\\mathcal G} = ({\\mathcal V},{\\mathcal E})$ be a simple connected undirected graph with $n$ vertices. Also let $z_1, \\ldots, z_n \\in {\\mathbb C}$ be complex numbers such that\n$$\n||z_1||=\\ldots = ||z_n||=1.\n$$\nIf we know that there exist $a_1,\\ldots, a_n \\in {\\mathbb R} - \\{0 \\}$ such that for all $i\\in {\\mathcal V}$, we have \n$$\nz_i + \\sum_{j=1}^{d_i}z_{i_j} = a_i z_i, %\\forall i \\in {\\mathcal V}\n$$\nwhere $i_1,\\ldots, i_{d_i}$ are adjacent vertices of $i$, under what condition on structure of ${\\mathcal G}$, can we deduce that for some $z\\in {\\mathbb C}$ and all $i \\in {\\mathcal V}$, we have $z_i \\in \\{z,-z\\}$?\n\nFor example, If ${\\mathcal G} = K_n$, the complete graph, then\n$$\nz = z_1+\\ldots+z_n = a_i z_i , \\quad i=1,\\ldots,N,\n$$\nand since $a_i \\in {\\mathbb R} - \\{0 \\}$, we have $z_i = {z}/{a_i}$. Also, as $||z_1|| = \\ldots = ||z_n||=1$, we have $a_i \\in \\{||z||,-||z||\\}$, which proves the claim.\n\nOne can give an algebraic graph theoretic formulation of this problem as follows: \nLet ${\\mathcal D}\\subset {\\mathbb R}^{n \\times n}$ be the set of all non-singular diagonal real matrices and $A$ be the adjacency matrix of graph ${\\mathcal G}$. If for some $D \\in {\\mathcal D}$, and …",
+  "lean": "theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected ∧ G ≠ ⊤ ∧ ForcesSigns G",
+  "solution": {
+    "problem_id": "mo-139906",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203299",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:01:13.360371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:25Z"
+}

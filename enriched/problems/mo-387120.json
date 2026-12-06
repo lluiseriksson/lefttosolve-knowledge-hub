@@ -1,0 +1,37 @@
+{
+  "id": "mo-387120",
+  "title": "Another question from Villani's monograph \"Hypocoercivity\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387120",
+  "module": "OMAStatements.S_mo_387120",
+  "file": "statements/mo-387120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I think there is an (possible) error in Villani's monograph titled \"Hypocoercivity\". To be specific, in page 62 (the first snapshot), he defined a new inner product $((\\cdot,\\cdot))$ as in (8.1). The in the Theorem 40 below (page 64, with the choice $N = M^3$) this inner product is changed to (8.4), which is definitely different from (8.1). Also, even though we accept (8.4) rather than (8.1) as the definition of $((\\cdot,\\cdot))$, I don't see why (8.5) implies the advertised conclusion (which basically says the existence of some constant $\\lambda$ such that $((h,Lh)) \\geq \\lambda\\,((h,h))$ (please ignore the real part as I am only looking at the real case). (Background information: here $L := A^*A + B$ and $B$ is antisymmetric). I sometimes feel that celebrated mathematicians are so careless and they didn't pay great attention to details. I have also asked this question on MSE but that post has not received any answer yet. I really hope someone can help on this problem.",
+  "lean": "theorem main : ∀ {E F : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]\n    (D : Set E) (A C : E → F) (L : E → E) (M : F →L[ℝ] F),\n    M.toLinearMap.IsSymmetric → ∀ (a b c K κ : ℝ), 0 < K → 0 < κ →\n    (∀ h ∈ D, K * energy A C M h ≤ modifiedInner A C M a b c h (L h)) →\n    (∀ h ∈ D, κ * ‖h‖ ^ 2 ≤ energy A C M h) →\n    ∃ rate : ℝ, 0 < rate ∧ ∀ h ∈ D,\n      rate * modifiedInner A C M a b c h h ≤ modifiedInner A C M a b c h (L h)",
+  "solution": {
+    "problem_id": "mo-387120",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203278",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:01:10.543558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:50Z"
+}

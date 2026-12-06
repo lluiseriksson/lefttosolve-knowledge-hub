@@ -1,0 +1,36 @@
+{
+  "id": "mo-184890",
+  "title": "orthonormal basis or Parseval frame for Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/184890",
+  "module": "OMAStatements.S_mo_184890",
+  "file": "statements/mo-184890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the uni-variate Sobolev space of order $m$:\n$$ \\mathcal{W}_2^m=\\{ f:[0,1] \\rightarrow \\mathbb{R}|f,f^{(1)},\\dots ,f^{(m-1)}\\, \\text{are absolutely continuous and}\\, f^{(m)}\\in L^2\\}.$$ \nIt is known that $\\mathcal{W}_2^m$ under some norms, (for example $\\|f\\|^2_{\\mathcal{W}_2^m}=\\sum_{q=0}^{m-1}\\left( \\int f^{(q)}\\right)^2 + \\int (f^{(m)})^2$), is a reproducing kernel Hilbert space. My questions are:\n\n1) Is there an orthonormal basis or a Parseval frame for $\\mathcal{W}_2^m$?\n\n2) What is an extension of $\\mathcal{W}_2^m$ to $\\mathbb{R}^n$-valued functions? I mean $f:[0,1] \\rightarrow \\mathbb{R}^n$ with $f(x)=[f_1(x),f_2(x),\\dots ,f_n(x)]^{\\prime}$.",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E],\n    ∃ (w : Set E) (b : HilbertBasis w ℝ E), ⇑b = ((↑) : w → E)",
+  "solution": {
+    "problem_id": "mo-184890",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183561",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:05:13.563153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:23Z"
+}

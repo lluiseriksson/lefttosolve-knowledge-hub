@@ -1,0 +1,37 @@
+{
+  "id": "mo-154838",
+  "title": "Hall's paper on the profinite groups and Andre Weils \"voisinage\" notion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154838",
+  "module": "OMAStatements.S_mo_154838",
+  "file": "statements/mo-154838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading through a classical paper A Topology for Free Groups and Related Groups\nby Marshall Hall Jr. in which profinite groups are defined for the first time.\n\nThere he defines on p. 129:\n\n Definition: Suppose the group $G$ contains a family $\\Theta(V_i)$ of subgroups of $G$ such that: \n\n (1) $\\bigcap_i V_i = 1$ all $V_i \\in \\Theta$\n\n (2) If $V,V' \\in \\Theta$ then $V\\cap V' \\in \\Theta$\n\n (3) If $V \\in \\Theta$ then there is a normal subgroup $V' \\in \\Theta$ such that $V' \\subseteq V$.\n\n If we take all sets $xV, Vx$, $V \\in \\Theta, x \\in G$ as a basis for open sets in $G$, then $G$ becomes a topological group. We say that this is a subgroup topology for $G$ defined by the family $\\Theta$.\n\nAt two points he makes references to Andre Weil and his \"voisinage's\" and on p. 131 in particular:\n\n Following A. Weil [10, page 10] a group $G$ with a subgroup topology defined by a family $\\Theta(V_i)$ of subgroups is a uniform space. We suppose the subgroups $V_i$ indexed. Here for $x \\in G$, $V_i(x)$ is the coset $V_ix$. Thus in the space $G\\times G$ we define $V^i$ to be the set of pairs $(p,q)$ where $q \\in V_i(p)$. In terms of this uniform structure [10, pp. 17-19] $G$ my be completed …",
+  "lean": "theorem main : ∀ {G : Type*} [Group G] (Θ : Set (Subgroup G)), Θ.Nonempty →\n (∀ x : G, (∀ V ∈ Θ, x ∈ V) → x = 1) →\n (∀ V ∈ Θ, ∀ W ∈ Θ, V ⊓ W ∈ Θ) →\n (∀ V ∈ Θ, ∃ W ∈ Θ, W.Normal ∧ W ≤ V) →\n ∃ u : UniformSpace G, letI := u; IsTopologicalGroup G ∧ T2Space G ∧\n (∀ x : G, (𝓝 x).HasBasis (· ∈ Θ) (fun V => {y | y * x⁻¹ ∈ V})) ∧\n (∀ x : G, (𝓝 x).HasBasis (· ∈ Θ) (fun V => {y | x⁻¹ * y ∈ V})) ∧\n (𝓤 G).HasBasis (· ∈ Θ) (fun V => {p | p.2 * p.1⁻¹ ∈ V})",
+  "solution": {
+    "problem_id": "mo-154838",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202564",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:05:13.764912+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-437164",
+  "title": "Can the Jordan decomposition of a matrix be computed in a backwards stable way?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437164",
+  "module": "OMAStatements.S_mo_437164",
+  "file": "statements/mo-437164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $PJP^{-1}$ denote the Jordan decomposition of $M$. The matrix $J$ is a direct sum of Jordan blocks; it is unique up to permutation of the Jordan blocks. The matrix $P$ is not unique.\n\nThere are two questions here, which are similar enough that they deserve to be asked together:\n\n• Can the Jordan decomposition be computed in a backwards stable way?\n\n• The Jordan decomposition is often avoided in numerical linear algebra, even though it is a very convenient decomposition for developing a lot of theory. My question is: Why?\n\nOne unconvincing answer to 2 is that it's discontinuous: The matrices $P$ and $J$ vary discontinuously as $M$ varies. But this is a bad explanation because it also applies to the SVD (note that the factors $U$ and $V$ vary discontinuously in the SVD), but the SVD still gets used in numerical linear algebra.\n\n[EDIT: Please do not tell me that in the SVD, the map $M \\mapsto \\Sigma$ is Lipschitz continuous (and not just $\\frac1 2$-Hölder as one answer claims) because note that people in numerics often want to compute the whole SVD, including the matrices $U$ and $V$. And that's discontinuous.]\n\nI somehow suspect that the problem might lie with $P$ being …",
+  "lean": "theorem main : ∀ (n : ℕ) (f : Module.End ℂ (Fin n → ℂ)),\n    ∃ N ∈ Algebra.adjoin ℂ {f}, ∃ S ∈ Algebra.adjoin ℂ {f},\n      IsNilpotent N ∧ S.IsSemisimple ∧ f = N + S",
+  "solution": {
+    "problem_id": "mo-437164",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203229",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T03:57:39.269957+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:11:31Z"
+}

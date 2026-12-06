@@ -1,0 +1,37 @@
+{
+  "id": "mo-466716",
+  "title": "Sufficient initial conditions for \"non-local\" PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466716",
+  "module": "OMAStatements.S_mo_466716",
+  "file": "statements/mo-466716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying a problem of the form $$i\\, \\partial_t \\psi(t) = L \\psi(t) + \\int_0^t U(t-r) \\psi(r) \\, dr, \\qquad \\psi(0) = \\psi_0,$$ where the evolution occurs in some Hilbert space, $L$ is a self-adjoint differential operator and $U(\\cdot)$ is a time-dependent family of differential operators. I would like to know if the initial condition given above is sufficient for well-posedness (or at least, to determine a solution) or if one requires more information.\n\nIn particular, any references to papers/books where these types of integro-differential PDEs have been studied would be appreciated. I am calling this thing \"non-local\" as the time derivative on the left hand side is not \"local\" in the sense that it does not depend only on information about the solution at time $t$, but depends on the solution from $0$ to $t$. Thank you!",
+  "lean": "theorem main : ∀ (k : ℝ → ℂ) (z : ℂ), ∃ (T : ℝ) (ψ : ℝ → ℂ), 0 < T ∧ ψ 0 = z ∧ ContinuousOn ψ (Icc 0 T) ∧ ∀ t ∈ Ioo 0 T, IntervalIntegrable (fun s => k s * ψ (t-s)) volume 0 t ∧ ∃ v : ℂ, HasDerivAt ψ v t ∧ Complex.I * v = ∫ s in (0 : ℝ)..t, k s * ψ (t-s)",
+  "solution": {
+    "problem_id": "mo-466716",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203252",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:01:10.435044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:12:05Z"
+}

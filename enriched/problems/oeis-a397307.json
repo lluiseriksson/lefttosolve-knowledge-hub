@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a397307",
+  "title": "A397307: Number of primes of the form n - 2^k, where k >= 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A397307",
+  "module": "OMAStatements.S_oeis_a397307",
+  "file": "statements/oeis-a397307.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a397307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by the condition k > 0 of Erdős conjecture in A039669.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    a n = (primeRepresentations n).card",
+  "solution": {
+    "problem_id": "oeis-a397307",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203225",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-06T03:57:39.300706+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:12:00Z"
+}
