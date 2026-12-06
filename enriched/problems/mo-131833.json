@@ -1,0 +1,36 @@
+{
+  "id": "mo-131833",
+  "title": "Elements of low multiplicative order and computing square roots modulo composites",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/131833",
+  "module": "OMAStatements.S_mo_131833",
+  "file": "statements/mo-131833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"On computing factors of cyclotomic polynomials\", Richard P. Brent\ngives the identity\n\n$$ 4 \\Phi_n(x) = A_n(x)^2 - (-1)^{(n-1)/2} n B_n(x)^2 \\qquad (1) $$\n\nwhere $n$ is odd squarefree and $A_n,B_n$ can be computed in $O(\\phi(n)/2)$\n\nLet $N$ be composite and $x_0 \\pmod N$ is of low multiplicative order $n$.\nThe lhs of (1) vanishes $\\pmod N$ and we have\n$A_n(x_0)^2 \\equiv (-1)^{(n-1)/2} n B_n(x_0)^2 \\pmod N$\n\nIf $B_n(x_0)$ is invertible $\\pmod N$ one can compute the square root\nof $ (-1)^{(n-1)/2} n \\pmod N$ in $O(\\phi(n)/2)$. If it is not invertible\none finds not trivial factor of $N$.\n\nFor general $N$ finding elements of low multiplicative order is hard,\nbut for special cases like $(a^n - b^n)/(a-b)$, Fibonacci numbers \n$F_n = (\\phi^n - \\psi^n)/(\\phi-\\psi)$\n extended with $\\sqrt{5}$ it is easy.\n\nNumerically experimenting with the special cases and taking into\naccount the algebraic factorization, always computed the square root\nof $ (-1)^{(n-1)/2} n \\pmod N$ for composite $N$.\n\nFor general $N$, $ (-1)^{(n-1)/2} n$ need not be square, so a \nnontrivial factor can be found.\n\n (A) Is there a reason that efficiently finding an element of low \n multiplicative order $n$ implies $ …",
+  "lean": "theorem main : ∀ n ∈ Finset.Icc 3 35, Odd n → Squarefree n →\n    ∃ A B : Polynomial ℤ,\n      4 * Polynomial.cyclotomic n ℤ = A ^ 2 - (-1) ^ ((n - 1) / 2) * (n : Polynomial ℤ) * B ^ 2",
+  "solution": {
+    "problem_id": "mo-131833",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203911",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:37.603248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:24Z"
+}

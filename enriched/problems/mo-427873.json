@@ -1,0 +1,36 @@
+{
+  "id": "mo-427873",
+  "title": "When exactly does Čech cohomology coincide with singular cohomology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427873",
+  "module": "OMAStatements.S_mo_427873",
+  "file": "statements/mo-427873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I believe that it is shown in EH Spanier's \"Algebraic Topology\" that if is paracompact and locally contractible, then singular cohomology and Čech cohomology of coincide, with coefficients in any abelian group. Is the converse true?\n\nEdit:\nAs mentioned in the comments, a compact but not locally compact space is a counterexample (take subset of $\\mathbb{R}^2$ defined by union of lines $y=mx$, $m \\in \\mathbb{Q}$).\nHowever, having read some of the book now it seems that the condition can be relaxed to (Hausdorff) paracompact and homologically locally connected. It seems intuitively that contractible spaces are homologically locally connected (not sure though). Is this the case and, if so, is the converse now true or what is a counterexample?",
+  "lean": "theorem main : ∀ (P : TopCat.{0} → Prop),\n P (TopCat.of Unit) →\n (∀ X Y : TopCat.{0}, ContinuousMap.HomotopyEquiv X Y → P X → P Y) →\n ∃ X : TopCat.{0}, T2Space X ∧ ParacompactSpace X ∧ ContractibleSpace X ∧ P X ∧\n ∃ (x : X) (U : Set X), IsOpen U ∧ x ∈ U ∧ ∀ V ∈ 𝓝 x, ∃ y ∈ V, ¬ JoinedIn U x y",
+  "solution": {
+    "problem_id": "mo-427873",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203935",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:31Z"
+}

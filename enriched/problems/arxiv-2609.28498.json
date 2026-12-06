@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.28498",
+  "title": "Affine Spherical Mass and a Gaussian Kinematic Formula for Tropical Two-Fans",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.28498",
+  "module": "OMAStatements.S_arxiv_2609_28498",
+  "file": "statements/arxiv-2609.28498.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.28498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Determining the optimal numerical constant remains open.\n\nLet $F$ be an effective balanced rational two-dimensional fan in a rank-four lattice. We introduce an affine spherical mass \\[ M_*(F)=\\inf_{covol_g(N)=1}M_g(F) \\] and prove the two-sided comparison \\[ \\sqrt{\\frac83}\\,m(F)\\leq M_*(F)\\leq 3\\sqrt{2\\,q(F)}. \\] Here $q(F)=deg(F\\cdot F)$ is stable self-intersection and $m(F)$ is the least degree of $F$ under a primitive rank-two lattice quotient. For a surjection $A$, one has $deg(A_*F)=deg(F\\cdot[\\ker A_R])$; hence $m(F)$ is equivalently the least stable intersection degree with a complete weight-one rational two-plane. In particular, \\[ q(F)\\geq\\frac4{27}m(F)^2. \\] The proof combines an exact Gaussian--kinematic formula for mixed stable intersection with an affine normalization principle for stationary spherical links. In dimension four, the identification $Gr^+(2,4)\\simeq S^2\\times S^2$ converts ambient isotropy into a sharp second-moment transversality estimate. We prove affine covariance for $M_*$, derive equality and stability conditions for the transversality estimate, and give examples where ambient isotropy coexists with zero mixed intersection, as well as a three-fan in six-space with zero self-intersection. Determining the optimal numerical constant remains open.",
+  "lean": "theorem main : ∀ (x y : ℝ → Coord) (r s ρ a : ℝ) (t u : Coord)\n    (hr : 0 < r) (hρ : 0 < ρ)\n    (hx : HasDerivAt x t s) (hy : HasDerivAt y u a)\n    (_hxSphere : ∑ i, x s i ^ 2 = 1) (_hySphere : ∑ i, y a i ^ 2 = 1)\n    (_htUnit : ∑ i, t i ^ 2 = 1) (_huUnit : ∑ i, u i ^ 2 = 1),\n    jacobian (fun p => p 0 • x (p 1) - p 2 • y (p 3)) ![r, s, ρ, a] =\n      r * ρ * |(Matrix.of ![x s, t, y a, u]).det|",
+  "solution": {
+    "problem_id": "arxiv-2609.28498",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203905",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:12Z"
+}

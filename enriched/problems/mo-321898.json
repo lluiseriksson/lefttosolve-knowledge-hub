@@ -1,0 +1,36 @@
+{
+  "id": "mo-321898",
+  "title": "Is the action of free self-distributive algebras on racks computable in polynomial time?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321898",
+  "module": "OMAStatements.S_mo_321898",
+  "file": "statements/mo-321898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B_{\\infty}$ denote the infinite strand braid group. Let\n$\\mathrm{sh}:B_{\\infty}\\rightarrow B_{\\infty}$ be the mapping where\n$\\mathrm{sh}(\\sigma_{i})=\\sigma_{i+1}$ whenever $i\\geq 1$. Then\n$B_{\\infty}$ can be endowed with an operation $*$ known as shifted conjugacy where $*$ is defined by $$x*y=x\\cdot\\mathrm{sh}(y)\\sigma_{1}\\mathrm{sh}(x)^{-1}.$$ Then $*$ satisfies the self-distributivity identity $$x*(y*z)=(x*y)*(x*z).$$\n\nA rack is an algebra $(X,*,*^{-1})$ that satisfies the following identities:\n\n• $x*(y*z)=(x*y)*(x*z)$ and\n\n• $x*(x*^{-1}y)=x*^{-1}(x*y)=y$.\n\nA function $T:X^{2}\\rightarrow X^{2}$ is said to satisfy the Yang-Baxter equation if \n$$(1_{X}\\times T)\\circ(T\\times 1_{X})\\circ(1_{X}\\times T)=(T\\times 1_{X})\\circ(1_{X}\\times T)\\circ(T\\times 1_{X}).$$\n\nFor example, if $(X,*,*^{-1})$ is a rack and $T(x,y)=(x*y,x)$, then $T$ always satisfies the Yang-Baxter equation.\n\nIf $T:X^{2}\\rightarrow X^{2}$ satisfies the Yang-Baxter equation, then define\nan action of $B_{n}$ on $X^{\\mathbb{N}}$ by letting\n$$(x_{1},\\dots,x_{n},)\\cdot \\sigma_{i}\n=(x_{1},\\dots,x_{i-1},T(x_{i},x_{i+1}),x_{i+2},\\dots,x_{n}).$$\n\nSuppose that $X$ is a finite set and $T:X^{2}\\rightarrow X^{2}$ is a …",
+  "lean": "theorem main :\n    ∀ (X : Type) (op opInv : X → X → X),\n      (∀ x y z, op x (op y z) = op (op x y) (op x z)) →\n      (∀ x y, op x (opInv x y) = y ∧ opInv x (op x y) = y) →\n        oneT op ∘ T1 op ∘ oneT op = T1 op ∘ oneT op ∘ T1 op",
+  "solution": {
+    "problem_id": "mo-321898",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203222",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:55Z"
+}

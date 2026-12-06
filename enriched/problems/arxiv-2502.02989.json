@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.02989",
+  "title": "Fractal curvatures and short-time asymptotics of heat content",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.02989",
+  "module": "OMAStatements.S_arxiv_2502_02989",
+  "file": "statements/arxiv-2502.02989.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.02989.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that fractal curvatures and their scaling exponents will emerge in the short-time heat content asymptotics of domains with fractal boundary and the results discussed here are small initial contributions towards a resolution.\n\nThe aim of our paper is twofold. First, we present new mathematical developments on the analysis of de Gennes' hypothesis on the short-time asymptotics of the heat content for bounded domains with smooth boundary and with fractal boundary. Second, we discuss new findings and concepts related to fractal curvatures for domains with fractal boundary. We conjecture that fractal curvatures and their scaling exponents will emerge in the short-time heat content asymptotics of domains with fractal boundary and the results discussed here are small initial contributions towards a resolution.",
+  "lean": "theorem main : ∀ {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))} {d z M : ℝ},\n    IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω →\n    (n : ℝ) - 1 ≤ d → d < n → 0 < z → 0 < M →\n    Tendsto (fun r : ℝ => sausageVolume Ω r / r ^ ((n : ℝ) - d))\n      (𝓝[>] 0) (𝓝 M) →\n    (fun r => sausageVolume Ω (z * r) - z ^ ((n : ℝ) - d) * sausageVolume Ω r)\n      =o[𝓝[>] 0] (fun r => r ^ ((n : ℝ) - d))",
+  "solution": {
+    "problem_id": "arxiv-2502.02989",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203932",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:07Z"
+}

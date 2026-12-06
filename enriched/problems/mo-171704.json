@@ -1,0 +1,37 @@
+{
+  "id": "mo-171704",
+  "title": "Chain rule for distributional derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/171704",
+  "module": "OMAStatements.S_mo_171704",
+  "file": "statements/mo-171704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V \\subset H \\subset V^*$ be a Gelfand triple (eg. $H^1 \\subset L^2 \\subset H^{-1}$).\n\nLet $u \\in L^2(0,T;V)$ have a distributional derivative $u' \\in L^2(0,T;V^*)$. So $\\int_0^T u(t)\\varphi'(t) = -\\int_0^T u'(t)\\varphi(t)$ holds for all $\\varphi \\in C_c^\\infty(0,T)$ as an equality in $V^*$.\n\nLet $f:\\mathbb{R} \\to \\mathbb{R}$ be a differentiable function with $f'$ bounded.\n\nSuppose $u' \\in L^2(0,T;L^2)$; then the chain rule formula for the weak derivative $(f(u))' = f'(u)u' \\in L^2(0,T;L^2)$ makes sense.\n\nBut if $u' \\in L^2(0,T;H^{-1})$ only, how to make sense of $(f(u))'$? Is it right to define the derivative as $$\\langle (f(u))', v \\rangle := \\langle u', f'(u)v \\rangle$$\nif for all $v \\in L^2(0,T;H^1)$, $f'(u)v \\in L^2(0,T;H^1)$?\n\nWhere may I find more details about this sort of thing? I'd like to avoid BV spaces and measures because this is simpler. Thank you.",
+  "lean": "theorem main :\n    ∀ (a b : ℝ), a < b →\n    ∀ (f : ℝ → ℝ), Differentiable ℝ f → (∃ M : ℝ, ∀ x : ℝ, |deriv f x| ≤ M) →\n    ∀ (u u' : ℝ → ℝ), IntegrableOn u (Set.Ioo a b) volume → IntegrableOn u' (Set.Ioo a b) volume →\n    (∀ φ : ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Set.Ioo a b →\n      ∫ t in Set.Ioo a b, u t * deriv φ t = - ∫ t in Set.Ioo a b, u' t * φ t) →\n    ∀ φ : ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Set.Ioo a b →\n      ∫ t in Set.Ioo a b, f (u t) * deriv φ t =\n        - ∫ t in Set.Ioo a b, (deriv f (u t) * u' t) * φ t",
+  "solution": {
+    "problem_id": "mo-171704",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203923",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:18Z"
+}

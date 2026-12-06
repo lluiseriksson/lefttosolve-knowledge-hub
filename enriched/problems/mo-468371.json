@@ -1,0 +1,37 @@
+{
+  "id": "mo-468371",
+  "title": "Simply connectedness of leaves of a foliation on an complex manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468371",
+  "module": "OMAStatements.S_mo_468371",
+  "file": "statements/mo-468371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Now I'm searching about leaves of foliation in the following special setting.\n\nLet $U,V$ be two holomorphic vector field on $\\mathbb{C}^2$ s.t the Lie bracket $[U,V]=UV-VU=0$ and $U$ and $V$ spaned each tangent space.\n\nEspecially, they are non-vanishing.\nSo $U$ and $V$ are like standard two complex vector fields $\\frac{d}{dx}$ and $\\frac{d}{dy}$\n\nThen what is like each foliation of $U$ and $V$. Do these look like those of $\\frac{d}{dx}$ and $\\frac{d}{dy}$ ?\n\nIn particular, are leaves of $U$ and $V$ simply conneceted as standard coordinate line of $\\mathbb{C}^2$?\n\nHere is a example of such $U$ and $V$. But I don't know how to caluculate its genus.\nCould you tell me its genus?\n\nExample\n\n$U=e^y\\frac{d}{dx}$ and $V=xe^y\\frac{d}{dx}-e^{-y}\\frac{d}{dy}$\n\nHere\n\n$det\\begin{bmatrix}e^y&xe^y\\\\0&-e^{-y}\\end{bmatrix}=1$\n\n$UV=VU=e^{2y}\\frac{d}{dx}+xe^{2y}\\frac{d}{dx}\\frac{d}{dx}-\\frac{d}{dx}\\frac{d}{dy}$\n\nSo $U$ and $V$ satisfies the condition.\n\nEdit:\n\nI calculated each leaf of $U$ and $V$\n\n$U$:connected component of $e^{-y}=c$ for some $c\\in \\mathbb{C}$\n\n$V$:connected component of $x=ce^{-y}$ for some $c\\in \\mathbb{C}$\n\nSo each leaves is holomorphic to $\\mathbb{A}^1_\\mathbb{C}$",
+  "lean": "theorem main :\n    (∀ f : ℂ × ℂ → ℂ, Differentiable ℂ f → U (V f) = V (U f)) ∧\n      ∀ p : ℂ × ℂ,\n        Matrix.det !![Complex.exp p.2, p.1 * Complex.exp p.2; 0, -Complex.exp (-p.2)] ≠ 0",
+  "solution": {
+    "problem_id": "mo-468371",
+    "handle": "nithinlw",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203943",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:33Z"
+}

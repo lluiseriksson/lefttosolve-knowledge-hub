@@ -1,0 +1,36 @@
+{
+  "id": "mo-161877",
+  "title": "Regular cross-sections of a dodecahedron; analogous sections of 4-polytopes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/161877",
+  "module": "OMAStatements.S_mo_161877",
+  "file": "statements/mo-161877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One can intersect a dodecahedron with a plane and\nobtain an equilateral triangle, a square, a regular pentagon,\na regular hexagon, and a regular decagon:\n\n(Image of 6- and 10-gon from Mathworld.)\n\n Q1. Does there exist a regular 7-gon, 8-gon, or 9-gon cross-section of\n the dodecahedron?\n\nI can achieve, e.g., an irregular octagon, but not a regular octagon.\n\n Q2. Can all five Platonic solids be achieved as cross-sections of one of the\n six regular 4-polytopes?\n\nI haven't given this much thought, but the 120-cell seems the most likely candidate,\nas its facets are dodecahedra.",
+  "lean": "theorem main :\n    ¬ ∃ f : DihedralGroup 4 →* Multiplicative (ZMod 2) × alternatingGroup (Fin 5),\n      Function.Injective f",
+  "solution": {
+    "problem_id": "mo-161877",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203929",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:20Z"
+}

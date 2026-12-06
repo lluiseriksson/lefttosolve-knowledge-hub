@@ -1,0 +1,36 @@
+{
+  "id": "mo-422166",
+  "title": "Constructing new categories by adding structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/422166",
+  "module": "OMAStatements.S_mo_422166",
+  "file": "statements/mo-422166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On the one hand, let $\\mathcal{C}$ be the monoidal category of finite-dimensional complex vector spaces and linear transformations, and on the other, let $\\mathcal{D}$ be the monoidal category of finite-dimensional Hilbert spaces and unitary transformations. Intuitively, $\\mathcal{D}$ is obtained from $\\mathcal{C}$ by adding structure to the objects and requiring morphisms to be isomorphisms that intertwine that additional structure, and a standard way to make this intuition rigorous is to observe that there is a faithful monoidal functor $\\mathcal{D} \\to \\mathcal{C}$, the obvious forgetful functor.\n\nHere’s my question: instead of defining the monoidal category structure on $\\mathcal{D}$ from scratch (albeit in the obvious way) and then showing that the would-be forgetful functor is a well-defined faithful monoidal functor, is there a setting in which one could safely induce the monoidal category $\\mathcal{D}$ from its class of would-be objects, its class of would-be morphisms, the monoidal category $\\mathcal{C}$, and the would-be forgetful functor $\\mathcal{D} \\to \\mathcal{C}$ as defined on would-be objects and would-be morphisms?\n\nI’m writing up some work where I have to carry …",
+  "lean": "theorem main :\n    (∀ (C : Type u) [Category.{v} C] (D : Type u') [CategoryStruct.{v'} D]\n      (obj : D → C)\n      (map : ∀ {X Y : D}, (X ⟶ Y) → (obj X ⟶ obj Y)),\n      (∀ X Y, Function.Injective (@map X Y)) →\n      (∀ X, map (𝟙 X) = 𝟙 (obj X)) →\n      (∀ {X Y Z} (f : X ⟶ Y) (g : Y ⟶ Z), map (f ≫ g) = map f ≫ map g) →\n      Nonempty (Category.{v'} D)) ∧\n    (∀ (C : Type u) [Category.{v} C] [MonoidalCategory C]\n      (D : Type u') [Category.{v'} D] [MonoidalCategoryStruct D]\n      (F : D ⥤ C) [F.Faithful],\n      Monoidal.InducingFunctorData F → Nonempty (MonoidalCategory D))",
+  "solution": {
+    "problem_id": "mo-422166",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203946",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:34Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-363141",
+  "title": "How to define and compute the degree of congruence of two rigid polyhedra in same type with knowing vertex coordinates?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/363141",
+  "module": "OMAStatements.S_mo_363141",
+  "file": "statements/mo-363141.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363141.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I have two sets of points in 3-dimensional space, each sets of points are the coordinates of vertices of a polyhedron. The two polyhedra have same type, so we don't need to consider the topological property of them. Now I want to define and compute the degree of congruence of these two polyhedra such that the more the two polyhedra congruent the more they have high degree of congruence i.e. if one can be transformed into the other as much as possible by a sequence of rotations, translations, reflections but forbid scaling, than they have high degree of congruence.\n\nFor example, there are three tetrahedra $(A,B,C)$ with the coordinates:\n\n$$A:(0,0,0),(10,0,0),(0,10,0),(0,0,10)$$\n\n$$B:(0,0,0),(1,0,0),(0,1,0),(0,0,1)$$\n\n$$C:(0,0,0),(10,0,0),(0,10,0),(0,0,9)$$\n\nthen:\n\n$A$ and $B$ have low degree of congruence\n\n$A$ and $C$ have high degree of congruence\n\nIs there any mathematical theory could define and compute this degree of congruence?\n\nBy the way, we don't know the vertex correspondence between two polyhedra.",
+  "lean": "theorem main : ∀ (d n : ℕ) (p q : Fin n → Fin d → ℝ)\n    (Sp Sq : Matrix (Fin d) (Fin d) ℝ),\n    (∑ i, p i = 0) → (∑ i, q i = 0) →\n    Submodule.span ℝ (Set.range p) = ⊤ →\n    Submodule.span ℝ (Set.range q) = ⊤ →\n    Sp.PosDef → Sq.PosDef →\n    Sp * Sp * (∑ i, Matrix.vecMulVec (p i) (p i)) = 1 →\n    Sq * Sq * (∑ i, Matrix.vecMulVec (q i) (q i)) = 1 →\n    (((∑ i, Matrix.vecMulVec (Sp.mulVec (p i)) (Sq.mulVec (q i))).det = 1) ∨\n     ((∑ i, Matrix.vecMulVec (Sp.mulVec (p i)) (Sq.mulVec (q i))).det = -1)) →\n    ∃ X : Matrix (Fin d) (Fin d) ℝ,\n      X.transpose * X = 1 ∧\n      X.det = (∑ i, Matrix.vecMulVec (Sp.mulVec (p i)) (Sq.mulVec (q i))).det ∧\n      ∀ i, p i = X.mulVec (q i)",
+  "solution": {
+    "problem_id": "mo-363141",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181872",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:37.353909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:09Z"
+}

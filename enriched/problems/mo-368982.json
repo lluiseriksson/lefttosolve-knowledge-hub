@@ -1,0 +1,37 @@
+{
+  "id": "mo-368982",
+  "title": "Analysis of coefficients for quickly vanishing analytic vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368982",
+  "module": "OMAStatements.S_mo_368982",
+  "file": "statements/mo-368982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u = (u_1, u_2, u_3): \\mathbb{R}^n \\rightarrow \\mathbb{R}^n$ be a divergence-free analytic vector field for $n =3$ or $n =4$, i.e., $u_i : \\mathbb{R}^n \\rightarrow \\mathbb{R}$ are analytic functions locally given by\n\n$$u_i(x) = \\sum_{j \\in \\mathbb{N}_0^n} c_j^{(i)} \\cdot \\prod_{k=1}^n x_k^{j_k}$$\n\nfor some real $c_j^{(i)}$.\nFurthermore, we request $$|\\partial_x^{\\alpha} u(x)| \\leq C_{\\alpha K}(1+|x|)^{-K}$$\non $\\mathbb{R}^n$ for any $\\alpha,K$.\n\nMy question is now, can we infer some requirements for the coefficients $c_j^{(i)}$, such that the above conditions are equivalent to these requirements.",
+  "lean": "theorem main : ∀ p q r : MvPolynomial (Fin 3) ℝ,\n  pderiv 0 p + pderiv 1 q + pderiv 2 r = 0 ↔\n  ∀ m : Fin 3 →₀ ℕ,\n    coeff (m + single 0 1) p * (m 0 + 1) +\n    coeff (m + single 1 1) q * (m 1 + 1) +\n    coeff (m + single 2 1) r * (m 2 + 1) = 0",
+  "solution": {
+    "problem_id": "mo-368982",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203931",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:40:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:23Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-172189",
+  "title": "Closed Graph Theorem and Spaces Of Continuous Functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/172189",
+  "module": "OMAStatements.S_mo_172189",
+  "file": "statements/mo-172189.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a (Tychonoff) topological space. Consider $C\\left(X\\right)$ being a topological vector space of all continuous scalar-valued functions with the compact-open topology.\n\nAssume that $Y$ is a barreled space and $T$ is a linear map from $Y$ into $C\\left(X\\right)$ having a closed graph.\n\nCould you please advice me the conditions on $X$, which would allow to apply the Closed Graph Theorem?\n\nClearly the assumption that $C\\left(X\\right)$ is an F-space (which is equivalent for $X$ to be hemicompact and compactly generated) is sufficient, but these two conditions are too restrictive.\n\nFor instance, it would be wonderful, if the second assumption alone was enough.\n\nThank you.",
+  "lean": "theorem main : ∀ (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F]\n    [NormedSpace ℝ F] [CompleteSpace F] (g : E →ₗ[ℝ] F),\n    IsClosed (g.graph : Set (E × F)) → Continuous g",
+  "solution": {
+    "problem_id": "mo-172189",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203907",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:55Z"
+}

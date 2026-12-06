@@ -1,0 +1,36 @@
+{
+  "id": "mo-402483",
+  "title": "How to understand the constant rank theorem for semilinear elliptic equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402483",
+  "module": "OMAStatements.S_mo_402483",
+  "file": "statements/mo-402483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u$ be a solution to the equation $$\\Delta u=f(u,\\nabla u)$$ where $f>0$ is a smooth function with $f f_{uu} \\le 2f_u^2$. The seminal constant rank theorem states that if $D^2 u$ is positive semidefinite, then $D^2 u$ has constant rank. See the following paper:\n\n[KL] Korevaar, N.J. and Lewis,J.L. Convex solutions of certain elliptic equations have constant rank hessians. Arch.Rational Mech.Anal.(1987) 97: 19. https://doi.org/10.1007/BF00279844.\n\nThe result is obtained by pure computation of Laplacian of $\\sigma_k(D^2 u)$, and is a consequence of strong maximum principle. My question is, is there any intuitive/geometric explaination why such constant rank theorem holds for solutions of such semilinear equations?",
+  "lean": "theorem main : ∀ (f g : ℝ → ℝ) (x b : ℝ), 0 < f x →\n    HasDerivAt f (g x) x → HasDerivAt g b x →\n    HasDerivAt (fun t => (f t)⁻¹) (-(g x)/(f x)^2) x ∧\n    HasDerivAt (fun t => -(g t)/(f t)^2) ((2*(g x)^2-f x*b)/(f x)^3) x ∧\n    (f x*b ≤ 2*(g x)^2 ↔ 0 ≤ (2*(g x)^2-f x*b)/(f x)^3)",
+  "solution": {
+    "problem_id": "mo-402483",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201977",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.317433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:59Z"
+}

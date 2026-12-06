@@ -1,0 +1,36 @@
+{
+  "id": "mo-459632",
+  "title": "Factorization of symmetric polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459632",
+  "module": "OMAStatements.S_mo_459632",
+  "file": "statements/mo-459632.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Lambda_n$ be the algebra of all symmetric polynomials in $n$ variables, which we also consider as an infinite-dimensional vector $\\mathbb{Q}$-space, whose basis is the Schur polynomials.\n\nThe product of two elements from $\\Lambda_n$ can always be expressed as a linear combination of Schur polynomials, for example ($n=3$):\n\n$$\n(\\boldsymbol{s}_{2,1,1}+2\\boldsymbol{s}_{3,2,1})(\\boldsymbol{s}_{2,0,0}+\\boldsymbol{s}_{1,1,1})=\n2\\,\\boldsymbol{s}_{{5,2,1}}+2\\,\\boldsymbol{s}_{{4,3,2}}+2\\,\\boldsymbol{s}_{{4,3,1}\n}+2\\,\\boldsymbol{s}_{{4,2,2}}+\\boldsymbol{s}_{{4,1,1}}+2\\,\\boldsymbol{s}_{{3,3,2}}\n+\\boldsymbol{s}_{{3,2,2}}+\\boldsymbol{s}_{{3,2,1}}\n$$\n\nOn the other hand,\n$$\n\\boldsymbol{s}_{{3,0,0}}-\\,\\boldsymbol{s}_{{2,1,0}}\n+\\boldsymbol{s}_{{1,1,1}}\n$$\ncannot be expressed as a product of two non trivial elements from $\\Lambda_n$.\n\nQuestion: Consider an arbitrary element of $\\Lambda_n$:\n$$\nA= \\sum_{\\lambda} c_\\lambda \\boldsymbol{s}_{\\lambda}, c_\\lambda \\in \\mathbb{Q},\n$$\nwhere the sum is taken over a certain set of partitions $\\lambda$.\n\nIs there any criterion, in terms of the coefficients $c_\\lambda$, that $A$ be the product of two symmetric polynomials?\n\nOf course, we can express $A$ as …",
+  "lean": "theorem main :\n    ∀ f g : MvPolynomial (Fin 3) ℚ, f.IsSymmetric → g.IsSymmetric →\n      f * g = s3 - s21 + s111 → f.totalDegree = 0 ∨ g.totalDegree = 0",
+  "solution": {
+    "problem_id": "mo-459632",
+    "handle": "nithinlw",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203927",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:40:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:02Z"
+}

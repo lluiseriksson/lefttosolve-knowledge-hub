@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.03714",
+  "title": "Interval Structures, Hecke Algebras, and Krammer's Representations for the Complex Braid Groups B(e,e,n)",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.03714",
+  "module": "OMAStatements.S_arxiv_1812_03714",
+  "file": "statements/arxiv-1812.03714.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.03714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these representations are faithful.\n\nWe define geodesic normal forms for the general series of complex reflection groups G(de,e,n). This requires the elaboration of a combinatorial technique in order to determine minimal word representatives and to compute the length of the elements of G(de,e,n) over some generating set. Using these geodesic normal forms, we construct intervals in G(e,e,n) that give rise to Garside groups. Some of these groups correspond to the complex braid group B(e,e,n). For the other Garside groups that appear, we study some of their properties and compute their second integral homology groups. Inspired by the geodesic normal forms, we also define new presentations and new bases for the Hecke algebras associated with the complex reflection groups G(e,e,n) and G(d,1,n) which lead to a new proof of the BMR (Broué-Malle-Rouquier) freeness conjecture for these two cases. Next, we define a BMW (Birman-Murakami-Wenzl) and Brauer algebras for type (e,e,n). This enables us to construct explicit Krammer's representations for some cases of the complex braid groups B(e,e,n). We conjecture that these representations are faithful. Finally, based on our heuristic computations, we propose a conjecture about the structure of the BMW algebra.",
+  "lean": "theorem main : ∀ (S : Type) [Fintype S] [PartialOrder S],\n    (∀ f g : S, ∃ m, IsGLB ({f, g} : Set S) m) ↔\n      (∀ f g : S, (∃ j, IsLUB ({f, g} : Set S) j) ∨ upperBounds ({f, g} : Set S) = ∅)",
+  "solution": {
+    "problem_id": "arxiv-1812.03714",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203940",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:21Z"
+}

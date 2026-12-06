@@ -1,0 +1,36 @@
+{
+  "id": "mo-194991",
+  "title": "Progressive measurability and functional composition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/194991",
+  "module": "OMAStatements.S_mo_194991",
+  "file": "statements/mo-194991.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a progressively measurable process $X$ taking values in $\\mathbb{R}^d$. \n\n What are sufficient conditions on a function $$f( x, t, \\omega ) \\colon \\mathbb{R}^d \\times [0,\\infty) \\times \\Omega \\rightarrow \\mathbb{R},$$ such that the process $f( X(t), t )$ is progressively measurable?\n\nI feel that it should be sufficient to demand that $f( ., t, \\omega)$ is a continuous function on $\\mathbb{R}^d$ for all $(t, \\omega) \\in [0,T] \\times \\Omega$. Unfortunately, I failed to establish a rigorous proof.\n\nCan you provide a proof or point me to a relevant result in the literature?",
+  "lean": "theorem main : (∀ {Ω : Type*} {m : MeasurableSpace Ω} (d : ℕ) (𝓕 : Filtration ℝ≥0 m)\n    (f : (Fin d → ℝ) → ℝ≥0 → Ω → ℝ),\n    (∀ t ω, Continuous fun x => f x t ω) →\n    ((∀ x, IsProgressive 𝓕 (f x)) ↔\n      ∀ X : ℝ≥0 → Ω → Fin d → ℝ, IsProgressive 𝓕 X →\n        IsProgressive 𝓕 (fun t ω => f (X t ω) t ω))) ∧\n  ∃ (𝓕 : Filtration ℝ≥0 (⊤ : MeasurableSpace Bool))\n    (f : (Fin 1 → ℝ) → ℝ≥0 → Bool → ℝ) (X : ℝ≥0 → Bool → Fin 1 → ℝ),\n    (∀ t ω, Continuous fun x => f x t ω) ∧ IsProgressive 𝓕 X ∧\n      ¬ IsProgressive 𝓕 (fun t ω => f (X t ω) t ω)",
+  "solution": {
+    "problem_id": "mo-194991",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203941",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:32Z"
+}

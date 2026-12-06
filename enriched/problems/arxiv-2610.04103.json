@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.04103",
+  "title": "Integral face-edge duality for knot triangulations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.04103",
+  "module": "OMAStatements.S_arxiv_2610_04103",
+  "file": "statements/arxiv-2610.04103.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.04103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The determinant-one assertion and the full Andersen--Kashaev volume conjecture remain open here.\n\nFor an ordered ideal triangulation of a knot exterior in $S^3$, we give a cochain construction relating its face matrix $C$ to its preferred-longitude gluing matrices $A,B$. The obstruction to uniqueness is the first cohomology of the ideal compactification. Its vanishing yields nullity doubling and the FAMED matrix identity, including a constrained formulation for singular face matrices. A separate rank argument under a strict angle structure supplies a proposed proof of Wong's generalized FAMED conjecture. Over the integers, the construction gives a direct-sum decomposition of $\\ker_{\\mathbb{Z}}B$ and an exact sequence from the two face cokernels to the gluing cokernel, with quotient $\\mathbb{Z}/2\\mathbb{Z}$. In the unhalved longitude convention this implies $|\\det B|=2|\\det C|^2$. We also obtain cyclic face torsion, order-reversal invariance of Smith normal form, and affine face coordinates for fixed lifted gluing systems. The determinant-one assertion and the full Andersen--Kashaev volume conjecture remain open here.",
+  "lean": "theorem main :\n    ∀ {n : ℕ} {F : Type} [AddCommGroup F] [Module ℂ F] (G H J : Vec n →ₗ[ℂ] Vec n)\n      (Φ : F ≃ₗ[ℂ] homogeneous G H J) (κ : Fin (n + 1) → ℤ) (u : ℂ)\n      (p₀ r₀ q r : Fin (n + 1) → ℚ),\n      let A := G - H\n      let B := J - H\n      let e : Vec n := Pi.single (Fin.last n) 1\n      let η : Vec n := (fun i => (κ i : ℂ)) - H (fun _ => 1)\n      let a : Vec n := ipi • (fun i => (p₀ i : ℂ)) + u • (fun i => (q i : ℂ))\n      let b : Vec n := ipi • (fun i => (r₀ i : ℂ)) + u • (fun i => (r i : ℂ))\n      A (fun i => (p₀ i : ℂ)) - B (fun i => (r₀ i : ℂ)) = η →\n      A (fun i => (q i : ℂ)) - B (fun i => (r i : ℂ)) = e →\n      Set.BijOn\n        (fun x => liftTriple (a + (Φ x).val.1) (b + (Φ x).val.2))\n        {x | ∀ i, Complex.exp ((a + (Φ x).val.1) i) *\n            (1 - Complex.exp (-((b + (Φ x).val.2) i))) = 1}\n        (lifts G H J (ipi • (fun i => (κ i : ℂ)) + u • e))",
+  "solution": {
+    "problem_id": "arxiv-2610.04103",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203910",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.285406+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-283176",
+  "title": "Counting 0-1 $n\\times n$ matrices with a given rank r",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283176",
+  "module": "OMAStatements.S_mo_283176",
+  "file": "statements/mo-283176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the number $N$ of $n \\times n$ $0$-$1$ matrices with rank $k$? \n\nI read this sequence is \n\"OEIS A064230 Triangle $T(n,k)$ = number of rational (0,1) matrices of rank $k$ ($n\\ge 0$, $0\\le k\\le n$)\". \n\nI am interested in approximation results, i.e. finding upper and/or lower bound for $N$ when $k=\\Theta(f(n))$ for some function $f$.\n\nThank you!\nPS: I would like to emphasize that, for this \"counting problem\" context, I am asking only for (even rough) estimates.",
+  "lean": "theorem main : ∀ n k : ℕ, k ≤ n →\n    2 ^ (k * (n - k)) ≤ Nat.card\n      {A : Matrix (Fin n) (Fin n) Bool //\n        (A.map fun b => if b then (1 : ℚ) else 0).rank = k}",
+  "solution": {
+    "problem_id": "mo-283176",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181964",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.403843+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:10Z"
+}

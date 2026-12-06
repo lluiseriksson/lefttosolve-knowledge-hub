@@ -1,0 +1,37 @@
+{
+  "id": "mo-360481",
+  "title": "Arithmetic-geometric mean for rationals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/360481",
+  "module": "OMAStatements.S_mo_360481",
+  "file": "statements/mo-360481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\operatorname{AGM}(x,y)$ be the arithmetic-geometric mean of $x$ and $y$. Given an error $\\varepsilon>0$, a bound $b\\in\\mathbb R_+$ and a function $f:\\mathbb R\\rightarrow\\mathbb R$ with $f(x)=O(\\log x)$ and $f(x)=\\Omega(\\log\\log x)$ for which rationals $\\frac pq\\in\\mathbb Q_+$ with $0<p<b$ and $0<q<b$ is it possible to find $x=\\frac{p'}{q'},y=\\frac{p''}{q''}\\in\\mathbb Q$ with $\\mathsf{\\max}(|p'|,|q'|,|p''|,|q''|)<f(b)$ such that\n$$\\Bigg|\\frac pq-\\operatorname{AGM}(x,y)\\Bigg|<\\varepsilon$$\nholds?\n\nIs there explicit methods to write such $x,y$ down?\n\nThe density of such representable $\\frac pq$ should be tiny. Nevertheless are there special forms where this can be done. So are there special family of rationals?",
+  "lean": "theorem main : ∀ (b ε : ℝ) (f : ℝ → ℝ) (p q : ℕ), 0 < ε → 0 < p → 0 < q → (p:ℝ)<b → (q:ℝ)<b →\n ((∃ a d c e, allowed (f b) a d c e ∧ |(p:ℝ)/q - agm ((a:ℝ)/d) ((c:ℝ)/e)| < ε) ↔\n (∃ (n a d c e : ℕ), allowed (f b) a d c e ∧ let z := bracket ((a:ℝ)/d) ((c:ℝ)/e) n; (p:ℝ)/q-ε < z.1 ∧ z.2 < (p:ℝ)/q+ε)) ∧\n ((p:ℝ)<f b → (q:ℝ)<f b → |(p:ℝ)/q - agm ((p:ℝ)/q) ((p:ℝ)/q)| < ε)",
+  "solution": {
+    "problem_id": "mo-360481",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203916",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:16Z"
+}

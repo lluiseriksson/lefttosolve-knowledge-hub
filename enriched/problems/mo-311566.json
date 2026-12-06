@@ -1,0 +1,36 @@
+{
+  "id": "mo-311566",
+  "title": "Generalization of Newton's identities to Schur functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/311566",
+  "module": "OMAStatements.S_mo_311566",
+  "file": "statements/mo-311566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In some recent work, I've stumbled across the following identity for $\\lambda \\vdash n$:\n$$\nn s_\\lambda = \\sum_{k=1}^n p_k \\sum_{\\mu \\nearrow_k \\lambda} (-1)^{\\mathrm{ht}(\\lambda/\\mu)} s_\\mu.\n$$\nHere, $\\mu \\nearrow_k \\lambda$ indicates $\\lambda/\\mu$ is a rim hook of size $k$ and $\\mathrm{ht}(\\lambda/\\mu)$ is one less than the number of rows that $\\lambda/\\mu$ appears is.\nThe proof is not too tricky.\nThere are $n$ partitions $\\mu$ so that $\\lambda / \\mu$ is a rim hook. Multiplying each $s_\\mu$ by the power sum $(-1)^{\\mathrm{ht}(\\lambda/\\mu)}p_k$, we get a contribution of $s_\\lambda$ via the Murnaghan-Nakayama rule.\nWe can then show all other terms cancel.\nSetting $\\lambda = (n)$ or $\\lambda = (1^n)$, this identity generalizes the Newton identities\n$$\nn h_n = \\sum_{k=1}^n h_{n-k} p_k \\quad \\mbox{and} \\quad n e_n = \\sum_{k=1}^n (-1)^{k-1} e_{n-k} p_k.\n$$\nCan anyone point me to a reference for this generalization of the Newton identities?\nI've asked a few people and looked in Macdonald and EC2, but not too carefully.",
+  "lean": "theorem main : ∀ n k : ℕ,\n    (k : MvPolynomial (Fin n) ℚ) * MvPolynomial.esymm (Fin n) ℚ k =\n      (-1) ^ (k + 1) * ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 < k,\n        (-1) ^ a.1 * MvPolynomial.esymm (Fin n) ℚ a.1 * MvPolynomial.psum (Fin n) ℚ a.2",
+  "solution": {
+    "problem_id": "mo-311566",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182029",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.204026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:53Z"
+}

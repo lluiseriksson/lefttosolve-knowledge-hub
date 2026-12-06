@@ -1,0 +1,36 @@
+{
+  "id": "mo-90430",
+  "title": "analytic approximation of a non-negative matrix by a sequence of positive matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/90430",
+  "module": "OMAStatements.S_mo_90430",
+  "file": "statements/mo-90430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L \\in \\{0,1\\}^{n \\times n}$ be a non-negative matrix whose row sum is 1. ($L$ stands for \"limit\"). It is known that there exists a unique $r \\times r$ principal minor of $L$ that is a permutation matrix for some $r$, $1 \\leq r \\leq n$. Fix an $n \\times n$ non-negative matrix $\\epsilon$ such that\n$$\\epsilon_{ij} = 0 \\Leftrightarrow L_{ij} = 1.$$ \nFor $k > 0$, let\n$$T(k) = L + E(k)$$\nbe an analytic perturbation of $L$, where\n$$ E(k)_{ij} = \\exp(-kE_{ij}). $$\nThen $T(k)$ is a positive operator, thus it has a unique principal (Perron) eigenvalue and eigenvector, denoted $\\rho(k)$ and $v(k)$, respectively. It is known that as $k \\to \\infty$, $\\rho(k)^{1/k}$ converges to 1 and $v(k)^{1/k}$ (elementwise) converges to the all 1's vector. (This is because we forced the row sum of $L$ to be 1. In general these guys converge to the tropical max-times eigenvalue and eigenvector of $L$, respectively, but this is not important to the question). \n\nMy question is: for large $k$, what we can say about the \"rate of convergence\" of the quantities $\\rho(k)^{1/k}$ and $v(k)^{1/k}$? By this I mean I want to know have an expansion of the type\n$$\\rho(k)^{1/k} = 1 + \\mbox{ (higher order terms in $k$ …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (L : Matrix (Fin n) (Fin n) ℕ), 0 < n →\n      (∀ i j, L i j = 0 ∨ L i j = 1) → (∀ i, ∑ j, L i j = 1) →\n        ∃ r : ℕ, 1 ≤ r ∧ r ≤ n ∧ ∃! S : Finset (Fin n), S.card = r ∧ IsPermMinor L S",
+  "solution": {
+    "problem_id": "mo-90430",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181893",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.348367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.05437",
+  "title": "Sp(2)-invariant expanders and shrinkers in Laplacian flow",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.05437",
+  "module": "OMAStatements.S_arxiv_2501_05437",
+  "file": "statements/arxiv-2501.05437.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.05437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that there exists a 1-parameter family of complete SU(3)-invariant expanders on the anti-self-dual bundle of the complex projective plane CP^2 with such asymptotic behaviour. We also conjecture that, in contrast to the Sp(2)-invariant case, there exist complete SU(3)-invariant AC expanders with asymptotic cone matching that of the explicit AC SU(3)-invariant shrinker from arxiv:2112.09095.\n\nWe show that the complete Sp(2)-invariant expanding solitons for Bryant's Laplacian flow on the anti-self-dual bundle of the 4-sphere form a 1-parameter family, and that they are all asymptotically conical (AC). We determine their asymptotic cones, and prove that this cone determines the complete expander (up to scale). Neither the unique Sp(2)-invariant torsion-free G_2-cone nor the asymptotic cone of the explicit AC Sp(2)-invariant shrinker from arxiv:2112.09095 occurs as the asymptotic cone of a complete AC Sp(2)-invariant expander. We determine all possible end behaviours of Sp(2)-invariant solitons, identifying novel forward-complete end solutions for both expanders and shrinkers with faster-than-Euclidean volume growth. We conjecture that there exists a 1-parameter family of complete SU(3)-invariant expanders on the anti-self-dual bundle of the complex projective plane CP^2 with such asymptotic behaviour. We also …",
+  "lean": "theorem main : ∀ (f f' : ℝ → ℝ) (ν a : ℝ), 1 < ν →\n    (∀ᶠ t in atTop, HasDerivAt f (f' t) t) →\n    Tendsto (fun t => t ^ ν * f' t) atTop (𝓝 a) →\n    ∃ L : ℝ, Tendsto f atTop (𝓝 L) ∧\n      Tendsto (fun t => t ^ (ν - 1) * (f t - L)) atTop (𝓝 (a / (1 - ν)))",
+  "solution": {
+    "problem_id": "arxiv-2501.05437",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203917",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.679894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:50Z"
+}

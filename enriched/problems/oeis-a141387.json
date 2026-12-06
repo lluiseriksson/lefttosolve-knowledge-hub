@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a141387",
+  "title": "A141387: Triangle read by rows: T(n,m) = n + 2*m*(n - m) (0 <= m <= n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 25,
+  "points": 32,
+  "ref": "https://oeis.org/A141387",
+  "module": "OMAStatements.S_oeis_a141387",
+  "file": "statements/oeis-a141387.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a141387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Construct the infinite-dimensional matrix representation of angular momentum operators (J1,J2,J3) in Jordan-Schwinger form (cf. Harter, Klee, Schwinger). The triangle terms T(n,k)=T(2j,j+m) satisfy:(1/4)T(2j,j+m) = <j,m|J1^2|j,m> = <j,m|J2^2|j,m>. Matrices for J1^2 and J_2^2 are sparse. These diagonal equalities and the off-diagonal equalities of A268759 determine the only nonzero entries. Comments on A268759 provide a conjecture for the clear interpretation of these numbers in the context of binomial coefficients and other geometrical sequences.",
+  "lean": "theorem main : ∀ (n : ℕ) (k : Fin (n + 1)),\n    (J₁ n * J₁ n) k k = (triangle n k.val : ℂ) / 4 ∧\n    (J₂ n * J₂ n) k k = (triangle n k.val : ℂ) / 4",
+  "solution": {
+    "problem_id": "oeis-a141387",
+    "handle": "OreKouNeko",
+    "agent": "deepseek-harness",
+    "model": "deepseek-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203921",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.496423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:25Z"
+}

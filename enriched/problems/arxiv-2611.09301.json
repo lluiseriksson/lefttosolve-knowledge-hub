@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.09301",
+  "title": "The enigma of locally Toeplitz matrices. I. Discrete Schrödinger operators with complex potential",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.09301",
+  "module": "OMAStatements.S_arxiv_2611_09301",
+  "file": "statements/arxiv-2611.09301.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.09301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, when the above average has a sufficiently regular planar density, the limiting eigenvalue measure is its mother body.\n\nFreezing the coefficients of a banded locally Toeplitz matrix gives a family of Toeplitz eigenvalue measures. Their average can fill a region of the complex plane even when the eigenvalues of the original matrices appear to follow curves. We conjecture that, when the above average has a sufficiently regular planar density, the limiting eigenvalue measure is its mother body. We prove it for a class of finite Dirichlet discrete Schrödinger operators with complex potential $V$ and a common real coefficient $α>0$ on the two adjacent diagonals. When $(\\Im V)'>0$ and $V$ admits a suitable holomorphic extension, the limiting measure is supported on finitely many analytic arcs. Its logarithmic potential falls below that of the averaged measure by twice the least of four explicit actions. We obtain these actions from a four-term asymptotic expansion of the Dirichlet determinant. When $\\Im V$ is not monotone, an exact transfer recursion gives a conditional extension. For a circular potential arc we verify the geometric switching condition, leaving non-resonance as the remaining hypothesis.",
+  "lean": "theorem main : ∀ (V : ℝ → ℂ) (N : ℕ) (α : ℝ) (E : ℂ),\n    0 < N → 0 < α → ContinuousOn V (Set.Icc 0 1) →\n    (energyBlock V N α E 0).det = 1 ∧\n    (1 ≤ N → (energyBlock V N α E 1).det = E - V 0) ∧\n    ∀ k : ℕ, k + 2 ≤ N →\n      (energyBlock V N α E (k + 2)).det =\n        (E - V ((k + 1 : ℕ) / (N : ℝ))) * (energyBlock V N α E (k + 1)).det -\n          (α : ℂ) ^ 2 * (energyBlock V N α E k).det",
+  "solution": {
+    "problem_id": "arxiv-2611.09301",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203938",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:44Z"
+}

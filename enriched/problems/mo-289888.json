@@ -1,0 +1,37 @@
+{
+  "id": "mo-289888",
+  "title": "Distance measures that preserve Pythagoras' theorem but break the triangle inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289888",
+  "module": "OMAStatements.S_mo_289888",
+  "file": "statements/mo-289888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In information geometry, we can think of the Kullback-Leibler divergence as being \"something like a squared distance.\"\n\nThe sense of this is that if we have three probability measures, $P$, $Q$ and $R$, on the same support, then it may or may not be the case that $D(Q\\|R) + D(P\\|Q) = D(P\\|R)$. If this is the case, then the \"line segment\" from $R$ to $Q$ is orthogonal to the one from $Q$ to $P$ in a meaningful and useful sense. (I put \"line segment\" in quotes because there are subtleties about dual geodesics that I don't want to go into - the important thing here is that this equation defines a notion of orthogonality between the three points $P$, $Q$ and $R$, which need not be asymptotically close to each other.) This equation looks like the Pythagorean theorem, which says that if $PQ$ and $QR$ are orthogonal in a Euclidean space, then $d^2(R,Q) + d^2(Q,P) = d^2(R,P)$, where $d^2$ is the squared Euclidean distance.\n\nOn the other hand, neither the K-L divergence nor its square root are metrics, and they both break the triangle inequality as well as symmetry. So we seem to be looking at a kind of generalisation of the notion of metric, which is in some ways weaker than the usual …",
+  "lean": "theorem main : ∀ (n : ℕ) (x y : EuclideanSpace ℝ (Fin n)), inner ℝ x y = 0 →\n    ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖",
+  "solution": {
+    "problem_id": "mo-289888",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:32:36.396546+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:29Z"
+}

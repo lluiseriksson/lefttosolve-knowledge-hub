@@ -1,0 +1,36 @@
+{
+  "id": "mo-443967",
+  "title": "Complex representations of groups of invertible elements in finite local rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443967",
+  "module": "OMAStatements.S_mo_443967",
+  "file": "statements/mo-443967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a finite local $\\mathbb{F}_p$-algebra, and let $J$ be its Jacobson radical. Assume that $R/J\\cong \\mathbb{F}_p$, and assume that the socle of $R$ as an $R$-bimodule is one dimensional over $\\mathbb{F}_p$. Write $z$ for a basis element of the socle. Consider the $p$-group $G=1+J\\subseteq R^{\\times}$, and assume that $1+z\\in [G,G]$.\n\nQuestion: is it true that if $V$ is an irreducible complex representation of $G$ on which $1+z$ acts non-trivially, then $V$ is induced from a representation of subgroup of the form $1+(J\\cap S)$, where $S$ is some subring of $R$?",
+  "lean": "theorem main : ∀ (G A : Type*) [Group G] [CommGroup A] (χ : G →* A) (g : G),\n    g ∈ commutator G → χ g = 1",
+  "solution": {
+    "problem_id": "mo-443967",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194622",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:47:01Z"
+}

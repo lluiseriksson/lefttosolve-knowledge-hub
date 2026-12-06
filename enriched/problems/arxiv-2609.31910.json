@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.31910",
+  "title": "Tamagawa numbers and torsion of elliptic curves over function fields",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.31910",
+  "module": "OMAStatements.S_arxiv_2609_31910",
+  "file": "statements/arxiv-2609.31910.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.31910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we formulate a conjecture on the leading coefficient of the $ L $-function of $ E / K $, motivated by the integrality of Birch--Swinnerton-Dyer quotients.\n\nWe study the divisibilities of Tamagawa numbers $ c(E) $ of elliptic curves $ E $ over global function fields $ K $ in terms of their torsion subgroups $ E(K)_{\\operatorname{tors}} $. In particular, for a non-isotrivial elliptic curve $ E / k(t) $, where $ k $ is a finite field of characteristic greater than $ 3 $, we prove that $ |E(k(t))_{\\operatorname{tors}}|^2 $ divides $ c(E) $, except possibly in four exceptional torsion families. More specifically, we give a complete characterisation of divisibilities for $ c(E) $ in each torsion family, and provide explicit examples to prove that they are best possible. Over a general global function field, we also prove that a rational point of prime order $ 5 \\le N \\le 101 $ on $ E / K $ forces $ N^2 $ to divide $ c(E) $, which motivates our result. Finally, we formulate a conjecture on the leading coefficient of the $ L $-function of $ E / K $, motivated by the integrality of Birch--Swinnerton-Dyer quotients.",
+  "lean": "theorem main : ∀ {F Γ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ]\n    (v : Valuation F Γ) (f : F), 1 < v f →\n    (∀ G H : F[X], (∀ i, v (G.coeff i) ≤ 1) → (∀ i, v (H.coeff i) ≤ 1) →\n        v G.leadingCoeff = 1 → v H.leadingCoeff = 1 →\n        v (G.eval f / H.eval f) = v f ^ ((G.natDegree : ℤ) - H.natDegree)) ∧\n    (∀ (k : Subfield F) [v.IsTrivialOn k] (G : k[X]), 0 < G.natDegree →\n        G.aeval f ∉ k)",
+  "solution": {
+    "problem_id": "arxiv-2609.31910",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203947",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T05:41:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T05:46:57Z"
+}
