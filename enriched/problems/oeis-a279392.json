@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a279392",
+  "title": "A279392: Bisection of primes congruent to 1 modulo 4 (A002144), depending on the corresponding sum of the A002972 and 2*A002973 entries bei",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A279392",
+  "module": "OMAStatements.S_oeis_a279392",
+  "file": "statements/oeis-a279392.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a279392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This bisection appears in the formula for the p-defects of the congruence y^2 == x^3 + 4*x (mod p) for primes p == 1 (mod 4). See A278720 where for nonvanishing entries the sign is conjectured to be + for these part I primes, and it is - for the part II primes from A279393.",
+  "lean": "theorem main :\n    ∀ p : ℕ, p.Prime → p % 4 = 1 → ∀ A B : ℕ, p = A ^ 2 + B ^ 2 → A % 2 = 1 → B % 2 = 0 →\n      (A + B) % 4 = 1 → (p : ℤ) - (numSol p : ℤ) ≠ 0 → 0 < (p : ℤ) - (numSol p : ℤ)",
+  "solution": {
+    "problem_id": "oeis-a279392",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208804",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-06T13:16:05.540364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:48Z"
+}

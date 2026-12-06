@@ -1,0 +1,36 @@
+{
+  "id": "mo-296708",
+  "title": "Quick computation of a certain exponential sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/296708",
+  "module": "OMAStatements.S_mo_296708",
+  "file": "statements/mo-296708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a quick way to compute (somewhat accurately) for large $X$, the following exponential sum, where $\\Lambda$ is the von Mangoldt function?\n$$\\int_0^1 \\bigg|\\sum_{n\\le X} \\Lambda(n)e(n\\alpha)\\bigg|d\\alpha$$\n\nCurrently, I am trying to compute the inner exponential sum at a bunch of random points and averaging these, though this is quite limited since I don't know of any way to compute the exponential sum more quickly than in $O(X)$ time after precomputing $\\Lambda(n)$ for $n\\le X$ in $O(X\\log\\log X)$ time.",
+  "lean": "theorem main : ∀ (X N : ℕ) [NeZero N],\n    (∀ j : ℕ, ZMod.dft (coefficients X N) (-(j : ZMod N)) = expSum X ((j : ℝ) / N)) ∧\n    |(∫ t in (0 : ℝ)..1, ‖expSum X t‖) -\n       (∑ j ∈ Finset.range N, ‖expSum X ((j : ℝ) / N)‖) / N| ≤ slopeBound X / N",
+  "solution": {
+    "problem_id": "mo-296708",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208722",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:16:05.584508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:59Z"
+}

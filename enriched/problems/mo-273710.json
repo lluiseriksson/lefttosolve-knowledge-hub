@@ -1,0 +1,36 @@
+{
+  "id": "mo-273710",
+  "title": "Real symmetric operators in $\\ell^p$, for $p\\neq 2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/273710",
+  "module": "OMAStatements.S_mo_273710",
+  "file": "statements/mo-273710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the spaces $\\ell^p$, for $1 \\leq p \\leq \\infty$. Suppose we have a bounded linear operator $S: \\ell^\\infty \\to \\ell^\\infty$ such that $S(\\ell^p) \\subseteq \\ell^p$ for every $p \\geq 1$ and such that $S$ restricted to $\\ell^p$ is also a bounded operator into $\\ell^p$.\n\nFurthermore, assume that $S$ is symmetric in the sense that \n$$\n\\langle S f, g \\rangle =\\langle f, S g \\rangle\n$$\nfor every $f \\in \\ell^p$ and every $g \\in \\ell^q$, for $1\\leq p < \\infty$, where $\\langle \\cdot, \\cdot \\rangle$ denotes the usual pairing between $\\ell^p$ and $\\ell^q$.\n\nLastly, assume $\\overline{\\big(Sf\\big)}=S\\big(\\overline{f}\\big)$, where $\\overline{g}$ denotes the complex conjugate of the sequence $g$.\n\nQuestion: have these type of operators been studied? In particular, what is known about their spectrum? For example: if $p=2$ is not hard to be convinced that $S$ is self-adjoint and hence has real spectrum. Is the same true for $p\\neq 2$?",
+  "lean": "theorem main :\n    ∀ S : lp (fun _ : ℕ => ℂ) ∞ →L[ℂ] lp (fun _ : ℕ => ℂ) ∞,\n      (∀ p : ℝ≥0∞, 1 ≤ p → ∀ f : lp (fun _ : ℕ => ℂ) ∞,\n        Memℓp (f : ℕ → ℂ) p → Memℓp (S f : ℕ → ℂ) p) →\n      (∀ (p : ℝ≥0∞) [Fact (1 ≤ p)],\n        ∃ T : lp (fun _ : ℕ => ℂ) p →L[ℂ] lp (fun _ : ℕ => ℂ) p,\n          ∀ (f : lp (fun _ : ℕ => ℂ) p) (g : lp (fun _ : ℕ => ℂ) ∞),\n            (∀ n, g n = f n) → ∀ n, T f n = S g n) →\n      (∀ p q : ℝ≥0∞, 1 ≤ p → p ≠ ∞ → p⁻¹ + q⁻¹ = 1 →\n        ∀ f g : lp (fun _ : ℕ => ℂ) ∞, Memℓp (f : ℕ → ℂ) p → Memℓp (g : ℕ → ℂ) q →\n          ∑' n, S f n * g n = ∑' n, f n * S g n) →\n      (∀ f g : lp (fun _ : ℕ => ℂ) ∞, (∀ n, g n = starRingEnd ℂ (f n)) →\n        ∀ n, S g n = starRingEnd ℂ (S f n)) →\n      ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], p ≠ 2 →\n        ∀ T : lp (fun _ : ℕ => ℂ) p →L[ℂ] lp (fun _ : ℕ => ℂ) p,\n          (∀ (f : lp (fun _ : ℕ => ℂ) p) (g : lp (fun _ : ℕ => ℂ) ∞),\n            (∀ n, g n = f n) → ∀ n, T f n = S g n) →\n          ∀ z ∈ spectrum ℂ T, z.im = 0",
+  "solution": {
+    "problem_id": "mo-273710",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208961",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:52.546368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:39Z"
+}

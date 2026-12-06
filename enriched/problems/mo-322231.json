@@ -1,0 +1,36 @@
+{
+  "id": "mo-322231",
+  "title": "Sums of two integer squares in arithmetic progressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322231",
+  "module": "OMAStatements.S_mo_322231",
+  "file": "statements/mo-322231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an explicit formula in the literature for the number of representations of a positive integer $n$ as a sum of two integer squares, the second of which is divisible by $5$? So this means to count integer representations of $n$ by the quadratic form $x^2+ 5^2 y^2$.\n\nI would hope for something as nice as the formula related to representations as a sum of two integer squares,\n$$ \\sum_{\\substack{ d\\in \\mathbb{N} \\\\ d \\text{ divides } n}} \\chi(d),$$ where $\\chi$ is the non-principal character modulo $4$.\n\nIn general, I would be interested in the number of representations by any quadratic form of the shape $d_1^2 x^2+ d_2^2 y^2$, where $d_1,d_2$ are non-zero integers.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (R25 n).Finite ∧ (R2 n).Finite ∧\n    ((n % 5 = 1 ∨ n % 5 = 4) → 2 * (R25 n).ncard = (R2 n).ncard) ∧\n    ((n % 5 = 2 ∨ n % 5 = 3) → R25 n = ∅) ∧\n    (5 ∣ n → ¬ 25 ∣ n → R25 n = ∅) ∧\n    (25 ∣ n → (R25 n).ncard = (R2 (n / 25)).ncard)",
+  "solution": {
+    "problem_id": "mo-322231",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208686",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:04.603098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:44Z"
+}

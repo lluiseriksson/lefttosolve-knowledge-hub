@@ -1,0 +1,36 @@
+{
+  "id": "mo-86876",
+  "title": "Ratio of circumscribed/inscribed $(n{-}1)$-gons",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/86876",
+  "module": "OMAStatements.S_mo_86876",
+  "file": "statements/mo-86876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a discrete analog of the MO question,\n\"Löwner-John Ellipsoid: incribed and circumscribed,\"\nI've been wondering what might be the maximum ratio\nof this quantity?\nLet $P$ be a convex polygon of $n$ vertices,\n$P^+$ be a minimum area polygon of $n{-}1$ vertices circumscribing\n$P$, and $P^-$ a maximum area polygon of $n{-}1$ vertices\ninscribed in $P$.\n\nOver all polygons $P$ of $n$ vertices, what is the maximum\nof the ratio area$(P^+)/$area$(P^-)$, as a function of $n \\ge 4$?\n\nHere are possible optimal (en/in)closures for a square and a regular pentagon:\n\n[Some updates below.]\nI believe that it is known that the circumscribing $(n{-}1)$-gon must have one\nedge \"flush\" with $P$ (i.e., including an edge of $P$ as a subset), and\nthat this may be proved in a 1984 paper by\nChang and Yap\n\"A polynomial solution for potato-peeling problem\"\n(Discrete & Computational Geometry\nVolume 1, Number 1, 155-182), which I cannot access at the moment.\nThis is certainly true for enclosing triangles.\nI am not sure if there is any analogous characterization of inscribed $(n{-}1)$-gons.\nA key result for minimum area circumscribing is by Victor Klee in 1986:\n\"Facet-centroids and volume minimization,\"\nStudia …",
+  "lean": "theorem main : ∀ n : ℕ, 4 ≤ n → ∀ v : Fin n → Plane, IsConvexPolygon v →\n    ∃ u w : Fin (n - 1) → Plane,\n      convexHull ℝ (Set.range v) ⊆ convexHull ℝ (Set.range u) ∧\n      Set.range w ⊆ convexHull ℝ (Set.range v) ∧\n      area (convexHull ℝ (Set.range u)) ≤ 4 * area (convexHull ℝ (Set.range w))",
+  "solution": {
+    "problem_id": "mo-86876",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208967",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:53.789271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:52Z"
+}

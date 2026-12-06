@@ -1,0 +1,36 @@
+{
+  "id": "mo-194567",
+  "title": "Induced subgraphs of small strongly regular graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/194567",
+  "module": "OMAStatements.S_mo_194567",
+  "file": "statements/mo-194567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a strongly regular graph $G$ with parameters $(76,30,8,14).$ Hoffman's bound tells us that $\\overline{G}$ has an independent set of size at most $4$ and its not hard to see there are indeed $4$ independent vertices in $\\overline{G}.$\n\nSo if $x \\in V(G)$ then the graph $H$ induced by $N(v)$ is a $8$-regular, $K_4$-free graph on $30$ vertices and known bounds tell us that $\\alpha(H) \\ge 5.$\n\nHence $G$ must must contain $K_{1,5}$ as an induced subgraph. I do not see any way to extend this subgraph without introducing cases.\n\nWhat I am wondering is \n\n Question 1. Can someone construct larger graphs that must be present as induced subgraphs of $G$\n\nand\n\n Question 2. Can someone find large induced subgraphs for some of the missing SRG's on less than 100 vertices?\n\nThe motivating factor for this problem is that getting an induced subgraph of order 19 not having $2$ as an eigenvalue is enough to reconstruct $G.$",
+  "lean": "theorem main : ∀ (V : Type*) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj], G.IsSRGWith 76 30 8 14 →\n    ∀ v : V, Fintype.card (G.neighborSet v) = 30 ∧\n      ∀ w : G.neighborSet v, (G.induce (G.neighborSet v)).degree w = 8",
+  "solution": {
+    "problem_id": "mo-194567",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208788",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:03.372047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:46Z"
+}

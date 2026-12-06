@@ -1,0 +1,36 @@
+{
+  "id": "mo-497102",
+  "title": "Conjectures of Ext (non)-vanishing for noetherian rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497102/conjectures-of-ext-non-vanishing-for-noetherian-rings",
+  "module": "OMAStatements.S_mo_497102",
+  "file": "statements/mo-497102.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    (∀ (k A : Type u) [Field k] [Ring A] [Algebra k A] [Module.Finite k A]\n      [CategoryTheory.HasExt.{u} (ModuleCat.{u} A)],\n      FirstTachikawa k A ∧ SecondTachikawa A ∧ StrongNakayama A ∧\n        GeneralisedNakayama A ∧ ExtremeNoLoop A) ∧\n    (∀ (k G : Type u) [Field k] [Group G] [Fintype G]\n      [CategoryTheory.HasExt.{u} (ModuleCat.{u} (groupAlgebra k G))],\n      SimpleExtPersistence k G ∧ IndecomposableExtPersistence k G ∧\n        PrincipalBlockSimpleExt k G) ∧\n    (∀ (k : Type u) [Field k] (n : ℕ)\n      [CategoryTheory.HasExt.{u}\n        (ModuleCat.{u} (groupAlgebra k (Equiv.Perm (Fin n))))],\n      SymmetricGroupNoLoops k n)",
+  "solution": {
+    "problem_id": "mo-497102",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208740",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:03.894179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:49Z"
+}

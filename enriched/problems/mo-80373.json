@@ -1,0 +1,37 @@
+{
+  "id": "mo-80373",
+  "title": "Smoothness of vector fields with smooth flow",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/80373",
+  "module": "OMAStatements.S_mo_80373",
+  "file": "statements/mo-80373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have a Vector field $X$ on a smooth (complete) manifold $M$, whose flow $\\phi_X^t$ is, for each time $t\\in (-\\varepsilon,\\varepsilon)$, smooth (of class $C^k$).\n\nQuestions:\nIs $X$ smooth (of class $C^{k-\\textrm{something}}$)? Can I control that \"something\"? What about the case $M=\\mathbb{R}^n$?\n\nThank you in advance!",
+  "lean": "theorem main :\n    (∀ (n k : ℕ) (ε : ℝ), 0 < ε →\n      ∀ (X : (Fin n → ℝ) → (Fin n → ℝ)) (φ : ℝ → (Fin n → ℝ) → (Fin n → ℝ)),\n        (∀ x, φ 0 x = x) →\n        (∀ t ∈ Set.Ioo (-ε) ε, ∀ x, HasDerivAt (fun s => φ s x) (X (φ t x)) t) →\n        ContDiffOn ℝ ((k + 1 : ℕ) : WithTop ℕ∞) (Function.uncurry φ)\n          (Set.Ioo (-ε) ε ×ˢ Set.univ) →\n        ContDiff ℝ (k : WithTop ℕ∞) X) ∧\n    (∀ (k : ℕ), ∃ (X : ℝ → ℝ) (φ : ℝ → ℝ → ℝ),\n      (∀ x, φ 0 x = x) ∧\n      (∀ s t x, φ s (φ t x) = φ (s + t) x) ∧\n      (∀ t x, HasDerivAt (fun s => φ s x) (X (φ t x)) t) ∧\n      ContDiff ℝ ((k + 1 : ℕ) : WithTop ℕ∞) (Function.uncurry φ) ∧\n      ContDiff ℝ (k : WithTop ℕ∞) X ∧\n      ¬ ContDiff ℝ ((k + 1 : ℕ) : WithTop ℕ∞) X)",
+  "solution": {
+    "problem_id": "mo-80373",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208907",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:53.325307+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:53Z"
+}

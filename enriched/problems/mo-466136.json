@@ -1,0 +1,37 @@
+{
+  "id": "mo-466136",
+  "title": "Growth of spheres in FINITE nilpotent groups - Gaussian approximation (central limit theorem)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466136",
+  "module": "OMAStatements.S_mo_466136",
+  "file": "statements/mo-466136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Standard setup. Consider a group and choose generators. Word-metric (or in the other words - distance on the Cayley graph of the group+generators) - converts a group into a metric space, which is topic of numerous research.\n\nConsider the case of FINITE groups. Define growth polynomial $g(t) = \\sum_i g_i t^{i} $, where $g_i$ - number of elements on distance strictly $i$ from the identity (sizes of spheres).\n\nQuestion 1: For FINITE nilpotent groups is it true that numbers $g_i$ can be well approximated by the Gaussian normal distribution ? (A kind of central limit theorem for FINITE groups).\n\nMore precise/specific version. Motivated by simulations below and by Bass–Guivarc'h formula. Consider finite nilpotent groups such that $G_k/G_{k+1} = (Z/n)^{d_k} $ , where $G_k$ are lower central series. (Example: upper triangular matrices over $Z/n$). Assume image of the generating set forms a basis in the linear space $\\oplus_k (Z/n)^{d_k} $.\n\nQuestion 2: Under conditions above - is it true that the error term between $g_i$ and Gaussian can be estimated similarly to the classical Berry–Esseen theorem, for $n$ is sum of $d_i$ (i.e. rank of abelian counterpart) ?\n\n(Two things are essential …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    cdfAtMean n = (1 : ℝ) / 2 ^ n ∧ (1 : ℝ) / 4 ≤ 1 / 2 - cdfAtMean n",
+  "solution": {
+    "problem_id": "mo-466136",
+    "handle": "thatoneguy006",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169029#proofs/mo-466136.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:26.991422+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:38Z"
+}

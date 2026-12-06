@@ -1,0 +1,36 @@
+{
+  "id": "mo-159627",
+  "title": "genus of a finite simple undirected graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/159627",
+  "module": "OMAStatements.S_mo_159627",
+  "file": "statements/mo-159627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite simple undirected graph. Suppose there exist subgraphs $G_1,G_2,\\dots,G_n$ of $G$, such that $G_i$ and $G_j$, have no common edges and have at most two common vertices, for each $i\\neq j$. Is it true that the genus of $G$ is greater than or equal to the sum of genera of each subgraphs $G_i$?\n\nNote: If they have at most one common vertices, then the result hold( using this http://projecteuclid.org/download/pdf_1/euclid.bams/1183524922 paper). Thanks.",
+  "lean": "theorem main : ∀ (V : Type) [Finite V] (G : SimpleGraph V) (n : ℕ) (H : Fin n → G.Subgraph),\n    (∀ i j : Fin n, i ≠ j →\n      Disjoint (H i).edgeSet (H j).edgeSet ∧ ((H i).verts ∩ (H j).verts).ncard ≤ 2) →\n    ∑ i : Fin n, genus (H i).coe ≤ genus G",
+  "solution": {
+    "problem_id": "mo-159627",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208785",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:04.984691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:39Z"
+}

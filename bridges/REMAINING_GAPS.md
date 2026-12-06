@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T13:14:54Z` (Cycle #316).
+Updated `2026-12-06T13:26:10Z` (Cycle #317).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,12 +67,12 @@ Updated `2026-12-06T13:14:54Z` (Cycle #316).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `275` steps solved in last 24h (`3949` total solved steps)
+- **`Erdos1052.erdos_1052`**: `282` steps solved in last 24h (`3947` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `87` steps solved in last 24h (`1031` total solved steps)
-- **`Erdos101.erdos_101`**: `85` steps solved in last 24h (`1242` total solved steps)
+- **`Erdos101.erdos_101`**: `86` steps solved in last 24h (`1242` total solved steps)
 - **`Erdos396.erdos_396`**: `67` steps solved in last 24h (`1001` total solved steps)
 - **`arxiv-2608.04760`**: `54` steps solved in last 24h (`54` total solved steps)
-- **`arxiv-2402.01471`**: `48` steps solved in last 24h (`49` total solved steps)
+- **`arxiv-2402.01471`**: `50` steps solved in last 24h (`51` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
 - **`Erdos19.erdos_19`**: `28` steps solved in last 24h (`38` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `16` steps solved in last 24h (`332` total solved steps)
@@ -80,11 +80,11 @@ Updated `2026-12-06T13:14:54Z` (Cycle #316).
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`52` total solved steps)
 - **`arxiv-2302.11668`**: `7` steps solved in last 24h (`7` total solved steps)
 - **`Green14.W_3_15`**: `7` steps solved in last 24h (`55` total solved steps)
+- **`Green14.W_3_19`**: `6` steps solved in last 24h (`11` total solved steps)
 - **`riemannZeta.distinct_prop_lt`**: `6` steps solved in last 24h (`16` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `5` steps solved in last 24h (`136` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `5` steps solved in last 24h (`134` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `5` steps solved in last 24h (`45` total solved steps)
-- **`Green14.W_3_19`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`oeis-a387947`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`Erdos128.erdos_128`**: `4` steps solved in last 24h (`20` total solved steps)
 - **`mo-258842`**: `4` steps solved in last 24h (`4` total solved steps)

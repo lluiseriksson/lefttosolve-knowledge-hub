@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2401.14927",
+  "title": "On the Alexander polynomial of special alternating links",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2401.14927",
+  "module": "OMAStatements.S_arxiv_2401_14927",
+  "file": "statements/arxiv-2401.14927.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2401.14927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, we conjecture a generalization of Fox's conjecture to the generalized Alexander polynomials of Murasugi and Stoimenow and bijectively relate two longstanding combinatorial models for the Alexander polynomials of special alternating links: Crowell's state model (1959) and Kauffman's state model (1982, 2006).\n\nThe Alexander polynomial (1928) is the first polynomial invariant of links devised to help distinguish links up to isotopy. Fox's conjecture (1962) -- stating that the absolute values of the coefficients of the Alexander polynomial for any alternating link are trapezoidal -- was settled for special alternating links by the present authors (2023); Kálmán, the second author, and Postnikov gave an alternative proof (2025). The present paper is a study of the special combinatorial and discrete geometric properties that Alexander polynomials of special alternating links possess along with a generalization to all Eulerian graphs, introduced by Murasugi and Stoimenow (2003). We prove that the Murasugi and Stoimenow generalized Alexander polynomials can be expressed in terms of volumes of root polytopes of unimodular matrices. The latter generalizes a result regarding the Alexander polynomials of special alternating links that follows by putting together the work of Li and Postnikov (2013) and Kálmán, the second …",
+  "lean": "theorem main : ∀ (n : ℕ) (a : VertexPair n → ℕ), connected a →\n    (∀ k ≤ n, 0 ≤ (graphPolynomial a).coeff k) ∧\n      ∀ k, 0 < k → k < n →\n        normalizedCoeff (graphPolynomial a) n (k + 1) *\n          normalizedCoeff (graphPolynomial a) n (k - 1) ≤\n          normalizedCoeff (graphPolynomial a) n k ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2401.14927",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208893",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:37Z"
+}

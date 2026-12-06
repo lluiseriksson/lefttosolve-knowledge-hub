@@ -1,0 +1,37 @@
+{
+  "id": "mo-60829",
+  "title": "Fast algorithm for counting the number of acyclic paths on a directed graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/60829",
+  "module": "OMAStatements.S_mo_60829",
+  "file": "statements/mo-60829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In short, I need a fast algorithm to count how many acyclic paths are there in a simple directed graph.\n\nBy simple graph I mean one without self loops or multiple edges.\nA path can start from any node and must end on a node that has no outgoing edges. A path is acyclic if no edge occurs twice in it.\n\nMy graphs (empirical datasets) have only between 20-160 nodes, however, some of them have many cycles in them, therefore there will be a very large number of paths, and my naive approach is simply not fast enough for some of the graph I have.\n\nWhat I'm doing currently is \"descending\" along all possible edges using a recursive function, while keeping track of which nodes I have already visited (and avoiding them). The fastest solution I have so far was written in C++, and uses std::bitset argument in the recursive function to keep track of which nodes were already visited (visited nodes are marked by bit 1). This program runs on the sample dataset in 1-2 minutes (depending on computer speed). With other datasets it takes more than a day to run, or apparently much longer.\n\nThe sample dataset: http://pastie.org/1763781\n(each line is an edge-pair)\n\nSolution for the sample dataset (first …",
+  "lean": "theorem main : ∀ (V : Type*) [Fintype V] [DecidableEq V] (E : Finset (V × V)),\n    (∀ (s : Finset (V × V)), s ⊆ E → ∀ v : V,\n      Finite (Trail E s v) ∧\n        (if ∀ w, (v, w) ∉ E then Nat.card (Trail E s v) = 1\n         else Nat.card (Trail E s v) =\n          ∑ w : Outgoing s v, Nat.card (Trail E (s.erase (v, w.val)) w.val))) ∧\n    Fintype.card V * E.powerset.card = Fintype.card V * 2 ^ E.card",
+  "solution": {
+    "problem_id": "mo-60829",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208775",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:53.008574+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-162901",
+  "title": "Geometry of the metric cone",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/162901",
+  "module": "OMAStatements.S_mo_162901",
+  "file": "statements/mo-162901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us say that two metrics $d$ and $d_0$ on a set $X$ are related if there exist positive constants $0 < \\alpha \\leq \\beta$ such that \n$$\n\\alpha \\,\\left(d_0(x,y) + d_0(y,z) - d_0(x,z)\\right) \\leq\nd(x,y) + d(y,z) - d(x,z) \\leq \\beta \\, \\left(d_0(x,y) + d_0(y,z) - d_0(x,z)\\right)\n$$\nfor all $x$, $y$, and $z$ in $X$.\n\nA simple and key remark is the following\n\nProposition. Two related metrics are bi-lipschitz and have exactly the same geodesics.\n\nBy having the same geodesics I mean that three points $x,y,z \\in X$ satisfy\n$$\nd(x,y) + d(y,z) - d(x,z) = 0\n$$ \nif and only if they satisfy \n$$\nd_0(x,y) + d_0(y,z) - d_0(x,z)=0.\n$$ \n\nGeometrically speaking, two metrics are related if the defects in the triangle inequality for one of the distances are uniformly controlled by the defects of the other distance.\n\n Question. Is there a simple way to describe all metrics on $\\mathbb{R}^3$ that are related to the $\\ell_\\infty$ metric $d_\\infty(x,y) = \\max\\{|x_i - y_i| : 1 \\leq i \\leq 3\\}$?\n\nIn a previous MO question I was exploring \"related\" norms, which I called \"strongly equivalent\" and I had not seen the relation with the work of Tony Thompson on the geometry of cones. This is explained in what …",
+  "lean": "theorem main :\n    ∀ (X : Type) (d d₀ : X → X → ℝ) (α β : ℝ), IsMetric d → IsMetric d₀ → Related d d₀ α β →\n      (∀ x y, α * d₀ x y ≤ d x y ∧ d x y ≤ β * d₀ x y) ∧\n        ∀ x y z, defect d x y z = 0 ↔ defect d₀ x y z = 0",
+  "solution": {
+    "problem_id": "mo-162901",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208681",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:03.987081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:48Z"
+}

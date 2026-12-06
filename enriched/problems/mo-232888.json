@@ -1,0 +1,36 @@
+{
+  "id": "mo-232888",
+  "title": "What does the Von Neumann's stability analysis tell us about non-linear finite difference equations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/232888",
+  "module": "OMAStatements.S_mo_232888",
+  "file": "statements/mo-232888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've asked this question on computation science stackexchange, but it did not receive any answers so I have decided to ask it here as well.\n\nI am reading a paper [1] where they solve the following non-linear equation \n\\begin{equation}\nu_t + u_x + uu_x - u_{xxt} = 0\n\\end{equation}\nusing finite difference methods. They also analyse the stability of the schemes using the Von Neumann's stability analysis. However, as the authors realize, this is only applicable to linear PDE's. So the authors work around this by \"freezing\" the non-linear term, i.e. they replace the $uu_x$ term with $Uu_x$, where $U$ is \"considered to represent locally constant values of $u$.\"\n\nSo my question is two-fold: \n\n1: how to interpret this method and why does it (not) work?\n\n2: could we also replace the $uu_x$ term with the $uU_x$ term, where $U_x$ is \"considered to represent locally constant values of $u_x$\"?\n\nReferences\n\n• Eilbeck, J. C., and G. R. McGuire. \"Numerical study of the regularized long-wave equation I: numerical methods.\" Journal of Computational Physics 19.1 (1975): 43-57.",
+  "lean": "theorem main : ∀ (u v : ℝ → ℝ) (x : ℝ), DifferentiableAt ℝ u x →\n    DifferentiableAt ℝ v x →\n    deriv (fun ε : ℝ => (u x + ε * v x) * deriv (fun y => u y + ε * v y) x) 0 =\n       u x * deriv v x + v x * deriv u x",
+  "solution": {
+    "problem_id": "mo-232888",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208780",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:52.587126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:35Z"
+}

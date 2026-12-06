@@ -1,0 +1,37 @@
+{
+  "id": "mo-347610",
+  "title": "Complexity of graph 3 coloring and counting algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/347610",
+  "module": "OMAStatements.S_mo_347610",
+  "file": "statements/mo-347610.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "3-coloring a graph $G$ is equivalent to partitioning the\nvertices of $G$ in three independent sets.\n\nThe smallest independent set $A$ is at most $n/3$ where $n$\nis the order of $G$.\n\nWe have $G \\setminus A$ is bipartite graph, and the bipartitions\ncan be found in polynomial in $n$ time.\n\nThis gives graph coloring and counting of 3 colorings algorithm:\n\n [code] \n\n Q1 What is the complexity of these algorithms?\n\nCrude upper bound: All subsets (not necessary independent) of size at most \n$n/3$ experimentally is about $1.883^n$\n\n Q2 What is state of the art of counting 3 colorings?",
+  "lean": "theorem main : ∀ n : ℕ,\n  2^(n - n/3) * (∑ k ∈ Finset.range (n/3+1), Nat.choose n k) ≤ 3^n",
+  "solution": {
+    "problem_id": "mo-347610",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208910",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:50.480046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:30Z"
+}

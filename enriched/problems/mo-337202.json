@@ -1,0 +1,37 @@
+{
+  "id": "mo-337202",
+  "title": "What is the connection between $\\mathrm{AdS}_2$ and the hyperbolic plane $\\mathbb{H}^2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337202",
+  "module": "OMAStatements.S_mo_337202",
+  "file": "statements/mo-337202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the connection between $\\mathrm{AdS}_2$ and the hyperbolic plane $\\mathbb{H}^2$?\n\nSome sources seem to imply that they are the same, i.e. having at least the same symmetry group $\\mathrm{SL}(2,\\mathbb{R})$, however, I was not able to find sources that state this explicitly. What is the role of the Poincaré coordinates in the correspondence?",
+  "lean": "theorem main : ∀ a b c d : ℝ,\n  -a^2+c^2=1 → -b^2+d^2=1 → -a*b+c*d=0 → False",
+  "solution": {
+    "problem_id": "mo-337202",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208728",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:53.625969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:53Z"
+}

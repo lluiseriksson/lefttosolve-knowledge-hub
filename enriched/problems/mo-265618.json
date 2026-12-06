@@ -1,0 +1,36 @@
+{
+  "id": "mo-265618",
+  "title": "About a property of bounded closed convex set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265618",
+  "module": "OMAStatements.S_mo_265618",
+  "file": "statements/mo-265618.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Terminology:\n\n • For a bounded closed convex (bcc for short) set $A$, define $w(A)$ to be the infimum of the distance between pairs of\n parallel hyperplanes supporting $A$.\n\n • We say that a bcc set $A$ is reduced, if for every bcc set\n $A'$ strictly contained in $A$, we have $w(A') < w(A)$.\n\n • We say that a bcc set $A$ is diametrically minimal, if\n every bcc set $A'$ strictly contained in $A$ has a smaller diameter.\n\n • A set is of constant width means the distance between\n two supporting hyperplanes is the same, in any direction.\n\n Question: Is it true that every reduced diametrically minimal bcc set is of constant width?",
+  "lean": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      (A : Set X), admissible A →\n      (∀ B : Set X, admissible B → B ⊂ A → minimumWidth B < minimumWidth A) →\n      (∀ B : Set X, admissible B → B ⊂ A → Metric.diam B < Metric.diam A) →\n      ∃ d : ℝ, ∀ φ : X →L[ℝ] ℝ, ‖φ‖ = 1 → supportingGap A φ d",
+  "solution": {
+    "problem_id": "mo-265618",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208798",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:16:05.841912+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:58Z"
+}

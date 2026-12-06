@@ -1,0 +1,37 @@
+{
+  "id": "mo-319167",
+  "title": "Constructing an infinite chain of subsets of 'hyper' algebraic numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319167",
+  "module": "OMAStatements.S_mo_319167",
+  "file": "statements/mo-319167.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319167.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is cross posted from MSE. \n\nLet $F$ be a subset of $\\mathbb{R}$ and let $S_F$ denote the set of values which satisfy some generalized polynomial whose exponents and coefficients are drawn from $F$. \nThat is, we let $S_F$ denote\n$$\\bigg \\{x \\in \\mathbb{R}: 0=\\sum_{i=1}^n{a_i x^{e_i}}: e_i \\in F \\text{ distinct}, a_i\\in F \\text{ non-zero}, n\\in \\mathbb{N} \\bigg \\}$$ \n\nThen $S_{\\mathbb{\\mathbb{Q}}}$ is the set of algebraic real numbers and we start to see the beginnings of a chain: \n\n$\n\\mathbb{Q}\n\\subsetneq S_\\mathbb{Q} \\subsetneq\nS_{S_\\mathbb{Q}} $\n\nMain Question\n\n Does this chain continue forever? That is, we let $A_0= \\mathbb{Q}$ and let $A_{n+1}=S_{A_{n}}$. Is it the case that $A_n \\subsetneq A_{n+1}$ for all $n\\in\\mathbb{N}$?\n\nOther curiosities: \n\nIs $A_i$ always a field? Perhaps, the argument is analogous to this. Or maybe this is just the case in a more general setting: Is it the case that $F \\subset \\mathbb{R}$, a field implies that $S_F$ is a field? \n\nIs it possible to see that $e\\notin \\cup A_i$? Perhaps this is just a tweaking of LW Theorem.",
+  "lean": "theorem main : ∀ n : ℕ, A n ⊂ A (n + 1)",
+  "solution": {
+    "problem_id": "mo-319167",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207137",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:16:05.593016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:59Z"
+}

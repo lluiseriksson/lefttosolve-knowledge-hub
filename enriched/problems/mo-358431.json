@@ -1,0 +1,37 @@
+{
+  "id": "mo-358431",
+  "title": "Explicit check of the invariance of the Weil-Petersson form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/358431",
+  "module": "OMAStatements.S_mo_358431",
+  "file": "statements/mo-358431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using Fenchel-Nielsen coordinates, the Weil-Petersson metric can be written as\n\n$\\omega_{WP} = \\sum_{i} d\\ell_i \\wedge d \\tau_i,$\n\nwhere $i$ is an index labelling the curves of a pants decomposition of the surface in question and the pairs $(\\ell_i,\\tau_i)$ form the associated Fenchel-Nielsen coordinates. Although it is not manifest from the above expression, $\\omega_{WP}$ is actual independent on the choice of pants decomposition.\n\nNow, in this question it was asked and answered how the Fenchel-Nielsen coordinates change upon performing the so-called A-move or S-move on the pants decomposition. The answer is provided in this paper (and references there) by explicit transformation laws.\n\nLet us consider the case of a once punctured torus, then a pants decomposition consists of a single curve and therefore we have $\\omega_{WP} = d\\ell \\wedge d\\tau$. I tried to check that $\\omega_{WP} = d\\ell \\wedge d\\tau = d\\ell' \\wedge d\\tau'$, using the expressions given by Proposition 3.1 of the above paper (and setting $\\ell_0 = 1$), but the equality does not seems to hold. Indeed, by putting numerical values one easily finds that the determinant of the transformation is not 1.\n\nWhere is the …",
+  "lean": "theorem main : ∀ ell₀ ell tau : ℝ, 0 < ell₀ → 0 < ell → 0 < tau →\n    let k := (1 + Real.cosh (ell₀ / 2)) / 2\n    deriv (fun x ↦ newLength k x tau) ell * deriv (fun y ↦ newTwist k ell y) tau -\n      deriv (fun y ↦ newLength k ell y) tau * deriv (fun x ↦ newTwist k x tau) ell = 1",
+  "solution": {
+    "problem_id": "mo-358431",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208911",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:50.617834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:54Z"
+}

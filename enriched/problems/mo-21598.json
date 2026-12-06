@@ -1,0 +1,36 @@
+{
+  "id": "mo-21598",
+  "title": "What is the horn torus homeomorphic to?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/21598",
+  "module": "OMAStatements.S_mo_21598",
+  "file": "statements/mo-21598.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-21598.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the horn torus homeomorphic to some other well known object? In particular, the standard torus can be described by a square with collapsed edges. What about the horn torus?",
+  "lean": "theorem main : Nonempty (Quotient collapse ≃ₜ Horn)",
+  "solution": {
+    "problem_id": "mo-21598",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208817",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:16:05.624424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:58Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-277997",
+  "title": "How to count Isomorphism Types of arbitrary structures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277997",
+  "module": "OMAStatements.S_mo_277997",
+  "file": "statements/mo-277997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For all relational signatures $\\sigma$ and nonnegative integers $n$, I want to count the number of isomorphism types of structures of order $n$ of the signature $\\sigma$.\n\nWhat I mean by structure is a pair $\\mathfrak{A}=(A,( R(\\mathfrak{A})_{R\\in\\sigma} )) $ for some relational signature $\\sigma$ of predicates of arity $\\geq 1$ and some finite set A. I think, I figured it out for the case when all predicates in $\\sigma$ have arity $1$. Say, it is $\\mathfrak{A}=(A, P_1(\\mathfrak{A}),\\ldots,P_m(\\mathfrak{A}) ) $ for some nonnegative integer $m$. Then each vertex is coloured in certain ways: It could be that it is in $ P_1(\\mathfrak{A}),P_2(\\mathfrak{A}) $ but not in $P_3(\\mathfrak{A})$ (for $m=3$); so we can assign to each vertex a subset of all colours it possesses. Then two structures of this signature are isomorphic if and only if for each subset of $\\sigma=\\{P_1,\\ldots,P_m\\}$, there are exactly the same number of vertices coloured this way in both structures.\n\nBut there are exactly $2^m$ subsets of the above $\\sigma$, and so what we look for is the number of all $2^m$-tuples $ (a_1,\\ldots,a_{2^m}) $ s.t. $\\sum_{i\\in [1,2^m]}a_i = n $ where n is the order of structures we want …",
+  "lean": "theorem main : ∀ (S : Type*) (a : S → ℕ) (n : ℕ),\n    (∀ [Finite (Tuples a n)],\n      Nat.card (IsoTypes a n) =\n        (∑ σ : Equiv.Perm (Fin n), Nat.card (Fixed a n σ)) / n.factorial) ∧\n    (∀ [Infinite (Tuples a n)], #(IsoTypes a n) = 2 ^ #(Tuples a n))",
+  "solution": {
+    "problem_id": "mo-277997",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208900",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:50.278393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.11739",
+  "title": "A Strengthened Conjecture on the Minimax Optimal Constant Stepsize for Gradient Descent",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.11739",
+  "module": "OMAStatements.S_arxiv_2407_11739",
+  "file": "statements/arxiv-2407.11739.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.11739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Specifically, we conjecture the existence of a certificate for the convergence rate with a very specific low-rank structure.\n\nDrori and Teboulle [4] conjectured that the minimax optimal constant stepsize for N steps of gradient descent is given by the stepsize that balances performance on Huber and quadratic objective functions. This was numerically supported by semidefinite program (SDP) solves of the associated performance estimation problems up to $N\\approx 100$. This note presents a strengthened version of the initial conjecture. Specifically, we conjecture the existence of a certificate for the convergence rate with a very specific low-rank structure. This structure allows us to bypass SDPs and to numerically verify both conjectures up to $N = 20160$.",
+  "lean": "theorem main : ∀ (d n : ℕ) (α h : ℝ), 1 ≤ α →\n    (1 - α) ^ (2 * n) / 2 = 1 / (2 * (2 * (n : ℝ) * α + 1)) →\n    ∃ (f : Vec d → ℝ) (x minimizer : Vec d),\n      Differentiable ℝ f ∧ ConvexOn ℝ Set.univ f ∧ LipschitzWith 1 (gradient f) ∧\n      (∀ y, f minimizer ≤ f y) ∧ ‖x - minimizer‖ ≤ 1 ∧\n      1 / (2 * (2 * (n : ℝ) * α + 1)) ≤ f (iterate f h x n) - f minimizer",
+  "solution": {
+    "problem_id": "arxiv-2407.11739",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208802",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T13:16:04.752868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:50Z"
+}

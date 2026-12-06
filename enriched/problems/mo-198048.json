@@ -1,0 +1,36 @@
+{
+  "id": "mo-198048",
+  "title": "Lower bound for Quermassintegrals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/198048",
+  "module": "OMAStatements.S_mo_198048",
+  "file": "statements/mo-198048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a convex body (a compact, convex subset of $R^n$ with empty interior), denote $W_0(K),W_1(K),\\cdots,W_n(K)$ the Quermassintegrals of $K$. Note that $W_0(K)=V(K)$ the volume of $K$, and $W_n(K)$ is volume of the Euclidean unit ball. It is known that if $K\\subset L$ are convex bodies, then $W_i(K) \\leq W_i(L)$. My question is that do we have an estimate from below for $W_i(L)-W_i(K)$ with $i< n$ in terms of $V(L)-V(K)$? The case $i=0$ is evident.\n\nCan anyone help me answer this question or give a reference for it?\n\nThanks,",
+  "lean": "theorem main :\n    ∀ n i : ℕ, i < n → ∃ f : ℝ → ℝ, (∀ δ : ℝ, 0 < δ → 0 < f δ) ∧\n      ∀ K L : Set (EuclideanSpace ℝ (Fin n)), IsConvexBody K → IsConvexBody L → K ⊆ L →\n        vol K < vol L → f (vol L - vol K) ≤ W i L - W i K",
+  "solution": {
+    "problem_id": "mo-198048",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208818",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:52.172583+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:54Z"
+}

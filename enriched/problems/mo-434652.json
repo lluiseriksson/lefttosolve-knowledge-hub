@@ -1,0 +1,36 @@
+{
+  "id": "mo-434652",
+  "title": "On limits of positive linear functionals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434652",
+  "module": "OMAStatements.S_mo_434652",
+  "file": "statements/mo-434652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for pointers to the literature on questions of the following kind. ($Y$ and $\\Omega$ might be open subsets of some Euclidean space, but I am interested in the kind of conditions that need to be imposed on all spaces in order to get a result of the indicated type.)\n\nLet $E$ be a space of functions $e:Y\\to \\mathbb{R}$ and let $F$ be a space of functions $f:\\Omega\\to \\mathbb{R}$. With respect to pointwise ordering, let $\\mu$ be a positive linear functional on $F$ and let $\\lambda:E\\to F$ be a positive linear mapping.\n\nUnder which natural conditions is there a function $y:\\mathbb{R}\\times\\Omega\\to Y$ (depending on $\\mu$ and $\\lambda$) such that the functions $e_t\\in F$ defined for $e\\in E$ by\n$$ e_t(\\omega):=e(y(t,\\omega))$$\nsatisfy\n$$\\lim_{t\\to\\infty} \\mu(e_t)=\\mu(\\lambda(e))$$\nfor all $e\\in E$? (The intuition behind this condition is that y ''approximates'' $\\lambda$ in a loose sense, and the families $e_t$ approximate the $\\lambda(e)$ in a kind of uniform way.)\n\nHow nice can $y$ be chosen?",
+  "lean": "theorem main : ∀ (Y : Type) [MeasurableSpace Y] [StandardBorelSpace Y] [Nonempty Y]\n    (K : Kernel I Y) [IsMarkovKernel K], ∃ g : I → Y, Measurable g ∧\n      ∀ e : Y → ℝ, Measurable e → (∃ C : ℝ, ∀ y, ‖e y‖ ≤ C) →\n        (∫ u : I, e (g u)) = ∫ u : I, ∫ y, e y ∂K u",
+  "solution": {
+    "problem_id": "mo-434652",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208859",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:53.823296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:25:51Z"
+}
