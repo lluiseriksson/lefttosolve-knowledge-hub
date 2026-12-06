@@ -1,0 +1,37 @@
+{
+  "id": "mo-478744",
+  "title": "SPDE Renormalization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478744",
+  "module": "OMAStatements.S_mo_478744",
+  "file": "statements/mo-478744.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478744.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "some SPDE (in higher dimensions) can only be interpreted in a \"renormalised\" sense. For example considering $\\Phi_2^4$ on $\\mathbb{R}_+\\times \\mathbb{T}^d$ the solution is defined as the limit of $\\phi_\\epsilon:=u_\\epsilon+X_\\epsilon$ where $X_\\epsilon(r)=\\rho_\\epsilon*X(r)$ is a mollified version of the stochastic convolution $X(r,g)=\\int_0^r\\int (p(r-q,\\cdot)*g)(x)\\xi(dq,dx)$ (defined in the distribution sense, where we also define as usual $X_{\\epsilon}(r,x):=X_\\epsilon(r,\\rho_\\epsilon(x-\\cdot))$), $u_\\epsilon$ solves $\\partial_t u_\\epsilon=\\Delta u_\\epsilon-u^3_\\epsilon-u_\\epsilon Y_\\epsilon-X_\\epsilon u_\\epsilon^2-W_\\epsilon,$ where $Y_\\epsilon,W_\\epsilon$ are 2 convenient Wick powers also defined in the distribution sense, we also have $Y_\\epsilon(g)=\\int_\\mathbb{T^d} g (x)((X_\\epsilon (x))^2-c_\\epsilon)dx,Y_\\epsilon(g)=\\int_\\mathbb{T^d} g(x) ((X_\\epsilon (x))^3-3c_\\epsilon X_\\epsilon(x))dx,c_\\epsilon$ is a convenient real number.\n\nThe following have been bothering me: for initial condition $h,$ the solution $\\phi_\\epsilon$ should then verify $\\phi_\\epsilon = P_rh-\\int_0^rP_{r-q}(\\phi_\\epsilon^3-3c_\\epsilon\\phi_\\epsilon)dq+X_\\epsilon(r)$\n\nBUT given that $Y_\\epsilon(g)=\\int …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (r : ℝ), 0 ≤ r →\n    ∀ (h : (Space d → ℝ) → ℝ) (H : Space d → ℝ)\n      (u X : ℝ → Space d → ℝ) (c : ℝ → ℝ),\n      let φ := fun t x => u t x + X t x\n      let F := fun t x => wickCube (φ t x) (c t)\n      RepresentsHeatData r h H → Integrable (X r) →\n      IntegrableOn (fun z : ℝ × Space d => F z.1 z.2)\n        (Set.Ioc 0 r ×ˢ Set.univ) →\n      (∀ x, u r x = H x -\n        ∫ q in Set.Ioc 0 r,\n          heat (r - q) (fun y => splitCubic (u q y) (X q y) (c q)) x) →\n      (∀ x, φ r x = H x -\n        (∫ q in Set.Ioc 0 r, heat (r - q) (F q) x) + X r x) ∧\n      (∀ g : Space d → ℝ, SmoothTest g →\n        pairing (φ r) g = h (heat r g) -\n          (∫ q in Set.Ioc 0 r, pairing (F q) (heat (r - q) g)) +\n          pairing (X r) g)",
+  "solution": {
+    "problem_id": "mo-478744",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18248#proofs/mo-478744.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:24:33.413837+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:26:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-416857",
+  "title": "What is the set variable corresponding to a random variable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416857",
+  "module": "OMAStatements.S_mo_416857",
+  "file": "statements/mo-416857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I stumbled upon an interesting looking work by R. Yeung that shows an interesting relation between information and measure theory called A New Outlook on Shannon’s Information Measures. In this work the author frequently uses the notion of a \"set variable $\\tilde{X}$ corresponding to a random variable $X$\". I have never heard of such a notion.\n\nUnfortunately, for the author it seems to be common knowledge as he does not explain it. Even more frustrating, looking for such a notion only lead me to other articles by the same author and in none of them I found an explanation.\n\nDoes someone know what is meant by \"a set variable corresponding to a random variable\" or, even better, can point me to a reference where such a notion is explained?\n\nThank you very much in advance!",
+  "lean": "theorem main : ∀ (ι : Type*) [Fintype ι] [DecidableEq ι] (H : Finset ι → ℝ), H ∅ = 0 → ∃! w : {a : Finset ι // a.Nonempty} → ℝ, ∀ S : Finset ι, (∑ a with ¬ Disjoint a.val S, w a) = H S",
+  "solution": {
+    "problem_id": "mo-416857",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205210",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:55.010794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:27:09Z"
+}

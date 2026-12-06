@@ -1,0 +1,37 @@
+{
+  "id": "mo-458470",
+  "title": "Commutant of irrep of $S_n$ (over local field)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458470",
+  "module": "OMAStatements.S_mo_458470",
+  "file": "statements/mo-458470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field of characteristic zero and let $(V, \\rho)$ be a finite-dimensional representation over $k$ of the symmetric group $S_n$. I would like to understand the commutant $\\operatorname{End}_{S_n}(V),$ i.e. the $k$-algebra consisting of those endomorphisms of $V$ which commute with the action of $S_r$ on $V$ through $\\rho$.\n\nThe only non-trivial result I am aware of is when $V = k^n$ and $\\rho$ is the permutation representation. Then $\\operatorname{End}_{S_n}(V)$ is the partition algebra $\\mathcal P_1(n)$ by a form of Schur-Weyl duality. I'm not sure whether we have to assume that $k$ is algebraically closed here.\n\nWhat if, for example, $V = V_\\lambda$ is a Specht module associated to a partition $\\lambda$ of $n$? How can we describe the commutant? By Schur's lemma, it is a finite-dimensional division algebra over $k$ since $V_\\lambda$ is irreducible.\nI am most interested in the case when $k$ is a local field. In that case, the commutant is a cyclic division algebra over $k$.\n\nIn the above case, what is the dimension and what is the Hasse invariant of the commutant? What can we say when $V$ is an arbitrary finite-dimensional representation of $S_n$?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (n : ℕ), 2 ≤ n → (n : k) ≠ 0 →\n      (∀ M : Matrix (Fin n) (Fin n) k,\n        (∀ (σ : Equiv.Perm (Fin n)) (v : Fin n → k), M.mulVec (v ∘ σ) = (M.mulVec v) ∘ σ) ↔\n          ∃ a b : k, M.mulVec (fun _ => (1 : k)) = a • (fun _ => (1 : k)) ∧\n            ∀ v : Fin n → k, ∑ i, v i = 0 → M.mulVec v = b • v) ∧\n      ∀ a b : k, ∃ M : Matrix (Fin n) (Fin n) k,\n        (∀ (σ : Equiv.Perm (Fin n)) (v : Fin n → k), M.mulVec (v ∘ σ) = (M.mulVec v) ∘ σ) ∧\n          M.mulVec (fun _ => (1 : k)) = a • (fun _ => (1 : k)) ∧\n          ∀ v : Fin n → k, ∑ i, v i = 0 → M.mulVec v = b • v",
+  "solution": {
+    "problem_id": "mo-458470",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205208",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:56.410662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:26:59Z"
+}

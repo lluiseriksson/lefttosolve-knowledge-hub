@@ -1,0 +1,37 @@
+{
+  "id": "mo-402997",
+  "title": "Log-concavity of lattice-functions and convolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402997",
+  "module": "OMAStatements.S_mo_402997",
+  "file": "statements/mo-402997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was looking at the definition of log-concavity:\n\nA function $F:\\mathbb{R}^n\\rightarrow\\mathbb{R}$ is said log-concave\niff $F(x)\\geq 0\\forall x\\in\\mathbb{R}^n$ and\n$$F(x)^\\lambda F(y)^{1-\\lambda}\\leq F(\\lambda x+(1-\\lambda)y)$$ $\\forall\n> x,y\\in\\mathbb{R}^n$ and $\\lambda\\in[0,1]$.\n\nAnd, according to Brascamp-Lieb,\n\nIf $F$ is a log-concave function in $\\mathbb{R}^{m+n}$ and\n$F:(x,y)\\rightarrow F(x,y)$ for $x\\in\\mathbb{R}^m$ and\n$y\\in\\mathbb{R}^n$, then $G(x)=\\int\\limits_{\\mathbb{R}^n}F(x,y)dy$ is\na log-concave function in $\\mathbb{R}^m$. The convolution of two log-concave functions is log-concave.\n\nThis leads me to the following two questions:\n\n• Is there any definition of what would be the concavity of functions defined $\\mathbb{Z}^d\\rightarrow\\mathbb{R}$?\n\n• Is there a discrete analogous of the two theorems?\n\nWhen I say a discrete analogous I mean substitute $\\mathbb{R}^{n+m}$ by $\\mathbb{Z}^{n+m}$ and then, as a consequence state, that a discrete convolution of two log-concave functions is also log-concave.",
+  "lean": "theorem main : ∀ (d : ℕ) (F G : (Fin d → ℤ) → ℝ), (Function.support F).Finite →\n    (Function.support G).Finite → IsLogConcave F → IsLogConcave G → IsLogConcave (conv F G)",
+  "solution": {
+    "problem_id": "mo-402997",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88978",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:00:47.207714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:26:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-328722",
+  "title": "Solving Fredholm integral equation in Lp",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328722",
+  "module": "OMAStatements.S_mo_328722",
+  "file": "statements/mo-328722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a very simple integral equation\n$$\nf(x) - \\lambda \\int_a^be^{x-y}f(y)dy=1\n$$\nwhich is Fredholm of the 2nd kind, with separable kernel. It is needed to find the values of $\\lambda\\in\\mathbb R$, for which this equations has solutions in $L_p(a, b)$ with $1\\leq p\\leq \\infty$.\n\nMy attempt at solution is as follows: due to the separability of the kernel, we can write\n$$\nf(x) - \\lambda e^x\\underbrace{\\int_a^be^{-y}f(y)dy}_{\\equiv \\alpha}=1 \\quad \\Rightarrow\\quad f(x) = 1+\\alpha e^x,\n$$\n$$\n1+\\alpha e^x - \\lambda e^x\\int_a^be^{-y}\\left[1+\\alpha e^y\\right]dy=1,\n$$\n$$\n\\alpha = \\lambda \\int_a^be^{-y}\\left[1+\\alpha e^y\\right]dy = \\lambda\\left[(e^{-a}-e^{-b})+\\alpha(b-a)\\right],\n$$\nfrom where it follows that\n$$\n\\alpha = \\frac{\\lambda (e^{-a}-e^{-b})}{ \\lambda(a -b) +1}, \\quad \\lambda\\neq\\frac{1}{b-a}\n$$\nhence, $f(x)$ has the following form:\n$$\nf(x) = 1 + \\frac{\\lambda (e^{-a}-e^{-b})}{ \\lambda(a -b) +1} \\, e^{x}\n$$\n\nAnd after this step I'm stuck. It is needed to find the values of $\\lambda$ for which $f(x)\\in L_p(a,b)$, with $1\\leq p\\leq \\infty$. Since I'm not very good in functional analysis, the only thing that comes to my mind is to consider the definition of $L_p$-norm. But that …",
+  "lean": "theorem main : ∀ (a b lam : ℝ) (p : ENNReal), a < b → 1 ≤ p →\n    ((∃ f : ℝ → ℝ, MemLp f p (volume.restrict (Ioo a b)) ∧\n      ∀ᵐ x ∂(volume.restrict (Ioo a b)),\n        f x - lam * (∫ y in Ioo a b, Real.exp (x - y) * f y) = 1) ↔\n    lam ≠ 1 / (b - a))",
+  "solution": {
+    "problem_id": "mo-328722",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205209",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:55.087879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:27:07Z"
+}

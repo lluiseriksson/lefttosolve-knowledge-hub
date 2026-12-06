@@ -1,0 +1,36 @@
+{
+  "id": "mo-405725",
+  "title": "A question about non-archimedean binomial expansion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/405725",
+  "module": "OMAStatements.S_mo_405725",
+  "file": "statements/mo-405725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we work in the number field $\\mathbb Q(\\omega_{pq})$ with $\\omega_{pq}$ a $p q$th root of unity, where $p$, $q$ are distinct primes. Similarly $\\omega_{p}$ and $\\omega_{q}$ are $p$th and $q$th roots of unit respectively. Now we note the binomial expansion\n$$\n(1-(1-\\omega_{p}))^{\\frac{p}{q}}=1-\\frac{p}{q}(1-\\omega_{p})+ \\binom{p/q}2(1-\\omega_{p})^{2} + \\dotsb.\n$$\n\nBy simple analysis, we know it should converge in the non-archimedean topology to one of the $q$th roots of unity $\\omega_{q}^{k}$ at a certain place $\\beta$ over $1-\\omega_{p}$, or equivalently over $p$. Denote the limit by $s$. Again by simple analysis of the expansion of $s-1$, we know $s\\neq1$.\n\nSo we know $1, s, s^{2}, \\dotsc, s^{q-1}$ will go once through all the $q$th roots of unity while all of them belong to $1+\\pi\\mathbb Z_{\\beta}$ where $\\pi$ is a primal element of place $\\beta$. So $1+s+s^{2}+\\dotsb+s^{q-1}\\in q+\\pi\\mathbb Z_{\\beta}$, so $\\neq0$, which is a contradiction of the property of a $q$th root of unity.\n\nWhat is wrong in the above argument?",
+  "lean": "theorem main : ∀ (p q : ℕ) [Fact p.Prime], q.Prime → p ≠ q →\n    ∀ (K : Type) [NormedField K] [CompleteSpace K] [IsUltrametricDist K]\n      [NormedAlgebra ℚ_[p] K] [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K] [IsScalarTower ℤ_[p] ℚ_[p] K]\n      [IsCyclotomicExtension {p * q} ℚ_[p] K] (ζ : K), ζ ^ p = 1 →\n      ∃ x : ℤ_[p], (x : ℚ_[p]) = (p : ℚ_[p]) / q ∧\n        HasSum (fun k : ℕ => Ring.choose x k • (ζ - 1)^k) (1 : K)",
+  "solution": {
+    "problem_id": "mo-405725",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89075",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:09:31.527466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:26:49Z"
+}

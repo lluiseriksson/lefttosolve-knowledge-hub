@@ -1,0 +1,37 @@
+{
+  "id": "mo-239447",
+  "title": "Parametric surfaces in $\\mathbb{R}^4$ via quaternion multiplication of curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/239447",
+  "module": "OMAStatements.S_mo_239447",
+  "file": "statements/mo-239447.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239447.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, $\\mathbb{R}^4$ is identified with the quaternions $\\mathbb{H}$ via the map $$(a_1, a_2, a_3, a_4) \\mapsto a_1+ia_2+ja_3+ka_4,$$ \nwhere $1,i,j,k$ are the standard basis elements of the quaternion ring $\\mathbb{H}$.\n\nA curve $r(t)=(u(t), v(t), p(t), q(t)): \\mathbb{R}\\to\\mathbb{R}^4$ can then be regarded as an $\\mathbb{H}$-valued function $r(t)=u +i v + j p + kq$. Let $h(w)=a+ib+jc+kd$ be another curve, and assume that $u,v,p,q,a,b,c,d$ are real differentiable functions of class $C^{\\infty}$. \n\nConsider the parametric surfaces $S(t, w)=r(t)h(w)$, and $T(t,w)=h(w)r(t)$, where quaternion multiplication is implied. \nIf $E^S,F^S, G^S, E^T, F^T, G^T$ are the coefficients of the first fundamental forms of $S$ and $T$, respectively, then $E^S=E^T, G^S=G^T$, while $F^S \\ne F^T$ in general. If, however, $F^S=F^T$, then the surfaces $S(t,w)$ and $T(t,w)$ have the same Gaussian curvaure (wherever they are smooth) because they are (intrinsically) isometric.\n\nCONJECTURE: There exists an ambient isometry $L\\colon \\mathbb{R}^4 \\to \\mathbb{R}^4$ satisfying $L(S(t,w))=T(t,w)$ if and only if $F^S = F^T$, i.e., if and only if the surfaces $S$ and $T$ are isometric. \n\nThere are several …",
+  "lean": "theorem main :\n    ¬ (∀ r h : ℝ → Quaternion ℝ,\n      (∀ (i : Fin 4) (n : ℕ), ContDiff ℝ n (fun t : ℝ => coords (r t) i)) →\n      (∀ (i : Fin 4) (n : ℕ), ContDiff ℝ n (fun w : ℝ => coords (h w) i)) →\n      ((∃ L : EuclideanSpace ℝ (Fin 4) ≃ᵢ EuclideanSpace ℝ (Fin 4),\n          ∀ t w : ℝ, L (coords (r t * h w)) = coords (h w * r t)) ↔\n        (∀ t w : ℝ, mixed (fun x y => r x * h y) t w =\n          mixed (fun x y => h y * r x) t w)))",
+  "solution": {
+    "problem_id": "mo-239447",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89106",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:11:29.18593+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:26:47Z"
+}

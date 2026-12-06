@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.26802",
+  "title": "Homology of configuration spaces in positive characteristic via point-set constructions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.26802",
+  "module": "OMAStatements.S_arxiv_2606_26802",
+  "file": "statements/arxiv-2606.26802.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.26802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that this equivalence of chain complexes can be promoted to an equivalence of \\emph{twisted} $\\EE_\\infty$-coalgebras in right $\\EE_d$-modules, and we explain how this conjecture would imply the homotopy invariance of the $\\EE_d$-homotopy type of configuration spaces in positive characteristic via new ``twist'' and ``detwist'' functors.\n\nThe first goal of this paper is to provide concrete chain complexes computing the homology of (unordered) configuration spaces of manifolds in positive characteristic, lifting a theorem by Knudsen to the model category level. We make them fully explicit and provide a computer program to compute their homology. Our methods also allow us to construct several new spectral sequences converging to these homology groups. Finally, we conjecture that this equivalence of chain complexes can be promoted to an equivalence of \\emph{twisted} $\\EE_\\infty$-coalgebras in right $\\EE_d$-modules, and we explain how this conjecture would imply the homotopy invariance of the $\\EE_d$-homotopy type of configuration spaces in positive characteristic via new ``twist'' and ``detwist'' functors.",
+  "lean": "theorem main : ∀ {r d : ℕ} (u : Fin (r + d) → Fin r),\n    Function.Surjective u → Nondegenerate u →\n    ∃! σ : Equiv.Perm (Fin r), Planar (σ ∘ u) ∧ Nondegenerate (σ ∘ u)",
+  "solution": {
+    "problem_id": "arxiv-2606.26802",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205195",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:55.432503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:27:05Z"
+}

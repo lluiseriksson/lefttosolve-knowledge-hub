@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.06688",
+  "title": "Poisson K-stability and the semiclassical Yau--Tian--Donaldson correspondence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.06688",
+  "module": "OMAStatements.S_arxiv_2607_06688",
+  "file": "statements/arxiv-2607.06688.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.06688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we conjecture that Poisson K-polystability characterizes the existence of constant scalar curvature symplectic generalized Kähler structures with a sufficiently small Poisson tensor -- a natural extension of the Yau--Tian--Donaldson (YTD) conjecture.\n\nWe introduce a notion of K-polystability for compact Kähler holomorphic Poisson manifolds. On the one hand, this notion of stability is well-adapted to constructions of moduli spaces. For instance, when the underlying manifold is K-polystable with reductive reduced automorphism group, Poisson K-stability is equivalent to geometric invariant theoretic stability in the space of Poisson bivectors, but there also exist K-unstable varieties that become stable after incorporating a Poisson structure. On the other hand, the Poisson K-stability condition interacts well with generalized Käher metrics -- the background geometry of (2,2) supersymmetric string theory. In particular, we conjecture that Poisson K-polystability characterizes the existence of constant scalar curvature symplectic generalized Kähler structures with a sufficiently small Poisson tensor -- a natural extension of the Yau--Tian--Donaldson (YTD) conjecture. Our main result is a proof of the existence part of this ``semiclassical YTD conjecture'' for Poisson structures on Kähler--Einstein Fano manifolds, …",
+  "lean": "theorem main : ∀ {E K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] [NormedAddCommGroup K] [InnerProductSpace ℝ K]\n    [FiniteDimensional ℝ K]\n    (U : Set E) (_hU : IsOpen U) (J : E →L[ℝ] E)\n    (hJ : ∀ v, J (J v) = -v)\n    (ω : E → E →L[ℝ] (E →L[ℝ] ℝ))\n    (hω : ∀ x ∈ U, ∀ v, ω x v v = 0)\n    (_htame : ∀ x ∈ U, ∀ v ≠ 0, 0 < ω x v (J v))\n    (μ : E → K) (p : ℝ → E) (t : ℝ) (hp : p t ∈ U)\n    (df : E →L[ℝ] ℝ) (v : E)\n    (hd : HasFDerivAt (fun x => ‖μ x‖ ^ 2 / 2) df (p t))\n    (hdual : ω (p t) v = df) (hflow : HasDerivAt p (-(J v)) t),\n    HasDerivAt (fun s => ‖μ (p s)‖ ^ 2 / 2)\n      (-metricSq J (ω (p t) v) (ω (p t) (J v)) v) t",
+  "solution": {
+    "problem_id": "arxiv-2607.06688",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17582#proofs/arxiv-2607.06688.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T08:24:00.910739+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:26:45Z"
+}

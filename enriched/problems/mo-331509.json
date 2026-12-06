@@ -1,0 +1,37 @@
+{
+  "id": "mo-331509",
+  "title": "Projection of a function $f\\in L^1(\\Omega)$ onto a finite dimensional subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331509",
+  "module": "OMAStatements.S_mo_331509",
+  "file": "statements/mo-331509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\Omega \\subset \\Bbb R^n$ be a domain such that $|\\Omega|<\\infty$, $f\\in L^1(\\Omega)$. Let $Y= \\text{span}\\{g_1,\\dots, g_k\\}$.\n\n Is there a characterization of the set of projections of $f$ onto $Y$, i.e. the set $M$ of all $g\\in Y$ such that\n $$\n\\int_\\Omega |f(x) - g(x)|dx = \\inf_{h\\in Y} \\int_\\Omega |f(x) - h(x)|dx,\n$$\n or, equivalently, $M = \\text{argmin} \\{ \\int_\\Omega |f(x) - g(x)|dx : g \\in Y\\}$?\n\nSimilar problem in $L^2$ (minimizing $\\int_\\Omega |f(x) - g(x)|^2 dx$) is very easy to solve since we have inner product there. However, as $L^1$ norm is not strictly convex, our set $M$ need to contain a unique element in general.\n\nThe solution to the $1$-dimensional case $Y = \\text{span}\\{1\\}$ is well known, i.e. $g=c$ where $c\\in \\Bbb R$ is any median of $f$. Is there a complete treatment of this kind of problem anywhere?\n\nThank you in advance.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ],\n      ∀ (Y : Submodule ℝ (Lp ℝ 1 μ)) [FiniteDimensional ℝ Y],\n      ∀ (f g : Lp ℝ 1 μ), g ∈ Y →\n        ((∀ h ∈ Y, ‖f - g‖ ≤ ‖f - h‖) ↔\n          ∃ ℓ : Lp ℝ 1 μ →L[ℝ] ℝ,\n            ‖ℓ‖ ≤ 1 ∧ (∀ h ∈ Y, ℓ h = 0) ∧ ℓ (f - g) = ‖f - g‖)",
+  "solution": {
+    "problem_id": "mo-331509",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205187",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:55.535511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:27:03Z"
+}
