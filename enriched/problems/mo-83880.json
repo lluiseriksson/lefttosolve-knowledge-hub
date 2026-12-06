@@ -1,0 +1,37 @@
+{
+  "id": "mo-83880",
+  "title": "Rational integer solutions of a linear Diophantine equation of cyclotomic integers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/83880",
+  "module": "OMAStatements.S_mo_83880",
+  "file": "statements/mo-83880.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83880.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working with lattices in $\\mathbb{C}$, and I want to know whether a certain vector is an element of the lattice.\n\nIn particular, suppose my lattice vectors are $a$ and $b$ and I want to know whether $c$ (a Gaussian or Eisenstein integer) is in the lattice. The problem reduces to existence of rational integer solutions to the linear diophantine equation $ax+by=c$. Is there any known conditions to determine whether the Gaussian/Eisenstein integer solutions obtained (usual Bezout's) are rational integers?\n\nAny help will be appreciated. Thanks!",
+  "lean": "theorem main :\n    ∀ a b c : ℤ × ℤ, (∃ x y : ℤ, x • a + y • b = c) ↔ latticeTest a b c",
+  "solution": {
+    "problem_id": "mo-83880",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203532",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:29:47.29089+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-284976",
+  "title": "Is there an infinite product like this for $\\cos x$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284976",
+  "module": "OMAStatements.S_mo_284976",
+  "file": "statements/mo-284976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are infinite products of iterated square roots for $\\log x$ and $\\arccos x$ as functions of $x$. For example\n\n$$\\log x = \\frac{x - 1}{\\sqrt{x}\\sqrt{\\frac{1}{2} + \\frac{1}{2}\\left ( \\frac{1 + x}{2\\sqrt{2}} \\right )}\\sqrt{\\frac{1}{2} + \\frac{1}{2}\\sqrt{\\frac{1}{2} + \\frac{1}{2}\\left ( \\frac{1 + x}{2\\sqrt{2}} \\right )\\cdots}}} \\tag{1}$$\n\n$$\\frac{\\sqrt{1-x^2}}{\\arccos x} = \\frac{\\sqrt{2+2x}}{2}\\frac{\\sqrt{2+\\sqrt{2+2x}}}{2}\\frac{\\sqrt{2+\\sqrt{2+\\sqrt{2+2x}}}}{2}\\cdots\\tag{2}$$\n\nKeeping this in mind, I wonder if there is an infinite product of square roots, similar to those products above, for $\\cos x$, as a function of $x$. \n\nAre the identities $(1)$ and $(2)$ helpful in obtaining a similar product for $ \\cos x $? If not, is there any infinite product with square roots, which can be derived in some way, or is there some demonstration that such a product can not exist?\n\nReferences:\n\nAn infinite product of nested radicals for from\nthe Archimedean algorithm log x\n\nThomas J. Osler, Walter Jacob and Ryo Nishimura.",
+  "lean": "theorem main : ∀ x : ℝ,\n    Tendsto\n      (fun n : ℕ => (-1 : ℝ) ^ ⌊(x + Real.pi / 2) / Real.pi⌋ *\n        ∏ k ∈ Finset.range n, (Real.sqrt (1 + (Real.sin x ^ 2) ^ (2 ^ k : ℕ)))⁻¹)\n      atTop (𝓝 (Real.cos x))",
+  "solution": {
+    "problem_id": "mo-284976",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203605",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:24.718781+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:48Z"
+}

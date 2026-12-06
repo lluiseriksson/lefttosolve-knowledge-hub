@@ -1,0 +1,36 @@
+{
+  "id": "mo-387137",
+  "title": "Is there a nice way to define discrete enriched categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387137",
+  "module": "OMAStatements.S_mo_387137",
+  "file": "statements/mo-387137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the setting of classical category theory, one defines the discrete category associated to a set $X$ as the category $X_\\mathsf{disc}$ having the elements of $X$ as its objects and only identities as morphisms. This extends to a functor $\\mathsf{disc}\\colon\\mathsf{Sets}\\longrightarrow\\mathsf{Cats}$, sitting in a quadruple adjunction\n$$\n\\pi_0\\dashv\\mathsf{disc}\\dashv\\mathrm{Obj}\\dashv\\mathsf{indisc}\\colon\\mathsf{Cats}\\overset{\\rightleftarrows}{\\rightleftarrows}\\mathsf{Sets}.\n$$\n\nPassing now to $\\mathcal{V}$-categories, is there a nice way to associate a “discrete $\\mathcal{V}$-category” to an object of $\\mathcal{V}$?",
+  "lean": "theorem main :\n    ∀ (V : Type*) [Category V] [MonoidalCategory V] [HasInitial V],\n      (∀ X : V, IsInitial ((⊥_ V) ⊗ X)) →\n      (∀ X : V, IsInitial (X ⊗ (⊥_ V))) →\n      ∀ S : Type*,\n        ∃ C : EnrichedCategory V S,\n          (∀ x, C.Hom x x = 𝟙_ V) ∧\n          (∀ x y, x ≠ y → C.Hom x y = ⊥_ V)",
+  "solution": {
+    "problem_id": "mo-387137",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203604",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:24.40898+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:50Z"
+}

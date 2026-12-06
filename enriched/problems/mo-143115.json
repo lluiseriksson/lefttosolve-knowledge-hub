@@ -1,0 +1,37 @@
+{
+  "id": "mo-143115",
+  "title": "Concentration inequality for function of independent Bernoulli r.v.'s (related to random graph)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143115",
+  "module": "OMAStatements.S_mo_143115",
+  "file": "statements/mo-143115.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143115.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a random undirected graph on a set of $n$ nodes, say $\\{1,2,\\ldots,n\\}$, such that the probability of edge between nodes $i$ and $j$ is $p_{ij}$ (we may assume $p_{ij}=o(1)$ for all $i,j$, i.e., $p_{ij}\\rightarrow 0$ as $n\\rightarrow \\infty$, if it makes things simpler). We define Bernoulli r.v. $X_{ij}$ such that $X_{ij}=1$ iff edge $(i,j)$ exists. We also assume that $X_{ij}$'s are independent r.v.'s (so the existence of edges are independent events). \n\nWe consider a random instance of the graph and define $Z_d=$ number of nodes that are reachable from node 1 via paths of length at most $d$ (we can assume $d=O(\\log n)$). Then \n\n$$Z_d \\leq H_d = \\sum_{i\\neq 1}X_{1i}+\\sum_{i,j\\neq 1}X_{1i}X_{ij}+\\sum_{i,j,k\\neq 1}X_{1i}X_{ij}X_{jk}+\\ldots\\text{ (till $d$ levels).}$$\n\nI wanted to know if it is possible to get a concentration inequality for $Z_d$, like\n\n$$P(Z_d>cE[H_d]\\log n)\\leq P(H_d>cE[H_d]\\log n)\\leq c'n^{-1},$$\n\nwhere $c,c'$ are constants? ($\\exp(-c''n)$ in place of $c'n^{-1}$ would be desirable) \n\n(whether $P(H_d>cE[H_d]\\log n)\\leq c'n^{-1}$ is possible or not is the concentration inequality for function of independent Bernoulli r.v.'s that I am interested in)",
+  "lean": "theorem main :\n    ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧\n      ∀ (n : ℕ), 3 ≤ n →\n        ∀ (d : ℕ), 1 ≤ d → (d : ℝ) ≤ Real.log (n : ℝ) →\n          ∀ (Ω : Type) [Fintype Ω] [DecidableEq Ω]\n            (weights : Ω → ℝ) (G : Ω → Edge n → Bool)\n            (p : Edge n → ℝ),\n            IsIndependentBernoulliLaw Ω weights G p →\n              TailHd Ω weights G d c ≤ c' / (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-143115",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203588",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:20Z"
+}

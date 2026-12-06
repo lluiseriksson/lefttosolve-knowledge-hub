@@ -1,0 +1,37 @@
+{
+  "id": "mo-76657",
+  "title": "A fast way to test whether a partial function can be extended to a chirotope of rank 3 ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/76657",
+  "module": "OMAStatements.S_mo_76657",
+  "file": "statements/mo-76657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nWhat is a fast way to test whether a partial function can be extended to a chirotope of rank 3 ? That is: I have a domain\n\n$E = \\{1,...,n\\}$\n\nand a partial function\n\n$f: E^3 \\to \\{-1, 0, 1\\}$\n\nand want to check, whether $f$ can be extended to a total function on $E^3$ so that for every $k \\in E$ and every $a, b, c, d \\in E\\setminus \\{k\\}$ the set\n\n$\\{f(k,a,b) \\cdot f(k,c,d), -f(k,a,c) \\cdot f(k,b,d), f(k,a,d) \\cdot f(k,b,c)\\}$\n\neither contains $\\{-1,1\\}$ or it equals $\\{0\\}$.\n\nMotivation: I am studying qualitative spatial relation algebras, especially the Flip Flop (aka LeftRight) Calculus, which describes the position of a point C in the plane with respect to two points A and B using the relations »left«, »right«, »front«, »back«, »inside«, »start« (where C=A), »end« (where C=B) and two special relations »dou« (where A=B≠C) and »tri« (where A=B=C). Given a set of points and relations between some of those points, i want to find out, whether that configuration is realizable.\n\nOnly considering »left«, »right« and »inline« (which subsumes the relations »back«, »front« and »inside«; the remaining relations are not considered) a set of such constraints is equivalent to a …",
+  "lean": "theorem main : ∀ (n : Nat) (rank : Bool) (f : Triple n → Option Sign),\n    (∃ B, sat rank f B) ↔ ∃ g, extension rank f g",
+  "solution": {
+    "problem_id": "mo-76657",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203541",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:29:47.874012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:46:17Z"
+}

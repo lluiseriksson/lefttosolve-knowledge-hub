@@ -1,0 +1,36 @@
+{
+  "id": "mo-381136",
+  "title": "Calculation of the mean curvature under a normal perturbation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381136",
+  "module": "OMAStatements.S_mo_381136",
+  "file": "statements/mo-381136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X: M^n \\to N^{n+1}$ be a Riemannian immersion. Write $g, A, \\nu, H$ for the first fundamental form, second fundamental form, Gauss map and mean curvature of $X$ respectively. Consider the normal pertubation $X_u: M \\to N$ define by $X_u := X + u\\nu$, where $u$ is smooth. For small enough $u$, we have that $X_u$ is an immersion.\n\nIn the special case where the dimension of the hypersurface is $n=2$ and the ambient manifold is Euclidean $N = \\mathbb{R}^{n+1}$, Nicolaos Kapouleas gives a calculation of the quadratic and higher order terms mean curvature of $X_u$ in 'Complete Constant Mean Curvature Surfaces in Euclidean Three-Space', Appendix C.\n\nIs there a reference or calculation of the mean curvature of $X_u$ (or its linear/quadratic terms) in the more general cases of when the dimension $n$ is not equal to $2$ and/or when the ambient manifold $N$ is not Euclidean?",
+  "lean": "theorem main : ∀ (n : ℕ) (r : ℝ), 0 < r →\n    HasDerivAt (fun u : ℝ => (n : ℝ)/(r+u)) (-(n : ℝ)/r^2) 0 ∧\n    (∀ u : ℝ, r+u ≠ 0 →\n      (n : ℝ)/(r+u) - (n : ℝ)/r + ((n : ℝ)/r^2)*u =\n        (n : ℝ)*u^2/(r^2*(r+u)))",
+  "solution": {
+    "problem_id": "mo-381136",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203613",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:24.030376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:51Z"
+}

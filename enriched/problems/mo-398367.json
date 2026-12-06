@@ -1,0 +1,36 @@
+{
+  "id": "mo-398367",
+  "title": "Almost Lipschitz embedding of compact metric measure spaces into Euclidean spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/398367",
+  "module": "OMAStatements.S_mo_398367",
+  "file": "statements/mo-398367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d)$ be a compact metric space, $m$ be a metric outer-measure on $X$. Are there 'mild conditions' on $X$ ensuring the existence of a positive integer $N\\geq 3$ such that there exist $x_1,\\dots,x_N\\in X$ satisfying\n$$\nm\\big(\\big\\{\nx\\in X:\\, \\exists x_0\\in X-\\{x\\}\\; (\\forall i=1,\\dots,N)\\quad d(x,x_i)=d(x_0,x_i)\n\\big\\}\\big)=0.\n$$\nIn other words, the Kuraotwski-esque map $X\\ni x\\mapsto (d(x,x_n))_{n=1}^N\\in \\mathbb{R}^N$ is injective outside a set of metric outer-measure $0$.\n\nNote: If $N$ were to be infinite, then the above embedding is the usual embedding of $X$ into the Hilbert cube $[0,1]^{\\omega}$, which is known to be an isometry. So I would expect that, the set of 'bad points' asymptotically vanishes.",
+  "lean": "theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (X : Set E) (hX : IsCompact X) (x₀ : X)\n    [FiniteDimensional ℝ (Submodule.span ℝ (Set.range fun x : X => x.1 - x₀.1))]\n    (m : MeasureTheory.OuterMeasure X) (hm : m.IsMetric),\n    ∃ (N : ℕ) (_ : 3 ≤ N) (p : Fin N → X),\n      m {x | ∃ y : X, y ≠ x ∧ ∀ i, dist x (p i) = dist y (p i)} = 0",
+  "solution": {
+    "problem_id": "mo-398367",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203512",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:29:47.483517+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:36Z"
+}

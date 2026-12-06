@@ -1,0 +1,37 @@
+{
+  "id": "mo-512249",
+  "title": "Bi-Lipschitz copy of positive measure rectangle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512249",
+  "module": "OMAStatements.S_mo_512249",
+  "file": "statements/mo-512249.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a compact subset of $\\mathbb{R}^2$ with positive (2-dimensional) Lebesgue measure. Is it true that $K$ contains a bi-Lipschitz copy of a set of the form $A\\times B$, where $A$ and $B$ are positive (1-dimensional) Lebesgue measure subsets of $\\mathbb{R}$? If the answer is no, is there a known counterexample?\n\nIf we just ask that $K$ contains such a set $A\\times B$, then the answer is known to be no, and relatively simple counterexamples exist: A rotation of $C\\times C$, where $C\\subset \\mathbb{R}$ is a Smith-Cantor-Volterra set, is a counterexample.",
+  "lean": "theorem main :\n    ∀ K : Set (ℝ × ℝ), IsCompact K → 0 < volume K →\n      ∃ A B : Set ℝ, IsCompact A ∧ IsCompact B ∧ 0 < volume A ∧ 0 < volume B ∧\n        ∃ (f : {x : ℝ × ℝ // x ∈ A ×ˢ B} → (ℝ × ℝ)) (L : NNReal),\n          Set.range f ⊆ K ∧ LipschitzWith L f ∧ AntilipschitzWith L f",
+  "solution": {
+    "problem_id": "mo-512249",
+    "handle": "JJYYY-JJY",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203576",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:24.257049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-437064",
+  "title": "Convolution between normal distribution and the maximum over $m$ Gaussian draws",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437064",
+  "module": "OMAStatements.S_mo_437064",
+  "file": "statements/mo-437064.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437064.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\erf{erf}$\nLet's consider the Gaussian distribution $P_X(x)= \\frac{1}{\\sqrt{2 \\pi \\sigma^2}} e^{- \\frac{x^2}{2 \\sigma^2}}$. Now consider the random variable $W \\equiv \\max \\{ X_1, \\dots , X_m \\}$, where $X_i \\sim P_X(x)$. So $w$ indicates the maximum over $m$ i.i.d. Gaussian draws; we call $P_W(w)$ the corresponding distribution. $P_W(w)$ can be easily calculated from the formula $P_Y(y)=mP_X(y)F_X(y)^{m-1}$, where $F_X(y)$ is the c.d.f. of $P_X(x)$. We get:\n\n$$P_Y(y)= m \\frac{1}{\\sqrt{2 \\pi \\sigma^2}} e^{- \\frac{y^2}{2 \\sigma^2}} \\left(\\frac{1}{2} \\left( 1 + \\erf \\left( \\frac{y}{\\sqrt{2} \\sigma}\\right) \\right) \\right)^{m -1}$$\n\nI'm interested in the convolution between $P_X(x)$ and $P_W(w)$, i.e.:\n\n$$I(\\Delta) = \\int_{-\\infty}^\\infty P_X(x') P_W(x'+ \\Delta) \\, dx'$$\n\nIs it possible to get an analytical closed form or even an approximated solution for $I(\\Delta)$?",
+  "lean": "theorem main : ∀ (v : ℝ≥0), v ≠ 0 → ∀ (r : ℕ) (d : ℝ),\n    let ν := gaussianReal (-d / 2) (v / 2)\n    let C := (r + 1 : ℕ) * gaussianPDF 0 (2 * v) d\n    let f := fun x => cdf v (x + d) ^ r\n    convolution v r d = C * (∫⁻ x, f x ∂ν) ∧\n    ∀ S : Set ℝ, MeasurableSet S →\n      C * (∫⁻ x in S, f x ∂ν) ≤ convolution v r d ∧\n      convolution v r d ≤ C * (∫⁻ x in S, f x ∂ν) + C * ν Sᶜ",
+  "solution": {
+    "problem_id": "mo-437064",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203528",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:29:48.071291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:46:14Z"
+}

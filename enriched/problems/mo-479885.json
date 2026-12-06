@@ -1,0 +1,37 @@
+{
+  "id": "mo-479885",
+  "title": "Decide if a group is abelian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479885",
+  "module": "OMAStatements.S_mo_479885",
+  "file": "statements/mo-479885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G = \\langle X: R\\rangle$ be a finitely presented group. The following problem seems very natural to me, yet I cannot find any reference for it: Decide if $G$ is abelian or not.\n\nWith a reduction to the word problem one can show that this is undecidable. However, I would be interested in more details about this.\n\nDoes anyone know literature where this problem has been addressed? If not, then why is there so little mention of it?",
+  "lean": "theorem main : ∀ (X : Type*) [Finite X] (R : Finset (FreeGroup X)),\n  (∀ a b : PresentedGroup (extendedRelators R), a * b = b * a) ↔\n  Subsingleton (PresentedGroup (R : Set (FreeGroup X)))",
+  "solution": {
+    "problem_id": "mo-479885",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203582",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:23.920291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:53Z"
+}

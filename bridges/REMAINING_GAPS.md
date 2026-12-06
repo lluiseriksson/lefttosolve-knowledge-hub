@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T04:34:55Z` (Cycle #271).
+Updated `2026-12-06T04:47:08Z` (Cycle #272).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,33 +67,33 @@ Updated `2026-12-06T04:34:55Z` (Cycle #271).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `189` steps solved in last 24h (`3925` total solved steps)
-- **`Erdos396.erdos_396`**: `81` steps solved in last 24h (`996` total solved steps)
+- **`Erdos1052.erdos_1052`**: `189` steps solved in last 24h (`3926` total solved steps)
+- **`Erdos396.erdos_396`**: `79` steps solved in last 24h (`996` total solved steps)
 - **`Erdos101.erdos_101`**: `55` steps solved in last 24h (`1232` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `50` steps solved in last 24h (`1006` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `28` steps solved in last 24h (`332` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `18` steps solved in last 24h (`129` total solved steps)
-- **`arxiv-2608.04760`**: `16` steps solved in last 24h (`16` total solved steps)
+- **`arxiv-2608.04760`**: `23` steps solved in last 24h (`23` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `17` steps solved in last 24h (`129` total solved steps)
+- **`Erdos107.erdos_107`**: `10` steps solved in last 24h (`20` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `10` steps solved in last 24h (`45` total solved steps)
 - **`Green14.W_3_19`**: `10` steps solved in last 24h (`10` total solved steps)
-- **`Erdos107.erdos_107`**: `9` steps solved in last 24h (`19` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `8` steps solved in last 24h (`132` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `7` steps solved in last 24h (`75` total solved steps)
 - **`riemannZeta.distinct_prop_lt`**: `7` steps solved in last 24h (`16` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `6` steps solved in last 24h (`58` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `6` steps solved in last 24h (`45` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `5` steps solved in last 24h (`43` total solved steps)
-- **`ChowlaLiouvilleConjecture.chowla_liouville_conjecture`**: `4` steps solved in last 24h (`5` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `5` steps solved in last 24h (`58` total solved steps)
+- **`Erdos19.erdos_19`**: `4` steps solved in last 24h (`14` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `4` steps solved in last 24h (`18` total solved steps)
 - **`OeisA232616.conjecture_3`**: `4` steps solved in last 24h (`5` total solved steps)
 - **`Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound`**: `4` steps solved in last 24h (`13` total solved steps)
 - **`erdos-558`**: `4` steps solved in last 24h (`5` total solved steps)
-- **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`Erdos19.erdos_19`**: `3` steps solved in last 24h (`11` total solved steps)
 - **`Erdos151.erdos_151.variants.cliqueFree_four`**: `3` steps solved in last 24h (`50` total solved steps)
 - **`Erdos1160.erdos_1160`**: `3` steps solved in last 24h (`6` total solved steps)
 - **`mse-5049175`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`TotalColoringConjecture.total_coloring_conjecture`**: `3` steps solved in last 24h (`4` total solved steps)
-- **`Erdos23.erdos_23.variants.n5`**: `3` steps solved in last 24h (`20` total solved steps)
 - **`ERH.extended_riemann_hypothesis`**: `3` steps solved in last 24h (`36` total solved steps)
 - **`Erdos1191.erdos_1191.parts.i`**: `3` steps solved in last 24h (`7` total solved steps)
 - **`InvariantSubspaceProblem.Invariant_subspace_problem`**: `3` steps solved in last 24h (`4` total solved steps)
+- **`mo-306499`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`TwinPrimes.twin_primes`**: `3` steps solved in last 24h (`4` total solved steps)

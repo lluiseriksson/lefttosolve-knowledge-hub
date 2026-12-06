@@ -1,0 +1,37 @@
+{
+  "id": "mo-328734",
+  "title": "A differential operator analogy of certain fact in real analysis of smooth functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/328734",
+  "module": "OMAStatements.S_mo_328734",
+  "file": "statements/mo-328734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E\\to M$ be a smooth vector bundle over a smooth manifold $M$.\n\nLet $D$ be a differential operator defined on the space $\\Gamma(E)$ of smooth sections of $E$. We fix a section $s\\in \\Gamma(E)$.\n\nAssume that for every $x\\in M$ there exist a natural number $n$ such that $D^n(s)(x)=0$.\n\nDoes this imply that $D^k(s)=0$, for some $k\\in \\mathbb{N}$?\n\nIf the answer is \"No\", what about if we assume that $D$ is an elliptic operator and $M$ is a compact manifold?\n\nThe motivation for this question is the following fact which I learned from the book of \"R.P.Boas:A primer of real functions\".\n\nhttps://www.jstor.org/stable/10.4169/j.ctt5hh8x5\n\nFact: Assume that $f:\\mathbb{R} \\to \\mathbb{R}$ is a smooth function with the property that for every $x\\in \\mathbb{R}$ there exist a natural number $n$ with $f^{(n)}(x)=0$.Then $f$ is a polynomial.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (V : E → E) (s : E → ℝ),\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) V → ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) s →\n      (∀ x : E, ∃ n : ℕ, ((lieD V)^[n] s) x = 0) →\n      ∃ k : ℕ, ∀ x : E, ((lieD V)^[k] s) x = 0",
+  "solution": {
+    "problem_id": "mo-328734",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203595",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:24.065365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:24Z"
+}

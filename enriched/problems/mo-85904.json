@@ -1,0 +1,36 @@
+{
+  "id": "mo-85904",
+  "title": "ODE with non-continuous right hand side",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/85904",
+  "module": "OMAStatements.S_mo_85904",
+  "file": "statements/mo-85904.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My brother asked me a question which I didn't know the answer to.\n\nAre there theorems about existence, uniqueness and stability of solutions of ODEs of the followin type\n\n$$\n\\frac{d^2 y}{dt^2} = f(t,y,\\frac{dy}{dt})H(g(y)), \n$$\n\nwhere $f$ and $g$ are Lipschitz functions and $H$ is the Heaviside function?\n\nIf there are no general theorems that could apply, how does one analyze these problems for given $f,g$?",
+  "lean": "theorem main :\n    ∀ (atZero : ℝ), 0 ≤ atZero → atZero ≤ 1 →\n      ∀ (f : ℝ × ℝ × ℝ → ℝ) (g : ℝ → ℝ),\n        (∃ K, LipschitzWith K f) → (∃ K, LipschitzWith K g) →\n        ∀ t₀ y₀ v₀ : ℝ, ∃ (s : Set ℝ) (y : ℝ → ℝ),\n          IsOpen s ∧ t₀ ∈ s ∧ y t₀ = y₀ ∧ deriv y t₀ = v₀ ∧\n            classicalSolution f g y atZero s",
+  "solution": {
+    "problem_id": "mo-85904",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203552",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:29:48.374437+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:46:12Z"
+}

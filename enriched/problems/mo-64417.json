@@ -1,0 +1,36 @@
+{
+  "id": "mo-64417",
+  "title": "Field of Values and Eigenvalues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/64417",
+  "module": "OMAStatements.S_mo_64417",
+  "file": "statements/mo-64417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an $n \\times n$ matrix. Define the field of values of $A$, denoted $W(A)$, as \n\n$ W(A) := \\{c \\in \\mathbb{C} : \\exists x \\in \\mathbb{C}^n, \\|x\\|_2 = 1, x^H Ax = c \\} $\n\nThe question is, suppose one knows the spectra and singular values of $A$, are there any nontrivial bounds for the distance between an eigenvalue $\\lambda$ and the edge of the field of values $\\partial W(A)$?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Space n →L[ℂ] Space n) (eigenvalue : ℂ),\n    (∃ x : Space n, x ≠ 0 ∧ A x = eigenvalue • x) →\n    Metric.infDist eigenvalue (frontier (numericalRange A)) ≤ ‖A‖ - ‖eigenvalue‖",
+  "solution": {
+    "problem_id": "mo-64417",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203566",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:29:47.184569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:38Z"
+}

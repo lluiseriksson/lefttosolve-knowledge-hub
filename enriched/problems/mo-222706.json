@@ -1,0 +1,36 @@
+{
+  "id": "mo-222706",
+  "title": "Rings all of whose torsion modules are cyclic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/222706",
+  "module": "OMAStatements.S_mo_222706",
+  "file": "statements/mo-222706.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222706.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us call a (possibly non-commutative) ring $R$ \"very good\" if every finitely generated torsion left $R$-module is cyclic. Here is an example of such a ring: \n\nLet $k=\\mathbb{C}((t))$ and let $R=k[\\partial]$ denote the ring of differential polynomials. The addition in this ring is defined as usual, but the multiplication is adjusted by the rule \n$$ \\partial a = a\\partial + \\frac{d}{dt} a,\\quad \\quad \\forall a\\in k.$$\n\nThen it is known that every finitely generated $R$-module is a direct sum of a free module together with a cyclic module. In other words, every finitely generated torsion left $R$-module is cyclic. This fact is known as the cyclic vector theorem and has important consequences for the study of linear differential equations. \n\nQuestion 1: What other examples of \"very good\" rings are known? \n\nQuestion 2: Is there a general abstract property we can put on a ring which guarantees that it is \"very good\"? \n\nIn regards to Question 2, it helps to have the following fact in mind: if we require $R$ to be a PID, then every finitely generated module over $R$ will be a direct sum of cyclic modules. But $\\mathbb{Z}$ is an example of a PID which is not \"very good\"! …",
+  "lean": "theorem main : ∀ (R : Type u) [Ring R],\n    (AllFiniteCyclic R ↔\n      ∃ (p : R →ₗ[R] R × R) (s : R × R →ₗ[R] R), p.comp s = LinearMap.id) ∧\n    (AllFiniteCyclic R ↔ AllFiniteCyclic Rᵐᵒᵖ)",
+  "solution": {
+    "problem_id": "mo-222706",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203629",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:25.795356+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:40Z"
+}

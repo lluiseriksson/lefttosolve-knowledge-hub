@@ -1,0 +1,37 @@
+{
+  "id": "mo-187065",
+  "title": "What does this number tell me about a convex lattice polygon?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/187065",
+  "module": "OMAStatements.S_mo_187065",
+  "file": "statements/mo-187065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT: I realized I'd tricked myself by working with a too special case of $f$, the question is now updated (boundary lattice points replaced vertices).\n\nSuppose I have a convex lattice polygon $P$, and let $i$ be the number of internal lattice points of $P$, and $v$ be the number of vertices boundary lattice points of $P$. Taking this $P$ as input to [some stuff I do]*, I get the number\n\n$i^2+(3+2v)i-1$\n\nout. What, if anything, does this number tell me about $P$? I would love if it were something along the lines of Pick's formula (which from the number of internal lattice points and boundary lattice points gives the Euclidean area of the polygon), but really any insight is appreciated. \n\nDoes this look at all familiar to anyone?\n\n(Addendum: I would actually be interested in anything else we can derive from knowing the numbers $i$ and $v$ here, not necessarily just the particular number here.)\n\n*Background: The \"some stuff I do\" is to compute a minimal Fuchsian operator $L\\in \\mathbb{C}[t,\\nabla]$ that kills the period integral $\\int_{|x|=|y|=\\epsilon} \\frac{dx dy}{(1-tf)xy}$ where $f$ is a Laurent polynomial with Newton polygon $P$; the mysterious number shows up as the degree $d$ …",
+  "lean": "theorem main :\n    (∀ P, IsLatticePolygon P →\n      (invariant P = -1 ↔ i P = 0) ∧\n      (i P : ℤ)^2 + 3 * (i P : ℤ) ≤ invariant P + 1) ∧\n    (∀ N : ℕ, ∃ P, IsLatticePolygon P ∧ invariant P = -1 ∧\n      N ≤ v P ∧ (N : ENNReal) ≤ MeasureTheory.volume P)",
+  "solution": {
+    "problem_id": "mo-187065",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203610",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:46:00Z"
+}

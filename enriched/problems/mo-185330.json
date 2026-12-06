@@ -1,0 +1,36 @@
+{
+  "id": "mo-185330",
+  "title": "Behavior of elementary symmetric polynomials near zero sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/185330",
+  "module": "OMAStatements.S_mo_185330",
+  "file": "statements/mo-185330.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185330.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is straightforward to show (see Characterizing intersection of zero sets of elementary symmetric polynomials on R^n) that the set of points $\\Lambda_{k}$ in $x \\in \\mathbb{R}^{n}$ with $\\sigma_{k}(x) = 0 = \\sigma_{k+1}(x)$, where $\\sigma_{k}(x)$ denotes the $k$-th elementary symmetric function of the coordinates of $x$, is given by exactly the points with $n-k+1$ coordinates equal to zero. In some sense, this says that $\\Lambda_{k}$ is \"trivial\" in the sense that $\\sigma_{k}$ and $\\sigma_{k+1}$ are both zero if and only every single term in both $\\sigma_{k}$ and $\\sigma_{k+1}$ vanish (i.e. each term includes a zero coordinate).\n\nI am trying to determine if this is \"approximately true\"--that is, if $|\\sigma_{k}|, |\\sigma_{k+1}|$ are both sufficiently small, are we reasonably close to $\\Lambda_{k}$? How close? More precisely,\n\n Can we (explicitly) find a function $f(\\epsilon_{1},\\epsilon_{2})$ so that for any point $x \\in \\mathbb{S}^n \\subset \\mathbb{R}^{n}$ with $|\\sigma_{k}(x)| < \\epsilon_{1}$, $|\\sigma_{k+1}(x)| < \\epsilon_{2}$, some $n-k+1$ coordinates of $x$ are bounded in absolute value by $f(\\epsilon_{1},\\epsilon_{2})$?\n\nNote that I restrict to $\\mathbb{S}^{n}$ to prevent …",
+  "lean": "theorem main : ∀ n : ℕ, n ≤ 4 → ∀ k : ℕ, 1 ≤ k → k + 1 ≤ n → ∀ x : Fin n → ℝ,\n    (sigma n k x = 0 ∧ sigma n (k + 1) x = 0 ↔ n - k + 1 ≤ zeros n x)",
+  "solution": {
+    "problem_id": "mo-185330",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203612",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:46:02Z"
+}

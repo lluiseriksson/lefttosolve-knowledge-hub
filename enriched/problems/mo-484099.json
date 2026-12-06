@@ -1,0 +1,36 @@
+{
+  "id": "mo-484099",
+  "title": "Order of $\\mathbb{E}[ \\max_i |x_i + z_i| - \\max_i |z_i|]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/484099",
+  "module": "OMAStatements.S_mo_484099",
+  "file": "statements/mo-484099.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484099.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $z_1, \\dots, z_n$ be iid standard Normal, and let $x \\in \\mathbb{R}^n$. Put $\\|u\\|_\\infty = \\max_i |u_i|$.\n\nDefine\n$$\nF(x) = \\mathbb{E}\\Big[\\|x + z\\|_\\infty - \\|z\\|_\\infty\\Big]\n$$\nIf $\\|x\\|_\\infty \\geq 2 \\mathbb{E} \\|z\\|_\\infty = \\Theta(\\sqrt{\\log n})$, then we clearly have $F(x) = \\Theta(\\|x\\|_\\infty)$. In fact, we easily see:\n$$\n\\frac{1}{2}\\|x\\|_\\infty \\leq F(x) \\leq \\|x\\|_\\infty \\quad \\mbox{if} \\quad \\|x\\|_\\infty \\geq 2 \\mathbb{E} \\|z\\|_\\infty.\n$$\nThus, the question is now what happens when $\\|x\\|_\\infty \\ll \\mathbb{E} \\|z\\|_\\infty$. In this case, can one develop a sharp, up to multiplicative constants independent of dimension, approximation to $F(x)$?",
+  "lean": "theorem main : ∀ n : ℕ, ∀ x : Fin n → ℝ, 2 * (∫ z, ‖z‖ ∂(gauss n)) ≤ ‖x‖ →\n    ‖x‖ / 2 ≤ F n x ∧ F n x ≤ ‖x‖",
+  "solution": {
+    "problem_id": "mo-484099",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203600",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T04:33:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T04:45:58Z"
+}
