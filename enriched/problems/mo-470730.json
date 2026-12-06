@@ -1,0 +1,36 @@
+{
+  "id": "mo-470730",
+  "title": "How does the first hitting time depend on the drift of drifted Brownian motion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470730",
+  "module": "OMAStatements.S_mo_470730",
+  "file": "statements/mo-470730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W$ be a standard Brownian motion, and $a,b:\\mathbb R_+\\times \\mathbb R\\to\\mathbb R$ be Lipschitz. Consider the stochastic differential equations:\n\n$$X_t=1+\\int_0^ta(s,X_s)ds + W_t,\\quad\\quad Y_t=1+\\int_0^tb(s,Y_s)ds + W_t.$$\n\nFix some $T>0$ and set $\\epsilon:=\\|a-b\\|:=\\sup_{(t,x)\\in [0,T]\\times \\mathbb R} |a(t,x)-b(t,x)|$. Denote by $\\tau,\\sigma$ the first hitting times of $X,Y$ at zero. What is the related literature for the estimation\n\n$$\\mathbb P[\\tau\\le t<\\sigma]\\le k(\\epsilon),\\quad \\forall t\\in [0,T]?$$\n\nHere $k: \\mathbb R_+ \\to [0,1]$ is some continuous function vanishing at zero, e.g. $k(\\epsilon)=C\\epsilon^\\alpha$ for some $C>0$ and $\\alpha\\in (0,1]$.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (W : ℝ≥0 → Ω → ℝ) (hW : IsPreBrownianReal W μ) (hMeas : ∀ s, Measurable (W s))\n    (t : ℝ≥0) (ε L x₀ : ℝ) (hε : 0 ≤ ε) (hL : 0 ≤ L)\n    (a b : ℝ → ℝ → ℝ)\n    (ha : Continuous fun p : ℝ × ℝ ↦ a p.1 p.2)\n    (hb : Continuous fun p : ℝ × ℝ ↦ b p.1 p.2)\n    (hDiff : ∀ s ∈ Icc 0 (t : ℝ), ∀ x, |a s x - b s x| ≤ ε)\n    (hLipA : ∀ s ∈ Icc 0 (t : ℝ), ∀ x y, |a s y - a s x| ≤ L * |y - x|)\n    (hLipB : ∀ s ∈ Icc 0 (t : ℝ), ∀ x y, |b s y - b s x| ≤ L * |y - x|)\n    (X Y : Ω → ℝ → ℝ)\n    (hX : AdditiveSolution a W X t x₀) (hY : AdditiveSolution b W Y t x₀),\n    MeasurableSet (hitsBy X t \\ hitsBy Y t) ∧\n      μ.real (hitsBy X t \\ hitsBy Y t) ≤ normalShiftGap (ε * Real.sqrt (t : ℝ)) ∧\n      normalShiftGap (ε * Real.sqrt (t : ℝ)) ≤\n        ε * Real.sqrt (t : ℝ) / Real.sqrt (2 * Real.pi) ∧\n      ∀ T : ℝ≥0, t ≤ T →\n        μ.real (hitsBy X t \\ hitsBy Y t) ≤ ε * Real.sqrt (T : ℝ) / Real.sqrt (2 * Real.pi)",
+  "solution": {
+    "problem_id": "mo-470730",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179377#proofs/mo-470730.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:36:55.12003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:08Z"
+}

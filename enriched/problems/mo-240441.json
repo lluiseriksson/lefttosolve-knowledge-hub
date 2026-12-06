@@ -1,0 +1,36 @@
+{
+  "id": "mo-240441",
+  "title": "Fraction of vertices in ER random graphs not in giant or tiny components",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/240441",
+  "module": "OMAStatements.S_mo_240441",
+  "file": "statements/mo-240441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "ER random graphs in $G(n,m)$ model are known to have a giant component when $m>n/2$ which grows to a value of $\\Theta(n)$ very abruptly. Also the size of the second largest component is known to have a maximum value of $n^{2/3}/2$ during the phase transition for a very short period of time, remaining $O(\\log n)$ for most time.\n\nFollowing is the experimental evaluation of varying component sizes for n=1000. \n\nGraph shows Size of components Vs Number of edges (m) in the graph, where number of components for a given size is shown by frequency map.\n\nIs there any literature available about the fraction of vertices in components of size $\\Omega(f(n))$ excluding the giant component. From what I understand it should be very small fraction (~$O(n^{2/3})$) even if $f(n)=\\log n$ but I couldn't find any concrete literature. \n\nPlease guide me to any concrete results available regarding the number of such vertices.",
+  "lean": "theorem main :\n    (∀ (c : ℝ) (m : ℕ → ℕ), 0 ≤ c → (∀ n, m n ≤ n.choose 2) →\n      Tendsto (fun n : ℕ => 2 * (m n : ℝ) / (n : ℝ)) atTop (𝓝 c) →\n      (∀ k : ℕ, 0 < k → ∀ ε : ℝ, 0 < ε →\n        Tendsto (fun n => probability n (m n) fun G =>\n          ε < |(outsideCount G k : ℝ) / (n : ℝ) - finiteTreeTail c k|) atTop (𝓝 0)) ∧\n      (∀ f : ℕ → ℕ, Tendsto f atTop atTop → ∀ ε : ℝ, 0 < ε →\n        Tendsto (fun n => probability n (m n) fun G =>\n          ε < (outsideCount G (f n) : ℝ) / (n : ℝ)) atTop (𝓝 0)) ∧\n      (1 < c → ∃ D : ℝ, 0 < D ∧\n        Tendsto (fun n => probability n (m n) fun G =>\n          0 < outsideCount G ⌈D * Real.log (n : ℝ)⌉₊) atTop (𝓝 0))) ∧\n    (∀ ε : ℝ, 0 < ε →\n      Tendsto (fun n => probability n (n / 2) fun G =>\n        ε < |(outsideCount G ⌈Real.log (n : ℝ)⌉₊ : ℝ) *\n          Real.sqrt (Real.log (n : ℝ)) / (n : ℝ) - Real.sqrt (2 / Real.pi)|) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-240441",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198005",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:05:50.541366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:21:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-488172",
+  "title": "Genus of Random Celtic Knot",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488172",
+  "module": "OMAStatements.S_mo_488172",
+  "file": "statements/mo-488172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To generate a Celtic knot:\n\n• Begin with an $n\\times n$ grid of squares.\n\n• Within each square, randomly pair up the edges and draw a line between them.\n\n• Tie off the edges of the grid with the neighboring squares.\n\nHere's an example of a random $5\\times 5$ Celtic knot:\n\nThere's a particular arrangement of crossing that lets us stretch out the ropes and lay them down flat, leaving us with a torus. In the figure above, there are four small loops, two slightly larger, and two very large loops, so the genus of the torus is eight. My question is, what is the probability distribution for the genus if:\n\n• We have a random $n\\times n$ Celtic knot?\n\n• We have some other arrangement of tiles?\n\n• We have some other tiling, e.g. with hexagons or Einsteins?\n\nIf we had just a single tile, a $2n$-gon, then the probability distribution has the reccurrence\n\n$$P(n, g) = \\frac{2}{n+1}P(n-1, g-1) + \\frac{n-1}{n+1}P(n-2, g).$$\n\nI'm not aware of an elementary proof for this recurrence, but I saw a paper where they derived it with representation theory. There's a similar idea presented in the paper, \"On a Surface Formed by Randomly Gluing Together Polygonal Discs\". Maybe there is a connection between …",
+  "lean": "theorem main :\n    (∀ n g : ℕ,\n      (((configurations (CelticSquare.tiles n)).filter (fun ps =>\n        score (CelticSquare.boundary n) CelticSquare.outer CelticSquare.initial ps = g)).length : ℚ) /\n        (configurations (CelticSquare.tiles n)).length =\n      ((CelticSquare.distribution n).coeff g : ℚ) / 3^(n*n)) ∧\n    (∀ n, (CelticSquare.distribution n).eval 1 = 3^(n*n)) ∧\n    (∀ {α : Type} [DecidableEq α] (b : Finset α) (γ w : α → α) (ts : List (List α)) (g : ℕ),\n      (transfer b γ ts w).coeff g = ((configurations ts).filter (fun ps => score b γ w ps = g)).length ∧\n      (configurations ts).length = (ts.map (fun t => matchingCount t.length)).prod) ∧\n    (∀ {V E B Q : Type} {P : V → Type} [Fintype V] [∀ v, Fintype (P v)] [Fintype E]\n      [Fintype Q] (edge : (v : V) → P v → E) (bd : B → E) (c : B → Q),\n      (∑ χ : FixedColor bd c, ∏ v, Nat.card (LocalMatch edge χ.val v)) =\n      ∑ s : Routing P, if agrees (component edge s ∘ bd) c then\n        (Nat.card Q)^closedCount edge bd s else 0)",
+  "solution": {
+    "problem_id": "mo-488172",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210948",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:12:51.834116+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:11Z"
+}

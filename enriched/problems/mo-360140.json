@@ -1,0 +1,36 @@
+{
+  "id": "mo-360140",
+  "title": "What do you call $\\operatorname{diam} (A)^d/\\mathcal{L}^d (A)$ for $A \\subseteq \\mathbb{R}^d$ convex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360140",
+  "module": "OMAStatements.S_mo_360140",
+  "file": "statements/mo-360140.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360140.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $A \\subseteq \\mathbb{R}^d$ is convex, is there a more or less established name for the quantity $$\\operatorname{diam} (A)^d/\\mathcal{L}^d (A),$$\nwhere $\\mathcal{L}^d (A)$ is the Lebesgue measure of $A$?\n\nThe quantity is invariant under isometries and scaling.\n\nFor $d=2$ and $A$ a triangle, it is is an extension from the condition preventing angles from being too acute.",
+  "lean": "theorem main :\n(∀ (d : ℕ) (ω D V : ℝ), 0<ω → 0<V →\n  ratio d D V = 2^d/ω*(1+deficit d ω D V)) ∧\n(∀ (d : ℕ) (D V s : ℝ), 0<s → ratio d (s*D) (s^d*V) = ratio d D V) ∧\n(∀ b c α : ℝ, 0<b → b≤c → c<2*b → 0<Real.sin α →\n  let area := c*b*Real.sin α/2\n  2/Real.sin α ≤ ratio 2 c area ∧ ratio 2 c area < 4/Real.sin α)",
+  "solution": {
+    "problem_id": "mo-360140",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13148#proofs/mo-360140.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:58.143699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:01Z"
+}

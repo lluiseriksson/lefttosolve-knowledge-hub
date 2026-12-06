@@ -1,0 +1,36 @@
+{
+  "id": "mo-455284",
+  "title": "Algorithm to dissect a polygon into a minimum amount of rectangles, conditioned on a maximum overlap",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455284",
+  "module": "OMAStatements.S_mo_455284",
+  "file": "statements/mo-455284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following problem, I have a problem regarding concave polygons. I want to write code to cover any polygon with a minimum amount of rectangles that are allowed to overlap and have no fixed dimension (so it is not like here Covering a polygon with rectangles). The rectangles are allowed to be outside the polygon. There should be a trade off between number of polygons used and (total rectangle area / polygon area), obviously I don't want to just lay one humongous rectangle over the whole polygon.\nI am sorry, I am not a mathematician, I hope the problem is well defined!\n\nHere an image of one polygon:\n\nHere with the added rectangles for illustrations.\n\nIs there any paper that discusses a problem like this? Do you have any suggestions of where/ how to start?",
+  "lean": "theorem main : ∀ (T : Finset Triangle) (k : ℕ),\n    (∀ R : Fin (k+1) → Frame, finiteCover T R ↔ covers T R) ∧\n    (∀ A : ℝ, (∃ R : Fin (k+1) → Frame, admissible T R ∧ total R ≤ A) ↔\n      ∃ S : Fin (k+1) → Frame, feasible T S ∧ total S ≤ A) ∧\n    ∃ R : Fin (k+1) → Frame, admissible T R ∧\n      (∀ S : Fin (k+1) → Frame, feasible T S → total R ≤ total S) ∧\n      (polygon T ⊆ closure (interior (polygon T)) →\n        ∀ p ∈ polygon T, ∃ i, solid (R i) ∧ inside (R i) p)",
+  "solution": {
+    "problem_id": "mo-455284",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12587#proofs/mo-455284.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:26.354108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:05Z"
+}

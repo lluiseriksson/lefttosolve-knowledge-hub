@@ -1,0 +1,36 @@
+{
+  "id": "mo-446351",
+  "title": "Lifting paths along group quotients relative to a base",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446351",
+  "module": "OMAStatements.S_mo_446351",
+  "file": "statements/mo-446351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have a map of topological spaces $X\\to S$, an $S$-group $G\\to S$ (i.e. a group object in $\\mathrm{Top}_{/S}$), an action of $G$ on $X$ relative to $S$ which is free and properly discontinuous.\n\nQUESTION. Under which possibly additional conditions is it true that\n\na) there is a well-defined topological quotient $X/^{S}G\\to S$ with a\n$G$-invariant structure map $X\\to X/^{S}G$ over $S$ and the universal\nproperty that any map $X\\to Y$ over $S$ which is $G$-invariant factors\nthrough $X/^{S}G$?\n\nb) you can lift paths or even homotopies along $X\\to X/^{S}G$?\n\nAbout point (1), I guess it should be true in good generality, but I would still like to have a clear result in mind.\n\nE.g. when $S=*$ and $G$ is a compact Lie group point (2) should be true. I am interested in the case when $S$ is nontrivial, but any hypotheses about the group are ok.",
+  "lean": "theorem main :\n    ∀ (S : TopCat),\n    letI := Over.cartesianMonoidalCategory S\n    ∀ (G X : Over S) [GrpObj G] [ModObj G X],\n      ∃ (Q : Over S) (q : X ⟶ Q),\n        IsQuotientMap q.left ∧\n        ModObj.smul (M := G) (X := X) ≫ q = snd G X ≫ q ∧\n        ∀ (Y : Over S) (f : X ⟶ Y),\n          ModObj.smul (M := G) (X := X) ≫ f = snd G X ≫ f →\n          ∃! d : Q ⟶ Y, q ≫ d = f",
+  "solution": {
+    "problem_id": "mo-446351",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207616",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:37.429847+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:04Z"
+}

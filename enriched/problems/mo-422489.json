@@ -1,0 +1,37 @@
+{
+  "id": "mo-422489",
+  "title": "Partial sum of Weingarten functions over symmetric group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422489",
+  "module": "OMAStatements.S_mo_422489",
+  "file": "statements/mo-422489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about partial sums of Weingarten functions. The Weingarten functions are defined as\n$$\nE_U[U_{i_1,j_1}\\dotsm U_{i_k,j_k}U^*_{i'_1,j'_1}\\dotsm U^*_{i'_k,j'_k}]=\\sum_{\\alpha,\\beta \\in \\mathbb{S}_k} [i_1=i'_{\\alpha(1)},\\dotsc,i_k=i'_{\\alpha(k)}]\\cdot [j_1=j'_{\\alpha(1)},\\dotsc,j_k=j'_{\\alpha(k)}]\\cdot W(\\alpha \\beta^{-1},d),\n$$\nwhere the expectation is over $d\\times d$ Haar random matrices. Now a well known property about these functions are $\\sum_{\\sigma\\in \\mathbb{S}_k}W(\\sigma,d)=d!/(d+k)!$. Do we know what happens to the partial sum $$\\sum_{\\sigma\\in \\mathbb{S}_{k/2}\\times \\mathbb{S}_{k/2}}W(\\sigma,d)$$ (and similarly if we consider $\\sum_{\\sigma\\in \\mathbb{S}_{k/3}\\times \\mathbb{S}_{k/3}\\times \\mathbb{S}_{k/3}}W(\\sigma,d)$ and so on)? Are there closed form expressions for these quantities? References would be helpful\n.",
+  "lean": "theorem main :\n    ∀ d k : ℕ, 0 < d →\n      ∃ W : PermMatrix k, IsPseudoinverse (weingartenGram d k) W ∧\n        ∀ (r : ℕ) (block : Fin k → Fin r),\n          let weight := fun j => (Finset.univ.filter (fun i => block i = j)).card\n          (∑ σ ∈ Finset.univ.filter (fun σ : Equiv.Perm (Fin k) =>\n            ∀ i, block (σ i) = block i), W 1 σ) =\n          (∏ j : Fin r, ((weight j).factorial : ℚ)) *\n            ∑ p ∈ Finset.univ.filter (fun p : Nat.Partition k => (shapeOf p).colLen 0 ≤ d),\n              (kostka (shapeOf p) weight : ℚ) /\n                (∏ c ∈ (shapeOf p).cells,\n                  (hookLength (shapeOf p) c : ℚ) * ((d : ℚ) + c.2 - c.1))",
+  "solution": {
+    "problem_id": "mo-422489",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195826",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:05:49.965011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:21:57Z"
+}

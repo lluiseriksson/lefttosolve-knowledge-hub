@@ -1,0 +1,36 @@
+{
+  "id": "mo-98322",
+  "title": "Effect of Covering Radius on Shortest Vector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/98322",
+  "module": "OMAStatements.S_mo_98322",
+  "file": "statements/mo-98322.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For \"even\" integral lattices in dimension at least 4, does a covering radius strictly less than $\\sqrt 2$ imply that there is a vector of norm 2, also called a root?\n\nNote that this is simply false in dimensions 2 and 3, the three relevant even lattices corresponding to the quadratic forms\n$$ 2 x^2 + x y + 2 y^2, \\; \\; 2 x^2 + 2 y^2 + 2 z^2 + y z + 2 z x + 2 x y, \\; 2 x^2 + 2 y^2 + 2 z^2 - y z + z x + x y. $$\nWhen you double these to get an integral inner product matrix, the diagonal elements are 4.\n\nThis is also false, in dimension 4 and above, for covering radius exactly equal to $\\sqrt 2,$ such as\n$$ F_{10}(\\{0\\}) \\; = \\; \n \\left( \\begin{array}{cccc}\n 4 & -1 & -1 & -1 \\\\\\\n -1 & 4 & -1 & -1 \\\\\\\n -1 & -1 & 4 & -1 \\\\\\ \n -1 & -1 & -1 & 4 \n\\end{array} \n \\right)\n $$\nfrom NEBE_PDF,\n\nas well as the Leech lattice. \n\nP.S. I already know, after the fact, that the answer is yes. I am hoping for some lemma that says so ahead of time. Indeed, from the complete (finite) list, we can state that every such lattice has an improper automorph, including dimensions 1,2,3,4,5,6,7,8,9,10. Improper automorphs are always available in odd dimension but uncertain in even dimension. So all that is left …",
+  "lean": "theorem main : ∀ (n : ℕ), 4 ≤ n →\n    ∀ (L : Submodule ℤ (EuclideanSpace ℝ (Fin n))) [DiscreteTopology L] [IsZLattice ℝ L],\n      (∀ v ∈ L, ∃ k : ℤ, @inner ℝ _ _ v v = 2 * (k : ℝ)) →\n      (∃ r : ℝ, r < Real.sqrt 2 ∧ ∀ x : EuclideanSpace ℝ (Fin n), ∃ v ∈ L, dist x v ≤ r) →\n      ∃ v ∈ L, @inner ℝ _ _ v v = 2",
+  "solution": {
+    "problem_id": "mo-98322",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210295",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:37.401934+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:21:55Z"
+}

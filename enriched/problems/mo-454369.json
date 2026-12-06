@@ -1,0 +1,36 @@
+{
+  "id": "mo-454369",
+  "title": "Ratio of theta functions as roots of polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/454369",
+  "module": "OMAStatements.S_mo_454369",
+  "file": "statements/mo-454369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I already asked the same question here, but received no answer. I did some little progress and so I'm asking again.\n\nI was playing with the theta functions with argument $ z = 0 $\n\n$ \\vartheta_2(q) =\\sum_{n=-\\infty}^\\infty q^{(n+1/2)^2} $\n\n$ \\vartheta_3(q) =\\sum_{n=-\\infty}^\\infty q^{n^2} $\n\n$ \\vartheta_4(q) =\\sum_{n=-\\infty}^\\infty (-1)^nq^{n^2} $\n\nAnd I noticed that the ratio $ \\frac{\\vartheta_4(e^{-2\\pi})}{\\vartheta_3(e^{-2\\pi})}$ is the root of the irreducible polynomial $x^8+32x^4-32$, so I kept going and I found the same kind of relations between these ratios and irreducible polynomials .\n\nAs the user @Somos pointed out, the context is singular moduli, and defining$ \\,q_n:=\\exp(-\\pi\\sqrt{n})\\, $ and the irreducible polynomials $ P_n(x) $, $ Q_n(x) $ and $ R_n(x) $, such that $ P_n(\\vartheta_3(0,q_n)/\\vartheta_2(0,q_n))=0\\, $, $\\,Q_n(\\vartheta_4(0,q_n)/\\vartheta_2(0,q_n))=0\\, $ and $\\,R_n(\\vartheta_4(0,q_n)/\\vartheta_3(0,q_n))=0\\, $, we have this table\n\n\\begin{array}{|c|c|c|c|} \\hline\n n & P_n(x) & Q_n(x) & R_n(x) \\\\ \\hline\n 1 & x^4-2 & x-1 & 2x^4-1 \\\\ \\hline\n 2 & x^4-2x^2-1 & x^8-4x^4-4 & x^8+4x^4-4 \\\\ \\hline\n 3 & x^8-16x^4+16 & x^4-4x^2+1 & 16x^8-16x^4+1 \\\\ \\hline\n 4 & …",
+  "lean": "theorem main :\n    theta4 (Real.exp (-Real.pi * Real.sqrt 1)) / theta2 (Real.exp (-Real.pi * Real.sqrt 1)) - 1 = 0",
+  "solution": {
+    "problem_id": "mo-454369",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23819#proofs/mo-454369.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:46:15.187359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:05Z"
+}

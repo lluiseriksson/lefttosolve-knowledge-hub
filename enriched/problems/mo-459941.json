@@ -1,0 +1,36 @@
+{
+  "id": "mo-459941",
+  "title": "Rank and determinant of the image of a vector bundle after applying a Schur functor?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459941",
+  "module": "OMAStatements.S_mo_459941",
+  "file": "statements/mo-459941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{E}$ be a vector bundle of rank $r$ and degree $d$ over some smooth projective variety $X$. Furthermore, let $\\lambda$ be a partition of $n$. We apply the $\\lambda$-th Schur functor to $\\mathcal{E}$, namely $S^{λ}(\\mathcal{E})$. What is its rank and its degree?\n\nAs a first concrete case to start with, we assume $X$ to be the Grassmannian $\\mathbb{G}(k,N)$ and $\\mathcal{E}$ to be the dual of the tautological subbundle $\\mathcal{U}$ -- i.e. $\\mathcal{E}$ has highest weight $\\omega_1$). If we apply the Schur functor $S^\\lambda$ with $\\lambda=(\\lambda_1,\\lambda_2,...,\\lambda_k,0,...0)$, then we want to compute $$\\mathrm{rk} \\; S^{\\lambda}(\\mathcal{U}^\\vee)$$ as well as $$\\mathrm{det} \\; S^{\\lambda}(\\mathcal{U}^\\vee).$$\n\nI would be happy if someone cloud present a closed formula in terms of the entries $\\lambda_i$'s or another algorithmic approach to this problem. If there is some nice statement in the literature where I can deduce from such formula, I would be happy to have the reference.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (r s : ℕ), 0 < r →\n    ∀ (lam : Fin s → ℕ), Antitone lam →\n      let Y := schurMap K lam r\n      let R := Y.rank\n      let n := ∑ i, lam i\n      (R : ℤ) * (∏ b : Box lam, (hook lam b : ℤ)) =\n        ∏ b : Box lam, ((r : ℤ) + (b.2.val : ℤ) - (b.1.val : ℤ)) ∧\n      r ∣ n * R ∧\n      ∀ A : Matrix (Fin r) (Fin r) K, A.det ≠ 0 →\n        ∀ (I : Fin R → RowCount lam r) (J : Fin R → Word lam r),\n          ((Y * tensor lam A).submatrix I J).det =\n            A.det ^ (n * R / r) * (Y.submatrix I J).det",
+  "solution": {
+    "problem_id": "mo-459941",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195420",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:05:50.088918+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:21:49Z"
+}

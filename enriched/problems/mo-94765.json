@@ -1,0 +1,136 @@
+{
+  "id": "mo-94765",
+  "title": "Sums of digits again",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/94765",
+  "module": "OMAStatements.S_mo_94765",
+  "file": "statements/mo-94765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To complete my answer to this question, one needs to prove the following conjecture that seems to be true:\n\n• For every two natural numbers $a \\lt b$, $a,b\\not\\equiv 0\\mod 10$, there exists $n\\lt b$ such that the sums of decimal digits of $na, nb$ are different. \n\nNote that we cannot claim $n\\le a$ because for $a=10^k+1, b=10^{k+1}+1$, the smallest such $n$ is $10^k+9$ (for every $k \\ge 1$). \n\n Update It looks like if $n=n(a,b)$ exceeds $b/10$, then $a$ and $b$ (if big enough) must have a very specific form: all but two digits are 0's or all but 2 digits are 9's. If that is true, my conjecture will be true as well. In fact even if $n(a,b)\\ge \\sqrt{b}$, then $a$ and $b$ look very similar.",
+  "lean": "theorem main : ∀ a b : ℕ, a < b → a % 10 ≠ 0 → b % 10 ≠ 0 →\n    ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSum (n * a) ≠ digitSum (n * b)",
+  "solution": {
+    "problem_id": "mo-94765",
+    "handle": "AlfredMelson",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25513#closed",
+    "points": 6,
+    "contributors": [
+      "dogaozden",
+      "Kay0k1"
+    ],
+    "created_at": "2026-12-06T17:01:50.373499+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-94765.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k a b : ℕ, 10^k ≤ a → a < b → b < 10^k*10 →\n    a%10 ≠ 0 → b%10 ≠ 0 → digitSum a = digitSum b → ((Nat.digits 10 a).filter (fun d => 5 ≤ d)).length ≠ ((Nat.digits 10 b).filter (fun d => 5 ≤ d)).length →\n    ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSu"
+    },
+    {
+      "id": "mo-94765.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k a b : ℕ, 10^k ≤ a → a < b → b < 10^k*10 →\n    a%10 ≠ 0 → b%10 ≠ 0 → digitSum a = digitSum b → ((Nat.digits 10 a).filter (fun d => 5 ≤ d)).length = ((Nat.digits 10 b).filter (fun d => 5 ≤ d)).length →\n    ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSu"
+    },
+    {
+      "id": "mo-94765.R1.H1.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k a b : ℕ, 10 ^ k ≤ a → a < b → b < 10 ^ k * 10 →\n    a % 10 ≠ 0 → b % 10 ≠ 0 → digitSum a = digitSum b →\n    a / 10 ^ k = b / 10 ^ k → a % 10 = b % 10 →\n    ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSum (n * a) ≠ digitSum (n * b)"
+    },
+    {
+      "id": "mo-94765.R1.H1.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k a b : ℕ, 10 ^ k ≤ a → a < b → b < 10 ^ k * 10 →\n    a % 10 ≠ 0 → b % 10 ≠ 0 → digitSum a = digitSum b →\n    (a / 10 ^ k ≠ b / 10 ^ k ∨ a % 10 ≠ b % 10) →\n    (∀ t : ℕ, 0 < t → t < b / 10 ^ k →\n      ((t * a) % 10 + a / 10 ^ k < 10 ↔ (t "
+    },
+    {
+      "id": "mo-94765.R1.H1.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k a b : ℕ, 4≤k → 10^k≤a → a<b → b<10^k*10 → a%10≠0 → b%10≠0 →\n    let Q := 10^k\n    let boundary (x : ℕ) : Prop := ∃ h c : ℕ, 0<h ∧ h≤9 ∧ 0<c ∧ c≤9 ∧\n      (x=h*Q+c ∨ x=(h+1)*Q-c)\n    ((boundary a ∧ ¬boundary b) ∨ (¬boundary a ∧ boundary "
+    },
+    {
+      "id": "mo-94765.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k a b : ℕ, 4≤k → 10^k≤a → a<b → b<10^k*10 → a%10≠0 → b%10≠0 →\n    let Q := 10^k\n    let boundary (x : ℕ) : Prop := ∃ h c : ℕ, 0<h ∧ h≤9 ∧ 0<c ∧ c≤9 ∧\n      (x=h*Q+c ∨ x=(h+1)*Q-c)\n    ¬boundary a → ¬boundary b →\n    (¬ ∃ x∈[a,b], ∃ d∈[1,2"
+    },
+    {
+      "id": "mo-94765.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ a b : ℕ, a < b → b ≤ 60 → a % 10 ≠ 0 → b % 10 ≠ 0 → ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSum (n * a) ≠ digitSum (n * b)"
+    },
+    {
+      "id": "mo-94765.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ a b : ℕ, a < b → 60 < b → a % 10 ≠ 0 → b % 10 ≠ 0 → ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSum (n * a) ≠ digitSum (n * b)"
+    },
+    {
+      "id": "mo-94765.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k b : ℕ, 0 < k → 10^k ≤ b → b < 10^k*10 →\n  b/10^k < b%10 → b%10 + b/10^k < 10 → b.Coprime 10 → (∃ w u v : ℕ, 0 < u ∧ 0 < v ∧ u + v = 10^w ∧ 10^w ≤ 10^k ∧\n    digitSum (u*b) + digitSum (v*b) = digitSum b + 9*(k+w))"
+    },
+    {
+      "id": "mo-94765.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k a b : ℕ, a < 10^k → 10^k ≤ b → b < 10^k*10 →\n  a%10 ≠ 0 → b%10 ≠ 0 → digitSum a = digitSum b →\n  b/10^k < b%10 → b%10 + b/10^k < 10 → ¬ b.Coprime 10 → ¬ (∃ w u v : ℕ, 0 < u ∧ 0 < v ∧ u + v = 10^w ∧ 10^w ≤ 10^k ∧\n    digitSum (u*b) + dig"
+    },
+    {
+      "id": "mo-94765.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ k a b : ℕ, 10^k ≤ a → a < b → b < 10^k*10 →\n    a%10 ≠ 0 → b%10 ≠ 0 → digitSum a = digitSum b →\n    ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSum (n*a) ≠ digitSum (n*b)"
+    },
+    {
+      "id": "mo-94765.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ k a b : ℕ, a < 10^k → 10^k ≤ b → b < 10^k*10 → a < b →\n    a%10 ≠ 0 → b%10 ≠ 0 → digitSum a = digitSum b →\n    b/10^k < b%10 → b%10 + b/10^k < 10 →\n    ∃ n : ℕ, 0 < n ∧ n < b ∧ digitSum (n*a) ≠ digitSum (n*b)"
+    }
+  ],
+  "enriched_utc": "2026-12-06T17:22:21Z"
+}

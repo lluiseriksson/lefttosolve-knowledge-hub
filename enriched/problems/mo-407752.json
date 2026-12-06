@@ -1,0 +1,37 @@
+{
+  "id": "mo-407752",
+  "title": "Graphs with high girth and low diameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407752",
+  "module": "OMAStatements.S_mo_407752",
+  "file": "statements/mo-407752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As the title says, I'm interested in graphs with high girth and low diameter.\n\nGiven a class $\\Gamma$ of finite $k$-regular graphs, call a $\\Gamma$-graph GD-extremal if every $\\Gamma$-graph either has strictly lower girth, or strictly higher diameter, or exactly the same value for both.\n\nFinding graphs which are GD-extremal in arbitrary $\\Gamma$ seems very hard, but I'm wondering if that might change for particular choices of $\\Gamma$. For example, fix $k = 3$ and let $\\Gamma$ be the class of vertex-transitive (optionally, symmetric and/or Cayley) graphs. Could there be some relevant group(oid) theory that makes things more manageable?",
+  "lean": "theorem main : (∀ v : V, (neighbors v).card = 3) ∧\n  (∀ u v : V, u ≠ v → ((neighbors u ∩ neighbors v).card = if adj u v then 0 else 1)) ∧\n  (∀ i : ZMod 5, adj (i,false) (i+1,false) = true) ∧\n  (∀ u v : V, adj u v = adj v u) ∧ (∀ u : V, adj u u = false)",
+  "solution": {
+    "problem_id": "mo-407752",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13202#proofs/mo-407752.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:50:04.803955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.04911",
+  "title": "Fractional stochastic Landau-Lifshitz Navier-Stokes equations in dimension $d \\geq 3$: Existence and (non-)triviality",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.04911",
+  "module": "OMAStatements.S_arxiv_2403_04911",
+  "file": "statements/arxiv-2403.04911.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.04911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $θ= 1$ the nonlinear term gives a nontrivial contribution to the large scale beahvior, and we conjecture that the large scale behavior is given by a linear model with strictly larger effective diffusivity compared to simply dropping the nonlinear term.\n\nWe investigate fractional stochastic Navier-Stokes equations in $d\\ge 3$, driven by the random force $(-Δ)^{\\fracθ{2}}ξ$ which, as we show, corresponds to a fractional version of the Landau-Lifshitz random force in the physics literature. We obtain the existence and uniqueness of martingale solutions on the torus $\\mathbb T^d$ for $θ> \\frac{d}{2}$. For $θ\\le 1$ the equation is supercritical and we regularize the problem by introducing a Galerkin approximation and we study the large scale behavior of the truncated model on $\\RR^d$. We show that the nonlinear term in the Galerkin approximation vanishes on large scales when $θ< 1$ and the model converges to the linearized equation. For $θ= 1$ the nonlinear term gives a nontrivial contribution to the large scale beahvior, and we conjecture that the large scale behavior is given by a linear model with strictly larger effective diffusivity compared to simply dropping the nonlinear term. The effective diffusivity is explicitly given in terms of the model parameters.",
+  "lean": "theorem main : ∀ (d : ℕ) (k : Fin d → ℝ), k ≠ 0 →\n    LinearMap.ker (leray k) = Submodule.span ℝ {k} ∧\n    Module.finrank ℝ (LinearMap.range (leray k)) = d - 1",
+  "solution": {
+    "problem_id": "arxiv-2403.04911",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210827",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.593152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:22:00Z"
+}
