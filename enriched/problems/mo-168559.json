@@ -1,0 +1,37 @@
+{
+  "id": "mo-168559",
+  "title": "Is translation by the free group (in two generators) on a certain completion of the group an amenable action?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168559",
+  "module": "OMAStatements.S_mo_168559",
+  "file": "statements/mo-168559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{F}_2 = \\langle a,b\\rangle$ be the free group in two generators $a,b$ and let $\\alpha \\in \\text{End}(\\mathbb{F}_2)$ be given by $\\alpha(a) = a^2, \\alpha(b)= b^2$. Note that the index $[\\mathbb{F}_2 : \\alpha(\\mathbb{F}_2)]$ is infinite as the family $((ab)^k)_{k \\geq 1}$ yields mutually distinct left-cosets in $\\mathbb{F}_2 / \\alpha(\\mathbb{F}_2)$.\n\nLet $D := C^*(\\{ (e_{w,n})_{w \\in \\mathbb{F}_2,n \\in \\mathbb{N}} \\mid e_{w,n} \\text{ is a projection and } \\mathcal{R} \\text{ holds.}\\})$, where relation $\\mathcal{R}$ says that, for $m<n,v,w \\in \\mathbb{F}_2$,\n$$e_{v,m} e_{w,n} = \\begin{cases} e_{vw',n} & \\text{if } v^{-1}w \\in \\alpha^m(\\mathbb{F}_2)\\alpha^n(\\mathbb{F}_2) = \\alpha^m(\\mathbb{F}_2), \\\\ 0 & \\text{else,}\\end{cases}$$\nwhere $w'$ satisfies $vw' \\in w\\alpha^n(\\mathbb{F}_2)$. $w'$ is uniquely determined up to right multiplication by some element from $\\alpha^n(\\mathbb{F}_2)$. In particular, the projections commute and $e_{v,n} = e_{w,n}$ is equivalent to $v^{-1}w \\in \\alpha^n(\\mathbb{F}_2)$. \nNow $\\mathbb{F}_2$ acts on $D$ simply by translation on the first index, i.e. $\\tau_v(e_{w,n}) = e_{vw,n}$.\n\n$\\textbf{Question :}$ Is $\\mathbb{F}_2 …",
+  "lean": "theorem main :\n    (∀ j k : ℕ, j ≠ k → (ab ^ j)⁻¹ * ab ^ k ∉ α.range) ∧ α.range.index = 0",
+  "solution": {
+    "problem_id": "mo-168559",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207191",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:50.06286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:46Z"
+}

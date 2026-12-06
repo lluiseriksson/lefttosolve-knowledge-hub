@@ -1,0 +1,36 @@
+{
+  "id": "mo-299381",
+  "title": "The continuity of the the stable and unstable in definition of hyperbolic sets for flows",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/299381",
+  "module": "OMAStatements.S_mo_299381",
+  "file": "statements/mo-299381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know whether the continuity of the stable and unstable subbundles $E^{s}$ and $E^{u}$ follows from the growth conditions as in the discrete case, or must be hypothesized, in the definitions of hyperbolic sets for flows.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (Φ : ℝ × E → E) (Λ : Set E)\n      (Es Eu : E → Submodule ℝ E) (C lam : ℝ),\n      ContDiff ℝ 1 Φ →\n      (∀ x, Φ (0, x) = x) →\n      (∀ s t x, Φ (s + t, x) = Φ (s, Φ (t, x))) →\n      IsCompact Λ →\n      (∀ t : ℝ, ∀ x ∈ Λ, Φ (t, x) ∈ Λ) →\n      (∀ x ∈ Λ, flowVec Φ x ≠ 0) →\n      (∀ x ∈ Λ, (Submodule.span ℝ {flowVec Φ x} ⊔ Es x) ⊔ Eu x = ⊤) →\n      (∀ x ∈ Λ, Disjoint (Submodule.span ℝ {flowVec Φ x}) (Es x ⊔ Eu x)) →\n      (∀ x ∈ Λ, Disjoint (Es x) (Eu x)) →\n      (∀ (t : ℝ), ∀ x ∈ Λ, ∀ v ∈ Es x, flowDeriv Φ t x v ∈ Es (Φ (t, x))) →\n      (∀ (t : ℝ), ∀ x ∈ Λ, ∀ v ∈ Eu x, flowDeriv Φ t x v ∈ Eu (Φ (t, x))) →\n      0 < C →\n      0 < lam →\n      (∀ x ∈ Λ, ∀ t : ℝ, 0 ≤ t → ∀ v ∈ Es x,\n        ‖flowDeriv Φ t x v‖ ≤ C * Real.exp (-lam * t) * ‖v‖) →\n      (∀ x ∈ Λ, ∀ t : ℝ, 0 ≤ t → ∀ v ∈ Eu x,\n        ‖flowDeriv Φ (-t) x v‖ ≤ C * Real.exp (-lam * t) * ‖v‖) →\n      (∃ (π0 πs πu : Λ → E →L[ℝ] E),\n        Continuous π0 ∧ Continuous πs ∧ Continuous πu ∧\n        ∀ (x : Λ) (v : E),\n          π0 x v ∈ Submodule.span ℝ {flowVec Φ x.1} ∧\n          πs x v ∈ Es x.1 ∧\n          πu x v ∈ Eu x.1 ∧\n          π0 x v + πs x v + πu x v = v) ∧\n      IsLocallyConstant (fun x : Λ => Module.finrank ℝ (Es x.1)) ∧\n      IsLocallyConstant (fun x : Λ => Module.finrank ℝ (Eu x.1))",
+  "solution": {
+    "problem_id": "mo-299381",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206077",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.676521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:05Z"
+}

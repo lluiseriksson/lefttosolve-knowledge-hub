@@ -1,0 +1,37 @@
+{
+  "id": "mo-239190",
+  "title": "Group actions on principal groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/239190",
+  "module": "OMAStatements.S_mo_239190",
+  "file": "statements/mo-239190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\mathcal{G}$ is etale principal groupoid and that $G$ is a discrete (or finite) group acting freely on the locally compact unit space $\\mathcal{G}^0$ (or assuming compactness, if necessary). Then there is induced action of $G$ on $\\mathcal{G}$ and we can form the semidirect product groupoid $\\mathcal{G} \\rtimes G$.\n\nWill $\\mathcal{G} \\rtimes G$ ever be principal or essentially principal groupoid?\n\nEdit: I believe that for $\\mathcal{G} \\rtimes G$ to be principal, we must have that for every $g \\in G$ there is no $\\gamma \\in \\mathcal{G}$ with the $r(\\gamma) = s(\\gamma).g$, but I am less certain about what might imply essentially principal. \n\nThe relevant terminology, is I am using Renault's book \"A groupoid approach to C*-algebras\".",
+  "lean": "theorem main :\n    (∃ (X A G : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace A) (_ : Group G)\n        (_ : MulAction Gᵐᵒᵖ X) (_ : MulAction Gᵐᵒᵖ A) (𝒢 : GroupoidData A X),\n        Nontrivial G ∧ 𝒢.IsEtaleGroupoid ∧ LocallyCompactSpace X ∧ T2Space X ∧\n        𝒢.Principal ∧ FreeAction G X ∧ IsGroupoidAction G 𝒢 ∧\n        (semidirect G 𝒢).Principal ∧ (semidirect G 𝒢).EssentiallyPrincipal) ∧\n    (∀ (X A G : Type) [TopologicalSpace X] [TopologicalSpace A] [Group G]\n        [MulAction Gᵐᵒᵖ X] [MulAction Gᵐᵒᵖ A] (𝒢 : GroupoidData A X),\n        𝒢.IsEtaleGroupoid → LocallyCompactSpace X → 𝒢.Principal → FreeAction G X →\n        IsGroupoidAction G 𝒢 →\n        ((semidirect G 𝒢).Principal ↔\n          ∀ g : G, g ≠ 1 → ∀ γ : A, 𝒢.r γ ≠ MulOpposite.op g • 𝒢.s γ))",
+  "solution": {
+    "problem_id": "mo-239190",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207257",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.451643+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-102086",
+  "title": "Bounds on the size of a set of strings over an arbitrary alphabet within a fixed Hamming distance of one-another",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/102086",
+  "module": "OMAStatements.S_mo_102086",
+  "file": "statements/mo-102086.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102086.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I pick a set of random strings $S$ of length $L$ over an $P$-letter alphabet. These strings are 'random' in the sense that every character is chosen with uniform random probability over the characters in the alphabet (each character would have a probability of $\\frac{1}{P}$ of being chosen). \n\nLet $H(k)$ be the union of $S$ and the set of strings within Hamming distance $k$ of any string in $S$. What are the tightest known bounds for the size of $H(k)$? \n\nWe could, for example, generate an upper-bound by assuming that the sets of strings within a Hamming distance $k$ of each element in $S$ are disjoint (and there are similarly obvious lower-bounds), but can we do any better? I would also be happy with some good probabilistic bounds, and I'm particularly interested in a small binary or ternary alphabet.",
+  "lean": "theorem main :\n    ∀ (q length radius draws : ℕ), 0 < q →\n    let N : ℚ := (q ^ length : ℕ)\n    let V : ℚ := (ballVolume q length radius : ℕ)\n    let miss : ℚ := 1 - V / N\n    meanCoverage q length radius draws = N * (1 - miss ^ draws) ∧\n      varianceCoverage q length radius draws =\n        N * (∑ d ∈ Finset.range (length + 1),\n          (shellSize q length d : ℚ) *\n            (1 - (2 * V - (intersectionVolume q length radius d : ℚ)) / N) ^ draws) -\n          N ^ 2 * miss ^ (2 * draws)",
+  "solution": {
+    "problem_id": "mo-102086",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207204",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.717589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:49Z"
+}

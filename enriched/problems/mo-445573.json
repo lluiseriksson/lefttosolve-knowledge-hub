@@ -1,0 +1,36 @@
+{
+  "id": "mo-445573",
+  "title": "What lower bounds are known on growth of the distribution of the abundancy index?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/445573",
+  "module": "OMAStatements.S_mo_445573",
+  "file": "statements/mo-445573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a(n)=\\sigma(n)/n$ be the abundancy index of $n$ and let $F(x)$ be the distribution function of this index: i.e., the proportion of integers $n$ with $a(n)\\leq x$. (This function is well-defined and continuous for the abundancy index, though that's non-trivial). Erdős proved an upper bound of the form $F(x+\\frac1t)-F(x)<C/\\log(t)$ and showed that this is best possible, and also proved that $F(1+\\frac1t)-F(1) \\in (1+o(1))e^{-\\gamma}(\\log t)^{-1}$, but I'm interested in the values of $F(x+\\frac1t)-F(x)$ for larger $x$, and interested in inequalities the other direction: is anything known about lower bounds for $F()$ in this more general case?\n\n(Asked a week ago on math.se with no answer)",
+  "lean": "theorem main : ∀ F : ℝ → ℝ, HasDistribution F → ∀ m : ℕ, 0 < m →\n  ∀ h : ℝ, 0 < h → h < abundancy m / m →\n  (F (1 + h / abundancy m) - F 1) / m ≤ F (abundancy m + h) - F (abundancy m)",
+  "solution": {
+    "problem_id": "mo-445573",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206307",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:01Z"
+}

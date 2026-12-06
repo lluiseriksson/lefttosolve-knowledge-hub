@@ -1,0 +1,36 @@
+{
+  "id": "mo-120346",
+  "title": "Moments of random matrices - when are they finite",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/120346",
+  "module": "OMAStatements.S_mo_120346",
+  "file": "statements/mo-120346.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to evaluate the moment\n$$\\mathbb{E} (AX)^n,$$ where A is an NxN Hermitian square matrix, and X is \n$$X=ZZ^{\\ast},$$ where\n$Z=\\mu+Y$, where $\\mu$ is mean of $Z$ and $Y$ is a zero-mean complex valued matrix with independent elements, but they do not have equal variance.\n\nZ is a NxK matrix where $K>N$.\n\nNow, when are the moments finite as $n\\to \\infty$?\n\nIf it simplifies, let Y be complex Gaussian.\nIf it simplifies, let Y be IID (equal variances).\n\n(I will use this to find the expected inverse of $AX$)",
+  "lean": "theorem main : ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P],\n    ∀ (N K : ℕ), N < K →\n      ∀ (A : Matrix (Fin N) (Fin N) ℂ), A.IsHermitian →\n        ∀ (μ : Matrix (Fin N) (Fin K) ℂ) (Y : Ω → Matrix (Fin N) (Fin K) ℂ),\n          (∀ i j, HasGaussianLaw (fun ω => Y ω i j) P) →\n          (∀ i j, (∫ ω, Y ω i j ∂P) = 0) →\n          iIndepFun (fun ij : Fin N × Fin K => fun ω => Y ω ij.1 ij.2) P →\n          ∀ (n : ℕ) (i j : Fin N),\n            Integrable (fun ω => ((A * ((μ + Y ω) * (μ + Y ω)ᴴ)) ^ n) i j) P",
+  "solution": {
+    "problem_id": "mo-120346",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207265",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.615289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:55Z"
+}

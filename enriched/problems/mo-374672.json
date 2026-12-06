@@ -1,0 +1,36 @@
+{
+  "id": "mo-374672",
+  "title": "Deriving (Gaussian) curvature bounds from bounds on the metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374672",
+  "module": "OMAStatements.S_mo_374672",
+  "file": "statements/mo-374672.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand a bound in Christodoulou's 2008 paper on black hole formation.\n\nThe paper considers a spacelike surface $S$ diffeomorphic to a sphere, with two metrics:\n\n• the induced metric $\\bar{g}$ from the spacetime metric $g$, and\n\n• a reference metric $h$ on $S$ such that $(S, h)$ is the standard sphere of radius $R$.\n\nThe paper defines a $C^k$ norm to measure the difference between $\\bar{g}$ and $h$ and derives a bound of the form\n$$\n\\|R^{-2}\\bar{g} - h\\|_{C^k} \\leq R^{-1}F_k(M_k),\n$$\nwhere $F_k$ is a continuous, non-decreasing, nonnegative function, and $M_k$ is a constant (depending only on $k$) related to the first $k$ derivatives of the metric.\nThe author then claims that this implies a bound of the form\n$$\n\\|\\bar{K} - R^{-2}\\|_{C^k} \\leq R^{-3} F_k(M_{k + 2}),\n$$\nwhere $\\bar{K}$ is the Gaussian curvature of the sphere $(S, \\bar{g})$, and the constant $M_k$ is changed to $M_{k + 2}$ to reflect that curvature involves up to 2 derivatives of the metric.\n\nHow does he derive this estimate? Is it just a computation of the Gaussian curvature in coordinates via Christoffel symbols? Is there a general strategy to estimate difference in curvature in terms of difference …",
+  "lean": "theorem main : ∃ F : ℝ → ℝ, Continuous F ∧ Monotone F ∧ (∀ x, 0 ≤ F x) ∧\n  ∀ R a M : ℝ, 0 < R → 0 < a → 0 ≤ M → |a-1| ≤ M/R →\n   |1/(R^2*a) - 1/R^2| ≤ F M/R^3",
+  "solution": {
+    "problem_id": "mo-374672",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205745",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.632749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-124897",
+  "title": "Is every graded subalgebra of gr(A) equal to gr(B) for some subalgebra B of A?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124897",
+  "module": "OMAStatements.S_mo_124897",
+  "file": "statements/mo-124897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finitely generated reduced (i.e. affine) $\\mathbb C$-algebra, and $D:A\\longrightarrow A$ a locally nilpotent derivation (i.e. $D$ is $\\mathbb C$-linear, satisfies Leibniz' rule and $\\forall f\\in A\\,\\exists n\\in\\mathbb N: D^n(f)=0$). Then there is a filtration on $A$ given by $A_i:=\\ker D^{i+1}$, and an associated graded algebra $$gr_D(A):=\\bigoplus_{i=0}^\\infty A_i/A_{i-1}.$$ (it is understood that $A_{-1}=\\{0\\}$). Given a $D$-invariant subalgebra $B\\subset A$, we get an induced filtration (by taking $B_i=B\\cap A_i$), and a subalgebra $gr_D(B)\\subset gr_D(A)$. I can show that $B$ is uniquely determined by $gr_D(B)$, i.e. if $B_1$ and $B_2$ are two $D$-invariant subalgebars of $A$, then $gr(B_1)=gr(B_2)$ implies $B_1=B_2$. My question is: which graded subalgebras $C\\subset gr_D(A)$ are of the form $gr_D(B)$ for some $D$-invariant subalgebra $B\\subset A$, and also, how should $B$ be chosen?\n\nMotivation: I am trying to understand affine extensions of $\\mathbb G_a$-principal bundles over $\\mathbb A_* ^2$ as in Normality condition on graded algebra. In the question above, $spec(A)\\rightarrow \\mathbb A_* ^2$ is a non-trivial $\\mathbb G_a$-principal bundle -- it is known …",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [Algebra ℂ A] [Algebra.FiniteType ℂ A] [IsReduced A]\n    (D : Derivation ℂ A A), IsLocallyNilpotentDer D →\n    ∀ S : ℕ → Submodule ℂ A, IsGradedSubalgebra D S →\n      ∃ B : Subalgebra ℂ A, (∀ b ∈ B, D b ∈ B) ∧ ∀ i, grOf D B i = S i",
+  "solution": {
+    "problem_id": "mo-124897",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207208",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.002285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:07Z"
+}

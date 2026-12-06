@@ -1,0 +1,36 @@
+{
+  "id": "mo-356870",
+  "title": "Compactly supported probability measure in high dimensions with fast Fourier decay?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/356870",
+  "module": "OMAStatements.S_mo_356870",
+  "file": "statements/mo-356870.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any sufficiently large $d\\in\\mathbb{N}$, does there exist a probability measure $\\Psi$ supported on the Euclidean ball in $\\mathbb{R}^d$ for which $|\\widehat{\\Psi}[\\omega]|\\le C\\cdot \\exp(-\\|\\omega\\|^{0.99}_2)$ for all $\\omega$, or perhaps for all $\\omega$ satisfying $\\|\\omega\\|_2 \\gtrsim \\log(d)$ (here $C$ is any dimension-independent constant)? More modestly, it would even be good to know if there is any such distribution $\\Psi$ satisfying super-algebraic decay, perhaps outside of a radius of $d^{o(1)}$.\n\nAll this should be possible if one drops the condition that $\\Psi$ be nonnegative, as one could take the inverse Radon transform of any smooth, symmetric probability measure over $[-1,1]$ with sufficiently rapid Fourier decay.",
+  "lean": "theorem main :\n  (∃ D μ C, 0 < C ∧ UnitBallProbabilities D μ ∧\n    DecayBound D μ (fun _ => 0) (StretchedExponential C)) ∨\n  (∃ D μ C K, 0 < C ∧ 0 < K ∧ UnitBallProbabilities D μ ∧\n    DecayBound D μ (fun d => K * Real.log d) (StretchedExponential C)) ∨\n  (∃ D μ R, UnitBallProbabilities D μ ∧ (∀ d, 0 < R d) ∧\n    (∀ ε : ℝ, 0 < ε → ∀ᶠ d : ℕ in atTop, R d ≤ (d : ℝ) ^ ε) ∧\n    ∀ k : ℕ, 0 < k → ∃ C : ℝ, 0 < C ∧ DecayBound D μ R (fun t => C / t ^ k))",
+  "solution": {
+    "problem_id": "mo-356870",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207231",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.667601+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:48Z"
+}

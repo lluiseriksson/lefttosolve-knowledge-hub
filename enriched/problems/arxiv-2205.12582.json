@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2205.12582",
+  "title": "Locally constrained flows and sharp Michael-Simon inequalities in hyperbolic space",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2205.12582",
+  "module": "OMAStatements.S_arxiv_2205_12582",
+  "file": "statements/arxiv-2205.12582.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2205.12582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the present paper, we propose Conjectures 1.8 and 1.9 concerning the hyperbolic version of the sharp Michael-Simon type inequality for $k$-th mean curvatures.\n\nBrendle [6] successfully establishes the sharp Michael-Simon inequality for mean curvature on Riemannian manifolds with nonnegative sectional curvature ($\\mathcal{K} \\geq 0$), and the proof relies on the Alexandrov-Bakelman-Pucci method. Nevertheless, this result cannot be extended to hyperbolic space $\\mathbb{H}^{n+1}$ ($\\mathcal{K} = -1$), as demonstrated by Counterexample 1.7. In the present paper, we propose Conjectures 1.8 and 1.9 concerning the hyperbolic version of the sharp Michael-Simon type inequality for $k$-th mean curvatures. However, the proof method in \\cite{B21} failed to verify the validity of these conjectures. Recently, the authors [12] proved Conjectures 1.8 and 1.9 only for $h$-convex hypersurfaces by means of the Brendle-Guan-Li's flow. This paper aims to utilize other types of curvature flows to prove Conjectures 1.8 and 1.9 for hypersurfaces with weaker convexity conditions. For $k = 1$, we first investigate a new locally constrained mean curvature flow (1.9) in $\\mathbb{H}^{n+1}$ and prove its longtime existence and exponential convergence. Then, the sharp Michael-Simon type inequality for mean curvature of starshaped hypersurfaces in …",
+  "lean": "theorem main : Conjecture",
+  "solution": {
+    "problem_id": "arxiv-2205.12582",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207239",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:10Z"
+}

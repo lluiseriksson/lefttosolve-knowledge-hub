@@ -1,0 +1,36 @@
+{
+  "id": "mo-214596",
+  "title": "Consistency of M-estimators when the constraint set also has to be estimated",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/214596",
+  "module": "OMAStatements.S_mo_214596",
+  "file": "statements/mo-214596.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214596.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K \\subset \\mathbb R^n$ compact and convex. Also let $H$, $G_i, \\; i \\in \\{1,\\dotsc,m\\} $: $K \\to \\mathbb R$ be convex functions.\n\nAssume we have the following convex optimization problem:\n\n$$\n\\begin{align}\n\\text{minimize } \\; &H(x) \\; \\text{ s.t.} \\\\\n&G_i(x) \\leq 0 , i \\in \\{1,\\dotsc,m\\} \\\\\n&x \\in K\n\\end{align}\n$$\n\nNow assume we have estimators of $H$ and $G_i$, namely $\\mathbb H_n, \\mathbb G_{n,i}$ which converge uniformly almost surely, i.e.\n\n$$\n\\begin{align}\n&\\sup_{x\\in K} \\left\\vert H(x) - \\mathbb H_n(x)\\right\\vert \\to 0 \\; \\text{almost surely}\\\\\n&\\sup_{x\\in K} \\left\\vert G_i(x) - \\mathbb G_{n,i}(x)\\right\\vert \\to 0 \\; \\text{almost surely } \\; , i \\in \\{1,\\dotsc,m\\}\n\\end{align}\n$$\n\nNow we can consider the same (possibly non-convex) optimization problem with $H$ and $G_i$ replaced by their estimators. Can we say anything about the convergence of the sequence of minimizers? In particular, are any consistency results available?\n\nOf course, if $G_i$ was known, then the theory of M-estimators would apply, but here we are also estimating the convex set which constrains the problem!",
+  "lean": "theorem main :\n    ∀ {n m : ℕ} (K : Set (E n)) (H : E n → ℝ) (G : Fin m → E n → ℝ)\n    (Hn : ℕ → E n → ℝ) (Gn : ℕ → Fin m → E n → ℝ)\n    (x : ℕ → E n) (xlim : E n),\n    IsCompact K →\n    Convex ℝ K →\n    ContinuousOn H K →\n    ConvexOn ℝ K H →\n    (∀ i, ContinuousOn (G i) K) →\n    (∀ i, ConvexOn ℝ K (G i)) →\n    (∃ y ∈ K, ∀ i, G i y < 0) →\n    TendstoUniformlyOn Hn H atTop K →\n    (∀ i, TendstoUniformlyOn (fun N => Gn N i) (G i) atTop K) →\n    (∀ N, x N ∈ FeasN Gn K N) →\n    (∀ N, ∀ z ∈ FeasN Gn K N, Hn N (x N) ≤ Hn N z) →\n    (∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (x ∘ φ) atTop (𝓝 xlim)) →\n    xlim ∈ K ∧\n    (∀ i, G i xlim ≤ 0) ∧\n    (∀ z ∈ K, (∀ i, G i z ≤ 0) → H xlim ≤ H z)",
+  "solution": {
+    "problem_id": "mo-214596",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206243",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.840591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:04Z"
+}

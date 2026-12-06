@@ -1,0 +1,37 @@
+{
+  "id": "mo-98876",
+  "title": "A probability question about removing stones from piles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/98876",
+  "module": "OMAStatements.S_mo_98876",
+  "file": "statements/mo-98876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have run across a question that seems like it should have a well known answer, but I can't find one, so I thought I would ask this hive mind:\n\nSuppose we start with t piles of s rocks each. In a given turn, I will choose at random (with equal probabilities) one of the piles that still has at least one rock in it and remove one of the rocks from that pile. After I have removed k total rocks (with k less than st), what is the expected number of piles that are left? It would be even nicer to know what the probability is that a given number of piles remain or the expected size of the largest pile or things of that nature.\n\nI have done some monte carlo simulations and I would be happy to share those results, but I am curious if anyone has any insights into this or has run across something similar in the literature.\n\nThanks!",
+  "lean": "theorem main : ∀ (t s k : ℕ), k < s * t → ∀ payoff : ℚ → ℚ,\n    labeled payoff k (fun _ : Fin t => s) =\n      bySize t s payoff k (fun r => if s = r then (t : ℚ) else 0)",
+  "solution": {
+    "problem_id": "mo-98876",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207207",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.678654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:05Z"
+}

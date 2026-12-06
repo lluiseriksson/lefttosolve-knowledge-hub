@@ -1,0 +1,36 @@
+{
+  "id": "mo-450199",
+  "title": "Confusion about proof of $C^0$ bounds for Floer curves on cotangent bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450199",
+  "module": "OMAStatements.S_mo_450199",
+  "file": "statements/mo-450199.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have trouble understanding the proof of theorem 5.4 from Cielibak's article \"Pseudo-holomorphic curves and periodic orbits on cotangent bundles\". At the bottom of page 267 he defines a function $v(s,t)=\\frac{1}{2}\\mu(1+\\nu)(\\delta^2-(s-s_1-\\delta)^2)+\\nu$ and says that by an easy calculation it follows that $(-\\Delta-\\mu)v\\geq\\mu$, where $s\\in[s_1,s_2]$ and $\\delta=\\frac{s_2-s_1}{2}$. I am probably doing something wrong, because in my own caclulation I actually get the opposite inequality $(-\\Delta-\\mu)v\\leq\\mu$. Here is my reasoning:\n\nAs $v$ only depends on $s$ we get $-\\Delta v=-\\partial_s^2 v=\\mu(1+\\nu)$. Subtracting $\\mu v$ from this yields $(-\\Delta-\\mu)v=\\mu - \\frac{1}{2}\\mu^2(1+\\nu)(\\delta^2-(s-s_1-\\delta)^2)$. Note that as $s$ ranges between $s_1$ and $s_2$, we get $s-s_1-\\delta\\in[-\\delta,\\delta]$. Thus $\\delta^2-(s-s_1-\\delta)^2\\geq 0$, which means $(-\\Delta-\\mu)v$ equals $\\mu$ minus something non-negative, and therefore is at most $\\mu$.\n\nI would appreciate for someone to tell me where I go wrong!\nThanks for your help!\n\nP.s. I also cannot find where it is used in the proof that $\\mu\\epsilon\\leq \\kappa$.",
+  "lean": "theorem main :\n    ∀ μ ν s₁ s₂ : ℝ, 0 < μ → 0 ≤ ν → s₁ < s₂ → ∀ s ∈ Set.Icc s₁ s₂,\n      μ ≤ -deriv (deriv (v μ ν s₁ s₂)) s - μ * v μ ν s₁ s₂ s",
+  "solution": {
+    "problem_id": "mo-450199",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207221",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:08Z"
+}

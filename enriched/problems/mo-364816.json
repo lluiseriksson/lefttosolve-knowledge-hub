@@ -1,0 +1,37 @@
+{
+  "id": "mo-364816",
+  "title": "How to construct a lattice having a subset of a given relations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364816",
+  "module": "OMAStatements.S_mo_364816",
+  "file": "statements/mo-364816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am given a (smallish, say $n=14$ element) set $X$, and a set $R$ of (a few hundred) quadruples of elements $(a, b, c, d)$ with $a,b,c, d\\in X$.\n\nI want to construct lattices on $X$, such that for all incomparable $a, b\\in X$ the quadruple $(a,b,a\\vee b, a\\wedge b)$ is in $R$.\n\nA trivial solution is to use an $n$-element chain as the lattice, which already gives me $14!=$a huge number of lattices. Thus, in a first step I'd like to find all non-isomorphic lattices. (Aside: is there a lattice structure on the set of isomorphism types of lattices on $n$ elements?)\n\nCurrently, I do not have a clue how many lattices I could build with my set, but I am certainly more interested in lattices with many incomparable elements.\n\nAs a first step, I determined which pairs $a,b$ do not occur as first two elements in one of the quadruples in $R$, because these must be comparable. In the first case I'm interested in, there are a dozen of these.\n\nHow could I do an exhaustive search?",
+  "lean": "theorem main : ∀ (n : ℕ) (R : Relation n) (respectData : Bool),\n    let representatives := enumerate R respectData\n    representatives.Nodup ∧\n    (∀ t ∈ representatives, Valid R t) ∧\n    (∀ t, Valid R t → ∃ u ∈ representatives, Isomorphic R respectData t u) ∧\n    (∀ t ∈ representatives, ∀ u ∈ representatives, Isomorphic R respectData t u → t = u)",
+  "solution": {
+    "problem_id": "mo-364816",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207100",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:48.84822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:07Z"
+}

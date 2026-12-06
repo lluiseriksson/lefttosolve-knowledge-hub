@@ -1,0 +1,36 @@
+{
+  "id": "mo-486625",
+  "title": "Is $\\bigotimes_{i=1}^l \\mathsf{SO}(2) \\rtimes S_l$ a maximal subgroup of $\\mathsf{SO}(2^l)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/486625",
+  "module": "OMAStatements.S_mo_486625",
+  "file": "statements/mo-486625.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Directly stated, my question is the following:\n\nLet $\\mathcal{G} = \\bigotimes_{i=1}^l \\mathsf{SO}(2)$, and $\\mathcal{S}$ be a set that generates the permutation group of the $n$ tensor factors. What choices of $e \\in \\mathsf{SO}(2^l)$ can be \"added\" to $\\mathcal{G} \\cup \\mathcal{S}$, so that $\\langle \\mathcal{G} \\cup \\mathcal{S} \\cup \\{ e \\} \\rangle = \\mathsf{SO}(2^l)$?\n\nMy strategy was to try to understand which maximal subgroups of $\\mathsf{SO}(2^l)$ does the group $\\langle \\mathcal{G} \\cup \\mathcal{S} \\rangle$ belong to. Presumably then, at that point, adding any element $e$ not in that (or those) maximal subgroup(s) would require the group $\\langle \\mathcal{G} \\cup \\mathcal{S} \\cup \\{ e \\} \\rangle$ to generate all of $\\mathsf{SO}(2^l)$.\n\nTowards answering this, I came across this paper: \"Maximal subgroups of Compact Lie Groups\" by Antoneli et al. (arxiv:0605784)\n\nAs part of their identification of the maximal closed subgroups of $\\mathsf{SO}(n)$, they show (see Table 7, rows 2 and 3) that for $n = p^l$, with $p \\geq 3$ and odd, and $l \\geq 3$, then the group given by $$\\bigotimes_{k=1}^l \\mathsf{SO}(p)$$corresponds to the connected component $H_0$ of a maximal subgroup $H$ of …",
+  "lean": "theorem main :\n    ∀ l : ℕ, 3 ≤ l →\n      ¬ ∃ H : Subgroup (Matrix.specialOrthogonalGroup (Fin l → Fin 2) ℝ),\n        IsClosed (H : Set (Matrix.specialOrthogonalGroup (Fin l → Fin 2) ℝ)) ∧\n        H ≠ ⊤ ∧\n        (∀ K : Subgroup (Matrix.specialOrthogonalGroup (Fin l → Fin 2) ℝ),\n          IsClosed (K : Set (Matrix.specialOrthogonalGroup (Fin l → Fin 2) ℝ)) →\n          H ≤ K → K = H ∨ K = ⊤) ∧\n        connectedComponentIn (H : Set (Matrix.specialOrthogonalGroup (Fin l → Fin 2) ℝ)) 1 =\n          tensorSO2Set l",
+  "solution": {
+    "problem_id": "mo-486625",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207264",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.313114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:01Z"
+}

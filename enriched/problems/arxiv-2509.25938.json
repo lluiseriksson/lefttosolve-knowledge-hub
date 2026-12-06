@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.25938",
+  "title": "Quantum cluster realization for projected stated ${\\rm SL}_n$-skein algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.25938",
+  "module": "OMAStatements.S_arxiv_2509_25938",
+  "file": "statements/arxiv-2509.25938.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.25938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We further conjecture that these exchangeable cluster variables generate the quantum upper cluster algebra $\\mathscr U_ω(\\mathfrak{S})$, which, if true, would imply the equality $\\widetilde{\\mathscr{S}}_ω(\\mathfrak{S})=\\mathscr A_ω(\\mathfrak{S})=\\mathscr U_ω(\\mathfrak{S})$.\n\nWe introduce a quantum cluster algebra structure $\\mathscr A_ω(\\mathfrak{S})$ inside the skew-field fractions ${\\rm Frac}\\bigl(\\widetilde{\\mathscr{S}}_ω(\\mathfrak{S})\\bigr)$ of the projected stated ${\\rm SL}_n$-skein algebra $\\widetilde{\\mathscr{S}}_ω(\\mathfrak{S})$ (the quotient of the reduced stated ${\\rm SL}_n$-skein algebra by the kernel of the quantum trace map) for any triangulable pb surface $\\mathfrak{S}$ without interior punctures. To study the relationships among the projected ${\\rm SL}_n$-skein algebra $\\widetilde{\\mathscr{S}}_ω(\\mathfrak{S})$, the quantum cluster algebra $\\mathscr A_ω(\\mathfrak{S})$, and its quantum upper cluster algebra $\\mathscr U_ω(\\mathfrak{S})$, we construct a splitting homomorphism for $\\mathscr U_ω(\\mathfrak{S})$ and show that it is compatible with the splitting homomorphism for $\\widetilde{\\mathscr{S}}_ω(\\mathfrak{S})$. When every connected component of $\\mathfrak{S}$ contains at least two punctures, this compatibility allows us to prove that $\\widetilde{\\mathscr{S}}_ω(\\mathfrak{S})$ embeds into $\\mathscr …",
+  "lean": "theorem main : ∀ {n : ℕ} {R : Type*} [CommRing R] [IsDomain R]\n    (Q₂ : Matrix (Fin n) (Fin n) ℤ), Q₂.transpose = -Q₂ →\n    ∀ (u : Rˣ) (C : AddSubgroup (Exponent n)) (X P : Exponent n →₀ R), P ≠ 0 →\n      (∀ b ∈ P.support, b ∈ C) →\n      (∀ k, productCoeff Q₂ u X P k ≠ 0 → k ∈ C) →\n      ∀ a ∈ X.support, a ∈ C",
+  "solution": {
+    "problem_id": "arxiv-2509.25938",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207228",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.971979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-154800",
+  "title": "Dedekind reals in heyting valued models",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154800",
+  "module": "OMAStatements.S_mo_154800",
+  "file": "statements/mo-154800.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154800.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V^{H}$ be a Heyting valued model of intuitionistic set theory. What conditions does $H$ have to satisfy in order for the following claim to hold? (where $\\| \\phi(u) \\| \\in H$ is the truth value of the sentence $\\phi(u)$ of the language of IZF + the names of the elements of $V^{H}$ and for any $x \\in V$, $\\hat{x}$ is the canonical representative of $x$ in $V^{H}$)\n\nClaim: For any $u, v \\in V^{H}$, if \n\n(a) $V^{H} \\models u$ and $v$ are Dedekind real numbers,\n\nand \n\n(b)$\\| u = v \\| \\neq 1 $,\n\nthen there exists a rational number $q \\in \\mathbb{Q}$ such that $\\|\\hat{q} \\in u \\| = 1 \\neq \\| \\hat{q} \\in v \\|$ (or vice versa, i.e. $\\|\\hat{q} \\in v \\| = 1 \\neq \\| \\hat{q} \\in u \\|$). \n\nNote that it is always the case that if $u$ and $v$ satisfy (a) and (b), then there will exist $q \\in \\mathbb{Q}$ such that $\\|\\hat{q} \\in u\\| \\neq \\| \\hat{q} \\in v \\|$. The quesiton is when we can use such a $q$ to build a rational that satisfies the claim.\n\nThe notion of Dedekind real I'm working with here is given by the formula\n\n$r \\subseteq \\mathbb{Q} \\wedge \\exists x \\in \\mathbb{Q} (x \\in r) \\wedge \\exists x \\in \\mathbb{Q} (x \\notin r) \\wedge \\forall x \\in \\mathbb{Q} ( x \\in r \\leftrightarrow …",
+  "lean": "theorem main : ∀ (H : Type*) [Order.Frame H], TrivialScales H ↔\n    (∀ u v : ℚ → H, IsCut u → IsCut v →\n      (⨅ q, (u q ⇨ v q) ⊓ (v q ⇨ u q)) ≠ ⊤ →\n      ∃ q, (u q = ⊤ ∧ v q ≠ ⊤) ∨ (v q = ⊤ ∧ u q ≠ ⊤))",
+  "solution": {
+    "problem_id": "mo-154800",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206300",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:51.035717+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:22:02Z"
+}

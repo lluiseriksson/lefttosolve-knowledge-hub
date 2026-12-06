@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2601.07453",
+  "title": "On the weak coupling limit of the periodic quantum Lorentz gas",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2601.07453",
+  "module": "OMAStatements.S_arxiv_2601_07453",
+  "file": "statements/arxiv-2601.07453.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2601.07453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are currently unable to prove or disprove this regularity property, and so the weak coupling limit for these observables remains an open question.\n\nWe report partial progress on the weak coupling limit behavior of observables for the periodic quantum Lorentz gas. Our results indicate that for certain observables, the limit behavior is trivial and can be described via a transport equation, while for other observables, the existence of the limit hinges on the regularity properties at resonant momenta of a certain Bloch-Wigner transform. We are currently unable to prove or disprove this regularity property, and so the weak coupling limit for these observables remains an open question. A novelty of this work is the use of the sewing lemma in the derivation of the kinetic scaling limit for almost every mometum.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (a : ℝ) (ha : 0 < a) (ξ : EuclideanSpace ℝ (Fin d)),\n    𝓕 (fun x : EuclideanSpace ℝ (Fin d) =>\n      Complex.exp (-(a : ℂ) * (Real.pi : ℂ) * (‖x‖ : ℂ) ^ 2)) ξ =\n      (1 / (a : ℂ) ^ ((d : ℂ) / 2)) *\n        Complex.exp (-(Real.pi : ℂ) * (‖ξ‖ : ℂ) ^ 2 / (a : ℂ))",
+  "solution": {
+    "problem_id": "arxiv-2601.07453",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207202",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:50Z"
+}

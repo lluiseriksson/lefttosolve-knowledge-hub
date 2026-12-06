@@ -1,0 +1,37 @@
+{
+  "id": "mo-339004",
+  "title": "Constructing $\\delta$ to show Chevalley-Eilenberg complex $\\Lambda \\mathfrak g \\otimes \\mathcal U\\mathfrak g \\rightarrow k$ is null homotopic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339004",
+  "module": "OMAStatements.S_mo_339004",
+  "file": "statements/mo-339004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak g$ be a finite dimensional Lie algebra over a field $k$ and $(\\Lambda^\\bullet \\mathfrak g \\otimes \\mathcal U\\mathfrak g, d)$ be the Chevalley-Eilenberg chain complex.\n\nI would like to ask if there is an explanation on the map, preferably explicit map,\n\n$\\delta : \\Lambda^k \\mathfrak g \\otimes \\mathcal U \\mathfrak g \\rightarrow \\Lambda^{k+1} \\mathfrak g \\otimes \\mathcal U \\mathfrak g$ \n\nsuch that\n\n$d\\circ \\delta +\\delta \\circ d= id$. \n\nThere must be such a map $\\delta$ because $\\Lambda^\\bullet \\mathfrak g \\otimes \\mathcal U\\mathfrak g\\rightarrow k$ is an exact sequence. However, I am not sure if there is an explicit expression for such $\\delta$.",
+  "lean": "theorem main : ∀ (K G : Type u) [Field K] [LieRing G] [LieAlgebra K G]\n    [FiniteDimensional K G]\n    (d : ∀ n, CE K G (n+1) →ₗ[K] CE K G n)\n    (ε : UniversalEnvelopingAlgebra K G →ₐ[K] K),\n    (∀ x : G, ε (UniversalEnvelopingAlgebra.ι K x) = 0) →\n    (∀ u : UniversalEnvelopingAlgebra K G,\n      d 0 (exteriorPower.ιMulti K 0 (Fin.elim0 : Fin 0 → G) ⊗ₜ[K] u) = ε u) →\n    (∀ (n : ℕ) (x : Fin (n+2) → G) (u : UniversalEnvelopingAlgebra K G),\n      d (n+2) (exteriorPower.ιMulti K (n+2) x ⊗ₜ[K] u) =\n        (∑ i : Fin (n+2), (-1 : K)^i.val •\n          (exteriorPower.ιMulti K (n+1) (x ∘ i.succAbove) ⊗ₜ[K]\n            (u * UniversalEnvelopingAlgebra.ι K (x i)))) +\n        ∑ i : Fin (n+2), ∑ j : Fin (n+1),\n          if i < i.succAbove j then\n            (-1 : K)^(i.val + (i.succAbove j).val) •\n              (exteriorPower.ιMulti K (n+1)\n                (Fin.cons ⁅x i, x (i.succAbove j)⁆ (x ∘ i.succAbove ∘ j.succAbove)) ⊗ₜ[K] u)\n          else 0) →\n    (∀ (x : G) (u : UniversalEnvelopingAlgebra K G),\n      d 1 (exteriorPower.ιMulti K 1 (fun _ => x) ⊗ₜ[K] u) =\n        exteriorPower.ιMulti K 0 (Fin.elim0 : Fin 0 → G) ⊗ₜ[K]\n          (u * UniversalEnvelopingAlgebra.ι K x)) →\n    (∀ n, LinearMap.range (d (n+1)) = LinearMap.ker (d n)) →\n    ∃ δ : ∀ n, CE K G n →ₗ[K] CE K G (n+1),\n      d 0 ∘ₗ δ 0 = LinearMap.id ∧\n      ∀ n, d (n+1) ∘ₗ δ (n+1) + δ n ∘ₗ d n = LinearMap.id",
+  "solution": {
+    "problem_id": "mo-339004",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205998",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.536443+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:55Z"
+}

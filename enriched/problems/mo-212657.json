@@ -1,0 +1,37 @@
+{
+  "id": "mo-212657",
+  "title": "Analysis of the Laplacian of a random bipartite graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/212657",
+  "module": "OMAStatements.S_mo_212657",
+  "file": "statements/mo-212657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My analysis of an engineering problem reduced to analysis of the Laplacian of a (random) bipartite graph. There are a few particular questions I am interested in, but not sure which direction to take at the moment. Below, I am outlining the problem. Would really appreciate any advice.\n\nThe Graph\n\nI have an undirected weighted complete bipartite graph $G = (V_1, V_2, E)$, with $\\vert V_1 \\vert = n_1$, $\\vert V_2 \\vert = n_2$, $n_1 + n_2 \\equiv n$. Each vertex from $V_1$ is connected with each one from $V_2$. $G$ is obviously connected. Edge weights are positive i.i.d. random variables: $e_{ij} \\in (e_\\text{min}, e_\\text{max})$, where $e_\\text{min},e_\\text{min} \\in \\mathbb{R}_+$ and $e_\\text{min} \\ll e_\\text{max}$.\n\nThe edge weights of $G$ can be represented by a (random) matrix $S \\in \\mathbb{R}_+^{n_1 \\times n_2}$: each element of this matrix, $s_{ij}$, represents a weight of the edge that connects $v_i \\in V_1$ and $v_j \\in V_2$. In this case, weighted adjacency matrix, $A \\in \\mathbb{R}_+^{n \\times n}$, and Laplacian matrix, $L = D - A$, will have the following block structures:\n$$\nA =\n\\begin{pmatrix}\n0 & S\\\\\nS^\\top & 0\n\\end{pmatrix},\\quad\nL =\n\\begin{pmatrix}\nD_1 & -S\\\\\n-S^\\top …",
+  "lean": "theorem main : ∀ (n1 n2 : ℕ) (S S' : Matrix (Fin n1) (Fin n2) ℝ),\n    (∀ i j, 0 < S i j) → (∀ i j, 0 < S' i j) →\n    (∀ u v, resist S u v = resist S' u v) → S = S'",
+  "solution": {
+    "problem_id": "mo-212657",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207214",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.397529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:45Z"
+}

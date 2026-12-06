@@ -1,0 +1,36 @@
+{
+  "id": "mo-54295",
+  "title": "dominant eigenvector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/54295",
+  "module": "OMAStatements.S_mo_54295",
+  "file": "statements/mo-54295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-54295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi, everyone! Is there any efficient way to simplify the following tensor product\n\n$X \\otimes X + X^T \\otimes X^T$, where $X$ is a square $n \\times n$ matrix.\n\nMy goal is to efficiently compute the dominant eigenvector of $X \\otimes X + X^T \\otimes X^T$. However, the direct way is computationally expensive. Is it possible to simplify it avoid tensor computation. \n\nFor example, to compute the dominant eigenvector of $X \\otimes X$, i can compute the dominant eigenvector of $X$ first, denoted by $v$. Then i only need to compute $v \\cdot v^T$, which is the dominant eigenvector of $X \\otimes X$. However, when it comes to $X \\otimes X + X^T \\otimes X^T$, i have no idea. Could anyone give me some suggestion or reference? Thank you in advance!",
+  "lean": "theorem main : ∀ (n : ℕ) (X Y : Matrix (Fin n) (Fin n) ℝ),\n    (X ⊗ₖ X + X.transpose ⊗ₖ X.transpose) *ᵥ Y.vec =\n      (X * Y * X.transpose + X.transpose * Y * X).vec",
+  "solution": {
+    "problem_id": "mo-54295",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207198",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:49.966238+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:21:51Z"
+}
