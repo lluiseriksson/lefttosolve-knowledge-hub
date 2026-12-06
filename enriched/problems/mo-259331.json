@@ -1,0 +1,36 @@
+{
+  "id": "mo-259331",
+  "title": "Hitting time of a specific Markov chain using martingale approach (or otherwise)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/259331",
+  "module": "OMAStatements.S_mo_259331",
+  "file": "statements/mo-259331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0 < c < 1$. Consider the Markov chain $(X_i)$ on $\\{0, 1, \\dots, n\\}$, with transition probabilities\n$$ P(k,k+1) = \\left(1 - \\tfrac {k}{n} \\right)(1-c), \\quad k = 0, \\dots, n-1, $$\n$$ P(k,k-1) = \\tfrac{c k}{n}, \\quad k = 1, \\dots, n, $$\nand with all remaining probability mass in $P(k,k)$ so that $\\sum_j P(k,j) = 1$. I am interested in the distribution of $\\tau_0$, the hitting time of $0$.\n\nI know a general trick to obtain $\\mathbb E_{l+1} \\tau_l$ (the subscript $l+1$ denoting the starting point of the chain) using the invariant distribution of a modification of $(X_i)$ which is reflecting in $l$; see (Levin, Peres, Wilmer, 2009, Section 2.5) for the essential idea (with state ordering reversed). Then $\\mathbb E_j \\tau_0 = \\sum_{l=0}^{j-1} \\mathbb E_{l+1} \\tau_l$. Unfortunately the resulting expression is very involved, but I am working on it. This is not the core of the problem.\n\nThe point is that I can make quite a lot of progress using a martingale approach in case $c > 1-\\tfrac 1 n$, say $c = 1-\\tfrac C n$ with $0 < C < 1$. As an example, the process $N_i = X_i \\wedge \\tau_0 + \\alpha(i \\wedge \\tau_0)$, with $\\alpha = (1-C)/n$, can be seen to be a non-negative …",
+  "lean": "theorem main : ∀ (n : ℕ) (c : ℝ), 0 < n → 0 < c → c < 1 →\n    0 < delta n c ∧ delta n c < 1 ∧\n    (∀ k ≤ n, kernel n c (potential n c) k ≤ (1-delta n c)*potential n c k) ∧\n    (∀ t k, k ≤ n → (1-r n c)*survival n c t k ≤ potential n c k*(1-delta n c)^t) ∧\n    (∀ T k, k ≤ n → delta n c*(1-r n c)*(∑ t ∈ Finset.range T, survival n c t k) ≤ potential n c k)",
+  "solution": {
+    "problem_id": "mo-259331",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207097",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.186839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:23Z"
+}

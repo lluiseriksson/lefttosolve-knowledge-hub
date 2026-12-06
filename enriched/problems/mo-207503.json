@@ -1,0 +1,36 @@
+{
+  "id": "mo-207503",
+  "title": "Associative convolution on p-adic distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207503",
+  "module": "OMAStatements.S_mo_207503",
+  "file": "statements/mo-207503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{D}(\\mathbb{Q}_p)$ be the space of the locally constant functions with compact support and let $\\mathcal{D}'(\\mathbb{Q}_p)$ be the space of distributions: linear functionals on $\\mathcal{D}(\\mathbb{Q}_p)$. In the book of \"p-adic Analysis and Mathematical Physics\", a convolution between $f,g\\in \\mathcal{D}'(\\mathbb{Q}_p)$, for all $\\phi \\in \\mathcal{C}$, is defined as:\n\n$$\\langle f*g,\\phi \\rangle =\\lim\\limits_{k\\to \\infty} \\langle f(x), \\langle g(y),1_{B(0,p^k)}\\phi(x+y) \\rangle \\rangle,$$\n\nif the limit exists. It is commutative.\n\nHowever I want to know if it is associative, if not, is there any convolution defined on the space of distribution which is associative? Thanks.",
+  "lean": "theorem main :\n    ¬ (∀ (p : ℕ) [Fact p.Prime]\n        (f g h fg gh fgh₁ fgh₂ : TestSpace p →ₗ[ℝ] ℝ),\n        IsConv f g fg → IsConv fg h fgh₁ →\n        IsConv g h gh → IsConv f gh fgh₂ →\n        fgh₁ = fgh₂)",
+  "solution": {
+    "problem_id": "mo-207503",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206965",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:06.675832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:44Z"
+}

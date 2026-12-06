@@ -1,0 +1,36 @@
+{
+  "id": "mo-321864",
+  "title": "What are the composition series for these series of groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321864",
+  "module": "OMAStatements.S_mo_321864",
+  "file": "statements/mo-321864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A rack is an algebra $(X,*,*^{-1})$ that satisfies the identities\n\n• $x*(y*z)=(x*y)*(x*z)$ and\n\n• $x*(x*^{-1}y)=x*^{-1}(x*y)=y$.\n\nIf $X$ is a rack then define a homomorphism $\\phi_{n,X}:B_{n}\\rightarrow \\mathrm{Sym}(X^{n})$ by letting\n$\\phi_{n,X}(\\sigma_{i})(x_{1},\\dots,x_{n})=(x_{1},\\dots,x_{i-1},x_{i}*x_{i+1},x_{i},x_{i+2},\\dots,x_{n})$ for all $i$.\n\nLet $T_{k}$ be the rack of all transpositions in the symmetry group $S_{k}$ with conjugation as the rack operation. In other words, $x*y=xyx^{-1}$ for $x,y\\in T_{k}$. What are the simple groups in the composition series for $\\phi_{n,T_{3}}[B_{n}]$?",
+  "lean": "theorem main :\n  Function.Injective trans ∧\n  (∀ x y : F, trans (2*x-y) = trans x * trans y * (trans x)⁻¹) ∧\n  orderOf action = 3",
+  "solution": {
+    "problem_id": "mo-321864",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202398",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.179247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:43Z"
+}

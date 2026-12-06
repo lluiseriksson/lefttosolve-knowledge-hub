@@ -1,0 +1,36 @@
+{
+  "id": "mo-354503",
+  "title": "The multiplicative constant in the estimate for $S_a(x)=\\sum_{n\\leq x} d(n)^a$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354503",
+  "module": "OMAStatements.S_mo_354503",
+  "file": "statements/mo-354503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a$ be a positive real constant and let $d(n)$ denote the number of divisors of $n.$ Define\n$$\nS_a(x)=\\sum_{n\\leq x} d(n)^a.\n$$\nFor $a=1,$ the following is well known \n$$\nS_1(x)=\\sum_{n\\leq x} d(n)=x \\log x + (2 \\gamma -1) x +{\\cal O}(\\sqrt{x})\n$$\nwhile for more general $a$, one has\n$S_a(x) \\sim C(a) x (\\log x)^{2^a -1}$ where\n$$\nC(a) = \\Gamma(2^a)^{-1} \\prod_p \\left( 1 - \\frac{1}{p} \\right)^{2^a} \\left( \\sum_{k \\geq 0} \\frac{(k+1)^a}{p^k}\\right).\n$$\nI am wondering about accurate estimates of the constant $C(a),$ especially for $a\\in (0,1).$\n\nEdit: I took @Lucia's suggestion and obtained $C(1/2)\\approx 1.14778.$ \n\nHere is a plot of the quantity $C(a)$ as a function of $a\\in (0,1)$ where three curves are plotted for 100,150 and 200 terms with no appreciable change in the computational result.\n\n*I am still wondering, however, if analytical lower bounds are known for $C(a)$ where $a\\in(0,1),$ or for other larger values of $a.$ In particular, the fact that the maximum is achieved a bit to the right of $a=1/2$ looks intriguing.",
+  "lean": "theorem main : ∀ (a : ℝ), 0 < a → a < 1 →\n    Multipliable (eulerFactor a) ∧ (Real.Gamma ((2 : ℝ) ^ a))⁻¹ < divisorMomentConstant a",
+  "solution": {
+    "problem_id": "mo-354503",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207113",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.184191+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:56Z"
+}

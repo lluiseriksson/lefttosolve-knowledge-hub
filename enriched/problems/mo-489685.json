@@ -1,0 +1,36 @@
+{
+  "id": "mo-489685",
+  "title": "Regularity of the kernel of a bounded linear operator on $L^2(0,1)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489685",
+  "module": "OMAStatements.S_mo_489685",
+  "file": "statements/mo-489685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By the Schwartz kernel theorem, for any continuous linear map $K$ from $\\mathcal{D}(0,1)$ to $\\mathcal{D}'(0,1)$, there exists a distribution $k \\in \\mathcal{D}'((0,1)^2)$ such that, for every $u, v \\in \\mathcal{D}(0,1)$, $\\langle Ku, v \\rangle = \\langle k, u \\otimes v \\rangle$.\n\nNow, assume that $K$ is a bounded linear operator from $L^2(0,1)$ to $L^2(0,1)$. In particular, the previous theorem applies. But I would expect that from this much stronger assumption, we can deduce some kind of regularity properties on the underlying kernel distribution $k$?\n\nDo you happen to know references on this subject? or have any ideas on the regularity of $k$ in such a case?\n\nMy motivation would be to know enough things about the regularity of $k$ so that I can consider the integral operator associated with the kernel $|x-y| \\cdot k(x,y)$.",
+  "lean": "theorem main : ¬ ∃ K : ℝ × ℝ → ℝ, ContinuousOn K (domain ×ˢ domain) ∧\n    ∀ f : ℝ → ℝ, MemLp f 2 (volume.restrict domain) →\n      (fun x => ∫ y in domain, K (x, y) * f y) =ᵐ[volume.restrict domain] f",
+  "solution": {
+    "problem_id": "mo-489685",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207151",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.022927+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:28Z"
+}

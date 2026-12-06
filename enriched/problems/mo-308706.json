@@ -1,0 +1,36 @@
+{
+  "id": "mo-308706",
+  "title": "The nilpotentizer of the Hirsch-Plotkin radical in a finitely generated poly-(locally nilpotent) group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/308706",
+  "module": "OMAStatements.S_mo_308706",
+  "file": "statements/mo-308706.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308706.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a radical group (a group having a normal series with locally nilpotent factors) and $H$ its Hirsch Plotkin racial (i.e the locally nilpotent radical of $G$). It is well known that $C_G(H)\\leq H$, just as happens for the Fitting subgroup of a hyperabelian group.\n\nMoving towards an extention for the concept of centralizer of an element, for every $x$ in $G$ we can define the nilpotentizer of $x$ as the set $Nil_G(x)=\\{g\\in G|\\langle x,g\\rangle \\text{ is nilpotent}\\}$. Such set is not in general a subgroup as one can see, for example, by looking at the nilpotentizer of $(12)(34)$ inside $S_4$. In general, given a subgroup $H$ of $G$, one can define the nilpotentizer of $H$ in $G$ in an obvious way as $Nil_G(H)=\\bigcap\\limits_{x\\in H} Nil_G(x)$.\n\nIf we moreover consider $N_G(G)$, it is easily seen to include the hypercenter of $G$ and to be included in the set of right Engel elements of $G$, so $N_G(G)$ is a subgroup and lies inside the Hirsch-Plotkin radical in case $G$ is finitely generated and soluble by a nice result by Brookes.\n\nNow my question is the following. Let $G$ be a finitely generated poly-(locally nilpotent) group and let $H$ be its Hirsch-Plotkin radical. Is …",
+  "lean": "theorem main :\n    ¬ ∃ H : Subgroup (Equiv.Perm (Fin 4)),\n      (H : Set (Equiv.Perm (Fin 4))) = nilpotentizer (Equiv.swap 0 1 * Equiv.swap 2 3)",
+  "solution": {
+    "problem_id": "mo-308706",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202253",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:11.788108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:40Z"
+}

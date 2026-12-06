@@ -1,0 +1,37 @@
+{
+  "id": "mo-85040",
+  "title": "(Closures of sets of) operations in topological groups.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/85040",
+  "module": "OMAStatements.S_mo_85040",
+  "file": "statements/mo-85040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a topological group. For each $n \\in \\mathbb{Z}$, consider the continuous functions $f_{n} \\colon G \\to G : x \\mapsto x^{n}$, and set $F := \\{f_{n} \\mid n \\in \\mathbb{Z}\\}$.\n\nIs there a nice/easy description of the closure of the set $F$ in $C(G,G)$ with respect to the topology of pointwise convergence? And what is the induced subspace topology on this closure? \n\nExample: If $G$ is the (topological) circle group, then $F = Hom(G,G)$ is closed in $C(G,G)$ with respect to the topology of pointwise convergence. However, I do not know how the induced subspace topology on $F$ can be described. (It is known from Pontrjagin Duality that compactness of $G$ implies that the compact-open topology on $F$ coincides with the discrete topology, but this does not tell anything about the topology of pointwise convergence.)\n\nIdeally, I would like to have a general statement, e.g, for compact Hausdorff groups. Does anybody know a suitable reference?\n\nEdit:\n\nI originally stated the example differently, namely\n\nExample: If $G$ is the group associated to one-dimensional sphere, then $F$ is closed in $C(G,G)$ and the topology of pointwise convergence on $F$ coincides with the discrete …",
+  "lean": "theorem main :\n    (∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (f : G → G),\n      (Continuous f ∧ f ∈ closure (Set.range fun n : ℤ => fun x : G => x ^ n)) ↔\n      Continuous f ∧ ∀ S : Finset G, (fun x : S => f x) ∈\n        closure (Set.range fun n : ℤ => fun x : S => (x : G) ^ n)) ∧\n    (∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      (Y : Type*) [TopologicalSpace Y] (k : Y → PowerClosure G),\n      Continuous k ↔ ∀ x : G, Continuous fun y => (k y).val x)",
+  "solution": {
+    "problem_id": "mo-85040",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207201",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:11:06Z"
+}

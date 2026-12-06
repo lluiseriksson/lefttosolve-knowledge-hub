@@ -1,0 +1,36 @@
+{
+  "id": "mo-290855",
+  "title": "Symmetric space, octonionic structure and Lie triple system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290855",
+  "module": "OMAStatements.S_mo_290855",
+  "file": "statements/mo-290855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the symmetric space $SO(6)/SO(2)\\times SO(4)$. Its tangent space $\\mathfrak{m}$ can be identified with the octonions (in the form of the Cayley-Dickson doubling) as a vector space. What is the relation between the octonionic multiplication on the vector space $\\mathfrak{m}$ and the Lie triple product $[[X,Y],Z]$ on $\\mathfrak{m}$?",
+  "lean": "theorem main : ∀ x y z : Oct, comm (comm (tangent x) (tangent y)) (tangent z) = Matrix.fromBlocks 0 (-(columns y * octGram x z - columns x * octGram y z + columns z * (octGram x y - octGram y x)).transpose) (columns y * octGram x z - columns x * octGram y z + columns z * (octGram x y - octGram y x)) 0",
+  "solution": {
+    "problem_id": "mo-290855",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205120",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.366775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:54Z"
+}

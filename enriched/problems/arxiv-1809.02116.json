@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.02116",
+  "title": "Modularization of small quantum groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.02116",
+  "module": "OMAStatements.S_arxiv_1809_02116",
+  "file": "statements/arxiv-1809.02116.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.02116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We then conjecture that W representation categories are braided equivalent to the representation categories of the distinguished factorizable quasi-Hopf algebras.\n\nWe construct a large family of ribbon quasi-Hopf algebras related to small quantum groups, with a factorizable R-matrix. Our main purpose is to obtain non-semisimple modular tensor categories for quantum groups at even roots of unity, where typically the initial representation category is not even braided. Our quasi-Hopf algebras are built from modules over the twisted Drinfeld double via a universal construction, but we also work out explicit generators and relations, and we prove that these algebras are modularizations of the quantum group extensions with R-matrices listed in [LO17]. As an application, we find one distinguished factorizable quasi-Hopf algebra for any finite root system and any root of unity of even order (resp. divisible by 4 or 6, depending on the root length). Under the same divisibility condition on a rescaled root lattice, a corresponding lattice Vertex-Operator Algebra contains a VOA W defined as the kernel of screening operators. We then conjecture that W representation categories are braided equivalent to the representation categories of the distinguished factorizable quasi-Hopf algebras. For A_1 root system, our construction specializes to …",
+  "lean": "theorem main : ∀ (n : ℕ) (m : Fin n → ℕ), (∀ i, 0 < m i) →\n    ∀ Q : QuadraticMap ℤ (CyclicProduct m) Values,\n    (∀ i, ∃! r : ℕ, r < Nat.gcd 2 (m i) * m i ∧\n      asComplex (Q (generator m i)) = root (Nat.gcd 2 (m i) * m i) ^ r) ∧\n    (∀ i j, i < j → ∃! r : ℕ, r < Nat.gcd (m i) (m j) ∧\n      asComplex (QuadraticMap.polar Q (generator m i) (generator m j)) =\n        root (Nat.gcd (m i) (m j)) ^ r) ∧\n    (∀ Q' : QuadraticMap ℤ (CyclicProduct m) Values,\n      (∀ i, Q (generator m i) = Q' (generator m i)) →\n      (∀ i j, i < j →\n        QuadraticMap.polar Q (generator m i) (generator m j) =\n        QuadraticMap.polar Q' (generator m i) (generator m j)) → Q = Q')",
+  "solution": {
+    "problem_id": "arxiv-1809.02116",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206959",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:06.346037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:38Z"
+}

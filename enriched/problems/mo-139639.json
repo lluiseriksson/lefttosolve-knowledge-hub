@@ -1,0 +1,36 @@
+{
+  "id": "mo-139639",
+  "title": "Finding integer points inside of a parallelogram",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139639",
+  "module": "OMAStatements.S_mo_139639",
+  "file": "statements/mo-139639.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139639.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $P = \\{p_1,\\ldots,p_4\\} \\in \\mathbb{R}^2$ defines a quadrilateral (here, specifically, a parallelogram). In the particular case I'm dealing with, I know that there exists at least one point with integer coordinates in the interior of $P$, though there are possibly many such points. I would like to find one of these points; ideally, a solution to finding such a point would not depend on knowing that one exists.\n\nTo reformulate (my lines will not generally be vertical), I want to find an integer solution $(x,y)$ to the equations \n\\begin{eqnarray*}\ny &<& ax + b_1, \\\\\ny &>& ax + b_2, \\\\\ny &<& cx + b_3, \\\\\ny &>& cx + b_4.\n\\end{eqnarray*}\n\nIs there a good way to tackle such a problem? Note that this can be an arbitrarily bad situation, such as having the parallelogram containing a small neighborhood of the line segment from $(0,0)$ to $(2^{107}-1,2^{127}-1)$, and such that many points are closer to the boundary lines than either of the two interior integral points.",
+  "lean": "theorem main : ∀ (a c b₁ b₂ b₃ b₄ : ℝ), a ≠ c →\n    let l := (b₄ - b₁) / (a - c)\n    let u := (b₃ - b₂) / (a - c)\n    (∃ x y : ℤ, (y : ℝ) < a * x + b₁ ∧ a * x + b₂ < y ∧\n      (y : ℝ) < c * x + b₃ ∧ c * x + b₄ < y) ↔\n      ∃ x ∈ Finset.Icc (⌊min l u⌋ + 1) (⌈max l u⌉ - 1),\n        ((⌊max (a * x + b₂) (c * x + b₄)⌋ + 1 : ℤ) : ℝ) <\n          min (a * x + b₁) (c * x + b₃)",
+  "solution": {
+    "problem_id": "mo-139639",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206957",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:05.463979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:48Z"
+}

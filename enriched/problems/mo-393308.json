@@ -1,0 +1,36 @@
+{
+  "id": "mo-393308",
+  "title": "Expanding the zonal polynomial $Z_\\lambda(x/(1-x))$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393308",
+  "module": "OMAStatements.S_mo_393308",
+  "file": "statements/mo-393308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Schur polynomials $s_\\lambda(x)$ have a determinantal expression. Using that, I know how to write the polynomial $s_\\lambda(\\frac{x}{1-x})=s_\\lambda(\\frac{x_1}{1-x_1},\\frac{x_2}{1-x_2},...)$ as an infinite linear combination of other Schur polynomials.\n\nSadly, zonal polynomials do not have a determinantal expression. Still, I would like to write the zonal polynomial $Z_\\lambda(\\frac{x}{1-x})$ as an infinite linear combination of other zonal polynomials.\n\nDoes someone know how to do this?\n\nLet me focus on a particular case. When $\\lambda=(A,1^a)$ is a hook, the Schur function expansion is very simple. It involves only hooks and binomial coefficients:\n$$ s_{(A,1^a)}\\left(\\frac{x}{1-x}\\right)=\\sum_{B\\ge A,b\\ge a} (-1)^{a+b}{b\\choose a} {B-1\\choose A-1}s_{(B,1^b)}(x).$$\n\nMaybe $ Z_{(A,1^a)}\\left(\\frac{x}{1-x}\\right)$ has a similar expansion?\n\nLet me report the result of some experimenting. If we write $Z_\\lambda\\left(\\frac{x}{1-x}\\right)=\\sum_\\mu C_{\\lambda\\mu}Z_\\mu(x)$, then I am confident that\n$$ C_{(n),(m)}={m-1\\choose n-1}\\frac{(2n-1)!!}{(2m-1)!!}$$\nand\n$$ C_{(1^n),(1^m)}=(-1)^{m+n}{m-1\\choose n-1}\\frac{(n+1)!}{(m+1)!}.$$\n(I don't know how to prove these, they are …",
+  "lean": "theorem main :\n    mobius * (1-X) = X ∧\n    (∀ r j : ℕ, 0 < r → coeff j (mobius^r) =\n      if r ≤ j then ((j-1).choose (r-1) : ℚ) else 0) ∧\n    (∀ n d : ℕ, ∀ f : Profile n, ∀ g : Profile (n+d),\n      projection (transform d f) g =\n        (∑ p : Nat.Partition n, f p * ∑ a : Alloc p d,\n          weight p a * g (shape p a) * density (shape p a)) / hall g g) ∧\n    (∀ n d : ℕ, 0 < n →\n      projection (transform d (row n)) (row (n+d)) =\n        ((n+d-1).choose (n-1) : ℚ) * Nat.doubleFactorial (2*n-1) /\n          Nat.doubleFactorial (2*(n+d)-1)) ∧\n    (∀ n d : ℕ, 0 < n →\n      projection (transform d (col n)) (col (n+d)) =\n        (-1:ℚ)^(n+(n+d)) * ((n+d-1).choose (n-1) : ℚ) * (n+1).factorial /\n          (n+d+1).factorial)",
+  "solution": {
+    "problem_id": "mo-393308",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207129",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.47256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:25Z"
+}

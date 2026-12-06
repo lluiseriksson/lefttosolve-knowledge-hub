@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T10:59:51Z` (Cycle #304).
+Updated `2026-12-06T11:11:18Z` (Cycle #305).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,16 +67,16 @@ Updated `2026-12-06T10:59:51Z` (Cycle #304).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `240` steps solved in last 24h (`3944` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `78` steps solved in last 24h (`1031` total solved steps)
-- **`Erdos101.erdos_101`**: `73` steps solved in last 24h (`1238` total solved steps)
+- **`Erdos1052.erdos_1052`**: `248` steps solved in last 24h (`3946` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `79` steps solved in last 24h (`1031` total solved steps)
+- **`Erdos101.erdos_101`**: `77` steps solved in last 24h (`1241` total solved steps)
 - **`Erdos396.erdos_396`**: `61` steps solved in last 24h (`997` total solved steps)
-- **`arxiv-2608.04760`**: `46` steps solved in last 24h (`46` total solved steps)
+- **`arxiv-2608.04760`**: `47` steps solved in last 24h (`47` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
 - **`Erdos19.erdos_19`**: `28` steps solved in last 24h (`38` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `17` steps solved in last 24h (`332` total solved steps)
+- **`arxiv-2402.01471`**: `15` steps solved in last 24h (`16` total solved steps)
 - **`Erdos107.erdos_107`**: `13` steps solved in last 24h (`23` total solved steps)
-- **`arxiv-2402.01471`**: `12` steps solved in last 24h (`13` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`136` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`52` total solved steps)
 - **`arxiv-2302.11668`**: `7` steps solved in last 24h (`7` total solved steps)
@@ -90,10 +90,10 @@ Updated `2026-12-06T10:59:51Z` (Cycle #304).
 - **`arxiv-2201.09556`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`mo-190458`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`OeisA232616.conjecture_3`**: `4` steps solved in last 24h (`5` total solved steps)
+- **`Erdos128.erdos_128`**: `3` steps solved in last 24h (`19` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `3` steps solved in last 24h (`44` total solved steps)
 - **`oeis-a387947`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound`**: `3` steps solved in last 24h (`13` total solved steps)
 - **`oeis-a338059`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a373611`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a367711`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`Erdos40.erdos_40.variants.weaker`**: `3` steps solved in last 24h (`4` total solved steps)
-- **`BranchingVAS.reachability_decidable`**: `3` steps solved in last 24h (`4` total solved steps)

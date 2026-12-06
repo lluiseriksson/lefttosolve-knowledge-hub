@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.15026",
+  "title": "Fourth order Saint-Venant inequalities: maximizing compliance and mean deflection among clamped plates",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.15026",
+  "module": "OMAStatements.S_arxiv_2501_15026",
+  "file": "statements/arxiv-2501.15026.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.15026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Similar results for clamped plates under small compression and for the compliance under non-uniform loads are proved to hold in two dimensional Euclidean space, with the higher dimensional and curved cases of those problems left open.\n\nWe prove a fourth order analogue of the Saint-Venant inequality: the mean deflection of a clamped plate under uniform transverse load is maximal for the ball, among plates of prescribed volume in any dimension of space. The method works in Euclidean space, hyperbolic space, and the sphere. Similar results for clamped plates under small compression and for the compliance under non-uniform loads are proved to hold in two dimensional Euclidean space, with the higher dimensional and curved cases of those problems left open.",
+  "lean": "theorem main : ∀ (n : ℕ) (R : ℝ), 0 < R →\n    (∫ x in ball (0 : EuclideanSpace ℝ (Fin (n + 1))) R,\n      deflection (n + 1) R ‖x‖) =\n    (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))).toSphere.real univ *\n      (R ^ (n + 5) / (((n : ℝ) + 1) ^ 2 * (n + 3) ^ 2 * (n + 5)))",
+  "solution": {
+    "problem_id": "arxiv-2501.15026",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207149",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:11.939298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:11:01Z"
+}

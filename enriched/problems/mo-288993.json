@@ -1,0 +1,36 @@
+{
+  "id": "mo-288993",
+  "title": "Enumerating pairs of disconnected cliques in a graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/288993",
+  "module": "OMAStatements.S_mo_288993",
+  "file": "statements/mo-288993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an unweighted graph $G = (V,E)$. I am interested in enumerating all pairs of disconnected cliques, i.e. there should not exist any edge between two cliques. (For example, there would not exist any such pair in a complete graph). A clique could be of any size $\\geq 1$.\n\nAre there any standard approaches to solve this problem? If so, could someone please highlight the sources or suggest some approaches?",
+  "lean": "theorem main :\n    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n      [DecidableRel G.Adj] (s t : Finset V),\n      (s, t) ∈ enumerate G ↔\n        s.Nonempty ∧ t.Nonempty ∧ G.IsClique s ∧ G.IsClique t ∧\n          Disjoint s t ∧ ∀ v ∈ s, ∀ w ∈ t, ¬ G.Adj v w",
+  "solution": {
+    "problem_id": "mo-288993",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207147",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:11.691183+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:30Z"
+}

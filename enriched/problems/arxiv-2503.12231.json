@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.12231",
+  "title": "Spectral Analysis and Stability of Wave Equations with Dispersive Nonlinearity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.12231",
+  "module": "OMAStatements.S_arxiv_2503_12231",
+  "file": "statements/arxiv-2503.12231.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.12231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the hyperbolic equation with a positive nonlinearity and exponent greater or equal 2 admits global solutions, while lower exponents lead to localized solutions.\n\nThis study employs spectral methods to capture the behaviour of wave equation with dispersive-nonlinearity. We describe the evolution of hump initial data and track the conservation of the mass and energy functionals. The dispersive-nonlinearity results to solution in an extended Schwartz space via analytic approach. We construct numerical schemes based on spectral methods to simulate soliton interactions under Schwartzian initial data. The computational analysis includes validation of energy and mass conservation to ensure numerical accuracy. Results show that initial data from the Schwartz space decompose into smaller wave-packets due to the weaker dispersive-nonlinearity but leads to wave collapse as a result of stronger dispersive-nonlinearity. We conjecture that the hyperbolic equation with a positive nonlinearity and exponent greater or equal 2 admits global solutions, while lower exponents lead to localized solutions. A stability analysis of solitonic solutions of the equation is provided via the perturbation approach.",
+  "lean": "theorem main : ∀ (φ : SchwartzMap ℝ ℂ) (c : ℝ) (α₁ α₂ : ℂ),\n    (∀ x, ((c : ℂ) ^ 2 - α₁) * deriv (deriv φ) x -\n      α₂ * (deriv φ x) ^ 2 * deriv (deriv φ) x = 0) →\n    ∀ x, ((c : ℂ) ^ 2 - α₁) * deriv φ x - α₂ / 3 * (deriv φ x) ^ 3 = 0",
+  "solution": {
+    "problem_id": "arxiv-2503.12231",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207160",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.249397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:25Z"
+}

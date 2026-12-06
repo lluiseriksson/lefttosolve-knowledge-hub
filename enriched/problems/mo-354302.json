@@ -1,0 +1,36 @@
+{
+  "id": "mo-354302",
+  "title": "Does the cardinality of coordinate projections of the rational points of affine varieties over finite fields also tend to $\\infty$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354302",
+  "module": "OMAStatements.S_mo_354302",
+  "file": "statements/mo-354302.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354302.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know (basically by Lang-Weil) that for an absolutely irreducible n-dimensional affine variety $V$ the cardinality $\\#V(F_{l})$ tends to $\\infty$ for $l$ large enough. We could now look at the set of rational points $V(\\mathbb{F}_{l}) \\subset \\mathbb{F_{l}}^{n}$. I want to know whether it is true that the cardinality of the projection to any or at least one coordinate $\\#\\pi_{k}(V_{\\mathbb{F}_{l}})$ also tends to $\\infty$ or if it could be possible that there could be a strictly increasing sequence of primes $(p_{j})_{j \\in \\mathbb{N}}$ such that there exists some $n \\in \\mathbb{N}$ such that $\\#\\pi_{k}(V({\\mathbb{F}}_{p_{j}})) < n$ for all $j \\in \\mathbb{N}$. Maybe one can formulate the question in a more modern algebraic geometric way to make the answer easier?",
+  "lean": "theorem main :\n    (∃ f : MvPolynomial (Fin 2) ℤ,\n      (∀ (K : Type) [Field K],\n        (Ideal.span {MvPolynomial.map (Int.castRingHom K) f}).IsPrime) ∧\n      ∀ p : ℕ, p.Prime →\n        Nat.card (points p f) = p ∧ Nat.card (project p f 0) = 1 ∧\n          Nat.card (project p f 1) = p) ∧\n    (∀ (n : ℕ) (K : Type) [Finite K] (S : Set (Fin n → K)),\n      Nat.card S ≤ ∏ i : Fin n, Nat.card ((fun x => x i) '' S))",
+  "solution": {
+    "problem_id": "mo-354302",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207116",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.119868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:11:00Z"
+}

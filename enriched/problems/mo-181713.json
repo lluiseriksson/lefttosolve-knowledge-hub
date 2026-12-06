@@ -1,0 +1,37 @@
+{
+  "id": "mo-181713",
+  "title": "convergence of L-functions of curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181713",
+  "module": "OMAStatements.S_mo_181713",
+  "file": "statements/mo-181713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a smooth projective curve over $\\mathbb{Q}$. Its associated L-function is defined by\n\n$$\nL(C, s)=\\prod_{p \\text{ prime}} L_p(C, s), \n$$ \n\nwhere, if $p$ is a prime of good reduction, $L_p(C, s)=Q_p(p^{-s})^{-1}$ for $Q_p$ the polynomial appearing in the numerator of the zeta function of the reduction of $C$ over $\\mathbb{F}_p$. \n\nI would like to prove the statement \n\n$L(C, s)$ converges absolutely for $\\mathrm{Re}(s)>3/2$\n\nI guess one should combine two ingredients:\n\n1) the control of the zeros of $Q_p(p^{-s})$ which, by the Riemann hypothesis, have real part $\\mathrm{Re}(s)=1/2$\n\n2) some knowledge about the bad factors, i.e. that they do not introduce poles in the region $\\mathrm{Re}(s)>3/2$\n\nI have two questions:\n\n1) can somebody isolate the analytic statement behind the convergence of the product over good primes (this should be something like I have a Dirichlet series with an Euler product, I know the real part of the zeros, then the convergence is...)\n\n2) is it known or conjectural that the bad factors do not introduced poles? \n\nThanks!",
+  "lean": "theorem main :\n    ∀ (g : ℕ → ℕ) (α : ∀ n : ℕ, Fin (g n) → ℂ)\n      (hg : ∃ C : ℕ, ∀ n : ℕ, g n ≤ C)\n      (hα : ∀ n : ℕ, 2 ≤ n → ∀ i : Fin (g n), ‖α n i‖ ≤ Real.sqrt (n : ℝ))\n      {s : ℂ},\n      (3 : ℝ) / 2 < s.re →\n      Summable (fun n : ℕ =>\n        if 2 ≤ n then ∑ i : Fin (g n), ‖α n i * Complex.cpow (n : ℂ) (-s)‖ else 0) ∧\n      Multipliable (fun n : ℕ =>\n        if 2 ≤ n then ∏ i : Fin (g n), (1 - α n i * Complex.cpow (n : ℂ) (-s))⁻¹ else 1)",
+  "solution": {
+    "problem_id": "mo-181713",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207162",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:11.856905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:11:04Z"
+}

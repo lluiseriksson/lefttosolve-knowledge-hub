@@ -1,0 +1,36 @@
+{
+  "id": "mo-359735",
+  "title": "Area of an intersection of three ellipses",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359735",
+  "module": "OMAStatements.S_mo_359735",
+  "file": "statements/mo-359735.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta := (A,B,C)$ be a triangle that is defined by three points in the Euclidean plane that are not collinear.\nLet further $E_{(A,B),\\,C},\\,E_{(C,A),\\,B},\\,E_{(B,A),\\,B}$ be the set of ellipses with two of the corners of $\\Delta$ as their foci and the third on their boundary.\n\nQuestion:\n\nWhat is the area of the intersection of $E_{(A,B),\\,C},\\,E_{(C,A),\\,B},\\,E_{(B,A),\\,B}$ expressed as a function of the triangle's sidelengths $a,\\,b,\\,c$?",
+  "lean": "theorem main :\n    ∀ a b c : ℝ, 0 < a → 0 < b → 0 < c → c < a+b → a < b+c → b < c+a →\n    volume (common (abOval a b c) (bcOval a b c) (caOval a b c)) = areaFromSides a b c",
+  "solution": {
+    "problem_id": "mo-359735",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207008",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:10.155451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:11:07Z"
+}

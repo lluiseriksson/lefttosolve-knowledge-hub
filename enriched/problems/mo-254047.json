@@ -1,0 +1,36 @@
+{
+  "id": "mo-254047",
+  "title": "Descent of flatness from algebras to monoids II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254047",
+  "module": "OMAStatements.S_mo_254047",
+  "file": "statements/mo-254047.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up question to this one. There, Benjamin Steinberg showed that a morphism of commutative monoids $u$ need not be flat if the induced morphism of $R$-algebras $R[u]$ is flat for some nonzero commutative ring $R$.\n\nHowever, I would be happy with such a descent result in a much more specific situation, coming from toric geometry.\n\nLet $V$ be a real vector space of finite dimension, let $N$ be a $\\mathbb{Z}$-structure in $V$, and let $M$ be its dual $\\mathbb{Z}$-structure. Let $\\sigma$ and $\\tau$ be sharp $N$-rational polyhedral cones in $V$, i.e., intersections of finitely many $N$-rational hyperplanes in $V$ that do not contain a line, and suppose that $\\sigma\\subseteq\\tau$. (Note that $\\sigma$ need not be a face of $\\tau$.) Taking dual cones and intersecting them with $M$ yields monoids $\\sigma^\\vee_M$ and $\\tau^\\vee_M$ such that $\\tau^\\vee_M\\subseteq\\sigma^\\vee_M$. Let $u$ denote the corresponding inclusion morphism.\n\nNow, we ask the same question in the aforementioned question:\n\n Suppose $R[u]$ is flat for some nonzero commutative ring $R$. Can we conclude that $u$ is flat?\n\nNote that in this setting, the monoids $\\sigma^\\vee_M$ and $\\tau^\\vee_M$ are rather nice: …",
+  "lean": "theorem main :\n    ∀ (V : Type v) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n      (basis : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V) (σ τ : PointedCone ℝ V),\n      (σ.toConvexCone.Salient →\n        IsRationalPolyhedral basis σ →\n        τ.toConvexCone.Salient →\n        IsRationalPolyhedral basis τ →\n        ∀ h : σ ≤ τ,\n          ((∃ (R : Type r) (_ : CommRing R) (_ : Nontrivial R),\n              RingHom.Flat (AddMonoidAlgebra.mapDomainRingHom R (dualInclusion basis h))) →\n            IsFlatMonoidMap (dualInclusion basis h)))",
+  "solution": {
+    "problem_id": "mo-254047",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206973",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:10.179142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:11:07Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-392521",
+  "title": "Finite covolume of uniform lattice in quotient group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/392521",
+  "module": "OMAStatements.S_mo_392521",
+  "file": "statements/mo-392521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a locally compact group, let $N \\leq G$ be a (proper) closed normal subgroup and let $\\Gamma \\leq G$ be a uniform lattice, i.e., a discrete subgroup such that $G/\\Gamma$ Is compact.\n\nSuppose that $\\Gamma \\cap N$ is a uniform lattice in $N$. Then $\\pi(\\Gamma)$, where $\\pi : G \\to G/N$ is the natural map, is a uniform lattice in $G/N$.\n\nQuestion: Is it possible to express the covolume of $\\pi(\\Gamma)$ in $G/N$ in terms of the covolume of the closed, co-compact subgroup $\\Gamma N$ in $G$? More specifically, as\n\\begin{align}\nvol((G/N)/\\pi(\\Gamma)) = vol(G/(\\Gamma N)) \\quad \\quad \\quad \\quad (*)\n\\end{align}\n\nFor specific examples (e.g., $G = \\mathbb{H}$ Heisenberg group or $G=\\mathrm{SL}(2,\\mathbb{R})$ and $N = Z(G)$ the center), I have seen $(*)$ in textbooks, but I would be interested in the general case above.\n\nEdit: Preferably, the involved Haar measures should be normalized to satisfy the integral formula\n$$\n\\int_G f(x) dx = \\int_{G/N} \\int_N f(x n)\\; dn\\, d(xN), \\quad f \\in L^1 (G),\n$$\nbut a different normalization that implies $(*)$ would also be of interest.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    (N H : Subgroup G) [N.Normal],\n    let Q := H.map (QuotientGroup.mk' N)\n    ∃ e : ((G ⧸ N) ⧸ Q) ≃ₜ (G ⧸ (H ⊔ N : Subgroup G)),\n      (∀ g : G, e (QuotientGroup.mk (QuotientGroup.mk g : G ⧸ N)) = QuotientGroup.mk g) ∧\n      (∀ (g : G) (x : (G ⧸ N) ⧸ Q), e (QuotientGroup.mk' N g • x) = g • e x) ∧\n      letI := borel ((G ⧸ N) ⧸ Q)\n      letI := borel (G ⧸ (H ⊔ N : Subgroup G))\n      ∀ μ : Measure ((G ⧸ N) ⧸ Q), SMulInvariantMeasure (G ⧸ N) _ μ →\n        ∃ ν : Measure (G ⧸ (H ⊔ N : Subgroup G)),\n          SMulInvariantMeasure G _ ν ∧ MeasurePreserving e μ ν ∧\n            ν Set.univ = μ Set.univ",
+  "solution": {
+    "problem_id": "mo-392521",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207117",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.322901+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:55Z"
+}

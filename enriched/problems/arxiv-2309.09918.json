@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.09918",
+  "title": "Boundary slopes (nearly) bound exceptional slopes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.09918",
+  "module": "OMAStatements.S_arxiv_2309_09918",
+  "file": "statements/arxiv-2309.09918.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.09918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Second, when there are non-trivial exceptional surgeries, we conjecture there are NIT boundary slopes $b_1 \\leq b_2$ so that the exceptional surgeries lie in $[\\floor{b_1},\\ceil{b_2}]$.\n\nFor a hyperbolic knot in $S^3$, Dehn surgery along slope $r \\in \\Q \\cup \\{\\frac10\\}$ is {\\em exceptional} if it results in a non-hyperbolic manifold. We say meridional surgery, $r = \\frac10$, is {\\em trivial} as it recovers the manifold $S^3$. We provide evidence in support of two conjectures. The first (inspired by a question of Professor Motegi) states that there are boundary slopes $b_1 < b_2$ such that all non-trivial exceptional surgeries occur, as rational numbers, in the interval $[b_1,b_2]$. We say a boundary slope is {\\em NIT} if it is non-integral or toroidal. Second, when there are non-trivial exceptional surgeries, we conjecture there are NIT boundary slopes $b_1 \\leq b_2$ so that the exceptional surgeries lie in $[\\floor{b_1},\\ceil{b_2}]$. Moreover, if $\\ceil{b_1} \\leq \\floor{b_2}$, the integers in the interval $[ \\ceil{b_1}, \\floor{b_2} ]$ are all exceptional surgeries.",
+  "lean": "theorem main : ∀ w v u : ℤ, ((w = 1 ∧ u = -1 ∧ 2 ≤ |v|) ∨ (2 ≤ w ∧ 2 ≤ |u| ∧ 1 ≤ |v|)) →\n    (0 < v → 0 < u → cf [2 * w, v, 2 * u] = cf [2 * w, v, 2 * u] ∧\n      ∀ x ∈ [2 * w, v, 2 * u], 0 < x) ∧\n    (v = 1 → u ≤ -2 → cf [2 * w, v, 2 * u] = cf [2 * w + 1, -2 * u - 1] ∧\n      ∀ x ∈ [2 * w + 1, -2 * u - 1], 0 < x) ∧\n    (2 ≤ v → u = -1 → cf [2 * w, v, 2 * u] = cf [2, v - 1, 2] ∧\n      ∀ x ∈ [2, v - 1, 2], 0 < x) ∧\n    (2 ≤ v → u ≤ -2 → cf [2 * w, v, 2 * u] = cf [2 * w, v - 1, 1, -2 * u - 1] ∧\n      ∀ x ∈ [2 * w, v - 1, 1, -2 * u - 1], 0 < x) ∧\n    (v = -1 → 2 ≤ u → cf [2 * w, v, 2 * u] = cf [2 * w - 2, 1, 2 * u - 2] ∧\n      ∀ x ∈ [2 * w - 2, 1, 2 * u - 2], 0 < x) ∧\n    (v = -2 → 2 ≤ u → cf [2 * w, v, 2 * u] = cf [2 * w - 1, 2, 2 * u - 1] ∧\n      ∀ x ∈ [2 * w - 1, 2, 2 * u - 1], 0 < x) ∧\n    (v ≤ -3 → 2 ≤ u → cf [2 * w, v, 2 * u] = cf [2 * w - 1, 1, -v - 2, 1, 2 * u - 1] ∧\n      ∀ x ∈ [2 * w - 1, 1, -v - 2, 1, 2 * u - 1], 0 < x) ∧\n    (v = -1 → u ≤ -2 → cf [2 * w, v, 2 * u] = cf [2 * w - 1, -2 * u + 1] ∧\n      ∀ x ∈ [2 * w - 1, -2 * u + 1], 0 < x) ∧\n    (v ≤ -2 → u = -1 → cf [2 * w, v, 2 * u] = cf [1, 1, -v - 1, 2] ∧\n      ∀ x ∈ [1, 1, -v - 1, 2], 0 < x) ∧\n    (v ≤ -2 → u ≤ -2 → cf [2 * w, v, 2 * u] = cf [2 * w - 1, 1, -v - 1, -2 * u] ∧\n      ∀ x ∈ [2 * w - 1, 1, -v - 1, -2 * u], 0 < x)",
+  "solution": {
+    "problem_id": "arxiv-2309.09918",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204669",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.409244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:47Z"
+}

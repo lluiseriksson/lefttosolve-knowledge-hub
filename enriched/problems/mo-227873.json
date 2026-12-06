@@ -1,0 +1,36 @@
+{
+  "id": "mo-227873",
+  "title": "Robust generalization of matrix rank",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/227873",
+  "module": "OMAStatements.S_mo_227873",
+  "file": "statements/mo-227873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for robust generalizations of matrix rank.\n\nThink of the the following problem: A big matrix of low rank is perturbed by random noise, such that it becomes a full-rank matrix. Is there a generalization of matrix rank that still 'sees' that the perturbed matrix is close to a low-rank matrix?",
+  "lean": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (m n : ℕ) (A B : Matrix (Fin m) (Fin n) 𝕜)\n    (ε δ : ℝ) (hε : 0 ≤ ε) (hδ : 0 ≤ δ), dist A B ≤ δ →\n    toleranceRank A 0 le_rfl = A.rank ∧\n    toleranceRank A (ε + δ) (add_nonneg hε hδ) ≤ toleranceRank B ε hε ∧\n    toleranceRank B (ε + δ) (add_nonneg hε hδ) ≤ toleranceRank A ε hε",
+  "solution": {
+    "problem_id": "mo-227873",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202640",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:11.660368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a160474",
+  "title": "A160474: The Zeta triangle.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A160474",
+  "module": "OMAStatements.S_oeis_a160474",
+  "file": "statements/oeis-a160474.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a160474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some of our results are conjectures based on numerical evidence.",
+  "lean": "theorem main : ∀ n m : ℕ, 3 ≤ n → 2 ≤ m →\n    zeta n m = zl n *\n      (zeta (n - 1) (m - 1) - ((n - 1 : ℕ) : ℚ) ^ 2 * zeta (n - 1) m)",
+  "solution": {
+    "problem_id": "oeis-a160474",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207014",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:06.020139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:46Z"
+}

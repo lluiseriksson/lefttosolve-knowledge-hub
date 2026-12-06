@@ -1,0 +1,36 @@
+{
+  "id": "mo-492094",
+  "title": "Condition for a “checkering” to be connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492094",
+  "module": "OMAStatements.S_mo_492094",
+  "file": "statements/mo-492094.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492094.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_0\\cup B_0=A_1\\cup B_1=\\mathbb{R}$ and\n$A_0\\cap B_0=A_1\\cap B_1=\\varnothing$. We define the associated “checkering” of $\\mathbb{R}^2$ to be the partition of $\\mathbb{R}^2$ as $\\mathbb{R}^2 = P\\cup Q$ where\n$$\n\\begin{aligned}\nP &:= (A_0 \\times A_1) \\cup (B_0 \\times B_1) \\\\\nQ &:= (B_0 \\times A_1) \\cup (A_0 \\times B_1) \\\\\n\\end{aligned}\n$$\n\nQuestion: Can we give a nice necessary and sufficient condition (or at least, a sufficient one that covers more than the case described below) so that $P$ and $Q$ are both connected? (Even better: what about just $P$ being connected?)\n\n(Replace $\\mathbb{R}$ by $[0,1]$ if this is in any way more convenient.)\n\nMotivation: An exercise (that I learned I don't know where) is to show that $[0,1]^2$ can be written as the disjoint union of two sets $P,Q$, both connected, such that $\\{(0,0),(1,1)\\} \\subseteq P$ and $\\{(0,1),(1,0)\\} \\subseteq Q$. (One can also show that this is not possible with $P,Q$ path-connected, but this is off-topic here.) The solution I know is to take $A_0 = \\{x<\\frac{1}{2}\\}$, $B_0 = \\{x\\geq\\frac{1}{2}\\}$ and $A_1 = [0,1]\\cap\\sqrt{2}\\cdot\\mathbb{Q}$ and $B_1 = [0,1]\\setminus(\\sqrt{2}\\cdot\\mathbb{Q})$ (see this Bluesky thread …",
+  "lean": "theorem main :\n    ∀ {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [ConnectedSpace Y]\n      (A B : Set X) (C D : Set Y),\n      A ∪ B = univ → Disjoint A B → C ∪ D = univ → Disjoint C D →\n      A.Nonempty → IsPreconnected A → IsPreconnected B → (B ∩ closure A).Nonempty →\n      Dense C → Dense D →\n      IsConnected ((A ×ˢ C) ∪ (B ×ˢ D)) ∧ IsConnected ((A ×ˢ D) ∪ (B ×ˢ C))",
+  "solution": {
+    "problem_id": "mo-492094",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207196",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:11.790062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:11:05Z"
+}

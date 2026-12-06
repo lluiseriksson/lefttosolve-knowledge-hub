@@ -1,0 +1,36 @@
+{
+  "id": "mo-391676",
+  "title": "Is $\\operatorname{Fun}^\\text{small}(\\operatorname{Fun}(C,\\mathsf{Set}),\\mathsf{Set})$ total when $C$ is small?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/391676",
+  "module": "OMAStatements.S_mo_391676",
+  "file": "statements/mo-391676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal C$ be a small category. Then it is known that the category $\\operatorname{Fun}^\\text{small}(\\operatorname{Fun}(\\mathcal C,\\mathsf{Set}),\\mathsf{Set})$ of functors $\\operatorname{Fun}(\\mathcal C,\\mathsf{Set}) \\to \\mathsf{Set}$ which are small colimits of representable functors is cocomplete and (less obviously) complete. For instance, this is shown in ABLR - A classification of accessible categories, and also in Day and Lack - Limits of small functors.\n\nQuestion: Is this category total? Is it cototal?\n\n(Totality is a property which is implied by local presentability and which implies both completeness and cocompleteness. I am fairly certain that the category in question is not locally presentable unless $\\mathcal C$ is empty, but if it were total, it would be “almost as good” as being locally presentable.)\n\nOne sufficient criterion for totality is for a category to be cocomplete, be epi-complete, and have a generator. So it would be useful to know along the way whether this category has a generator, is cowellpowered, etc.\n\nTo simpify notation, write $P(\\mathcal C) = \\operatorname{Fun}^\\text{small}(\\mathcal C^{op},Set)$ and $L(\\mathcal C) = P(\\mathcal C^{op})^{op}$. In …",
+  "lean": "theorem main : ∀ (C : Type u) [SmallCategory C],\n    IsTotal.{u} (SmallFunctors (C ⥤ Type u)) ∧\n    IsTotal.{u} (SmallFunctors (C ⥤ Type u))ᵒᵖ",
+  "solution": {
+    "problem_id": "mo-391676",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193831",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.452849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:51Z"
+}

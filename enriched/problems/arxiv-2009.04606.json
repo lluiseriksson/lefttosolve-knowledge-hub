@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2009.04606",
+  "title": "On the abstract chromatic number and its computability for finitely axiomatizable theories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2009.04606",
+  "module": "OMAStatements.S_arxiv_2009_04606",
+  "file": "statements/arxiv-2009.04606.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2009.04606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As the name suggests, the original formula for the abstract chromatic number is so abstract that its (algorithmic) computability was left open.\n\nThe celebrated Erdős--Stone--Simonovits theorem characterizes the asymptotic maximum edge density in $\\mathcal{F}$-free graphs as $1 - 1/(χ(\\mathcal{F})-1) + o(1)$, where $χ(\\mathcal{F})$ is the minimum chromatic number of a graph in $\\mathcal{F}$. In Examples 25 and 31 of [L. N. Coregliano and A. A. Razborov. Semantic limits of dense combinatorial objects. Uspekhi Mat. Nauk, 75(4(454)):45-152, 2020], it was shown that this result can be extended to the general setting of graphs with extra structure: the maximum asymptotic density of a graph with extra structure without some induced subgraphs is $1 - 1/(χ(I) - 1) + o(1)$ for an appropriately defined abstract chromatic number $χ(I)$. As the name suggests, the original formula for the abstract chromatic number is so abstract that its (algorithmic) computability was left open. In this paper, we both extend this result to characterize maximum asymptotic density of $t$-cliques in of graphs with extra structure without some induced subgraphs in terms of $χ(I)$ and we present a more concrete formula for $χ(I)$ that allows us to show its computability when both the extra structure and the forbidden subgraphs can be described by a finitely …",
+  "lean": "theorem main : ∀ F : Set FiniteGraph,\n    abstractChromatic F = max (sInf ((fun G : FiniteGraph => G.2.chromaticNumber) '' F)) 1",
+  "solution": {
+    "problem_id": "arxiv-2009.04606",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206994",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:06.47685+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:35Z"
+}

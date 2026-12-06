@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.14043",
+  "title": "Single-Call Stochastic Extragradient Methods for Structured Non-monotone Variational Inequalities: Improved Analysis under Weaker Conditions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.14043",
+  "module": "OMAStatements.S_arxiv_2302_14043",
+  "file": "statements/arxiv-2302.14043.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.14043.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In addition, several important questions regarding the convergence properties of these methods are still open, including mini-batching, efficient step-size selection, and convergence guarantees under different sampling strategies.\n\nSingle-call stochastic extragradient methods, like stochastic past extragradient (SPEG) and stochastic optimistic gradient (SOG), have gained a lot of interest in recent years and are one of the most efficient algorithms for solving large-scale min-max optimization and variational inequalities problems (VIP) appearing in various machine learning tasks. However, despite their undoubted popularity, current convergence analyses of SPEG and SOG require a bounded variance assumption. In addition, several important questions regarding the convergence properties of these methods are still open, including mini-batching, efficient step-size selection, and convergence guarantees under different sampling strategies. In this work, we address these questions and provide convergence guarantees for two large classes of structured non-monotone VIPs: (i) quasi-strongly monotone problems (a generalization of strongly monotone problems) and (ii) weak Minty variational inequalities (a generalization of monotone and Minty VIPs). We introduce the expected residual condition, explain its benefits, and show how it can be …",
+  "lean": "theorem main :\n    (∀ (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      (g : ℕ → E → E) (ω γ : ℝ) (x xh : ℕ → E), IsSPEG g ω γ x xh →\n      (∀ (k : ℕ) (xs : E),\n        ‖x (k + 1) - xs‖ ^ 2 = ‖x (k + 1) - xh k‖ ^ 2 + ‖x k - xs‖ ^ 2 - ‖xh k - x k‖ ^ 2\n          - 2 * ω * ⟪g k (xh k), xh k - xs⟫) ∧\n      (∀ k : ℕ, xh (k + 2) = xh (k + 1) - ω • g (k + 1) (xh (k + 1))\n          - γ • (g (k + 1) (xh (k + 1)) - g k (xh k)))) ∧\n    (∀ L μ δ ω : ℝ, 0 < L → μ ≤ L → 0 ≤ δ → 0 ≤ ω → ω ≤ 1 / (4 * L) →\n      2 * ω * (μ - ω * δ) + 8 * ω ^ 2 * L ^ 2 - 1 ≤ 0 ∧\n      8 * ω ^ 2 * (δ + L ^ 2) ≤ 1 - ω * μ + 9 * ω ^ 2 * δ)",
+  "solution": {
+    "problem_id": "arxiv-2302.14043",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207200",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.105682+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:10:27Z"
+}
