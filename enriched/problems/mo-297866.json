@@ -1,0 +1,36 @@
+{
+  "id": "mo-297866",
+  "title": "Question on Power Spectral Density and Wiener-Khinchin theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297866",
+  "module": "OMAStatements.S_mo_297866",
+  "file": "statements/mo-297866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I tried asking this question on stackexchange and I also extensively researched it online without results so I will ask here. \n\nIn my textbook the Wiener-Khinchin theorem is used to connect the auto-correlation definition of PSD with an \"intuitive interpretation\" of power spectral density for deterministic signals. It says: \n\n$S_{xx}(\\omega) = \\lim_{T\\rightarrow\\infty} \\frac{1}{2T}\\mathbb E\\left[|FT\\{X(t)*I_{[-T,T]}\\}|^2\\right]$\n\nBut such a theorem assumes you can take the fourier transform of a(truncated) realization of the random process, which unless I am missing something - may not be the case. Such a realization may not be integrable. \n\nSo what is going on? Is there a different definition of integral which allows you to do this?",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X : ℝ × Ω → ℝ), Measurable X →\n      (∃ C : ℝ≥0∞, C < ∞ ∧ ∀ t : ℝ, (∫⁻ ω, ‖X (t, ω)‖ₑ ^ 2 ∂P) ≤ C) →\n      ∀ T : ℝ, ∀ᵐ ω ∂P,\n        Integrable ((Set.Icc (-T) T).indicator (fun t => X (t, ω))) volume",
+  "solution": {
+    "problem_id": "mo-297866",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204415",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:36Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-415474",
+  "title": "Subquotients of representations and character",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415474",
+  "module": "OMAStatements.S_mo_415474",
+  "file": "statements/mo-415474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group, $K$ an algebraically closed field of characteristic zero and $\\rho_1,\\rho_2:G\\to \\mathrm{GL}_n(K)$ be two semi-simple representations. What I would like to be able to determine is if $\\rho_1$ is a subquotient of $\\rho_2$. Since the character determines the isomorphism-classes of representations uniquely, and being a subquotient is independent of the choice of isomorphism-class, I would like to know if I can determine/test \"being a subquotient\" via the character?\n\nThat is to say, is there a partial ordering $\\leq$ on functions $G\\to K$ such that\n$$\\rho_1\\leq \\rho_2 \\iff \\chi_{\\rho_1}\\leq \\chi_{\\rho_2}.$$",
+  "lean": "theorem main : ∀ {K U V W : Type*} [Field K] [AddCommGroup U] [Module K U] [FiniteDimensional K U] [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W] (f : U →ₗ[K] V) (g : U →ₗ[K] W) (hf : Function.Injective f) (hg : Function.Surjective g) (hd : Module.finrank K V = Module.finrank K W),\n    Function.Bijective f ∧ Function.Bijective g",
+  "solution": {
+    "problem_id": "mo-415474",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201638",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:31:29Z"
+}

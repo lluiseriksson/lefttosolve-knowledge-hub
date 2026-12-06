@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.28850",
+  "title": "Orbital Stability of Solitons and Scattering Theory for the Perturbed Derivative Nonlinear Schrödinger Equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.28850",
+  "module": "OMAStatements.S_arxiv_2606_28850",
+  "file": "statements/arxiv-2606.28850.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.28850.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, its orbital stability or instability remains an open problem.\n\nWe consider the following derivative nonlinear Schrödinger equation with a single power-type perturbation \\begin{equation*} i\\partial_tu+\\partial_x^2u+i|u|^2\\partial_xu+b |u|^pu=0, \\end{equation*} with $b\\geq 0$ and $p\\geq 4$. When $b=0$ or $p=4$, the equation possesses a family of two-parameter solitons; see, for instance, \\cite{CoOh06,Oh14}. Moreover, the authors established the orbital stability/instability of these solitons. In \\cite[Corollary]{CoOh06}, a criterion for orbital of solitons was proved. Using the explicit formula of solitons to compute the necessary quantities, the authors verify that the solitons are orbitally stable across most of their range of existence (i.e., $c^2 < 4ω$). When $b\\neq 0$ or $p>4$, an explicit formula for the soliton profile is unavailable, making it difficult to verify the criterion in \\cite{CoOh06}. In this paper, we prove the soliton profile varies smoothly with respect to parameters $b$ and $p$. More precisely, we show that the solitons change slowly when $b$ is sufficiently small or $p$ is sufficiently close to $4$. Consequently, we obtain the orbital stability of solitons in these cases. In the borderline case ($c=2\\sqrtω$), the soliton still depends smoothly on the parameter $b$. However, its orbital stability or …",
+  "lean": "theorem main : ∀ (ω c b p : ℝ), 0 ≤ b → 4 ≤ p →\n    (0 < ω - c ^ (2 : ℕ) / 4 ∨\n      (ω - c ^ (2 : ℕ) / 4 = 0 ∧ c = 2 * Real.sqrt ω ∧ 0 < c)) →\n    let a := ω - c ^ (2 : ℕ) / 4\n    (∃! k : ℝ, 0 < k ∧ turning a b c p k = 0) ∧\n    (∀ k > 0, turning a b c p k = 0 → 0 < reaction a b c p k)",
+  "solution": {
+    "problem_id": "arxiv-2606.28850",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204407",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:35Z"
+}

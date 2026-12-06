@@ -1,0 +1,36 @@
+{
+  "id": "mo-108006",
+  "title": "smallest k such that highest prime factor of m(m+1)...(m+k-1) is > n if m > n.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/108006",
+  "module": "OMAStatements.S_mo_108006",
+  "file": "statements/mo-108006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am fascinated by this entry OEIS A213253 which lists the smallest $k$ such that highest prime factor of $m(m+1)\\dots(m+k-1)$ is $> n$ if $m > n$. \n\nThe article has references to the algorithm for generating this list. \n\nDoes anyone know of any recent work analyzing the upper or lower bounds for this sequence?",
+  "lean": "theorem main :\n    (∀ m n : ℕ, n < m → ∃ k ≤ m + 1, HasLargePrime m n k ∧\n      ∀ j < k, ¬ HasLargePrime m n j) ∧\n    (∀ n p : ℕ, 0 < n → p.Prime → n < p → p ≤ 2 * n →\n      (∀ q, q.Prime → n < q → p ≤ q) →\n        HasLargePrime (n + 1) n (p - n) ∧\n          ∀ j < p - n, ¬ HasLargePrime (n + 1) n j)",
+  "solution": {
+    "problem_id": "mo-108006",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204431",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:33Z"
+}

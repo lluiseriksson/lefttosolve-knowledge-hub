@@ -1,0 +1,36 @@
+{
+  "id": "mo-284437",
+  "title": "Existence and uniqueness of fixed point in generalized condition of triangular norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284437",
+  "module": "OMAStatements.S_mo_284437",
+  "file": "statements/mo-284437.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition 1) A Menger space is defined as a triple $\\left( S,F,T \\right)$ where $S$ is a set , $F$ is a collection of distribution functions and $T$ is a triangular norm function \n $T:[ 0,1 ]\\times [ 0,1 ]\\to [ 0,1 ]$\nwhich has the following properties: \n\n$\\begin{align}\n & ( \\Delta 1 ) T( a,b )=T( b,a )\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,( \\text{commutativity} ) \\\\ \n & ( \\Delta 2 )T( a,b )\\le T( c,d )\\,\\text{whenever}\\,a\\le c,b\\le d\\left( \\text{monotonicity} \\right) \\\\ \n & \\left( \\Delta 3 \\right)T\\left( a,T\\left( b,c \\right) \\right)=T\\left( T\\left( a,b \\right),c \\right)\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\left( \\text{associativity} \\right) \\\\ \n & \\left( \\Delta 4 \\right)T\\left( a,1 \\right)=a\\left( \\text{boundary condition} \\right) \\\\ \n\\end{align}$ \n\nA consequence of these properties in the above definition is the following extra property: \n\n$\\begin{align}\n & \\left( \\Delta 5 \\right)T\\left( a,b \\right)\\le T\\left( a,c \\right)\\,\\text{whenever}\\,b\\le c(\\text{obtained from }\\Delta \\text{2)} \\\\ \n & \\left( \\Delta 6 \\right)T\\left( a,1 …",
+  "lean": "theorem main : ∃ (S : Type) (T : ℝ → ℝ → ℝ) (F : S → S → ℝ → ℝ) (G : S → S),\n    IsTNorm T ∧\n    ContinuousOn (fun z : ℝ × ℝ => T z.1 z.2) (Set.Icc 0 1 ×ˢ Set.Icc 0 1) ∧\n    IsMenger F T ∧ IsComplete F ∧ IsContraction F G ∧ ∀ p, G p ≠ p",
+  "solution": {
+    "problem_id": "mo-284437",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184099",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:24:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:31:16Z"
+}

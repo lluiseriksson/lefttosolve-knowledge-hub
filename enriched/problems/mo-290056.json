@@ -1,0 +1,36 @@
+{
+  "id": "mo-290056",
+  "title": "Why can a least fixed point operator only be expanded finitely many times?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290056",
+  "module": "OMAStatements.S_mo_290056",
+  "file": "statements/mo-290056.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we expand modal logic with least and greatest fix point operators $\\mu$ and $\\nu$, respectively, we obtain the logic $L_\\mu$.\n\nAn alternating automaton on infinite trees has a state space that is divided between two players, $\\exists$ and $\\forall$. Transitions of this automaton assign both a new state and a movement directive in the graph. Whether such an automaton accepts a tree is based on a two-player parity game. A player has to first choose a transition and depending on whether that transition involves a forward move or not, the game either remains in the same vertex or the player has to additionally choose one of the successors of the current vertex. If player $\\exists$ wins this game with a positional strategy $s$ then the tree is accepted by the automaton.\n\nIt is now possible to translate such $L_\\mu$ formulae to alternating automata on infinite trees by introducing a state for each subformula and choosing the transition function in a way that reflects the current formula. This would mean if the current formula is a disjunction of two subformulae, player $\\exists$ could choose between the two states representing the subformulae.\n\nThe translation for fixed point …",
+  "lean": "theorem main : ∀ (α : Type) [CompleteLattice α] (f : α →o α),\n    f (OrderHom.lfp f) = OrderHom.lfp f ∧ ∀ a : α, f a = a → OrderHom.lfp f ≤ a",
+  "solution": {
+    "problem_id": "mo-290056",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184138",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:24:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:44Z"
+}

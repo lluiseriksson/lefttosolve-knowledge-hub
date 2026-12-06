@@ -1,0 +1,37 @@
+{
+  "id": "mo-379228",
+  "title": "The uniform “probability” on $\\mathbf{N}$: What occurs beyond logarithmic density?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/379228",
+  "module": "OMAStatements.S_mo_379228",
+  "file": "statements/mo-379228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to Question #47134. There is obviously no uniform probability distribution on $\\mathbf{N}$ (or $\\mathbf{Z}$); however, using the notion of amenability, you can show that any positive linear form on $\\mathrm{C_b}(\\mathbf{Z})$ (the set of real bounded functions on $\\mathbf{Z}$, endowed with the supremum norm) which is invariant by translation and maps $1$ (the constant function) to $1$ (the real number) must obey certain properties: for instance, the set of even integers must have “probability” $1/2$, in the sense that the linear form must map its indicator function to $1/2$; any finite set must have “probability” $0$, etc. So we have a canonical notion of “probability” for such sets of integers.\n\nThis notion can be further extended into the notion of natural density (this time it is more convenient to define it on $\\mathbf{N}$): a set of integers $A$ is said to have natural density $p$ whenever\n$$\n\\lim_{n \\to \\infty} \\frac{\\operatorname{card}(A \\cap [0, n))}{n} = p\n\\text.$$\nNatural density extends the “amenability density”, in the sense that any subset of $\\mathbf{N}$ whose “probability” is imposed by the amenability criterion also has a natural density, which …",
+  "lean": "theorem main : ∀ L : BoundedContinuousFunction ℤ ℝ →ₗ[ℝ] ℝ,\n    (∀ f : BoundedContinuousFunction ℤ ℝ, (∀ x, 0 ≤ f x) → 0 ≤ L f) →\n    (∀ (f g : BoundedContinuousFunction ℤ ℝ) (k : ℤ), (∀ x, g x = f (x + k)) → L g = L f) →\n    L 1 = 1 →\n    (∀ e : BoundedContinuousFunction ℤ ℝ, (∀ x, e x = if Even x then 1 else 0) → L e = 1 / 2) ∧\n    (∀ (S : Finset ℤ) (e : BoundedContinuousFunction ℤ ℝ), (∀ x, e x = if x ∈ S then 1 else 0) → L e = 0)",
+  "solution": {
+    "problem_id": "mo-379228",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204363",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:31:01Z"
+}

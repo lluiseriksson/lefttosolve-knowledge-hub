@@ -1,0 +1,36 @@
+{
+  "id": "mo-250310",
+  "title": "Eigenvalue distribution of low rank matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/250310",
+  "module": "OMAStatements.S_mo_250310",
+  "file": "statements/mo-250310.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any relation between the eigenvalue distribution of $H H^\\dagger$ and $\\sum_{i=1}^{r}\\alpha_i h_i h_i^\\dagger$? where H is a $n\\times r$ i.i.d complex Gaussian matrix ($r<<n$) and $h_i$ is a $n\\times 1$ i.i.d complex Gaussian vector. $\\dagger$ is Hermitian operator.",
+  "lean": "theorem main :\n    ∀ (n r : ℕ), r ≤ n → ∀ (H : Matrix (Fin n) (Fin r) ℂ) (α : Fin r → ℂ),\n      let W := ∑ i : Fin r, α i • Matrix.vecMulVec (fun j => H j i) (fun j => star (H j i))\n      W = H * Matrix.diagonal α * H.conjTranspose ∧\n      W.charpoly = Polynomial.X^(n-r) * (Matrix.diagonal α * (H.conjTranspose * H)).charpoly ∧\n      (H * H.conjTranspose).charpoly = Polynomial.X^(n-r) * (H.conjTranspose * H).charpoly",
+  "solution": {
+    "problem_id": "mo-250310",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183805",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:24:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:42Z"
+}

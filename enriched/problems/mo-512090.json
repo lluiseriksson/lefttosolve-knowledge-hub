@@ -1,0 +1,36 @@
+{
+  "id": "mo-512090",
+  "title": "Müntz–Szász theorem on countable compact sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/512090",
+  "module": "OMAStatements.S_mo_512090",
+  "file": "statements/mo-512090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical Müntz theorem states that a set of monomials $\\{1\\} \\cup \\{x^\\lambda\\}_{\\lambda \\in \\Lambda}$ is complete in $C[0,1]$ if and only if $\\sum_{\\lambda \\in \\Lambda} \\frac{1}{\\lambda} = \\infty$. On an interval away from the origin, i.e. $C[a,b]$ for $a > 0$, it was shown by Almira that the same conclusion holds, but without the requirement that the constant function is included among the monomials.\n\nAlmira also considered the Müntz theorem on countable compact subsets $K \\subset [0,1]$. He was able to show 1) that if the set $\\Lambda$ is infinite and bounded, the set of monomials $\\{x^\\lambda\\}_{\\lambda\\in \\Lambda}$ is always complete in $C(K)$ and 2) if $K$ contains no strictly increasing infinite subsequences, then $\\{x^\\lambda\\}_{\\lambda \\in \\Lambda}$ is complete in $C(K)$ if and only if $\\Lambda$ is infinite.\n\nIt seems like a pretty natural follow-up to ask what happens when $K$ is exactly a strictly increasing sequence, say converging to $1$. I have not found any progress that has been made on classifying complete sets of monomials in such spaces $C(K)$ since Almira's paper. So I'm wondering if anyone knows more than I do about the state of this problem.",
+  "lean": "theorem main : ∃ x : ℕ → ℝ,\n    StrictMono x ∧ (∀ i, 0 < x i ∧ x i < 1) ∧ Tendsto x atTop (nhds 1) ∧\n    ∃ eDense eNonDense : ℕ → ℝ,\n      SparseExponents eDense ∧ SparseExponents eNonDense ∧\n      UniformlyComplete (pointSet x) eDense ∧\n      ¬ UniformlyComplete (pointSet x) eNonDense",
+  "solution": {
+    "problem_id": "mo-512090",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204373",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:31:27Z"
+}

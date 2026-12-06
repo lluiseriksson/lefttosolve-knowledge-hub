@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.07740",
+  "title": "Towards a classification of isolated $j$-invariants",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.07740",
+  "module": "OMAStatements.S_arxiv_2311_07740",
+  "file": "statements/arxiv-2311.07740.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.07740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Running this algorithm on all elliptic curves presently in the $L$-functions and Modular Forms Database and the Stein-Watkins Database gives strong evidence for the conjecture that $E$ gives rise to an isolated point on $X_1(N)$ if and only if $j(E)=-140625/8, -9317,$ $351/4$, or $-162677523113838677$.\n\nWe develop an algorithm to test whether a non-CM elliptic curve $E/\\mathbb{Q}$ gives rise to an isolated point of any degree on any modular curve of the form $X_1(N)$. This builds on prior work of Zywina which gives a method for computing the image of the adelic Galois representation associated to $E$. Running this algorithm on all elliptic curves presently in the $L$-functions and Modular Forms Database and the Stein-Watkins Database gives strong evidence for the conjecture that $E$ gives rise to an isolated point on $X_1(N)$ if and only if $j(E)=-140625/8, -9317,$ $351/4$, or $-162677523113838677$.",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [DecidableEq F] [DecidableEq (AlgebraicClosure F)]\n    (E : WeierstrassCurve F) [E.IsElliptic] (n₁ n₂ : ℕ),\n    0 < n₁ → 0 < n₂ →\n    ∀ P : (E.baseChange (AlgebraicClosure F)).toAffine.Point,\n      addOrderOf P = Nat.lcm n₁ n₂ →\n      (n₂ / Nat.gcd n₁ n₂) • P ∈ Set.range\n        (WeierstrassCurve.Affine.Point.baseChange (W' := E.toAffine) F (AlgebraicClosure F)) →\n      (n₁ / Nat.gcd n₁ n₂) • P ∈ Set.range\n        (WeierstrassCurve.Affine.Point.baseChange (W' := E.toAffine) F (AlgebraicClosure F)) →\n      P ∈ Set.range\n        (WeierstrassCurve.Affine.Point.baseChange (W' := E.toAffine) F (AlgebraicClosure F))",
+  "solution": {
+    "problem_id": "arxiv-2311.07740",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183886",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T07:24:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:31:19Z"
+}

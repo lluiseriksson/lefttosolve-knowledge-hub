@@ -1,0 +1,37 @@
+{
+  "id": "mo-177252",
+  "title": "On functoriality of the Leray spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/177252",
+  "module": "OMAStatements.S_mo_177252",
+  "file": "statements/mo-177252.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Leray spectral sequence is functorial in the following sense: given a commutative square of spaces,\n$$\\begin{matrix} A & \\to & B \\\\ \\downarrow & & \\downarrow \\\\ C & \\to & D \\end{matrix}$$\nthere is a map of spectral sequences from the Leray spectral sequence for $B \\to D$ to the Leray spectral sequence for $A \\to C$, which is compatible with the pullback map $H^\\bullet(B) \\to H^\\bullet(A)$. More precisely, the map $H^\\bullet(B) \\to H^\\bullet(A)$ is compatible with the Leray filtrations on both sides, and the induced morphism of associated gradeds is induced by the map between the spectral sequences.\n\nHowever, the map $H^\\bullet(B) \\to H^\\bullet(A)$ will in general not be strictly compatible with the Leray filtration, so the map on associated graded can in general look quite different from $H^\\bullet(B) \\to H^\\bullet(A)$ itself. For instance, suppose that $A=B=C$, that $A\\to B$ and $A \\to C$ are the identity. Then $H^\\bullet(B) \\to H^\\bullet(A)$ is the identity map, but the induced map of spectral sequences is one of the edge maps in the Leray spectral sequence for $B \\to D$.\n\nWhat conditions can I put on the square to ensure strict compatibility with the Leray filtration? Is …",
+  "lean": "theorem main : ∀ (H : TopCatᵒᵖ ⥤ AddCommGrpCat) (F : (X : Arrow TopCat) → ℤ → AddSubgroup (H.obj (Opposite.op X.left))),\n    (∀ {X Y : Arrow TopCat} (u : X ⟶ Y) (p : ℤ) (x : H.obj (Opposite.op Y.left)), x ∈ F Y p → H.map u.left.op x ∈ F X p) →\n    ∀ {X Y : Arrow TopCat} (u : X ⟶ Y) (v : Y ⟶ X), v.left ≫ u.left = 𝟙 Y.left → ∀ p : ℤ,\n    (F Y p).map (H.map u.left.op).hom = (H.map u.left.op).hom.range ⊓ F X p",
+  "solution": {
+    "problem_id": "mo-177252",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200679",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:24:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:46Z"
+}

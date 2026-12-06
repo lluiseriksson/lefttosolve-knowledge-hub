@@ -1,0 +1,37 @@
+{
+  "id": "mo-427458",
+  "title": "Dependence of completion on the base ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427458",
+  "module": "OMAStatements.S_mo_427458",
+  "file": "statements/mo-427458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a module over an $E_\\infty$ ring, $A$. Let $I$ be an $A$-non unital commutative algebra together with an associative map $I \\wedge_A M \\to M$.\n\nDefine ${_A}(M/I^n)$ as the cofiber of $I^{\\wedge_A n} \\wedge_A M \\to M$, and the completion ${_A}M^\\wedge_I$ by $\\text{lim}_n {_A}M/I^n$.\n\nI want to understand the dependence of the underlying space of $\\text{lim}_n {_A}M/I^n$ on $A$. Note that the underlying space of ${_A}M/I^n$ depends on $A$. But sometimes the underlying space of ${_A}M^\\wedge_I$ doesn't depend on $A$ since sometimes ${_A}M^\\wedge_I=M$.",
+  "lean": "theorem main : IsEmpty (smallCompletion ≃ largeCompletion)",
+  "solution": {
+    "problem_id": "mo-427458",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204435",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:55Z"
+}

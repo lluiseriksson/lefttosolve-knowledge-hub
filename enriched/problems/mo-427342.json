@@ -1,0 +1,37 @@
+{
+  "id": "mo-427342",
+  "title": "Bernoulli numbers and the chromatic filtration on the stable homotopy groups of spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427342",
+  "module": "OMAStatements.S_mo_427342",
+  "file": "statements/mo-427342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known [Clausen, p-adic J-homom., in introduction] that there are cyclic subgroups of $\\pi_{4k-1}S \\: (k>o)$ with size the zeta values $B_{2k}/k \\: (=-\\zeta(1-2k))$ which completely account for the first chromatic layer of $\\pi_*S$ at odd primes.\n\nQuestion: is it possible to describe the higher layers in the chromatic filtration in the stable homotopy groups of spheres in terms of Bernoulli numbers?",
+  "lean": "theorem main : bernoulli 2 = 6⁻¹",
+  "solution": {
+    "problem_id": "mo-427342",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181431",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:24:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:28Z"
+}

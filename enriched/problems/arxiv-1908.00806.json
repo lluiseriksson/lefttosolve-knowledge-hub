@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1908.00806",
+  "title": "Macdonald operators and quantum Q-systems for classical types",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1908.00806",
+  "module": "OMAStatements.S_arxiv_1908_00806",
+  "file": "statements/arxiv-1908.00806.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1908.00806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these new operators act as raising and lowering operators for $q$-Whittaker functions, which are special cases of graded characters of fusion products of KR-modules.\n\nWe propose solutions of the quantum Q-systems of types $B_N,C_N,D_N$ in terms of $q$-difference operators, generalizing our previous construction for the Q-system of type $A$. The difference operators are interpreted as $q$-Whittaker limits of discrete time evolutions of Macdonald-van Diejen type operators. We conjecture that these new operators act as raising and lowering operators for $q$-Whittaker functions, which are special cases of graded characters of fusion products of KR-modules.",
+  "lean": "theorem main : ∀ {N : ℕ} (h : ℂ) (_ : h ≠ 0) (a : ℕ) (_ : 1 ≤ a) (_ : a ≤ N)\n    (k : ℤ) (f : (Fin N → ℂ) → ℂ) (z : Fin N → ℂ),\n    differenceOp h a k f z =\n      Complex.exp (-(a : ℂ) * (k : ℂ) * h / 2) * gaussian h z ^ (-k) *\n        differenceOp h a 0 (fun y => gaussian h y ^ k * f y) z",
+  "solution": {
+    "problem_id": "arxiv-1908.00806",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204413",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T07:27:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:32Z"
+}

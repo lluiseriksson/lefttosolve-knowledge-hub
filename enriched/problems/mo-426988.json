@@ -1,0 +1,37 @@
+{
+  "id": "mo-426988",
+  "title": "Should we check for equivalence in Quine's method of simplifying Boolean functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426988",
+  "module": "OMAStatements.S_mo_426988",
+  "file": "statements/mo-426988.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426988.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I already asked this on Math Stack Exchange, but had no response. Now I've figured out it is more appropriate to ask such question on this site, since it is rather about further elaboration on a research paper, not about understanding some topic in general.\n\nIn 1952 the following paper called \"The Problem of Simplifying Truth Functions\" was published. Quine developed the method of simplifying a truth function based on the following two theorems:\n\nTheorem 1. Any simplest normal equivalent of $\\Phi$ is an alternation of prime implicants of $\\Phi$.\n\nTheorem 5. If $\\Psi$ is a simplest normal equivalent of a developed normal formula $\\Phi$, then each clause of $\\Phi$ subsumes a clause of $\\Psi$.\n\nThe idea is to make a table of clauses of the dnf as abscissas and prime implicants as ordinates. Then we put a cross in entries where the corresponding prime implicant is subsumed by the corresponding clause. This way, if we were to choose all possible combinations of rows whose crosses in total cover all the clauses of a dnf, the minimal dnf (i.e. the simplest normal equivalent) definitely will be among the disjunctions of prime implicants corresponding to each row of each selected …",
+  "lean": "theorem main : ∀ (n : ℕ) (φ rows : DNF n),\n    (∀ row ∈ rows, PrimeImplicant φ row) →\n    (∀ column ∈ φ, ∃ row ∈ rows, row ⊆ column) →\n    ∀ assignment, Satisfies assignment rows ↔ Satisfies assignment φ",
+  "solution": {
+    "problem_id": "mo-426988",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181671",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:20:32.315647+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T07:30:53Z"
+}
