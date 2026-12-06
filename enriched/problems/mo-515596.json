@@ -1,0 +1,36 @@
+{
+  "id": "mo-515596",
+  "title": "Universal Turing machine, Busy Beaver and consistency of ZFC",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/515596",
+  "module": "OMAStatements.S_mo_515596",
+  "file": "statements/mo-515596.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-515596.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One can show that there exists a Turing machine $M_{ZFC}$ with $432$ states with the following property: $M_{ZFC}$ enumerates all valid proofs in ZFC and halts when it finds a proof of $0=1$ (i.e. a contradiction). From this fact it follows that $ZFC$ cannot compute the value of $BB(432)$ where $BB$ is the Busy Beaver function. On the other hand one can always construct the universal Turing machine $M_U$.\n\nWhat is the current record of the number of states for such universal Turing machine (with binary alphabet)?\n\nOne we have such $M_U$ it is capable of simulating every other TM, in particular it can simulate $M_{ZFC}$. But now I'm confused:\n\nIs it so that ZFC cannot compute $BB(N)$ where $N$ is the number of states of $M_U$ instead of the number $432$?\n\nProbably I'm missing something basic-I would be grateful for help.",
+  "lean": "theorem main : ∀ n : ℕ, ¬ComputablePred (fun c : Nat.Partrec.Code => (c.eval n).Dom)",
+  "solution": {
+    "problem_id": "mo-515596",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183705",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:52.183098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:30Z"
+}

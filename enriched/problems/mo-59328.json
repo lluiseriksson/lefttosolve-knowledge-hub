@@ -1,0 +1,36 @@
+{
+  "id": "mo-59328",
+  "title": "Non-unital algebraic geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/59328",
+  "module": "OMAStatements.S_mo_59328",
+  "file": "statements/mo-59328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In his great answer to this MO question James Borger gives a geometric characterization of non-unital $k$-algebras (i.e. not necessarily unital) : They correspond to affine schemes $X$ over $k$ together with a morphism $\\text{Spec}(k) \\to X$ over $k$. More generally, what about defining a non-unital scheme over a base scheme $S$ as a usual scheme $X$ over $S$ together with a morphism $S \\to X$ over $S$? The idea is that this section \"cuts out the unital part\" of $X$.\n\nQuestion: In the same spirit as algebraic geometry answers questions about commutative algebra and vice versa, is there some non-unital algebraic geometry (perhaps with the above definition of non-unital schemes) which interacts with non-unital commutative algebra? What are explicit applications?\n\nSee this MO question for some important examples of non-unital rings. So my question is basically if we can study them via some kind of spectral theory. Note that the naive approach, just imitating the unital case by considering the set of prime ideals, does not work at all since there are not enough prime ideals to establish some basic facts about the structure sheaf, even if we assume something like $A*A = A$.\n\nFor …",
+  "lean": "theorem main : ∀ (k A : Type*) [CommRing k] [NonUnitalCommRing A] [Module k A] [IsScalarTower k A A] [SMulCommClass k A A] (U : Set (PrimeSpectrum (Unitization k A))),\n    (IsClopen U ∧ ∀ p : PrimeSpectrum k, comap (Unitization.fstHom k A).toRingHom p ∉ U) ↔\n    ∃! a : A, IsIdempotentElem a ∧ U = (basicOpen (Unitization.inr a : Unitization k A) : Set _)",
+  "solution": {
+    "problem_id": "mo-59328",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204335",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:51.737753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:40Z"
+}

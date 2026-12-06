@@ -1,0 +1,37 @@
+{
+  "id": "mo-156947",
+  "title": "Complexity of property of being vertex-transitive resp. of being a Cayley graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/156947",
+  "module": "OMAStatements.S_mo_156947",
+  "file": "statements/mo-156947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I gave you a finite graph, and asked you whether it was vertex-transitive. How hard is that algorithmically?\n\nThe second question is: suppose I gave you a vertex transitive finite graph, and asked you whether it was a Cayley graph. How hard is that?",
+  "lean": "theorem main :\n(∀ (n : ℕ) (G : SimpleGraph (Fin n)) (ask : Fin n → Fin n → Bool), (∀ v w, ask v w = true ↔ RootIso G v w) → (vtAlg ask).2 = n-1 ∧ ((vtAlg ask).1 = true ↔ ∀ v w, RootIso G v w)) ∧\n(∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], (∀ C : Cert n, (words C).length = 1+n+n*n ∧ (verify G C).2 = 2*n+2*n^3) ∧ (IsCayley G ↔ ∃ C : Cert n, (verify G C).1 = true))",
+  "solution": {
+    "problem_id": "mo-156947",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204356",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:52.405497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:43:59Z"
+}

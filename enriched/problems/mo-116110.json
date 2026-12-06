@@ -1,0 +1,36 @@
+{
+  "id": "mo-116110",
+  "title": "Shannon capacity of all graphs of order 6",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/116110",
+  "module": "OMAStatements.S_mo_116110",
+  "file": "statements/mo-116110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Shannon's paper, \"The Zero Error Capacity of a Noisy Channel\", he says that the Shannon capacity of all graphs of order 6 are determined, except for four exceptions. That is, for all but the four exceptions, we have $\\alpha(G) = \\chi(\\bar{G})$. He says the four exceptions \"can be given in terms of the capacity of [the 5-cycle].\" I want to understand this better.\n\nBy the way, I think in terms of the Shannon capacity as $\\Theta(G) = \\sup_k \\sqrt[k]{\\alpha(G^k)}$, whereas Shannon considered the log of this in his paper. Note, $G^k$ denotes the strong product of $k$ copies of $G$.\n\nOne of the four exceptions is $C_5 + K_1$, a disjoint union. We have $\\Theta(C_5 + K_1) \\geq \\Theta(C_5) + \\Theta(K_1)$. But, I read in a paper by Alon that if $\\alpha(G) = \\Theta(G)$ for one of the two graphs in the sum, then we have in fact equality. So, here we would have equality, so that $\\Theta(C_5 + K_1) = \\sqrt{5} + 1$. I get that then. So, my question is with the three remaining graphs.\n\nOne graph would be the wheel on 6 vertices, $W_6 = C_5 \\vee K_1$, where $\\vee$ means the graph join. The other two graphs would be spanning subgraphs of these. Delete one spoke of the wheel to get one. Delete a …",
+  "lean": "theorem main :\n    shannonCapacity (wheel ∅) = shannonCapacity (cycleGraph 5) ∧\n    shannonCapacity (wheel {0}) = shannonCapacity (cycleGraph 5) ∧\n    shannonCapacity (wheel {0, 1}) = shannonCapacity (cycleGraph 5)",
+  "solution": {
+    "problem_id": "mo-116110",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204368",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:52.121114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:43:54Z"
+}

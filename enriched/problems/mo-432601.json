@@ -1,0 +1,36 @@
+{
+  "id": "mo-432601",
+  "title": "Local behavior around critical points in high dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432601",
+  "module": "OMAStatements.S_mo_432601",
+  "file": "statements/mo-432601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked this question on math.stackexchange.com but even though I gave a bounty, I was not able to receive any answers at all, so I'm posting it here again, hoping that the question is not too basic for community.\n\nLet $f:\\mathbb{R}^n\\rightarrow \\mathbb{R}$ be a function that is (at least) $C^2$. In the standard calculus classes one learns: If the gradient of $f$ at $x_0$, then $f$ has a local extremum (minimum or maximum) at $x_0$. Hence the gradient test is a necessary but not sufficient condition (as, e.g., $x\\mapsto x^3$ shows). Using the (semi)positive/negative definiteness of the Hessian, one can disambiguate and identify among the previously found extremum candidates some that are local minima or maxima.\n\nBut so far this doesn't give complete classification of the extrema, as it is possible one the one-dimensional case for a test involving $n$ derivatives, and it seems that this problem is rather difficult for higher dimensions, involving potentially Morse theory, as I found it mentioned online.\n\nCan someone clarify whether a nice, complete description (i.e. a nice characterization) of which points are minima and maxima exists in all dimension or point me to a …",
+  "lean": "theorem main : ∀ (n k : ℕ),\n    ∃ (f g : EuclideanSpace ℝ (Fin n) → ℝ),\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f ∧\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g ∧\n      (fun x => f x - g x) =o[𝓝 0] (fun x => ‖x‖ ^ k) ∧\n      (∀ x, x ≠ 0 → f 0 < f x) ∧\n      (∀ x, x ≠ 0 → g x < g 0)",
+  "solution": {
+    "problem_id": "mo-432601",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204375",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:36:35.786327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:39Z"
+}

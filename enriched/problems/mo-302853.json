@@ -1,0 +1,36 @@
+{
+  "id": "mo-302853",
+  "title": "Does there exist a leaf of this holomorphic foliation with non trivial holonomy?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302853",
+  "module": "OMAStatements.S_mo_302853",
+  "file": "statements/mo-302853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's $\\mathcal{F}$ be the holomorphic foliation of $\\mathbb{C}^2$ tangent to the kernel of $\\alpha=(sin x) dx -(cos x)dy$.\n\n Are all leaves of $\\mathcal{F}$ simply connected? If the answer is no, does there exist a leaf with non trivial holonomy?",
+  "lean": "theorem main :\n    (¬ ∀ L : Set (ℂ × ℂ), IsLeaf L → IsSimplyConnectedLeaf L) →\n    ∃ L : Set (ℂ × ℂ), IsLeaf L ∧ HasNonTrivialHolonomy L",
+  "solution": {
+    "problem_id": "mo-302853",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11799#proofs/mo-302853.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:38:25.522503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:49Z"
+}

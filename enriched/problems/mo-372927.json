@@ -1,0 +1,37 @@
+{
+  "id": "mo-372927",
+  "title": "How to define Lebesgue Integrability of functions assuming values in an arbitrary topological vector space over an arbitrary topological field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372927",
+  "module": "OMAStatements.S_mo_372927",
+  "file": "statements/mo-372927.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have already asked this question in this MSE thread, but some people suggested me to ask to the MO community also.\n\nPreliminaries\n\nAn algebra of sets in a set $X$ is an $\\mathcal{X}\\subseteq\\mathcal{P}(X)$ such that:\n\n• $\\emptyset\\in\\mathcal{X}$.\n\n• For $A,B\\in\\mathcal{X}$ then $A\\cup B\\in\\mathcal{X}$.\n\n• For $A,B\\in\\mathcal{X}$ then $A\\setminus B\\in\\mathcal{X}$.\n\nIf $G$ is a topological abelian group and if $f:X\\rightarrow G$ is a function and $g\\in G$, the sum $\\sum_{x\\in X}f(x)$ is said to converge to $g$ iff for every neighborhood $U$ of $g$ there is a finite subset $A\\subseteq X$ such that for every finite subset $B\\subseteq X$ such that $A\\subseteq B$ we have $\\sum_{x\\in B}f(x)\\in U$.\n\nIf $\\kappa$ is a regular infinite cardinal, then a $\\kappa$-premeasure is a function $\\mu:\\mathcal{X}\\rightarrow H$ where $H$ is a topological abelian group and:\n\n• For $\\mathcal{A}\\subseteq\\mathcal{X}$, if its elements are disjoint, $|\\mathcal{A}|<\\kappa$ and $\\bigcup\\mathcal{A}\\in\\mathcal{X}$, then $\\sum_{A\\in\\mathcal{A}}\\mu(A)$ converges to $\\mu(\\bigcup\\mathcal{A})$.\n\nQuestion\n\nIf $G$, $H$ and $K$ are topological abelian groups and $\\cdot:G\\times H\\rightarrow K$ is a continuous biadditive …",
+  "lean": "theorem main : ∀ (X : Type) [MeasurableSpace X] (ν : Measure X) (f : X → ℝ),\n    Measurable f → (∀ x, 0 ≤ f x) → (Integrable f ν ↔ ∃ s, IsNewIntegral ν f s)",
+  "solution": {
+    "problem_id": "mo-372927",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/6673#proofs/mo-372927.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:38:59.02048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:44Z"
+}

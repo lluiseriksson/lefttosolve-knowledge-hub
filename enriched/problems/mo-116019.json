@@ -1,0 +1,36 @@
+{
+  "id": "mo-116019",
+  "title": "Condition number of matrix after partial orthogonalization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/116019",
+  "module": "OMAStatements.S_mo_116019",
+  "file": "statements/mo-116019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm wondering about which bounds one can put on the condition number of\na $n\\times n$ square matrix which is obtained from another $n\\times n$\nsquare matrix by orthogonalizing the first $m < n$ columns. Obviously,\nthe condition number will become 1 if $m = n$ (and hence minimal). I am\nwondering whether the condition number is always improving, even if only\na few columns are orthogonalized. If this is not the case, I would also\nbe happy to know whether one can put a bound on how much the condition\nnumber can become worse.\n\nTo be more specific, I have a $n \\times n$ matrix\n\\[A = (A_0\\, |\\, A_1)\\]\nwith $A_0 = Q\\,R$ with $Q$ a $n \\times m$ unitary matrix and $R$ an\n$m\\times m$ upper triangular matrix, $m\\leq n$. The columns of $A_0$ can\nbe assumed to be normalized to 1,\n$||A(:,i)||_p = 1$ for $i = 1 \\dots n$. (If it helps, one can also\nassume the columns of\n$A_1$ to be normalized to unity).\n\nI now define\n\\[A' = (Q\\,|\\,A_1).\\]\nThe condition number in the $p$-norm is defined as $\\kappa_p(A) =\n||A||_p \\,||A^{-1}||_p$.\n\n Is it possible to give an upper bound on $\\kappa_p(A')$ compared to $\\kappa_p(A)$? (for example, does $\\kappa_p(A') \\leq \\kappa_p(A)$ hold? [probably not, see …",
+  "lean": "theorem main :\n    (∃ (A₀ : Matrix (Fin 2 ⊕ Fin 1) (Fin 2) ℝ) (A₁ : Matrix (Fin 2 ⊕ Fin 1) (Fin 1) ℝ)\n        (Q : Matrix (Fin 2 ⊕ Fin 1) (Fin 2) ℝ) (R : Matrix (Fin 2) (Fin 2) ℝ),\n        Setup A₀ A₁ Q R ∧ cond (fromCols A₀ A₁) < cond (fromCols Q A₁)) ∧\n    (∀ (m k : ℕ) (A₀ : Matrix (Fin m ⊕ Fin k) (Fin m) ℝ) (A₁ : Matrix (Fin m ⊕ Fin k) (Fin k) ℝ)\n        (Q : Matrix (Fin m ⊕ Fin k) (Fin m) ℝ) (R : Matrix (Fin m) (Fin m) ℝ),\n        0 < m → Setup A₀ A₁ Q R →\n        IsUnit (fromCols Q A₁).det ∧ cond (fromCols Q A₁) ≤ cond (fromCols A₀ A₁) ^ 2)",
+  "solution": {
+    "problem_id": "mo-116019",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204318",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:16Z"
+}

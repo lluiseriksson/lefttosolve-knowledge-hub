@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.11625",
+  "title": "On automorphisms of quantum Schubert cells",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.11625",
+  "module": "OMAStatements.S_arxiv_2302_11625",
+  "file": "statements/arxiv-2302.11625.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.11625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this setting we conjecture that, with the exception of two specific low rank cases, the automorphism group of ${\\mathcal U}_q^{\\pm}[w]$ is the semidirect product of an algebraic torus of rank $r$ with the group of Dynkin diagram symmetries that preserve $J$.\n\nAutomorphisms of the quantum Schubert cell algebras ${\\mathcal U}_q^\\pm[w]$ of De Concini, Kac, Procesi and Lusztig and their restrictions to some key invariant subalgebras are studied. We develop some general rigidity results and apply them to completely determine the automorphism group in several cases. We focus primarily on those cases when the underlying Lie algebra $\\mathfrak{g}$ is finite dimensional and simple with rank $r > 1$, and $w$ is a parabolic element of the Weyl group, say $w = w_o^Jw_o$, for some nonempty subset $J$ of simple roots. Here, ${\\mathcal U}_q^\\pm[w]$ is a deformation of the universal enveloping algebra of the nilradical of a parabolic subalgebra of $\\mathfrak{g}$. In this setting we conjecture that, with the exception of two specific low rank cases, the automorphism group of ${\\mathcal U}_q^{\\pm}[w]$ is the semidirect product of an algebraic torus of rank $r$ with the group of Dynkin diagram symmetries that preserve $J$. This conjecture is a more general form of the Launois-Lenagan and Andruskiewitsch-Dumas conjectures regarding the …",
+  "lean": "theorem main : ∀ (grade : ℕ → Submodule K R) [GradedAlgebra grade]\n    (φ : R ≃ₐ[K] R) (_hφ : ∀ d x, φ x ∈ grade d ↔ x ∈ grade d)\n    (q : Kˣ) (d ℓ : ℕ) (m : ℤ),\n    let S := normalPiece grade d\n    let c := (↑(q ^ m) : K)\n    let C := commonCommuting (grade 1) S c\n    let γ := {x : R | x ∈ grade 1 ∧ Module.rank K (commutingWith S c x) = (ℓ : Cardinal)}\n    C.map φ.toLinearEquiv.toLinearMap = C ∧ φ '' γ = γ",
+  "solution": {
+    "problem_id": "arxiv-2302.11625",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204404",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T06:36:36.138468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:35Z"
+}

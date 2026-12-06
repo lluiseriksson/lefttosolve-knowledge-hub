@@ -1,0 +1,36 @@
+{
+  "id": "mo-270436",
+  "title": "For which groups is (non-)left orderability decidable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/270436",
+  "module": "OMAStatements.S_mo_270436",
+  "file": "statements/mo-270436.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270436.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Mainly, my question is in the title, but let me be more precise here.\n\nLet $G$ be a finitely presented group with solvable word problem. If G is not left-orderable, is there an finite-time algorithm to establish this fact? \n\nIf the answer to the above question is unknown, is it known in the case $G$ is the fundamental group of a 3-manifold? Or is there a class of groups where it is known?",
+  "lean": "theorem main : ∀ {G : Type} [Group G] [DecidableEq G] (w : ℕ → G), Function.Surjective w → (¬ LO G ↔ ∃ n, rejects w n = true)",
+  "solution": {
+    "problem_id": "mo-270436",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204401",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T06:36:36.692045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:25Z"
+}

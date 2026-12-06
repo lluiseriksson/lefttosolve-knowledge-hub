@@ -1,0 +1,37 @@
+{
+  "id": "mo-64133",
+  "title": "Constructing solutions to matrix equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/64133",
+  "module": "OMAStatements.S_mo_64133",
+  "file": "statements/mo-64133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k,n$ be integers, $u_1,\\dots,u_n \\in U(k)$, $d_1,\\dots,d_n \\in \\mathbb Z$ with $\\sum_{i=1}^{n} d_i =: d \\neq 0$.\n\nConsider the map $w:= U(k) \\to U(k)$ with\n$$w(v):= u_1 v^{d_1} \\cdots u_n v^{d_n} \\in U(k).$$\n\nSince $U(k)$ is connected, each $u_i$ can be connected to $1_k \\in U(k)$ and it is easily seen that $w$ is homotopic to $w'(u)= u^{d}$. It is also easy to see that the generic number of preimages of $w'$ is $|d|^k$ and this is also (up to sign maybe) equal to the degree of $w'$ as a map of oriented manifolds. In particular, as $d \\neq 0$, the degree of $w'$ (and hence $w$) is non-zero. We conclude that $w$ is surjective and hence, there exists $v \\in U(k)$ such that\n\n$$u_1 v^{d_1} \\cdots u_n v^{d_n} = 1_k \\in U(k).$$\n\nThe argument above is due to Murray Gerstenhaber and Oskar Rothaus. I am asking for alternative proofs of this statement which do not rely on degree theory or algebraic topology.\n\nMore specifically, already the following is not so clear to me:\n\n Question: Let $t \\mapsto u_{i,t}$ be smooth paths which connect $u_i$ with $1_k$. Then, for each $t \\in [0,1]$, there exists a solution to the equation\n $$u_{1,t} v^{d_1} \\cdots u_{n,t} v^{d_n} = 1_k.$$\n Is there a …",
+  "lean": "theorem main :\n    ∀ (k n : ℕ) (d : Fin n → ℤ), (∑ i, d i) ≠ 0 →\n    ∀ u : Fin n → U k, ∀ γ : Fin n → ℝ → U k,\n      (∀ i, γ i 0 = u i) → (∀ i, γ i 1 = 1) → (∀ i, SmoothPath (γ i)) →\n      ∃ v : ℝ → U k,\n        ContinuousOn v (Set.Icc 0 1) ∧\n        ∀ t ∈ Set.Icc 0 1, wordMap (fun i => γ i t) d (v t) = 1",
+  "solution": {
+    "problem_id": "mo-64133",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/17628#proofs/mo-64133.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:39:12.626924+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:01Z"
+}

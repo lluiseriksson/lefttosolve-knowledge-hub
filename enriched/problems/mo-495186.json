@@ -1,0 +1,37 @@
+{
+  "id": "mo-495186",
+  "title": "Infinitude of points on a rank 1 elliptic curve satisfying a \"geometric\" condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495186",
+  "module": "OMAStatements.S_mo_495186",
+  "file": "statements/mo-495186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A friend recently nerd-sniped me with a (seemingly elementary) geometry question:\n\nLet $\\triangle ABC$ (with corresponding side lengths $a$, $b$, and $c$) be an obtuse triangle with $\\angle C > 90^\\circ$. Let $h$ be the length perpendicular drawn from $A$ to $BC$. Suppose that $\\triangle ABC$ has integer side lengths and $h/a = 10/3$. What are the possible values of $a$, $b$, and $c$?\n\nIt is possible to compute by hand the existence of the smallest triangle, which is $(6,25,29)$. To find more triangles (that are not similar to this one) is not very elementary at all, and one solution looks to require some theory of elliptic curves. Some algebra results in attempting to solve the equation\n\n$$(c^2 - b^2)^2 - 2(c^2+b^2) + \\frac{409}{9} = 0$$\n\nover the rationals (letting $a=1$). This can be converted to an elliptic curve\n\n$$E: y^2 = x^3 + (4+C)x^2 + 8Cx + 4C^2$$\n\nwhere $C = -\\frac{400}{9}$. The curve $E$ has rank $1$ and Mordell-Weil group $\\mathbb{Z} \\times \\mathbb{Z}/4$, and one can generate more rational points from adding the generator $P = (-100/9, 2000/27)$ to itself.\n\nA really interesting point arises here: this suggests that the second-smallest triangle should be the …",
+  "lean": "theorem main :\n    Good 6 25 29 ∧ (∀ a b c, Good a b c → 6 ≤ a) ∧ (∀ b c, Good 6 b c → b = 25 ∧ c = 29)",
+  "solution": {
+    "problem_id": "mo-495186",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183747",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:53.39254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:20Z"
+}

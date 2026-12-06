@@ -1,0 +1,72 @@
+{
+  "id": "mo-190458",
+  "title": "Local limit theorem for an infinite dimensional integer lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/190458",
+  "module": "OMAStatements.S_mo_190458",
+  "file": "statements/mo-190458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can someone refer me to a local limit theorem for the sum ${\\bf S} = \\sum_{i=1}^n{\\bf X}_i$ of a sequence of independent and identically distributed $d$-dimensional random variables $\\{{\\bf X}_i\\}_{i=1}^n$ as $n \\to \\infty$, such that ${\\bf X}_i \\in \\mathbb{Z}^{d}$ ($d$-dimensional integer lattice)? In particular, I am looking for such a theorem for $d = \\infty$. \n\nI do not have a strong background in mathematics but I am fairly certain that this must be a well-studied problem (perhaps expressed in some other manner); the case of $d < \\infty$ certainly is.\n\nThanks in advance!",
+  "lean": "theorem main :\n    (∀ n : ℕ, 0 < n → ∀ k, pointMass n (fun _ => 1/2) k = 0) ∧\n    (∀ n, 0 < modalMass n) ∧\n    Tendsto (fun n : ℕ => Real.log (modalMass n) / (Real.log n)^2) atTop\n      (𝓝 (-(1 / (4 * Real.log 2)))) ∧\n    (∀ A : ℝ, 0 < A → ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,\n      ∀ k : ℕ → ℕ, central n A k → (∀ j, dim n ≤ j → k j = mode n j) →\n        |(pointMass n prob k / modalMass n) / gaussRatio n k - 1| ≤\n          C / Real.sqrt (Real.sqrt n))",
+  "solution": {
+    "problem_id": "mo-190458",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11105#reductions/mo-190458.R1.lean#closed",
+    "points": 4,
+    "contributors": [
+      "PhantasticUniverse",
+      "RGerhardt-Pressmind"
+    ],
+    "created_at": "2026-12-06T06:39:27.805435+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-190458.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 0 < n → ∀ k, pointMass n (fun _ => 1/2) k = 0"
+    },
+    {
+      "id": "mo-190458.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n d (k : ℕ → ℕ), 0 < modalMass n →\n  (∀ j, d ≤ j → k j = mode n j) →\n  pointMass n prob k / modalMass n = cylinder n prob k d / cylinder n prob (mode n) d"
+    },
+    {
+      "id": "mo-190458.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "(∀ n, 0 < modalMass n) ∧\n  Tendsto (fun n : ℕ => Real.log (modalMass n) / (Real.log n)^2) atTop\n    (𝓝 (-(1 / (4 * Real.log 2))))"
+    },
+    {
+      "id": "mo-190458.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ A : ℝ, 0 < A → ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,\n  ∀ k : ℕ → ℕ, central n A k →\n    |(cylinder n prob k (dim n) / cylinder n prob (mode n) (dim n)) /\n      gaussRatio n k - 1| ≤ C / Real.sqrt (Real.sqrt n)"
+    }
+  ],
+  "enriched_utc": "2026-12-06T06:44:43Z"
+}

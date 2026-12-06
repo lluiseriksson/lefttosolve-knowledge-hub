@@ -1,0 +1,36 @@
+{
+  "id": "mo-162753",
+  "title": "Is the $L^2$ metric on the space of unit volume Riemannian metrics on a closed, oriented surface Kahler?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/162753",
+  "module": "OMAStatements.S_mo_162753",
+  "file": "statements/mo-162753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Sigma$ be a closed, oriented, smooth surface. Denote by $\\mathcal{M}^{1}(\\Sigma)$ the deformation space of unit volume Riemannian metrics on $\\Sigma:$ here we consider two metrics equivalent if they differ via an orientation preserving diffeomorphism which is homotopic to the identity. For the time being, let us ignore whether we choose a Sobolev topology on this space, or the more natural, but difficult, Frechet topology. Given a metric $g\\in\\mathcal{M}^{1}(\\Sigma),$ we can identify the tangent space $T_{g}(\\mathcal{M}^{1}(\\Sigma))$ with the space of $g$-divergence free, symmetric two tensors on $\\Sigma.$ Given two such tensors $\\alpha, \\beta \\in T_{g}(\\mathcal{M}^{1}(\\Sigma)),$ the $L^2$-pairing is defined via the expression (in local coordinates),\n\\begin{align}\n\\langle \\alpha, \\beta \\rangle_{g}:=\\int_{\\Sigma} \\alpha^{ij} \\beta_{ij}\\ dV_{g},\n\\end{align}\nwhere the indices of $\\alpha$ are raised using the metric $g.$ The Hodge star operator associated to $g$ yields an almost-complex structure on $T_{g}(\\mathcal{M}^{1}(\\Sigma))$ given by viewing a symmetric two tensor as a one form with values in the cotangent bundle $T^{*}(\\Sigma),$ and applying the Hodge star operator to …",
+  "lean": "theorem main : ∀ h : Tensor, FlatUnitVolumeTangent h → FlatUnitVolumeTangent (starFirst h)",
+  "solution": {
+    "problem_id": "mo-162753",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204365",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:52.415344+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:28Z"
+}

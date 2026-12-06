@@ -1,0 +1,36 @@
+{
+  "id": "mo-419300",
+  "title": "Gradient bounds on a solution of a linear elliptic problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419300",
+  "module": "OMAStatements.S_mo_419300",
+  "file": "statements/mo-419300.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419300.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take $\\Omega$ to be a bounded domain in $N$ dimensional Euclidean space with smooth boundary and we assume $\\Omega$ contains the origin. I am interested is the following equation\n\n$$ \\Delta \\phi(x) + \\gamma \\sum_{i,j=1}^N \\frac{x_i x_j}{|x|^2} \\phi_{x_i x_j}(x) = f(x)$$ in $\\Omega$ with $ \\phi=0$ on $ \\partial \\Omega$. Here $\\gamma$ is such that the operator is elliptic. I would like to get some estimate of the form\n$$ \\sup_{\\Omega}| \\nabla \\phi(x)| \\le C \\sup_\\Omega |f(x)|.$$ I guess there might be some issues at the origin. I have tried cutting the domain off and trying to get estimates independent of the domain cut off; but I was not successful. I guess part of my problem is that I don't truly understand the estimates I use; but normally I can perturb off the Lapclian and not really need to understand the main ideas.\n\nQUESTION. Is this gradient estimate true and are there any standard methods to try and prove this fact?\n\nThe method I tried was the $C^{1,\\alpha}$ blow up analysis method from Leon Simon; but I couldn't get it to work.\n\nthanks",
+  "lean": "theorem main : ∀ (N : ℕ), 2 ≤ N → ∀ R : ℝ, 0 < R → ∀ γ : ℝ, 0 < 1 + γ →\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ u v w f : ℝ → ℝ, ContinuousOn u (Set.Icc 0 R) → u R = 0 →\n    ContinuousOn w (Set.Ioo 0 R) →\n    (∀ r ∈ Set.Ioo 0 R, HasDerivAt u (v r) r ∧ HasDerivAt v (w r) r ∧\n      (1 + γ) * w r + ((N : ℝ) - 1) * v r / r = f r) →\n    ∀ M : ℝ, 0 ≤ M → (∀ r ∈ Set.Icc 0 R, |f r| ≤ M) →\n    ∀ r ∈ Set.Ioo 0 R, |v r| ≤ C * M",
+  "solution": {
+    "problem_id": "mo-419300",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204402",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:36:36.253831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:18Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-13805",
+  "title": "What does the incidence algebra of the lattices in C tell us about modular forms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/13805",
+  "module": "OMAStatements.S_mo_13805",
+  "file": "statements/mo-13805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two different and probably unrelated questions that can both be superficially described by the title, so I hope you'll forgive me if I ask them together. They both fall under the category of trying to internalize some of the basic definitions of the theory.\n\nIt's commonly said that one way to think about the definition of a modular form $f(z)$ of weight $k$ is that the $k$-fold differential $f(z) (dz)^k$ is invariant under $\\Gamma(N)$, i.e. it defines a $k$-fold differential on $Y(N)$. According to Milne, these two definitions are only equivalent for meromorphic modular and differentials respectively, and the analogous relationship between modular forms and holomorphic $k$-fold differentials is more complicated.\n\nQuestion 1: What is the nature of the conceptual relationship between modular forms and holomorphic differentials? In other words, to what extent is the construction of modular forms a special case of a more general construction for an arbitrary Riemann surface, and to what extent does it depend on special properties of $Y(N)$ (and what are those properties)?\n\nNow that I've read more carefully, this question is more or less resolved by Lemma 4.11 in Milne. The …",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (T : ℕ → R),\n      (∀ m n : ℕ, 0 < m → 0 < n →\n        T m * T n = ∑ d ∈ (Nat.gcd m n).divisors, T (m * n / d ^ 2)) →\n      ∀ m n : ℕ, 0 < m → 0 < n →\n        T (m * n) = ∑ d ∈ (Nat.gcd m n).divisors,\n          (ArithmeticFunction.moebius d : R) * (T (m / d) * T (n / d))",
+  "solution": {
+    "problem_id": "mo-13805",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204389",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T06:36:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:26Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-150145",
+  "title": "Non-linear state-space model system stability using Lyapunov?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/150145",
+  "module": "OMAStatements.S_mo_150145",
+  "file": "statements/mo-150145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a non-linear system modelled in state-space as follow:\n\n$$\n\\mathbf {\\dot x} = \\mathbf A(x) \\mathbf x \n$$\n\nI need to find out if this system is stable, so I was thinking in using the Lyapunov function:\n\n$$\n\\mathbf A(x) ^T \\mathbf M + \\mathbf M \\mathbf A(x) = -\\mathbf N \n$$\n\nGiven the complexity of the matrix $\\mathbf A$, I can't start from a given $\\mathbf N$ and find a positive-definite $\\mathbf M$. So, I was planning on try to proof that:\n\n$$\n\\mathbf A(x) ^T \\mathbf M + \\mathbf M \\mathbf A(x)\n$$\n\nIs negative definite. However, given the dependency on $x$, I was thinking in producing some kind of graph showing which regions of $x$ values are stable.\n\nSo my questions are:\n\n• Is there a better/simpler approach to proof stability for such a\nsystem?\n\n• If not, is the approach I am taking any reasonable?\n\nThanks in advance and I hope this question make sense, I am new to this I might well be talking non-sense.\n\nThanks,\n\nPablo.",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n] (M : Matrix (Fin n) (Fin n) ℝ)\n    (A : State n → Matrix (Fin n) (Fin n) ℝ) (R : ℝ), 0 < R → M.IsSymm →\n    (∀ x ≠ 0, 0 < B M x x) →\n    (∀ y : State n, ‖y‖ < R → ∀ x ≠ 0,\n      B M ((A y).mulVec x) x + B M x ((A y).mulVec x) < 0) →\n    ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ (T : ℝ) (x : ℝ → State n),\n      0 ≤ T → ContinuousOn x (Set.Icc 0 T) →\n      (∀ t ∈ Set.Ioo 0 T, ∀ i, HasDerivAt (fun s => x s i) ((A (x t)).mulVec (x t) i) t) →\n      ‖x 0‖ < δ → ‖x T‖ < ε",
+  "solution": {
+    "problem_id": "mo-150145",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204385",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T06:36:35.810621+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:37Z"
+}

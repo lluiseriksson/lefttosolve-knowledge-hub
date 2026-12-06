@@ -1,0 +1,36 @@
+{
+  "id": "mo-295364",
+  "title": "Submanifolds of nilmanifolds coming from Lie subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/295364",
+  "module": "OMAStatements.S_mo_295364",
+  "file": "statements/mo-295364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected simply connected nilpotent real Lie group and $\\Gamma$ a lattice in $G$, such that $M=\\Gamma \\backslash G$ is a compact nilmanifold. Let $p:G \\to M$ be the projection. If $S$ is a Lie subgroup of $G$ (coming from a Lie subalgebra of $Lie(G)$), is $p(S) \\subset M$ a (embedded, immersed) submanifold?\n\nMy only intuition comes from the abelian case, where I think the answer is yes. But this is very particular since in this case the nilmanifold itself is also a Lie group and everything works easier.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (G : Type) [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n      [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]\n      [ConnectedSpace G] [SimplyConnectedSpace G] [Group.IsNilpotent G]\n      (Γ : Subgroup G) [DiscreteTopology Γ] [CompactSpace (MulAction.orbitRel.Quotient Γ G)]\n      (F : Type) [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n      (H : Type) [Group H] [TopologicalSpace H] [T2Space H] [SecondCountableTopology H]\n      [ConnectedSpace H] [ChartedSpace F H] [LieGroup 𝓘(ℝ, F) ∞ H]\n      (ι : H →* G),\n      Function.Injective ι →\n      Manifold.IsImmersion 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ ι →\n      IsImmersedSubmanifold (quotientChartedSpace (E := E) Γ)\n        (Quotient.mk (MulAction.orbitRel Γ G) '' Set.range ι)",
+  "solution": {
+    "problem_id": "mo-295364",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11798#proofs/mo-295364.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:38:24.467428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:03Z"
+}

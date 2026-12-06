@@ -1,0 +1,36 @@
+{
+  "id": "mo-456436",
+  "title": "Length of $\\text{Tor}$ modules in complete intersection rings with characteristic $p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456436",
+  "module": "OMAStatements.S_mo_456436",
+  "file": "statements/mo-456436.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456436.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R,m)$ be a complete intersection ring with characteristic $p$. If $M$ is a finitely generated $R$-module with finite length i.e. $l(M)<\\infty$, it follows that $l(F(M))\\geq p^nl(M)$, where $n=\\dim R$. $(\\text{Here $F$ is the Frobenius functor})$.\n\nNow under the same assumption of $R$, let $M$ and $N$ be two finitely generated $R$-modules. If $l(M\\otimes N)<\\infty$ and $\\dim M+\\dim N=n$, is it true that $l(\\text{Tor}_i^R(F(M),N)\\geq p^nl(\\text{Tor}_i^R(M,N))$?",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]\n      (p : ℕ) [Fact p.Prime] [CharP R p],\n      (IsCompleteIntersection R →\n        ∀ n : ℕ, (ringKrullDim R = n →\n          ∀ (M N : ModuleCat.{u} R) [Module.Finite R M] [Module.Finite R N],\n            (Module.length R (TensorProduct R M N) < ⊤ →\n              (moduleDim M + moduleDim N = n →\n                ∀ i : ℕ,\n                  (p : ℕ∞) ^ n * Module.length R (tor i M N) ≤\n                    Module.length R (tor i (frobeniusModule p M) N)))))",
+  "solution": {
+    "problem_id": "mo-456436",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204336",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T06:32:52.038016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:14Z"
+}

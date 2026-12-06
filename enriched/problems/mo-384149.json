@@ -1,0 +1,36 @@
+{
+  "id": "mo-384149",
+  "title": "Is $U(n)$ a Kahler manifold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384149",
+  "module": "OMAStatements.S_mo_384149",
+  "file": "statements/mo-384149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if it is known whether the unitary group $U(n)$ is a Kahler manifold, and, if so, what is a reference for this.",
+  "lean": "theorem main :\n    ∃ (n : ℕ), 1 ≤ n ∧\n    ∃ (m : ℕ) (M : Type) (_ : TopologicalSpace M) (_ : T2Space M) (_ : SecondCountableTopology M)\n      (_ : ChartedSpace (Fin m → ℂ) M) (_ : IsManifold 𝓘(ℂ, Fin m → ℂ) ∞ M)\n      (_ : IsManifold 𝓘(ℝ, Fin m → ℂ) ∞ M),\n      Nonempty (KahlerStructure m M) ∧\n      ∃ f : M → Matrix (Fin n) (Fin n) ℂ,\n        Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin m → ℂ) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℂ) ∞ f ∧\n        Set.range f = (Matrix.unitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))",
+  "solution": {
+    "problem_id": "mo-384149",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11802#proofs/mo-384149.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T06:38:28.110859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:44:46Z"
+}

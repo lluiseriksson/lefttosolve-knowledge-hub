@@ -1,0 +1,36 @@
+{
+  "id": "mo-286677",
+  "title": "Most natural connection on Lie group: comparison of different pictures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/286677",
+  "module": "OMAStatements.S_mo_286677",
+  "file": "statements/mo-286677.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a Lie group (not necessarily compact). One can equip $G$ with the left invariant metric (or \nright invariant but in general there is no biinvariant metric in the noncompact case). Once the metric on \n$G$ is chosen we can consider the Levi Civita connection for this metric i.e. the unique metric connection\nwhich has no torsion. If our metric was chosen to be (left)invariant we arrive at the connection which\nis in some sense compatible with the group structure. However there are several notions of compatibility \nwith the group structure:\n\n1. If $X,Y$ are left invariant vector fields then we can require $\\nabla_X Y$ to be left invariant as well.\n\n2. We may require that the geodesic defined by our connection coincide with the one parameter subgroups.\n\n3. Finally we may require that the parallel transport defined by our connection coincide with the \n(differential of) group translation. \n\nOf course we have also the previous mentioned\n\n4. Condition of being metric connection, with respect to some chosen (say) left invariant metric\n\n I would like to understand what are the relations between conditions 1,2,3 and 4?",
+  "lean": "theorem main :\n    ∀ (L : Type*) [NormedAddCommGroup L] [InnerProductSpace ℝ L]\n      (br b : Bilinear L),\n      (∀ x y z, ⟪b x y, z⟫_ℝ + ⟪y, b x z⟫_ℝ = 0) →\n      (∀ x y, b x y - b y x = br x y) →\n      (((∀ x, b x x = 0) ↔\n          ∀ x y z, ⟪br x y, z⟫_ℝ + ⟪y, br x z⟫_ℝ = 0) ∧\n        ((∀ x y, b x y = 0) ↔ ∀ x y, br x y = 0))",
+  "solution": {
+    "problem_id": "mo-286677",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/6629#proofs/mo-286677.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T06:38:57.367664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T06:43:58Z"
+}
