@@ -1,0 +1,36 @@
+{
+  "id": "mo-220703",
+  "title": "Finite covers in complex analytic geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/220703",
+  "module": "OMAStatements.S_mo_220703",
+  "file": "statements/mo-220703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a complex manifold or complex analytic space, one has the standard notion of open set. There are two different Grothendieck topologies that one can define using this notion, one where covers must have finite subcovers and one without this restriction. There are other variants such as asking for subcovers which are locally finite. Is there anything known about the relation between these topologies, or various categories of sheaves with respect to them? Of course I am looking for more than just the obvious morphisms. Are there certain classes of spaces or sheaves where one has an equivalence?",
+  "lean": "theorem main :\n    (∀ (U : Opens X) (S : Sieve U), S ∈ finiteTopology X U ↔ FiniteSubfamily S U) ∧\n    finiteTopology X ≤ locallyFiniteTopology X ∧\n    locallyFiniteTopology X ≤ Opens.grothendieckTopology X ∧\n    ((∀ U : Opens X, ParacompactSpace U) →\n      locallyFiniteTopology X = Opens.grothendieckTopology X) ∧\n    (SecondCountableTopology X → LocallyCompactSpace X → T2Space X →\n      locallyFiniteTopology X = Opens.grothendieckTopology X) ∧\n    (finiteTopology X = Opens.grothendieckTopology X ↔ ∀ U : Opens X, IsCompact (U : Set X)) ∧\n    (∀ F : (Opens X)ᵒᵖ ⥤ Type u,\n      Presheaf.IsSheaf (Opens.grothendieckTopology X) F ↔\n        Presheaf.IsSheaf (finiteTopology X) F ∧\n          ∀ (U : Opens X) (S : Sieve U), DirectedCover S → Presieve.IsSheafFor F S.arrows) ∧\n    ∃ h : finiteTopology X ≤ Opens.grothendieckTopology X,\n      (comparison X h).Full ∧ (comparison X h).Faithful ∧\n      ((comparison X h).EssSurj ↔ ∀ U : Opens X, IsCompact (U : Set X)) ∧\n      (T2Space X → ((comparison X h).EssSurj ↔ Finite X))",
+  "solution": {
+    "problem_id": "mo-220703",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209488",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:39Z"
+}

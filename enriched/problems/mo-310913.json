@@ -1,0 +1,36 @@
+{
+  "id": "mo-310913",
+  "title": "Closed-form formula for Wasserstein distance between uniform discrete distribution and discrete distribution with same support",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/310913",
+  "module": "OMAStatements.S_mo_310913",
+  "file": "statements/mo-310913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,\\ldots,x_n$ be $n \\ge 1$ distinct points in $\\mathbb R^d$ and consider two discrete distributions on these points $\\mu = (1/n)\\sum_{i=1}^n\\delta_{x_i}$, and $\\nu = \\sum_{i=1}^n\\nu_i\\delta_{x_i}$ with $\\nu_1,\\ldots,\\nu_n \\ge 0$ and $\\sum_i \\nu_i = 1$.\n\nLet $(x_i,x_j) \\mapsto c(x_i,x_j)$ be a distance on the $n$ points $x_1,\\ldots,x_n$. For example, $c(x_i,x_j) := \\|x_i-x_j\\|_p$ for some $p \\in [1,\\infty)$.\n\nQuestion\n\nWhat's a closed form formula for the corresponding Wasserstein distance between $\\mu$ and $\\nu$ ?",
+  "lean": "theorem main : ∀ (p D : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) (hD : 0 ≤ D),\n    (∀ a b c d, coupling p a b c d → D * |p - 1/2| ≤ D * (b+c)) ∧\n    ∃ a b c d, coupling p a b c d ∧ D * (b+c) = D * |p - 1/2|",
+  "solution": {
+    "problem_id": "mo-310913",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209553",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:28Z"
+}

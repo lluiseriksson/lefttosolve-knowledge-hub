@@ -1,0 +1,36 @@
+{
+  "id": "mo-375695",
+  "title": "Direct proof that for $X$ an integral scheme with every valuation on $K(X)$ having unique center, the same is true for all closed integral subschemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375695",
+  "module": "OMAStatements.S_mo_375695",
+  "file": "statements/mo-375695.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375695.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ is an integral scheme of finite type over a field $k$, and assume that every valuation on $K(X)/k$ has a unique center. Is there a direct proof that the same is true for every integral closed subscheme $Z\\subset X$? This must be the case, because this condition is equivalent to properness of $X\\to\\operatorname{Spec} k$, and any closed subscheme of a proper scheme is again proper.\n\nHere's what I have in mind, but I don't see how finish the proof:\n\nLet $Z$ have generic point $\\zeta$, and let $R\\subset K(Z)$ be a valuation ring. Define $S$ to be the preimage of $R$ under the quotient map $\\mathcal{O}_{X,\\zeta}\\to\\mathcal{O}_{Z,\\zeta}=K(Z)$. Then $S$ is a local ring, so it is dominated by a valuation ring $T\\subset K(X)$. As $T$ is a valuation ring for $K(X)$, there is a unique $x\\in X$ so that $T$ dominates $\\mathcal{O}_{X,x}$.\n\nFrom here, I need to show that $x$ is a specialization of $\\zeta$, and then that $\\mathcal{O}_{X,x}/(\\mathfrak{m}_\\zeta\\cap\\mathcal{O}_{X,x})=R$. Unfortunately, I do not see how to proceed with these claims. I've looked in the sections of EGA II and the Stacks Project dealing with the valuative criteria, but I haven't found anything that looks …",
+  "lean": "theorem main :\n    ∀ {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))\n      [IsIntegral X] [LocallyOfFiniteType fX] [QuasiCompact fX],\n      (∀ T : ValuationSubring X.functionField, OverField X fX T → ∃! x : X, IsCenter X T x) →\n      ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsIntegral Z] [IsClosedImmersion i]\n        (R : ValuationSubring Z.functionField), OverField Z (i ≫ fX) R →\n        ∃! z : Z, IsCenter Z R z",
+  "solution": {
+    "problem_id": "mo-375695",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209499",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:42Z"
+}

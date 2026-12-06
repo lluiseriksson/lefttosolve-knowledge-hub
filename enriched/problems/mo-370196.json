@@ -1,0 +1,37 @@
+{
+  "id": "mo-370196",
+  "title": "Rings whose Frobenius is flat",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/370196",
+  "module": "OMAStatements.S_mo_370196",
+  "file": "statements/mo-370196.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370196.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a ring of characteristic $p>0$. The (absolute) Frobenius is the map of rings $F_R:R\\rightarrow R$ defined by $x\\mapsto x^p$.\n\nI am interested in rings for which $F_R$ is flat (hence faithfully flat). Here are some families of examples of rings $R$ with this property.\n\n-Regular rings (Kunz)\n\n-Perfect rings (rings for which $F_R$ is an isomorphism)\n\n-Valuation rings (see Theorem 3.1 of \"Frobenius and valuation rings\" -Datta, Smith)\n\nIn fact, Kunz famously showed that if $R$ is noetherian, then $F_R$ is flat if and only if $R$ is regular. Note that rings of the latter two types are rarely noetherian. Furthermore, it is not hard to see that the above list is by no means exhaustive.\n\nI would like to know what is known about the class of rings with $F_R$ flat in general (without noetherian hypothesis). Specifically, is there is a non-tautological characterization of the class of (not necessarily noetherian) rings such that $F_R$ is flat (ala Kunz)? Or perhaps some characterization among a large class of rings properly containing the class of noetherian rings?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p],\n      (frobenius R p).Flat ↔\n      ∀ (n : ℕ) (a x : Fin n → R), (∑ i, a i ^ p * x i) = 0 →\n        ∃ (k : ℕ) (b : Fin n → Fin k → R) (y : Fin k → R),\n          (∀ i, x i = ∑ j, b i j ^ p * y j) ∧\n          (∀ j, (∑ i, a i * b i j) = 0)",
+  "solution": {
+    "problem_id": "mo-370196",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21386#proofs/mo-370196.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:03:28.834032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:27Z"
+}

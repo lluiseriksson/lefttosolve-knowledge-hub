@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.02795",
+  "title": "Global smooth behavior in Kuznetsov and Westervelt type viscous wave equations: A unifying approach covering $W^{1,q}$-small initial data",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.02795",
+  "module": "OMAStatements.S_arxiv_2609_02795",
+  "file": "statements/arxiv-2609.02795.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.02795.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a smoothly bounded domain $\\Om\\subset\\R^n$ with $n\\geq 1$ and $a>0$, we consider an initial-boundary value problem for the general viscous wave equation \\bas h(u,u_t) u_{tt} = \\Del u_t + a\\Del u + f(u,u_t,\\na u,\\na u_t) \\eas which appears in models of nonlinear acoustics wave propagation; well-established equations of Kuznetsov and Westervelt type form particular examples.\\abs % While the existing literature offers extensive results on global solutions for sufficiently small initial data $(u_{0}, u_{0t})=(u, u_{t})|_{t=0}$ in second- and higher-order Sobolev spaces it appears to remain open how far global solvability can be established under smallness conditions involving only first-order Sobolev spaces.\n\nIn a smoothly bounded domain $\\Om\\subset\\R^n$ with $n\\geq 1$ and $a>0$, we consider an initial-boundary value problem for the general viscous wave equation \\bas h(u,u_t) u_{tt} = \\Del u_t + a\\Del u + f(u,u_t,\\na u,\\na u_t) \\eas which appears in models of nonlinear acoustics wave propagation; well-established equations of Kuznetsov and Westervelt type form particular examples.\\abs % While the existing literature offers extensive results on global solutions for sufficiently small initial data $(u_{0}, u_{0t})=(u, u_{t})|_{t=0}$ in second- and higher-order Sobolev spaces it appears to remain open how far global solvability can …",
+  "lean": "theorem main : ∀ (h : ℝ × ℝ → ℝ), ContDiff ℝ 1 h →\n    (∃ α : ℝ≥0, 0 < α ∧ ∀ K : Set (ℝ × ℝ), IsCompact K →\n      ∃ C : ℝ≥0, HolderOnWith C α (fderiv ℝ h) K) →\n    0 < h (0, 0) →\n    ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ ξ σ : ℝ, |ξ| ≤ δ → |σ| ≤ δ →\n      (h (0, 0) / 2 ≤ h (ξ, σ) ∧ h (ξ, σ) ≤ 2 * h (0, 0)) ∧\n      H₁ h ξ σ ≤ 2 * h (0, 0) * |ξ| * |σ| ∧\n      h (0, 0) / 4 * σ ^ 2 ≤ H₂ h ξ σ ∧ H₂ h ξ σ ≤ h (0, 0) * σ ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2609.02795",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207309",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T14:13:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:35Z"
+}

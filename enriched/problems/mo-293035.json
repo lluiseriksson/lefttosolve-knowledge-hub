@@ -1,0 +1,36 @@
+{
+  "id": "mo-293035",
+  "title": "Base change of integral scheme of finite type over a field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293035",
+  "module": "OMAStatements.S_mo_293035",
+  "file": "statements/mo-293035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an integral scheme of finite type over a field $k$. If $k'\\supseteq k$ is a field extension, then $X' = X\\otimes_k k'$ is not necessarily integral.\n\n Why does each irreducible component of $X'$ have the same dimension of $X$?",
+  "lean": "theorem main :\n    ∀ {k k' : Type} [Field k] [Field k'] [Algebra k k']\n      (X : Scheme.{0}) (f : X ⟶ Spec (CommRingCat.of k))\n      [IsIntegral X] [LocallyOfFiniteType f] [QuasiCompact f],\n      ∀ Z ∈ irreducibleComponents\n        ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) : Scheme.{0}),\n        topologicalKrullDim Z = topologicalKrullDim X",
+  "solution": {
+    "problem_id": "mo-293035",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209495",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:45Z"
+}

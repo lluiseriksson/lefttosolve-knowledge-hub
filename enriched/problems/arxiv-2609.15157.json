@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.15157",
+  "title": "Spectral Gap Bounds for Langevin Dynamics in Mixed Spherical Spin Glasses",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.15157",
+  "module": "OMAStatements.S_arxiv_2609_15157",
+  "file": "statements/arxiv-2609.15157.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.15157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "All bounds are one-sided; identifying the mechanism the dynamics actually realizes would require a matching upper bound, which remains open.\n\nWe prove lower bounds on the relaxation time $1/γ_{N,β}$ of Langevin dynamics for mixed spherical spin glasses with even mixture $ξ(x)=\\sum_{p\\ge4}γ_p^2x^p$, under a one-step-replica-symmetry-breaking-type standing assumption of strict threshold separation $E_0(ξ)>E_1(ξ)>E_2(ξ)$; the pure spherical $p$-spin glass with even $p\\ge4$, for which the assumption is a theorem, is recovered as a corollary. The main result is an aggregate Eyring-Kramers bound whose exponent sums conductances over the exponentially many index-one saddles above the lowest saddle level $-NE_1(ξ)$, combining the saddle complexity $Θ_{1,ξ}$ with a half-determinant Hessian statistic -- an entropic contribution that the classical single-saddle picture misses. The single new random-matrix ingredient of the mixed model is that the conditional Hessian at a critical point is a randomly shifted GOE matrix: the radial derivative is no longer determined by the energy (Euler's identity degenerates exactly in the pure case), and every landscape rate becomes a one-dimensional supremum over the scalar shift with a Gaussian penalty. At low temperature the aggregate exponent exceeds the unconditional free-energy bound by …",
+  "lean": "theorem main : ∀ (P : Finset ℕ) (γ : ℕ → ℝ),\n    (∀ p ∈ P, Even p ∧ 4 ≤ p ∧ 0 < γ p ^ 2) →\n    (∑ p ∈ P, γ p ^ 2) = 1 →\n    let v := (∑ p ∈ P, (p : ℝ) ^ 2 * γ p ^ 2) -\n      (∑ p ∈ P, (p : ℝ) * γ p ^ 2) ^ 2\n    0 ≤ v ∧ (v = 0 ↔ ∃ p, P = {p})",
+  "solution": {
+    "problem_id": "arxiv-2609.15157",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202750",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T14:13:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:23Z"
+}

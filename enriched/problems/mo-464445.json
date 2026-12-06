@@ -1,0 +1,37 @@
+{
+  "id": "mo-464445",
+  "title": "The uniform odd and even subgraph of $\\mathbb{Z}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/464445",
+  "module": "OMAStatements.S_mo_464445",
+  "file": "statements/mo-464445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a (first finite and later infinite) graph $G =(V,E)$ the uniform even graph is the uniform probability measure on the set of spanning even subgraphs. That is subgraphs (V, E') with $E' \\subset E$ such that every vertex has even degree.\n\nThe subgraph $(V, \\emptyset)$ is always an even subgraph so this set is non-empty.\n\nSimilarly, and odd subgraph is a (spanning) subgraph where all vertices have odd degree. If $G =(V,E)$ has an odd subgraph then we can define the uniform odd subgraph as the uniform probability measure on the set of odd subgraphs.\n\nNotice that if we have one odd subgraph $(V, E_{odd})$ a way to sample the uniform odd subgraph is to sample a uniform even subgraph $\\eta$ of $G$ and then taking the symmetric difference $ E_{odd} \\triangle \\eta$.\n\nWe can extend these two notions to infinite graphs, either by taking weak limits as is standard in statistical mechanics or by the following construction of infinite volume uniform even graph:\n\nNotice that the set of all (spanning) subgraphs of a finite or infinite graph $G = (V,E)$ is a group with symmetric difference as the group operation. The set of even graphs is a subgroup of the group. The Haar probability measure …",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      IsEvenSub G ∅ ∧\n        (∀ A B, IsEvenSub G A → IsEvenSub G B → IsEvenSub G (symmDiff A B)) ∧\n        ∀ O, IsOddSub G O →\n          Set.BijOn (fun F => symmDiff O F) {F | IsEvenSub G F} {F | IsOddSub G F}",
+  "solution": {
+    "problem_id": "mo-464445",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209543",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:31Z"
+}

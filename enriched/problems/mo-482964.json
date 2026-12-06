@@ -1,0 +1,37 @@
+{
+  "id": "mo-482964",
+  "title": "How to optimize parametric information-theoretic bounds?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482964",
+  "module": "OMAStatements.S_mo_482964",
+  "file": "statements/mo-482964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am faced with an information-theoretic upper bound, such as\n\\begin{align}\n\\sqrt{\\alpha'}2^{I_\\alpha(X;Y)},\n\\end{align}\nwhere $I_\\alpha(X;Y)$ is the Rényi mutual information with parameter $\\alpha>1$ defined as\n\\begin{align*}\nI_{\\alpha}(X;Y)=\\frac{\\alpha}{\\alpha-1} \\log\\left(\\sum_y \\left[\\sum_x p(x)p(y|x)^{\\alpha}\\right]^{1/\\alpha}\\right),\n\\end{align*}\nand $\\alpha'$ is the Hölder conjugate of $\\alpha$. I want to find the optimal $\\alpha$ that minimizes this bound. However, differentiating with respect to $\\alpha$ is not computationally tractable to find $\\alpha$. Is there any way to handle such a minimization?",
+  "lean": "theorem main :\n    ∀ (A B : Type*) [Fintype A] [Fintype B] [Nonempty A]\n      (p : A → ℝ) (W : A → B → ℝ) (m : ℝ),\n      IsPMF p → (∀ x, IsPMF (W x)) → 0 < m → (∀ x, m ≤ p x) →\n      let limitBound := infinityBound W\n      let η := (2 * limitBound ^ 2)⁻¹\n      let L := (2 * η)⁻¹ + Real.log (1 / m) / η + Real.log limitBound / η ^ 2\n      let value := logObjective p W\n      (∀ alpha : ℝ, 1 < alpha →\n        value alpha⁻¹ =\n          Real.log (Real.sqrt (alpha / (alpha - 1)) * Real.exp (sibson p W alpha))) ∧\n      (∀ s t : ℝ, s ∈ Set.Icc 0 (1 - η) → t ∈ Set.Icc 0 (1 - η) →\n        |value s - value t| ≤ L * |s - t|) ∧\n      ∃ s₀ ∈ Set.Icc (0 : ℝ) (1 - η),\n        (∀ s ∈ Set.Icc (0 : ℝ) (1 - η), value s₀ ≤ value s) ∧\n        (∀ s ∈ Set.Ioo (0 : ℝ) 1, value s₀ ≤ value s) ∧\n        (∀ ε : ℝ, 0 < ε → ∃ s ∈ Set.Ioo (0 : ℝ) 1, value s ≤ value s₀ + ε) ∧\n        (∀ N : ℕ, 0 < N → ∃ j : Fin (N + 1),\n          value ((j.val : ℝ) * (1 - η) / (N : ℝ)) ≤ value s₀ + L / (N : ℝ))",
+  "solution": {
+    "problem_id": "mo-482964",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21675#proofs/mo-482964.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:03:56.352375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:37Z"
+}

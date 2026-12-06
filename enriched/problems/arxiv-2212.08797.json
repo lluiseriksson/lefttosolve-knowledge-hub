@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.08797",
+  "title": "Semi-randomized block Kaczmarz methods with simple random sampling for large-scale linear systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.08797",
+  "module": "OMAStatements.S_arxiv_2212_08797",
+  "file": "statements/arxiv-2212.08797.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.08797.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, to the best of our knowledge, how to efficiently choose working rows in randomized block Kaczmarz-type methods for multiple linear systems is still an open problem.\n\nRandomized block Kaczmraz method plays an important role in solving large-scale linear system. One of the key points of this type of methods is how to effectively select working rows. However, in most of the state-of-the-art randomized block Kaczmarz-type methods, one has to scan all the rows of the coefficient matrix in advance for computing probabilities or paving, or to compute the residual vector of the linear system in each iteration to determine the working rows. Thus, we have to access all the rows of the data matrix in these methods, which are unfavorable for big-data problems. Moreover, to the best of our knowledge, how to efficiently choose working rows in randomized block Kaczmarz-type methods for multiple linear systems is still an open problem. In order to deal with these problems, we propose semi-randomized block Kaczmarz methods with simple random sampling for linear systems with single and multiple right-hand sides, respectively. In these methods, there is no need to scan or pave all the rows of the coefficient matrix, nor to compute probabilities and the residual vector of the linear system in each step. Specifically, one can update all …",
+  "lean": "theorem main : ∀ {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n    [FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F) (b : F) (x solution : E),\n    A solution = b →\n    ‖x + pseudoinverse A (b - A x) - solution‖ ^ 2 =\n      ‖x - solution‖ ^ 2 - ‖pseudoinverse A (A (x - solution))‖ ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2212.08797",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207184",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:13:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:43Z"
+}

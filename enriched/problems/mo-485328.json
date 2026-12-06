@@ -1,0 +1,37 @@
+{
+  "id": "mo-485328",
+  "title": "Generalization of $ \\ell^{p} $ norm to graph theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/485328",
+  "module": "OMAStatements.S_mo_485328",
+  "file": "statements/mo-485328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would first like to point out that I am not a graph theorist, but a question that has been taken down by @Adrina made me curious about the following question. For an edge $ e_{i,j}:v_{i}\\to v_{j} $ define $ \\| e_{i,j}\\|_{p} $ to be $ (d_{i}^{p}+d_{j}^{p})^{1/p} $. Now if $ G =(V,E) $ is a graph, then we may let $ \\|G\\|_{p} $ equal $ \\sum_{e \\in E} \\|e\\|_{p} $.\n\nWe can think of the infinite set of graphs as being a monoid in the following way. If $ G_{1}=(V_{1},E_{1}) $ and $ G_{2}=(V_{2},E_{2}) $, then $ G_{1}+G_{2} $ is the graph with vertices $ V_{1} \\cup V_{2} $ and edges $ E_{1} \\cup E_{2} $. Namely, if $ G_{1} $ and $ G_{2} $ are two graphs that are sub-graphs of some 3rd graph, then the union of vertices and edges may not be a disjoint one. Declare all graphs with no edges to be equivalent to $ 0 $, the empty graph. We may formally add inverses and define $ -G $ to be the formally defined element such that $ G+(-G)=0 $. The set of equivalence classes of graphs now becomes a $ \\mathbb{Z} $-module. We may now tensor with a normed field $ k $ of characteristic zero to think of the infinite vector space of graphs $ \\mathcal{G}_{pre,p} $ as being the formally defined $ k …",
+  "lean": "theorem main : ∀ (K V : Type) [NormedField K] [CharZero K] (p : ℝ), p ≠ 0 →\n    ∃ N : Seminorm K (GraphSpace K V), (∀ z, N z = 0 → z = 0) ∧\n      ∀ G : Graph V, N (gen K G) = weight p G",
+  "solution": {
+    "problem_id": "mo-485328",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207277",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:14:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:33Z"
+}

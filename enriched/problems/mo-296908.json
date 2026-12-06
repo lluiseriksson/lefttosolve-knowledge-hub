@@ -1,0 +1,36 @@
+{
+  "id": "mo-296908",
+  "title": "Prehomogeneous vector spaces for reductive groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296908",
+  "module": "OMAStatements.S_mo_296908",
+  "file": "statements/mo-296908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a prehomogeneous vector space, is a representation $V$ of a linear algebraic group $G$ having an open $G$-orbit. Let $Z$ be the neutral connected component of the stabilizer of a point of the open orbit. Assume that $G$ and $Z$ are both reductive. Is it always true that the canonical homomorphism $Z/[Z,Z]\\to G/[G,G]$ has finite kernel? (This homomorphism is interesting because its cokernel is responsible for irreducible components of the complement of the open orbit)",
+  "lean": "theorem main :\n    Set.range (fun g : G => rho g splitForm) =\n      {A : forms | (A : M).det ≠ 0} ∧\n    @IsOpen forms (TopologicalSpace.induced (fun A : forms => (A : M)) zariski)\n      (Set.range (fun g : G => rho g splitForm)) ∧\n    (∀ (A : forms) (i j : Fin 2), ∃ p : MvPolynomial Coords ℂ, ∀ g : G,\n      MvPolynomial.eval (fun ij => (g : M) ij.1 ij.2) p =\n        (rho g A : M) i j) ∧\n    stabilizerMatrices =\n      (fun g : G => (g : M)) '' {g | rho g splitForm = splitForm} ∧\n    @connectedComponentIn M zariski stabilizerMatrices (1 : M) =\n      Set.range (fun a : ℂˣ => (D a : M)) ∧\n    Function.Injective D ∧\n    NoNormalUnipotents (⊤ : Subgroup G) ∧ NoNormalUnipotents Z ∧\n    Infinite (Abelianization.map Z.subtype).ker",
+  "solution": {
+    "problem_id": "mo-296908",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209517",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:45Z"
+}

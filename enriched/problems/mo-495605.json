@@ -1,0 +1,36 @@
+{
+  "id": "mo-495605",
+  "title": "Generic embedding of the pseudoarc in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495605",
+  "module": "OMAStatements.S_mo_495605",
+  "file": "statements/mo-495605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does there exist a generic embedding of the pseudoarc in the plane? I.e., does there exist a continuous map $f: P\\to \\mathbb R^2$ such that the set of all $h\\circ f$, where $h$ is a homeomorphism of $\\mathbb R^2$, is a comeager subset of the set of all embeddings of $P$ into $\\mathbb R^2$?\n\nNotes: it is known that every two embeddings of the arc $[0,1]$ into the plane are equivalent. This is not true for the pseudoarc (there are some results dealing with what kind of points of composants could be accessible).",
+  "lean": "theorem main :\n    ∀ (P : Type) [MetricSpace P] [CompactSpace P] [ConnectedSpace P] [Nontrivial P],\n      Chainable P → HereditarilyIndecomposable P →\n      ∃ f : PlanarEmbeddings P,\n        IsMeagre ({g : PlanarEmbeddings P | ∃ h : (ℝ × ℝ) ≃ₜ (ℝ × ℝ),\n          ∀ x : P, g.val x = h (f.val x)}ᶜ)",
+  "solution": {
+    "problem_id": "mo-495605",
+    "handle": "shalunov",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209487",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:44Z"
+}

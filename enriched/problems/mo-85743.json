@@ -1,0 +1,37 @@
+{
+  "id": "mo-85743",
+  "title": "A convergence problem about integral operator in the space of representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/85743",
+  "module": "OMAStatements.S_mo_85743",
+  "file": "statements/mo-85743.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This would be a basic problem in representation theory.\n\nLet $G$ be a unimodular real Lie group, $(\\pi,V)$ a smooth representation of $G$ in a Frechet space $V$. Let $f$ be a smooth function on $G$. Now define the operator $\\pi(f)$ as $$\\pi(f)v=\\int_G f(g)\\pi(g)vdg$$\nfor any $v\\in V$.\n\nNow the question is that in order to show $\\pi(f)$ is an operator on $V$, i.e. $\\pi(f)v\\in V$ for any $v$, it suffices to check $$|\\pi(f)v|_{\\mu}<\\infty$$\n\nfor some particular seminorm $||_{\\mu}$, or to check that is finite for ALL seminorms on $V$ ? \n\nIn particular, if $(\\pi,V)$ is the smooth vectors in a unitary representation, then for all smooth function $f$, which is also in $L^1(G)$, $\\pi(f)$ is an operator on $V$, and in fact continuous,right? \n\nMany thanks.",
+  "lean": "theorem main :\n    ∀ (π : ℝ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ)),\n      (∀ v, π 0 v = v) →\n      (∀ s t v, π (s + t) v = π s (π t v)) →\n      (∀ v, ContDiff ℝ ∞ (fun t ↦ π t v)) →\n      ∀ (f : ℝ → ℂ), ContDiff ℝ ∞ f →\n      ∀ (v : ℂ × ℂ) (p : Seminorm ℂ (ℂ × ℂ)), p ≠ 0 → Continuous p →\n      Integrable (fun t ↦ p (f t • π t v)) volume →\n      Integrable (fun t ↦ f t • π t v) volume",
+  "solution": {
+    "problem_id": "mo-85743",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/21536#proofs/mo-85743.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:18.856553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:36Z"
+}

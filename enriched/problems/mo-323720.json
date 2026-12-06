@@ -1,0 +1,37 @@
+{
+  "id": "mo-323720",
+  "title": "Kronecker's theorem in higher dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323720",
+  "module": "OMAStatements.S_mo_323720",
+  "file": "statements/mo-323720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall the following classical theorem of Kronecker: if $P(x) \\in \\mathbb{Z}[x]$ is a monic irreducible polynomial with all roots on the unit circle $S^1$, then $P(x)$ is a cyclotomic polynomial (and all the roots of $P$ are roots of unity).\n\nI am interested in higher-dimensional versions of Kronecker's theorem. I know at least one such generalization, due to David Boyd and Chris Smyth: if $P \\in \\mathbb{Z}[x_1,\\ldots,x_m]$ has (logarithmic) Mahler measure $0$ then $P$ must be a product of a monomial by polynomials of the form $\\Phi_k(x_1^{a_1} \\cdots x_m^{a_m})$, where the $\\Phi_k$ are cyclotomic polynomials.\n\nHere is an example of what I have in mind. Let $P(x,y) \\in \\mathbb{Z}[x,y]$ be an irreducible polynomial of degree $d$. The set of toric points of $P$ is the intersection of the curve $C_P : P(x,y)=0$ with the torus $T^2 = (S^1)^2$ in $\\mathbb{C}^2$. Any toric point $(x,y)$ must satisfy $P(x,y)=P(\\bar{x},\\bar{y})=0$, hence $P(\\frac{1}{x},\\frac{1}{y})=0$. So the toric points are contained in $C_P \\cap C_P^*$, where $C_P^*$ is the curve defined by $P^*(x,y)=x^d y^d P(\\frac{1}{x},\\frac{1}{y})$. If $P$ is not reciprocal, then Bézout's theorem ensures that the set of toric …",
+  "lean": "theorem main :\n    ∀ P : Bivariate, Irreducible P → 0 < P.totalDegree →\n      (reversal P ≠ P ∧ reversal P ≠ -P) →\n      let d := P.totalDegree\n      let A := CoordinateAlgebra P\n      (toricPoints P).ncard = 2 * d ^ 2 ↔\n        Module.finrank ℝ A = 2 * d ^ 2 ∧ ∀ a : A, a ≠ 0 → 0 < Algebra.trace ℝ A (a * a)",
+  "solution": {
+    "problem_id": "mo-323720",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22872#proofs/mo-323720.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:15.26958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:36Z"
+}

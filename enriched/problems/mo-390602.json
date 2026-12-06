@@ -1,0 +1,36 @@
+{
+  "id": "mo-390602",
+  "title": "Calculating the polynomials which are invariant under the action of a simple finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390602",
+  "module": "OMAStatements.S_mo_390602",
+  "file": "statements/mo-390602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a simple, finite group. In general, $G$ is not abelian.\n\nLet $\\rho$ be a representation of this group, where each $\\rho(g)$ for $g\\in G$ is a unitary, complex, $d$-dimensional matrix, $\\rho(g):\\mathbb{C}^d\\to\\mathbb{C}^d$.\n\nLet $\\mathbf{u}=\\sum_{i=1}^du_i\\hat{\\mathbf{u}}_i$ be a general vector in $\\mathbb{C}^d$, where each $u_i$ is a complex scalar coefficient and $\\{\\hat{\\mathbf{u}}_i\\}$ are an orthonormal basis of unit vectors.\n\nI am interested in finding the functions $f(\\mathbf{u})$ which are invariant under the action of the group, $g(f(\\mathbf{u}))=f(\\mathbf{u})$ $\\forall g\\in G$.\n\nI would like to construct $f(\\mathbf{u})$ as a sum of basis functions $f(\\mathbf{u})=\\sum_jc_jf_j(\\mathbf{u})$, where each basis function $f_j(\\mathbf{u})$ is individually invariant under the action of the group, and each $c_j$ is a complex scalar coefficient.\n\nI would like to construct the basis functions $f_j(\\mathbf{u})$ in terms of a Taylor series about $f(0)$ truncated at order $n$, $$f_j(\\mathbf{u}) = \\sum_{\\{n_i\\}}c_{j,\\{n_i\\}}\\prod_{i=1}^d(u_i)^{n_i},$$ where each $c_{j,\\{n_i\\}}$ is a complex scalar coefficient, each $n_i$ is a non-negative integer power and $\\sum_i n_i\\leq n$ …",
+  "lean": "theorem main :\n    ∀ {G : Type} [Group G] [Fintype G] (d n : ℕ) (ρ : G →* Mat d),\n      ∃ (B : Type) (_ : Finite B) (e : B → Exponents d n),\n        Function.Injective e ∧ LinearIndependent ℂ (fun b => averagedMonomial ρ (e b)) ∧\n        ∀ p : Poly d,\n          p ∈ Submodule.span ℂ (Set.range (fun b => averagedMonomial ρ (e b))) ↔\n            p.totalDegree ≤ n ∧ ∀ (g : G) (v : Fin d → ℂ),\n              eval ((ρ g).mulVec v) p = eval v p",
+  "solution": {
+    "problem_id": "mo-390602",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209559",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:32Z"
+}

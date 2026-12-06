@@ -1,0 +1,36 @@
+{
+  "id": "mo-478796",
+  "title": "Characterization of critical point of an integral operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478796",
+  "module": "OMAStatements.S_mo_478796",
+  "file": "statements/mo-478796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an integral operator and I wonder how I can characterize the critical point.\nI'll give a simplified example so maybe people can comment on and I can maybe generalize in another question.\n\nDisclaimer : I am not an expert in this subject and my knowledge of calculus of variation is quite elementary.\n\nSuppose we have the following integral operator\n\n$$\nT[f](y) = \\int_{\\Omega} K(x,y) \\frac{f^2(x)}{2} d\\mu(x)\n$$\n\nWhere $f, f^2 \\in L^2(\\Omega,\\mu)$, $K \\in L^2(\\Omega^2,\\mu\\times \\mu)$. I was trying to characterize the critical point of this non linear operator. Therefore a calculation of the variational derivative gives me the differential $DT_f$ defined by\n\n$$\nDT_f[h](y) = \\int_{\\Omega}K(x,y)f(x)h(x)d\\mu(x)\n$$\n\nTo find such critical point I need to find $f$ such that for every $y \\in \\Omega$ an $h \\in L^2(\\Omega,\\mu)$ yields\n\n$$\nDT_f[h](y) = 0 \\iff \\int_{\\Omega}K(x,y)f(x)h(x)d\\mu(x) = 0 \\iff \\int_{\\Omega} f(x) h(x) K(x,y) d\\mu(x) = \\int_{\\Omega} f(x)h(x)w_y(x) d\\mu(x) = \\int_{\\Omega} f(x)h(x) d\\lambda_y(x) = 0\n$$\n\nwhere $w_y(x) = K(x,y)$ and $d \\lambda_y = w_y d\\mu$. The last equality of the chain above is equivalent to\n\n$$\n\\left\\langle f, h\\right\\rangle_{L^2(\\Omega,\\lambda_y)} …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω]\n      (μ : Measure Ω) [SigmaFinite μ]\n      (K : Ω → Ω → ℝ) (f : Ω → ℝ),\n      MeasureTheory.MemLp (fun p : Ω × Ω => K p.1 p.2) 2 (μ.prod μ) →\n      MeasureTheory.MemLp f 2 μ →\n      (∀ h, MeasureTheory.MemLp h 2 μ →\n        ∀ y, MeasureTheory.Integrable (fun x => K x y * f x * h x) μ) →\n      ((∀ h, MeasureTheory.MemLp h 2 μ →\n        ∀ y, ∫ x, K x y * f x * h x ∂μ = 0)\n      ↔\n      (∀ y, ∀ᵐ x ∂μ, K x y * f x = 0))",
+  "solution": {
+    "problem_id": "mo-478796",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207180",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:29Z"
+}

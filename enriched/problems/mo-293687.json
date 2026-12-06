@@ -1,0 +1,36 @@
+{
+  "id": "mo-293687",
+  "title": "Stein extension Theorem in Sobolev spaces involving time",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293687",
+  "module": "OMAStatements.S_mo_293687",
+  "file": "statements/mo-293687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n>0$ and $\\Omega$ be a bounded smooth domain of $\\mathbb{R}^n$. The Stein extension Theorem states that there exists a total extension operator $E$ for $\\Omega$ (see Theorem 5.24 in [1]). \n\nAs a consequence, for $u \\in W^{m,p}(\\Omega)$, with $m,p>0$, $Eu$ belongs to $W^{m,p}(\\mathbb{R}^n)$ and there exists a constant $C>0$ such that,\n\n• $Eu(x) = u(x)$ a.e. in $\\Omega$,\n\n• $\\|Eu\\|_{W^{m,p}(\\mathbb{R}^n)} \\leq C \\|u\\|_{W^{m,p}(\\Omega)}$.\n\nQuestion: Let $T>0$. Is there a similar result for Sobolev spaces involving time, i.e. for spaces such as $W^{r,s}([0,T],W^{m,p}(\\Omega))$, where $m,p,r$ and $s$ are positive integers ?\n\nTo be more specific, for $u\\in W^{r,s}([0,T],W^{m,p}(\\Omega))$, is there an extension operator $E$ such that $Eu$ belongs to $W^{r,s}([0,T],W^{m,p}(\\mathbb{R}^n))$ and verifies,\n\n• $Eu(x) = u(x)$ a.e. in $\\Omega$,\n\n• $\\|Eu\\|_{W^{r,s}([0,T],W^{m,p}(\\mathbb{R}^n))} \\leq C \\|u\\|_{W^{r,s}([0,T],W^{m,p}(\\Omega))}$ ?\n\n[1] R. A. Adams and J. J. Fournier. Sobolev spaces, volume 140. Academic press, 2003",
+  "lean": "theorem main :\n    ∀ {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]\n      (R : Y →L[ℝ] X) (A : X →L[ℝ] Y), (∀ x, R (A x) = x) →\n      ∃ C : ℝ≥0, 0 < C ∧ ∀ (T : ℝ) (r s : ℕ), 0 < T → 0 < r → 0 < s →\n        ∃ E : (Fin (r + 1) → ℝ → X) →ₗ[ℝ] (Fin (r + 1) → ℝ → Y),\n          (∀ u j t, E u j t = A (u j t)) ∧\n          ∀ u, TimeJet T r s u →\n            TimeJet T r s (E u) ∧\n            (∀ᵐ t ∂(volume.restrict (Ioo 0 T)), ∀ j, R (E u j t) = u j t) ∧\n            (∑ j, eLpNorm (E u j) (s : ℝ≥0∞) (volume.restrict (Ioo 0 T))) ≤\n              (C : ℝ≥0∞) * ∑ j, eLpNorm (u j) (s : ℝ≥0∞) (volume.restrict (Ioo 0 T))",
+  "solution": {
+    "problem_id": "mo-293687",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205122",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:13:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:39Z"
+}

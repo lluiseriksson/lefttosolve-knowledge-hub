@@ -1,0 +1,36 @@
+{
+  "id": "mo-185749",
+  "title": "clustering in a graph on boolean functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/185749",
+  "module": "OMAStatements.S_mo_185749",
+  "file": "statements/mo-185749.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185749.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix some n and k. Consider the following directed graph: vertices are all functions $2^n\\rightarrow 2^n$ and a vertex f has an edge to a vertex g for every h such that $f=h\\circ g$ and h depends only on k of the inputs (i.e. there is some set of k elements such that $h(x)=h(y)$ for all $x,y$ that are equal on those k elements).\nI am interested in the structure of this graph, in particular clustering. I really would like to know if anyone has studied this graph, but since this is Mathoverflow, in the interests of concreteness I would like to know, for a given $a,b$ the number of subsets $S$ of the vertices, having size $a$ and such that the proportion of edges incident to $S$ which connect two vertices of $S$ is at least $b$",
+  "lean": "theorem main : ∀ (n k a : ℕ) (b : ℝ),\n    (((univ.powersetCard a).filter fun s ↦ qualifies b (signature (ends n k) s)).card : ℤ) =\n      ∑ p ∈ univ.filter (qualifies (E := ↥(edges n k)) b),\n        ∑ q ∈ Ici p, IncidenceAlgebra.mu ℤ p q * completions (ends n k) a q",
+  "solution": {
+    "problem_id": "mo-185749",
+    "handle": "Cameron-Lyons",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12129#proofs/mo-185749.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:02:46.246654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:26Z"
+}

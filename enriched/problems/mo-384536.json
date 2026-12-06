@@ -1,0 +1,37 @@
+{
+  "id": "mo-384536",
+  "title": "Metric on space of Borel-measurable functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384536",
+  "module": "OMAStatements.S_mo_384536",
+  "file": "statements/mo-384536.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384536.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d_X),(Y,d_Y)$ be metric spaces and $X$ is locally-compact and fix a Borel probability measure $\\nu$ on $X$. For any Borel-measurable $f:X\\rightarrow Y$, let $\\mathcal{K}(f,\\delta)$ be the set of compact subsets $K$ of $X$ on which $f|_K$ is continuous and for which $\\nu(X-K)<\\delta$.\n\nConsider the following metrics on the set of Borel functions from $X$ to $Y$.\n$$\n\\begin{aligned}\nd^+(f,g):= &\\operatorname{argmin}\\left\\{\n\\delta>0:\\,\n\\sup_{K\\in \\mathcal{K}(f,\\delta) \\cap\\mathcal{K}(g,\\delta)}\n\\sup_{x \\in K}\nd_Y(f(x),g(x))\\leq \\delta\n\\right\\}.\\\\\nd^-(f,g):= &\\operatorname{argmin}\\left\\{\n\\delta>0:\\,\n\\inf_{K\\in \\mathcal{K}(f,\\delta) \\cap\\mathcal{K}(g,\\delta)}\n\\sup_{x \\in K}\nd_Y(f(x),g(x))\\leq \\delta\n\\right\\}.\n\\end{aligned}\n$$\nAre my of these studied in the literature? If so, what are they called and which topologies do they metrize?\n\nThis seems to be some sort of uniform variant of the Ky-Fan metric...",
+  "lean": "theorem main :\n    ∀ (X Y : Type*) [MetricSpace X] [LocallyCompactSpace X] [MetricSpace Y]\n      [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y]\n      (μ : Measure X) [IsProbabilityMeasure μ] (f g : X → Y),\n      Measurable f → Measurable g →\n      (let D (x : X) := edist (f x) (g x)\n       let P := sInf {δ : ℝ≥0∞ | 0 < δ ∧ ∀ K, Good μ f g δ K → ∀ x ∈ K, D x ≤ δ}\n       let M := sInf {δ : ℝ≥0∞ | 0 < δ ∧ ∃ K, Good μ f g δ K ∧ ∀ x ∈ K, D x ≤ δ}\n       let F := sInf {δ : ℝ≥0∞ | 0 < δ ∧ μ {x | δ < D x} < δ}\n       ((∀ δ > 0, ∃ K, Good μ f g δ K) → P = (⨆ x, D x) ∧ M = F) ∧\n       (∀ δ > 0, (¬ ∃ K, Good μ f g δ K) → P = 0 ∧ δ ≤ M))",
+  "solution": {
+    "problem_id": "mo-384536",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209558",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T14:21:47Z"
+}
