@@ -1,0 +1,36 @@
+{
+  "id": "mo-363511",
+  "title": "A strange convergence for a semigroup of operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363511",
+  "module": "OMAStatements.S_mo_363511",
+  "file": "statements/mo-363511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading B. Simon's \"Kato's inequality and the comparison of semigroups\", and I am having troubles understanding a part of the proof of Theorem 1 therein, that goes as follows:\n\nLet $A,B$ be semibounded self-adjoint operators on some $L^2(M, \\mu)$, such that $\\mathrm e ^{-t A} f \\ge 0$ for all $f \\ge 0$. Denote by $D(A)$ the domain of $A$, and by $Q(A)$ the domain of the quadratic form associated to $A$. If $| \\mathrm e ^{-t B} u | \\le \\mathrm e ^{-t A} |u|$ for all $u$, then $u \\in D(B)$ implies $|u| \\in Q(A)$.\n\nThe proof should be elementary and straightforward, but I am having difficulties with a certain passing to the limit. Specifically, if $u \\in D(B)$, then it is clear from the general theory of $1$-parameter semigroups that\n\n$$\\lim _{t \\to 0} \\ \\left( u, \\frac {1 - \\mathrm e ^{-t B}} t u \\right) = (u, Bu) \\ .$$\n\n(Parantheses denote scalar product.)\n\nWhat is not clear to me, though, is why\n\n$$\\lim _{t \\to 0} \\ \\left( |u|, \\frac {1 - \\mathrm e ^{-t A}} t |u| \\right) = (|u|, A |u|) \\ .$$\n\nMore specifically, why does the limit even exist? And why does $|u| \\in D(A)$, in order to be able to write $A |u|$? Or am I misreading Simon's ideas?",
+  "lean": "theorem main : ∀ (μA μB : Measure ℝ≥0) [IsFiniteMeasure μA] [IsFiniteMeasure μB],\n    Integrable (fun s : ℝ≥0 => (s : ℝ) ^ 2) μB →\n    (∀ t : ℝ, 0 < t →\n      (∫ s, differenceKernel t s ∂μA) ≤ ∫ s, differenceKernel t s ∂μB) →\n    Integrable (fun s : ℝ≥0 => (s : ℝ)) μA ∧\n    Tendsto (fun t => ∫ s, differenceKernel t s ∂μA) (𝓝[>] 0) (𝓝 (∫ s, (s : ℝ) ∂μA)) ∧\n    (∫ s, (s : ℝ) ∂μA) ≤ ∫ s, (s : ℝ) ∂μB",
+  "solution": {
+    "problem_id": "mo-363511",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24323#proofs/mo-363511.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:37.682417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:48Z"
+}

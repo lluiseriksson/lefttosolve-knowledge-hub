@@ -1,0 +1,37 @@
+{
+  "id": "mo-474708",
+  "title": "Semigroup property in SPDEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474708",
+  "module": "OMAStatements.S_mo_474708",
+  "file": "statements/mo-474708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In fact, we know that a bounded linear operators on a Banach space $X$ satisfies the semigroup property, i.e. $$S(t+s)=S(t)S(s), \\text{for every}\\ t,s\\geq 0.$$\n\nHowever, in various literatures, I observed that there exists different rules with respect to the spatial variable in SPDEs when they used semigroup property. The first one is that\n$$\\int_{\\mathbb{R}}G(t-r,x-y)G(s-r,z-y)dy=G(t+s-2r,x-z).$$\nAnd the second one is that\n$$\\int_{\\mathbb{R}}G(t-r,x-y)G(s-r,y-z)dy=G(t+s-2r,x-z).$$\nI don't understand its rules especially for the spatial variable. Indeed, I use the semigroup property as long as eliminates the integral variable whatever adds or subtracts. But I don't know if it makes sense.\n\nNote. I apologize beforehand if this question is trivial or my reasoning is naive.",
+  "lean": "theorem main :\n    (∀ (a b x z : ℝ), 0 < a → 0 < b →\n      ∫ y : ℝ, heatKernel a (x - y) * heatKernel b (y - z) =\n        heatKernel (a + b) (x - z)) ∧\n    (∀ (a b x z : ℝ), 0 < a → 0 < b →\n      ∫ y : ℝ, heatKernel a (x - y) * heatKernel b (z - y) =\n        heatKernel (a + b) (x - z))",
+  "solution": {
+    "problem_id": "mo-474708",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210802",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:53:22.413312+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:01Z"
+}

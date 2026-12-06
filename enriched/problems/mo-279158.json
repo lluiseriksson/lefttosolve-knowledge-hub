@@ -1,0 +1,37 @@
+{
+  "id": "mo-279158",
+  "title": "Complexity consequence of logarithmic boolean width of co-bounded degree graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279158",
+  "module": "OMAStatements.S_mo_279158",
+  "file": "statements/mo-279158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The paper On graph classes with logarithmic\nboolean-width claims that the\nboolean width of co-k-degenerate graphs is at most $k\\log{n}$\nand a lot of graph vertex partition problems can be solved in\npolynomial time.\n\nco-k-degenerate graphs include complements of bounded degree graphs.\nClique is NP-hard on co-maximum degree 4.\n\nOn the other hand,\ngraphclasses.org claims\nthat clique is boolean width fixed parameter tractable, giving clique\nwidth as reference. Since $\\exp{\\log{n}}=n$ it could be polynomial.\n\nAre there complexity consequence of logarithmic boolean width of\nco-bounded degree graphs? Like ETH not holding for them?\n\nThe paper gives polynomial algorithm for Dominating Set.\nIt claims some vertex problems are polynomial and some are $O(n^{\\log(n)})$, p.2 for graphs of logarithmic boolean-width.\n\nAdded we learnt that this is known and the attack\ndoesn't work.\n\nFor details see Martin Vatshelle paper:\nhttp://www.ii.uib.no/~martinv/Papers/MartinThesis.pdf\np. 58.\n\nSomeone please answer the question, don't feel like\nanswering my bounty.",
+  "lean": "theorem main : ∀ {A B : Type} [DecidableEq A] [DecidableEq B] (left : Finset A) (right : Finset B)\n    (N : A → Finset B) (d : ℕ), (∀ a ∈ left, N a ⊆ right) →\n    (∀ a ∈ left, (right \\ N a).card ≤ d) →\n    (unions left N).card ≤ 1 + left.card * 2^d",
+  "solution": {
+    "problem_id": "mo-279158",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13199#proofs/mo-279158.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:50:02.152727+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:45Z"
+}

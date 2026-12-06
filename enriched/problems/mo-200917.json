@@ -1,0 +1,37 @@
+{
+  "id": "mo-200917",
+  "title": "Prescribed spherical representations, symplectic group $Sp(n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200917",
+  "module": "OMAStatements.S_mo_200917",
+  "file": "statements/mo-200917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An irreducible representation $(\\pi,V_\\pi)$ of a compact group $G$ is called spherical with respect to the pair $(G,K)$, $K$ is closed subgroup of $G$, if $V_\\pi$ has a non-zero vector invariant by $K$, or equivalently, the trivial representation $1_K$ of $K$ appears in the decomposition of $\\pi|_K$.\n\nThe pair $(G,K)$, $G=SO(2n)$, $K=SO(2n-1)$, has spherical representations $\\pi_k$ with highest weights $k\\varepsilon_1$ for $k\\geq0$ (under the standard choice of root system and positivity, i.e. $\\varepsilon_1-\\varepsilon_2,\\dots,\\varepsilon_{n-1}-\\varepsilon_n, \\varepsilon_{n-1}+\\varepsilon_n$ are the simple roots). We have the same situation in the case $G=SO(2n+1)$, $K=SO(2n)$.\n\nThe pair $G=Sp(n)$ and $K=Sp(n-1)\\times Sp(1)$ has spherical representations $\\pi_k$ with highest weights $k(\\varepsilon_1+\\varepsilon_2)$ for $k\\geq0$.\nHere, the simple roots are $\\varepsilon_1-\\varepsilon_2,\\dots,\\varepsilon_{n-1}-\\varepsilon_n, 2\\varepsilon_{n}$.\n\n Is there $K\\subset G=Sp(n)$ (closed) such that the spherical representations have highest weights $k\\varepsilon_1$ for $k\\geq0$?.",
+  "lean": "theorem main : ∀ (n : ℕ) (rank : 2 ≤ n),\n    ∃ K : Subgroup (CompactSp n), IsClosed (K : Set (CompactSp n)) ∧\n      ∀ weight : Fin n → ℤ,\n        ((∃ (d : ℕ) (ρ : Representation ℂ (CompactSp n) (Fin d → ℂ)),\n            (∀ v, Continuous (fun g => ρ g v)) ∧\n            IsSimpleModule (MonoidAlgebra ℂ (CompactSp n)) ρ.asModule ∧\n            HasFixedVector K ρ ∧ IsHighestWeight ρ weight) ↔\n          (∃ k : ℕ, weight = k • epsilon ⟨0, Nat.lt_of_succ_lt rank⟩))",
+  "solution": {
+    "problem_id": "mo-200917",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198272",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.94698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:57Z"
+}

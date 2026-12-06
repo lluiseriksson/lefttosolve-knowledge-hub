@@ -1,0 +1,37 @@
+{
+  "id": "mo-401951",
+  "title": "The Kostka-Foulkes polynomial in terms of the weak-order on standard tableaux",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401951",
+  "module": "OMAStatements.S_mo_401951",
+  "file": "statements/mo-401951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "J. Nzeutchap offers an interesting interpretation of the Kostka numbers in his paper \"On the Young-Fibonacci Insertion Algorithm\" (see the link https://arxiv.org/abs/0704.1969), namely:\n\nIf $T_1$ and $T_2$ are two standard tableaux each with $n$ boxes (but possibly of different shape) declare that $T_1 \\preceq T_2$ if and only if there exist two permutations $\\tau_1, \\tau_2 \\in S_n$ such that $\\tau_1 \\leq \\tau_2$ in weak order and the insertion tableau $P(\\tau_i)$ coincides with $T_i$ for $i=1,2$. Furthermore, given a partition $\\mu \\vdash n$ let $rT_\\mu$ denote the row canonical standard tableau of shape $\\mu$ (see page 17 of Nzeutchap for a definition). Note that $\\widehat{\\scriptstyle 0}:= rT_{(n)}$ will be the minimal standard tableaux with respect to this induced weak ordering $\\preceq$ on the set of all standard Young tableaux with $n$ boxes.\n\nAccording to theorem 7.2 of Nzeutchap's paper the Kostka number $K_{\\lambda, \\mu}$ associated to a pair of partitions $\\lambda, \\mu \\vdash n$\ncounts the number of tableaux of shape $\\lambda$ within the interval $\\big[\\widehat{\\scriptstyle 0} \\, , \\, rT_\\mu\\big]$ with respect to\nthe induced weak order $\\preceq$.\n\nQuestion: Is it …",
+  "lean": "theorem main : UniqueLift ∧ TableauBijection ∧\n    (hookInterval.map charge = [7,9] ∧\n     hookInterval.map (fun w => charge (w.map block221)) = [2,3])",
+  "solution": {
+    "problem_id": "mo-401951",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12864#proofs/mo-401951.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:12.837467+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:04Z"
+}

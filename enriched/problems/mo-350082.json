@@ -1,0 +1,37 @@
+{
+  "id": "mo-350082",
+  "title": "Finding a cycle of a specific length in an edge-weighted graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/350082",
+  "module": "OMAStatements.S_mo_350082",
+  "file": "statements/mo-350082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for some suggestions on how we might calculate cycles of a specific length in an edge-weighted graph. \n\nFor example, imagine my phone tells me that I need to walk three miles today. It might be nice if the phone could calculate a few tours of appropriate length, ideally avoiding things like walking up and down the same streets repeatedly.\n\nA previous posting reviewed some algorithms for finding fixed-length cycles in unweighted graphs. However, I'm not aware of anything concerning the edge-weighted case.\n\nA simple algorithm for a road network might work as follows. Assume that I want a cycle of length $x$ that starts and ends at a source vertex $s$. Now use Dijkstra's algorithm to produce a shortest path tree. Next, find the node $v$ in this tree whose distance from $s$ is close to $x/2$. Our solution then involves walking from $s$ to $v$ and then back to $s$ again. While this algorithm is polynomial, the solution is not great as we will end up walking up and down the same streets (so its not really a cycle at all...).\n\nAnother option might be to convert a weighted graph into an unweighted one. Assuming all edge-weights are integer, an edge of length $x$ is replaced by …",
+  "lean": "theorem main : ∀ {W : Type*} [AddMonoid W] [DecidableEq W] (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Fin n → Fin n → W) (s : Fin n) (target : W),\n    let tours := ((List.range n).flatMap (candidates n)).filter\n      (fun l => decide (IsTour G w s target l))\n    ∀ l, l ∈ tours ↔ IsTour G w s target l",
+  "solution": {
+    "problem_id": "mo-350082",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23816#proofs/mo-350082.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:46:13.459393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-132867",
+  "title": "Reducing a System of Polynomial Equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/132867",
+  "module": "OMAStatements.S_mo_132867",
+  "file": "statements/mo-132867.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132867.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently writing a program in SAGE which computes Nilpotent Orbit Varieties for an Algebraic Geometry research project and I have reduced my problem to the following:\n\n Consider a system of polynomial equations $\\{f_{1},...,f_{n}\\}$, with each equal to zero and a function of $k$ variables, that is, $f_{i}(x_{1},...,x_{k}) = 0$, for $1 \\leq i \\leq n$. Is there a known algorithm or procedure (which I could program) for reducing the number of equations or number of variables to a minimal amount?\n\nIn particular, I want to reduce the runtime of my code by figuring out if I have redundancies in my equations and eliminating those redundancies (such as one equation implying that a variable is equal to zero in all of the others, which would reduce the number of equations and variables).\n\nEDIT: I have included a snapshot of my program here:\n\nAs you can see from my list of equations, we have that $x_{11}x_{12} + x_{12}x_{22} =0$ implies $x_{11} = - x_{22}$ and thus the entire system reduces to $x_{11}^2 + x_{12}x_{21} =0$. Implementing the Groebner basis command as follows in SAGE did not obtain this result.\n\n [code] \n\nwhere the list 'equations' is what was printed after \"the closure …",
+  "lean": "theorem main :\n    (∀ {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}\n      (S : Set (MvPolynomial (Fin n) K)) (p : MvPolynomial (Fin n) K),\n      (∀ x : Fin n → K, (∀ f ∈ S, eval x f = 0) → eval x p = 0) ↔\n        redundancyIdeal S p = ⊤) ∧\n    (∀ {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}\n      (S : Finset (MvPolynomial (Fin n) K)) (T : Finset (MvPolynomial (Fin n) K)),\n      (zeroLocus K (Ideal.span (T : Set (MvPolynomial (Fin n) K))) = zeroLocus K (Ideal.span (S : Set (MvPolynomial (Fin n) K)))) ↔\n        (∀ p ∈ S, redundancyIdeal (↑T : Set (MvPolynomial (Fin n) K)) p = ⊤) ∧\n        (∀ p ∈ T, redundancyIdeal (↑S : Set (MvPolynomial (Fin n) K)) p = ⊤)) ∧\n    ¬ (∀ a b c : ℂ, a * b + b * c = 0 → a = -c)",
+  "solution": {
+    "problem_id": "mo-132867",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24247#proofs/mo-132867.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:26.803325+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:53Z"
+}

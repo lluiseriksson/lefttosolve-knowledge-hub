@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2011.13987",
+  "title": "Oscillating spectral multipliers on groups of Heisenberg type",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2011.13987",
+  "module": "OMAStatements.S_arxiv_2011_13987",
+  "file": "statements/arxiv-2011.13987.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2011.13987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We highlight and develop the connection between sharp bounds for oscillating multipliers and the problem of determining the minimal amount of smoothness required for Mihlin-Hörmander multipliers, a problem that was solved for groups of Heisenberg type but remains open for other groups.\n\nWe establish endpoint estimates for a class of oscillating spectral multipliers on Lie groups of Heisenberg type. The analysis follows an earlier argument due to the second and fourth author but requires the detailed analysis of the wave equation on these groups due to Müller and Seeger. We highlight and develop the connection between sharp bounds for oscillating multipliers and the problem of determining the minimal amount of smoothness required for Mihlin-Hörmander multipliers, a problem that was solved for groups of Heisenberg type but remains open for other groups.",
+  "lean": "theorem main : ∀ (d₁ d₂ : ℕ), 0 < d₂ →\n    ∀ J : (Fin d₂ → ℝ) → Matrix (Fin d₁) (Fin d₁) ℝ,\n      (∀ μ ≠ 0, J μ * J μ = - (∑ i, μ i ^ 2) • 1) →\n      Even d₁",
+  "solution": {
+    "problem_id": "arxiv-2011.13987",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210853",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.910375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:43Z"
+}

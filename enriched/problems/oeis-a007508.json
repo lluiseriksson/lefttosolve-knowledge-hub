@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a007508",
+  "title": "A007508: Number of twin prime pairs below 10^n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 48,
+  "points": 57,
+  "ref": "https://oeis.org/A007508",
+  "module": "OMAStatements.S_oeis_a007508",
+  "file": "statements/oeis-a007508.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a007508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A comparison of the counts against the numbers predicted by the Hardy-Littlewood conjecture (A152051), using the fit by Wolf(2011), is shown in the Pfoertner link.",
+  "lean": "theorem main : ∃! a : {n : ℕ // 1 ≤ n} → ℕ, IsA007508 a",
+  "solution": {
+    "problem_id": "oeis-a007508",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210716",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:36.976427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:03Z"
+}

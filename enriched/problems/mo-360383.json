@@ -1,0 +1,37 @@
+{
+  "id": "mo-360383",
+  "title": "Computational complexity of computing the trace of a matrix product under some structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360383",
+  "module": "OMAStatements.S_mo_360383",
+  "file": "statements/mo-360383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two problems related to computing some trace, and some (possibly suboptimal) answers. My question is about a potential more efficient algorithm for each one. (More interested in an answer to question 1.)\n\n• Let $U, V$ and $F$ be three real matrices. All three matrices have size $d \\times r$, with $r \\ll d$ (that is, $U, V$ and $F$ are ``tall''). I want to compute $\\mathrm{trace}(U V^\\top F F^\\top)$. Computing $A = F^\\top U$, $B = V^\\top F$ and the trace of $AB$ has complexity $\\mathcal{O}(r^2 d)$. Is there any faster algorithm (taking into account $r \\ll d$)? Can we get $\\mathcal{O}(r d)$?\n\n• Let $U, V$ and $M$ be three real matrices. $U$ and $V$ have size $d \\times r$ (with $r \\ll d$), and $M$ is lower triangular (with positive elements in its diagonal) of size $d \\times d$. I want to compute $\\mathrm{trace}(U V^\\top M M^\\top)$. The simple algorithm of computing $A = M^\\top U$, $B = V^\\top M$, and then the trace of $AB$ has a complexity $\\mathcal{O}(r d^2)$. Is there any faster algorithm (taking into account $r \\ll d$)?\n\nIf this question does not belong here please let me know! (If so, also where can I post it.)\n\nThanks!\n\nEdit: just for reference, typical values are $d \\in …",
+  "lean": "theorem main :\n    (∀ (d r b k : ℕ) (_hd : d ≤ b*2^k) (_hr : r ≤ 2^k),\n∃ (e : Fin d ↪ Fin b × Index k) (f : Fin r ↪ Index k),\n    (∀ U V F : Mat (Fin d) (Fin r),\n      (thinRun k e f U V F).value = objective U V F ∧\n      (thinRun k e f U V F).ops ≤ 2*b*(7^(k+1)+(2^k)^2)+2*(2^k)^2) ∧\n    (∀ (U V : Mat (Fin d) (Fin r)) (M : Mat (Fin d) (Fin d)),\n      (squareRun k e f U V M).value = objective U V M ∧\n      (squareRun k e f U V M).ops ≤ b*(2*b*(7^(k+1)+(2^k)^2)+2*(2^k)^2+1)))\n    ∧ (∀ (d r N : ℕ) (e : Inputs (Fin d ⊕ Fin r) (Fin r) (Fin r) ≃ Fin N)\n    (p : Program N) (_hp : ComputesTall e p) (X Y : Mat (Fin d) (Fin r)),\n(p.run (tallBase e X Y)).ops ≤ 5*p.nodes ∧\n    ∀ i j, (p.run (tallBase e X Y)).value.2 (e (.inr (.inl (.inr i,j)))) =\n      (Y.transpose * X) i j)\n    ∧ (∀ (d r N : ℕ) (e : Inputs (Fin d ⊕ Fin d) (Fin r) (Fin d ⊕ Fin d) ≃ Fin N)\n    (p : Program N) (_hp : ComputesTriangular e p)\n    (A : Mat (Fin d) (Fin d)) (V : Mat (Fin d) (Fin r)),\n(p.run (triangularBase e A V)).ops ≤ 5*p.nodes ∧\n    ∀ i j, (p.run (triangularBase e A V)).value.2 (e (.inl (.inr i,j))) =\n      (A * V) i j)",
+  "solution": {
+    "problem_id": "mo-360383",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25759#proofs/mo-360383.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:39.831219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:38Z"
+}

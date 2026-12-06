@@ -1,0 +1,36 @@
+{
+  "id": "mo-390751",
+  "title": "Is the affine Grassmannian manifold a symmetric homogeneous space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390751",
+  "module": "OMAStatements.S_mo_390751",
+  "file": "statements/mo-390751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the manifold of affine subspaces of dimension $k$ of $\\mathbb{R}^n$, which can be viewed as the homogeneous space\n$$ E(n)/(E(k)\\times O(n-k)),$$\nwhere $E$ refers to rigid motions and $O$ to orthogonal transformations.\nThe Grassmannian of vector subspaces $O(n)/(O(k)\\times O(n-k))$ is a symmetric space. Is there a chance that the affine Grassmanian also is?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (s : AffineSubspace ℝ (EuclideanSpace ℝ (Fin n)))\n      [Nonempty s],\n    ∃ σ : (EuclideanSpace ℝ (Fin n) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin n)) ≃*\n        (EuclideanSpace ℝ (Fin n) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin n)),\n      Function.Involutive σ ∧ ∀ g,\n        σ g = g ↔ s.map g.toAffineEquiv.toAffineMap = s",
+  "solution": {
+    "problem_id": "mo-390751",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207558",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:34.56617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:04Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-337221",
+  "title": "A combinatorial / geometric interpretation of compositional inversion via matrix inversion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337221",
+  "module": "OMAStatements.S_mo_337221",
+  "file": "statements/mo-337221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are several ways of finding the power or Taylor series for the compositional inverse of a function $f(x)$ with $f(0)=0\\;$ given its series expansion, e.g., by using the classic Lagrange inversion formula (see OEIS A145271 and cross references therein).\n\nA more roundabout way is through binomial Sheffer polynomials (BSPs) and matrix inversion.\n\nFirst, generate the BSP sequence $p_n(t)$ from\n\n$$\\exp[t \\cdot f(x)] = \\exp[x \\cdot p.(t)] = \\sum_{n \\ge 0} p_n(t) \\cdot \\frac{x^n}{n!}.$$\n\nNote that the Taylor series coefficients of $f(x)$ (multiplied by $t$) then can be generated as the cumulants produced from the moments $p_n(t)$ through the cumulant expansion OEIS A127671 since the natural logarithm of the LHS gives $t \\cdot f(x)$.\n\nNext, form the lower triangular matrix of coefficients of these row polynomials out to a suitable order, and then generate its matrix inverse, producing the BSPs $ \\bar{p}_n(t)$ associated to the inverse function $f^{(-1)}(x).$ (See the footnote.)\n\nThe Sheffer formalism tells us that\n\n$$\\exp[x \\cdot \\bar{p}.(t)] = \\exp[t \\cdot f^{-1}(x)],$$\n\nso, as mentioned above for $f(x)$, the cumulants of the sequence $\\bar{p}_n(t)$ using the cumulant expansion …",
+  "lean": "theorem main : ∀ (f g : PowerSeries ℚ), PowerSeries.HasSubst f → PowerSeries.HasSubst g →\n  PowerSeries.subst f g = PowerSeries.X → PowerSeries.subst g f = PowerSeries.X →\n  ∀ i j : ℕ, (∑ᶠ k : ℕ, entry f i k * entry g k j) = (if i = j then 1 else 0) ∧\n    (∑ᶠ k : ℕ, entry g i k * entry f k j) = (if i = j then 1 else 0)",
+  "solution": {
+    "problem_id": "mo-337221",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13218#proofs/mo-337221.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:33.39133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:05Z"
+}

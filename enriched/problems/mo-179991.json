@@ -1,0 +1,36 @@
+{
+  "id": "mo-179991",
+  "title": "$q$-deformations of fundamental equation of information and entropies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/179991",
+  "module": "OMAStatements.S_mo_179991",
+  "file": "statements/mo-179991.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Classical information theory: fundamental equation of information\n\nIn classical information theory, the information $I(A)$ of an event $A$ (any element of the $\\sigma$-algebra $\\mathcal F$ of a given probability space $(\\Omega, \\mathcal F, P)$, with probability measure $P$) is given by $I(A)=f(P(A))$, denoting by $f$ a real function defined on $[0,1]$. The axioms of information lead to the so called fundamental equation of information (FEI)\n\n$$f(x)+(1-x)f\\left(\\frac{y}{1-x}\\right)=f(y)+(1-y)f\\left(\\frac{x}{1-y}\\right) $$ \n\nfor $f$, on $D:=\\{(x,y)~|~ x\\in [0,1), y\\in[0,1), x+y\\leq 1\\}$. Any function $f:[0,1]\\rightarrow \\mathbb R$ solution of FEI (plus some normalization) is called an information function. It is well known that the unique information function continuous on $[0,1]$ is given by the Shannon entropy\n\n$$S(x):=x\\ln \\frac{1}{x}+(1-x)\\ln\\frac{1}{1-x},~~x\\in (0,1),$$\n\nwith $S(0)=S(1):=0$. For more details I refer to the book \"On measures of information and their characterizations\" by Aczél & Daróczy.\n\n• $q$-deformations of Shannon entropy\n\nLet $q\\in\\mathbb R-\\{1\\}$ and $x>0$. The $q$-logarithm $\\ln_q(\\cdot)$ is the ratio $\\ln_q x:= \\frac{x^{1-q}-1}{q-1}$; it follows that …",
+  "lean": "theorem main : ∀ q : ℝ, q ≠ 1 →\n    (∀ p r : ℝ, 0 < p → 0 < r →\n      qInformation q (p * r) = qInformation q p + qInformation q r +\n        (1 - q) * qInformation q p * qInformation q r) ∧\n    (∀ x : ℝ, 0 < x → x < 1 →\n      tsallis q x = x * qInformation q x + (1 - x) * qInformation q (1 - x)) ∧\n    (∀ x y : ℝ, 0 ≤ x → x < 1 → 0 ≤ y → y < 1 → x + y ≤ 1 →\n      (0 < q ∨ (0 < x ∧ 0 < y ∧ x + y < 1)) →\n      (tsallis q x + (1 - x) ^ q * tsallis q (y / (1 - x)) =\n        tsallis q y + (1 - y) ^ q * tsallis q (x / (1 - y))) ∧\n      (Real.exp ((1 - q) * renyi q x) +\n        (1 - x) ^ q * (Real.exp ((1 - q) * renyi q (y / (1 - x))) - 1) =\n       Real.exp ((1 - q) * renyi q y) +\n        (1 - y) ^ q * (Real.exp ((1 - q) * renyi q (x / (1 - y))) - 1)))",
+  "solution": {
+    "problem_id": "mo-179991",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24248#proofs/mo-179991.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:27.579186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2507.13154",
+  "title": "The Hudson theorem in LCA groups and infinite quantum spin systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2507.13154",
+  "module": "OMAStatements.S_arxiv_2507_13154",
+  "file": "statements/arxiv-2507.13154.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2507.13154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Extending this result to the thermodynamic limit of finite-dimensional systems naturally leads us to consider general $2$-regular LCA groups that possess a compact open subgroup, where the issue of the positivity of the Wigner distribution is currently an open problem.\n\nThe celebrated Hudson theorem states that the Gaussian functions in $\\mathbb{R}^d$ are the only functions whose Wigner distribution is everywhere positive. Motivated by quantum information theory, D. Gross proved an analogous result on the Abelian group $\\mathbb{Z}_d^n$, for $d$ odd - corresponding to a system of $n$ qudits - showing that the Wigner distribution is nonnegative only for the so-called stabilizer states. Extending this result to the thermodynamic limit of finite-dimensional systems naturally leads us to consider general $2$-regular LCA groups that possess a compact open subgroup, where the issue of the positivity of the Wigner distribution is currently an open problem. We provide a complete solution to this question by showing that if the map $x\\mapsto 2x$ is measure-preserving, the functions whose Wigner distribution is nonnegative are exactly the subcharacters of second degree, up to translation and multiplication by a constant. Instead, if the above map is not measure-preserving, the Wigner distribution always takes negative values. We discuss …",
+  "lean": "theorem main : ∀ (A : Type*) [AddCommGroup A] [Fintype A]\n    [MeasurableSpace A] [DiscreteMeasurableSpace A],\n    (Function.Bijective (fun x : A => x + x) ↔ Odd (Fintype.card A)) ∧\n    (Odd (Fintype.card A) →\n      MeasurePreserving (fun x : A => x + x) Measure.count Measure.count)",
+  "solution": {
+    "problem_id": "arxiv-2507.13154",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210821",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.486271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:00Z"
+}

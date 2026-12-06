@@ -1,0 +1,36 @@
+{
+  "id": "mo-489414",
+  "title": "Cut locus of the unitary group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489414",
+  "module": "OMAStatements.S_mo_489414",
+  "file": "statements/mo-489414.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489414.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked this same question in Math Stackexchange but have had no luck so far.\n\nI have been trying to find---without much luck---references which study the cut locus of a point in the Lie group $\\text{U}(n)$ when endowed with the bi-invariant metric given by $g(X,Y) = \\text{Tr}(Y^\\dagger X)$.\n\nMore specifically, I would like to know what its Hausdorff dimension is. I know that the Hausdorff dimension of the cut locus of a point in a manifold $M$ is at most $d-1$, with $d$ being the dimension of the manifold $M$, but I want a tighter bound or an exact value for the case of $\\text{U}(n)$.\n\nFurthermore, I have seen in pages 145 and 146 of\n\nTakashi SAKAI \"On cut loci of compact symmetric spaces,\" Hokkaido Mathematical Journal, Hokkaido Math. J. 6(1), 136-161, (February 1977)\n\nthat the tangent cut locus of the identity of $U(n)$ is the set\n$$\n\\text{Ad}G \\Big\\{\\sum_{i = 1}^n \\frac{\\pi}{\\sqrt{2}} \\frac{x_i}{\\max |x_i|} A_i : \\sum x_i^2 = 1\\Big\\},\n$$\nwhere the tangent vectors $A_i$ are defined as\n$$\n\\frac{2i}{\\sqrt{2}} E_{ii}\n$$\nwhere $E_{ii}$ is zero everywhere except for the $i$-th element on its diagonal, which is equal to $1$. Obviously, the elements $x_i$ are real numbers. Also …",
+  "lean": "theorem main : ∀ n : ℕ, dimH (cut n) = (((n+1)^2 - 1 : ℕ) : ℝ≥0∞)",
+  "solution": {
+    "problem_id": "mo-489414",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12591#proofs/mo-489414.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:30.022754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:07Z"
+}

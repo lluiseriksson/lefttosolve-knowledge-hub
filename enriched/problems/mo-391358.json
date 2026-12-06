@@ -1,0 +1,37 @@
+{
+  "id": "mo-391358",
+  "title": "Ornstein-Ulhenbeck like semigroup for the orthogonal group with a hypercontractive inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/391358",
+  "module": "OMAStatements.S_mo_391358",
+  "file": "statements/mo-391358.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391358.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for an Ornstein-Uhlenbeck like semigroup $P_t$ and associated generator $\\mathcal{L}$ on $G = \\operatorname{SO}(n)$ or $\\operatorname{O}(n)$ that has a hypercontractive inequality with a decent rate. For example, for the Gaussian measure on $G = \\mathbb{R}^n$, the standard OU semigroup acts on $f \\colon \\mathbb{R}^n \\to \\mathbb{R}$ as follows:\n\n$$\nP_t f(x) = E[ f( e^{- t} x + \\sqrt{1 - e^{-2 t}} Z ]\n$$\n\nwhere $Z$ is a standard iid Gaussian vector and $E$ is the associated expectation operator. This is the Mehler formula.\n\nNelson's hypercontractive inequality says that for $p > 1$, let $q(t) = 1 + (p-1) e^{2t}$, then\n\n$$\n\\left\\| P_t f \\right\\|_{q(t)} \\leq \\left\\| f \\right\\|_{p} \\quad t > 0\n$$\n\n$\\operatorname{SO}(n)$ or $\\operatorname{O}(n)$ with Haar measure satisfy the Bakry-Emery curvature condition as manifolds and hence have Log-Sobolev inequalities. I am looking for an OU like semigroup and generator that satisfies a hypercontractive inequality. Ideally,\n\n• the generator should be simple in local matrix coordinates (i.e., $Q = \\{Q_{ij}\\}_{i,j=1}^n \\in \\operatorname{O}(n)$), or the semigroup should have a Mehler-like formula.\n\n• The hypercontrative inequality …",
+  "lean": "theorem main : (∀ p q : ℝ, 0 < p → p < q →\n    (moment p 1 0)^(1/p:ℝ) < (moment q 1 0)^(1/q:ℝ)) ∧\n    (∀ r : ℝ, (∀ m d : ℝ, ((noise r m d).1^4+(noise r m d).2^4)/2 ≤ (m^2+d^2)^2)\n      ↔ 3*r^2 ≤ 1)",
+  "solution": {
+    "problem_id": "mo-391358",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13149#proofs/mo-391358.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:59.543132+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:03Z"
+}

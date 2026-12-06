@@ -1,0 +1,37 @@
+{
+  "id": "mo-423694",
+  "title": "Biased ensemble in the unitary group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423694",
+  "module": "OMAStatements.S_mo_423694",
+  "file": "statements/mo-423694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in studying the ensemble of unitary random matrices in $U(L)$ made as follows\n$$\n\\mu(U)=\\frac{1}{\\mathcal{Z}[\\omega]}\\mu_{\\rm Haar}(U) e^{-\\sum_{k=1}^L \\sum_{l=1}^N \\omega_k |U_{kl}|^2}\n$$\nwhere $\\mathcal{Z}$ enforces the normalization of the measure. In practice, with respect to the standard Haar distribution, I want to include a row-dependent bias which affects only the first $N<L$ columns.\nI am interpreting this as a sort of canonical distribution and what I would like is to fix the $\\omega_k$'s such that\n$$\n- \\partial_{\\omega_k} \\ln \\mathcal{Z}[\\omega] = \\overline{\\sum_{i=1}^N |U_{ki}|^2} = n_k\n$$\nwhere $n_k$ are some assigned quantities $\\in [0,1]$. I have found a way to compute $\\mathcal{Z}[\\omega]$ using the Itzykson-Zuber formula, but I end up with determinant that is not very useful. I hope that the problem can be simplified in the limit of large $L$ and $N$, with a fixed ratio $N/L = n$.\n\nI had thought that for large $L$ one could simply assume that with the Haar distribution, the entry of $U$ become uncorrelated complex gaussian random variables with zero average and $\\overline{U_{ki}}^2 = 1/L$. However, this is certainly not correct because the …",
+  "lean": "theorem main : ∀ (L : ℕ) (P : Measure (U L)) [IsProbabilityMeasure P] [P.IsMulLeftInvariant]\n    (J : Finset (Fin L)),\n    (∀ (ω : Fin L → ℝ) (i j : Fin L), ω i ≤ ω j → mean P J ω j ≤ mean P J ω i) ∧\n    (∀ (t : Fin L → ℝ) (i j : Fin L),\n      let p := (J.card:ℝ)/L\n      let ω := fun k => proposed L p (t k)\n      0 < p → p < 1 → 0 < t i → t i < t j → t j < 1 →\n      t j-t i ≤ |mean P J ω i-t i| + |mean P J ω j-t j|)",
+  "solution": {
+    "problem_id": "mo-423694",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12585#proofs/mo-423694.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:48:22.592011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:09Z"
+}

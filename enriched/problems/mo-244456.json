@@ -1,0 +1,36 @@
+{
+  "id": "mo-244456",
+  "title": "Metrics on the group of unimodular polynomial matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/244456",
+  "module": "OMAStatements.S_mo_244456",
+  "file": "statements/mo-244456.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The group of unimodular matrices $\\mathbb{U}[s]^{n\\times n}$ is given by the set of $n\\times n$ square (real) matrix-valued polynomials $\\mathbb{R}[s]^{n\\times n}$ which admit a polynomial inverse. Equivalently, $\\mathbb{U}[s]^{n\\times n}$ coincides with the group of $n\\times n$ square (real) matrix-valued polynomials that have non-zero constant determinant. My question is the following one: does there exist a \"natural\" metric on the space $\\mathbb{U}[s]^{n\\times n}$ which, in some sense, resembles to the \"natural\", i.e. affine-invariant, metric of the general linear group $\\mathbb{GL}(n)$ for the case of $n\\times n$ constant matrices? \n\nAny reference/comment is very appreciated. Thanks.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (m : MetricSpace (GL (Fin n) ℝ)),\n      Continuous (fun p : GL (Fin n) ℝ × GL (Fin n) ℝ =>\n        @dist _ m.toDist p.1 p.2) →\n      (∀ A B C : GL (Fin n) ℝ, @dist _ m.toDist (A * B) (A * C) = @dist _ m.toDist B C) →\n      ∃ M : MetricSpace (GL (Fin n) ℝ[X]),\n        (∀ A B : GL (Fin n) ℝ[X], @dist _ M.toDist A B =\n          ⨆ t : Set.Icc (0 : ℝ) 1, @dist _ m.toDist (evaluate n t A) (evaluate n t B)) ∧\n        (∀ A B C : GL (Fin n) ℝ[X],\n          @dist _ M.toDist (A * B) (A * C) = @dist _ M.toDist B C) ∧\n        ∀ A B : GL (Fin n) ℝ,\n          @dist _ M.toDist (constants n A) (constants n B) = @dist _ m.toDist A B",
+  "solution": {
+    "problem_id": "mo-244456",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24249#proofs/mo-244456.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:28.376374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:10Z"
+}

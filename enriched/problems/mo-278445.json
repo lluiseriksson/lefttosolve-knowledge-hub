@@ -1,0 +1,36 @@
+{
+  "id": "mo-278445",
+  "title": "Are polynomials with non-($S_n$ or $A_n$) Galois groups discrete?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/278445",
+  "module": "OMAStatements.S_mo_278445",
+  "file": "statements/mo-278445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are various results, beginning with van der Waerden, on the asymptotic number of integral polynomials with bounded coefficients, whose Galois group is $S_n$. Some of these results also include $A_n$ in the number of polynomials. In particular, Rainer Dietmann (On the distribution of Galois groups, 2012) shows that the number of polynomials of degree $n$ and height $\\leq H$ which do not have Galois group $S_n$ or $A_n$ to be $\\ll H^{n-1+e(n)+\\varepsilon}$ for a function $e(n)$ which rapidly tends to zero.\n\nOn the other hand, Joos Heintz (On polynomials with symmetric Galois group which are easy to compute, 1986) shows that the polynomials over a Hilbertian field $k$, considered as points in $k^{n+1}$, which have Galois group $S_n$ are dense.\n\nIs it known or suspected that the polynomials (over $\\mathbb{Z}$, $\\mathbb{Q}$, or number fields) with a given Galois group $G \\not= S_n,A_n$ are discrete? Is the answer different if instead one takes all polynomials with Galois group different from $S_n,A_n$ or if $A_n$ is dropped from the excluded groups?\n\nEDIT:\nCertainly it is true over $\\mathbb{Z}$ since $\\mathbb{Z}^{n+1}$ is discrete. However, I wonder how close two polynomials with …",
+  "lean": "theorem main :\n    (∀ {K : Type} [Field K] [CharZero K] (embedding : K →+* ℂ)\n      (f : K[X]), 0 < f.natDegree → ∀ ε : ℝ, 0 < ε →\n      ∃ a : ℚ, a ≠ 0 ∧\n        let g := f.comp (X + C (a : K))\n        g ≠ f ∧ g.natDegree = f.natDegree ∧ g.leadingCoeff = f.leadingCoeff ∧\n          (∀ i : ℕ, ‖embedding (g.coeff i) - embedding (f.coeff i)‖ < ε) ∧\n          ∃ e : f.SplittingField ≃ₐ[K] g.SplittingField,\n            ∀ r : f.SplittingField,\n              r ∈ f.rootSet f.SplittingField ↔\n                e r - algebraMap K g.SplittingField (a : K) ∈\n                  g.rootSet g.SplittingField) ∧\n    (∀ f g : ℤ[X], f ≠ g → ∃ i : ℕ, 1 ≤ |f.coeff i - g.coeff i|)",
+  "solution": {
+    "problem_id": "mo-278445",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23671#proofs/mo-278445.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:53.115659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:50Z"
+}

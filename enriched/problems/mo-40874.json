@@ -1,0 +1,37 @@
+{
+  "id": "mo-40874",
+  "title": "Compute number vertex disjoint cycles in graph surrounding a face",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/40874",
+  "module": "OMAStatements.S_mo_40874",
+  "file": "statements/mo-40874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-40874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all,\n\nIf anyone has insight into the following variant of the classic problem of packing vertex-disjoint cycle into graphs I would be interested.\n\n Given a finite undirected graph $G$ embedded in $\\mathbb{R}^2$ with a distinguished face $t$, compute the maximum number cycles in $G$ surrounding $t$ that are mutually vertex-disjoint.\n\nIn particular I am interested in properties of graphs that allow this quantity to be efficiently computed. \n\nCLARIFICATIONS: \n\n• The embedding of $G$ into $\\mathbb{R}^2$ need not be a planar embedding.\n\n• Every cycle in $G$ defines a face of an embedding of $G$.\n\n• The interior of a face is the maximal subset of points $S\\subset \\mathbb{R}^2$ so any path from a point $s\\in S$ to the point at infinity must cross the defining cycle of the face.\n\n• A cycle $c$ in $G$ surrounds the face $t$ if the interior of $t$ is properly contained in the interior of the face defined by $c$ and $c$ does not intersect the boundary of the defining cycle of $t$.\n\n• A surrounding cycle may wrap multiple times around $t$. \n\nHere are two examples.\n\nThanks in advance.",
+  "lean": "theorem main : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) (edgeCurve : Sym2 (Fin n) → Set Plane)\n    {v : Fin n} (target : G.Walk v v), target.IsCycle →\n    let pool := candidates G edgeCurve (drawingTrace edgeCurve target)\n    let k := pack pool Finset.univ\n    (∃ cs, cs.Sublist pool ∧ legal Finset.univ cs ∧ cs.length = k) ∧\n    ∀ cs, cs.Sublist pool → legal Finset.univ cs → cs.length ≤ k",
+  "solution": {
+    "problem_id": "mo-40874",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12849#proofs/mo-40874.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:10.908067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:56Z"
+}

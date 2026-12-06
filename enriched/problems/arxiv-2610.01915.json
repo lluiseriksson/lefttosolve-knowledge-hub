@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.01915",
+  "title": "The Cuntz semigroup of the graph C*-algebra of a finite graph",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.01915",
+  "module": "OMAStatements.S_arxiv_2610_01915",
+  "file": "statements/arxiv-2610.01915.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.01915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also investigate certain properties of such Cuntz semigroups, and demonstrate that at the level of the Cuntz semigroup, there is no obstruction to the conjecture that the nuclear dimension of any graph C*-algebra is at most one.\n\nWe compute the Cuntz semigroup of a graph C*-algebra associated to a finite graph by combining Hong and Szymański's realisation of the entire ideal lattice of a graph C*-algebra, Ara, Moreno and Pardo's computation of the Murray-von Neumann semigroup of a unital graph C*-algebra and various Cuntz semigroup techniques. We also investigate certain properties of such Cuntz semigroups, and demonstrate that at the level of the Cuntz semigroup, there is no obstruction to the conjecture that the nuclear dimension of any graph C*-algebra is at most one.",
+  "lean": "theorem main : ∀ {V : Type*} [Finite V] [PartialOrder V]\n    (H : Set V) (hereditary : IsUpperSet H),\n    H = ⋃ v : {v // Minimal (· ∈ H) v}, Set.Ici (v : V)",
+  "solution": {
+    "problem_id": "arxiv-2610.01915",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210834",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.949544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:36Z"
+}

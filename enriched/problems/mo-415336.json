@@ -1,0 +1,36 @@
+{
+  "id": "mo-415336",
+  "title": "$V$-cat and $V$-graph: coequalizers in the category of enriched functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/415336",
+  "module": "OMAStatements.S_mo_415336",
+  "file": "statements/mo-415336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is regarding the 1974 JPAA paper $V$-cat and $V$-graph by Harvey Wolff.\n\nTo be precise, I don't understand a certain step in the proof of Corollary 2.9, which (the corollary) is crucial for the main theorem of the paper.\n\nLet $V$ be a closed symmetric monoidal category with coequalizers, $A$ an $V$-enriched category and $U$ the forgetful functor from $V$-enriched categories to $V$-enriched graphs. A pair $F,G\\colon D\\to U(A)$ is called a pre-$V$-congruence in $A$ if $Ob(D) = Ob(A)$ ($D$ is a $V$-graph and $A$ is a $V$-category). Given a pre-$V$-congruence $(F,G)$, there is an associated $V$-graph $E: Ob(E) = Ob(A)$ and $E(A,B)$ is the coequalizer of $F_{A,B},G_{A,B}\\colon D(A,B)\\to A(A,B)$ in $V$. It comes with an associated morphism $L$ of $V$-graphs where $L_{A,B}$ is the coequalizer map. This graph is a coequalizer of $F$ and $G$ in the category $V$-graphs. A pre-$V$-congruence in a $V$-congruence if $E$ is a $V$-category is a way that $L$ is a $V$-enriched functor.\n\nNow Corollary 2.9.(ii) says that if $F_1,F_2\\colon A\\to B$ are $V$-functors such that $(U(F_1),U(F_2))$ is a pre-$V$-congruence, for which there exists a $V$-functor $H\\colon B\\to A$ satisfying $F_1H …",
+  "lean": "theorem main :\n    ∀ (V : Type 1) [Category.{0} V] [MonoidalCategory V] [SymmetricCategory V]\n      [MonoidalClosed V] [HasCoequalizers V] (O : Type)\n      (A B : EnrichedCategory V O)\n      (f g : ∀ X Y, A.Hom X Y ⟶ B.Hom X Y)\n      (h : ∀ X Y, B.Hom X Y ⟶ A.Hom X Y),\n      PreservesEnrichment A B f → PreservesEnrichment A B g →\n      PreservesEnrichment B A h → (∀ X Y, h X Y ≫ f X Y = 𝟙 _) →\n      ∀ (Q : O → O → V) (q : ∀ X Y, B.Hom X Y ⟶ Q X Y),\n        (∀ X Y, IsCoequalizer (f X Y) (g X Y) (q X Y)) →\n        ∃ (E : EnrichedCategory V O) (e : E.Hom = Q),\n          PreservesEnrichment B E (fun X Y => q X Y ≫ eqToHom (congrFun (congrFun e X) Y).symm)",
+  "solution": {
+    "problem_id": "mo-415336",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/24330#proofs/mo-415336.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:31.746951+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:09Z"
+}

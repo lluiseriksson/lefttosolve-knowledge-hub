@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.07435",
+  "title": "Markov intertwining operators, joinings, and asymptotic properties of dynamical systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.07435",
+  "module": "OMAStatements.S_arxiv_2103_07435",
+  "file": "statements/arxiv-2103.07435.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.07435.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For example, it is not known whether the minimal self-joinings of order 2 imply all orders?\n\nThis text is written based on the author's publications during the period from 1991 to 2001. The work is devoted to the theory of Markov intertwining operators and joinings of measure-preserving group actions, as well as to their applications to study asymptotic properties of dynamical systems. Special attention is paid to Rokhlin's problems on multiple mixing and multiple spectrum. The development of these topics over the past twenty years has not been discussed. In fact many results on joinings have frozen in time, many questions have remained open without losing their relevance, but probably have ceased to excite interest due to difficulties. For example, it is not known whether the minimal self-joinings of order 2 imply all orders? Is there a non-trivial pairwise independent joining for a weakly mixing system of zero entropy? What can be said about such joinings for transformations with small local rank? These questions are ripe for a long time, and the author reminds the reader about them, combining his story with numerous partial and related results.",
+  "lean": "theorem main : ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    (e : H) (he : ‖e‖ = 1) (P : ℕ → H →L[ℝ] H) (hP : ∀ j, P j e = e)\n    (hweak : ∀ f g : H,\n      Tendsto (fun j => ⟪f, (P j).adjoint (P j g)⟫_ℝ) atTop\n        (𝓝 ⟪f, ⟪e, g⟫_ℝ • e⟫_ℝ)),\n    ∀ f : H, Tendsto (fun j => P j f) atTop (𝓝 (⟪e, f⟫_ℝ • e))",
+  "solution": {
+    "problem_id": "arxiv-2103.07435",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210826",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.526231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:00Z"
+}

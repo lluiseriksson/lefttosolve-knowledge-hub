@@ -1,0 +1,36 @@
+{
+  "id": "mo-333438",
+  "title": "Has anyone implemented a circle graph recognition algorithm?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/333438",
+  "module": "OMAStatements.S_mo_333438",
+  "file": "statements/mo-333438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A double occurrence word is a circular string of length $2n$ over an alphabet of size $n$ with each letter occurring exactly twice, for example:\n\n [code] \n\nGiven a double occurrence word, we can form a graph with vertex set the alphabet, and where two vertices $u$, $v$ are adjacent if the symbols occur interleaved in the double occurrence word, i.e., $uvuv$ rather than $uuvv$. \n\nFor the example double occurrence word above, we have \n\n [code] \n\nand so A is adjacent to B, but \n\n [code] \n\nand so A is not adjacent to C.\n\nGraphs arising from double-occurrence words are called circle graphs.\n\n(This terminology arises from imagining the string laid out around a circle, with $n$ chords, each joining the two occurrences of a symbol. Then two chords cross if and only if the two corresponding symbols interleave. So a circle graph is just the intersection graph of chords of a fixed circle.)\n\nThere are a number of articles, most of which are longish, giving polynomial-time recognition algorithms for circle graphs—in other words, the input is a graph (just as a list of edges or adjacency matrix) and the output is either \"No this is not a circle graph\" or a double occurrence word verifying that …",
+  "lean": "theorem main : ∀ {n : ℕ} (g : Fin n → Fin n → Bool),\n    (∀ w, recognize g = some w → representation g w) ∧\n    (recognize g = none ↔ ¬ ∃ w, representation g w)",
+  "solution": {
+    "problem_id": "mo-333438",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13200#proofs/mo-333438.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:50:03.058388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T17:00:02Z"
+}

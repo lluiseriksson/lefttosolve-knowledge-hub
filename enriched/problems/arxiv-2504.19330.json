@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.19330",
+  "title": "Synthesis of Discrete-time Control Barrier Functions for Polynomial Systems Based on Sum-of-Squares Programming",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.19330",
+  "module": "OMAStatements.S_arxiv_2504_19330",
+  "file": "statements/arxiv-2504.19330.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.19330.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the systematic synthesis of DTCBFs in a computationally efficient way is at present an important open problem.\n\nDiscrete-time Control Barrier Functions (DTCBFs) are commonly utilized in the literature as a powerful tool for synthesizing control policies that guarantee safety of discrete-time dynamical systems. However, the systematic synthesis of DTCBFs in a computationally efficient way is at present an important open problem. This article first proposes a novel alternating-descent approach based on Sum-of-Squares programming to synthesize quadratic DTCBFs and corresponding polynomial control policies for discrete-time control-affine polynomial systems with input constraints and semi-algebraic safe sets. Subsequently, two distinct approaches are introduced to extend the proposed method to the synthesis of higher-degree polynomial DTCBFs. To demonstrate its efficacy, we apply the proposed method to numerical case studies.",
+  "lean": "theorem main : ∀ {n I : ℕ} (w : Fin I → MvPolynomial (Fin n) ℝ)\n    (l : MvPolynomial (Fin n) ℝ),\n    ((∃ p : Fin I → MvPolynomial (Fin n) ℝ, (∀ i, IsSOS (p i)) ∧\n      ((∀ x, 0 ≤ MvPolynomial.eval x (l - ∑ i, p i * w i)) ∨\n        IsSOS (l - ∑ i, p i * w i))) →\n      ∀ x, (∀ i, 0 ≤ MvPolynomial.eval x (w i)) → 0 ≤ MvPolynomial.eval x l) ∧\n    ((∃ (ε : ℝ) (p : Fin I → MvPolynomial (Fin n) ℝ), 0 < ε ∧ (∀ i, IsSOS (p i)) ∧\n      ((∀ x, 0 ≤ MvPolynomial.eval x (l - MvPolynomial.C ε - ∑ i, p i * w i)) ∨\n        IsSOS (l - MvPolynomial.C ε - ∑ i, p i * w i))) →\n      ∀ x, (∀ i, 0 ≤ MvPolynomial.eval x (w i)) → 0 < MvPolynomial.eval x l)",
+  "solution": {
+    "problem_id": "arxiv-2504.19330",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210847",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T16:56:52.952861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T16:59:55Z"
+}
