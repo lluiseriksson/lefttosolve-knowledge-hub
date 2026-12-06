@@ -1,0 +1,36 @@
+{
+  "id": "mo-393746",
+  "title": "Conditions for exact projective limits for some Mittag-Leffler systems?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/393746",
+  "module": "OMAStatements.S_mo_393746",
+  "file": "statements/mo-393746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M_i)_{i\\in I}$ and $(N_i)_{i\\in I}$ be Mittag-Leffler systems of $R$-modules. I have a map $(h_i)$ of projective systems such that every $h_i$ is surjective. I search for conditions for $\\lim \\limits_{\\leftarrow} M_i \\rightarrow \\lim \\limits_{\\leftarrow} N_i$ to be surjective.\n\nI am in a complicated case (from my point of vue) being the following :\n\n• the systems have no reasons to be countable, nor totally ordered.\n\n• I tried to follow de IV, §3 of \"Categories abéliennes\" of P. Gabriel, in SMF. However my ring $R$ is a $R_0$-toplogical algebra, complete and separated but not pseudo-compact (even if $R_0$ is a pseudo compact ring). $R$ itself is not pseudo compact. I tried to raffine the conditions of Gabriel replacing the finite length conditions by artinian conditions. But even this does not work : $R$ has no base of neighborhood $R'$ such that $R/R'$ are artinian as $R_0$-modules (otherwise I would have won).\n\nCool points :\n\n• My modules are of finite type.\n\n• To be precise $R_0=k[[ X_0, \\ldots, X_n ]]$ and $R=R_0 [X_i^{-1}]$ for several variables.\n\n• The modules I look after also have additionnal structures that I may exploit.\n\nThanks.",
+  "lean": "theorem main :\n    ∀ {J R : Type u} [SmallCategory J] [IsCofilteredOrEmpty J] [Ring R]\n      (M N : J ⥤ ModuleCat.{u} R) (h : M ⟶ N)\n      [∀ j, TopologicalSpace (M.obj j)] [∀ j, T2Space (M.obj j)],\n      (∀ {j k : J} (f : j ⟶ k), Continuous (M.map f)) →\n      (∀ j, Function.Surjective (h.app j)) →\n      (∀ j (y : N.obj j), IsCompact {x : M.obj j | h.app j x = y}) →\n      ∀ y : ∀ j, N.obj j, (∀ {j k} (f : j ⟶ k), N.map f (y j) = y k) →\n        ∃ x : ∀ j, M.obj j,\n          (∀ {j k} (f : j ⟶ k), M.map f (x j) = x k) ∧\n          (∀ j, h.app j (x j) = y j)",
+  "solution": {
+    "problem_id": "mo-393746",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20756#proofs/mo-393746.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:21.178491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:31Z"
+}

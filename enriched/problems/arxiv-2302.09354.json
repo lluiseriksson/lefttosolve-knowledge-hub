@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.09354",
+  "title": "From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.09354",
+  "module": "OMAStatements.S_arxiv_2302_09354",
+  "file": "statements/arxiv-2302.09354.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.09354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the span of such vectors forms a Temperley-Lieb representation, and hence, a new presentation of Jones polynomial can be obtained.\n\nWe construct a faithful categorical action of the type $B$ braid group on the bounded homotopy category of finitely generated projective modules over a finite dimensional algebra which we call the type $B$ zigzag algebra. This categorical action is closely related to the action of the type $B$ braid group on curves on the disc. Thus, our exposition can be seen as a type $B$ analogue of the work of Khovanov-Seidel in arXiv:math/0006056. Moreover, we relate our topological (respectively categorical) action of the type $B$ Artin braid group to their topological (respectively categorical) action of the type $A$ Artin braid group. Then, we prove Rouquier's conjecture, that is Conjecture 3.8 in arXiv:math/0409593 on the faithfulness of Type $B$ $2$-braid group on Soergel category following the strategy used by Jensen's master's thesis with the diagrammatic tools from arXiv:1309.0865. In the final part of the thesis, we produce a graded Fock vector in the Laurent ring $\\mathcal{Z}[t,t^{-1}]$ for a crossingless matching using Heisenberg algebra. We conjecture that the span of such vectors forms a Temperley-Lieb representation, and hence, a new presentation of Jones polynomial can be obtained.",
+  "lean": "theorem main : ∀ (n : ℕ) (j : Fin n → ℕ) (ω : Equiv.Perm (Fin n)),\n    gaussProd n j = gaussProd n (j ∘ ω)",
+  "solution": {
+    "problem_id": "arxiv-2302.09354",
+    "handle": "zhoubobby",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184261#proofs/arxiv-2302.09354.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T12:54:47.466057+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:27Z"
+}

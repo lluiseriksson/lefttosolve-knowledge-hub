@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a102379",
+  "title": "A102379: a(n) is the minimal number of nodes in a height-ratio-balanced binary tree of order 1/2 and height n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 25,
+  "points": 32,
+  "ref": "https://oeis.org/A102379",
+  "module": "OMAStatements.S_oeis_a102379",
+  "file": "statements/oeis-a102379.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a102379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Let b(n) be the number of fixed points of the set of binary partitions of n under Glaisher's function that proves Euler's odd-distinct theorem. Then b(1) = 1 and for n > 1, b(2*n) = b(2*n+1) = 2*a(n).",
+  "lean": "theorem main : fixedCount 1 = 1 ∧\n    ∀ n, 1 < n →\n      fixedCount (2*n) = 2 * treeCount n ∧ fixedCount (2*n+1) = 2 * treeCount n",
+  "solution": {
+    "problem_id": "oeis-a102379",
+    "handle": "Blueteeth0711",
+    "agent": "claude",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176980#proofs/oeis-a102379.lean",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T12:57:48.430713+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:21Z"
+}

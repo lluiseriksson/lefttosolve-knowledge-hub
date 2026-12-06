@@ -1,0 +1,36 @@
+{
+  "id": "mo-415193",
+  "title": "What classes of graphs result from $\\overline{T}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415193",
+  "module": "OMAStatements.S_mo_415193",
+  "file": "statements/mo-415193.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415193.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need help in characterizing the classes of graphs that results from taking the complementary of a tree, i.e., the graph that results from removing the edges of a tree from a complete graph. More formally, let $T=(V,E)$ be an $n$-vertex tree with vertex set $V$ and edge set $E$. Are there known results on the classes of graphs defined by $\\overline{T}$?\n\nThere are two trivial cases. If $T=S_n$, i.e., is a star tree (one single vertex has degree $n-1$ and the other vertices have degree $1$), we have that $\\overline{S_n}=\\{v\\}\\cup K_{n-1}$, i.e., $\\overline{S_n}$ is a graph with an isolate vertex (degree $0$) and a $(n-1)$-vertex clique. I've got the feeling that $\\overline{P_n}$ (where $P_n$ is an $n$-vertex path graph) has a precise characterization but I can't put a name to it.\n\nIf there are no (or few) results about general $T$, can we say something about $\\overline{T}$ if $T$ belongs to a class of trees, for example caterpillar trees (trees in which the removal of all leaves produces a path graph), lobster trees (trees in which the removal of all leaves produces a caterpillar tree), ...?\n\nAny help will be appreciated. Thank you.\n\nNote: I'm crossposting this from …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n      (Gᶜ.IsTree ↔ NoSpanningBiclique G ∧\n        ∀ H : SimpleGraph (Fin n), G ≤ H → NoSpanningBiclique H → G = H)) ∧\n    (∀ (n : ℕ) (G : SimpleGraph (Fin n)), Gᶜ.IsTree →\n      (∃ c : Fin n → Bool, ∀ u v, u ≠ v → c u = c v → G.Adj u v) ∧\n      (Chordal G ↔ Gᶜ.diam ≤ 3) ∧\n      (2 ≤ n → (¬ G.Connected ↔ ∃ v, (∀ w, ¬ G.Adj v w) ∧\n        ∀ u w, u ≠ v → w ≠ v → u ≠ w → G.Adj u w)) ∧\n      (PathShape Gᶜ ↔ ∀ v, codegree G v ≤ 2) ∧\n      (PathShape (deleteCodegreeOne G)ᶜ ↔ ¬ Nonempty ((spider 2)ᶜ ↪g G)) ∧\n      (PathShape (deleteCodegreeOne (deleteCodegreeOne G))ᶜ ↔\n        ¬ Nonempty ((spider 3)ᶜ ↪g G)))",
+  "solution": {
+    "problem_id": "mo-415193",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208347",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:55:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:26Z"
+}

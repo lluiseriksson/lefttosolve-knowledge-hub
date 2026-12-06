@@ -1,0 +1,37 @@
+{
+  "id": "mo-294682",
+  "title": "Norm function is proper on subsets of positive line bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294682",
+  "module": "OMAStatements.S_mo_294682",
+  "file": "statements/mo-294682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact complex manifold and $L$ a positive line bundle on $X$. By Kodaira's embedding theorem, $X$ is projective algebraic. If $S\\subseteq L^*$ is closed in the Zariski topology and disjoint from the zero section, is the map\n$$S\\to\\mathbb{R},\\quad v\\mapsto\\|v\\|^2$$\nproper? Here $\\|\\cdot\\|$ is the fibre metric.\n\nI know that this is true when $X\\subseteq\\mathbb{CP}^n$ and $L=\\mathcal{O}_{\\mathbb{CP}^n}(1)|_X$ with the standard fibre metric (giving $X$ the Fubini-Study metric). But even though $X$ and $L$ have to be of this form by Kodaira, the fibre metric might be different.",
+  "lean": "theorem main : ∀ (B F : Type) [TopologicalSpace B] [CompactSpace B] [T2Space B]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    (E : B → Type) [TopologicalSpace (TotalSpace F E)] [∀ b, NormedAddCommGroup (E b)]\n    [∀ b, InnerProductSpace ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]\n    [IsContinuousRiemannianBundle F E] (S : Set (TotalSpace F E)), IsClosed S →\n    IsProperMap (fun z : S => ‖z.1.2‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-294682",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:59:29.290603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:20Z"
+}

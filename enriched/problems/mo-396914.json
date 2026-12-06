@@ -1,0 +1,36 @@
+{
+  "id": "mo-396914",
+  "title": "Positivity of sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396914",
+  "module": "OMAStatements.S_mo_396914",
+  "file": "statements/mo-396914.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Totally positive sequences $\\lbrace a_n\\rbrace_{n\\in\\mathbb{Z}}$ are defined as those such that the Töplitz matrix $A_{ij}=a_{i-j}$ is totally positive (all its minors are non-negative). An interesting result by Aissen et al. (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1063359/?page=1) states that the generating function $\\sum_n a_n x^n$ for a totally positive sequence can be expressed as the product of functions $e^{\\gamma x}$, $1+\\alpha x$ and $\\frac{1}{1-\\beta x}$, for $\\alpha\\geq 0,\\beta\\geq 0, \\gamma \\geq 0$.\n\nA different but related concept is Hankel positive sequences, where the definition is the same as the previous one for the Töplitz case but over the Hankel matrix $B_{ij}=a_{i+j}$. Now I am looking for an analogue of the Aissen et al. result but for the generating functions of Hankel positive sequences.\n\nMoreover, I am interested in the Hankel$\\pm$Töplitz cases, where I declare a sequence Hankel$\\pm$Töplitz positive when the minors of $B_{ij}\\pm A_{ij}$ are all non-negative.\n\nAissen et at. results are quite old so I wonder if maybe this things were already found somewhere. Have you heard about something similar? Or any intuition of how to find these generalizations?",
+  "lean": "theorem main :\n    (∀ a : ℤ → ℝ, TN (plus a) ↔ ∃ r A B : ℝ, 1≤r ∧ 0≤A ∧ 0≤B ∧\n      (∀ i : ℤ, a i=A*r^i+B*r^(-i)) ∧\n      ∀ z : ℝ, |r*z|<1 → |r⁻¹*z|<1 →\n        HasSum (fun n : ℕ => a (n:ℤ)*z^n) (A/(1-r*z)+B/(1-r⁻¹*z))) ∧\n    (∀ a : ℤ → ℝ, TN (minus a) ↔ (∀ i : ℤ, a (i+2)=a i) ∧\n      ∀ z : ℝ, |z|<1 → HasSum (fun n : ℕ => a (n:ℤ)*z^n) ((a 0+a 1*z)/(1-z^2))) ∧\n    (∀ a : ℤ → ℝ, (∃ i, a i≠0) →\n      (TN (HankelPlain.hankel a) ∨ TN (plus a) ∨ TN (minus a)) →\n      ∀ z : ℝ, 0<z → ¬Summable (fun i : ℤ => |a i| * z^i)) ∧\n    (∀ (c A B r : ℝ) (a : ℤ → ℝ), 0≤c → 0≤B → 1<r →\n      (∀ i : ℤ, a i=c+A*r^i+B*r^(-i)) →\n      ((TN (posKernel a) ∧ TN (negKernel a)) ↔ B≤A)) ∧\n    (TN (posKernel exampleSeq) ∧ TN (negKernel exampleSeq) ∧\n      ¬TN (plus exampleSeq) ∧ ¬TN (minus exampleSeq))",
+  "solution": {
+    "problem_id": "mo-396914",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208333",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:55:43.19285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:23Z"
+}

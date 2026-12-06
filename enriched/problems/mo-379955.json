@@ -1,0 +1,36 @@
+{
+  "id": "mo-379955",
+  "title": "On the orbit of a Fréchet Lie group action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/379955",
+  "module": "OMAStatements.S_mo_379955",
+  "file": "statements/mo-379955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $G$ is a Fréchet Lie group acting on a Fréchet manifold $X$.\nFix $x\\in X$ and let $\\alpha(t)$ be a smooth path in $X$ such that\n$$\n\\begin{cases}\n\\alpha(0)=x\\\\\n\\alpha(t)\\in G\\cdot x.\n\\end{cases}\n$$\nAlso denote $\\rho_{x}:G\\rightarrow X:g\\mapsto g\\cdot x$. Is it true that $\\alpha'(0)\\in \\operatorname{Im}(d_{e}\\rho_{x})$?\n\nIn the finite dimensional setting, this is clearly the case: the orbit $G\\cdot x$ is a weakly embedded submanifold of $X$, hence $\\alpha(t)$ is also smooth as a curve in $G\\cdot x$. Consequently $$\\alpha'(0)\\in T_{x}(G\\cdot x)=\\operatorname{Im}(d_{e}\\rho_{x}).$$\n\nIn the case that is of interest to me, $G=\\operatorname{Diff}(M)$ is the space of diffeomorphisms of a compact manifold $M$, and $X$ is the Fréchet space of rank-$k$ distributions $\\Gamma(\\operatorname{Gr}_{k}(M))$.",
+  "lean": "theorem main : ∃ (G : Type) (_ : NormedAddCommGroup G) (_ : NormedSpace ℝ G) (_ : CompleteSpace G)\n    (L : ℕ → G →L[ℝ] ℝ) (a : ℝ → ℕ → ℝ),\n    (∀ n, ContDiff ℝ ∞ (fun t => a t n)) ∧ a 0 = 0 ∧\n    (∀ t, ∃ g : G, ∀ n, a t n = L n g) ∧\n    ¬ ∃ v : G, ∀ n, deriv (fun t => a t n) 0 = L n v",
+  "solution": {
+    "problem_id": "mo-379955",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205554",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T12:59:31.224746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-414620",
+  "title": "Exponential families closed under affine transformations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414620",
+  "module": "OMAStatements.S_mo_414620",
+  "file": "statements/mo-414620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\Sigma,\\mu)$ be a probability space and let $\\mathcal{M}$ be an exponential family of probability distributions for $\\mu$ of the following form: There are $\\varphi_1,\\dots,\\varphi_n:\\Omega\\rightarrow \\mathbb{R}$ and an open convex subset $U$ of $\\mathbb{R}^n$ containing the origin such that: $\\nu \\in \\mathcal{M}$ iff there is some $C>0$ and some $x\\in U$\n$$\n\\nu = C \\exp\\!\\bigg(-\\sum_{i=1}^n x_i\\varphi_i(\\cdot)\\bigg) d\\mu.\n$$\n\nAre there known conditions on the functions $\\phi$ ensuring, or better characterizing when the following \"affine closure condition\" holds:for every affine map $T:\\mathbb{R}^k\\rightarrow \\mathbb{R}^k$ and each random-vector $X$ on $\\mathbb{R}^k$ with $X$'s law belonging to $\\mathcal{M}$ the law of $TX$ also belongs to $\\mathcal{M}$?",
+  "lean": "theorem main : ∀ (k n : ℕ) (μ : Measure (Fin k → ℝ)) [IsProbabilityMeasure μ]\n    (φ : Fin n → (Fin k → ℝ) → ℝ) (hφ : ∀ i, Measurable (φ i))\n    (U : Set (Fin n → ℝ)) (_hopen : IsOpen U) (_hconv : Convex ℝ U) (hU : 0 ∈ U),\n    (∀ (ν : Measure (Fin k → ℝ)), InFamily μ φ U ν →\n      ∀ (A : (Fin k → ℝ) →ₗ[ℝ] (Fin k → ℝ)) (b : Fin k → ℝ),\n        InFamily μ φ U (ν.map (fun x => A x + b))) ↔ k = 0",
+  "solution": {
+    "problem_id": "mo-414620",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208342",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:55:43.741488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-81674",
+  "title": "Drawing lines and removing squares - an Alice and Bob game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/81674",
+  "module": "OMAStatements.S_mo_81674",
+  "file": "statements/mo-81674.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thought about the following while in a Complex Analysis lecture:\n\nLet there be a $N \\times N$ grid of squares and two players $A$ and $B$. First, $A$ needs to draw a line $l$ that needs to intersect the grid; then, $B$ has to select a square cut by $l$ and remove it from the grid; then, $B$ has to draw a line intersecting the grid but which doesn't cut the previously removed square, and so on ($A$ has to remove a square cut by the previous line and draw a new line intersecting the grid but not cutting the previously removed squares etc). The loser is the the one can't draw any more lines. Is there a winning strategies for some player? Find it.\n\nI just did the small cases $N=2$ and $N=3$ manually and got that the answer is yes.\n\nAny imput is welcome!",
+  "lean": "theorem main :\n    ∀ n : ℕ, let grid : Finset (Square n) := Finset.univ\n    (∃ first : Line, Legal first grid ∧ Forces false grid first) ∨\n      (∀ first : Line, Legal first grid → Forces true grid first)",
+  "solution": {
+    "problem_id": "mo-81674",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20762#proofs/mo-81674.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:26.823469+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:29Z"
+}

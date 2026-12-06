@@ -1,0 +1,36 @@
+{
+  "id": "mo-67402",
+  "title": "Torsion - subgroup and quotient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/67402",
+  "module": "OMAStatements.S_mo_67402",
+  "file": "statements/mo-67402.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67402.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely generated pro-$p$ group.\nLet $T$ be the set of all torsion elements in $G$.\n\n • Is it possible for $T$ to be a non-closed subgroup?\n\nAnyway,\n\n • Can $G/\\overline{\\langle T\\rangle}$ have torsion?\n\nFor any finitely generated abelian (more generally, powerful) pro-$p$ group $G$, I know that 1. and 2. have negative answers: $T$ is finite and $G/T$ is torsion-free.\n\nThanks.",
+  "lean": "theorem main : ∃ (p : ℕ) (G : ProfiniteGrp.{0}), p.Prime ∧\n    (∀ N : Subgroup G, N.Normal → IsOpen (N : Set G) → ∃ k : ℕ, N.index = p ^ k) ∧\n    (∃ S : Finset G, (Subgroup.closure (S : Set G)).topologicalClosure = ⊤) ∧\n    ∃ g : G, g ∉ (Subgroup.closure {x : G | IsOfFinOrder x}).topologicalClosure ∧\n      ∃ n : ℕ, 0 < n ∧ g ^ n ∈ (Subgroup.closure {x : G | IsOfFinOrder x}).topologicalClosure",
+  "solution": {
+    "problem_id": "mo-67402",
+    "handle": "StanislavHronek94",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20809#proofs/mo-67402.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T11:58:53.143041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:33Z"
+}

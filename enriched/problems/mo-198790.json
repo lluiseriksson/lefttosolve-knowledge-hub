@@ -1,0 +1,37 @@
+{
+  "id": "mo-198790",
+  "title": "Can the GUE be thought of as a uniform point in a high-dimensional polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/198790",
+  "module": "OMAStatements.S_mo_198790",
+  "file": "statements/mo-198790.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198790.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have thought about this question for a long time and could only find partial answers.\n\nThe Gaussian Unitary Ensemble (or GUE) is the eigenvalues of a random Hermitian matrix with complex Gaussian entries. For example, the eigenvalues are known to follow the Wigner semicircle distribution\n\n$$ \\mu_{N \\times N} = \\tfrac{1}{N}\\sum \\delta_{\\lambda_i} \\to \\frac{2}{\\pi}\\sqrt{1 - x^2 }\\, dx$$\n\nIn Queues and GUEs, Baryshnikov shows the eigenvalues of the minors the minors don't just interlace, if we condition on the spectrum of $H$ the eigenvalues are uniform in the Gelfand-Tsetlin polytope.\n\n• Let $H$ be the random GUE matrix\n\n• Let $H_k$ be the $k \\times k$ upper left corner.\n\n• The eigenvalues of $H_k$ and $H_{k+1}$ interlace.\n\n• The eigenvalues of $H_1, \\dots, H_N$ form a Gelfand-Tsetlin triangle\n\n• Conditioning on the eigenvalues of $H$ the eigenvalues of the minors are uniform in the Gelfand-Tsetlin polytope.\n\nCedric Boutillier's discussion of says his bead model is a bi-infinite analogue of this uniform interlacing picture for GUE.\n\nI am no longer sure it's possible to sample the eigenvalues of the GUE matrix as a uniform element of a polytope since the last row, the eigenvalues …",
+  "lean": "theorem main :\n    (∀ (m : ℕ) (K : Set (Fin m → ℝ)) (μ : Measure (Fin m → ℝ))\n      (f : (Fin m → ℝ) → ℝ), IsCompact K → μ Kᶜ = 0 → Continuous f →\n      Measure.map f μ ≠ gaussianReal 0 1) ∧\n    (∀ d : ℕ, ∀ f : BoundedContinuousFunction (Fin d → ℝ) ℝ,\n      Tendsto (fun n : ℕ => ∫ x, f (blockSums d n x) ∂cubeLaw d n)\n        atTop (nhds (∫ x, f x ∂gaussianVector d)))",
+  "solution": {
+    "problem_id": "mo-198790",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208418",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:55:43.339753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:23Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-222862",
+  "title": "Generalized Ito's lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/222862",
+  "module": "OMAStatements.S_mo_222862",
+  "file": "statements/mo-222862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following quantity:\n\n$$\ng(t)=(f(t))^{M_{t}},\n$$\n\nwhere $M_{t}$ is a jump process which is neither Markovian nor Levy, and $f(t)$ is a positive, increasing but limited, right-continuous function.\n\nHow can I differentiate $g$ with respect to $t$? Is there a kind of generalized Ito's lemma?\n\nThanks in advance.",
+  "lean": "theorem main : ∀ (f M : ℝ → ℝ), (∀ t, 0 < f t) → Monotone f → BddAbove (range f) →\n    ∀ (t : ℝ), Tendsto f (𝓝[>] t) (𝓝 (f t)) → Tendsto M (𝓝[>] t) (𝓝 (M t)) →\n    let g := fun s => f s ^ M s\n    Tendsto g (𝓝[>] t) (𝓝 (g t)) ∧\n    (∀ (fLeft mLeft : ℝ), Tendsto f (𝓝[<] t) (𝓝 fLeft) → Tendsto M (𝓝[<] t) (𝓝 mLeft) →\n      Tendsto (fun s => g t - g s) (𝓝[<] t) (𝓝 (g t - fLeft ^ mLeft))) ∧\n    (∀ (df dM : ℝ), HasDerivAt f df t → HasDerivAt M dM t →\n      HasDerivAt g (df * M t * f t ^ (M t - 1) + dM * g t * Real.log (f t)) t)",
+  "solution": {
+    "problem_id": "mo-222862",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20753#proofs/mo-222862.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:19.636965+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:31Z"
+}

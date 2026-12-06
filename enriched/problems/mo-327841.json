@@ -1,0 +1,37 @@
+{
+  "id": "mo-327841",
+  "title": "Expressing $\\sum_{g\\in [G/H]}ge_Hg^{-1}\\in Z(\\mathbb{C}[G])$ in terms of primitive central idempotents?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327841",
+  "module": "OMAStatements.S_mo_327841",
+  "file": "statements/mo-327841.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a finite group, and $H$ a subgroup. For an irreducible character $\\chi$ of $G$, there is a central idempotent in the group algebra $\\mathbb{C}[G]$:\n$$\ne_\\chi=\\frac{\\chi(1)}{|G|}\\sum_{g\\in G}\\chi(g^{-1})g.\n$$\n\nI write $e_H:=e_{1_H}=\\frac{1}{|H|}\\sum_{h\\in H}h$ for the idempotent in $\\mathbb{C}[H]$ corresponding to the trivial character on $H$. If $[G/H]$ denotes a complete set of left coset representatives of $H$ in $G$, then by construction the element\n$$\n\\sum_{g\\in [G/H]}ge_Hg^{-1}\n$$\nis central in $\\mathbb{C}[G]$. Is there any way to somewhat explicitly extract which characters have their corresponding central idempotents in this linear combination, and/or their multiplicity? Just looking at the Mackey formula and since $ge_Hg^{-1}=e_{gHg^{-1}}$, my guess is it may be characters that are constituents of $\\operatorname{Ind}^G_H(1_H)$, or something similar, but I am unsure.",
+  "lean": "theorem main : ∀ {G V : Type} [Group G] [Finite G] [AddCommGroup V] [Module ℂ V]\n    [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) [ρ.IsIrreducible]\n    (H : Subgroup G) (r : G ⧸ H → G),\n    (∀ q, (r q : G ⧸ H) = q) →\n    ρ.asAlgebraHom (cosetAverage H r) =\n      ((H.index : ℂ) * (Module.finrank ℂ (Representation.invariants (ρ.comp H.subtype)) : ℂ) /\n        Module.finrank ℂ V) • (1 : Module.End ℂ V)",
+  "solution": {
+    "problem_id": "mo-327841",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20778#proofs/mo-327841.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:31.794601+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:28Z"
+}

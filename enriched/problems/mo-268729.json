@@ -1,0 +1,36 @@
+{
+  "id": "mo-268729",
+  "title": "Order of independent random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/268729",
+  "module": "OMAStatements.S_mo_268729",
+  "file": "statements/mo-268729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(p_\\pi)_{\\pi\\in S_3}$ be given nonnegative reals such that $\\sum_{\\pi \\in S_3} p_\\pi = 1$. What are necessary and sufficient conditions for there to exist independent random variables $X_1,X_2,X_3$ such that, for each $\\pi$, $p_\\pi$ is the probability of $X_{\\pi(1)} < X_{\\pi(2)} < X_{\\pi(3)}$?",
+  "lean": "theorem main : forall p : Ranking -> Real,\n    (forall pi, 0 <= p pi) -> Finset.univ.sum p = 1 ->\n    (realizable p <-> exists w : Fin 3 -> Fin 21 -> Real,\n      (forall i j, 0 <= w i j) /\\\n      (forall i, Finset.univ.sum (w i) = 1) /\\\n      forall pi : Ranking, orderingPolynomial w pi = p pi)",
+  "solution": {
+    "problem_id": "mo-268729",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205445",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:59:29.441177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-62582",
+  "title": "Series approximation(s) of a difficult recursive equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/62582",
+  "module": "OMAStatements.S_mo_62582",
+  "file": "statements/mo-62582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "New user here. I'm working on trying to get asymptotic solutions to the following recursive function:\n\n$f(r)=\\frac{1}{r-k}\\lgroup\\sqrt{\\frac{2}{k^2-1}}+\\sqrt{\\frac{1}{2k^2-1}}\\rgroup$ (Eqn. 1)\n\nwhere $k$ is such that\n\n$r=\\frac{1}{k}\\lgroup\\frac{\\sqrt{2}(k^2-1)^{-1/2}+(2k^2-1)^{-1/2}}{\\sqrt{2}(k^2-1)^{-3/2}+(2k^2-1)^{-3/2}}\\rgroup+k$. (Eqn. 2)\n\nNow I have solved this function numerically (in matlab), basically by taking the value of $r$ and solving Eqn 2 numerically for $k$, and then using that value of $k$ in Eqn 1 to find $f(r)$. The function goes to positive infinity at $r=1$, and goes to 0 as $r\\rightarrow\\infty$ (I would post an image of it here, but it's not letting me post an image as a new user).\n\nThe function becomes complex for $r<1$, but that isn't relevant because the physical system this is based on is not defined for $r<1$.\n\nI want to get series approximations for $f(r)$ as $r\\rightarrow1$ and $r\\rightarrow\\infty$. I plotted the same function on a log-log plot, while shifting the x-axis over 1 so that I could see the asymptotic behavior near $r=1$ (again I would post an image of the plot, but I cannot). Basically, on the log-log plot it goes to a straight line with a …",
+  "lean": "theorem main : Tendsto (fun k => value k * (radius k - 1) * Real.sqrt (radius k - 1)) (𝓝[>] 1)\n      (𝓝 (Real.sqrt 2 * (3 / 2) * Real.sqrt (3 / 2))) ∧\n    Tendsto (fun k => value k * (radius k) ^ 2) atTop (𝓝 (121 / (10 * Real.sqrt 2)))",
+  "solution": {
+    "problem_id": "mo-62582",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205808",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:59:31.269871+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:14Z"
+}

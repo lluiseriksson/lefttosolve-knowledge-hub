@@ -1,0 +1,37 @@
+{
+  "id": "mo-469005",
+  "title": "Tensor product of finite extensions of $\\mathbb{Q}_p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469005",
+  "module": "OMAStatements.S_mo_469005",
+  "file": "statements/mo-469005.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469005.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the tensor product of finite extensions of a field $F$ of characteristic zero. (I am interested in the case $F=\\mathbb{Q}_p$.)\n\n$(1)$ If $M$ is a finite Galois extension of $F$ with Galois group $G$, then we have the canonical isomorphism $$M\\otimes_F M \\xrightarrow{\\sim} M^{G}:(x,y)\\mapsto (x\\cdot g(y))_{g\\in G}.$$\n\n$(2)$ Suppose that $K,L \\subseteq M$ are two finite extensions of $F$. If we write $L=F[x]/f(x)$, then $K\\otimes_F L = K[x]/f(x)$ is a direct sum of finite extensions of $F$. For example, $K\\otimes_F L = \\bigoplus_i K_i$.\n\nI am wondering:\n\n(a) Can we describe $K\\otimes_F L$ in a manner similar to $(1)$ ?\n\nFor example, let $H=\\operatorname{Aut}(L/F)\\subseteq G$, then it seems that $$M\\otimes_F L \\xrightarrow{\\sim} M^{G/H}:(x,y)\\mapsto (x\\cdot g(y))_{g\\in G/H}.$$\n\n(b) For the case $F=\\mathbb{Q}_p$, let $v_p(-)$ be the $p$-adic valuation, which is well-defined on finite extensions of $F$. Suppose that $x\\in K$, $y\\in L$, $x,y\\neq 0$. Let $z$ be the summand of $x\\otimes y$ in some $K_i$ in the right hand of $K\\otimes_F L = \\bigoplus_i K_i$. Do we have $v_p(x)+v_p(y) = v_p(z)$?\n\n(c) Write $O_{\\square}$ for the ring of integers of $\\square\\in\\{F,K,L,M,K_i\\}$. Can …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime]\n    (K L : Type) [Field K] [Field L]\n    [Algebra ℚ_[p] K] [Algebra ℚ_[p] L]\n    [Algebra ℤ_[p] K] [Algebra ℤ_[p] L]\n    [IsScalarTower ℤ_[p] ℚ_[p] K] [IsScalarTower ℤ_[p] ℚ_[p] L]\n    [FiniteDimensional ℚ_[p] K] [FiniteDimensional ℚ_[p] L]\n    (ι : Type) [Finite ι] (E : ι → Type) [∀ i, Field (E i)]\n    [∀ i, Algebra ℚ_[p] (E i)] [∀ i, Algebra ℤ_[p] (E i)]\n    [∀ i, IsScalarTower ℤ_[p] ℚ_[p] (E i)]\n    [∀ i, FiniteDimensional ℚ_[p] (E i)]\n    (e : K ⊗[ℚ_[p]] L ≃ₐ[ℚ_[p]] (∀ i, E i)),\n    letI := (integerTensorMap p K L).toRingHom.toAlgebra\n    ∀ z : K ⊗[ℚ_[p]] L,\n      IsIntegral (integralClosure ℤ_[p] K ⊗[ℤ_[p]] integralClosure ℤ_[p] L) z ↔\n        ∀ i, IsIntegral ℤ_[p] (e z i)",
+  "solution": {
+    "problem_id": "mo-469005",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208402",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:55:43.157044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:12Z"
+}

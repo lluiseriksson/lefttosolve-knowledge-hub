@@ -1,0 +1,37 @@
+{
+  "id": "mo-138866",
+  "title": "Problems similar to Borsuk’s Theorem in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/138866",
+  "module": "OMAStatements.S_mo_138866",
+  "file": "statements/mo-138866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a 2-dimensional Borsuk's theorem:\n\n Every bounded set $S$ in the plane can be partitioned into three parts with diameter smaller than the diameter of $S$.\n\nI wonder if there are any results on variations of this problem which consider the following questions:\n\n• partitioning a finite plane set $S$ into parts with the minimum of the distances between its different points, larger than the minimum of the distances between different points of $S$;\n\n• partitioning a finite plane set $S$ into parts with minimum of the distances between its different points, larger than the minimum of the distances between different points of $S$, and/or with diameter, smaller than the diameter of $S$;\n\n• maybe other questions, connected with extremal characteristics of finite plane sets, other than diameter?",
+  "lean": "theorem main :\n    ∀ (S : Finset ℂ) (d : ℝ), 0 < d →\n      (∀ x ∈ S, ∀ y ∈ S, x ≠ y → d ≤ dist x y) →\n      ∃ c : ℂ → Fin 4, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → c x = c y → d < dist x y",
+  "solution": {
+    "problem_id": "mo-138866",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20751#proofs/mo-138866.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:17.908823+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:32Z"
+}

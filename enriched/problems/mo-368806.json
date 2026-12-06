@@ -1,0 +1,37 @@
+{
+  "id": "mo-368806",
+  "title": "Probability of a given string being a substring of another string",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/368806",
+  "module": "OMAStatements.S_mo_368806",
+  "file": "statements/mo-368806.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am in interested into the following problem. We are given an alphabet $\\Sigma$ of $k$ letters and a fixed string $S_1$ of length $l$ defined over $\\Sigma$. Given a probability distribution $D$ over $\\Sigma$, we sample another string $S_2$ with length $n$. Each letter is $S_2$ is sampled independently. We consider that $S_1$ is a substring of $S_2$ if there exists two strings $p$ and $q$ such that: $S_2 = p S_1 q$. What is the probability that $S_1$ is a substring of $S_2$? Additional assumptions could be made about D.\n\nFor a uniform distribution, it is a combinatoric problem which solution has been studied for example in: https://stackoverflow.com/questions/6790620/probability-of-3-character-string-appearing-in-a-randomly-generated-password\n\nWould you please have any insight about how it generalizes to any distribution $D$ over $\\Sigma$?",
+  "lean": "theorem main :\n    ∀ {A : Type} [Fintype A] [DecidableEq A] (p : A → ℝ),\n      (∀ a, 0 ≤ p a) → (∑ a, p a) = 1 →\n      ∀ (n l : ℕ) (w : Fin l → A),\n        (∑ x ∈ univ.filter (fun x : Fin n → A =>\n          ∃ k ∈ starts n l, ∀ j : Fin n, ∀ i : Fin l, k + (i : ℕ) = j → x j = w i),\n          ∏ j, p (x j)) =\n        ∑ S ∈ (starts n l).powerset.filter (·.Nonempty),\n          (-1 : ℝ) ^ (S.card + 1) * ∏ j : Fin n, ∑ a ∈ allowed w S j, p a",
+  "solution": {
+    "problem_id": "mo-368806",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206888",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T12:59:28.742581+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:21Z"
+}

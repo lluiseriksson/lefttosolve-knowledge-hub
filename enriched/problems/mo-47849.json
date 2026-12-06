@@ -1,0 +1,36 @@
+{
+  "id": "mo-47849",
+  "title": "Discrete gradient ascent cycles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/47849",
+  "module": "OMAStatements.S_mo_47849",
+  "file": "statements/mo-47849.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47849.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering what can be inferred when a discrete\ngradient ascent algorithm gets stuck in a cycle.\nHere is the situation.\nA function $f(x,y)$ is defined over a range $[0,n]^2$,\nand the algorithm walks on integer lattice points.\nThe algorithm is simple: from $p$ it looks at the $f$-value at the three\nadjacent lattice points, excluding the lattice point from\nwhich it arrived at $p$. If one is uniquely highest in $f$-value,\nit steps to that point. If there is a tie for highest, it chooses, say,\nthe clockwise-most option.\n\nHere are the assumptions on $f$:\n(a) $f$ has a unique maximum in the interior of the search range;\n(b) $\\nabla f$ is positive everywhere (pointing up), except it is zero at the maximum;\n(c) The level curves $f(x,y) = c$ are strictly convex,\nstrictly meaning there are no flat (zero-curvature) sections of a level curve.\n\nUnder these circumstances, I think the following holds:\n\n• If the ascent walk falls into a cycle, it is a $1 \\times 1$ cycle,\naround the boundary of a square cell of the lattice.\n\n• The maximum of $f$ must lie either in the same row as this cell\nor the same column of this cell.\n\nPerhaps the figure below helps explain these conclusions.\n\nThe ascent …",
+  "lean": "theorem main : ∀ (n : ℕ) (f : ℝ × ℝ → ℝ) (m : ℝ × ℝ),\n    (0 < m.1 ∧ m.1 < n ∧ 0 < m.2 ∧ m.2 < n) →\n    (∀ q, q ≠ m → f q < f m) →\n    Differentiable ℝ f →\n    (∀ q, q ≠ m → fderiv ℝ f q ≠ 0) →\n    (∀ c : ℝ, StrictConvex ℝ {q : ℝ × ℝ | c ≤ f q}) →\n    ∀ w : ℕ → (ℤ × ℤ) × (ℤ × ℤ),\n      (w 0).2 - (w 0).1 ∈ dirs →\n      (∀ k, IsStep n f (w k) (w (k + 1))) →\n      ∀ k₀ p : ℕ, 0 < p → w (k₀ + p) = w k₀ →\n        ∃ i j : ℤ,\n          {x | ∃ k, k₀ ≤ k ∧ x = (w k).2} = {(i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)} ∧\n          (((j : ℝ) ≤ m.2 ∧ m.2 ≤ j + 1) ∨ ((i : ℝ) ≤ m.1 ∧ m.1 ≤ i + 1))",
+  "solution": {
+    "problem_id": "mo-47849",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208429",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T12:55:42.773511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:25Z"
+}

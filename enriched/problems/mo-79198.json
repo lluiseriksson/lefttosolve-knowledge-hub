@@ -1,0 +1,36 @@
+{
+  "id": "mo-79198",
+  "title": "Minimum sum of distances of G for spanning tree of G",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/79198",
+  "module": "OMAStatements.S_mo_79198",
+  "file": "statements/mo-79198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,E)$ be a undirected simple graph, and $\\Omega(G)$ denote the set of spanning trees of G. Does the next funcion\n$$l(G) = \\min_{T \\in \\Omega(G)}\\quad \\sum_{uv \\in E} \\mbox{dist}_T(u,v)$$\nhave a specific name? Or has it been studied before?.\n\nThe problem is NP-hard, but I'm particularly interested in lower bounds of $l(G)$. Both for general graphs and for specific topologies.",
+  "lean": "theorem main : ∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.Connected →\n    (Fintype.card V - 1) +\n      (G.girth - 1) * (Nat.card G.edgeSet - (Fintype.card V - 1)) ≤ minStretch G",
+  "solution": {
+    "problem_id": "mo-79198",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20782#proofs/mo-79198.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:34.575667+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T13:03:28Z"
+}
