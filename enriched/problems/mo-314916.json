@@ -1,0 +1,37 @@
+{
+  "id": "mo-314916",
+  "title": "Quotient of quasi-isomorphic nonpositively graded cdga's",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314916",
+  "module": "OMAStatements.S_mo_314916",
+  "file": "statements/mo-314916.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a theorem about quotient of quasi-isomorphic cdga's:\n\nLet $A, B$ be two cdga's (commutative differential $\\mathbb Z$-graded algebra) concentrated in nonpositive degree, and $\\mathfrak m \\subset A, \\mathfrak n \\subset B$ be maximal ideals which are closed under differentials. Suppose $\\phi: A \\to B$ is a quasi-isomorphism of cdga's and $\\phi(\\mathfrak m) \\subset \\mathfrak n$. Is the induced map $\\phi: A/ \\mathfrak m^2 \\to B/\\mathfrak n^2$ still a quasi-isomorphism?\n\nMore assumptions on $A,B, \\mathfrak m, \\mathfrak n$ might be needed. Any theorems of this type would be helpful.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k],\n      ¬ ∀ (A B : CDGA k) (m : Ideal A.carrier) (n : Ideal B.carrier)\n          (φ : A.carrier →ₐ[k] B.carrier),\n        (∀ i : ℤ, 0 < i → A.deg i = ⊥) → (∀ i : ℤ, 0 < i → B.deg i = ⊥) →\n        m.IsMaximal → m.IsTwoSided → Ideal.IsHomogeneous A.deg m → (∀ a ∈ m, A.d a ∈ m) →\n        n.IsMaximal → n.IsTwoSided → Ideal.IsHomogeneous B.deg n → (∀ b ∈ n, B.d b ∈ n) →\n        (∀ (i : ℤ) (a : A.carrier), a ∈ A.deg i → φ a ∈ B.deg i) →\n        (∀ a : A.carrier, φ (A.d a) = B.d (φ a)) →\n        InducesQuasiIso A.d B.d φ.toLinearMap ⊥ ⊥ →\n        (∀ a ∈ m, φ a ∈ n) →\n        InducesQuasiIso A.d B.d φ.toLinearMap (sq m) (sq n)",
+  "solution": {
+    "problem_id": "mo-314916",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207332",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:24:02.454809+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:04Z"
+}

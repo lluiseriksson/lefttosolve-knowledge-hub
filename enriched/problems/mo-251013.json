@@ -1,0 +1,36 @@
+{
+  "id": "mo-251013",
+  "title": "On a derivative involving the Riemann zeta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/251013",
+  "module": "OMAStatements.S_mo_251013",
+  "file": "statements/mo-251013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a positive real number. Can the equality \n\n$$\\dfrac{d^{n}}{ds^{n}}\\Big[s^{n-1}\\ln\\Big(\\pi^{-s/2}\\Gamma\\Big(1+\\frac{s}{2}\\Big)\\Big)\\Big]\\Bigg|_{s=1} = - \\dfrac{d^{n}}{ds^{n}}\\Big[s^{n-1}\\ln\\Big(\\ln(s-1)\\zeta(s)\\Big)\\Big]\\Bigg|_{s=1}$$\n\nbe possible for any positive real $n$, where $\\zeta(s)$ is the Riemann zeta function and $\\Gamma(s)$ is the usual gamma function in number theory ?\n\nMy approach was by fractional calculus (to accommodate all reals), but I did not complete it since it appeared terribly malicious too me. I'm wondering if there can be some shorter and more intuitive way? Even a long complete proof by fractional calculus will still be very much appreciated.",
+  "lean": "theorem main :\n    ∀ s : ℝ, 1 < s → s < 2 →\n      Real.log (s - 1) * (riemannZeta (s : ℂ)).re < 0",
+  "solution": {
+    "problem_id": "mo-251013",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207045",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:31.398818+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:32:57Z"
+}

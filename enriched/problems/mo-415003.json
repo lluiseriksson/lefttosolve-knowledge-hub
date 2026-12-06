@@ -1,0 +1,36 @@
+{
+  "id": "mo-415003",
+  "title": "Number of non-singular matrices with entries in $\\{1, -1\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415003",
+  "module": "OMAStatements.S_mo_415003",
+  "file": "statements/mo-415003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the number of non-singular $n \\times n$ matrices with entries in $\\{1, -1\\}$? Here I assume that two such matrices are equivalent if one can be obtained from the other by permutations of rows and columns, or change of signs of rows and columns. An estimate would help.\n\nHow about non-singular matrices with entries in $\\{1, 0, -1\\}$?",
+  "lean": "theorem main : ∀ (n : ℕ) (z : Bool), Nat.card (Classes z n) =\n    (∑ g : Signed n, fixedBasisCount z g) / (2^n * n.factorial)",
+  "solution": {
+    "problem_id": "mo-415003",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207304",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:27.312981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:11Z"
+}

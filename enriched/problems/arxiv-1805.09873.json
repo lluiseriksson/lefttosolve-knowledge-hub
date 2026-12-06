@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.09873",
+  "title": "Concave regression: value-constrained estimation and likelihood ratio-based inference",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.09873",
+  "module": "OMAStatements.S_arxiv_1805_09873",
+  "file": "statements/arxiv-1805.09873.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.09873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the likelihood ratio statistic is asymptotically pivotal, meaning that it has a limit distribution with no nuisance parameters to be estimated, which makes it a very effective tool for this difficult inference problem.\n\nWe propose a likelihood ratio statistic for forming hypothesis tests and confidence intervals for a nonparametrically estimated univariate regression function, based on the shape restriction of concavity (alternatively, convexity). Dealing with the likelihood ratio statistic requires studying an estimator satisfying a null hypothesis, that is, studying a concave least-squares estimator satisfying a further equality constraint. We study this null hypothesis least-squares estimator (NLSE) here, and use it to study our likelihood ratio statistic. The NLSE is the solution to a convex program, and we find a set of inequality and equality constraints that characterize the solution. We also study a corresponding limiting version of the convex program based on observing a Brownian motion with drift. The solution to the limit problem is a stochastic process. We study the optimality conditions for the solution to the limit problem and find that they match those we derived for the solution to the finite sample problem. This allows us to show the limit stochastic process yields the limit distribution of …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (x : Fin (n + 1) → ℝ), StrictMono x →\n      ∀ y : Sample (n + 1), ∃! r, bestFit y (concaveValues x) r) ∧\n    (∀ (n₀ : ℕ) (x : Fin (n₀ + 1) → ℝ), StrictMono x →\n      ∀ (y : Sample (n₀ + 1)) (k₀ : Fin (n₀ + 1)),\n        ∃! r, bestFit y (concaveValues x ∩ {r | r k₀ = 0}) r)",
+  "solution": {
+    "problem_id": "arxiv-1805.09873",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207077",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:29.056972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:10Z"
+}

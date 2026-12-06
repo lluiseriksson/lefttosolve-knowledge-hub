@@ -1,0 +1,36 @@
+{
+  "id": "mo-137590",
+  "title": "Explicit expression of WZ term for orthogonal groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/137590",
+  "module": "OMAStatements.S_mo_137590",
+  "file": "statements/mo-137590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Wess Zumino term on the the space $W=I\\times D$, where D is a two dimensional disk disk and $I$ is an interval, $[0,1]$, say, i.e.,\n$$\n\\int_{I\\times D} \\langle(u^{-1} \\, du)^3\\rangle\n$$\nwhere $u: W\\rightarrow G$ and $G$ is the $SO(p,q)$ group. I expect that this integral can be expressed as\n$$\n\\int_{\\partial(I\\times D)} F\n$$\nwhere $F$ is a two-form. Does anybody know where I can find an explicit expression for $F$ in the case of low dimensional group, i.e., small $p$ and $q$ (in fact I'm only interested in the case $p,q\\leq 3$.) Thank you.",
+  "lean": "theorem main : ∀ (p q : ℕ) (u : V → M (p+q)), ContDiff ℝ ⊤ u →\n  (∀ s, (u s).transpose * J p q * u s = J p q ∧ (u s).det = 1) →\n  Continuous (fun s : V => H u s.1 s.2) ∧\n  (∀ t z, HasDerivAt (fun r => H u r z) (coeff u (t,z)) t) ∧\n  (∫ z in disk, ∫ r in (0:ℝ)..1, coeff u (r,z)) =\n    (∫ z in disk, F u (1,z) (0,1,0) (0,0,1)) - (∫ z in disk, F u (0,z) (0,1,0) (0,0,1)) +\n    ∫ a in (0:ℝ)..2*Real.pi, ∫ t in (0:ℝ)..1, F u (t,circle a) (0,-Real.sin a,Real.cos a) (1,0,0)",
+  "solution": {
+    "problem_id": "mo-137590",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206057",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:28.519913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-202163",
+  "title": "Nilpotent operator of the Weyl algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/202163",
+  "module": "OMAStatements.S_mo_202163",
+  "file": "statements/mo-202163.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202163.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a research project I'm currently working on, I came across the following problem:\n\nLet $A=$ $^{k <x,y> }\\Big/_{(yx-xy-1)}$ be the Weyl Algebra over a field $k$ of characteristic $p$, where $p$ is an odd prime. For an element $q(x,y) \\in A$, define the operator $ad_q(h):=[q,h]=qh-hq$. My question is:\n\n For which $q$ is $ad_q$ a nilpotent operator?\n\nIf $q \\implies ad_q$ nilpotent, I say that $q$ is good. Here's what I have so far:\n\n• $q(x,y)=r(x)+s(y)$ is good if $deg(r)=0,1$ or $deg(s)=0,1$.\n\n• $q(x,y)=p(x^p)+q(y)$ is good\n\n• $q(x,y)=xp(x^p)+q(y)$ is good.\n\nAll of these observations are straightforward to prove (I will give details if necessary).\n\nIt might help to know that the center of $A$ is $Z(A)=k[x^p,y^p]$ and that $ad_q$ is a derivation (i.e., it satisfies the Leibniz Rule). Also, if I'm not mistaken, the following formula is valid: $ad_q(h)^{n}=\\sum_{k=0}^{n} (-1)^k {n \\choose k} q^k h q^{n-k}$ $\\forall h \\in A$. Hence, if $q$ is good, there exists a $p^j$ such that $0=ad_q(h)^{p^j}=hq^{p^j}-q^{p^j}h=[h,q^{p^j}]$, so $q^{p^j} \\in Z(A) = k[x^p,y^p] $.\n\nI would be satisfied if someone had any hint or idea on how to attack this problem. Thank you!\n\nPS: I don't usually post …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (k A : Type*) [Field k] [CharP k p]\n    [Ring A] [Algebra k A] [Nontrivial A] (q : A),\n    IsNilpotent (mulLeft k q - mulRight k q : Module.End k A) ↔\n      ∃ j : ℕ, ∀ h : A, q ^ (p ^ j) * h = h * q ^ (p ^ j)",
+  "solution": {
+    "problem_id": "mo-202163",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207065",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:29.822505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:32:59Z"
+}

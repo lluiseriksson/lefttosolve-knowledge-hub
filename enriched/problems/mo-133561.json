@@ -1,0 +1,37 @@
+{
+  "id": "mo-133561",
+  "title": "Recovering a partition from spectral properties of the graph Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133561",
+  "module": "OMAStatements.S_mo_133561",
+  "file": "statements/mo-133561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a weighted graph with vertices $V$. Let $W$ be its real-valued, non-negative, $|V|\\times|V|$ adjacency/affinity matrix. Let $L = \\mathrm{diag}(W\\mathbf1)-W$ be the (unnormalized) graph Laplacian.\n\nLet $P$ be a partition of $V$. $|P|$ is the number of parts in $P$. For convenience, $P$ may be expressed as a binary $|V|\\times|P|$ matrix $Y$, with 1s indicating membership. ($P$ and $Y$ aren't directly observed; our goal is to approximate them.)\n\nLet $G_{[ij]}$ be the subgraph of $G$ containing just the vertices contained in two parts of $P$ --- $P_i$ and $P_j$ --- and just the edges between those vertices. Let $W_{[ij]}$ be the submatrix of $W$ that is the affinity matrix of $G_{[ij]}$. Let $L_{[ij]}$ be the graph Laplacian of $G_{[ij]}$. Let $Y_{[ij]}$ be the submatrix composed of the $i^\\text{th}$ and $j^\\text{th}$ columns of $Y$.\n\nLet $z_{[ij]} = \\arg \\min_x x^T L_{[ij]}x$, where $x$ is a vector with $x \\perp \\mathbf 1$ and $x^Tx = 1$. The minimizer $z_{[ij]}$ is then the eigenvector of $L_{[ij]}$ corresponding to the smallest positive eigenvalue of $L_{[ij]}$. Suppose for all $i,j$, $z_{[ij]}$ is \"good\" at recovering parts $P_i$ and $P_j$, in the following sense: …",
+  "lean": "theorem main : ∀ ε : ℝ, 0 ≤ ε → ¬ (∀ (V : Type) [Fintype V] [DecidableEq V] (k m : ℕ),\n    ∃ recover : (V → V → ℝ) → V → V → Bool,\n      ∀ (W : V → V → ℝ) (e : Fin k × Fin m ≃ V),\n        (∀ u v, 0 ≤ W u v ∧ W u v = W v u) → pairwiseGood ε W e →\n        81 * errors e (recover (lap W)) < (Fintype.card V)^2)",
+  "solution": {
+    "problem_id": "mo-133561",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206424",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:24:03.134761+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:32:47Z"
+}

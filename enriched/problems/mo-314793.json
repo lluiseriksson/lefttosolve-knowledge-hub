@@ -1,0 +1,36 @@
+{
+  "id": "mo-314793",
+  "title": "Random walk and comparing sums of Exponential random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314793",
+  "module": "OMAStatements.S_mo_314793",
+  "file": "statements/mo-314793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma$ be the time a nearest neighbor random walk started at 1 that has probability $p>1/2$ of moving left reaches $0$. Let $\\sigma'$ be an independent copy of $\\sigma$. Let $(X_k)_1^\\infty$ be iid unit Exponential random variables, and let $(Y_k)_1^\\infty$ be iid Exponentials with mean $v$ (i.e. $P(Y_1 \\geq t) = e^{-t/v}$). \n\nWe are interested in if there is a closed form in terms of $p$ and $v$ for the probability\n$$P \\left( \\sum_1^\\sigma X_k < \\sum_1^{\\sigma '} Y_k \\right).$$\n\nConditioning on the value of either sum gives a messy expression that isn't obvious how to simplify. \n\nA reformulation of the problem is to think of this as a race to reach 0 by two continuous time random walks with rates $1$ and $1/v$. Using the memoryless property, the probability the rate-1 walk advances at a jump time is $q=v/(1+v)$. Otherwise the rate-$1/v$ walk advances. Let $Z(r,q)$ be the number of successes before $r$ failures occur in iid trials with success probability $q$ (i.e. negative binomial). If we think of the rate-$1$ walk advancing as a success, we can rewrite the above probability as \n$$P( Z(\\sigma,q) > \\sigma').$$\nCondition on the values of $\\sigma$ and $\\sigma'$ and use the …",
+  "lean": "theorem main : ∀ p v : ℝ, 1 / 2 < p → p ≤ 1 → 0 < v →\n    winProbability p v = closedForm p v",
+  "solution": {
+    "problem_id": "mo-314793",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207359",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:24:06.601732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:32:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-498889",
+  "title": "A general context for pasting lemmas (e.g. pullbacks, comma objects, etc.)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/498889",
+  "module": "OMAStatements.S_mo_498889",
+  "file": "statements/mo-498889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An elementary but useful fact when dealing with pullbacks is the so-called pasting law, which states that, given a diagram as follows in an arbitrary category, assuming the rightmost square is a pullback, then the leftmost square is a pullback if and only if the outer rectangle is a pullback.\n\nSimilarly, given a diagram as follows in an arbitrary 2-category, assuming the rightmost square is a comma object, then the leftmost square is a pullback if and only if the outer rectangle is a comma object.\n\nThis phenomenon appears in many guises in category theory (e.g. lax/pseudo/bi-pullbacks satisfy a similar pasting law, and see Lemma 6.4 of Relative monadicity for an example involving different shapes than squares).\n\nIn practice, proving these kinds of pasting laws is straightforward (just unwind the universal property of the rightmost limit) but tedious.\n\nQuestion. Is there a general result from which these kinds of pasting laws follow? (I would be satisfied with an answer purely for categories, though an answer for 2-categories would be even better.)\n\nI have in mind a formulation of such a result, so I am primarily wondering whether this has been considered anywhere in the literature …",
+  "lean": "theorem main :     (∀ (E B : Type*) [Category E] [Category B] (p : E ⥤ B)\n      (a b c : E) (f : a ⟶ b) (g : b ⟶ c),\n      IsStronglyCartesian p (p.map g) g →\n      (IsStronglyCartesian p (p.map f) f ↔\n       IsStronglyCartesian p (p.map (f ≫ g)) (f ≫ g))) ∧\n    (∀ (C : Type*) [Category C] (a b : Arrow C) (f : a ⟶ b),\n      IsStronglyCartesian Arrow.rightFunc f.right f ↔\n        IsPullback f.left a.hom b.hom f.right)",
+  "solution": {
+    "problem_id": "mo-498889",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207096",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:30.453543+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-241776",
+  "title": "Enumerating group actions with constrained images, up to symmetries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/241776",
+  "module": "OMAStatements.S_mo_241776",
+  "file": "statements/mo-241776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following combinatorial problem:\n\nLet $G$ be a finite group, and $X = \\sqcup_{i\\in I} X_i$ be a finite set.\nSuppose that for each $g\\in G$ and $i\\in I$ we have sets $Y_{g,i} \\subset X$, which are each unions of some of the $X_i$.\n\nDefine a constrained action $\\rho$ of $G$ on $X$ to be an action $\\rho: G \\to \\operatorname{Aut}(X)$ such that $\\rho(g)(x) \\in Y_{g,i}$ for every $g \\in G$ and $x \\in X_i$.\n\nThe permutations $\\prod_i S_{X_i}$ act on such constrained actions: if $\\pi \\in \\prod_i S_{X_i}$, then with $\\rho^{\\pi}(g)(x) = \\pi^{-1} \\rho(g)(\\pi x)$, we see that $\\rho^{\\pi}$ is again a constrained action.\n\nFind representatives of each $\\prod_i S_{X_i}$ orbit of constrained actions.\n\nI can think of a number of approaches to this; so far they are either too dumb to work in the actual instances of this problem I care about, or too complicated for me to want to implement yet.\n\nDoes anyone know an off-the-shelf (e.g. implemented in an existing CAS) algorithm for this problem?",
+  "lean": "theorem main : ∀ (G X I J : Type) [Group G] [Fintype G] [Fintype X] [Fintype J] [DecidableEq J] [DecidableEq X]\n    (gens : J → G) (words : G → List J) (_hw : ∀ g, wordValue gens (words g) = g)\n    (color : X → I) (allowed : G → I → I → Prop),\n    let out := representatives gens words color allowed\n    (∀ t ∈ out, ∃ ρ : G →* Equiv.Perm X, (⇑ρ : Table G X) = t ∧ permitted color allowed t) ∧\n    out.Pairwise (fun t u => ¬ same color t u) ∧\n    ∀ ρ : G →* Equiv.Perm X, permitted color allowed ρ →\n      ∃ t ∈ out, same color ρ t",
+  "solution": {
+    "problem_id": "mo-241776",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207074",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:29.898044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:10Z"
+}

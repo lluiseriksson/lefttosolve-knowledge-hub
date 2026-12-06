@@ -1,0 +1,36 @@
+{
+  "id": "mo-294597",
+  "title": "Why c.p.c order zero maps induce morphism between cuntz semigroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294597",
+  "module": "OMAStatements.S_mo_294597",
+  "file": "statements/mo-294597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Maybe a naive question:\n\nRight now I am reading the paper ``Completely positive maps of order zero'' written by Wilhelm Winter and Joachim Zacharias. I do not quite understand the last corollary when they proved the induced map between Cuntz semigroups of a c.p.c order zero map between algebras preserves addition. Why we need the map is order zero?\n\nTo be simple, suppose that $A, B$ are $C^*$-algebras. Let $a,b\\in A_+$ and $\\varphi: A\\rightarrow B$ be a c.p.c order zero map. They claim that if $a,b\\in A$ are orthogonal, then so are $\\varphi(a), \\varphi(b)\\in B$, whence \n$$\\varphi(a\\oplus b)=\\varphi(a)\\oplus \\varphi(b)$$.\n\nThe first $\\varphi$ is interpreted to be the amplification of $\\varphi$, i.e. $\\varphi\\otimes id_{M_2}$ I believe. However, I guess that the equation above hold for every c.p.c map. Because $a\\oplus b= a\\otimes e_{11}+b\\otimes e_{22}$ and $\\varphi\\otimes id_{M_2}(a\\otimes e_{11}+b\\otimes e_{22})= \\varphi(a)\\otimes e_{11}+ \\varphi(b)\\otimes e_{22}=\\varphi(a)\\oplus \\varphi(b)$.\n\nI believe I must miss something. But I cannot find where I was wrong.\n\nThank you for all helps!",
+  "lean": "theorem main :\n    (∀ (A B : Type*) [CStarAlgebra A] [CStarAlgebra B] [PartialOrder A] [PartialOrder B]\n      [StarOrderedRing A] [StarOrderedRing B] (φ : A →CP B),\n      (∀ (m n : ℕ) (X : Matrix (Fin m) (Fin m) A) (Y : Matrix (Fin n) (Fin n) A),\n        (Matrix.fromBlocks X 0 0 Y).map φ = Matrix.fromBlocks (X.map φ) 0 0 (Y.map φ)) ∧\n      (PreservesOrthogonality φ →\n        ∀ a b : A, 0 ≤ a → 0 ≤ b → a * b = 0 →\n          ∃ R : Matrix (Fin 1) (Fin 2) B,\n            R * Rᴴ = !![φ (a + b)] ∧\n            Rᴴ * R = !![φ a, 0; 0, φ b])) ∧\n    ∃ φ : (ℂ × ℂ) →CP ℂ, (∀ x, ‖φ x‖ ≤ ‖x‖) ∧ ¬ PreservesOrthogonality φ",
+  "solution": {
+    "problem_id": "mo-294597",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206466",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:26.489231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:32:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-318806",
+  "title": "Are there any continuous-time stochastic processes in which transition probabilities are discontinuous functions over time?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/318806",
+  "module": "OMAStatements.S_mo_318806",
+  "file": "statements/mo-318806.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-318806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In stochastic processes, like homogeneous Markov processes, Poisson processes, Queueing systems etc., the functions that represent (transition) probabilities are continuous over time. This is also very convenient mathematically, since it allows further useful analysis to be done, such as transition rates in Markov processes.\n\nI recently read a paper ( https://arxiv.org/abs/1811.07401 ) where a stochastic process is described, with probabilities being discontinuous at an infinite (!!) number of points. According to the paper, it shows the problematic nature of a certain class of algorithms with which the process is associated. \n\nAre there any continuous-time stochastic processes with discontinuous transition probabilities or is it fundamentally incompatible with mathematical/physical reality?? I would like an answer for stochastic processes describing real phenomena/systems, not for theoretically/artificially constructed processes.",
+  "lean": "theorem main :\n    ∃ P : ℝ → ℝ → Bool → Bool → ℝ,\n      (∀ s t, s ≤ t → ∀ i j, 0 ≤ P s t i j) ∧\n      (∀ s t, s ≤ t → ∀ i, ∑ j : Bool, P s t i j = 1) ∧\n      (∀ t i j, P t t i j = if i = j then 1 else 0) ∧\n      (∀ s u t, s ≤ u → u ≤ t → ∀ i j,\n        P s t i j = ∑ k : Bool, P s u i k * P u t k j) ∧\n      ¬ ContinuousAt (fun t => P 0 t false true) 1",
+  "solution": {
+    "problem_id": "mo-318806",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207069",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:29.856669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:02Z"
+}

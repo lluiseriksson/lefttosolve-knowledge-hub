@@ -1,0 +1,37 @@
+{
+  "id": "mo-391773",
+  "title": "Base change to algebraic closure commutes with quotient of polynomial ring by maximal ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/391773",
+  "module": "OMAStatements.S_mo_391773",
+  "file": "statements/mo-391773.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391773.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, $R:=k[x_1, \\cdots , x_n]$ and $\\mathfrak m$ be a maximal ideal such that $R/\\mathfrak m$ is a finite separable field extension of $k$. Consider the algebraic closure $\\overline k$ of $k$ and let $\\mathfrak m_1, \\dots , \\mathfrak m_r$ be the maximal ideals of the ring $$\\overline R :=\\overline k \\otimes_k R = \\overline k[x_1, \\cdots , x_n]$$ lying over $\\mathfrak m$.\n\nIn an article I have been reading, the following isomorphism is used:\n$$\\overline k \\otimes_k R/\\mathfrak m \\cong \\overline R \\big/ \\bigcap_{1 \\leq j \\leq r} \\mathfrak m_j$$\n\nSince I have not been able to find any reference for this, I have trying to justify the same myself:\n\nIn the forward direction, I could make the usual map work, namely, the one sending each element $$(\\alpha, f + \\mathfrak m) \\in \\overline k \\times R/\\mathfrak m \\text{ (for }f \\in R\\text{) }\\hspace{2mm}\\text{ to }\\hspace{2mm} \\alpha f+ \\bigcap_{i=1}^r \\mathfrak m_i \\in R \\big/ \\bigcap_{1 \\leq j \\leq r} \\mathfrak m_j.$$\nIndeed it turns out to be well-defined since each $\\mathfrak m_i$ lies over $\\mathfrak m$ and $k$-bilinearity is checked easily, whereupon the universal property of the tensor product applies.\n\nHowever it is …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] (n : ℕ) (m : Ideal (Poly k n)) [m.IsMaximal]\n    [FiniteDimensional k (Poly k n ⧸ m)] [Algebra.IsSeparable k (Poly k n ⧸ m)],\n    ∃ e : AlgebraicClosure k ⊗[k] (Poly k n ⧸ m) ≃ₐ[AlgebraicClosure k]\n        (BasePoly k n ⧸ overIdeal k n m),\n      ∀ (a : AlgebraicClosure k) (f : Poly k n),\n        e (a ⊗ₜ[k] Ideal.Quotient.mk m f) = Ideal.Quotient.mk _ (a ⊗ₜ[k] f)",
+  "solution": {
+    "problem_id": "mo-391773",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207398",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:24:06.472466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:32:54Z"
+}

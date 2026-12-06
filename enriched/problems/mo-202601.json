@@ -1,0 +1,37 @@
+{
+  "id": "mo-202601",
+  "title": "Groups acting on complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/202601",
+  "module": "OMAStatements.S_mo_202601",
+  "file": "statements/mo-202601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group. We define a $G$-simplicial complex $\\mathcal{A}(G)$ with set of vertices $G^*:=G-\\{e\\}$ and the simplices are the abelian subsets of $G^*$. The groupe $G$ act simplicially on $\\mathcal{A}(G)$, the action on vertices is given by : $g.s=gsg^{-1}$. The simpicial complex $\\mathcal{A}(G)$ is called the Abel complex of $G$.\n\nMy question is : for which conditions on $G$, the simplicial complex $\\mathcal{A}(G)$ is connected ???\n\n$\\textbf{Examples:}$\n\n1) If the center $Z(G)$ is not trivial, then the simplicial complex $\\mathcal{A}(G)$ is a cone, because every vertex $s$ of $\\mathcal{A}(G)$ is connected to a fixed vertex $s_{0}\\in Z(G)-\\{e\\}$. In particular, if $G$ is abelian, then $\\mathcal{A}(G)$ is a cone.\n\n2) If the groupe $G=H\\times K$ is the direct product of two finite groups, then $\\mathcal{A}(G)$ is connected. \n\n3) $\\mathcal{A}(S_{9})$ is connected but $\\mathcal{A}(S_{n})$ is not connected for $n\\leqslant8$.\n\n$\\textbf{Remarks:}$\n\n1) The connectedness of $\\mathcal{A}(G)$ is equivalent to the connectedness of another simplicial complex. Indeed, for every proper abelian subgroup $H$ of $G$, we denote $\\mathcal{A}(H)$ the Abel complex of $H$. It's clear that …",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G] (z : G), z ≠ 1 → z ∈ Subgroup.center G → (commGraph G).Connected) ∧\n    (∀ (H K : Type) [Group H] [Group K] [Nontrivial H] [Nontrivial K],\n      (commGraph (H × K)).Connected)",
+  "solution": {
+    "problem_id": "mo-202601",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207297",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:33.178381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:06Z"
+}

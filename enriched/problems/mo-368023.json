@@ -1,0 +1,36 @@
+{
+  "id": "mo-368023",
+  "title": "Alternating $n$-homomorphism on abelian group is skew of $n$-cocycle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368023",
+  "module": "OMAStatements.S_mo_368023",
+  "file": "statements/mo-368023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finitely generated abelian group. Let $c$ be a 2-cocycle on $A$, where $A$ acts trivially on $\\mathbb{C}^\\times$. It is well-known that the skew-map\n$$ c(a_1,a_2) \\longmapsto \\frac{c(a_1,a_2)}{c(a_2,a_1)}$$\ninduces a surjective homomorphism $H^2(A,\\mathbb{C}^\\times) \\to \\bigwedge^2(A,\\mathbb{C}^\\times)$, where $\\bigwedge^2(A,\\mathbb{C}^\\times)$ is the group of alternating bihomomorphisms on $G$. If I remember correctly, this is even an isomorphism, but I couldn't find the statement anymore.\n\nNow, let $d \\in Z^3(A,\\mathbb{C}^\\times)$ be a 3-cocycle on $A$. We can now define a higher skew-map\n$$d(a_1,a_2,a_3) \\longmapsto \\prod_{\\sigma \\in S_3} d(a_{\\sigma(1)},a_{\\sigma(2)},a_{\\sigma(3)})^{\\operatorname{sgn}(\\sigma)}.$$\nAgain, this induces a homomorphism $H^3(A,\\mathbb{C}^\\times) \\to \\bigwedge^3(A,\\mathbb{C}^\\times)$, where $\\bigwedge^3(A,\\mathbb{C}^\\times)$ is now the group of alternating trihomomorphisms. By alternating trihomomorphisms I mean homomorphisms $t:A \\otimes A \\otimes A \\to \\mathbb{C}^\\times$, s.t. $t(a,a,b)=1=t(a,b,b)$ for all $a,b \\in A$. I didn't check, but I believe this is possible for higher $n$-cocycles as well with the obvious definition of a higher …",
+  "lean": "theorem main : ∃ d : ZMod 2 → ZMod 2 → ZMod 2 → ℂˣ,\n    (∀ a b c x : ZMod 2,\n      d b c x * (d (a + b) c x)⁻¹ * d a (b + c) x * (d a b (c + x))⁻¹ * d a b c = 1) ∧\n    (∀ a b c : ZMod 2,\n      d a b c * (d a c b)⁻¹ * d b c a * (d b a c)⁻¹ * d c a b * (d c b a)⁻¹ = 1) ∧\n    ¬ ∃ e : ZMod 2 → ZMod 2 → ℂˣ, ∀ a b c : ZMod 2,\n      d a b c = e b c * (e (a + b) c)⁻¹ * e a (b + c) * (e a b)⁻¹",
+  "solution": {
+    "problem_id": "mo-368023",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207294",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:30.436466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:09Z"
+}

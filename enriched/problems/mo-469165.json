@@ -1,0 +1,36 @@
+{
+  "id": "mo-469165",
+  "title": "Maximal sum of a function defined on 2-dimensional grid if the sum is bounded on product sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/469165",
+  "module": "OMAStatements.S_mo_469165",
+  "file": "statements/mo-469165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclosure: I have asked this question on MSE (https://math.stackexchange.com/questions/4895621/maximal-sum-of-a-function-such-that-the-sum-is-bounded-on-product-sets) but received no comments in a week. If you know a better suited tag please let me know and I will attach it to the question.\n\nThe formal problem is listed below (copied from MSE):\n\nLet $n \\in \\mathbb{N}$ and $f: [n] \\times [n] \\to \\mathbb{R}$ such that\n\n• $\\sum_{x,y \\in [n]} f(x,y) = 0$, and\n\n• $\\left|\\sum_{x \\in S, y \\in S'} f(x,y) \\right|\\le 1$ for all $S,S' \\subseteq [n]$.\n\nWhat is the maximum value the expression $$ \\sum_{(x,y) \\in T} f(x,y) $$\ncan take for an arbitrary subset $T\\subseteq [n]\\times [n]$?\n\nMy intuition is that the optimal $T$ likely diagonal since it is far from product sets. For $n=1$ the answer is trivially $0$. For $n=2$, it is also easy to see that the answer is $2$, achieved by the function $$ f(x,y) = \\begin{cases} 1, x=y \\\\ -1, x \\ne y \\end{cases}. $$\nand $T = \\{(0,0),(1,1)\\}$. I also see that the answer is monotone in $n$. The example does not seem to generalize to $n>2$ in a trivial way, and I wasn't able to find good references for this problem. A non-trivial upper-bound would also be …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (f : Fin n → Fin n → ℝ), admissible f →\n      ∀ T : Finset (Fin n × Fin n), (∑ p ∈ T, f p.1 p.2) ≤ n) ∧\n    (∃ (f : Fin 4 → Fin 4 → ℝ) (T : Finset (Fin 4 × Fin 4)),\n      admissible f ∧ (∑ p ∈ T, f p.1 p.2) = 4) ∧\n    (∀ f : Fin 4 → Fin 4 → ℝ, admissible f → (∑ i, f i i) ≤ 3)",
+  "solution": {
+    "problem_id": "mo-469165",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207314",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:28.681644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:33:11Z"
+}

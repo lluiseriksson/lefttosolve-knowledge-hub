@@ -1,0 +1,36 @@
+{
+  "id": "mo-278928",
+  "title": "Need to show bounded behavior of a particular Fourier transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278928",
+  "module": "OMAStatements.S_mo_278928",
+  "file": "statements/mo-278928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First let me be briefly state the relevant information to my problem:\n\n• $\\beta(s) \\in C_0^{\\infty}([-1,1])$, and $\\beta \\equiv 1$ around $s=0$. The $\\beta$ I'm using is an even function, but it doesn't have to be.\n\n• Let $b(s) = (1-\\beta(s))/s$, so $b\\in C^{\\infty}$. Moreover, $b$ is odd if $\\beta$ is even.\n\n• Obviously $b(s) \\in L^2(\\mathbb{R})$ --- and so $\\hat{b}(\\sigma)$ exists --- but $b\\notin \\mathcal{S}(\\mathbb{R})$, so $\\hat{b}\\notin \\mathcal{S}(\\mathbb{R})$.\n\n• In the following, we take $T\\gg1$.\n\nI am studying the behavior of the following integral:\n$$\nF_T(\\tau) = \\int_{-\\infty}^{\\infty}\\sum \\mp b(s)e^{-isT(\\tau\\pm1/2)}\\,ds = \\hat{b}(sT(\\tau-1/2))-\\hat{b}(sT(\\tau+1/2)).\n$$\n\n In particular:\n\n • I am looking to show that $F_T$ is bounded on all of $\\mathbb{R}$\n\n • And to analyze any dependence these bounds might have on $T$\n\nWithout going into too much of the background for the problem, I am able to show that for any $\\tau\\neq\\pm 1/2$ we have the following bound:\n$$\n|F_T(\\tau)| \\lesssim \\sum T^{-1}|\\tau\\pm1/2|^{-1}.\n$$\nHence, for any fixed $\\epsilon>0$ we can take $T$ large enough so that $F_T \\to 0$ uniformly on $\\mathbb{R}\\setminus\\left\\{ \\left( …",
+  "lean": "theorem main : ∀ β : ℝ → ℝ, ContDiff ℝ ∞ β →\n    (∀ s ∉ Icc (-1 : ℝ) 1, β s = 0) →\n    (∃ δ > 0, ∀ s : ℝ, |s| < δ → β s = 1) →\n    ∃ (hb : MemLp (cutoffReciprocal β) 2 (volume : Measure ℝ))\n      (g : ℝ → ℂ) (C : ℝ),\n      ((𝓕 (hb.toLp (cutoffReciprocal β)) : Lp ℂ 2 (volume : Measure ℝ)) : ℝ → ℂ)\n        =ᵐ[volume] g ∧\n      ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ T ≥ T₀, ∀ τ : ℝ,\n        ‖g (T * (τ - 1 / 2) / (2 * Real.pi)) -\n          g (T * (τ + 1 / 2) / (2 * Real.pi))‖ ≤ C",
+  "solution": {
+    "problem_id": "mo-278928",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207350",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:24:05.155027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T11:32:55Z"
+}
