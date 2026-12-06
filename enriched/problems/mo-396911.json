@@ -1,0 +1,36 @@
+{
+  "id": "mo-396911",
+  "title": "Concentration of the norm of subGaussian random vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396911",
+  "module": "OMAStatements.S_mo_396911",
+  "file": "statements/mo-396911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I will use the same notation and definitions in High Dimensional Probability, by Roman Vershynin.\n\nI have a sub-Gaussian vector $y$, in $\\mathbb{R}^n$ and sub-Gaussian norm $C$ non dependent on $n$. I also assume that $y$ respects the concentration of the norm property, which I define as\n\n$\\frac{1}{\\sqrt n} (|y|^2 - \\mathbb{E}|y|^2)$ is a sub-exponential random variable with sub-exponential norm $C'$ non dependent on $n$, where $|\\cdot|$ is the Euclidean norm;\n\n(note that this property holds, for example, for standard Gaussian vectors).\n\nThe question is the following: does such a vector respect also the following property?\n\n$\\sum_i s_i \\,(y_i^2 - \\mathbb{E}y_i^2)$ is a sub-exponential random variable with sub-exponential norm $C''$ non dependent on $n$, where $|s| = 1$, and $s_i \\geq 0 \\; \\forall i$.\n\nNote that we are not assuming the independence of the entries of $y$, and that both sub-Gaussianity and concentration of the norm are necessary properties for the thesis to hold. In particular, here is an example of a sub-Gaussian vector that does not respect the concentration of the norm property:\n\n$v = Z g$, where $g$ is a standard Gaussian vector, and $Z$ is a scalar random …",
+  "lean": "theorem main :\n    ∀ K : ℝ, 0 < K →\n      ∃ m : ℕ, 0 < m ∧\n      ∃ (y : Bool → (Fin m → Bool) → Bool × Fin m → ℝ)\n        (w : Bool × Fin m → ℝ),\n        (∀ i, 0 ≤ w i) ∧ (∑ i, (w i)^2) = 1 ∧\n        (∀ i, mean (fun b s => y b s i) = 0) ∧\n        (∀ b s, (∑ i, (y b s i)^2) = (m : ℝ)) ∧\n        (∀ v : Bool × Fin m → ℝ, ∀ t : ℝ,\n          mean (fun b s => Real.exp (t * ∑ i, v i * y b s i)) ≤\n            Real.exp (t^2 * (∑ i, (v i)^2) / 2)) ∧\n        2 < mean (fun b s =>\n          Real.exp (|∑ i, w i * ((y b s i)^2 - mean (fun b' s' => (y b' s' i)^2))| / K))",
+  "solution": {
+    "problem_id": "mo-396911",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205293",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:07:50.860402+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:29Z"
+}

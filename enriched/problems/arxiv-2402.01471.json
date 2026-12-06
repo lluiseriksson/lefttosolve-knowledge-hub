@@ -1,0 +1,123 @@
+{
+  "id": "arxiv-2402.01471",
+  "title": "Restricted sumsets in $\\mathbb{Z}$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2402.01471",
+  "module": "OMAStatements.S_arxiv_2402_01471",
+  "file": "statements/arxiv-2402.01471.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.01471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "That is, Freiman-Lev conjecture is still open for the case $a_{k-1}\\geqslant 2k-2$ and $a_{k-2}\\geq 2k-4$.\n\nLet $k\\geqslant 3$ and let $A=\\{0=a_{0}<a_{1}<\\cdots<a_{k-1}\\}$ with $\\gcd(A)=1$. Freiman-Lev conjecture [V.F. Lev, Restricted set addition in groups, I. The classical setting, J. London Math. Soc. 62(2000), 27-40] is a well-known conjecture which related to restricted sumsets. Up to now, Freiman-Lev conjecture is open for all $a_{k-1}\\geqslant 2k-2$. In this paper, we prove the Freiman-Lev conjecture is true for $a_{k-1}\\geqslant 2k-2$ and $a_{k-2}<2k-4$. That is, Freiman-Lev conjecture is still open for the case $a_{k-1}\\geqslant 2k-2$ and $a_{k-2}\\geq 2k-4$.",
+  "lean": "theorem main : ∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A →\n    (∀ a ∈ A, a ≤ l) → A.gcd id = 1 →\n    (l + 5 ≤ 2 * A.card → l + A.card - 2 ≤ (restrictedSumset A).card) ∧\n    (2 * A.card ≤ l + 4 → 3 * A.card - 7 ≤ (restrictedSumset A).card)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "arxiv-2402.01471.R2.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) → A.gcd id = 1 →\n    2 * A.card ≤ l + 2 → (∀ a ∈ A, a ≠ l → a + 4 < 2 * A.card) →\n      3 * A.card - 7 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card"
+    },
+    {
+      "id": "arxiv-2402.01471.R2.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "((∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → A.card ≤ l → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n        A.gcd id = 1 → l + 5 ≤ 2 * A.card → l + A.card - 2 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card) ∧\n      (∀ (A : Finset ℕ) (l : ℕ), 7 < A"
+    },
+    {
+      "id": "arxiv-2402.01471.R2.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "((∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → A.card ≤ l → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n        A.gcd id = 1 → l + 5 ≤ 2 * A.card → l + A.card - 2 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card) ∧\n      (∀ (A : Finset ℕ) (l : ℕ), 7 < A"
+    },
+    {
+      "id": "arxiv-2402.01471.R2.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "((∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → A.card ≤ l → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n        A.gcd id = 1 → l + 5 ≤ 2 * A.card → l + A.card - 2 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card) ∧\n      (∀ (A : Finset ℕ) (l : ℕ), 7 < A"
+    },
+    {
+      "id": "arxiv-2402.01471.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) → A.gcd id = 1 →\n    (l + 4 = 2 * A.card ∨ l + 3 = 2 * A.card) → 3 * A.card - 7 ≤ (restrictedSumset A).card"
+    },
+    {
+      "id": "arxiv-2402.01471.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ (A : Finset ℕ) (l : ℕ), 3 ≤ A.card → A.card ≤ 7 → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n      (l + 4 = 2 * A.card ∨ l + 3 = 2 * A.card) →\n      3 * A.card - 7 ≤ (restrictedSumset A).card ∨ A = {0, 1, 4, 5, 6, 9, 10} ∨ A = {0, 2, 3, 5, 7, 8,"
+    },
+    {
+      "id": "arxiv-2402.01471.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ (A : Finset ℕ) (l : ℕ), 3 ≤ A.card → A.card ≤ 7 → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n      (l + 4 = 2 * A.card ∨ l + 3 = 2 * A.card) →\n      3 * A.card - 7 ≤ (restrictedSumset A).card ∨ A = {0, 1, 4, 5, 6, 9, 10} ∨ A = {0, 2, 3, 5, 7, 8,"
+    },
+    {
+      "id": "arxiv-2402.01471.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) → A.gcd id = 1 →\n    (l + 4 = 2 * A.card ∨ l + 3 = 2 * A.card) → 3 * A.card - 7 ≤ (restrictedSumset A).card) →\n  (∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A "
+    },
+    {
+      "id": "arxiv-2402.01471.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → A.card ≤ l → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n    A.gcd id = 1 → l + 5 ≤ 2 * A.card →\n      l + A.card - 2 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card"
+    },
+    {
+      "id": "arxiv-2402.01471.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n    A.gcd id = 1 → 2 * A.card ≤ l + 4 → l + 3 ≤ 2 * A.card →\n      3 * A.card - 7 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card"
+    },
+    {
+      "id": "arxiv-2402.01471.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n    A.gcd id = 1 → 2 * A.card ≤ l + 2 → (∀ a ∈ A, a ≠ l → a + 4 < 2 * A.card) →\n      3 * A.card - 7 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card"
+    },
+    {
+      "id": "arxiv-2402.01471.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (A : Finset ℕ) (l : ℕ), 7 < A.card → 0 ∈ A → l ∈ A → (∀ a ∈ A, a ≤ l) →\n    A.gcd id = 1 → 2 * A.card ≤ l + 2 → (∃ a ∈ A, a ≠ l ∧ 2 * A.card ≤ a + 4) →\n      3 * A.card - 7 ≤ (OMA.S_arxiv_2402_01471.restrictedSumset A).card"
+    }
+  ],
+  "enriched_utc": "2026-12-06T08:18:08Z"
+}

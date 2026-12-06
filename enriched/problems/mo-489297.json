@@ -1,0 +1,37 @@
+{
+  "id": "mo-489297",
+  "title": "Lattices of Voronoi's first kind in differential geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489297",
+  "module": "OMAStatements.S_mo_489297",
+  "file": "statements/mo-489297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An $n$-dimensional Euclidean lattice $L$ is called of $\\textbf{Voronoi's first kind}$ if it satisfies the $\\textbf{obtuse superbasis}$ condition: There exist $x_0, \\dots, x_n \\in L$ such that\n\n$1) x_1, \\dots, x_n$ is a basis of $L$\n\n$2) x_i \\cdot x_j \\leq 0$, unless $i=j$\n\n$3) \\sum_{i=0}^n x_i = 0$\n\nNow I am reading this paper: The spine which was no spine.\n\nThe main result is the following: It uses the identification of the space $S_n ‎ =  SO_n(\\mathbb{R})$\\ $SL_n(\\mathbb{R})$ of (equivalence classes of) full-rank $n$-dimensional volume $1$ lattices up to rotation with the Teichmüller space $T_n$ of flat metrics of unit volume on the torus $\\mathbb{T}^n = \\mathbb{R}^n/\\mathbb{Z}^n$.\n\nMoreover, it identifies:\n\na)The $\\textbf{systole} \\operatorname{syst}(\\rho)$ of a point $\\rho \\in T_n$, which is the length of the shortest homotopically essential geodesic in the flat torus $(\\mathbb{T}^n, \\rho)$, with the function $f:S_n \\to (0, \\infty), f(A) = \\min_{v \\in \\mathbb{Z}^n, v\\neq 0}|Av|$ which gives the length of the shortest vector in $A$.\n\nb)The set $S(\\rho)$ of homotopy classes of geodesics in $(\\mathbb{T}^n, \\rho)$ with length $\\operatorname{syst}(\\rho)$ with the set of shortest …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (A : Module.Basis (Fin n) ℝ (E n)),\n  (∃ b : Module.Basis (Fin n) ℤ (H n), let v := fun i => period A (b i); (∀ i j, i ≠ j → inner ℝ (v i) (v j) ≤ 0) ∧ (∀ i, inner ℝ (v i) (-(∑ j, v j)) ≤ 0)) ↔\n  (∃ b : Module.Basis (Fin n) ℤ (H n), let s := lengthMark A; let d := fun i j => s (b i + b j)^2 - s (b i)^2 - s (b j)^2; (∀ i j, i ≠ j → d i j ≤ 0) ∧ (∀ i, 0 ≤ ∑ j, d i j))",
+  "solution": {
+    "problem_id": "mo-489297",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-489297.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:08.315287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-217873",
+  "title": "Which Topological Spaces are Powers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/217873",
+  "module": "OMAStatements.S_mo_217873",
+  "file": "statements/mo-217873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a topological space $X$ and closed subspace $Y \\subset X$, it may be the case that $X$ is a power of $Y$. That means $\\displaystyle X = \\prod_{i < \\kappa} Y_i$ for some cardinal $\\kappa$ where each $Y_i \\cong Y$. Are there any internal conditions on how $Y$ sits inside $X$ that guarantees it is a factor? Has any research been carried out as to when factors exist -- In other words, which spaces are products? \n\nThe only result of this type I know relates to continua. Since the product of two arbitrary continua is always aposyndetic, we can guarantee that any non-aposyndetic continuum does not have a factor. This relies heavily on connectedness though.",
+  "lean": "theorem main : ∀ {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n    (Y : Set X), IsClosed Y → ∀ (I : Type*)\n    (r : I → X → Y), (∀ i, Continuous (r i)) →\n    (∀ i (y : Y), r i y = y) →\n    (∀ x z, (∀ i, r i x = r i z) → x = z) →\n    (∀ (s : Finset I) (v : I → Y), ∃ x, ∀ i ∈ s, r i x = v i) →\n    Nonempty (X ≃ₜ (I → Y))",
+  "solution": {
+    "problem_id": "mo-217873",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205328",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:07:51.209426+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:39Z"
+}

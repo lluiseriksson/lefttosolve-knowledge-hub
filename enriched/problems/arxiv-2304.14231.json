@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.14231",
+  "title": "On $d$-dimensional nowhere-zero $r$-flows on a graph",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2304.14231",
+  "module": "OMAStatements.S_arxiv_2304_14231",
+  "file": "statements/arxiv-2304.14231.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.14231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We leave that as a relevant open problem which represents an analogous of the $5$-flow Conjecture in the $2$-dimensional case (i.e. complex case).\n\nA $d$-dimensional nowhere-zero $r$-flow on a graph $G$, an $(r,d)$-NZF from now on, is a flow where the value on each edge is an element of $\\mathbb{R}^d$ whose (Euclidean) norm lies in the interval $[1,r-1]$. Such a notion is a natural generalization of the well-known concept of circular nowhere-zero $r$-flow (i.e.\\ $d=1$). For every bridgeless graph $G$, the $5$-flow Conjecture claims that $φ_1(G)\\leq 5$, while a conjecture by Jain suggests that $φ_d(G)=1$, for all $d \\geq 3$. Here, we address the problem of finding a possible upper-bound also for the remaining case $d=2$. We show that, for all bridgeless graphs, $φ_2(G) \\le 1 + \\sqrt{5}$ and that the oriented $5$-cycle double cover Conjecture implies $φ_2(G)\\leq τ^2$, where $τ$ is the Golden Ratio. Moreover, we propose a geometric method to describe an $(r,2)$-NZF of a cubic graph in a compact way, and we apply it in some instances. Our results and some computational evidence suggest that $τ^2$ could be a promising upper bound for the parameter $φ_2(G)$ for an arbitrary bridgeless graph $G$. We leave that as a relevant open problem which represents an analogous of the $5$-flow Conjecture in the $2$-dimensional case (i.e. complex case).",
+  "lean": "theorem main : ∀ {V E : Type} [DecidableEq V] [Fintype E]\n    (tail head : E → V) (k : ℕ), (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5) →\n    ∀ positive negative : E → Fin k,\n      (∀ e, positive e ≠ negative e) →\n      (∀ i : Fin k, Circulation tail head (fun e =>\n        (if positive e = i then 1 else 0) - (if negative e = i then 1 else 0))) →\n      ∃ fx fy : E → ℝ, Circulation tail head fx ∧ Circulation tail head fy ∧\n        ∀ e, 1 ≤ √(fx e ^ 2 + fy e ^ 2) ∧ √(fx e ^ 2 + fy e ^ 2) ≤ flowBound k",
+  "solution": {
+    "problem_id": "arxiv-2304.14231",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88098",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-06T06:05:39.500026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.11832",
+  "title": "Supercritical Liouville quantum gravity and CLE$_4$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.11832",
+  "module": "OMAStatements.S_arxiv_2308_11832",
+  "file": "statements/arxiv-2308.11832.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.11832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Guided by our coupling result, we exhibit a combinatorially natural family of loop-decorated random planar maps whose scaling limit we conjecture to be the supercritical LQG disk coupled to CLE$_4$.\n\nWe establish the first relationship between Schramm-Loewner evolution (SLE) and Liouville quantum gravity (LQG) in the supercritical (a.k.a. strongly coupled) phase, which corresponds to central charge values $\\mathbf c_{\\mathrm L} \\in (1,25)$ or equivalently to complex values of $γ$ with $|γ|=2$. More precisely, we introduce a canonical supercritical LQG surface with the topology of the disk. We then show that for each $\\mathbf c_{\\mathrm L} \\in (1,25)$ there is a coupling of this LQG surface with a conformal loop ensemble with parameter $κ=4$ (CLE$_4$) wherein the LQG surfaces parametrized by the regions enclosed by the CLE$_4$ loops are conditionally independent supercritical LQG disks given their boundary lengths. In this coupling, the CLE$_4$ is neither determined by nor independent from the LQG. Guided by our coupling result, we exhibit a combinatorially natural family of loop-decorated random planar maps whose scaling limit we conjecture to be the supercritical LQG disk coupled to CLE$_4$. We include a substantial list of open problems.",
+  "lean": "theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V],\n    ∀ Q : ℝ, 0 < Q → Q < 2 → ∀ Φ₂ Ψ : V,\n    let a := Q / 2\n    let b := Real.sqrt (4 - Q^2) / 2\n    let Φ := a • Φ₂ + b • Ψ\n    let Φdual := b • Φ₂ - a • Ψ\n    a • Φ + b • Φdual = Φ₂ ∧ b • Φ - a • Φdual = Ψ",
+  "solution": {
+    "problem_id": "arxiv-2308.11832",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205353",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T08:14:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:16:49Z"
+}

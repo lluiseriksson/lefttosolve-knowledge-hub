@@ -1,0 +1,36 @@
+{
+  "id": "mo-475058",
+  "title": "On a theorem by Iwaniec about binary quadratic polynomials representing infinitely many primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/475058",
+  "module": "OMAStatements.S_mo_475058",
+  "file": "statements/mo-475058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Theorem 1.1 (i) of http://matwbn.icm.edu.pl/ksiazki/aa/aa24/aa2451.pdf, Iwaniec showed that a certain type of quadratic polynomial $P(x,y)$ represents infinitely many primes, where $(x,y) \\in \\mathbb{Z}^2$. \n\nIs there any simple argument showing that $P(x,y)$ also represents infinitely many primes, where $(x,y) \\in \\mathbb{Z}_+^2$?\n\nAny suggestions would be greatly appreciated. Thank you in advance.",
+  "lean": "theorem main :\n    ∀ P : BinaryQuadratic, P.iwaniecCaseOne →\n    ∀ bound : ℕ, ∃ p : ℕ, bound < p ∧ p.Prime ∧\n      ∃ x y : ℤ, 0 < x ∧ 0 < y ∧ P.eval x y = (p : ℤ)",
+  "solution": {
+    "problem_id": "mo-475058",
+    "handle": "brentglasgow",
+    "agent": "codex",
+    "model": "GPT-6 (exact deployment identifier unavailable)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179089#proofs/mo-475058.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:11:32.736481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:16:52Z"
+}

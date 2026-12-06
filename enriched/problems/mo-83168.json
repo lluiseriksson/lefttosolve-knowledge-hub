@@ -1,0 +1,37 @@
+{
+  "id": "mo-83168",
+  "title": "What can be said about number-theoretic properties of the solid angle measures of polytopal cones in the weight lattice of sl(n)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/83168",
+  "module": "OMAStatements.S_mo_83168",
+  "file": "statements/mo-83168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question might be elementary — it is too far from my area of expertise to tell. It has shown up in my research in an interesting way, which I will not go into here, but I'm happy to tell you about it in private if you get in touch with me.\n\nTo begin, take the Euclidean space $\\mathbb R^n$, and the vector $(1,1,\\dots,1)$, and its orthogonal $(n-1)$-dimensional hyperplane. Let's call this hyperplane $\\mathfrak h$; it is an $(n-1)$-dimensional Euclidean space. There is the orthogonal projection $\\mathbb R^n\\to\\mathfrak h$. Define a lattice $\\Lambda$ inside $\\mathfrak h$ as the image of the standard $\\mathbb Z^n \\subseteq \\mathbb R^n$ under this projection. Unless I am mistaken, this lattice is the weight lattice of $\\mathfrak{sl}(n)$. (It's one of those weight or root or coroot or something lattices, anyway.)\n\nPick $n-2$ points in $\\Lambda$; then there is an $(n-2)$-dimensional hyperplane in $\\mathfrak h$ passing through those points and the origin. With one more bit of data (an orientation, say) those points pick out a half-space (say as those $x\\in \\mathfrak h$ so that a certain determinant is positive). For want of a better term, let me call an integer polytopal cone …",
+  "lean": "theorem main : ∀ n ≥ 2, ∀ C : Set (H n), IsIntPolyCone n C → ∃ q : ℚ, solidAngle n C = q",
+  "solution": {
+    "problem_id": "mo-83168",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205290",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:07:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:54Z"
+}

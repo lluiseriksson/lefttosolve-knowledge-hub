@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2408.09910",
+  "title": "On the dynamics of rotating rank-one strange attractors families",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2408.09910",
+  "module": "OMAStatements.S_arxiv_2408_09910",
+  "file": "statements/arxiv-2408.09910.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2408.09910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture how persistent hyperchaos can be obtained.\n\nIn this article, we study a two-parameter family of rotating rank-one maps defined on $\\textbf{S}^1\\times [1, 1+b]\\times \\textbf{S}^1$, with $b\\gtrsim 0$, whose dynamics is characterised by a coupling of a family of planar maps exhibiting rank-one strange attractors and an Arnold family of circle maps. The main result is about the dynamics on the skew-product, which is governed by the existence and prevalence of strange attractors in the corresponding resonance tongues of the Arnold family. The strange attractors carry the unique physical measure of the system, which determines the behaviour of Lebesgue-almost all initial conditions. This phenomenon can be considered as the transition dynamics from a strange attractor with one positive Lyapunov exponent to hyperchaos. Besides an analytical rigorous proof, we illustrate the main results with numerical simulations. We also conjecture how persistent hyperchaos can be obtained.",
+  "lean": "theorem main : ∀ (a : ℝ), Irrational (a / (2 * Real.pi)) →\n    ∀ (e : Circle ≃ₜ Circle) (τ : ℝ), 0 < τ →\n    ∃ N : ℕ, ∀ r s : Circle, ∃ visits : ℕ → ℕ,\n      0 < visits 0 ∧ visits 0 < N ∧ StrictMono visits ∧\n      (∀ j, visits (j + 1) - visits j < N) ∧\n      (∀ j, dist (e (r + visits j • (a : Circle))) s < τ)",
+  "solution": {
+    "problem_id": "arxiv-2408.09910",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205326",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T08:07:51.915303+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:26Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-194964",
+  "title": "Positively invariant set with respect to fractional system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194964",
+  "module": "OMAStatements.S_mo_194964",
+  "file": "statements/mo-194964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my research I need to show that the set\n$$M \\mathrel{:=} \\{X \\in \\mathbb{R}^4,X\\ge0\\}$$\nwhere\n$$X(t)=(x_1(t),x_2(t),x_3(t),x_4(t))^T$$\nis positively invariant with respect to the following system of fractional ordinary differential equations\n$$D^{\\alpha}(x(t))=f(t,x(t))$$\nwith initial non-negative condition $x(0)=x_0$, where $f$ is nonlinear and continuous.\n\nMy question is: how do I show that $M$ is positively invariant with respect to the system given? Any ideas, references are appreciated.",
+  "lean": "theorem main :\n    ∀ α : ℝ, 0 < α → α ≤ 1 →\n      ∀ f : ℝ → State → State,\n      Continuous (fun tx : ℝ × State => f tx.1 tx.2) →\n      Nonlinear f →\n      ∀ x : ℝ → State,\n        Continuous x →\n        (∀ t : ℝ, 0 ≤ t → Caputo α x t = f t (x t)) →\n        (∀ i, 0 ≤ x 0 i) →\n        ∀ t : ℝ, 0 ≤ t → ∀ i, 0 ≤ x t i",
+  "solution": {
+    "problem_id": "mo-194964",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205332",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:07:50.875693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-507364",
+  "title": "Scripts for higher descents on the fruit problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/507364",
+  "module": "OMAStatements.S_mo_507364",
+  "file": "statements/mo-507364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been burning my CPU time to solve the following integer representation problem:\n\nFind integers $x,y,z$ such that $\\frac x{y+z}+\\frac y{z+x}+\\frac z{x+y}=n$.\n\nIn this paper the authors wrote that this problem is equivalent to finding a point on the elliptic curve $y^2=x^3+(4n^2+12n-3)x^2+32(n+3)x$. This curve normally has torsion group $\\mathbb{Z/6Z}$ so we can (potentially) reduce the height using isogenies.\n\nFor $n=4$ it's very famous and easy. One solution is $(x,y,z)=(4,11,-1)$. But I want to focus on the following cases: $n=616,644,2656$. The main question is: How can I use high descents on the curve, and are there any scripts for this?\n\nIn the case $n=644$, the expected height of the generator of the $2$-isogenous curve is $\\sim118.9$, which is inside the range of 4-descend. I tried to solve this using Magma's FourDescent, however this doesn't give me any clue on mapping it back onto the $2$-descent quartic. I also don't understand how the author in this paper mapped the quadruple onto the original quartic.\n\nI also wrote this Magma code that solves the point searching step:\n\n [code] \nAnd one output I got is\n\n [code] \nPossibly someone will guide me through mapping the …",
+  "lean": "theorem main : ∀ n : ℤ, n ∈ ({616, 644, 2656} : Set ℤ) →\n    ∃ x y z : ℤ, y + z ≠ 0 ∧ z + x ≠ 0 ∧ x + y ≠ 0 ∧\n      (x : ℚ) / (y + z) + (y : ℚ) / (z + x) + (z : ℚ) / (x + y) = n",
+  "solution": {
+    "problem_id": "mo-507364",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179077#proofs/mo-507364.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:11:10.869206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:23Z"
+}

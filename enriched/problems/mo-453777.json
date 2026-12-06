@@ -1,0 +1,36 @@
+{
+  "id": "mo-453777",
+  "title": "Rings over which free modules of a certain rank are reflexive (satisfy Specker's theorem)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/453777",
+  "module": "OMAStatements.S_mo_453777",
+  "file": "statements/mo-453777.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453777.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Following this question about the case of $\\mathbb{Z}_{(p)}$, I've got to ask what is known more generally about rings and dimensions for which Specker's theorem holds. Let me make the following definitions:\n\nLet $R$ be a commutative ring and $I$ a set (of which only the cardinality $|I|$ will matter). Denote as usual by $R^{(I)}$ and $R^I$ the $R$-modules of functions $I\\to R$ with finite support, resp. all functions $I\\to R$: the former is the free $R$-module with basis $e_i$ where $e_i$ is the function with value $1$ at $i$ and $0$ elsewhere, and the latter is identified with its dual $\\newcommand{\\Hom}{\\operatorname{Hom}}\\Hom_R(R^{(I)},R)$ as usual (viꝫ., by identifying $(c_i)_ {i\\in I} \\in R^I$ with $R^{(I)} \\to R,\\; (x_i)_ {i\\in I} \\mapsto \\sum_ {i\\in I} c_i x_i$).\n\nJust to fix notations: let $\\iota \\colon R^{(I)} \\to R^I$ be the obvious inclusion (and let's agree to write $e_i$ for $\\iota(e_i)$). Let $\\iota^* \\colon \\Hom_R(R^I,R) \\to R^I$ be its transpose (taking a linear form $\\lambda$ on $R^I$ to the function $(\\lambda(e_i))_ {i\\in I} \\in R^I$). And let $\\Phi \\colon R^{(I)} \\to \\Hom_R(R^I,R)$ be the canonical biduality map (taking $(x_i)_ {i\\in I} \\in R^{(I)}$ to $R^I \\to …",
+  "lean": "theorem main : ∃ (R : Type) (_ : CommRing R), Prespeckerian R ∧ ¬ Speckerian R",
+  "solution": {
+    "problem_id": "mo-453777",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205304",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:07:51.309631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:16:38Z"
+}

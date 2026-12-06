@@ -1,0 +1,37 @@
+{
+  "id": "mo-450236",
+  "title": "Isometric embedding of 4-element metric spaces into Riemannian manifolds and the curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450236",
+  "module": "OMAStatements.S_mo_450236",
+  "file": "statements/mo-450236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across this question Preferred embedding of finite metric spaces in riemaniann manifolds of given dimension. In one of the answers it was stated that it is always possible to isometrically embed 4-element metric space into two different model planes (2-dimensional Riemannian manifolds of constant curvature, or, if the curvature is $-\\infty$, an R-tree).\n\nLet $(\\{x_0, x_1, x_2, x_3\\}, d)$ be a 4-element metric space. I'm interested in whether there is an explicit formula for the curvatures of these model planes reliant solely on the values of the metric $d$. (Equivalently, in terms of the elements of the distance matrix $[d(x_i, x_j)]_{i,j=0}^{3}$ of $X$).",
+  "lean": "theorem main : (∀ i : Fin 4, dot i i = 1) ∧ radius > 0 ∧\n  (∀ i j : Fin 4, i ≠ j → dot i j = -1/3 ∧ radius * Real.arccos (dot i j) = 1)",
+  "solution": {
+    "problem_id": "mo-450236",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202629",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T04:08:56.502473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:01Z"
+}

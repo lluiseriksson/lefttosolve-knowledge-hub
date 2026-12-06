@@ -1,0 +1,36 @@
+{
+  "id": "mo-163665",
+  "title": "Matching in the Boolean Algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/163665",
+  "module": "OMAStatements.S_mo_163665",
+  "file": "statements/mo-163665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider the Boolean Algebra of the set $[n]=\\{1,\\dots,n\\}$ and the matching $\\psi$ from the $m+1$ subsets of $[n]$ into the $m$ subsets of $[n]$ for $(n+1)/2\\leq m+1\\leq n$, which is used to show that the Boolean Algebra admits the Sperner property. \n\nThis matching can be given in several terms (see Aigner: \"Lexicographic Matching in Boolean Algebras\", Stanton/White \"Constructive Combinatorics\" and Anderson \"Combinatorics of Finite Sets\" and many more), here I will repeat the explicit map by Aigner:\n\nIf $B=\\{i_{1},\\dots,i_{m+1}\\}$ is our $m+1$ subset of $[n]$ we look at the set $$N(B)=\\{j\\in\\{0,1,\\dots,m+1\\} \\mid i_{j}-2j=\\min\\},\\quad i_{0}:=0$$ (all indices for which $i_j -2j$ is minimized) and then take its minimum: $$n(B)=\\min N(B).$$ Then $B$ is mapped to the $m$-set without $i_{n(B)}$: $$\\psi(B)=\\{i_1,\\dots,i_{n(B)-1},i_{n(B)+1},\\dots,i_{m+1}\\}$$\n\nThe recursive algorithm to compute $\\psi$ is to write down the upper half of the Boolean Algebra and map an $m+1$ set to the lexicographic smallest $m$ subset that is still available. \n\nThe Problem: Let us fix an $m$ set $M$ and restrict $\\psi$ to all subsets of $M$ and denote this by $\\psi|_{M}$. I am now looking for a …",
+  "lean": "theorem main : ∀ (k i : ℕ) (M : Finset ℕ), M ⊆ Finset.Icc 1 (2*k+1) →\n    M.card = k + 2*i → ∀ (j : ℕ) (A : Finset ℕ), A ⊂ M →\n    A.card = k + 2*j →\n    (¬ inRestrictedImage (2*k+1) M A ↔ lastMinimum A (2*k+1) + 1 ∉ M)",
+  "solution": {
+    "problem_id": "mo-163665",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88095",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-06T06:05:35.645966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:13Z"
+}

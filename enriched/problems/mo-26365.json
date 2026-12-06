@@ -1,0 +1,36 @@
+{
+  "id": "mo-26365",
+  "title": "Convergence of Projected Gauss-Seidel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/26365",
+  "module": "OMAStatements.S_mo_26365",
+  "file": "statements/mo-26365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-26365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to Wikipedia, the Gauss-Seidel Iteration for solving a linear system of equations Ax=b converges if \n\n• A is symmetric positive-definite, or\n\n• A is strictly or irreducibly diagonally dominant.\n\nDoes this also hold for the Projected Gauss-Seidel (which simply makes the iterate non-negative by taking max(gauss-Seidel iterate,0)?\n\nSimilarly, does the convergence criterion for Jacobi iteration also hold for the Projected Jacobi?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → ℝ),\n    (∀ i, A i i ≠ 0) →\n    (∀ x, convergesFrom (jacobi A b) x) →\n    ∀ x, (∀ i, 0 ≤ x i) → convergesFrom (projection ∘ jacobi A b) x",
+  "solution": {
+    "problem_id": "mo-26365",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205354",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:10:58.654416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T08:17:36Z"
+}
