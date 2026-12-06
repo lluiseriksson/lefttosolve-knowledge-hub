@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.13071",
+  "title": "Tail Asymptotics of the Signature of various stochastic processes and its connection to the Quadratic Variation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.13071",
+  "module": "OMAStatements.S_arxiv_2311_13071",
+  "file": "statements/arxiv-2311.13071.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.13071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture for extension to multidimensional space.\n\nThe signature of a path is a sequence, whose $n$-th term contains $n$-th order iterated integrals of the path. These iterated integrals of sample paths of stochastic processes arise naturally when studying solutions of differential equation driven by those processes. This paper extends the work of Boedihardjo and Geng (arXiv:1609.08111) who found a connection between the signature of a $d$-dimensional Brownian motion and the time elapsed, which equals to the quadratic variation of Brownian motion. We prove this connection for a more general class of processes, namely for Itô signature of semimartingales. We also establish a connection between the fWIS Signature of fractional Brownian motion and its Hurst parameter. We propose a conjecture for extension to multidimensional space.",
+  "lean": "theorem main :\n    (∀ α t x : ℝ, HasSum (fun n : ℕ => α ^ n / (n.factorial : ℝ) * h n t x)\n      (Real.exp (α * x - α ^ 2 * t / 2))) ∧\n    (∀ t x : ℝ, h 0 t x = 1 ∧ h 1 t x = x) ∧\n    (∀ (n : ℕ) (t x : ℝ),\n      deriv (fun s => h n s x) t + 1 / 2 * deriv (fun y => deriv (fun z => h n t z) y) x = 0) ∧\n    (∀ (n : ℕ) (t x : ℝ), 1 ≤ n → deriv (fun y => h n t y) x = n * h (n - 1) t x) ∧\n    (∀ n : ℕ, 1 ≤ n → h n 0 0 = 0)",
+  "solution": {
+    "problem_id": "arxiv-2311.13071",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205604",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:37.608397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:09Z"
+}

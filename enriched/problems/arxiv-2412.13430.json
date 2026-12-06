@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.13430",
+  "title": "Asymptotic limit of fully coupled multi-scale non-linear stochastic system: the non-autonomous approximation method",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.13430",
+  "module": "OMAStatements.S_arxiv_2412_13430",
+  "file": "statements/arxiv-2412.13430.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.13430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper, we develop a novel argument, the non-autonomous approximation method, to seek the asymptotic limits of the fully coupled multi-scale McKean-Vlasov stochastic systems with irregular coefficients, which, as summarized in [3,Section 7], remains an open problem in the field.\n\nIn this paper, we develop a novel argument, the non-autonomous approximation method, to seek the asymptotic limits of the fully coupled multi-scale McKean-Vlasov stochastic systems with irregular coefficients, which, as summarized in [3,Section 7], remains an open problem in the field. We provide an explicit characterization for the averaged limit of the non-linear stochastic system, where both the choice of the frozen equation and the definition of the averaged coefficients are more or less unexpected since new integral terms with respect to the measure variable appear. More importantly, in contrast with the classical theory of multi-scale systems which focuses on the averaged limit of the slow process, we propose a new perspective that the asymptotic behavior of the entire system is actually governed by the limit of the fast motion. By studying the long-time estimates of the solution of the Kolmogorov equation in Wasserstein space, we identify the limiting distribution of the fast motion of the non-linear system, which, to the best of our …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (f : Measure (EuclideanSpace ℝ (Fin d)) → ℝ)\n      (D : Measure (EuclideanSpace ℝ (Fin d)) → EuclideanSpace ℝ (Fin d) → ℝ),\n      BddAbove (derivativeNorms D) →\n      (∀ μ ν (hμ : HasSecondMoment μ) (hν : HasSecondMoment ν),\n        f μ - f ν = ∫ t in (0 : ℝ)..1, signedIntegral (signedDiff μ ν hμ hν)\n          (D (mix t μ ν))) →\n      ∀ μ ν (hμ : HasSecondMoment μ) (hν : HasSecondMoment ν),\n        |f μ - f ν| ≤ sSup (derivativeNorms D) *\n          (signedDiff μ ν hμ hν).totalVariation.real univ",
+  "solution": {
+    "problem_id": "arxiv-2412.13430",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206113",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:54.155237+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:06Z"
+}

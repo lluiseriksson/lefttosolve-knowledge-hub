@@ -1,0 +1,37 @@
+{
+  "id": "mo-393960",
+  "title": "Good (Sidon) Approximation of \"Bumps\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393960",
+  "module": "OMAStatements.S_mo_393960",
+  "file": "statements/mo-393960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a rational point $p\\in S^1$ and a continuous function $f:S^1\\rightarrow \\mathbb C$, we say that $f$ is an $\\epsilon$-bump around $p$ (for some $\\epsilon>0$) if $f(p)=1,|f|_{\\infty}\\leq 1+\\epsilon$, and $|f(z)|<\\epsilon$ for $|z-p|>\\epsilon$.\n\nA set of functions $\\mathcal F$ will be called a \"bump basis\" if for any rational $p\\in S^1$ and $\\epsilon>0$ there exists $\\epsilon'<\\epsilon$ such that $\\mathcal F$ contains an $\\epsilon'$ bump around $p$.\n\nMy question is the following. Given a subset $E\\subset \\mathbb Z$ of integers, determine whether $\\mathcal F=\\overline{span\\{z^k\\}_{k\\in E}}^{\\infty}$ (the closure in the supremum norm) is a bump basis.\n\nMore specifically, I want to find such $E$ that will also be a Sidon set, and even more specifically, I want it to be invariant under $n\\mapsto 2n$.",
+  "lean": "theorem main : ∃ E : Set ℤ,\n    IsSidon E ∧ (∀ k ∈ E, 2 * k ∈ E) ∧ IsBumpBasis (spectralSpan E : Set C(Circle, ℂ))",
+  "solution": {
+    "problem_id": "mo-393960",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206079",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:48.423801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:59Z"
+}

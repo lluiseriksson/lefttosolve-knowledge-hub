@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1903.05527",
+  "title": "The average condition number of most tensor rank decomposition problems is infinite",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1903.05527",
+  "module": "OMAStatements.S_arxiv_1903_05527",
+  "file": "statements/arxiv-1903.05527.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1903.05527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on numerical experiments, we conjecture that this could also be true for higher ranks.\n\nThe tensor rank decomposition, or canonical polyadic decomposition, is the decomposition of a tensor into a sum of rank-1 tensors. The condition number of the tensor rank decomposition measures the sensitivity of the rank-1 summands with respect to structured perturbations. Those are perturbations preserving the rank of the tensor that is decomposed. On the other hand, the angular condition number measures the perturbations of the rank-1 summands up to scaling. We show for random rank-2 tensors that the expected value of the condition number is infinite for a wide range of choices of the density. Under a mild additional assumption, we show that the same is true for most higher ranks $r\\geq 3$ as well. In fact, as the dimensions of the tensor tend to infinity, asymptotically all ranks are covered by our analysis. On the contrary, we show that rank-2 tensors have finite expected angular condition number. Based on numerical experiments, we conjecture that this could also be true for higher ranks. Our results underline the high computational complexity of computing tensor rank decompositions. We discuss consequences of our results for algorithm design and for testing algorithms computing tensor rank decompositions.",
+  "lean": "theorem main : ∀ u v : ℝ, 0 < u → 0 < v →\n    IntegrableOn (fun t : ℝ => t ^ u * Real.exp (-((t + v) ^ 2) / 2)) (Ioi 0) ∧\n      0 < ∫ t in Ioi (0 : ℝ), t ^ u * Real.exp (-((t + v) ^ 2) / 2)",
+  "solution": {
+    "problem_id": "arxiv-1903.05527",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205996",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:37.48436+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:51Z"
+}

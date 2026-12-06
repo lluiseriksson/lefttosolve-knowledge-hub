@@ -1,0 +1,36 @@
+{
+  "id": "mo-492040",
+  "title": "Designing a loss function in the form of a linear combination",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492040",
+  "module": "OMAStatements.S_mo_492040",
+  "file": "statements/mo-492040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have functions $f : \\Bbb{R}^n \\to \\Bbb{R}_{\\geq 0}$ and $g : \\Bbb{R}^n \\to \\Bbb{R}_{\\leq 0}$ and would like to find a $\\mathbf{x}_* \\in \\Bbb{R}^n$ where $g(\\mathbf{x}_*)=0$ and $f \\left( {\\bf x}_* \\right)$ is as large as possible. One may assume whatever regularity one needs.\n\nTo approach this problem practically, we can define a loss function $\\mathcal{J} (\\mathbf{x}) := -\\lambda g(\\mathbf{x})-f(\\mathbf{x})$ $(\\lambda>0)$ and apply stochastic gradient descent (SGD) to it.\n\n• Any guidelines on how to choose the hyperparameter $\\lambda$ to improve the numerical stability and convergence of SGD?\n\n• Is there any clever \"adaptive\" method in which $\\lambda>0$ is adjusted at every step?\n\nAny literature or hint to similar problems is appreciated.",
+  "lean": "theorem main : ∃ (f g : ℝ → ℝ) (a : ℝ),\n    ContDiff ℝ ⊤ f ∧ ContDiff ℝ ⊤ g ∧\n    (∀ x, 0 ≤ f x) ∧ (∀ x, g x ≤ 0) ∧\n    (∃ z, g z = 0 ∧ ∀ y, g y = 0 → f y ≤ f z) ∧\n    (∀ w : ℝ, 0 < w → ∀ z, g z = 0 → ¬ IsLocalMin (loss f g w) z) ∧\n    ∀ (w η x : ℕ → ℝ), (∀ k, 0 < w k) → (∀ k, 0 < η k) → x 0 = a →\n      (∀ k, x (k+1) = x k - η k * deriv (loss f g (w k)) (x k)) →\n      ¬ ∃ z, g z = 0 ∧ Filter.Tendsto x Filter.atTop (nhds z)",
+  "solution": {
+    "problem_id": "mo-492040",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205721",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:56Z"
+}

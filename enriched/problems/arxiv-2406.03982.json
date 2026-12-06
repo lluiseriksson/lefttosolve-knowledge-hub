@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2406.03982",
+  "title": "On the weak$^*$ separability of the space of Lipschitz functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2406.03982",
+  "module": "OMAStatements.S_arxiv_2406_03982",
+  "file": "statements/arxiv-2406.03982.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2406.03982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that whenever $M$ is a metric space of density at most continuum, then the space of Lipschitz functions is $w^*$-separable.\n\nWe conjecture that whenever $M$ is a metric space of density at most continuum, then the space of Lipschitz functions is $w^*$-separable. We prove the conjecture for several classes of metric spaces including all the Banach spaces with a projectional skeleton, Banach spaces with a $w^*$-separable dual unit ball and locally separable complete metric spaces.",
+  "lean": "theorem main : ∀ {X Y Z W : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]\n    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]\n    [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]\n    (d : X →L[ℝ] Y) (Q : Y →L[ℝ] Z) (T : W →L[ℝ] Z)\n    (hd : Function.Injective d) (hQ : Function.Surjective Q)\n    (hex : Q.ker = d.range),\n    CompleteSpace (pullback Q T) ∧\n    ∃ s : X →L[ℝ] pullback Q T, ∃ p : pullback Q T →L[ℝ] W,\n      Function.Injective s ∧ Function.Surjective p ∧ p.ker = s.range ∧\n      (∀ x, (s x).val.1 = d x) ∧ (∀ z, p z = z.val.2 ∧ Q z.val.1 = T (p z)) ∧\n      ((∃ K : ℝ≥0, ∃ f : Z → Y, LipschitzWith K f ∧ Function.RightInverse f Q) →\n        ∃ K : ℝ≥0, ∃ g : W → pullback Q T,\n          LipschitzWith K g ∧ Function.RightInverse g p) ∧\n      ((∃ f : Z →L[ℝ] Y, Function.RightInverse f Q) →\n        ∃ g : W →L[ℝ] pullback Q T, Function.RightInverse g p)",
+  "solution": {
+    "problem_id": "arxiv-2406.03982",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206110",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:53.531276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:12Z"
+}

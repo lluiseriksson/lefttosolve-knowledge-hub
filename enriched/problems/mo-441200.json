@@ -1,0 +1,37 @@
+{
+  "id": "mo-441200",
+  "title": "Combinatorial bases of simple Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441200",
+  "module": "OMAStatements.S_mo_441200",
+  "file": "statements/mo-441200.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Lie algebra $\\mathfrak{so}_3$ has a basis $x_1,x_2,x_3$ with the multiplication table $[x_1,x_2]=x_3$, $[x_2,x_3]=x_1$, $[x_3,x_1]=x_2$. Moreover there is an isomorphism $\\mathfrak{so}_3(\\mathbb C)\\cong\\mathfrak{sl}_2(\\mathbb C)$.\n\nThere is also an isomorphism $\\mathfrak{so}_6(\\mathbb C)\\cong\\mathfrak{sl}_4(\\mathbb C)$.\n\nIt turns out that the algebra $\\mathfrak{so}_6(\\mathbb C)\\cong\\mathfrak{sl}_4(\\mathbb C)$ also has a basis $x_1$, ..., $x_{15}$ with the following property: there are $20$ ordered triples of numbers $1$, ..., $15$, namely,\n\\begin{array}{ccc}\n 1 & 2 & 3 \\\\\n 1 & 4 & 5 \\\\\n 1 & 6 & 7 \\\\\n 1 & 8 & 9 \\\\\n 2 & 6 & 10 \\\\\n 2 & 8 & 11 \\\\\n 2 & 12 & 5 \\\\\n 3 & 4 & 12 \\\\\n 3 & 7 & 10 \\\\\n 3 & 9 & 11 \\\\\n 4 & 7 & 14 \\\\\n 4 & 15 & 9 \\\\\n 5 & 8 & 15 \\\\\n 5 & 14 & 6 \\\\\n 6 & 8 & 13 \\\\\n 7 & 9 & 13 \\\\\n 10 & 11 & 13 \\\\\n 10 & 14 & 12 \\\\\n 11 & 12 & 15 \\\\\n 13 & 15 & 14 \\\\\n\\end{array}\nsuch that $[x_i,x_j]=x_k$, $[x_j,x_k]=x_i$, $[x_k,x_i]=x_j$ if $(i,j,k)$ is one of these $20$ triples, while all other brackets of the basis elements are zero.\n\nClearly every root vector $e_\\alpha$ of a semisimple Lie algebra is included in the $\\mathfrak{sl}_2$-subalgebra spanned by $e_\\alpha$, $e_{-\\alpha}$ and …",
+  "lean": "theorem main : ∃ x : ℕ → Matrix (Fin 6) (Fin 6) ℂ,\n    (∀ i ∈ Finset.Icc 1 15, (x i).transpose = -(x i)) ∧\n    LinearIndependent ℂ (fun i : Fin 15 => x (i.val + 1)) ∧\n    (∀ t ∈ triples,\n      x t.1 * x t.2.1 - x t.2.1 * x t.1 = x t.2.2 ∧\n      x t.2.1 * x t.2.2 - x t.2.2 * x t.2.1 = x t.1 ∧\n      x t.2.2 * x t.1 - x t.1 * x t.2.2 = x t.2.1) ∧\n    (∀ i ∈ Finset.Icc 1 15, ∀ j ∈ Finset.Icc 1 15, ¬ together i j →\n      x i * x j - x j * x i = 0)",
+  "solution": {
+    "problem_id": "mo-441200",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205699",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:36.628413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-506874",
+  "title": "Does the Grassmannian scheme have meet and join?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506874",
+  "module": "OMAStatements.S_mo_506874",
+  "file": "statements/mo-506874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The case of a field\n\nLet $\\mathbf{k}$ be a field (for now). Let $n\\in\\mathbb{N}$, and set $\\left[\nn\\right] :=\\left\\{ 1,2,\\ldots,n\\right\\} $. Consider the $\\mathbf{k}$-vector\nspace $V:=\\mathbf{k}^{n}$ with standard basis $\\left( e_{1},e_{2}\n,\\ldots,e_{n}\\right) $. Fix $k\\in\\mathbb{N}$. For each $k$-element subset\n$J=\\left\\{ j_{1}<j_{2}<\\cdots<j_{k}\\right\\} $ of $\\left[ n\\right] $, let\n$e_{J}$ be the wedge product $e_{j_{1}}\\wedge e_{j_{2}}\\wedge\\cdots\\wedge\ne_{j_{k}}\\in\\Lambda^{k}\\left( V\\right) $. These wedge products $e_{J}$ for\nall $J\\subseteq\\left[ n\\right] $ form a basis of the exterior algebra\n$\\Lambda\\left( V\\right) $.\n\nIt is well-known that for a given $w=\\sum\\limits_{\\substack{J\\subseteq\\left[\nd\\right] ;\\\\\\left\\vert J\\right\\vert =k}}w_{J}e_{J}\\in\\Lambda^{k}\\left(\nV\\right) $ (with $w_{J}\\in\\mathbf{k}$), the following three conditions are equivalent:\n\n• The vector $w$ is a \"pure wedge\", i.e., can be written as $\\lambda\\cdot\nv_{1}\\wedge v_{2}\\wedge\\cdots\\wedge v_{k}$ for some $\\lambda\\in\\mathbf{k}$ and\nsome vectors $v_{1},v_{2},\\ldots,v_{k}\\in V$. (The $\\lambda$ is only needed\nwhen $k=0$, so you will often see it omitted in lecture notes.)\n\n• For any $\\left( k-1\\right) …",
+  "lean": "theorem main :\n    ∀ (n i j : ℕ) (u : ⋀[R]^i (Fin n → R)) (v : ⋀[R]^j (Fin n → R)),\n      SatisfiesGrassmannPlucker u →\n        SatisfiesGrassmannPlucker v →\n          SatisfiesGrassmannPlucker (join u v)",
+  "solution": {
+    "problem_id": "mo-506874",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205678",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:55Z"
+}

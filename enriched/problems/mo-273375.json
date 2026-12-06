@@ -1,0 +1,36 @@
+{
+  "id": "mo-273375",
+  "title": "Another integral that has a closed form involving finite series of $\\zeta(2k+1)$'s. Could it be reflexive?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/273375",
+  "module": "OMAStatements.S_mo_273375",
+  "file": "statements/mo-273375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the context of a series of questions here, here and here, about closed form expressions involving finite series of $\\zeta(2k+1)$'s for certain integrals, I would like to raise another one:\n\n$$f(n):=\\int\\limits_0^1\\bigg(\\frac{\\pi x}{2}\\,\\csc\\left(\\frac{\\pi x}{2}\\right)\\bigg)^{2n}dx$$\n\nVarious CAS-tools induce closed forms at integer values. Below are the ones for $n=4 \\dots-4$:\n\nwhere $Si(x)$= the Sine integral.\n\nI managed to find (numerically, not a direct derivation) generic formulae for all rational coefficients in these closed forms for both $n\\ge1$ and $n\\le 1$. They are listed in the greyed area below.\n\nQuestion:\n\nCould this integral be reflexive, i.e. could or does there exist a functional relation between for instance $f(n)$ and $f(-n)$ (and thereby potentially relating the $\\zeta(2k+1)$'s to the $Si(k)$'s)?\n\n$\\\\$\n$\\\\$\n$\\\\$\n\n $\\rightarrow$ for $n=1,2,3,...$: \n\n \\begin{align} \\small f(n) &=\\small\n 2n\\cdot\\sum_{q=1}^{n-1}\\sum_{r=1}^{q}(-1)^r\\frac{CFN(n,q)}{\\Gamma(2\\,(q-r+1))}\\frac{2^{2r}-1}{2^{2r}}\\,{\\color{blue}{\\zeta(2r+1)\\,\\pi^{2(q-r)}}}\\\\\n &+\\small2n\\cdot\n \\sum_{q=0}^{n-1}\\frac{CFN(n,q)}{\\Gamma(2\\,(q+1))}\\,{\\color{blue}{\\ln(2)\\,\\pi^{2q}}}\\\\\n …",
+  "lean": "theorem main :\n    ∀ n : ℕ, let w : ℝ := (2/Real.pi)^(2*n)\n    HasSum (fun k : ℕ ↦ ∑ j ∈ Finset.range (k+1),\n      (-1:ℝ)^j * k.choose j * f (-(n:ℤ)*j)) (f n) ∧\n    HasSum (fun k : ℕ ↦ w * ∑ j ∈ Finset.range (k+1),\n      (-1:ℝ)^j * k.choose j * w^j * f ((n:ℤ)*j)) (f (-(n:ℤ)))",
+  "solution": {
+    "problem_id": "mo-273375",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206119",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:53.623365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:05Z"
+}

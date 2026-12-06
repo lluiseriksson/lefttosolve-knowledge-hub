@@ -1,0 +1,37 @@
+{
+  "id": "mo-429948",
+  "title": "What kind of points are left in the set with rationals subtracted, who contains all rationals and is null?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429948",
+  "module": "OMAStatements.S_mo_429948",
+  "file": "statements/mo-429948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let {$q_i$} be a list of all rationals, $U_{i,n}$ be an open interval centered at $q_i$ with length of $2^{-i}/n$. Then open set $\\bigcup_{i}U_{i,n} $ has the length of $1/n$ and contains all rationals. The $G_{\\delta}$ set $G$ $=$ $\\bigcap_n\\bigcup_i U_{i,n}$ has measure 0.\n\nFrom above, we know that $G-\\Bbb{Q}$ is a $G_{\\delta}$ null set and contains only irrationals. We can also prove that it's dense:\n\nThe countable intersection of the open sets $\\{q\\}^c$ where $c$ means complement forms a $G_{\\delta}$ set (let's name it $D$) containing exactly all irrationals. Take $D\\bigcup G$ and use the Baire category theorem, we know that it's dense. Hence $G-\\Bbb{Q}$ is dense.\n\nThen what kind of points are in $G-\\Bbb{Q}$? Can we give them some representations or descriptions? If they are written out in decimal, are there any patterns?",
+  "lean": "theorem main : ∀ q : ℕ → ℚ, Function.Surjective q →\n    let G : Set ℝ := ⋂ n : ℕ, ⋃ i : ℕ,\n      Set.Ioo ((q i : ℝ) - 1 / (2 ^ (i + 2) * ((n : ℝ) + 1)))\n        ((q i : ℝ) + 1 / (2 ^ (i + 2) * ((n : ℝ) + 1)))\n    IsGδ G ∧ volume G = 0 ∧ Dense (G \\ Set.range ((↑) : ℚ → ℝ))",
+  "solution": {
+    "problem_id": "mo-429948",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205697",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:37.654003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:08Z"
+}

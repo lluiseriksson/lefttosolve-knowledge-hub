@@ -1,0 +1,37 @@
+{
+  "id": "mo-379473",
+  "title": "Sheaf $\\operatorname{Isom}(x,y)$ isomorphic to fibered product $U \\times_{(x,y),X \\times X, \\Delta} X$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/379473",
+  "module": "OMAStatements.S_mo_379473",
+  "file": "statements/mo-379473.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Mor{Mor}\\DeclareMathOperator\\Isom{Isom}$Let $S$ be a scheme and $C$ be the category $(Sch/S)$. Let moreover $p:X \\to C$ be an algebraic stack over $C$. Consider an arbitrary scheme\n$U$ over $S$ and $x, y\\in X$ be two objects lying over $U$.\n\nWe define the presheaf of morphisms from $x$ to $y$ as the\npresheaf\n$$(f: V \\to U) \\mapsto \\Mor_{X_V}(f^*x, f^*y).$$\n\nWe call the associated sheaf $\\Isom(x,y)$. Because we assumed $X$ to be\nfibered in groupoids, $\\Mor_{X_V}(f^*x, f^*y)= \\Isom_{X_V}(f^*x, f^*y)$,\njustifying the sugestive name choice.\n\nQuestion: I saw several times in papers dealing with stacks that\nthe fibered product $U \\times_{(x,y),X \\times X, \\Delta} X$\nis canonically isomorphic to $\\Isom(x,y)$ , but found nowhere\na rigorous proof of this statement.\n\nCould somebody elaborate the proof of isomorphism? I'm talking purposely about 'the' proof (not 'a' proof) since seemingly this isomorphism\nis estabished canonically without basing on additional sophisticated\nconstructions/choices etc.",
+  "lean": "theorem main :\n    (∀ {C : Type} [Category C] (x y : C) (f : x ≅ y),\n      (∃ p : DiagonalFiber x y, p.left.symm.trans p.right = f) ∧\n      ∀ p q : DiagonalFiber x y,\n        (p.left.symm.trans p.right = q.left.symm.trans q.right) ↔\n          ∃! a : p.obj ≅ q.obj, Compatible p q a) ∧\n    (∀ {C D : Type} [Category C] [Category D] (F : C ⥤ D) {x y : C}\n      (p : DiagonalFiber x y),\n      F.mapIso (p.left.symm.trans p.right) =\n        (restrictFiber F p).left.symm.trans (restrictFiber F p).right)",
+  "solution": {
+    "problem_id": "mo-379473",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202189",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:53.31589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:58Z"
+}

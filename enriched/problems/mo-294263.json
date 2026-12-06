@@ -1,0 +1,36 @@
+{
+  "id": "mo-294263",
+  "title": "Realizing root-system roots as polynomial roots without Lie theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/294263",
+  "module": "OMAStatements.S_mo_294263",
+  "file": "statements/mo-294263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The vectors of a root-system were originally called \"roots\" because they are the zeros of a characteristic polynomial that comes from the connection of (crystallographic) root-systems to classifying semisimple Lie algbras. From an answer by José Carlos Santos, \n\n It comes from the roots of the characteristic polynomial of an endomorphism. If $\\mathfrak g$ is a complex semisimple Lie algbra, $\\mathfrak h$ is a Cartan subalgebra and $\\alpha\\in\\mathfrak{h}^*$, then $\\alpha$ is a root if, for every $H\\in\\mathfrak h$, $\\alpha(H)$ is an eigenvalue of the endomorphism of $\\mathfrak g$ defined by $X\\mapsto[H,X]$.\n\nIs there a way to get at this same polynomial just from the definitions of a (crystallographic) root-system without having to talk about the connection to Lie theory? \n\nTo provide some specific motivation, I'm reading through a proof of Gabriel's theorem (classifying quivers of finite representation type) where you define the Tits form $q$ for the ADE Dynkin and Euclidean diagrams, and the set of roots associated to that diagram are the nonzero vectors $x \\in \\mathbb{Z}^n$ for which $q(x) \\leq 1$. Since $q(x) \\in \\mathbb{Z}$ we could say these are the integer roots of the …",
+  "lean": "theorem main :\n    ∀ (L : Type) [LieRing L] [LieAlgebra ℂ L] [FiniteDimensional ℂ L]\n      [LieAlgebra.IsKilling ℂ L] (H : LieSubalgebra ℂ L) [H.IsCartanSubalgebra]\n      (h : H), (LieAlgebra.ad ℂ L (h : L)).charpoly =\n        rootPolynomial (LieAlgebra.IsKilling.rootSystem H) h",
+  "solution": {
+    "problem_id": "mo-294263",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205727",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:51:46.054076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:00Z"
+}

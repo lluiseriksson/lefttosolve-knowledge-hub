@@ -1,0 +1,36 @@
+{
+  "id": "mo-78396",
+  "title": "Equality of Galois modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/78396",
+  "module": "OMAStatements.S_mo_78396",
+  "file": "statements/mo-78396.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a number field. Let $M$ be a (continuous) $\\text{Gal}(\\overline{k}/k)$-module.\n\nOne can define two subgroups of the Galois cohomology group $H^i(k,M)$:\n\n• the group of elements of $H^i(k,M)$ mapping to zero in $H^i(\\langle g \\rangle, M)$ for all $g \\in \\text{Gal}(\\overline{k}/k)$,\n\n• the group of elements of $H^i(k,M)$ mapping to zero in $H^i(k_v,M)$ for almost all places $v$ of $k$.\n\nIs it true that these groups coincide? (The answer should be yes.) And how does one prove this?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [NumberField K] (M : Type) [AddCommGroup M]\n      [DistribMulAction (AbsGal K) M],\n      (∀ m : M, IsOpen ((MulAction.stabilizer (AbsGal K) m : Subgroup (AbsGal K)) :\n        Set (AbsGal K))) →\n      ∀ (i : ℕ) (c : (Fin i → AbsGal K) → M), IsCocycle i c →\n        ((∀ g : AbsGal K,\n            IsCoboundary (Γ := (Subgroup.zpowers g).topologicalClosure) i\n              (fun x => c (fun j => ((x j : (Subgroup.zpowers g).topologicalClosure) :\n                AbsGal K)))) ↔\n          (∀ᶠ p : IsDedekindDomain.HeightOneSpectrum (𝓞 K) in Filter.cofinite,\n            ∀ P : Ideal (integralClosure (𝓞 K) (AlgebraicClosure K)), P.IsPrime →\n              P.comap (algebraMap (𝓞 K) (integralClosure (𝓞 K) (AlgebraicClosure K)))\n                = p.asIdeal →\n              IsCoboundary\n                (Γ := MulAction.stabilizer (AbsGal K)\n                  ((fun x : integralClosure (𝓞 K) (AlgebraicClosure K) =>\n                    (x : AlgebraicClosure K)) '' (P : Set _))) i\n                (fun x => c (fun j => ((x j : MulAction.stabilizer (AbsGal K)\n                  ((fun x : integralClosure (𝓞 K) (AlgebraicClosure K) =>\n                    (x : AlgebraicClosure K)) '' (P : Set _))) : AbsGal K)))))",
+  "solution": {
+    "problem_id": "mo-78396",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205740",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:57Z"
+}

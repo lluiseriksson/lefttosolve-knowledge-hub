@@ -1,0 +1,37 @@
+{
+  "id": "mo-349006",
+  "title": "Equivalent definitions of differential operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/349006",
+  "module": "OMAStatements.S_mo_349006",
+  "file": "statements/mo-349006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This puzzles me from some time and is in parts connected to the questions Symmetrized derivatives version and Symmetrized derivatives version II.\n\nFor me the linear DO between vector bundles $E$ and $F$ over compact base $M$ is $$P: \\Gamma(E) \\rightarrow \\Gamma(F)$$ linear and support, weakly, decreasing. From the Peetre theorem we know that the \n\nFirst equivalent definition is that there is a linear bundle map $q: J^k(E) \\rightarrow F$, where $k$ is the degree of $P$, such that $$P = q \\circ j^k.$$\n\nAs was beautify explained in 1 this definition is equivalent to the following because there is an explicit isomorphism, induced by any covariant derivative on $M$ and $E$, from $J^k(E)$ to $\\oplus_{l=0}^k \\left(\\vee^lT^*M \\otimes E \\right)$. On sections it is given by assigning symmetrized covariant derivatives.\n\nSecond equivalent definition (applied for example in Aubin's book) is that there is a linear bundle map $Q: \\oplus_{l=0}^k \\left(\\vee^lT^*M \\otimes E \\right) \\rightarrow F$ such that $$P = Q \\circ D.$$\n\nI have encountered in some places, for example Tian's or Joyce's or Besse's books, a \n\nThird (equivalent) definition, it says that there is a linear $\\tilde{Q}: \\oplus_{l=0}^k …",
+  "lean": "theorem main :\n    ∀ (M : Type) (Γ : Type) (J A S F : M → Type)\n      [∀ x, AddCommGroup (J x)] [∀ x, Module ℝ (J x)]\n      [∀ x, AddCommGroup (A x)] [∀ x, Module ℝ (A x)]\n      [∀ x, AddCommGroup (S x)] [∀ x, Module ℝ (S x)]\n      [∀ x, AddCommGroup (F x)] [∀ x, Module ℝ (F x)]\n      (j : Γ → ∀ x, J x)\n      (sym : ∀ x, A x →ₗ[ℝ] S x) (d : ∀ x, J x →ₗ[ℝ] A x)\n      (e : ∀ x, J x ≃ₗ[ℝ] S x),\n      (∀ x, (sym x).comp (d x) = (e x).toLinearMap) →\n      ∀ P : Γ → ∀ x, F x,\n      ((∃ q : ∀ x, J x →ₗ[ℝ] F x, ∀ u x, P u x = q x (j u x)) ↔\n       (∃ Q : ∀ x, S x →ₗ[ℝ] F x, ∀ u x, P u x = Q x (e x (j u x)))) ∧\n      ((∃ q : ∀ x, J x →ₗ[ℝ] F x, ∀ u x, P u x = q x (j u x)) ↔\n       (∃ T : ∀ x, A x →ₗ[ℝ] F x, ∀ u x, P u x = T x (d x (j u x))))",
+  "solution": {
+    "problem_id": "mo-349006",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204761",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:37.7302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:03Z"
+}

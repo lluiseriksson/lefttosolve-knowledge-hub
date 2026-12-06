@@ -1,0 +1,37 @@
+{
+  "id": "mo-471236",
+  "title": "Continuity of disintegrations in non locally compact spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471236",
+  "module": "OMAStatements.S_mo_471236",
+  "file": "statements/mo-471236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be Radon spaces, $\\mu$ a Borel probability measure on $X$, $F\\colon X\\to Y$ measurable. Then the disintegration theorem gives us a disintegration $\\{\\mu^y\\}_{y\\in Y}$ of $\\mu$ with respect to $F$. This disintegration is measurable, in the sense that the map $y\\mapsto \\mu^y(A)$ is measurable for all $A\\subset X$ (Borel) measurable.\n\nI've come across conditions for the disintegration maps $y\\mapsto \\mu^y(A)$ or $y\\mapsto \\mu^y(f)$ for bounded continuous $f$ to be continuous (Tue Tjur, A Constructive Definition of Conditional Distributions (1975), Renata Possobon and Christian S. Rodrigues, Geometric Properties of Disintegration of Measures (2023)). However these references assume $X$ and $Y$ to be locally compact. This is limiting for me as I am interested in measures on infinite-dimensional spaces, such as Banach spaces.\n\nMy question is whether conditions for continuity exist for non-locally compact spaces, or alternatively for Banach spaces.\n\nAny help or pointers are greatly appreciated.",
+  "lean": "theorem main : ∀ {X Y Z : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] [TopologicalSpace Z] [MeasurableSpace Z] [BorelSpace Z], (ν : Measure Y) → (ρ : Measure Z) → [IsProbabilityMeasure ν] → [IsProbabilityMeasure ρ] → (F : X → Y) → Measurable F → (g : Y × Z → X) → Measurable g → (∀ z, Continuous fun y => g (y,z)) → (∀ y z, F (g (y,z)) = y) → let μ := (ν.prod ρ).map g; let K := fun y => ρ.map (fun z => g (y,z)); μ.map F = ν ∧ (∀ A, MeasurableSet A → Measurable (fun y => K y A) ∧ μ A = ∫⁻ y, K y A ∂ν) ∧ (∀ y, K y (F ⁻¹' {y}) = 1) ∧ (∀ f : X →ᵇ ℝ, Continuous fun y => ∫ x, f x ∂K y)",
+  "solution": {
+    "problem_id": "mo-471236",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205668",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:09Z"
+}

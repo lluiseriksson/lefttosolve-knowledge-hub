@@ -1,0 +1,36 @@
+{
+  "id": "mo-471474",
+  "title": "Is it true that the ultrapower of a transitive model of ZFC is set-like?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471474",
+  "module": "OMAStatements.S_mo_471474",
+  "file": "statements/mo-471474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I thought a proof of this sentence, but I don't know if this sentence is true, and therefore if this proof is valid.\n\nLet $(M,\\in)$ be a transitive model of ZFC, $I$ a set of indices and $U$ an ultrafilter on $I$. Let $M^{I}/U$ the ultrapower of $M$ and let $\\in^{U}$ the membership relation on $M^{I}/U$ (we can think that the elements of $M^{I}/U$ are sets using Scott's trick).\n\nI want to prove that $\\in^{U}$ is a set-like relation. Let $(x_i)\\in M^{I}/U$. It is a set, so it has a Von Neumann rank $\\rho((x_i))$, say $\\alpha$. I want to show that every $(y_i)\\in M^{I}/U$ such that $(y_i)\\in^{U}(x_i)$ has rank $\\leq \\alpha$. So $\\{(y_i)\\in M^{I}/U \\,\\mid\\, (y_i)\\in^{U}(x_i)\\}$ has to be a set.\n\nBy Łoś theorem we know that $(y_i)\\in^{U}(x_i)\\iff \\{i\\in I \\,\\mid\\, M\\models y_i\\in x_i\\}\\in U$. In particular this implies that $\\{i\\in I \\,\\mid\\, M\\models \\rho(y_i)<\\rho(x_i)\\}\\in U$. Because $M$ is transitive, then $M\\models \\rho(y_i)<\\rho(x_i)\\iff \\rho(y_i)<\\rho(x_i)$. So for all $(y_i)\\in^{U} (x_i)$ it is true that $\\{i\\in I \\,\\mid\\, \\rho(y_i)<\\rho(x_i)\\}\\in U$. But by Scott's trick, $(y_i)$ has to be the rank-minimal element of its equivalence class, so it has to be …",
+  "lean": "theorem main : ∀ (M : Set ZFSet.{u}), (∀ x ∈ M, ∀ y ∈ x, y ∈ M) →\n    ∀ (I : Type u) (U : Ultrafilter I) (x : (U : Filter I).Germ M),\n      Small.{u} {y : (U : Filter I).Germ M |\n        Filter.Germ.LiftRel (fun a b : M => (a : ZFSet.{u}) ∈ (b : ZFSet.{u})) y x}",
+  "solution": {
+    "problem_id": "mo-471474",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205708",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:10Z"
+}

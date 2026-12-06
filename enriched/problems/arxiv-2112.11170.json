@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.11170",
+  "title": "On the spectrum and support theory of a finite tensor category",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Category Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.11170",
+  "module": "OMAStatements.S_arxiv_2112_11170",
+  "file": "statements/arxiv-2112.11170.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.11170.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that both results hold for all FTCs.\n\nFinite tensor categories (FTCs) $\\bf T$ are important generalizations of the categories of finite dimensional modules of finite dimensional Hopf algebras, which play a key role in many areas of mathematics and mathematical physics. There are two fundamentally different support theories for them: a cohomological one and a universal one based on the noncommutative Balmer spectra of their stable (triangulated) categories $\\underline{\\bf T}$. In this paper we introduce the key notion of the categorical center $C^\\bullet_{\\underline{\\bf T}}$ of the cohomology ring $R^\\bullet_{\\underline{\\bf T}}$ of an FTC, $\\bf T$. This enables us to put forward a complete and detailed program for determining the exact relationship between the two support theories, based on $C^\\bullet_{\\underline{\\bf T}}$ of the cohomology ring $R^\\bullet_{\\underline{\\bf T}}$ of an FTC, $\\bf T$. More specifically, we construct a continuous map from the noncommutative Balmer spectrum of an FTC, $\\bf T$, to the $\\text{Proj}$ of the categorical center $C^\\bullet_{\\underline{\\bf T}}$, and prove that this map is surjective under a weaker finite generation assumption for $\\bf T$ than the one conjectured by Etingof-Ostrik. Under stronger assumptions, we prove that (i) the map is homeomorphism and (ii) the two-sided thick …",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ]\n    [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]\n    [Pretriangulated C] [IsTriangulated C]\n    (I : ObjectProperty C) [I.IsTriangulated] [I.IsClosedUnderIsomorphisms]\n    {X Y Z A B D : C} (f : X ⟶ Y) (g : Y ⟶ Z)\n    (a : Y ⟶ A) (a' : A ⟶ X⟦(1 : ℤ)⟧)\n    (b : Z ⟶ B) (b' : B ⟶ Y⟦(1 : ℤ)⟧)\n    (d : Z ⟶ D) (d' : D ⟶ X⟦(1 : ℤ)⟧)\n    (hf : Triangle.mk f a a' ∈ distTriang C)\n    (hg : Triangle.mk g b b' ∈ distTriang C)\n    (hfg : Triangle.mk (f ≫ g) d d' ∈ distTriang C)\n    (hA : I A) (hB : I B), I D",
+  "solution": {
+    "problem_id": "arxiv-2112.11170",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206141",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:50.288898+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:50Z"
+}

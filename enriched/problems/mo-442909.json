@@ -1,0 +1,37 @@
+{
+  "id": "mo-442909",
+  "title": "The points of $\\operatorname{Spa}\\mathbb{Z}_p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442909",
+  "module": "OMAStatements.S_mo_442909",
+  "file": "statements/mo-442909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Spa{Spa}$What are the points of $\\Spa\\mathbb{Z}_p$? I read in Scholze-Weinstein that this adic spectrum consists of 2 points, a special point, which corresponds to the pullback of the trivial valuation on $\\mathbb{F}_p$ and a generic point (corresponding to the $p$-adic absolute value?), but what about the trivial valuation?\n\nLet's denote these 3 valuations by $v_s, v_p, v_t$ for specialized, $p$-adic, and trivial. Then I claim that these 3 valuations are pairwise unequivalent.\n\n$(v_s,v_p)$: consider $0,p\\in \\mathbb{Z}_p$, then $|0|_s\\ge |p|_s$ as both are $0$, but $|p|_p = 1/p > 0 = |0|_p$, implying that the two absolute values are inequivalent.\n\n$(v_s,v_t)$: consider $0,p\\in \\mathbb{Z}_p$, then $|0|_s\\ge |p|_s$ as both are $0$, but $|p|_t = 1 > 0 = |0|_t$, implying that the two absolute values are inequivalent.\n\n$(v_p,v_t)$: consider $p,p^2\\in \\mathbb{Z}_p$, then $|p^2|_t \\ge |p|_t$ as both are $1$, but $|p^2|_p = 1/p^2 < 1/p = |p|_p$.\n\nThen my question is, doesn't this mean that $\\Spa\\mathbb{Z}_p$ has at least 3 points?\n\nEDIT: just realized that the trivial valuation is not continuous.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] {Γ₀ : Type*}\n    [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation ℤ_[p] Γ₀),\n    (∀ x, v x ≤ 1) → IsOpen {x | v x < 1} →\n      ((∀ x y, v x ≤ v y ↔ ‖x‖ ≤ ‖y‖) ∨\n        ∀ x y, v x ≤ v y ↔ (IsUnit y ∨ ¬ IsUnit x))",
+  "solution": {
+    "problem_id": "mo-442909",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206096",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:53.476483+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:12Z"
+}

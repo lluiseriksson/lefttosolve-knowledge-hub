@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.19804",
+  "title": "An explicit description for quiver Grassmannians of the Kronecker quiver",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.19804",
+  "module": "OMAStatements.S_arxiv_2403_19804",
+  "file": "statements/arxiv-2403.19804.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.19804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open problem to find cell decompositions of quiver Grassmannians associated to each cluster variable.\n\nIt is an open problem to find cell decompositions of quiver Grassmannians associated to each cluster variable. We initiate a new approach to this problem by giving an explicit description for each individual subrepresentation. In this paper, we illustrate our approach for the Kronecker quiver.",
+  "lean": "theorem main : ∀ n ν μ : ℕ, 1 ≤ ν → ν ≤ μ → μ ≤ n →\n    (F n ν μ 1).ncard = Nat.fib (2 * (μ - ν) + 3) ∧\n      (F n ν μ 2).ncard = Nat.fib (2 * (μ - ν) + 2)",
+  "solution": {
+    "problem_id": "arxiv-2403.19804",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205546",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:37.98123+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:06Z"
+}

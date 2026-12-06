@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.04255",
+  "title": "A Constructive Approach for Building Wavelet Bases in \\( L^2(\\mathbb{R}^d, \\mathbb{R}^m) \\) with Optimal Properties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.04255",
+  "module": "OMAStatements.S_arxiv_2503_04255",
+  "file": "statements/arxiv-2503.04255.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.04255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While separable wavelet bases in \\( L^2(\\mathbb{R}^d, \\mathbb{R}) \\) are well-established and widely applied, the explicit construction of truly vector-valued wavelet bases remains an open problem, even in the simplest case of \\( L^2(\\mathbb{R}, \\mathbb{R}^2) \\), let alone in \\( L^2(\\mathbb{R}^2, \\mathbb{R}^2) \\).\n\nThe main contribution of this paper is a constructive method for building separable multivariate vector-valued wavelet bases in the general framework of \\( L^2(\\mathbb{R}^d, \\mathbb{R}^m) \\) for any \\( d, m \\geq 1 \\). While separable wavelet bases in \\( L^2(\\mathbb{R}^d, \\mathbb{R}) \\) are well-established and widely applied, the explicit construction of truly vector-valued wavelet bases remains an open problem, even in the simplest case of \\( L^2(\\mathbb{R}, \\mathbb{R}^2) \\), let alone in \\( L^2(\\mathbb{R}^2, \\mathbb{R}^2) \\). In practice, the conventional approach applies standard separable wavelet bases of \\( L^2(\\mathbb{R}^2, \\mathbb{R}) \\) independently to each component of vector-valued signals in \\( L^2(\\mathbb{R}^2, \\mathbb{R}^2) \\). However, this approach fails to capture the intrinsic vectorial structure of the signals. To address this limitation, we propose a constructive approach within the vector-valued wavelet framework, providing a systematic method for constructing such bases in the general case of \\( …",
+  "lean": "theorem main : ∀ (f g r u : Fin 2 → Lp ℝ 2 (volume : Measure ℝ)),\n    starPair (separable (fun i => f i) (fun i => g i))\n        (separable (fun i => r i) (fun i => u i)) =\n      (starPair (fun i => f i) (fun i => r i)).hadamard\n        (starPair (fun i => g i) (fun i => u i))",
+  "solution": {
+    "problem_id": "arxiv-2503.04255",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206090",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:53.245355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-85826",
+  "title": "Construct a Random graph from the degree distribution,",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/85826",
+  "module": "OMAStatements.S_mo_85826",
+  "file": "statements/mo-85826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How to construct a random graph G based on the unique knowledge of the degree distribution (the probability distribution of the degrees) ?",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n] (p : PMF (Fin (n + 1))),\n    ∃ P : PMF (SimpleGraph (Sum (ZMod n) (ZMod n))),\n      ∀ v, P.map (degreeOf · v) = p.map Fin.val",
+  "solution": {
+    "problem_id": "mo-85826",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206127",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:50.069376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:59Z"
+}

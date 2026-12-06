@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.23498",
+  "title": "Curvy points, the perimeter, and the complexity of convex toric domains",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.23498",
+  "module": "OMAStatements.S_arxiv_2506_23498",
+  "file": "statements/arxiv-2506.23498.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.23498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A curvy point forces \"infinite complexity\"; we raise the question of whether an infinitely complex domain can ever have an infinite staircase and we give examples with infinite staircases and arbitrarily high finite complexity.\n\nWe study the related notions of curvature and perimeter for toric boundaries and their implications for symplectic packing problems in dimension 4; a natural setting for this is a generalized version of convex toric domain which we also study, where there are no conditions on the moment polytope at all aside from convexity. We show that the subleading asymptotics of the ECH and elementary ECH capacities recover the perimeter of such domains in their liminf, without any genericity required, and hence the perimeter is an obstruction to a full filling. As an application, we give the first examples of the failure of packing stability by open subsets of compact manifolds with smooth boundary or with no boundary at all; this has implications for long-term super-recurrence. We also show that a single smooth point of positive curvature on the toric boundary obstructs the existence of an infinite staircase, and we build on this to completely classify smooth (generalized) convex toric domains which have an infinite staircase. We also extend a number of theorems to generalized convex toric domains, in particular …",
+  "lean": "theorem main : ∀ b : ℕ → ℝ, (∀ j, 0 < b j) → Summable b → ∀ ε : ℝ, 0 < ε →\n    {m : ℕ | 0 < m ∧ (m : ℝ) * ε ≤ ({j | 1 / (2 * (m : ℝ)) < b j} : Set ℕ).ncard}.Finite",
+  "solution": {
+    "problem_id": "arxiv-2506.23498",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206071",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:53.185537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:53Z"
+}

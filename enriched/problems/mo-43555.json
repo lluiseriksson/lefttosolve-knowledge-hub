@@ -1,0 +1,36 @@
+{
+  "id": "mo-43555",
+  "title": "Optimization of relative entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/43555",
+  "module": "OMAStatements.S_mo_43555",
+  "file": "statements/mo-43555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-43555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Wondering if my following question is an application of information theory:\n\nLets say we have a factory and ship boxes of stuff outside. If a competitor stands outside my factory, observes the stream of boxes coming out of a factory and note their sizes, he can get valuable information about my manufacturing process. So in order to hoodwink him, I manually expand the boxes to sizes different than the original ones. In order to make sure that I am doing a good job at masking the original size distribution from the resultant distribution, I must make sure that I maximize relative entropy between output distribution q and input distribution p, given that I cannot just create a uniform output distribution. Is this premise correct? Do you find any flaw in the question?\n\nThe constraint, of course, is that we must use minimum amount of box material. In other words, sum of box sizes for a unit period of time must not exceed a threshold B.\n\n i.e. $\\frac{\\sum_{j=1}^{i}{BS_i}}{T} \\le B$\n\nOther constraints are: \n\n1] Both p and q must be probability distributions i.e. sum up to 1\n\n 2] $BS_i \\le MS$, where MS is the maximum size of a box. \n\n--\n\nIf we take $BS_i$ as the size of the $i^{th}$ box, …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : Fin n → ℝ) (history : List (Fin n))\n    (actual : Fin n) (maxSize : ℕ) (pastCost T B : ℝ),\n    0 < T → 0 < B →\n    (∀ j : Fin n, 0 < p j) → (∑ j : Fin n, p j) = 1 →\n    (∃ b : Fin n, feasible actual b maxSize pastCost T B) →\n    ∃ b : Fin n, feasible actual b maxSize pastCost T B ∧\n      ∀ b' : Fin n, feasible actual b' maxSize pastCost T B →\n        relativeEntropyAfter p history b' ≤ relativeEntropyAfter p history b",
+  "solution": {
+    "problem_id": "mo-43555",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206123",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:49.471453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:04Z"
+}

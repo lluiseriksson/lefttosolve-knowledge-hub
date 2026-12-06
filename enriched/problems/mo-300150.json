@@ -1,0 +1,36 @@
+{
+  "id": "mo-300150",
+  "title": "Distance to edge of voronoi diagram",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300150",
+  "module": "OMAStatements.S_mo_300150",
+  "file": "statements/mo-300150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have $N$ points in an inner product space $S$ with inner product $<\\cdot,\\cdot>$. Construct a Voronoi partition, $V$, of $S$ with those $N$ points, using the metric induced by the $L_2$ norm. Given a point $x\\in S$, compute the distance of $x$ to each of the paritions. Can something like the law of cosines be used here? \n\nThe partitions are convex, so the Hilbert Projection Theorem gurantees that the distance is well defined. Since the partitions are relatively simple, I suspect that there's an efficient way to find that distance. Note that for arbitrary inner product spaces, the standard formula for a subspace projection involves a possible infinite sum. However, in certain circumstances the inner products are easy to compute, for example with a radial basis function projection.\n\nSo, how does one compute the distance from a point to the \"edges\" of a voronoi diagram?",
+  "lean": "theorem main :\n    ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (p : ι → E) (i : ι) (x : E)\n    (hsep : ∀ j, j ≠ i → p j ≠ p i)\n    (hx : x ∈ voronoiCell p i)\n    (hne : (Finset.univ.erase i).Nonempty),\n    Metric.infDist x (frontier (voronoiCell p i)) =\n      Finset.inf' (Finset.univ.erase i) hne\n        (fun j => (‖x - p j‖ ^ 2 - ‖x - p i‖ ^ 2) / (2 * ‖p j - p i‖))",
+  "solution": {
+    "problem_id": "mo-300150",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206084",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:53.597045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:02:11Z"
+}

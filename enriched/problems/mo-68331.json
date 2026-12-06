@@ -1,0 +1,36 @@
+{
+  "id": "mo-68331",
+  "title": "Info on Symplectic/Orthogonal groups of Gl(n,R); R a ring, not necessarily division ring.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/68331",
+  "module": "OMAStatements.S_mo_68331",
+  "file": "statements/mo-68331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi, Everyone:\n\nDoes anyone know anything about orthogonal and symplectic groups\n\nassociated to Gl(n,R)? I am using symplectic/orthogonal in what I think\n\nis the standard sense; I mean, we have an R-module R_M (left- or right- ), and \n\nsymplectic /quadratic forms q_S , q_Q respectively . Then the symplectic/orthogonal group\n\nassociated with (R_M,Q) is defined to be the subgroup of Gl(n,R) that preserves q_S, resp. q_Q.\n\nI have checked Artin, I Hungerfor(d) Algebra--even Schaum's :) .\n\nThanks for ideas, refs.",
+  "lean": "theorem main :\n    (∀ {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]\n      {N : Type w} [AddCommGroup N] [Module R N] {I : Type i} {A : Type z}\n      (q : (I → M) → A),\n      (∀ g : M ≃ₗ[R] M, g ∈ isometries q ↔ ∀ x, q (fun j => g (x j)) = q x) ∧\n      (∀ e : M ≃ₗ[R] N, (isometries q).map (conjugate e).toMonoidHom =\n        isometries (transport e q))) ∧\n    (∀ {R : Type u} [CommRing R] {n : Type v} [Fintype n] [DecidableEq n]\n      {I : Type i} {A : Type z} (q : (I → (n → R)) → A),\n      ∃ H : Subgroup (Matrix.GeneralLinearGroup n R),\n        (∀ g : Matrix.GeneralLinearGroup n R,\n          g ∈ H ↔ ∀ x, q (fun j => (↑g : Matrix n n R).mulVec (x j)) = q x) ∧\n        Nonempty (H ≃* isometries (R := R) q))",
+  "solution": {
+    "problem_id": "mo-68331",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205659",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T10:01:54Z"
+}
