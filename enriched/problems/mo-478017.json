@@ -1,0 +1,36 @@
+{
+  "id": "mo-478017",
+  "title": "Nonlinear random matrix equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478017",
+  "module": "OMAStatements.S_mo_478017",
+  "file": "statements/mo-478017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a matrix; $v$ be a column vector;\n$P$, $\\Delta$ are random matrices;\n$x$ is a random column vector.\n\n$$Cvv^T - \\mathbb{E}[P^Tx]v^T - \\mathbb{E}[P^Tx v^T \\Delta] + O(\\Delta^2)= 0$$\n$$C^TCv - C^T\\mathbb{E}[P^Tx] - \\mathbb{E}[\\Delta C^TP^Tx] + O(\\Delta^2)= 0$$\n\nWe also know that $\\mathbb{E}[\\Delta] = 0$ and $\\Delta^T = \\Delta$.\nI need to find a some expressions for C and v that satisfy both of the equations up to $O(\\Delta^2)$. Do you have any idea?",
+  "lean": "theorem main : ∀ {Ω 𝕜 : Type*} [MeasurableSpace Ω] [RCLike 𝕜]\n    [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m n r : ℕ)\n    (P : Ω → Matrix (Fin r) (Fin m) 𝕜) (D : Ω → Matrix (Fin n) (Fin n) 𝕜)\n    (x : Ω → Matrix (Fin r) (Fin 1) 𝕜)\n    (hP : ∀ i j, Measurable (fun ω => P ω i j)) (hD : ∀ i j, Measurable (fun ω => D ω i j))\n    (hx : ∀ i j, Measurable (fun ω => x ω i j))\n    (hE : ∀ i j, Integrable (fun ω => ((P ω).transpose * x ω) i j) μ)\n    (hED : ∀ i j, Integrable (fun ω => D ω i j) μ)\n    (hcenter : meanM μ D = 0) (hsymm : ∀ᵐ ω ∂μ, (D ω).transpose = D ω),\n    ∃ (C : Matrix (Fin m) (Fin n) 𝕜) (v : Matrix (Fin n) (Fin 1) 𝕜),\n      C * v * v.transpose - meanM μ (fun ω => (P ω).transpose * x ω) * v.transpose -\n        meanM μ (fun ω => (P ω).transpose * x ω * v.transpose * D ω) = 0 ∧\n      C.transpose * C * v - C.transpose * meanM μ (fun ω => (P ω).transpose * x ω) -\n        meanM μ (fun ω => D ω * C.transpose * (P ω).transpose * x ω) = 0",
+  "solution": {
+    "problem_id": "mo-478017",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205765",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:37.189968+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:49:57Z"
+}

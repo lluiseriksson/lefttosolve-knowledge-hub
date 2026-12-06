@@ -1,0 +1,36 @@
+{
+  "id": "mo-395813",
+  "title": "'Spherically complete' normed fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395813",
+  "module": "OMAStatements.S_mo_395813",
+  "file": "statements/mo-395813.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395813.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A non-Archimedean normed field $K$ is said to be spherically complete if every decreasing sequence of closed balls in $K$ has non-empty intersection. I am a little puzzled as to why this definition is routinely restricted to the non-Archimedean case.\n\nFor example, in the Archimedean fields $\\mathbb{R}$ and $\\mathbb{C}$ with absolute value, it follows from Cantor's Intersection Theorem that every decreasing sequence of closed balls also has non-empty intersection. This fails for $\\mathbb{Q}$, since $[\\pi-1/n,\\pi+1/n]\\cap\\mathbb{Q}$ is a decreasing sequence of closed balls in $\\mathbb{Q}$ with empty intersection. So it cannot be true for all Archimedean normed fields.\n\nIs there some crucial distinction between the Archimedean and non-Archimedean case vis-à-vis the spherical completeness property?\n\nMany thanks",
+  "lean": "theorem main :\n    (∀ (c : ℕ → ℝ) (r : ℕ → ℝ), (∀ n, 0 ≤ r n) →\n      (∀ n, closedBall (c (n + 1)) (r (n + 1)) ⊆ closedBall (c n) (r n)) →\n        (⋂ n, closedBall (c n) (r n)).Nonempty) ∧\n    (∀ (c : ℕ → ℂ) (r : ℕ → ℝ), (∀ n, 0 ≤ r n) →\n      (∀ n, closedBall (c (n + 1)) (r (n + 1)) ⊆ closedBall (c n) (r n)) →\n        (⋂ n, closedBall (c n) (r n)).Nonempty) ∧\n    ¬ (∀ (c : ℕ → ℚ) (r : ℕ → ℝ), (∀ n, 0 ≤ r n) →\n      (∀ n, closedBall (c (n + 1)) (r (n + 1)) ⊆ closedBall (c n) (r n)) →\n        (⋂ n, closedBall (c n) (r n)).Nonempty)",
+  "solution": {
+    "problem_id": "mo-395813",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205687",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:39.064887+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:19Z"
+}

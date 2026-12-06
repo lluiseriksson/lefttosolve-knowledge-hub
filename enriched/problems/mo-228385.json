@@ -1,0 +1,37 @@
+{
+  "id": "mo-228385",
+  "title": "Order statistic of Markov chain sample path and related probabilities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/228385",
+  "module": "OMAStatements.S_mo_228385",
+  "file": "statements/mo-228385.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a one dimensional sample path, denoted as $\\{X(1), ..., X(t), ..., X(n)\\}$, generated from a discrete time finite state (time homogeneous) Markov chain over states $\\{1,...,m\\}$, with transition probability matrix $P$, and initial occupation probability vector $p_{0}$. Let $X_{(1)} \\leq ... X_{(j)} \\leq ... \\leq X_{(n)}$ denote the non-descending rearrangement of the sample path. As is well known, $X_{(j)}$ is called the $j$-th order statistic for this sample path of length $n$.\n\nProblem 1. For $i,j\\in\\{1,...,m\\}$, I want to compute the probability mass function (pmf) for $X_{(j)}$, that is, $\\mathbb{P}\\left(X_{(j)} = i\\right)$. This probability for the easier i.i.d. case is well known, see for example p.23, left column top, here. How to do this for the Markov case? \n\nProblem 2. Compute $\\mathbb{P}(X(t) = X_{(j)})$. \n\nUsing total probability and Bayes rule, the probability for Problem 2 is $\\sum_{i=1}^{m}\\mathbb{P}(X_{(j)} = i \\:|\\:X(t) = i) \\: \\mathbb{P}(X(t)=i)$. The second term in the product can easily be written in terms of $p_{0}, P$ and $t$. But I don't know how to compute the conditional (I tried to think in terms of taboo probabilities with not much luck). Or …",
+  "lean": "theorem main : ∀ (m n : ℕ) (p : Fin m → ℝ) (P : Fin m → Fin m → ℝ)\n    (hp : ∀ x, 0 ≤ p x) (hp1 : ∑ x, p x=1)\n    (hP : ∀ x y, 0 ≤ P x y) (hP1 : ∀ x, ∑ y, P x y=1) (j t : Fin n),\n    (∀ w : Fin n → Fin m, 0 ≤ weight P n p w) ∧\n    (∑ w : Fin n → Fin m, weight P n p w)=1 ∧\n    (∀ i : Fin m, pathProb p P (fun w => kth w j=i) =\n      rankMass p P (fun _ _ => true) j i) ∧\n    (pathProb p P (fun w => w t=kth w j) =\n      ∑ i : Fin m, rankMass p P (atState t i) j i)",
+  "solution": {
+    "problem_id": "mo-228385",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205762",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:42.123216+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:11Z"
+}

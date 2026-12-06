@@ -1,0 +1,36 @@
+{
+  "id": "mo-309500",
+  "title": "Mathematical proof of Regge symmetry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309500",
+  "module": "OMAStatements.S_mo_309500",
+  "file": "statements/mo-309500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the representation theory of the group $SU_2$ a big role is played by so-called $6j-$symbols. Let me sketch its definition (some other interpretations could be found here).\n\nDenote a representation of highest weight $a$ by $V_a.$ The space of invariants\n$$\nInv(V_a \\otimes V_b \\otimes V_c \\otimes V_d)\n$$\nhas two natural bases coming from pairings\n$$\nInv(V_a \\otimes V_b \\otimes V_e) \\otimes Inv(V_e^* \\otimes V_c \\otimes V_d ) \\longrightarrow Inv(V_a \\otimes V_b \\otimes V_c \\otimes V_d)\n$$\nand\n$$\nInv(V_a \\otimes V_c \\otimes V_f) \\otimes Inv(V_f^* \\otimes V_b \\otimes V_d ) \\longrightarrow Inv(V_a \\otimes V_b \\otimes V_c \\otimes V_d)\n$$\nfor various $e$ and $f$. A $6j-$symbol\n$$\n\\begin{bmatrix}\na & b & c\\\\\nd & e & f\\\\\n\\end{bmatrix}\n$$\nis the corresponding coefficient of an operator on the space\n$$\nInv(V_a \\otimes V_b \\otimes V_c \\otimes V_d),\n$$\nsending the first basis to the second.\n\nThese numbers poses a surprising number of symmetries. The most surprising one is the famous Regge symmetry:\n$$\n\\begin{bmatrix}\na & b & c\\\\\nd & e & f\\\\\n\\end{bmatrix}=\n\\begin{bmatrix}\na & s-b & s-c\\\\\nd & s-e & s-f\\\\\n\\end{bmatrix},\n$$\nwhere\n$$\ns=\\frac{b+c+e+f}{2}.\n$$\n\nQuestion: How to prove this …",
+  "lean": "theorem main : ∀ a b c d e f : ℕ, a ≤ 4 → b ≤ 4 → c ≤ 4 → d ≤ 4 → e ≤ 4 → f ≤ 4 →\n    Adm a b c → Adm a e f → Adm d b f → Adm d e c →\n    sixj a b c d e f =\n      sixj a ((b + c + e + f) / 2 - b) ((b + c + e + f) / 2 - c) d\n        ((b + c + e + f) / 2 - e) ((b + c + e + f) / 2 - f)",
+  "solution": {
+    "problem_id": "mo-309500",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205811",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:37.947838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:42Z"
+}

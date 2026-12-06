@@ -1,0 +1,37 @@
+{
+  "id": "mo-203781",
+  "title": "the associated action on the transition functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203781",
+  "module": "OMAStatements.S_mo_203781",
+  "file": "statements/mo-203781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a curve with an involution $\\sigma$ generically unramified, given a $G-$bundle $E$ of rank $r$, than we ca take its pull-back, I want to describe the action of $\\sigma$ on $G$. Fix a linearization $$a:\\sigma^*\\mathcal O_X^{\\oplus r}\\rightarrow \\mathcal O_X^{\\oplus r}$$ than if $\\{g_{i,j}\\}$ are the associated transition functions, I got that $\\{a^{-1}\\circ g_{i,j}\\circ a\\}$ are the transition functions of $\\sigma^* E$. \nI am not convinced by this, for example, if we take $G=GL_r$ I don't see how this action is? How can we describe this action in this particular case? How $a$ act on $GL_r$? \n\nIs it possible to get a covering stable by $\\sigma$ which trivialize $E$?\n\nThanks in advance!",
+  "lean": "theorem main :\n    (∀ {G H : Type*} [Group G] [Group H] (p : G →* H), FrameRule p) ∧\n    (∀ {R S : Type*} [CommRing R] [CommRing S] {n : Type*} [Fintype n] [DecidableEq n]\n      (s : R →+* S), ∃ p : Matrix.GeneralLinearGroup n R →* Matrix.GeneralLinearGroup n S,\n      FrameRule p ∧ (∀ (g : Matrix.GeneralLinearGroup n R) (i j : n),\n        ((p g).val i j) = s (g.val i j)) ∧\n      (∀ a : Matrix.GeneralLinearGroup n S, ∃ c : MulAut (Matrix.GeneralLinearGroup n S),\n        ∀ g, c (p g) = a⁻¹ * p g * a)) ∧\n    (∀ {X ι : Type*} [TopologicalSpace X] (σ : X → X), Continuous σ → Function.Involutive σ →\n      ∀ U : ι → Set X, (∀ i, IsOpen (U i)) → (∀ x, ∃ i, x ∈ U i) →\n      ∃ V : ι × ι → Set X, (∀ q, IsOpen (V q) ∧ V q ⊆ U q.1) ∧\n        (∀ x, ∃ q, x ∈ V q) ∧ ∀ q, σ ⁻¹' V q = V q.swap)",
+  "solution": {
+    "problem_id": "mo-203781",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205671",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:41:16.240225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-358036",
+  "title": "Applying a Hochschild cocycle to a Maurer-Cartan element: how one should think of this?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358036",
+  "module": "OMAStatements.S_mo_358036",
+  "file": "statements/mo-358036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C^{\\bullet}(A,M)$ be the Hochschild cochain complex of a DG-algebra $A$ with coefficients in a DG-bimodule $M$. Let $\\zeta \\in C^0(A,M)$ be a cocycle. Let $a \\in A$ be a Maurer-Cartan element, $d(a)+a^2 = 0$. We can write $\\zeta = \\zeta_0 + \\zeta_1 + \\ldots + \\zeta_n$, where $\\zeta_i \\in \\operatorname{Hom}_k(A^{\\otimes i},M)$. In $M$, we can twist the differential by $a$, setting $d'(m) = d(m)\\pm am \\pm ma$. Then the following holds:\n\n$\\zeta(a): = \\zeta_0 + \\zeta_1(a) +\\zeta_2(a \\otimes a) + \\ldots + \\zeta_n(a^{\\otimes n})$ is closed in $(M,d')$.\n\nThe statement can be checked by an explicit computation; however, the operation of applying $\\zeta$ to a MC-element $a$ remains somewhat mysterious to me. For instance, it is using something of the form $\\exp(a) = \\sum_{i=0}^\\infty a^{\\otimes i}$...\n\nMy question is extremely poorly formulated, but how should one understand this operation? Some analogies, maybe, or reinterpretations, or examples...\n\nThe only related thing I know is the following: if $a$ is a MC-element in $A$, then $\\exp(a)$ gives the structure of DG-comodule over $\\operatorname{Bar}(A)$ on $k$.",
+  "lean": "theorem main : ∀ (D : Data k A M) (a : A), a ∈ D.GA 1 → D.dA a + a*a = 0 →\n    ∀ (q : ℤ) (f : Cochains k A M), Homogeneous D q f →\n    ∀ N : ℕ, (∀ n, N ≤ n → f n = 0) →\n    (∑ n ∈ Finset.range N, f n (fun _ => a)) ∈ D.GM q ∧\n    (∑ n ∈ Finset.range (N+1), coboundary D q f n (fun _ => 1) (fun _ => a)) =\n      twisted D a q (∑ n ∈ Finset.range N, f n (fun _ => a)) ∧\n    ((∀ n (g : Fin n → ℤ) (x : Fin n → A), (∀ i, x i ∈ D.GA (g i)) →\n      coboundary D q f n g x = 0) →\n      twisted D a q (∑ n ∈ Finset.range N, f n (fun _ => a)) = 0)",
+  "solution": {
+    "problem_id": "mo-358036",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205777",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:38.876473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:31Z"
+}

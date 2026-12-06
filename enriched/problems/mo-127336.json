@@ -1,0 +1,36 @@
+{
+  "id": "mo-127336",
+  "title": "A question on the SYZ mirror symmetry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/127336",
+  "module": "OMAStatements.S_mo_127336",
+  "file": "statements/mo-127336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A toy SYZ mirror symmetry is described as follows. Let $X$ be a $n$-dimensional compact manifold. The contangent bundle $T^*X$ has a natural symplectic structure locally given by the $2$-form $\\sum_idq_i \\wedge dx_i$. Here $(x_i)$ is a local coordinate of $X$ and $(x_i,q_i)$ is a local coordinate of $T^*X$ corresponding to the $1$-form $\\sum_i q_i dx_i$.\n\nOn the other hand, the tangent bundle $TX$ has a complex structure locally given by $(x_i+iy_i)$. Here $(x_i)$ is a local coordinate of $X$ and $(x_i,y_i)$ is a local coordinate of $TX$ corresponding to the vector field $\\sum_i y_i \\partial/\\partial x_i$.\n\nSome people want to compactify the two spaces by modding out the fibers by a lattice and its dual. Then the local holomorphic coordinate becomes $z_i=\\exp2\\pi \\sqrt{-1}(x_i+iy_i)$. This is a toy SYZ mirror symmetry I am aware of. \n\nMy question is, why the complex structure on $TX$ is natural? Alsoare there any more good examples that shows the SYZ mirror symmetry?",
+  "lean": "theorem main :\n    ∀ (U V : Set ℝ) (_ : IsOpen U) (_ : IsOpen V) (f g : ℝ → ℝ),\n      Set.MapsTo f U V → Set.MapsTo g V U →\n      Set.LeftInvOn g f U → Set.LeftInvOn f g V →\n      ContDiffOn ℝ ⊤ f U → ContDiffOn ℝ ⊤ g V →\n      ∀ z : ℂ, z.re ∈ U → DifferentiableAt ℂ (tangentChange f) z",
+  "solution": {
+    "problem_id": "mo-127336",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205749",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:35.770435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-251385",
+  "title": "Sup preserving maps between distributive lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/251385",
+  "module": "OMAStatements.S_mo_251385",
+  "file": "statements/mo-251385.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been looking at categories of sup semilattices and sup preserving maps. If $A$ and $B$ are two such, the set I denote $[A,B]$ is sup preserving homomorphisms between is also a sup semilattice with pointwise sup. Even if $A$ and $B$ are lattices, $[A,B]$ might not be. It is, however, if $B$ is complete or $A$ is finite. The question I asking is when is it a distributive lattice, assuming both $A$ and $B$ are. It is if $A$ is finite, but I can get no handle on it otherwise. Does anyone know?",
+  "lean": "theorem main : ∀ {A B : Type*} [DistribLattice A] [Order.Coframe B],\n  ∃ meet : SupHom A B → SupHom A B → SupHom A B,\n    (∀ f g a, meet f g a = meetValue f g a) ∧\n    (∀ f g, IsGreatest (Set.Iic f ∩ Set.Iic g) (meet f g)) ∧\n    ∀ f g h, h ⊔ meet f g = meet (h ⊔ f) (h ⊔ g)",
+  "solution": {
+    "problem_id": "mo-251385",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205841",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:37.384853+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:47Z"
+}

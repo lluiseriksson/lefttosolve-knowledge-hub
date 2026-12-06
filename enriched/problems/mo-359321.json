@@ -1,0 +1,36 @@
+{
+  "id": "mo-359321",
+  "title": "Calculate the Jacobian of a particular diffeomorphism of parallelizable manifold onto itself",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359321",
+  "module": "OMAStatements.S_mo_359321",
+  "file": "statements/mo-359321.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be $d$-dimensional parallelizable manifold. Let $e_k(x)$ for $k=1, \\dots , d$ be the smooth vector fields forming orthonormal basis in tangent bundle of , these vector fields exist because of parallelizability of the manifold.\n\nConsider mapping\n$$ \\phi (x)= \\gamma_{x, \\sqrt{d}e_k}(t)$$\nwhere $\\gamma_{x,v}(t)$ denotes the point which moved for time $t$ through the geodesics starting at time 0 at the point $x \\in M$ with initial velocity $v \\in T_xM$.\n\nPlease help me to calculate the Jacobian of $\\phi$.Thank you very much!",
+  "lean": "theorem main :\n    ∃ (e₁ e₂ φ : ℝ × ℝ → ℝ × ℝ),\n      ContDiff ℝ ⊤ e₁ ∧\n      ContDiff ℝ ⊤ e₂ ∧\n      (∀ p, (e₁ p).1 ^ 2 + (e₁ p).2 ^ 2 = 1 ∧\n        (e₂ p).1 ^ 2 + (e₂ p).2 ^ 2 = 1 ∧\n        (e₁ p).1 * (e₂ p).1 + (e₁ p).2 * (e₂ p).2 = 0) ∧\n      (∀ p, φ p = p + (1 / Real.sqrt 2) • (Real.sqrt 2 • e₁ p)) ∧\n      (∀ p u, fderiv ℝ φ p u =\n        ((1 - Real.sin p.1) * u.1, u.2 + Real.cos p.1 * u.1)) ∧\n      (∀ p : ℝ × ℝ, Matrix.det (!![1 - Real.sin p.1, 0; Real.cos p.1, 1] : Matrix (Fin 2) (Fin 2) ℝ) = 1 - Real.sin p.1) ∧\n      ¬ ∃ ψ : ℝ × ℝ → ℝ × ℝ, Differentiable ℝ ψ ∧ Function.LeftInverse ψ φ",
+  "solution": {
+    "problem_id": "mo-359321",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205780",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:38.722885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-123348",
+  "title": "exactness on pullback of sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/123348",
+  "module": "OMAStatements.S_mo_123348",
+  "file": "statements/mo-123348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $i:Y⊂X$ is a closed subvariety of a variety X.\n\nSuppose there is an exact sequence of coherent sheaves on X:\n$$\n0→A→B→i∗C→0\n$$\nSuppose C is locally free on Y. Pulling the above exact sequence on Y, does it still remain left exact. I want to check whether $Tor^1(i^{-1}i_*C,O_Y)$ is zero or not.\n\n [code] \n\nIn this case, if p is a point on X−Y, then $i∗(O_Y)=0$, hence $Tor1=0$.\n If $p\\in Y$ then since C is assumed to be locally free, it is free at the stalk at p, and stalk of $i^{-1}i_*C$ is same as that of stalk at $C$, hence $Tor^1$ is again zero. Is this correct.",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [IsAlgClosed k]\n    (R : Type) [CommRing R] [IsDomain R] [Algebra k R] [Algebra.FiniteType k R]\n    (I : Ideal R) [I.IsPrime]\n    (A B C : Type)\n    [AddCommGroup A] [Module R A] [Module.Finite R A]\n    [AddCommGroup B] [Module R B] [Module.Finite R B]\n    [AddCommGroup C] [Module R C] [Module (R ⧸ I) C] [IsScalarTower R (R ⧸ I) C]\n    [Module.Finite (R ⧸ I) C] [Module.Projective (R ⧸ I) C]\n    (f : A →ₗ[R] B) (g : B →ₗ[R] C),\n    Function.Injective f → Function.Exact f g → Function.Surjective g →\n    Function.Injective (f.rTensor (R ⧸ I))",
+  "solution": {
+    "problem_id": "mo-123348",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205836",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:38.828407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:35Z"
+}

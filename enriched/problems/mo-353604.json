@@ -1,0 +1,37 @@
+{
+  "id": "mo-353604",
+  "title": "Inequality between Dirichlet and Neumann eigenvalue for Sturm Liouville problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353604",
+  "module": "OMAStatements.S_mo_353604",
+  "file": "statements/mo-353604.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353604.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following Sturm Liouville problem on an interval $[a,b]$\n\n$$\\frac{\\mathrm{d}}{\\mathrm{d} x}\\left[p(x) \\frac{\\mathrm{d} y}{\\mathrm{d} x}\\right]+q(x) y=-\\lambda w(x) y$$\nfor given coefficient function $p(x),q(x),w(x)>0$. Here we can assume they are smooth. One can consider two sets eigenvalues\n$$0<\\lambda_{1}^D<\\lambda_{2}^D<\\lambda_{3}^D<\\cdots<\\lambda_{n}^D<\\cdots \\rightarrow \\infty$$\n$$\\lambda_{1}^N<\\lambda_{2}^N<\\lambda_{3}^N<\\cdots<\\lambda_{n}^N<\\cdots \\rightarrow \\infty$$\nwhere $\\lambda_i^D$ are Dirichlet boundary condition and $\\lambda_i^N$ are Neumann boundary condition. It is quite easy to show $\\lambda_i^N\\leq \\lambda_i^D$ by the variational characterizations of the eigenvalues. However, it seems that under some condition of $p,q,w$, we will have\n$$\\lambda_{i+1}^N\\leq \\lambda_i^D$$\nI encounter this when reading some papers, and it says this is well known. Does anyone know a good reference for this type of inequality? Who first found this? Do you have a simple proof?\n\nPS. I googled a little bit and found many works on eigenvalue inequality of this type for Laplacian operator on dimension greater than 1. I am just interested in one dimension and here the …",
+  "lean": "theorem main : ∀ (a b A c : ℝ) (p q w : ℝ → ℝ), a < b → 0 < A → 0 < c →\n    (∀ x ∈ Set.Icc a b, 0 < w x ∧ p x*w x = A ∧ q x = c*w x) →\n    ∀ D N : ℕ → ℝ, StrictMono D → StrictMono N → 0 < D 0 →\n    (∀ L, Eigen p q w a b L true ↔ L ∈ Set.range D) →\n    (∀ L, Eigen p q w a b L false ↔ L ∈ Set.range N) →\n    ∀ i, N (i+1) ≤ D i",
+  "solution": {
+    "problem_id": "mo-353604",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205830",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:41.893858+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:05Z"
+}

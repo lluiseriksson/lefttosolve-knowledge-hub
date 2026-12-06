@@ -1,0 +1,36 @@
+{
+  "id": "mo-137580",
+  "title": "scheme of sections over complete local ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/137580",
+  "module": "OMAStatements.S_mo_137580",
+  "file": "statements/mo-137580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\rightarrow S= Spec(k[[\\pi]])$ a finite type faithfully flat morphism.\nLet $U\\subset X$ be an open subset such that $U$ is smooth and surjective on $S$.\n\nWe consider the $k$-scheme $X(k[[\\pi]])$ such that for any $k$-algebra $R$, the $R$-points are given by $X(R[[\\pi]])$ and we also consider the $k$-scheme $U(k[[\\pi]])$\n\nFor all $n$, we have a morphism $X(k[[\\pi]])\\rightarrow X(k[\\pi]/\\pi^{n})$.\n\nDo we have that $U(k[[\\pi]])=X(k[[\\pi]])\\times_{X(k[\\pi]/\\pi^{n})}U(k[\\pi]/\\pi^{n})$?",
+  "lean": "theorem main :\n    ∀ (k R : Type u) [CommRing k] [CommRing R] [Algebra k R]\n      (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of (PowerSeries k)))\n      (U : X.Opens) (n : ℕ), 0 < n →\n      let b := Spec.map (CommRingCat.ofHom (PowerSeries.map (algebraMap k R)))\n      let t := Spec.map (CommRingCat.ofHom\n        (Ideal.Quotient.mk (Ideal.span ({(PowerSeries.X : PowerSeries R) ^ n} : Set (PowerSeries R)))))\n      ∀ (s : Spec (CommRingCat.of (PowerSeries R)) ⟶ X),\n        s ≫ f = b →\n          ((∃! a : Spec (CommRingCat.of (PowerSeries R)) ⟶ (U : Scheme), a ≫ U.ι = s) ↔\n            (∃! a : _ ⟶ (U : Scheme), a ≫ U.ι = t ≫ s))",
+  "solution": {
+    "problem_id": "mo-137580",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205778",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:36.500904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:49:59Z"
+}

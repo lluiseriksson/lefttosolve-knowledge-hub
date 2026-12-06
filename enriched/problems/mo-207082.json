@@ -1,0 +1,36 @@
+{
+  "id": "mo-207082",
+  "title": "Scaling of First-passage times for Random Walk on integer lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/207082",
+  "module": "OMAStatements.S_mo_207082",
+  "file": "statements/mo-207082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider simple symmetric random walk $S_{n} = (S_{n}^{(1)},\\dots,\nS_{n}^{(d)})$ on the d-dimensional integer lattice with starting point the origin. \n\nLet $\\tau_{N}$ be the first time $S_{n}$ exits the box $[-N,N] \\times \\dots \\times [-N,N]$. For $d \\geq 2$, is anything known about the behaviour of $E(\\tau_{N})$ as $N\\rightarrow \\infty$ ? \n\nPointers about the corresponding results for Brownian motion also very welcome.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 1 ≤ d →\n      (∀ N : ℕ, Summable (fun n : ℕ => surv d N n 0)) ∧\n        (fun N : ℕ => expectedExitTime d N) =Θ[Filter.atTop] (fun N : ℕ => (N : ℝ) ^ 2)",
+  "solution": {
+    "problem_id": "mo-207082",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205710",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:35.491502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:23Z"
+}

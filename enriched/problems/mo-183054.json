@@ -1,0 +1,36 @@
+{
+  "id": "mo-183054",
+  "title": "Orthogonal FS become weak FS if you switch classes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/183054",
+  "module": "OMAStatements.S_mo_183054",
+  "file": "statements/mo-183054.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-183054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've always been surprised by the fact that $(Epi, Mono)$ is, when possible, a strong factorization system (unique solution to lifting problems, existence of unique factorization), whereas $(Mono, Epi)$ is only a weak factorization system. How can one tell when something similar happen in general? Is there any other known example of such a situation?\n\nPS: I know that orthogonality (which is the thing I'm focused on in my question) is not enough to define a factorization system, weak or not. If you think the question is more amenable replacing factorizations with prefactorizations, feel free to consider the problem of determining when $\\mathcal E\\perp \\mathcal M$ (strong) and $\\mathcal M\\pitchfork\\mathcal E $ (weak).",
+  "lean": "theorem main :\n    (∀ (A B C D : Type) [AddCommGroup A] [Module ℚ A]\n      [AddCommGroup B] [Module ℚ B] [AddCommGroup C] [Module ℚ C]\n      [AddCommGroup D] [Module ℚ D] (i : A →ₗ[ℚ] B) (p : C →ₗ[ℚ] D),\n      (Function.Surjective i → Function.Injective p → Lifting true i p) ∧\n      (Function.Injective i → Function.Surjective p → Lifting false i p)) ∧\n    ¬ Lifting true ((⊥ : Submodule ℚ ℚ).subtype)\n      (0 : ℚ →ₗ[ℚ] (⊥ : Submodule ℚ ℚ))",
+  "solution": {
+    "problem_id": "mo-183054",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205746",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:37.565394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:21Z"
+}

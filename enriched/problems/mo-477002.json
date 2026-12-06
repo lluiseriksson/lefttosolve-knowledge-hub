@@ -1,0 +1,36 @@
+{
+  "id": "mo-477002",
+  "title": "Equivalence of fibrations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477002",
+  "module": "OMAStatements.S_mo_477002",
+  "file": "statements/mo-477002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that the for fibrations $P \\colon E \\to B$ and $Q \\colon F \\to B$ over $B$ there is an equivalence\n\n$$\\mathbf{Fib(B)}(R, P \\to Q) \\cong \\mathbf{Fib(B)}(R \\times_B P, Q) $$ natural in $R \\in \\mathbf{Fib(B)}$. Is this true if we replace $\\mathbf{Fib(B)}$ with $\\mathbf{Cat/B}$?\n\nwould this follow because $\\mathbf{Fib(B)}$ is a 2-subcategory of $\\mathbf{Cat/B}$? Why is it not a full subcategory?\n\nI know these questions may be too elementary but can someone please explain to me.",
+  "lean": "theorem main :\n    (∀ (C : Type) [Category C] (p : C ⥤ B), IsFib p →\n      Function.Bijective (fun F : C ⥤ D => (zeroProp p).ι ⋙ F)) ∧\n    ¬ Function.Bijective (fun F : Discrete Unit ⥤ D =>\n      (zeroProp ((Functor.const (Discrete Unit)).obj (1 : B))).ι ⋙ F) ∧\n    ∃ (C E : Type) (_ : Category.{0} C) (_ : Category.{0} E) (p : C ⥤ B) (q : E ⥤ B) (T : C ⥤ E),\n      IsFib p ∧ IsFib q ∧ T ⋙ q = p ∧ ∃ (x y : C) (u : x ⟶ y), IsCart p u ∧ ¬ IsCart q (T.map u)",
+  "solution": {
+    "problem_id": "mo-477002",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205789",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:40.053769+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:29Z"
+}

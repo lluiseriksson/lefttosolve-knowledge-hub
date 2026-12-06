@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.13299",
+  "title": "Invariants of Binomial Edge Ideals via Linear Programs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.13299",
+  "module": "OMAStatements.S_arxiv_2304_13299",
+  "file": "statements/arxiv-2304.13299.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.13299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this linear program computes the log canonical threshold of the binomial edge ideal of any graph.\n\nWe associate to every graph a linear program for packings of vertex disjoint paths. We show that the optimal primal and dual values of the corresponding integer program are the binomial grade and height of the binomial edge ideal of the graph. We deduce from this a new combinatorial characterization of graphs of König type and use it to show that all trees are of König type. The log canonical threshold and the F-threshold are important invariants associated to the singularities of a variety in characteristic $0$ and characteristic $p$. We show that the optimal value of the linear program (computed over the rationals) agrees with both the F-threshold and the log canonical threshold of the binomial edge ideal if the graph is a block graph or of König type. We conjecture that this linear program computes the log canonical threshold of the binomial edge ideal of any graph. Our results resemble theorems on monomial ideals arising from hypergraphs due to Howald and others.",
+  "lean": "theorem main : ∀ G : SimpleGraph V, logCanonicalThreshold G = packingOptimum G",
+  "solution": {
+    "problem_id": "arxiv-2304.13299",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205792",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:38.567462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:01Z"
+}

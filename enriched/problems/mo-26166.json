@@ -1,0 +1,36 @@
+{
+  "id": "mo-26166",
+  "title": "Probability estimates for pairwise majority votes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/26166",
+  "module": "OMAStatements.S_mo_26166",
+  "file": "statements/mo-26166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-26166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is related to the rank aggregation question I asked previously.\n\nI have items $I_1, \\ldots, I_N$ and the observations of a number of pairwise trials which pit pairs $I_i$ and $I_j$ against eachother and select a \"winner\". Let $W_{ij}$ be the number of times i beats j.\n\nNote that the number of trials between i and j is very much dependent on i and j: In some cases there may be none, in some there may be very many.\n\nI am trying to estimate a matrix $P_{ij}$ corresponding to the probability that i beats j in a trial (I consider $P_{ii} = \\frac{1}{2}$ for convenience reasons). My current, somewhat unprincipled, approach is a bayesian average\n\n\\[ P_{ij} = \\frac{ \\frac{1}{2} S + W_{ij} }{S + W_{ij} + W_{ji}} \\]\n\nwhere S is some smoothing constant (I currently have S = 5). This corresponds to a bayesian approach with a prior for $P_{ij}$ of $\\beta(\\frac{1}{2}S, \\frac{1}{2}S)$ and then taking the expected value of the posterior distribution. \n\nMy problem with this is the following:\n\nThis is effectively treating each pair i, j as independent, whereas in fact we \"believe\" that there is a consistency between them. In particular if i tends to beat j and j tends to beat k, this should …",
+  "lean": "theorem main : forall (n : Nat) (W : Fin n -> Fin n -> Nat) (lambda : Real),\n    0 < lambda -> exists w : Weight n,\n      admissible n w /\\\n      (forall v : Weight n, admissible n v -> loss n W lambda w <= loss n W lambda v) /\\\n      (forall v : Weight n, admissible n v -> loss n W lambda v = loss n W lambda w -> v = w) /\\\n      (forall i j : Fin n, 0 < prob n w i j /\\ prob n w i j < 1 /\\\n        prob n w i j + prob n w j i = 1) /\\\n      (forall i j k : Fin n, i ≠ j -> j ≠ k -> k ≠ i ->\n        1 <= prob n w i j + prob n w j k + prob n w k i /\\\n        prob n w i j + prob n w j k + prob n w k i <= 2)",
+  "solution": {
+    "problem_id": "mo-26166",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205773",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:41.06471+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:25Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-408559",
+  "title": "Submersion and fiber bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408559",
+  "module": "OMAStatements.S_mo_408559",
+  "file": "statements/mo-408559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known by Ehresmann's result, that proper surjective submersions are fiber bundles. The properness of a map somehow relates to the compactness of the fibers or the level sets. So my question is as follows:\n\nIs there an example of a differentiable map that is a submersion between differentiable manifolds $f: M \\to N$ such that all level sets are diffeomorphic but $f$ is not a fiber bundle?",
+  "lean": "theorem main : ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : NormedSpace ℝ E)\n    (_ : FiniteDimensional ℝ E) (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace E M)\n    (_ : IsManifold 𝓘(ℝ, E) ∞ M) (_ : T2Space M) (_ : SecondCountableTopology M)\n    (E' : Type) (_ : NormedAddCommGroup E') (_ : NormedSpace ℝ E')\n    (_ : FiniteDimensional ℝ E') (N : Type) (_ : TopologicalSpace N) (_ : ChartedSpace E' N)\n    (_ : IsManifold 𝓘(ℝ, E') ∞ N) (_ : T2Space N) (_ : SecondCountableTopology N)\n    (f : M → N),\n    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f ∧\n    (∀ x : M, Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E') f x)) ∧\n    (∀ a b : N, AreDiffeomorphic (E := E) (f ⁻¹' {a}) (f ⁻¹' {b})) ∧\n    ¬ IsSmoothFiberBundle (E := E) (E' := E') f",
+  "solution": {
+    "problem_id": "mo-408559",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205774",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:38.789089+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:37Z"
+}

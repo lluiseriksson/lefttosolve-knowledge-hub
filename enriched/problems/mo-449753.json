@@ -1,0 +1,36 @@
+{
+  "id": "mo-449753",
+  "title": "Compact embedding for the space $H^1(0,+\\infty)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449753",
+  "module": "OMAStatements.S_mo_449753",
+  "file": "statements/mo-449753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that $H^1(I)$ is compactly embedded in $C(I)$ where $I$ is bounded interval of $\\mathbb{R}$, which is not correct for $I$ unbounded.\n\nSo, I search about a functional space $Y$ such that the Sobolev space $H^1(0,+\\infty)$ is compactly embedded in $Y$.",
+  "lean": "theorem main :\n    ∃ (w : HalfLine → ℝ) (J : Sobolev → HalfLine →ᵇ ℝ),\n      Continuous w ∧ (∀ x, 0 < w x) ∧\n        (∀ u x, J u x = w x * u.1 x) ∧ Function.Injective J ∧\n        (∀ (u : Sobolev) g, SobolevPair u.1 g → ‖J u‖ ≤ sobolevNorm u.1 g) ∧\n        ∀ R : ℝ,\n          IsCompact (closure (J '' {u | ∃ g, SobolevPair u.1 g ∧ sobolevNorm u.1 g ≤ R}))",
+  "solution": {
+    "problem_id": "mo-449753",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205832",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:36:35.422792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T09:50:55Z"
+}
