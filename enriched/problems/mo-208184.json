@@ -1,0 +1,36 @@
+{
+  "id": "mo-208184",
+  "title": "Liouville's function and Legendre Symbols",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208184",
+  "module": "OMAStatements.S_mo_208184",
+  "file": "statements/mo-208184.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208184.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $p$ is a prime and let $\\left(\\frac{a}{p}\\right)$ denote the Legendre symbol modulo $p$. If $a$ is not a perfect square, then one expects some cancellation in $\\sum_{p<x}\\left(\\frac{a}{p}\\right)$ as long as $x$ is large enough in terms of $a$. Meanwhile, if $a$ is a square then this is about $\\pi(x)$. And so we can think of $\\frac{1}{\\pi(x)}\\sum_ {p<x}\\left(\\frac{a}{p}\\right)$ as an approximation to the indicator function for perfect squares. Another way to detect squares is $\\sum_{d|a}\\lambda(d)$ where $\\lambda$ is the Liouville function. My question is: is there a nice way to relate these two quanities? Does Liouville's function have a nice \"expansion\" in terms of Legendre symbols?",
+  "lean": "theorem main :\n    ∀ a : ℕ, 0 < a →\n      Filter.Tendsto (legendreAverage a) Filter.atTop\n        (nhds (∑ d ∈ a.divisors, (ArithmeticFunction.liouville d : ℝ))) ∧\n      Filter.Tendsto\n        (fun n => ∑ d ∈ a.divisors, (ArithmeticFunction.moebius (a / d) : ℝ) * legendreAverage d n)\n        Filter.atTop (nhds (ArithmeticFunction.liouville a : ℝ))",
+  "solution": {
+    "problem_id": "mo-208184",
+    "handle": "artnoage",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207942",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:18.159965+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:08Z"
+}

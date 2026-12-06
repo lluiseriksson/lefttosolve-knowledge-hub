@@ -1,0 +1,36 @@
+{
+  "id": "mo-215178",
+  "title": "Quotients of simplicial complexes which are simplicial complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215178",
+  "module": "OMAStatements.S_mo_215178",
+  "file": "statements/mo-215178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the category of topological spaces, I would like to know that quotients of simplicial complexes (or $\\Delta$-complexes) by equivalence relations which are \"unramified\" in a suitable sense still have the structure of simplicial complexes:\n\nSay $X$ and $Y$ are finite disjoint unions of simplices (of varying dimension) and we have two maps $X \\rightrightarrows Y$ such that restricted to each simplex $\\Delta^k_i \\subset X$, each map is a linear closed embedding into one of the simplices $\\Delta^n_j \\subset Y$. By linear closed embedding I mean that the map $\\Delta^k_i \\to \\Delta^n_j$ is the inclusion of the convex hull of $k$ linearly independent points (which for my applications can be assumed to have rational coordinates) in $\\Delta^n_j$.\n\nIt seems plausible that such a diagram $X \\rightrightarrows Y$ can be identified with the geometric realization of a diagram of finite $\\Delta$-sets, which would equip the coequalizer $coeq(X \\rightrightarrows Y)$ with the structure of a finite $\\Delta$-complex. Is there a counterexample to this claim that I'm missing? Does this appear in the literature?",
+  "lean": "theorem main : ¬ T1Space Coequalizer",
+  "solution": {
+    "problem_id": "mo-215178",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208162",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:31:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:02Z"
+}

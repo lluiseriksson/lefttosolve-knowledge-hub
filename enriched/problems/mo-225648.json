@@ -1,0 +1,36 @@
+{
+  "id": "mo-225648",
+  "title": "Stochastic equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/225648",
+  "module": "OMAStatements.S_mo_225648",
+  "file": "statements/mo-225648.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y$ be Polish spaces and $\\kappa:X\\times \\mathcal B(Y)\\to[0,1]$ be a Borel-measurable stochastic kernel on $Y$ given $X$. Under which conditions for a probability measure $\\nu$ on $Y$ there exists a measure $\\mu$ on $X$ such that $\\nu = \\mu\\kappa$, that is \n$$\n \\nu(A) = \\int_X\\kappa(x,A)\\mu(\\mathrm dx) \\qquad \\forall A\\in \\mathcal B(Y).\n$$\nIn case when $\\kappa$ is induced by a Borel map $k:X\\to Y$, this equation always has a solution as long as $Y = k(X)$, see e.g. this paper. I wonder, if anything is known for this general case.\n\nAs an obvious counterexample, if $\\nu$ is purely atomic and $\\kappa(x)$ is atomless for each $x$ there is no solution. Hence, some assumptions are needed to be imposed for the existence. Perhaps something like: for any $A\\in \\mathcal B(Y)$ there exists $x_-$ and $x_+$ such that $\\kappa(x_-,A)\\leq\\nu(A)\\leq \\kappa(x_+, A)$. This seems to be equivalent to surjectivity of $k$ in the special case mentioned above. However, yet again for general case that rules out obvious counterexamples, but likely some combination of atomic and atomless measures still make this condition insufficient.",
+  "lean": "theorem main :\n    ∃ (k : Fin 2 → Fin 3 → ℝ) (ν : Fin 3 → ℝ),\n      (∀ x, ProbabilityMass (k x)) ∧ ProbabilityMass ν ∧\n      (∀ E : Finset (Fin 3),\n        (∃ x, (∑ j ∈ E, k x j) ≤ ∑ j ∈ E, ν j) ∧\n        (∃ x, (∑ j ∈ E, ν j) ≤ ∑ j ∈ E, k x j)) ∧\n      ¬ ∃ μ : Fin 2 → ℝ, ProbabilityMass μ ∧\n        ∀ j, ν j = ∑ x, μ x * k x j",
+  "solution": {
+    "problem_id": "mo-225648",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208121",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:28:20.347791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:03Z"
+}

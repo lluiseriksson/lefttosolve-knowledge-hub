@@ -1,0 +1,36 @@
+{
+  "id": "mo-395085",
+  "title": "Infinite sum of iterated integrals of matrix products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395085",
+  "module": "OMAStatements.S_mo_395085",
+  "file": "statements/mo-395085.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395085.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Originally asked over at Stackexchange (https://math.stackexchange.com/questions/4169812/infinite-sum-of-iterated-integrals-of-matrix-products), but this forum was deemed more appropriate.\n\nThe problem:\n\nLet\n\n$$N(z) = \\begin{pmatrix} 0 & \\frac{1}{z} \\\\ \\frac{1}{2(z-1)^2} & 0 \\end{pmatrix} \\;.$$\n\nHow does one obtain a closed form expression for the following infinite sum over permutation?\n\n$$\\Omega(z) =\\sum_{n=1}^{\\infty} \\sum_{\\sigma \\in S_n} \\omega_\\sigma \\; M_\\sigma(z) \\; .$$\n\nHere $M_\\sigma(z)$ is an $n$-fold iterated integral of matrix products (the lower integration bounds vanish):\n\n$$M_\\sigma(z) = \\int^z dz_1 \\int^{z_1} dz_2 \\cdots \\int^{z_{n-1}} dz_n \\; N(z_{\\sigma(1)}) \\cdots N(z_{\\sigma(n)})$$\n\nThe coefficients $\\omega_\\sigma$ are:\n\n$$\\omega_\\sigma = \\left(-\\frac{i}{\\sqrt{2}} \\right)^n \\frac{(-1)^{d_\\sigma}}{n \\; \\binom{n-1}{d_\\sigma}} \\;.$$\n\nThe $d_\\sigma$ above counts the number of descents of a permutation $\\sigma$ acting on $\\{1,2,\\ldots,n\\}$.\n\nA permutation has a descent at position $i$ if $\\sigma(i)>\\sigma(i+1)$.\nE.g if $\\{\\sigma(1),\\sigma(2),\\sigma(3)\\} = \\{3,2,1\\}$, then $d_\\sigma = 2$ because there are descents at $i=1,2$.\n\nWhat I know so far\n\nI have very good …",
+  "lean": "theorem main : ∀ z : ℝ, 0 < z → z < 1 → ¬ ∃ S, HasOrdinarySum z S",
+  "solution": {
+    "problem_id": "mo-395085",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205953",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:20.272318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:40:55Z"
+}

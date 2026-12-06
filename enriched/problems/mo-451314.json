@@ -1,0 +1,36 @@
+{
+  "id": "mo-451314",
+  "title": "Lattices where complete joins/meets are countable joins/meets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451314",
+  "module": "OMAStatements.S_mo_451314",
+  "file": "statements/mo-451314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for information, in particular references, on the following lattice-theoretical property:\n\nL is a complete lattice; for every uncountable subset S of L, there is a countable subset C of S such that the supremum (complete join) of S is the supremum of C, and dually there is a countable subset D of S such that the infimum (complete meet) of S is the infimum of D.\n\nI have indeed an example of such type of lattice, arising from measure theory/functional analysis: the lattice of equivalence classes of measurable functions modulo equality almost everywhere (for a sigma-finite measure).",
+  "lean": "theorem main :\n    ∀ (L : Type) [CompleteBooleanAlgebra L],\n      (∀ S : Set L,\n        (∃ C ⊆ S, C.Countable ∧ sSup C = sSup S) ∧\n        (∃ D ⊆ S, D.Countable ∧ sInf D = sInf S)) ↔\n      ∀ A : Set L, (⊥ : L) ∉ A → A.PairwiseDisjoint id → A.Countable",
+  "solution": {
+    "problem_id": "mo-451314",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207111",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:18.830679+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-210042",
+  "title": "Surjectivity locus of a morphism of families of sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/210042",
+  "module": "OMAStatements.S_mo_210042",
+  "file": "statements/mo-210042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $T$ be schemes and assume we have two coherent sheaves $\\mathcal{F}$ and $\\mathcal{G}$ on $X\\times T$ which are flat over $T$, that is these are families of sheaves parametrized by $T$.\n\n• Assume we have a nontrivial morphism of sheaves $\\phi: \\mathcal{F}\\rightarrow \\mathcal{G}$ and that there is some $t_0\\in T$ such that $\\phi_{t_0}: \\mathcal{F}_{t_0}\\rightarrow G_{t_0}$ is surjective. Can we find an open subset $U\\subseteq T$ containing $t_0$, such that for all $t\\in U$ the map $\\phi_t$ is surjective? \n\n• What can we say in general about the following set: $Z:=\\{t\\in T | \\phi_t: \\mathcal{F}_t\\rightarrow \\mathcal{G}_t \\text{is surjective}\\}$? Is it always an open subset in $T$? Or do wee need to put some restrictions to $\\mathcal{F}$ and $\\mathcal{G}$ to be true?\n\nI read in Geometric Invariant Theory and Decorated Principal Bundles by Schmitt: \"The condition that a morphism between vector bundles be surjective is an open condition in a suitable parameter space.\" But nothing more is said about what this \"parameter space\" should be.",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k],\n      let t : k[X] := X\n      let locus : Set (PrimeSpectrum k[X]) :=\n        {p | Function.Surjective\n          (fun f : p.asIdeal.ResidueField[X] =>\n            (C (algebraMap k[X] p.asIdeal.ResidueField t) * X - 1) * f)}\n      locus = {p | t ∈ p.asIdeal} ∧ locus.Nonempty ∧ ¬ IsOpen locus",
+  "solution": {
+    "problem_id": "mo-210042",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208060",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:18.274056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:07Z"
+}

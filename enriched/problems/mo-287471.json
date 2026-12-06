@@ -1,0 +1,36 @@
+{
+  "id": "mo-287471",
+  "title": "Diagonalization of Hermitian Matrix Polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287471",
+  "module": "OMAStatements.S_mo_287471",
+  "file": "statements/mo-287471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question on the decomposition of polynomial matrices.\n\nSuppose $A(\\lambda) = \\sum_{j=0}^L \\lambda^j A_j$ is an $n \\times n$ matrix of polynomials, which is Hermitian on the real axis $\\lambda \\in \\mathbb{R}$. What is the necessary and sufficient condition to decompose $A(\\lambda)$ into the following form:\n$$ A(\\lambda) = U(\\lambda)\n\\begin{bmatrix}d_1(\\lambda) & & \\\\ & \\ddots & \\\\ & & d_n(\\lambda) \\end{bmatrix}\nU^\\star(\\lambda) $$\nwhere $U(\\lambda)$ is an $n\\times n$ matrix of polynomials, and $D(\\lambda) =\n\\begin{bmatrix}d_1(\\lambda) & & \\\\ & \\ddots & \\\\ & & d_n(\\lambda) \\end{bmatrix} $\nis a diagonal matrix of polynomials.\n\nAn easy necessary condition for such a decomposition to exist is that the number of positive/negative eigenvalues of $D(\\lambda)$ has to be greater than or equal to that of $A(\\lambda)$ for all $\\lambda \\in \\mathbb{R}$. But is this also a sufficient condition?\n\nA special case for such problems is the J-spectral decomposition, which considers the case that $D(\\lambda)$ is a constant diagonal matrix $J = \\begin{bmatrix}I_{p} & \\\\ & -I_{q}\\end{bmatrix}$. According to the beautiful result from GohbergLancasterRodman, the necessary and sufficient condition …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    ∃ (A : Matrix (Fin n) (Fin n) ℂ[X]) (d : Fin n → ℂ[X]),\n      (∀ t : ℝ, (A.map (Polynomial.eval (t : ℂ))).PosDef) ∧\n      (∀ t : ℝ, ((Matrix.diagonal d).map (Polynomial.eval (t : ℂ))).PosDef) ∧\n      ¬ ∃ U : Matrix (Fin n) (Fin n) ℂ[X],\n        A = U * Matrix.diagonal d *\n          (U.map (Polynomial.map (starRingEnd ℂ))).transpose",
+  "solution": {
+    "problem_id": "mo-287471",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208080",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:28:20.278837+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:40:52Z"
+}

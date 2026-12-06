@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.07031",
+  "title": "Smooth Calabi-Yau varieties with large index and Betti numbers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.07031",
+  "module": "OMAStatements.S_arxiv_2502_07031",
+  "file": "statements/arxiv-2502.07031.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.07031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We construct smooth, projective Calabi-Yau varieties in every dimension with doubly exponentially growing index, which we conjecture to be maximal in every dimension.\n\nA normal variety $X$ is called Calabi-Yau if $K_X \\sim_{\\mathbb Q} 0$. The index of $X$ is the smallest positive integer $m$ so that $m K_X \\sim 0$. We construct smooth, projective Calabi-Yau varieties in every dimension with doubly exponentially growing index, which we conjecture to be maximal in every dimension. We also construct smooth, projective Calabi-Yau varieties with extreme topological invariants; namely, their Euler characteristics and the sums of their Betti numbers grow doubly exponentially. These are conjecturally extremal in every dimension. The varieties we construct are known in small dimensions but we believe them to be new in general. This work builds off of the singular Calabi-Yau varieties found by Esser, Totaro, and Wang in arXiv:2209.04597.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n →\n      (∀ i < n, sylvester i ∣ d2 n) ∧\n      (∑ i ∈ Finset.range n, d2 n / sylvester i = d2 n - 1) ∧\n      (∑ i ∈ Finset.range (n + 1), w1 n i = d1 n) ∧\n      (∀ i ≤ n, w1 n i ∣ d1 n) ∧\n      (∑ i ∈ Finset.range (n + 1), w2 n i = d2 n) ∧\n      (∀ i ≤ n, w2 n i ∣ d2 n)) ∧\n    index 1 = 1 ∧ index 2 = 6 ∧ index 3 = 66 ∧ index 4 = 3486",
+  "solution": {
+    "problem_id": "arxiv-2502.07031",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208030",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:20.07508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:00Z"
+}

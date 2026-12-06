@@ -1,0 +1,37 @@
+{
+  "id": "mo-404604",
+  "title": "What are desirable properties that data should satisfy to reasonably use the dynamic mode decomposition?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/404604",
+  "module": "OMAStatements.S_mo_404604",
+  "file": "statements/mo-404604.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404604.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the dynamic mode decomposition, we consider a sequence of data vectors $\\{z_0, \\dots, z_m\\}$ where $z_k \\in \\mathbb{R}^n$ for all $n$. We assume that the data satisfies the linear relationship $z_{k+1} =Az_k$ for some matrix $A$. We define the $n \\times m$ matrices $X = [z_0 \\: \\cdots \\: z_{m-1}]$ and $Y = [z_1 \\: \\cdots \\: z_m]$, which satisfies $Y = AX$, so we let $A = YX^+$.\n\nWe use the SVD to compute a rank $r$ approximation $X_r = U_r \\Sigma_r V_r^*$, and we define the matrices $$A_r = YX_r^+ = YV_r \\Sigma_r^{-1}U_r^*$$ $$\\tilde{A}_r = U_r^*A_rU_r = U_r^*YV_r \\Sigma_r^{-1}$$\n\nthen $A_r$ and $\\tilde A_r$ have the same non-zero eigenvalues, and we assume that $A_r$ will be a reasonable substitute for $A$.\n\nThis is nice and all, but I haven't found much information on what assumptions we need about the data for $A_r$ to be a reasonable substitute for $A$. In fact, $\\|X^+-X_r^+\\| = \\frac{1}{\\sigma_s}$ in the spectral norm, where $\\sigma_s$ is the smallest nonzero singular value of $X$. Moreover, we could define $X_r = LR^*$ for any full rank $n \\times r$ and $m \\times r$ matrices $L$ and $R$ as our \"low rank approximation\" of $X$. Then we may define $A_r$ and $\\tilde A_r$ …",
+  "lean": "theorem main : ∀ (n m : ℕ) (z : Fin (m+1) → EuclideanSpace ℝ (Fin n)),\n    let X : (Fin m → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=\n      ∑ i : Fin m, (LinearMap.proj i).smulRight (z i.castSucc)\n    let Y : (Fin m → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=\n      ∑ i : Fin m, (LinearMap.proj i).smulRight (z i.succ)\n    ((∃ A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n),\n      ∀ i : Fin m, A (z i.castSucc) = z i.succ) ↔ X.ker ≤ Y.ker) ∧\n    (∀ (A P : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n        (G : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] (Fin m → ℝ)),\n      (∀ i : Fin m, A (z i.castSucc) = z i.succ) →\n      X.comp G = P → P.comp P = P → (∀ u, ‖u - P u‖ ≤ ‖u‖) →\n      Y.comp G = A.comp P ∧\n      ∀ ε : ℝ, 0 ≤ ε →\n        ((∀ u, ‖A u - (Y.comp G) u‖ ≤ ε * ‖u‖) ↔\n          ∀ u ∈ P.ker, ‖A u‖ ≤ ε * ‖u‖))",
+  "solution": {
+    "problem_id": "mo-404604",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205712",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:18.974214+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:17Z"
+}

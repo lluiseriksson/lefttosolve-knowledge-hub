@@ -1,0 +1,65 @@
+{
+  "id": "mo-494950",
+  "title": "To cover the surface of a cube with mutually congruent planar convex regions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/494950",
+  "module": "OMAStatements.S_mo_494950",
+  "file": "statements/mo-494950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-494950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ref:\n\n• To partition the surface of a cube into connected congruent sets\n\n• On finding optimal convex planar shapes to cover a given convex planar shape\n\nQuestion: Given a positive integer $n$, we need to find a planar convex region of least area $C$ such that with $n$ congruent copies of it we could cover the surface of a unit cube. The copies of $C$ used may be folded at will while covering the cube.\n\nAs is easily seen (also mentioned in ref 1 above), when $n$ is any even number or multiple of 3, we could cover the cube with $n$ congruent rectangles exactly (ie with no overlap among the folded rectangles used) but for some other values of $n$, (for example $n$ = 5), there might necessarily be some overlap among the covering regions and we need to minimize this 'wastage'.\n\nNote 1: Even allowing $C$ to be non convex might not guarantee an overlap-free cover.\n\nNote 2: The question could be asked for polyhedrons other than the cube. And with perimeter (not area) as the quantity to be minimized for the covering region.",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    IsGLB (feasible n) (6/(n:ℝ)) ∧\n    (∀ a : ℝ, IsLeast (feasible n) a ↔ a=6/(n:ℝ) ∧ a ∈ feasible n) ∧\n    ((2 ∣ n ∨ 3 ∣ n ∨ ¬ Squarefree n) → IsLeast (feasible n) (6/(n:ℝ)))",
+  "solution": {
+    "problem_id": "mo-494950",
+    "handle": "thomasharvey94",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#reductions/mo-494950.R1.lean#closed",
+    "points": 4,
+    "contributors": [
+      "kent234535",
+      "thomasharvey94"
+    ],
+    "created_at": "2026-12-06T12:24:18.42778+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-494950.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, 0 < n → ∀ a ∈ feasible n, 6/(n:ℝ) ≤ a"
+    },
+    {
+      "id": "mo-494950.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, 0 < n → ∀ ε : ℝ, 0 < ε →\n  ∃ a ∈ feasible n, a < 6/(n:ℝ)+ε"
+    },
+    {
+      "id": "mo-494950.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, 0 < n → (2 ∣ n ∨ 3 ∣ n ∨ ¬ Squarefree n) →\n  6/(n:ℝ) ∈ feasible n"
+    }
+  ],
+  "enriched_utc": "2026-12-06T12:41:06Z"
+}

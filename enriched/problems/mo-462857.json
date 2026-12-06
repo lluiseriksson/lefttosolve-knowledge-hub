@@ -1,0 +1,36 @@
+{
+  "id": "mo-462857",
+  "title": "Sum of arrival times of Chinese Restaurant Process (CRP)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462857",
+  "module": "OMAStatements.S_mo_462857",
+  "file": "statements/mo-462857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that a random sample $X_1, X_2, \\ldots$ is drawn from a continuous spectrum of colors, or species, following a Chinese Restaurant Process distribution with parameter $|\\alpha|$ (or equivalently $X_1,\\ldots,X_n \\mid P \\sim P$ where $P$ is a Dirichlet process $\\operatorname{DP}(\\alpha)$ with atomless measure $\\alpha$, because the CRP is the unique urn process associated with the DP). Therefore we assume that $X_i$ takes values in some measurable space $(S, \\mathcal{S})$; for simplicity take $S = \\mathbb{R}^{+}$ and $\\mathcal{S}$ equal to the Borel sigma algebra on $\\mathbb{R}^{+}$.\n\nAssume that we keep track of the unique species $X_j^*$. We may do so by noting the arrival time of the $j$ th new color. Thus define $T_1=1$ and\n$$T_j=\\min \\left\\{n: \\sum_{i=1}^n D_i=j \\: \\: \\text{for} \\: \\: D_i=1 \\:\\: \\text{if} \\: \\: X_i \\notin\\left\\{X_1, \\ldots, X_{i-1}\\right\\}\\right\\}$$\n\nand setting $X_j^*=X_{T_j}$. A sequence $X_1, \\ldots, X_n$ will contain a random number of unique species, usually denoted by $K_n$.\n\nMy question is: are there know results to compute:\n$$ \\mathbb{E}\\left[\\sum_{j=1}^{K_n} T_j \\right]$$\n\nThe same question is also posted on MathstackExchange: here, but given its …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Type*) [Fintype Ω] [DecidableEq Ω]\n      (alpha : ℝ) (weights : Ω → ℝ) (labels : Ω → Fin n → ℕ),\n      IsCRPDiscoveryLaw Ω alpha weights labels →\n        expectedArrivalTimeSum Ω weights labels =\n          ∑ i : Fin n, (((i.val : ℝ) + 1) * (alpha / (alpha + (i.val : ℝ))))",
+  "solution": {
+    "problem_id": "mo-462857",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207935",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:23.182085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:04Z"
+}

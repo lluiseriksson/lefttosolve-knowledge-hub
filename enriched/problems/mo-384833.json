@@ -1,0 +1,37 @@
+{
+  "id": "mo-384833",
+  "title": "Distinguishing $0/1$ unimodular or singular matrices having $\\mathsf{Permanent}\\in\\{0,1\\}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384833",
+  "module": "OMAStatements.S_mo_384833",
+  "file": "statements/mo-384833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal T_n=\\{M\\in\\{0,1\\}^{n\\times n}:\\mathsf{Per}(M)=\\mathsf{Det}(M)\\wedge\\mathsf{Det}(M)\\in\\{0,1\\}\\}$ (restricted set unimodular or singular having permanent and determinant identical).\n\n$\\DeclareMathOperator\\Det{Det}\\newcommand\\abs[1]{\\lvert#1\\rvert}$Denote by $\\Det_{m,\\mathcal I,\\mathcal J}(A)$ the subdeterminant of the $m\\times m$ block indexed by $\\mathcal I$ and $\\mathcal J$ where $\\abs{\\mathcal I}=\\abs{\\mathcal J}=m$ of a matrix $A\\in\\mathcal T_n$ but entries considered in $\\mathbb F_2$ where $m\\leq n$ holds.\n\nThe usual determinant formula utilizing $\\Det_{m,\\mathcal I,\\mathcal J}(A)$ has $n!$ terms at $m=1$. If $m=1$ every $1×1$ subdeterminant is the entry of the matrix and so $\\Det(A)$ has $n!$ terms.\n\nTrivially $\\Det(A)$ is a $\\Det_{m,\\mathcal I,\\mathcal J}(A)$ formula having $1$ term at $m=n$. If $m=n$ every $n×n$ subdeterminant is $\\Det(A)$ itself.\n\nLet the number of $\\Det_{m,\\mathcal I,\\mathcal J}(A)$ involved in a product for constructing terms be referred to as the $m$-degree of the formula and denote it by $d_m$. So a term is a product $\\prod_{i=1}^r\\Det_{m_i,\\mathcal I_i,\\mathcal J_i}(A)$ and $m$-degree is $r$ which if $m_i=1$ is the monomial degree.\n\n• Is …",
+  "lean": "theorem main :\n    ∀ (n m s : ℕ), 2 ≤ n → 1 ≤ m → m ≤ n → ∀ F : Formula n m s, Correct F →\n      n.factorial ≤ 2 * s * (m.factorial ^ (n / m)) * (n % m).factorial ∧\n      ∀ d : ℕ, (∀ t : Fin s, (F t).length ≤ d) → n ≤ m * d",
+  "solution": {
+    "problem_id": "mo-384833",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208067",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:28:17.215563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:03Z"
+}

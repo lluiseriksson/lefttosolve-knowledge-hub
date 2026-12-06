@@ -1,0 +1,36 @@
+{
+  "id": "mo-127106",
+  "title": "Elements of minimal length in normal closures of elements in free groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/127106",
+  "module": "OMAStatements.S_mo_127106",
+  "file": "statements/mo-127106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_n$ be a free group of rank $n$. Let $w\\in F_n$ be cyclically reduced.\n\n• What can be said about the element(s) of minimal length from the $\\textit{ncl}(w)$ (normal closure of $w$ in $F_n$)? Under what conditions is it a trivial normal root of $w$ (i.e. is conjugate to $w^{\\pm 1}$) ?\n\n• Let $v, w\\in F_n$ be cyclically reduced. What can be said about the element(s) of minimal length in $\\textit{ncl}(w)\\cap \\textit{ncl}(v)$? Under what conditions is it a conjugate of $\\[ v, w \\]$?",
+  "lean": "theorem main :\n    c ∈ Subgroup.normalClosure ({w} : Set (FreeGroup (Fin 2))) ∧ c ≠ 1 ∧\n      ¬ IsConj c w ∧ ¬ IsConj c w⁻¹",
+  "solution": {
+    "problem_id": "mo-127106",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207907",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:20.75693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:40:55Z"
+}

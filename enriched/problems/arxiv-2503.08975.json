@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.08975",
+  "title": "Modular curves $X_0(N)$ of density degree $5$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.08975",
+  "module": "OMAStatements.S_arxiv_2503_08975",
+  "file": "statements/arxiv-2503.08975.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.08975.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a consequence, the problem of determining all curves $X_0(N)$ with infinitely many points of degree $5$ remains open for only $30$ levels $N$.\n\nWe determine all modular curves $X_0(N)$ with density degree $5$, i.e. all curves $X_0(N)$ with infinitely many points of degree $5$ and only finitely many points of degree $d\\leq4$. As a consequence, the problem of determining all curves $X_0(N)$ with infinitely many points of degree $5$ remains open for only $30$ levels $N$.",
+  "lean": "theorem main :\n    Disjoint infinite finite ∧\n    Finset.Icc 1 191 \\ (infinite ∪ finite) = remaining ∧\n    remaining.card = 30",
+  "solution": {
+    "problem_id": "arxiv-2503.08975",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208063",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:19.456479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:05Z"
+}

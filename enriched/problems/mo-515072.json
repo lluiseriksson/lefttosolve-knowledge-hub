@@ -1,0 +1,36 @@
+{
+  "id": "mo-515072",
+  "title": "Is $\\beta\\omega$ product-decomposable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/515072",
+  "module": "OMAStatements.S_mo_515072",
+  "file": "statements/mo-515072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-515072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\beta\\omega, +)$ be the ultrafilter monoid on the collection of all ultrafilters on $\\omega$. Working in ${\\sf ZFC}$ we get that $|\\beta\\omega| = 2^{2^{\\aleph_0}}$.\n\nAre there monoids $M_0, M_1$, each consisting of more than one element, such that the monoid $\\beta\\omega$ is isomorphic to the product monoid $M_0\\times M_1$?",
+  "lean": "theorem main :\n    ∃ (M₀ M₁ : Type) (_ : Monoid M₀) (_ : Monoid M₁) (e : Ultrafilter ℕ ≃ M₀ × M₁),\n      Nontrivial M₀ ∧ Nontrivial M₁ ∧ ∀ U V : Ultrafilter ℕ, e (usum U V) = e U * e V",
+  "solution": {
+    "problem_id": "mo-515072",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207986",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T12:24:17.874098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-06T12:41:11Z"
+}
