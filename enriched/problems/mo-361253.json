@@ -1,0 +1,36 @@
+{
+  "id": "mo-361253",
+  "title": "primes of multiplicative reduction for elliptic curves with rational $\\ell$-torsion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/361253",
+  "module": "OMAStatements.S_mo_361253",
+  "file": "statements/mo-361253.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Very recently, I made an observation from scanning lists of elliptic curves on the LMFDB that leads me to the following (unproven) statement:\n\n Fix $\\ell \\in \\{5, 7\\}$. Let $E$ be an elliptic curve over $\\mathbb{Q}$ with a rational $\\ell$-torsion generator. Then if $p \\neq \\ell$ is a prime at which $E$ has multiplicative reduction, and if $p$ appears in the prime factorization of the denominator of $j(E)$ with exponent not divisible by $\\ell$, we have $p \\equiv \\pm 1$ (mod $\\ell$).\n\nI don't know how to get a spreadsheet of $j$-invariants of elliptic curves satisfying the hypothesis given above so I couldn't check this efficiently, but this was the case for each of the dozens of elliptic curves I checked. I noticed other strong trends as well, such as the fact that primes $p \\neq \\ell$ appearing in the factorization of the \\textit{numerator} of $j(E)$ with exponent not a multiple of $\\ell$ tend to satisfy $p \\equiv \\pm 1$ (mod $\\ell$), but this is not true all of the time -- the exceptions are always smaller primes and always appear with exponent $3$ in the data I checked. Also, such a statement fails badly when I loosen the assumption about a rational $\\ell$-torsion point to …",
+  "lean": "theorem main :\n    ∀ (ℓ : ℕ), (ℓ = 5 ∨ ℓ = 7) →\n    ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],\n      (∃ P : WeierstrassCurve.Affine.Point E, addOrderOf P = ℓ) →\n      ∀ (p : ℕ) (hp : p.Prime), p ≠ ℓ →\n        HasMultiplicativeReductionAt E p hp →\n        p ∣ E.j.den → ¬ ℓ ∣ E.j.den.factorization p →\n        ((p : ℤ) ≡ 1 [ZMOD (ℓ : ℤ)] ∨ (p : ℤ) ≡ -1 [ZMOD (ℓ : ℤ)])",
+  "solution": {
+    "problem_id": "mo-361253",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-361253.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:19.452023+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:24Z"
+}

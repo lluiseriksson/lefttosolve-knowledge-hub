@@ -1,0 +1,37 @@
+{
+  "id": "mo-450500",
+  "title": "Image of the intertwining operator for GL(2) is $K$-invariant at the \"pole\" $s=1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/450500",
+  "module": "OMAStatements.S_mo_450500",
+  "file": "statements/mo-450500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am taking a look at the residues of Eisenstein series and have a question about a local computation. Let $k$ be a local field, $G = \\operatorname{GL}_2(k)$, and $P$ (resp. $K$) the standard parabolic (resp. maximal) compact subgroup of $G$. Let $I(s)$ be the induced representation consisting of all continuous functions $f: G \\rightarrow \\mathbb C$ satisfying\n\n$$f( \\begin{matrix} t_1 & x \n\\\\ 0 & t_2 \n\\end{matrix}g) = |t_1t_2^{-1}|^{(s+1)/2}f(g)$$\n\nfor all $g \\in G, 0 \\neq t_i, x \\in \\mathbb R$. The intertwining operator $M(s): I(s) \\rightarrow I(-s)$ is defined formally by\n\n$$M(s)f(g) = \\int\\limits_k f(\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix} \\begin{pmatrix} 1 & x \\\\ 0 & 1 \\end{pmatrix} g) dx$$\n\nIt converges (I think) for $\\operatorname{Re}(s) > 0$, but admits a meromorphic continuation to all $s$ with a pole at $s=0$.\n\nIt seems to be the case that when $k = \\mathbb R$, $M(1)$ takes $I(1)$ into $I(-1)^K$, which is to say $M(1)f(gk) = M(1)f(g)$ for all $g \\in G, k \\in K$ (on math.stackexchange I wrote an answer working this out over $\\mathbb R$). This is interesting, because $s=1$ is a pole of the global intertwining operator, given by tensoring the local operators $M(s)$ …",
+  "lean": "theorem main : ∀ (hnd : ¬ DiscreteTopology k)\n    (μ : Measure k) [μ.IsAddHaarMeasure] (hμ : μ.Regular)\n    (K : Subgroup (GL2 k)) (hK : isMaximalCompact K)\n    (f : GL2 k → ℂ) (hf : inInduced μ 1 f),\n    (∀ g : GL2 k, Integrable (intertwiningIntegrand f g) μ) ∧\n      inInduced μ (-1) (intertwiningAtOne μ f) ∧\n      ∀ (g : GL2 k) (h : K), intertwiningAtOne μ f (g * h) = intertwiningAtOne μ f g",
+  "solution": {
+    "problem_id": "mo-450500",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-450500.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:30.391683+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:22Z"
+}

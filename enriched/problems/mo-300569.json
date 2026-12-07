@@ -1,0 +1,37 @@
+{
+  "id": "mo-300569",
+  "title": "A uniform Riemann sum approximation of the integral of the Fejer kernels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300569",
+  "module": "OMAStatements.S_mo_300569",
+  "file": "statements/mo-300569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_N(t)$ denote the Fejer kernel\n$$F_N(t):={1\\over N+1}{\\sin^2\\big({(N+1)}{t\\over2}\\big)\\over \\sin^2\\big( {t\\over2}\\big)}\\ .$$\nConsider Riemann sums approximation for $\\int_{-\\pi}^\\pi F_N(t) dt$ relative to uniform subdivisions with mesh $ {1\\over n}$:\n\n$$2\\pi=\\int_{-\\pi}^\\pi F_N(t)dt\\ ={1\\over n}\\sum_{-\\pi n< j <\\pi n} F_N\\big( {j\\over n}\\big) +\\ r(N,n)\\ . $$\n\nI would like to obtain an estimate of the remainder term $r(N,n)$ for $n$ and $N$ large, of the following form: assuming $ n=K N^2+o(N^2)$ as $N\\to+\\infty$, is it true that\n$$r(N,n)={c\\over N}+o\\big({1\\over N}\\big),$$\nand, most important, I would like to compute the constant $c$",
+  "lean": "theorem main :\n    ∀ K : ℝ, 0 < K → ∃ c : ℝ, ∀ n : ℕ → ℕ,\n      Tendsto (fun N : ℕ => (n N : ℝ) / (N : ℝ) ^ 2) atTop (𝓝 K) →\n      Tendsto (fun N : ℕ => (N : ℝ) * remainder N (n N)) atTop (𝓝 c)",
+  "solution": {
+    "problem_id": "mo-300569",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162221",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:32:59.385173+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:15Z"
+}

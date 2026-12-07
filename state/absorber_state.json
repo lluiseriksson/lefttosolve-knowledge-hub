@@ -1,19 +1,20 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 366,
-  "last_cycle_utc": "2026-12-07T04:37:44Z",
-  "last_total_solved": 47242,
+  "cycles_run": 367,
+  "last_cycle_utc": "2026-12-07T04:49:02Z",
+  "last_total_solved": 47246,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 15404,
+    "pending": 15405,
     "misstated": 1927,
     "known": 8268,
     "warmup": 82,
-    "step": 18468
+    "step": 18471
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
     "ABC.abc.R1.H2.R1.H1",
+    "ABC.abc.R1.H2.R2.H1",
     "ABC.abc.R1.H2.R2.H2",
     "ABC.abc.R2.H1",
     "ABC.abc.variants.lt_constant_mul.R1.H1",
@@ -5413,6 +5414,7 @@
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R3.H1",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R3.H2",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R3.H3",
+    "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R4.H1",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R4.H2",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R4.H3",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R3.H1",
@@ -31905,6 +31907,7 @@
     "mo-78405",
     "mo-78556",
     "mo-78626",
+    "mo-78692",
     "mo-78698",
     "mo-78777",
     "mo-78819",
@@ -43372,6 +43375,7 @@
     "oeis-a309516",
     "oeis-a309518",
     "oeis-a309573",
+    "oeis-a309580.R1.H1",
     "oeis-a309581.R1.H1",
     "oeis-a309581.R1.H2",
     "oeis-a309616",
@@ -47438,21 +47442,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 267,
-      "utc": "2026-12-06T03:47:37Z",
-      "total_solved": 40032,
-      "new_absorbed": 44,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 10591,
-        "misstated": 1926,
-        "known": 8107,
-        "warmup": 82,
-        "step": 16233
-      }
-    },
-    {
       "cycle": 268,
       "utc": "2026-12-06T04:00:52Z",
       "total_solved": 40122,
@@ -48935,6 +48924,21 @@
         "known": 8268,
         "warmup": 82,
         "step": 18468
+      }
+    },
+    {
+      "cycle": 367,
+      "utc": "2026-12-07T04:49:02Z",
+      "total_solved": 47246,
+      "new_absorbed": 4,
+      "enriched_now": 19,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 15405,
+        "misstated": 1927,
+        "known": 8268,
+        "warmup": 82,
+        "step": 18471
       }
     }
   ]

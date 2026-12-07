@@ -1,0 +1,37 @@
+{
+  "id": "mo-76411",
+  "title": "Is there an algebraic analogue of the degeneration of riemann surfaces in M_g",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/76411",
+  "module": "OMAStatements.S_mo_76411",
+  "file": "statements/mo-76411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Degeneration of certain functions such as theta functions or Green's functions in the moduli space $\\overline{\\mathcal{M}_g}$ of stable curves of genus $g$ has been studied quite alot. The idea is to take a path $M_t$ with $0\\leq t\\leq 1$ in $\\overline{\\mathcal{M}_g}$ such that $M_0$ lies on the normal crossings divisor $\\overline{\\mathcal{M}_g} - \\mathcal{M}_g$ and study the behaviour of the function on $M_t$ as $t\\to 0$.\n\nMy question is if there an algebraic analogue of this.\n\nBasically I have a function which is only defined on the algebraic variety $\\mathcal{M}_{g,\\overline{\\mathbf{Q}}}$. What would a good algebraic analogue of degeneration be?",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [IsDomain A]\n    (U : Set (PrimeSpectrum A)) (_ : IsOpen U) (p : PrimeSpectrum A),\n    (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum A) ∈ U → p ∉ U →\n    ∀ [IsDiscreteValuationRing (Localization.AtPrime p.asIdeal)],\n    let R := Localization.AtPrime p.asIdeal\n    let φ := PrimeSpectrum.comap (algebraMap A R)\n    φ ⟨⊥, Ideal.isPrime_bot⟩ ∈ U ∧ φ ⟨maximalIdeal R, inferInstance⟩ = p ∧ HasOrders R",
+  "solution": {
+    "problem_id": "mo-76411",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-76411.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:27.117492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:40Z"
+}

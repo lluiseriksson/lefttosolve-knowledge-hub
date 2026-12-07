@@ -1,0 +1,36 @@
+{
+  "id": "mo-138278",
+  "title": "A Fourier analysis-type identity arising in potential theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/138278",
+  "module": "OMAStatements.S_mo_138278",
+  "file": "statements/mo-138278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have recently been learning about potential theory in the complex plane, and I would like to understand why the following proposition is true:\n\nSuppose $f: \\mathbb C \\to \\mathbb R$ is smooth, compactly supported, and satisfies\n$$\n\\int \\! f(z) \\, d^2 \\! z = 0.\n$$\nThen\n$$\n\\iint \\! f(z)f(w) \\log |z-w|^{-1} \\, d^2 \\! z \\, d^2 \\! w\n=\n2\\pi \\int \\! \\left| \\frac{\\widehat{f}(p)}{p} \\right|^2 \\, d^2 \\! p.\n$$\n\nRemarks:\n1) I use $\\widehat{\\cdot}$ to denote the Fourier transform, and I use the notation $\\int \\! h(z) \\, d^2 \\! z$ to mean the integral of $h$ against two-dimensional Lebesgue measure on $\\mathbb C$.\n2) The assumption that $f$ be smooth (infinitely differentiable) seems excessive to me, but I have no need to weaken this hypothesis.\n\nMy motivation for understanding this identity comes from the fact that (in the notes from which I am learning) it is the key ingredient in the proof of the uniqueness of equilibrium measures on compact sets, that is, Borel probability measures supported in a fixed compact set $K$ which minimize the energy functional\n$$\nE(\\mu) = \\iint_{K^2} \\! \\log|z-w|^{-1} \\, d\\mu(z) \\, d\\mu(w).\n$$\n\nHowever, the notes which I am using to learn potential theory assert …",
+  "lean": "theorem main : ∀ f : ℂ → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n    (∫ z : ℂ, f z) = 0 →\n    (∫ z : ℂ, ∫ w : ℂ, f z * f w * Real.log (‖z - w‖⁻¹)) =\n      2 * Real.pi * ∫ p : ℂ, ‖fourierHat f p / p‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-138278",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212042",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:16.121251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:42Z"
+}

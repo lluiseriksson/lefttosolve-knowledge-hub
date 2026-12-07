@@ -1,0 +1,36 @@
+{
+  "id": "mo-286603",
+  "title": "Cup product on flat fiber bundles vs cup product on the corresponding Serre spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/286603",
+  "module": "OMAStatements.S_mo_286603",
+  "file": "statements/mo-286603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F \\rightarrow E \\rightarrow B$ be a flat fiber bundle, $E, F, B$ closed manifolds. Consider $H^*(E, \\mathbb{Q})$ and the corresponding Serre spectral sequence with isomorphism $$(*) \\ \\ \\ H^n(E;\\mathbb{Q}) \\cong \\bigoplus_{p+q=n}{E_\\infty^{p,q}}.$$\n\nCan there be $a \\in E_\\infty^{p,q}$, $b \\in E_\\infty^{p',q'}$ with $p+q+p'+q' = dim(E)$ and $p+p'< dim(B)$, $q + q'> dim(F)$ such that $a \\cup b \\neq 0$, where we take the cup product on the left hand side of $(*)$? An example would be great! (if one exists)\n\nI know of the example of the mapping torus of a genus 3 surface elaborated here https://mathoverflow.net/a/11826/114528. This example has a cup product $$E_\\infty^{0,1} \\otimes E_\\infty^{0,1} \\rightarrow E_\\infty^{1,1}.$$ Again, the cup product taken on the left hand side of $(*)$. This is kind of what I am looking for, only in the wrong degrees. (We want to end up in top degree.)\n\nThere is also a classic example with $F=B=S^2$, see for instance Example 1.17 in https://www.math.cornell.edu/~hatcher/SSAT/SSch1.pdf. Here we have $$E_\\infty^{0,2} \\otimes E_\\infty^{0,2} \\rightarrow E_\\infty^{2,2}.$$These are suitable degrees. However, this is not a flat bundle.",
+  "lean": "theorem main :\n    ∃ (E F B : Type) (tE : TopologicalSpace E) (tF : TopologicalSpace F)\n      (tB : TopologicalSpace B) (dE dF dB : ℕ),\n      IsClosedManifold E dE ∧ IsClosedManifold F dF ∧ IsClosedManifold B dB ∧\n      ∃ π : C(E, B), IsFlatBundle F π ∧\n      ∃ (s : SerreSplitting π) (p q p' q' : ℕ),\n        p + q + p' + q' = dE ∧ p + p' < dB ∧ dF < q + q' ∧\n        ∃ (a : EInfinity π p q) (b : EInfinity π p' q')\n          (x : Cochains E (p + q)) (y : Cochains E (p' + q')),\n          coboundary (p + q) x = 0 ∧ coboundary (p' + q') y = 0 ∧\n          (coboundaries E (p + q)).mkQ x = (s.lift p q a).val ∧\n          (coboundaries E (p' + q')).mkQ y = (s.lift p' q' b).val ∧\n          cup x y ∉ coboundaries E ((p + q) + (p' + q'))",
+  "solution": {
+    "problem_id": "mo-286603",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-286603.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:07.471956+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:30Z"
+}

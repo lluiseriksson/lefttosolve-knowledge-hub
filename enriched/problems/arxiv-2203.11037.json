@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.11037",
+  "title": "Stationary measures for the log-gamma polymer and KPZ equation in half-space",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.11037",
+  "module": "OMAStatements.S_arxiv_2203_11037",
+  "file": "statements/arxiv-2203.11037.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.11037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these constitute all extremal stationary measures for these models.\n\nWe construct explicit one-parameter families of stationary measures for the Kardar-Parisi-Zhang equation in half-space with Neumann boundary conditions at the origin, as well as for the log-gamma polymer model in a half-space. The stationary measures are stochastic processes that depend on the boundary condition as well as a parameter related to the drift at infinity. They are expressed in terms of exponential functions of Brownian motions and gamma random walks. We conjecture that these constitute all extremal stationary measures for these models. The log-gamma polymer result is proved through a symmetry argument related to half-space Whittaker processes which we expect may be applicable to other integrable models. The KPZ result comes as an intermediate disorder limit of the log-gamma polymer result and confirms the conjectural description of these stationary measures from arXiv:2105.15178. To prove the intermediate disorder limit, we provide a general half-space polymer convergence framework that extends works of arXiv:1804.09815, arXiv:1901.09449, arXiv:1202.4398.",
+  "lean": "theorem main :\n    ∀ (w Z : ℕ → ℕ → ℝ),\n      (∀ i j, 0 < w i j) →\n      0 < Z 1 1 →\n      (∀ n m, ¬ (1 ≤ m ∧ m ≤ n) → Z n m = 0) →\n      (∀ n m, 1 ≤ m → m ≤ n → (n, m) ≠ (1, 1) →\n        Z n m = w n m * (Z (n - 1) m + Z n (m - 1))) →\n      (∀ n m, 1 ≤ m → m ≤ n → 0 < Z n m) ∧\n      (∀ n m, 2 ≤ m → m < n →\n        U Z n m = w n m * (1 + U Z n (m - 1) / V Z (n - 1) m) ∧\n        V Z n m = w n m * (1 + V Z (n - 1) m / U Z n (m - 1))) ∧\n      (∀ k : ℕ, Z (2 + k) 2 / Z 2 2 =\n        1 / w 2 2 * ∑ l ∈ Finset.Icc 2 (k + 2),\n          (∏ i ∈ Finset.Icc 3 l, w i 1) * ∏ j ∈ Finset.Icc l (k + 2), w j 2)",
+  "solution": {
+    "problem_id": "arxiv-2203.11037",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209594",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T21:25:38.238269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:34Z"
+}

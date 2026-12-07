@@ -1,0 +1,36 @@
+{
+  "id": "mo-138520",
+  "title": "Sufficient condition in terms of stopping times for a stochastic process to be a local supermartingale",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/138520",
+  "module": "OMAStatements.S_mo_138520",
+  "file": "statements/mo-138520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_t)_{t\\geq 0}$ be a continuous (or càdlàg), real-valued process, and define stopping times $\\tau_{s,a,b}=\\inf~ [s,\\infty)\\cap\\{t:X_t\\notin (a,b)\\}$. We can interpret $\\tau_{s,a,b}$ as the first time after time $s$ that the process hits $a$ or $b$.\n\nSuppose that for all $s,a,b$ we have:\n\n$$\\mathbb{E}[X_{\\tau_{s,a,b}}|\\mathcal{F}_s]\\leq X_s$$\n\nThen is $X$ necessarily a local supermartingale?\n\nAt first I thought that perhaps $X$ was necessarily a supermartingale, but there are local supermartingales with this property. For example, \n\n$$ X_t = \\begin{cases}\n W_{\\min(\\frac{t}{1-t},T)} &\\text{for } 0 \\le t < 1\\\\\n 1 &\\text{for } 1 \\le t < \\infty,\n \\end{cases}$$\n\nwhere $(W_t)_{t\\geq 0}$ is a Weiner process and $T=\\inf\\{t\\geq 0:W_t=1\\}$. \n\nA discrete time analogue of this statement can be proved by induction. I'm unsure as to whether that result is useful here.\n\nThis would be an interesting result, since it would facilitate showing that certain processes are supermartingales.\n\nThank you.",
+  "lean": "theorem main :\n    (∀ (heads : Bool) (t : ℝ),\n      ContinuousWithinAt (trajectory heads) (Ici t) t ∧\n      ∃ l : ℝ, Tendsto (trajectory heads) (𝓝[<] t) (𝓝 l)) ∧\n    (∀ (heads : Bool) (s a b : ℝ),\n      IsLeast (exitSet heads s a b) (firstExit heads s a b)) ∧\n    (∀ (s a b : ℝ),\n      fairCoin[(fun h => trajectory h (firstExit h s a b))|naturalObservation s] ≤ᵐ[fairCoin]\n      fun h => trajectory h s) ∧\n    (∀ (σ : ℕ → Bool → ℝ)\n    (large : ∀ b, Tendsto (fun n => σ n b) atTop atTop),\n      ∃ n, (∫ b, trajectory b (min 0 (σ n b)) ∂fairCoin) <\n      ∫ b, trajectory b (min 1 (σ n b)) ∂fairCoin) ∧\n    (∀ (x : ℝ → ℝ) (a b s u : ℝ) (hExit : IsExit x a b s u)\n    (hInside : x s ∈ Ioo a b) (round : ℕ → ℝ) (hRound : Tendsto round atTop (𝓝 s))\n    (hAfter : ∀ k, s ≤ round k),\n      ∀ᶠ k in atTop, IsExit x a b (round k) u ∧ x (round k) ∈ Ioo a b) ∧\n    (∀ (x : ℝ → ℝ) (hx : Continuous x) (a b s u : ℝ)\n    (hExit : IsExit x a b s u) (hInside : x s ∈ Ioo a b),\n      x u ∈ Icc a b ∧ (x u = a ∨ x u = b)) ∧\n    (∀ (x : ℝ → ℝ) (a b s t u δ : ℝ) (hExit : IsExit x a b s u)\n    (hStart : s ≤ t) (hEnd : t ≤ u) (hBoundary : x u ∈ Icc a b)\n    (hWidth : b - a ≤ δ),\n      |x u - x t| ≤ δ) ∧\n    (∀ (x : ℝ → ℝ) (s t ε : ℝ) (hε : 0 < ε)\n    (hx : ContinuousOn x (Icc s t)) (clock : ℕ → ℝ) (hClock : Monotone clock)\n    (hStep : ∀ k, ε ≤ |x (clock (k + 1)) - x (clock k)|),\n      ¬ ∀ k, clock k ∈ Icc s t) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsFiniteMeasure μ] (f g : Ω → ℝ) (hg : Integrable g μ)\n    (hApprox : ∀ δ : ℝ, 0 < δ → ∃ h : Ω → ℝ, Integrable h μ ∧\n      (∀ᵐ ω ∂μ, |g ω - h ω| ≤ δ) ∧ (∫ ω, h ω ∂μ) ≤ ∫ ω, f ω ∂μ),\n      (∫ ω, g ω ∂μ) ≤ ∫ ω, f ω ∂μ) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω]\n    (μ : Measure Ω) (Y : ℕ → Ω → ℝ) (N : Ω → ℕ) (hN : Measurable N)\n    (hY : ∀ k, Integrable (Y k) μ) (B : Ω → ℝ) (hB : Integrable B μ)\n    (hBound : ∀ k ω, |Y k ω| ≤ B ω)\n    (hStep : ∀ k, (∫ ω in {ω | k < N ω}, Y (k + 1) ω ∂μ) ≤\n      ∫ ω in {ω | k < N ω}, Y k ω ∂μ),\n      (∫ ω, Y (N ω) ω ∂μ) ≤ ∫ ω, Y 0 ω ∂μ) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsFiniteMeasure μ] (X : ℝ → Ω → ℝ) (a b : ℝ) (S U : Ω → ℝ)\n    (roundStart roundExit : ℕ → Ω → ℝ)\n    (hPath : ∀ᵐ ω ∂μ,\n      Continuous (fun t => X t ω) ∧ X (S ω) ω ∈ Ioo a b ∧\n      IsExit (fun t => X t ω) a b (S ω) (U ω) ∧\n      Tendsto (fun k => roundStart k ω) atTop (𝓝 (S ω)) ∧\n      (∀ k, S ω ≤ roundStart k ω) ∧\n      ∀ k, IsExit (fun t => X t ω) a b (roundStart k ω) (roundExit k ω))\n    (hStartMeas : ∀ k,\n      AEStronglyMeasurable (fun ω => insideValue a b (X (roundStart k ω) ω) (X (roundStart k ω) ω)) μ)\n    (hExitMeas : ∀ k,\n      AEStronglyMeasurable (fun ω => insideValue a b (X (roundStart k ω) ω) (X (roundExit k ω) ω)) μ)\n    (hMeans : ∀ k, (∫ ω, insideValue a b (X (roundStart k ω) ω) (X (roundExit k ω) ω) ∂μ) ≤\n      ∫ ω, insideValue a b (X (roundStart k ω) ω) (X (roundStart k ω) ω) ∂μ),\n      (∫ ω, X (U ω) ω ∂μ) ≤ ∫ ω, X (S ω) ω ∂μ)",
+  "solution": {
+    "problem_id": "mo-138520",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177585#proofs/mo-138520.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:49.528862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:48:38Z"
+}

@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T04:37:44Z` (Cycle #366). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T04:49:02Z` (Cycle #367). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (4824 enriched items)
+## Domain: `algebra_complexity_coding_info` (4837 enriched items)
 
+- **`mo-78692`** (`pending` / `disproof`, 2026-12-07) — Is it true that the only singularities upto codimension seven are the ADE singularities?
+  - Repos: `complex-polynomial-szego-mahler-geometry`, `coding-theory-delsarte-ml-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-78692.json`
+  - Lean: `theorem main : ∀ (d n : ℕ), n + 7 = d * (d + 3) / 2 →   ∃ H : MvPolynomial (Fin n × Fin 2) ℂ, (∃ p : Fin n → Point, eval (fun i => p i.1 i.2) H ≠ 0) ∧   ∀ p : Fin n → Point, eval (`
 - **`mo-85863.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Polynomials with presumably positive coefficients
   - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/mo-85863.R1.H1.json`
 - **`mo-320884`** (`pending` / `proof`, 2026-12-07) — Complexity of ultrafilter limits
@@ -58,12 +61,18 @@ Updated `2026-12-07T04:37:44Z` (Cycle #366). Each entry includes the Lean 4 theo
 - **`mo-320161`** (`pending` / `proof`, 2026-12-07) — Limit circle/point of an ODE with finite eigenvalues
   - Repos: `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `polynomial-master-equations-certificates`, `quantum-hedetniemi-operator-calculus`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-320161.json`
   - Lean: `theorem main : ∀ a : ℝ, 0 < a → ∀ side : ℝ, side = 1 ∨ side = -1 →     LimitPointAtZero a side ∧ LimitPointAtInfinity a side ∧ KummerReduction a side`
-- **`mo-502027`** (`pending` / `proof`, 2026-12-07) — Characterising simple modules in the stable Auslander algebra
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc` | Detail: `enriched/problems/mo-502027.json`
-  - Lean: `theorem main :     ∀ (K : Type u) [Field K] (V : Type v) (Q : V → V → Type w)       (I : Type z) (A : BoundQuiver (K := K) Q) (M : Representatives A I),       ∀ S : Set I, Absorbin`
 
-## Domain: `analytic_number_theory_arithmetic` (2702 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (2709 enriched items)
 
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R4.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R4.H1.json`
+- **`oeis-a309580.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A309580: Primes p with 1 zero in a fundamental period of A000129 mod p.
+  - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/oeis-a309580.R1.H1.json`
+- **`oeis-a101695`** (`pending` / `proof`, 2026-12-07) — A101695: a(n) = n-th n-almost prime.
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `exact-2d-su2-wilson-evaluation-v2`, `affine-subspace-exact-large-q` | Detail: `enriched/problems/oeis-a101695.json`
+  - Lean: `theorem main :     Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop (nhds 2) ∧     ∃ b c : ℝ, b < c ∧       ∀ᶠ n : ℕ in Filter.atTop,         (Real.log (n : ℝ`
+- **`ABC.abc.R1.H2.R2.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of ABC.abc.R1.H2
+  - Repos: `affine-subspace-coprime-barrier` | Detail: `enriched/problems/ABC.abc.R1.H2.R2.H1.json`
 - **`LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1
   - Repos: `lonely-runner-rational-witnesses`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1.R1.H2.json`
 - **`LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2
@@ -101,18 +110,11 @@ Updated `2026-12-07T04:37:44Z` (Cycle #366). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ShellFormula ∧ ReflectedFormula ∧ MixedCounterexample`
 - **`oeis-a246810.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A246810: a(n) is the smallest number m such that np(m) = n, where np(m) is number of primes p such that prime(m) < p < prime(m)^(1 + 1/m).
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a246810.R1.H1.json`
-- **`mo-322271.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of On sums of three squares
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `jsp-001003-sums-of-products` | Detail: `enriched/problems/mo-322271.R1.H2.json`
-- **`oeis-a220492.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A220492: Number of primes p between quarter-squares, Q(n) < p <= Q(n+1), where Q(n) = A002620(n).
-  - Repos: none | Detail: `enriched/problems/oeis-a220492.R1.H1.json`
-- **`oeis-a210476.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A210476: Let p(4,3)(m) be the m-th prime == 3 (mod 4). Then a(n) is the smallest p(4,3)(m) such that the interval(p(4,3)(m)*n, p(4,3)(m+1)*
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a210476.R1.H1.json`
-- **`mo-320161`** (`pending` / `proof`, 2026-12-07) — Limit circle/point of an ODE with finite eigenvalues
-  - Repos: `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `polynomial-master-equations-certificates`, `quantum-hedetniemi-operator-calculus`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-320161.json`
-  - Lean: `theorem main : ∀ a : ℝ, 0 < a → ∀ side : ℝ, side = 1 ∨ side = -1 →     LimitPointAtZero a side ∧ LimitPointAtInfinity a side ∧ KummerReduction a side`
 
-## Domain: `erdos_combinatorics_graphs` (1898 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1901 enriched items)
 
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R4.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R2.H3.R4.H1.json`
 - **`mo-482430`** (`pending` / `disproof`, 2026-12-07) — Inequalities in the classic proof of perfect matching in Erdős–Rényi graph
   - Repos: `erdos-1033-triangle-degree-sum`, `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm`, `erdos128-matching-intersection` | Detail: `enriched/problems/mo-482430.json`
   - Lean: `theorem main : total =O[Filter.atTop] (fun n : ℕ => (n : ℝ) ^ (Real.exp 2 - 8))`
@@ -159,9 +161,6 @@ Updated `2026-12-07T04:37:44Z` (Cycle #366). Each entry includes the Lean 4 theo
 - **`oeis-a267502`** (`pending` / `proof`, 2026-12-07) — A267502: Number of cycles of length 3 of autobiographical numbers (A267491 ... A267498) in base n.
   - Repos: `sunflower-base-certificates`, `submodular-base-polytope-geometry` | Detail: `enriched/problems/oeis-a267502.json`
   - Lean: `theorem main : ∀ b : ℕ, 5 ≤ b →     (numeralPoints b).Finite ∧ (numeralPoints b).ncard = 3 * (b-5).choose 2`
-- **`mo-351757`** (`pending` / `proof`, 2026-12-07) — Smooth integers with lower bound on $\omega(n)$
-  - Repos: `openai-omega-nine-fourths-lower-bound-certificates`, `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth` | Detail: `enriched/problems/mo-351757.json`
-  - Lean: `theorem main :     (∀ (x : ℕ) (b c : ℝ) (d : ℕ),       let allowed := ((Finset.Icc 2 x).filter fun (p : ℕ) =>         p.Prime ∧ c < (p : ℝ) ∧ (p : ℝ) < b).sort (· ≤ ·)       bandCo`
 
 ## Domain: `general` (1493 enriched items)
 
@@ -219,8 +218,10 @@ Updated `2026-12-07T04:37:44Z` (Cycle #366). Each entry includes the Lean 4 theo
 - **`mo-181683.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of mo-181683.R1.H2
   - Repos: none | Detail: `enriched/problems/mo-181683.R1.H2.R1.H2.json`
 
-## Domain: `spectral_matrix_operator_pde` (2918 enriched items)
+## Domain: `spectral_matrix_operator_pde` (2924 enriched items)
 
+- **`oeis-a309580.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A309580: Primes p with 1 zero in a fundamental period of A000129 mod p.
+  - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/oeis-a309580.R1.H1.json`
 - **`mo-453861`** (`pending` / `proof`, 2026-12-07) — $L^\infty-L^1$ norm of an oscillatory integral operator
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `optimal-transport-sinkhorn-geometry`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/mo-453861.json`
   - Lean: `theorem main : ∃ c : ℝ, 0 < c ∧ ∀ l : ℝ, 1 < l → ∃ f : ℝ → ℂ, Measurable f ∧     (∀ y, ‖f y‖ ≤ 1) ∧     c / l ≤ ∫ x in (0:ℝ)..1, ‖∫ y in (0:ℝ)..1, K l x y * f y‖`
@@ -277,12 +278,12 @@ Updated `2026-12-07T04:37:44Z` (Cycle #366). Each entry includes the Lean 4 theo
 - **`mo-427087`** (`pending` / `disproof`, 2026-12-07) — Associativity of the Campbell-Baker-Hausdorff operation on a Banach-Lie algebra
   - Repos: `classical-lie-gauge-matching-chasm`, `finite-free-otto-villani`, `lie-algebra-trainability-certificates`, `lie-lindblad-milnor-spin-parity` | Detail: `enriched/problems/mo-427087.json`
   - Lean: `theorem main :     ∀ a b c ab bc lhs rhs : Banach,       HasBCH a b ab → HasBCH b c bc →       HasBCH ab c lhs → HasBCH a bc rhs → lhs = rhs`
-- **`mo-159285`** (`pending` / `proof`, 2026-12-07) — Solving a Fredholm equation with a piecewise kernel : Karhunen-Loeve of a stopped Brownian motion
-  - Repos: `functional-operator-fredholm-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `paper135-geodesic-flow-loglip`, `d4-ym-gradient-flow` | Detail: `enriched/problems/mo-159285.json`
-  - Lean: `theorem main : ∀ {n : ℕ} (hn : 0 < n) (F : Factors n) (K : ℝ → ℝ → ℝ)     (hK : KernelOnBlocks F K) (lam : ℝ),     AffineProductForm n ∧ GeometricProductForm n ∧     (∀ f, Continuo`
 
-## Domain: `yang_mills_lattice_qft` (396 enriched items)
+## Domain: `yang_mills_lattice_qft` (397 enriched items)
 
+- **`oeis-a101695`** (`pending` / `proof`, 2026-12-07) — A101695: a(n) = n-th n-almost prime.
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `exact-2d-su2-wilson-evaluation-v2`, `affine-subspace-exact-large-q` | Detail: `enriched/problems/oeis-a101695.json`
+  - Lean: `theorem main :     Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop (nhds 2) ∧     ∃ b c : ℝ, b < c ∧       ∀ᶠ n : ℕ in Filter.atTop,         (Real.log (n : ℝ`
 - **`mo-168637`** (`pending` / `proof`, 2026-12-07) — Mixing time for dimers on the square-octagon graph
   - Repos: `grid-nogo-combinatorial-certificates-v2`, `hbar-perfect-edmonds-clifford`, `turan-even-mod3`, `biased-graph-lorentzian-wall-chasm` | Detail: `enriched/problems/mo-168637.json`
   - Lean: `theorem main : ∀ n ≥ 2,     LatticeRealization n ∧     Function.Injective (@encode n) ∧     (∀ m, Matching.Perfect m ↔ ∃ s, encode (n := n) s = m) ∧     (∀ f m, Matching.Perfect m `
@@ -340,7 +341,4 @@ Updated `2026-12-07T04:37:44Z` (Cycle #366). Each entry includes the Lean 4 theo
 - **`mo-405534`** (`pending` / `proof`, 2026-12-07) — Automorphism group of a Lie group $G$ vs that of a covering group $\tilde G$: same or not?
   - Repos: `lie-algebra-trainability-certificates`, `lie-lindblad-milnor-spin-parity`, `classical-lie-gauge-matching-chasm`, `covering-spectral-gap-dichotomy` | Detail: `enriched/problems/mo-405534.json`
   - Lean: `theorem main :     (∀ {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]       [IsTopologicalGroup G] [ConnectedSpace G] (q : G →* H)       [DiscreteTopolo`
-- **`mo-352999`** (`pending` / `proof`, 2026-12-06) — On functional equation $f\circ \exp=\exp \circ Df$ on a Riemannian manifold or a Lie Group
-  - Repos: `functional-operator-fredholm-geometry`, `differential-spectral-isoperimetric-geometry`, `lie-lindblad-milnor-spin-parity`, `npt-bound-entanglement-sharp-dimension-family` | Detail: `enriched/problems/mo-352999.json`
-  - Lean: `theorem main :     (LieAddGroup 𝓘(ℝ, ZeroModel) ∞ ℤ ∧       (∀ f : ℤ → ℤ, IsSolution intExp f) ∧       (∀ n : ℕ, ¬ Nonempty (ChartedSpace (Fin n → ℝ) (Solutions intExp)))) ∧     (∀`
 
