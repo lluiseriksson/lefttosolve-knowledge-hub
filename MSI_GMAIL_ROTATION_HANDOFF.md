@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-07T18:40Z`  
+**Updated (UTC):** `2026-12-07T21:45Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -117,6 +117,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): constructive `Init`-only modules (`VdW319Kernels.lean`, `VdW319Certs.lean`), `0 sorry`, `0 Classical.choice`, `0 grind` (AP shift/reflection/flip/prefix invariances, mandatory period-19 low-residue forcing `low_residues_348_mandatory` $\{0..5\}$ vs `low_residues_349_mandatory` $\{0..6\}$, exact modular reflection law `reflect_mod19_pair`, `masks5_sym_mod19_classification`, sound indexed RUP SAT proof checker `checkRupProof_unsat_sound` proving universal UNSAT for $W(3,3)\le 9$, $W(3,4)\le 18$, $W(3,5)\le 22$, plus 10 kernel lower witnesses up to $W(3,12)>134$).
     - Exact-$\mathbb{Z}/\mathbb{Q}$ & SAT/DRAT (`verify_vdw_w319.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`15` verified extremal colorings $k\in\{3..15,17,18\}$ up to $n=311$ with `60/60` 1-bit rigidity failures, full DRAT UNSAT refutations closing all 5 period-19 masks `[1342, 12350, 25662, 52286, 131390]` including open `R3.H4` [`52286`, `1,311,450` lines], exact palindromic symmetry phase transition $k\in\{3,9,12,17,18\}$, and period $3\le q\le 18$ impossibility on `[0..348]`).
     - Tests: **61/61** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`, `0 Warnings`).
+24. **`https://github.com/lluiseriksson/erdos-1053-multiperfect-smoothness-barriers`** (`Erdos1053.erdos_1053`, open step `R1.H2`)
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): constructive `Init`-only module (`Erdos1053Multiperfect.lean`, 20 theorems), `0 sorry`, `0 Classical.choice`, `0 grind` (telescoping upper bound `geomSum_strict_upper`, cross-multiplied primorial barrier `k_perfect_primorial_obstruction`, constructive prime-count floors `no_prime_power_k_perfect`, `two_primes_never_3_perfect`, `odd_two_primes_never_k_perfect`, modular congruence `geomSum_mod_of_one_mod`, odd-exponent $(p+1)$ factorization `geomSum_odd_exp_factor`, and zero-axiom reflection certs `small_multiperfects_le_8128_verified`, `all_multiperfect_le_1000_eq`, `factorized_multiperfect_12_verified`, `omega_min_k_2_to_7_verified`).
+    - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_erdos1053.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (exact $\omega_{\min}(k)$ for $k=2..11$ `[2,3,4,6,9,14,22,35,55,89]`, odd $\omega_{\min}^{\mathrm{odd}}(k)$ for $k=2..6$ `[3,8,21,54,141]`, 33 factorized multiperfects $k=2..5$, $200{,}000$-integer divisor sieve, Mertens staircase $p_{150}=863 \mapsto 12$, odd squarefree 2-adic impossibility $r\le 9$, bridge to #9 `Erdos1052` unitary multiperfects, `230/232` perturbation rigidity).
+    - Tests: **82/82** `pytest` checks on OVH; **3** 300-DPI inspected figures; **4-page** `pdflatex` PDF (`0 Overfull \hbox`, `0 Warnings`).
 
 ---
 
