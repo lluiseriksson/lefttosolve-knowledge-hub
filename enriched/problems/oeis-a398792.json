@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398792",
+  "title": "A398792: Number of values 0 <= r < 2^n such that the trajectories of r and r+1 under the Collatz map f (A014682), satisfy f^(n)(r) = f^(n)(",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A398792",
+  "module": "OMAStatements.S_oeis_a398792",
+  "file": "statements/oeis-a398792.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Relation to the 3x+1 problem: a(n)/2^n is a nondecreasing lower bound for the density of pairs of consecutive integers of equal Collatz height, and the classes counted at n = 3 and n = 5 are exactly the families of Garner and of Wu and Huang cited above, so the sequence gives the exact form of families that were previously known one at a time. It is not evidence for or against the Collatz conjecture: the map (3x-1)/2 gives the same values (see the comment above).",
+  "lean": "theorem main : ∀ n : ℕ, 2 * a n ≤ a (n + 1)",
+  "solution": {
+    "problem_id": "oeis-a398792",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208073",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-06T23:25:48.139375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:16Z"
+}

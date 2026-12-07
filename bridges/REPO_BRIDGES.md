@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T17:27:36Z` (Cycle #419). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T17:48:44Z` (Cycle #420). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5665 enriched items)
+## Domain: `algebra_complexity_coding_info` (5671 enriched items)
 
 - **`ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of ERH.extended_riemann_hypothesis.R2.H2.R2.H2
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1.json`
@@ -59,7 +59,7 @@ Updated `2026-12-07T17:27:36Z` (Cycle #419). Each entry includes the Lean 4 theo
   - Repos: `d4-ym-topological-admissibility`, `jsp-000853-set-mappings`, `nearly-optimal-integer-roots-certificates`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/mo-319024.json`
   - Lean: `theorem main :     ∃ (K : Type u) (_ : Field K) (n : ℕ) (_ : 0 < n) (Ω : Type u)       (_ : Field Ω) (_ : IsAlgClosed Ω) (pt : Coordinate K n →+* Ω),       comparison K n Ω pt`
 
-## Domain: `analytic_number_theory_arithmetic` (3214 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3219 enriched items)
 
 - **`arxiv-2611.16960`** (`known` / `proof`, 2026-12-07) — Non-existence of closed embedded magnetic geodesics
   - Repos: `bound-entanglement-quantum-ricci-curvature`, `condexp-curvature-jump-popa`, `curve-isoperimetric-csf-geometry`, `delegation-downward-closed-certificates` | Detail: `enriched/problems/arxiv-2611.16960.json`
@@ -160,7 +160,7 @@ Updated `2026-12-07T17:27:36Z` (Cycle #419). Each entry includes the Lean 4 theo
   - Repos: `extremal-polynomial-approximation-geometry`, `dynamical-contraction-symplectic-geometry`, `spectral-graph-extremal-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/arxiv-2506.15427.json`
   - Lean: `theorem main : ∀ (n : ℕ) (f : AddMonoidAlgebra ℂ (Fin n → ℤ)) (a : ℂ),     period (f + algebraMap ℂ (AddMonoidAlgebra ℂ (Fin n → ℤ)) a) =       PowerSeries.mk (fun i => a ^ i / (i.`
 
-## Domain: `general` (1792 enriched items)
+## Domain: `general` (1797 enriched items)
 
 - **`mo-511095`** (`pending` / `disproof`, 2026-12-07) — A model theory conjecture
   - Repos: `finite-free-anticommutator-chasm`, `finite-free-otto-villani`, `jrs-antidistinguishability-all-n`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-511095.json`
@@ -211,7 +211,7 @@ Updated `2026-12-07T17:27:36Z` (Cycle #419). Each entry includes the Lean 4 theo
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `nonlocal-bochner-davies-d4-minimal-healing` | Detail: `enriched/problems/oeis-a034175.json`
   - Lean: `theorem main : Function.Bijective a`
 
-## Domain: `spectral_matrix_operator_pde` (3379 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3384 enriched items)
 
 - **`arxiv-2107.09776`** (`pending` / `disproof`, 2026-12-07) — Anti-Integrability for 3-Dimensional Quadratic Maps
   - Repos: `dynamical-contraction-symplectic-geometry`, `equiangular-lines-dim18-20-certificates`, `graph-operator-snf-duality-v2`, `real-equiangular-lines-18-20-certificates` | Detail: `enriched/problems/arxiv-2107.09776.json`

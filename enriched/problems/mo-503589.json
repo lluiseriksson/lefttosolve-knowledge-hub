@@ -1,0 +1,37 @@
+{
+  "id": "mo-503589",
+  "title": "Is every faithfully flat extension of $k[x,y]$ Ind-fppf?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503589",
+  "module": "OMAStatements.S_mo_503589",
+  "file": "statements/mo-503589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In https://www.math.ias.edu/~bhatt/math/flat-maps-limits-fp.pdf, it is shown that there exists faithfully flat extensions of $\\mathbb{F}_p[x,y,z]$ which are not filtered colimits of finitely presented flat maps. However, it is a bit unclear to me whether there is a reason that examples over lower dimensions can't exist. So the question is over a field $k$, is every faithfully flat extension of $k[x,y]$ Ind-fppf?",
+  "lean": "theorem main :\n    ∀ (k A : Type) [Field k] [CommRing A]\n      [Algebra (MvPolynomial (Fin 2) k) A]\n      [Module.FaithfullyFlat (MvPolynomial (Fin 2) k) A],\n      Nonempty (IndFppfPresentation (MvPolynomial (Fin 2) k) A)",
+  "solution": {
+    "problem_id": "mo-503589",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19809#proofs/mo-503589.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:12:04.744186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:24Z"
+}

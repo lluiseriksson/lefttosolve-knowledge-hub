@@ -1,0 +1,37 @@
+{
+  "id": "mo-289052",
+  "title": "Algebras with all simples reflexive",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/289052",
+  "module": "OMAStatements.S_mo_289052",
+  "file": "statements/mo-289052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a ring. Recall that a module $M$ is called reflexive in case the canonical evaluation map $f_M : M \\rightarrow M^{**}$ is an isomorphism. Here $(-)^{*}$ denotes the functor $\\operatorname{Hom}_A(-,A)$.\n\nIn the following I restrict to Artin algebras, but the questions are interesting for more general rings.\n\nQuestions:\n\n• What are the Artin algebras $A$ such that every simple $A$-module is reflexive?\n\n• Is every such algebra selfinjective?\n\nIn the answers below you find good evidence that the answer to 2. might be yes.\n\nBeing reflexive implies being a 2-syzygy module, so I would guess that 2. is correct.\n\nIn R. Colby (J. Algebra 1985) a positive answer was given in case $A$ has additionally dominant dimension at least two.\nIn fact one can prove that $A$ with dominant dimension at least one and all simple modules reflexive implies that $A$ must be selfinjective:\nBeing reflexive implies being a 2-syzygy module and thus every simple module is a submodule of a projective module, which is equivalent to have dominant dimension at least one for algebras with dominant dimension at least one. But the socle of an indecomposable injective non-projective module has dominant …",
+  "lean": "theorem main :\n    ∀ (R A : Type) [CommRing R] [IsArtinianRing R] [Ring A] [Algebra R A] [Module.Finite R A],\n      (∀ (M : Type) [AddCommGroup M] [Module A M], IsSimpleModule A M → IsReflexive A M) →\n      Module.Injective A A",
+  "solution": {
+    "problem_id": "mo-289052",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/15382#proofs/mo-289052.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T23:31:17.577143+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:11Z"
+}

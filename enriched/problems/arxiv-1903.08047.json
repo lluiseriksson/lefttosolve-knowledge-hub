@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1903.08047",
+  "title": "Order statistics from overlapping samples: bivariate densities and regression properties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1903.08047",
+  "module": "OMAStatements.S_arxiv_1903_08047",
+  "file": "statements/arxiv-1903.08047.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1903.08047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Nevertheless the general question of identifiability of the parent distribution by regression of order statistics from overlapping samples remains open.\n\nIn this paper we are interested in the joint distribution of two order statistics from overlapping samples. We give an explicit formula for the distribution of such a pair of random variables under the assumption that the parent distribution is absolutely continuous (with respect to the Lebesgue measure on the real line). The distribution is identified through the form of the density with respect to a measure which is a sum of the bivariate Lebesgue measure on $\\R^2$ and the univariate Lebesgue measure on the diagonal $\\{(x,x):\\,x\\in\\R\\}$. We are also interested in the question to what extent conditional expectation of one of such order statistic given another determines the parent distribution. In particular, we provide a new characterization by linearity of regression of an order statistic from the extended sample given the one from the original sample, special case of which solves a problem explicitly stated in the literature. It appears that to describe the correct parent distribution it is convenient to use quantile density functions. In several other cases of regressions of order statistics we provide new results regarding uniqueness of the distribution in the sample. …",
+  "lean": "theorem main : MedianRegressionIdentifiesParent",
+  "solution": {
+    "problem_id": "arxiv-1903.08047",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212676",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T23:25:47.903981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:18Z"
+}

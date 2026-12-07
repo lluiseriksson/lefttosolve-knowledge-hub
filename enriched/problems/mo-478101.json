@@ -1,0 +1,37 @@
+{
+  "id": "mo-478101",
+  "title": "On mollifiers acting between $L^2$ and Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478101",
+  "module": "OMAStatements.S_mo_478101",
+  "file": "statements/mo-478101.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478101.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I'm reposting here this question from MSE as it didn't receive any answer for two weeks.)\n\nConsider a sequence of finite lattices in $\\mathbb{R}^n$ defined by\n$$L_k= [-k,k]^n \\cap 2^{-k}\\cdot \\mathbb{Z}^n, \\quad k=1,2,3,\\ldots$$\nWrite $H^s(\\mathbb{R}^n)$ for the Sobolev space of exponent $s$ and fix $s>n/2$ so that $H^s(\\mathbb{R}^n)$ consists of continuous functions by the Sobolev embedding theorem. Define a sequence of decreasing closed subspaces of $H^s(\\mathbb{R}^n)$ via\n$$ S_k=\\{ f \\in H^s(\\mathbb{R}^n): f(x)=0 \\,\\,\\forall x \\in L_k\\}$$\nso that $\\cap_{k=1}^{\\infty}S_k=\\{0\\}$. Then the sequence of orthogonal projections onto $S_k$ converges strongly to 0 in $H^s(\\mathbb{R}^n)$.\n\nMy question is: is it possible to find a sequence of mollifiers\n$$J_k: L^2(\\mathbb{R}^n) \\rightarrow H^s(\\mathbb{R}^n)$$ such that the orthogonal projections onto the preimages $J_k^{-1}(S_k)$ converge strongly to 0 in $L^2(\\mathbb{R}^n)$ ?\n\nNote: by a sequence of mollifiers I mean a sequence of operators given by convolution with a sequence of smooth compactly supported functions tending weakly to a delta function.\n\nEDIT: here is a reason why I think the above is plausible. If one considers the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (s : ℝ), ((n : ℝ) / 2 < s →\n      ∃ (J : ℕ → L2 n → Sobolev n s) (ρ : ℕ → SmoothTest n)\n        (V : ℕ → ClosedSubmodule ℝ (L2 n)),\n        (∀ φ : SmoothTest n,\n          Tendsto (fun k => ∫ x, ρ k x * φ x ∂volume) atTop (𝓝 (φ 0))) ∧\n        (∀ k f x, (J k f).val x =\n          convolution (ρ k : Domain n → ℝ) (f : Domain n → ℝ)\n            (ContinuousLinearMap.mul ℝ ℝ) volume x) ∧\n        (∀ k f, (f ∈ V k ↔ J k f ∈ latticeVanishing n s k)) ∧\n        (∀ f, Tendsto (fun k => (V k).toSubmodule.starProjection f) atTop (𝓝 0)))",
+  "solution": {
+    "problem_id": "mo-478101",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212740",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:29:42.999279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:15Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-241808",
+  "title": "Capitulation of ideal classes in general Dedekind Domains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/241808",
+  "module": "OMAStatements.S_mo_241808",
+  "file": "statements/mo-241808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I’ve been working on a problem, and come across an issue with capitulation in Dedekind domains. Here is the set up:\n\nLet $D$ be a Dedekind domain, and $K$ its (perfect, but we’re willing to modify assumptions if that significantly changes the answer) field of fractions. Let $L$ be a finite extension of $K$, and $E$ the integral closure of $D$ in $L$.\n\nWe say an ideal $I$ in $D$ “capitulates” if it becomes principal in $E$. Let $\\text{Cl}(D)$ be the class group of $D$, and we call the subgroup of ideals which capitulate the “capitulation kernel”.\n\nQuestion: Can the capitulation kernel be infinite?\n\nWhat we know:\n\n1) We know that the order of the capitulation kernel can be larger than the degree extension $[L:K]$, for example, we can construct quadratic extensions with kernel isomorphic to $\\mathbb{Z}/2 \\times \\mathbb{Z}/2$\n\n2) We know that if the kernel is infinite, then $E$ has an infinitely generated unit group.\n\n3) We know that only the torsion part of $\\text{Cl}(D)$ can be in the capitulation kernel, so for this to occur it must be that $\\text{Cl}(D)$ has infinitely generated torsion.\n\n4) We know that the following related scenario can happen: for any given abelian group $G$, …",
+  "lean": "theorem main :\n    ¬ ∀ (D : Type) [CommRing D] [IsDomain D] [IsDedekindDomain D]\n        (K : Type) [Field K] [Algebra D K] [IsFractionRing D K]\n        (L : Type) [Field L] [Algebra K L] [Algebra D L]\n        [IsScalarTower D K L] [Module.Finite K L]\n        [Module.IsTorsionFree D (integralClosure D L)],\n        Finite (MonoidHom.ker (ClassGroup.extendedHom D (integralClosure D L)))",
+  "solution": {
+    "problem_id": "mo-241808",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212727",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:16:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:22Z"
+}

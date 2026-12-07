@@ -1,0 +1,36 @@
+{
+  "id": "mo-421014",
+  "title": "Question about the definition of divisor sum functions at 0",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/421014",
+  "module": "OMAStatements.S_mo_421014",
+  "file": "statements/mo-421014.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421014.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was working on convolution sums of divisor sum functions, and found it very curious that some authors would define the function at 0 as:\n\n$$\\sigma_k(0):= {1\\over 2}\\zeta(-k)$$\n\nBut I cannot understand why. Based on my search, this definition could be first introduced by Ramanujan at 1916 on his paper \"On Certian Arithmetical Functions\", but no explanation was given.\n\nIt would be most helpful if someone could provide some insights or references, thank you!",
+  "lean": "theorem main : ∀ n : ℕ, (1/2 : ℂ) * riemannZeta (-2*((n:ℂ)+1)) = 0",
+  "solution": {
+    "problem_id": "mo-421014",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210262",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.470513+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:09Z"
+}

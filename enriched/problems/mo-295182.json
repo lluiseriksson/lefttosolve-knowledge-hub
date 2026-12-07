@@ -1,0 +1,37 @@
+{
+  "id": "mo-295182",
+  "title": "The first homotopic Baire class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295182",
+  "module": "OMAStatements.S_mo_295182",
+  "file": "statements/mo-295182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be topological spaces. A map $f:X\\to Y$ belongs to the first Baire class (to the first homotopic Baire class), if there exists a continuous map $H:X\\times \\omega\\to Y$ (a continuous map $H:X\\times [0,+\\infty)\\to Y$) such that \n \\begin{gather}\n \\lim_{n\\to\\infty} H(x,n)=f(x)\n \\end{gather}\n for every $x\\in X$. The collection of all (homotopic) Baire-one maps between $X$ and $Y$ we denote by ${\\rm B}_1(X,Y)$ (${\\rm hB}_1(X,Y)$).\n\nEvidently, ${\\rm hB}_1(X,Y)\\subseteq {\\rm B}_1(X,Y)$ for any spaces $X$, $Y$, and ${\\rm hB}_1(X,Y)={\\rm B}_1(X,Y)$ if either $X$ or $Y$ is contractible. \nMoreover, ${\\rm hB}_1(X,Y)={\\rm B}_1(X,Y)$ if $X$ is a topological space and $Y$ is a metrizable ANR.\n\nDo there exist path-connected subspaces $X,Y\\subseteq\\mathbb R^2$ such that ${\\rm hB}_1(X,Y)\\ne {\\rm B}_1(X,Y)$?",
+  "lean": "theorem main :\n    ∃ X Y : Set (EuclideanSpace ℝ (Fin 2)),\n      IsPathConnected X ∧ IsPathConnected Y ∧\n      ∃ f : X → Y,\n        (∃ F : ℕ → C(X, Y), ∀ x : X,\n          Tendsto (fun n => F n x) atTop (nhds (f x))) ∧\n        ¬ ∃ H : C(X × NNReal, Y), ∀ x : X,\n          Tendsto (fun n : ℕ => H (x, (n : NNReal))) atTop (nhds (f x))",
+  "solution": {
+    "problem_id": "mo-295182",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19757#proofs/mo-295182.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:11:52.411764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:28Z"
+}

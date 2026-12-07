@@ -1,0 +1,36 @@
+{
+  "id": "mo-450249",
+  "title": "More on shadows of 3D convex bodies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450249",
+  "module": "OMAStatements.S_mo_450249",
+  "file": "statements/mo-450249.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ref: Shadows and planar sections of polyhedra\n\nBy shadow we mean the orthogonal projection of a convex 3D body C onto a 2D plane, for example, the shadow on the xy-plane, with C above (z>0) that plane and the light at L=(0,0,+∞). C an be freely rotated as it hovers above the xy-plane. Are the following claims easy to prove/counter?\n\n• If a convex 3D body C has all its shadows (orthogonal projected onto any plane) to be of equal area, then, C is a sphere.\n\n• If a convex 3D body C has all its shadows to be of equal perimeter, then, C is a sphere.\n\nNote added on 6th August 2023: This question has been answered in comments below.",
+  "lean": "theorem main :\n    ∀ K : Set Space, IsCompact K → Convex ℝ K → (interior K).Nonempty →\n      (∃ c : ℝ≥0∞, ∀ u : Space, ‖u‖ = 1 → shadowPerimeter K u = c) →\n      ∃ (x : Space) (r : ℝ), K = Metric.closedBall x r",
+  "solution": {
+    "problem_id": "mo-450249",
+    "handle": "zebramaster",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212707",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:25:48.324602+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:16Z"
+}

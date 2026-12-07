@@ -1,0 +1,36 @@
+{
+  "id": "mo-181220",
+  "title": "Bounding expected value of maximum of dot product with random chirp",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/181220",
+  "module": "OMAStatements.S_mo_181220",
+  "file": "statements/mo-181220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{x}\\in\\mathbb{C}^n$ with $\\|\\mathbf{x}\\|=1$ with $n<\\frac{N}{2}$. I am interested in a bound of the form\n\\begin{equation*}\n\\mathbb{E}\\Big\\{\\max_{k\\in\\{1,2,\\ldots,n\\}}\\Big|\\sum_{a=1}^ne^{-2\\pi i\\big(\\frac{(a-1)(k-1)}{N}+\\gamma(a-1)^2\\big)}x_a\\Big|^2\\Big\\}\\le ?,\n\\end{equation*}\nwhere $\\gamma$ is a uniform random variable in the interval $[0,1]$. In particular I'm interested in getting a constant or log factor for the question mark. Please note that for a fixed k this is true but I want this for the maximum over all k. Also I don't want this to be true for all $\\mathbf{x}$ rather for a fix $\\mathbf{x}$. That is, given an $\\mathbf{x}$ I draw an indepenedent random variable $\\gamma$ uniform in the interval $[0,1]$.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n N : ℕ) (hn : 0 < n), (n : ℝ) < (N : ℝ) / 2 →\n        ∀ x : EuclideanSpace ℂ (Fin n), ‖x‖ = 1 →\n          (∫ γ in (0 : ℝ)..1,\n            (Finset.univ : Finset (Fin n)).sup'\n              (by exact ⟨⟨0, hn⟩, Finset.mem_univ _⟩)\n              (fun k =>\n                Complex.normSq\n                  (Finset.univ.sum fun a : Fin n =>\n                    Complex.exp\n                      (-2 * (Real.pi : ℂ) * Complex.I *\n                        Complex.ofReal\n                          ((a.val : ℝ) * (k.val : ℝ) / (N : ℝ) +\n                            γ * (a.val : ℝ) ^ 2)) * x a))) ≤\n            C * (1 + Real.log (n : ℝ))",
+  "solution": {
+    "problem_id": "mo-181220",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19742#proofs/mo-181220.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:11:48.457481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.05710",
+  "title": "Difference equations arising from cluster algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.05710",
+  "module": "OMAStatements.S_arxiv_1912_05710",
+  "file": "statements/arxiv-1912.05710.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.05710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that given a periodic T/Y-system of a certain type, we have a family of hypergeometric q-series that are also modular functions.\n\nWe characterize Y/T-system type difference equations arising from cluster algebras by triples of matrices, which we call T-data, that have a certain symplectic property. We show that all mutation loops are essentially obtained from T-data, which generalizes the general solution for period 1 quivers given by Fordy and Marsh. We also show that any T-datum associated with a periodic Y/T-system has the simultaneous positivity. As an application, we propose a version of Nahm's conjecture from a viewpoint of cluster algebras. We conjecture that given a periodic T/Y-system of a certain type, we have a family of hypergeometric q-series that are also modular functions.",
+  "lean": "theorem main : ∀ n : ℕ, ∀ A B : Matrix (Fin n) (Fin n) ℚ,\n    ∀ d : Fin n → ℚ, (∀ i, 0 < d i) →\n    (A * Matrix.diagonal d).IsSymm → (B * Matrix.diagonal d).IsSymm →\n    (((∀ z : ℚ, z ≠ 0 →\n      normalized A z * Matrix.diagonal d * (normalized B z).transpose =\n      normalized B z * Matrix.diagonal d * (normalized A z).transpose) ∧\n      (∀ i j, interior A i j * interior B i j = 0)) ↔\n      A * B = B * A ∧ (∀ i j, interior A i j * interior B i j = 0))",
+  "solution": {
+    "problem_id": "arxiv-1912.05710",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212675",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T23:25:48.079461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:17Z"
+}

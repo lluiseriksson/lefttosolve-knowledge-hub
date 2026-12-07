@@ -1,0 +1,36 @@
+{
+  "id": "mo-495807",
+  "title": "Jordan-Brouwer separation theorem for immersions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/495807",
+  "module": "OMAStatements.S_mo_495807",
+  "file": "statements/mo-495807.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495807.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Jordan-Brouwer separation theorem states that if we have an embedding $f:\\mathbb{S}^{n-1}\\to \\mathbb{R}^n$, then the set $\\mathbb{R}^n\\setminus f(\\mathbb{S}^{n-1})$ is composed of two connected components with one of them bounded.\n\nAssume now that $f$ is an immersion and no more an embedding. Then the set $\\mathbb{R}^n\\setminus f(\\mathbb{S}^{n-1})$ can have a lot of connected components, but is it true that at least one of them is bounded?",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n),\n    ContDiff ℝ 1 f →\n    (∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ v : EuclideanSpace ℝ (Fin n),\n      inner ℝ x v = 0 → fderiv ℝ f x v = 0 → v = 0) →\n    ∃ y ∉ f '' sphere (0 : EuclideanSpace ℝ (Fin n)) 1,\n      Bornology.IsBounded\n        (connectedComponentIn (f '' sphere (0 : EuclideanSpace ℝ (Fin n)) 1)ᶜ y)",
+  "solution": {
+    "problem_id": "mo-495807",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19807#proofs/mo-495807.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T23:12:02.190476+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:48:26Z"
+}
