@@ -1,0 +1,37 @@
+{
+  "id": "mo-498254",
+  "title": "Singularities of exponential series $\\sum a_n \\exp(i \\sqrt{n} z)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498254",
+  "module": "OMAStatements.S_mo_498254",
+  "file": "statements/mo-498254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More generally I'm interested in series of the form $f(z):=\\sum a_n \\exp(i n^{1/d} z)$ that have analytic continuation, and finding restrictions on where their singularities can be.\n\nThe motivation is that if $a_n$ are the coefficients of a degree $d$ Dirichlet series in the Selberg class then $f(z)$ extends to all of $\\mathbb{C}$ except for singularities (possibly branch cut singularities) at $n^{1/d} \\omega$ for finitely many $\\omega\\in\\mathbb{C}$. All known elements of the Selberg class (e.g. L-Functions) have functional equations that give the $\\omega$ as $2d$-th roots of unity times some real constant $q$. Therefore restricting which $\\omega$ are possible will then bring us closer to classifying elements of the Selberg class.\n\nConjecture: If $f(z):=\\sum a_n exp(i n^{1/d} z)$ has analytic continuation away from discrete points concentrated on finitely many rays through 0, then these rays have to be $d$-th roots of $\\mathbb{R}$.\n\nFor simplicity I'd be happy with resolving this when $f(z)$ is meromorphic and the singularities are simple poles.\n\nThis is closely related to aperiodic dirac combs: finding point measures of a particular shape whose Fourier transform is also a point …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (a : ℕ → ℂ) (f : ℂ → ℂ),\n      0 < d →\n      (∀ z : ℂ, 0 < z.im → HasSum (term d a z) (f z)) →\n      Meromorphic f →\n      (∀ z : ℂ, meromorphicOrderAt f z < 0 →\n        meromorphicOrderAt f z = ((-1 : ℤ) : WithTop ℤ)) →\n      (∃ rays : Finset ℂ, ∀ z : ℂ, meromorphicOrderAt f z < 0 →\n        ∃ ω ∈ rays, ω ≠ 0 ∧ ∃ t : ℝ, 0 ≤ t ∧ z = (t : ℂ) * ω) →\n      ∀ z : ℂ, meromorphicOrderAt f z < 0 → (z ^ d).im = 0",
+  "solution": {
+    "problem_id": "mo-498254",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216518",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:40Z"
+}

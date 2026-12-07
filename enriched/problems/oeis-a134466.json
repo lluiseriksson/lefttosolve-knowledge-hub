@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a134466",
+  "title": "A134466: See A134457.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 12,
+  "points": 26,
+  "ref": "https://oeis.org/A134466",
+  "module": "OMAStatements.S_oeis_a134466",
+  "file": "statements/oeis-a134466.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a134466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note that a(n) = a(n-1) for n = [1,] 3, 6, 11, 20,... = A006127(2^k + k) (conjectured); this corresponds to the case where the string c (see A134457) satisfies c(n)=\"0\".c(n-1) (pre-pended \"0\"). The next string c(n+1) is obtained by inserting \"0\" after the first \"1\" and adding 1 (except for c(4) where both of these operations are equivalent and only one must be performed).",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → (a n = a (n - 1) ↔ ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k + k)",
+  "solution": {
+    "problem_id": "oeis-a134466",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218941",
+    "points": 26,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:03.068946+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a134466.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → (a n = a (n - 1) → ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k + k)"
+    },
+    {
+      "id": "oeis-a134466.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → (∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k + k) → a n = a (n - 1)"
+    }
+  ],
+  "enriched_utc": "2026-12-07T11:14:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-414930",
+  "title": "What choice we can get from stipulating an extending well order on the Scott cardinals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414930",
+  "module": "OMAStatements.S_mo_414930",
+  "file": "statements/mo-414930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question is similar to that one, but it adds some features not included in that question.\n\nWorking in $\\sf ZF+ Classes$, if we axiomatize the existence of a well order on the class of all cardinals that extends the usual $\\leqslant$ relation on cardinals, would that enact any form of Choice? And what is that form?\n\n$\\sf ZF + Classes$, a conservative extension of $\\sf ZF$, adds another sort (upper case representing classes) to the original language of $\\sf ZF$ (lower case standing for sets); write all axioms of $\\sf ZF-Ext$ in lower case; axiomatize that classes are extensional; sets are classes; elements are sets, and free construction of classes after formulas in lower case. Formally:\n\nAxioms\n\nSorting: $ \\exists X : X=y$\n\nMembership: $ X \\in Y \\to \\exists z: X=z$\n\nExtensionality: $\\forall A \\, \\forall B: \\forall x \\, (x \\in A \\leftrightarrow x \\in B) \\to A=B $\n\nComprehension: $\n\\big {(}\\exists X \\, \\forall y \\, (y \\in X \\leftrightarrow \\phi) \\big{)}$; where $\\phi$ written in lower case.\n\nSet axioms: all axioms of $\\sf ZF-Ext$ written in lower case.\n\nWell ordering cardinals: $\\exists R: R\\text { is a well order on} \\operatorname {Card} \\land \\leqslant \\, \\subseteq R …",
+  "lean": "theorem main : ∀ (V : Type u) (M : SetModel V),\n    ∃ (C : ClassExpansion M) (R : C.Class),\n      IsLinearOrder (ScottCardinals M) (ClassCardinalRelation C R) ∧\n      (∀ a b, CardinalLE M a b → ClassCardinalRelation C R a b) ∧\n      (∀ z, C.member z R →\n        ∃ a b : ScottCardinals M, z = M.orderedPair (a.1, b.1)) ∧\n      ∀ φ : (V → V → Prop) → Prop,\n        φ (fun x a => C.member x (C.setAsClass a)) ↔ φ M.mem",
+  "solution": {
+    "problem_id": "mo-414930",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217362",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:50:28.899032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:13Z"
+}

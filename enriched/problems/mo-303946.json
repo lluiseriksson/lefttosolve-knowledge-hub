@@ -1,0 +1,36 @@
+{
+  "id": "mo-303946",
+  "title": "Is this generalization of the Hopf map for quadratic field extensions surjective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/303946",
+  "module": "OMAStatements.S_mo_303946",
+  "file": "statements/mo-303946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, and let $L$ be a quadratic extension of $k$. Denote by $\\sigma$ the non-trivial element of $\\operatorname{Gal}(L/k)$. Let $M_2(L)$ be the vector space over $L$ of two-by-two matrices with entries in $L$. Let\n$$H^0_2(L/k) = \\bigl\\{ y \\in L(2); \\sigma(y)^T = y \\text{ and } \\operatorname{tr}(y) = 0 \\bigr\\}.$$ \nand define the map $j: L^2 \\to L^2$ by\n$$j \\begin{pmatrix} u \\\\ v \\end{pmatrix} = \\begin{pmatrix} -\\sigma(v) \\\\ \\sigma(u) \\end{pmatrix}.$$ We also let $(-,-): L^2 \\times L^2 \\to L$ be defined by\n$$(\\mathbf{u_1},\\mathbf{u_2}) = u_1 \\sigma(u_2) + v_1 \\sigma(v_2)$$\nwhere $\\mathbf{u_i} = (u_i,v_i)^T$, for $i=1,2$.\nDefine\n$$M^j_2(L) = \\{x \\in M_2(L); x j = j x \\bigr\\}.$$\nWe now define the map:\n\n$$h: M^j_2(L) \\to H^0_2(L/k),\\qquad h(x) = \\sigma(x)^T \n\\begin{pmatrix} 1&0\\\\0&-1\\\\\\end{pmatrix}x.$$\n\nWhile it is clear that the image of $h$ lies in $H_2(L/k)$, it remains to check that $\\operatorname{tr}(h(x)) = 0$, for any $x \\in M^j_2(L)$. Let $x \\in M^j_2(L)$. We know that\n$$\\begin{align}\\operatorname{tr}(h(x)) &= \\operatorname{tr}\\left(x\\sigma(x)^T \\begin{pmatrix} 1&0\\\\0&-1\\\\\\end{pmatrix}\\right) \\\\\n&= (x\\sigma(x)^T e_1, e_1)-(x\\sigma(x)^T e_2, e_2) \\\\\n&= …",
+  "lean": "theorem main :\n    ∀ (k L : Type) [Field k] [Field L] [Algebra k L],\n      (2 : k) ≠ 0 →\n      Module.finrank k L = 2 →\n      ∀ σ : L ≃ₐ[k] L, σ ≠ AlgEquiv.refl →\n      ((∀ y ∈ H20 k L σ, ∃ x ∈ Mj2 k L σ, hopfMap σ x = y) ↔\n        ∃ (_ : LinearOrder k) (_ : IsStrictOrderedRing k),\n          (∀ a : k, 0 ≤ a → IsSquare a) ∧\n          ∃ d : k, 0 < d ∧ ∃ ι : L, ι ^ 2 = algebraMap k L (-d))",
+  "solution": {
+    "problem_id": "mo-303946",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108982",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T09:52:25.492827+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:02Z"
+}

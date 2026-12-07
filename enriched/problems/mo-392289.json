@@ -1,0 +1,37 @@
+{
+  "id": "mo-392289",
+  "title": "A convolution type singular integral operator with log",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/392289",
+  "module": "OMAStatements.S_mo_392289",
+  "file": "statements/mo-392289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define a convolution type operator $T_m$ by\n$$T_m(f) = p.v.\\int_\\mathbb{R}f(x-y)\\frac{\\log^m|y|}{y}dy.$$ Here $m\\ge0$ is an integer.\nConsider $f \\in H^s (s > 0)$ which is the usual Sobolev space. We know that if $m = 0$, $T$ is the Hilbert transform and is a bounded operator on $H^s$. What can we say about the case $m\\ge 1$? Can we get the same conclusion?\n\nEdit: a further question\n\nFrom the answer of Christian we know that $T_m$ cannot be a bounded operator on the Sobolev space $H^s$. It seems there is only slight loss of regularity. Is it possible to show that\n$$|\\mathcal{F}(\\frac{\\log^m|x|}{x})| \\lesssim A + B |\\log^m|\\xi||?$$\nIf this holds, we can then show that if $f \\in H^s $ for some $ s > -1/2$, then for any $\\epsilon > 0$ and $m \\ge 1$,\n$T_m(f) \\in H^{s-\\epsilon}$. The condition $s > -1/2$ is required to make sure $\\hat{f}(\\xi)$ is locally bounded around the origin.",
+  "lean": "theorem main : ∀ (m : ℕ) (s : ℝ), 1 ≤ m → 0 < s → ¬ IsBoundedOnSobolev m s",
+  "solution": {
+    "problem_id": "mo-392289",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218934",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:05.383212+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:13:50Z"
+}

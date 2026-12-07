@@ -1,0 +1,37 @@
+{
+  "id": "mo-409017",
+  "title": "3-manifolds with stacked links",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409017",
+  "module": "OMAStatements.S_mo_409017",
+  "file": "statements/mo-409017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Stacked spheres\n\nA triangulation of a 2-dimensional sphere is called a stacked sphere if it is obtained inductively from the boundary of a 3-simplex by deleting a 2-face (triangle) $T$ adding a new vertex $v$ and three new triangles formed by $v$ and the edges of $T$. Stacked spheres are very nice and simple triangulations of $S^2$ (related, for example, to Apollonian circle packing). The definition extends to higher dimension.\n\nThe question\n\nQ1: Show (in an elementary way) that if $M$ is a triangulated simply\nconnected 3-manifold such that all links of vertices of $M$ are\nstacked spheres then $M$ is a triangulation of a sphere.\n\nRemark: This follows, of course, from the 3-dim Poincare conjecture proved by Perelman. It would be nice to find a direct argument.\n\nQ2: Characterize 3-manifolds that admit a triangulations with all\nlinks being stacked spheres.\n\nYou can get such manifolds starting from a stacked 3-dimensional sphere and \"glue\" a pair of 3-faces. Possibly, topologically, these are the only examples. (I don't know how to prove it even based on Poincare conjecture.)\n\nTwo pieces of background\n\n• In dimension greater than 3 it can be shown (a paper of mine from 1987) that …",
+  "lean": "theorem main : ∀ K : Facets, K.Nonempty → (∀ face ∈ K, face.card = 4) →\n    (∀ v ∈ vertices K, StackedSphere 2 (linkFacets K v)) →\n    ConnectedSpace (Realization K) →\n    ∃ L : Facets, FromStackedSphere L ∧ Nonempty (Realization K ≃ₜ Realization L)",
+  "solution": {
+    "problem_id": "mo-409017",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218932",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:05.044171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:44Z"
+}

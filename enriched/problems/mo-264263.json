@@ -1,0 +1,36 @@
+{
+  "id": "mo-264263",
+  "title": "Subset of a Hilbert scheme consisting of smooth subvarieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264263",
+  "module": "OMAStatements.S_mo_264263",
+  "file": "statements/mo-264263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective variety over an algebracally closed field $k$.\n(In my case $k=\\mathbb{C}, X=\\mathbb{P}^n$.) \n\nLet us consider the subset of $k$-points of the Hilbert scheme $Hilb(X)$ consisting of smooth closed subvarieties of $X$. Is this subset Zariski open in $Hilb(X)$?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsIntegral X]\n      (x : X ⟶ Spec (.of k)), Smooth x → IsProjectiveOver x →\n    ∀ H : HilbertScheme x, ∃ U : H.carrier.Opens,\n      ∀ a : Spec (.of k) ⟶ H.carrier, a ≫ H.base = 𝟙 _ →\n        (a (IsLocalRing.closedPoint k) ∈ U ↔ Smooth (pullback.snd H.projection a))",
+  "solution": {
+    "problem_id": "mo-264263",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217820",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:37:56.244345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:07Z"
+}

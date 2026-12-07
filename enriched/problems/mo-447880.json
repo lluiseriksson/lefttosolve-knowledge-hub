@@ -1,0 +1,37 @@
+{
+  "id": "mo-447880",
+  "title": "Counting $A+A-A$ with partial multiplicity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447880",
+  "module": "OMAStatements.S_mo_447880",
+  "file": "statements/mo-447880.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447880.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A recent question asked whether, given a finite set of positive numbers $A$, it is always the case that the set $A+A-A$ has more positive than negative elements. Terry Tao showed that this is false (and can fail in a very strong sense), but is true if one counts with multiplicity. My question is whether there is a method of counting with partial multiplicity which is critical.\n\nTo make this precise, it is helpful to reframe this problem in terms of convolutions. For this, we take a finite set $A$ and consider the convolution\n$1_{A+A-A} = 1_A \\ast 1_A \\ast 1_{-A}$. In this language, the first question is equivalent to the integral inequality\n$$ \\int_{-\\infty}^0 (1_{A+A-A})^0 \\, d \\mu \\leq \\int_{0}^\\infty (1_{A+A-A})^0 \\, d \\mu, $$\nwhere the integrals are done with respect to the counting measure and we use the convention $0^0 =0$.\n\nOn the other hand, counting with multiplicity in the usual sense corresponds to showing that\n$$ \\int_{-\\infty}^0 1_{A+A-A} \\, d \\mu \\leq \\int_{0}^\\infty 1_{A+A-A} \\, d \\mu. $$\nAnd the latter inequality is straightforward to establish because $A-A$ is a symmetric set and adding $A$ shifts it toward the positive numbers).\n\nThis raises the possibility of …",
+  "lean": "theorem main : proposedStatement",
+  "solution": {
+    "problem_id": "mo-447880",
+    "handle": "nithinlw",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217292",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:47:11.970664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-419265",
+  "title": "Is there a condition such that the $A$ action of a $A \\rtimes H$-module is a restriction of the $H$-action?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419265",
+  "module": "OMAStatements.S_mo_419265",
+  "file": "statements/mo-419265.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419265.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a Hopf algebra and $A$ a subalgebra of $H$ such that $A$ is a left coideal of $H$ (that is $\\Delta(A) \\subset H \\otimes A$) and $A$ is preserved by the adjoint action of $H$.\n\nConsider now the semi-direct product $A \\rtimes H$. Modules of this algebra are vector spaces together with an an action of $A$ (denoted by $\\triangleright_A$) and an action $H$ (denoted by $\\triangleright_H$) such that for all $a \\in A, h \\in H, v \\in V $ we have\n\n$$ h \\triangleright_H (a \\triangleright_A v) = (h_{(1)}aS(h_{(2)}))\\triangleright_A(h_{(3)} \\triangleright_H v)$$\n\nwhere we used the Sweedler notation.\n\nDirectly from the axioms of a Hopf algebra, one sees very easily that if $V$ is an $H$-module and the action of $A$ is just the restriction of the one of $H$, the above condition is fulfilled.\n\nMy question is about some kind of converse statement: is there some kind of condition on $A$ and/or $H$ that ensures that for any $A \\rtimes H$ modules the action of $A$ is then just the restriction of the action of $H$? One would imagine that if $A$ is a \"big\" subalgebra there is not much room for the action of $H$ to be different.",
+  "lean": "theorem main : ∀ {k : Type*} {H : Type u} [Field k] [Ring H] [HopfAlgebra k H]\n    (A : Subalgebra k H),\n    (∀ a : A, ∃ t : H ⊗[k] A, TensorProduct.map (LinearMap.id (R := k) (M := H)) A.val.toLinearMap t = comul (a : H)) →\n    ∀ stable : ∀ (h : H) (a : A), adj (k := k) h (a : H) ∈ A,\n    (∀ (V : Type u) [AddCommGroup V] [Module k V]\n       (p : A →ₐ[k] Module.End k V) (q : H →ₐ[k] Module.End k V),\n       (∀ (h : H) (a : A) (v : V), q h (p a v) =\n         ∑ i ∈ (Repr.arbitrary k h).index,\n           p ⟨_, stable ((Repr.arbitrary k h).left i) a⟩ (q ((Repr.arbitrary k h).right i) v)) →\n       ∀ a : A, p a = q (a : H)) ↔ A = ⊥",
+  "solution": {
+    "problem_id": "mo-419265",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216569",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:44.180833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:33Z"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "oeis-a336982",
+  "title": "A336982: a(n) = (Sum{k=0..n-1}(540*k + 137)*3136^(n-1-k)*C(2*k, k)*Tk(2, 81)*Tk(14, 81))/ (2*n*C(2*n, n)), where Tk(b, c) denotes the coeff",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A336982",
+  "module": "OMAStatements.S_oeis_a336982",
+  "file": "statements/oeis-a336982.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a336982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1: a(n) is an integer for each n > 1. Moreover, a(n) is odd if and only if n = 2^k + 1 for some nonnegative integer k. · Conjecture 2: Denote (540*k+137)/3136^k*C(2k,k)*Tk(2,81)*Tk(14,81) by t(k). · Conjecture 3. Let p > 7 be a prime, and let S(p) denote the sum Sum{k=0..p-1}C(2k,k)*Tk(2,81)*T_k(14,81).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 < n → ∃ z : ℤ, a n = z ∧ (Odd z ↔ ∃ k : ℕ, n = 2 ^ k + 1)",
+  "solution": {
+    "problem_id": "oeis-a336982",
+    "handle": "tannerbahora",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152996#closed",
+    "points": 2,
+    "contributors": [
+      "ryoiwata"
+    ],
+    "created_at": "2026-12-07T08:25:19.260132+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a336982.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ m : ℕ, 0 < m →\n  let D : ℤ := 2*((m:ℤ)+1)*(m+1).centralBinom\n  let N : ℤ := ∑ k ∈ Finset.range (m+1), 3136^(m-k)*((540*(k:ℤ)+137) * k.centralBinom * T k 2 81 * T k 14 81)\n  padicValInt 7 D ≤ padicValInt 7 N"
+    },
+    {
+      "id": "oeis-a336982.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ m : ℕ, 0 < m → ∀ p : ℕ, p.Prime → 2 < p → p ≠ 7 →\n  let D : ℤ := 2*((m:ℤ)+1)*(m+1).centralBinom\n  let N : ℤ := ∑ k ∈ Finset.range (m+1), 3136^(m-k)*((540*(k:ℤ)+137) * k.centralBinom * T k 2 81 * T k 14 81)\n  p ∣ D.natAbs → padicValInt p D"
+    }
+  ],
+  "enriched_utc": "2026-12-07T11:14:31Z"
+}

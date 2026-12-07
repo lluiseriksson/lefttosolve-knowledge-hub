@@ -1,0 +1,36 @@
+{
+  "id": "mo-452479",
+  "title": "A variant of the Green-Tao theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452479",
+  "module": "OMAStatements.S_mo_452479",
+  "file": "statements/mo-452479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Green and Tao famously proved (The primes contain arbitrarily long arithmetic progressions) that there are arbitrarily long arithmetic progressions in the primes. Specifically, for $k = 3$ this implies that there are infinitely many integers $x,y$ such that\n\n$$\\Lambda(x-2y) \\Lambda(x) \\Lambda(x+2y) > 0$$\n\nwhere $\\Lambda$ is the von Mangoldt function. However, as far as I know their result is somewhat weak quantitatively, in the sense that it is far from producing an asymptotic formula for the expression above.\n\nMy question is about the asymptotic evaluation of the sum\n\n$$\\displaystyle \\sum_{\\substack{|x(x^2 - 4y^2)| \\leq X \\\\ x,y \\in \\mathbb{Z}}} \\Lambda(x-2y) \\Lambda(x) \\Lambda(x+2y),$$\n\nas a function of $X$.\n\nIf we replace each of the von Mangoldt functions with $1$, then there is an asymptotic formula for this sum, given for example by Mahler's theorem. In particular we have\n\n$$\\displaystyle \\sum_{\\substack{|x(x^2 - 4y^2)| \\leq X \\\\ x,y \\in \\mathbb{Z}}} 1 = \\frac{3\\Gamma^2(1/3)}{2^{4/3}\\Gamma(2/3)} X^{\\frac{2}{3}} + O \\left(X^{\\frac{1}{2}} \\right),$$\n\nsee for example my paper with Cam Stewart for a summary (On the representation of integers by binary forms).",
+  "lean": "theorem main :\n    Tendsto (fun X : ℕ => weightedSum X / (X : ℝ) ^ (2 / 3 : ℝ)) atTop\n      (𝓝 (4 * twinPrimeConstant * Real.Gamma (1 / 3) ^ 2 /\n        (2 ^ (7 / 3 : ℝ) * Real.Gamma (2 / 3))))",
+  "solution": {
+    "problem_id": "mo-452479",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218862",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:01:49.564385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-442351",
+  "title": "homotopy theory for simplicial profinite topological spaces, and the décalage shift endofunctor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442351",
+  "module": "OMAStatements.S_mo_442351",
+  "file": "statements/mo-442351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a homotopy theory for simplicial profinite sets where the notion of contractibility can be defined in terms of the decalage endomorphism ?\n\nSpecifically, I need a homotopy theory where notion of contractibility is described by the following diagram:\n\nA profinite set $X_\\bullet$ is contractible iff\n$ \\operatorname{const}X_0\\times X_\\bullet \\xrightarrow {\\operatorname{id}} \\operatorname{const}X_0\\times X_\\bullet$ factors as $$\\operatorname{const}X_0\\times X_\\bullet \\longrightarrow X_\\bullet\\circ[+1] \\xrightarrow {\\operatorname{pr'} \\times \\operatorname{pr''}} \\operatorname{const}X_0\\times X_\\bullet\n$$\nHere $[+1]:\\Delta\\to\\Delta$ is the decalage morphism $n\\mapsto n+1$ adding a new minimal element to each finite liner order, and $\\operatorname{pr'}: X_\\bullet\\circ[+1]\\to \\operatorname{const}X_0$, $, \\operatorname{pr''}: X_\\bullet\\circ[+1]\\to X_\\bullet$ are the standard maps corresponding to taking the 0-th face, and all the non-0 faces.\n\nDoes this hold for the homotopy theory of simplicial profinite sets mentioned in a comment by Peter Heine:\n\nThere is a good homotopy theory of simplicial profinite sets. See Quick's paper Profinite homotopy theory. For a slightly different …",
+  "lean": "theorem main :\n    (∃ F G : (n : ℕ) → Chain n → Chain n,\n      SequenceMap F ∧ SequenceMap G ∧\n      HasHomotopy (fun _ x => x) F ∧ HasHomotopy G F ∧\n      HasHomotopy G collapse) ∧ ¬ HasTailSection",
+  "solution": {
+    "problem_id": "mo-442351",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217803",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:37:56.5239+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:05Z"
+}

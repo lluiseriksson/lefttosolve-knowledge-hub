@@ -1,0 +1,37 @@
+{
+  "id": "mo-219827",
+  "title": "Flow on invariant Lagrangian tori",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/219827",
+  "module": "OMAStatements.S_mo_219827",
+  "file": "statements/mo-219827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The most concrete version of the question is :\n\nA (necessarily) invariant Lagrangian torus $L$ on the unit cotangent of a Riemannian metric on the two-torus carries a periodic orbit with period $T$. Is it true that every orbit on $L$ is periodic of period $T$? \n\nHow about if we also assume that $L$ is a graph?\n\nA more fanciful version of the question is whether there are any obstructions to a flow on a torus $L$ to be realized as the restriction of a Hamiltonian flow to an invariant Lagrangian torus.",
+  "lean": "theorem main :\n    ∀ (g gInv : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ)\n      (α : (Fin 2 → ℝ) → (Fin 2 → ℝ)) (T : ℝ),\n      IsRiemannianMetricT2 g gInv →\n      IsGraphLagrangianTorusInUnitCotangent gInv α →\n      0 < T →\n      (∃ q₀ p₀ : ℝ → Fin 2 → ℝ,\n        IsGeodesicFlowOrbitOnGraph gInv α q₀ p₀ ∧ IsPeriodicOnT2 q₀ T) →\n      ∀ q p : ℝ → Fin 2 → ℝ,\n        IsGeodesicFlowOrbitOnGraph gInv α q p → IsPeriodicOnT2 q T",
+  "solution": {
+    "problem_id": "mo-219827",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/31586#proofs/mo-219827.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:45:29.187588+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:14:26Z"
+}

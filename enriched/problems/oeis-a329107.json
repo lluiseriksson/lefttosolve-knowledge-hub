@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a329107",
+  "title": "A329107: a(n) = (Sum{k=0..n-1}(840*k+197)(-1)^k*2430^(n-1-k)*Tk(8,1)*Tk(5,-5)^2)/(n*5^(n-1)), where Tk(b,c) denotes the coefficient of x^k ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A329107",
+  "module": "OMAStatements.S_oeis_a329107",
+  "file": "statements/oeis-a329107.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a329107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) is a positive integer for each n > 0. Moreover, we have Sum{k>=0} ((840*k+197)/(-2430)^k)*Tk(8,1)*T_k(5,-5)^2 = 189*sqrt(15)/(2*Pi).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 0 < m ∧ a n = m",
+  "solution": {
+    "problem_id": "oeis-a329107",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218945",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:06.272042+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a329107.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n →\n    (n : ℤ) ∣ ∑ k ∈ Finset.range n,\n      (840 * k + 197) * (-1 : ℤ) ^ k * 486 ^ (n - 1 - k) * T k 8 1 * (T k 5 (-5) ^ 2 / 5 ^ k)"
+    },
+    {
+      "id": "oeis-a329107.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n →\n    0 < ∑ k ∈ Finset.range n,\n      ((840 * k + 197) * (-1 : ℤ) ^ k * 2430 ^ (n - 1 - k) * T k 8 1 * T k 5 (-5) ^ 2 : ℤ)"
+    }
+  ],
+  "enriched_utc": "2026-12-07T11:13:57Z"
+}

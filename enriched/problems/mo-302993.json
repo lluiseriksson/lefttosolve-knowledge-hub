@@ -1,0 +1,36 @@
+{
+  "id": "mo-302993",
+  "title": "Does There Exist a Planar, Linear, Triodic Tree-Like Continuum?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302993",
+  "module": "OMAStatements.S_mo_302993",
+  "file": "statements/mo-302993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by Continuum image of line is chainable?\n\nA planar continuum $X$ is a compact, connected subset of the plane. It is linear if there is a continuous bijection from $[0,1)$ onto $X$, for example a Warsaw circle. It is triodic if it contains a simple triod, i.e. three closed arcs all attached at an end point (3-pointed asterisk). It is tree-like if there is a sequence of surjections $f_n : X \\rightarrow T_n$ onto finite trees such that max$[\\text{diam}(f_n^{-1}(x))]$ goes to zero.\n\nI strongly suspect no such object exists. It seems like the 'being tree-like' happens after finite time and then the tail will create a loop in the plane when it comes back around to start converging back onto itself. The inclusion of a triod then seems like it will cause impossibilities for the bijectiveness criterion of linearity.\n\nAny thoughts? I found very little overlap in the investigation of linear continua and treelike continua.",
+  "lean": "theorem main : ¬ ∃ X : Set (ℝ × ℝ), IsCompact X ∧ IsConnected X ∧\n    Linear X ∧ Triodic X ∧ TreeLike X",
+  "solution": {
+    "problem_id": "mo-302993",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218940",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:04.827439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:13:55Z"
+}
