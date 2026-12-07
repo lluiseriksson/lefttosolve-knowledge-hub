@@ -1,0 +1,36 @@
+{
+  "id": "mo-295237",
+  "title": "Existence of stick breaking representations for random measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295237",
+  "module": "OMAStatements.S_mo_295237",
+  "file": "statements/mo-295237.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295237.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Dirichlet process has a roughly size ordered representation in terms of beta random variables, called a stick-breaking representation (Sethuraman, 1994). Similar results hold for the beta process, the Hierarchical Dirichlet process (Teh et al., 2006) and the Pitman-Yor process (Ishwaran and James, 2001). Is there a necessary and sufficient condition for the existence of stick breaking representations for various random measures?",
+  "lean": "theorem main :\n    ∀ (Ω E : Type*) [MeasurableSpace Ω] [MeasurableSpace E]\n      [StandardBorelSpace E] [Nonempty E]\n      (P : Measure Ω) [IsProbabilityMeasure P] (M : Ω → Measure E),\n      Measurable M → (∀ ω, M ω Set.univ = 1) →\n      (((∀ᵐ ω ∂P, PurelyAtomic (M ω)) ↔\n        ∃ (breaks : ℕ → Ω → ℝ≥0∞) (atom : ℕ → Ω → E),\n          (∀ n, Measurable (breaks n) ∧ Measurable (atom n)) ∧\n          ∀ᵐ ω ∂P,\n            (∀ n, breaks n ω ≤ 1) ∧\n            Tendsto (remaining (fun n => breaks n ω)) atTop (𝓝 0) ∧\n            M ω = fromBreaks (fun n => breaks n ω) (fun n => atom n ω)) ∧\n      (∀ (H : Measure E) [IsProbabilityMeasure H], (∀ x, H {x} = 0) →\n        (HasIndependentLocations P M H ↔\n          (∀ᵐ ω ∂P, PurelyAtomic (M ω)) ∧ EqualityPatternMoments P M H)))",
+  "solution": {
+    "problem_id": "mo-295237",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212076",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:25:41.755117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:06:02Z"
+}

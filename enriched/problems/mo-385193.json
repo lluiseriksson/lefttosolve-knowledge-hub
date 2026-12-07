@@ -1,0 +1,55 @@
+{
+  "id": "mo-385193",
+  "title": "Monotone rearrangements of function, constrained optimization in $\\mathcal{L}^p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385193",
+  "module": "OMAStatements.S_mo_385193",
+  "file": "statements/mo-385193.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385193.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By $\\mathcal{S}$ let us denote the set of such step functions $f:[0,1]\\to [0,1]$ that additionally satisfy:\n$$\\forall_{ x>\\frac{1}{2}} \\ \\ \\lambda\\Big(f=x\\Big) \\ = \\ x\\cdot \\Big[\\lambda\\Big(f=x\\Big)+\\lambda\\Big(f=1-x\\Big)\\Big],$$\nand\n$$\\forall_{ x>\\frac{1}{2}} \\ \\ \\lambda\\Big(f=1-x\\Big) \\ = \\ (1-x)\\cdot \\Big[\\lambda\\Big(f=x\\Big)+\\lambda\\Big(f=1-x\\Big)\\Big],$$\nwhere $\\lambda$ is simply the Lebesgue measure. This means that measure designated to the set $\\{x,1-x\\}$ is split proportionaly between the points $x$ and $1-x$.\n\nI am interested in evaluating (finding or bounding) $$\\sup_{f \\in\n \\mathcal{S}} \\ \\int\\limits_{0}^{1}\\Big|f^i-f^d\\Big|^p \\ \\mathrm{d}\\lambda, $$ where\n$f^i$ and $f^d$ are increasing and decreasing rearrangements of $f$ and $p>1$:\n\nMy questions are:\n\n• Have You seen similar problems? What is Your guess, how could one deal with such wired optimization?\n\n• I suspect that the number of values attained by the best $f$ is equal $3$ $-$ namely $(1, x, 1-x)$ for some $x$. Do You know any methods that could be helpful in proving that the number of values of $f$ under the consideration could be bounded by some value? I was thinking about Caratheodory theorem from convex …",
+  "lean": "theorem main : ∀ p : ℝ, 1 < p →\n    ∃ x ∈ Set.Icc (1 / 2 : ℝ) 1, ∃ q ∈ Set.Icc (0 : ℝ) 1,\n      Admissible (threeLevels x q) ∧\n      ∀ w : Law, Admissible w → spread p w ≤ spread p (threeLevels x q)",
+  "solution": {
+    "problem_id": "mo-385193",
+    "handle": "Air-crypto",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175406#reductions/mo-385193.R1.lean#closed",
+    "points": 4,
+    "contributors": [
+      "wqty123"
+    ],
+    "created_at": "2026-12-07T19:48:20.312409+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-385193.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ p : ℝ, 2+1/64 < p →\n  (∀ x ∈ Set.Icc (1/2 : ℝ) 1, (max (max (2*(1-x)*(2*x-1)^p) (2*((1-x)/(2-x))*x^p)) ((1-x)*x^p+x*(1-x)^p)) ≤ (1/2 : ℝ)^p) →\n  (∃ φ : ℝ → ℝ, (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ t ∈ Set.Icc (0 : ℝ) 1, |s-t|^p ≤ φ s + φ t) ∧\n    ∀"
+    },
+    {
+      "id": "mo-385193.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ p : ℝ, 2+1/64 < p →\n  (∃ x ∈ Set.Icc (1/2 : ℝ) 1, (1/2 : ℝ)^p < (max (max (2*(1-x)*(2*x-1)^p) (2*((1-x)/(2-x))*x^p)) ((1-x)*x^p+x*(1-x)^p))) →\n  ∃ y ∈ Set.Icc (1/2 : ℝ) 1, (∃ φ : ℝ → ℝ, (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ t ∈ Set.Icc (0 : ℝ) 1, |"
+    }
+  ],
+  "enriched_utc": "2026-12-07T20:05:21Z"
+}

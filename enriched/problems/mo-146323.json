@@ -1,0 +1,36 @@
+{
+  "id": "mo-146323",
+  "title": "Law of Iterated Logarithm for autoregressive process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/146323",
+  "module": "OMAStatements.S_mo_146323",
+  "file": "statements/mo-146323.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\{X_i\\}$ is an $\\mathrm{AR}(r)$, defined by: \n\n$X_{i}= h(i) + \\varepsilon_i $,\n\n$h(i)=\\alpha_1 X_{i-1} + \\dots + \\alpha_{r} X_{i-r}$ \n\nwhere $\\{\\varepsilon_i\\}$ are i.i.d. ${\\cal N}(0,1)$.\n\nQUESTION: Does $(X_{i}-h_i)X_{i-k}$, for $k=1..r$, satisfies the Law of Iterated Logarithm -- LIL? \n\nIn other words, is the equation (EQ1) below true?\n\n$$\n\\limsup\\limits_{n \\rightarrow \\infty} \n\\frac{\n \\sum\\limits_{i=1}^n (X_{i}-h_i)X_{i-k} \n}{\\sqrt{n \\log\\log n}} = c \n$$\n\nfor $c\\in(0,\\infty)$.\n\nMore details\n\nUsing Meyn & Tweedie, I could conclude that:\n\n• The AR process is a Linear State Space Model -- LSS (page 24)\n\n• LSS is a Markov Chain (page 9) \n\n• LSS with some conditions satisfies LIL (Theorem 17.0.1) for $V(x)=|x|^2 +1$ (page 456)\n\nBut, this $V(x)$, apparently, is not sufficient to provide \"(EQ1)\".\n\nBasically, the Theorem 17.0.1 provides the LIL for $g^2 \\leq V$.\n\nIn our case, $g((X_{i-r},\\dots,X_i))=(X_{i}-h_i)X_{i-k} $\n\nThank you.\n\nPaul",
+  "lean": "theorem main : ∀ (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (r : ℕ) (α : ℕ → ℝ)\n    (X : ℤ → Ω → ℝ) (ε : ℕ → Ω → ℝ),\n    0 < r → (∀ i, Measurable (X i)) → (∀ n, Measurable (ε n)) →\n    iIndepFun ε P → (∀ n, Measure.map (ε n) P = gaussianReal 0 1) →\n    (∀ (n : ℕ) (ω : Ω),\n      X ((n : ℤ) + 1) ω = predictor r α X ((n : ℤ) + 1) ω + ε n ω) →\n    ∀ k ∈ Finset.Icc 1 r, ∃ c : ℝ, 0 < c ∧\n      ∀ᵐ ω ∂P, limsup (fun n : ℕ => (normalizedSum r α X k n ω : EReal)) atTop = c",
+  "solution": {
+    "problem_id": "mo-146323",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-146323.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:34.281872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:53Z"
+}

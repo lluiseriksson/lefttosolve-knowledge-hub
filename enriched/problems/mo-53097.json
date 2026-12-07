@@ -1,0 +1,36 @@
+{
+  "id": "mo-53097",
+  "title": "What is the nature of the zero locus of a section of a coherent sheaf?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/53097",
+  "module": "OMAStatements.S_mo_53097",
+  "file": "statements/mo-53097.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $X$ is a reduced rigid space and $\\scr{F}$ is a coherent sheaf on $X$. For a section $f\\in {\\scr F}(X)$, the zero locus of $f$ is the set of points $x\\in X$ at which $f$ vanishes in the fiber ${\\scr F}(x) = {\\scr F}\\otimes_{{\\scr O}_X}k(x)$.\n\nIf ${\\scr F}$ is locally free, then the zero locus of a section is an analytic set (by which I mean the zero locus of a coherent ideal sheaf). In general, this is quite false (consider a sky-scraper sheaf at a point). \n\nHere a probably too general question:\n\n Which sets are the zero loci of such sections?\n\nLet's call ${\\scr F}$ torsion-free if it is without torsion by non-zero-divisors in the structure sheaf. Equivalently, if the natural map ${\\scr F}\\to {\\scr F}\\otimes_{{\\scr O}_X} {\\scr M}_X$ is injective, where ${\\scr M}_X$ is the sheaf of meromorphic functions on $X$.\n\n What if ${\\scr F}$ is torsion-free? Are the zero loci analytic in this generality?\n\nThough I've phrased the problem in the context of rigid spaces, there are obvious analogues for schemes and complex analytic spaces. I'd welcome comments in any of these contexts.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [IsDomain R] [IsNoetherianRing R]\n    (M : Type) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.IsTorsionFree R M]\n    (s : M), IsClosed (zeros (R := R) s)",
+  "solution": {
+    "problem_id": "mo-53097",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-53097.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:18.62964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:06:09Z"
+}

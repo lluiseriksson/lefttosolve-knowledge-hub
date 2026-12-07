@@ -1,0 +1,88 @@
+{
+  "id": "mo-506584",
+  "title": "Convexity of a sum involving Kostka numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506584",
+  "module": "OMAStatements.S_mo_506584",
+  "file": "statements/mo-506584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the function:\n\n\\begin{equation}\ng_\\nu(\\mu)=\\frac{1}{\\binom n\\mu} \\sum_{\\lambda\\trianglerighteq \\nu} f^\\lambda K_{\\lambda,\\mu}\n\\end{equation}\n\nwhere $\\lambda,\\mu,\\nu \\vdash n$ are partitions of $n$, $\\binom n\\mu = n!/\\prod_j \\mu_j!$, $\\trianglerighteq$ is dominance order, $f^\\lambda=\\chi_\\lambda(e)$ is the dimension of the irreducible representation of the symmetric group indexed by $\\lambda$, and $K_{\\lambda,\\mu}$ is the Kostka number. Then is it true that:\n\n\\begin{equation} \\mu\\trianglerighteq \\mu' \\implies g_\\nu(\\mu)\\geq g_\\nu(\\mu') \\ \\ \\forall \\nu\\vdash n. \\end{equation}\n\nAt first I thought there was some clever trick to prove it, but the more I try the more I get stuck. $g$ is the product of two terms one convex $(\\binom n\\mu^{-1})$ and one concave ($K_{\\lambda,\\mu}$) in $\\mu$, which makes everything extremely difficult. I numerically tried and seems to hold for small enough $n$.\n\nTo better understand: the following identity holds $\\sum_{\\lambda}f^{\\lambda}K_{\\lambda,\\mu}=\\binom{n}{\\mu}$ thus $f^{\\lambda}K_{\\lambda,\\mu}/\\binom{n}{\\mu}$ can be interpreted as a probability. Proving the condition above ($g_{\\nu}(\\mu)$ convex $\\forall \\nu\\vdash n$), is equivalent to prove …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (ν μ μ' : Nat.Partition n), Dom μ μ' → g ν μ' ≤ g ν μ",
+  "solution": {
+    "problem_id": "mo-506584",
+    "handle": "scott-cmd11",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140841#closed",
+    "points": 4,
+    "contributors": [
+      "wqty123"
+    ],
+    "created_at": "2026-12-07T19:48:21.375584+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-506584.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ) (w : Fin n → Fin n), ∃ μ : Nat.Partition n, ∀ r ≤ n,\n    let isCover := fun (mark : Fin n → Option (Fin r)) =>\n      ∀ i j t, i < j → mark i = some t → mark j = some t → w i ≤ w j\n    let covered := fun (mark : Fin n → Option (Fin"
+    },
+    {
+      "id": "mo-506584.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ) (shape : (Fin n → Fin n) → Nat.Partition n),\n    (∀ w r, r ≤ n →\n      let isCover := fun (mark : Fin n → Option (Fin r)) =>\n        ∀ i j t, i < j → mark i = some t → mark j = some t → w i ≤ w j\n      let covered := fun (mark : F"
+    },
+    {
+      "id": "mo-506584.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ) (ν m : Nat.Partition n),\n    let weight := fun (m : Nat.Partition n) (w : Fin n → Fin n) =>\n      if ∀ k : Fin n, (Finset.univ.filter fun i => w i = k).card = row m k then\n        (1 : ℚ) / multinom m else 0\n    let enough := fun "
+    },
+    {
+      "id": "mo-506584.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ) (m m' : Nat.Partition n), Dom m m' →\n    let weight := fun (m : Nat.Partition n) (w : Fin n → Fin n) =>\n      if ∀ k : Fin n, (Finset.univ.filter fun i => w i = k).card = row m k then\n        (1 : ℚ) / multinom m else 0\n    let is"
+    },
+    {
+      "id": "mo-506584.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (size : ℕ) (shape : Nat.Partition size) (weight : ℕ → ℕ) (first second : ℕ),\n  first < size → second < size →\n  kostka shape (fun index => if index = first then weight second else if index = second then weight first else weight index) =\n "
+    },
+    {
+      "id": "mo-506584.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (size : ℕ) (threshold : Nat.Partition size) (weight : ℕ → ℕ) (receiver : ℕ),\n  receiver + 1 < size → 0 < weight (receiver + 1) → weight (receiver + 1) ≤ weight receiver →\n  let shifted := fun index : ℕ => if index = receiver then weight i"
+    }
+  ],
+  "enriched_utc": "2026-12-07T20:05:47Z"
+}

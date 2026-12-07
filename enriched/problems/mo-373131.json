@@ -1,0 +1,37 @@
+{
+  "id": "mo-373131",
+  "title": "Cartan matrices of combinatorial algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373131",
+  "module": "OMAStatements.S_mo_373131",
+  "file": "statements/mo-373131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Call a quiver algebra $A=kQ/I$ with connected acyclic $Q$ combinatorial when the following two conditions are satisfied:\n\n• For any two points $i,j$ in the quiver of $A$ there is at most one path from $i$ to $j$ (modulo $I$ of course). Or equivalently: For any two indecomposable projective $A$-modules $P$ and $U$ we have $dim(Hom_A(P,U)) \\leq 1$.\n\n• For any point $i$ in the quiver there starts (ends) a unique longest path at $i$ (modulo $I$ of course). Or equivalently: $A$ is QF-2, that means that the socle of any indecomposable projective right (left) $A$-module is simple.\n\nFor example incidence algebras of bounded posets ($Q$ is here just the Hasse quiver) are combinatorial as well as linear Nakayama algebras that correspond to Dyck paths. But there are other examples like glueing such a linear Nakayama algebras to the end of the Hasse quiver of a bounded poset.\n\nQuestion 1: Do you know other algebras that come from combinatorics and are combinatorial?\n\nThe Cartan matrix $C_A$ of $A$ is defined as the matrix $C$ with entries $c_{i,j}=$ number of paths starting at $j$ and ending at $i$, or equivalently $c_{i,j}=dim(Hom_A(e_iA,e_jA))=dim(e_j Ae_i)$ where $e_iA$ are the …",
+  "lean": "theorem main :\n    (∀ (K : Type) [Field K] (n m : ℕ) (C : Pattern n) (D : Pattern m)\n      (t : Table n K) (u : Table m K), shape C → shape D →\n      algebraTable C t → algebraTable D u → (isomorphic C D t u ↔ sameCartan C D)) ∧\n    (∀ (K : Type) [Field K] (n : ℕ) (C : Pattern n), shape C →\n      ((∃ t : Table n K, algebraTable C t) ↔ ∃ b : Table n Bool, certificate C b))",
+  "solution": {
+    "problem_id": "mo-373131",
+    "handle": "titxue",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179989#proofs/mo-373131.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:29:54.500374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:57Z"
+}

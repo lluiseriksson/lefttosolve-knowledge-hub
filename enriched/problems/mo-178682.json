@@ -1,0 +1,37 @@
+{
+  "id": "mo-178682",
+  "title": "Does $ \\text{mult}(R / I) = d_{1} \\cdots d_{r} $ imply that $ (f_{1},\\ldots,f_{r}) $ is an $ R $-regular sequence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/178682",
+  "module": "OMAStatements.S_mo_178682",
+  "file": "statements/mo-178682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We define the multiplicity of an $ R $-module $ M $ of dimension $ d > 0 $ to be\n$$\n\\text{mult}(M) \\stackrel{\\text{df}}{=} \\text{LC}(P_{M}) \\cdot (d - 1)!,\n$$\nwhere $ P_{M} $ denotes the Hilbert polynomial of $ M $ and $ \\text{LC} $ stands for ‘leading coefficient’. Equivalently,\n$$\n\\text{mult}(M) \\stackrel{\\text{df}}{=} {Q_{M}}(1),\n$$\nwhere $ {HP_{M}}(z) = \\dfrac{{Q_{M}}(z)}{(1 - z)^{d}} $ and $ HP_{M} $ denotes the Hilbert-Poincaré series of $ M $.\n\nI can show that if $ I = \\langle f_{1},\\ldots,f_{r} \\rangle $ with $ \\deg(f_{i}) = d_{i} $, and $ (f_{1},\\ldots,f_{r}) $ is an $ M $-regular sequence, then\n$$\n\\text{mult}(M / I M) = (d_{1} \\cdots d_{r}) \\cdot \\text{mult}(M).\n$$\n\nConsider $ R = \\mathbb{k}[x_{1},\\ldots,x_{n}] $ and $ I = \\langle f_{1},\\ldots,f_{r} \\rangle $ with $ f_{i} \\in R $ homogeneous and $ \\deg(f_{i}) = d_{i} \\geq 2 $. Does the reverse implication hold, i.e., does\n$$\n\\text{mult}(R / I) = d_{1} \\cdots d_{r}\n\\quad \\Longrightarrow \\quad\n(f_{1},\\ldots,f_{r}) ~ \\text{is an $ R $-regular sequence}?\n$$",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] (n r : ℕ)\n      (f : Fin r → MvPolynomial (Fin n) k) (d : Fin r → ℕ),\n    (∀ i, (f i).IsHomogeneous (d i)) →\n    (∀ i, (f i).totalDegree = d i) →\n    (∀ i, 2 ≤ d i) →\n    HasMultiplicity (Ideal.ofList (List.ofFn f)) ((∏ i, d i : ℕ) : ℚ) →\n    RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) k) (List.ofFn f)",
+  "solution": {
+    "problem_id": "mo-178682",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-178682.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:37.102892+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:52Z"
+}

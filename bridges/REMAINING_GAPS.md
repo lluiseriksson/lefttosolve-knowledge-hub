@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-07T19:54:44Z` (Cycle #429).
+Updated `2026-12-07T20:07:10Z` (Cycle #430).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -24,6 +24,8 @@ Updated `2026-12-07T19:54:44Z` (Cycle #429).
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
 - **`wpc-illumination-conjecture`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry)
   - Open step: `wpc-illumination-conjecture.R1.H2`
+- **`oeis-a399659`** (1 open steps remaining; repos: vinogradov-two-source-extractors-certificates, extremal-polynomial-approximation-geometry, openai-strongly-polynomial-lp-certificates, polynomial-master-equations-certificates, quantum-k-polynomial-confinement, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
+  - Open step: `oeis-a399659.R1.H1`
 - **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, aqft-split-inclusion-series, pascal-repeated-entries-sharp-density, split-graph-2pebbling, submodular-base-polytope-geometry, sunflower-base-certificates)
   - Open step: `oeis-a113917.R1.H2`
 - **`mse-1855226`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, jsp-000656-list-chromatic-random, jsp-000853-set-mappings)
@@ -62,20 +64,18 @@ Updated `2026-12-07T19:54:44Z` (Cycle #429).
   - Open step: `oeis-a179536.R1.H1`
 - **`oeis-a366032`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, nearly-optimal-integer-roots-certificates, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
   - Open step: `oeis-a366032.R1.H2`
-- **`oeis-a068235`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, jrs-antidistinguishability-all-n)
-  - Open step: `oeis-a068235.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `584` steps solved in last 24h (`4255` total solved steps)
+- **`Erdos1052.erdos_1052`**: `592` steps solved in last 24h (`4255` total solved steps)
 - **`Erdos101.erdos_101`**: `181` steps solved in last 24h (`1366` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `68` steps solved in last 24h (`1064` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `69` steps solved in last 24h (`1064` total solved steps)
 - **`Erdos396.erdos_396`**: `54` steps solved in last 24h (`1037` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `47` steps solved in last 24h (`92` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `45` steps solved in last 24h (`186` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `31` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `19` steps solved in last 24h (`56` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `20` steps solved in last 24h (`57` total solved steps)
 - **`Green14.W_3_19`**: `17` steps solved in last 24h (`28` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `14` steps solved in last 24h (`81` total solved steps)
 - **`Erdos107.erdos_107`**: `12` steps solved in last 24h (`34` total solved steps)
@@ -83,8 +83,8 @@ Updated `2026-12-07T19:54:44Z` (Cycle #429).
 - **`Erdos1135.erdos_1135`**: `11` steps solved in last 24h (`37` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `10` steps solved in last 24h (`332` total solved steps)
 - **`oeis-a350400`**: `9` steps solved in last 24h (`9` total solved steps)
+- **`CollatzConjecture.collatz_conjecture`**: `7` steps solved in last 24h (`54` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `7` steps solved in last 24h (`133` total solved steps)
-- **`CollatzConjecture.collatz_conjecture`**: `6` steps solved in last 24h (`53` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`208` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`108` total solved steps)
 - **`Erdos287.erdos_287.variants.prime_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
@@ -93,7 +93,7 @@ Updated `2026-12-07T19:54:44Z` (Cycle #429).
 - **`oeis-a088647`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a263979`**: `5` steps solved in last 24h (`37` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `5` steps solved in last 24h (`16` total solved steps)
+- **`Erdos6.erdos_6.variants.increasing`**: `4` steps solved in last 24h (`11` total solved steps)
 - **`SerreMultiplicityConjectures.intersectionMultiplicity_nonneg`**: `4` steps solved in last 24h (`7` total solved steps)
 - **`Erdos1160.erdos_1160`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`oeis-a366274`**: `4` steps solved in last 24h (`5` total solved steps)
-- **`arxiv-2608.04760`**: `4` steps solved in last 24h (`63` total solved steps)

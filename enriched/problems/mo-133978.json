@@ -1,0 +1,36 @@
+{
+  "id": "mo-133978",
+  "title": "fields are $K(\\pi,1)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/133978",
+  "module": "OMAStatements.S_mo_133978",
+  "file": "statements/mo-133978.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to prove that fields are (étale) $K(\\pi,1)$.\n\nOne possibility would be to apply \"If $Y \\to X$ is a connected pro-étale Galois cover such that $Y$ is $K(\\pi,1)$, then so is $X$.\" to $\\mathrm{Spec}{K^{sep}} \\to \\mathrm{Spec}{K}$.\n\nAre there other proofs?",
+  "lean": "theorem main : ∀ (K : Type u) [Field K],\n    let X : Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of K)\n    let T : X.Etale := terminal X.Etale\n    ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),\n      (∃ V : X.Etale, AlgebraicGeometry.IsFinite V.hom ∧\n        Nonempty ((F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{u}) ≅ yoneda.obj V)) →\n      ∀ (n : ℕ), 0 < n →\n        let P : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u} := Sheaf.cohomologyPresheaf F n\n        ∀ a : ↥(P.obj (Opposite.op T)),\n          ∃ U : X.Etale, AlgebraicGeometry.IsFinite U.hom ∧\n            AlgebraicGeometry.Surjective U.hom ∧\n            (P.map (Quiver.Hom.op (terminal.from U))) a = 0",
+  "solution": {
+    "problem_id": "mo-133978",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221840",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:52:46.497921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:30Z"
+}

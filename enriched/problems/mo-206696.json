@@ -1,0 +1,37 @@
+{
+  "id": "mo-206696",
+  "title": "Generalize $\\pi_0(B\\mathcal{C})\\cong\\{\\text{objects}\\}/\\{\\text{morphisms}\\}$ to categories internal to topological spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/206696",
+  "module": "OMAStatements.S_mo_206696",
+  "file": "statements/mo-206696.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206696.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Warmup:\n\nLet $\\mathcal{C}$ be an ordinary category. Denote by $$B\\mathcal{C}=(\\coprod_{i\\in\\mathbb{N_0}}N_{i}(\\mathcal{C})\\times\\Delta^i)/\\tilde{}$$ its classifying space, i.e. the geometric realization of it's nerve. The description $$\\pi_0(B\\mathcal{C})\\cong\\{\\text{objects in }\\mathcal{C}\\}/\\{\\text{morphisms in }\\mathcal{C}\\}$$ is well known, but as I could not find a proof in the literature and as it will illustrates my question, a proof will follow:\n\nLet $(x_0\\rightarrow ...\\rightarrow x_i,\\lambda)\\in N_{i}(\\mathcal{C})\\times\\Delta^i$ be a representative of a point in $B\\mathcal{C}$. As $\\Delta^i$ is path-connected, we can connect $\\lambda$ to $(1,0,...,0)$ and get a path from $[(x,\\lambda)]$ to $[(x_0\\rightarrow ...\\rightarrow x_i,(1,0,...,0)]=[(x_0,1)]$. This shows that every path component has a 0-simplex as a representative. Now take a path $\\gamma$ in $B\\mathcal{C}$ which connects two points $[(x_0,1)], [(x_1,1)]$. Since $B\\mathcal{C}$ is a CW-complex, the relative cellular approximation theorem yields a path between the same points in the 1-skeleton, but as $N_{1}(\\mathcal{C})$ is discrete, it is constant. Thinking about which points of $N_1(\\mathcal{C})\\times\\Delta^1$ …",
+  "lean": "theorem main :\n    ∀ (C : Type u) [TopologicalSpace C] [Category.{v} C] (D : TopologicalCategory C),\n    ∃ e : Quot (arrowRelation (C := C)) ≃ ZerothHomotopy (ClassifyingSpace D),\n      ∀ x : C, e (Quot.mk _ (ZerothHomotopy.mk x)) = ZerothHomotopy.mk (vertex D x)",
+  "solution": {
+    "problem_id": "mo-206696",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-206696.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:42.802297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:48Z"
+}

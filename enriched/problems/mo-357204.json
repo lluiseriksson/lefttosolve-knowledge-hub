@@ -1,0 +1,36 @@
+{
+  "id": "mo-357204",
+  "title": "Limit of Hankel function for large complex order, fixed real argument",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357204",
+  "module": "OMAStatements.S_mo_357204",
+  "file": "statements/mo-357204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Hankel function $H_\\nu(z)$ where $\\nu=re^{i\\theta}$ (real $z>0$, $r>0$, $0\\leq\\theta<\\pi$) as $r\\rightarrow\\infty$. I am aware that the Bessel function $J_\\nu(z)$ has the following dependence, obtained from its series definition:\n\n$$ J_\\nu(z)\\rightarrow \\frac{(z/2)^\\nu}{\\Gamma(\\nu+1)}(1+\\mathcal{O}(\\nu^{-1})) $$\n\nand that the Hankel function can be obtained from \n\n$$ H_\\nu(z)=\\frac{J_{-\\nu}(z)-e^{-i\\pi\\nu}J_\\nu(z)}{i\\sin(\\pi\\nu)} \\qquad \\theta\\neq 0.$$ \n\nBut the limit of $J_\\nu(z)$ depends on $\\theta$ : \n\nfor $r\\rightarrow\\infty, \\theta\\rightarrow0$, we have $J_{-\\nu}>>J_\\nu$, \n\nfor $r\\rightarrow\\infty, \\theta\\rightarrow \\pi/2$, we have $J_\\nu>>J_{-\\nu}$. \n\nThis paper\n[HIGH FREQUENCY SCATTERING BY AN IMPENETRABLE SPHERE, W. E. I. Sha and W. C. Chew, 2009] mentions an anti-Stokes line at $\\theta=\\pi/3$, which I believe means there is a drastic shift in the limit for $\\theta$ either side of these lines. But the paper does not cite where this comes from. \n\nNumerically it seems for $\\pi/3<\\theta<\\pi/2$, that \n\n$$H_\\nu(z)\\rightarrow 2J_\\nu(z)\\rightarrow \\frac{2(z/2)^\\nu}{\\Gamma(\\nu+1)}.$$ \n\nIs this true analytically?",
+  "lean": "theorem main :\n    (∀ z : ℝ, 0 < z → ∀ θ : ℝ, 0 < θ → θ < Real.pi →\n      Filter.Tendsto\n        (fun r : ℝ =>\n          besselJ (rayOrder r θ) z /\n            ((z / 2 : ℂ) ^ (rayOrder r θ) / Complex.Gamma (rayOrder r θ + 1)))\n        Filter.atTop (nhds 1)) ∧\n    (∀ z : ℝ, 0 < z → ∀ θ : ℝ, 0 < θ → θ < Real.pi / 2 →\n      Filter.Tendsto\n        (fun r : ℝ => ‖hankelH1 (rayOrder r θ) z / (2 * besselJ (rayOrder r θ) z)‖)\n        Filter.atTop Filter.atTop ∧\n      Filter.Tendsto\n        (fun r : ℝ => ‖hankelH1 (rayOrder r θ) z - 2 * besselJ (rayOrder r θ) z‖)\n        Filter.atTop Filter.atTop ∧\n      ¬ Filter.Tendsto\n        (fun r : ℝ => hankelH1 (rayOrder r θ) z / (2 * besselJ (rayOrder r θ) z))\n        Filter.atTop (nhds 1) ∧\n      ¬ Filter.Tendsto\n        (fun r : ℝ => hankelH1 (rayOrder r θ) z - 2 * besselJ (rayOrder r θ) z)\n        Filter.atTop (nhds 0)) ∧\n    (∀ z : ℝ, 0 < z → ∀ θ : ℝ, Real.pi / 2 < θ → θ < Real.pi →\n      Filter.Tendsto\n        (fun r : ℝ => hankelH1 (rayOrder r θ) z / (2 * besselJ (rayOrder r θ) z))\n        Filter.atTop (nhds 1) ∧\n      Filter.Tendsto\n        (fun r : ℝ =>\n          hankelH1 (rayOrder r θ) z /\n            (2 * (z / 2 : ℂ) ^ (rayOrder r θ) / Complex.Gamma (rayOrder r θ + 1)))\n        Filter.atTop (nhds 1))",
+  "solution": {
+    "problem_id": "mo-357204",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221812",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:52:41.471958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:44Z"
+}

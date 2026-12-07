@@ -1,0 +1,36 @@
+{
+  "id": "mo-84850",
+  "title": "Cohomology of a space with coefficients in a Lie group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/84850",
+  "module": "OMAStatements.S_mo_84850",
+  "file": "statements/mo-84850.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84850.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is a very naive construction, and I am almost embarrassed to ask questions about it.\n\nSuppose I have a connected simple graph $\\Gamma = (\\Gamma_0,\\Gamma_1)$ (i.e., vertex set, edge set) with a total ordering of its vertices and a Lie group $G$. I can then form the short cochain complex $C^i(\\Gamma;G) =$ the functions $\\Gamma_i\\to G$, with smooth coboundary operator\n$$\n\\delta:C^0(\\Gamma;G) \\to C^1(\\Gamma;G)\n$$\ndefined by $\\delta(g)(\\alpha) = g(d_0(\\alpha))g(d_1(\\alpha))^{-1}$, where $d_0,d_1$ are given by taking faces of edges ordered by the total ordering. In fact, $\\delta$ is an orbit map associated with an action of $C^0(\\Gamma;G)$ on $C^1(\\Gamma;G)$ defined by \n$$\n(g\\cdot f)(\\alpha) := g(d_0(\\alpha))g(d_1(\\alpha))^{-1}f(\\alpha)\n$$\nThis leads to the following definition of $H^1(\\Gamma;G)$ as the orbit space of this action.\n\nWhen $G$ is discrete, this is a studied notion going back to Olum in the 1950s.\nBut I am interested in the non-discrete case.\n\nFor example, if $G = S^1$, one has $H^1(\\Gamma;S^1) \\cong T^n$ where $T^n$ is the $n$-torus\nwith $n$ is the first Betti number of $\\Gamma$.\n\nQuestions: Is the above notion to be found in the literature? If so, where? Has …",
+  "lean": "theorem main : ∀ {V G : Type*} [LinearOrder V] [Group G] (Γ : SimpleGraph V),\n    Γ.Connected → Nonempty (Edge Γ) →\n    (((∀ f : Edge Γ → G, shift Γ 1 f = f) ∧\n       (∀ (g h : V → G) (f : Edge Γ → G), shift Γ (g*h) f = shift Γ g (shift Γ h f))) ↔\n       ∀ a b : G, a*b = b*a)",
+  "solution": {
+    "problem_id": "mo-84850",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221880",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:58:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:19Z"
+}

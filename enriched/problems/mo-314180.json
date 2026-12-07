@@ -1,0 +1,37 @@
+{
+  "id": "mo-314180",
+  "title": "Defining a notion of “volume of its lattice” for non-rational subspaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314180",
+  "module": "OMAStatements.S_mo_314180",
+  "file": "statements/mo-314180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V\\subseteq \\Bbb R^n$ be a vector subspace. If $V$ is rational, i.e. has a basis consisting of elements in $\\Bbb Z^n$, then there’s a well-defined notion of the “volume of the lattice of V”: \n$$\\operatorname{Vol}(L_V):=\\sqrt{\\det(B^\\top B)},$$ \nwhere $B$ is any basis matrix of the lattice $L_V:=V\\cap \\Bbb Z^n$.\n\nQuestion: Is it possible to extend this definition to non-rational $V$?\n\nOne idea I had is to approximate $V$ in the appropriate Grassmanian by rational subspaces. But one runs into the problem that the sequence of lattice volumes of the approximating subspaces might not converge, as can be seen from the sequence $V_j=\\Bbb R (j, 1)$—this sequence converges to the $x$-axis, yet $\\operatorname{Vol}(L_{V_j})= \\sqrt{j^2+1}\\to \\infty$. In addition, I have no reason to think that given a sequence $V_j$ of rational subspaces converging to a rational subspace $V$ for which the sequence of lattice volumes does converge—say to a value $a$—that $a$ is necessarily $\\operatorname{Vol}(L_V)$.",
+  "lean": "theorem main :\n    ¬ ∃ f : ℝ → ℝ, Continuous f ∧\n      ∀ a b : ℤ, a ≠ 0 → IsCoprime a b →\n        f ((b : ℝ) / (a : ℝ)) = Real.sqrt ((a : ℝ)^2 + (b : ℝ)^2)",
+  "solution": {
+    "problem_id": "mo-314180",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209609",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:25:38.269782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:06:05Z"
+}

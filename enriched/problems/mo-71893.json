@@ -1,0 +1,37 @@
+{
+  "id": "mo-71893",
+  "title": "cohomological dimension for coarser/finer topologies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/71893",
+  "module": "OMAStatements.S_mo_71893",
+  "file": "statements/mo-71893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-71893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sheaf $\\mathcal{F}$ with respect to some Grothendieck topology, is the cohomological dimension for this sheaf less than or equal to the cohomological dimension of a finer topology?\n\nExample: $cd_{Zar} \\leq cd_{Nis} \\leq cd_{ét}$.",
+  "lean": "theorem main :\n    ∀ (C : Type) [Category.{0} C] [HasFiniteLimits C]\n      (J₁ J₂ : GrothendieckTopology C) (hle : J₁ ≤ J₂)\n      [J₁.Subcanonical] [J₂.Subcanonical]\n      [HasSheafify J₁ AddCommGrpCat.{0}] [HasSheafify J₂ AddCommGrpCat.{0}]\n      (F : Sheaf J₂ AddCommGrpCat.{0}) (n : ℕ),\n      VanishesAbove J₂ F n → VanishesAbove J₁ (toCoarserSheaf hle F) n",
+  "solution": {
+    "problem_id": "mo-71893",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221811",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:52:44.738666+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:05:34Z"
+}
