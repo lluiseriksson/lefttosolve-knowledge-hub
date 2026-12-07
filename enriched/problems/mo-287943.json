@@ -1,0 +1,37 @@
+{
+  "id": "mo-287943",
+  "title": "When are Green's functions causal convolution kernels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287943",
+  "module": "OMAStatements.S_mo_287943",
+  "file": "statements/mo-287943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a linear differential operarator acting on distributions over $\\mathbb{R}$ and $G(t, s)$ be a Green's function, i.e., a solution to $LG(t, s) =\\delta(t-s)$. \n\n• $G$ is said to be causal if $G(t, s)=0$ for $s>t$. \n\n• $G$ is said to be a convolution kernel if there exists a function, $g$, such that $G(t,s)=g(t-s)$. \n\n Question: Are there necessary and sufficient conditions for $L$ to have a Green's function that is a causal convolution kernel?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (a : Fin (n + 1) → ℝ → ℝ),\n      (∀ j, ContDiff ℝ ∞ (a j)) →\n      (n = 0 ∨ ∃ t, a (Fin.last n) t ≠ 0) →\n      ((∃ g, IsCausalKernel a g) ↔\n        0 < n ∧ ∀ j t, a j t = a j 0)",
+  "solution": {
+    "problem_id": "mo-287943",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213248",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:16.928101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:35Z"
+}

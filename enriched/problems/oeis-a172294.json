@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a172294",
+  "title": "A172294: Sequence of the \"Natural Jewels\": a natural jewel is a number that is totally enclosed by prime numbers in a version of Ulam Spira",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A172294",
+  "module": "OMAStatements.S_oeis_a172294",
+  "file": "statements/oeis-a172294.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a172294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is no formula to calculate these numbers. If the sequence is infinite, then there are infinitely many primes p such that p + 2 is also prime (twin prime conjecture).",
+  "lean": "theorem main : jewels.Infinite → {p : ℕ | p.Prime ∧ (p + 2).Prime}.Infinite",
+  "solution": {
+    "problem_id": "oeis-a172294",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114520",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T16:47:37.876265+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:27Z"
+}

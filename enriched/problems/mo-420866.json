@@ -1,0 +1,36 @@
+{
+  "id": "mo-420866",
+  "title": "Property of an integer sequence related to series reversion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420866",
+  "module": "OMAStatements.S_mo_420866",
+  "file": "statements/mo-420866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thinking of some questions of homotopical algebra for operads, I ended up with a following question, perhaps someone will recognize something here:\n\nLet $\\{a_n\\}_{n\\ge 2}$ be a sequence of nonnegative integers. Let's say that this sequence has the property S if for the series\n$$\nf(t)=t+\\sum_{n\\ge 2} \\frac{a_n}{n!}t^n,\n $$\nthe series\n$$\nf^{<-1>}(f(t)-t)\n $$\nhas non-negative coefficients. Here $f^{<-1>}$ is the reversion (compositional inverse) of $f$. For example, the sequence $a_n=(n-1)!$ has the property S and the sequence $a_n=n!$ does not, these are easy exercises. It seems more difficult (but true) that the sequence $a_n=n^{n-1}$ has the property S.\n\nMy question is whether someone saw something of that sort before, or has some relevant references. In particular, I am interested to know if can prove in a very indirect way that the sequence $\\{a_n\\}$ for which $f^{<-1>}(t)=t-t^2+\\frac{t^5}{120}$ has the property S, but I am wondering if the same can be established by a direct combinatorial argument of some sort.",
+  "lean": "theorem main :\n    (∃! f : ℚ⟦X⟧, constantCoeff f = 0 ∧ g f = X) ∧\n      ∀ f : ℚ⟦X⟧, constantCoeff f = 0 → g f = X →\n        ∀ n : ℕ, 0 ≤ coeff n (g (f - X))",
+  "solution": {
+    "problem_id": "mo-420866",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135354",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T16:47:36.060173+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:31Z"
+}

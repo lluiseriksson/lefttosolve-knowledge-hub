@@ -1,0 +1,36 @@
+{
+  "id": "mo-511095",
+  "title": "A model theory conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511095",
+  "module": "OMAStatements.S_mo_511095",
+  "file": "statements/mo-511095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my investigations into a previous question, I formulated the following conjecture:\n\nLet $\\mathcal{X}$ be an $L$-structure, and let $\\mathcal{Y}$ be a substructure of the power $\\mathcal{X}^{\\kappa}$ where $\\kappa$ is some cardinal, such that for every finite subset $F\\subseteq \\kappa$, the induced projection\n$$\\pi_F:Y\\to X^F$$\nis surjective (this can be viewed as a stronger version of subdirect products). Then for every $L$-formula $\\varphi(x)$, there is an $L$-formula $\\varphi'(x)$ and a natural number $n$ such that for every element $y = (y_0,y_1,...)\\in Y$, one can find indices $i_1,...,i_n$ (allowing duplicates) such that\n\n$$\\mathcal{Y}\\models \\varphi(y) \\iff \\mathcal{X}^n\\models \\varphi'((y_{i_1},y_{i_2},...,y_{i_n}))$$\n\nSome notes to clarify this claim: The formula $\\varphi'$ is a formula of one free variable, and on the right hand side of the equivalence, we are testing the truth of this formula at the element $(y_{i_1},...,y_{i_n}) \\in X^n$, where we view $\\mathcal{X}^n$ as an $L$-structure in its own right, with operations and relations defined coordinate-wise. Also note that although the choice of $\\varphi'$ and $n$ needs to be uniform across all elements of $Y$, for …",
+  "lean": "theorem main :\n    ∀ (L : FirstOrder.Language.{0, 0}) (X : Type) [L.Structure X] (κ : Type) (Y : L.Substructure (κ → X)),\n      (∀ (F : Finset κ) (g : κ → X), ∃ y ∈ Y, ∀ i ∈ F, y i = g i) →\n      ∀ φ : L.Formula Unit, ∃ φ' : L.Formula Unit, ∃ n : ℕ,\n        ∀ y : Y, ∃ idx : Fin n → κ,\n          (φ.Realize (fun _ => y) ↔\n            φ'.Realize (M := Fin n → X) (fun _ => fun j => (y : κ → X) (idx j)))",
+  "solution": {
+    "problem_id": "mo-511095",
+    "handle": "vubui",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165411",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T16:47:40.326319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:53:03Z"
+}

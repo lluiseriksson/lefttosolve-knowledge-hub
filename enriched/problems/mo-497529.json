@@ -1,0 +1,36 @@
+{
+  "id": "mo-497529",
+  "title": "Does this construction always coincide with the transfer?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497529",
+  "module": "OMAStatements.S_mo_497529",
+  "file": "statements/mo-497529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(In what follows, I will read from left to right, so groups act on the right.)\n\nLet $G$ be a finite group, and let $H$ be a subgroup of $G$. Let $t_1, \\ldots , t_{[G:H]}$ be a set of right $H$-coset representatives. (Here, I'll use $H t_i g = Ht_{i^g}$ to denote the permutation coming from action on cosets.)\n\nSuppose an action of $H$ on $\\mathbb{C}[x_1, \\ldots , x_n]$ is given via linear transformations of the $x_i$, in which $h \\in H$ implies that $f(x_1, \\ldots , x_n)^h = \\chi(h) f(x_1, \\ldots , x_n)$ for some nonzero $f \\in \\mathbb{C}[x_1, \\ldots , x_n]$. Here $\\chi$ is a degree 1 character of $H$.\n\nIt's possible to extend this action to $G$. First define\n$$F(x_1, \\ldots , x_n) = \\prod_{i=1}^{[G:H]}{f(x_1, \\ldots , x_n)^{t_i}} $$\nSuppose that $k = |\\langle \\chi(H) \\rangle |$, so that $\\langle \\chi(H) \\rangle= \\langle e^{2 \\pi i/k} \\rangle \\subset \\mathbb{C}^{\\times}$. Then $f^k$ is an $H$-symmetric polynomial, and $F^k$ is the result of multiplicatively $G$-symmetrizing $f^k$.\nThen any $g \\in G$ will preserve $F^k$, so that\n$$F(x_1, \\ldots , x_n)^g = T(g)F(x_1, \\ldots , x_n)$$\nfor some $T(g) \\in \\langle e^{2\\pi i/k} \\rangle \\subset \\mathbb{C}^{\\times}$.\n\nIt's also possible to …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G) (n : ℕ)\n      (ρ : Gᵐᵒᵖ →* (MvPolynomial (Fin n) ℂ ≃ₐ[ℂ] MvPolynomial (Fin n) ℂ))\n      (χ : H →* ℂˣ) (f : MvPolynomial (Fin n) ℂ),\n      (∀ g i, (ρ (MulOpposite.op g) (MvPolynomial.X i)).IsHomogeneous 1) →\n      f ≠ 0 →\n      (∀ h : H, ρ (MulOpposite.op (h : G)) f = (χ h : ℂ) • f) →\n      ∀ (T : H.LeftTransversal) (g : G) (c : ℂˣ),\n        let _ := H.fintypeQuotientOfFiniteIndex\n        let F := ∏ q : G ⧸ H, ρ (MulOpposite.op (T.2.leftQuotientEquiv q : G)⁻¹) f\n        ρ (MulOpposite.op g) F = (c : ℂ) • F ↔ c = MonoidHom.transfer χ g",
+  "solution": {
+    "problem_id": "mo-497529",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99596",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:01:03.298974+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:54Z"
+}

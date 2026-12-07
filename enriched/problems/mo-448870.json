@@ -1,0 +1,36 @@
+{
+  "id": "mo-448870",
+  "title": "Zeta function associated with a function $f$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448870",
+  "module": "OMAStatements.S_mo_448870",
+  "file": "statements/mo-448870.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let the function $f(t) = \\cos(at)$, where ($0 < a < 1$). Let us define\n$$\\zeta(z, f) = \\frac{1}{\\Gamma(z)} \\int_0^{+\\infty} \\frac{t^{z-1}\\cos(at)}{e^t-1}\\, dt.\n$$\nIs there a general formula that gives the values of $\\zeta(2n, f)$ in terms of $n \\in \\mathbb{N}^*$, $a$, and the Bernoulli numbers?",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (a : ℝ), 0 < a → a < 1 →\n      HasSum (bernoulliTerm n a) (cosineZeta n a)",
+  "solution": {
+    "problem_id": "mo-448870",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213236",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:02:35.203047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:48Z"
+}

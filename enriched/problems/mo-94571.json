@@ -1,0 +1,36 @@
+{
+  "id": "mo-94571",
+  "title": "Gluing Local Spectra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/94571",
+  "module": "OMAStatements.S_mo_94571",
+  "file": "statements/mo-94571.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94571.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have four spectra: $E_1$, $E_2$, $X_1$ and $X_2$ where $X_i$ is $E_i$ local and $L_{E_1\\wedge E_2}X_1\\simeq L_{E_1\\wedge E_2}X_2$. Of course what this really means (I think), if we're thinking in terms of model categories, is that there exists an $E_1\\wedge E_2$-equivalence between $X_1$ and $X_2$. If we construct (perhaps after fibrant approximation?) the homotopy pullback of the diagram $X_1\\to L_{E_1\\wedge E_2}X_1\\leftarrow X_2$, denoted, say, by $X^{1,2}$. Then is it true that there is an $E_1$-equivalence between $X^{1,2}$ and $X_1$ as well as an $E_2$-equivalence between $X^{1,2}$ and $X_2$, or in other words, $X^{1,2}$ localizes to $X_1$ and $X_2$ along the obvious localization functors? Feel free to make as many assumptions as you'd like, i.e. both localizations are smashing, everything is fibrant-cofibrant, some particular model of spectra, whatever.\n\nThe intuition here is that the $E_1$-local stuff of $X_2$ should somehow be the same as the $E_2$-local stuff of $X_1$ and we'd like to glue along that part in some way.\n\nForgive me if I'm messing up the details or the fundamentals (perhaps certain things should be up to homotopy or not up to homotopy, or certain …",
+  "lean": "theorem main :\n    ∀ [BraidedCategory C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]\n      [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]\n      (E₁ E₂ X₁ X₂ Y P : C)\n      [(tensorLeft E₁).CommShift ℤ] [(tensorLeft E₂).CommShift ℤ]\n      [(tensorLeft E₁).IsTriangulated] [(tensorLeft E₂).IsTriangulated]\n      (f : X₁ ⟶ Y) (g : X₂ ⟶ Y) (p₁ : P ⟶ X₁) (p₂ : P ⟶ X₂)\n      (h₁ : Smashing E₁) (h₂ : Smashing E₂)\n      (hX₁ : LocalFor E₁ X₁) (hX₂ : LocalFor E₂ X₂)\n      (hY : LocalFor (E₁ ⊗ E₂) Y)\n      (hf : EquivalenceFor (E₁ ⊗ E₂) f) (hg : EquivalenceFor (E₁ ⊗ E₂) g)\n      (hP : ∃ δ : Y ⟶ P⟦(1 : ℤ)⟧,\n        Triangle.mk (biprod.lift p₁ p₂) (biprod.desc f (-g)) δ ∈ distTriang C),\n      EquivalenceFor E₁ p₁ ∧ EquivalenceFor E₂ p₂",
+  "solution": {
+    "problem_id": "mo-94571",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213232",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:02:37.888681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:45Z"
+}

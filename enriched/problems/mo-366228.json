@@ -1,0 +1,36 @@
+{
+  "id": "mo-366228",
+  "title": "Random walk in a switching scenery",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/366228",
+  "module": "OMAStatements.S_mo_366228",
+  "file": "statements/mo-366228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For each $x \\in \\mathbf{Z}$ let $(\\eta_t(x))_{t\\geq0}$ denote independent copies of a process $(\\eta_t(0))_{t\\geq0}$ defined as follows. The process $\\eta_t(0)$ takes values in $\\{-1,1\\}$, where $-1$ and $1$ denote the values of a scenery with two possible states, and\n\n• $\\eta_0(0) = -1$ with probability $1/2$ and $1$ otherwise;\n\n• at the arrival times of a Poisson process $N_t(0)$ with rate $\\lambda > 0$, $\\eta(0)$ switches state, ie\n\\begin{equation}\n\\eta_t(0) = (-1)^{N_t(0)}\\eta_0(0).\n\\end{equation}\n\nLet $X = (X_t)_{t\\geq0}$ denote an independent continuous-time nearest neighbour random walk on $\\mathbf{Z}$, ie at rate $1$, $X$ jumps to one of its nearest neighbours chosen with equal probability.\n\nWhat is the mean first time that $X$ encounters a scenery different from the one in which it started?\n\nThat is, denoting\n\\begin{equation}\nT := \\inf\\{ t > 0 : \\eta_t(X_t) = - \\eta_0(X_0) \\},\n\\end{equation}\nwhat is the value of $\\mathbf{E}T$?\n\nThere are potentially loads of applications but the ones I have in mind are biological. Imagine the diffusing particle represents the motion of an organism through a one-dimensional habitat and $\\eta_t(x)$ denotes the presence of a virus at $x$ at …",
+  "lean": "theorem main :\n    ∀ lam : ℝ, 0 < lam → ∀ {Ω : Type*} [MeasurableSpace Ω] (m : SwitchingWalk lam Ω),\n    (∀ t : ℝ, 0 < t → m.μ {ω | ENNReal.ofReal t ≤ firstEncounter m ω} =\n      ⨅ n : ℕ, gridSurvival lam (mesh t n) (2 ^ n - 1)) ∧\n    (∫⁻ ω, firstEncounter m ω ∂m.μ) = answer lam",
+  "solution": {
+    "problem_id": "mo-366228",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213247",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:02:39.048611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:43Z"
+}

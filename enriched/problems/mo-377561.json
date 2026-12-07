@@ -1,0 +1,37 @@
+{
+  "id": "mo-377561",
+  "title": "Sufficient and necessary conditions for decomposing the sum of random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377561",
+  "module": "OMAStatements.S_mo_377561",
+  "file": "statements/mo-377561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two $n$-tuple vectors $\\vec{\\alpha}=(\\alpha_1,\\cdots,\\alpha_n)$ and\n$\\vec{h}=(h_1,\\cdots,h_n)$, where $h_i\\ge0$, $\\sum_{i=1}^nh_i=1$, and $\\alpha_i\\in(0,1)$, we consider a random variable $S$ on the interval $[0,1]$. My question is how to find the sufficient and necessary conditions for decomposability of $S$ into $n$ random variables $X_1,~X_2,~\\cdots,X_n$ on $[0,1]$ satisfying\n\\begin{equation}\n\\sum_{i=1}^n h_iX_i=S,~\\text{and}\n\\end{equation}\n\\begin{equation}\n\\mathbb{E}\\left[X_i\\right]=\\alpha_i.\n\\end{equation}\n\nPlease note that the parameters $h_i$ and $\\alpha_i$ are given at the start.\n\nTwo trivial necessary conditions are given as follows:\n\n• $\\mathbb{E}\\left[S\\right]=\\sum_{i=1}^nh_i\\alpha_i$;\n\n• $\\mathbb{P}\\left[X_1=\\cdots=X_n=0|S=0\\right]=1$ and $\\mathbb{P}\\left[X_1=\\cdots=X_n=1|S=1\\right]=1$.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (n : ℕ) (h α : Fin n → ℝ) (S : Ω → ℝ),\n    (∀ i, 0 ≤ h i) → (∑ i, h i = 1) →\n    (∀ i, α i ∈ Set.Ioo (0 : ℝ) 1) →\n    Measurable S → (∀ ω, S ω ∈ Set.Icc (0 : ℝ) 1) →\n    ((∃ X : Fin n → Ω → ℝ, (∀ i, Measurable (X i)) ∧\n      (∀ i ω, X i ω ∈ Set.Icc (0 : ℝ) 1) ∧\n      (∀ᵐ ω ∂μ, ∑ i, h i * X i ω = S ω) ∧\n      (∀ i, (∫ ω, X i ω ∂μ) = α i)) ↔\n    (∫ ω, S ω ∂μ) = ∑ i, h i * α i ∧\n      ∀ A : Finset (Fin n), ∑ i ∈ A, h i * α i ≤\n        ∫ ω, min (S ω) (∑ i ∈ A, h i) ∂μ)",
+  "solution": {
+    "problem_id": "mo-377561",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207508",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:58:44.320527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:58Z"
+}

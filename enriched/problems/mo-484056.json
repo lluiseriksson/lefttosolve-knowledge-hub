@@ -1,0 +1,36 @@
+{
+  "id": "mo-484056",
+  "title": "Square-integral involving Brownian bridge",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484056",
+  "module": "OMAStatements.S_mo_484056",
+  "file": "statements/mo-484056.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B(t)$ be a standard Brownian bridge on $[0,1]$. Let $x>0$ be a (small) parameter. What is the distribution of\n$$\n\\int_0^{1-x} \\left( B(t + x) - B(t) \\right)^2 dt?\n$$\nAs noted I am interested in the case when $x$ is \"small\", so one could assume that $x \\to 0$ in some sense. I assume that the result should have something to do with the chi-square distribution, but how?",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (B : ℝ → Ω → ℝ), IsBridge P B →\n      ∀ (p : Bool),\n        (∀ (x : ℝ), x ∈ Ioo 0 1 →\n          ∃ laws : ℕ → ProbabilityMeasure ℝ, ∃ law : ProbabilityMeasure ℝ,\n            (∀ n, ∃ h : (meshCov p x n).IsHermitian,\n              (laws n : Measure ℝ) = approxLaw p x n h) ∧\n            (law : Measure ℝ) = P.map (energy B p x) ∧\n            Tendsto laws atTop (𝓝 law)) ∧\n        ∃ laws : ℝ → ProbabilityMeasure ℝ,\n          (∀ x ∈ Ioo (0 : ℝ) 1, (laws x : Measure ℝ) =\n            P.map (fun ω => (energy B p x ω - x) / (x * Real.sqrt x))) ∧\n          Tendsto laws (𝓝[>] 0) (𝓝 ⟨gaussianReal 0 (4 / 3), inferInstance⟩)",
+  "solution": {
+    "problem_id": "mo-484056",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213237",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:02:34.061775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:51Z"
+}

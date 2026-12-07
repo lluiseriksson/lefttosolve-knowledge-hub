@@ -1,0 +1,36 @@
+{
+  "id": "mo-215549",
+  "title": "Global decomposition of reductive spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215549",
+  "module": "OMAStatements.S_mo_215549",
+  "file": "statements/mo-215549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a reductive homogeneous space $M=G/H$ with corresponding Lie algebra decomposition $\\frak{g}=\\frak{m}+\\frak{h}$. Then there is a local diffeomorphism\n\n$$\n(exp\\, X, h)\\mapsto (exp\\, X) h\\quad \\text{where} \\> X\\in {\\frak{m}},\\> h\\in H.\\qquad (*)\n$$\n\nIs there an example of a compact reductive homogeneous space satisfying the following two conditions:\n\n• The curvature of the canonical connection is not zero. \n\n• The local diffeomorphism given in (*) is global.\n\nI can show that any example will have to be non-symmetric and an $H$-space.\n\nCondition 1 can be replaced with the equivalent condition\n\n1.$^\\prime$ $\\quad exp\\, \\frak{m}$ is not a subgroup of $G$.",
+  "lean": "theorem main :\n    LieGroup (𝓡 3) ω U ∧\n    CompactSpace ((U × U) ⧸ diagonal) ∧\n    IsClosed (diagonal : Set (U × U)) ∧\n    (∀ x : ℍ, x ∈ (mvfderiv (𝓡 3) ((↑) : U → ℍ) (1 : U)).range ↔ pure x) ∧\n    (∀ a b : ℍ, pure a → pure b →\n      ∃! p : ℍ × ℍ, pure p.1 ∧ pure p.2 ∧ horizontal p.1 + isotropy p.2 = (a, b)) ∧\n    (∀ (q : U) (x : ℍ), pure x → pure (adjoint q x) ∧\n      horizontal (adjoint q x) =\n        (adjoint q (horizontal x).1, adjoint q (horizontal x).2)) ∧\n    exponentialImage = Set.range (fun q : U => (((slice q).1 : ℍ), (q : ℍ))) ∧\n    ContMDiff (𝓡 3) ((𝓡 3).prod (𝓡 3)) ω slice ∧\n    ContMDiff (𝓡 3) ((𝓡 3).prod (𝓡 3)) ω (fun q : U => (q, q)) ∧\n    (∃ F : (U × U) ≃ₘ^ω⟮(𝓡 3).prod (𝓡 3), (𝓡 3).prod (𝓡 3)⟯ (U × U),\n      ∀ p, F p = factor p) ∧\n    (∃ x y : ℍ, pure x ∧ pure y ∧ curvature x y ≠ 0) ∧\n    (∃ p q : ℍ × ℍ, p ∈ exponentialImage ∧ q ∈ exponentialImage ∧\n      p * q ∉ exponentialImage)",
+  "solution": {
+    "problem_id": "mo-215549",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213252",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:10.984397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:41Z"
+}

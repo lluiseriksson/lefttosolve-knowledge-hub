@@ -1,0 +1,37 @@
+{
+  "id": "mo-78862",
+  "title": "Monodromy of differential equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/78862",
+  "module": "OMAStatements.S_mo_78862",
+  "file": "statements/mo-78862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D$ an ordinary differential equation (let's assume $D$ only has regular singularities). Suppose $D$ = $D_0$$\\partial$, where $\\partial$ is $q\\frac{d}{dq}$ My question is: Does there exist any relation between the monodromy of $D$ and that of $D_0$? If so, Is it sufficient to know the monodromy of $D_0$ in order to know the monodromy of $D$?\n\nThanks in advance for your cooperation",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (α : ℝ → ℂ), Continuous α →\n      ∀ (coeff : ℝ → Fin (n + 1) → ℂ)\n        (x y : ℂ × (Fin (n + 1) → ℂ)),\n        LiftedTransport α (fun v => v 0)\n          (fun t v => α t • companion coeff t v) x y ↔\n          ∃ v, Solves (fun t v => α t • companion coeff t v) v ∧\n            v 0 = x.2 ∧ v 1 = y.2 ∧\n            y.1 = x.1 + ∫ t in (0 : ℝ)..1, α t * v t 0) ∧\n    (∀ x y : ℂ, Transport (scalar 0) x y ↔ Transport (scalar period) x y) ∧\n    (∀ x y : ℂ × ℂ, LiftedTransport (fun _ => period) id (scalar 0) x y ↔\n      y = (x.1 + period * x.2, x.2)) ∧\n    (∀ x y : ℂ × ℂ, LiftedTransport (fun _ => period) id (scalar period) x y ↔ y = x) ∧\n    (∃ x y : ℂ × ℂ, LiftedTransport (fun _ => period) id (scalar 0) x y ∧\n      ¬ LiftedTransport (fun _ => period) id (scalar period) x y)",
+  "solution": {
+    "problem_id": "mo-78862",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213238",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:16.051038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:37Z"
+}

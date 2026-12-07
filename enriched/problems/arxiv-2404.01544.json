@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.01544",
+  "title": "A new gap in the critical exponent for semi-linear structurally damped evolution equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.01544",
+  "module": "OMAStatements.S_arxiv_2404_01544",
+  "file": "statements/arxiv-2404.01544.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.01544.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We leave an open to show if this gap will be closed at least in low or high space dimensions because, to the best of authors knowledge, the necessary Fourier multiplier that leads to the sub-critical case does not explicitly appear in $m(t,ξ)$.\n\nOur aim in this paper is to discuss the critical exponent in semi-linear structurally damped wave and beam equations with additional dispersion term. The special model we have in mind is $$ u_{tt}(t,x)+(-Δ)^σu(t,x)+(-Δ)^{2δ}u(t,x)+2(-Δ)^δu_{t}(t,x)=\\left|u(t,x)\\right| ^{p} $$ where the initial displacement $u(0,x)=u_{0}(x)$, the initial velocity $u_{t}(0,x)=u_{1}(x)$ and the parameters $ t\\in [0,\\infty)$, $x\\in \\mathbb{R}^{n}$, $σ\\geq 1$, $δ\\in(0,\\fracσ{2})$, $p>1$. The solution to the linear equation at low frequency region involves an interplay of diffusion and oscillation phenomena represented by a real-complex Fourier multiplier of the form $$m(t,ξ)=\\frac{e^{-|ξ|^{2δ}t\\pm i|ξ|^σt}}{2i|ξ|^σ}, \\ \\ ξ\\in \\mathbb{R}^{n}, \\ \\ i=\\sqrt{-1}.$$ The scaling argument shows that the diffusive part leads to faster decay rates compared to the oscillatory one. This interplay creates a new gap in the critical exponent between the blow up (in finite time) result when $1<p<1+\\frac{4δ}{n-2δ}$ (sub-critical case) and the global (in time) existence result when $p>1+\\frac{σ+2δ}{n-σ}$ (super-critical …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (σ δ p : ℝ) (u₁ : Space n → ℝ),\n      1 ≤ σ → 0 < δ → δ < σ / 2 → 2 * δ < (n : ℝ) →\n      1 < p → p < 1 + 4 * δ / ((n : ℝ) - 2 * δ) →\n      Integrable u₁ → 0 < (∫ x : Space n, u₁ x) →\n      ¬ ∃ u : Spacetime n → ℝ, GlobalWeakSolution σ δ p u₁ u",
+  "solution": {
+    "problem_id": "arxiv-2404.01544",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167347",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T16:47:34.633144+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:52:29Z"
+}
