@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-07T09:26Z`  
+**Updated (UTC):** `2026-12-07T12:49Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -105,6 +105,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **32 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive Erd\H{o}s--Heilbronn lower bound `erdos_heilbronn_lower_bound` & AP exactness `ap_restricted_sumset_exact`, affine shift invariance `restrictedSumset_shift_card`, universal $k=7$ bilinear $E_7(p,q)$ bound `k7_bilinear_card_le_13`, tight $3k-7$ congruence bounds `extMod0_upper_bound_3k_minus_7` & `extMod1_upper_bound_3k_minus_7` for $k \equiv 0, 1 \pmod 3$, $k=7 \to 8$ single-extension restoration `k8_single_ext_from_e7_14_always_restores_fl`, and active `LTS` mod-$\ell$ coset kernel `lts_2608_q7_coset_tight_example`).
     - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_freiman_lev.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`0` violations across `2,001` sets for $k \le 6$ and `11,432` sets for $k=8, \ell \le 16$, $8/8$ $k=7$ anomalies explained by $E_7(p,q)$, `C07` coset checks across $q \in \{7,8,9\}$, Cauchy--Schwarz energy & Pollard $N_r$ conservation).
     - Tests: **74/74** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`).
+21. **`https://github.com/lluiseriksson/erdos-107-happy-ending-packets`** (`Erdos107.erdos_107`)
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **48 theorems** (43 public + 5 private), `0 sorry`, `0 Classical.choice`, `0 grind` (Pl\"ucker syzygy `det2_plucker`, positive $x$-gap identities `gap_monotone_id1`/`2`, geometric signotope bridge `geom_realization_satisfies_packet4`, 8/4/4 quadruple dichotomy, Cup-Cap recurrence `esBound_recurrence` & strict separation `esBound_strict_gap_ge4`, exhaustive 1,024-hypergraph $N=5,k=4$ UNSAT `signotope_n5_no_convex4_free_unsat`, zero-axiom kernel witnesses `geom_n4_exact_witness`, `geom_n8_exact_witness`, `geom_n16_exact_witness`).
+    - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_erdos107.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (OEIS `A006245` signotope census $N=3..7$, pure-integer zero-RAT DRAT proofs for $f_{\mathrm{sig}}(4)=5$ [`24` RUP] & $f_{\mathrm{sig}}(5)=9$ [`2,713` RUP], exact $2^{n-2}$-point $\mathbb{Z}^2$ parabolic-cascade tower up to $N=32$ cross-validated via $O(N^3)$ Cup-Cap DP, Harborth empty vs general convex polygons, and $SL_2(\mathbb{Z})$ shear checks).
+    - Tests: **60/60** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`, `0 Warnings`).
 
 ---
 
