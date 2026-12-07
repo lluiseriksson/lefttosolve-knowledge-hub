@@ -1,0 +1,36 @@
+{
+  "id": "mo-201867",
+  "title": "Is there a possibility to find the toeplitz matrix that has the nearest column space to a given matrix?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/201867",
+  "module": "OMAStatements.S_mo_201867",
+  "file": "statements/mo-201867.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-201867.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As is said, if we have a known matrix $D \\in \\mathbb{R}^{N \\times k}$ with $k<N$, is there a way that we can find a toeplitz matrix $D_T \\in \\mathbb{R}^{N \\times k}$, which satisfies\n\n$$ D_T=\\arg\\min_{D_T}\\|D_T-DQ\\|_F\n$$\nwhere $Q \\in \\mathbb{R}^{k\\times k}$ is an orthogonal square matrix? Actually $D_T$ represents the toeplitz matrix which has the nearest column space to a given matrix $D$ in the sense of $F$-norm. I just want to know that can we have an algorithm to find the optimized $D_T$ without knowing $Q$?",
+  "lean": "theorem main :\n    ∀ (n k : ℕ), k < n → ∀ D : Matrix (Fin n) (Fin k) ℝ,\n      ∃ (T : Matrix (Fin n) (Fin k) ℝ) (Q : Matrix (Fin k) (Fin k) ℝ),\n        Toeplitz T ∧ Orthogonal Q ∧\n        (∀ i j, |T i j| ≤\n          (∑ a, ∑ b, (D a b)^2) + (∑ a, ∑ b, |D a b|) + 1) ∧\n        (∀ i j, |Q i j| ≤ 1) ∧\n        ∀ U V, Toeplitz U → Orthogonal V → loss D T Q ≤ loss D U V",
+  "solution": {
+    "problem_id": "mo-201867",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209021",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:22.209328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:26Z"
+}

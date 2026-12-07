@@ -1,0 +1,36 @@
+{
+  "id": "mo-116279",
+  "title": "Distribution of inverse of a random matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/116279",
+  "module": "OMAStatements.S_mo_116279",
+  "file": "statements/mo-116279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I got stuck into a problem and couldn't find its\nsatisfactory answer anywhere.\n\nMy question is simple. Suppose I have a fat random matrix (i,e., $R$ has dimensions $k\\times d$ where $k<d$) whose\nelements are chosen from a i.i.d. standard normal distribution $N(0,1)$.\n\nSuppose I find its pseudo-inverse, given by: $R^+ = (R' R)^{-1} R'$.\n\n• Will this pseudo-inverse matrix still remain random ?\n\n• If yes, will it contain elements distributed with normal distribution?\n\n• If yes, what would be the mean and variance of this this normal distribution?\n\nI am asking these questions because I have experimented with a lot of random matrices (with elements distributed with\n$N(0,1)$. When in plot a histogram of pseudo inverse elements, it comes a normal distribution with mean $= 0$ and variance\n$= 1/(\\text{variance of }R \\times d^2)$ ; where $d$ are the columns in $R.$)\n\nI have tried to find the PDF using Jacobian transform but i could not figure out how will it shape up the variance.\n\nI would be thankful if you could guide me or clarify my problem.",
+  "lean": "theorem main :\n    ∀ (k d : ℕ), 0 < k → k < d →\n      (∀ᵐ x ∂matrixLaw k d, (Matrix.of x * (Matrix.of x).transpose).det ≠ 0) ∧\n      ∀ (i : Fin d) (j : Fin k),\n        Measurable (pseudoEntry i j) ∧\n        (∀ (m : ℝ) (v : ℝ≥0), (matrixLaw k d).map (pseudoEntry i j) ≠ gaussianReal m v) ∧\n        Integrable (pseudoEntry i j) (matrixLaw k d) ∧\n        (∫ R, pseudoEntry i j R ∂matrixLaw k d) = 0 ∧\n        evariance (pseudoEntry i j) (matrixLaw k d) =\n          if d = k + 1 then ⊤ else ENNReal.ofReal (1 / ((d : ℝ) * (d - k - 1)))",
+  "solution": {
+    "problem_id": "mo-116279",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212765",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T23:25:48.037756+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:10Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-320161",
+  "title": "Limit circle/point of an ODE with finite eigenvalues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/320161",
+  "module": "OMAStatements.S_mo_320161",
+  "file": "statements/mo-320161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following Sturm–Liouville (SL) eigenvalue problem defined in $(-\\infty,0]$ or $[0,\\infty)$ or $(-\\infty,+\\infty)$ $$(py')'-qy=-\\lambda^2wy,$$ in which $p(x)=x^2$, $w(x)=1$, and $q(x)=(x/2+a)^2+a$ with parameter $a>0$. It has a regular singularity $x=0$. We basically hope for something like homogeneous Dirichlet b.c.\n\nIt is solved by making the substitution $y(x)=e^{x/2}x^{-\\frac{1}{2}+\\sqrt{(a+\\frac{1}{2})^2-\\lambda^2}}u(x)$, leading to Kummer's equation with two independent solutions (1st & 2nd kind) $$xu''(x)+(\\gamma-x)u'(x)-\\alpha u(x)=0,$$ in which $\\alpha=\\sqrt{(a+\\frac{1}{2})^2-\\lambda^2}-a+\\frac{1}{2}$ and $\\gamma=1+2\\sqrt{(a+\\frac{1}{2})^2-\\lambda^2}$.\n\nLet's then follow the ubiquitous argument. \n\nRequiring nondivergence at $x=0$, the 2nd kind solution is dropped. Requiring nondivergence at infinity, the 1st kind is reduced to a polynomial when $-\\alpha$ is a non-negative integer and eigenvalue $\\lambda^2$ is attained.\nSeen from this condition for $\\alpha$, we only have a bounded and finite sequence of eigenvalues. Therefore, one probably also expects an additional continuous spectrum. But I'm not sure whether it starts from the largest …",
+  "lean": "theorem main : ∀ a : ℝ, 0 < a → ∀ side : ℝ, side = 1 ∨ side = -1 →\n    LimitPointAtZero a side ∧ LimitPointAtInfinity a side ∧ KummerReduction a side",
+  "solution": {
+    "problem_id": "mo-320161",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213959",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:59:23.830388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:32Z"
+}

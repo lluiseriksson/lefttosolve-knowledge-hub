@@ -1,0 +1,36 @@
+{
+  "id": "mo-420885",
+  "title": "Expected value of number of collisions for a matrix valued random function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420885",
+  "module": "OMAStatements.S_mo_420885",
+  "file": "statements/mo-420885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the function\n\n$$f(x_1, x_2, \\ldots, x_k) = S_1^{x_1} S_2^{x_2} \\cdots S_k^{x_k}.$$\n\nEach $x_1, x_2, \\ldots, x_k \\in \\{0, 1\\}$ and each $S_i \\in \\mathbb{F}_q^{n \\times n}$ is a randomly chosen $n \\times n$ matrix over the field $\\mathbb{F}_q$. $q$ is assumed to be a prime.\n\nFor a particular choice of these matrices, I am trying to find the expected number of collisions (number of inputs that map to the same output) for $f$ (and also the variance of the number of collisions for $f$.)\n\nThe number of collisions of $f$ is defined as\n\n$$\n\\big|\\{A : |f^{-1}(\\{A\\})| > 1\\}\\big|.\n$$\n\nSince a random matrix is almost a full rank matrix, I expect the number of collisions to be very low, but I could not prove it.",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] [Fintype F] [DecidableEq F] (n k : ℕ),\n    let A := Mat F n\n    (∀ j : ℕ,\n      ((univ.filter (fun a : Fin k → A => hits a = j)).card : ℚ) / (Fintype.card A)^k =\n      (∑ c ∈ univ.filter (fun c : Profile A => stateHits c=j), (weight k c : ℚ)) / (Fintype.card A)^k) ∧\n    (∑ a : Fin k → A, (hits a : ℚ)) / (Fintype.card A)^k = transferMean A k ∧\n    (let μ := (∑ a : Fin k → A, (hits a : ℚ)) / (Fintype.card A)^k\n     (∑ a : Fin k → A, ((hits a : ℚ)-μ)^2) / (Fintype.card A)^k =\n      (∑ c : Profile A, (weight k c : ℚ)*((stateHits c : ℚ)-transferMean A k)^2) / (Fintype.card A)^k) ∧\n    (((univ.filter (fun a : Fin k → A => hits a < Fintype.card A)).card : ℚ) /\n      (Fintype.card A)^k ≤ (Fintype.card A : ℚ)*(1-1/(Fintype.card A : ℚ))^k) ∧\n    (let M : ℚ := (Fintype.card F)^(n*n)\n     let μ := (3*M+G F n+2*T F n-2*D F n-3)/M^2\n     (∑ a : Fin 2 → A, (hits a : ℚ))/M^2 = μ ∧\n     (∑ a : Fin 2 → A, ((hits a : ℚ)-μ)^2)/M^2 =\n      (7*M+G F n+2*J F n+2*T F n-2*D F n-9)/M^2-μ^2) ∧\n    T F n = rankRec (Fintype.card F) n (fun r => Fintype.card F^(n*(n-r))) n 0 ∧\n    G F n = (∏ j : Fin n, (Fintype.card F ^ n - Fintype.card F ^ j.val)) ∧\n    (∀ u v : Fin k → Bool, u ≠ v →\n      SubsetGroup.pairMatches (G:=Aˣ) u v * Fintype.card Aˣ = (Fintype.card Aˣ)^k)",
+  "solution": {
+    "problem_id": "mo-420885",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208242",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:53:11.597895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:13Z"
+}

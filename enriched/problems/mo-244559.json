@@ -1,0 +1,36 @@
+{
+  "id": "mo-244559",
+  "title": "Controlling the size of the balls in Hausdorff dimension/measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244559",
+  "module": "OMAStatements.S_mo_244559",
+  "file": "statements/mo-244559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact metric space, and let\n$$\n\\nu_s(X):=\\sup\\limits_{\\varepsilon>0} \\inf\\limits_{\\mathcal{E}} \\sum\\limits_{E \\in \\mathcal E} \\mathrm{diam}(E)^s\n$$\nbe the $s$-dimensional Hausdorff measure of $X$, where $\\mathcal E$ above ranges over covers of diameters less than $\\varepsilon$. Then the Hausdorff dimension is defined as\n$$\n\\dim_H(X):=\\inf\\{ s: \\nu_s(X)=0\\}.\n$$\n\nSome well-known facts:\n\n• Since $X$ is compact, we can take the infinum over finite open covers.\n\n• If we take the infinum over covers of the sets of the same diameter, we get Minkowski dimension instead.\n\nMy question is - is there any finer way to control the ratio of the diameters of balls in the finite open cover $\\mathcal E$? Basically, given $s>0$ such that $\\nu_s(X)=0$, I want to obtain a sequence of finite open covers $(\\mathcal E_n)$ with diameters tending to zero such that\n$$\n\\sum\\limits_{E \\in \\mathcal E_n} \\mathrm{diam}(E)^s \\to 0\n$$\nwhere the ratio\n$$\n\\frac{\\text{diameter of the largest ball in } \\mathcal E_n}{\\text{diameter of the smallest ball in } \\mathcal E_n} \n$$\ndoes not grow too fast.\n\nOf course, if we leave out the assumtion of compactness, the example of $\\mathbb Q$ already tells us that, …",
+  "lean": "theorem main :\n    ∀ G : ℝ → ℝ, AntitoneOn G (Ioi 0) → (∀ r : ℝ, 0 < r → 0 < G r) →\n      ∃ X : Set ℝ, IsCompact X ∧ Perfect X ∧ X.Nonempty ∧\n        (∀ s : ℝ, 1 < s → μH[s] X = 0) ∧\n        ∀ (r : ℝ), 0 < r → r < 1 / 4 → ∀ C : Finset (Set ℝ),\n          (⋃ U ∈ C, U) = X → (∀ U ∈ C, Metric.diam U ≤ r) →\n          ∃ U ∈ C, G r * Metric.diam U < r",
+  "solution": {
+    "problem_id": "mo-244559",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213963",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:59:18.598091+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-292217",
+  "title": "\"Robust\" partitioning of matroid unions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292217",
+  "module": "OMAStatements.S_mo_292217",
+  "file": "statements/mo-292217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a matroid. \n(Assume that $M$ is a graphic matroid if it helps.)\nLet $M^2 = M \\vee M$ be a union of $M$ by itself. \nSee e.g. this lecture note for the definition of matroid union.\n\nFrom the definition of matroid union, we have the following:\nThere is a fixed partitioning $P$ of all independent sets of $M^2$ such that\nfor any independent set $I$ of $M^2$, we have $P(I) = (I_1,I_2)$ where $I_1$ and $I_2$ are disjoint independent sets of $M$. \n\nIs there a partition $P$ that also has the additional \"robustness\" property below?\n\n For any two independent sets $I$ and $I'$ where the size of symmetric difference $|I \\triangle I'|$ is small, say at most 2, \n we have both $|I_1 \\triangle I'_1|$ and $|I_2 \\triangle I'_2|$ are small, say at most some constant.",
+  "lean": "theorem main : ∃ c : ℕ, ∀ (α : Type) [Finite α] (M : Matroid α),\n    ∃ P : Set α → Set α × Set α,\n      (∀ I, IsUnionIndep M I →\n        M.Indep (P I).1 ∧ M.Indep (P I).2 ∧ Disjoint (P I).1 (P I).2 ∧ (P I).1 ∪ (P I).2 = I) ∧\n      ∀ I I', IsUnionIndep M I → IsUnionIndep M I' → (symmDiff I I').ncard ≤ 2 →\n        (symmDiff (P I).1 (P I').1).ncard ≤ c ∧ (symmDiff (P I).2 (P I').2).ncard ≤ c",
+  "solution": {
+    "problem_id": "mo-292217",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212375",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:05.316929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:21Z"
+}

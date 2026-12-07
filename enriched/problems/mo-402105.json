@@ -1,0 +1,36 @@
+{
+  "id": "mo-402105",
+  "title": "An algebraic view of graph reconstruction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/402105",
+  "module": "OMAStatements.S_mo_402105",
+  "file": "statements/mo-402105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Sym{Sym}\\DeclareMathOperator\\Coh{Coh}$I have broken my question into a few sections for clarity and to provide sufficient context to the problem. I apologize for the length. The question is asked in the last section titled \"Question\".\n\nMotivation\n\nThe Graph Reconstruction Conjecture states that any two simple graphs with equal decks (hypomorphic graphs) are isomorphic for graphs with $3$ or more vertices. An alternative statement of this conjecture is that for any deck of a simple graph, all corresponding \"reconstructions\" are isomorphic.\n\nTo make \"reconstruction\" precise, for a deck $D(G)$ of a simple graph of order $n$, we may choose an enumeration of each subgraph so that $D(G)=\\{G_1,...,G_n\\}$. For each subgraph, we may choose a bijection $\\phi_i:V(G_i)\\to [n]\\setminus\\{i\\}$ where $V(G_i)$ is the vertex set of $G_i$. Moreover, we must impose that if $\\{\\phi_i(x),\\phi_i(y)\\}\\in E(G_i)$ then $\\{\\phi_i(x),\\phi_i(y)\\}\\in E(G_j)$ if $j\\ne \\phi_i(x)$ and $j\\ne\\phi_i(y)$. In words, if our choice of labeling on subgraph $i$ implies that if $\\{a,b\\}$ is an edge then $\\{a,b\\}$ must be an edge in any other subgraph so long as $a$ and $b$ are both present.\n\nAn …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n → ∀ G : SimpleGraph (Fin n),\n      AllReconstructionsIso G ↔ AlgebraicStatement G",
+  "solution": {
+    "problem_id": "mo-402105",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208052",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T23:33:05.898197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-159285",
+  "title": "Solving a Fredholm equation with a piecewise kernel : Karhunen-Loeve of a stopped Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159285",
+  "module": "OMAStatements.S_mo_159285",
+  "file": "statements/mo-159285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a way to solve analytically the Fredholm integral equation of the second kind\n$$\n\\int_0^{100} K(s, t) f(s) ds = \\lambda f(t)\n$$\nwhere the kernel has the piecewise 'linear' form\n\\begin{align}\nK_1(s, t) &= \\min \\left(s, t \\right) \\left(a_i+b_i \\left(s - i\\right)\\right) \\left(c_{ij} + d_{ij} \\left(t- i - j \\right) \\right), \\\\\ni &= \\lfloor s \\rfloor = \\text{integer part of } s , \\\\\nj &= \\lfloor t \\rfloor. \n\\end{align}\nThat is the value of the coefficients $a, b, c ,d$ depends only on the integer part of $s$ and $t$, and they are such that the kernel is continuous. \n\nIf instead, I use a kernel which is piecewise 'geometric'\n$$\nK_2(s, t) = \\min \\left(s, t \\right) a_i b_i ^ {\\left(s - i\\right)} c_{ij} d_{ij} ^ {\\left(t- i - j \\right)} ,\n$$\nis an analytic solution easier to find?\n\nI'm trying to find the Karhunen-Loeve expansion of a stopped Brownian motion\n$$\nZ_t = B_t I_t,\n$$\nwhere $B$ is a standard Brownian motion and $I$ is a process which is one until a jump occurs, after which $I$ is zero.\n\nWhen I calculate the covariance of $Z_t$, I fall on $K_1$ or $K_2$ depending on how I 'smooth' the discrete distribution of $I$.\n\nI tried to mimic the derivation of the K-L expansion for …",
+  "lean": "theorem main : ∀ {n : ℕ} (hn : 0 < n) (F : Factors n) (K : ℝ → ℝ → ℝ)\n    (hK : KernelOnBlocks F K) (lam : ℝ),\n    AffineProductForm n ∧ GeometricProductForm n ∧\n    (∀ f, ContinuousOn f (Icc (0 : ℝ) n) →\n      (Fredholm n K lam f ↔ DifferentialSystem F lam f)) ∧\n    (lam ≠ 0 →\n      (∀ j, ∃ C : ℝ, 0 ≤ C ∧ ∀ x m t, t ∈ cell j →\n        ‖term (field F lam j) (left j) (initial j x) m t‖ ≤\n          ‖initial j x‖ * (C * (t - left j)) ^ m / (m.factorial : ℝ)) ∧\n      (∀ j x t, t ∈ cell j →\n        HasSum (fun m => term (field F lam j) (left j) (initial j x) m t)\n          (flow F lam j x t)) ∧\n      (∀ j x, flow F lam j x (left j) = initial j x ∧\n        (∀ t ∈ cell j, HasDerivWithinAt (flow F lam j x)\n          (field F lam j t (flow F lam j x t)) (cell j) t) ∧\n        ∀ z : ℝ → State n, z (left j) = initial j x →\n          (∀ t ∈ cell j, HasDerivWithinAt z (field F lam j t (z t)) (cell j) t) →\n          EqOn z (flow F lam j x) (cell j)) ∧\n      (∀ x, (matchingMatrix F lam).mulVec x = endpointResidual F lam x) ∧\n      (∀ f, ContinuousOn f (Icc (0 : ℝ) n) →\n        (Fredholm n K lam f ↔ ∃! x : Endpoints n,\n          (matchingMatrix F lam).mulVec x = 0 ∧ ∀ j t, t ∈ cell j → f t = trial F lam x j t)) ∧\n      (∀ x : Endpoints n, (matchingMatrix F lam).mulVec x = 0 →\n        ∃ f : ℝ → ℝ, ContinuousOn f (Icc (0 : ℝ) n) ∧ Fredholm n K lam f ∧\n          (∀ j t, t ∈ cell j → f t = trial F lam x j t) ∧\n          (x ≠ 0 ↔ ∃ t ∈ Icc (0 : ℝ) n, f t ≠ 0)) ∧\n      ((matchingMatrix F lam).det = 0 ↔ ∃ f, Eigenfunction (n := n) K lam f) ∧\n      ((matchingMatrix F lam).det = 0 ↔\n        ∃ f, Eigenfunction (n := n) K lam f ∧ (∫ t in (0 : ℝ)..(n : ℝ), (f t) ^ 2) = 1))",
+  "solution": {
+    "problem_id": "mo-159285",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213957",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:59:16.922779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:43Z"
+}

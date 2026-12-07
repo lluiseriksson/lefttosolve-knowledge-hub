@@ -1,0 +1,37 @@
+{
+  "id": "mo-202621",
+  "title": "Minimal free resolution of sum of ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/202621",
+  "module": "OMAStatements.S_mo_202621",
+  "file": "statements/mo-202621.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202621.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be the polynomial ring in $n$ variables, and let $I_1$ and $I_2$ be ideals in $S$. What can be said about the $\\mathbb{Z}$-graded minimal free resolution of $I_1+ I_2$ in terms of the $\\mathbb{Z}$ graded minimal free resolutions of $I_1$ and $I_2$? Is it completely determined by these? If so, I guess this is a standard result, and I would much appreciate if someone could tell me where I can find it/read about it. If it is not determined in general, are there any circumstances where it is? E.g. when $I_1$ and $I_2$ are monomial?",
+  "lean": "theorem main :\n    (∀ p q : R, p * x^2 + q * (x*y) = 0 ↔\n      ∃ r : R, p = r*y ∧ q = -(r*x)) ∧\n    (∀ p q : R, p * x^2 + q * y^2 = 0 ↔\n      ∃ r : R, p = r*y^2 ∧ q = -(r*x^2)) ∧\n    (∃ p q : R, p ≠ 0 ∧ p.totalDegree = 1 ∧ q.totalDegree = 1 ∧\n      p * x^2 + q * (x*y) = 0) ∧\n    (∀ p q : R, p ≠ 0 → p * x^2 + q * y^2 = 0 → 2 ≤ p.totalDegree)",
+  "solution": {
+    "problem_id": "mo-202621",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209226",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:54.53029+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:28Z"
+}

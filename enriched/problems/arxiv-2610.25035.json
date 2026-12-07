@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.25035",
+  "title": "Saddle Codazzi tensor on spheres and hemisphere rigidity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.25035",
+  "module": "OMAStatements.S_arxiv_2610_25035",
+  "file": "statements/arxiv-2610.25035.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.25035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether $M$ must be isometric to the standard hemisphere if $\\sec_g\\geq 1$, $\\partial M $ is isometric to the standard unit sphere, and its second fundamental form is Codazzi.\n\nLet $(M^n,g)$, $n\\geq 3$, be a compact connected Riemannian manifold with smooth boundary. We ask whether $M$ must be isometric to the standard hemisphere if $\\sec_g\\geq 1$, $\\partial M $ is isometric to the standard unit sphere, and its second fundamental form is Codazzi. Our approach centers on saddle Codazzi tensors on round spheres, where the saddle condition requires the restriction to every tangent two-plane to have nonpositive determinant. By analyzing the associated support maps, we prove that every smooth saddle Codazzi tensor on $\\mathbb S^m$ vanishes identically for $m\\geq 3$. Together with Panina's examples on $\\mathbb S^2$, this shows that, among unit spheres of dimension at least two, nontrivial smooth saddle Codazzi tensors exist precisely in dimension two. The vanishing theorem yields an affirmative answer to the hemisphere rigidity question for $n\\geq 4$. In dimension three, we realize the nontrivial saddle Codazzi tensors provided by Panina's construction, after scaling, as the second fundamental forms of smooth perturbations of the standard hemisphere, preserving the round boundary metric and the sectional curvature lower bound. …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian),\n    (∀ u v : Fin n → ℝ, u ⬝ᵥ u = 1 → v ⬝ᵥ v = 1 → u ⬝ᵥ v = 0 →\n      (u ⬝ᵥ (A *ᵥ u)) * (v ⬝ᵥ (A *ᵥ v)) - (u ⬝ᵥ (A *ᵥ v)) ^ 2 ≤ 0) ↔\n    ((Finset.univ.filter fun i => 0 < hA.eigenvalues i).card ≤ 1 ∧\n      (Finset.univ.filter fun i => hA.eigenvalues i < 0).card ≤ 1)",
+  "solution": {
+    "problem_id": "arxiv-2610.25035",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209031",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:22.510485+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:25Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-343726",
+  "title": "Spaces where the Banach-Mazur game is undetermined",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343726",
+  "module": "OMAStatements.S_mo_343726",
+  "file": "statements/mo-343726.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343726.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a non-empty topological space. The Banach-Mazur game on $X$, $\\textsf{BM}(X)$, is played as follows: Players I\nand II play an inning per positive integer. In the $n$-th inning Player I chooses a\nnonempty open set $A_n$; Player II responds with a nonempty open set $B_n \\subseteq A_n$. Player I\nmust also obey the rule that for each $n$, $A_{n+1} \\subseteq B_n$. \nA play $A_1, B_1, \\cdots A_n, B_n$\nis won by Player II if $\\bigcap_{n\\in\\omega}B_n \\not=\\emptyset$; otherwise, Player I wins.\n\nSome facts about the Banach-Mazur game:\n\n• A nonempty topological space $X$ is a Baire space if and only if Player I has no winning strategy in the Banach-Mazur game $\\textsf{BM}(X)$. \n\n• Let $X$ be a topological space where Player II has a winning strategy in the $\\textsf{BM}(X)$ and let $Y$ a Baire space then $X\\times Y$ is a Baire space. In other words II $\\uparrow \\textsf{BM}(X)$ implies $X$ productively Baire. \n\n• Every $(X,d)$ metric space without isolated points where Player II has a winning strategy in $\\textsf{BM}(X)$ contains a subspace homeomorphic to the Cantor set.\n\nWe say that a topological space $X$ is undetermined if the Banach-Mazur game is undetermined when is played in …",
+  "lean": "theorem main : ∀ B D : Set ℝ, Dense B → Undetermined B → IsMeagre D →\n    Dense (B ∪ D) ∧ Undetermined (B ∪ D)",
+  "solution": {
+    "problem_id": "mo-343726",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11071#proofs/mo-343726.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:30:46.216536+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:08Z"
+}

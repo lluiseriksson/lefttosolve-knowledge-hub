@@ -1,0 +1,37 @@
+{
+  "id": "mo-509066",
+  "title": "How to extend a sign-reversing involution on products of $n$-cycles that exits the conjugacy class?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509066",
+  "module": "OMAStatements.S_mo_509066",
+  "file": "statements/mo-509066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a combinatorial proof regarding the cycle structure of the product of two uniformly random $n$-cycles, $\\sigma, \\tau \\in \\mathcal{C}_n \\subset S_n$. Specifically, I am evaluating the coalescence probability that a specific subset of $k$ elements ends up in the same cycle of $\\pi = \\sigma\\tau$.\n\nTo explain a specific parity cancellation condition ($m \\not\\equiv n \\pmod 2$, where $m$ is the length of the distinguished cycle), I constructed a cycle-splitting surgery on the bicoloured chord diagrams of these permutations. The surgery acts on $\\tau$ by swapping two specific targets in the alternating walk, effectively defining a new permutation $\\tau' = \\tau \\circ (x \\ y)$.\n\nGeometrically, this works perfectly. It changes the length of the distinguished cycle in $\\sigma\\tau$ by exactly $\\pm 1$, giving the exact sign-reversing pairing needed to isolate the fixed points.\n\nHowever, I am running into a fundamental closure issue. Because $\\tau$ is a single $n$-cycle, both $x$ and $y$ necessarily belong to this same cycle. By the elementary transposition theorem, multiplying the $n$-cycle $\\tau$ by the transposition $(x \\ y)$ forces $\\tau'$ to split into exactly two …",
+  "lean": "theorem main : ∀ {n : ℕ} (r : Fin n) (pick : P n → CutPair n) (F : P n → ℤ),\n    (∀ (W : P n → ℤ) (τ : P n), fiber r pick W τ =\n      (if Long r τ then W τ else 0)) ∧\n    ∃ J : CutPair n → Finset (Fin n) → P n → P n,\n      (∀ e M, Function.Involutive (J e M)) ∧\n      (∀ e M τ, valid r pick τ e M → valid r pick (J e M τ) e M) ∧\n      (∀ e M τ, valid r pick τ e M → valid r pick (cut τ e) e M →\n        F (cut τ e) = -F τ → J e M τ = cut τ e) ∧\n      (∀ e M τ, J e M τ ≠ τ →\n        J e M τ = cut τ e ∧ weight F (J e M τ) M = -weight F τ M) ∧\n      (∀ τ, Long r τ → F (cut τ (pick τ)) = -F τ →\n        J (pick τ) ∅ τ = cut τ (pick τ))",
+  "solution": {
+    "problem_id": "mo-509066",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/10860#proofs/mo-509066.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:58:53.736434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:45Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-509371",
+  "title": "Injectivity of the map from prefixes of Coxeter elements to reflection subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509371",
+  "module": "OMAStatements.S_mo_509371",
+  "file": "statements/mo-509371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(W,S)$ be a Coxeter group and denote $T$ its set of reflections. Let $c$ a Coxeter element of $W$. The poset $$[1,c]_T = \\{x\\in W \\ \\vert \\ 1 \\leq_T x \\leq_T c\\}$$ of prefixes of $c$ for the absolute order $\\leq_T$ on $W$ appears in several contexts; it is a lattice when $W$ is finite, isomorphic to the noncrossing partition lattice when $W$ is the symmetric group. It is an important tool also in the study of (dual) Artin groups; it allows to build (quasi-)Garside structures on such groups in some cases, and was an important ingredient in Paolini and Salvetti's recent solution to the $K(\\pi, 1)$-conjecture for Artin groups of affine type.\n\nThe posets $[1,c]_T$ for general Coxeter groups remain quite mysterious. The lattice property fails in general but there seems to be no reasonable conjecture on for which $W$ and $c$ it should be a lattice.\n\nA property that appears to be useful when $W$ is finite is the following: let $x\\in [1,c]_T$ and let $P(x) = \\langle t\\in T \\ \\vert \\ t \\leq_T x \\rangle$. Then $P(x)$ is a parabolic subgroup of $W$, of rank $\\ell_T(x)$, in which $x$ is a Coxeter element. Moreover, the map from $[1,c]_T$ to reflection subgroups of $W$ (partially ordered …",
+  "lean": "theorem main : ∀ (B : Type) [Fintype B] (M : CoxeterMatrix B) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (c : W), IsCoxeterElement cs c →\n    Set.InjOn (P cs) (prefixes cs c)",
+  "solution": {
+    "problem_id": "mo-509371",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19810#proofs/mo-509371.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:12:07.148872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:11Z"
+}

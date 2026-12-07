@@ -1,0 +1,37 @@
+{
+  "id": "mo-125469",
+  "title": "When $R/(f)$ is regular?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/125469",
+  "module": "OMAStatements.S_mo_125469",
+  "file": "statements/mo-125469.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125469.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For R being a commutative regular excellent Noetherian ring of finite Krull dimension which conditions on $f\\in R$ can ensure that the ring $R/(f)$ is regular (so, I want a sufficient condition)? I do not want to look at all points of $R$.\n\nUpd1. My $R$ is the inductive limit of a system of inclusions of regular Noetherian rings $R_i$ of finite Krull dimension. So, I want a 'finite number of conditions' on $f$ since I would like to check them for $R_i$. \n\nUpd2. Since I am interested in algebras over fields, it seems that regularity can be characterized in terms of Andre-Quillen homology. Yet my algebras are not of finite type; are there any 'finite' substitute for these homology groups that ensure regularity (I do not need a necessary and sufficient criterion).",
+  "lean": "theorem main :\n    ∀ {K : Type u} {R : Type v} [CommRing K] [CommRing R]\n      [Algebra K R] [IsRegularRing R],\n    (∀ (D : Derivation K R R) (f a b : R), a * f + b * D f = 1 →\n      IsRegularRing (R ⧸ Ideal.span ({f} : Set R))) ∧\n    (∀ (S : Subalgebra K R) [IsRegularRing S]\n      (D : Derivation K R R) (D₀ : Derivation K S S),\n      (∀ x : S, (D₀ x : R) = D (x : R)) →\n      ∀ (f a b : S), a * f + b * D₀ f = 1 →\n        IsRegularRing (S ⧸ Ideal.span ({f} : Set S)) ∧\n        IsRegularRing (R ⧸ Ideal.span ({(f : R)} : Set R)))",
+  "solution": {
+    "problem_id": "mo-125469",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213956",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:59:17.22962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:50Z"
+}

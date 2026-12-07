@@ -1,0 +1,36 @@
+{
+  "id": "mo-338009",
+  "title": "Intersection of Levi subgroups via intersection of their Weyl groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338009",
+  "module": "OMAStatements.S_mo_338009",
+  "file": "statements/mo-338009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected reductive group over $\\mathbb{C}$. We fix a maximal torus $T \\subset G$. Let $M,L \\subset G$ be its Levi subgroups containing $T$ (note that we do note assume that $M,L$ are standard with respect to the same Borel subgroup). Let $\\Delta$ be the set of roots of $(G,T)$ and $W$ is the corresponding Weyl group. Let $\\Delta_M,\\Delta_L\\subset \\Delta$ be the roots of $M,L$ respectively, $W_M,W_L\\subset W$ are their Weyl groups. Assume that $\\Delta_M\\cap \\Delta_L=\\varnothing$, does this imply that $W_M\\cap W_L=\\{1\\}$?",
+  "lean": "theorem main :\n    ∀ {ι X₁ X₂ : Type} [Finite ι]\n      [AddCommGroup X₁] [AddCommGroup X₂]\n      [Module.Finite ℤ X₁] [Module.Finite ℤ X₂]\n      (P : RootDatum ι X₁ X₂) [P.IsReduced]\n      (Δ_M Δ_L : Set ι),\n      IsLeviRootSubset P Δ_M →\n      IsLeviRootSubset P Δ_L →\n      Δ_M ∩ Δ_L = ∅ →\n      rootWeylSubgroup P Δ_M ⊓ rootWeylSubgroup P Δ_L = ⊥",
+  "solution": {
+    "problem_id": "mo-338009",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136057",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:18.449069+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-425532",
+  "title": "Is there a natural logic in which equality has this weird behavior?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/425532",
+  "module": "OMAStatements.S_mo_425532",
+  "file": "statements/mo-425532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Below, by \"logic\" I mean \"regular logic without equality;\" see Badia/Caicedo/Noguera, Maximality of logic without identity.\n\nGiven a logic $\\mathcal{L}$, a structure $\\mathfrak{M}$, and an equivalence relation $E$ on $\\mathfrak{M}$, say that $E$ is $\\mathcal{L}$-equality-like iff for every $\\mathcal{L}$-formula $\\varphi(\\overline{x})$ with parameters from $\\mathfrak{M}$ and every pair of appropriate-length tuples of elements $\\overline{a},\\overline{b}$ of $\\mathfrak{M}$ with $a_iEb_i$ for each $i$, we have $\\varphi(\\overline{a})^\\mathfrak{M}\\iff\\varphi(\\overline{b})^\\mathfrak{M}$. Basically, $E$ is $\\mathcal{L}$-equality-like iff it satisfies the substitution principle for $\\mathcal{L}$-formulas with parameters.\n\nNow an $\\mathcal{L}$-equality-like relation is automatically a congruence, so we can consider quotients of structures by $\\mathcal{L}$-equality-like relations. Say that a logic $\\mathcal{L}$ is simple-for-equality iff $$(\\mathfrak{M}, E)\\equiv_\\mathcal{L}(\\mathfrak{M}/E,=)$$ for every structure $\\mathfrak{M}$ and every $\\mathcal{L}$-equality-like $E$ on $\\mathfrak{M}$. Intuitively, $\\mathcal{L}$ is simple-for-equality if the entire behavior of equality, as far as …",
+  "lean": "theorem main :\n    RegularWithoutEquality (hartigLogic.{u, v}) ∧\n    ¬ SimpleForEquality (hartigLogic.{0, 0}) ∧\n    ¬ SimpleForEqualityOnCongruences (hartigLogic.{0, 0}) ∧\n    (∃ (L : Vocabulary.{0}) (A : Model L (Bool × Bool)) (E : Setoid (Bool × Bool)),\n      EqualityLike hartigLogic A E ∧ ¬ AdmitsQuotient A E) ∧\n    (∀ {L : Vocabulary.{v}} {M : Type u} (A : Model L M) (E : Setoid M),\n      AdmitsQuotient A E ↔ Congruence A E) ∧\n    ∀ Λ : Logic.{u, v, w}, RegularWithoutEquality Λ →\n      (∀ {L M}, L.IsRelational →\n        ∀ (A : Model L M) (E : Setoid M), EqualityLike Λ A E → Congruence A E) ∧\n      (WeakIsomorphismProperty Λ →\n        SimpleForEquality Λ ∧ SimpleForEqualityOnCongruences Λ) ∧\n      (FiniteWeakDependence Λ →\n        SimpleForEquality Λ ∧ SimpleForEqualityOnCongruences Λ)",
+  "solution": {
+    "problem_id": "mo-425532",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213962",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:59:22.350788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:49Z"
+}

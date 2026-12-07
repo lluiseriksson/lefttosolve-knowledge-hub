@@ -1,0 +1,37 @@
+{
+  "id": "mo-310647",
+  "title": "The completeness of spaces of continuous functions with the compact-open topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/310647",
+  "module": "OMAStatements.S_mo_310647",
+  "file": "statements/mo-310647.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Tychonoff space $X$ let $C_k(X)$ denote the space of continuous real-valued functions on $X$, endowed with the compact-open topology.\n\n Problem. Is the space $C_k(X)$ Polish if it is Polishable in the sense that it admits a stronger Polish group topology?\n\nRemark. It is known that $C_k(X)$ is Polish if and only if $X$ is a submetrizable hemicompact $k$-space. On the other hand, a Tychonoff space $X$ is submetrizable and hemicompact if $C_k(X)$ is Polishable.",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [T35Space X],\n      ((∃ τ : TopologicalSpace C(X, ℝ),\n        (τ ≤ ContinuousMap.compactOpen) ∧\n          @IsTopologicalAddGroup C(X, ℝ) τ inferInstance ∧\n          @PolishSpace C(X, ℝ) τ) →\n        PolishSpace C(X, ℝ))",
+  "solution": {
+    "problem_id": "mo-310647",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213986",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:59:17.583716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:41Z"
+}

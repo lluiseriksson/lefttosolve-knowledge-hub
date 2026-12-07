@@ -1,0 +1,36 @@
+{
+  "id": "mo-237441",
+  "title": "Ordered cross ratios for the uniform matroid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237441",
+  "module": "OMAStatements.S_mo_237441",
+  "file": "statements/mo-237441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "At the moment I am studying a proof by Gel'fand, Rybnikov and Stone (Theorem 4 in the paper \"Projective Orientations of Matroids\"). To be more precise, I am try ing to describe a new presentation by generators and relations for the inner Tutte groups of a matroid.\n\nI find a result. However, it would be nice to compute some examples in the uniform case. Here is my problem.\n\nLet $U_{d}(m)$ be the uniform matroid of rank $d$ with ground set $E$ of $m$ elements and let us write $\\mathfrak{C}$ for its set of circuits. Let us fix an arbitrary enumeration $\\{C_{d}\\}_{d\\in D}$ for $\\mathfrak{C}$ and a total order $<$ on $D$.\n\nLet us consider the set $\\mathbb{W}$ of symbols\n$[C_{i_{1}}C_{i_{2}}|C_{i_{3}}C_{i_{4}}]$ where $C_{i_{h}}\\in\\mathfrak{C}$\nfor $1\\leq h \\leq 4$ with the extra conditions:\n\n• $|C_{i_{1}}\\cup C_{i_{2}}\\cup C_{i_{3}}\\cup C_{i_{4}}|=d+2$\n\n• $i_{1}\\neq i_{3}$ and $i_{1}\\neq i_{4}$ and\n$i_{2}\\neq i_{3}$ and $i_{2}\\neq i_{4}$\n\nIn a similar way, let us write $\\mathcal{W}$ for the set of symbols\n$(C_{j_{1}}C_{j_{2}}|C_{j_{3}}C_{j_{4}})$ where $C_{j_{k}}\\in\\mathfrak{C}$\nfor $1\\leq k \\leq 4$ with the extra conditions:\n\n• $|C_{j_{1}}\\cup C_{j_{2}}\\cup C_{j_{3}}\\cup …",
+  "lean": "theorem main : ∀ (m d : ℕ), d ≤ m → ∀ key : Finset (Fin m) → ℕ,\n    Function.Injective key →\n    Nat.card (SquareSymbols m d) = m.choose (d+2) *\n      (2*(d+2).choose 2 + 12*(d+2).choose 3 + 24*(d+2).choose 4) ∧\n    Nat.card (RoundSymbols m d key) = m.choose (d+2) *\n      (2*(d+2).choose 3 + 3*(d+2).choose 4)",
+  "solution": {
+    "problem_id": "mo-237441",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208944",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:24.729052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:23Z"
+}

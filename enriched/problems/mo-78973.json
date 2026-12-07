@@ -1,0 +1,36 @@
+{
+  "id": "mo-78973",
+  "title": "$f$-vector of graph connectivity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/78973",
+  "module": "OMAStatements.S_mo_78973",
+  "file": "statements/mo-78973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a connected graph $G$, let $N_i$ be the number of connected subgraphs of size $i$. The vector $\\langle N_0, N_1, \\dots \\rangle$ is also known as the $f$-vector for the graph.\n\nAs a superset of a connected subgraph is also connected, the Kruskal-Katona bounds apply to $f$-vector, giving lower bounds for $N_i$ of the form\n$$\nN_i \\geq \\binom{m_j}{i} + \\binom{m_{j-1}}{i-1} + \\dots +\n$$\nwhere, for some $j > i$, we have that $m_j, \\dots$ is the $j$-canonical representation of $N_j$.\n\nFor graph connectivity the Kruskal-Katona are known not to be tight. Stanley discusses stronger bounds for $N_i$ due its shellability. However, these bounds are defined in terms of the $h$-vector, which is related to the $f$-vector.\n\nIs there any way to translate these bounds into bounds on the $f$-vector itself? Basically, I would like a tight lower bound on $N_i$, given $N_j$ for $j > i$.\n\nThanks!",
+  "lean": "theorem main : (SimpleGraph.pathGraph 3).Connected ∧\n    ((SimpleGraph.pathGraph 3).singletonSubgraph 0).Connected ∧\n    ¬ ((SimpleGraph.pathGraph 3).induce ({0, 2} : Set (Fin 3))).Preconnected",
+  "solution": {
+    "problem_id": "mo-78973",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98194",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:25:22.153578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:13:18Z"
+}
