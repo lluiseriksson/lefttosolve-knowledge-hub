@@ -1,0 +1,36 @@
+{
+  "id": "mo-255240",
+  "title": "Dependence of optimization problem on the linear constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255240",
+  "module": "OMAStatements.S_mo_255240",
+  "file": "statements/mo-255240.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I=\\{x_1,\\cdots, x_n\\}\\subset \\mathbb R$ be fixed. Given two probability distributions $\\alpha=(\\alpha_i)_{1\\le i\\le n}$ and $\\beta=(\\beta_i)_{1\\le i\\le n}$ on $I$, and a matrix $c=(c_{i,j})_{1\\le i\\le n, 1\\le j\\le n}$, consdier the optimization problem:\n\n\\begin{eqnarray}\n&&P(\\alpha,\\beta)~~:=~~\\sup_{p=(p_{i,j})_{1\\le i\\le n, 1\\le j\\le n}\\in\\mathcal M(\\alpha,\\beta)}~\\sum_{i=1}^n\\sum_{j=1}^n p_{i,j}c_{i,j}, \\\\\n\\end{eqnarray}\nwhere $\\mathcal M(\\alpha,\\beta)$ contains all $p=(p_{i,j})_{1\\le i\\le n, 1\\le j\\le n}$ s.t.\n\\begin{eqnarray}\n&&\\sum_{j=1}^np_{i,j}~=~\\alpha_i,~ \\forall 1\\le i\\le n;~~~~~\\sum_{i=1}^np_{i,j}~=~\\beta_j,~ \\forall 1\\le j\\le n; \\\\\n&&p_{i,j}~\\ge~0,~ \\forall 1\\le i\\le n, 1\\le j\\le n;~~~~~ \\sum_{j=1}^np_{i,j}x_j~=~\\alpha_ix_i,~ \\forall 1\\le i\\le n.\n\\end{eqnarray}\nIndeed, this is an optimal transport problem under additional constraints. Could we find some continuous function $f:\\mathbb R^n\\times \\mathbb R^n\\longrightarrow \\mathbb R_+$ with $f(0,0)=0$ s.t.\n$$\\big|P(\\alpha,\\beta)-P(\\alpha',\\beta')\\big|\\le f\\big(\\alpha-\\alpha', \\beta-\\beta'\\big) \\mbox{ for all } (\\alpha,\\beta),~ (\\alpha',\\beta') \\mbox{ s.t.}$$\n$\\mathcal M(\\alpha,\\beta)\\neq \\emptyset$ and $\\mathcal …",
+  "lean": "theorem main : ∀ (n : ℕ) (x : Fin n → ℝ) (c : Fin n → Fin n → ℝ), Function.Injective x →\n    ∃ f : (Fin n → ℝ) × (Fin n → ℝ) → ℝ, Continuous f ∧ (∀ z, 0 ≤ f z) ∧ f (0, 0) = 0 ∧\n      ∀ α β α' β' : Fin n → ℝ, IsProb α → IsProb β → IsProb α' → IsProb β' →\n        (M x α β).Nonempty → (M x α' β').Nonempty →\n        |P x c α β - P x c α' β'| ≤ f (α - α', β - β')",
+  "solution": {
+    "problem_id": "mo-255240",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:00Z"
+}

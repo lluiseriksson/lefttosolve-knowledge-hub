@@ -1,0 +1,37 @@
+{
+  "id": "mo-70255",
+  "title": "A question about a blue fan and a red fan and their common refinement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/70255",
+  "module": "OMAStatements.S_mo_70255",
+  "file": "statements/mo-70255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the following conjecture true?\n\nConjecture: Let $M_1$ be a red map and let $M_2$ be a blue map drawn in general position on $S^n$, and let $M$ be their common refinement. There is a vertex $w$ of $M$, a blue vertex $v$ of $M_1$, a red vertex $u$ of $M_2$ and two faces $F,G$ of $M$ such that 1) $v,w \\in F$ , 2) $u,w \\in G$, and 3) $\\dim F +\\dim G =n$.\n\nA simple (but perhaps not the most general) setting in which to ask this question is with regard to the red and blue maps coming from red and blue polyhedral fans associated to red and blue convex polytopes. The common refinement will be the fan obtained by taking all intersections of cones, one from the first fan and one from the second.\n\nMotivation\n\nFor $n=2$ was proved by Paco Santos,Tamon Stephen and Hugh Thomas. They gave two proofs.\nOne is based on an Euler characteristic argument, and the other applies a connectivity argument. Here is a link to the paper.\n\nA positive answer to the conjecture in all dimensions will imply an upper bound of the form $nd$ to diameters of graphs of simple $d$-dimensional polytopes with $n$ facets. (Proving the conjecture for the simple case mentioned above would suffice.) This will be great as …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (red blue : Finset (Point (n + 1))),\n      affineSpan ℝ (red : Set (Point (n + 1))) = ⊤ →\n      affineSpan ℝ (blue : Set (Point (n + 1))) = ⊤ →\n      let R := normalFan red\n      let B := normalFan blue\n      let M := commonRefinement R B\n      InGeneralPosition R B →\n      ∃ (u v w F G : Set (Functional (n + 1))),\n        u ∈ R ∧ coneDim u = 1 ∧ v ∈ B ∧ coneDim v = 1 ∧ w ∈ M ∧ coneDim w = 1 ∧\n        F ∈ M ∧ G ∈ M ∧ u ⊆ F ∧ w ⊆ F ∧ v ⊆ G ∧ w ⊆ G ∧\n        coneDim F + coneDim G = n + 2",
+  "solution": {
+    "problem_id": "mo-70255",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:31:14.097829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:48Z"
+}

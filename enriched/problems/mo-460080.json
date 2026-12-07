@@ -1,0 +1,36 @@
+{
+  "id": "mo-460080",
+  "title": "Algebraic properties of Witt vectors $W(K^{\\flat\\circ})$, $K$ a characteristic 0 perfectoid field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460080",
+  "module": "OMAStatements.S_mo_460080",
+  "file": "statements/mo-460080.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460080.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be as in the title with tilt $K^\\flat$. $W = W(K^{\\circ\\flat})$ satisfies a universal property: it is the unique $p$-adically complete $p$-torsion free $\\mathbb{Z}_p$-algebra $A$ with $A / pA \\cong K^{\\circ\\flat}$. It comes equipped with a surjective morphism $\\theta: W \\to K^\\circ$ which mod $p$ induces the morphism $K^{\\circ\\flat} \\to K^{\\circ} / (p)$. See Bhatt, Lectures on Perfectoid Spaces, section 6.1.\n\nWhat can we say about algebraic properties of $W$ beyond what is in Bhatt? I’m particularly wondering if there is a classification of its ideals (either prime ideals or ideals in general). One observation is that for any other untilt $K’$ of $K^\\flat$ we obtain an analogous morphism $\\theta’: W \\to (K’)^\\circ$. Can we intrinsically characterize the prime ideals corresponding to such morphisms $\\theta’$? I am wondering if the primes of $W$ can “parametrize” untilts of $K^\\flat$ in any useful sense (I know the Fargues-Fontaine curve plays a role in parametrizing untilts, though I am unsure if that’s related). I am also curious about the ideal structure of the 2-truncated Witt vectors $W_2(K^{\\circ\\flat})$ if that is easier (again, not necessarily just prime ideals). …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (∀ (R : Type*) [CommRing R] [IsDomain R] [ValuationRing R]\n      [CharP R p] [PerfectRing R p], Classifies p R) ∧\n    (∀ (F : Type*) [Field F] [CharP F p] [PerfectRing F p]\n      (Γ : Type*) [LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ),\n      Classifies p v.valuationSubring)",
+  "solution": {
+    "problem_id": "mo-460080",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216157",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:36.055836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:16Z"
+}

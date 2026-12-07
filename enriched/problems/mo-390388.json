@@ -1,0 +1,57 @@
+{
+  "id": "mo-390388",
+  "title": "Is the arithmetic-geometric mean of 1 and 2 rational?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390388",
+  "module": "OMAStatements.S_mo_390388",
+  "file": "statements/mo-390388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is easy to show that, for two fixed real numbers $\\alpha, \\beta > 0$, the sequences given by $a_ 1 = \\frac{\\alpha + \\beta }{2}$, $ g_1 = \\sqrt{\\alpha\\beta}$, and $a_{n+1} = \\frac{a_n + g_n}{2}$, $g_{n+1} = \\sqrt{a_ng_n}$ are both convergent and that $\\lim_{n \\rightarrow \\infty} a_n = \\lim_{n \\rightarrow \\infty} g_n$. Let's call this limit $\\operatorname{agm}(\\alpha, \\beta)$. I am convinced that the number $\\operatorname{agm}(1,2)$ is irrational, but I don't know how to prove it.",
+  "lean": "theorem main : ∃ L : ℝ, Filter.Tendsto (fun n => (agmPair n).1) Filter.atTop (nhds L) ∧\n    Filter.Tendsto (fun n => (agmPair n).2) Filter.atTop (nhds L) ∧ Irrational L",
+  "solution": {
+    "problem_id": "mo-390388",
+    "handle": "AndrewG179",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119770#closed",
+    "points": 4,
+    "contributors": [
+      "apullin",
+      "kent234535"
+    ],
+    "created_at": "2026-12-07T07:39:52.778831+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-390388.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "let J (a b : ℝ) := (∫ t in (0 : ℝ)..π / 2,\n    (√(b^2 + (a^2-b^2) * cos t ^ 2))⁻¹) / (π / 2)\n  ∀ a b : ℝ, 0 < b → b ≤ a → J a b = J ((a+b)/2) (√(a*b))"
+    },
+    {
+      "id": "mo-390388.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "Irrational ((∫ t in (0 : ℝ)..π / 2, (√(1 + 3 * cos t ^ 2))⁻¹) / (π / 2))"
+    }
+  ],
+  "enriched_utc": "2026-12-07T12:47:55Z"
+}

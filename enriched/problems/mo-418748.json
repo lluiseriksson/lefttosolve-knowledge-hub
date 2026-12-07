@@ -1,0 +1,36 @@
+{
+  "id": "mo-418748",
+  "title": "Hölder inequality inside trace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/418748",
+  "module": "OMAStatements.S_mo_418748",
+  "file": "statements/mo-418748.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418748.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\tr{tr}$Suppose we have positive semidefinite matrices $A_1, \\dotsc, A_n$ and $B_1, \\dotsc, B_n$ of the same dimension. Do we have a Hölder inequality for the trace of the following form:\n$$\\tr\\Big(\\sum\\limits_{j=1}^n A_j B_j\\Big) \\leq \\tr\\Big[\\Big(\\sum\\limits_{j=1}^n A_j^p\\Big)^{\\frac{1}{p}} \\Big(\\sum\\limits_{j=1}^n B_j^q\\Big)^{\\frac{1}{q}}\\Big]$$\n\nfor $1 = \\frac{1}{p} + \\frac{1}{q}$? What if $p = q = 2$?",
+  "lean": "theorem main :\n    ∀ (d n : ℕ) (p q : ℝ), 1 < p → 1 < q → 1 / p + 1 / q = 1 →\n      ∀ (A B : Fin n → Matrix (Fin d) (Fin d) ℂ),\n        (∀ j, (A j).PosSemidef) → (∀ j, (B j).PosSemidef) →\n        Matrix.trace (∑ j, A j * B j) ≤\n          Matrix.trace (CFC.rpow (∑ j, CFC.rpow (A j) p) (1 / p) *\n                        CFC.rpow (∑ j, CFC.rpow (B j) q) (1 / q))",
+  "solution": {
+    "problem_id": "mo-418748",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19231#proofs/mo-418748.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:07.32904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:06Z"
+}

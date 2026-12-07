@@ -1,0 +1,36 @@
+{
+  "id": "mo-304566",
+  "title": "Is the ito integral $\\int_0^t \\operatorname{sign}(W_s)\\mathrm{d}W_s$ a Brownian motion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304566",
+  "module": "OMAStatements.S_mo_304566",
+  "file": "statements/mo-304566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the ito integral of the sign of the Brownian motion $W_s$ from $0$ to $t$:\n$$\\int_0^t \\operatorname{sign}(W_s)\\,dW_s$$\nThis appears for instance in the Tanaka formula. I think this is a Brownian motion, by Levy's characterization, since this is a continuous Martingale, according to the theory of stochastic integration, whose quadratic variation is $t$. However, I don't quite understand it intuitively.\n\nFor instance, it seems that the above ito integral is always positive, at least bounded form below. Say, $W_s$ stays positive, then the above ito integral is $W_t$, which is positive, since the sign of $W_s$ is 1. If $W_s$ stays negative, then the ito integral is $|W_s|$, which is also positive, since the sign of $W_s$ is $-1$. So it seems the above ito integral is positive or bounded from below. In fact, the above ito integral appears in the semi-Martingale representation of $|W_t|$, which is given by Tanaka formula:\n$$|W_t|=\\int_0^t \\operatorname{sign}(W_s)\\,dW_s +L_t$$\nwhere $L_t$ is the Brownian local time.\n\nSo, my question is how can the ito integral be a Brownian motion, if it seems that the integral is positive. Maybe, my intuition has something wrong. Can someone …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (W : ℝ≥0 → Ω → ℝ), IsBrownianReal W P →\n      ∃ X : ℝ≥0 → Ω → ℝ, IsSignItoIntegral P W X ∧ IsBrownianReal X P",
+  "solution": {
+    "problem_id": "mo-304566",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-304566.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:09.893635+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:34Z"
+}

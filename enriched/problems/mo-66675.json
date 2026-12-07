@@ -1,0 +1,37 @@
+{
+  "id": "mo-66675",
+  "title": "Are these notions of group object with weak inverses equivalent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/66675",
+  "module": "OMAStatements.S_mo_66675",
+  "file": "statements/mo-66675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to The definition of a group object is wrong?. The basic setup is as follows. Let $C$ be a category with finite products, $S : C \\to D$ a product-preserving faithful functor, and $G \\in C$ be a monoid object. It sometimes happens that $G$ has inverses in the sense that there exists a morphism $S(i) : S(G) \\to S(G)$ making $S(G)$ a group object in $D$, but that this morphism does not lift to a morphism in $C$.\n\nExample: A Poisson-Lie group with nontrivial Poisson bracket is not a group object in the category of Poisson manifolds $C$. However, it is a group object in the category $D$ of smooth manifolds; the inverse map negates the Poisson bracket, so does not lift to a Poisson map. (Not an example; see the comments.)\n\nIn the above question, Ryan Reich suggested two suitably weak notions of group object (in which the inverse is required to be a morphism) which allow the above example. Here they are, with ad hoc names for the sake of discussion.\n\nA $D$-virtual group object in $C$ is a monoid object $G \\in C$ together with a morphism $S(i) : S(G) \\to S(G)$ such that $S(G)$ is a group object in $D$ with $S(i)$ as the inverse.\n\nLet $F : C \\to C$ be a functor such …",
+  "lean": "theorem main :\n    ¬ ∀ (C D : Type 1) [LargeCategory C] [CartesianMonoidalCategory C]\n        [LargeCategory D] [CartesianMonoidalCategory D]\n        (S : C ⥤ D) [S.Faithful] [PreservesFiniteProducts S]\n        (G : C) [MonObj G],\n      IsDVirtualGroupObject S G →\n        ∃ (F : C ⥤ C) (α : F ⋙ S ≅ S), IsFDVirtualGroupObject S F α G",
+  "solution": {
+    "problem_id": "mo-66675",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219680",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:41:37.977397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:42Z"
+}

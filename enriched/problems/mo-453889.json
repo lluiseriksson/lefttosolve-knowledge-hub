@@ -1,0 +1,37 @@
+{
+  "id": "mo-453889",
+  "title": "Eigenfunctions of the integral kernel $1/(x^2 + x'^2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/453889",
+  "module": "OMAStatements.S_mo_453889",
+  "file": "statements/mo-453889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question seems elementary, yet I could not find the solution after working on and searching for several days...\nI'd like to find the eigenfunctions of a simple integral kernel:\n\\begin{equation}\n\\lambda f_\\lambda(x) = \\frac{1}{2\\pi}\\int_0^\\infty \\frac{d x'}{x^2 +x'^2} f_\\lambda(x')\n\\end{equation}\nThere is an obvious scaling property\n\\begin{equation}\nf_{\\lambda'}(x)=f_\\lambda(x \\lambda/\\lambda'),\n\\end{equation}\nso it suffices to find an eigenfunction at a certain $\\lambda$.\n\nIt looks like the theory of complex functions may be of help here, and $f(x)$ can be analytically continued to the half-plane $\\operatorname{Re} z >0$, from the line $\\operatorname{Im}z =0$, $\\operatorname{Re}z >0$. One can thus derive an equation relating the values of $f(z)$ at this line and the line $\\operatorname{Im}(z)=0$,\n\\begin{equation}\n\\lambda \\left(f(-i x+ \\delta) - f(i x + \\delta) \\right) = \\frac{i}{2 x} f(x);\n\\end{equation}\n$x>0$, $\\delta>0, \\delta \\to 0$. However, I am not able to guess the solution of this equation.\n\nWith some sweat, I can find asymptotic approximations at $x \\to 0$ and $x \\to \\infty$ but I'd like the whole function... Come on, that must be a well-known one :)\n\nUpdate:\n\nJust to …",
+  "lean": "theorem main :\n    ∀ lam : ℝ, 0 < lam →\n      ∃ f : ℝ → ℝ,\n        ContinuousOn f (Ioi 0) ∧ IntegrableOn f (Ioi 0) ∧\n        (∃ x > 0, f x ≠ 0) ∧\n        ∀ x > 0, lam * f x =\n          (2 * Real.pi)⁻¹ * ∫ y in Ioi (0 : ℝ), f y / (x ^ 2 + y ^ 2)",
+  "solution": {
+    "problem_id": "mo-453889",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219638",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:41:43.943478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:28Z"
+}

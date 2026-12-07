@@ -1,0 +1,37 @@
+{
+  "id": "mo-511211",
+  "title": "Monotonicity of a real-axis pseudospectral barrier for tridiagonal Toeplitz matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511211",
+  "module": "OMAStatements.S_mo_511211",
+  "file": "statements/mo-511211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0<a<1$, and let\n\n$$\nA_n(a)=\\operatorname{tridiag}(a,0,1)\\in \\mathbb R^{n\\times n},\n$$\n\nthat is,\n\n$$\nA_n(a)=\n\\begin{pmatrix}\n0&1\\\\\na&0&1\\\\\n&\\ddots&\\ddots&\\ddots\\\\\n&&a&0&1\\\\\n&&&a&0\n\\end{pmatrix}.\n$$\n\nFor real $x$, define\n\n$$\ns_n(x)=s_{\\min}(xI_n-A_n(a)),\n$$\n\nwhere $s_{\\min}$ denotes the smallest singular value in the Euclidean norm.\n\nThe eigenvalues of $A_n(a)$ are\n\n$$\n\\mu_k^{(n)}\n=\n2\\sqrt a\\cos\\frac{k\\pi}{n+1},\n\\qquad k=1,\\dots,n,\n$$\n\nordered as\n\n$$\n\\mu_1^{(n)}>\\mu_2^{(n)}>\\cdots>\\mu_n^{(n)}.\n$$\n\nDefine the real-axis barrier\n\n$$\n\\eta_n(a)\n=\n\\max_{1\\le k\\le n-1}\n\\max_{x\\in[\\mu_{k+1}^{(n)},\\mu_k^{(n)}]}\ns_{\\min}(xI_n-A_n(a)).\n$$\n\nQuestion. Is it true that\n\n$$\n\\eta_{n+1}(a)\\le \\eta_n(a),\n\\qquad 0<a<1,\\quad n\\ge2?\n$$\n\nI would be interested in any of the following:\n\n• a proof;\n\n• a counterexample;\n\n• a reference to a known finite-section Toeplitz, pseudospectral, or singular-value comparison theorem implying this inequality.\n\nSome comments:\n\n• The matrix $A_n(a)$ is diagonally similar to the symmetric tridiagonal matrix with off-diagonal entries $\\sqrt a$. However, the similarity is non-unitary, so ordinary Hermitian interlacing does not directly …",
+  "lean": "theorem main :\n    ∀ a : ℝ, 0 < a → a < 1 → ∀ n : ℕ, 2 ≤ n → η (n + 1) a ≤ η n a",
+  "solution": {
+    "problem_id": "mo-511211",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219629",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:41:43.964447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:22Z"
+}

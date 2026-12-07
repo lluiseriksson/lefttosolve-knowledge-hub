@@ -1,0 +1,36 @@
+{
+  "id": "mo-437410",
+  "title": "Pohozaev identity for linear equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437410",
+  "module": "OMAStatements.S_mo_437410",
+  "file": "statements/mo-437410.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $-\\Delta u =0$, the Pohozaev identity on say $B_1$ says\n$$ \\int_{S_1} |u_T|^2 \\,d\\sigma = \\int_{S_1} |u_N|^2 \\,d\\sigma + (n-2) \\int_{B_1} |\\nabla u|^2 \\ dx$$\nHere $u_T$ are the tangential derivative and $u_N$ is the normal derivative.\n\nI am trying to see what is the analogue for solutions of $-\\operatorname{div} A(x)\\nabla u=0$ where $A(x)$ is symmetric and uniformly elliptic with $\\lambda \\leq A(x) \\leq \\Lambda$ (in terms of quadratic forms) and smooth (say $C^{\\infty}$) so that weak solutions are also smooth.\n\nHow does one go about proving a Pohozaev identity in this setting?\n\nI am more specifically looking for the identity using $\\langle x,A(x)\\nabla u\\rangle$ as a test function. Rather, any other test function is also okay provided all the resulting terms have a specific sign.\n\nFurther assumptions: Suppose that all derivatives of $A(x)$ are also uniformly elliptic with some ellipticity constants (in some sense, one can consider the mollification of $A$ as the matrix), then can one get an identity where each of the terms comes with a definite sign?\n\nClearly, there must be some terms which contain derivatives of $A$ and higher derivatives of $u$, but as long as they are in …",
+  "lean": "theorem main :\n    ∀ {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype ι]\n    [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]\n    [Nontrivial E] [CompleteSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]\n    (basis : OrthonormalBasis ι ℝ E) (A : E → E →L[ℝ] E)\n    (hA : ContDiff ℝ 1 A) (lower upper : ℝ) (hlower : 0 < lower)\n    (hAs : ∀ x ∈ closedBall (0 : E) 1, ∀ v w, ⟪A x v, w⟫_ℝ = ⟪v, A x w⟫_ℝ)\n    (hEll : ∀ x ∈ closedBall (0 : E) 1, ∀ v : E,\n      lower * ‖v‖ ^ 2 ≤ ⟪v, A x v⟫_ℝ ∧ ⟪v, A x v⟫_ℝ ≤ upper * ‖v‖ ^ 2),\n    ∃ K : ℝ, 0 ≤ K ∧ ∀ (u : E → ℝ), ContDiff ℝ 2 u →\n      (∀ x ∈ closedBall (0 : E) 1, divergence basis (fun z => A z (gradient u z)) x = 0) →\n      let p := gradient u\n      let B := closedBall (0 : E) 1\n      let S := sphere (0 : E) 1\n      let e : E → ℝ := fun x => ⟪p x, A x (p x)⟫_ℝ\n      let b : S → ℝ := fun θ => ⟪(θ : E), A θ (p θ)⟫_ℝ\n      let T : S → ℝ := fun θ => tangentialEnergy (A θ) θ (tangent (θ : E) (p θ))\n      let q := bulk basis A p\n      (∀ x ∈ B, flux A p x = e x • A x x - (2 * ⟪x, A x (p x)⟫_ℝ) • A x (p x) ∧\n        divergence basis (flux A p) x = q x) ∧\n      (∀ θ : S, lower ^ 2 * ‖tangent (θ : E) (p θ)‖ ^ 2 ≤ T θ ∧\n        T θ ≤ upper ^ 2 * ‖tangent (θ : E) (p θ)‖ ^ 2) ∧\n      (∀ x ∈ B, 0 ≤ e x ∧ 0 ≤ q x + K * e x) ∧\n      ((∫ θ, T θ ∂μ.toSphere) = (∫ θ, b θ ^ 2 ∂μ.toSphere) + ∫ x in B, q x ∂μ) ∧\n      ((∫ θ, T θ ∂μ.toSphere) + K * (∫ x in B, e x ∂μ) =\n        (∫ θ, b θ ^ 2 ∂μ.toSphere) + ∫ x in B, (q x + K * e x) ∂μ)",
+  "solution": {
+    "problem_id": "mo-437410",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216193",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:51.081779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:02Z"
+}

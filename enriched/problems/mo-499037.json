@@ -1,0 +1,36 @@
+{
+  "id": "mo-499037",
+  "title": "Probability mass control of branching processes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499037",
+  "module": "OMAStatements.S_mo_499037",
+  "file": "statements/mo-499037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in any knowledge on this question:\n\nThe process starts with a single particle at time $0$, then after a random time of distribution $G$ which has a density on $(0, \\infty)$ it gives birth to a random number of children of distribution $L$ which independently behaves the same way. Then $Z(t)$ is the number of particles that were born before $t$ (the particles do not die).\n\nMy question is, if we have a sequence $Z_n(t)$ of such processes, of distributions $G_n = G$ and $L_n$, then if we suppose that $$\\limsup_{n \\rightarrow \\infty} \\big(\\mathbb{P}(L_n > j) \\big) \\underset{j \\rightarrow \\infty}{\\longrightarrow} 0$$\ndo we have for every fixed $T > 0$, $$\\limsup_{n \\rightarrow \\infty} \\big(\\mathbb{P}(Z_n(T) > j) \\big) \\underset{j \\rightarrow \\infty}{\\longrightarrow} 0$$\n\n(I am interested in this condition $ \\displaystyle \\limsup_{n \\rightarrow \\infty} \\big(\\mathbb{P}(Z_n(T) > j) \\big) \\underset{j \\rightarrow \\infty}{\\longrightarrow} 0$ because it states that no probability mass is escaping at infinity when $n \\rightarrow \\infty$).\n\nI am aware that a stronger condition such as $\\displaystyle \\sup_{n \\ge 1} \\mathbb{E}(L_n) < \\infty$ would be sufficient, but I wish to work …",
+  "lean": "theorem main :\n    ∀ (G : Measure ℝ) [IsProbabilityMeasure G],\n      HasDensityOnPos G →\n      ∀ (L : ℕ → PMF ℕ),\n        Filter.Tendsto\n          (fun j : ℕ => Filter.limsup (fun n : ℕ => tailProbL (L n) j) Filter.atTop)\n          Filter.atTop (nhds 0) →\n        ∀ T : ℝ, 0 < T →\n          Filter.Tendsto\n            (fun j : ℕ => Filter.limsup (fun n : ℕ => tailProbZ G (L n) T j) Filter.atTop)\n            Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-499037",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216158",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:35.37049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:21Z"
+}

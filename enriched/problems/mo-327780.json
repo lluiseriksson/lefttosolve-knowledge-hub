@@ -1,0 +1,37 @@
+{
+  "id": "mo-327780",
+  "title": "Optimisation under constraint of Wasserstein distance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/327780",
+  "module": "OMAStatements.S_mo_327780",
+  "file": "statements/mo-327780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal P_n = \\{P \\in \\mathbb R^n_{\\geq 0}: P^T \\mathbb I = 1 \\}$, where $\\mathbb I = (1,...,1)^T \\in \\mathbb R^n$ and $f: \\mathcal P_n \\to \\mathbb R$ a convex and differentiable function (or it can be as smooth as you like). Given $Q \\in \\mathcal P_n$ and the parameter $c > 0$, I'm interested in the following problem:\n\\begin{align*}\n \\min_{P \\in \\mathcal P_n} \\;\\; & f(P) \\\\\n \\text{s.t.} \\;\\;\n & W_p(P,Q) \\leq c\n\\end{align*}\n\nHere I consider the following discrete transport:\n$$W_p(P,Q) = \\min_{\\pi \\in \\Pi(P,Q)} \\langle D,\\pi \\rangle$$\nwhere:\n\n• $\\Pi(P,Q) = \\{ \\pi \\in \\mathbb R^{n \\times n}_{\\geq 0}: \\pi \\mathbb I = P, \\pi^T \\mathbb I = Q \\}$.\n\n• $D \\in \\mathbb R^{n \\times n}_{\\geq 0}$ with $D_{ij} = |i-j|^p$, for $p \\in [1, \\infty]$.\n\nI have $3$ questions:\n\n• Are there any efficient numerical methods to solve this problem?\n\n• Should it be easier/more difficult (numerically) for the different values of $p$?\n\n• If, instead, we use the discrete regularised transport:\n$$W_p^{\\epsilon}(P,Q) = \\min_{\\pi \\in \\Pi(P,Q)} \\langle D,\\pi \\rangle - \\epsilon H(\\pi)$$\nwhere $H(\\pi) = - \\sum_{i,j} \\pi_{ij} (\\ln(\\pi_{ij} - 1))$ and $\\epsilon > 0$. Regarding this regularised optimisation …",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ (p : ℝ), 1 ≤ p → ∀ (c : ℝ), 0 < c →\n    ∀ (Q : Fin n → ℝ), Q ∈ simplex n → ∀ (f : (Fin n → ℝ) → ℝ),\n    ConvexOn ℝ (simplex n) f → ContinuousOn f (simplex n) →\n    (∀ ε : ℝ, 0 < ε → ∃ P ∈ feasibleReg p ε c Q, IsMinOn f (feasibleReg p ε c Q) P) ∧\n    Tendsto (fun ε => sInf (f '' feasibleReg p ε c Q)) (𝓝[>] 0)\n      (𝓝 (sInf (f '' feasible p c Q))) ∧\n    ∀ Pε : ℝ → (Fin n → ℝ),\n      (∀ ε : ℝ, 0 < ε → Pε ε ∈ feasibleReg p ε c Q ∧ IsMinOn f (feasibleReg p ε c Q) (Pε ε)) →\n      Tendsto (fun ε => Metric.infDist (Pε ε)\n          {P | P ∈ feasible p c Q ∧ IsMinOn f (feasible p c Q) P}) (𝓝[>] 0) (𝓝 0) ∧\n      ∀ Pstar : Fin n → ℝ, {P | P ∈ feasible p c Q ∧ IsMinOn f (feasible p c Q) P} = {Pstar} →\n        Tendsto Pε (𝓝[>] 0) (𝓝 Pstar)",
+  "solution": {
+    "problem_id": "mo-327780",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219681",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T12:41:37.016243+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:20Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-332763",
+  "title": "Pointless, non-singular, absolutely irreducible affine plane curves over finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/332763",
+  "module": "OMAStatements.S_mo_332763",
+  "file": "statements/mo-332763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We think the following is true:\n\nFor all sufficiently large primes $p$ and all natural $g \\ge 1$, there\nexists affine plane curve $f(x,y)=0$ over $\\mathbb{F}_p$ which \nis non-singular, absolutely irreducible, of genus $g$ and it doesn't have\nany rational points.\n\nIs it true? \n\nIs it known?\n\nThis doesn't violate Hasse-Weil bound, because the bound\nrequires SMOOTH projective model and our examples have very\nfew singular points on the projective model.\n\nFor $p=13,g=1$ check this question and comments\n\nAdded Example of pointless non-sigular affine curves for $g=1$ defined\nby two equations.\nLet $f_0=x^3+y^2-1,f_1=z(x^p-x)-1$ and the curve $C : f_0=0,f_1=0$.\nThen $f_1$ is linear in $z$ so $C$ is birationally equivalent to $f_0=0$.\n\nThe curve is pointless because $x^p-x$ is zero modulo $p$.\n\nTo get a single equation for the curve set $f$ the resultant of $f_0$ and $f_1$ wrt\n$x$, experimentally it is irreducible.",
+  "lean": "theorem main :\n    ∃ N : ℕ, ∀ (p : ℕ) [Fact p.Prime], N ≤ p →\n      ∀ g : ℕ, 1 ≤ g →\n        ∃ (f : MvPolynomial (Fin 2) (ZMod p))\n          (hf : Irreducible (geometricEquation f)),\n          IsNonsingular f ∧ HasGenus hf g ∧ ∀ a : Fin 2 → ZMod p, MvPolynomial.eval a f ≠ 0",
+  "solution": {
+    "problem_id": "mo-332763",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-332763.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:12.204751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:32Z"
+}

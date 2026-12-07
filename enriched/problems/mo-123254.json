@@ -1,0 +1,36 @@
+{
+  "id": "mo-123254",
+  "title": "Deformation rings and change of group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/123254",
+  "module": "OMAStatements.S_mo_123254",
+  "file": "statements/mo-123254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : G' \\subset G$ be an injection between profinite groups such that $G'$ is normal in $G$ (typical situation which I deal with : $G$ the absolute Galois group of a local field, $G'$ an open subgroup).\n\nLet $k$ be a finite field, $\\mathcal{O}$ the ring of integers of a finite extension of $\\mathbb{Q}_p$ with residue field $k$ and $\\mathcal{C}$ the category whose objects are of complete noetherian local $\\mathcal{O}$-algebras with residue fields $k$ and whose morphisms are local $\\mathcal{O}$-algebra homomorphisms inducing the identity on residue fields.\n\nLet $\\bar{\\rho} : G \\longrightarrow GL_n(k)$ be a continuous representation and let $\\bar{\\rho}': G' \\longrightarrow GL_n(k)$ the continuous representation obtained via $f$.\n\nLet $D^{\\Box}$ be the functor $\\mathcal{C} \\longrightarrow Sets$ which assign to $A \\in \\mathcal{C}$ the set of lifts of $\\bar{\\rho}$ to $A$. Define $D'^{\\Box}$ in the same way (with respect to $\\bar{\\rho}'$)\n\nWe know that $D^{\\Box}$ and $D'^{\\Box}$ are representable by $R^{\\Box}$ and $R'^{\\Box}$ and that there is a ring homomorphism $R'^{\\Box} \\to R^{\\Box}$. Is $R^{\\Box}$ a finite $R'^{\\Box}$-algebra ? (there is no assumption on the reducibility of …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime]\n      (K : Type) [Field K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]\n      [Algebra ℤ_[p] K] [IsScalarTower ℤ_[p] ℚ_[p] K]\n      [IsLocalRing (integralClosure ℤ_[p] K)]\n      (k : Type) [Field k] [Finite k]\n      (e_res : IsLocalRing.ResidueField (integralClosure ℤ_[p] K) ≃+* k)\n      (G' G : Type) [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G']\n      [CompactSpace G'] [T2Space G'] [TotallyDisconnectedSpace G']\n      [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]\n      (f : G' →* G), Continuous f → Function.Injective f → f.range.Normal →\n      ∀ (n : ℕ), 0 < n →\n      ∀ (ρ_bar : G →* Matrix.GeneralLinearGroup (Fin n) k),\n        (letI : TopologicalSpace k := ⊥\n          ∀ i j : Fin n, Continuous (fun g => (ρ_bar g).val i j)) →\n      ∀ (R : CNLObj (integralClosure ℤ_[p] K) k\n          (e_res.toRingHom.comp (IsLocalRing.residue (integralClosure ℤ_[p] K))))\n        (ρ_univ : Lift G n ρ_bar R), Represents G n ρ_bar R ρ_univ →\n      ∀ (R' : CNLObj (integralClosure ℤ_[p] K) k\n          (e_res.toRingHom.comp (IsLocalRing.residue (integralClosure ℤ_[p] K))))\n        (ρ'_univ : Lift G' n (ρ_bar.comp f) R'), Represents G' n (ρ_bar.comp f) R' ρ'_univ →\n      ∀ (ψ : CNLHom R' R),\n        (∀ g' : G', ∀ i j : Fin n,\n          ψ.toAlgHom ((ρ'_univ.toMonoidHom g').val i j) = (ρ_univ.toMonoidHom (f g')).val i j) →\n        letI : Algebra R'.carrier R.carrier := ψ.toAlgHom.toRingHom.toAlgebra\n        Module.Finite R'.carrier R.carrier",
+  "solution": {
+    "problem_id": "mo-123254",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216161",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:41.919266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:11Z"
+}

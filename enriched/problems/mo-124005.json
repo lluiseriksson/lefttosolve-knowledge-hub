@@ -1,0 +1,36 @@
+{
+  "id": "mo-124005",
+  "title": "A possible refinement of a theorem of Malliavin",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124005",
+  "module": "OMAStatements.S_mo_124005",
+  "file": "statements/mo-124005.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124005.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Due to a theorem of Malliavin (an improvement of an erlier theorem of Dixmier and Malliavin, see here) we know that every compactly supported smooth function $f$ on $\\mathbb R^n$ can be written as a sum of two convolutions\n$$f=u_1\\circ v_1+u_2\\circ v_2$$\nwhere the $u_i,v_i$ are smooth.\n\nQuestion: Is it known whether we can choose the $u_i,v_i$ to vary continuously with $f$?\n\nThe original theorem By Dixmier and Malliavin proves that $f$ is the sum of finitely many convolutions (I believe they prove that $2^n$ is enough). In this case we can choose the functions to depend continuously on $f$, as is proved in this undergraduate thesis.\n\nMalliavin's improvement of the theorem appears in \"$C^{\\infty}$ parametrix on Lie groups and two steps factorization on convolution algebras\", Harmonic analysis (Proc. Conf., Univ. Crete, Iraklion, 1978), pp. 142–156, Lecture Notes in Math., 781, Springer, Berlin, 1980.",
+  "lean": "theorem main : ∀ n : ℕ, ∃ u v : Fin 2 → Test n → Test n,\n    (∀ i, Continuous (u i) ∧ Continuous (v i)) ∧\n    (∀ (f : Test n) (x : Euclidean n), f x = ∑ i : Fin 2, convolve (u i f) (v i f) x)",
+  "solution": {
+    "problem_id": "mo-124005",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219531",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:31:14.923336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:46Z"
+}

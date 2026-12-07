@@ -1,0 +1,37 @@
+{
+  "id": "mo-199869",
+  "title": "$\\kappa$-impediments (according to Shelah, Nash-Williams, Aharoni)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/199869",
+  "module": "OMAStatements.S_mo_199869",
+  "file": "statements/mo-199869.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma = (M, W, K)$ be a bipartite graph, that is $M, W$ are sets and $K\\subseteq M\\times W$. If there is an injective function $f:M\\to W$ such that $f\\subseteq K$ we say $f$ is an espousal and $\\Gamma$ is espousable. Moreover, $\\Gamma$ is critical, if it is espousable, and every espousal is surjective.\n\nFor a bipartite graph $\\Gamma = (M, W, K)$ and $A\\subseteq M$ we set $W[A] = \\{w \\in W: (\\exists m\\in A): (m,w)\\in K\\}$. We also set $\\Gamma|_A = (A, W[A], K\\cap(A\\times W[A])$ \n\nIf $\\kappa$ is a cardinal then we say that $\\Gamma = (M, W, K)$ is a $\\kappa$-impediment if there is a subset $A\\subseteq M$ with $|A| = \\kappa$ and $\\Gamma|_{M\\setminus A}$ is critical.\n\nQuestion: Let $\\Gamma = (M, W, K)$ be a 1-impediment and let $M$ be partitioned into $M_1\\cup M_2$ and $W$ be partitioned into $W_1\\cup W_2$. Is it true that at least one of $(M_i, W_i, K\\cap (M_i\\times W_i))$ contains a $\\kappa$-impediment for $\\kappa \\leq \\aleph_0$?",
+  "lean": "theorem main :\n    ∀ (M W : Type u) (Γ : BipartiteGraph M W)\n      (M₁ M₂ : Set M) (W₁ W₂ : Set W),\n      IsImpediment Γ 1 →\n      M₁ ∪ M₂ = Set.univ → Disjoint M₁ M₂ →\n      W₁ ∪ W₂ = Set.univ → Disjoint W₁ W₂ →\n      ∃ κ : Cardinal.{u}, 1 ≤ κ ∧ κ ≤ Cardinal.aleph0 ∧\n        (ContainsImpediment (induce Γ M₁ W₁) κ ∨ ContainsImpediment (induce Γ M₂ W₂) κ)",
+  "solution": {
+    "problem_id": "mo-199869",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19214#proofs/mo-199869.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:29:57.354163+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:09Z"
+}

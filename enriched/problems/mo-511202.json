@@ -1,0 +1,37 @@
+{
+  "id": "mo-511202",
+  "title": "Integrability condition on a simple quadratic planar system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511202",
+  "module": "OMAStatements.S_mo_511202",
+  "file": "statements/mo-511202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the following planar vector field:\n$$\n\\begin{cases}\n\\dot{x}=y^2 \\\\\n\\dot{y}=a_{02}y^2+a_{01}y+a_{10}x\n\\end{cases}\n$$\nwhere $a_{10} \\neq 0$, is it possible to prove strictly that the system has analytic first integral iff one of the two following conditions on parameters satisfied?\n\n• $a_{02}=a_{01}=0$, which yields a separable system.\n\n• $a_{02} = -\\frac{a_{10}}{a_{01}}$. In this case, by applying the linear transformation\n$$\n\\begin{cases}\nx = t, \\\\\ny = u -\\frac{a_{10} t}{a_{01}}\n\\end{cases}\n$$\nthe system reduces to\n$$\n\\mathit{u'} = \n\\frac{a_{01}^{3} u}{\\left(u a_{01}-a_{10} t \\right)^{2}}\n$$ which is a Riccati equation by treating $t$ as the dependent variable.\n\nNote that the Jacobian matrix near the origin for the system has eigenvalues $\\lambda =0,a_{01}$ and for the second situation, the level curves are not analytic at the origin. Therefore it seems like the center-focus analysis is not going to work in general.\n\nCan anyone give some hints on how to handle such situation?",
+  "lean": "theorem main : statement",
+  "solution": {
+    "problem_id": "mo-511202",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216153",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:40.308348+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:12Z"
+}

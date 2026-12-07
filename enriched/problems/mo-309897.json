@@ -1,0 +1,37 @@
+{
+  "id": "mo-309897",
+  "title": "Direct proof a property of hyperstonean spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309897",
+  "module": "OMAStatements.S_mo_309897",
+  "file": "statements/mo-309897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First, let me state some basic facts and definitions for my question. I believe these are well-known among experts working on von Neumann algebras, but let me state them anyway since my question is purely topological and measure-theoretic in nature.\n\nBasic definitions and facts\n\n• A compact Hausdorff space $X$ is called stonean (some authors also call it extremely disconnected) if the closure of every open set in $X$ is still open. A stonean space $X$ is called hyperstonean if for any positive $f \\in C(X)$, there is a positive normal measure $\\mu$ with $\\mu(f) \\ne 0$. Here a positive measure $\\mu$ on $X$ is called normal if $\\mu(f) = \\sup_{i \\in I}\\mu(f_i)$ whenever $f = \\sup_{i \\in I}f_i$ for an increasing bounded net $(f_i)_{i \\in I}$ in $C_{\\mathbb{R}}(X)$, and $\\sup_{i \\in I}(f_i)$ is taken in the lattice $C_{\\mathbb{R}}(X)$, not point-wise limit of functions, the existence of such a supremum relies on $X$ being stonean. It is a classical result in the theory of operator algebras (See e.g., Section III.1, Theorem 1.18 in Theory of operator algebras by Takesaki) that hyperstonean spaces are exactly the spetrums of abelian von Neumann algebras.\n\n• Let $X$ be a stonean space, $Z$ …",
+  "lean": "theorem main : ∀ (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X]\n    [ExtremallyDisconnected X], IsHyperstonean X →\n    ∀ (Zf Zg : Set X) (f g : X → ℝ), IsSelfAdjointFn Zf f → IsSelfAdjointFn Zg g →\n    HasUniqueExtension (Zf ∪ Zg) (fun x => f x + g x) ∧\n      HasUniqueExtension (Zf ∪ Zg) (fun x => f x * g x)",
+  "solution": {
+    "problem_id": "mo-309897",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219519",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:31:10.512355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:53Z"
+}

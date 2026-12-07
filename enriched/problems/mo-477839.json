@@ -1,0 +1,36 @@
+{
+  "id": "mo-477839",
+  "title": "A non-normal scheme with infinitely generated Picard group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477839",
+  "module": "OMAStatements.S_mo_477839",
+  "file": "statements/mo-477839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's one of these standard facts that the Picard group of a normal scheme of finite type over $\\mathbb{Q}$, or, more generally, an absolutely finitely generated field of characteristic $0$, is finitely generated. This follows from a compactification argument and Mordell-Weil-Néron-Lang. It's easy to think of a scheme that's $S_2$ and not $R_1$ that has an infinitely generated Picard group: the cuspidal cubic $X=\\operatorname{Spec}k[x,y]/(y^2-x^3)$ has Picard group $k^+$ which is not finitely generated if $k$ is an absolutely finitely generated field of characteristic $0$. But I can't think of a scheme that's $R_1$ but not $S_2$ that fails to have a finitely generated Picard group. Is there a known example?",
+  "lean": "theorem main :\n    ∃ (K : Type) (field : Field K),\n      letI : Field K := field\n      ∃ (_ : CharZero K),\n        (⊤ : IntermediateField ℚ K).FG ∧\n          ∃ (X : Scheme) (f : X ⟶ Scheme.Spec.obj (Opposite.op (CommRingCat.of K))),\n            QuasiCompact f ∧ LocallyOfFiniteType f ∧\n              serreR1 X ∧ ¬ serreS2 X ∧ ¬ picardFinitelyGenerated X",
+  "solution": {
+    "problem_id": "mo-477839",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219620",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:35:28.812938+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:30Z"
+}

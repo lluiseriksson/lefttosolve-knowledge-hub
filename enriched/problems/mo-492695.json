@@ -1,0 +1,36 @@
+{
+  "id": "mo-492695",
+  "title": "Closed-form Expression for Spherical Integral $I(n, m)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492695",
+  "module": "OMAStatements.S_mo_492695",
+  "file": "statements/mo-492695.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492695.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am investigating the following integral over the unit sphere $\\mathbb{S}^{N-1}$:\n\n$\nI(n, m) = \\int_{\\mathbb{S}^{N-1}} (1 + \\langle u, x \\rangle)^n (1 + \\langle v, x \\rangle)^m \\, d\\omega(x),\n$\n\nwhere:\n$u, v \\in \\mathbb{S}^{N-1}$ are fixed unit vectors,\n$n, m \\in \\mathbb{N}$,\n$d\\omega(x)$ is the standard surface measure on the sphere.\nDoes there exist a $\\textbf{closed-form expression}$ for $I(n, m)$ for general exponents $n, m$ in terms of special functions (e.g., hypergeometric functions, Gegenbauer polynomials)?",
+  "lean": "theorem main : ∀ (N : ℕ), 0 < N → ∀ (u v : UnitSphere N) (n m : ℕ),\n    let p := integrandPolynomial (u : Space N) (v : Space N) n m\n    (∫ x : UnitSphere N, (1 + ⟪(u : Space N), (x : Space N)⟫) ^ n *\n      (1 + ⟪(v : Space N), (x : Space N)⟫) ^ m ∂(volume : Measure (Space N)).toSphere) =\n    ∑ d ∈ p.support, p.coeff d * sphereMoment d",
+  "solution": {
+    "problem_id": "mo-492695",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219529",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:31:12.771857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-419901",
+  "title": "How negative Hessian of Hamiltonian implies strict convexity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419901",
+  "module": "OMAStatements.S_mo_419901",
+  "file": "statements/mo-419901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a strictly convex domain in a Riemannian manifold $(\\tilde{X}, g)$ of dimension $\\geq 3$ with boundary defining function $\\rho$ (so $\\rho \\in C^{\\infty}(\\tilde{X}), \\rho>0$ in $X,<0$ on $\\tilde{X} \\backslash \\bar{X}$, vanishes non-degenerately at $\\partial X)$. We recall that strict convexity means that geodesics which are tangent to $\\partial X$ are only simply tangent, curving away from $X$.\n\nI do not understand how follwoing implies strict convexity?\n\nConsider $G$ the dual metric function on $T^{*} \\tilde{X}$, if for some $\\beta \\in T_{p}^{*} \\tilde{X}, p \\in \\partial X, \\beta \\neq 0$, one has $\\left(H_{G} \\rho\\right)(\\beta)=0$ where $H_{G}$ is the Hamiltonian vector field associated with $G$, then necessarily $\\left(H_{G}^{2} \\rho\\right)(\\beta)<0$.\n\nAny help will be greatly appreciated.",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (P : Type) [TopologicalSpace P] [ChartedSpace E P] [IsManifold (𝓘(ℝ, E)) 1 P]\n    (X : (p : P) → TangentSpace (𝓘(ℝ, E)) p) (rho : P → ℝ) (γ : ℝ → P),\n    (∀ᶠ t in 𝓝 0, MDiffAt γ t ∧\n      mfderiv (𝓘(ℝ, ℝ)) (𝓘(ℝ, E)) γ t 1 = X (γ t) ∧ MDiffAt rho (γ t)) →\n    MDiffAt (lie X rho) (γ 0) →\n    rho (γ 0) = 0 → lie X rho (γ 0) = 0 → lie X (lie X rho) (γ 0) < 0 →\n    ∀ᶠ t in 𝓝[≠] 0, rho (γ t) < 0",
+  "solution": {
+    "problem_id": "mo-419901",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216171",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:39.467342+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:14Z"
+}

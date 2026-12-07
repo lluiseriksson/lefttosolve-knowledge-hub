@@ -1,0 +1,36 @@
+{
+  "id": "mo-141686",
+  "title": "Bipartite independence number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/141686",
+  "module": "OMAStatements.S_mo_141686",
+  "file": "statements/mo-141686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a balanced bipartite graph $G=(U,V,E)$, i.e., a bipartite graph with $|U|=|V|$. An independent set $I$ of $G$ is balanced if $|I \\cap U| = |I \\cap V|$. \n\nThe bipartite independence number of $G$, usually denote in literature by $i_{BIP}(G)$ or $\\alpha_{BIP}(G)$, is the maximum size of a balanced independent set of $G$.\n\nThe bipartite independence number is known for the $n$-dimensional hypercube $Q_n$ (see Ramras 2010 and Barber 2012).\n\nQ1) Is there any other graph for which it is known exactly? Is there any non-trivial upper bound on $i_{BIP}(G)$? If we add the hypothesis that $G$ is $k$-regular, do these two answers change?\n\nQ2) In particular, is the bipartite independence number known for the $2m \\times 2n$ square grid or for the $2m \\times 2n$ toric square grid?",
+  "lean": "theorem main : ∀ m n : ℕ, 0 < m → 0 < n →\n    IsGreatest (attainable m n) (2*(min m n*(max m n-1)+min m n/2)) ∧\n    IsGreatest (torAttainable m n) (2*min m n*(max m n-1))",
+  "solution": {
+    "problem_id": "mo-141686",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205633",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:35:29.71987+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:47:28Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-415569",
+  "title": "Cofactor an geometrical mean in $\\mathit{SPD}_3$: a Gårding-like inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/415569",
+  "module": "OMAStatements.S_mo_415569",
+  "file": "statements/mo-415569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The cofactor map $A\\mapsto\\widehat A$ is polynomial homogeneous of degree $n-1$ over $\\mathbf M_n({\\mathbb R})$. It can be polarized into an $(n-1)$-linear symmetric map. When $n=3$, this provides a bilinear map $(A,B)\\mapsto\\widehat{A,B}$, defined by\n$$\\widehat{A,B}=\\frac12\\left(\\widehat{A+B}-\\widehat A-\\widehat B\\right).$$\n\nLet me focus on the subspace of symmetric matrices. If $A$ is symmetric (resp. positive definite), then so is $\\widehat A$. If $A,B\\in\\mathbf{Sym}_3$, then obviously $\\widehat{A,B}$ is symmetric. More interesting and a little less obvious is the fact that if $A,B\\in\\mathbf{SPD}_3$, then $\\widehat{A,B}$ is still positive definite. This is a consequence of the fact that the determinant is a hyperbolic polynomial over $\\mathbf{Sym}_3$, with future cone $\\mathbf{SPD}_3$; actually the result extends to positive symmetric matrices of arbitrary size.\n\nNow let me recall the geometric mean of positive definite matrices $A$, $B$:\n$$X\\mathbin\\sharp Y=Y^{\\frac12}\\left(Y^{-\\frac12}XY^{-\\frac12}\\right)^{\\frac12}Y^{\\frac12}.$$\nMy question is about comparing two symmetric positive definite matrices:\n\nIs it true that whenever $A,B\\in\\mathbf{SPD}_3$, we have\n$$\\widehat …",
+  "lean": "theorem main : ∀ A B : Matrix (Fin 3) (Fin 3) ℝ, A.PosDef → B.PosDef →\n    geomMean (cof A) (cof B) ≤ cofPolar A B",
+  "solution": {
+    "problem_id": "mo-415569",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219622",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:41:36.838725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:48:32Z"
+}
