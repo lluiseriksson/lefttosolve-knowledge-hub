@@ -1,0 +1,37 @@
+{
+  "id": "mo-290131",
+  "title": "Fourier Transforms of Convolutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290131",
+  "module": "OMAStatements.S_mo_290131",
+  "file": "statements/mo-290131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Straightforward computations lead to the following standard property of Fourier transformation: it transforms convolutions into products, i.e. for functions $f$ and $g$ Schwartz class we have\n$$\\widehat{f \\star g} = \\hat{f} \\hat{g} \\qquad (1) $$\n\nI am interested in the corresponding property in the more general setting of Fourier transforms on some dual groups. Let $G$ be a reductive group, $\\pi$ and automorphic representation of $G$, and define the Fourier transform of functions in the Hecke algebra by\n$$\\widehat{f}(\\pi) = \\mathrm{tr} \\ \\pi(f)$$\n\nProperty $(1)$ does not always hold in this more general setting. It is easy to check that $\\pi(a \\star b) = \\pi(a) \\circ \\pi(b)$, hence the property (1) remains true in cases of multiplicty one. \n\nLet $K$ be a (say maximal) compact subgroup and $f$ a function in the Hecke algebra. By definition, $\\pi(f) \\circ \\pi(\\mathbf{1}_K)$ is 0 when $\\pi$ is ramified, by multiplicity one indeed $\\widehat{\\mathbf{1}_K}(\\pi)=\\mathbf{1}_{K-\\text{unram}}(\\pi)$. In that case, I would like to state property (1), however there is no reason because\n$$\\mathrm{tr}(\\pi(f) \\circ \\pi(\\mathbf{1}_K)) = \\mathbf{1}_{K-\\text{unram}}(\\pi) \\ \\mathrm{tr} \\ …",
+  "lean": "theorem main : ∀ (D : Set ℂ), D.Infinite → ∀ s : ℂ,\n    ¬ ∃ p : Polynomial ℂ, ∀ π : D ⊕ Unit, p.eval (coord D s π) = iwahoriTrace D π",
+  "solution": {
+    "problem_id": "mo-290131",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13167#proofs/mo-290131.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:35.094542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:40Z"
+}

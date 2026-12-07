@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.07911",
+  "title": "On the edge-density of the Brownian co-graphon and common ancestors of pairs in the CRT",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.07911",
+  "module": "OMAStatements.S_arxiv_2306_07911",
+  "file": "statements/arxiv-2306.07911.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.07911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Several things remain to be done, in particular we only scratch the question of large deviations of $S_k$, and the precise asymptotics of moments of $Λ$ is left open.\n\nBassino et al. (arXiv:1907.08517) have shown that uniform random co-graphs (graphs without induced $P_4$) of size $n$ converge to a certain non-deterministic graphon. The edge-density of this graphon is a random variable $Λ\\in [0,1]$ whose first moments have been computed by these authors. The first purpose of this note is to observe that, in fact, these moments can be computed by a simple recurrence relation. The problem leads us to the following question of independent interest: given $k$ i.i.d. uniform pairs of points $(X_1,Y_1),$ $\\dots$, $(X_k,Y_k)$ in the Brownian CRT, what is the size $S_k$ of the set $\\{X_i\\wedge Y_i, i=1\\dots k\\}$ formed by their pairwise last common ancestors? We show that ${S_k}\\sim c{\\sqrt{k}\\log k}$ in probability, with $c=(\\sqrt{2π})^{-1}$. The method to establish the recurrence relation is reminiscent of Janson's computation of moments of the Wiener index of (large) random trees. The logarithm factor in the convergence result comes from the estimation of Riemann sums in which summands are weighted by the integer divisor function -- such sums naturally occur in the problem. We have not been able to analyse the asymptotics of moments …",
+  "lean": "theorem main : ∀ k m : ℕ, 0 < k + m →\n    attachmentCount k m =\n      ((4 * k + 2 * m - 3)‼ * 2 ^ (2 * k + m - 1)) /\n        ((2 * k)! * catalan (2 * k - 1))",
+  "solution": {
+    "problem_id": "arxiv-2306.07911",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209437",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.42222+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:55Z"
+}

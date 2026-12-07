@@ -1,0 +1,37 @@
+{
+  "id": "mo-482430",
+  "title": "Inequalities in the classic proof of perfect matching in Erdős–Rényi graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482430",
+  "module": "OMAStatements.S_mo_482430",
+  "file": "statements/mo-482430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am checking the classic paper by Erdős and Rényi, \"On the existence of a factor of degree one of a connected random graph\" with the link here. I am curious about the computation of the upper bound in the 6th set, the first line on page 366 (page 8 of the pdf). In particular, how to use the inequalities in (1.1) - (1.10) to get the following bound magically?\n$$\n\\sum_{r<\\frac{8n\\log\\log^2n}{\\log^2n},} \\sum_{r+1\\le k<\\frac{8n\\log\\log^2n}{\\log^2n}}\\frac{n^{k+r}}{k!r!}\\sum_{r+8\\le s\\le kr} \\binom{kr}{s}\\Big(\\frac{\\log n}{n}\\Big)^s \\cdot \\frac{1}{n^k} = O(n^{e^2-8}).\n$$\nIt might be easy to figure out the term $n^{-8}$. But I wonder if there is any elegant way to get $n^{e^2}$. (There was a typo in the linked file. It should be $r<\\frac{8n\\log\\log^2n}{\\log^2n}$ but not $r<\\frac{8\\log\\log^2n}{\\log^2n}$.)\n\nI attached inequalities (1.1)–(1.10) here.\n\n$$\n\\binom n r \\le \\frac{n^r}{r!}\\quad(r = 1, 2, \\dotsc; n = r, r + 1, \\dotsc). \\label{482430_1.1}\\tag{1.1} \n$$\n$$\n\\frac{x - a}{y - a} \\le \\frac x y\\quad\\text{for}\\quad 0 < a \\le x \\le y. \\label{482430_1.2}\\tag{1.2} \\\\\n$$\nIf $0 \\le b - a \\le B - A$, $0 \\le a \\le b \\le B, 0 \\le A$,\n$$\n\\frac{\\binom{B - A}{b - a}}{\\binom B b} \\le \\left(1 - …",
+  "lean": "theorem main : total =O[Filter.atTop] (fun n : ℕ => (n : ℝ) ^ (Real.exp 2 - 8))",
+  "solution": {
+    "problem_id": "mo-482430",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214124",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:27:43.278044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:32Z"
+}

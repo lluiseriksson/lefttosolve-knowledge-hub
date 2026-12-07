@@ -1,0 +1,36 @@
+{
+  "id": "mo-15671",
+  "title": "Which Hadamard Products of Generating Functions Are Known?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/15671",
+  "module": "OMAStatements.S_mo_15671",
+  "file": "statements/mo-15671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-15671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Hadamard product, Schur product, or entrywise product of two generating functions is computed as follows:\n\nThe Hadamard Product, $H(x)$, given two generating functions $f(x)$ and $g(x)$ where\n\n$$ f(x) = c_0 + c_1x + c_2x^2 + c_3x^3 + \\dots + c_nx^n + \\dots $$\n$$ g(x) = d_0 + d_1x + d_2x^2 + d_3x^3 + \\dots + d_nx^n + \\dots $$\n\nis defined as\n\n$$ H(x) = c_0d_0 + c_1d_1x + c_2d_2x^2 + c_3d_3x^3 + \\dots + c_nd_nx^n + \\dots $$\n\nSimply put, it is the result of multiplying individual coefficients of two generating functions.\n\nResults detailing certain types of functions are known. I would like to compile a list of results that are known.\n\nFor example, if we have two generating functions of the form $(1-x)^a$ and $(1-x)^b$, we obtain:\n${}_2F_1[-a,-b;1;x]$ where ${}_2F_1$ represents a hypergeometric function of Gauss, according to\n\n \"Singularity Analysis, Hadamard Products, and Tree Recurrences\", by Jim Fill, Philippe Flajolet, and Nevin Kapur In Journal of Computational and Applied Mathematics, volume 174 (February 2005), pages 271--313 (around page 289)\n\nAgain, which Hadamard products involving generating functions are known or solved? Additionally, solutions to the equations would be …",
+  "lean": "theorem main : ∀ {R ι κ : Type} [CommSemiring R] [Fintype ι] [DecidableEq ι]\n    [Fintype κ] [DecidableEq κ] (u v : ι → R) (s t : κ → R)\n    (a : Matrix ι ι R) (b : Matrix κ κ R) (n : ℕ),\n    coeff u a v n * coeff s b t n =\n    coeff (fun i : ι × κ => u i.1 * s i.2) (a ⊗ₖ b)\n      (fun j : ι × κ => v j.1 * t j.2) n",
+  "solution": {
+    "problem_id": "mo-15671",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13157#proofs/mo-15671.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:12.631316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:49Z"
+}

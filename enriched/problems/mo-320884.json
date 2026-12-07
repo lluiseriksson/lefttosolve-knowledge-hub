@@ -1,0 +1,36 @@
+{
+  "id": "mo-320884",
+  "title": "Complexity of ultrafilter limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/320884",
+  "module": "OMAStatements.S_mo_320884",
+  "file": "statements/mo-320884.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320884.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathscr{F}$ be a free ultrafilter on $\\mathbf{N}$ and, for each $A\\subseteq \\mathbf{N}$ and $n \\in \\mathbf{N}$, define\n$$\nd_n(A):=\\frac{|A\\cap [1,n]|}{n}.\n$$\n\n Question. Considering $\\mathcal{P}(\\mathbf{N})=\\{0,1\\}^{\\mathbf{N}}$, is it true that the set\n $$\n\\{A\\subseteq \\mathbf{N}: \\mathscr{F}\\text{-}\\lim d_n(A)=0\\}\n$$\n is not Borel?",
+  "lean": "theorem main :\n    ∀ F : Ultrafilter ℕ, (F : Filter ℕ) ≤ Filter.atTop →\n    ¬ @MeasurableSet (ℕ → Fin 2) (borel (ℕ → Fin 2))\n      {a : ℕ → Fin 2 | Filter.Tendsto\n        (fun n : ℕ => (((Finset.Icc 1 n).filter (fun k => a k = 1)).card : ℝ) / (n : ℝ))\n        (F : Filter ℕ) (nhds (0 : ℝ))}",
+  "solution": {
+    "problem_id": "mo-320884",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214138",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T04:27:42.365609+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:34Z"
+}

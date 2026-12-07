@@ -1,0 +1,36 @@
+{
+  "id": "mo-208882",
+  "title": "Determinantal formulae for Tutte polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208882",
+  "module": "OMAStatements.S_mo_208882",
+  "file": "statements/mo-208882.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208882.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected undirected graph. Then the number $ST(G)$ of spanning trees in $G$ equals the following specific value of the Tutte polynomial of $G$: $ST(G)=T_G(1,1)$. \n\nOn the other hand, Kirchhoff's matrix tree theorem expresses $ST(G)$ as a principal minor of Laplacian of $G$. \n\nThe question is wether the whole Tutte polynomial or at least some other values can be expressed as determinants. If in general they can't, I wonder what is behind this phenomenon.",
+  "lean": "theorem main : ∀ {E R : Type} [Fintype E] [DecidableEq E] [CommRing R]\n    (r : Finset E → ℕ) (x y : R), (border r x y).det = tutte r x y",
+  "solution": {
+    "problem_id": "mo-208882",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13161#proofs/mo-208882.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:16.188296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:48Z"
+}

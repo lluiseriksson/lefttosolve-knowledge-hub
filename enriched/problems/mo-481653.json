@@ -1,0 +1,37 @@
+{
+  "id": "mo-481653",
+  "title": "Subgraphs of random graphs with a given degree sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481653",
+  "module": "OMAStatements.S_mo_481653",
+  "file": "statements/mo-481653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{d}=(d_1,\\dots, d_n)$ be a given degree sequence with $3\\leq d_i\\leq \\Delta$ for every $i$, where $\\Delta$ is constant. Let $G(n,\\mathbf{d})$ denote the random graph uniformly distributed over the set of all graphs with degree sequence $\\mathbf{d}$ . Let $\\mathbf{d}'=(d_1',\\dots,d_n')$ be another degree sequence with $d_i'\\leq d_i$ for every $i$. I am interested in the question of when $G(n,\\mathbf{d})$ contains a subgraph with degree sequence $\\mathbf{d'}$. As a concrete example, take the random graph with degree sequence $(6,\\dots,6,4,\\dots,4)$, each value appearing $\\frac{n}{2}$ times. Does it contain a subgraph with degree sequence $(3,\\dots,3,2,\\dots,2)$?\n\nIn the case of regular graphs this is not a problem; a random $d$-regular graph contains a $d'$-regular subgraph (for $d'\\leq d$) with high probability. However, extending results from random regular graphs to graphs with given degree sequences is\ngenerally hard. So I wonder if anything is known.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (G : SimpleGraph (Fin n)), (∀ v, Even (degree G v)) →\n      ((∃ H : SimpleGraph (Fin n), H ≤ G ∧ ∀ v, 2 * degree H v = degree G v) ↔\n        ∀ v, 4 ∣ componentDegreeSum G v)) ∧\n    (∀ (m : ℕ) (G : Profile m), G.val.Connected → (HasHalfFactor m G.val ↔ Even m)) ∧\n    (∀ m : ℕ, Odd m → probability m = 0) ∧\n    Filter.Tendsto (fun k : ℕ => probability (2 * k)) Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-481653",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28821#proofs/mo-481653.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:50:00.199539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:35Z"
+}

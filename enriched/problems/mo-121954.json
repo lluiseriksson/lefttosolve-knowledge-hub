@@ -1,0 +1,37 @@
+{
+  "id": "mo-121954",
+  "title": "What is the spectrum of a ring of holomorphic rational power series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/121954",
+  "module": "OMAStatements.S_mo_121954",
+  "file": "statements/mo-121954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R_\\infty$ be the ring of power series in a single variable with rational coefficients that converge in the whole complex plane. Let $R_\\rho$ be the subring of $R_\\infty$ that defines holomorphic functions of order no more than $\\rho$.\n\n What is $\\operatorname{Spec} R_\\rho$? Can we describe the vanishing sets of $\\sin x$ and other simple power series?\n\nThis question was vaguely inspired by the idea of transalgebraic Galois theory.\n\nAbout all I can say is that if $\\rho<\\infty$ then irreducible polynomials in $\\mathbb Q[x]$ remain irreducible in $R_\\rho$, but it is not even obvious to me whether they remain prime ideals.",
+  "lean": "theorem main : ∀ ρ : ℝ, 0 ≤ ρ → ∀ p : Polynomial ℚ, Irreducible p → GeneratesPrime ρ p",
+  "solution": {
+    "problem_id": "mo-121954",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/6037#proofs/mo-121954.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:59.889038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:39Z"
+}

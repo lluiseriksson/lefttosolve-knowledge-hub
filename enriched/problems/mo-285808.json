@@ -1,0 +1,36 @@
+{
+  "id": "mo-285808",
+  "title": "Graph contained in a metric space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285808",
+  "module": "OMAStatements.S_mo_285808",
+  "file": "statements/mo-285808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a metric space $X$ and a graph $G=(V,E)$ whose set of vertices is a subset $V\\subset X$ (and $E$ is the set of edges, which is a symmetric subset of $V\\times V$). For each $v\\in V$, the set of neighbours of $v$ (elements of $V$ that lie on the same edge as $v$) is infinite and the distance between $v$ and its neighbours is unbounded. However, I have some good properties:\n\n(1) There is a group of isometries of $X$ that preserves the set $V$ and the set of edges, with finitely many orbits (on the set of vertices), so we can study what happens locally. \n\n(2) The graph is connected.\n\n(3) The paths of $V$ have good properties. Given two elements $v,w\\in V$, I will say that a path of length $n$ between $v$ and $w$ is given by $v=v_0,v_1,v_2,\\dots,v_n=w$, all vertices of $V$, where $(v_i,v_{i+1})\\in E$ for each $i$. Then, for all $v,w\\in V$, we can find a path between $v$ and $w$ of minimal length by the following algorithm: we define $v_0=v$, and then for $i\\ge 1$, choose $v_i$ in the set of neighbours of $v_{i-1}$ to have minimal distance (in $X$) with $w$. This way is not unique, but all paths produced have the same length, which is the minimal length of paths between $v$ and …",
+  "lean": "theorem main : ∀ {V X : Type} [MetricSpace X] (G : SimpleGraph V) (f : V → X) (w : V),\n  (∀ v, v ≠ w → ∃ u, nearest G f v w u) →\n  (((∀ v, ∃ k, Steps G f w v k) ∧ (∀ v k, Steps G f w v k → k = G.dist v w)) ↔\n    ∀ v u, v ≠ w → nearest G f v w u → G.dist u w + 1 = G.dist v w) ∧\n  ((∀ B : ℝ, ∃ v u, G.Adj v u ∧ B < dist (f v) (f u)) →\n    ¬ ∃ control : ℕ → ℝ, ∀ v u, dist (f v) (f u) ≤ control (G.dist v u))",
+  "solution": {
+    "problem_id": "mo-285808",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13166#proofs/mo-285808.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:29.610671+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:42Z"
+}

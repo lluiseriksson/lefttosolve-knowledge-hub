@@ -1,0 +1,37 @@
+{
+  "id": "mo-349719",
+  "title": "Random matrix with given singular values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/349719",
+  "module": "OMAStatements.S_mo_349719",
+  "file": "statements/mo-349719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma_1\\geq\\sigma_2\\geq...\\geq\\sigma_n\\geq0$ be any deterministic sequence of positive real numbers such that $\\sum_{i=1}^n\\sigma_i^2=1$. Let\n$$D=diag\\{\\sigma_1,...,\\sigma_n\\}\\in\\mathbb{R}^{n\\times n}$$\nbe a diagonal matrix of size $n\\times n$. \n\nLet $U$ and $V$ be two independent random matrices uniformly distributed on the orthogonal group $O(n)$. Then we form a random matrix as follows:\n$$A=UDV^T$$\nTherefore, $A$ is a random matrix with given singular values and the distribution is orthogonally invariant. Now we define a quantity that measures how far away is $A$ from a diagonal matrix:\n$$f_{\\sigma}(A)=\\sum_{1\\leq i\\neq j\\leq n}A_{ij}^2=\\sum_{1\\leq i\\neq j\\leq n}\\left(\\sum_{k=1}^n\\sigma_kU_{ik}V_{jk}\\right)^2=1-\\sum_{i=1}^n\\left(\\sum_{j=1}^n\\sigma_jU_{ij}V_{ij}\\right)^2$$\nwhich is just the sum of squares of all off-diagonal elements of $A$, the smaller $f_{\\sigma}(A)$ is, the \"more diagonal\" $A$ is. Note the dependency of $f$ on the given singular values $\\sigma$. \n\nI'm interested in the following quantity:\n$$g_{\\sigma}(t)=\\frac{\\mathbb{P}\\left(f_{\\sigma}(A)\\leq 2t\\right)}{\\mathbb{P}\\left(f_{\\sigma}(A)\\leq t\\right)}$$\nwhere $0<t<1/2$.\n\nI have the following 2 …",
+  "lean": "theorem main : ∀ n : ℕ, 5 ≤ n →\n    ∀ (μ : Measure (Matrix.orthogonalGroup (Fin n) ℝ))\n      [IsProbabilityMeasure μ] [μ.IsHaarMeasure],\n    ∀ t : ℝ, 0 < t → t < 1 / 2 →\n    ∀ σ : Fin n → ℝ, Antitone σ → (∀ i, 0 ≤ σ i) → ∑ i, (σ i) ^ 2 = 1 →\n      g μ σ t ≤ g μ (fun _ => 1 / Real.sqrt n) t",
+  "solution": {
+    "problem_id": "mo-349719",
+    "handle": "thijsmissiaen",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193229",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T21:33:01.574442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:37:00Z"
+}

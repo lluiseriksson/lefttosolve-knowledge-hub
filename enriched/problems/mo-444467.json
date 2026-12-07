@@ -1,0 +1,37 @@
+{
+  "id": "mo-444467",
+  "title": "Inequality for Fourier transform of a power exponential function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/444467",
+  "module": "OMAStatements.S_mo_444467",
+  "file": "statements/mo-444467.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n$$\nf_{\\alpha}(x)=\\phi_1(\\alpha) \\mathrm{e}^{-\\frac{|x|^\\alpha}{\\phi_2(\\alpha) }}, \n x \\in \\mathbb{R}, 0<\\alpha<2,\n$$\nwhere\n\n• $\\phi_1(\\alpha)=\\frac{\\alpha}{2} \n\\left\\{{\\{\\Gamma(3/\\alpha)\\}^{1/2}\\over\\{ \\Gamma(1/\\alpha)\\}^{3/2}}\\right\\}$ and\n\n• $\\phi_2(\\alpha)= \\left\\{{\\Gamma(1/\\alpha)\\over \\Gamma(3/\\alpha)}\\right\\}^{\\alpha/2}$.\n\nIf $\\it{F}_\\alpha(\\cdot)$ is a Fourier transform of $f_{\\alpha}(x)$,\nshow that\n$\\it{F}_{\\alpha_1}(\\omega) \\ge \\it{F}_{\\alpha_2}(\\omega) $,\nfor any $0<\\alpha_1\\le \\alpha_2\\le 2$ and $\\omega\\in \\mathbb{R}$.\n\nUPDATE. An equivalent problem is to show that Fourier transform of\n$$\n(\\exp(-|x|^\\alpha \\phi_3(\\alpha)))(\\phi_1’(\\alpha) - |x|^{\\alpha}\\ln|x|\\phi_1(\\alpha)\\phi_3(\\alpha) - |x|^{\\alpha}\\phi_1(\\alpha)\\phi’_3(\\alpha)),\n$$\n$$\\phi_3(\\alpha)= \\left\\{{\\Gamma(3/\\alpha)\\over \\Gamma(1/\\alpha)}\\right\\}^{\\alpha/2},\n$$\nis nonpositive.\n\nUPDATE TO UPDATE. Not quite an equivalent but may be somewhat easier problem. Let\n$$\nf(x,\\alpha)=\\exp(-|x|B(\\alpha))(|x|\\ln |x|-A(\\alpha)|x|+C(\\alpha))\n$$\nwhere\n\n• $A(\\alpha) = - \\frac{\\alpha}{2} \\ln \\left(\\frac{\\Gamma(3/\\alpha)}{\\Gamma(1/\\alpha)}\\right) + \\frac{3}{2} \\psi_0\\left(\\frac{3}{\\alpha}\\right)- \\frac{1}{2} …",
+  "lean": "theorem main :\n    ∀ α₁ α₂ : ℝ, 0 < α₁ → α₁ ≤ α₂ → α₂ ≤ 2 →\n      ∀ ω : ℝ, transform α₂ ω ≤ transform α₁ ω",
+  "solution": {
+    "problem_id": "mo-444467",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212179",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:40:15.194051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:57Z"
+}

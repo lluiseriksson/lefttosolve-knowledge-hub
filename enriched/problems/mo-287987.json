@@ -1,0 +1,37 @@
+{
+  "id": "mo-287987",
+  "title": "Questions on \"The condition number of a randomly perturbed matrix\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287987",
+  "module": "OMAStatements.S_mo_287987",
+  "file": "statements/mo-287987.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is about the two vectors $w'$ and $y$ that are necessary for the argument in section $7$ (page 6) of this paper by Terence Tao and Van Vu, \nhttps://arxiv.org/abs/math/0703307 (that section is titled as \"Proof of Lemma 7.2\" but I guess it is a typo and it should be Lemma 6.2) \n\nLet me try to abstract out the confusing part here in as self-contained a way as I can. \n\nFor a set of $n-$dimensional random integral (polynomially bounded entries) vectors, $\\{ X_1,..,X_n \\}$ (these have special properties as specified in definition $2.15$ of the paper but I guess that its not relevant for this query) and constants $A >0$, $B >0$, let us define the following sets, \n\n$\\Omega = \\{ w \\in \\mathbb{Z}^n: 0.9n^{B+2} \\leq ||w|| \\leq 1.1n^{B+2}\\}$\n$\\Omega_1 = \\{ w \\in \\Omega: \\sup_{a \\in \\mathbb{Z}, 1 \\leq i \\leq n} \\mathbb{P}[\\langle X_i, w \\rangle = a] \\leq n^{-A-4}\\}$\n\nLet $M$ be a $n-$dimensional matrix such that $\\exists w \\in \\Omega_1$ such that $\\Vert M w \\Vert \\leq 2n^2$. (I guess one needs to imagine the random vectors $X_i$ defined above as rows of this matrix $M$ but then if the matrix is random then these arguments that follow get even more confusing to interprete!)\n\nNow …",
+  "lean": "theorem main :\n    (∃ (n : ℕ) (A B C : ℝ) (X : Fin n → RowLaw n) (M : Matrix (Fin n) (Fin n) ℤ) (w : Vec n),\n      2 ≤ n ∧ 0 < A ∧ 0 < B ∧ 0 < C ∧\n      (∀ i x j, |((X i).row x j : ℝ)| ≤ (n : ℝ)^C) ∧\n      (∀ i, ∃ x, 0 < (X i).mass x ∧ (X i).row x = M i) ∧\n      M.det ≠ 0 ∧ poor X A B w ∧ sqLength (M.mulVec w) ≤ (2*(n:ℤ)^2)^2 ∧\n      ∀ v : Vec n, sqLength v = sqLength w → (2*(n:ℤ)^2)^2 < sqLength (M.vecMul v)) ∧\n    (∀ (n : ℕ) (A B : ℝ) (X : Fin (n+1) → RowLaw (n+1)),\n      ∃ choose : (Fin n → Vec (n+1)) → Vec (n+1),\n        ∀ (M : Fin (n+1) → Vec (n+1)) (w : Vec (n+1)),\n          poor X A B w → sqLength (applyRows M w) ≤ (2*((n+1:ℕ):ℤ)^2)^2 →\n          let rows := fun j : Fin n => M j.castSucc\n          poor X A B (choose rows) ∧ sqLength (applyRows rows (choose rows)) ≤ (2*((n+1:ℕ):ℤ)^2)^2 ∧\n          4 * sqLength (choose rows) ≤ 9 * sqLength w)",
+  "solution": {
+    "problem_id": "mo-287987",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12907#proofs/mo-287987.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:46:53.81826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:53Z"
+}

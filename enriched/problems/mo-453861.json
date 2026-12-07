@@ -1,0 +1,36 @@
+{
+  "id": "mo-453861",
+  "title": "$L^\\infty-L^1$ norm of an oscillatory integral operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453861",
+  "module": "OMAStatements.S_mo_453861",
+  "file": "statements/mo-453861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\lambda>1$, $x,y\\in [0,1]$, and $K_\\lambda(x,y)=(1+\\lambda|x-y|)^{-2}e^{i\\lambda|x-y|}$. Consider the operator\n$$T_\\lambda f(x)=\\int_0^1 K_\\lambda(x,y)f(y)dy.$$\nWe want to precisely estimate the norm $\\|T_\\lambda\\|_{L^\\infty([0,1])\\to L^1([0,1])}$.\n\nFirst, it is clear that $\\|T_\\lambda\\|_{L^\\infty([0,1])\\to L^1([0,1])}\\le \\int_0^1\\int_0^1|K_\\lambda(x,y)|dxdy\\approx \\lambda^{-1}$.\n\nIs this bound optimal? It looks doubtful, as it does not exploit the rapid oscillations in the kernel. Any comments are welcome!",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∀ l : ℝ, 1 < l → ∃ f : ℝ → ℂ, Measurable f ∧\n    (∀ y, ‖f y‖ ≤ 1) ∧\n    c / l ≤ ∫ x in (0:ℝ)..1, ‖∫ y in (0:ℝ)..1, K l x y * f y‖",
+  "solution": {
+    "problem_id": "mo-453861",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214067",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:27:42.637804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:31Z"
+}

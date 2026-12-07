@@ -1,0 +1,36 @@
+{
+  "id": "mo-61097",
+  "title": "Group of automorphisms of localization of polynomial ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/61097",
+  "module": "OMAStatements.S_mo_61097",
+  "file": "statements/mo-61097.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let P_{n} be a polynomial ring P_{n}:=K[x_{1},...,x_{n}] and let us consider \nlocalization of P_{n} by prime ideal I and denote it via B_{n} and also consider\nlocal Weyl algebra: A_{n}:=B_{n}[d_{1},...,d_{n}], where d_{i} is partial derivative\nby x_{i}.\n\nQuestions:\n\nIs there known group of automorphisms of B_{n} ? (here n=2)\n\nIs there known group of automorphisms of A_{n} ? (n=1)",
+  "lean": "theorem main : ∀ (k F : Type) [Field k] [Field F] [Algebra k F] (B : Subalgebra k F) [IsFractionRing B F],\n  (∀ σ : F ≃ₐ[k] F, B.map σ.toAlgHom = B ↔ ∃! e : B ≃ₐ[k] B, ∀ b : B, (e b : F) = σ (b : F)) ∧\n  (∀ e : B ≃ₐ[k] B, ∃ σ : F ≃ₐ[k] F, ∀ b : B, (e b : F) = σ (b : F))",
+  "solution": {
+    "problem_id": "mo-61097",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13236#proofs/mo-61097.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:48:48.636265+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:36:37Z"
+}
