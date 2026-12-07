@@ -1,0 +1,37 @@
+{
+  "id": "mo-249512",
+  "title": "Purely inseparable $k$-rational dominant maps between an absolutely irreducible $k$-surface and $\\mathbb{P}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249512",
+  "module": "OMAStatements.S_mo_249512",
+  "file": "statements/mo-249512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an absolutely irreducible surface over an algebraically closed or finite field $k$ of characteristic $p$. Is it true that the following conditions are equivalent?\n\n• There is a purely inseparable $k$-rational dominant map $\\varphi\\!: X \\dashrightarrow \\mathbb{P}^2$.\n\n• There is a purely inseparable $k$-rational dominant map $\\psi\\!: \\mathbb{P}^2 \\dashrightarrow X$, i.e., $X$ is a generalized Zariski surface.\n\nAre degrees of $\\varphi$ and $\\psi$ equal?",
+  "lean": "theorem main :\n    (∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p]\n      (_hk : Finite k ∨ IsAlgClosed k)\n      (K : Type) [Field K] [Algebra k K] (_hK : IsAbsIrredSurfaceFuncField k K),\n        ((Nonempty (PurelyInsepDomMap k K (P2FunctionField k)) ↔\n            Nonempty (PurelyInsepDomMap k (P2FunctionField k) K)) ∧\n          (∀ d : ℕ,\n            (∃ φ : PurelyInsepDomMap k K (P2FunctionField k), φ.deg = d) ↔\n              (∃ ψ : PurelyInsepDomMap k (P2FunctionField k) K, ψ.deg = d)))) ∧\n    (∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p],\n      ∃ (φ : PurelyInsepDomMap k (P2FunctionField k) (P2FunctionField k))\n        (ψ : PurelyInsepDomMap k (P2FunctionField k) (P2FunctionField k)),\n        φ.deg ≠ ψ.deg)",
+  "solution": {
+    "problem_id": "mo-249512",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221623",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:44:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:20Z"
+}

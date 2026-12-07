@@ -1,0 +1,37 @@
+{
+  "id": "mo-509802",
+  "title": "Auslander transpose as a derived functor?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509802",
+  "module": "OMAStatements.S_mo_509802",
+  "file": "statements/mo-509802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a (possibly not commutative) ring, let $\\mathcal{A}$ be the category of finitely presentable right $R$-modules, let $\\mathcal{B}$ be the category of left $R$-modules, let $\\mathcal{C}$ be the category of 2-term chain complexes in $\\mathcal{A}$, let $\\mathcal{D}$ be the localisation of $\\mathcal{C}$ with respect to morphisms that induce isomorphisms in $\\mathrm{H}_0$.\nConsider the following functor $T : \\mathcal{C}^\\textrm{op} \\to \\mathcal{B}$:\n$$T (A) = H^1 (\\textrm{Hom}_R (A, R)) = \\operatorname{coker} (\\textrm{Hom}_R (A_0, R) \\to \\textrm{Hom}_R (A_1, R))$$\nWhen $A = (A_1 \\to A_0)$ is a projective resolution of $M$, $T (A)$ computes (a representative of) the Auslander transpose of $M$ (which is only well defined modulo a projective summand).\nLet $\\mathbf{R} T : \\mathcal{D}^\\textrm{op} \\to \\mathcal{B}$ be the left Kan extension of $T : \\mathcal{C}^\\textrm{op} \\to \\mathcal{B}$ along the localisation $\\mathcal{C}^\\textrm{op} \\to \\mathcal{D}^\\textrm{op}$.\nThis exists and is a pointwise left Kan extension, because $\\mathcal{C}$ is essentially small and $\\mathcal{B}$ is cocomplete; we have the following coend formula:\n\n$$\\mathbf{R} T (D) = \\int^{C : \\mathcal{C}} \\mathcal{D} …",
+  "lean": "theorem main :\n    (∀ (R : Type) [Ring R] (D : Type 1) [Category.{0} D]\n        (Q : TwoTermComplex R ⥤ D) [Q.IsLocalization (h0IsoMorphisms R)],\n        (∃ (RT : Dᵒᵖ ⥤ ModuleCat.{0} R) (α : T R ⟶ Q.op ⋙ RT),\n          Nonempty ((Functor.LeftExtension.mk RT α).IsPointwiseLeftKanExtension) ∧\n          RT.IsLeftKanExtension α) ∧\n        ∀ (RT : Dᵒᵖ ⥤ ModuleCat.{0} R) (α : T R ⟶ Q.op ⋙ RT),\n          RT.IsLeftKanExtension α → ∀ d : Dᵒᵖ, Subsingleton (RT.obj d)) ∧\n    (∃ (R : Type) (_ : Ring R) (M : FPMod R),\n        ∀ (D : Type 1) [Category.{0} D]\n          (Q : TwoTermComplex R ⥤ D) [Q.IsLocalization (h0IsoMorphisms R)]\n          (RT : Dᵒᵖ ⥤ ModuleCat.{0} R) (α : T R ⟶ Q.op ⋙ RT),\n          RT.IsLeftKanExtension α →\n          (∀ (P : ProjectivePresentation M),\n            ¬ Nonempty ((T R).obj (op P.complex) ≅ RT.obj (op (Q.obj (zeroToMod M))))) ∧\n          ¬ (RT ⋙ stableQuotient R).IsLeftKanExtension (Functor.whiskerRight α (stableQuotient R))) ∧\n    (∀ (R : Type) [Ring R] (D : Type 1) [Category.{0} D]\n        (Q : TwoTermComplex R ⥤ D) [Q.IsLocalization (h0IsoMorphisms R)],\n        ∃ (RTs : Dᵒᵖ ⥤ StableModCat R) (αs : T R ⋙ stableQuotient R ⟶ Q.op ⋙ RTs),\n          Nonempty ((Functor.LeftExtension.mk RTs αs).IsPointwiseLeftKanExtension) ∧\n          RTs.IsLeftKanExtension αs ∧\n          ∀ (M : FPMod R) (P : ProjectivePresentation M),\n            Nonempty (RTs.obj (op (Q.obj (zeroToMod M))) ≅\n              (stableQuotient R).obj ((T R).obj (op P.complex))))",
+  "solution": {
+    "problem_id": "mo-509802",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221545",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:41:23.992344+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:23Z"
+}

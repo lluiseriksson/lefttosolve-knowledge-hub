@@ -1,0 +1,37 @@
+{
+  "id": "mo-484619",
+  "title": "the simplest non-smooth dg algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/484619",
+  "module": "OMAStatements.S_mo_484619",
+  "file": "statements/mo-484619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm considering a problem around smooth dg categories. I think a simplest example might be helpful.\n\nLet R be a DVR, k be its residue field, A is a smooth dg R-algebra means A is a $A\\otimes^LA$ perfect complex). (following Kontsevich)\n\nSo is k a smooth R-dg algebra? And how to give a proof?",
+  "lean": "theorem main :\n    (∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R], ∃ π : R, Irreducible π) ∧\n    ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (π : R) (hπ : Irreducible π),\n      (∀ i : ℤ, Module.Free R ((koszulRes R π).grade i)) ∧\n      (koszulAug R π ((IsLocalRing.mem_maximalIdeal π).mpr hπ.not_isUnit)).IsQuasiIso ∧\n      (∀ (a b : (koszulRes R π).carrier),\n        (koszulEnv R π).d (koszulTensorMap R π a b) =\n          koszulTensorMap R π ((koszulRes R π).d a) b +\n          koszulTensorMap R π ((koszulRes R π).sign a) ((koszulRes R π).d b)) ∧\n      (∀ {i j : ℤ} (a b c d : (koszulRes R π).carrier),\n        b ∈ (koszulRes R π).grade i → c ∈ (koszulRes R π).grade j →\n        koszulTensorMap R π a b * koszulTensorMap R π c d =\n          (if (i * j) % 2 = 0 then (1 : ℤ) else -1) • koszulTensorMap R π (a * c) (b * d)) ∧\n      ∀ (D : Type 1) [Category.{0} D] (Q : DGMod (koszulEnv R π) ⥤ D)\n        [Q.IsLocalization (dgModIsQuasiIso (koszulEnv R π))],\n        ¬ InThickSpan (koszulEnv R π) D Q\n          (Q.obj (resFieldDGMod R π ((IsLocalRing.mem_maximalIdeal π).mpr hπ.not_isUnit)))",
+  "solution": {
+    "problem_id": "mo-484619",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221619",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:44:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:35Z"
+}

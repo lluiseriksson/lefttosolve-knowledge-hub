@@ -1,0 +1,37 @@
+{
+  "id": "mo-351323",
+  "title": "Frobenius dimensions of Nakayama algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351323",
+  "module": "OMAStatements.S_mo_351323",
+  "file": "statements/mo-351323.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Frobenius dimension $F(A)$ of an Artin algebra $A$ is given by the dimension of $Hom(D(A),A)$ (see the answer in On nearly Frobenius algebras ).\n\nQuestion 1: Is it true that $F(A) \\geq gldim(A)$ for any Nakayama algebra $A$ of finite global dimension?\n\nQuestion 2: What is the maximal Frobenius dimension of a quasi-hereditary Nakayama algebra with $n$ simple modules? For $n \\geq 2$, the sequence starts with 5,10,17,26,37,50,65. It seems like the answer is $n^2+1$ but I do not see an easy reason why such a simple result might be true.\n\nFor general Nakayama algebras with finite global dimension the maximal Frobenius dimension seems to be more complicated, at least it does not appear in the oeis.",
+  "lean": "theorem main : globalDimensionQuestion ∧ maximumQuestion",
+  "solution": {
+    "problem_id": "mo-351323",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221722",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:48:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:31Z"
+}

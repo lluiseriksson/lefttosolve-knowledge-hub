@@ -1,0 +1,36 @@
+{
+  "id": "mo-239269",
+  "title": "Absolutely continuous and rectifiable boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239269",
+  "module": "OMAStatements.S_mo_239269",
+  "file": "statements/mo-239269.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $\\gamma$ is a Rectifiable curve in $\\mathbf{C}$ and ssume that $f$ is a bounded holomorphic function on the unit disk $U$ such that \nif $z_n$ converges to a boundary point of $\\mathbf{U}$, then $f(z_n)$ up to a sub-sequence converges to a point $w\\in\\gamma$. The question arises is this mapping $f$ absolutely continuous on $\\partial U$.",
+  "lean": "theorem main :\n    ∀ (γ : ℝ → ℂ) (f : ℂ → ℂ),\n    IsRectifiableCurve γ →\n    DifferentiableOn ℂ f unitDisk →\n    Bornology.IsBounded (f '' unitDisk) →\n    (∀ (z : ℕ → ℂ) (ζ : ℂ), (∀ n, z n ∈ unitDisk) →\n      ζ ∈ frontier unitDisk → Tendsto z atTop (𝓝 ζ) →\n      ∃ (k : ℕ → ℕ) (w : ℂ), StrictMono k ∧ w ∈ γ '' Icc 0 1 ∧\n        Tendsto (fun n ↦ f (z (k n))) atTop (𝓝 w)) →\n    HasAbsolutelyContinuousBoundaryValues f",
+  "solution": {
+    "problem_id": "mo-239269",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-239269.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:52.965869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:04Z"
+}

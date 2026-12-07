@@ -1,0 +1,37 @@
+{
+  "id": "mo-379026",
+  "title": "Loewy structure of $S_4$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/379026",
+  "module": "OMAStatements.S_mo_379026",
+  "file": "statements/mo-379026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How to deduce the Loewy Structure of $kS_4$ where $k$ has characteristic 2. I can compute the Cartan matrix and Decomposition matrix with Brauer Characters without difficulties. But when it comes to determining the Loewy structure (other than the head and the bottom), I've been lead nowhere. I have two simple modules and two $8$-dimensional PIMs.",
+  "lean": "theorem main :\n    ∀ {k : Type u} [Field k] [CharP k 2],\n      let A := MonoidAlgebra k (Equiv.Perm (Fin 4))\n      (Ring.jacobson A ^ 4 = ⊥ ∧ Ring.jacobson A ^ 3 ≠ ⊥) ∧\n      ∃ (S₁ S₂ P₁ P₂ : Type u)\n        (_ : AddCommGroup S₁) (_ : Module A S₁) (_ : Module k S₁) (_ : IsScalarTower k A S₁)\n        (_ : AddCommGroup S₂) (_ : Module A S₂) (_ : Module k S₂) (_ : IsScalarTower k A S₂)\n        (_ : AddCommGroup P₁) (_ : Module A P₁) (_ : Module k P₁) (_ : IsScalarTower k A P₁)\n        (_ : AddCommGroup P₂) (_ : Module A P₂) (_ : Module k P₂) (_ : IsScalarTower k A P₂),\n        IsSimpleModule A S₁ ∧ Module.finrank k S₁ = 1 ∧\n        IsSimpleModule A S₂ ∧ Module.finrank k S₂ = 2 ∧\n        (∀ (S : Type v) [AddCommGroup S] [Module A S],\n          IsSimpleModule A S → Nonempty (S ≃ₗ[A] S₁) ∨ Nonempty (S ≃ₗ[A] S₂)) ∧\n        Module.Projective A P₁ ∧ Module.Projective A P₂ ∧\n        (∀ M N : Submodule A P₁, M ⊔ N = ⊤ → M ⊓ N = ⊥ → M = ⊥ ∨ N = ⊥) ∧\n        (∀ M N : Submodule A P₂, M ⊔ N = ⊤ → M ⊓ N = ⊥ → M = ⊥ ∨ N = ⊥) ∧\n        Module.finrank k P₁ = 8 ∧ Module.finrank k P₂ = 8 ∧\n        IsEmpty (P₁ ≃ₗ[A] P₂) ∧\n        Nonempty (A ≃ₗ[A] P₁ × P₂ × P₂) ∧\n        Nonempty (loewyLayer A P₁ 0 ≃ₗ[A] S₁) ∧\n        Nonempty (loewyLayer A P₁ 1 ≃ₗ[A] S₁ × S₂) ∧\n        Nonempty (loewyLayer A P₁ 2 ≃ₗ[A] S₁ × S₂) ∧\n        Nonempty (loewyLayer A P₁ 3 ≃ₗ[A] S₁) ∧\n        (Ring.jacobson A ^ 4) • (⊤ : Submodule A P₁) = ⊥ ∧\n        Nonempty (loewyLayer A P₂ 0 ≃ₗ[A] S₂) ∧\n        Nonempty (loewyLayer A P₂ 1 ≃ₗ[A] S₁ × S₂) ∧\n        Nonempty (loewyLayer A P₂ 2 ≃ₗ[A] S₁) ∧\n        Nonempty (loewyLayer A P₂ 3 ≃ₗ[A] S₂) ∧\n        (Ring.jacobson A ^ 4) • (⊤ : Submodule A P₂) = ⊥",
+  "solution": {
+    "problem_id": "mo-379026",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221438",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:37:27.45048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-206938",
+  "title": "No limit shape for random Young diagrams under z-measure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/206938",
+  "module": "OMAStatements.S_mo_206938",
+  "file": "statements/mo-206938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In their paper Random partitions and the Gamma kernel (Advances in Mathematics 194 (2005) 141–202), Borodin and Olshanski state that:\n\n An important difference between the Plancherel measures and the z-measures is that the random Plancherel diagrams have a limit form... while no such form exists for the z-measures.\n\nI am not sure if this is a straightforward comment (because the z-measure is in general not positive), or more subtle. That is, is there still no limit shape for those values where the z-measure is positive?. If not, why?",
+  "lean": "theorem main : ∀ z z' : ℂ, PositiveParameters z z' → ¬ ∃ ω, IsLimitShape z z' ω",
+  "solution": {
+    "problem_id": "mo-206938",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-206938.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:44.678628+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:13Z"
+}

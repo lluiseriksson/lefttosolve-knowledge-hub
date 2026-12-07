@@ -1,0 +1,37 @@
+{
+  "id": "mo-483668",
+  "title": "$\\text{Rep}(D_4)$ and its three fiber functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/483668",
+  "module": "OMAStatements.S_mo_483668",
+  "file": "statements/mo-483668.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that the fusion category $\\text{Rep}(D_4)$ of representations of the dihedral group $D_4$ of order 8 admits three distinct fiber functors. Therefore, there are three different Hopf algebras that one can associate with this category. The first one, obviously, is the Hopf group algebra $\\mathbb{C}[D_4]$. The other two are then Drinfeld twists of this group algebra. Are there any explicit/concrete constructions of the Drinfeld twists $J_1,J_2\\in \\mathbb{C}[D_4]\\otimes \\mathbb{C}[D_4]$ representing such Hopf algebras (or equivalently, are the other two Hopf algebras themselves constructed anywhere)?",
+  "lean": "theorem main :\n    IsDrinfeldTwist J₁ ∧\n      IsDrinfeldTwist J₂ ∧\n      ¬ GaugeEquiv (1 ⊗ₜ[ℂ] (1 : H)) J₁ ∧\n      ¬ GaugeEquiv (1 ⊗ₜ[ℂ] (1 : H)) J₂ ∧\n      ¬ GaugeEquiv J₁ J₂ ∧\n      ∃ (Δ₁ Δ₂ : H →ₐ[ℂ] H ⊗[ℂ] H) (S₁ S₂ : H →ₗ[ℂ] H),\n        IsTwistedHopfAlgebra J₁ J₁ Δ₁ S₁ ∧\n          IsTwistedHopfAlgebra J₂ J₂ Δ₂ S₂ ∧\n          IsMonoidalFiberCoherence J₁ Δ₁ ∧\n          IsMonoidalFiberCoherence J₂ Δ₂ ∧\n          Δ₁ ≠ Δ₀ ∧\n          Δ₂ ≠ Δ₀ ∧\n          Δ₁ ≠ Δ₂ ∧\n          IsHopfAlgebraIsoToBase Δ₁ S₁ ∧\n          IsHopfAlgebraIsoToBase Δ₂ S₂",
+  "solution": {
+    "problem_id": "mo-483668",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221472",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:37:26.642391+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:40Z"
+}

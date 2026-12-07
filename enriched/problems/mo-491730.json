@@ -1,0 +1,36 @@
+{
+  "id": "mo-491730",
+  "title": "Existence of homotopy that is a variation through geodesics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491730",
+  "module": "OMAStatements.S_mo_491730",
+  "file": "statements/mo-491730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a simply connected Riemannian manifold (assume it is complete if it helps, but I am also interested in the non-complete case). Let $\\gamma_1:[0,1]\\rightarrow M, \\gamma_2:[0,1]\\rightarrow M$ be geodesics of equal lengths that do not have any conjugate points on them except their endpoints (Thanks to Andrei Smolensky for pointing this out) that have the same endpoints i.e. $\\gamma_1(0)=\\gamma_2(0),\\gamma_1(1)=\\gamma_2(1)$. Must there exist a variation through geodesics $\\Gamma:[0,1]\\times[0,1]\\rightarrow M$ that takes $\\gamma_1$ to $\\gamma_2$ while keeping the endpoints fixed. i.e.:\n\n• $\\gamma(s,0)=\\gamma_1(0)=\\gamma_2(0)$ for all $s\\in[0,1]$\n\n• $\\gamma(s,1)=\\gamma_1(1)=\\gamma_2(1)$ for all $s\\in[0,1]$\n\n• $\\Gamma(0,t)=\\gamma_1(t),\\Gamma(1,t)=\\gamma_2(t)$ for all $t\\in [0,1]$",
+  "lean": "theorem main :\n    ∀ (M E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ⊤ M]\n      [SimplyConnectedSpace M] (g : RiemannianMetric E M),\n      IsCompleteRiemannian E M g →\n      ∀ γ₁ γ₂ : ℝ → M,\n        IsGeodesicOn01 E M g γ₁ →\n        IsGeodesicOn01 E M g γ₂ →\n        γ₁ 0 = γ₂ 0 →\n        γ₁ 1 = γ₂ 1 →\n        curveLength E M g γ₁ 0 1 = curveLength E M g γ₂ 0 1 →\n        (∀ t₀ ∈ Set.Ioo 0 1, ¬ HasConjugatePointOn E M g γ₁ t₀) →\n        (∀ t₀ ∈ Set.Ioo 0 1, ¬ HasConjugatePointOn E M g γ₂ t₀) →\n        ∃ Γ : ℝ × ℝ → M, IsGeodesicVariation E M g γ₁ γ₂ Γ",
+  "solution": {
+    "problem_id": "mo-491730",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221622",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:44:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:18Z"
+}

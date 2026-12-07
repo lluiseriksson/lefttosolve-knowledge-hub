@@ -1,0 +1,37 @@
+{
+  "id": "mo-277035",
+  "title": "Expected Area of Triangle Formed form Region [1,n]",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277035",
+  "module": "OMAStatements.S_mo_277035",
+  "file": "statements/mo-277035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We take three pieces of random lengths from the interval $[1,n]$, and then guarantee that they can form a triangle (ie that the triangle inequality is satisfied). That is to say we say that the sum of the smaller two lengths are greater than the sum of the longest length. \n\nWhat is the expected area of the triangle which we can guarantee forming, in terms of $n$?\n\nNote: the three lengths do not sum of $n$ as in other variations of the broken stick problem.",
+  "lean": "theorem main :\n    ∀ n : ℝ, 1 ≤ n → expected n = answer n",
+  "solution": {
+    "problem_id": "mo-277035",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221375",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:33:27.156046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:42Z"
+}

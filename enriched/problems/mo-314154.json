@@ -1,0 +1,36 @@
+{
+  "id": "mo-314154",
+  "title": "An new equilateral triangle related to the Morley triangle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314154",
+  "module": "OMAStatements.S_mo_314154",
+  "file": "statements/mo-314154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Morley equilateral triangle is the nice theorem in Eulidean Geometry. I found an equilateral triangle and a group circle related to the Morley triangle and angle trisectors: \n\nLet $ABC$ be a triangle with angles $A, B, C$. Let points $D$ and $G$ be chosen on side $AB$, points $I$ and $F$ be chosen on side $BC$, points $E$ and $H$ be chosen on side $CA$ so that: \n\n$$\\begin{cases} \\angle EDA =\\frac{2B}{3}+\\frac{C}{3} \\\\ \\angle FEC =\\frac{A}{3}+\\frac{2B}{3} \\\\ \\angle GFB = \\frac{A}{3}+\\frac{2C}{3} \\\\ \\angle HGA =\\frac{B}{3}+\\frac{2C}{3} \\\\ \\angle IHC = \\frac{2A}{3}+\\frac{B}{3} \\end{cases}$$\n\n1. Then six points $D$, $E$, $F$, $G$, $H$, $I$ lie on a circle and $\\angle DIB = \\frac{2A}{3}+\\frac{C}{3}$ \n\n2. Let $HI \\cap FG \\equiv A_1$, $DE\\cap HI \\equiv B_1$, $FG \\cap DE \\equiv C_1$ then $A_1B_1C_1$ be an equilateral triangle. Two triangles $A_1B_1C_1$ and $ABC$ are perspective. \n\n3. The triangle $A_1B_1C_1$ and the Morley triangle are homothetic.\n\n My question: Which is the barycentric coordinate of the perspector in item 2?\n\nSome new equilateral triangles I discovered recently in here:\n\n• SOME NEW EQUILATERAL TRIANGLES IN A PLANE GEOMETRY\n\n• Some Equilateral Triangles Perspective\nto the …",
+  "lean": "theorem main :\n    ∀ (A B C D E F G H I A₁ B₁ C₁ : Plane),\n    ¬ Collinear ℝ ({A, B, C} : Set Plane) →\n    D ∈ segment ℝ A B → G ∈ segment ℝ A B →\n    I ∈ segment ℝ B C → F ∈ segment ℝ B C →\n    E ∈ segment ℝ C A → H ∈ segment ℝ C A →\n    (let α := EuclideanGeometry.angle B A C\n      let β := EuclideanGeometry.angle C B A\n      let γ := EuclideanGeometry.angle A C B\n      AngleEq E D A (2 * β / 3 + γ / 3) ∧\n      AngleEq F E C (α / 3 + 2 * β / 3) ∧\n      AngleEq G F B (α / 3 + 2 * γ / 3) ∧\n      AngleEq H G A (β / 3 + 2 * γ / 3) ∧\n      AngleEq I H C (2 * α / 3 + β / 3)) →\n    line H I ∩ line F G = {A₁} →\n    line D E ∩ line H I = {B₁} →\n    line F G ∩ line D E = {C₁} →\n    ¬ Collinear ℝ ({A₁, B₁, C₁} : Set Plane) →\n    A ≠ A₁ → B ≠ B₁ → C ≠ C₁ →\n    let α := EuclideanGeometry.angle B A C\n    let β := EuclideanGeometry.angle C B A\n    let γ := EuclideanGeometry.angle A C B\n    let x := weight (dist B C) β γ\n    let y := weight (dist C A) α γ\n    let z := weight (dist A B) α β\n    {P : Plane | perspector A B C A₁ B₁ C₁ P} = {barycentricPoint A B C x y z}",
+  "solution": {
+    "problem_id": "mo-314154",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-314154.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:10.979207+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:54Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-236830",
+  "title": "Measurable $\\epsilon$-optimal selection with an analytically measurable stochastic kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/236830",
+  "module": "OMAStatements.S_mo_236830",
+  "file": "statements/mo-236830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X, \\mathcal{X})$ and $(A, \\mathcal{A})$ be standard Borel spaces, $D \\subseteq X \\times A$ be an analytic set, and $D_x := \\{a \\in A : (x, a) \\in D\\}$ denote the $x$-section of $D$ at $x \\in X$.\n\nAlso, let $c:D \\rightarrow [0, \\infty]$ be lower semianalytic (i.e. $\\{(x, a) \\in D : c(x, a) < \\lambda\\}$ is an analytic set for every $\\lambda \\geq 0$), and $p(\\cdot|\\cdot)$ be such that (i) $(x,a) \\mapsto p(B | x, a)$ is lower semianalytic for each $B \\in \\mathcal{X}$, and (ii) $B \\mapsto p(B | x, a)$ is a probability measure on $(X, \\mathcal{X})$ for each $(x, a) \\in D$.\n\nFor a lower semianalytic $u:X \\rightarrow [0, \\infty]$ and $(x, a) \\in D$, define\n\n$$\n\\eta_u(x, a) := c(x, a) + \\int_X u(y)p(dy | x, a).\n$$\n\nFinally, let $\\text{proj}_X(D) := \\{x \\in X : \\exists a \\in A \\ \\text{such that} \\ (x, a) \\in D\\}$ denote the projection of $D$ into $X$, and define $\\eta^*: \\text{proj}_X(D) \\rightarrow [0, \\infty]$ for $x \\in X$ by\n\n$$\n\\eta^*_u(x) := \\inf_{a \\in D_x}\\eta_u(x, a).\n$$\n\nQuestion: Given $\\epsilon > 0$, does there exist a universally measurable function $\\varphi:\\text{proj}_X(D) \\rightarrow A$ such that $\\varphi(x) \\in D_x$ for all $x \\in X$ and, for all $x \\in …",
+  "lean": "theorem main :\n    ∀ {X A : Type*} [MeasurableSpace X] [StandardBorelSpace X]\n    [MeasurableSpace A] [StandardBorelSpace A]\n    (D : Set (X × A)) (hD : BorelAnalytic D)\n    (c : D → ℝ≥0∞) (hc : LowerSemianalyticOn D c)\n    (p : D → Measure X)\n    (hp : ∀ B : Set X, MeasurableSet B → LowerSemianalyticOn D (fun z => p z B))\n    (hp_prob : ∀ z : D, IsProbabilityMeasure (p z))\n    (u : X → ℝ≥0∞) (hu : LowerSemianalyticOn Set.univ (fun y => u y.val))\n    (ε : ℝ≥0) (_ : 0 < ε),\n    ∃ φ : StateProjection D → A, UniversallyMeasurable φ ∧\n      ∃ hφ : ∀ x : StateProjection D, φ x ∈ ActionSection D x.val,\n        ∀ x : StateProjection D,\n          objective c p u ⟨(x.val, φ x), hφ x⟩ ≤ optimalValue c p u x + (ε : ℝ≥0∞)",
+  "solution": {
+    "problem_id": "mo-236830",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-236830.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:51.094693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:06Z"
+}

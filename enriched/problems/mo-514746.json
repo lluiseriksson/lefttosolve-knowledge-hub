@@ -1,0 +1,36 @@
+{
+  "id": "mo-514746",
+  "title": "Simple Lie algebras from 2-step nilpotent Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514746",
+  "module": "OMAStatements.S_mo_514746",
+  "file": "statements/mo-514746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For every finite-dimensional simple complex Lie algebra $\\mathfrak{g}$, is there some 2-step nilpotent complex Lie algebra $\\mathfrak{h}$ such that $\\mathfrak{g}$ is isomorphic to a Levi subalgebra of $\\mathrm{Der}_\\mathbb{C}(\\mathfrak{h})$?",
+  "lean": "theorem main :\n    ∀ (g : Type) [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]\n      [LieAlgebra.IsSimple ℂ g],\n      ∃ (h : Type) (_ : LieRing h) (_ : LieAlgebra ℂ h),\n        FiniteDimensional ℂ h ∧\n        LieModule.lowerCentralSeries ℂ h h 2 = ⊥ ∧\n        LieModule.lowerCentralSeries ℂ h h 1 ≠ ⊥ ∧\n        ∃ L : LieSubalgebra ℂ (LieDerivation ℂ h h),\n          IsCompl (L : Submodule ℂ (LieDerivation ℂ h h))\n            (LieAlgebra.radical ℂ (LieDerivation ℂ h h) : Submodule ℂ (LieDerivation ℂ h h)) ∧\n          Nonempty (g ≃ₗ⁅ℂ⁆ L)",
+  "solution": {
+    "problem_id": "mo-514746",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221435",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:33:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:29Z"
+}

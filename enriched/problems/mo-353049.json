@@ -1,0 +1,36 @@
+{
+  "id": "mo-353049",
+  "title": "Lipschitz choice of \"norm attaining maps'",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353049",
+  "module": "OMAStatements.S_mo_353049",
+  "file": "statements/mo-353049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not very sure if the following problem has been treated in the literature and if so, whether it always holds:\n\n A Banach space $X$ is isomorphic to a Hilbert space if the 'norm attaining' map $F$ from $S_{X^*}$ into $S_X$ satisfying $x^*(F(x^*)) = 1$ is a bilipschitz equivalence. Here $S_Z$ denotes the unit sphere of the Banach space $Z$.",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type v) [RCLike 𝕜] (X : Type u)\n      [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X],\n    (∃ F : Metric.sphere (0 : X →L[𝕜] 𝕜) 1 ≃ Metric.sphere (0 : X) 1,\n      (∀ xStar : Metric.sphere (0 : X →L[𝕜] 𝕜) 1, xStar.val (F xStar).val = 1) ∧\n      (∃ L : NNReal, LipschitzWith L F) ∧\n      (∃ L : NNReal, LipschitzWith L F.symm)) →\n    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace 𝕜 H)\n      (_ : CompleteSpace H), Nonempty (X ≃L[𝕜] H)",
+  "solution": {
+    "problem_id": "mo-353049",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-353049.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:16.213141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-438553",
+  "title": "(How) does the spectral gap of the $n\\times n$ Rubik's cube close with $n$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/438553",
+  "module": "OMAStatements.S_mo_438553",
+  "file": "statements/mo-438553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the spectrum of the adjacency matrix $A$ of the Cayley graph of the standard, 3x3x3 Rubik's cube generated with the usual quarter-turn and half-turn twists of each face (the Singmaster generators). The Perron-Frobenius theorem posits that the largest eigenvalue $\\lambda_1$ of $A$ is one, and that the unique eigenvector corresponds to the uniform distribution over all scrambles or positions of the cube. But the spectral gap - the difference to the next largest eigenvalue $\\lambda_2$ - is, as far as I know, presently unknown. This gap controls the mixing properties of the cube - i.e., how fast the cube can be scrambled. A larger gap may correspond to a faster mixing.\n\nLet us now ponder how the spectral gap of the generalized $n\\times n\\times n$ cube (under similarly generalized Singmaster moves) grows with $n$. There may be a constant gap between $\\lambda_2$ and $\\lambda_1$ for all $n$, but if this gap vanishes as $n$ tends to infinity, we can say that the gap closes. This growth rate with $n$ may be an interesting object to consider.\n\nDoes the spectral gap of the adjacency matrix of the Cayley graph of the $n\\times n \\times n$ Rubik's cube tend to $0$ with $n$, and if so …",
+  "lean": "theorem main :\r\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ n : ℕ in atTop,\r\n      c / (n : ℝ) ≤ gap n ∧ gap n ≤ C / (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-438553",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221584",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:44:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:21Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-379468",
+  "title": "Parabolic Sobolev inequality in Sobolev mixed norm spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379468",
+  "module": "OMAStatements.S_mo_379468",
+  "file": "statements/mo-379468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $p,q\\in (1,\\infty)$, $r\\in [p,\\infty)$, $s\\in [q,\\infty)$ and\n$$\n1<\\frac{d}{p}+\\frac{2}{q}=1+\\frac{d}{r}+\\frac{2}{s}. \n$$\nLet $u\\in C_c^\\infty((0,1)\\times B_1)$, where $B_1=\\{x\\in \\mathbb{R}^d|\\ |x|<1\\}$.\n\nI was wondering whether the following inequality is correct?\n\\begin{equation}\n\\|\\nabla u\\|_{L^s_tL^r_x} \\leq C(d, p, q, r,s) \\left( \\|\\partial_t u\\|_{L^q_tL^p_x}+ \\|\\nabla^2 u\\|_{L^q_tL^p_x}\\right). \n\\end{equation}\n\nRemark: I know the above estimate is true if $1<p=q<d+2$ and $r=s=\\frac{(d+2)p}{d+2-p}$. I guess the general cases can be obtained by some results in interpolation theory, but I am not familiar with that.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (p q r s : ℝ),\n      1 < p → 1 < q → p ≤ r → q ≤ s →\n      1 < (d : ℝ) / p + 2 / q →\n      (d : ℝ) / p + 2 / q = 1 + (d : ℝ) / r + 2 / s →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ u : ℝ × Space d → ℝ,\n          ContDiff ℝ ∞ u → HasCompactSupport u → tsupport u ⊆ cylinder d →\n          mixedNorm r s (fun t x => gradient (fun y => u (t, y)) x) ≤\n            C * (mixedNorm p q (fun t x => deriv (fun τ => u (τ, x)) t) +\n              mixedNorm p q (spatialHessian u))",
+  "solution": {
+    "problem_id": "mo-379468",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-379468.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:24.694606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:46Z"
+}

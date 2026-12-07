@@ -1,0 +1,37 @@
+{
+  "id": "mo-255950",
+  "title": "The infinite set of $SBV$ function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/255950",
+  "module": "OMAStatements.S_mo_255950",
+  "file": "statements/mo-255950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u\\in SBV(\\Omega)$ where by $SBV$ we denote the special bounded variation function and $\\Omega\\subset \\mathbb R^N$ is open bounded.\n\nLet's identify $u$ by its approximation representative (see page 213 in Evans & Gariepy). Hence in this way $u$ is determined $\\mathcal H^{N-1}$ a.e.. I am trying to study the following set \n$$\nS_\\infty:=\\{x\\in\\Omega:\\,\\, u(x)=+\\infty\\}\n$$\n\nClearly, if $N=1$, then the set $S_\\infty$ is empty since an one dimensional $BV$ function belongs to $L^\\infty$. \n\nNow let $N>1$. By Evans & gariepy, page 211, Theorem 2, we have $\\mathcal H^{N-1}(S_\\infty)=0$. (Note it is $\\mathcal H^{N-1}$ measure but not $\\mathcal L^N$ measure). Then, can we show that $\\mathcal H^{N-1}(\\overline{S_\\infty})<+\\infty$ too? (where by $\\overline{S_\\infty}$ we denote the closure of $S_\\infty$)\n\nIf, in addition, say we do have $\\mathcal H^{N-1}(\\overline{S_\\infty})<+\\infty$ hold, Then can we deduce that $u\\in L^\\infty(\\Omega\\setminus (\\overline {S_\\infty})_\\epsilon)$ for any $\\epsilon>0$? where we define \n$$\n(\\overline {S_\\infty})_\\epsilon:=\\{x\\in\\Omega:\\,\\,\\operatorname{dist}(x,\\overline {S_\\infty})<\\epsilon)\\}.\n$$\n\nThank you!",
+  "lean": "theorem main : ∀ (N : ℕ), 1 < N → ∀ (Ω : Set (Space N)),\n    IsOpen Ω → Bornology.IsBounded Ω → ∀ (u : Space N → ℝ), IsSBV Ω u →\n      Measure.hausdorffMeasure ((N : ℝ) - 1) (closure (SInfinity Ω u)) < ⊤",
+  "solution": {
+    "problem_id": "mo-255950",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-255950.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:55.623782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:54:03Z"
+}

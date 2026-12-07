@@ -1,0 +1,36 @@
+{
+  "id": "mo-341762",
+  "title": "Number of connected components of the centre of a Levi subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/341762",
+  "module": "OMAStatements.S_mo_341762",
+  "file": "statements/mo-341762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected complex semisimple algebraic group and $T\\subset B\\subset G$ a choice of maximal torus and Borel subgroup. Let $\\Phi$ be the root system and $\\Pi\\subset\\Phi$ the set of simple roots associated to $T$ and $B$. For each subset $I\\subseteq\\Pi$, let $L_I\\subseteq G$ be the Levi factor of the standard parabolic subgroup associated to $I$.\n\n Question. Is there a combinatorial description of the number of connected components of the centre of $L_I$?\n\nA combinatorial description could be an explicit formula (e.g. in terms of $Z_G$ and $I$) or a way to compute it for any given $G$ and $I$.",
+  "lean": "theorem main :\n    ∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℤ),\n      Nat.card (ConnectedComponents ↑(kernel A)) =\n        Nat.card {x : Quot A // ∃ q : ℕ, 0 < q ∧ q • x = 0}",
+  "solution": {
+    "problem_id": "mo-341762",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221766",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:48:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:33Z"
+}

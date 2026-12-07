@@ -1,0 +1,36 @@
+{
+  "id": "mo-277378",
+  "title": "$\\mathrm{Ext}$ group in representation theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277378",
+  "module": "OMAStatements.S_mo_277378",
+  "file": "statements/mo-277378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{X}$ be a finite acyclic quiver, and $v_1$ be a source vertex of $\\mathcal{Q}$. Let $\\mathcal{X}$ be a representation in $\\mathrm{Re}(\\mathcal{Q},R)$, where $R$ is a commutative noetherian ring. Let $\\mathcal{X}'\\in \\mathrm{Rep}(\\mathcal{Q},R)$ be such that $\\mathcal{X}'_{v_1}=0$, and $\\mathcal{X}'_v=\\mathcal{X}_v$ if $v\\neq v_1$, and for any arrow $a:v \\to w$, $\\mathcal{X}'_a=\\mathcal{X}_a$ if $v \\neq v_1$. \nCan I show that if $\\mathrm{Ext}^{>0}_{\\mathrm{rep}}(\\mathcal{X},R\\mathcal{Q})=0$, then $\\mathrm{Ext}^{>0}_{\\mathrm{rep}}(\\mathcal{X}',R\\mathcal{Q})=0$?",
+  "lean": "theorem main :\n    ∀ (V : Type u) [Quiver.{v} V] [Finite V] [∀ i j : V, Finite (i ⟶ j)],\n      (∀ (w : V) (p : Quiver.Path w w), p.length = 0) →\n      ∀ (s : V) (hs : IsSource s) (R : Type r) [CommRing R] [IsNoetherianRing R]\n        (X X' : QuiverRepresentation.{u, v, r, m} R V),\n        IsZero (X'.obj ((Paths.of V).obj s)) →\n        AgreesOffSource.{u, v, r, m} hs X X' →\n        PositiveExtVanishes.{u, v, r, m} X (regularRepresentation.{u, v, r, m} R V) →\n          PositiveExtVanishes.{u, v, r, m} X' (regularRepresentation.{u, v, r, m} R V)",
+  "solution": {
+    "problem_id": "mo-277378",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-277378.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:31:04.14227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:58Z"
+}

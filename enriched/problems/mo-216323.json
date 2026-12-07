@@ -1,0 +1,37 @@
+{
+  "id": "mo-216323",
+  "title": "Functional equation or analytic continuation of certain approximations to $\\zeta^z(s)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/216323",
+  "module": "OMAStatements.S_mo_216323",
+  "file": "statements/mo-216323.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $z$ be a complex number and $\\omega(n)$ denote the number of distinct prime factors of the natural number $n$. I am considering the arithmetic functions $|\\mu(n)|z^{\\omega(n)}$ and their associated Dirichlet series \n$$F_z(s)=\\sum_1^{\\infty}\\frac{|\\mu(n)|z^{\\omega(n)}}{n^s}=\\prod_p \\biggl(1+\\frac{z}{p^s}\\biggr).$$\n\nSuch functions arise in certain problems in probabilistic number theory, particularly questions about the distribution of $k$-almost primes and so on, though relatively little about them appears to be documented. I would like to understand more about the behaviour of the functions $F_z(s)$ beyond the region of convergence of the Dirichlet series, which is in general the half-plane $\\sigma>1$. \n\nFirstly, for each $z$, it can be seen that $F_z(s)$ looks a lot like $\\zeta^z(s)$ throughout the half-plane $\\sigma>1/2$ by observing that \n$$H_z(s)=\\frac{F_z(s)}{\\zeta^z(s)}$$ \nhas an Euler product that is absolutely convergent in this region. This means they have the same asymptotics as $t\\rightarrow\\infty$, the same poles, zeros, branch-points and branch-cuts. \n\n On the other hand, for $\\sigma\\leq 1/2$, the same is not true (take, for example, $z=1$). In this direction I am …",
+  "lean": "theorem main :\n    (∀ z : ℂ, AnalyticOnNhd ℂ (F z) {s : ℂ | 1 < s.re} ∧\n      ∀ s : ℂ, 1 < s.re → Summable (F_term z s) ∧\n        HasProd (fun p : Nat.Primes => 1 + z * (p : ℂ) ^ (-s)) (F z s)) ∧\n    (∀ (N : ℕ), 1 ≤ N → ∀ z : ℂ,\n      AnalyticOnNhd ℂ (H N z) {s : ℂ | (1 : ℝ) / ((N : ℝ) + 1) < s.re} ∧\n      (∀ s : ℂ, (1 : ℝ) / ((N : ℝ) + 1) < s.re → HasProd (H_factor N z s) (H N z s)) ∧\n      (∀ s : ℂ, 1 < s.re →\n        F z s = H N z s * ∏ m ∈ Finset.Icc 1 N, Complex.exp (c m z * zetaLog ((m : ℂ) * s)))) ∧\n    (AnalyticOnNhd ℂ zetaLog {w : ℂ | 1 < w.re} ∧\n      ∀ w : ℂ, 1 < w.re → Complex.exp (zetaLog w) = riemannZeta w) ∧\n    (∀ k : ℤ, (∀ m : ℕ, 1 ≤ m → ∃ d : ℤ, c m (k : ℂ) = (d : ℂ)) ∧\n      (∀ (N : ℕ), 1 ≤ N → ∀ d : ℕ → ℤ,\n        (∀ m ∈ Finset.Icc 1 N, c m (k : ℂ) = (d m : ℂ)) →\n        AnalyticOnNhd ℂ\n          (fun s => H N (k : ℂ) s * ∏ m ∈ Finset.Icc 1 N, riemannZeta ((m : ℂ) * s) ^ (d m))\n          {s : ℂ | (1 : ℝ) / ((N : ℝ) + 1) < s.re ∧\n            ∀ m ∈ Finset.Icc 1 N, c m (k : ℂ) ≠ 0 →\n              (m : ℂ) * s ≠ 1 ∧ riemannZeta ((m : ℂ) * s) ≠ 0} ∧\n        ∀ s : ℂ, 1 < s.re →\n          F (k : ℂ) s =\n            H N (k : ℂ) s * ∏ m ∈ Finset.Icc 1 N, riemannZeta ((m : ℂ) * s) ^ (d m))) ∧\n    (∀ s : ℂ, 1 < s.re →\n      F 1 s = riemannZeta s / riemannZeta (2 * s) ∧\n      F 0 s = 1 ∧\n      F (-1) s = (riemannZeta s)⁻¹) ∧\n    (∀ (z : ℂ) (γ : ℝ → ℂ),\n      ContinuousOn γ (Set.Icc 0 1) →\n      1 < (γ 0).re →\n      (∀ t ∈ Set.Icc 0 1, 0 < (γ t).re ∧\n        ∀ m : ℕ, 1 ≤ m → c m z ≠ 0 → (m : ℂ) * γ t ≠ 1 ∧ riemannZeta ((m : ℂ) * γ t) ≠ 0) →\n      ∃ (k : ℕ) (_ : 1 ≤ k) (t : Fin (k + 1) → ℝ) (U : Fin k → Set ℂ) (g : Fin k → ℂ → ℂ),\n        t 0 = 0 ∧ t ⟨k, Nat.lt_succ_self k⟩ = 1 ∧ StrictMono t ∧\n        (∀ i : Fin k, IsOpen (U i) ∧\n          γ '' Set.Icc (t i.castSucc) (t i.succ) ⊆ U i ∧\n          AnalyticOnNhd ℂ (g i) (U i)) ∧\n        (∀ᶠ s in nhds (γ 0), g ⟨0, by omega⟩ s = F z s) ∧\n        (∀ (i : ℕ) (hi : i + 1 < k),\n          ∀ᶠ s in nhds (γ (t ⟨i + 1, by omega⟩)),\n            g ⟨i, by omega⟩ s = g ⟨i + 1, hi⟩ s)) ∧\n    (∀ z : ℂ, z ∉ Set.range (Int.cast : ℤ → ℂ) →\n      ∃ (δ : ℝ) (G : ℂ → ℂ), 0 < δ ∧ δ < 1 / 2 ∧\n        AnalyticOnNhd ℂ G (Metric.ball 1 δ) ∧ G 1 ≠ 0 ∧\n        (∀ s ∈ Metric.ball 1 δ, 1 < s.re → F z s = (s - 1) ^ (-z) * G s) ∧\n        let r : ℝ := δ / 2\n        let γ : ℝ → ℂ := fun t => 1 + (r : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (t : ℂ))\n        ∃ (k : ℕ) (hk : 1 ≤ k) (t : Fin (k + 1) → ℝ) (U : Fin k → Set ℂ) (g : Fin k → ℂ → ℂ),\n          t 0 = 0 ∧ t ⟨k, Nat.lt_succ_self k⟩ = 1 ∧ StrictMono t ∧\n          (∀ i : Fin k, IsOpen (U i) ∧\n            γ '' Set.Icc (t i.castSucc) (t i.succ) ⊆ U i ∧\n            AnalyticOnNhd ℂ (g i) (U i)) ∧\n          (∀ᶠ s in nhds (γ 0), g ⟨0, by omega⟩ s = F z s) ∧\n          (∀ (i : ℕ) (hi : i + 1 < k),\n            ∀ᶠ s in nhds (γ (t ⟨i + 1, by omega⟩)),\n              g ⟨i, by omega⟩ s = g ⟨i + 1, hi⟩ s) ∧\n          (∀ᶠ s in nhds (γ 0),\n            g ⟨k - 1, Nat.sub_lt hk Nat.zero_lt_one",
+  "solution": {
+    "problem_id": "mo-216323",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221621",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T19:44:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:53:23Z"
+}
