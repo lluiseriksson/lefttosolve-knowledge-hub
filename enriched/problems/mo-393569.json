@@ -1,0 +1,36 @@
+{
+  "id": "mo-393569",
+  "title": "Principal diagonals of octagon meet in a single point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393569",
+  "module": "OMAStatements.S_mo_393569",
+  "file": "statements/mo-393569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can you provide a proof for the following claim:\n\nClaim. Given octagon circumscribed about an ellipse. If the vertices of the octagon lie on another ellipse then its principal diagonals meet in a single point.\n\nThe GeoGebra applet that demonstrates this claim can be found here.",
+  "lean": "theorem main : ∀ (f g : EuclideanSpace ℝ (Fin 2) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin 2))\n    (A : ZMod 8 → EuclideanSpace ℝ (Fin 2)), A.Injective → (∀ i, A i ∈ f '' Metric.sphere 0 1) →\n    g '' Metric.sphere 0 1 ⊆ convexHull ℝ (Set.range A) →\n    (∀ i, ∃! p, p ∈ line[ℝ, A i, A (i + 1)] ∧ p ∈ g '' Metric.sphere 0 1) →\n    ∃ O, ∀ i, O ∈ line[ℝ, A i, A (i + 4)]",
+  "solution": {
+    "problem_id": "mo-393569",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212603",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:56:30.541798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:59:00Z"
+}

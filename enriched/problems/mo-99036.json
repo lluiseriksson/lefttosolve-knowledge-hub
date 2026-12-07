@@ -1,0 +1,36 @@
+{
+  "id": "mo-99036",
+  "title": "An isoperimetric type maximization problem with a barrier.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/99036",
+  "module": "OMAStatements.S_mo_99036",
+  "file": "statements/mo-99036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-99036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to minmize a particular functional which depends on a curve with fixed endpoints which lies below a fixed line in $\\mathbb{R}^2$. Here are the details:\n\nLet $(r(\\theta), \\theta)$ be a smooth segment of a curve in polar coordinates satisfying the following for $0 < \\theta_1, \\theta_2 < \\pi$. \n\n1) $r(\\theta_i) \\sin (\\theta_i) = \\lambda$ for $i=1,2$ where $\\lambda$ is a fixed constant.\n\n2) $r(\\theta) \\sin(\\theta) \\leq \\lambda$ for all $\\theta \\in [\\theta_1, \\theta_2]$. \n\nThus $(r(\\theta),\\theta)$ is a curve which touches the line $y=\\lambda = $ constant at its two endpoints and lies beneath this line for all other value of $\\theta$. Let $\\mathcal{A}$ denote the class of curves $(r(\\theta),\\theta)$ satisfying conditions $1)$ and $2)$. Then consider the maximization problem:\n\n$\\max_{ (r,\\theta) \\in \\mathcal{A} } \\int_{\\theta_1}^{\\theta_2} \\frac{1}{\\sin^2(\\theta) \\sqrt{1+(\\dot r/r)^2} } d\\theta$.\n\nGeometrically speaking, the above can be written as $\\int_{\\theta_1}^{\\theta_2} \\frac{d\\theta}{dS} \\frac{r^2}{\\sin^2(\\theta)} d\\theta$, which makes it appear as a sort of inverse perimeter problem. \nClearly the curve would like to follow the trajectory of a circle, but due to the …",
+  "lean": "theorem main :\n    (∀ θ₁ θ₂ l : ℝ, 0 < θ₁ → θ₁ < θ₂ → θ₂ < π → ∀ r : ℝ → ℝ, Admissible θ₁ θ₂ l r →\n      J θ₁ θ₂ r ≤ J θ₁ θ₂ (fun θ => l / sin θ)) ∨\n    (∀ θ₁ θ₂ l : ℝ, 0 < θ₁ → θ₁ < θ₂ → θ₂ < π → ∀ r : ℝ → ℝ, Admissible θ₁ θ₂ l r →\n      J' θ₁ θ₂ r ≤ J' θ₁ θ₂ (fun θ => l / sin θ))",
+  "solution": {
+    "problem_id": "mo-99036",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208371",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:53:10.575188+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:59:14Z"
+}

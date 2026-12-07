@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2411.10276",
+  "title": "Chevalley Polytopes and Newton-Okounkov Bodies",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2411.10276",
+  "module": "OMAStatements.S_arxiv_2411_10276",
+  "file": "statements/arxiv-2411.10276.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2411.10276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture similar properties for general $X$ and general embeddings $X\\hookrightarrow\\mathbb{P}(V_\\varpi)$, along with a remarkable decomposition property which we consider as a polytopal shadow of the Littlewood-Richardson rule.\n\nWe construct a family of polytopes, which we call Chevalley polytopes, associated to homogeneous spaces $X=G/P$ in their projective embeddings $X\\hookrightarrow \\mathbb{P}(V_{\\varpi})$ together with a choice of reduced expression for the minimal coset representative $w^P$ of $w_0$ in $W/W_P$. When $X$ is minuscule in its minimal embedding, we describe our construction in terms of order polytopes of minuscule posets and use the associated combinatorics to show that minuscule Chevalley polytopes are Newton-Okounkov bodies for $X$ and that the Plücker coordinates on $X$ form a Khovanskii basis for $\\mathbb{C}[X]$. We conjecture similar properties for general $X$ and general embeddings $X\\hookrightarrow\\mathbb{P}(V_\\varpi)$, along with a remarkable decomposition property which we consider as a polytopal shadow of the Littlewood-Richardson rule. We highlight a connection between Chevalley polytopes and string polytopes and give examples where Chevalley polytopes possess better combinatorial properties than string polytopes. We conclude with several examples further illustrating and supporting our conjectures.",
+  "lean": "theorem main : ∃ (n a b : ℕ) (s : List ℕ), 0 < a ∧ a < b ∧ b < n ∧\n    reducedWord n (flagLongest n a b) s = true ∧\n    (∃ u, u ∈ fundamentalSubwords n a s) ∧\n    (∃ v, v ∈ fundamentalSubwords n b s) ∧\n    (∀ u ∈ fundamentalSubwords n a s, ∀ v ∈ fundamentalSubwords n b s,\n      flagPolytope a b s.zipIdx ≠ fundamentalPolytope a u + fundamentalPolytope b v)",
+  "solution": {
+    "problem_id": "arxiv-2411.10276",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212496",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T22:49:10.51371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:59:20Z"
+}

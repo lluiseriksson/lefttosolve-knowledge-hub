@@ -1,0 +1,36 @@
+{
+  "id": "mo-66390",
+  "title": "Is this observation about the Borel Hierarchy trivial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/66390",
+  "module": "OMAStatements.S_mo_66390",
+  "file": "statements/mo-66390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello, consider the following theorem. Is it trivial? Is it interesting? Is it worth including in a paper if I can prove it in 1 line as a corollary?\n\nTheorem: Suppose $n>0$ is a natural. Suppose\n$S=\\cup_{i\\in\\mathbb{N}}\\cap_{j\\in\\mathbb{N}}X_{ij}=\n\\cap_{i\\in\\mathbb{N}}\\cup_{j\\in\\mathbb{N}}Y_{ij}$, where the $X_{ij},Y_{ij}$ are $\\Delta_n^0$ subsets of Baire space. Then there exists a single family $Z_{ij}$ of $\\Delta_n^0$ subsets of Baire space such that\n$S=\\cup_{i\\in\\mathbb{N}}\\cap_{j\\in\\mathbb{N}}Z_{ij}=\\cap_{i\\in\\mathbb{N}}\\cup_{j\\in\\mathbb{N}}Z_{ij}$.\n\nEdit: Forgot to mention, I'm talking about boldface pointclasses here.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n →\n    ∀ (S : Set (ℕ → ℕ)) (X Y : ℕ → ℕ → Set (ℕ → ℕ)),\n      (∀ i j, IsDelta n (X i j)) →\n      (∀ i j, IsDelta n (Y i j)) →\n      S = (⋃ i, ⋂ j, X i j) →\n      S = (⋂ i, ⋃ j, Y i j) →\n      ∃ Z : ℕ → ℕ → Set (ℕ → ℕ),\n        (∀ i j, IsDelta n (Z i j)) ∧\n        S = (⋃ i, ⋂ j, Z i j) ∧ S = (⋂ i, ⋃ j, Z i j)",
+  "solution": {
+    "problem_id": "mo-66390",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208382",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:53:14.019183+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:59:07Z"
+}

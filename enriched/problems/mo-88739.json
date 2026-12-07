@@ -1,0 +1,36 @@
+{
+  "id": "mo-88739",
+  "title": "rank of a C^1 map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/88739",
+  "module": "OMAStatements.S_mo_88739",
+  "file": "statements/mo-88739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I saw this three star problem in Hirsch ..\n\nIf we have open sets $U \\subset R^3$ ,$V \\subset R^2$ and $f:U \\to V$ is $C^1$ and onto...Prove there is at least one point in $U$ where $f$ has full rank\n\nI want to know the following things\n\n$1)$Is this problem still open?(As three stars problems in Hirsch are supposed to be open)\n\n$2)$If so what relevant progress has been made?",
+  "lean": "theorem main : ∀ (U : Set (EuclideanSpace ℝ (Fin 3))) (V : Set (EuclideanSpace ℝ (Fin 2)))\n    (f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 2)),\n    IsOpen U → IsOpen V → U.Nonempty → ContDiffOn ℝ 1 f U → f '' U = V →\n    ∃ x ∈ U, Function.Surjective (fderiv ℝ f x)",
+  "solution": {
+    "problem_id": "mo-88739",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212619",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:00:00.74575+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:58:58Z"
+}

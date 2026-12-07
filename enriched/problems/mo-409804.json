@@ -1,0 +1,37 @@
+{
+  "id": "mo-409804",
+  "title": "Isoperimetric inequality for $\\epsilon$-expansion of a set only along a certain subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/409804",
+  "module": "OMAStatements.S_mo_409804",
+  "file": "statements/mo-409804.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\gamma_n$ be the standard gaussian distribution on $\\mathbb R^n$. Let $V$ be a $k$-dimensional subspace of $\\mathbb R^n$. Finally let $A$ be any (nonempty) Borel subset of $A$ with $\\gamma_n(A) = p > 0$, and and for any $\\epsilon\\ge 0$, let $A^\\epsilon_V$ denote the directional $\\epsilon$-expansion of $A$ along $V$, defined by\n$$\n\\begin{split}\nA_V^\\epsilon &:= A + V \\cap B(x;\\epsilon)\\\\\n&= \\{x \\in \\mathbb R^d \\mid x = v + a,\\text{ for some }a \\in A,\\text{ and }v \\in V\\text{ with }\\|v\\| \\le \\epsilon\\}.\n\\end{split}\n$$\nNote that if $k = n$ (i.e if $V = \\mathbb R^n$), then\n$$\nA^\\epsilon_V = A + B(x;\\epsilon) = \\{x \\in \\mathbb R^n \\mid d(x,A) \\le \\epsilon\\},\n$$\nthe usual $\\epsilon$-expansion of $A$, and the isoperimetric inequality tells us that\n$$\n\\gamma_n(A^\\epsilon) \\ge \\Phi(\\Phi^{-1}(p)+\\epsilon).\n\\tag{1}\n$$\n\nQuestion 1. Is there an anologous bound for $\\gamma_n(A_V^\\epsilon)$ in terms of $p$, $k$, and $\\epsilon$ ?\n\nNow, let $V$ be drawn from the Haar measure on grassmanian of $k$-dimensional subspaces of $\\mathbb R^n$.\n\nQuestion 2. What is a good lower-bound (say, of the type (1)) of $\\mathbb E_V[\\gamma_n(A^\\epsilon_V)]$ in terms of $p$, $k$, and $\\epsilon$ ?\n\nNote. I'd …",
+  "lean": "theorem main : ∀ (n k : ℕ), k < n → ∀ (ε : ℝ), 0 ≤ ε →\n    (∀ (V : Submodule ℝ (Fin n → ℝ)) (A : Set (Fin n → ℝ)),\n        gauss n A ≤ gauss n (expand V A ε)) ∧\n    (∀ p : ℝ, 0 < p → p < 1 →\n      ∃ V : Submodule ℝ (Fin n → ℝ), Module.finrank ℝ V = k ∧\n        ∃ A : Set (Fin n → ℝ), MeasurableSet A ∧ gauss n A = ENNReal.ofReal p ∧\n          gauss n (expand V A ε) = ENNReal.ofReal p)",
+  "solution": {
+    "problem_id": "mo-409804",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212536",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T22:45:48.571046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:59:26Z"
+}

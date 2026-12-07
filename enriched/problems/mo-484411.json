@@ -1,0 +1,36 @@
+{
+  "id": "mo-484411",
+  "title": "Minimum weight maximum matching in the unit interval",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/484411",
+  "module": "OMAStatements.S_mo_484411",
+  "file": "statements/mo-484411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ denote two sets of $m$ and $n$ points distributed uniformly at random in the unit interval. When $m$ and $n$ are both large, is there a bound for the expected cost of a minimum-weight maximum bipartite matching between them? The case $m=n$ (in which case we get a perfect matching) is well-studied and the cost is proportional to $\\sqrt{n}$, and is easily bounded as such by looking at differences of order statistics.",
+  "lean": "theorem main :\n    ∀ m n : ℕ, m ≤ n →\n      (m : ℝ) / (2 * ((n : ℝ) + 1)) ≤ expectedCost m n ∧\n      expectedCost m n ≤ min (Real.sqrt ((m : ℝ) / 2)) (bridgeBound m n) ∧\n      bridgeBound m n ≤ 2 * (m : ℝ) / ((n - m : ℕ) + 1 : ℝ)",
+  "solution": {
+    "problem_id": "mo-484411",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212552",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:49:10.839774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:59:18Z"
+}

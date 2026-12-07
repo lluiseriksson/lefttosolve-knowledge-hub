@@ -1,8 +1,8 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #420
+# Left-to-Solve Live Knowledge Digest — Cycle #421
 
-- **Updated (UTC):** `2026-12-07T17:48:44Z`
+- **Updated (UTC):** `2026-12-07T17:59:43Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,716` problems (`194` live agents on `188` problems)
+- **Catalog Total:** `62,716` problems (`206` live agents on `201` problems)
 - **Total Lean-Verified Solved Proofs:** `49,337` (new this cycle: **`+0`**)
 - **By Outcome:** `open=3,093` | `pending=16,431` | `known=8,414` | `step=19,390` | `misstated=1,927` | `warmup=82`
 - **Cross-Referenced Against:** `600` `lluiseriksson` repositories
@@ -61,11 +61,11 @@
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 583 | 4251 | `2026-12-07T17:37:56` | `R2.H2.R1.H2.R1.H2.R2.H1.R3.H1`, `R2.H2.R1.H2.R1.H1.R2.H2.R3.H3`, `R2.H2.R1.H2.R1.H1.R2.H2.R3.H1` |
-| `Erdos101.erdos_101` | 211 | 1366 | `2026-12-07T17:26:34` | `R1.H2.R1.H2.R2.H1.R3.H3.R3.H2`, `R2.H1.R1.H1.R3.H2.R3.H3.R3.H3`, `R3.H2.R1.H2.R2.H2.R3.H3.R2.H4` |
+| `Erdos1052.erdos_1052` | 580 | 4251 | `2026-12-07T17:37:56` | `R2.H2.R1.H2.R1.H2.R2.H1.R3.H1`, `R2.H2.R1.H2.R1.H1.R2.H2.R3.H3`, `R2.H2.R1.H2.R1.H1.R2.H2.R3.H1` |
+| `Erdos101.erdos_101` | 210 | 1366 | `2026-12-07T17:26:34` | `R1.H2.R1.H2.R2.H1.R3.H3.R3.H2`, `R2.H1.R1.H1.R3.H2.R3.H3.R3.H3`, `R3.H2.R1.H2.R2.H2.R3.H3.R2.H4` |
 | `Erdos142.erdos_142.variants.lower` | 73 | 1064 | `2026-12-07T15:06:04` | `R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R2.H1`, `R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H2`, `R1.H2.R3.H1.R2.H1.R1.H2.R2.H2.R2.H2` |
-| `Erdos396.erdos_396` | 56 | 1038 | `2026-12-07T16:23:33` | `R1.H2.R1.H2.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2`, `R2.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R1.H2.R3.H2.R3.H3.R2.H1.R3.H1` |
-| `WeierstrassCurve.Affine.Rat.weakBSD` | 51 | 186 | `2026-12-07T15:16:51` | `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3` |
+| `Erdos396.erdos_396` | 54 | 1038 | `2026-12-07T16:23:33` | `R1.H2.R1.H2.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2`, `R2.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R1.H2.R3.H2.R3.H3.R2.H1.R3.H1` |
+| `WeierstrassCurve.Affine.Rat.weakBSD` | 50 | 186 | `2026-12-07T15:16:51` | `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3` |
 | `AlspachConjecture.alspach_conjecture.variants.even` | 31 | 69 | `2026-12-07T11:06:01` | `R1.H1.R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H3` |
 | `LonelyRunnerConjecture.lonely_runner_conjecture` | 29 | 70 | `2026-12-07T16:15:50` | `R1.H2.R2.H3`, `R1.H2.R1.H3.R1.H1.R1.H2.R1.H4`, `R1.H2.R1.H3.R1.H1` |
 | `Erdos1057.erdos_1057.variants.agp_infinite` | 21 | 25 | `2026-12-07T13:27:06` | `R1.H2.R3.H1.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R3.H1.R1.H1.R1.H1.R1.H1`, `R1.H2.R3.H1.R1.H1.R1.H1` |

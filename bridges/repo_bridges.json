@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-07T17:48:43Z",
-  "cycle": 420,
-  "count": 11104,
+  "updated_utc": "2026-12-07T17:59:43Z",
+  "cycle": 421,
+  "count": 11119,
   "items": [
     {
       "problem_id": "arxiv-2611.16960",
@@ -62415,6 +62415,34 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-88739",
+      "title": "rank of a C^1 map",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T23:00:00.74575+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212619",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_88739",
+      "proofFile": "proofs/mo-88739.lean",
+      "lean_preview": "theorem main : ∀ (U : Set (EuclideanSpace ℝ (Fin 3))) (V : Set (EuclideanSpace ℝ (Fin 2)))\n    (f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 2)),\n    IsOpen U → IsOpen V → U.Nonempty → ContDiffOn ℝ 1 f U → f '' U = V →\n    ∃ x ∈ U, Function.Surjective (fderiv ℝ f x)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "erdos86-c4-full-q4",
+        "jordan-spin-factor-and-lie-border-rank",
+        "jsp-000853-set-mappings",
+        "permanent-determinant-tensor-rank-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-66384",
       "title": "Minimal-edge graph with diameter 2 and bounded max degree",
       "outcome": "pending",
@@ -62445,6 +62473,34 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-393569",
+      "title": "Principal diagonals of octagon meet in a single point",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:56:30.541798+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212603",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_393569",
+      "proofFile": "proofs/mo-393569.lean",
+      "lean_preview": "theorem main : ∀ (f g : EuclideanSpace ℝ (Fin 2) ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin 2))\n    (A : ZMod 8 → EuclideanSpace ℝ (Fin 2)), A.Injective → (∀ i, A i ∈ f '' Metric.sphere 0 1) →\n    g '' Metric.sphere 0 1 ⊆ convexHull ℝ (Set.range A) →\n    (∀ i, ∃! p, p ∈ line[ℝ, A i, A (i + 1)] ∧ p ∈ g '' Metric.sp",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "quantum-entropic-metric-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "quantum-thermomajorization-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-193713",
@@ -62507,6 +62563,61 @@
       "priority_score": 76
     },
     {
+      "problem_id": "mo-400841",
+      "title": "Is every analytic set the projection of a set with sections large in some sense?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:53:14.463913+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208336",
+      "fields": [
+        "Harmonic Analysis",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_400841",
+      "proofFile": "proofs/mo-400841.lean",
+      "lean_preview": "theorem main :\n    ∀ (A : Set I), AnalyticSet A →\n      ∃ B : Set (I × I),\n        MeasurableSet B ∧\n          Prod.fst '' B = A ∧\n            ∀ (μ : Measure I) [IsProbabilityMeasure μ] [μ.Regular],\n              μ A = 1 →\n                ∃ y : I, 0 < ∫ x, B.indicator (fun _ => (1 : ℝ)) (x, y) ∂μ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "affine-subspace-exact-large-q",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "heisenberg-large-davenport"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-47918",
+      "title": "Nonlinear circle fit with known radius",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:53:14.25641+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212568",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_47918",
+      "proofFile": "proofs/mo-47918.lean",
+      "lean_preview": "theorem main : ∀ (m : ℕ) (p : Fin m → Plane) (k : Fin m) (r : ℝ), 0 < r →\n    let B := r + Real.sqrt (loss p r (p k))\n    let A := 4 * ∑ i, (B + 1 + dist (p k) (p i) + r)\n    (∃ c : Plane, dist c (p k) ≤ B ∧ ∀ x : Plane, loss p r c ≤ loss p r x) ∧\n    ∀ n : ℕ, 0 < n → ∃ j ∈ meshIndices B n,\n      (∀",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "mathlib-plane-tree-catalan",
+        "nonlinear-choi-ando-k-positivity",
+        "nonlinear-choi-degree-d-staircases",
+        "nonlinear-choi-schur-weyl-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "arxiv-2012.14380",
       "title": "A complete characterization of $(f_0, f_1)$-pairs of 6-polytopes",
       "outcome": "pending",
@@ -62533,6 +62644,63 @@
       ],
       "top_repo_score": 6,
       "priority_score": 85
+    },
+    {
+      "problem_id": "mo-66390",
+      "title": "Is this observation about the Borel Hierarchy trivial?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:53:14.019183+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208382",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_66390",
+      "proofFile": "proofs/mo-66390.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 0 < n →\n    ∀ (S : Set (ℕ → ℕ)) (X Y : ℕ → ℕ → Set (ℕ → ℕ)),\n      (∀ i j, IsDelta n (X i j)) →\n      (∀ i j, IsDelta n (Y i j)) →\n      S = (⋃ i, ⋂ j, X i j) →\n      S = (⋂ i, ⋃ j, Y i j) →\n      ∃ Z : ℕ → ℕ → Set (ℕ → ℕ),\n        (∀ i j, IsDelta n (Z i j)) ∧\n        S",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "hypercube-khitting-q4-hierarchy",
+        "hypercube-w4-single-edge-q5",
+        "jsp-000853-set-mappings",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-valiant-hierarchy-grids-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "mo-49333",
+      "title": "A Triangular (Non trivial) quasi-Hopf algebra",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:53:12.258154+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208243",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_49333",
+      "proofFile": "proofs/mo-49333.lean",
+      "lean_preview": "theorem main :\n    ∃ (H : Type) (_ : Ring H) (_ : Algebra ℚ H) (Q : TriangularQuasiHopfAlgebra ℚ H),\n      Module.finrank ℚ H = 3 ∧\n      Q.Φ.val ≠ 1 ∧\n      Q.R.val = 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "noncommutative-trace-operator-mean-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
     },
     {
       "problem_id": "mo-420885",
@@ -62610,6 +62778,70 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-117420",
+      "title": "Hamiltonian actions and contractible loops",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T22:53:11.162139+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208314",
+      "fields": [
+        "Differential Geometry",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_117420",
+      "proofFile": "proofs/mo-117420.lean",
+      "lean_preview": "theorem main : ∀ U : Set ℂ, IsOpen U → ∀ f : ℂ → ℝ, ContDiffOn ℝ ⊤ f U → (∀ z ∈ U, 0 < f z) →\n    ∀ ρ : ℝ → ℂ → ℂ, IsCircleAction U ρ → ∀ μ : ℂ → ℝ, IsHamiltonianProper U f ρ μ →\n      ∀ x ∈ U, LoopContractible U ρ x",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group",
+        "np"
+      ],
+      "matched_repos": [
+        "d4-ym-gradient-flow",
+        "dynamical-contraction-symplectic-geometry",
+        "symplectic-shadow-energy-geometry",
+        "classical-lie-gauge-matching-chasm",
+        "d4-ym-sun-involution-flow",
+        "differential-spectral-isoperimetric-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-194609",
+      "title": "Is a concretely reflective full concrete subcategory necessarily finally dense?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T22:53:10.983844+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208224",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_194609",
+      "proofFile": "proofs/mo-194609.lean",
+      "lean_preview": "theorem main : ∀ (B : Type (u + 1)) [Category.{u} B] (X : Type (u + 1)) [Category.{u} X]\n    (V : B ⥤ X) [V.Faithful] (P : ObjectProperty B),\n    ConcretelyReflective V P → FinallyDense V P",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "boolean-fourier-arrow-geometry",
+        "d4-ym-topological-admissibility",
+        "erdos86-c4-full-q4",
+        "parity-entropy-code-tensorization-v3",
+        "reflection-positivity-forgotten-order-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "arxiv-2501.12805",
       "title": "A fractal local smoothing problem for the wave equation",
       "outcome": "pending",
@@ -62636,6 +62868,97 @@
       ],
       "top_repo_score": 6,
       "priority_score": 85
+    },
+    {
+      "problem_id": "mo-99036",
+      "title": "An isoperimetric type maximization problem with a barrier.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T22:53:10.575188+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208371",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_99036",
+      "proofFile": "proofs/mo-99036.lean",
+      "lean_preview": "theorem main :\n    (∀ θ₁ θ₂ l : ℝ, 0 < θ₁ → θ₁ < θ₂ → θ₂ < π → ∀ r : ℝ → ℝ, Admissible θ₁ θ₂ l r →\n      J θ₁ θ₂ r ≤ J θ₁ θ₂ (fun θ => l / sin θ)) ∨\n    (∀ θ₁ θ₂ l : ℝ, 0 < θ₁ → θ₁ < θ₂ → θ₂ < π → ∀ r : ℝ → ℝ, Admissible θ₁ θ₂ l r →\n      J' θ₁ θ₂ r ≤ J' θ₁ θ₂ (fun θ => l / sin θ))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "jrs-antidistinguishability-all-n",
+        "affine-subspace-exact-q13",
+        "d4-ym-magic-isotropic-lambda",
+        "affine-subspace-coprime-barrier",
+        "affine-subspace-odd-half-barrier"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-416607",
+      "title": "No perfect patterns in the primes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:49:14.232968+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212560",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_416607",
+      "proofFile": "proofs/mo-416607.lean",
+      "lean_preview": "theorem main :\n    ¬ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n → ((p (n + 1) : ℤ) ≡ -(p n : ℤ) [ZMOD 4])",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "cartier-laurent-residue-certificates-v2",
+        "respaldo-riemann-prime-resolvent",
+        "border-vp-vnp-residue-certificates",
+        "erdos-128-one-fortieth",
+        "jrs-antidistinguishability-all-n"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-484411",
+      "title": "Minimum weight maximum matching in the unit interval",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:49:10.839774+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212552",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_484411",
+      "proofFile": "proofs/mo-484411.lean",
+      "lean_preview": "theorem main :\n    ∀ m n : ℕ, m ≤ n →\n      (m : ℝ) / (2 * ((n : ℝ) + 1)) ≤ expectedCost m n ∧\n      expectedCost m n ≤ min (Real.sqrt ((m : ℝ) / 2)) (bridgeBound m n) ∧\n      bridgeBound m n ≤ 2 * (m : ℝ) / ((n - m : ℕ) + 1 : ℝ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "bipartite"
+      ],
+      "matched_repos": [
+        "erdos128-matching-intersection",
+        "erdos-36-minimum-overlap",
+        "hypercube-affine-statistics-infimum",
+        "hypercube-statistics-q5",
+        "hypercube-statistics-q5-records",
+        "jsp-000419-random-poly-max"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-387230",
@@ -62671,6 +62994,107 @@
       ],
       "top_repo_score": 12,
       "priority_score": 123
+    },
+    {
+      "problem_id": "arxiv-2411.10276",
+      "title": "Chevalley Polytopes and Newton-Okounkov Bodies",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:49:10.51371+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212496",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2411_10276",
+      "proofFile": "proofs/arxiv-2411.10276.lean",
+      "lean_preview": "theorem main : ∃ (n a b : ℕ) (s : List ℕ), 0 < a ∧ a < b ∧ b < n ∧\n    reducedWord n (flagLongest n a b) s = true ∧\n    (∃ u, u ∈ fundamentalSubwords n a s) ∧\n    (∃ v, v ∈ fundamentalSubwords n b s) ∧\n    (∀ u ∈ fundamentalSubwords n a s, ∀ v ∈ fundamentalSubwords n b s,\n      flagPolytope a b s.zi",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "littlewood",
+        "ring"
+      ],
+      "matched_repos": [
+        "paper133-hadwiger-4d-polytopes-and-shadow-peeling",
+        "symplectic-shadow-energy-geometry",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "mo-417658",
+      "title": "Is the ideal of the Veronese variety $V_{d,n}$ generated by quadrics?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:49:10.344006+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208282",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_417658",
+      "proofFile": "proofs/mo-417658.lean",
+      "lean_preview": "theorem main :\n    ∀ (k : Type) [Field k] [IsAlgClosed k] (n d : ℕ), 1 ≤ d →\n      veroneseIdeal k n d =\n        Ideal.span {F | F ∈ veroneseIdeal k n d ∧ F.IsHomogeneous 2}",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal"
+      ],
+      "matched_repos": [
+        "extremal-polynomial-approximation-geometry",
+        "quantum-cloning-estimation-geometry",
+        "quantum-thermomajorization-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-244828",
+      "title": "Multi-particle random walks",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:49:10.255046+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208247",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_244828",
+      "proofFile": "proofs/mo-244828.lean",
+      "lean_preview": "theorem main : ∀ p : ℝ, 0 < p → p < 1 →\n    (∀ t, extinctBy p t = dualMean p t) ∧\n    (∀ l r : Bit, (∑ a : Fin 3, weight p a * (if backwardBit a l r = 1 then 1 else 0)) =\n      if l = 0 ∧ r = 0 then 0 else if l = r then 1-p else (1+p)/2) ∧\n    Tendsto (fun n => avoid p n 0) atTop (𝓝 0)",
+      "open_steps_remaining": [
+        "mo-244828.R1.H3"
+      ],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "quantum-k-antidistinguishability-phase-transition",
+        "complex-antidistinguishability-phase-transition",
+        "hypergraph-sre-orbit-phase-transition",
+        "orth-matrix-rep-phase-transition",
+        "grid-nogo-combinatorial-certificates-v2",
+        "jsp-000419-random-poly-max"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
     },
     {
       "problem_id": "arxiv-2212.00830",
@@ -62710,6 +63134,39 @@
       ],
       "top_repo_score": 13,
       "priority_score": 142
+    },
+    {
+      "problem_id": "mo-409804",
+      "title": "Isoperimetric inequality for $\\epsilon$-expansion of a set only along a certain subspace",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:45:48.571046+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212536",
+      "fields": [
+        "Probability",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_409804",
+      "proofFile": "proofs/mo-409804.lean",
+      "lean_preview": "theorem main : ∀ (n k : ℕ), k < n → ∀ (ε : ℝ), 0 ≤ ε →\n    (∀ (V : Submodule ℝ (Fin n → ℝ)) (A : Set (Fin n → ℝ)),\n        gauss n A ≤ gauss n (expand V A ε)) ∧\n    (∀ p : ℝ, 0 < p → p < 1 →\n      ∃ V : Submodule ℝ (Fin n → ℝ), Module.finrank ℝ V = k ∧\n        ∃ A : Set (Fin n → ℝ), MeasurableSet A ",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft"
+      ],
+      "matched_keywords": [
+        "haar measure"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-402224",

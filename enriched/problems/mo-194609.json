@@ -1,0 +1,36 @@
+{
+  "id": "mo-194609",
+  "title": "Is a concretely reflective full concrete subcategory necessarily finally dense?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194609",
+  "module": "OMAStatements.S_mo_194609",
+  "file": "statements/mo-194609.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194609.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On p.371 of \"The Joy of Cats\", by J.Adamek H.Herrlich and G.E.Strecker:\n\nProposition 21.32\n\nIf a topological category $(\\mathbf{A},U)$ is a finally dense full concrete subcategory of $(\\mathbf{B},V)$, then $(\\mathbf{A},U)$ is concretely reflective in $(\\mathbf{B},V)$.\n\n [code] \n\nAdded: By request I recall the definitions involved. A concrete category $(\\mathbf{A},U)$ (over the category $\\mathbf{X}$) is a category $\\mathbf{A}$ together with a faithful functor $U\\colon \\mathbf{A}\\to\\mathbf{X}$. A concrete category $(\\mathbf{A},U)$ is a concrete subcategory of $(\\mathbf{B},V)$ if $\\mathbf{A}$ is a subcategory of $\\mathbf{B}$ and $U=V\\circ E$ where $E\\colon\\mathbf{A}\\hookrightarrow\\mathbf{B}$ is the inclusion. A concrete category $(\\mathbf{A},U)$ is topological if every $U$-structured source $(X\\to UA_i)_{i\\in I}$ has a unique $U$-initial lift $(A\\to A_i)_{i\\in I}$ (equivalently, every $U$-structured sink has a unique $U$-final lift). A concrete subcategory $(\\mathbf{A},U)$ of $(\\mathbf{B},V)$ is concretely reflective in $(\\mathbf{B},V)$ if for each $\\mathbf{B}$-object there is an identity-carried $\\mathbf{A}$-reflection arrow. A full concrete subcategory $(\\mathbf{A},U)$ is finally …",
+  "lean": "theorem main : ∀ (B : Type (u + 1)) [Category.{u} B] (X : Type (u + 1)) [Category.{u} X]\n    (V : B ⥤ X) [V.Faithful] (P : ObjectProperty B),\n    ConcretelyReflective V P → FinallyDense V P",
+  "solution": {
+    "problem_id": "mo-194609",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208224",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:53:10.983844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:59:12Z"
+}
