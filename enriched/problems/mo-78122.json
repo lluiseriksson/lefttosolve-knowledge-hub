@@ -1,0 +1,37 @@
+{
+  "id": "mo-78122",
+  "title": "Large modules with non-trivial cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/78122",
+  "module": "OMAStatements.S_mo_78122",
+  "file": "statements/mo-78122.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime and $F$ algebraic closer of $F_p$. \nI want to know if it is possible to construct family of groups $\\{G_i\\}_{i=1}^{\\infty}$ and a family of simple modules $V_i$ over $F[G_i]$ of large dimension i.e., $dim V_i \\geq |G_i|^{0.01}$ such that $H^1(G_i,V_i)$ is non trivial?",
+  "lean": "theorem main :\n    ∀ {p : ℕ} [Fact p.Prime],\n      let F := AlgebraicClosure (ZMod p)\n      ∃ (G : ℕ → Type) (_ : ∀ i, Group (G i)) (_ : ∀ i, Fintype (G i))\n        (V : ∀ i, Rep F (G i)),\n        StrictMono (fun i => Fintype.card (G i)) ∧\n        ∀ i,\n          IsSimpleModule F[G i] (V i).ρ.asModule ∧\n          ((Fintype.card (G i) : ℝ) ^ (0.01 : ℝ) ≤ (Module.finrank F (V i) : ℝ)) ∧\n          Nontrivial (groupCohomology.H1 (V i))",
+  "solution": {
+    "problem_id": "mo-78122",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220910",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:35:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:22Z"
+}

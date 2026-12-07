@@ -1,0 +1,37 @@
+{
+  "id": "mo-488320",
+  "title": "Tensor operator extension on BMO spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488320",
+  "module": "OMAStatements.S_mo_488320",
+  "file": "statements/mo-488320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T:L^p_{\\mathrm{loc}}(\\mathbb R)\\to C_0(\\mathbb R)$ be a bounded linear operator where $p<\\infty$ is a suitable large number. Then we have boundedness of the tensor extension $I\\otimes T:L^p_{\\mathrm{loc}}(\\mathbb R\\times\\mathbb R)\\to L^p_{\\mathrm{loc}}(\\mathbb R\\times\\mathbb R)$.\n\nMy question is, do we always have $I\\otimes T:\\operatorname{BMO}(\\mathbb R^2)\\to\\operatorname{BMO}(\\mathbb R^2)$?\n\nIt would be good if we take a certain stronger assumption, say $T:\\operatorname{BMO}\\to \\operatorname{BMO}$ is bounded and $T:L^\\infty\\to L^\\infty$, although I suspect that it will be too strong. In practice the operator that I am applying has bounds $T:C^{-\\epsilon}\\to C^\\epsilon$, which is in particular compact in both cases.\n\nThe similar type of problem can be easy if the function spaces have Fubini-type decomposition. For example, if $T:L^\\infty(\\mathbb R)\\to L^\\infty(\\mathbb R)$ and $T:C^s(\\mathbb R)\\to C^s(\\mathbb R)$ (say $s\\in\\mathbb R_+\\backslash\\mathbb N$) then we always have $I\\otimes T:C^s(\\mathbb R^2)\\to C^s(\\mathbb R^2)$ because we have $C^s(\\mathbb R^2_{x,y})=C^s(\\mathbb R_x;L^\\infty(\\mathbb R_y))\\cap L^\\infty(\\mathbb R_x;C^s(\\mathbb R_y))$ (to be precise, here I don't …",
+  "lean": "theorem main :\n    ∀ p : ℝ, 1 ≤ p → ∀ T, LocalOperator p T →\n      ∃ K : ℝ, 0 ≤ K ∧ ∀ (F : ℝ → ℝ → ℝ) (C : ℝ),\n        PlaneP p F → 0 ≤ C → squareOsc F C →\n        PlaneP p (tensor T F) ∧ squareOsc (tensor T F) (K*C)",
+  "solution": {
+    "problem_id": "mo-488320",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/17539#proofs/mo-488320.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:30:53.607571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:43:55Z"
+}

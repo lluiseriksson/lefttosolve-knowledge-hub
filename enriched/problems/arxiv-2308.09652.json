@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.09652",
+  "title": "Pandharipande-Thomas theory of elliptic threefolds, quasi-Jacobi forms and holomorphic anomaly equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.09652",
+  "module": "OMAStatements.S_arxiv_2308_09652",
+  "file": "statements/arxiv-2308.09652.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.09652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the $π$-relative generating series of Pandharipande-Thomas invariants of $X$ are quasi-Jacobi forms and satisfy two holomorphic anomaly equations. We conjecture that the associated $π$-stable pair invariants form quasi-Jacobi forms.\n\nLet $π: X \\to B$ be an elliptically fibered threefold satisfying $c_3(T_X \\otimes ω_X)=0$. We conjecture that the $π$-relative generating series of Pandharipande-Thomas invariants of $X$ are quasi-Jacobi forms and satisfy two holomorphic anomaly equations. For elliptic Calabi-Yau threefolds our conjectures specialize to the Huang-Katz-Klemm conjecture. The proposed formulas constitute the first case of holomorphic anomaly equations in Pandharipande-Thomas theory. We prove our conjectures for the equivariant Pandharipande-Thomas theory of $\\mathbb{C}^2 \\times E$ when specialized to the anti-diagonal action. For $K3 \\times \\mathbb{C}$ we state reduced versions of our conjectures. As a corollary we find an explicit conjectural formula for the stationary theory generalizing the Katz-Klemm-Vafa formula for K3 surfaces. Further evidence is available for $\\mathbb{P}^2 \\times E$ based on earlier work of the second author. To deal with elliptic threefolds with $c_3(T_X \\otimes ω_X) \\neq 0$ we show that the moduli space of $π$-stable pairs is represented by a proper algebraic space. We …",
+  "lean": "theorem main : (X : PowerSeries ℚ) ^ 2 * exp ℚ = (1 - exp ℚ) ^ 2 * rhsTimesZsq",
+  "solution": {
+    "problem_id": "arxiv-2308.09652",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220846",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T15:31:11.014075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:06Z"
+}

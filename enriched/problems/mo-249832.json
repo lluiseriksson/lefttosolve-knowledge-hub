@@ -1,0 +1,36 @@
+{
+  "id": "mo-249832",
+  "title": "Regularity Conditions for L1 convergence of maximum likelihood estimators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249832",
+  "module": "OMAStatements.S_mo_249832",
+  "file": "statements/mo-249832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_1,\\ldots, X_n$ be i.i.d. observations from a family of pdf or pmf $\\{f_{\\theta}: \\theta \\in \\Theta \\}$. We know that there are sufficient regularity conditions on the family $\\{f_{\\theta}: \\theta \\in \\Theta \\}$ that ensures the maximum likelihood estimators of $\\theta$ converge in probability or almost surely to $\\theta$. One can find such conditions in large sample theory books (e.g., R. Serfling, Ferguson, Lehmann, etc). Are there sufficient regularity conditions on the family $\\{f_{\\theta}: \\theta \\in \\Theta \\}$ such that:\n(1) the moments of the maximum likelihood estimator of $\\theta$ exist?\n(2) the maximum likelihood estimator of $\\theta$ converges in mean (L1 convergence) to $\\theta$?",
+  "lean": "theorem main :\n    ∀ (d : ℕ) {S : Type*} [MeasurableSpace S] (base : Measure S)\n      (f : Parameter d → S → ℝ) (θ : Parameter d),\n    (∀ η x, 0 < f η x) → (∀ η, Measurable (f η)) →\n    (∀ η, IsProbabilityMeasure (modelLaw base f η)) →\n    let P := modelLaw base f θ\n    (∀ (Θ : Set (Parameter d)) (est : Estimator d S),\n      θ ∈ Θ → Bornology.IsBounded Θ → IsMLE Θ f est →\n      (∀ n : ℕ, 0 < n → ∀ p : ℝ, 0 < p →\n        Integrable (fun xs => ‖est n xs‖ ^ p) (sampleLaw P n)) ∧\n      ((∀ ε : ℝ, 0 < ε → Tendsto (fun n : ℕ =>\n        sampleLaw P n {xs | ε ≤ ‖est n xs - θ‖}) atTop (𝓝 0)) →\n        Tendsto (meanError P θ est) atTop (𝓝 0))) ∧\n    (∀ (κ : ℝ) (score : Parameter d → S → Parameter d),\n      0 < κ → (∀ x, StrongConcaveOn Set.univ κ (fun η => Real.log (f η x))) →\n      (∀ η x, HasGradientAt (fun u => Real.log (f u x)) (score η x) η) →\n      Measurable (score θ) →\n      (∃ est : Estimator d S, IsMLE Set.univ f est) ∧\n      ∀ est : Estimator d S, IsMLE Set.univ f est →\n        (∀ p : ℝ, 1 ≤ p → Integrable (fun x => ‖score θ x‖ ^ p) P →\n          ∀ n : ℕ, 0 < n →\n            Integrable (fun xs => ‖est n xs‖ ^ p) (sampleLaw P n) ∧\n            (∫ xs, ‖est n xs - θ‖ ^ p ∂(sampleLaw P n)) ≤\n              (∫ x, ‖score θ x‖ ^ p ∂P) / κ ^ p) ∧\n        (Integrable (fun x => ‖score θ x‖ ^ (2 : ℕ)) P →\n          (∫ x, score θ x ∂P) = 0 →\n          (∀ n : ℕ, 0 < n →\n            meanError P θ est n ≤ Real.sqrt ((∫ x, ‖score θ x‖ ^ (2 : ℕ) ∂P) / n) / κ) ∧\n          Tendsto (meanError P θ est) atTop (𝓝 0)))",
+  "solution": {
+    "problem_id": "mo-249832",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220892",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:35:41.859048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:14Z"
+}

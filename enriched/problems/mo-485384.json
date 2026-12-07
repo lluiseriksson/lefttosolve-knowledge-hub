@@ -1,0 +1,37 @@
+{
+  "id": "mo-485384",
+  "title": "Banach algebras that are (nearly) isomorphic to their duals as bimodules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/485384",
+  "module": "OMAStatements.S_mo_485384",
+  "file": "statements/mo-485384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a simple, unital Banach algebra.\n\n$A$ is finite dimensional if $A$ is bimodule isomorphic to its dual $A^*$, i.e., there exists a continuous bijection $D:A\\to A^*$ such that $aD(b) = D(ab) = D(a)b$ for all $a,b\\in A$. (pls. see the footnote)\n\nQuestion: Suppose there exists an injective continuous bimodule map $D:A\\to A^*$ with dense range. Must $A$ be finite dimensional?\n\nThat is, must $A$ be finite dimensional if we merely had $\\overline{D(A)}=A^*$ rather than $D(A)=A^*$?\n\nnotation: $A^*$ denotes the Banach space dual as usual. For each $a\\in A$ and $f\\in A^*$, $$fa(x) := f(ax), \\hspace{6mm} af(x) := f(xa) \\hspace{6mm} \\forall x\\in A.$$\n$A^*$ is a Banach $A$-bimodule with these operations.\n\nfootnote:\n\nProposition: If $A$ is a simple unital Banach algebra, which is bimodule isomorphic to its dual $A^*$, then $A$ is finite dimensional.\n\nPf. Let $D:A\\to A^*$ be a bimodule isomorphism. Write $f=D(1)$, so $af = D(a) = fa$.\n\nLet $L$ be a maximal left ideal of $A$. There exists a nonzero $a\\in A$ such that $L\\subseteq\\ker{af}$ by Hahn-Banach theorem. Then, $L\\subseteq \\{y\\in A: yaf = 0 \\}$. By maximality of $L$, and injectivity of $D$, $$L = \\{y\\in A: yaf = 0 \\} = \\{y\\in A: …",
+  "lean": "theorem main :\n    ∀ (A : Type) [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]\n      [NormOneClass A] [Nontrivial A],\n      (∀ I : TwoSidedIdeal A, I = ⊥ ∨ I = ⊤) →\n      ∀ D : A →L[ℂ] StrongDual ℂ A,\n        Function.Injective D →\n        DenseRange D →\n        (∀ a b x : A, D (a * b) x = D b (x * a)) →\n        (∀ a b x : A, D (a * b) x = D a (b * x)) →\n        FiniteDimensional ℂ A",
+  "solution": {
+    "problem_id": "mo-485384",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220802",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:31:15.061463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:01Z"
+}

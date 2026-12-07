@@ -1,0 +1,61 @@
+{
+  "id": "arxiv-2609.36133",
+  "title": "On the Value Function for a Class of Set Motion Problems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.36133",
+  "module": "OMAStatements.S_arxiv_2609_36133",
+  "file": "statements/arxiv-2609.36133.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.36133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the slicing cost for a disc is maximal among all sets with the same area.\n\nThe paper considers a class of optimal set motion problems, where the control determines the velocity of boundary points in the normal direction. Results and counterexamples are given, on the continuous dependence of the minimum cost from the initial configuration. The last sections of the paper study the slicing cost of bounded open sets. For strongly Lipschitz domains, it is proved that the slicing cost varies continuously w.r.t. the Hausdorff distance of the boundaries. We conjecture that the slicing cost for a disc is maximal among all sets with the same area.",
+  "lean": "theorem main :\n    ∀ G : Set Plane, IsOpen G → Bornology.IsBounded G → volume G = 1 →\n      slicingValue G ≤ slicingValue unitDisc ∧\n      slicingValue unitDisc = ENNReal.ofReal (2 / (3 * Real.sqrt Real.pi) * (1 + Real.log 4)) ∧\n      (slicingValue G = slicingValue unitDisc ↔ IsDisc G)",
+  "solution": {
+    "problem_id": "arxiv-2609.36133",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220901",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T15:35:40.759248+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2609.36133.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ G : Set Plane, IsOpen G → Bornology.IsBounded G → volume G = 1 →\n    slicingValue G ≤ slicingValue unitDisc"
+    },
+    {
+      "id": "arxiv-2609.36133.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ G : Set Plane, IsOpen G → Bornology.IsBounded G → volume G = 1 →\n    slicingValue unitDisc = ENNReal.ofReal (2 / (3 * Real.sqrt Real.pi) * (1 + Real.log 4))"
+    },
+    {
+      "id": "arxiv-2609.36133.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ G : Set Plane, IsOpen G → Bornology.IsBounded G → volume G = 1 →\n    (slicingValue G = slicingValue unitDisc ↔ IsDisc G)"
+    }
+  ],
+  "enriched_utc": "2026-12-07T15:44:16Z"
+}

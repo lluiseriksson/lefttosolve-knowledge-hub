@@ -1,0 +1,37 @@
+{
+  "id": "mo-54278",
+  "title": "Orientation of a \"glued\"-manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/54278",
+  "module": "OMAStatements.S_mo_54278",
+  "file": "statements/mo-54278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-54278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Im wondering if there's a short way to prove that when two manifolds with diffeomorphic boundaries are glued together along the boundaries the orientations of these must be inverse to each other. That is to say, suppose you have $M$ and $N$ oriented $n$-dimensional manifolds with $\\partial M \\cong \\partial N$ under a diffeomorphism $\\phi: \\partial M \\to \\partial N$, you form $ C = M \\cup_\\phi N$, in order to do this you need that the orientation of $\\partial M$ be opposite to that of $\\partial N$, why is that? By homological means...\n\nI understand the reason via the orientation of the tangent spaces and the outward-first orientation of the boundaries, but how can i prove it with fundamental classes?\nI know the homology of the pair $(C,\\partial M) \\cong (M,\\partial M) \\oplus (N,\\partial N)$ (relative Mayer-Vietoris) and the inclusion $j: (C, \\emptyset) \\to (C,\\partial M)$ induces a monomorphism in the top homology because of the exact sequence of the pair $(C,\\partial M)$, and I came up with a \"proof\" using this, but it is way to lengthy, maybe there is a \"quick way\" to do this?\n\nThanks",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (M N : Type u) [TopologicalSpace M] [TopologicalSpace N]\n    [T2Space M] [T2Space N] [SecondCountableTopology M] [SecondCountableTopology N]\n    [ChartedSpace (EuclideanHalfSpace (k + 1)) M]\n    [ChartedSpace (EuclideanHalfSpace (k + 1)) N]\n    [IsManifold (𝓡∂ (k + 1)) ∞ M] [IsManifold (𝓡∂ (k + 1)) ∞ N]\n    [ChartedSpace (EuclideanSpace ℝ (Fin k)) (Boundary k M)]\n    [ChartedSpace (EuclideanSpace ℝ (Fin k)) (Boundary k N)]\n    [IsManifold (𝓡 k) ∞ (Boundary k M)] [IsManifold (𝓡 k) ∞ (Boundary k N)]\n    (hM : ContMDiff (𝓡 k) (𝓡∂ (k + 1)) ∞ (Subtype.val : Boundary k M → M))\n    (hN : ContMDiff (𝓡 k) (𝓡∂ (k + 1)) ∞ (Subtype.val : Boundary k N → N))\n    (hMImm : ∀ x, Function.Injective\n      (mfderiv (𝓡 k) (𝓡∂ (k + 1)) (Subtype.val : Boundary k M → M) x))\n    (hNImm : ∀ x, Function.Injective\n      (mfderiv (𝓡 k) (𝓡∂ (k + 1)) (Subtype.val : Boundary k N → N) x))\n    (φ : Boundary k M ≃ₘ⟮𝓡 k, 𝓡 k⟯ Boundary k N),\n    let iM := subsetInclusion ((𝓡∂ (k + 1)).boundary M)\n    let iN := subsetInclusion ((𝓡∂ (k + 1)).boundary N)\n    let f := boundaryMap φ\n    let jM : TopCat.of M ⟶ Glued φ := pushout.inl iM (f ≫ iN)\n    let jN : TopCat.of N ⟶ Glued φ := pushout.inr iM (f ≫ iN)\n    ∀ (c : Chain (Glued φ) (k + 1))\n      (m : Chain (TopCat.of M) (k + 1)) (n : Chain (TopCat.of N) (k + 1))\n      (bM : Chain (TopCat.of (Boundary k M)) k) (bN : Chain (TopCat.of (Boundary k N)) k),\n      chainBoundary (Glued φ) k c = 0 →\n      chainBoundary (TopCat.of M) k m = pushChain iM k bM →\n      chainBoundary (TopCat.of N) k n = pushChain iN k bN →\n      IsFundamentalAt k Set.univ c →\n      IsFundamentalAt k ((𝓡∂ (k + 1)).interior M) m →\n      IsFundamentalAt k ((𝓡∂ (k + 1)).interior N) n →\n      SameRelativeClass (iN ≫ jN) (k + 1) c\n        (pushChain jM (k + 1) m + pushChain jN (k + 1) n) →\n      ∃ w : Chain (TopCat.of (Boundary k N)) (k + 1),\n        chainBoundary (TopCat.of (Boundary k N)) k w = pushChain f k bM + bN",
+  "solution": {
+    "problem_id": "mo-54278",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220852",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:31:10.935319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:35Z"
+}

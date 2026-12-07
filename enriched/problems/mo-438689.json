@@ -1,0 +1,36 @@
+{
+  "id": "mo-438689",
+  "title": "Equation in epidemic SIR model with the influence of vaccinations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/438689",
+  "module": "OMAStatements.S_mo_438689",
+  "file": "statements/mo-438689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently preparing a presentation on different modifications of the SIR model. In my sources about the use of vaccines, I came across the following model for a specific rate at which the population is vaccinated.\n\nConcurrent Vaccination In contrast to the previous vaccination scenario we now assume that public health steps up only at the onset of an outbreak,\n$$\\begin{aligned} \\dot S &= -\\beta \\frac{S I}{N} - \\psi (S, I) \\\\ \\dot I &= \\beta \\frac{S I}{N} - \\alpha I \\\\ \\dot R &= \\alpha I + \\psi (S, I) \\end{aligned} \\tag{6.49} $$\nThere are different outcomes depending on the choice of the function $\\psi$. Assume $\\psi (S, I) = \\psi S I$ with some number $\\psi > 0$. Then the number of remaining susceptible $S_{\\infty}$ is independent of $\\psi$, however the total size of the epidemic is reduced to\n$$ T = \\frac{\\beta}{\\beta + \\psi} \\left( 1 - S_{\\infty} \\right). \\tag{6.50} $$\nOn the other hand, if we assume $\\psi (S, I) = \\psi S$, then the point $(0,0,1)$ attracts all solutions. At the end we have a balance between infected and susceptible of the form\n$$ \\alpha \\int_0^{\\infty} I (t) \\, {\\rm d} t = \\psi \\int_0^{\\infty} S (t) \\, {\\rm d} t $$\n\nAccording to the last equation there …",
+  "lean": "theorem main : ∀ α β ψ : ℝ, 0 < α → 0 < β → 0 < ψ → ∀ S I R : ℝ → ℝ,\n    IsAdmissibleSolution α β ψ S I R →\n    α * ∫ t in Set.Ioi (0 : ℝ), I t = ψ * ∫ t in Set.Ioi (0 : ℝ), S t",
+  "solution": {
+    "problem_id": "mo-438689",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220893",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T15:35:43.282048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:12Z"
+}

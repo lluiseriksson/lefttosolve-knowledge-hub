@@ -1,0 +1,37 @@
+{
+  "id": "mo-319024",
+  "title": "Field K and integer n such that the etale fundamental group of (GL_n)_K is the profinite completion of GL_n(K)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319024",
+  "module": "OMAStatements.S_mo_319024",
+  "file": "statements/mo-319024.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Prove or disprove:\n\nClaim: there exists a field $K$ and an integer $n$ such that $\\pi_1^{et}((GL_n)_K)$ is isomorphic to the profinite completion of the abstract group $GL_n(K)$?\n\nNote that then $G_K \\cong \\widehat{GL_n(K)}/\\widehat{\\mathbb{Z}}$. In particular, $G_K$ must have a (topological) generating set of size the cardinality of $K$.",
+  "lean": "theorem main :\n    ∃ (K : Type u) (_ : Field K) (n : ℕ) (_ : 0 < n) (Ω : Type u)\n      (_ : Field Ω) (_ : IsAlgClosed Ω) (pt : Coordinate K n →+* Ω),\n      comparison K n Ω pt",
+  "solution": {
+    "problem_id": "mo-319024",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220914",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:40:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:09Z"
+}

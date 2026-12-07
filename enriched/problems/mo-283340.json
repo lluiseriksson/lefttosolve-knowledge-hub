@@ -1,0 +1,36 @@
+{
+  "id": "mo-283340",
+  "title": "Restricted universal extensions and lifting of derivations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283340",
+  "module": "OMAStatements.S_mo_283340",
+  "file": "statements/mo-283340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a perfect Lie algebra. Then it is well-known that $L$ has a universal central extension $\\hat{L}$ and every derivation of $L$ can be lifted to a derivation of $\\hat{L}$. (See e.g. Section 2 of https://mysite.science.uottawa.ca/neher/Papers/univ.pdf.)\n\nNow suppose that $(\\mathfrak{L},[p])$ is a restricted Lie algebra over a field of characteristic $p>0$. I remember that a derivation $D$ of $L$ is said to be restricted if $D(a^{[p]})=(\\mathrm{ad} a)^{p-1}(D(a))$ for every $a\\in \\mathfrak{L}$. If $\\mathfrak{L}$ is perfect than $\\mathfrak{L}$ admits a restricted universal central extension $\\hat{\\mathfrak{L}}$. (See e.g. http://rmi.tsu.ge/proceedings/volumes/pdf/v121-5.pdf.) \n\n Is it true that every restricted derivation of $\\mathfrak{L}$ can be lifted to a restricted derivation of $\\hat{\\mathfrak{L}}$?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]\n      (L : Type) [LieRing L] [LieAlgebra K L] [RestrictedLieAlgebra K p L],\n      ⁅(⊤ : LieIdeal K L), (⊤ : LieIdeal K L)⁆ = ⊤ →\n      ∀ (Lhat : Type) [LieRing Lhat] [LieAlgebra K Lhat] [RestrictedLieAlgebra K p Lhat]\n        (π : RestrictedLieHom K p Lhat L),\n        IsUniversalRestrictedCentralExtension K p π →\n        ∀ D : LieDerivation K L, IsRestrictedDerivation K p L D →\n          ∃ Dhat : LieDerivation K Lhat, IsRestrictedDerivation K p Lhat Dhat ∧\n            ∀ x : Lhat, π (Dhat x) = D (π x)",
+  "solution": {
+    "problem_id": "mo-283340",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220793",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:31:15.019602+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:24Z"
+}

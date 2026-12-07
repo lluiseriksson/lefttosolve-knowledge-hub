@@ -1,0 +1,36 @@
+{
+  "id": "mo-190705",
+  "title": "Approximating Lie groups by finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/190705",
+  "module": "OMAStatements.S_mo_190705",
+  "file": "statements/mo-190705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How can one approximate compact Lie groups by finite groups?\nMy wish is something like this:\n\n Let $G$ be a compact Lie group.\n There is a sequence of nested finite subgroups $G_n$ so that $G_n\\to G$ in the Hausdorff distance.\n (That is, for every $\\epsilon>0$ there is $N$ so that the $\\epsilon$-neighbourhood of $G_n$ is $G$ for all $n\\geq N$.)\n\nThis is true if $G$ is abelian or if we drop all group structure from the statement (working with compact manifolds and finite subsets).\nI found a paper by Turing stating that this indeed fails for all nonabelian connected Lie groups.\nAre there any positive results in the same spirit for nonabelian groups?\n\nFor example, could there be a sequence of finite groups $G_n$ (with suitable metric) which are not necessarily subgroups of $G$ so that $G_n\\to G$ in the Gromov-Hausdorff sense?\nThe exact mode of convergence is not important; I would just like to know if this idea has any hope in general (or for any single nonabelian group).\n\nThe best I could come up with is the following:\nLet $G$ be a nonabelian, compact, connected Lie group.\nLet $\\epsilon>0$.\nGiven $g\\in G$, let $T<G$ be a maximal torus containing $g$ and find a finite subgroup …",
+  "lean": "theorem main : ∀ (d : ℕ) (F : Type) [Group F] [Finite F]\n    (φ : F →* MulAut (Torus d)),\n    ∃ H : ℕ → Subgroup (SemidirectProduct (Torus d) F φ),\n      Monotone H ∧ (∀ n, Finite (H n)) ∧\n      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N,\n        ∀ g : SemidirectProduct (Torus d) F φ,\n          ∃ h : H n, h.val.right = g.right ∧\n            dist (Multiplicative.toAdd h.val.left) (Multiplicative.toAdd g.left) < ε",
+  "solution": {
+    "problem_id": "mo-190705",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220778",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:31:10.536404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:43:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-237188",
+  "title": "Computing the ordinal of a rational language well-partially-ordered by the subword relation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237188",
+  "module": "OMAStatements.S_mo_237188",
+  "file": "statements/mo-237188.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Sigma$ be a finite set or \"alphabet\", $\\Sigma^*$ the free monoid on $\\Sigma$ or set of \"words\". If $w,w'\\in \\Sigma^*$, write $w\\leq w'$ when $w$ is a \"subword\" of $w'$, i.e., can be obtained by deleting certain letters in $w'$.\n\nThe well-known \"Higman's lemma\" states that $\\leq$ is a well partial order, meaning that any total order extending it is a well-order. Furthermore, the least upper bound $o(\\Sigma^*,\\leq)$ of the ordinals of such well-orderings is $\\omega^{\\omega^{n-1}}$ where $n:=\\#L$ (and it is attained) by results of de Jongh and Parikh (“Well-Partial Orderings and Hierarchies”, Nederl. Akad. Wetensch. Proc. Ser. A 80 = Indag. Math. 39 (1977), 195–207, esp. thm. 3.11 & 2.13).\n\nNow let $L\\subseteq\\Sigma^*$ be a rational (=regular) language (i.e., recognizable by a finite automaton, or inverse image of a subset of a finite monoid $M$ by a homomorphism of monoids $\\Sigma^*\\to M$). The set $L$ is still well partially ordered by $\\leq$.\n\nQuestion: How can we compute the ordinal $o(L,\\leq)$ (the least upper bound of well-orderings of $L$ extending $\\leq$) from a description of $L$ (by finite automaton, regular expression, or morphism of monoids)?\n\nComment 1: I expect …",
+  "lean": "theorem main :\n    (¬ ∀ (α : Type) [Fintype α] (L M : Language α),\n      L.IsRegular → M.IsRegular → lengthProfile L = lengthProfile M →\n      maximalType L = maximalType M) ∧\n    (¬ ∀ (α : Type) [Fintype α] (L M : Language α),\n      L.IsRegular → M.IsRegular → maximalType L = maximalType M →\n      lengthProfile L = lengthProfile M)",
+  "solution": {
+    "problem_id": "mo-237188",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17479#proofs/mo-237188.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:30:39.296774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:37Z"
+}

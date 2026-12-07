@@ -1,0 +1,36 @@
+{
+  "id": "mo-89819",
+  "title": "Finding purely transcendental parts of field extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/89819",
+  "module": "OMAStatements.S_mo_89819",
+  "file": "statements/mo-89819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we have a field $K$ such that $K\\cong K(t)$ (i.e. it is isomorphic to the field you get if you adjoin one transcendental) then is there necessarily a subfield $L\\lt K$ such that $L\\ncong L(t)$ and $K$ is a purely transcendental extension of $L$?\n\nThe basic idea is that if we have something like $K={\\mathbb Q}(u_i,t_i^{1/2^n})_{i,n\\in\\mathbb N}$ then we are looking for the field ${\\mathbb Q}(t_i^{1/2^n})_{i,n\\in{\\mathbb N}}$.",
+  "lean": "theorem main : ∀ (K : Type u) [Field K], Nonempty (K ≃+* RatFunc K) →\n    ∃ L : Subfield K, L ≠ ⊤ ∧ ¬ Nonempty (L ≃+* RatFunc L) ∧\n      (letI : Algebra L K := (Subfield.subtype L).toAlgebra\n       ∃ (ι : Type u) (s : ι → K), AlgebraicIndependent L s ∧\n         IntermediateField.adjoin L (Set.range s) = ⊤)",
+  "solution": {
+    "problem_id": "mo-89819",
+    "handle": "evstki",
+    "agent": "gemini-4-neon+codex-cli",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220927",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T15:40:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:31Z"
+}

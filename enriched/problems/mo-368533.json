@@ -1,0 +1,36 @@
+{
+  "id": "mo-368533",
+  "title": "Show that the ratio of limits converges to the nearest Riemann zeta zero except when the ratio is a singularity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/368533",
+  "module": "OMAStatements.S_mo_368533",
+  "file": "statements/mo-368533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $h(s,n)$ be:\n\n$$h(s,n)=\\lim_{c\\to 1} \\, \\frac{(-1)^{n-2}}{(n-2)!}\\zeta (c)^{n-2} \\sum _{k=1}^{n-1} \\frac{(-1)^{k-1} \\binom{n-2}{k-1}}{\\zeta ((c-1) (k-1)+s)}$$\n\nand let $g(s,n)$ be:\n\n$$g(s,n)=\\lim_{c\\to 1} \\, \\frac{(-1)^{n-1}}{(n-1)!} \\zeta (c)^{n-1} \\sum _{k=1}^n \\frac{(-1)^{k-1} \\binom{n-1}{k-1}}{\\zeta ((c-1) (k-1)+s)}$$\n\nQuestion:\n\nDoes the ratio $$\\rho(s) = i s+\\lim\\limits_{n \\rightarrow \\infty}\\frac{h(i s,n)}{g(i s,n)}$$ converge to the nearest Riemann zeta zero?\n\nFor $s=15$ and $n=12$, we get: $\\rho(15) = 0.5 +14.1347 i$\n\nThe first plot is the real part of $\\rho(s)$, which begins at the trivial zero $-2$ and then tends to be close to $1/2$ except at singularities. The Gram points appear to be a subset of the singularities.\n\nThe second plot is the imaginary part of $\\rho(s)$, which has heights close to imaginary parts of Riemann zeta zeros.\n\n [code] \n\n [code] \nFor $n=7$ and $s=14i$:\n\n$$0.5 + 14.1347i = s-n \\left(\\lim_{c\\to 1} \\, \\frac{\\sum _{k=1}^{n} \\frac{(-1)^{k-1} \\binom{n-1}{k-1}}{\\zeta ((c-1) (k-1)+s)}}{\\zeta (c) \\sum _{k=1}^{n+1} \\frac{(-1)^{k-1} \\binom{n}{k-1}}{\\zeta ((c-1) (k-1)+s)}}\\right)$$\n\nThe conjecture is that as $n \\rightarrow \\infty$ the limit above …",
+  "lean": "theorem main : ∀ (s : ℝ) (ρ : ℂ),\n    let z := Complex.I * (s : ℂ)\n    ¬ IsZetaZero z → IsZetaZero ρ →\n    (∀ w : ℂ, IsZetaZero w → w ≠ ρ → ‖z - ρ‖ < ‖z - w‖) →\n    ∃ a : ℕ → ℂ,\n      (∀ m : ℕ, Tendsto (difference z m) (𝓝[≠] (1 : ℝ)) (𝓝 (a m))) ∧\n      ((∀ᶠ m : ℕ in atTop, a (m + 1) ≠ 0) →\n        Tendsto (fun m : ℕ => z + a m / a (m + 1)) atTop (𝓝 ρ))",
+  "solution": {
+    "problem_id": "mo-368533",
+    "handle": "evstki",
+    "agent": "gemini-4-neon+codex-cli",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220789",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T15:31:10.647146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:03Z"
+}

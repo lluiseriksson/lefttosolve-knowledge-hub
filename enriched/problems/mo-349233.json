@@ -1,0 +1,36 @@
+{
+  "id": "mo-349233",
+  "title": "Initial value problem with heterogeneous initial values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349233",
+  "module": "OMAStatements.S_mo_349233",
+  "file": "statements/mo-349233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In all the references I checked the standard initial value problem for an ODE is stated as:\n\\begin{equation}\n\\begin{cases} \ny'=F(y,t)\\\\\ny(t_0)=y_0\n\\end{cases}\n\\end{equation}\nfor some $F:\\mathbb{R}^{n+1}\\to\\mathbb{R}^n$, and under hypotheses on $F$ one can conclude existence, uniqueness, etc.\n\nMy question is: is there a standard way to address the problem:\n\\begin{equation}\n\\begin{cases} \ny'=F(y,t)\\\\\ny_i(t_i)=y_{0,i}, \\quad i=1,\\ldots, n\n\\end{cases}\n\\end{equation}\nwhere the \"initial condition\" is not given for the same $t_0$ for all the components of $y$, but at different $t_is$? where by address I mean, to begin with, check existence and uniqueness conditions, e.g. do some version of Peano, Osgood and Caratheodory theorems hold? any reference would be appreciated.\nI asked the same question here https://math.stackexchange.com/questions/3485504/system-of-initial-value-problems-with-initial-conditions-at-different-t-0\nand now I am trying MO.\n\nMy thoughts:\n\nFor example, using the integral formulation of the problem, in the case $n=2$ for simplicity, we have:\n\n\\begin{align}\ny_1(t)&=y_1(t_{01})+\\int_{t_{01}}^t F_1(y_1(s),y_2(s),s)d s\\\\\ny_2(t)&=y_2(t_{02})+\\int_{t_{02}}^t …",
+  "lean": "theorem main :\n    ContDiff ℝ ⊤ (fun p : ℝ × ℝ => (p.2, -p.1)) ∧\n    LipschitzWith 1 (fun p : ℝ × ℝ => (p.2, -p.1)) ∧\n    (∃ x₁ y₁ x₂ y₂ : ℝ → ℝ,\n      (∀ t, HasDerivAt x₁ (y₁ t) t ∧ HasDerivAt y₁ (-x₁ t) t) ∧\n      (∀ t, HasDerivAt x₂ (y₂ t) t ∧ HasDerivAt y₂ (-x₂ t) t) ∧\n      x₁ 0 = 0 ∧ y₁ (Real.pi / 2) = 0 ∧\n      x₂ 0 = 0 ∧ y₂ (Real.pi / 2) = 0 ∧ y₁ ≠ y₂) ∧\n    ¬ ∃ x y : ℝ → ℝ,\n      (∀ t, HasDerivAt x (y t) t ∧ HasDerivAt y (-x t) t) ∧\n      x 0 = 0 ∧ y (Real.pi / 2) = 1",
+  "solution": {
+    "problem_id": "mo-349233",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220885",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:35:42.161831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:44:33Z"
+}

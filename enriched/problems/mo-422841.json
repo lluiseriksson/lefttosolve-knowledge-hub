@@ -1,0 +1,37 @@
+{
+  "id": "mo-422841",
+  "title": "Brauer pairs associated to a normalizer subsystem in the fusion system of a block of a finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422841",
+  "module": "OMAStatements.S_mo_422841",
+  "file": "statements/mo-422841.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group and let $k$ be an algebraically closed field of positive characteristic $p$. Let $b$ be a block of $kG$ and let $(P,e)$ be a maximal $(G,b)$-Brauer pair. For every subgroup $Q$ of $P$ write $e_Q$ for the unique block of $kC_G(Q)$ satisfying $(Q,e_Q)\\leq(P,e)$. Also set $\\mathcal{F}=\\mathcal{F}_{(P,e)}(G,b)$, the fusion system of $b$ associated to the maximal Brauer pair $(P,e)$.\n\nLet $Q$ be a fully $\\mathcal{F}$-normalized subgroup of $P$. Then, as is shown in Linckelmann, The Block Theory of Finite Group Algebras vol.2, Proposition 8.5.4, $(N_P(Q),e_{N_P(Q)})$ is a maximal $(N_G(Q,e_Q),e_Q)$-Brauer pair and the associated fusion system is the normalizer fusion subsystem $N_{\\mathcal{F}}(Q)$. That is, $N_{\\mathcal{F}}(Q)=\\mathcal{F}_{(N_P(Q),e_{N_P(Q)})}(N_G(Q,e_Q),e_Q)$.\n\nI am confused about a statement included in the proof of this proposition (Linckelmann's Proposition 8.5.4). Linckelmann claims that if $R\\leq N_P(Q)$ then the pair $(R,e_{QR})$ is an $(N_G(Q,e_Q),e_Q)$-Brauer pair. Let's set $H=N_G(Q,e_Q)$. If Linckelmann's claim is correct then $e_{QR}$ is a block of $kC_H(R)$. Now by definition $e_{QR}$ is a block of $kC_{G}(QR)$. It is clear that …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G]\n      (p : ℕ) [Fact p.Prime]\n      (k : Type) [Field k] [IsAlgClosed k] [CharP k p]\n      (b : MonoidAlgebra k G), IsBlock k (⊤ : Subgroup G) b →\n      ∀ (P : Subgroup G) (e : MonoidAlgebra k G),\n        IsMaximalGBrauerPair p k b P e →\n        ∀ (Q : Subgroup G) (e_Q : MonoidAlgebra k G),\n          IsFullyNormalized p k P e Q →\n          IsBrauerPair p k Q e_Q →\n          SubpairLe p k (Q, e_Q) (P, e) →\n          (∀ f, IsBrauerPair p k Q f → SubpairLe p k (Q, f) (P, e) → f = e_Q) →\n          ∀ (R : Subgroup G), R ≤ Subgroup.normalizer (Q : Set G) ⊓ P →\n            ∀ (e_QR : MonoidAlgebra k G),\n              IsBrauerPair p k (Q ⊔ R) e_QR →\n              SubpairLe p k (Q ⊔ R, e_QR) (P, e) →\n              (∀ f, IsBrauerPair p k (Q ⊔ R) f → SubpairLe p k (Q ⊔ R, f) (P, e) → f = e_QR) →\n              IsCentralIn k (Subgroup.centralizer (R : Set G) ⊓ normalizerStab k Q e_Q) e_QR",
+  "solution": {
+    "problem_id": "mo-422841",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220851",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:35:36.077744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:43:58Z"
+}
