@@ -1,0 +1,37 @@
+{
+  "id": "mo-532",
+  "title": "Pimsner-Popa Bases",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/532",
+  "module": "OMAStatements.S_mo_532",
+  "file": "statements/mo-532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N\\subset M$ be a finite index $II_1$-subfactor. Let $B=\\{b_i\\}$ be a finite orthonormal (Pimsner-Popa) basis for $M$ over $N$. Let $d=[M\\colon N]^{1/2}$. It is well known that $B_1=\\{d b_{i_1} e_1 b_{i_2}\\}$ is a (not necessarily orthonormal) basis for $M_1$ over $N$, where $M_1=\\langle M, e_1\\rangle$ is the basic construction of $N\\subset M$ (for example, see Bisch, Bimodules and higher relative commutants, page 31). Under what conditions are we assured $B_1$ is orthonormal? orthogonal?\n\nInteger index always works (see the Pimsner-Popa paper), and a variation always works in infinite index (with a definition of orthonormal basis due to Burns).",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-532",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213738",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:21:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:26:29Z"
+}

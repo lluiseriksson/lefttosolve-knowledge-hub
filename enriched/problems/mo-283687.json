@@ -1,0 +1,36 @@
+{
+  "id": "mo-283687",
+  "title": "Subadditivity of multiplier ideals with a pluriharmonic function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283687",
+  "module": "OMAStatements.S_mo_283687",
+  "file": "statements/mo-283687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to have a reference for the following two facts (if true): \n\n• Let $D$ be a nef and big divisor on an algebraic variety $X$ and $h$ a Hermitian metric with minimal singularities on $D$, write $h=e^{-\\phi}$ around some point $x\\in X$ with $\\phi$ being the local weight. Is it true that $\\phi$ is a pluriharmonic function? \n\nI am sure that the statement is true for ample divisors, and the fact that the multiplier ideals $\\mathcal{J}(h^c)$ are trivial for every $c$ around $x$ gives me the feeling that this is true as well for $D$.\n\nThe second question is mostly motivated by the first:\n\n• Let $\\mathcal{J}(\\phi+\\psi)$ be the multiplier ideal of the sum of a plurisubharmonic function and a pluriharmonic function, is it true that such \nideal equals $\\mathcal{J}(\\phi)$?",
+  "lean": "theorem main :\n    (HyperplaneEmbedding ∧ OOneWeights (fun z ↦ fs z) (fun w ↦ fs w) ∧\n      ContinuousSubharmonic fs ∧ MinimalOOneWeights fs fs ∧ ¬ PluriharmonicAt fs 0) ∧\n    (∀ (n : ℕ) (x : Fin n → ℂ) (φ : (Fin n → ℂ) → EReal) (ψ : (Fin n → ℂ) → ℝ),\n      PluriharmonicAt ψ x →\n      MultiplierGerms (fun y ↦ φ y + (ψ y : EReal)) x = MultiplierGerms φ x)",
+  "solution": {
+    "problem_id": "mo-283687",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213723",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:21:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:26:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-256099",
+  "title": "Is \"Determinant\" a Hochschild coboundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/256099",
+  "module": "OMAStatements.S_mo_256099",
+  "file": "statements/mo-256099.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256099.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $n>2$.\nIs there an associative unital algebra structure on $\\mathbb{C}^{n}$ such that $D$, the determinant as a $n-\\text{form} $ on $\\mathbb{C}^{n}$,\nwould be a Hochschild coboundary?\n\nWhat is an explicit formula for a $(n-1)$- linear map $\\beta:\\overbrace{\\mathbb{C}^{n}\\times \\ldots \\mathbb{C}^{n}}^{ (n-1)\\;\\; times} \\to \\mathbb{C} $ with $\\delta \\beta =D$?\n\nWhat about if we drop the associativity from the defenition of an algebra. In this case the \"Determinant\" is Hocshield coboundary with the non assiciative multiplication $(a,b)×(c,d)=(ad, bc)$.(This multiplication in dimension $2$ satisfies $xy=\\tau(yx)$ for the involutin automorphism $\\tau(x,y)=(y,x)$).\n\nIs it true to say that for every dimension, the Determinat a Hocshield coboundary, in this non associative manner?",
+  "lean": "theorem main :\n    (∀ k : ℕ, 2 ≤ k → ∀ (mul : Vec (k + 1) → Vec (k + 1) → Vec (k + 1))\n      (e : Vec (k + 1)), Bilinear mul → IsAssociative mul →\n      (∀ x, mul e x = x) → (∀ x, mul x e = x) →\n      ¬ ∃ f : Cochain (k + 1) k, ∀ x : Fin (k + 1) → Vec (k + 1),\n        differential mul (liftCochain f) (List.ofFn x) = Matrix.det x) ∧\n    (∀ k : ℕ, 1 ≤ k → Bilinear (product (k := k)) ∧ ¬ IsAssociative (product (k := k)) ∧\n      ∀ x : Fin (k + 1) → Vec (k + 1),\n        differential product (liftCochain (primitive k)) (List.ofFn x) = Matrix.det x) ∧\n    (∀ mul : Vec 1 → Vec 1 → Vec 1,\n      ¬ ∃ f : Cochain 1 0, ∀ x : Fin 1 → Vec 1,\n        differential mul (liftCochain f) (List.ofFn x) = Matrix.det x)",
+  "solution": {
+    "problem_id": "mo-256099",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213726",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:21:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:27:06Z"
+}

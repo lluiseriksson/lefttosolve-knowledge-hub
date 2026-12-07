@@ -1,0 +1,37 @@
+{
+  "id": "mo-438376",
+  "title": "$M^\\wedge_I \\to N^\\wedge_I$ an isomorphism if $S_P^{-1}M^\\wedge_P \\to S_P^{-1}N^\\wedge_P$ is an isomorphism for all primes $P$ containing $I$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438376",
+  "module": "OMAStatements.S_mo_438376",
+  "file": "statements/mo-438376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a Noetherian ring, $I \\subseteq R$ an ideal, and $S \\subseteq R$ a multiplicative set.\n\nLemma 2.3 of Adam, Haeberly, Jackowski, and May's paper A generalisation of the Segal conjecture states that if $M = \\{M_\\alpha\\}$ is a pro-module and $S_P^{-1}M^\\wedge_P$ is pro-zero for all primes $P$ disjoint from $S$ and containing and ideal $I$, then $S^{-1}M^\\wedge_I$ is pro-zero.\n\nI'd like the following generalisation. If $M = \\{M_\\alpha\\} \\to N = \\{N_\\beta\\}$ is a homomorphism of pro-groups such that the induced map $S_P^{-1}M^\\wedge_P \\to S_P^{-1}N^\\wedge_P$ is an isomorphism for all primes $P$ containing $I$, then $S^{-1}M^\\wedge_I \\to S^{-1}N^\\wedge_I$ is an isomorphism.\n\nIs this already stated somewhere in the literature? I'm from an algebraic topology background, so I'm not really sure where I should be looking. It seems like it might be possible to generalise Adam et al's proof to this case, but if the result is already known then that would be better.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsNoetherianRing R] (I : Ideal R) (S : Submonoid R)\n      (J : Type) [SmallCategory J] [IsCofiltered J]\n      (M N : J ⥤ ModuleCat R) (f : M ⟶ N),\n      (∀ j, Module.Finite R (M.obj j) ∧ Module.Finite R (N.obj j)) →\n      (∀ (P : Ideal R) [P.IsPrime], I ≤ P → Disjoint (P : Set R) (S : Set R) →\n        IsProIsoAfter f P P.primeCompl) →\n      IsProIsoAfter f I S",
+  "solution": {
+    "problem_id": "mo-438376",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/27649#proofs/mo-438376.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:08:21.818603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:27:01Z"
+}

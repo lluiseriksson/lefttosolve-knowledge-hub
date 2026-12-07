@@ -1,0 +1,36 @@
+{
+  "id": "mo-508792",
+  "title": "A bound on Talagrand's functional $\\gamma_2(S,d)$ for subsets $S$ of the simplex in $\\mathbb{R}^m$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508792",
+  "module": "OMAStatements.S_mo_508792",
+  "file": "statements/mo-508792.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an arbitrary metric space $(T,d)$, for any $S\\subset T$, we write $\\Delta(S)=\\Delta(S,d)$ to denote its diameter, so $\\Delta(S)=\\sup_{s,t\\in S}d(s,t)$. An admissible partition sequence $(A_n)_{n\\geq 0}$ is any sequence of partitions such that $\\operatorname{card}A_n\\leq N_n$ where $N_0=1$ and $N_n=2^{2^n}$, and such that for all $A\\in A_{n+1}$, there exists $B\\in A_n$ such that $A\\subset B$. The Talagrand functional $\\gamma_2(T,d)$ is defined as the number\n\\begin{equation}\n\\gamma_2(T,d)=\\inf\\sup_{t\\in T}\\sum_{n\\geq 0}2^{n/2}\\Delta(A_n(t))\n\\end{equation}\nwhere the infimum runs over all possible admissible partition sequences and where $A_n(t)$ is the unique element in $A_n$ containing $t\\in T$.\n\nWe consider as set the simplex\n\\begin{equation}\nT=\\Big\\{(t_i)_{i\\leq m}\\in\\mathbb{R}^m\\:;\\:t_i\\geq 0,\\:\\sum_{i\\leq m}t_i=1\\Big\\}\n\\end{equation}\nand we endow this set with the Euclidean distance to form a metric space $(T,d)$. It is known that $\\gamma_2(T,d)\\leq L\\sqrt{\\log m+1}$, which follows by using the majorizing measure theorem, the details are irrelevant.\n\nQuestion. Can we find an admissible partition sequence $(A_n)_{n\\geq 0}$ for the simplex $T$ such that $\\sup_{t\\in …",
+  "lean": "theorem main : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 0 < m →\n    ∃ labels : Labels (Simplex m), Refines labels ∧\n      cost labels ≤ 2 * gammaTwo (Simplex m) ∧\n      ∀ n (x : Simplex m),\n        gammaTwo (cell labels n x) ≤\n          ENNReal.ofReal (C * Real.sqrt (Real.log (m : ℝ) + 1)) *\n            Metric.ediam (cell labels n x)",
+  "solution": {
+    "problem_id": "mo-508792",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213746",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:21:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:27:11Z"
+}

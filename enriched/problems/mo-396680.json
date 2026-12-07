@@ -1,0 +1,36 @@
+{
+  "id": "mo-396680",
+  "title": "Is the natural map from the free Lie algebra to the free associative algebra injective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396680",
+  "module": "OMAStatements.S_mo_396680",
+  "file": "statements/mo-396680.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396680.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\im}{\\operatorname{im}}$Given a set $X$ and non-zero unital commutative ring $R$, let:\n\\begin{align}\n A &= \\mbox{free unital, associative algebra on $X$ with coefficients in $R$},\\\\\n L &= \\mbox{free Lie algebra on $X$ with coefficients in $R$}.\n\\end{align}\nRegarding $A$ as a Lie algebra via the ring commutator, the universality of $L$ applied to $X \\hookrightarrow A$, yields a natural morphism of Lie algebras:\n\\begin{align}\n \\rho : L \\to A.\n\\end{align}\nI don't know whether $\\rho$ is always injective but I suspect not. My question is thus:\n\nCan someone provide an example of a ring $R$ (and set $X$) for which $\\rho$ fails to be injective?\n\nIdentify $X$ with its image in $A$, let $\\im \\rho$ be the image of $\\rho$ and note that:\n\n• $X \\subseteq \\im \\rho$.\n\n• It follows from the uniqueness of the universal property of $L$, that the image of $\\rho$ is the smallest Lie subalgebra of $A$ containing $X$.\n\n• $\\rho$ is injective when $R$ is a field of characteristic zero. To see this is to note that $X \\hookrightarrow \\im \\rho$, satisfies the universal property of the free Lie algebra. Indeed if we have $f : X \\to K$ for some Lie algebra $K$ and $\\mu : K \\to U_K$ is the map from …",
+  "lean": "theorem main : ∃ (R : Type u) (X : Type v) (ring : CommRing R),\n    letI : CommRing R := ring\n    Nontrivial R ∧ ¬ Function.Injective (rho R X)",
+  "solution": {
+    "problem_id": "mo-396680",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213652",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:12:06.549862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:26:16Z"
+}

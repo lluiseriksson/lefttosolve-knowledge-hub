@@ -1,0 +1,36 @@
+{
+  "id": "mo-491631",
+  "title": "Master condition vs. strong master condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491631",
+  "module": "OMAStatements.S_mo_491631",
+  "file": "statements/mo-491631.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to the iterated forcing and elementary embedding chapter in the Handbook of Set Theory, when we have $j: M \\rightarrow N$ and $\\mathbb{P}\\in M$, a strong master condition is some $q\\in j(\\mathbb{P})$ such that for all dense $D\\subseteq \\mathbb{P}$ in $M$ there is $p\\in D$ such that $q \\le j(p)$. $q$ is said to be a master condition when we only have $q$ being compatible with (instead of stronger than) $j(p)$ in the last clause.\n\n“Strong” master conditions seem to be much more commonly used, and sometimes the word “master condition” just means strong master condition. My questions are:\n\n• It is claimed that when we have a $j(\\mathbb{P})$-generic $H$ that contains a master condition $q$, $j^{-1}H$ is $\\mathbb{P}$-generic. When $q$ is strong this is clear but how to verify this when $q$ is not strong? (This is supposed to be straightforward but is unfortunately not apparent to me.)\n\n• What are some example applications of (not strong) master conditions?",
+  "lean": "theorem main : CollapseClaim ∧ RepairedClaim ∧ CohenClaim ∧ LiftingClaim",
+  "solution": {
+    "problem_id": "mo-491631",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213741",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:20:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:26:39Z"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "mo-486656",
+  "title": "What are the possible local generating functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486656",
+  "module": "OMAStatements.S_mo_486656",
+  "file": "statements/mo-486656.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486656.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let f be a germ of a local symplectomorphism $f: {\\mathbb{R}}^2\\longrightarrow\\mathbb{R}^2$, such that $f(0,0)=(0,0)$.\n\nLet us call a germ of a function $\\phi(x,y)$ to be a local generating function for $f$ if : $ xdy - f^{*}(xdy)=d\\phi(x,y)$ in a small neighborhood of $(0,0)$.\n\nQuestion: which functions $\\phi(x,y)$ defined near $(0,0)$ are local generating functions?",
+  "lean": "theorem main : ∀ φ : GermFun, smooth φ → (Generates φ ↔ Criterion φ)",
+  "solution": {
+    "problem_id": "mo-486656",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/27717#proofs/mo-486656.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:08:51.621784+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-486656.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ φ : GermFun, Generates φ → Criterion φ"
+    },
+    {
+      "id": "mo-486656.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ φ : GermFun, smooth φ → Criterion φ →\n  ∃ a p q : GermFun, smooth a ∧ smooth p ∧ smooth q ∧ a 0 = 0 ∧\n    (p 0 ≠ 0 ∨ q 0 ≠ 0) ∧ ∀ᶠ z in 𝓝 (0 : Plane),\n      A φ z = a z * p z ∧ B φ z = a z * q z"
+    },
+    {
+      "id": "mo-486656.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ p q : GermFun, smooth p → smooth q → (p 0 ≠ 0 ∨ q 0 ≠ 0) →\n  ∃ h v : GermFun, smooth h ∧ smooth v ∧ v 0 = 0 ∧\n    ∀ᶠ z in 𝓝 (0 : Plane), p z = h z * dx v z ∧ q z = h z * dy v z"
+    },
+    {
+      "id": "mo-486656.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ φ u v : GermFun, smooth φ → smooth u → smooth v →\n  (∀ᶠ z in 𝓝 (0 : Plane), A φ z = u z * dx v z ∧ B φ z = u z * dy v z) →\n    ∀ᶠ z in 𝓝 (0 : Plane), jac u v z = 1"
+    }
+  ],
+  "enriched_utc": "2026-12-07T03:26:57Z"
+}

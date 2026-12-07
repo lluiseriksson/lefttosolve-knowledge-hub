@@ -1,0 +1,36 @@
+{
+  "id": "mo-209606",
+  "title": "Fourier coefficients of positive polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209606",
+  "module": "OMAStatements.S_mo_209606",
+  "file": "statements/mo-209606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p(x) \\geq 0$ be a positive polynomial on the hypersphere ($x \\in S^{n-1}$) satisfying $\\int_{S^{n-1}} p(x) = 1$. Writing $p(x) = \\sum_{j=0}^s p_j(x)$ where $p_j(x) = \\sum_m p_{jm} s_{jm}(x)$ with $s_{jm}(x)$ being the spherical harmonics of degree $j$ normalized to $\\int_{S^{n-1}} s_{jm}(x)^2 = 1$, the last condition just says that the lowest order Fourier coefficient is $p_0 = 1$.\n\nAre there any bounds known on the components $p_j(x)$ using that $p(x) \\geq 0$ for all $x$? Or the Fourier coefficients $p_{jm}$? \n\nIt is possible to obtain some easy bounds on $p_{jm}$ in terms of the maxima of $s_{jm}(x)$ but I am looking for sharper bounds on $p_j(x)$ combined. It is also possible to get a bound on $p_j(x)$ in terms of the maxima of the Gegenbauer polynomials, but again I am hoping for sharper bounds. \n\nMany thanks for your advise!",
+  "lean": "theorem main : ∀ {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : Measure (Sphere n)} (hn : 2 ≤ n) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure]\n    (H : Harmonics n ι μ),\n    (∀ i : ι, i ≠ H.constant → ∀ M : ℝ, 0 < M →\n      (∀ x : Sphere n, |evalAt (H.poly i) x| ≤ M) →\n      ∃ B < M, ∀ c, Admissible H c → |c i| ≤ B) ∧\n    (∀ j : ℕ, j ≠ 0 → ∀ M : ℝ, 0 < M →\n      (∀ x y : Sphere n, |kernel H j x y| ≤ M) →\n      ∃ B < M, ∀ c, Admissible H c → ∀ x, |component H j c x| ≤ B) ∧\n    (∀ c, Admissible H c → c H.constant = 1)",
+  "solution": {
+    "problem_id": "mo-209606",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213728",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:20:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:26:18Z"
+}

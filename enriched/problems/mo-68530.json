@@ -1,0 +1,36 @@
+{
+  "id": "mo-68530",
+  "title": "Classical Multidimensional Scaling",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/68530",
+  "module": "OMAStatements.S_mo_68530",
+  "file": "statements/mo-68530.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nI am doing an MDS with a distance matrix coming from geodesic distances between points X on a 3d mesh (ie., not euclidean distances), and try to find points Y in euclidean space which best approximate these distances.\n\nI thus use matlab's cmdscale, which I think does the same as when the distance matrix is euclidean (I get the same result as whem I do a PCA). Matlab's help states that the distance matrix needs not be euclidean, so it should be working fine.\n\nI now measure the goodness of fit optimized by the MDS, which is a sum of squared errors, and should thus be :\nsumerr2 = norm(DistMatrix-pdist(Y(:,1:NDim)))\n\nThis value decreases when going from 1 to 3 dimensions, but then monotonically increases after 4 dimensions! Why would it be so ? If the fourth dimension increases this number, the MDS should have set it to 0, isn't it ? Or did I miss something.... ? \n\nAlso, are there some variants of MDS which assume the distance matrix is geodesic instead of euclidean, and which thus don't just perform a PCA ?\n\nThanks!",
+  "lean": "theorem main :\n    GraphDistanceCertificate ∧ SpectralCertificate ∧\n    classicalStress false < classicalStress true ∧\n    (∃ x : Vertex → Fin 8 → ℝ, metricStress x < classicalStress true) ∧\n    ∀ n ≥ 1, bestStress (n + 1) ≤ bestStress n",
+  "solution": {
+    "problem_id": "mo-68530",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213739",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:20:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:26:38Z"
+}

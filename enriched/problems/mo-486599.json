@@ -1,0 +1,36 @@
+{
+  "id": "mo-486599",
+  "title": "Continuity of Wick powers of the GFF",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486599",
+  "module": "OMAStatements.S_mo_486599",
+  "file": "statements/mo-486599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $h$ be the Gaussian Free Field on the $2$-torus $\\mathbb{T}^2$. It is well known that one can construct the Wick power $:h^k:$ as a deterministic functional of $h$ through Wick renormalization.\n\nIs it true that the functional is continuous in $h$?\n\nLemma 5.1 in http://eprints.biblio.unitn.it/1189/1/UTM711.pdf seems to suggest that $\\langle :h^k:,z\\rangle$ is weakly Gateaux differentiable in $h$, maybe this helps? I would be fine with continuity of $\\langle :h^k:,z\\rangle$.",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (hk : 2 ≤ k) (variance : ℕ → ℝ)\n    (cutoff : ℕ → ℕ) (hcutoff : Tendsto cutoff atTop atTop)\n    (μ : Measure Configuration) [IsProbabilityMeasure μ]\n    (nonsingular : ∀ n j : ℕ, ∀ {s : Set Configuration},\n      (∀ᵐ h ∂μ, h ∈ s) → ∀ᵐ h ∂μ, translate h (j • wave n) ∈ s)\n    (F : Configuration → ℂ)\n    (limit : ∀ᵐ h ∂μ, Tendsto (fun N => pairedCutoff k (variance N) (cutoff N) h)\n      atTop (𝓝 (F h))),\n    ∀ᵐ h ∂μ, ¬ SequentialAt F h",
+  "solution": {
+    "problem_id": "mo-486599",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213740",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:21:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:27:10Z"
+}
