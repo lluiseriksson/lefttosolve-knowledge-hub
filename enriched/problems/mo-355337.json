@@ -1,0 +1,36 @@
+{
+  "id": "mo-355337",
+  "title": "Is having no rational point always witnessed over a place?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355337",
+  "module": "OMAStatements.S_mo_355337",
+  "file": "statements/mo-355337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a finitely generated extension of $\\mathbb{Q}$ of transcendence degree at least 1. \n\nRecall that a valuation ring of $K/\\mathbb{Q}$ is a sub-$\\mathbb{Q}$-algebra $V\\subset K$ such that for every $x\\in K$ we have $x\\in V$ or $x^{-1}\\in V$. A place of $K/\\mathbb{Q}$ is a $\\mathbb{Q}$-algebra homomorphism $p\\colon V\\to L$, where $V$ is a valuation ring of $K/\\mathbb{Q}$, $L$ is a field and $p(x^{-1})=0$ for any $x\\in K, x\\not\\in V$. The image of $p$ is an extension of $\\mathbb{Q}$, which is called the residue field of $p$.\n\nIf $X/\\mathbb{Q}$ is a projective variety with a $K$-rational point and $L$ is the residue field of a place of $K/\\mathbb{Q}$, then it is easy to see that $X$ admits an $L$-rational point.\n\nMy question: Assume now that we are given a projective variety $Y/\\mathbb{Q}$ that does not admit a $K$-rational point. Is there always a place $p$ of $K/\\mathbb{Q}$ with residue field $L$, where $\\operatorname{trdeg}_{\\mathbb{Q}} L < \\operatorname{trdeg}_{\\mathbb{Q}} K$, such that $Y$ also does not admit an $L$-rational point?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [Algebra ℚ K] [Algebra.EssFiniteType ℚ K],\n      1 ≤ Algebra.trdeg ℚ K →\n      ∀ (Y : Scheme) (w : Y ⟶ Spec (.of ℚ)),\n        IsProjectiveOverQ w →\n        ¬ HasPointOver w K →\n        ∃ (L : Type) (_ : Field L) (_ : Algebra ℚ L),\n          Nonempty (PlaceOverQ K L) ∧\n            Algebra.trdeg ℚ L < Algebra.trdeg ℚ K ∧\n            ¬ HasPointOver w L",
+  "solution": {
+    "problem_id": "mo-355337",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213633",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:32:30.975963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:33Z"
+}

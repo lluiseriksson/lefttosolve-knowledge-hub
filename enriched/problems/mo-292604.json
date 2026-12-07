@@ -1,0 +1,36 @@
+{
+  "id": "mo-292604",
+  "title": "Bounds for eigenvalues of block matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292604",
+  "module": "OMAStatements.S_mo_292604",
+  "file": "statements/mo-292604.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292604.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say I have a block matrix of the form \n\n$$X = \\begin{bmatrix} A & B\\\\ B^T & C\\end{bmatrix}$$\n\nwhere $A$, $C$, and $X$ are all positive definite. I have bounds on both the minimum and maximum eigenvalues of $A$, $C$, and $X$. I am wondering what I can say about the maximum singular value of $B$.",
+  "lean": "theorem main : ∀ {m n : ℕ} (_hm : 0 < m) (_hn : 0 < n)\n    (A : Matrix (Fin m) (Fin m) ℝ) (B : Matrix (Fin m) (Fin n) ℝ)\n    (C : Matrix (Fin n) (Fin n) ℝ)\n    (_hA : A.IsSymm) (_hC : C.IsSymm)\n    (_hX_pos : ∀ z : Fin m ⊕ Fin n → ℝ, z ≠ 0 →\n      0 < z ⬝ᵥ ((Matrix.fromBlocks A B B.transpose C).mulVec z))\n    {a_min a_max c_min c_max x_min x_max σ : ℝ}\n    (_ha_min : IsLeast (eigenvalueSet A) a_min)\n    (_ha_max : IsGreatest (eigenvalueSet A) a_max)\n    (_hc_min : IsLeast (eigenvalueSet C) c_min)\n    (_hc_max : IsGreatest (eigenvalueSet C) c_max)\n    (_hx_min : IsLeast (eigenvalueSet (Matrix.fromBlocks A B B.transpose C)) x_min)\n    (_hx_max : IsGreatest (eigenvalueSet (Matrix.fromBlocks A B B.transpose C)) x_max)\n    (_hσ : IsGreatest (singularValueRange B) σ),\n    max (Real.sqrt ((a_min - x_min) * (c_min - x_min)))\n        (Real.sqrt ((x_max - a_max) * (x_max - c_max))) ≤ σ ∧\n    σ ≤ min (Real.sqrt ((a_max - x_min) * (c_max - x_min)))\n            (Real.sqrt ((x_max - a_min) * (x_max - c_min)))",
+  "solution": {
+    "problem_id": "mo-292604",
+    "handle": "jeanibarz",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98053",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:12:48.976839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:25Z"
+}

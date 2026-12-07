@@ -1,0 +1,37 @@
+{
+  "id": "mo-279946",
+  "title": "(Expected) Size of smallest singular value of a Vandermonde matrix associated to roots of polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279946",
+  "module": "OMAStatements.S_mo_279946",
+  "file": "statements/mo-279946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n,H$ two fixed positive integers.\n\nLet $P\\in\\mathbb{Z}[X]$ a monic integral polynomial of height $H$ and degree $n$ taken uniformly at random (i.e. each of the $n$ free coefficients of $P$ is sampled uniformly and independently in the set $\\{-H,\\dots, +H\\}$. Assuming that $P$ is irreducible, consider the set of its complex roots $\\theta_1, \\dots, \\theta_n$ and construct the associated $n\\times n$ Vandermonde matrix $V = V(\\theta_1, \\dots, \\theta_n)$.\n\nI'm interested in the behaviour of the absolute value of the smallest singular value of $V$ (smallest eigenvalue of $\\bar{V}^T.V$). I've managed to obtain an exponentially small lower bound (in $H$ and $n$) on it, but I don't know if something better is reachable. \n\nExperimentally it seems that \nthe average value is 1, independently of the dimension or the height, but I didn't manage to (dis)prove this observation. The point is that the roots of $P$ are not varying too \"randomly\" ( in particular they can't be arbitrary close of one-another since the discriminant of $P$ is necessarly greater than 1).\n\nCan we derive interesting absolute lower bounds on this smallest SV, or on its expected value? \n\nMaybe in a simpler manner, can we …",
+  "lean": "theorem main : ∀ (n : ℕ) (v : Fin n → ℂ), (Matrix.vandermonde v).det ≠ 0 ↔ Function.Injective v",
+  "solution": {
+    "problem_id": "mo-279946",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209998",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:12:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:04Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-326727",
+  "title": "Product of values of a matrix-valued function over $S^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326727",
+  "module": "OMAStatements.S_mo_326727",
+  "file": "statements/mo-326727.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326727.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume you have a function $f:S^1 \\rightarrow \\mathrm{GL}_d(\\mathbb{C})$ whose coefficients are Laurent polynomials $f_{i,j}(q)\\in \\mathbb{C}[q^{\\pm 1}].$\n\nI am interested in getting conditions for the spectral radius of the matrix\n$$F_n= f(e^{\\frac{2i\\pi (n-1)}{n}})\\ldots f(e^{\\frac{2i\\pi}{n}})f(1)$$\nto be exponentially growing with $n.$\n\nIf $d=1,$ meaning that $f(q)$ is a single Laurent polynomial, you can easily find that $F_n=e^{n m(f)+o(1)},$ where $m(f)$ is the Mahler measure of $f.$\nIf we further assume $f(q)\\in \\mathbb{Z}[q^{\\pm 1}]$ then $F_n$ is exponentially growing as long as $f$ is not a product of cyclotomic polynomials.\n\nWhen $d>1,$ you can think of using the determinant, but that doesn't give you any information if $f$ takes values in $\\mathrm{SL}_d(\\mathbb{C}).$\n\nOf course there are many examples where the spectral radius of $F_n$ doesn't grow exponentially: if $f$ takes value in $\\mathrm{SU}_d$ so does $F_n$ and $F_n$ has spectral radius 1. Same thing would apply for upper triangular matrices with diagonal $1.$\n\nIdeally I would want those counterexamples to be general, that is the spectral radius of $F_n$ grows exponentially or the image of $f$ lives in a smaller …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 < d →\n      ∀ (f : Circle → Matrix.SpecialLinearGroup (Fin d) ℂ),\n        (∀ i j, ∃ p : LaurentPolynomial ℂ, ∀ z : Circle,\n          f z i j = LaurentPolynomial.eval₂ (RingHom.id ℂ) (Circle.toUnits z) p) →\n        (∃ r : ℝ≥0, 1 < r ∧ ∀ᶠ n : ℕ in Filter.atTop,\n          (r : ℝ≥0∞) ^ n ≤ spectralRadius ℂ\n            (sampledProduct f n : Matrix (Fin d) (Fin d) ℂ)) ∨\n        (∃ H : Subgroup (Matrix.SpecialLinearGroup (Fin d) ℂ),\n          H ≠ ⊤ ∧ IsClosed (H : Set (Matrix.SpecialLinearGroup (Fin d) ℂ)) ∧\n          Set.range f ⊆ H)",
+  "solution": {
+    "problem_id": "mo-326727",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212396",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:05.219617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:26Z"
+}

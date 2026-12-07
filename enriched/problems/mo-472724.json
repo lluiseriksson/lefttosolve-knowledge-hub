@@ -1,0 +1,36 @@
+{
+  "id": "mo-472724",
+  "title": "Integral representations of Dirichlet L-function of quantum modular forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472724",
+  "module": "OMAStatements.S_mo_472724",
+  "file": "statements/mo-472724.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472724.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's known that holomorphic Eisenstein series for odd weight vanish in their lattice sum representation. However, its definition can be extended to allow for odd integers via its $q$-expansion\n\n$$G_k=2\\zeta(k)+\\frac{(2\\pi i)^k}{\\Gamma(k)}\\sum_{n=1}^\\infty \\sigma_{k-1}(n)q^n,$$\n\nwhich doesn't vanish for odd $k$, but is not a modular form anymore due to the appearance of a modularity gap (see: Shun Shimomura, \"Modularity gap for Eisenstein series\" Proceedings of the Japan Academy, Series A 86, No. 4, 79-84 (2010), MR2657331, Zbl 1214.11098), making them quantum modular forms. We can define its Dirichlet series, which converges for sufficiently large s in $\\sum_n \\frac{\\sigma_{k-1}(n)}{n^s}$. In the case of modular forms, we can meromorphically extend this to all of $\\mathbb{C}$ via the Mellin transform of its seed function to get an integral representation of the $L$-function. Can this be extended to the case of quantum modular forms? Or in particular to Eisenstein series of odd weight?",
+  "lean": "theorem main :\n    (∀ (a : ℕ → ℂ) (s : ℂ), a 0 = 0 → 0 < s.re → LSeriesSummable a s →\n      (∀ t : ℝ, 0 < t →\n        HasSum (fun n : ℕ => a n * (Real.exp (-((2 * Real.pi) * n) * t) : ℂ))\n          (qSeed a t)) ∧\n      HasMellin (qSeed a) s (mellinFactor s * LSeries a s)) ∧\n    (∀ {m : ℕ} (f : ℝ → ℂ) (coeff exponent : Fin m → ℂ) (B decay : ℝ),\n      let rem := fun t => f t - powerPart coeff exponent t\n      0 < decay → LocallyIntegrableOn rem (Ioi 0) →\n      (rem =O[atTop] fun t => Real.exp (-decay * t)) →\n      (rem =O[𝓝[>] 0] fun t : ℝ => t ^ B) →\n      MeromorphicOn (regularizedMellin f coeff exponent) {s | -B < s.re} ∧\n      ∀ s : ℂ, -B < s.re → (∀ j, 0 < s.re + (exponent j).re) →\n        HasMellin f s (regularizedMellin f coeff exponent s)) ∧\n    (∀ k : ℕ, 3 ≤ k → Odd k →\n      Meromorphic (eisensteinL k) ∧\n      ∀ s : ℂ, (k : ℝ) < s.re →\n        LSeriesHasSum (eisensteinCoeff k) s (eisensteinL k s) ∧\n        mellin (qSeed (eisensteinCoeff k)) s / mellinFactor s = eisensteinL k s) ∧\n    (∀ (k : ℕ) (s : ℂ),\n      eisensteinL k s = zetaIntegral s * zetaIntegral (s - (k - 1 : ℕ)))",
+  "solution": {
+    "problem_id": "mo-472724",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213490",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:16.265151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-408780",
+  "title": "Covering number bound for the Sobolev space $W^{1,1}(E)$, with $E \\subset \\mathbb{R}^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408780",
+  "module": "OMAStatements.S_mo_408780",
+  "file": "statements/mo-408780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E \\subset \\mathbb{R}^n$ have finite diameter $D(E)= \\sup_{x,x' \\in E}\\Vert x-x' \\Vert_n$. Let $W^{1,1}(E)$ denote the class of functions $f$ on $E$ admitting integrable first order weak derivative $f_j$ with respect to the $j$-th argument, for $j=1, \\ldots,n$. Then the Sobolev norm of $f$ can be defined as\n$$\n\\Vert f \\Vert_{W^{1,1}(E)}=\\Vert f \\Vert_{L^1(E)}+\\sum_{j=1}^n \\Vert f_j \\Vert_{L^1(E)},\n$$\nwhere $\\Vert h \\Vert_{L^1(E)}\\int_E |h(x)| \\text{Leb}(dx)$ and $\\text{Leb}$ is the Lebesgue measure. The induced distance is thus\n$$\nd_{W^{1,1}}(h,f)=\\Vert h-f \\Vert_{W^{1,1}(E)}.\n$$\nThe covering number\n$$\nN_{M}:=N(\\epsilon,\\{f \\in W^{1,1}(E): \\Vert f \\Vert_{W^{1,1}(E)}<M\\},d_{W^{1,1}})\n$$\nis the minimum number of $d_{W^{1,1}}$-balls of radius $\\epsilon$ needed to cover\n$$\n\\{f \\in W^{1,1}(E): \\Vert f \\Vert_{W^{1,1}(E)}<M\\},\n$$\nwhere $M>0$.\n\nQuestion: do you know any reference providing an upper-bound for $N_M$ which explicitly depends on $D(E)$ and $M$?",
+  "lean": "theorem main : ∃ F : ℝ → ℝ → ℝ → ℕ, ∀ D M ε : ℝ, 0 < D → 0 < M → 0 < ε → ∀ E : Set ℝ, IsOpen E → E.Nonempty → Bornology.IsBounded E → (∀ x ∈ E, ∀ y ∈ E, dist x y ≤ D) → ∃ k : ℕ, k ≤ F D M ε ∧ ∃ c : Fin k → Pair, (∀ i, Sob E (c i)) ∧ ∀ u, Sob E u → size E u < M → ∃ i, size E (u - c i) < ε",
+  "solution": {
+    "problem_id": "mo-408780",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-408780.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:55.933446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-333152",
+  "title": "Solving $(u-x_1)^{1/3}+ (u-x_2)^{1/3}+ (u-x_3)^{1/3} = {v}^{1/3}$ with elliptic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333152",
+  "module": "OMAStatements.S_mo_333152",
+  "file": "statements/mo-333152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1$,$x_2$,$x_3$ be the roots of the cubic $x^3+px+q$ over $\\mathbb Q$, the idea is that rational solutions $(u,v)$ of the equation\n\n$$(u-x_1)^{1/3}+ (u-x_2)^{1/3}+ (u-x_3)^{1/3} = {v}^{1/3} \\quad (1)$$ \n\nactually lie on a certain affine plane algebraic curve, which can be constructed as follows. First, consider the variety $V$ in the afiine space $\\mathbb A^8\\langle u,v,x_1,x_2,x_3,y_1,y_2,y_3\\rangle$ over the function field $\\mathbb Q(p,q)$,\n$$V: \\left\\{ \\begin{aligned} &x_1+x_2+x_3=0 , \\\\ \n&x_1 x_2 + x_2 x_3+x_1 x_3 =p,\\\\\n&x_1 x_2 x_3 =-q, \\\\\n&y_1^3= u-x_1,\\\\\n&y_2^3= u-x_2,\\\\\n&y_3^3= u-x_3,\\\\\n& (y_1 +y_2 +y_3 )^3 = v .\\\\\n\\end{aligned} \\right. $$\n\nNext, define our curve $C$ as the image of $V$ under the map \n$$ f : V \\to \\mathbb A^2 \\langle x,y \\rangle,$$ \n$$(u,v,x_1,x_2,x_3,y_1,y_2,y_3) \\mapsto (u,v).$$ \nFinally, get a polynomial defining $C$ with the aid of \nMagma Calculator:\n\n [code] \n\nNote. The bijection between rational solutions $(u,v)$ of equation $(1)$ and rational points $(x,y)$ on the curve $C$ is straightforward: \n$(u,v) \\longleftrightarrow (x,y)$.\n\nFuther, by using formulas in \nthis answer, one can build a rational map (which will be denoted by $\\varphi$) from …",
+  "lean": "theorem main :\n    ((∃ x y : Fin 3 → Ω, radicalData x y) ∧ (∃ e : Ω, e^2 = t^3 + height)) ∧\n    (∀ (x y : Fin 3 → Ω) (e : Ω), radicalData x y → e^2 = t^3 + height →\n      let u := mapU t e\n      let v := mapV t e\n      denom.eval t ≠ 0 ∧ uLinear.eval t ≠ 0 ∧\n      samePlaneRelations u v t (radicalV y) ∧\n      (inversePolynomial u v).natDegree = 1 ∧\n      inverseD u v = t ∧ inverseE u v = e ∧ generated u v = generated t e) ∧\n    (∀ x y : Fin 3 → Ω, radicalData x y →\n      ∃ a b c : Ω, c ≠ 0 ∧ (∀ i, y i = c*(a + b*x i + x i^2)) ∧\n        cubic a b = 0 ∧ remLinear a b ≠ 0 ∧\n        t = -(remConst a b) / remLinear a b ∧\n        radicalV y = -(3*a - 2*p)^3 / remLinear a b ∧\n        let d := modelD a b\n        let e := modelE a b\n        d + 3*p ≠ 0 ∧ e^2 = d^3 + height ∧\n        recoverA d e = a ∧ recoverB d e = b ∧\n        generated t (radicalV y) = generated d e)",
+  "solution": {
+    "problem_id": "mo-333152",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213625",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:32:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:31Z"
+}

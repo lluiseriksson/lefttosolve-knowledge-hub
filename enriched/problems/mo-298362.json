@@ -1,0 +1,37 @@
+{
+  "id": "mo-298362",
+  "title": "Finding a cyclic cubic extension of a field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/298362",
+  "module": "OMAStatements.S_mo_298362",
+  "file": "statements/mo-298362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a field and let $E/K$ be a Galois extension of degree 6 with $\\text{Gal}(E/K) = S_3$, the symmetric group on 3 letters. Pick two different transpositions $s_1, s_2$ in $S_3$ (hence $s_1s_2$ is of order $3$). Let $x\\in E$ be such that $s_1 (x) = s_2(x) = x^{-1}$ (in particular, such an $x$ belongs to the quadratic sub-extension $F$ of E/K, since it is ($s_1s_2$)-invariant. Another way to put it is that $ x=\\frac{\\bar{a}}{a}$ for some $a\\in F^{\\ast}$, where $\\bar{.}$ denotes the conjugation in $\\text{Gal}(F/K)$). Finally assume that there does not exist $y\\in E$ such that $y.(s_1s_2)(y).(s_1s_2)^2(y)=x$.\n\nQUESTION: How to prove that there exists a degree $3$ extension $L$ of $E$ which is Galois over $K$ with Galois group $\\mathbf{Z}/3\\mathbf{Z}\\times S_3$ and such that there exists $y\\in L$ satisfying $y.(s_1s_2)(y).(s_1s_2)^2(y)=x$?\n\n(In the question, I use the given splitting $\\text{Gal}(E/K)\\to \\text{Gal}(L/K)$ to see $s_i$ acting on $L$).\n\nBackground: This question arose whilst trying to check in a cohomological manner that division algebras of degree $3$ are cyclic, a theorem of Wedderburn from 1921. Cyclicity of degree $3$ division algebras should imply the …",
+  "lean": "theorem main :\n    ∀ (K E : Type) [Field K] [Field E] [Algebra K E] [FiniteDimensional K E] [IsGalois K E]\n      (e : (E ≃ₐ[K] E) ≃* Equiv.Perm (Fin 3)) (s₁ s₂ : E ≃ₐ[K] E) (x : E),\n      s₁ ≠ 1 → s₁ * s₁ = 1 → s₂ ≠ 1 → s₂ * s₂ = 1 → s₁ ≠ s₂ →\n      x ≠ 0 → s₁ x = x⁻¹ → s₂ x = x⁻¹ →\n      (¬ ∃ y : E, y * (s₁ * s₂) y * (s₁ * s₂) ((s₁ * s₂) y) = x) →\n      Nonempty (SplitCubicGaloisExt K E e s₁ s₂ x)",
+  "solution": {
+    "problem_id": "mo-298362",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, gemini-4-neon, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213597",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:27:47.183304+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:36Z"
+}

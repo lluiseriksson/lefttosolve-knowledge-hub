@@ -1,0 +1,36 @@
+{
+  "id": "mo-158121",
+  "title": "Separations between notions of rank for modules over commutative (semi-)rings with no zero divisors.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/158121",
+  "module": "OMAStatements.S_mo_158121",
+  "file": "statements/mo-158121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an $m$-by-$n$ matrix, here are three definitions$^5$ that we could use for rank:\n\n• $rk(M) = \\min k$ such that for matrices $P$, and $Q$ with $P$ of size $m$-by-$k$ and $Q$ of size $k$-by-$n$ we have $M = PQ$.\n\n• $rrk_+(M)$ (3. $crk_+(M)$) is the maximum number of linearly independent rows (columns) of $M$. Where a set $S$ of vectors is linearly independent$^1$ if for all $u \\in S$ there is no non-zero $k$ such that $ku$ can be written as a linear combination of vectors in $S - \\{u\\}$.\n\nNow, if the elements of $M$ come from a field then $rk(M) = rrk_+(M) = crk_+(M)$. However, if we work with modules over a (semi-)rings then the story is different.\n\nIf we are working over a commutative (semi-)ring with no zero divisors$^2$ then how far apart can $rk$, $rrk_+$, and $crk_+$ be? Can this be bounded in terms of easily computable properties of $M$ and the (semi-)ring? I am primarily interested in finite $M$ and \"well-behaved\"$^3$ (semi-)rings$^4$.\n\nNotes\n\n• This definition of linear independence is not necessarily equivalent to the 'make the $0$-vector' definition for arbitrary (semi-)rings because (semi-)rings lack minus. I added the there is no non-zero $k$ part (instead of …",
+  "lean": "theorem main : ∀ m : ℕ, ∃ M : Matrix (Fin m) (Fin 3) ℝ≥0,\n    IndependentRows M ∧\n    (∃ (P : Matrix (Fin m) (Fin 3) ℝ≥0) (Q : Matrix (Fin 3) (Fin 3) ℝ≥0), M = P * Q)",
+  "solution": {
+    "problem_id": "mo-158121",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122971",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:54:15.200876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:21Z"
+}

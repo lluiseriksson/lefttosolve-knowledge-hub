@@ -1,0 +1,36 @@
+{
+  "id": "mo-321052",
+  "title": "The symmetric power of a tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321052",
+  "module": "OMAStatements.S_mo_321052",
+  "file": "statements/mo-321052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the representation theory, if $S^{\\lambda}(V)$ is the irreductible representation of $\\text{GL}(V)$ associated to a partition $\\lambda \\vdash n$ (in perticular, $S^n(V)$ is the $n^{\\text{th}}$ symmetric power of $V$), we have the following rule:\n\n$$S^n(V \\otimes W) \\cong \\bigoplus_{\\lambda \\vdash n} S^{\\lambda}(V) \\otimes S^{\\lambda}(W) $$\n\nThe only proof (in fact, sketch of proof) that I have found is in the book of Fulton and Harris, but it uses module theory and functoriality of the construction $S^{\\lambda}$, something that I don't want to use in my text. Does anyone know a reference for a proof that uses only the language of Young symmetrizers, Schur duality, or those kind of \"more explicit\" theories? \n\nEDIT I'm looking for an explicit way to decompose an element \n\n$$ \\cfrac{1}{n!} \\displaystyle \\sum_{\\sigma \\in \\mathfrak{S}_n} v_{\\sigma(1)} \\otimes ... \\otimes v_{\\sigma(n)} \\otimes w_{\\sigma(1)} \\otimes ... \\otimes w_{\\sigma(n)}$$\n\nof $S^n(V \\otimes W)$ as a sum of elements \n\n$$\\left( \\cfrac{1}{n!} \\displaystyle \\sum_{\\sigma \\in c_{\\lambda}} v_{\\sigma(1)} \\otimes ... \\otimes v_{\\sigma(n)} \\right) \\bigotimes \\left( \\cfrac{1}{n!} \\displaystyle \\sum_{\\sigma \\in c_{\\lambda}} …",
+  "lean": "theorem main : ∃ F : T → T, ∀ v w : I → V, F (diagonal v w) = fun a b => young v a * young w b",
+  "solution": {
+    "problem_id": "mo-321052",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-321052.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:17:01.121235+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:39:17Z"
+}
