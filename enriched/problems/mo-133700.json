@@ -1,0 +1,37 @@
+{
+  "id": "mo-133700",
+  "title": "Every real-holomorphic Hamiltonian vector field on a Kähler manifold is Killing (and preserves curvature), yes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/133700",
+  "module": "OMAStatements.S_mo_133700",
+  "file": "statements/mo-133700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Following the notation of Moroianu's Lectures on Kähler Geometry, we let $(M,g,\\Omega,J)$ denote the metric $g$, symplectic form $\\Omega$, and complex structure $J$ of a Kähler manifold $M$, satisfying the compatibility condition $g(X,Y) = g(JX,JY) = \\Omega(X,JY)$ for vector fields $X,Y$. \n\nSupposing further that $V\\lrcorner\\ \\Omega = dH$ for $H$ a real-valued (explicitly biholomorphic) Hamiltonian potential $H:M\\to\\mathbb R$, such that V is real-holomorphic (is this correct?) then we immediately have the following Lie derivative relations: \n\n$$ \\mathcal{L}_V \\Omega = \\mathcal{L}_V J = 0\\quad\\Rightarrow\\quad \\mathcal{L}_V g = 0 $$\n\nor equivalently this proposition: \n\n Proposition Every real-holomorphic Hamiltonian vector field on a Kähler manifold is Killing.\n\nThis proposition is (in essence) a Hamiltonian converse to the following proposition of Moroianu's \n\n Proposition 9.5 (Moroianu) Every Killing vector field on a compact Kähler manifold is real holomorphic.\n\nThree specific questions are asked:\n\nQ1  Is the proposition $\\mathcal{L}_V g = 0$ correct (for the assumptions given)?\n\nQ2  Where can it be found in the literature?\n\nQ3  Does it \"trivially\" imply $\\mathcal{L}_V …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space M] [SecondCountableTopology M]\n      (K : KahlerData E M) (V : Field E M),\n      SmoothField V → RealHolomorphic K.J V → Hamiltonian K.Ω V →\n        Killing K.g.inner V",
+  "solution": {
+    "problem_id": "mo-133700",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180097#proofs/mo-133700.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:32.910203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:01Z"
+}

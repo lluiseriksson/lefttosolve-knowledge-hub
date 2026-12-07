@@ -1,0 +1,36 @@
+{
+  "id": "mo-357981",
+  "title": "Classification of Euclidean-invariant measures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/357981",
+  "module": "OMAStatements.S_mo_357981",
+  "file": "statements/mo-357981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a classification of measures on $\\mathbb R^n$ which are invariant under (Euclidean) isometries? Hausdorff measures of all kinds are examples -- could that be all of them? More precisely,\n\n• By a measure on $\\mathbb R^n$, I mean a function $\\mu: Borel(\\mathbb R^n) \\to [0,\\infty]$ (where $Borel(\\mathbb R^n)$ is the $\\sigma$-algebra of Borel subsets of $\\mathbb R^n$) such that $\\mu$ carries countable disjoint unions to sums (this includes the condition $\\mu(\\emptyset) = 0$ as the case of the empty disjoint union and nullary sum).\n\n• I say that $\\mu$ is isometry-invariant if, for every isometry $\\Lambda: \\mathbb R^n \\to \\mathbb R^n$, we have $\\mu(\\Lambda A) = \\mu(A)$ for every Borel set $A \\subseteq \\mathbb R^n$.\n\nQuestion 1: Is there a classification of isometry-invariant measures on $\\mathbb R^n$?\n\nFor example, for a suitable \"gauge\" function $\\phi: [0,\\infty) \\to [0,\\infty]$ and a suitable collection of sets $\\mathcal C \\subseteq Borel(\\mathbb R^n)$, the $(\\phi,\\mathcal C)$-Hausdorff meausure is an isometry-invariant measure on $\\mathbb R^n$, defined by\n\n$$\\mu^{\\phi,\\mathcal C}(A) = \\lim_{\\delta \\to 0^+} \\inf \\{ \\sum_i \\phi(diam(C_i)) \\mid C_i \\in \\mathcal C,\\, A \\subseteq …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin n))),\n      (∀ (Λ : EuclideanSpace ℝ (Fin n) ≃ᵢ EuclideanSpace ℝ (Fin n))\n        (A : Set (EuclideanSpace ℝ (Fin n))), MeasurableSet A → μ (Λ '' A) = μ A) →\n      ∃ (φ : ℝ≥0 → ℝ≥0∞) (𝒞 : Set (Set (EuclideanSpace ℝ (Fin n)))),\n        (∀ C ∈ 𝒞, MeasurableSet C) ∧\n        (∀ (Λ : EuclideanSpace ℝ (Fin n) ≃ᵢ EuclideanSpace ℝ (Fin n))\n          (C : Set (EuclideanSpace ℝ (Fin n))), C ∈ 𝒞 → Λ '' C ∈ 𝒞) ∧\n        ∀ A : Set (EuclideanSpace ℝ (Fin n)), MeasurableSet A →\n          μ A = hausdorffGauge φ 𝒞 A",
+  "solution": {
+    "problem_id": "mo-357981",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220150",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T13:18:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:05Z"
+}

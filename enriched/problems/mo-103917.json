@@ -1,0 +1,36 @@
+{
+  "id": "mo-103917",
+  "title": "set existence question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/103917",
+  "module": "OMAStatements.S_mo_103917",
+  "file": "statements/mo-103917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm sure this is basic but here goes.\n\nLet $\\sigma_1 (x), \\sigma_2 (x), ...$ be a (computable) enumeration of the formulae in the language of set theory with one free variable.\n\nFor each $i$, let $S_i$ be the set of reals $r$ such that $\\sigma_i (r)$. \n\nDo the axioms of set theory guarantee the existence of the set of ordered pairs of the form $\\langle i, S_i \\rangle$ - that is, do the axioms of set theory guarantee the existence of the set $\\lbrace \\langle 1, S_1 \\rangle, \\langle 2, S_2 \\rangle, ... \\rbrace $, or does the undefinability of truth get in the way here?",
+  "lean": "theorem main :\n    (∃ (M : Type) (E : M → M → Prop), IsZFCModel E) →\n      ¬ ∀ (M : Type) (E : M → M → Prop), IsZFCModel E → HasPairSet E",
+  "solution": {
+    "problem_id": "mo-103917",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220100",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T13:17:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:39Z"
+}

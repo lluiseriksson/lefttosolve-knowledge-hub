@@ -1,0 +1,36 @@
+{
+  "id": "mo-224818",
+  "title": "Construction of Stein's exchangeable pair for certain dependent random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224818",
+  "module": "OMAStatements.S_mo_224818",
+  "file": "statements/mo-224818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sequence of exchangeable random variables $X_1,\\ldots,X_n$, and a measurable function $g: \\mathbb{R}^n \\to \\mathbb{R}$. Let $S_n=g(X_1,\\ldots,X_n)$. Then what is a natural construction of a Stein pair $(S_n,S_n')$ so that $(S_n,S_n')=_d(S_n',S_n)$ and satisfies $E[S_n'|\\{X_i\\}]=(1-\\lambda)S_n$ for some $\\lambda \\in (0,1)$? My working example is the most straightforward form: $S_n=\\sum_{i=1}^n X_i$.\n\nIn the simplest case for i.i.d. r.v.'s, the construction is by simple replacement: let $X_i'$ be an independent copy of $X_i$, $I$ be uniform over $\\{1,\\ldots,n\\}$ independent of all other r.v.'s and $S_n'=g(X_1,\\ldots,X_{I-1},X_I',X_{I+1},\\ldots,X_n)$. Then the above condition is satisfied with $\\lambda=1/n$.\n\nStein's method has found successful applications in proving quantitive bounds for CLT with weak/local dependence, but I am not spotting a reference or related literature on this seemingly easy(?) case. Any reference or comment is greatly appreciated.",
+  "lean": "theorem main : ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)) [IsProbabilityMeasure μ]\n    (g : (Fin n → ℝ) → ℝ),\n    (∀ σ : Equiv.Perm (Fin n), μ.map (fun x i => x (σ i)) = μ) →\n    Measurable g → Integrable g μ →\n    (HasSteinPair μ g ↔ (∫ x, g x ∂μ) = 0)",
+  "solution": {
+    "problem_id": "mo-224818",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220092",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:18:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-501555",
+  "title": "Almost disjoint sets at higher cardinals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/501555",
+  "module": "OMAStatements.S_mo_501555",
+  "file": "statements/mo-501555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha$ be the least limit ordinal such that there exists a sequence $(X_i:i<(2^{\\aleph_0})^+)$ of cofinal subsets of $\\alpha$ such that for all $i<j<(2^{\\aleph_0})^+,$ the intersection $X_i \\cap X_j$ is bounded in $\\alpha$.\n\nClearly, $\\alpha$ is uncountable and at most $(2^{\\aleph_0})^+.$\n\nQuestion. What can we say about cofinality of $\\alpha$? Can it be of countable cofinality?",
+  "lean": "theorem main :\n    ∃ α : Ordinal.{0},\n      IsLeast {γ : Ordinal.{0} | Order.IsSuccLimit γ ∧ HasAlmostDisjointCofinal γ} α ∧\n      Cardinal.aleph0 < α.cof",
+  "solution": {
+    "problem_id": "mo-501555",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216088",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:19:34.336268+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:12Z"
+}

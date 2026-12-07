@@ -1,0 +1,36 @@
+{
+  "id": "mo-297531",
+  "title": "Spaces of maps to/from projective spaces as invariants of varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/297531",
+  "module": "OMAStatements.S_mo_297531",
+  "file": "statements/mo-297531.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu_n(X) = [\\mathbb{P}^n, X]_{/PGL_{n+1}}$ be the set of equivalence classes of (regular/rational) maps to an algebraic variety $X$ from the projective space $\\mathbb{P}^n$ modulo automorphisms of $\\mathbb{P}^n$.\n\nSimilarly define $\\mu^n(X) = [X, \\mathbb{P}^n]_{/PGL_{n+1}}$ for maps going the other way.\n\nI imagine these sets can be realized as stacks by taking $PGL_{n+1}$-quotients of Hom-stacks (for the regular maps case at least.)\n\nWhat do we know about these spaces and about their inter-relationships as $n$ varies, for maps, correspondences and fibrations of varieties?\n\nThe motivation for thinking about these is their potential as invariants, in analogy with homotopy groups. How well would they do that score?",
+  "lean": "theorem main :\n    GeometricallyIntegral affinePlus.hom ∧ GeometricallyIntegral affineMinus.hom ∧\n      LocallyOfFiniteType affinePlus.hom ∧ LocallyOfFiniteType affineMinus.hom ∧\n      IsEmpty (affinePlus ≅ affineMinus) ∧\n      ∀ n : ℕ,\n        Nonempty (mapsFrom (projectiveObject Quad n) affinePlus ≃\n          mapsFrom (projectiveObject Quad n) affineMinus) ∧\n        Nonempty (mapsTo affinePlus (projectiveObject Quad n) ≃\n          mapsTo affineMinus (projectiveObject Quad n))",
+  "solution": {
+    "problem_id": "mo-297531",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216023",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:10.924696+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:34Z"
+}

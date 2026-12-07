@@ -1,0 +1,36 @@
+{
+  "id": "mo-500537",
+  "title": "Change of group for internal categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500537",
+  "module": "OMAStatements.S_mo_500537",
+  "file": "statements/mo-500537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact Lie group with a subgroup $H$.\n\nLet $\\mathcal{C}$ be an internal $H$-category, i.e., a category object in the category of $H$-spaces. In particular there is are\n\n• spaces $\\mathcal{C}_0$ and $\\mathcal{C}_1$ with continuous $H$-action, which should be thought of as the space of objects and space of morphisms, respectively.\n\n• $H$-equivariant continuous maps $s,t: \\mathcal{C}_1 \\to \\mathcal{C}_0$ which should be thought of as \"source\" and \"target\" maps.\n\n• a $H$-equivariant continuous map $i: \\mathcal{C}_0 \\to \\mathcal{C}_1$ which should be thought of as picking out the identity morphisms.\n\n• a $H$-equivariant continuous map $\\circ: \\mathcal{C}_1 \\times_{\\mathcal{C}_0} \\mathcal{C}_1 \\to \\mathcal{C}_1$ which should be thought of a composition of maps.\n\nAll of these maps should satisfy the typical axioms for a category.\n\nThere is a functor $\\mathrm{Ind}_H^G$ which sends a category object in $H$-spaces to a category object in $G$-spaces by inducing the spaces and maps above.\n\nMy vague question is the following:\n\nIs there a nice description of the internal $G$-category $\\mathrm{Ind}_H^G \\mathcal{C}$? Here \"nice\" probably means something like \"has homotopy equivalent …",
+  "lean": "theorem main :\n    ∀ (monotone_smul : ∀ h : H, Monotone (fun x : X => h • x))\n    (s t : A → X) (hs : ∀ (h : H) a, s (h • a) = h • s a)\n    (ht : ∀ (h : H) a, t (h • a) = h • t a)\n    (rel : ∀ x y : X, x ≤ y ↔ ∃ a : A, s a = x ∧ t a = y)\n    (thin : Injective (fun a => (s a, t a)))\n    (identity : X → A) (hi : ∀ (h : H) x, identity (h • x) = h • identity x)\n    (hic : Continuous identity)\n    (comp : Fiber t s → A)\n    (hcomp : letI : MulAction H (Fiber t s) := fiberAction t s ht hs\n      ∀ (h : H) p, comp (h • p) = h • comp p)\n    (hcc : Continuous comp),\n    (∃ order : PartialOrder (Induced H X),\n      (∀ a b : G × X, @LE.le _ order.toLE (mk a) (mk b) ↔\n        ∃ h : H, b.1 = a.1 * (h : G) ∧ a.2 ≤ h • b.2) ∧\n      (∀ g : G, ∀ a b : Induced H X, @LE.le _ order.toLE a b →\n        @LE.le _ order.toLE (leftMultiply g a) (leftMultiply g b))) ∧\n    Continuous (fun p : G × Induced H X => leftMultiply p.1 p.2) ∧\n    (∃ arrows : @Homeomorph (Induced H A) (Comparisons (H := H) (X := X)) _\n        (comparisonTopology s t hs ht rel),\n      ∀ a, arrows a = arrowToComparison s t hs ht rel a) ∧\n    (∃ identityG : Induced H X → Induced H A,\n      Continuous identityG ∧ ∀ g x, identityG (mk (g, x)) = mk (g, identity x)) ∧\n    (∃ compG : IndFiber t s ht hs → Induced H A,\n      Continuous compG ∧ ∀ p : G × Fiber t s,\n        compG (comparison t s ht hs (fiberMk t s ht hs p)) = mk (p.1, comp p.2))",
+  "solution": {
+    "problem_id": "mo-500537",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216014",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:10.965051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:31Z"
+}

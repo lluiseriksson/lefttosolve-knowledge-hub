@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.06208",
+  "title": "A New Confidence Interval for the Mean of a Bounded Random Variable",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 37,
+  "ref": "https://arxiv.org/abs/1905.06208",
+  "module": "OMAStatements.S_arxiv_1905_06208",
+  "file": "statements/arxiv-1905.06208.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.06208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the confidence interval has guaranteed coverage, i.e., that it contains the mean with high probability for all distributions on a bounded interval, for all samples sizes, and for all confidence levels.\n\nWe present a new method for constructing a confidence interval for the mean of a bounded random variable from samples of the random variable. We conjecture that the confidence interval has guaranteed coverage, i.e., that it contains the mean with high probability for all distributions on a bounded interval, for all samples sizes, and for all confidence levels. This new method provides confidence intervals that are competitive with those produced using Student's t-statistic, but does not rely on normality assumptions. In particular, its only requirement is that the distribution be bounded on a known finite interval.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ ν : Measure ℝ,\n      IsProbabilityMeasure ν → (∀ᵐ x ∂ν, x ∈ Set.Icc (0 : ℝ) 1) →\n      ∀ α ∈ Set.Icc (0 : ℝ) 1,\n        ENNReal.ofReal (1 - α) ≤\n          (Measure.pi (fun _ : Fin n => ν))\n            {x | (∫ t, t ∂ν) ≤ upperBound n α x}",
+  "solution": {
+    "problem_id": "arxiv-1905.06208",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38234#proofs/arxiv-1905.06208.lean",
+    "points": 37,
+    "contributors": null,
+    "created_at": "2026-12-07T13:11:13.000646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:41Z"
+}

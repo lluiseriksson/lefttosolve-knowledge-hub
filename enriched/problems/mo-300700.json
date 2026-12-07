@@ -1,0 +1,37 @@
+{
+  "id": "mo-300700",
+  "title": "Is a Sobolev map with invertible smooth minors smooth?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300700",
+  "module": "OMAStatements.S_mo_300700",
+  "file": "statements/mo-300700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Cof}{\\text{cof}}$\nLet $k,d$ be even integers, such that $d\\ge3$ and $2 \\le k \\le d-1$. Let $\\Omega \\subseteq \\mathbb{R}^d$ be open, and let $f \\in W^{1,p}(\\Omega,\\mathbb{R}^d)$, for some $p \\ge 1$.\n\n Question: Suppose that $\\det df>0$ a.e. and that $\\bigwedge^k df \\in \\text{GL}(\\bigwedge^{k}\\mathbb{R}^d)$ is smooth. Is $f$ smooth?\n\nWhen $k,d$ are not both even, the answer is positive. Here is the idea: (for the full details see theorem 1.1 here).\n\n$\\bigwedge^k df$ uniquely determines $df$ (assuming $\\det df>0$) in a way that makes the inverse map smooth: If $A,B \\in \\text{GL}^+(\\mathbb{R}^d)$ and $\\bigwedge^k A=\\bigwedge^k B$, then $A=B$. \nThe exterior power map $\\psi: A \\to \\bigwedge^k A$ is a smooth embedding when considered as a map $\\text{GL}^+(\\mathbb{R}^d) \\to \\text{GL}(\\bigwedge^{k}\\mathbb{R}^d)$; $\\text{Image} (\\psi)$ is a closed embedded submanifold of $\\text{GL}(\\bigwedge^{k}\\mathbb{R}^d)$, which makes $\\psi:\\text{GL}^+(\\mathbb{R}^d) \\to \\text{Image} (\\psi)$ a diffeomorphism. Composing $x \\to \\bigwedge^k df_x$ with the smooth inverse of $\\psi$ finishes the job.\n\nIn the case when $k,d$ are both even, $\\bigwedge^k A=\\bigwedge^k (-A)$ and both $A,-A \\in …",
+  "lean": "theorem main :\n    ∀ (d k : ℕ) (p : ℝ) (Ω : Set (Fin d → ℝ))\n      (f : (Fin d → ℝ) → (Fin d → ℝ))\n      (df : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ)\n      (M : (Fin d → ℝ) → Matrix (MinorIdx d k) (MinorIdx d k) ℝ),\n      Even d →\n      Even k →\n      3 ≤ d →\n      2 ≤ k →\n      k ≤ d - 1 →\n      1 ≤ p →\n      IsOpen Ω →\n      MemLp f (ENNReal.ofReal p) (volume.restrict Ω) →\n      (∀ r i : Fin d, MemLp (fun x => df x r i) (ENNReal.ofReal p) (volume.restrict Ω)) →\n      (∀ (r i : Fin d) (φ : (Fin d → ℝ) → ℝ),\n        ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →\n        ∫ x in Ω, f x r * fderiv ℝ φ x (Pi.single i (1 : ℝ)) =\n          -∫ x in Ω, df x r i * φ x) →\n      (∀ᵐ x ∂(volume.restrict Ω), 0 < (df x).det) →\n      (∀ I J : MinorIdx d k, ContDiffOn ℝ ∞ (fun x => M x I J) Ω) →\n      (∀ x ∈ Ω, (M x).det ≠ 0) →\n      (∀ᵐ x ∂(volume.restrict Ω), compoundMatrix (df x) = M x) →\n      ∃ F : (Fin d → ℝ) → (Fin d → ℝ),\n        ContDiffOn ℝ ∞ F Ω ∧ f =ᵐ[volume.restrict Ω] F",
+  "solution": {
+    "problem_id": "mo-300700",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216046",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:19:33.479119+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:17Z"
+}

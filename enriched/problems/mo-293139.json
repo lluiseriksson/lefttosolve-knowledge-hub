@@ -1,0 +1,36 @@
+{
+  "id": "mo-293139",
+  "title": "Averaging number of lattice points in a box over a family of lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293139",
+  "module": "OMAStatements.S_mo_293139",
+  "file": "statements/mo-293139.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the diophantine equation\n$$ x_1y_1^3 + \\dots + x_s y_s^3 = 0. $$\n\nFor fixed $\\mathbf{y}$ with coprime coordinates this is a $s-1$ dimensional lattice $\\Lambda(\\mathbf{y})$. Let $N(X)$ denote the number of integer points in this lattice with $\\max |x_i| \\leq X$. Then we should have\n$$ N(X) - \\frac{cX^{s-1}}{d(\\Lambda(\\mathbf{y}))}\\ll 1+ \\frac{X^{s-2}}{\\lambda_1 \\dotsc\\lambda_{s-2}},$$\n\nwhere the $\\lambda_i$ denote the successive minima. I would now like to sum this error term over coprime vectors $\\mathbf{y}$ with $\\max |y_i| \\leq Y$. Assume $X \\geq Y$.\n\nIt may happen that $\\lambda_{s-1}$ is big (and conversely by Minkowski's theorem the product of the other successive minima small) - that is of size $d(\\Lambda(\\mathbf{y}))$. I would like to show that this can not happen too often in the sense that the terms where $\\lambda_1$ is small do not occur on average often. Any input on how that might be achieved is greatly appreciated. Thank you!\n\nEdit:\n\nActually $c(\\mathbf{y})$ just depends on the used volume which in my case is the box with sidelength $2X$. I replaced it with just a $c$ to avoid confusion.\nWe have $d(\\Lambda(\\mathbf{}y))=||\\mathbf{y}||_2$ for primitive vectors …",
+  "lean": "theorem main :\n    (∀ (s Y : ℕ) (y : Vec s),\n      (∃ z : Box s Y, decode z = y) ↔ ∀ i, |y i| ≤ (Y : ℤ)) ∧\n    ∀ (d Y T : ℕ), 1 ≤ T →\n      (shortLattices (d + 2) Y T).card ≤ BoxBound (d + 2) T * BoxBound (d + 1) Y ∧\n      (∀ y ∈ primitiveBox (d + 2) Y,\n        successiveMinimum (decode y) 1 ≤ (T : ℝ) →\n        y ∈ shortLattices (d + 2) Y T) ∧\n      ∀ X : ℝ, 0 ≤ X →\n        (∑ y ∈ primitiveBox (d + 2) Y,\n          (1 + X^d / minimumProduct (decode y))) ≤\n        (BoxBound (d + 2) Y : ℝ) * (1 + X^d / (T : ℝ)^d) +\n          (BoxBound (d + 2) T * BoxBound (d + 1) Y : ℕ) * X^d",
+  "solution": {
+    "problem_id": "mo-293139",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215984",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:12.871388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:27Z"
+}

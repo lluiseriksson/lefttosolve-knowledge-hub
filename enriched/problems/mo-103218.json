@@ -1,0 +1,37 @@
+{
+  "id": "mo-103218",
+  "title": "Is the geometric realisation of a nerve equivalent to the classifying space of its categorisation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/103218",
+  "module": "OMAStatements.S_mo_103218",
+  "file": "statements/mo-103218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The nerve functor $N:Cat\\to sSet$ has a left adjoint, namely the categorisation $C$. In fact there is a natural isomorphism $\\epsilon: CN\\to Id$ and $N$ is a full embedding.So if I start with a simplicial set $X$, I can generally not hope for $NCX$ to be isomorphic to $X$, but can I say something about the geometric realisation? In other words, is there a nice relation between\n$BCX$ and $|X|$?\n\nIn my example $X$ is the simplicial ring $Gl(R^\\bullet)$ where an $n$ simplex is an element of the general linear group over $R[T_0,\\cdots,T_n]/(\\sum T_i=1)$. $CX$ should then be the category with objects $Gl(R)$ and morphisms $Gl(R[T])$ (source and target given by $T=0,1$, respectively). I tried to make sense of the nerve of this category in comparison to $X$ but failed.\n\nThe underlying motivation is a discussion of the hocolim of a functor $F:K\\to Cat$ for a small category $K$ and $Cat$ the category of small categories (I am reading Thomasons paper). If I understand it correctly there we are actually taking the hocolim of the nerves over all $F(k)$, $k\\in K$ and see then that this hocolim itself is the nerve of a category. Now this category comes with a universal mapping property into …",
+  "lean": "theorem main : ∃ X : SSet.{0}, ¬ ∃ lift : SSet.hoFunctor.obj X ⟶\n    SSet.hoFunctor.obj (SSet.sd.obj (SSet.sd.obj X)),\n      lift ≫ SSet.hoFunctor.map (lastVertexAt (SSet.sd.obj X) ≫ lastVertexAt X) =\n        𝟙 (SSet.hoFunctor.obj X)",
+  "solution": {
+    "problem_id": "mo-103218",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216036",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:11.661863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:29Z"
+}

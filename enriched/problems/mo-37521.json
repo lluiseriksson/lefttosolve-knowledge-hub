@@ -1,0 +1,36 @@
+{
+  "id": "mo-37521",
+  "title": "A versal deformation of a simple node",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/37521",
+  "module": "OMAStatements.S_mo_37521",
+  "file": "statements/mo-37521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-37521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a passing familiarity with moduli theory, which gets me in trouble when I want to understand specific examples.\n\nThe basic question I would like to understand is how to prove something is a versal deformation of the simple node. To be specific, let\n$$ X_0 := Spec(\\mathbb{C}[x,y]/xy) $$\nand let\n$$ X_{ver} := Spec(\\mathbb{C}[x,y,t]/xy-t) $$\nNote that there is a natural map $X_{ver}\\rightarrow \\mathbb{A}^1$ which sends a point to its $t$-coordinate, whose fiber over zero is $X_0$.\n\nI want to claim that $X_{ver}$ is a versal deformation of $X_0$. What I mean by this is as follows. Consider a faithfully flat morphism $\\pi:X \\rightarrow B$, together with a distinguished point $p\\in B$ such that $\\pi^{-1}(p)$ is isomorphic to $X_0$. Then there is \n\n• an open neighborhood $B'\\subset B$ of $p$,\n\n• a (non-unique) map $f_0:B'\\rightarrow \\mathbb{A}^1$ which takes $p$ to $0$,\n\n• and a (non-unique) map $f_1:\\pi^{-1}(B')\\rightarrow X_{ver}$\n\nsuch that the natural diagram\n$$\\pi^{-1}(B') \\rightarrow X_{ver} $$\n$$\\downarrow \\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\; \\downarrow $$\n$$ B' \\;\\;\\;\\;\\; \\rightarrow \\;\\;\\;\\;\\; B $$\nis commutative, and is a pullback diagram (ie, a fibered …",
+  "lean": "theorem main :\n    Flat exampleFamily ∧ Surjective exampleFamily ∧\n    Nonempty (pullback exampleFamily originMap ≅ zeroNode) ∧\n    (∀ (U : Line.Opens), (∃ p : Line, p ∈ U) → ∀ (f : U.toScheme ⟶ Line)\n      (h : pullback exampleFamily U.ι ⟶ Spec (CommRingCat.of (CurveRing parameter))),\n      ¬ IsPullback h (pullback.snd exampleFamily U.ι) standardFamily f)",
+  "solution": {
+    "problem_id": "mo-37521",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216025",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:10.964803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:33Z"
+}

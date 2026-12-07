@@ -1,0 +1,36 @@
+{
+  "id": "mo-134537",
+  "title": "formal smooth morphism with a formal smooth source",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134537",
+  "module": "OMAStatements.S_mo_134537",
+  "file": "statements/mo-134537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\rightarrow Y$ a morpism between $k$-schemes ( $k$ a field).\n\nWe suppose that X is formally smooth and f is formally smooth and surjective.\n\nDo we have that $Y$ is formally smooth?\n\nOr if it's not is there weaker hypotheses as every thing is locally of finite type to obtain smoothness of $Y$?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] (X Y : Scheme.{u})\n      (pX : X ⟶ Spec (CommRingCat.of k))\n      (pY : Y ⟶ Spec (CommRingCat.of k))\n      (f : X ⟶ Y),\n      f ≫ pY = pX →\n      FormallySmooth pX →\n      FormallySmooth f →\n      Function.Surjective f.base →\n      FormallySmooth pY",
+  "solution": {
+    "problem_id": "mo-134537",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220121",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T13:17:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:23:08Z"
+}
