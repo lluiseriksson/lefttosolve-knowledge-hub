@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.03754",
+  "title": "Twisted Knots and the Perturbed Alexander Invariant",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.03754",
+  "module": "OMAStatements.S_arxiv_2403_03754",
+  "file": "statements/arxiv-2403.03754.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.03754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As an application we give the first theorem on the ability of $ρ_1$ to distinguish knots in infinite families, and we conjecture that $ρ_1$ obstructs knot positivity via a \"perturbed Conway invariant.\" Along the way we expand on a model of random walks on knot diagrams defined by Lin, Tian and Wang.\n\nThe perturbed Alexander invariant $ρ_1$, defined by Bar-Natan and van der Veen, is a powerful, easily computable polynomial knot invariant with deep connections to the Alexander and colored Jones polynomials. We study the behavior of $ρ_1$ for families of knots $\\{K_t\\}$ given by performing $t$ full twists on a set of coherently oriented strands in a knot $K_0 \\subset S^3$. We prove that as $t \\to \\infty$ the coefficients of $ρ_1$ grow asymptotically linearly, and we show how to compute this growth rate for any such family. As an application we give the first theorem on the ability of $ρ_1$ to distinguish knots in infinite families, and we conjecture that $ρ_1$ obstructs knot positivity via a \"perturbed Conway invariant.\" Along the way we expand on a model of random walks on knot diagrams defined by Lin, Tian and Wang.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ i j : Fin n,\n    fullTwist n i j =\n      if i = j then 1 - (1 - X) * ∑ m ∈ Finset.univ.erase i, (X : ℤ[X]) ^ (m : ℕ)\n      else X ^ (j : ℕ) * (1 - X)",
+  "solution": {
+    "problem_id": "arxiv-2403.03754",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209093",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:25.179195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:30Z"
+}

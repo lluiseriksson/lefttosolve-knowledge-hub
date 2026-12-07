@@ -1,0 +1,36 @@
+{
+  "id": "mo-423515",
+  "title": "Topological spaces with nowhere locally constant functions to the reals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/423515",
+  "module": "OMAStatements.S_mo_423515",
+  "file": "statements/mo-423515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like a nice characterization of topological spaces with continuous functions to the reals which are nowhere locally constant, i.e. not constant on any (non-empty) open set. For sure, the property I just gave is itself a characterization. I just wouldn't call it nice. Spaces with this property can look very different from one another. For examples, the rationals (and the identity function), the irrationals (and the identity function), $\\mathbb{R}^n$ (and projection), Cantor space.",
+  "lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X] [CompletelyRegularSpace X],\n      ((∃ f : C(X, ℝ),\n          ∀ U : Set X, IsOpen U → U.Nonempty → ¬ Set.Subsingleton (f '' U)) ↔\n        (∃ f : C(X, ℝ),\n          ∀ (g : C(X, ℝ)) (c : ℝ), f * g = c • g → g = 0)) ∧\n      ((∃ f : C(X, ℝ),\n          ∀ U : Set X, IsOpen U → U.Nonempty → ¬ Set.Subsingleton (f '' U)) ↔\n        (∃ f : BoundedContinuousFunction X ℝ,\n          ∀ (g : BoundedContinuousFunction X ℝ) (c : ℝ), f * g = c • g → g = 0)) ∧\n      ((∃ f : C(X, ℝ),\n          ∀ U : Set X, IsOpen U → U.Nonempty → ¬ Set.Subsingleton (f '' U)) ↔\n        (∃ f : BoundedContinuousFunction X ℂ,\n          (∀ x, star (f x) = f x) ∧\n          ∀ (g : BoundedContinuousFunction X ℂ) (c : ℂ), f * g = c • g → g = 0))",
+  "solution": {
+    "problem_id": "mo-423515",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209139",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:24.951596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:32Z"
+}

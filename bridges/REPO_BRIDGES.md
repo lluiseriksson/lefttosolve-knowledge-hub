@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T18:24:48Z` (Cycle #423). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T18:36:03Z` (Cycle #424). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5695 enriched items)
+## Domain: `algebra_complexity_coding_info` (5704 enriched items)
 
 - **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
   - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`
@@ -59,7 +59,7 @@ Updated `2026-12-07T18:24:48Z` (Cycle #423). Each entry includes the Lean 4 theo
 - **`OeisA117545.conjecture.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (3235 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3238 enriched items)
 
 - **`oeis-a331562`** (`pending` / `proof`, 2026-12-07) — A331562: Number A(n,k) of sequences with k copies each of 1,2,...,n avoiding absolute differences between adjacent elements larger than one
   - Repos: `respaldo-riemann-prime-resolvent`, `jrs-antidistinguishability-all-n`, `jsp-000753-measurable-differences`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a331562.json`
@@ -161,8 +161,13 @@ Updated `2026-12-07T18:24:48Z` (Cycle #423). Each entry includes the Lean 4 theo
   - Repos: `extremal-polynomial-approximation-geometry`, `dynamical-contraction-symplectic-geometry`, `spectral-graph-extremal-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/arxiv-2506.15427.json`
   - Lean: `theorem main : ∀ (n : ℕ) (f : AddMonoidAlgebra ℂ (Fin n → ℤ)) (a : ℂ),     period (f + algebraMap ℂ (AddMonoidAlgebra ℂ (Fin n → ℤ)) a) =       PowerSeries.mk (fun i => a ^ i / (i.`
 
-## Domain: `general` (1817 enriched items)
+## Domain: `general` (1821 enriched items)
 
+- **`mo-464197`** (`pending` / `proof`, 2026-12-07) — Asymptotic Independence of random walks from increments?
+  - Repos: `antidistinguishability-asymptotic-law`, `reinhardt-quantitative-stability-and-bernstein-audit`, `affine-subspace-exact-large-q`, `asymptotic-spectrum-sharp-spanning-and-poly-mult` | Detail: `enriched/problems/mo-464197.json`
+  - Lean: `theorem main :     ∃ m : ℤ → ℝ, (∀ x, 0 ≤ m x) ∧ HasSum m 1 ∧       ∀ (err amp : ℕ → ℝ), (∀ n, 0 < err n) → (∀ n, 0 ≤ amp n) →         ∃ (J : ℕ → ℤ → ℤ → ℝ) (s : ℕ → ℤ), ∀ n,      `
+- **`oeis-a208242.R1.H4.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a208242.R1.H4
+  - Repos: none | Detail: `enriched/problems/oeis-a208242.R1.H4.R1.H1.json`
 - **`oeis-a402155.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of A402155: Horizontal coordinates where successive walks from (0,1) first reach the x-axis, guided by arrows that initially point south and t
   - Repos: `point-span-tangent-absorption`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/oeis-a402155.R1.H3.json`
 - **`oeis-a402155.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A402155: Horizontal coordinates where successive walks from (0,1) first reach the x-axis, guided by arrows that initially point south and t
@@ -204,13 +209,8 @@ Updated `2026-12-07T18:24:48Z` (Cycle #423). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]       [LocallyCompactSpace X] [LocallyCompactSpace Y] [T2Space X] [T2Space Y]       [MeasurableSpace X] `
 - **`wp-szymanski-s-conjecture.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Szymanski's conjecture
   - Repos: none | Detail: `enriched/problems/wp-szymanski-s-conjecture.R1.H1.json`
-- **`oeis-a229484`** (`pending` / `proof`, 2026-12-07) — A229484: Pairs of numbers (m,k) such that 2^m/(m+1) < binomial(m,k) <= 2^m/m and k < m/2.
-  - Repos: `jsp-000853-set-mappings`, `paper144-pythagorean-hl-pairs` | Detail: `enriched/problems/oeis-a229484.json`
-  - Lean: `theorem main :     Set.Infinite {p : ℕ × ℕ |       2 * p.2 < p.1 ∧       2 ^ p.1 < (p.1 + 1) * Nat.choose p.1 p.2 ∧       p.1 * Nat.choose p.1 p.2 ≤ 2 ^ p.1}`
-- **`mo-501319.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Are there a finite numbers of zeros in this integer sequence?
-  - Repos: `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-501319.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3390 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3396 enriched items)
 
 - **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
   - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`
@@ -274,7 +274,7 @@ Updated `2026-12-07T18:24:48Z` (Cycle #423). Each entry includes the Lean 4 theo
   - Repos: `openai-strongly-polynomial-lp-certificates`, `quantum-k-polynomial-confinement`, `extensive-form-nfce-sharp-gap-and-hardness`, `extremal-polynomial-approximation-geometry` | Detail: `enriched/problems/mo-304388.json`
   - Lean: `theorem main : ∀ f : Polynomial (Polynomial ℚ), Irreducible f → 0 < f.natDegree →     ∀ n : ℕ, ∃ p : Polynomial ℚ, n < p.natDegree ∧       (Ideal.span {Polynomial.C p, f}).IsMaxima`
 
-## Domain: `yang_mills_lattice_qft` (484 enriched items)
+## Domain: `yang_mills_lattice_qft` (485 enriched items)
 
 - **`mo-420270`** (`pending` / `disproof`, 2026-12-07) — Homogeneous metrics on compact Lie groups
   - Repos: `quantum-entropic-metric-geometry`, `stabilizer-extent-exact-geometry`, `lie-lindblad-milnor-spin-parity`, `classical-lie-gauge-matching-chasm` | Detail: `enriched/problems/mo-420270.json`

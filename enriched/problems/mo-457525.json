@@ -1,0 +1,36 @@
+{
+  "id": "mo-457525",
+  "title": "Small angles between independent centred random walks in $ \\mathbb{Z}^d$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457525",
+  "module": "OMAStatements.S_mo_457525",
+  "file": "statements/mo-457525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W_n$ and $W'_n$ denote two independent random walks in $ \\mathbb{Z}^d$ defined using a finitely supported centred (mean zero) probability measure on $\\mathbb{Z}^d$.\n\nFor $N \\ge 1$, let\n$\\theta_n$ denote the smallest angles realized between $W_n$ and $W'_n$ during the period $ 1 \\le n \\le N$:\n\n$$ \\theta_N:= \\min_{ 1 \\le n \\le N} \\cos^{-1} \\left| \\frac{ \\langle W_n, W'_n \\rangle }{ \\| W_n \\| \\| W'_n\\|} \\right|.$$\n\nAre there any known results about how fast this quantity tends to zero? More precisely, I am looking for a statement of the form: with probability $1$, there are infinitely many $N \\ge 1$ for which $\\theta_N< f(N)$, where $f(N)$ is an explicit function tending to zero as $N \\to \\infty$.",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d →\n    ∀ (ν : Measure (Fin d → ℤ)) [IsProbabilityMeasure ν],\n      (∃ s : Finset (Fin d → ℤ), ν (s : Set (Fin d → ℤ))ᶜ = 0) →\n      (∀ i : Fin d, ∫ z, (z i : ℝ) ∂ν = 0) →\n      0 < ν {z | z ≠ 0} →\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : Bool × ℕ → Ω → Fin d → ℤ),\n      (∀ t, HasLaw (X t) ν μ) → iIndepFun X μ →\n      ∀ᵐ ω ∂μ, ∀ M : ℕ, ∃ N : ℕ, M < N ∧ ∃ n : ℕ, 0 < n ∧ n ≤ N ∧\n        position X false ω n ≠ 0 ∧ position X true ω n ≠ 0 ∧\n        acuteAngle (position X false ω n) (position X true ω n) < angleRate d N",
+  "solution": {
+    "problem_id": "mo-457525",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212295",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:27.39004+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:25Z"
+}

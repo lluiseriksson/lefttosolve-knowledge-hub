@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1804.10183",
+  "title": "Condensation in critical Cauchy Bienaymé-Galton-Watson trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1804.10183",
+  "module": "OMAStatements.S_arxiv_1804_10183",
+  "file": "statements/arxiv-1804.10183.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1804.10183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This supports the conjecture that faces in Le Gall & Miermont's $3/2$-stable maps are self-avoiding.\n\nWe are interested in the structure of large Bienaymé-Galton-Watson random trees whose offspring distribution is critical and falls within the domain of attraction of a stable law of index $α=1$. In stark contrast to the case $α\\in (1,2]$, we show that a condensation phenomenon occurs: in such trees, one vertex with macroscopic degree emerges. To this end, we establish limit theorems for centered downwards skip-free random walks whose steps are in the domain of attraction of a Cauchy distribution, when conditioned on a late entrance in the negative real line. These results are of independent interest. As an application, we study the geometry of the boundary of random planar maps in a specific regime (called non-generic of parameter $3/2$). This supports the conjecture that faces in Le Gall & Miermont's $3/2$-stable maps are self-avoiding.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (x : ℕ → Ω → ℤ),\n    (∀ i, Measurable (x i)) → iIndepFun x μ → (∀ i, IdentDistrib (x i) (x 0) μ μ) →\n    ∀ j n : ℕ, j ≤ n →\n    let record := {ω : Ω | ∀ k : Fin j,\n      0 ≤ prefixSum (fun i : Fin j => x i.rev.val ω) k}\n    let survives := {ω : Ω | ∀ k : Fin j,\n      0 ≤ prefixSum (fun i : Fin j => x i.val ω) k}\n    let firstLadderAfter := {ω : Ω | ∀ k : Fin (n - j),\n      prefixSum (fun i : Fin (n - j) => x i.val ω) k < 0}\n    let lastLadder := record ∩ {ω : Ω | ∀ k : Fin (n - j),\n      prefixSum (fun i : Fin (n - j) => x (j + i.val) ω) k < 0}\n    μ lastLadder = μ record * μ firstLadderAfter ∧\n      μ record * μ firstLadderAfter = μ survives * μ firstLadderAfter",
+  "solution": {
+    "problem_id": "arxiv-1804.10183",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209003",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:18Z"
+}

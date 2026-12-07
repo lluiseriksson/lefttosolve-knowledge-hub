@@ -1,0 +1,37 @@
+{
+  "id": "mo-335398",
+  "title": "Annihilator of the of the generating function not holonomic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/335398",
+  "module": "OMAStatements.S_mo_335398",
+  "file": "statements/mo-335398.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is a generating function in $x,h$ with infinite parameters \n$q_1,q_2\\ldots,$ and $w_1, w_2,\\ldots$.\n\n$$\\Psi(x, h)= \\sum_{d=0}^{\\infty} s_{(d)} (q_1, q_2, \\ldots) \\exp \\bigg( \\sum_{r=1}^{\\infty} \\frac{w_r h^r}{(r+1)!} \\left[ \\bigg(d-\\frac{1}{2}\\bigg)^{r+1} - \\bigg(-\\frac{1}{2}\\bigg)^{r+1} \\right] \\bigg) x^d h^{-d} $$\n\nI want to find the annihilator of the above generating function. Let me list down the cases when it's known \nSo when \n$q_1 =q_1$ and all other $\\{q_i =0\\mid i\\geq 2\\}$ and $w_r=w_r$ and $\\{w_i =0\\mid i\\geq 2\\}$\n$$\\big[ h x\\frac{\\partial}{\\partial x}-q_1\\hat{x}\\mathcal{A} \\big] \\Psi(x, h)=0 $$\nwhere \n$$\\mathcal{A}:=x^{\\frac32}exp\\Big(w_{r}\\frac{x^{-1}\\sum_{i=0}^{r}(hx\\frac{\\partial}{\\partial x})^{i}x(hx\\frac{\\partial}{\\partial x})^{r-i}}{r+1}\\Big)x^{-\\frac{1}{2}}$$\n$\\hat{x} = x$ and $\\hat{y} = h x \\frac{\\partial}{\\partial x}$.\nAs $s_{d}(q_1)=\\frac{q_1^d}{d!} $ and $\\mathcal{A}x^d=exp(\\left[ \\bigg(d+\\frac{1}{2}\\bigg)^{r+1} - \\bigg(d-\\frac{1}{2}\\bigg)^{r+1} \\right])x^{d+1}$\nHence it annihilates. \n\nLet's fix $q_1,q_2,\\ldots,q_e$ and $w_1, \\ldots w_{e-1}$ Is this true that \n\n$$\n\\big[ h x\\frac{\\partial}{\\partial x}-(q_1\\hat{x}\\mathcal{A}+q_2 …",
+  "lean": "theorem main :\n    (wave (fun j : ℕ => if j=1 then (1:ℚ) else 0) (fun _ => 1) 1 = PowerSeries.exp ℚ) ∧\n    (hEuler (1:ℚ) (PowerSeries.exp ℚ) ≠ X*(X*PowerSeries.exp ℚ)) ∧\n    (let p := fun j : ℕ => if j=2 then (1:ℚ) else 0\n     let f := wave p (fun _ => 1) 2\n     hEuler 2 f ≠ X*(X*f)) ∧\n    hvar ≠ 0 ∧\n    (∀ q w : ℕ → ℂ, let p := fun j => liftParameter (q j)\n                     let W := diagonal w\n                     hEuler hvar (wave p W hvar) = raisedSum p W hvar (wave p W hvar))",
+  "solution": {
+    "problem_id": "mo-335398",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209227",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:54.232638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:41Z"
+}

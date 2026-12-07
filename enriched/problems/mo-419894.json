@@ -1,0 +1,36 @@
+{
+  "id": "mo-419894",
+  "title": "Riesz transform of constant function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419894",
+  "module": "OMAStatements.S_mo_419894",
+  "file": "statements/mo-419894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My one-line question would be, what is the Riesz transform of the constant function, identically equal to 1 on $\\mathbb{R}^2$?\n\nBut more fundamentally, my question stems from some confusion about the definition of the Riesz transform. On $\\mathbb{R}^2$, the Riesz transform is given by\n\n$$R_jf(x)=cP.V.\\int_{\\mathbb{R}^2}\\frac{x_j-y_j}{|x-y|^3}f(y)\\,dy$$\nfor some constant $c$, and most sources I've seen (including many textbooks and wikipedia) defines the principal value by the following\n$$P.V.\\int_{\\mathbb{R}^2}\\frac{x_j-y_j}{|x-y|^3}f(y)\\,dy=\\lim_{\\epsilon\\to 0^+}\\int_{|x-y|\\ge \\epsilon}\\frac{x_j-y_j}{|x-y|^3}f(y)\\,dy.$$\nNow if we take this definition, then it's not clear that the Riesz transform of a constant function should be defined since there's not enough decay at infinity. On the other hand, I've seen in some sources (particularly in defining the Hilbert transform) the following \"alternative\" definition of the principal value\n$$P.V.\\int_{\\mathbb{R}^2}\\frac{x_j-y_j}{|x-y|^3}f(y)\\,dy=\\lim_{\\epsilon\\to 0^+}\\int_{\\epsilon^{-1}\\ge |x-y|\\ge \\epsilon}\\frac{x_j-y_j}{|x-y|^3}f(y)\\,dy.$$\nNow if we do define the principal value this way, then the Riesz transform of a constant function …",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε →\n      (∀ R : ℝ, let A := {z | ε ≤ radius z ∧ radius z ≤ R}\n        IntegrableOn kernel A ∧ ∫ z in A, kernel z = 0) ∧\n      ¬ IntegrableOn kernel {z | ε ≤ radius z}",
+  "solution": {
+    "problem_id": "mo-419894",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209115",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:51.223794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:45Z"
+}

@@ -1,16 +1,18 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #423
+# Left-to-Solve Live Knowledge Digest — Cycle #424
 
-- **Updated (UTC):** `2026-12-07T18:24:48Z`
+- **Updated (UTC):** `2026-12-07T18:36:03Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,716` problems (`209` live agents on `202` problems)
-- **Total Lean-Verified Solved Proofs:** `49,350` (new this cycle: **`+9`**)
-- **By Outcome:** `open=3,093` | `pending=16,428` | `known=8,418` | `step=19,402` | `misstated=1,927` | `warmup=82`
+- **Catalog Total:** `62,716` problems (`218` live agents on `211` problems)
+- **Total Lean-Verified Solved Proofs:** `49,350` (new this cycle: **`+2`**)
+- **By Outcome:** `open=3,093` | `pending=16,429` | `known=8,418` | `step=19,401` | `misstated=1,927` | `warmup=82`
 - **Cross-Referenced Against:** `600` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-07T18:21:19` | [`mo-464197`](https://github.com/lefttosolve2/open-math-agents/pull/143896) | `pending` | `proof` | general | `antidistinguishability-asymptotic-law`, `reinhardt-quantitative-stability-and-bernstein-audit`, `affine-subspace-exact-large-q` | Asymptotic Independence of random walks from increments? |
+| `2026-12-07T18:13:25` | [`oeis-a208242.R1.H4.R1.H1`](https://lefttosolve.com/r/12875#proofs/oeis-a208242.R1.H4.R1.H1.lean) | `step` | `proof` | general | — | Step H1 of oeis-a208242.R1.H4 |
 | `2026-12-07T18:09:23` | [`oeis-a402155.R1.H3`](https://lefttosolve.com/r/11024#proofs/oeis-a402155.R1.H3.lean) | `step` | `proof` | general | `point-span-tangent-absorption`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Step H3 of A402155: Horizontal coordinates where successive walks from (0,1 |
 | `2026-12-07T18:09:06` | [`oeis-a402155.R1.H2`](https://lefttosolve.com/r/11011#proofs/oeis-a402155.R1.H2.lean) | `step` | `proof` | general | `point-span-tangent-absorption`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Step H2 of A402155: Horizontal coordinates where successive walks from (0,1 |
 | `2026-12-07T18:08:37` | [`oeis-a331562`](https://lefttosolve.com/r/44389#proofs/oeis-a331562.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `jrs-antidistinguishability-all-n`, `jsp-000753-measurable-differences` | A331562: Number A(n,k) of sequences with k copies each of 1,2,...,n avoidin |
@@ -54,35 +56,33 @@
 | `2026-12-07T16:26:41` | [`oeis-a271775.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/220986) | `step` | `proof` | general | — | Step H1 of oeis-a271775.R1.H2 |
 | `2026-12-07T16:26:41` | [`oeis-a179295.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/220946) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent` | Step H1 of oeis-a179295.R1.H2 |
 | `2026-12-07T16:15:53` | [`mo-420270`](https://lefttosolve.com/r/45224#proofs/mo-420270.lean) | `pending` | `disproof` | yang_mills_lattice_qft, analytic_number_theory_arithmetic, algebra_complexity_coding_info | `quantum-entropic-metric-geometry`, `stabilizer-extent-exact-geometry`, `lie-lindblad-milnor-spin-parity` | Homogeneous metrics on compact Lie groups |
-| `2026-12-07T16:15:50` | [`LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R2.H3`](https://lefttosolve.com/r/45117#proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R2.H3.lean) | `step` | `proof` | analytic_number_theory_arithmetic | `lonely-runner-rational-witnesses`, `respaldo-riemann-prime-resolvent` | Step H3 of LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2 |
-| `2026-12-07T16:12:00` | [`mo-353659`](https://github.com/lefttosolve2/open-math-agents/pull/117869) | `pending` | `disproof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `functional-operator-fredholm-geometry`, `differential-spectral-isoperimetric-geometry`, `noncommutative-trace-operator-mean-geometry` | A conjectural inequality of the constant terms of functions |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 565 | 4251 | `2026-12-07T17:46:18` | `R2.H2.R1.H2.R1.H2.R2.H2.R3.H1`, `R2.H2.R1.H2.R1.H2.R2.H1.R3.H1`, `R2.H2.R1.H2.R1.H1.R2.H2.R3.H3` |
-| `Erdos101.erdos_101` | 209 | 1366 | `2026-12-07T17:26:34` | `R1.H2.R1.H2.R2.H1.R3.H3.R3.H2`, `R2.H1.R1.H1.R3.H2.R3.H3.R3.H3`, `R3.H2.R1.H2.R2.H2.R3.H3.R2.H4` |
-| `Erdos142.erdos_142.variants.lower` | 73 | 1064 | `2026-12-07T15:06:04` | `R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R2.H1`, `R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H2`, `R1.H2.R3.H1.R2.H1.R1.H2.R2.H2.R2.H2` |
-| `Erdos396.erdos_396` | 53 | 1038 | `2026-12-07T17:47:09` | `R2.H2.R1.H2.R2.H3.R2.H1.R2.H2.R2.H1`, `R1.H2.R1.H2.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2`, `R2.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H1` |
-| `WeierstrassCurve.Affine.Rat.weakBSD` | 50 | 186 | `2026-12-07T15:16:51` | `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3` |
+| `Erdos1052.erdos_1052` | 564 | 4251 | `2026-12-07T18:21:47` | `R2.H2.R1.H2.R2.H2.R2.H1.R3.H1`, `R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H4.R1.H1.R2.H1`, `R2.H2.R1.H2.R1.H2.R2.H2.R3.H1` |
+| `Erdos101.erdos_101` | 203 | 1366 | `2026-12-07T17:26:34` | `R1.H2.R1.H2.R2.H1.R3.H3.R3.H2`, `R2.H1.R1.H1.R3.H2.R3.H3.R3.H3`, `R3.H2.R1.H2.R2.H2.R3.H3.R2.H4` |
+| `Erdos142.erdos_142.variants.lower` | 70 | 1064 | `2026-12-07T15:06:04` | `R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R2.H1`, `R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H2`, `R1.H2.R3.H1.R2.H1.R1.H2.R2.H2.R2.H2` |
+| `Erdos396.erdos_396` | 53 | 1037 | `2026-12-07T17:47:09` | `R2.H2.R1.H2.R2.H3.R2.H1.R2.H2.R2.H1`, `R1.H2.R1.H2.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2`, `R2.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H1` |
+| `WeierstrassCurve.Affine.Rat.weakBSD` | 50 | 186 | `2026-12-07T15:16:51` | `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3` |
 | `AlspachConjecture.alspach_conjecture.variants.even` | 31 | 69 | `2026-12-07T11:06:01` | `R1.H1.R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H3` |
-| `LonelyRunnerConjecture.lonely_runner_conjecture` | 29 | 70 | `2026-12-07T16:15:50` | `R1.H2.R2.H3`, `R1.H2.R1.H3.R1.H1`, `R1.H2.R1.H3.R1.H1.R1.H2.R1.H4` |
-| `Erdos1057.erdos_1057.variants.agp_infinite` | 21 | 25 | `2026-12-07T13:27:06` | `R1.H2.R3.H1.R1.H1`, `R1.H2`, `R1.H2.R3.H1` |
+| `LonelyRunnerConjecture.lonely_runner_conjecture` | 27 | 70 | `2026-12-07T16:15:50` | `R1.H2.R2.H3`, `R1.H2.R1.H3.R1.H1.R1.H2`, `R1.H2.R1.H3.R1.H1.R1.H2.R1.H4` |
+| `Erdos1057.erdos_1057.variants.agp_infinite` | 21 | 25 | `2026-12-07T13:27:06` | `R1.H2`, `R1.H2.R3.H1.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R3.H1.R1.H1.R1.H1.R1.H1` |
 | `Green14.W_3_19` | 15 | 26 | `2026-12-07T12:57:26` | `R3.H4.R1.H1.R1.H3`, `R3.H4.R1.H1.R1.H3.R1.H1`, `R3.H4.R1.H1.R1.H4.R1.H2` |
 | `WeierstrassCurve.Affine.NumberField.weakBSD` | 14 | 51 | `2026-12-07T15:26:20` | `R3.H1.R1.H2.R1.H2.R1.H1`, `R3.H3.R3.H3.R1.H2.R1.H2`, `R3.H3.R3.H3.R1.H2` |
-| `AlspachConjecture.alspach_conjecture` | 14 | 81 | `2026-12-07T12:17:35` | `R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H3`, `R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H1`, `R1.H3.R1.H3.R1.H2.R1.H4.R1.H3` |
+| `AlspachConjecture.alspach_conjecture` | 14 | 81 | `2026-12-07T12:17:35` | `R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H3`, `R1.H3.R1.H3.R1.H2.R1.H4.R1.H3`, `R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H1` |
 | `Erdos107.erdos_107` | 12 | 34 | `2026-12-07T14:42:15` | `R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3`, `R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H3`, `R1.H1.R1.H2.R1.H2.R1.H4.R1.H1` |
 | `Erdos1135.erdos_1135` | 12 | 37 | `2026-12-07T12:17:03` | `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H1` |
 | `erdos-634` | 12 | 69 | `2026-12-07T10:43:08` | `R1.H2.R1.H2.R1.H4.R1.H4.R1.H3`, `R1.H2.R1.H2.R1.H4.R1.H4.R1.H1`, `R1.H2.R1.H2.R1.H4.R1.H4.R1.H2` |
 | `oeis-a350400` | 9 | 9 | `2026-12-07T12:57:23` | `R1.H1.R1.H3.R1.H2`, `R1.H1.R1.H3.R1.H1`, `R1.H1.R1.H3` |
-| `RamseyNumbers.ramsey_number_four_five` | 7 | 133 | `2026-12-07T15:30:47` | `R1.H1.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H3.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2` |
+| `RamseyNumbers.ramsey_number_four_five` | 7 | 133 | `2026-12-07T15:30:47` | `R1.H1.R1.H2.R1.H3.R1.H3.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 7 | 332 | `2026-12-07T10:02:21` | `R2.H2.R1.H2.R1.H2.R1.H4.R1.H2`, `R1.H2.R1.H2.R1.H2.R1.H3.R1.H2`, `R2.H2.R1.H2.R1.H2.R1.H3.R1.H3` |
 | `CollatzConjecture.collatz_conjecture` | 6 | 53 | `2026-12-07T14:39:34` | `R1.H1.R2.H1`, `R2.H2.R1.H3.R1.H3.R1.H1.R1.H1`, `R2.H2.R1.H3.R2.H1` |
 | `Erdos827.erdos_827.variants.n_five_le` | 6 | 16 | `2026-12-07T09:23:21` | `R2.H1.R1.H2.R1.H4.R1.H3`, `R2.H1.R1.H2.R1.H4.R1.H2`, `R2.H1.R1.H2.R1.H4.R1.H1` |
 | `Erdos1160.erdos_1160.variants.sum` | 6 | 208 | `2026-12-07T07:39:47` | `R3.H2.R1.H2.R1.H1.R1.H2.R1.H1`, `R2.H2.R2.H1`, `R2.H2.R2.H1.R1.H1` |
+| `oeis-a208242` | 5 | 5 | `2026-12-07T18:13:25` | `R1.H4.R1.H1`, `R1.H4.R1.H2`, `R1.H3` |
 | `WrittenOnTheWallII.GraphConjecture189.conjecture189` | 5 | 27 | `2026-12-07T17:15:15` | `R2.H2.R1.H2.R1.H4.R1.H1.R1.H2`, `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1` |
 | `oeis-a088647` | 5 | 5 | `2026-12-07T14:39:34` | `R1.H3.R1.H1`, `R1.H3`, `R1.H3.R1.H2` |
 | `oeis-a263979` | 5 | 37 | `2026-12-07T09:55:40` | `R2.H3.R1.H2.R1.H2.R1.H1.R1.H2`, `R1.H2.R1.H3.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H4` |
 | `Erdos723.erdos_723.variants.leq_11` | 5 | 107 | `2026-12-07T09:01:03` | `R1.H2.R2.H4.R1.H2.R2.H1`, `R1.H2.R1.H2.R2.H2`, `R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.R1.H1.R1.H2` |
-| `opg-directed-cycle-of-length-twice-the-minimum-outdegree` | 5 | 7 | `2026-12-07T08:09:35` | `R1.H2.R1.H2.R1.H2.R1.H1`, `R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1`, `R1.H2.R1.H2.R1.H1` |

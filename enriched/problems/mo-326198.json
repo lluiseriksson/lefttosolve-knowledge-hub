@@ -1,0 +1,36 @@
+{
+  "id": "mo-326198",
+  "title": "Lie structure over $R$-module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326198",
+  "module": "OMAStatements.S_mo_326198",
+  "file": "statements/mo-326198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Higgins' paper Baer invariants and the Birkhoff-Witt theorem (J. Algebra 11 (1969) 469–482, doi:10.1016/0021-8693(69)90086-6) the following definition is given:\n\nA Lie structure over the $R$-module $M$ is a $T(M)$-bimodule $A$ together with a bilinear function $M\\otimes M\\to A$ taking $x \\otimes y \\mapsto \\langle x,y\\rangle$, satisfying \n\n• $\\langle x,x\\rangle = 0$;\n\n• $\\langle x,y\\rangle t(uv-vu)=(xy-yx)t\\langle u,v\\rangle$, for all $x,y,u,v \\in M$ and $t \\in T(M)$; and\n\n• $(\\langle x,y\\rangle z-z\\langle x,y\\rangle)+(\\langle y,z\\rangle x-x\\langle y,z\\rangle)+(\\langle z,x\\rangle y-y\\langle z,x\\rangle) = 0$, for $x,y,z \\in M$.\n\nMy question is, how does this generalize the case of a Lie algebra over a field? And what is the motivation behind the second condition? Why can't we simply define a Lie structure over a ring to be an alternating bilinear law which satisfies the Jacobi identity?",
+  "lean": "theorem main : ∀ (R : Type*) (L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L],\n    IsLieStructure R L (UniversalEnvelopingAlgebra R L) (envelopingBracket R L)",
+  "solution": {
+    "problem_id": "mo-326198",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209174",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:22.585863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:37Z"
+}

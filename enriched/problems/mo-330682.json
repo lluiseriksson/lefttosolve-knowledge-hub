@@ -1,0 +1,37 @@
+{
+  "id": "mo-330682",
+  "title": "Show that the absolute value of this function is twice differentiable except on a set of Lebesgue measure $0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330682",
+  "module": "OMAStatements.S_mo_330682",
+  "file": "statements/mo-330682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n• $f\\in C^3(\\mathbb R)$ with $f>0$ and $$\\int f(x)\\:{\\rm d}x=1\\tag1$$\n\n• $g:=\\ln f$ and assume that $g'=\\frac{f'}f$ is Lipschitz continuous (note that this implies that $f'(x)\\xrightarrow{|x|\\to\\infty}0$)\n\n• $n\\in\\mathbb N$, $x\\in\\mathbb R^n$, $$s(z_1,y_2,\\ldots,y_n):=g(x_1+c_nz_1)-g(x_1)+\\sum_{i=2}^n(g(y_i)-g(x_i))\\;\\;\\;\\text{for }z_1,y_2,\\ldots,y_n\\in\\mathbb R$$ for some $c_n>0$ and $$h(z_1,y_2,\\ldots,y_n):=e^{s(z_1,\\:y_2,\\:\\ldots\\:,\\:y_n)}-1=\\frac{f(x_1+c_nz_1)}{f(x_1)}\\prod_{i=2}^n\\frac{f(y_i)}{f(x_i)}-1\\;\\;\\;\\text{for }z_1,y_2,\\ldots,y_n\\in\\mathbb R$$\n\n For an arbitrary differentiable $\\tilde h:\\mathbb R\\to\\mathbb R$, we're able to show that $$N:=\\left\\{a\\in\\mathbb R:\\tilde h(a)=0\\text{ and }\\tilde h'(a)\\ne0\\right\\}$$ is countable and $|\\tilde h|$ is differentiable on $\\mathbb R\\setminus N$ with $$|\\tilde h|'(x)=\\begin{cases}\\displaystyle\\frac{\\tilde h(a)}{\\left|\\tilde h(a)\\right|}\\tilde h'(a)&\\text{, if }\\tilde h(a)\\ne0\\\\0&\\text{, if }\\tilde h(a)=0\\text{ and }\\tilde h'(a)=0\\end{cases}\\tag2$$ for all $a\\in\\mathbb R$. So, an analogous result can be shown for the partial derivative of $h$ with respect to $z_1$. Are we even able to show that there is a Borel measurable …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (f : ℝ → ℝ), ContDiff ℝ 3 f →\n      (∀ t, 0 < f t) → (∫ t, f t) = 1 →\n      (∃ K : NNReal, LipschitzWith K (deriv (fun t => Real.log (f t)))) →\n      ∀ (x : ℝ) (a : Fin n → ℝ) (c : ℝ), 0 < c →\n      let h (y : Fin n → ℝ) (z : ℝ) :=\n        |Real.exp (Real.log (f (x + c * z)) - Real.log (f x) +\n          ∑ i, (Real.log (f (y i)) - Real.log (f (a i)))) - 1|\n      ∃ N : Set (ℝ × (Fin n → ℝ)), MeasurableSet N ∧\n        (volume.prod volume) N = 0 ∧\n        ∀ p : ℝ × (Fin n → ℝ), p ∉ N →\n          DifferentiableAt ℝ (h p.2) p.1 ∧\n          DifferentiableAt ℝ (deriv (h p.2)) p.1",
+  "solution": {
+    "problem_id": "mo-330682",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209089",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:18.661047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:22Z"
+}

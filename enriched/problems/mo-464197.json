@@ -1,0 +1,36 @@
+{
+  "id": "mo-464197",
+  "title": "Asymptotic Independence of random walks from increments?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/464197",
+  "module": "OMAStatements.S_mo_464197",
+  "file": "statements/mo-464197.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have two random walks $(S_n:n\\geq 1)$ and $(T_n:n\\geq 1)$ building from independent identically distributed increment vectors $\\{(X_k,Y_k):k\\geq 1\\}$, i.e. $S_n=\\sum_{k=1}^n X_k, T_n=\\sum_{k=1}^n Y_k$, for different $k$'s vectors $(X_k,Y_k)$ are jointly independent with identical marginal distributions, but within each vector $X_k$ is correlated with $Y_k$ and the correlation depends on $k$.\n\nHowever, suppose the correlation is decreasing, indicating an asymptotic independence between $X_k$ and $Y_k$. Actually, say we have quantitative control $$\\mathbb{E}[e^{i\\alpha X_k+i\\beta Y_k}]=\\mathbb{E}[e^{i\\alpha X_k}]\\mathbb{E}[e^{i\\beta Y_k}]e^{O(F_k(\\alpha,\\beta))}$$\nwith $F_k(\\alpha,\\beta)\\to 0$ as $k\\to\\infty$ in any desired way (eg. uniform or having certain decreasing rate or...).\n\nMy question is: given these controls, can we get a quantitative control over the asymptotic independence of the path properties of the two random walks? Eg., can we say there is some $N$ large enough, so that for any event $$\\mathcal{E}=\\{\\forall N\\leq n\\leq 2N: S_n-S_N\\in A_n,T_n-T_N\\in B_n\\}$$ defined with any choices of intervals $A_n,B_n$, we have …",
+  "lean": "theorem main :\n    ∃ m : ℤ → ℝ, (∀ x, 0 ≤ m x) ∧ HasSum m 1 ∧\n      ∀ (err amp : ℕ → ℝ), (∀ n, 0 < err n) → (∀ n, 0 ≤ amp n) →\n        ∃ (J : ℕ → ℤ → ℤ → ℝ) (s : ℕ → ℤ), ∀ n,\n          (∀ x y, 0 ≤ J n x y) ∧\n          (∀ x, HasSum (J n x) (m x)) ∧\n          (∀ y, HasSum (fun x => J n x y) (m y)) ∧\n          (∀ a b : ℝ, ∃ z : ℝ, |z| ≤ err n ∧\n            char2 (J n) a b = char1 m a * char1 m b * (Real.exp z : ℂ)) ∧\n          0 < m (s n) ∧ amp n * (m (s n))^2 < J n (s n) (s n)",
+  "solution": {
+    "problem_id": "mo-464197",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143896",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T18:21:19.666795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:15Z"
+}

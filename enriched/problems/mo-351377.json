@@ -1,0 +1,36 @@
+{
+  "id": "mo-351377",
+  "title": "When does group cohomology $H^1(G,M)$ depend only on the image of $G$ in Aut($M$)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351377",
+  "module": "OMAStatements.S_mo_351377",
+  "file": "statements/mo-351377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To motivate the question (and narrow it down if the one I asked is too broad), I'm doing readings from Manin's cubic forms book. A while back I was asked to compute the Galois cohomology $H^1(G, Pic(X_{\\overline k}))$ of various Del Pezzo surfaces. My calculations seem to be fine, except I made the assumption that this cohomology group depends only on the image of $G$ in $Aut(Pic(X_{\\overline k}))$. I know this isn't true in general. Manin indicates it holds in my case by Proposition 31.3 in his book, on page 179 - however, I've been informed that this proposition is probably not correct as stated, so I'd like some other reference, argument, general principle, or even heuristic that tells me when I'm on safe ground making this assumption (hopefully one as elementary as possible, since my understanding isn't extensive).",
+  "lean": "theorem main : ∀ {G H M : Type*} [Group G] [Group H] [AddCommGroup M]\n    [DistribMulAction H M] (π : G →* H) (hπ : Function.Surjective π),\n    (∀ z : G → M, IsCocycle π z →\n      ∃ w : H → M, IsCocycle (MonoidHom.id H) w ∧\n        ∃ a : M, ∀ g, z g = w (π g) + (π g • a - a)) ↔\n    (∀ z : G → M, IsCocycle π z → ∀ k, π k = 1 → z k = 0)",
+  "solution": {
+    "problem_id": "mo-351377",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209243",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:51.511901+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:43Z"
+}

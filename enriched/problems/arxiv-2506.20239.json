@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.20239",
+  "title": "A model-based approach to density estimation in sup-norm",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.20239",
+  "module": "OMAStatements.S_arxiv_2506_20239",
+  "file": "statements/arxiv-2506.20239.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.20239.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Particularly interesting is the case of the single index model with fixed smoothness $β$, where we recover the one-dimensional rate: this was an open problem.\n\nWe define a general method for finding a quasi-best approximant in sup-norm to a target density belonging to a given model, based on independent samples drawn from distributions which average to the target (which does not necessarily belong to the model). We also provide a general method for selecting among a countable family of such models. These estimators satisfy oracle inequalities in the general setting. The quality of the bounds depends on the volume of sets on which $|p-q|$ is close to its maximum, where $p,q$ belong to the model (or possibly to two different models, in the case of model selection). This leads to optimal results in a number of settings, including piecewise polynomials on a given partition and anisotropic smoothness classes. Particularly interesting is the case of the single index model with fixed smoothness $β$, where we recover the one-dimensional rate: this was an open problem.",
+  "lean": "theorem main : ∀ {α : Type*} [MeasurableSpace α] (μ : Measure α)\n    [SigmaFinite μ] (tests : Set (Set α)) (m : Set (ModelFunction μ)),\n    (∀ C ∈ tests, MeasurableSet C) →\n    let κ := kappa μ tests m\n    AntitoneOn κ (Ioi 0) ∧\n    (∀ h₀ > 0, 0 < κ h₀ → ∀ h > 0, 0 < κ h) ∧\n    ContinuousOn κ (Ioi 0) ∧\n    ∀ h₁ > 0, ∀ h₂ > 0,\n      |κ h₁ - κ h₂| ≤ |1 - min h₁ h₂ / max h₁ h₂| * κ (min h₁ h₂)",
+  "solution": {
+    "problem_id": "arxiv-2506.20239",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209092",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:18.873141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:20Z"
+}

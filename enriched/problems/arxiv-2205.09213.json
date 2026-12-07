@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2205.09213",
+  "title": "Convergence problems in nonlocal dynamics with nonlinearity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2205.09213",
+  "module": "OMAStatements.S_arxiv_2205_09213",
+  "file": "statements/arxiv-2205.09213.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2205.09213.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Unfortunately, the convergence result remains open.\n\nWe uncover the gradient structure to investigate the convergence of solutions in nonlocal nonlinear dynamical systems. Mainly but not exclusively, we use the Lojasiewicz inequality to prove convergence results in various spaces with continuous, or discrete temporal domain, and finite, or infinite dimensional spatial domain. To be more specific, we analyze Lotka-Volterra type dynamics and concentration-dispersion dynamics. Lotka-Volterra equations describe the population dynamics of a group of species. Under the assumption that the interaction between species is symmetric, we present two different methods to derive the convergence result. One, the entropy trapping method, is to adapt the idea of Akin and Hofbauer (Math. Biosci. 61 (1982) 51-62) of using monotonicity of the energy to bound the entropy, which provides the proximal distance of the solution from the desired equilibrium. Another method, inspired by Jabin and Liu's observation in (Nonlinearity 30 (2017) 4220) is to change variables to resolve the singular nature of gradient structure. We apply this idea to show the convergence result in generalized Lokta-Volterra systems, such as regularized Lotka-Volterra systems and infinite dimensional Lotka-Volterra equations with mutation. Concentration-dispersion dynamics is a …",
+  "lean": "theorem main : ∀ (N : ℕ) (B : Matrix (Fin N) (Fin N) ℝ) (lam beta : ℝ), B.IsSymm →\n    IsGreatest ((fun μ => |μ|) '' spectrum ℝ B) lam → 0 < lam →\n    IsGreatest (insert 0 {x | ∃ i j, i ≠ j ∧ B i j = x}) beta →\n    (Bplus N lam beta).PosDef ∧ (Bplus N lam beta - B).PosDef ∧\n    (∀ i j, 0 ≤ Bplus N lam beta i j) ∧ (∀ i j, 0 ≤ (Bplus N lam beta - B) i j)",
+  "solution": {
+    "problem_id": "arxiv-2205.09213",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209265",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:22.189555+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:38Z"
+}

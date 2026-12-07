@@ -1,0 +1,36 @@
+{
+  "id": "mo-374823",
+  "title": "Product rule for vector bundle (Leibniz rule)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374823",
+  "module": "OMAStatements.S_mo_374823",
+  "file": "statements/mo-374823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi:E\\to Y$ be a vector bundle. Write $\\mathrm{T}(E/Y)\\subset \\mathrm TE$ for its vertical bundle. Write $\\delta:\\mathrm{T}(E/Y)\\cong \\pi^\\ast E:\\ell$ for the vector bundle isomorphisms over $E$ given fiberwise by the canonical isomorphisms between a vector space and its tangent space at a point.\n\nTrying to carry over the product rule for differentiable maps between vector spaces, I have arrived at the following \"formula\", where $f\\in C^\\infty_Y$ is a real function, $s$ is a local section of $\\pi$, and $+_\\mathrm{T},\\cdot_\\mathrm{T}$ are the addition and scalar multiplication of the secondary vector bundle structure $\\mathrm TE\\to \\mathrm TY$. $$\\mathrm T_y(f\\cdot s)(\\dot\\beta)\\overset{?}{=}(f\\circ \\beta)^\\prime(0)\\cdot \\overbrace{\\ell(sy,sy)}^{\\in \\mathrm T_{sy}\\pi^{-1}(y)}\\overset{?}{+_\\mathrm{T}}\\overbrace{f(y)\\cdot_{\\mathrm T}\\mathrm T_ys(\\dot\\beta)}^{\\in \\mathrm T_{f(y)s(y)}E}$$\n\nQuestion 1. Is this formula correct? If so, the RHS lies in $\\mathrm T_{(1+f(y))s(y)}E$, which looks a bit strange...\n\nQuestion 2. For differentiable maps between vector spaces, the product rule is a consequence of the chain rule along with the additional structures of sums and powers. Is there …",
+  "lean": "theorem main : ∀ [IsManifold I ∞ B] [ContMDiffVectorBundle ∞ F V I]\n    (f : B → ℝ) (s : ∀ x, V x) (y : B)\n    (hf : ContMDiffAt I 𝓘(ℝ) ∞ f y)\n    (hs : ContMDiffAt I (I.prod 𝓘(ℝ, F)) ∞ (fun x ↦ TotalSpace.mk' F x (s x)) y)\n    (v : TangentSpace I y),\n    mfderiv I (I.prod 𝓘(ℝ, F)) (fun x ↦ scale (f x) (TotalSpace.mk' F x (s x))) y v =\n      NormedSpace.fromTangentSpace (𝕜 := ℝ) (f y) (mfderiv I 𝓘(ℝ) f y v) •\n        mfderiv 𝓘(ℝ) (I.prod 𝓘(ℝ, F)) (fun a ↦ scale a (TotalSpace.mk' F y (s y)))\n          (f y) ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (f y)).symm 1) +\n      mfderiv (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, F)) (scale (f y))\n        (TotalSpace.mk' F y (s y))\n        (mfderiv I (I.prod 𝓘(ℝ, F)) (fun x ↦ TotalSpace.mk' F x (s x)) y v)",
+  "solution": {
+    "problem_id": "mo-374823",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209285",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:58:26.237952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:35:28Z"
+}

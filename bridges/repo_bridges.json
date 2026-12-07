@@ -1,8 +1,55 @@
 {
-  "updated_utc": "2026-12-07T18:24:47Z",
-  "cycle": 423,
-  "count": 11162,
+  "updated_utc": "2026-12-07T18:36:02Z",
+  "cycle": 424,
+  "count": 11179,
   "items": [
+    {
+      "problem_id": "mo-464197",
+      "title": "Asymptotic Independence of random walks from increments?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T18:21:19.666795+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143896",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_464197",
+      "proofFile": "proofs/mo-464197.lean",
+      "lean_preview": "theorem main :\n    ∃ m : ℤ → ℝ, (∀ x, 0 ≤ m x) ∧ HasSum m 1 ∧\n      ∀ (err amp : ℕ → ℝ), (∀ n, 0 < err n) → (∀ n, 0 ≤ amp n) →\n        ∃ (J : ℕ → ℤ → ℤ → ℝ) (s : ℕ → ℤ), ∀ n,\n          (∀ x y, 0 ≤ J n x y) ∧\n          (∀ x, HasSum (J n x) (m x)) ∧\n          (∀ y, HasSum (fun x => J n x y) (m y)) ∧\n ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "antidistinguishability-asymptotic-law",
+        "reinhardt-quantitative-stability-and-bernstein-audit",
+        "affine-subspace-exact-large-q",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "control-papers",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "oeis-a208242.R1.H4.R1.H1",
+      "title": "Step H1 of oeis-a208242.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T18:13:25.633855+00:00",
+      "pr_url": "https://lefttosolve.com/r/12875#proofs/oeis-a208242.R1.H4.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a208242_R1_H4_R1",
+      "proofFile": "proofs/oeis-a208242.R1.H4.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
     {
       "problem_id": "oeis-a402155.R1.H3",
       "title": "Step H3 of A402155: Horizontal coordinates where successive walks from (0,1) first reach the x-axis, guided by arrows that initially point south and t",
@@ -65155,6 +65202,297 @@
       "priority_score": 99
     },
     {
+      "problem_id": "arxiv-1804.10183",
+      "title": "Condensation in critical Cauchy Bienaymé-Galton-Watson trees",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:02:20.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209003",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1804_10183",
+      "proofFile": "proofs/arxiv-1804.10183.lean",
+      "lean_preview": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (x : ℕ → Ω → ℤ),\n    (∀ i, Measurable (x i)) → iIndepFun x μ → (∀ i, IdentDistrib (x i) (x 0) μ μ) →\n    ∀ j n : ℕ, j ≤ n →\n    let record := {ω : Ω | ∀ k : Fin j,\n      0 ≤ prefixSum (fun i : Fin j =>",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "finite-free-heatflow-geometry",
+        "quantum-cloning-estimation-geometry",
+        "recoverability-geometry-markov-v2",
+        "coding-theory-delsarte-ml-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 109
+    },
+    {
+      "problem_id": "arxiv-2506.20239",
+      "title": "A model-based approach to density estimation in sup-norm",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:02:18.873141+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209092",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2506_20239",
+      "proofFile": "proofs/arxiv-2506.20239.lean",
+      "lean_preview": "theorem main : ∀ {α : Type*} [MeasurableSpace α] (μ : Measure α)\n    [SigmaFinite μ] (tests : Set (Set α)) (m : Set (ModelFunction μ)),\n    (∀ C ∈ tests, MeasurableSet C) →\n    let κ := kappa μ tests m\n    AntitoneOn κ (Ioi 0) ∧\n    (∀ h₀ > 0, 0 < κ h₀ → ∀ h > 0, 0 < κ h) ∧\n    ContinuousOn κ (Ioi 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "jsp-000419-random-poly-max",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "optimal-cnot-hardness-certificates",
+        "quantum-cloning-estimation-geometry",
+        "row-sums-method-not-theorem-v2",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "mo-330682",
+      "title": "Show that the absolute value of this function is twice differentiable except on a set of Lebesgue measure $0$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T22:02:18.661047+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209089",
+      "fields": [
+        "Probability",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_330682",
+      "proofFile": "proofs/mo-330682.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (f : ℝ → ℝ), ContDiff ℝ 3 f →\n      (∀ t, 0 < f t) → (∫ t, f t) = 1 →\n      (∃ K : NNReal, LipschitzWith K (deriv (fun t => Real.log (f t)))) →\n      ∀ (x : ℝ) (a : Fin n → ℝ) (c : ℝ), 0 < c →\n      let h (y : Fin n → ℝ) (z : ℝ) :=\n        |Real.exp (Real.log (f (x + c *",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "direct-sum-spectral-fanout-memory-v2",
+        "convex-body-affine-volume-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "affine-subspace-even-quadratic",
+        "continuous-delay-quantized-passive-memory-v2"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-262877",
+      "title": "Self adjoint operators in Kasparov-Modules",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:27.676744+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208989",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_262877",
+      "proofFile": "proofs/mo-262877.lean",
+      "lean_preview": "theorem main : ∀ {R : Type} [Ring R] [StarRing R] [Algebra ℂ R] [StarModule ℂ R]\n    (K : TwoSidedIdeal R), (∀ x ∈ K, star x ∈ K) →\n    ∀ (𝒜 : Set R), (∀ a ∈ 𝒜, star a ∈ 𝒜) → ∀ (ε : R → ℂ) (T : R),\n    IsKasparov K 𝒜 ε T →\n    IsKasparov K 𝒜 ε ((1 / 2 : ℂ) • (T + star T)) ∧\n      (∀ a ∈ 𝒜, (T - (1 /",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "graph-operator-snf-duality-v2",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "jsp-000853-set-mappings",
+        "markov-perturbation-variance-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-457525",
+      "title": "Small angles between independent centred random walks in $ \\mathbb{Z}^d$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:27.39004+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212295",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_457525",
+      "proofFile": "proofs/mo-457525.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ), 0 < d →\n    ∀ (ν : Measure (Fin d → ℤ)) [IsProbabilityMeasure ν],\n      (∃ s : Finset (Fin d → ℤ), ν (s : Set (Fin d → ℤ))ᶜ = 0) →\n      (∀ i : Fin d, ∫ z, (z i : ℝ) ∂ν = 0) →\n      0 < ν {z | z ≠ 0} →\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbability",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "jsp-000419-random-poly-max",
+        "vinogradov-two-source-extractors-certificates",
+        "jsp-000853-set-mappings",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "noncommutative-trace-operator-mean-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-390125",
+      "title": "The \"best way\" to order unknowns in linear systems",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:26.522853+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209034",
+      "fields": [
+        "General Algebra",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_390125",
+      "proofFile": "proofs/mo-390125.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (σ : Equiv.Perm (Fin n)),\n      A.det ≠ 0 →\n      ((∃ L U : Matrix (Fin n) (Fin n) ℝ,\n          (∀ i j : Fin n, i < j → L i j = 0) ∧\n          L.det ≠ 0 ∧\n          (∀ i j : Fin n, j < i → U i j = 0) ∧\n          (∀ i : Fin n, U i i = 1) ∧\n ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "matrix-logdet-means-resolvent-perron",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-374823",
+      "title": "Product rule for vector bundle (Leibniz rule)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:26.237952+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209285",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_374823",
+      "proofFile": "proofs/mo-374823.lean",
+      "lean_preview": "theorem main : ∀ [IsManifold I ∞ B] [ContMDiffVectorBundle ∞ F V I]\n    (f : B → ℝ) (s : ∀ x, V x) (y : B)\n    (hf : ContMDiffAt I 𝓘(ℝ) ∞ f y)\n    (hs : ContMDiffAt I (I.prod 𝓘(ℝ, F)) ∞ (fun x ↦ TotalSpace.mk' F x (s x)) y)\n    (v : TangentSpace I y),\n    mfderiv I (I.prod 𝓘(ℝ, F)) (fun x ↦ scale (f",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "point-span-tangent-absorption",
+        "differential-spectral-isoperimetric-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry",
+        "tape-multiplication-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "arxiv-2403.03754",
+      "title": "Twisted Knots and the Perturbed Alexander Invariant",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:25.179195+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209093",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2403_03754",
+      "proofFile": "proofs/arxiv-2403.03754.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ i j : Fin n,\n    fullTwist n i j =\n      if i = j then 1 - (1 - X) * ∑ m ∈ Finset.univ.erase i, (X : ℤ[X]) ^ (m : ℕ)\n      else X ^ (j : ℕ) * (1 - X)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "jsp-000419-random-poly-max",
+        "extremal-polynomial-approximation-geometry",
+        "nonlinear-choi-ando-k-positivity",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 109
+    },
+    {
+      "problem_id": "mo-423515",
+      "title": "Topological spaces with nowhere locally constant functions to the reals",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:24.951596+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209139",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_423515",
+      "proofFile": "proofs/mo-423515.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X] [CompletelyRegularSpace X],\n      ((∃ f : C(X, ℝ),\n          ∀ U : Set X, IsOpen U → U.Nonempty → ¬ Set.Subsingleton (f '' U)) ↔\n        (∃ f : C(X, ℝ),\n          ∀ (g : C(X, ℝ)) (c : ℝ), f * g = c • g → g = 0)) ∧\n      ((∃ f : C(X, ℝ),\n          ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "d4-ym-topological-admissibility",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "continuous-delay-quantized-passive-memory-v2",
+        "jsp-000853-set-mappings",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "arxiv-2109.09042",
       "title": "Dilations for operator-valued quantum measures",
       "outcome": "pending",
@@ -65190,6 +65528,71 @@
       ],
       "top_repo_score": 12,
       "priority_score": 127
+    },
+    {
+      "problem_id": "mo-42806",
+      "title": "Noisy bases for linear functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:22.679058+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209267",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_42806",
+      "proofFile": "proofs/mo-42806.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (C : Finset (Fin n → ℝ)),\n    ∃ I ⊆ C, I.card ≤ Module.finrank ℝ (Submodule.span ℝ (C : Set (Fin n → ℝ))) ∧\n      ∀ (x x' : Fin n → ℝ) (α : ℝ), 0 ≤ α →\n        (∀ y ∈ I, |y ⬝ᵥ x - y ⬝ᵥ x'| ≤ α) →\n        ∀ y ∈ C, |y ⬝ᵥ x - y ⬝ᵥ x'| ≤\n          (Module.finrank ℝ (Submodule.sp",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000853-set-mappings",
+        "linear-swap-regret-polyhedral-certificates",
+        "openai-simple-polytope-diameter-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "mo-326198",
+      "title": "Lie structure over $R$-module",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:58:22.585863+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209174",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_326198",
+      "proofFile": "proofs/mo-326198.lean",
+      "lean_preview": "theorem main : ∀ (R : Type*) (L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L],\n    IsLieStructure R L (UniversalEnvelopingAlgebra R L) (envelopingBracket R L)",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "birkhoff",
+        "lie algebra",
+        "rack",
+        "ring"
+      ],
+      "matched_repos": [
+        "lie-lindblad-milnor-spin-parity",
+        "lie-algebra-trainability-certificates",
+        "classical-lie-gauge-matching-chasm",
+        "hypercube-birkhoff-gap-v3",
+        "jacobi-christoffel-toda-geometry",
+        "jrs-antidistinguishability-all-n"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 138
     },
     {
       "problem_id": "arxiv-2610.25035",
@@ -65261,6 +65664,41 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2205.09213",
+      "title": "Convergence problems in nonlocal dynamics with nonlinearity",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T21:58:22.189555+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209265",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2205_09213",
+      "proofFile": "proofs/arxiv-2205.09213.lean",
+      "lean_preview": "theorem main : ∀ (N : ℕ) (B : Matrix (Fin N) (Fin N) ℝ) (lam beta : ℝ), B.IsSymm →\n    IsGreatest ((fun μ => |μ|) '' spectrum ℝ B) lam → 0 < lam →\n    IsGreatest (insert 0 {x | ∃ i j, i ≠ j ∧ B i j = x}) beta →\n    (Bplus N lam beta).PosDef ∧ (Bplus N lam beta - B).PosDef ∧\n    (∀ i j, 0 ≤ Bplus N l",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "entropy",
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "det-matrix-product-verification-certificates",
+        "dynamical-contraction-symplectic-geometry",
+        "nonlinear-choi-ando-k-positivity",
+        "row-sums-method-not-theorem-v2",
+        "statistical-learning-concentration-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 124
     },
     {
       "problem_id": "mo-66014",
@@ -65336,6 +65774,74 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-335398",
+      "title": "Annihilator of the of the generating function not holonomic",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:54:54.232638+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209227",
+      "fields": [
+        "Real Functions",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_335398",
+      "proofFile": "proofs/mo-335398.lean",
+      "lean_preview": "theorem main :\n    (wave (fun j : ℕ => if j=1 then (1:ℚ) else 0) (fun _ => 1) 1 = PowerSeries.exp ℚ) ∧\n    (hEuler (1:ℚ) (PowerSeries.exp ℚ) ≠ X*(X*PowerSeries.exp ℚ)) ∧\n    (let p := fun j : ℕ => if j=2 then (1:ℚ) else 0\n     let f := wave p (fun _ => 1) 2\n     hEuler 2 f ≠ X*(X*f)) ∧\n    hvar ≠ 0 ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "curved-gauge-trickling-down",
+        "direct-sum-spectral-fanout-memory-v2",
+        "iterated-sum-product-dimension-v2",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000656-list-chromatic-random"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-351377",
+      "title": "When does group cohomology $H^1(G,M)$ depend only on the image of $G$ in Aut($M$)?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:54:51.511901+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209243",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_351377",
+      "proofFile": "proofs/mo-351377.lean",
+      "lean_preview": "theorem main : ∀ {G H M : Type*} [Group G] [Group H] [AddCommGroup M]\n    [DistribMulAction H M] (π : G →* H) (hπ : Function.Surjective π),\n    (∀ z : G → M, IsCocycle π z →\n      ∃ w : H → M, IsCocycle (MonoidHom.id H) w ∧\n        ∃ a : M, ∀ g, z g = w (π g) + (π g • a - a)) ↔\n    (∀ z : G → M, IsC",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "monoid"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "mo-506793",
       "title": "Does every topologically trivial compact Lie group bundle have to be (locally) trivial as a bundle of Lie groups?",
       "outcome": "pending",
@@ -65402,6 +65908,38 @@
       ],
       "top_repo_score": 7,
       "priority_score": 118
+    },
+    {
+      "problem_id": "mo-419894",
+      "title": "Riesz transform of constant function",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:54:51.223794+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209115",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419894",
+      "proofFile": "proofs/mo-419894.lean",
+      "lean_preview": "theorem main :\n    ∀ ε : ℝ, 0 < ε →\n      (∀ R : ℝ, let A := {z | ε ≤ radius z ∧ radius z ≤ R}\n        IntegrableOn kernel A ∧ ∫ z in A, kernel z = 0) ∧\n      ¬ IntegrableOn kernel {z | ε ≤ radius z}",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hilbert"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "many-body-filling-soft-spectral-leakage-v2",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-327662",
