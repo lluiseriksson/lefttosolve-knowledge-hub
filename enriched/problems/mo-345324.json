@@ -1,0 +1,36 @@
+{
+  "id": "mo-345324",
+  "title": "Large bounded degree expanders in the hypercube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345324",
+  "module": "OMAStatements.S_mo_345324",
+  "file": "statements/mo-345324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does the $n$ dimensional hypercube graph contain large bounded degree expanders as subgraphs? For example, of exponential size in $n$? \n\nIf not, one could relax the problem and allow the maximum degree and the expansion constant to grow with $n$. How fast should these grow so that exponential size examples can be found?",
+  "lean": "theorem main : ∃ (D : ℕ) (h c : ℚ), 0 < h ∧ 1 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ (V : Finset (Vertex n)) (E : Vertex n → Vertex n → Bool),\n      IsCubeSubgraph V E ∧ c ^ n ≤ (V.card : ℚ) ∧ (∀ x ∈ V, degree V E x ≤ D) ∧ Expands V E h",
+  "solution": {
+    "problem_id": "mo-345324",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222700",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T23:27:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:31:43Z"
+}

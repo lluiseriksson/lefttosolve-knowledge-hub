@@ -1,0 +1,37 @@
+{
+  "id": "mo-327367",
+  "title": "$q$-Kostant partition function and flow polytopes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/327367",
+  "module": "OMAStatements.S_mo_327367",
+  "file": "statements/mo-327367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Kostant partition function is known to be related to volumes and Ehrhart polynomials of flow polytopes of graphs (see e.g. https://link.springer.com/article/10.1007/s00031-008-9019-8 or https://academic.oup.com/imrn/article-abstract/2015/3/830/649778). \n\nThere is a natural $q$-analog of the Kostant partition function; for instance Lusztig's $q$-analog of weight multiplicity can be defined in terms of this $q$-Kostant partition function (see e.g. https://arxiv.org/abs/1406.1453). (Note that in Type A Lusztig's $q$-analogs of weight multiplicity are also called the Kostka-Foulkes polynomials.)\n\nIs there any work on understanding the $q$-analog of the Kostant partition function in terms of ``$q$-Ehrhart theory'' of flow polytopes?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (E : EdgeSet n) (b : Fin n → ℤ),\n      (∀ e ∈ E, e.1 < e.2) →\n      let integralFlows := flows E b 1\n      ∀ k : ℕ, integralFlows.card < k →\n        (∑ S ∈ integralFlows.powerset,\n          Polynomial.C ((-1 : ℤ) ^ S.card) *\n          Polynomial.X ^ (∑ f ∈ S, weight f) *\n          weightedCount E b (k - S.card)) = 0) ∧\n    (∀ k : ℕ, (1 - Polynomial.X) * weightedCount triangleEdges triangleBalance k =\n      Polynomial.X ^ k - Polynomial.X ^ (2 * k + 1))",
+  "solution": {
+    "problem_id": "mo-327367",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21750#proofs/mo-327367.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:03:37.220939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:32:12Z"
+}

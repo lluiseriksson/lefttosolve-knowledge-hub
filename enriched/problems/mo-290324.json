@@ -1,0 +1,36 @@
+{
+  "id": "mo-290324",
+  "title": "Nested trigonometric integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290324",
+  "module": "OMAStatements.S_mo_290324",
+  "file": "statements/mo-290324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to solve the following:\n$$\\int_{0}^{2\\pi}\\mathrm{d}\\phi\\,\\frac{\\sin(a\\cos\\phi)}{1+b\\cos\\phi}$$\nwith $-1 < b < 0$.\n\nI started with $\\cos\\phi = \\operatorname{Re}[z]$, but it led to nowhere as I had to find the residue at 0, which doesn't have a closed form.",
+  "lean": "theorem main :\n    ∀ a b : ℝ, -1 < b → b < 0 →\n      HasSum (fun ij : ℕ × ℕ =>\n        ((-1) ^ ij.1 * a ^ (2 * ij.1 + 1) / (Nat.factorial (2 * ij.1 + 1) : ℝ)) *\n          (-b) ^ ij.2 * cosineMoment (2 * ij.1 + 1 + ij.2))\n        (∫ φ in (0 : ℝ)..2 * Real.pi, Real.sin (a * Real.cos φ) / (1 + b * Real.cos φ))",
+  "solution": {
+    "problem_id": "mo-290324",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22835#proofs/mo-290324.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:18:57.847196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:31:59Z"
+}

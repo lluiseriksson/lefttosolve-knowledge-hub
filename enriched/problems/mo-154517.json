@@ -1,0 +1,36 @@
+{
+  "id": "mo-154517",
+  "title": "Population dynamics for fish arriving via a Poisson process and living for a time given by some (not necessarily symmetric) general distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/154517",
+  "module": "OMAStatements.S_mo_154517",
+  "file": "statements/mo-154517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine we have a hypothetical population of fish in a pond. The fish cannot reproduce, but are introduced by a Poisson process (with some known and fixed rate parameter independent of the total number of fish), and survive for a time given by some general distribution $G$. Starting from a state where there are $N$ fish in the pond, what do we need to know about $G$ in order to calculate the fish population dynamics over time (the rate of increase or decrease over time)? Consider that if $G$ is bimodal (early age / child mortality often does this to lifetime probability distributions), the mean lifetime expectation may not be very helpful. \n\nIs the median lifetime more useful in this regard? Or is the answer always going to be that \"it depends\"?\n\nEdit: I suppose there are two parts to this question, the second one conditional on the first: (1) Is there some simple or minimal metric that we can measure about $G$ (mean, median, etc.) that serves the purpose of allowing us to determine fish population dynamics over time? (2) If not, and given perfect information about the probability distribution $G$ (or at least a good enough approximation from experimental / simulation data), we …",
+  "lean": "theorem main :\n    ∀ (rate : ℝ), 0 < rate →\n      ∀ (μ ν : Measure ℝ), IsProbabilityMeasure μ → IsProbabilityMeasure ν →\n      (∀ᵐ z ∂μ, 0 ≤ z) → (∀ᵐ z ∂ν, 0 ≤ z) →\n      Integrable id μ → Integrable id ν →\n      (∫ z, z ∂μ) = (∫ z, z ∂ν) →\n      (∃ m, (∀ r, IsMedian μ r ↔ r = m) ∧ (∀ r, IsMedian ν r ↔ r = m)) →\n      ∀ t : ℝ, 0 ≤ t → expectedPopulation rate t μ = expectedPopulation rate t ν",
+  "solution": {
+    "problem_id": "mo-154517",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/21532#proofs/mo-154517.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:04:16.030388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:32:05Z"
+}

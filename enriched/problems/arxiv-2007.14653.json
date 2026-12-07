@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2007.14653",
+  "title": "Relations between Abs-Normal NLPs and MPCCs. Part 2: Weak Constraint Qualifications",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2007.14653",
+  "module": "OMAStatements.S_arxiv_2007_14653",
+  "file": "statements/arxiv-2007.14653.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2007.14653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also prove the weaker result that equivalence of Guginard's (and Abadie's) constraint qualifications for all branch problems hold, while the question of GCQ preservation remains open.\n\nThis work continues an ongoing effort to compare non-smooth optimization problems in abs-normal form to Mathematical Programs with Complementarity Constraints (MPCCs). We study general Nonlinear Programs with equality and inequality constraints in abs-normal form, so-called Abs-Normal NLPs, and their relation to equivalent MPCC reformulations. We introduce the concepts of Abadie's and Guignard's kink qualification and prove relations to MPCC-ACQ and MPCC-GCQ for the counterpart MPCC formulations. Due to non-uniqueness of a specific slack reformulation suggested in [10], the relations are non-trivial. It turns out that constraint qualifications of Abadie type are preserved. We also prove the weaker result that equivalence of Guginard's (and Abadie's) constraint qualifications for all branch problems hold, while the question of GCQ preservation remains open. Finally, we introduce M-stationarity and B-stationarity concepts for abs-normal NLPs and prove first order optimality conditions corresponding to MPCC counterpart formulations.",
+  "lean": "theorem main : ∀ (n s e m : ℕ) (P : Problem n s e m)\n    (p : (Vec n × Vec s) × (Vec m × Vec m)), p ∈ P.slackFeasible →\n    positiveDual (tangent P.feasible p.1) = positiveDual (P.linearized p.1) →\n    positiveDual (tangent P.slackFeasible p) = positiveDual (P.slackLinearized p)",
+  "solution": {
+    "problem_id": "arxiv-2007.14653",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209572",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:16.464738+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:31:53Z"
+}

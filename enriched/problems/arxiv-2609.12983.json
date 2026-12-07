@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.12983",
+  "title": "Invariance of rowmotion for variants of the Tamari lattice",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.12983",
+  "module": "OMAStatements.S_arxiv_2609_12983",
+  "file": "statements/arxiv-2609.12983.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.12983.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture that this invariance extends to the more general cross Tamari lattices.\n\nWe show that the rowmotion operator from dynamical algebraic combinatorics behaves the same on all alt $ν$-Tamari lattices for a fixed lattice path $ν$. We use this invariance of rowmotion to establish cyclic sieving and homomesy results for rational Tamari lattices. We also conjecture that this invariance extends to the more general cross Tamari lattices.",
+  "lean": "theorem main :\n    ∀ (w : List Step) (δ₁ δ₂ : ℕ → ℕ), IsIncrement w δ₁ → IsIncrement w δ₂ →\n      ∀ (L₁ L₂ : Type) [Fintype L₁] [Fintype L₂] [Lattice L₁] [Lattice L₂]\n        (e₁ : L₁ ≃ Dyck w) (e₂ : L₂ ≃ Dyck w),\n        (∀ a b : L₁, a ≤ b ↔ AltLE δ₁ (e₁ a) (e₁ b)) →\n        (∀ a b : L₂, a ≤ b ↔ AltLE δ₂ (e₂ a) (e₂ b)) →\n        ∃ (r₁ : Equiv.Perm L₁) (r₂ : Equiv.Perm L₂) (f : L₁ ≃ L₂),\n          IsRowmotion r₁ ∧ IsRowmotion r₂ ∧\n          (∀ x : L₁, f (r₁ x) = r₂ (f x)) ∧\n          ∀ x : L₁, (∑ y ∈ orbit r₁ x, downDegree y) =\n            ∑ y ∈ orbit r₁ x, downDegree (f y)",
+  "solution": {
+    "problem_id": "arxiv-2609.12983",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222710",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T23:27:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:32:16Z"
+}

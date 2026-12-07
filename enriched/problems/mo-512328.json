@@ -1,0 +1,37 @@
+{
+  "id": "mo-512328",
+  "title": "Question about Erdmann's definition of almost split exact sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512328",
+  "module": "OMAStatements.S_mo_512328",
+  "file": "statements/mo-512328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am confused about the following claims in chapter 1 of Erdmann's \"Blocks of Tame Representation Type and Related Algebras\". Let $k$ be an algebraically closed field of arbitrary characteristic and $A$ be a module-finite associative $k$-algebra. Assume that the following statement exists in the category of finitely generated right $A$-modules.\n\nI tried proving that (AR) and (AR*) are equivalent, but I am probably missing something obvious, because I cannot figure it out. Any help is appreciated!",
+  "lean": "theorem main :\n    ∀ (k A : Type) [Field k] [IsAlgClosed k] [Ring A] [Algebra k A] [Module.Finite k A]\n      (X Y Z : Type)\n      [AddCommGroup X] [Module Aᵐᵒᵖ X] [Module.Finite Aᵐᵒᵖ X]\n      [AddCommGroup Y] [Module Aᵐᵒᵖ Y] [Module.Finite Aᵐᵒᵖ Y]\n      [AddCommGroup Z] [Module Aᵐᵒᵖ Z] [Module.Finite Aᵐᵒᵖ Z]\n      (f : X →ₗ[Aᵐᵒᵖ] Y) (g : Y →ₗ[Aᵐᵒᵖ] Z),\n      IsShortExact f g →\n      ¬ IsSplitEpi g →\n      IsIndecomposable A X →\n      IsIndecomposable A Z →\n      (HasAR f ↔ HasARStar g)",
+  "solution": {
+    "problem_id": "mo-512328",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222691",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T23:27:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:31:47Z"
+}

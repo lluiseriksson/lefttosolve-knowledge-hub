@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2105.00737",
+  "title": "Quasi-stationary solutions of the surface quasi-geostrophic equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2105.00737",
+  "module": "OMAStatements.S_arxiv_2105_00737",
+  "file": "statements/arxiv-2105.00737.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2105.00737.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When the equation is supercritical ($0\\le α<\\frac12$), the problem on the existence of large global regular solutions remains open.\n\nIn the present study, we find that the surface quasi-geostrophic equation admits exact solutions, which evolve with time in quasi-stationary states. The solutions presented are available for any dissipation effect $κ(-Δ)^α$ ($κ>0$, $0\\le α<1$), involved in the equation. When the equation is supercritical ($0\\le α<\\frac12$), the problem on the existence of large global regular solutions remains open. This study, however, provides explicit sample solutions for the understanding of the uncertain problem.",
+  "lean": "theorem main :\n    ∀ (n m : ℤ) (a b : ℤ → ℝ) (α κ t x y : ℝ),\n    |n| + |m| ≠ 0 → 0 ≤ α → α < 1 → 0 < κ → 0 ≤ t →\n    Summable (fun k : ℤ => |(k : ℝ)| * (a k ^ 2 + b k ^ 2)) →\n    let first := interaction n m a b α κ t x y m n\n    let second := interaction n m a b α κ t x y n m\n    HasSum (fun modes => first modes - second modes) 0 ∧\n      (∑' modes, first modes) - (∑' modes, second modes) = 0",
+  "solution": {
+    "problem_id": "arxiv-2105.00737",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209666",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:16.423872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:31:56Z"
+}

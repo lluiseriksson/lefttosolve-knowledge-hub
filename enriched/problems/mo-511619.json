@@ -1,0 +1,36 @@
+{
+  "id": "mo-511619",
+  "title": "A generalization of the cross-ratio to 4 distinct points on a finite-dimensional sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511619",
+  "module": "OMAStatements.S_mo_511619",
+  "file": "statements/mo-511619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: I have decided to clean up this post and focus on the related generalization of the cross-ratio. I apologize for the change, particularly for those who have already upvoted (and hopefully the change will please the one who downvoted, as the post is now more focused).\n\nI will define a generalization of the cross-ratio. Let $d \\geq 2$ be a integer. Denote by $\\mathbb{E}^d$ the $d$-dimensional Euclidean space and by $S$ the corresponding space of spinors.\n\nGiven $v \\in S^{d-1}$, $v$ acts on the space of spinors $S$, with eigenvalues $\\pm i$. Let $E(v)$ denote the $+i$-eigensubspace of $S$. We denote by $B(v)$ a choice of basis of $E(v)$.\n\nNow let us assume we are given $4$ distinct points on $S^{d-1}$, say $v_i$ for $i = 1, \\dots, 4$. Let $E_i$, for $i = 1, \\dots, 4$, denote the corresponding $+i$-eigensubspaces of $S$ and let $B_i$, for $i = 1, \\dots, 4$, denote a choice of basis of $E_i$, for $i = 1, \\dots, 4$, respectively.\n\nLet $\\Omega$ be a choice of non-degenerate complex volume form on $S$. Given $1 \\leq i, j \\leq 4$, with $i \\neq j$, define\n\n$$ \\Omega_{ij} = \\Omega(B_i, B_j). $$\n\nA quantity such as $\\Omega_{ij}$ depends on the choice of bases $B_i$ and $B_j$. On the …",
+  "lean": "theorem main :\n    ∀ (n r : ℕ) (_ : 0 < n) (_ : 0 < r)\n      (action : Euclidean (n + 1) →ₗ[ℝ] Module.End ℂ (Spinors r))\n      (_ : IsSpinAction action) (basis : ∀ v, Eigenbasis action v)\n      (f : Sphere (n + 1) ≃ₘ⟮𝓡 n, 𝓡 n⟯ Sphere (n + 1)),\n      (∀ v : Fin 4 → Sphere (n + 1), Function.Injective v →\n        crossRatio basis (fun i => f (v i)) = crossRatio basis v) ↔ IsLorentzAction f",
+  "solution": {
+    "problem_id": "mo-511619",
+    "handle": "lastguru-net",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222605",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T23:27:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:31:49Z"
+}

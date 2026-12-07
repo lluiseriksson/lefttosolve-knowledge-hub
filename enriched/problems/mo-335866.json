@@ -1,0 +1,36 @@
+{
+  "id": "mo-335866",
+  "title": "Reflexive object and infinite products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335866",
+  "module": "OMAStatements.S_mo_335866",
+  "file": "statements/mo-335866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The category CPO of cpos and continuous functions has a reflexive object, i.e. an object $A$ such that $A\\times A\\simeq A$ and $A\\simeq A^A$. Since CPO has countable products, my question is whether or not there is also an $X$ such that $X\\simeq X^X$ and\n\n$$X\\simeq \\Pi_{n\\in \\mathbb{N}}X$$\nwhere the RHS is the product of $X$ with itself countably many times.",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : PartialOrder X) (_ : OrderBot X),\n      (∃ x y : X, x ≠ y) ∧\n      DirectedComplete X ∧\n      (∃ e : X ≃o ScottHom X X, ScottContinuous e ∧ ScottContinuous e.symm) ∧\n      (∃ e : X ≃o (ℕ → X), ScottContinuous e ∧ ScottContinuous e.symm)",
+  "solution": {
+    "problem_id": "mo-335866",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209460",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:18:00.861053+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:32:00Z"
+}
