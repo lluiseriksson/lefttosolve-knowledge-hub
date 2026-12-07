@@ -1,0 +1,36 @@
+{
+  "id": "mo-449041",
+  "title": "Product of matrix entry and representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449041",
+  "module": "OMAStatements.S_mo_449041",
+  "file": "statements/mo-449041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a semisimple lie algebra $\\mathfrak{g}$ and the corresponding quantum group $\\mathcal U_q(\\mathfrak{g})$ over $\\mathbf{Q}(q)$. Consider two dominant weights $\\lambda,\\mu\\in P^+$, a matrix entry $\\phi\\in L(\\mu)^\\ast\\otimes L(\\mu)$, the representation $t_{\\lambda}:\\mathcal U_q(\\mathfrak{g})\\to \\text{End}(L(\\lambda))$ and the product $\\phi\\cdot t_{\\lambda}:\\mathcal U_q(\\mathfrak{g})\\to \\text{End}(L(\\lambda))$ defined by\n$$\\phi\\cdot t_{\\lambda}(X)=\\sum_{X_{(1)},X_{(2)}}\\phi(X_{(1)})t_{\\lambda}(X_{(2)}),\\qquad\\qquad X\\in \\mathcal U_q(\\mathfrak{g}), \\triangle(X)=\\sum_{X_{(1)},X_{(2)}}X_{(1)}\\otimes X_{(2)}.$$\nI wonder if we could say anyting about $\\phi\\cdot t_{\\lambda}$ as a product of irreducible representations and intertwiners. Maybe to be more specific, consider a right-coideal subalgebra $B\\subset U_q(\\mathfrak{g})$ and a spherical function $\\phi:U_q(\\mathfrak{g})\\to \\mathbf{Q}(q)$ corresponding to $B$. Does this make the situation easier?",
+  "lean": "theorem main :\n    ∀ {K U V I J : Type} [Field K] [AddCommGroup U] [Module K U]\n      [AddCommGroup V] [Module K V] [Fintype I] [Fintype J]\n      (W : J → Type) [∀ j, AddCommGroup (W j)] [∀ j, Module K (W j)]\n      (A : I → End K U) (B : I → End K V) (v : U) (ℓ : U →ₗ[K] K)\n      (π : ∀ j, (U ⊗[K] V) →ₗ[K] W j) (ι : ∀ j, W j →ₗ[K] U ⊗[K] V)\n      (D : ∀ j, End K (W j)),\n      compress ℓ v (tensorAction A B) = ∑ i, (ℓ (A i v)) • B i ∧\n      (tensorAction A B = ∑ j, (ι j).comp ((D j).comp (π j)) →\n        (∑ i, (ℓ (A i v)) • B i) =\n          ∑ j, ((contraction ℓ).comp (ι j)).comp ((D j).comp ((π j).comp (insertion v)))) ∧\n      (∀ (ε : I → K) (b : End K V),\n        (∀ i, A i v = ε i • v) → (∑ i, ε i • B i) = b →\n          (tensorAction A B).comp (insertion v) = (insertion v).comp b ∧\n          (∑ i, (ℓ (A i v)) • B i) = (ℓ v) • b)",
+  "solution": {
+    "problem_id": "mo-449041",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217829",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:47:27.758138+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:21Z"
+}

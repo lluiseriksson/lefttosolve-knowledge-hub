@@ -1,0 +1,37 @@
+{
+  "id": "aist-border-rank-3x3-matrix-multiplication",
+  "title": "Border rank of 3×3 matrix multiplication",
+  "source": "AI Science Tracker (Marcello Pichini)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Linear Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 88,
+  "fame": 48,
+  "points": 98,
+  "ref": "https://arxiv.org/abs/1911.07981",
+  "module": "OMAStatements.S_aist_border_rank_3x3_matrix_multiplication",
+  "file": "statements/aist-border-rank-3x3-matrix-multiplication.lean",
+  "line": 0,
+  "proofFile": "proofs/aist-border-rank-3x3-matrix-multiplication.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The border rank of a tensor T over ℂ is the least r such that T is a limit of tensors of rank at most r. Determine the border rank of the 3×3 matrix multiplication tensor ⟨3,3,3⟩ ∈ ℂ⁹ ⊗ ℂ⁹ ⊗ ℂ⁹. Known: it lies between 17 and 20 (lower bound Conner, Harper and Landsberg, arXiv:1911.07981, by border apolarity; upper bound Smirnov, 2013).",
+  "lean": "theorem main : HasBorderRankLE 20 ∧ ¬ HasBorderRankLE 16",
+  "solution": {
+    "problem_id": "aist-border-rank-3x3-matrix-multiplication",
+    "handle": "jbasdekis7",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217860",
+    "points": 98,
+    "contributors": null,
+    "created_at": "2026-12-07T09:47:25.927584+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:17Z"
+}

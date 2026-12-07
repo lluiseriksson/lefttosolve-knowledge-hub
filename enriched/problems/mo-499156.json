@@ -1,0 +1,36 @@
+{
+  "id": "mo-499156",
+  "title": "Modules over two-variable polynomial rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499156",
+  "module": "OMAStatements.S_mo_499156",
+  "file": "statements/mo-499156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, and $k[x,y]$ be the polynomial ring in two variables. Feel free to assume $k$ is algebraically closed.\n\n• Are there any general structural results about finitely generated infinite-dimensional modules over $k[x,y]$?\n\n• Let $(\\mathbb{N}, +, 0)$ be the commutative monoid of nonnegative integers under addition. Any set $S$ equipped with a monoid action of $\\mathbb{N}^2$ gives rise to a module $kS$ over the monoid ring $k[\\mathbb{N}^2]\\simeq k[x,y]$. In my case, $S$ is infinite and finitely generated under the action. Are there any structural results about these modules $kS$?\n\n• Endow $\\mathbb{N}^2$ with an $\\mathbb{Z}^2$-grading, given by the monoid embedding $\\mathbb{N}^2\\to \\mathbb{Z}^2$ which sends $(1,0)\\mapsto (-1,-1)$ and $(0,1)\\mapsto (1,-1)$. Let $S$ be an $\\mathbb{Z}^2$-graded set with an action by the graded monoid $\\mathbb{N}^2$. Repeat question (2) for the graded modules $kS$.\n\nThe setup in question (3) is the exact situation I'm facing, but answers to any of these questions are greatly appreciated. Thank you!",
+  "lean": "theorem main :\n    ∀ {S ι : Type*} [AddAction Exponent S] [Finite ι]\n      (degree : S → Degree) (g : ι → S),\n      (∀ a s, degree (a +ᵥ s) = weight a + degree s) →\n      Function.Surjective (value g) →\n      (∀ i j, (minimalMeet g i j).Finite ∧ IsAntichain (· ≤ ·) (minimalMeet g i j)) ∧\n      (∀ w z : ι × Exponent,\n        (⟦w⟧ : Presented g) = ⟦z⟧ ↔\n          wordDegree degree g w = wordDegree degree g z ∧\n            ∃ a ∈ minimalMeet g w.1 z.1, a ≤ w.2) ∧\n      ∀ (K : Type*) [Field K],\n        ∃ e : (Presented g →₀ K) ≃ₗ[K] (S →₀ K),\n          (∀ w : ι × Exponent, ∀ c : K,\n            e (Finsupp.single ⟦w⟧ c) = Finsupp.single (value g w) c ∧\n              degree (value g w) = wordDegree degree g w) ∧\n          (∀ a : Exponent, ∀ f : Presented g →₀ K,\n            e (Finsupp.mapDomain (translate g a) f) =\n              Finsupp.mapDomain (fun s : S => a +ᵥ s) (e f))",
+  "solution": {
+    "problem_id": "mo-499156",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217863",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:47:28.722867+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:25Z"
+}

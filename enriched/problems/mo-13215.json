@@ -1,0 +1,37 @@
+{
+  "id": "mo-13215",
+  "title": "Approximation of a Sobolev function that has vanishing trace on the reduced boundary of a Caccioppoli (i.e. finite perimeter) set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/13215",
+  "module": "OMAStatements.S_mo_13215",
+  "file": "statements/mo-13215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $\\Omega\\subset\\mathbb{R}^N$ open and bounded, let $W^{1,p}(\\Omega)$ denote the usual Sobolev space of $L^p(\\Omega)$ functions with weak partial derivatives in $L^p(\\Omega)$ and $W_0^{1,p}(\\Omega)$ the closure of $\\mathcal C^\\infty_c(\\Omega)$ in this space.\n\n Let $E\\subset \\Omega$ be a Caccioppoli set (i.e. a set of finite perimeter in $\\mathbb{R}^N$), $U\\subset\\Omega$ be open and $w\\in W_0^{1,p}(\\Omega)$. Suppose that\n $$ \\int_E \\operatorname{div}(\\eta w) = 0 \\qquad\\forall\\;\\eta\\in\\mathcal C^1_c(U;\\mathbb R^N).$$\n Question: Does there exist a sequence $w_n\\in\\mathcal C^1_c(\\Omega)$ with $\\mathcal H^{N-1}(U\\cap\\partial^*E \\cap [w_n\\neq 0])=0$ that converges to $w$ in $W^{1,p}(\\Omega)$? \n(Here $[w_n\\neq 0]=\\{x\\in\\Omega:w_n(x)\\ne 0\\}$ and $\\mathcal H^{N-1}$ is the $(N-1)$-dimensional Hausdorff-measure).\n\nThe assertion seems natural to me because for $w\\in\\mathcal C_c^1(\\Omega)$ the equality implies (as $E$ is Caccioppoli)\n$$ \\int_{\\partial^*E} w\\eta \\nu_E = 0 \\qquad\\forall\\;\\eta\\in\\mathcal C^1_c(U;\\mathbb R^N),$$\nwhere $\\nu_E$ is the inner normal of $E$ which exists $\\mathcal{H}^{N-1}$-a.e. on the reduced boundary $\\partial^*E$. This then implies that $w=0$ $\\mathcal …",
+  "lean": "theorem main : ∀ (N : ℕ) (p : ℝ), 1 ≤ N → 1 ≤ p →\n    ∀ (Ω E U : Set (Euc N)), IsOpen Ω → Bornology.IsBounded Ω →\n    MeasurableSet E → E ⊆ Ω → IsOpen U → U ⊆ Ω →\n    ∀ (μ : Measure (Euc N)) (ν : Euc N → Euc N), GaussGreenData E μ ν →\n    ∀ (w : Euc N → ℝ) (g : Euc N → Euc N), IsWeakGrad Ω p w g →\n    (∃ φ : ℕ → Euc N → ℝ,\n      (∀ n, (∀ k : ℕ, ContDiff ℝ k (φ n)) ∧ HasCompactSupport (φ n) ∧ tsupport (φ n) ⊆ Ω) ∧\n      Tendsto (fun n => eLpNorm (fun x => φ n x - w x) (ENNReal.ofReal p) (volume.restrict Ω))\n        atTop (𝓝 0) ∧\n      Tendsto (fun n => eLpNorm (fun x => gradient (φ n) x - g x) (ENNReal.ofReal p)\n        (volume.restrict Ω)) atTop (𝓝 0)) →\n    (∀ η : Euc N → Euc N, ContDiff ℝ 1 η → HasCompactSupport η → tsupport η ⊆ U →\n      ∫ x in E, (w x * (∑ i : Fin N, fderiv ℝ η x (EuclideanSpace.single i 1) i)\n        + inner ℝ (g x) (η x)) = 0) →\n    ∃ wn : ℕ → Euc N → ℝ,\n      (∀ n, ContDiff ℝ 1 (wn n) ∧ HasCompactSupport (wn n) ∧ tsupport (wn n) ⊆ Ω ∧\n        MeasureTheory.Measure.hausdorffMeasure ((N : ℝ) - 1)\n          (U ∩ reducedBoundary μ ν ∩ {x | wn n x ≠ 0}) = 0) ∧\n      Tendsto (fun n => eLpNorm (fun x => wn n x - w x) (ENNReal.ofReal p) (volume.restrict Ω))\n        atTop (𝓝 0) ∧\n      Tendsto (fun n => eLpNorm (fun x => gradient (wn n) x - g x) (ENNReal.ofReal p)\n        (volume.restrict Ω)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-13215",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217834",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T09:47:25.7732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:37Z"
+}

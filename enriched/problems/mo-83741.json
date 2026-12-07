@@ -1,0 +1,36 @@
+{
+  "id": "mo-83741",
+  "title": "Modules with first Betti number bigger than the second Betti number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/83741",
+  "module": "OMAStatements.S_mo_83741",
+  "file": "statements/mo-83741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative noetherian local ring (with 1) and let $M$ be a finitely generated $R$-module. Consider a minimal free presentation of $M$ as follows: $R^{\\beta_2}\\rightarrow R^{\\beta_1}\\rightarrow M\\rightarrow0$. Is there a nice characterization of modules with $\\beta_1>\\beta_2$? What are these modules?\n\nI had naively thought perhaps they are modules with annihilator equal to zero, but that's not true as you can see in a previous question here.",
+  "lean": "theorem main : ∀ (k R M : Type) [Field k] [CommRing R] [Algebra k R]\n    [FiniteDimensional k R] [AddCommGroup M] [Module R M] [Module k M]\n    [IsScalarTower k R M] [FiniteDimensional k M]\n    (ε : R →ₐ[k] k)\n    (hSquare : ∀ a b : R, ε a = 0 → ε b = 0 → a * b = 0)\n    (β₁ β₂ : ℕ) (q : (Fin β₁ → R) →ₗ[R] M)\n    (d : (Fin β₂ → R) →ₗ[R] (Fin β₁ → R))\n    (hq : Function.Surjective q) (hExact : LinearMap.range d = LinearMap.ker q)\n    (hMin₁ : ∀ x, q x = 0 → ∀ i, ε (x i) = 0)\n    (hMin₂ : ∀ x, d x = 0 → ∀ i, ε (x i) = 0),\n    β₂ < β₁ ↔ Module.finrank k (LinearMap.ker ε.toLinearMap) * β₁ <\n      Module.finrank k M",
+  "solution": {
+    "problem_id": "mo-83741",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217941",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:21.867933+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:03:11Z"
+}

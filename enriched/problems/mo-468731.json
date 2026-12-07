@@ -1,0 +1,36 @@
+{
+  "id": "mo-468731",
+  "title": "Running minimum of exponential random walks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468731",
+  "module": "OMAStatements.S_mo_468731",
+  "file": "statements/mo-468731.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{X_i\\}$ be a collection of i.i.d. Exp$(1)$ random variables. For $k \\in \\mathbb{Z}_{>0}$, define\n$$S_k = \\sum_{i=1}^k X_i$$\nand note that $\\mathbb{E}[S_k] = k$.\n\nI was wondering if there is any way or reference for studying the asymptotic of\n$$\\mathbb{P}\\Big(\\min_{1\\leq k \\leq n} \\tfrac{S_k - k}{\\sqrt{k}} \\geq \\sqrt n\\Big)?$$\n\nIn particular, I suspect that this probably decays like $e^{-Cn}$. When $n$ is large, this probability for fixed small $k\\ll n$ decays like $e^{-C\\sqrt n}$ because the steps are exponential. For large $n$ and $k$, because of CLT, we have $\\mathbb{P}(\\mathcal{N}(0,1) \\geq \\sqrt n) \\sim e^{-Cn}$. Thus, $e^{-Cn}$ will dominate the decay.\n\nI am interested in obtaining the leading order constant in the exponential, i.e.\n$$\\lim_{n \\to \\infty} \\frac{1}{n} \\log \\, \\mathbb{P}\\Big(\\min_{1\\leq k \\leq n} \\tfrac{S_k - k}{\\sqrt{k}} \\geq \\sqrt n\\Big).$$",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      Tendsto (fun n : ℕ => Real.log (barrierProbability n) / (n : ℝ))\n        atTop (nhds (-C))",
+  "solution": {
+    "problem_id": "mo-468731",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182951",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:21.809339+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:03:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-266148",
+  "title": "Existence of \"splitting objects\" and algebraic closures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266148",
+  "module": "OMAStatements.S_mo_266148",
+  "file": "statements/mo-266148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition 0. Let $(\\mathbf{C},U)$ denote a concrete category. Let \"splits\" be a desirable property that pointed $\\mathbf{C}$-objects may or may not satisfy. Let $(X,x)$ be a pointed $\\mathbf{C}$-object. Then a splitting object of $(X,x)$ is a Galois-initial object in the category of coslices of $(X,x)$ whose underlying pointed $\\mathbf{C}$-object splits.\n\nBy a \"Galois-initial object,\" I mean what here I refer to as a nearly-initial object; Garner and Hirschowitz refer to this simply as a \"Galois object.\" But I've settled on using the word \"Galois\" to mean \"weak, insofar as its unique up to isomorphism, but not necessarily up to unique isomorphism.\"\n\nFor example, splitting fields are the case where $\\mathbf{C}$ is the category of fields, $U$ is defined by asserting that, for each field $k$, $U(k)$ is the set of non-constant univariate polynomials in $k$. Ergo a \"pointed field,\" in this case, is a field equipped with a non-constant univariate polynomial. And a pointed field $(k,P)$ in this sense is said to \"split\" iff $P$ can be written as a finite product of degree $1$ polynomials. For example, a splitting field of $(\\mathbb{R},x^2+1)$ is $(\\mathbb{C},(x-i)(x+i)).$\n\n Definition 1. …",
+  "lean": "theorem main : ∀ {J : Type z} [Preorder J] [IsDirectedOrder J]\n    (S : ∀ Y : C, U.obj Y → Prop) (points : J → U.obj X)\n    (F : J ⥤ Under X) (c : Cocone F) (hc : IsColimit c)\n    (mono : ∀ (A B : Under X) (f : A ⟶ B), Mono f)\n    (stable : ∀ (A B : C) (f : A ⟶ B) y, S A y → S B (U.map f y))\n    (stages : ∀ i, splitsAt U S (points i) (F.obj i) ∧\n      GaloisAmong (splitsAt U S (points i)) (F.obj i))\n    (finiteMaps : ∀ i B, closed U S B → Finite (F.obj i ⟶ B))\n    (lift : ∀ y : U.obj c.pt.right, ∃ (i : J) (a : U.obj (F.obj i).right),\n      U.map (c.ι.app i).right a = y)\n    (eventual : ∀ (i : J) (a : U.obj (F.obj i).right), ∃ (j : J) (f : i ⟶ j),\n      S (F.obj j).right (U.map (F.map f).right a)),\n    closed U S c.pt ∧ GaloisAmong (closed U S) c.pt",
+  "solution": {
+    "problem_id": "mo-266148",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218007",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:56:32.060806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:47Z"
+}

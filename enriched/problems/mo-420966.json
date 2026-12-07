@@ -1,0 +1,36 @@
+{
+  "id": "mo-420966",
+  "title": "Left adjoints for functors out of a Deligne-Kelly tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420966",
+  "module": "OMAStatements.S_mo_420966",
+  "file": "statements/mo-420966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, and let $\\mathcal{C}$ be a locally finitely presentable $k$-linear categories. The Deligne-Kelly tensor product $\\mathcal{C}\\boxtimes\\mathcal{C}$ is the 2-universal locally finitely presentable $k$-linear category through which every bilinear functor out of $\\mathcal{C}\\times\\mathcal{C}$ that is right exact in both variables factors.\n\nIf $\\mathcal{C}$ has a monoidal structure $\\otimes$ right exact in both variables, one can therefore consider the canonical right exact functor $T:\\mathcal{C}\\boxtimes \\mathcal{C}\\rightarrow \\mathcal{C}$ induced by $\\otimes$.\n\nIf $\\otimes$ preserves compact objects and every compact object has both a left and a right dual in $\\mathcal{C}$, is it true that $T$ has a left adjoint? (In fact, it is enough to prove that $T$ is left exact.)",
+  "lean": "theorem main : ¬ totalDegree.IsRightAdjoint",
+  "solution": {
+    "problem_id": "mo-420966",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217794",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:37:55.395067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:35Z"
+}

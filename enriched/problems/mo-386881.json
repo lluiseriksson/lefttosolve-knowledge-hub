@@ -1,0 +1,37 @@
+{
+  "id": "mo-386881",
+  "title": "This sum over partitions has unexpectedly nice denominators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386881",
+  "module": "OMAStatements.S_mo_386881",
+  "file": "statements/mo-386881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix an integer $n\\geq0$, a power series $\\gamma \\in \\mathbb Q[[X]]$ with valuation 1, and a symmetric function $f$ (with coefficients in $\\mathbb Q$). Now, consider the series\n$$\nS_n = \\sum_{\\Lambda\\in\\text{2partitions} (n)} (-1)^{\\ell(\\Lambda)} \\frac{(\\ell(\\Lambda)-1)!}{\\operatorname{Aut}\\Lambda} f( \\{X(\\square_1t_1 + \\square_2t_2)\\}_{i,\\square \\in \\lambda_i}) \\prod_i \\prod_{\\square \\in \\lambda_i} \\frac{1}{\\gamma(XT_1^\\square) \\gamma(X T_2^\\square)}\n$$\nHere $t_1$ and $t_1$ are formal variables, and\n$$\nT_1^\\square = (\\operatorname{leg}(\\square) + 1) t_1 - \\operatorname{arm}(\\square)t_2 ,\\;\\;\\;\\; T_2^\\square= -\\operatorname{leg}(\\square)t_1 + (\\operatorname{arm}(\\square) +1)t_2\n$$\n(coming from to the tangent weights of a torus action on the Hilbert Scheme of points in $\\mathbb C^2$).\n\nThe sum is over all ``2-partitions\" of $n$, that is, a partition $\\Lambda = (n_1, \\dots , n_k)$ of $n$ together with partitions $\\lambda_i$ of $n_i$. $\\ell(\\Lambda) = k$, the number of (first level) parts, the product over $i$ is from $1$ to $\\ell(\\Lambda)$, and $\\operatorname{Aut}(\\Lambda)$ is equal to the product of the factorials of the multiplicities of the parts of $\\Lambda$ (ignore the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (f : MvPolynomial (Fin n) ℚ), f.IsSymmetric →\n      ∀ (gamma : PowerSeries ℚ), PowerSeries.coeff 0 gamma = 0 →\n      PowerSeries.coeff 1 gamma ≠ 0 → ∀ (k : ℤ),\n      ∃ P : MvPolynomial (Fin 2) ℚ,\n        t1 * t2 * coefficient n f gamma k = algebraMap (MvPolynomial (Fin 2) ℚ) Coeff P",
+  "solution": {
+    "problem_id": "mo-386881",
+    "handle": "IbnouT",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/34486#proofs/mo-386881.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:49:55.694532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:03:18Z"
+}

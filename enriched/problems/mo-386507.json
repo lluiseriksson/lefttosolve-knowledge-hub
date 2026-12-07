@@ -1,0 +1,37 @@
+{
+  "id": "mo-386507",
+  "title": "Is the group ring of an amenable group, viewed as multiplicative monoid, amenable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386507",
+  "module": "OMAStatements.S_mo_386507",
+  "file": "statements/mo-386507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by this question, it seems natural to ask the following:\n\nQuestion 1: Is there a [finitely generated discrete] torsion-free virtually Abelian (but not Abelian) group $G$ so that the multiplicative monoid $R \\setminus \\{0\\}$ of $R = \\mathbb{F}_2[G]$ its group ring over $\\mathbb{F}_2$ is [right-]amenable?\n\nNote that for virtually Abelian groups the zero-divisor conjecture holds, so it makes sense to speak of the multiplicative monoid of $R$.\nAmenable here means the existence of an invariant mean i.e. an element $\\mu$ in the dual of $\\ell^\\infty(M)$ so that $\\mu$ is invariant under the translation action of the monoid; I don't actually care if it's right or left amenable, but it only needs to be one of both.\nIf the group is Abelian, then the monoid is also Abelian hence amenable.\n\nQuestion 2: Is there a [finitely generated discrete] torsion-free non-Abelian amenable group $G$ so that: (1) the zero-divisor conjecture holds for $R = K[G]$ (the group ring over some finite field $K$) and (2) the multiplicative monoid of $R \\setminus \\{0\\}$ is [right-]amenable?\n\nLastly one could also replace the base ring $K$ by $\\mathbb{Z}$. I stumbled on this question while trying to give a …",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G),\n      Group.FG G ∧\n      IsTorsionFree G ∧\n      IsVirtuallyAbelian G ∧\n      (¬ ∀ x y : G, x * y = y * x) ∧\n      ∃ hnd : ∀ a b : MonoidAlgebra (ZMod 2) G, a ≠ 0 → b ≠ 0 → a * b ≠ 0,\n        IsAmenableNonzeroMul (MonoidAlgebra (ZMod 2) G) hnd",
+  "solution": {
+    "problem_id": "mo-386507",
+    "handle": "yofabrick",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/38019#proofs/mo-386507.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:55:57.352324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:28Z"
+}

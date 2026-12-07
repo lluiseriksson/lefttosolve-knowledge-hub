@@ -1,0 +1,37 @@
+{
+  "id": "mo-501827",
+  "title": "Possible flaw in Karp and Margulis's proof of convexity of null quadrature domains?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501827",
+  "module": "OMAStatements.S_mo_501827",
+  "file": "statements/mo-501827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading L. Karp and A. Margulis's proof of the convexity of the complement of a null quadrature domain. This paper is cited by many others, for example, S. Eberle, A. Figalli and G. Weiss.\n\nBackground\n\nAn open set $\\Omega$ is a null quadrature domain if $\\int_\\Omega h =0 $ for any (absolutely) integrable harmonic function $h$ on $\\Omega$. One defines the Schwartz potential of $\\Omega$ as the solution to\n$$\\Delta u = -\\chi_\\Omega$$\n$$u=|\\nabla u|=0 \\quad\\text{in }\\Omega^c$$A result due to L. Caffarelli, L. Karp and H. Shahgholian (Theorem II in this paper) states that if $|u(x)|\\le C(1+|x|^2)$, then $u\\le 0$, and convexity of $\\Omega^c$ follows from results in obstacle problems.\n\nThe significance of Karp and Margulis's paper lies in their proof of the quadratic growth of $u$, which is Theorem 4.1(i). The proof is divided into several steps, one of which is Proposition 4.5 on p.14. In the first paragraph of the proof of Proposition 4.5, it says\n\n\"...then inequality (4.7) together with the fact that $|u|$ is subharmonic yields that\n$$\\sup_{B_{\\rho_k}}|u| = \\sup_{|x|=\\rho_k}|u| \\le C_1\\rho_k^2 $$.\"\n\nMy question\n\nI am not entirely sure why they could claim $|u|$ is subharmonic. …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 0 < n)\n    (Ω : Set (EuclideanSpace ℝ (Fin n))) (hΩ : IsOpen Ω)\n    (u : EuclideanSpace ℝ (Fin n) → ℝ) (hu : Continuous u)\n    (hzero : ∀ x ∉ Ω, u x = 0)\n    (hsmooth : ContDiffOn ℝ 2 u Ω)\n    (hΔ : ∀ x ∈ Ω, (Δ u) x = -1)\n    (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C)\n    (hboundary : ∀ x ∈ sphere 0 R, |u x| ≤ C * R ^ 2),\n    ∀ x ∈ closedBall 0 R, |u x| ≤ C * R ^ 2 + R ^ 2 / (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-501827",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217864",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:22.025167+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:03:05Z"
+}

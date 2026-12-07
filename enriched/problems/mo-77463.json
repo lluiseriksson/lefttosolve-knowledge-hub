@@ -1,0 +1,36 @@
+{
+  "id": "mo-77463",
+  "title": "Generalized fourier transform and convolution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/77463",
+  "module": "OMAStatements.S_mo_77463",
+  "file": "statements/mo-77463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a(t)$ and $b(t)$ be two equal length sequences indexed by time index $t$.\n\nWe know that $a(t) * b(t)$ corresponds to $A(\\omega) \\odot B(\\omega)$ in the frequency domain where $A(\\omega)$ and $B(\\omega)$ are row vectors indexed by frequency $\\omega$ where $\\odot$ is the Hadamard product of vectors $A(\\omega)$ and $B(\\omega)$ that are indexed by frequency $\\omega$.\n\nGeneralizing this, supposing $a_{i}(t)$ and $b_{i}(t)$ are components of the time indexed vectors $a(t)$ and $b(t)$ then this still corresponds to $A(\\omega) \\odot B(\\omega)$ where $\\odot$ is the Hadamard product of matrices $A(\\omega)$ and $B(\\omega)$ that are indexed by frequency $\\omega$.\n\nSupposing we have $A(\\omega)$ $\\otimes$ $B(\\omega)$ where $\\otimes$ is the Kronecker product of matrices $A(\\omega)$ and $B(\\omega)$ that are indexed by frequency $\\omega$, then does this correspond to any interesting convolution in the time domain?\n\nSupposing we have $A(\\omega)$ $\\tilde\\otimes$ $B(\\omega)$ where $\\tilde\\otimes$ produces in the $i$th column the Kronecker product of column $i$ of matrices $A(\\omega)$ and $B(\\omega)$ that are indexed by frequency $\\omega$(the matrix $A(\\omega)$ $\\tilde\\otimes$ $B(\\omega)$ is not …",
+  "lean": "theorem main : ∀ (n r s : ℕ) [NeZero n] (a : Matrix (Fin r) (ZMod n) ℂ)\n    (b : Matrix (Fin s) (ZMod n) ℂ),\n    spectrum2 (timeOuter a b) = frequencyKronecker a b ∧\n    spectrum (timeConvolution a b) = frequencyColumnwise a b",
+  "solution": {
+    "problem_id": "mo-77463",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217939",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:21.774127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:33Z"
+}

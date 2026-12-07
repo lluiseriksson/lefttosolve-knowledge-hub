@@ -1,0 +1,36 @@
+{
+  "id": "mo-391316",
+  "title": "condition number of random submatrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/391316",
+  "module": "OMAStatements.S_mo_391316",
+  "file": "statements/mo-391316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we randomly pick $k\\ll n$ columns from a fixed $n\\times n$ matrix $A$, what can one say about the distribution of the 2-norm condition number of the resulting $n\\times k$ matrices $A_k$?\n\nI'd expect that knowing the singular values of $A$ would strongly restrict the distribution. (If all singular values of $A$ are identical, then this also holds for the $A_k$.)",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (v : Fin n → ℝ) (t : ℝ), (∑ i, v i ^ 2) = 1 → 1 < t →\n      ∀ s : Finset (Fin n), 2 ≤ s.card →\n        caseCondSq (spike v t) s = 1 + (t^2 - 1) * ∑ j ∈ s, v j^2) ∧\n    (∀ (n k : ℕ) (t : ℝ), 2 ≤ k → k < n → 1 < t →\n      ∃ A B : Matrix (Fin n) (Fin n) ℝ,\n        (Aᵀ * A).charpoly = (Bᵀ * B).charpoly ∧\n        (Aᵀ * A).charpoly =\n          (Polynomial.X - 1) ^ (n-1) * (Polynomial.X - Polynomial.C (t^2)) ∧\n        ∃ c ∈ Set.Ioo 1 (t^2),\n          chance A k {c} = 0 ∧ chance B k {c} = 1)",
+  "solution": {
+    "problem_id": "mo-391316",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217999",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:56:31.500515+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:48Z"
+}

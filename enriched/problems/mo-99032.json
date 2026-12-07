@@ -1,0 +1,37 @@
+{
+  "id": "mo-99032",
+  "title": "Roots of unity in algebraic K-theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/99032",
+  "module": "OMAStatements.S_mo_99032",
+  "file": "statements/mo-99032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-99032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any commutative ring $R$, the tensor product of (finitely generated, projective) $R$-modules equips the algebraic K-theory $K(R) = K_0(R)$ with the structure of a commutative ring with unit.\n\nFor $n>2$, I'm wondering what assumptions one might need to impose upon $R$ to ensure that $K(R)$ contains primitive $n^{\\rm th}$ roots of unity (i.e., a cyclic subgroup of $K(R)^{\\times}$ of order $n$). I'd even be happy with a good family of examples.",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [Nontrivial R] (n : ℕ), 2 < n →\n      IsEmpty (AdjoinRoot (Polynomial.cyclotomic n ℤ) →+* KZero R)",
+  "solution": {
+    "problem_id": "mo-99032",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217940",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:21.924071+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:03:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-461217",
+  "title": "Is $\\mathbf{C}_p(X)$ self-dual?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/461217",
+  "module": "OMAStatements.S_mo_461217",
+  "file": "statements/mo-461217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a set. Consider $\\mathbf{Q}_p$ and $\\mathbf{Z}_p$ as the $p$-adic numbers and $p$-adic integers, respectively. For any finite subset $F \\subseteq X$, one can construct the topological abelian group:\n\n$$\\prod_{x \\in F} \\mathbf{Q}_p \\times \\prod_{x \\in X \\setminus F} \\mathbf{Z}_p$$\n\nThis group is equipped with the product topology. Define $\\mathbf{Q}_p(X)$ as the union of these spaces, employing the colimit topology. Another description of $\\mathbf{Q}_p(X)$ is as functions from $X$ to $\\mathbf{Q}_p$, where almost all values reside in $\\mathbf{Z}_p$.\n\nThe interesting aspect of this group is its nature as a locally compact Hausdorff abelian group that is self-dual, meaning that there is an isomorphism between the group and its Pontryagin dual:\n\n$$\\mathbf{Q}_p(X) \\cong \\mathrm{Hom}(\\mathbf{Q}_p(X), S^1)$$\n\nOne can establish this fact utilizing Harmonic Analysis and properties of LCA groups. The construction of the inducing map for the isomorphism is as follows: There exists a natural pairing in $\\mathbf{Q}_p(X)$ defined as:\n\n$$\\langle \\xi, \\eta \\rangle = \\sum_{x \\in X} \\xi(x)\\eta(x) + \\mathbf{Z}_p$$\n\nHere, the values belong to $\\mathbf{Q}_p/ \\mathbf{Z}_p$ that we can …",
+  "lean": "theorem main : ∀ (q : ℕ) [Fact q.Prime] (I : Type), Nonempty I →\n    ¬ (∀ F : RProduct q I →+ Target q, Continuous F →\n      ∃ v : RProduct q I, ∀ w, F w = phase q v w)",
+  "solution": {
+    "problem_id": "mo-461217",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217818",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:37:56.63349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:03:27Z"
+}

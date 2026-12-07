@@ -1,0 +1,36 @@
+{
+  "id": "mo-509826",
+  "title": "Banach series game, with positive rationals instead of reals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509826",
+  "module": "OMAStatements.S_mo_509826",
+  "file": "statements/mo-509826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I copy from Is the Banach game quantifier \"intractable\"? (Becker's guess)\n\nThe Banach game with target set $A\\subseteq\\mathbb{R}$, $G_\\mathit{Ban}(A)$, is played as follows. Players $1$ and $2$ alternately play positive reals, each smaller than the previous real; player $1$ wins iff the sum of the reals in the play (exists and) is in $A$. Despite being a game on reals, $G_{\\mathit{Ban}}$ is somewhat tamer than one might expect in terms of axiomatic power (it's equivalent to $\\mathsf{AD}$, rather than the obvious upper bound $\\mathsf{AD_\\mathbb{R}}$.\n\nHoward Becker 1985 (Determinacy of Banach games)\n\nTheorem 2.2 (equivalence relative to ZF): AD $\\implies$ ADB (axiom of determinacy for the Banach game). [“In 1979, Martin showed that ABD implies AD. The proof is a straightforward simulation of a game on $2=\\{0,1\\}$ by a Banach game”]\n\n“The proof is not a straightforward simulation but is rather indirect, and uses consequences of AD which are deep theorems.”\n\nJust for trivia purposes:\n\nTheorem 2.4: for “nice” pointclasses $\\Gamma$ (see Def. 2.3), we have \"All Banach games in $\\Gamma$ are determined\" iff \"All Gale-Stewart games in $\\Gamma$ are determined.\n\nBacker’s comment on his proof …",
+  "lean": "theorem main :\n    ∀ α : ℝ, 0 < α → α ∉ rationalMoves →\n    IWins Set.univ (Set.Ioo α (2 * α)) ∧\n    IIWins rationalMoves (Set.Ioo α (2 * α))",
+  "solution": {
+    "problem_id": "mo-509826",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217996",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:56:31.436039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:23Z"
+}

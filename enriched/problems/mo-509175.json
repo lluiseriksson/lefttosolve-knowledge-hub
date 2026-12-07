@@ -1,0 +1,36 @@
+{
+  "id": "mo-509175",
+  "title": "New geometric homology theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509175",
+  "module": "OMAStatements.S_mo_509175",
+  "file": "statements/mo-509175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S_n = [0, \\infty)^n \\setminus (0, \\infty)^n \\subset \\mathbb{R}^n$ be the union of the coordinate hyperplanes in the non-negative orthant. We consider a smooth structure on $S_n$ defined by local extensions: a function $f: S_n \\to \\mathbb{R}$ is smooth if at every $x \\in S_n$ it every restriction to faces is a smooth function.\n\n1. The Topology.\nWe equip $S_n$ with an enlarged topology $\\tau^*$ rather than the subspace topology. A subbasis for $\\tau^*$ consists of the open sets of the individual $(n-1)$-dimensional faces $F_i = \\{x_i = 0\\} \\cap S_n$. Crucially, in this topology, the vertex $0 = (0, \\dots, 0)$ is an open set (the intersection of the closures of the faces in the Euclidean topology is no longer a limit point in the same sense).\n\n2. The Construction of $\\partial \\Delta^n$.\nConsider the boundary of the standard $n$-simplex $\\partial \\Delta^n \\subset \\mathbb{R}^{n+1}$. We define an atlas using $n+1$ vertex-centered charts $V_i = \\{ x \\in \\partial \\Delta^n \\mid x_i > 0 \\}$. The chart maps $\\psi_i: V_i \\to S_n$ are given by the projection $\\psi_i(x_0, \\dots, x_n) = (x_0, \\dots, \\hat{x}_i, \\dots, x_n)$.\n\n3. The Orientation Problem.\nOn each face $F_k$ of $S_n$, there is …",
+  "lean": "theorem main :\n    ∀ (n : ℕ),\n      (∃ e : vertexChart n ≃ₜ chartTarget n,\n        ∀ (y : vertexChart n) (i : Fin n), (e y).val i = y.val (some i)) ∧\n      (∀ (S : Set (Fin n → ℝ)), S ⊆ orthantBoundary n →\n        ∀ I : Set (Fin n), @IsClopen S (faceGenerated S) (zeroStratum S I)) ∧\n      (2 ≤ n → faceGenerated (chartTarget n) ≠ (inferInstance : TopologicalSpace (chartTarget n))) ∧\n      (∀ U : Set (simplexBoundary n), IsOpen U ↔ ∀ j, IsOpen (U ∩ chartDomain n j))",
+  "solution": {
+    "problem_id": "mo-509175",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218001",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:56:29.559422+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:50Z"
+}

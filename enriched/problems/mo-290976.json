@@ -1,0 +1,36 @@
+{
+  "id": "mo-290976",
+  "title": "Orbits of arithmetic subgroups intersection a compact set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290976",
+  "module": "OMAStatements.S_mo_290976",
+  "file": "statements/mo-290976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us suppose we have $G$ a connected reductive group over a number field $F$. Consider $G(\\mathbb{A})$ the group over the adeles and $G(\\mathbb{Q})$ embedded discretely. For $\\gamma \\in G(\\mathbb{Q})$ we denote by $\\mathcal{O}(\\gamma)$ the orbit $\\gamma$ under conjugation by elements of $G(\\mathbb{A})$. My question is the following. If $M$ is a compact subset of $G(\\mathbb{A})$, is it true that only finitely many $\\mathcal{O}(\\gamma)$ have the property that intersection with $M$ is nonempty?\n\nNote: I am interested in the finiteness of the number of orbits with such property, not the $\\gamma$'s.",
+  "lean": "theorem main :\n    {p : ℕ | p.Prime}.Infinite ∧\n    ∃ K : Set SL2, IsCompact K ∧\n      (∀ p : Primes, ∃ g ∈ K, IsConj (unipotent (p.val : Adeles)) g) ∧\n      ∀ p q : Primes, p ≠ q →\n        ¬ IsConj (unipotent (p.val : Adeles)) (unipotent (q.val : Adeles))",
+  "solution": {
+    "problem_id": "mo-290976",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218009",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:56:31.367137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:39Z"
+}

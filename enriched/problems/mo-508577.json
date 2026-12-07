@@ -1,0 +1,36 @@
+{
+  "id": "mo-508577",
+  "title": "Finite groups of Lie type, modular Lie algebras and root systems of positive characteristic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508577",
+  "module": "OMAStatements.S_mo_508577",
+  "file": "statements/mo-508577.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the sources I know, the basic theory of root systems is always developed over $\\mathbb{Z}$ or $\\mathbb{R}$. This is the case even when algebraic groups $G$ over fields $K$ of positive characteristic are being studied. (Take, for instance, the book by Testerman and Malle.) Then one can consider how a maximal torus $T$ acts on the Lie algebra $\\mathfrak{g}$ (by $\\textrm{Ad}$) but, if one tries to go all the way down to the action of the Cartan subalgebra $\\mathfrak{t}$ on $\\mathfrak{g}$ (by $\\textrm{ad}$), things start getting awkward. (The dual space $\\mathfrak{t}^*$ consists of linear homomorphisms from $\\mathfrak{t}$ to $K$, not to $\\mathbb{R}$ or $\\mathbb{Z}$.)\n\nWhat is the reason why people don't simply work with root systems over $K$ (where $K$ is of finite characteristic, or more particularly a finite field)? Is it that the inner product then cannot help being singular? If so, is that a deal-breaker? That is - does it mean one cannot define reflections and so forth? Or is there a different reason?\n\n(Assume the characteristic is odd, if it helps; even characteristic would be a particular pain for reflections.)\n\nIs there perhaps a theory of root systems in finite …",
+  "lean": "theorem main :\n    (∃ v : V, v ≠ 0 ∧ inPlane v ∧ ∀ w : V, inPlane w → dot v w = 0) ∧\n    (∀ i j : Fin 3, i ≠ j →\n      let a := root i j\n      inPlane a ∧ dot a a ≠ 0 ∧ reflect a a = -a ∧\n      (∀ v : V, inPlane v → inPlane (reflect a v)) ∧\n      (∀ v : V, reflect a (reflect a v) = v) ∧\n      (∀ v : V, dot v a = 0 → reflect a v = v) ∧\n      (∀ v : V, isRoot v → isRoot (reflect a v)))",
+  "solution": {
+    "problem_id": "mo-508577",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217998",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:56:29.368411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:19Z"
+}

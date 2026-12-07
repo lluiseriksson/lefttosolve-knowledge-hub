@@ -1,0 +1,37 @@
+{
+  "id": "mo-77949",
+  "title": "Unique structures in a class of connected directed hypergraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/77949",
+  "module": "OMAStatements.S_mo_77949",
+  "file": "statements/mo-77949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: The problem has been slightly revised, as I discovered that one of the questions I asked has an answer in the negative.\n\nI'm working in a setting involving constraints on a system described by a k-uniform hypergraph, where the constraints are satisfiable if there is an injective function mapping each edge to one of the vertices it touches. The ways that these constraints can be satisfied is limited when that mapping is bijective, which may be due to something like feedback-loops of dependencies which have fixed points.\n\nThis motivates the following problem, which I expect may have been considered before in different terms:\n\nDefinitions.\n\n• A k-map on a set V is just a function $F: V \\to \\mathscr P(V)$, mapping each v ∈ V to some set $F(v) \\subseteq V$ with cardinality k, such that $v \\notin F(v)$. The hypergraph of F is simply the hypergraph H with vertex-set V, and whose edges are all sets of the form $e_v = \\{v\\} \\cup F(v)$ for each v ∈ V.\n\n• We're interested not just in the hypergraph defined by F, but a sort of directed hypergraph: this is perhaps most easily defined using an incidence-matrix-cum-adjacency-matrix defined on $\\mathbb C^V$,\n$$ A_{u,v} = \\begin{cases} 1 & …",
+  "lean": "theorem main : ∀ {V : Type*} [Fintype V] {k : ℕ} (F : KMap V k),\n    ClosedReachable F (terminal F) ∧\n      ∀ S : Set V, ClosedReachable F S → terminal F ⊆ S",
+  "solution": {
+    "problem_id": "mo-77949",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217942",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:22.285384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:56Z"
+}

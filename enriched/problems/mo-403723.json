@@ -1,0 +1,37 @@
+{
+  "id": "mo-403723",
+  "title": "de Rham cohomology of a specific ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403723",
+  "module": "OMAStatements.S_mo_403723",
+  "file": "statements/mo-403723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm running into a certain algebraic de Rham cohomology computation I could use some help with. Specifically, what is the algebraic de Rham cohomology of:\n$$\n\\mathbb{C}[x_1,\\dots,x_n,y_1,\\dots,y_n,(r^2+1)^{-1},(r^2+2)^{-1},\\dots]\n$$\nwhere $r^2=x_1y_1+\\dots+x_ny_n$. In other words we are taking the polynomial algebra $k[x_1,\\dots,x_n,y_1,\\dots,y_n]$ and inverting all functions $(r^{2}+k)$ for $k\\in\\mathbb{Z}_{>0}$.\n\nAre there any known techniques/tricks for this? I'm hoping for my application that the cohomology is just the constant functions, so if you could at least explain why that is/isn't true I would be very thankful :)",
+  "lean": "theorem main : ∀ n : ℕ, ∃ v : A n, v * u n = 1 ∧\n    ExteriorAlgebra.ι (A n) (d n v) * ExteriorAlgebra.ι (A n) (d n (u n)) = 0 ∧\n    ∀ f : A n, d n f ≠ v • d n (u n)",
+  "solution": {
+    "problem_id": "mo-403723",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217997",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:56:29.417302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-461847",
+  "title": "Tannaka duality for Hopf algebroids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/461847",
+  "module": "OMAStatements.S_mo_461847",
+  "file": "statements/mo-461847.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461847.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setting. Let $k$ be a field, $A$ a finite-dimensional $k$-algebra, and $H$ a Hopf algebroid over $A$ with invertible antipode. Denote by $\\operatorname{mod}(H)$ the category of finite-dimensional left $H$-modules. It becomes a monoidal category by employing the $A$-coring structure of $H$. Note that with this monoidal structure $\\operatorname{mod}(H)$ carries a $\\ast$-autonomous structure with $\\operatorname{Hom}_k(A,k)$ the underlying $k$-vector space of the dualizing object. Let $\\operatorname{bimod}(A)$ be the category of $A$-bimodules whose underlying vector space is finite-dimensional.\n\nDenote by $U\\colon \\operatorname{mod}(H)\\rightarrow \\operatorname{bimod}(A)$ the forgetful functor. More generally, let $\\mathcal{C}$ be an abelian, $k$-linear, essentially small, $\\ast$-autonomous category and let $F:\\mathcal{C}\\rightarrow \\operatorname{bimod}(A)$ be a $k$-linear, exact, faithful functor endowed with a strong monoidal structure. Note that for any functor $G$ with target category $\\operatorname{bimod}(A)$ the endomomorphism algebra $\\operatorname{End}(G)$ is canonically an $A$-bimodule. The left $A$-action is induced by the morphism $$A\\rightarrow \\operatorname{End}(G); a …",
+  "lean": "theorem main :\n    ∃ B : Binary, ¬ ∃ (n : ℕ) (L R : Fin n → Unary),\n      ∀ V W, B.atPair V W =\n        ∑ i, TensorProduct.map ((L i).atObject V) ((R i).atObject W)",
+  "solution": {
+    "problem_id": "mo-461847",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217836",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:47:26.619929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:03:21Z"
+}

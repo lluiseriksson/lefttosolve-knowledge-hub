@@ -1,0 +1,37 @@
+{
+  "id": "mo-405919",
+  "title": "Non-linear, hyperbolic, 2nd order system of PDEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405919",
+  "module": "OMAStatements.S_mo_405919",
+  "file": "statements/mo-405919.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405919.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post.\n\nIn the context of two dimensional elasticity theory, when considering deformations of flat membranes into spherical caps, one encounters the following hyperbolic system\n\n\\begin{align}\n\\frac{\\partial}{\\partial y}\\left(\\frac{1}{\\beta}\\frac{\\partial\\alpha}{\\partial y}\\right)&=K\\:\\alpha\\beta\\\\\n\\frac{\\partial}{\\partial x}\\left(\\frac{1}{\\alpha}\\frac{\\partial\\beta}{\\partial x}\\right)&=-K\\:\\alpha\\beta,\n\\end{align}\n\nwith $K$ a fixed, real, positive constant. We typically set Goursat data along the axes consisting of $\\alpha(x,0)$ and $\\beta(0,y)$, so the first question is\n\nDoes there exist a unique solution? (At least on points sufficiently close to the initial lines)\n\n(moreover, there should be no reason to restrict $K$ to be a constant, but the same answer may apply if it's a smooth function.)\n\nSetting aside the initial conditions, is it possible to write down some analytic solutions with $\\alpha$ and $\\beta$ other than polynomials?",
+  "lean": "theorem main :\n    (∀ (K : Point → ℝ) (a b : ℝ → ℝ) (r : ℝ), 0 < r →\n      ContDiffOn ℝ ∞ K (square r) → (∀ z ∈ square r, 0 < K z) →\n      ContDiffOn ℝ ∞ a (axisInterval r) → ContDiffOn ℝ ∞ b (axisInterval r) →\n      (∀ t ∈ axisInterval r, 0 < a t ∧ 0 < b t) →\n      ∃ (h : ℝ) (α₁ β₁ α₂ β₂ : Point → ℝ), 0 < h ∧ h ≤ r ∧\n        HasSmoothGoursatSolution K a b h α₁ β₁ ∧\n        HasSmoothGoursatSolution K a b h α₂ β₂ ∧\n        ¬ ∃ t : ℝ, 0 < t ∧ t ≤ h ∧\n          Set.EqOn α₁ α₂ (square t) ∧ Set.EqOn β₁ β₂ (square t)) ∧\n    (∀ k : ℝ, 0 < k →\n      ∃ (h : ℝ) (α β : Point → ℝ), 0 < h ∧\n        SolvesOn (fun _ => k) α β (square h) ∧\n        AnalyticOnNhd ℝ α (square h) ∧ AnalyticOnNhd ℝ β (square h) ∧\n        NonPolynomialOn α (square h) ∧ NonPolynomialOn β (square h))",
+  "solution": {
+    "problem_id": "mo-405919",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217903",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:22.267088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:02:58Z"
+}
