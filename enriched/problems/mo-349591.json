@@ -1,0 +1,36 @@
+{
+  "id": "mo-349591",
+  "title": "What's the behavior of the laplacian of dbar operator w.r.t. a singular metric of a holomorphic line bundle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349591",
+  "module": "OMAStatements.S_mo_349591",
+  "file": "statements/mo-349591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What's the behavior of the laplacian of dbar operator w.r.t. a singular metric of a holomorphic line bundle or other holomorphic vector bundle over a complex manifold ?Do we have anything similar with that of the laplacian of dbar operator w.r.t. a smooth metric ? Such as the ellipticity of this operator etc. Do we still have the corresponding Hodge theorem about harmonic forms?",
+  "lean": "theorem main :\n    (∀ z ∈ regular, 0 < weight z) ∧ ContDiffOn ℝ ⊤ weight regular ∧\n    (∀ f g : ℂ → ℂ, IsTest f → IsTest g →\n      (∫ z : ℂ, (weight z : ℂ) * dbar f z * conj (g z)) =\n        ∫ z : ℂ, (weight z : ℂ) * f z * conj (weightedAdjoint g z)) ∧\n    (∀ f : ℂ → ℂ, ∀ z ∈ regular, DifferentiableAt ℝ (dbar f) z →\n      weightedLaplace f z = -dz (dbar f) z + z⁻¹ * dbar f z) ∧\n    ContDiff ℝ ⊤ (conj : ℂ → ℂ) ∧\n    (∀ z ∈ regular, weightedLaplace conj z = z⁻¹) ∧\n    ¬ ∃ F : ℂ → ℂ, ContinuousAt F 0 ∧\n        (∀ᶠ z in 𝓝[≠] (0 : ℂ), F z = weightedLaplace conj z)",
+  "solution": {
+    "problem_id": "mo-349591",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215975",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:53.760372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:06Z"
+}

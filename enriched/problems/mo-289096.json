@@ -1,0 +1,36 @@
+{
+  "id": "mo-289096",
+  "title": "Relative Lie algebra cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289096",
+  "module": "OMAStatements.S_mo_289096",
+  "file": "statements/mo-289096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Forgive me if this question is too elementary however, I haven't found an answer. If $\\mathfrak{g}$ is a Lie algebra one can define its Lie algebra cohomology: the definition is quite similar to the way in which de Rham cohomology is defined. For such theory we can consider coefficients in arbitrary $\\mathfrak{g}$-module$ M$. If $\\mathfrak{h} \\subset \\mathfrak{g}$ is a Lie subalgebra one can define the relative theory using subcomplex consisting from cochains $\\varphi$ satisfying $i_X \\varphi=0$ and $i_X d\\varphi =0$ for every $X \\in \\mathfrak{h}$. This indeed defines subcomplex and the cohomology of this complex is the relative cohomology of $\\mathfrak{g}$ (relative to $\\mathfrak{h}$). \n\n How one can define cohomology of Lie algebra $\\mathfrak{g}$ with respect to some group $H$? \n\nObviously I'm aware that $H$ must have something to do with $\\mathfrak{g}$. I found one definition but I'm not sure whether I should cite it here since I'm not sure whether it makes sense (if I should, let me know in the comments and I will edit my post). \n\nI would be very grateful if someone who is familiar with this topic could shed some light on it.\n\nEDIT: The only definition which I saw is the …",
+  "lean": "theorem main :\n    (∀ (L : Type) [LieRing L] [LieAlgebra ℝ L] (k : LieSubalgebra ℝ L)\n      (x y : L), k.toSubmodule.mkQ x = k.toSubmodule.mkQ y ↔ x - y ∈ k) ∧\n    (∃ (h : LieSubalgebra ℝ MatrixLie)\n      (ρ : h → MatrixLie ≃ₗ⁅ℝ⁆ MatrixLie)\n      (e : AddGroupLieAlgebra 𝓘(ℝ, h) h ≃ₗ⁅ℝ⁆ h),\n      FiniteDimensional ℝ h ∧\n      (∀ v, e v = NormedSpace.fromTangentSpace (𝕜 := ℝ) (0 : h) v) ∧\n      (∀ x, ρ 0 x = x) ∧ (∀ a b x, ρ (a + b) x = ρ a (ρ b x)) ∧\n      (∀ a (b : h), ρ a (b : MatrixLie) = (b : MatrixLie)) ∧\n      ContDiff ℝ ⊤ (fun p : h × MatrixLie => ρ p.1 p.2) ∧\n      (∀ (x : MatrixLie) (v : AddGroupLieAlgebra 𝓘(ℝ, h) h),\n        mfderiv 𝓘(ℝ, h) 𝓘(ℝ, MatrixLie) (fun a => ρ a x) 0 v =\n          ⁅(e v : MatrixLie), x⁆) ∧\n      ¬ IsTrans MatrixLie (fun x y : MatrixLie => ∃ a : h, ∃ z : MatrixLie,\n        x - y = ⁅(a : MatrixLie), z⁆))",
+  "solution": {
+    "problem_id": "mo-289096",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215904",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:37.350982+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:16:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-242401",
+  "title": "An inequality involving the Mahler measure and the discriminant of a polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242401",
+  "module": "OMAStatements.S_mo_242401",
+  "file": "statements/mo-242401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F(x,y) = a_0 \\prod_{i=1}^d(x-\\alpha_iy)$ be a binary form of degree $d \\geq 2$ and nonzero discriminant $D(F)$. Define the Mahler measure $M(F)$ of $F$ by\n\n$$M(F) = \\left|a_0\\right| \\prod\\limits_{i=1}^d\\max\\{1,|\\alpha_i|\\}.$$\n\nFurther, for any matrix\n\n$$A = \\left(\\begin{matrix}a & b\\\\c & d\\end{matrix}\\right),$$\n\nwhose entries are integers, define\n\n$$F_A(x,y) = F(ax + by, cx + dy)$$\n\nand let\n\n$$\nM_0(F) = \\inf\\limits_{A \\in \\operatorname{GL}_2(\\mathbb Z)}\\{M(F_A)\\}.\n$$\n\nIn [1], K. Mahler showed that\n\n$$|D(F)| \\leq d^dM_0(F)^{2d-2};$$\n\nin other words, he obtained an upper bound on $|D(F)|$ of the form $c_0(d)M_0(F)^{c_1(d)}$, where $c_0$ and $c_1$ are positive quantities which depend only on $d$. I wonder if a similar lower bound exists.\n\n[1] K. Mahler, An inequality for the discriminant of a polynomial, Michigan Math. J. 11, pp. 257 - 262, 1964.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 2 ≤ d →\n      ∃ c₀ c₁ : ℝ, 0 < c₀ ∧ 0 < c₁ ∧\n        ∀ (a₀ : ℂ) (α : Fin d → ℂ),\n          binaryFormDisc a₀ α ≠ 0 →\n            c₀ * infMahlerMeasure a₀ α ^ c₁ ≤ ‖binaryFormDisc a₀ α‖",
+  "solution": {
+    "problem_id": "mo-242401",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215959",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:57.057585+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:16:51Z"
+}

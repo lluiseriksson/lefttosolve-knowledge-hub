@@ -1,0 +1,37 @@
+{
+  "id": "mo-408354",
+  "title": "Cup product in modified (Tate) group hypercohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408354",
+  "module": "OMAStatements.S_mo_408354",
+  "file": "statements/mo-408354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group.\nLet\n$$ M^\\bullet=\\,(\\dots\\to M^{-1}\\to M^0\\to M^1\\to\\dots) $$\nbe a bounded complex of $G$-modules.\nOne can define Tate hypercohomology groups $H^n(G,M^\\bullet)$ for all $n\\in \\Bbb Z$.\n\nLet $C$ be a $G$-module and let $\\alpha\\in H^2(G,C)$ be a cohomology class.\nI wish to define a cup-product map\n$$H^n(G,M^\\bullet)\\to H^{n+2}(G, M^\\bullet\\otimes C),\\quad \\xi\\mapsto\\xi\\cup\\alpha,$$\nwhere\n$$ M^\\bullet\\otimes C=\\,(\\dots\\to M^{-1}\\otimes C\\to M^0\\otimes C\\to M^1\\otimes C\\to\\dots)$$\nand the tensor product is taken over $\\Bbb Z$.\nThis is known for Tate cohomology, but I need it for Tate hypercohomology.\n\nI am looking for a reference for the existence of such a cup-product map.\nHowever, if there is no such a reference, I would be happy to get a sketch of a construction.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G] (M : GComplex ℤ G),\n      Bounded M → ∀ (C : Rep ℤ G) (n : ℤ),\n      ∃ (hC : (coeffSeq C).ShortExact) (hQ : (coeffSeq (coindQuotient C)).ShortExact)\n        (hMC : (totalSequence M C).ShortExact)\n        (hMQ : (totalSequence M (coindQuotient C)).ShortExact),\n        Function.Surjective (coefficientClass hC hQ) ∧\n          ∃ cup : groupCohomology C 2 →+\n              (tateHyper M n ⟶ tateHyper (tensorTermwise M C) (n + 2)),\n            ∀ x, cup (coefficientClass hC hQ x) = cupFromLift M hMC hMQ n x",
+  "solution": {
+    "problem_id": "mo-408354",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215468",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:42:23.764894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:33Z"
+}

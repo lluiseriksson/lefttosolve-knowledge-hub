@@ -1,0 +1,37 @@
+{
+  "id": "mo-316740",
+  "title": "Is it true that all smooth group schemes can be deformed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316740",
+  "module": "OMAStatements.S_mo_316740",
+  "file": "statements/mo-316740.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider for instance the map $\\mathbb Z/p^2 \\to \\mathbb Z/p$ and suppose we are given a group smooth scheme $G$ over $\\mathbb Z/p$. Is it always possible to lift it to a smooth group scheme $G'$ over $\\mathbb Z/p^2$?\n\nI know this is true if $G$ is an Abelian variety and also if it is an affine group scheme. Can the general case be reduced to this using for instance, Chevalley's theorem?\n\nFor any smooth group scheme $G$, we know that there is an exact sequence:\n$$0 \\to H \\to G \\to A$$\nwith $H$ an affine group scheme and $A$ an Abelian variety and we can lift $H$ and $A$ but does this necessarily give us a lift of $G$?\n\n(I am interested in the general case of deformation over small extensions of Artin rings, not just the example of $\\mathbb Z/p^2 \\to \\mathbb Z/p$).",
+  "lean": "theorem main :\n    ∀ (R S : Type) [CommRing R] [IsLocalRing R] [IsArtinianRing R]\n      [CommRing S] [IsLocalRing S] [IsArtinianRing S]\n      (φ : R →+* S) [IsLocalHom φ],\n      IsSmallExtension φ →\n      ∀ (G : Scheme) (w : G ⟶ Spec (.of S)),\n        Smooth w →\n        ∀ (hG : GrpObj (Over.mk w)),\n          ∃ (G' : Scheme) (w' : G' ⟶ Spec (.of R))\n            (_ : Smooth w') (hG' : GrpObj (Over.mk w')),\n            IsGroupSchemeLift φ w hG w' hG'",
+  "solution": {
+    "problem_id": "mo-316740",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215938",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:57.247308+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:16:57Z"
+}

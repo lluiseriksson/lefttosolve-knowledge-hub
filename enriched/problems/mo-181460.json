@@ -1,0 +1,37 @@
+{
+  "id": "mo-181460",
+  "title": "Differentiability of Nemytskii operator on Sobolev space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/181460",
+  "module": "OMAStatements.S_mo_181460",
+  "file": "statements/mo-181460.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181460.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to consider hypothesis on $g$ such that the operator\n$$ H_0^1 (\\Omega) \\to L^2(\\Omega), \\qquad v \\mapsto g(v) $$\nis $\\mathcal C^1$. As additional hypothesis $\\Omega$ is bounded and $g(0) = 0$.\n\nI believe that $g \\in W^{2,\\infty} (\\mathbb R)$ is sufficient, but I am quite stuck on the proof.\n\nThanks in advance,\n\nD",
+  "lean": "theorem main : ∀ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin n))), IsOpen Ω →\n    Bornology.IsBounded Ω → ∀ g : ℝ → ℝ, g 0 = 0 → InW2Inf g →\n    ∀ V : Submodule ℝ (Lp ℝ 2 ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict Ω) ×\n        Lp (EuclideanSpace ℝ (Fin n)) 2\n          ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict Ω)),\n      V = (Submodule.span ℝ (testPairs Ω)).topologicalClosure →\n      ∀ N : V → Lp ℝ 2 ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict Ω),\n        (∀ v : V, (N v : EuclideanSpace ℝ (Fin n) → ℝ)\n          =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin n))).restrict Ω]\n            fun x => g ((v.1.1 : EuclideanSpace ℝ (Fin n) → ℝ) x)) →\n        ContDiff ℝ 1 N",
+  "solution": {
+    "problem_id": "mo-181460",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215928",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:05Z"
+}

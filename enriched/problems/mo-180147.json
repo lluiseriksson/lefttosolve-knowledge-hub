@@ -1,0 +1,36 @@
+{
+  "id": "mo-180147",
+  "title": "Covering points with a shortest lattice spiral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180147",
+  "module": "OMAStatements.S_mo_180147",
+  "file": "statements/mo-180147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a finite set of lattice points in $\\mathbb{Z}^2$.\nMy question is, roughly:\n\n Q. How can a shortest lattice spiral that passes through\n every point of $S$ be found?\n\nA lattice spiral (my terminology) is a\nsimple (non-self-intersecting) open curve\n\n• All of whose edges are parallel to the $x$- or $y$-axes, and all\nof whose vertices are lattice points.\n\n• Which makes only left (counterclockwise) turns, when directed.\n\n• Is not a \"double spiral\" in the sense that, if the edges lying\non the axis-parallel bounding box are removed, the remaining edges\nform a connected curve.\n\nThis 3rd condition may seem unnatural—and I am\nnot certain I've captured it correctly—but is intended to exclude\nthe right figure below:\n\nI believe I have proved that, for any $S$, there exists a lattice\nspiral covering $S$, i.e., every point of $S$ lies on\nthe spiral. The proof relies on nested bounding boxes:\nThe bounding box of $S$ includes some points $S_0$.\nThen the bounding box of $S \\setminus S_0$ includes points $S_1$.\nContinuing in this manner leads to nested bounding boxes.\nThen spirals can be connected from the innermost box outward.\n\nSometimes, a given $S$ leaves very little choice:\n\nBut in …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (p : ℕ → ℤ × ℤ),\n      (∀ i, i < n → AxisEdge (p i) (p (i + 1))) →\n      (∀ i, i + 1 < n →\n        heading (p (i + 1)) (p (i + 2)) = left (heading (p i) (p (i + 1)))) →\n      (∀ i j, i + 1 < j → j < n → Disjoint (edge p i) (edge p j)) →\n      ∀ i j, i < j → j + 2 < n → edgeLength p (i + 2) ≤ edgeLength p i →\n        edgeLength p (j + 2) < edgeLength p j",
+  "solution": {
+    "problem_id": "mo-180147",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215773",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:12.028509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:41Z"
+}

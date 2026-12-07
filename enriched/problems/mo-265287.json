@@ -1,0 +1,36 @@
+{
+  "id": "mo-265287",
+  "title": "Power Spectral Density from a wavelet transform?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265287",
+  "module": "OMAStatements.S_mo_265287",
+  "file": "statements/mo-265287.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there anyway to obtain the Fourier Power Spectral Density from a [wavelet transform][1] of a time series?\n\nI am particularly interested in this problem because I was wondering if there is any possibility to obtain the local Power Spectral Density from the wavelet transform. By local I mean to obtain the Power Spectral Density as a function of the time.\n\nIf I am not wrong, according to Torrence and Compo, the average of all the local wavelet spectra tends to approach the Fourier Spectrum of the time series.\nHowever, I tried some numerical tests for the signal:\n$$x(t)=cos(t*2 \\pi/10)+cos(t*2 \\pi/5) $$\nI performed the wavelet transform using different python packages (pywavelets and others) and also I wrote a code myself.\n\nWith all the different packages I get similar results; the main frequencies seems to be the same in the Fourier Spectrum and in the averaged wavelet spectrum, but the bandwidth of the two frequencies is much widther for the wavelets average spectrum.\n\nI computed the Wavelet Spectra by:\n\n$$ |W_x(s)|^2 $$\nwhere $s$ are the different scales.\n\nTo rephrase the question again, I would like to know if I can approximate the Fourier Spectra with the wavelet transform …",
+  "lean": "theorem main : ∀ (N : ℕ) [NeZero N], 2 ≤ N →\n    AdmissibleMother N ∧\n    (∀ scale : ℝ,\n      Function.Periodic (waveletPeriodicKernel (band (N := N) scale)) (N : ℝ) ∧\n      ∀ t : ℤ, waveletPeriodicKernel (band (N := N) scale) (t : ℝ) =\n        waveletKernel scale (t : ZMod N)) ∧\n    (∀ (x : ZMod N → ℂ) (scale : ℝ) (t : ZMod N),\n      waveletCoeff x scale t = ∑ j, x j * conj (waveletKernel scale (j - t))) ∧\n    (∀ (k : ZMod N), k ≠ 0 → ∀ q : ℤ,\n      (motherResponse N (scaleFor k * (q : ℝ)) = if q = k.valMinAbs then 1 else 0) ∧\n      |scaleFor k * (q : ℝ) - 1| ≠ (N : ℝ)⁻¹) ∧\n    (∀ (x : ZMod N → ℂ) (k : ZMod N), k ≠ 0 →\n      fourierPower x k = (N : ℝ)^2 * averagePower x (scaleFor k)) ∧\n    (∀ x : ZMod N → ℂ,\n      fourierPower x 0 = (N : ℝ)^2 * Complex.normSq ((N : ℂ)⁻¹ * ∑ t, x t)) ∧\n    (∃ x y : ZMod N → ℂ, (∀ t, conj (x t) = x t ∧ conj (y t) = y t) ∧\n      (∀ a : ℝ, averagePower x a = averagePower y a) ∧\n      fourierPower x 0 ≠ fourierPower y 0)",
+  "solution": {
+    "problem_id": "mo-265287",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215903",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.842949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:16Z"
+}

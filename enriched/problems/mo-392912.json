@@ -1,0 +1,37 @@
+{
+  "id": "mo-392912",
+  "title": "A result of the covering number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392912",
+  "module": "OMAStatements.S_mo_392912",
+  "file": "statements/mo-392912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathcal{F} = \\{f_x : x \\in \\mathbb{R}^d \\}$ and each $f_x$ shares the same law $P$. If $\\mathcal{F}$ is a class of uniformly bounded functions satisfying $L_r$-continuity, i.e. $\\forall f \\in \\mathcal{F}$, we have\n\n• $\\| f\\|_{\\infty} : = \\max_{x \\in \\mathbb{R}^d} |f(x)| < \\infty$.\n\n• $\\mathrm{E} \\sup_{|x - y| \\leq \\delta} |f_x - f_y|^r \\leq \\delta^{v}$,\n\nthen the article said the covering number of $\\mathcal{F}$ satisfies\n$$N \\big(\\epsilon, \\mathcal{F}, L_r(P) \\big) \\leq C \\left( \\frac{1}{\\epsilon} \\right)^{\\frac{d}{v}}$$\nfor some positive constant $C >0$.\n\nI am extremely confused about this result.\n\nCould anyone help me? Thanks in advance.",
+  "lean": "theorem main :\n    ∃ (f : ℝ → Sample → ℝ) (F : ℝ → Lp ℝ 2 probability),\n      (∀ x, Continuous (f x)) ∧\n      (∀ x w, |f x w| ≤ 1) ∧\n      (∀ x, Measure.map (f x) probability = Measure.map (f 0) probability) ∧\n      (∀ x, (F x : Sample → ℝ) =ᵐ[probability] f x) ∧\n      (∀ δ ≥ 0, Measurable (modulus f δ) ∧\n        (∫⁻ w, modulus f δ w ∂probability) ≤ ENNReal.ofReal (δ ^ 2)) ∧\n      (∀ ε : ℝ≥0, ε ≤ 1 / 4 → Metric.externalCoveringNumber ε (range F) = ⊤)",
+  "solution": {
+    "problem_id": "mo-392912",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215781",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:08.366316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:46Z"
+}

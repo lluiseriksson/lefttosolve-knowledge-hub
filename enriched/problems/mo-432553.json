@@ -1,0 +1,36 @@
+{
+  "id": "mo-432553",
+  "title": "Kolmogorov $\\epsilon$-entropy, $n$-width, and $\\epsilon$-capacity and applications",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432553",
+  "module": "OMAStatements.S_mo_432553",
+  "file": "statements/mo-432553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the relationship between Kolmogorov $\\epsilon$-entropy, Kolmogorov $n$-width, and Kolmogorov $\\epsilon$-capacity of a set $M$ in a metric space $X$? (The $\\epsilon$-capacity here is the largest number of points in $M$ whose distance from each other is $\\geq \\varepsilon$).\n\n• Are they are equivalent? If yes, in which sense (i.e. which bounds occur between these three quantities)?\n\n• Let us suppose that we have a continuous semigroup $(S_t)_{t\\ge 0}$ acting on a Banach space $X$ (say, $X=L^p(\\mathbb R)$) that gives solutions to a certain PDE. Suppose that we have a bound from above and from below of one of these quantities (say, the $\\epsilon$-entropy) of $S_T(C)$ where $C$ is some subset of $X$ and for any $T>0$. Can we use this information to say anything about the convergence properties of a numerical approximation of the PDE?",
+  "lean": "theorem main :\n    Function.Injective profile ∧\n    Continuous (fun q : ℝ × State => flow q.1 q.2) ∧\n    (∀ u, flow 0 u = u) ∧\n    (∀ t s u, flow (t + s) u = flow t (flow s u)) ∧\n    (∀ t u x, profile (flow t u) x = profile u (x + t)) ∧\n    (∀ t u x,\n      HasDerivAt (fun s => profile (flow s u) x) (profile (spatial (flow t u)) x) t ∧\n      HasDerivAt (profile (flow t u)) (profile (spatial (flow t u)) x) x) ∧\n    (∀ t ε, 0 < ε → ∃ centers, Covers t ε centers) ∧\n    (∀ t ε, ε < 1 / 2 → ∀ centers, Covers t ε centers → 2 ≤ centers.card) ∧\n    (∀ h u k, taylorApprox h u (k + 1) = taylorStep h (taylorApprox h u k)) ∧\n    (∀ h u, twoStepApprox h u 0 = u ∧ twoStepApprox h u 1 = flow h u) ∧\n    (∀ h u k, twoStepApprox h u (k + 2) =\n      twoStep h (twoStepApprox h u k) (twoStepApprox h u (k + 1))) ∧\n    (∀ h u k, taylorApprox h u (k + 2) -\n      twoStep h (taylorApprox h u k) (taylorApprox h u (k + 1)) =\n        (3 * h ^ 2 * u.2.2, 0, 0)) ∧\n    (∀ n : ℕ, 5 ≤ n →\n      taylorApprox (1 / (n : ℝ)) (0, 0, 1) n = flow 1 (0, 0, 1) ∧\n      1 ≤ dist (twoStepApprox (1 / (n : ℝ)) (0, 0, 1) n) (flow 1 (0, 0, 1))) ∧\n    Filter.Tendsto (fun n : ℕ => 1 / (n : ℝ)) Filter.atTop (nhds (0 : ℝ)) ∧\n    ¬ Filter.Tendsto (fun n : ℕ => twoStepApprox (1 / (n : ℝ)) (0, 0, 1) n)\n      Filter.atTop (nhds (flow 1 (0, 0, 1)))",
+  "solution": {
+    "problem_id": "mo-432553",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215776",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:07.705018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:47Z"
+}

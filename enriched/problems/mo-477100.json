@@ -1,0 +1,36 @@
+{
+  "id": "mo-477100",
+  "title": "Green function of an elliptic operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477100",
+  "module": "OMAStatements.S_mo_477100",
+  "file": "statements/mo-477100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be an elliptic operator on $\\Bbb C$ with\n$$\\DeclareMathOperator{\\Img}{Im}\nL^{-1}f(z)=\\int_{\\Bbb {C}}K_1(|z-w|^2)f(w) e^{i\\cdot\\Img\\langle z,\\overline{w}\\rangle} \\, dw\n$$ where $K_1$ is the modified Bessel function.\nI want to define the kernel Poisson to the Dirichlet problem $Lu=0 $ on the unit Ball $B$ of $\\Bbb C$ with $u=f$ on the sphere $S$.\nHow can I do that?\nThank you in advance.",
+  "lean": "theorem main :\n    (∀ z : ℂ, ∀ f : ℂ → ℂ, ContinuousAt f z → f z ≠ 0 →\n      ¬ Integrable (fun w => kernel z w * f w) volume) ∧\n    (∃ f : ℂ → ℂ, ContDiff ℝ ∞ f ∧ HasCompactSupport f ∧\n      Function.support f ⊆ Metric.ball 0 1 ∧\n      (∀ z : ℂ, ‖z‖ ≤ 1 / 2 → f z = 1) ∧\n      ∀ z : ℂ, ‖z‖ ≤ 1 / 2 → ¬ Integrable (fun w => kernel z w * f w) volume)",
+  "solution": {
+    "problem_id": "mo-477100",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215777",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:09.143927+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:16:46Z"
+}

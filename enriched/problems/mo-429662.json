@@ -1,0 +1,37 @@
+{
+  "id": "mo-429662",
+  "title": "Order type of monotone functions on $\\Bbb N$ up to affine conjugation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429662",
+  "module": "OMAStatements.S_mo_429662",
+  "file": "statements/mo-429662.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429662.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's introduce order on non-strictly monotone functions $\\Bbb N \\to \\Bbb N$ such that $f \\leq g$ if $f(n) \\leq Cg(Cn + C) + C$ and, of course, identify such $f, g$ if $f \\leq g \\leq f$. (Note absence of linear term in this definition which is usually present in geometric group theory texts; we just conjugate by affine maps of domain and target.)\n\n• Can we somehow describe the order type of $\\{f: f \\leq 2^n\\}$? (i. e. things that look like growth functions of discrete metric spaces with somewhat bounded geometry) Does its sup-min lattice admit a homomorphism to some not too big totally ordered set? (I'd like to imagine this lattice as a graph with nondiscrete vertex set lying on a \"big plane\" with horisontal sections consisiting of antichans and vertical direction representing essential growth hierarchy; maybe/probably this intuition is terminally unusable)\n\n• Let's recall that functions greater than $2^n$ exist, but forget something else. What about class of functions realised by Dehn functions? Dehn functions of f. p. groups? Cheeger functions of quasihomogeneous discrete metric space?\n\n• Can we find the \"finest\" (or, better, \"fine enough and naturally describable in …",
+  "lean": "theorem main :\n    OrderDescription ∧ ChainDescription ∧ DehnDescription ∧ CheegerDescription ∧ FiniteDescription",
+  "solution": {
+    "problem_id": "mo-429662",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215848",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:41.314114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:16:56Z"
+}

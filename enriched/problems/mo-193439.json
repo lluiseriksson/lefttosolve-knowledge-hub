@@ -1,0 +1,36 @@
+{
+  "id": "mo-193439",
+  "title": "convolution integral involving modified Bessel functions of the first kind",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/193439",
+  "module": "OMAStatements.S_mo_193439",
+  "file": "statements/mo-193439.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-193439.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm stuck with this convolution integral ($z \\geq 0$)... \n\\begin{equation}\nf_{Z}(z)=\\int^{\\infty}_{-\\infty}f_{1}(x)f_{2}(z-x)dx = \\mbox{ } ???\n\\end{equation}\nwhich represents the pdf of the sum $Z = X_1 + X_2$ of two random variables $X_1$ and $X_2$. Each $X_1$ and $X_2$ belongs to the same family (each of them is proportional to a non-central $\\chi^2$ variable):\n\\begin{equation}\n\\begin{aligned}\nf_{1}(x) &= \\alpha_1 e^{-\\beta_1 x} (\\gamma_1 x)^{\\frac{1}{2} \\nu} I_{\\nu}(\\delta_1 \\sqrt{x}) \\times \\mathcal{I}_{(0,\\infty)}(x)\\\\\nf_{2}(x) &= \\alpha_2 e^{-\\beta_2 x} (\\gamma_2 x)^{\\frac{1}{2} \\mu} I_{\\mu}(\\delta_2 \\sqrt{x}) \\times \\mathcal{I}_{(0,\\infty)}(x)\n\\end{aligned}\n\\end{equation}\nwhere $\\mathcal{I}_{(0,\\infty)}(\\cdot)$ is the indicator function of the positive real axis and $I_{\\nu}(\\cdot)$ and $I_{\\mu}(\\cdot)$ are modified Bessel functions of the first kind of orders $\\nu \\geq 0$ and $\\mu \\geq 0$, respectively. Moreover, coefficients are all nonnegative: $\\alpha_i \\geq 0, \\beta_i \\geq 0, \\gamma_i \\geq 0, \\delta_i \\geq 0$. \n\nMy questions:\n\n1) can anybody provide a closed-form expression for the integral? Off course I know I can easily use Fourier, but I'm really wondering whether …",
+  "lean": "theorem main :\n    ∃ p₁ p₂ : Parameters,\n      p₁.Admissible ∧ p₂.Admissible ∧\n      (∫ x : ℝ, p₁.density x) = 1 ∧ (∫ x : ℝ, p₂.density x) = 1 ∧\n      ¬ ∃ p : Parameters, p.Admissible ∧ ∀ z : ℝ, 0 < z →\n        (∫ x : ℝ, p₁.density x * p₂.density (z - x)) = p.density z",
+  "solution": {
+    "problem_id": "mo-193439",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215955",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:57.093834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:49Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-499072",
+  "title": "Do isomorphic formal group laws over $\\mathbf{F}_p$ have the same Frobenius characteristic polynomial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499072",
+  "module": "OMAStatements.S_mo_499072",
+  "file": "statements/mo-499072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F(X,Y)$ and $G(X,Y)$ be formal group laws over $\\mathbf{F}_p$ of finite height.\nHill proved (in this paper, Theorem E') that if $F$ and $G$ have the same characteristic polynomial of Frobenius, then they are isomorphic as formal groups over $\\mathbf{F}_p$. Two questions about this:\n\n• Is the converse true?\nNamely: if $F$ and $G$ are isomorphic as formal groups over $\\mathbf{F}_p$, must they have the same characteristic polynomial of Frobenius?\n\n• What about higher-dimensional formal groups?\nIf $F$ and $G$ are $n$-parameter formal group laws over $\\mathbf{F}_p$, is it true that\n$$F \\cong G \\iff P_F(T) = P_G(T),$$\n\nwhere $P_F(T)$ is the characteristic polynomial of Frobenius of $F$?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime],\n      (∀ (n : ℕ) (F F' : Matrix (Fin n) (Fin n) ℤ_[p])\n          (U : (Matrix (Fin n) (Fin n) ℤ_[p])ˣ),\n        (U : Matrix (Fin n) (Fin n) ℤ_[p]) * F = F' * (U : Matrix (Fin n) (Fin n) ℤ_[p]) →\n        F.charpoly = F'.charpoly) ∧\n      (let A : Matrix (Fin 2) (Fin 2) ℤ_[p] := !![0, (p : ℤ_[p]); 1, 0]\n       let F₀ : Matrix Index Index ℤ_[p] := Matrix.fromBlocks A 0 0 A\n       let F₁ : Matrix Index Index ℤ_[p] := Matrix.fromBlocks A 1 0 A\n       let V₁ : Matrix Index Index ℤ_[p] := Matrix.fromBlocks A (-1) 0 A\n       IsDieudonnePair F₀ F₀ ∧ IsDieudonnePair F₁ V₁ ∧\n       F₀.charpoly = F₁.charpoly ∧\n       ¬ ∃ U : (Matrix Index Index ℤ_[p])ˣ,\n          (U : Matrix Index Index ℤ_[p]) * F₀ = F₁ * (U : Matrix Index Index ℤ_[p]))",
+  "solution": {
+    "problem_id": "mo-499072",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215559",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:46:08.931846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:16:49Z"
+}

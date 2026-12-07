@@ -1,0 +1,36 @@
+{
+  "id": "mo-218326",
+  "title": "Upper bound on largest singular value of a heavy tailed random matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218326",
+  "module": "OMAStatements.S_mo_218326",
+  "file": "statements/mo-218326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a $k\\times n, k<n-1$ random matrix with entries drawn i.i.d. from a standard Gaussian, and $B$ a $k\\times m$ random matrix with entries drawn i.i.d from a standard Gaussian, and independently of the entries of $A$. \n\nIs there any upper bound known about the largest singular value of this matrix: $(BB^T)^{-1/2}A$?",
+  "lean": "theorem main :\n    (∀ (k n m : ℕ) (s t : ℝ), 0 < k → k ≤ n → 0 < s → 0 < t →\n      Real.sqrt k + s < Real.sqrt m →\n      let C := (Real.sqrt n + Real.sqrt k + t) / (Real.sqrt m - Real.sqrt k - s)\n      1 - Real.exp (-(s ^ 2) / 2) - Real.exp (-(t ^ 2) / 2) ≤ probabilityGood k n m C) ∧\n    (∀ (k n m : ℕ) (s t : ℝ), 0 < k → k ≤ n → k ≤ m → 0 < s → 0 < t →\n      let C := (Real.sqrt n + Real.sqrt k + t) / s\n      1 - (k : ℝ) * Real.sqrt k * s - Real.exp (-(t ^ 2) / 2) ≤ probabilityGood k n m C)",
+  "solution": {
+    "problem_id": "mo-218326",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215883",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.626438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:18Z"
+}

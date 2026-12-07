@@ -1,0 +1,37 @@
+{
+  "id": "mo-314767",
+  "title": "What are the moments of Kolmogorov Complexity for a Random Variable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314767",
+  "module": "OMAStatements.S_mo_314767",
+  "file": "statements/mo-314767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a random variable $X$ distributed under some computable distribution $P$ we have,\n\n$$0 \\le E[K(X)] - H(P) \\le K(P)$$\n\nWhere $H(P)$ is the entropy of $P$. I tried using Hoeffding concentration bounds, but they aren't very helpful here. Are there similar bounds for $E[(K(X)-H(P))^2]$? In general, is there any way to get information about the distribution shape of $K(X)$ or is that uncomputable?",
+  "lean": "theorem main :\n    (∃ U : List Bool →. List Bool, Optimal U) ∧\n    ∀ U : List Bool →. List Bool, Optimal U →\n      (∀ n k : ℕ, (law n).toOuterMeasure {x | complexity U x ≤ k} =\n        (↑(cdfCount U n k) : ENNReal) / ↑(n + 2)) ∧\n      ¬ Computable (fun a : ℕ × ℕ => cdfCount U a.1 a.2)",
+  "solution": {
+    "problem_id": "mo-314767",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215892",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:38.22335+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:11Z"
+}

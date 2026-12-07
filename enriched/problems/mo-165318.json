@@ -1,0 +1,37 @@
+{
+  "id": "mo-165318",
+  "title": "Showing a normal-derivative operator is a (sort of) contraction (related to Crandall-Liggett and PDEs)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/165318",
+  "module": "OMAStatements.S_mo_165318",
+  "file": "statements/mo-165318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $\\mathbb{E}(g)$ the solution of the PDE\n$$\\Delta v(x,y) = 0 \\quad\\text{in $\\Omega$}$$\n$$v(x,0) = g(x) \\quad\\text{on $\\partial\\Omega$}.$$\nLet $X=L^1(\\partial\\Omega)$. Let $h(t)$ be a differentiable function and define $A(t)\\colon D(A) \\subset X \\to X$ by\n$$ A(t;v) = -\\text{trace}\\left(\\frac{\\partial \\mathbb{E}(v^m)}{\\partial y}\\right)h(t),$$\n$$D(A(t)) = D(A)= \\{v \\in L^\\infty(\\partial\\Omega) \\mid A(v) \\in L^1(\\partial\\Omega), |{v}|_{L^\\infty(\\partial\\Omega)} \\leq |{f}|_{L^\\infty(\\partial\\Omega)}\\}.$$\n\nIt follows that $A(t)$ is accretive, that is, that $J_\\lambda(A(t)) := (I+\\lambda A(t))^{-1}$ is a contraction: \n$$|{J_{\\lambda}(A) g_1-J_{\\lambda}(A) g_2}|_{L^1(\\partial\\Omega)} \\leq |{ g_1 - g_2}|_{L^1(\\partial\\Omega)}.$$\n\n I want to show that there exists a continuous $F\\colon [0,T] \\to X$ and a monotone increasing function $L\\colon [0,\\infty) \\to [0,\\infty)$ such that\n $$ |{J_\\lambda(A(t)) g - J_\\lambda(A(s)) g}|_{X} \\leq \\lambda |{F(t) - F(s)}|_{X}L(|{ g}|_{X})\\tag{1}$$\n for $0 < \\lambda$, $ \\leq t, s \\leq T$ and $ g \\in \\overline{D(A)}$. \n\nThe following is my attempt:\n\nLet $u_t = J_{\\lambda}(A(t)) g$ and $u_s$ similarly. So with $w=u^m$, \n$$\\Delta_\\Omega w_t = …",
+  "lean": "theorem main :\n    (∀ (u d e : ℝ → ℝ) (U V : ℂ → ℝ),\n      SquareExtension u U d → SquareExtension u V e → d = e) ∧\n    (∀ τ > 0, ∀ g u v : ℝ → ℝ, IsResolvent τ g u → IsResolvent τ g v → u = v) ∧\n    (¬ ∃ M : ℝ, 0 ≤ M ∧ ∃ L : ℝ → ℝ, Monotone L ∧\n      (∀ r ≥ 0, 0 ≤ L r) ∧ ∀ τ > 0, ∀ g u v : ℝ → ℝ, Admissible g →\n        IsResolvent τ g u → IsResolvent (4 * τ) g v →\n          boundaryNorm (fun θ => u θ - v θ) ≤ τ * M * L (boundaryNorm g))",
+  "solution": {
+    "problem_id": "mo-165318",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215952",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:55.612876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:03Z"
+}

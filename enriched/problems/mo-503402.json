@@ -1,0 +1,37 @@
+{
+  "id": "mo-503402",
+  "title": "Is the category of chain complexes over a (varying) groupoid cartesian closed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/503402",
+  "module": "OMAStatements.S_mo_503402",
+  "file": "statements/mo-503402.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503402.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $\\mathrm{Ch}(\\mathbb{Z})$ the category of chain complexes of abelian groups (for my purposes I am considering nonnegatively graded chain complexes, but that shouldn't matter for this question). Given a groupoid $G$, we can consider the category of chain complexes over $G$, $\\mathrm{Chn}_G$. The objects are functors $G \\to \\mathrm{Ch}(\\mathbb{Z})$, and the morphisms are natural transformations. These are really just the groupoidal version of \"$G$-equivariant chain complexes;\" in particular if $G$ has one object, then a chain complex over $G$ is the same thing as an ordinary chain complex with an action by the unique automorphism group of $G$.\n\nFor a morphism $f: G \\to H$ of groupoids and chain complex $A_\\bullet$ over $H$, we get an induced (pullback) chain complex $f^*A_\\bullet$. Using this, we can define a category $\\mathrm{Chn}$ in which:\n\n• An object is a pair $(G, A_\\bullet)$, where $G$ is a groupoid and $A_\\bullet$ is a chain complex over $G$.\n\n• A morphism $(G, A_\\bullet) \\to (H, B_\\bullet)$ is a pair $(f, \\alpha)$ where $f: G \\to H$ is a morphism of groupoids and $\\alpha: A_\\bullet \\to f^*B_\\bullet$ is a morphism of chain complexes over $G$.\n\nMore succinctly, …",
+  "lean": "theorem main : IsCartesianClosed Chn",
+  "solution": {
+    "problem_id": "mo-503402",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215872",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:38.493045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:39Z"
+}

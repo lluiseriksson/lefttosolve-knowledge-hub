@@ -1,0 +1,37 @@
+{
+  "id": "mo-507151",
+  "title": "Toroidal Elton–Odell and the “rephasing trap” in the Ramsey reduction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507151",
+  "module": "OMAStatements.S_mo_507151",
+  "file": "statements/mo-507151.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507151.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an infinite-dimensional complex Banach space and write\n$$\nd_{\\mathbb T}(x,y):=\\inf_{|\\theta|=1}\\|x-\\theta y\\|,\\qquad x,y\\in S_X.\n$$\nIt is still open whether the “toroidal” Elton–Odell holds in infinite dimensional normed spaces, that, is, whether there exists $\\varepsilon>0$ and a sequence $(x_n)\\subset S_X$ such that\n$$\n\\|x_n-\\theta x_m\\|\\ge 1+\\varepsilon\\qquad(\\forall n\\ne m,\\ \\forall \\theta\\in\\mathbb T),\n$$\nequivalently $d_{\\mathbb T}(x_n,x_m)\\ge 1+\\varepsilon$ for all $n\\ne m$.\n\nThe symmetric analogue is known as proved by Russo: there is $\\varepsilon>0$ and $(x_n)\\subset S_X$ with\n$$\n\\|x_n\\pm x_m\\|\\ge 1+\\varepsilon\\qquad(\\forall n\\ne m).\n$$\nA natural attempt to upgrade this to toroidal separation is to discretise $\\mathbb T$ by $F_M={\\omega^k:0\\le k<M}$, $\\omega=e^{2\\pi i/M}$, and apply Ramsey theory to the “best discrete phase” between pairs.\n\nConcretely: fix $M\\ge 2$ and, for each $n<m$, choose $k(n,m)\\in{0,\\dots,M-1}$ such that\n$$\n\\|x_n-\\omega^{k(n,m)}x_m\\|=\\min_{0\\le j<M}\\|x_n-\\omega^j x_m\\|.\n$$\nOne can apply a cocycle-Ramsey normal form to the labelling $\\ell(n,m)=\\omega^{k(n,m)}$ and obtain an infinite $I\\subset\\mathbb N$, a constant $d\\in F_M$, and vertex …",
+  "lean": "theorem main : ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E],\n    ¬ FiniteDimensional ℂ E → ∀ (ε : ℝ), 0 < ε → ∀ (x : ℕ → E),\n    (∀ n, ‖x n‖ = 1) →\n    (∀ n m, n ≠ m → 1 + ε ≤ ‖x n - x m‖ ∧ 1 + ε ≤ ‖x n + x m‖) →\n    ∀ (M : ℕ), 2 ≤ M → ∀ (k : ℕ → ℕ → Fin M),\n    (∀ n m, n < m → ∀ j : Fin M,\n      ‖x n - phase M (k n m) • x m‖ ≤ ‖x n - phase M j • x m‖) →\n    ∃ I : Set ℕ, I.Infinite ∧ ∃ (d : Fin M) (α : ℕ → Fin M),\n      (∀ n ∈ I, ∀ m ∈ I, n < m →\n        phase M (k n m) = phase M d * (phase M (α n))⁻¹ * phase M (α m)) ∧\n      (∀ n ∈ I, ∀ m ∈ I, n ≠ m →\n        (phase M (α n))⁻¹ * phase M (α m) ∈ ({1, -1} : Set ℂ) ∧\n        1 + ε ≤ ‖phase M (α n) • x n - phase M (α m) • x m‖ ∧\n        1 + ε ≤ ‖phase M (α n) • x n + phase M (α m) • x m‖)",
+  "solution": {
+    "problem_id": "mo-507151",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "DeepSeek V4.1 Flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215711",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:53:45.170981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:32Z"
+}

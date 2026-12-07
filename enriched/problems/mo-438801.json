@@ -1,0 +1,36 @@
+{
+  "id": "mo-438801",
+  "title": "Weighted Poincare inequality for $p$ harmonic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438801",
+  "module": "OMAStatements.S_mo_438801",
+  "file": "statements/mo-438801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $u$ is $p$-harmonic, i.e., it solve $-\\operatorname{div} |\\nabla u|^{p-2} \\,\\nabla u = 0$ where $1<p<\\infty$. Then is the following inequality true?\n$$ \n\\int_{S_1} (u-k)^2|\\nabla u|^{p-2} \\,d\\sigma \\leq C \\int_{S_1} |u_T|^2|\\nabla u|^{p-2} \\,d\\sigma\n$$\nwhere $S_1$ is the unit sphere in $\\mathbb{R}^n$, $n$ is the dimension, $k = \\frac{1}{|S_1|} \\int_{S_1} u\\, d\\sigma$, $d\\sigma$ is the surface measure on the sphere and $u_T$ denotes the tangential derivative of $u$.\n\nI suspect this is true and that $C \\leq \\frac{1}{n-1}$.",
+  "lean": "theorem main : ∃ C : ℝ, 0 ≤ C ∧\n    ∀ u : Field, isPHarmonicNearDisk u → weightedDeviation u ≤ C * weightedEnergy u",
+  "solution": {
+    "problem_id": "mo-438801",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215821",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:40.581121+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:23Z"
+}

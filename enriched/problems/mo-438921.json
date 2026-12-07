@@ -1,0 +1,37 @@
+{
+  "id": "mo-438921",
+  "title": "When does a local Cohen–Macaulay ring admit a non-zero finitely generated maximal Cohen–Macaulay module of finite injective dimension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438921",
+  "module": "OMAStatements.S_mo_438921",
+  "file": "statements/mo-438921.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R,\\mathfrak m)$ be a local Cohen–Macaulay ring. Then, it is well- nown that there exists a non-zero finitely generated $R$-module of finite injective dimension; for instance $\\operatorname{Hom}_R\\left( \\dfrac{R}{(x_1,\\dotsc,x_d)R}, E_R(R/\\mathfrak m)\\right)$, where $x_1,\\dotsc,x_d$ is a full system of parameters for $R$, and $E_R(-)$ denotes injective hull.\n\nMy question: Must $R$ also admit a non-zero finitely generated maximal Cohen–Macaulay module of finite injective dimension?\n\nThe answer is yes if $R$ is complete as then $R$ admits a dualizing module. But what happens otherwise?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R],\n      IsCohenMacaulayLocal R →\n        Nonempty (FiniteInjDimMCM R)",
+  "solution": {
+    "problem_id": "mo-438921",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215934",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:57.17058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:16:59Z"
+}

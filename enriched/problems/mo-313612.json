@@ -1,0 +1,36 @@
+{
+  "id": "mo-313612",
+  "title": "Shifted schur function and holonomic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/313612",
+  "module": "OMAStatements.S_mo_313612",
+  "file": "statements/mo-313612.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Now let us denote by $\\Lambda^{*}(n)$ the algebra of polynomials in $x_{1},\\ldots,x_{n}$ that become symmetric in new variables\n $$ x_{i}'=x_{i}-i+c, \\ i \\in 1,\\ldots,n.$$\n Here c is a arbitrary fixed number; note that the definition does not depend on it's choice. We call such polynomials shifted symmetric. The algebra \n $\\Lambda^{*}(n)$ is filtered by degree of polynomials, and the specialization $x_{n+1}=0$ is a morphisms of filtered algebras\n $$\\Lambda^{*}(n+1)\\rightarrow \\Lambda^{*}(n)$$\n\nLet $$\\Lambda^{*} = \\lim_{\\rightarrow}\\Lambda^{*}(n), n\\rightarrow \\infty $$\nbe the projective limit in the category of filtered algebras, taken with respect to morpshims. We call $\\Lambda^{*}$ the algebra \nof shifted algebra of shifted symmetric functions. \n\nThe most important example of shifted symmetric function is shifted schur \nfunction \n$$s_{\\mu}^{*}(x_1,\\ldots,x_n)=\\frac{det\\Big((x_i+n-i|\\mu_j+n-j)\\Big)}{det\\Big((x_i+n-i|n-j)\\Big)} $$\n\nLet $s_{\\mu}$ denote schur function. Then we have the following generating function \n$$ \\sum_{n\\geq 0}s_{(n)}(q_1,q_2,\\ldots,q_r)x^n$$ in holonomic function in $x$. \nwhere $r$ is fixed and all other $\\{q_{s}=0|s>r\\}$. There is an explicit expression in …",
+  "lean": "theorem main :\n    ∃ (r : ℕ) (q : Fin r → ℚ), ¬ ComplexDFinite (complexSpecializedSeries r q)",
+  "solution": {
+    "problem_id": "mo-313612",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215961",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:56.673262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:01Z"
+}

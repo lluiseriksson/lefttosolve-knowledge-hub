@@ -1,0 +1,36 @@
+{
+  "id": "mo-334159",
+  "title": "Magnitude and distribution of largest prime factor?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334159",
+  "module": "OMAStatements.S_mo_334159",
+  "file": "statements/mo-334159.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Erdos-Kac law state a typical number of magnitude $n$ has $\\log\\log n$ prime factors.\n\n• What is magnitude and distribution of largest prime factor of typical magnitude $n$ natural number?\n\n• What is magnitude and distribution of largest and second largest prime factor of typical magnitude $n$ natural number given than there is a prime factor $p|n$ of size $n^{0.25\\pm\\epsilon}$?\n\nAssume $\\epsilon\\in(0,0.25)$ is fixed.\n\nI am also interested in 1. and 2. for square-free scenario.",
+  "lean": "theorem main : ∀ ε s t : ℝ, 0 < ε → ε < 1/4 → 0 < s → 0 < t →\n  ∃ A B D : ℝ, 0 < D ∧\n    Tendsto (fun k => mass k (pcuts s t)) atTop (𝓝 A) ∧\n    Tendsto (fun k => mass k (fun v => pcuts s t v ∧ phits ε v)) atTop (𝓝 B) ∧\n    Tendsto (fun k => mass k (phits ε)) atTop (𝓝 D) ∧\n    ∀ sf : Bool,\n      Tendsto (fun X => prob (fun n => sample sf n ∧ cutoff s t n) X /\n        prob (sample sf) X) atTop (𝓝 A) ∧\n      Tendsto (fun X => prob (fun n => sample sf n ∧ cutoff s t n ∧ hits ε n) X /\n        prob (fun n => sample sf n ∧ hits ε n) X) atTop (𝓝 (B/D))",
+  "solution": {
+    "problem_id": "mo-334159",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215874",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:37.581442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:17:13Z"
+}
