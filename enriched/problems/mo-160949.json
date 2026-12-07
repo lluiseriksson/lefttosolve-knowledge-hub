@@ -1,0 +1,37 @@
+{
+  "id": "mo-160949",
+  "title": "Preimages of accessible full subcategories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/160949",
+  "module": "OMAStatements.S_mo_160949",
+  "file": "statements/mo-160949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is ultimately about the model theory of $L_{\\infty, \\omega}$, but it is more convenient to phrase it in terms of category theory. Suppose I have finitely accessible categories $\\mathcal{C}, \\mathcal{D}, \\mathcal{E}$ and functors $F : \\mathcal{C} \\to \\mathcal{E}$ and $G : \\mathcal{D} \\to \\mathcal{E}$ that preserve filtered colimits and finite-presentability of objects.\n\nSuppose $G : \\mathcal{D} \\to \\mathcal{E}$ is a fully faithful isofibration. Then we may assume without loss of generality that $\\mathcal{D}$ is a full subcategory of $\\mathcal{E}$ closed under isomorphisms and $G$ is the inclusion. Let $F^{-1} \\mathcal{D}$ be the preimage of $\\mathcal{D}$ in $\\mathcal{C}$; note that this is a full subcategory closed under isomorphisms.\n\n• Is $F^{-1} \\mathcal{D}$ necessarily a finitely accessible category?\n\nIt is certainly $\\aleph_1$-accessible – but the only proof I know of uses a kind of back-and-forth construction which leaves the realm of finitely presentable objects.\n\n• If so, does the inclusion $F^{-1} \\mathcal{D}$ preserve the finite-presentability of objects?\n\nIn a closely related situation, the claim is false: take $\\mathcal{C} = [\\mathbb{2}, \\mathbf{Set}]$, …",
+  "lean": "theorem main : ∀ C D E : Family, C ⊆ E → D ⊆ E → FA C → FA D → FA E → FP C ⊆ FP E → FP D ⊆ FP E → (FP C).Countable → (FP D).Countable → (FP E).Countable → FA (C ∩ D) ∧ FP (C ∩ D) ⊆ FP C",
+  "solution": {
+    "problem_id": "mo-160949",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-160949.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:15:21.008384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-288887",
+  "title": "Factorization of Gabriel-Zisman localization construction?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/288887",
+  "module": "OMAStatements.S_mo_288887",
+  "file": "statements/mo-288887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question concerns whether the Gabriel-Zisman localization construction $S^{-1}$ for categories admits a known factorization into a pair of commuting constructions $S^l$ and $S^r$.\n\nThe localization of a category $\\mathcal{C}$ by a collection of maps $S$ is understood to mean a new category $S^{-1}\\mathcal{C}$ and a functor $Q : \\mathcal{C} \\to S^{-1}\\mathcal{C}$ with the property that \n\n• For any functor $f : \\mathcal{C} \\to \\mathcal{D}$ such that $f(s)$ is an isomorphism for all $s\\in S$, there is a functor $\\bar{f} : S^{-1}\\mathcal{C}\\to \\mathcal{D}$ which satisfies $f = \\bar{f} \\circ Q$.\n\nIgnoring set theoretic issues, this category always exists but is difficult to control for sets of maps $S$ which aren't particularly well-behaved. When $S$ satisfies a number of reasonable properties there is a Gabriel-Zisman model for $S^{-1}\\mathcal{C}$. The objects of $S^{-1}\\mathcal{C}$ are the same as those of $\\mathcal{C}$ but the morphisms are now roofs: \n$$X \\xleftarrow{s} Y \\xrightarrow{f} Z \\quad\\quad{ where } \\quad\\quad s\\in S,\\, f\\in \\mathcal{C}$$\n\nThis construction is desirable because it gives us some control over $S^{-1}\\mathcal{C}$.\n\nNow the condition that any given map …",
+  "lean": "theorem main : ∀ (W : MorphismProperty C) (left : Bool),\n    (∀ ⦃X Y : C⦄ (f : X ⟶ Y) (hf : W f),\n      Law left ((incl W left).map f) (reverse W left f hf)) ∧\n    (∀ (D : Type u') [Category.{v'} D], OneSidedUniversal W left D) ∧\n    IsomorphicOver (inclTwice W left) W.Q",
+  "solution": {
+    "problem_id": "mo-288887",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138659",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T16:34:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:04Z"
+}

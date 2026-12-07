@@ -1,0 +1,36 @@
+{
+  "id": "mo-126592",
+  "title": "If M is an inner model containing all the reals, might every game in M be \"strongly\" determined in V?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/126592",
+  "module": "OMAStatements.S_mo_126592",
+  "file": "statements/mo-126592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "QUESTION\n\nLet M be an inner model (of height Ord) containing all the reals. For each $X \\in M$, define $S_X = \\{x \\in X^\\omega : x_I \\in M \\land x_{II} \\not \\in M\\}$. ($x_I$ is the set of plays in $x$ by player I: i.e. the even indices of $A_I$. Similarly for $x_{II}$.)\n\nI am wondering about the consistency strength of the following statement: for each $X \\in M$ and $A \\subset X^\\omega \\cap M$, $G_X(A \\cup S_X)$ is determined.\n\n(We can add a unary predicate to $ZFC$ and ask about the existence of such an $M$; but I am also curious about whether $M = L(\\mathbb{R})$ is possible.)\n\nMOTIVATION\n\nFor the statement of AD, games are restricted to be played on natural numbers, terminating after $\\omega$ plays. In that case payoffs correspond to subsets of $\\omega^\\omega$.\n\nThere are various ways of generalizing this; for example, given $X$ and $A \\subset X^\\omega$, one can define the game $G_X(A)$ where each player takes turns choosing from $X$, and where the payoff is given by $A$.\n\nWith that definition of \"game,\" it is not possible that every game in M is determined in M. Indeed, suppose $AD^M$ holds: I define a nondetermined game played on $\\omega_1$ (following Kanamori).\n\nOn the first …",
+  "lean": "theorem main : ¬ ∃ M : Set Play, (∀ p, p ∈ M) ∧ ∀ A : Set Play, A ⊆ M → determined (A ∪ exceptional M)",
+  "solution": {
+    "problem_id": "mo-126592",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-126592.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:15:12.113056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:32Z"
+}

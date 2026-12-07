@@ -1,0 +1,37 @@
+{
+  "id": "mo-458307",
+  "title": "Behavior at infinity of an $L^2$ function with $L^2$ mixed second derivatives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458307",
+  "module": "OMAStatements.S_mo_458307",
+  "file": "statements/mo-458307.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $f$, $\\nabla_x \\cdot \\nabla_y f \\in L^2(\\mathbb{R}^d_x\\times \\mathbb{R}^d_y)$, what can be said about decay at infinity of $\\nabla_x f$, $\\nabla_y f$?\n\nIt is clear that $(\\nabla_x^2 + \\nabla_y^2) f \\in L^2_{x,y}$ implies $\\nabla_x, \\nabla_y f \\in L^2_{x,y}$ (see e.g. \"Is a function in $L^2$ which second derivative is in $L^2$ in $H^2$? or \"Does existence of the second weak derivative of $f\\in L^2$ imply existence of the first? Qs&As).\n\nNote that in this setting I only claim control over the mixed second derivative $\\nabla_x \\cdot\\nabla_y f $.\n\nBy considering Fourier transforms, we see that we have no control over $\\int (|\\xi|^2+|\\eta|^2) |\\widehat{f}(\\xi,\\eta)|^2d\\xi d\\eta$ if we only have control over $\\int (1+|\\xi|^2|\\eta|^2) |\\widehat{f}(\\xi,\\eta)|^2d\\xi d\\eta$. Therefore $\\nabla_x f,\\nabla_y f$ will not lie in $L^2$ in general.\n\nDo we still obtain useful information about the behavior of $\\nabla_x f$ and $\\nabla_y f$ at infinity?\n\nFor instance, is there enough decay for $\\nabla_x f, \\nabla_y f$ at infinity such that\n\n$$\\int \\overline{f} \\nabla_x \\cdot \\nabla_y f = \\int f \\nabla_x \\cdot \\nabla_y \\overline{f}$$\n\nNote that I have asked this question on math.stackexchange …",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ (f g : Lp ℂ 2 (volume : Measure (Space d))),\n    (g : 𝓢'(Space d, ℂ)) = mixed (f : 𝓢'(Space d, ℂ)) →\n    (∫ z, star (f z) * g z) = ∫ z, f z * star (g z)",
+  "solution": {
+    "problem_id": "mo-458307",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142511",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T16:34:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:37Z"
+}

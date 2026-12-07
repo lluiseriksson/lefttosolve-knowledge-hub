@@ -1,0 +1,36 @@
+{
+  "id": "mo-353741",
+  "title": "Commonly used metrics to compare two Young measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353741",
+  "module": "OMAStatements.S_mo_353741",
+  "file": "statements/mo-353741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset \\mathbb{R}^n$ be a bounded open set, $K\\subset \\mathbb{R}^d$ be a compact set, and $M_1(K)$ be the set of probability measures on $K$. Then a Young measure is defined as a $\\textrm{weak}^*$ measurable map:\n$$\n\\nu:x\\in \\Omega\\mapsto \\nu(x)\\in M_1(K).\n$$\n\nNow I want to compare two Young measures $\\nu$ and $\\mu$. However, since there are many distances defined on $M_1(K)$, I am not sure what is the most commonly used metric for Young measures. Is the choice of metric problem dependent?\n\nIn particular, I am interested in the case where $K$ is not finite. Since if $K$ is a finite set with cardinality $N$, then I can identify $M_1(K)$ as the probability simplex in $\\mathbb{R}^N$, and hence view $\\nu$ as a function\n$$\n\\nu:x\\in \\Omega\\to \\nu(x)\\in \\mathbb{R}^N,\n$$\nand use the metric $\\|\\nu-\\mu\\|=\\sup_{x\\in \\Omega}\\|\\nu(x)-\\mu(x)\\|_{\\mathbb{R}^N}$, where $\\|\\cdot\\|_{\\mathbb{R}^N}$ denotes the Euclidean norm on $\\mathbb{R}^N$.\n\nI found in the literature that one can use the norm \n$\\|\\nu\\|_{\\textrm{TV}}=\\sup_{x\\in \\Omega}|\\nu(x)|_{\\textrm{TV}}$, where $|\\cdot|_{\\textrm{TV}}$ denotes the total variation norm of a probability measure. However, the TV norm seems to be too …",
+  "lean": "theorem main : ∀ (Ω K : Type*) [MeasurableSpace Ω] [Nonempty Ω] [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K], ∃ M : MetricSpace (Young Ω K), (∀ v w, @dist _ M.toDist v w = ⨆ x, cost (v.val x) (w.val x)) ∧ (∀ (v : ℕ → Young Ω K) w, @Tendsto _ _ v atTop (@nhds _ M.toUniformSpace.toTopologicalSpace w) → ∀ x, Tendsto (fun n => (v n).val x) atTop (𝓝 (w.val x)))",
+  "solution": {
+    "problem_id": "mo-353741",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-353741.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:17:43.377747+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:07Z"
+}

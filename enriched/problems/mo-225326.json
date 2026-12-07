@@ -1,0 +1,36 @@
+{
+  "id": "mo-225326",
+  "title": "Are \"vector spaces\" over a smooth scheme with constant fiber dimension locally free?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/225326",
+  "module": "OMAStatements.S_mo_225326",
+  "file": "statements/mo-225326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've got the follow question which drives me almost crazy as the answer seems to be simple. Given a morphism $p:V\\to S$ of schemes of finite type over some base field. Assume that $p$ has all the properties of a vector space over $S$ that is, there should be morphisms $+:V\\times_S V \\to V, \\cdot: A^1_S \\times_S V \\to V, 0:S\\hookrightarrow V$ and $-:V\\to V$ over $S$ satisfying the axioms of a module over the ring object $A^1_S$. If $p:V\\to S$ is locally trivial, $p$ is called a vector bundle, and the dimensions of the fibers are (locally) constant. My question is whether or not the converse also holds under the assumption that $S$ is smooth, that is, if $S$ is smooth and if the dimensions of the fibers of $p$ are (locally) constant, then $p$ is a vector bundle. \n\nWhat is know: If $p$ is affine, then $V=Spec_S( Sym^* E)$ is the relative spectrum of the symmetric algebra of some coherent sheaf $E$ on $S$. The fibers of $E$ must be constant by assumption, and since $S$ is smooth, $E$ and hence $p$ is locally free. \n\nFor general $p$ there is a $A^1_S$-linear morphism $f:V\\to Spec_S(p_\\ast \\mathcal{O}_V)$ over $S$ with $p_\\ast \\mathcal{O}_V\\cong Sym^* E$ for $E$ being the subsheaf of …",
+  "lean": "theorem main : (∀ (R : Type) [CommRing R] [Algebra K R], VectorLaws R) ∧\n  (∀ (R S : Type) [CommRing R] [CommRing S] [Algebra K R] [Algebra K S]\n    (f : R →ₐ[K] S) (a x : R), f (act a x) = act (f a) (f x)) ∧\n  ¬ ∃ n : ℕ, ∀ (R : Type) [CommRing R] [Algebra K R],\n    ∃ e : R ≃ (Fin n → R), (∀ x y, e (x+y) = e x + e y) ∧\n      ∀ a x, e (act a x) = a • e x",
+  "solution": {
+    "problem_id": "mo-225326",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-225326.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:00.861046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:24Z"
+}

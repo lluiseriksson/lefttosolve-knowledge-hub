@@ -1,0 +1,36 @@
+{
+  "id": "mo-376515",
+  "title": "Are there any zeta functions with concurrent derivative shifts in multiple variables?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376515",
+  "module": "OMAStatements.S_mo_376515",
+  "file": "statements/mo-376515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Expressions for rational zeta series have been obtained by considering the Taylor series of zeta functions. For instance, one has \\begin{align}\\zeta(s,x+y) &= \\sum_{k=0}^{\\infty} \\frac{y^{k}}{k!} \\frac{\\partial^{k}}{\\partial x^{k}} \\zeta(s,x) \\\\ &= \\sum_{k=0}^{\\infty} \\binom{s+k-1}{s-1} (-y)^{k} \\zeta(s+k,x). \\qquad \\qquad(1) \\end{align}\nThe Taylor series has a nice expression involving binomial sums thanks to the (derivative) shift property of the Hurwitz zeta function $\\zeta(s,q)$ in $s$: $$ \\frac{\\partial}{\\partial q} \\zeta(s,q) = -s \\zeta(s+1,q). \\qquad \\qquad (2)$$\n\nWe could generalize this result by means of the Barnes multiple zeta function, which is defined as $$\\zeta_{r}(w_{1}, \\dots, w_{r},s,a) := \\sum_{t_{1}=0}^{\\infty} \\dots \\sum_{t_{r}=0}^{\\infty} (a + w_{1}t_{1} + \\dots + w_{r}t_{r})^{-s} . \\qquad \\qquad (3)$$\n\nIn this case, we obtain: $$\\frac{\\partial}{\\partial a} \\zeta_{r}(w_{1}, \\dots, w_{r}, s, a) = -s \\zeta_{r}(w_{1}, \\dots, w_{r}, s+1,a). \\qquad \\qquad (4) $$\nPlease note that this is a generalization of $(2)$, because $\\zeta_{1}(1,0, \\dots,0, s,a) = \\zeta(s,a). $\n\nHowever, it is still “only” a derivative shift in one variable. What I'm looking for is a …",
+  "lean": "theorem main : ∀ s t p : ℝ, 1 < s → 0 < t → p < 0 →\n    Summable (term s t p) ∧ HasDerivAt (Z s t) (Z (s+1) (t+1) p) p",
+  "solution": {
+    "problem_id": "mo-376515",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-376515.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:18:05.458959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:06Z"
+}

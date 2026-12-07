@@ -1,0 +1,36 @@
+{
+  "id": "mo-336056",
+  "title": "Example Petrov Classification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336056",
+  "module": "OMAStatements.S_mo_336056",
+  "file": "statements/mo-336056.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to calculate the Petrov type for a specific spacetime, unfortunately I am not able to find a step by step algorithm or example for the process, either using null-tetrad, nor calculating the often denoted Q-Matrix from the Weyl-Tensor. Is anyone able to point me towards a detailed example?",
+  "lean": "theorem main : (∀ j l, ric j l = 0) ∧ W (e 1) m (e 1) m = 0 ∧ W (e 1) n (e 1) m = 0 ∧ W (e 1) m mb n = 0 ∧ W (e 1) n mb n = 0 ∧ W n mb n mb = -half",
+  "solution": {
+    "problem_id": "mo-336056",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-336056.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:17:36.740535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-246939",
+  "title": "Reflective factorization systems - from reflections to general adjunction?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/246939",
+  "module": "OMAStatements.S_mo_246939",
+  "file": "statements/mo-246939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-246939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the context of Galois theory, the notions of \"semi-left exact reflection\" and \"admissible adjunction\" pop up. The notion of \"simple reflection\" is also crucial in simplifying theory by circumventing size conditions and simplifying factorizations.\n\nSection 4 of the paper Reflective subcategories, localizations, and factorization systems by Cassidy, Hébert, and Kelly characterizes simple reflections (Theorem 4.1) and semi-left-exact/admissible reflection (Theorem 4.3).\n\nLooking at the proofs, it seems to me everything written holds for general adjunctions $F\\dashv G$, not just reflections $r\\dashv \\iota$. Indeed it seems to me the role of reflections is prominent in Section 3 only because reflective subcategories of a fixed category are naturally ordered by inclusion, paving the way for a Galois connection with (pre)factorization systems (and even an interior operator!). Hence it seems reflections should only be relevant for bijective correspondence results, like Corollary 4.8.\n\nAm I correct in saying Theorems 4.1, 4.3, and 4.5 hold for arbitrary adjunctions $F\\dashv G$ rather than just reflections? If so, why does the section begin with \"transcribing\" to the case of reflections? …",
+  "lean": "theorem main :\n    (∃ e : ∀ X Y : Type, (F X → Y) ≃ (X → G Y),\n      (∀ (X Y : Type) (k : F X → Y) (x : X) (b : Bool), e X Y k x b = k (x,b)) ∧\n      (∀ (X : Type) (x : X), e X (F X) id x = eta x)) ∧\n    (∀ {X Y Z : Type} (f : X → Z) (g : Y → Z), Function.Bijective (cmp f g)) ∧\n    (∀ {X Y Z : Type} (f : X → Z) (g : Y → Z), Function.Bijective (fm f) → Function.Bijective (fm (fun p : Pull f g => p.val.2))) ∧\n    ¬ Function.Bijective (sliceCounit (fm (fun _ : Bool => (PUnit.unit : PUnit)))) ∧\n    ¬ Function.Bijective (fm (leftMap (fun _ : Bool => (PUnit.unit : PUnit))))",
+  "solution": {
+    "problem_id": "mo-246939",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-246939.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:12.74477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:20Z"
+}

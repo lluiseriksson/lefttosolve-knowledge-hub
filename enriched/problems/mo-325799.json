@@ -1,0 +1,36 @@
+{
+  "id": "mo-325799",
+  "title": "Definable modal logics in first-order structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325799",
+  "module": "OMAStatements.S_mo_325799",
+  "file": "statements/mo-325799.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The old version didn't ask the right question and was also terribly written; see the edit history if interested. Also: throughout, formulas are allowed parameters, and when I say \"definable subset of $D$\" for $D$ a definable subset of a structure $\\mathfrak{A}$ I mean \"definable set in $\\mathfrak{A}$ which is a subset of $D$\" (as opposed to a definable subset of the substructure induced by $D$).\n\nSuppose we have a first-order structure $\\mathfrak{A}$, a formula $\\varphi(x,X)$ in the language of $\\mathfrak{A}$ together with \"$\\in$\" (where $x$ is an object variable and $X$ is a set variable), and a nonempty definable set $D\\subseteq\\mathfrak{A}$. The formula $\\varphi$ acts on definable subsets of $D$ in a natural way, and this determines a modal logic $L_\\mathfrak{A}(\\varphi; D)$. \n\nI'm thinking of a logic as just a set of \"validities\" here, so \"modal logic\" just means \"set of propositional modal sentences (presumably satisfying some basic closure properties)\" - there are definitely situations where this is a bad idea, but for now it's fine. \n\nSpecifically, suppose $v$ is an assignment of definable subsets of $D$ to the propositional atoms $a_i$ ($i\\in\\mathbb{N}$). To a …",
+  "lean": "theorem main : ∀ T : Set F, (∃ P : ℕ → Prop, Ar P ∧ ∀ p, p ∈ T ↔ P (code p)) → Like T →\n ∃ D : Set ℕ, D.Nonempty ∧ Defin D ∧ ∃ f par, ∀ p, p ∈ T ↔\n ∀ v, (∀ i, Defin (v i) ∧ v i ⊆ D) → eval D (op f par) v p = D",
+  "solution": {
+    "problem_id": "mo-325799",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-325799.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:17:06.419082+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:13Z"
+}

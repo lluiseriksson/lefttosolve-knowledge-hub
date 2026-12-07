@@ -1,0 +1,36 @@
+{
+  "id": "mo-206583",
+  "title": "Reflected Brownian Motion with random barrier?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/206583",
+  "module": "OMAStatements.S_mo_206583",
+  "file": "statements/mo-206583.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206583.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a way to say something about\n$$P\\left(\\max_{t\\in[0,n]} W_t+|W_m|> x\\right),$$\nfor $n>m$, where $W$ is a brownian motion with drift.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (d : ℝ) (B : DriftBM P d) (m n x a : ℝ), 0 ≤ m → m < n → 0 ≤ a →\n    gaussianReal (d*n) n.toNNReal (Ioi x) ≤ P {ω | x < B.W n ω + |B.W m ω|} ∧\n    P {ω | x < B.W n ω + |B.W m ω|} ≤ P {ω | x < pathMax B.W n ω + |B.W m ω|} ∧\n    P {ω | x < pathMax B.W n ω + |B.W m ω|} ≤ P {ω | x-a < pathMax B.W n ω} + gaussianReal (d*m) m.toNNReal {y | a < |y|}",
+  "solution": {
+    "problem_id": "mo-206583",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-206583.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:15:30.419884+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:27Z"
+}

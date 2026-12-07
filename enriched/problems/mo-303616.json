@@ -1,0 +1,37 @@
+{
+  "id": "mo-303616",
+  "title": "Conditions to the existence of periodic orbits of non vanishing vector fields on $\\mathbb{T}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303616",
+  "module": "OMAStatements.S_mo_303616",
+  "file": "statements/mo-303616.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm doing a research about Filippov systems on $\\mathbb{S}^3$ with discontinuities on $\\displaystyle\\frac{1}{\\sqrt{2}}\\cdot\\mathbb{T^2} =\\left\\{\\displaystyle\\frac{1}{\\sqrt{2}}x ; \\ x \\in \\mathbb{S}^1\\times\\mathbb{S}^1\\subset\\mathbb{R}^4\\right\\}$.\n\nBriefly, we define the function $h:\\mathbb{S}^3 \\to \\mathbb{R}$, $h(x_1,x_2,x_3,x_4) = x_1^2 + x_2^2 -1/2,$ and given two smooth fields $X,Y$ on $\\mathbb{T}^2$, we try to or understand the behavior of solutions of the differential inclusion\n\n$$\\dot{x} \\in F(x)= \\left\\{\\begin{array}{ll}\nX(x)& \\mbox{if } h(x) >0, \\\\\nY(x)& \\mbox{if } h(x)<0,\\\\\n\\text{Conv}[X(x),Y(x)] & \\mbox{if } h(x)=0,\n\\end{array} \\right.$$\n\nwhere $$\\text{Conv}[X(p),Y(p)] = \\left\\{\\frac{1+\\lambda}{2} X(p) + \\frac{1-\\lambda}{2} Y(p); \\ \\lambda \\in [-1,1] \\right\\}.$$\n\nI.e; understand the behavior of the functions $\\varphi: I\\to \\mathbb{T}^2;$ such that $\\varphi$ is absoute continous and $\\varphi'(t) \\in F(\\varphi(t))$ for almost every $t$ $\\in$ $I$.\n\nAt one point, I faced the following question that I've been having problems to solve /finding papers or books that have this type of result\n\n Question: Let $Z$ be a smooth non-vanishing vector field on $\\mathbb{T}^2,$ there are …",
+  "lean": "theorem main : ∀ (Z : TorusField) (a : ℝ) (u : Plane → ℝ),\n    Irrational a → Differentiable ℝ u → LatticePeriodic u →\n    (∀ p, 0 < (Z.v p).1) →\n    (∀ p, (Z.v p).2 - a * (Z.v p).1 = fderiv ℝ u p (Z.v p)) →\n    ¬ HasPeriodicOrbit Z",
+  "solution": {
+    "problem_id": "mo-303616",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-303616.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:48.205082+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:16Z"
+}

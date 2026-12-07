@@ -1,0 +1,36 @@
+{
+  "id": "mo-330872",
+  "title": "Integrability of connections with partially vanishing curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330872",
+  "module": "OMAStatements.S_mo_330872",
+  "file": "statements/mo-330872.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E \\rightarrow B$ be a vector bundle with a connection $\\nabla$ and a local frame $(e_1, \\dots, e_n)$. For any section $V = V^a e_a$ the connection can locally be written as \n$$\n\\nabla V = \\left(d V^a + \\omega^a{}_b V^b\\right) e_a \\,,\n$$\nwhere the connection 1-form is defined by $\\nabla e_a = e_b \\omega^b{}_a$.\nThe corresponding curvature 2-form is given by\n$$\n\\Omega = d \\omega + \\tfrac12 [\\omega, \\omega] \\,.\n$$\nIt is well known that if $\\Omega = 0$, it is possible to perform a gauge transformation (i.e. a change of basis) to set $\\omega = 0$. (Of course this statement holds only locally, globally there might be additional topological obstructions.)\n\nNow, let $V$ be a (local) section of $E$ such that\n$$\n\\Omega^a{}_b V^b = 0 \\,.\n$$\nIs it possible to make a similar statement as before, i.e. to obtain\n$$\n\\omega^a{}_b V^b = 0 \\,,\n$$\nby a suitable gauge transformation? I assume that this is in general not the case.\n\nA sufficient condition for the previous statement seems to be the stronger condition\n$$\n\\nabla V = 0 \\,.\n$$ \nIs it possible to give a (weaker) necessary condition?",
+  "lean": "theorem main : ¬ Assertion ∧ ∀ {m n : ℕ} [NeZero m] [NeZero n] (U : Set (Fin m → ℝ)) (p : Fin m → ℝ), IsOpen U → p ∈ U →\n ∀ (α : (Fin m → ℝ) → (Fin m → ℝ) →L[ℝ] ℝ) (W s : Fin n → (Fin m → ℝ) → ℝ),\n (∀ i, ContDiffOn ℝ ⊤ (W i) U ∧ ContDiffOn ℝ ⊤ (s i) U) → (∃ i, s i p ≠ 0) →\n (∀ x ∈ U, ∀ i v, fderiv ℝ (W i) x v = s i x * α x v) →\n ∃ O ⊆ U, IsOpen O ∧ p ∈ O ∧ ∃ μ f : (Fin m → ℝ) → ℝ, ContDiffOn ℝ ⊤ μ O ∧ ContDiffOn ℝ ⊤ f O ∧ ∀ x ∈ O, μ x ≠ 0 ∧ ∀ v, fderiv ℝ f x v = μ x * α x v",
+  "solution": {
+    "problem_id": "mo-330872",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-330872.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:17:08.391509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:11Z"
+}

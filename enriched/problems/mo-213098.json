@@ -1,0 +1,36 @@
+{
+  "id": "mo-213098",
+  "title": "Poisson algebra automorphisms of a symplectic manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/213098",
+  "module": "OMAStatements.S_mo_213098",
+  "file": "statements/mo-213098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-213098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,\\omega)$ be a symplectic manifold. Let $V=\\mathcal{C}^\\infty(M)$ be the Lie algebra of smooth real valued functions. Suppose $f:\\rightarrow V$ be an Lie-algebra isomorphism (an algebra isomorphism that preservs the Lie bracket). \n\n1) Does $f$ is always induced by a morphism of $M$? \n\n2) If not, what are the obstructions? \n\nPS 2: Any kind of reference will be helpful.\nPS 1): If the question not apt for Mathoverflow, please provide references or links before downvoting.",
+  "lean": "theorem main : ∃ T : F → F,\n    (∀ f, ContDiff ℝ ∞ f → ContDiff ℝ ∞ (T f)) ∧\n    (∀ f, T (T f) = f) ∧ (∀ f g, T (f+g) = T f + T g) ∧\n    (∀ (a : ℝ) f, T (a • f) = a • T f) ∧\n    (∀ f g, ContDiff ℝ ∞ f → ContDiff ℝ ∞ g → T (bracket f g) = bracket (T f) (T g)) ∧\n    T 1 ≠ 1 ∧ ¬ ∃ h : P → P, ∀ f, ContDiff ℝ ∞ f → T f = f ∘ h",
+  "solution": {
+    "problem_id": "mo-213098",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-213098.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:15:35.041697+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:41:26Z"
+}

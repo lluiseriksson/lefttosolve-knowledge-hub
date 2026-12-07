@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 414,
-  "last_cycle_utc": "2026-12-07T16:30:32Z",
-  "last_total_solved": 49323,
+  "cycles_run": 415,
+  "last_cycle_utc": "2026-12-07T16:41:57Z",
+  "last_total_solved": 49325,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16422,
+    "pending": 16425,
     "misstated": 1927,
     "known": 8414,
     "warmup": 82,
-    "step": 19385
+    "step": 19384
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -10092,6 +10092,7 @@
     "Erdos287.erdos_287.variants.prime_conjecture.R1.H2.R1.H2.R1.H2",
     "Erdos287.erdos_287.variants.prime_conjecture.R1.H2.R1.H3.R1.H1",
     "Erdos287.erdos_287.variants.prime_conjecture.R1.H2.R2.H1",
+    "Erdos287.erdos_287.variants.prime_conjecture.R2.H3.R1.H1",
     "Erdos288.erdos_288.R1.H1",
     "Erdos288.erdos_288.R5.H1.R1.H1",
     "Erdos288.erdos_288.variants.exists_k_gt_2.R1.H1",
@@ -16267,6 +16268,7 @@
     "PartitionParity.bellaiche_nicolas.even.R2.H1",
     "PartitionParity.bellaiche_nicolas.even.R2.H2",
     "PartitionParity.bellaiche_nicolas.even.R3.H1",
+    "PartitionParity.bellaiche_nicolas.even.R3.H2",
     "PartitionParity.bellaiche_nicolas.odd_explicit.R1.H1.R1.H1",
     "PartitionParity.bellaiche_nicolas.odd_explicit.R1.H1.R1.H2",
     "PartitionParity.bellaiche_nicolas.odd_explicit.R1.H2.R1.H1",
@@ -23436,6 +23438,7 @@
     "mo-243472",
     "mo-243480",
     "mo-243567",
+    "mo-243621",
     "mo-243647",
     "mo-243682",
     "mo-243700",
@@ -24901,6 +24904,7 @@
     "mo-288778",
     "mo-288849",
     "mo-288872",
+    "mo-288887",
     "mo-288894",
     "mo-288915",
     "mo-288933",
@@ -31101,6 +31105,7 @@
     "mo-458260",
     "mo-458265",
     "mo-458292",
+    "mo-458307",
     "mo-458322",
     "mo-458398",
     "mo-458401",
@@ -38390,6 +38395,7 @@
     "oeis-a171749.R1.H2",
     "oeis-a171751.R1.H1",
     "oeis-a171751.R1.H2.R1.H1",
+    "oeis-a171751.R1.H2.R2.H2.R1.H1",
     "oeis-a171775",
     "oeis-a171783",
     "oeis-a171792",
@@ -38926,6 +38932,7 @@
     "oeis-a185078",
     "oeis-a185087",
     "oeis-a185089",
+    "oeis-a185091.R2.H2.R1.H1",
     "oeis-a185099",
     "oeis-a185104.R1.H1",
     "oeis-a185145.R1.H1",
@@ -49548,21 +49555,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 315,
-      "utc": "2026-12-06T13:03:44Z",
-      "total_solved": 43305,
-      "new_absorbed": 33,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 13108,
-        "misstated": 1926,
-        "known": 8148,
-        "warmup": 82,
-        "step": 16948
-      }
-    },
-    {
       "cycle": 316,
       "utc": "2026-12-06T13:14:54Z",
       "total_solved": 43377,
@@ -51045,6 +51037,21 @@
         "known": 8414,
         "warmup": 82,
         "step": 19385
+      }
+    },
+    {
+      "cycle": 415,
+      "utc": "2026-12-07T16:41:57Z",
+      "total_solved": 49325,
+      "new_absorbed": 7,
+      "enriched_now": 22,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16425,
+        "misstated": 1927,
+        "known": 8414,
+        "warmup": 82,
+        "step": 19384
       }
     }
   ]
