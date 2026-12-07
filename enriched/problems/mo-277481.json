@@ -1,0 +1,37 @@
+{
+  "id": "mo-277481",
+  "title": "A curvature description for center condition for quadratic vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277481",
+  "module": "OMAStatements.S_mo_277481",
+  "file": "statements/mo-277481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider the quadratic vector field $V$ $$\\begin{cases} x'=P(x,y)\\\\ y'=Q(x,y)\n \\end {cases}\\;\\;\\;\\;(V)$$\n\nwhere $P,Q \\in \\mathbb{R}[x,y]$ are polynomials of degree $2$ with $P(0,0)=Q(0,0)=0$. \n\nWe denote by $(W)$ the linear radial vector field $$W=x\\partial_x+y\\partial_y\\;\\;\\;\\;(W)$$\n\nConsider the $1\\_$form $$\\psi=\\frac{1}{x^2+y^2}(ydx-xdy)$$\n\nLet $C$ be the algebraic curve $C=\\{(x,y)\\mid yP(x,y)-xQ(x,y)=0\\}$\n\nWe consider the Riemannian metric on $\\mathbb{R}^2 \\setminus C$ whose orthonormal frame is the following:$$\\{V/\\psi(V), W/(x^2+y^2)\\}$$\n\nFor such orthonormal frame, the determinant of the corresponding tensor metric $$\\begin{pmatrix}E&F\\\\F&G \\end{pmatrix}$$ is identically $1$, that is $EG-F^2=1$. Furthermore the curvature is zero for the linear center $V=y\\partial_x-x\\partial_y$.\n\n Question: Is it true to say that $V$ has a center at origin if and only if the Gaussian curvature of the above metric is zero?\n\nNote that a center is a singularity which is surrounded by a band of closed orbits. for quadratic vector fields they are classified at this paper.\n\nThe motivation for this post is mentioned in this answer\n\nRemark: The initial motivation is mentioned in page 3, item 5 …",
+  "lean": "theorem main : ∀ P Q : MvPolynomial (Fin 2) ℝ, P.totalDegree = 2 → Q.totalDegree = 2 →\n    ev P 0 = 0 → ev Q 0 = 0 →\n    (IsCenter P Q ↔ ∀ p : ℝ × ℝ, p.2 * ev P p - p.1 * ev Q p ≠ 0 →\n      gaussCurv (metE P Q) (metF P Q) (metG P Q) p = 0)",
+  "solution": {
+    "problem_id": "mo-277481",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213759",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:30:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:38:12Z"
+}

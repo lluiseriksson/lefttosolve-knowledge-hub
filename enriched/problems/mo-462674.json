@@ -1,0 +1,37 @@
+{
+  "id": "mo-462674",
+  "title": "Nonlinear Poisson brackets associated with nilpotent (matrix) Lie algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462674",
+  "module": "OMAStatements.S_mo_462674",
+  "file": "statements/mo-462674.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "With every finite-dimensional Lie algebra $\\mathfrak{g}$ one can associate a linear Poisson bracket on $\\mathfrak{g}^\\ast$. With some more restrictions on $\\mathfrak{g}$ and some extra ingredients, there are other constructions of linear, quadratic and cubic Poisson brackets associated with $\\mathfrak{g}$: see Nonlinear Poisson structures and $r$-matrices by Li–Parmentier (1989) or §10.3 in the book Poisson Structures by Vanhaecke et al (2013).\n\nThe quadratic and cubic constructions assume in particular that $\\mathfrak{g}$ is the Lie algebra of an associative algebra, and that $\\mathfrak{g}$ is equipped with a non-degenerate symmetric bi-linear map $\\langle \\cdot | \\cdot \\rangle$ which satisfies $\\langle xy | z\\rangle = \\langle x | yz\\rangle$ for all $x,y,z \\in \\mathfrak{g}$.\nFor example, $\\mathfrak{g} = \\mathfrak{gl}_n(\\mathbb{R})$ and $\\langle x | y \\rangle = \\operatorname{tr}(xy)$.\n\nNow, e.g., for the Lie algebra of strictly upper-triangular matrices, the trace form is zero identically which is very degenerate, so the aforementioned quadratic and cubic constructions do not work.\n\nQuestion: Is there a construction of a nonlinear Poisson bracket associated with a nilpotent …",
+  "lean": "theorem main :\n    (∀ (ι L : Type) [Finite ι] [Nontrivial ι] [LieRing L] [LieAlgebra ℝ L]\n        [LieRing.IsNilpotent L] (b : Module.Basis ι ℝ L),\n      ∃ T : Module.End ℝ L,\n        IsPoisson (quadraticBracket b T) ∧\n        (∀ x y, (quadraticBracket b T (linearCoordinate b x)\n          (linearCoordinate b y)).IsHomogeneous 2) ∧\n        (∃ x y, quadraticBracket b T (linearCoordinate b x)\n          (linearCoordinate b y) ≠ 0) ∧\n        ((∀ x y : L, ⁅x, y⁆ = 0) ∨ (∃ a : L, T = LieAlgebra.ad ℝ L a))) ∧\n    (∀ (ι : Type) [Subsingleton ι]\n        (B : Functions ι → Functions ι → Functions ι),\n      IsPoisson B → ∀ f g, B f g = 0)",
+  "solution": {
+    "problem_id": "mo-462674",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213766",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:33:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:37:54Z"
+}

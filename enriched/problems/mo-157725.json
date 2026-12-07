@@ -1,0 +1,37 @@
+{
+  "id": "mo-157725",
+  "title": "Homeomorphisms between infinite-dimensional Banach spaces and their spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/157725",
+  "module": "OMAStatements.S_mo_157725",
+  "file": "statements/mo-157725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As I know Cz. Bessaga has proved that an infinite-dimensional Banach space is homeomorphic to its unit sphere.\nUnfortunately I do not have his book but I want to know is this theorem true without dependence from that the space is separable or not, and it is real or complex.\n\nThat is, is it true that:\n\ni) a real separable infinite-dimensional Banach space is homeomorphic to its sphere;\n\nii) a complex separable infinite-dimensional Banach space is homeomorphic to its sphere;\n\niii) a real non-separable infinite-dimensional Banach space is homeomorphic to its sphere;\n\niv) a complex non-separable infinite-dimensional Banach space is homeomorphic to its sphere?\n\nPlease answer even a part of my questions, that you know precisely.",
+  "lean": "theorem main :\n    (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E],\n      ¬ FiniteDimensional ℝ E → Nonempty (E ≃ₜ Metric.sphere (0 : E) 1)) ∧\n    (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E],\n      ¬ FiniteDimensional ℂ E → Nonempty (E ≃ₜ Metric.sphere (0 : E) 1))",
+  "solution": {
+    "problem_id": "mo-157725",
+    "handle": "zianyan233",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213752",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:30:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:37:59Z"
+}

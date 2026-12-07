@@ -1,0 +1,37 @@
+{
+  "id": "mo-353772",
+  "title": "Properties of solution to Burger's equation using Cole-Hopf transformation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353772",
+  "module": "OMAStatements.S_mo_353772",
+  "file": "statements/mo-353772.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353772.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently looking at a $1$D-Burger's equation defined by\n\\begin{equation} \\label{ex burgers}\n \\left\\{\n\\begin{array}{ll}\n {} & \\frac{\\partial V_m}{\\partial t} (t,x) = \\frac{\\sigma^2}{2} \\frac{\\partial^2 V_m}{ \\partial x^2} (t,x) - V_m(t,x) \\frac{\\partial V_m}{\\partial x} (t,x), \\quad \\forall (t,x) \\in (0,T] \\times \\mathbb{R},\n \\\\\n {} & {} \\\\\n {} & V_m(0,x)= \\int_{-\\infty}^x \\, m(dy), \\quad \\forall x \\in \\mathbb{R}, \\end{array} \n\\right. \n\\end{equation}\nwhere $m$ is a probability measure on $\\mathbb{R}$. It is known that $V_m(t,\\cdot)$ is a cumulative distribution function and satisfies the following closed form solution via Cole-Hopf transformation (https://projecteuclid.org/euclid.aoap/1034968229, page $822$)\n\n $$ V_m(t,x) = \\frac{V_1(t,x,m)}{V_2(t,x,m)}, $$\n where\n \\begin{equation} V_1(t,x,m):= \\int_{\\mathbb{R}} \\frac{x-y}{t} \\exp \\bigg\\{ - \\frac{1}{\\sigma^2} \\bigg[ \\frac{(x-y)^2}{2t} + \\int_{x}^y \\int_{-\\infty}^z m(d\\theta) \\,dz \\bigg] \\bigg\\} \\, dy \\label{V1 } \\end{equation} \n and\n \\begin{equation} V_2(t,x,m):= \\int_{\\mathbb{R}} \\exp \\bigg\\{ - \\frac{1}{\\sigma^2} \\bigg[ \\frac{(x-y)^2}{2t} + \\int_{x}^y \\int_{-\\infty}^z m(d\\theta) \\,dz \\bigg] \\bigg\\} \\, dy. \\label{V2 } …",
+  "lean": "theorem main :\n    ∀ (m : Measure ℝ) [IsProbabilityMeasure m] (ν t : ℝ), 0 < ν → 0 ≤ t →\n      Monotone (sourceEvolution m ν t) ∧\n      Tendsto (sourceEvolution m ν t) atBot (𝓝 0) ∧\n      Tendsto (sourceEvolution m ν t) atTop (𝓝 1) ∧\n      (∀ x : ℝ, ContinuousWithinAt (sourceEvolution m ν t) (Set.Ici x) x) ∧\n      (0 < t → Continuous (sourceEvolution m ν t) ∧\n        Integrable (gaussianLower ν t) ∧ Integrable (gaussianUpper ν t) ∧\n        0 < (∫ z, gaussianLower ν t z) ∧\n        ∀ x : ℝ,\n          (∀ y : ℝ, gaussianLower ν t (y - x) ≤ sourceWeight m ν t x y ∧\n            sourceWeight m ν t x y ≤ gaussianUpper ν t (y - x)) ∧\n          Integrable (sourceWeight m ν t x) ∧\n          Integrable (fun y : ℝ => ((x - y) / t) * sourceWeight m ν t x y) ∧\n          (∫ z, gaussianLower ν t z) ≤ (∫ y, sourceWeight m ν t x y) ∧\n          (∫ y, sourceWeight m ν t x y) ≤ (∫ z, gaussianUpper ν t z))",
+  "solution": {
+    "problem_id": "mo-353772",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213776",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:33:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:38:14Z"
+}

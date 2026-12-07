@@ -1,0 +1,36 @@
+{
+  "id": "mo-381141",
+  "title": "Bochner integral in a Fréchet space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381141",
+  "module": "OMAStatements.S_mo_381141",
+  "file": "statements/mo-381141.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381141.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a Fréchet space $V$ whose topology is (if it helps) induced by a family $\\mathcal{P}$ of norms - not just seminorms - and on this space I have a Borel probability measure $\\nu$. Now, I would like to see whether it is possible to make sense of the integral\n\n\\begin{equation}\n\\int_V x \\, \\mathrm{d} \\nu \\left( x \\right)\n\\end{equation}\n\nwithin $V$. The measure is such that I actually can prove that the integral exists as a Bochner integral in some Banach space completions of $V$ with respect to some of the norms in $\\mathcal{P}$. But I am far away from being able to prove this for all of these norms.\n\nIs there perhaps a different way to define Bochner integrals in Fréchet spaces? I only know the usual Banach space setting and it seems to not be enough in this case.",
+  "lean": "theorem main : CompatibleExpectation.{u, v, w} ∧ SingleNormObstruction",
+  "solution": {
+    "problem_id": "mo-381141",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213778",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:33:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:38:19Z"
+}

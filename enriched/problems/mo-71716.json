@@ -1,0 +1,36 @@
+{
+  "id": "mo-71716",
+  "title": "How far will a random walk on the integers go?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/71716",
+  "module": "OMAStatements.S_mo_71716",
+  "file": "statements/mo-71716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-71716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S_n$ be the distance walked at time $n$ in a simple symmetric random walk on $\\mathbb{Z}$ (with steps $=\\pm1$).\n\nIt is well known that $\\lim_{n\\to\\infty}(E(|S_n|)/\\sqrt{n})=\\sqrt{2 /\\pi}$.\n\nCan we describe the set $F$ of monotonic \"growth\" functions with probability 1 of being crossed by $|S_n|$ for $n>1$?\n\nClearly $f(x)=\\sqrt{x}$ is in $F$ and I think I could prove that $g(x)=2f(x/2)$ is in $F$ whenever $f$ is. I have no idea beyond that.",
+  "lean": "theorem main :\n    ∀ (μ : Measure CoinPath) [IsProbabilityMeasure μ], IsFair μ →\n      ∀ f : ℕ → ℝ, Monotone f → (∀ n, 0 < f n) →\n        ((μ {ω | Crosses f ω} = 1) ↔ HasWindowCriterion f) ∧\n        (∀ c : ℝ, 0 < c →\n          Tendsto (fun n : ℕ => f n / lilScale n) atTop (nhds c) →\n          ((μ {ω | Crosses f ω} = 1) ↔ c ≤ 1))",
+  "solution": {
+    "problem_id": "mo-71716",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213750",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:30:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:38:11Z"
+}

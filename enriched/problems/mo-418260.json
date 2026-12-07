@@ -1,0 +1,36 @@
+{
+  "id": "mo-418260",
+  "title": "4-distance problem and elliptic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418260",
+  "module": "OMAStatements.S_mo_418260",
+  "file": "statements/mo-418260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The 4-distance problem is an open question(as far as I know it is still open) that asks if there exists a point P on the Euclidean plane such that its distances to all four points of a unit square are rational numbers.\n\nI have related this problem(see here) to questions about a family of elliptic curves $E_r$, parametrized by a rational number $r$. One can easily prove that as long as for any $r$, if one of the curves $E_r$ and $E_{1-r}$ has rank $0$, then the 4-distance problem has a negative answer, i.e. there is no such point exists.(however this is not true according to Joachim‘s comment.)\n\nRoughly speaking, if the unit square is $A=(0,0),B=(0,1),C=(1,0),D=(1,1)$, then $E_r$ is a equation for points $P=(x,y)$ such that $x=r$ and $PA$ and $PB$ are rational numbers.\n\nThe family $E_r$ is represented by $y^2=x^3+(\\frac{1}{r^2}-1)x^2-\\frac{2}{r^2}x+\\frac{1}{r^2}$. For $r=0, \\frac{1}{2}, \\frac{1}{3},\\frac{1}{4},\\frac{1}{5},\\frac{2}{5}$, I have verified that at least one of the curve is rank $0$. So I wonder for what set of rational numbers the rank of $E_r$ is greater than 0?",
+  "lean": "theorem main : ∀ r : ℚ, r ≠ 0 →\n    ((∃ P : (model (2 + 1 / r ^ 2)).Point, ∀ n : ℕ, n ≠ 0 → n • P ≠ 0) ↔\n      ∃ t q : ℚ, q ^ 2 ≠ 1 ∧\n        r = 2 * t * q / ((1 + t ^ 2) * (q ^ 2 - 1)) ∧\n        max 1 (normTwo (2 + 1 / r ^ 2)) < normTwo t ^ 2)",
+  "solution": {
+    "problem_id": "mo-418260",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213771",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:33:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:38:01Z"
+}

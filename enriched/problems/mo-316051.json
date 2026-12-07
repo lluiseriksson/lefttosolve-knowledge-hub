@@ -1,0 +1,36 @@
+{
+  "id": "mo-316051",
+  "title": "Ideal class groups of real abelian number fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316051",
+  "module": "OMAStatements.S_mo_316051",
+  "file": "statements/mo-316051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question from page 13 of Thaine's article on Ideal class groups of real abelian number fields - Annals of Math, 128 (1988).\n\nHere's an attempt to summarize.\n\nLet $W = E/C$ where $E$ is the group of units of $K$ - a real abelian number field and $C$ is a subgroup of circular units. Let $\\Delta = Gal (K/\\mathbb{Q})$ and $\\chi : \\Delta \\rightarrow \\mathbb{Z}_p^*$ be a non-trivial Dirichlet character and $e_{\\chi} = (1/ \\mid \\Delta \\mid) \\sum_{\\sigma \\in \\Delta} \\chi(\\sigma) \\sigma^{-1} $ be the corresponding idempotent and $p^a$ the exact idempotent of the $\\chi$-component $e_{\\chi} (W)_p$ of $W_p$ ($W_p$ is the $p$-Sylow subgroup of $W$). Since $e_{\\chi} (W)_p \\cong e_{\\chi} (E/E^{p^k}C)_p \\cong e_{\\chi} (E/E^{p^k})/e_{\\chi} (E^{p^k}C/E^{p^k})$, so the elements $\\eta \\in E$ such that $\\eta C \\in e_{\\chi} (W)_p$ are the same as elements $\\eta \\in E$ such that $\\eta E^{p^k} \\in e_{\\chi} (E/E^{p^k})$\n\nQuestion:\n\nWhy is it that for such elements $\\eta$, we have $\\sigma (\\eta) \\equiv \\eta^{\\chi(\\sigma)} \\mod E^{p^k}$?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyReal K],\n    (∀ σ τ : K ≃ₐ[ℚ] K, σ * τ = τ * σ) →\n    ∀ (p : ℕ) [Fact p.Prime] (χ : (K ≃ₐ[ℚ] K) →* ℤ_[p]ˣ), χ ≠ 1 →\n    ∀ (d : ℤ_[p]), d * (Nat.card (K ≃ₐ[ℚ] K) : ℤ_[p]) = 1 →\n    ∀ (k : ℕ) (η : (𝓞 K)ˣ), InChiPart K p χ d k η →\n    ∀ (σ : K ≃ₐ[ℚ] K) (n : ℤ), (n : ZMod (p ^ k)) = PadicInt.toZModPow k (χ σ : ℤ_[p]) →\n      ∃ u : (𝓞 K)ˣ, act K σ η = η ^ n * u ^ (p ^ k)",
+  "solution": {
+    "problem_id": "mo-316051",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213754",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:30:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:38:04Z"
+}

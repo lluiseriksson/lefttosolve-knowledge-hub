@@ -1,0 +1,36 @@
+{
+  "id": "mo-418416",
+  "title": "Continuity of parameter integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418416",
+  "module": "OMAStatements.S_mo_418416",
+  "file": "statements/mo-418416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two compact Hausdorff spaces $K$ and $L$, a bounded and separately continuous function $f:K\\times L\\to \\mathbb C$, and a complex measure with finite variation $\\mu$ on $L$ endowed with the Borel $\\sigma$-algebra, the parameter integral\n$$F(x)= \\int_L f(x,y) d\\mu(y)$$ defines a continuous function on $K$.\n\nThat $F$ is sequentially continuous (and hence continuous if $K$ is metrizable) is an immediate consequence of Lebesgue's theorem on dominated convergence but the proof (that I know) for the general case is much harder and uses a deep functional analytic result of Grothendieck that a uniformly bounded subset of $C(L)$ is compact in the weak topology if (and only if) it is compact with repect to the topology of pointwise convergence. (The map $\\phi:K\\to C(L)$, $x\\mapsto f(x,\\cdot)$ is continuous if $C(L)$ is endowed with the pointwise topology and hence has a compact image $A$ which, by Grothendieck's theorem, is thus weakly compact so that on $A$ both topologies coincide; hence $\\phi: K\\to C(L)$ is weakly continuous and thus $F$ is continuous as the composition of $\\phi$ with the (weakly) continuous linear functional $g\\mapsto \\int_Lg d\\mu$).\n\nQuestion: Is there a purely …",
+  "lean": "theorem main :\n    ∀ {K L : Type*} [TopologicalSpace K] [TopologicalSpace L]\n      [CompactSpace K] [CompactSpace L] [T2Space K] [T2Space L]\n      [MeasurableSpace L] [BorelSpace L]\n      (f : K → L → ℂ) (μ : ComplexMeasure L) (C : ℝ),\n      (∀ x y, ‖f x y‖ ≤ C) →\n      (∀ y, Continuous fun x => f x y) → (∀ x, Continuous (f x)) →\n      Continuous fun x => complexIntegral μ (f x)",
+  "solution": {
+    "problem_id": "mo-418416",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213770",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:33:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:38:21Z"
+}

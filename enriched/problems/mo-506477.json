@@ -1,0 +1,37 @@
+{
+  "id": "mo-506477",
+  "title": "On Hessian matrix of any local artinian Gorenstein ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506477",
+  "module": "OMAStatements.S_mo_506477",
+  "file": "statements/mo-506477.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506477.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field. For a standard graded Artinian Gorenstein $k$-algebra $A = S/I$ where $S = k[\\![x_1,\\ldots,x_n]\\!]$, the Macaulay inverse system identifies $A$ with a homogeneous polynomial $F \\in k[y_1,\\dots,y_n]$ of degree $d$ (the socle degree of $A$). The Hessian matrix of $F$ is defined by\n$\\operatorname{Hess}(F) = \\left( \\frac{\\partial^2 F}{\\partial y_i\\,\\partial y_j} \\right)_{1 \\le i,j \\le n}.$\n\nI am wondering whether:\n\nIs there a natural and intrinsic way to define the Hessian matrix for an arbitrary Artinian Gorenstein local ring?",
+  "lean": "theorem main :\n    (∀ (A : Type*) [CommRing A] [IsLocalRing A] [IsArtinianRing A],\n      ∃ s : Finset A, Ideal.span (s : Set A) = IsLocalRing.maximalIdeal A) ∧\n    (∀ (A : Type*) [CommRing A] (m : Ideal A) (a b : m),\n      hessian m a b = hessian m b a ∧ hessian m a b ∈ m ^ 2) ∧\n    (∀ (A B : Type*) [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]\n      (e : A ≃+* B) (a b : IsLocalRing.maximalIdeal A)\n      (a' b' : IsLocalRing.maximalIdeal B), (a' : B) = e a → (b' : B) = e b →\n      hessian (IsLocalRing.maximalIdeal B) a' b' =\n        e (hessian (IsLocalRing.maximalIdeal A) a b)) ∧\n    (∀ (A ι κ : Type*) [CommRing A] [Fintype ι] (m : Ideal A)\n      (x : ι → m) (y : κ → m) (P : Matrix κ ι A),\n      (∀ i, (y i : A) = ∑ j, P i j * (x j : A)) →\n      hessianMatrix y = P * hessianMatrix x * P.transpose) ∧\n    (∀ (A ι : Type*) [CommRing A] [IsLocalRing A] [Fintype ι] [DecidableEq ι]\n      (x y : ι → IsLocalRing.maximalIdeal A),\n      Ideal.span (Set.range fun i => (x i : A)) = IsLocalRing.maximalIdeal A →\n      Ideal.span (Set.range fun i => (y i : A)) = IsLocalRing.maximalIdeal A →\n      (∀ c : ι → A, (∑ j, c j * (x j : A)) = 0 →\n        ∀ j, c j ∈ IsLocalRing.maximalIdeal A) →\n      ∃ P : Matrix ι ι A, IsUnit P ∧ hessianMatrix y = P * hessianMatrix x * P.transpose) ∧\n    (∀ (k A ι : Type*) [Field k] [CommRing A] [Algebra k A]\n      (m : Ideal A) (x : ι → m)\n      (P : ApolarChart (k := k) x (fun i f => MvPolynomial.pderiv i f)),\n      (fun i j => P.orbit (hessianMatrix x i j)) =\n        fun i j => MvPolynomial.pderiv i (MvPolynomial.pderiv j (P.orbit 1))) ∧\n    (∀ (k A ι : Type*) [Field k] [CommRing A] [Algebra k A]\n      (m : Ideal A) (x : ι → m) (ell : A →ₗ[k] k)\n      (F : MvPolynomial ι k), (∀ d, F.coeff d = dualCoeff x ell 1 d) →\n      ∀ i j d, (F.divMonomial (Finsupp.single j 1) |>.divMonomial (Finsupp.single i 1)).coeff d =\n        dualCoeff x ell (hessianMatrix x i j) d)",
+  "solution": {
+    "problem_id": "mo-506477",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213768",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:33:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:37:56Z"
+}
