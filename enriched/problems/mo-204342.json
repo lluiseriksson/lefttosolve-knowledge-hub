@@ -1,0 +1,36 @@
+{
+  "id": "mo-204342",
+  "title": "Action of automorphisms on cohomology with supports",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204342",
+  "module": "OMAStatements.S_mo_204342",
+  "file": "statements/mo-204342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x$ be the closed point of an $n$-dimensional local scheme $X$, essentially smooth over a field $k$. Let $M$ be a sheaf on the category of smooth $k$-varieties (in either Zariski or Nisnevich topology). I came across the following implicit claim in what I am currently reading : \n\n Claim: Automorphisms of $X$ which acts trivially on the residue field $k(x)$ of $x$, act trivially on $H^n_x(X,M)$, \n\nwhere $H^n_x(X,M)$:= cohomology with supports along $x$.\n\nI think the above claim should be false. I am looking for a counter example (or proof!).",
+  "lean": "theorem main : ∀ u : ℚˣ,\n    (∀ f : P, (scale u f).eval 0 = f.eval 0) →\n    ∀ p q : P, q ≠ 0 → scale u q ≠ 0 → sameH1 (scale u p) (scale u q) p q",
+  "solution": {
+    "problem_id": "mo-204342",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-204342.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:16.557814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:29:21Z"
+}

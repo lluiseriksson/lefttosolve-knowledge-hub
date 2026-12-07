@@ -1,9 +1,11 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T20:18:53Z` (Cycle #431). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T20:30:15Z` (Cycle #432). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5799 enriched items)
+## Domain: `algebra_complexity_coding_info` (5806 enriched items)
 
+- **`MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Boyd's Strict Hierarchy Conjecture
+  - Repos: `complex-polynomial-szego-mahler-geometry`, `hypercube-khitting-q4-hierarchy`, `nfce-extensive-form-sharp-gap-and-support`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture.R1.H1.json`
 - **`mo-12775`** (`pending` / `proof`, 2026-12-07) — A generalization of Boolean matrix multiplication for order-3 tensors
   - Repos: `det-matrix-product-verification-certificates`, `spectral-graph-extremal-geometry`, `choi-tensor-power-positivity-and-indecomposability`, `hypercube-vertex-q4-q5` | Detail: `enriched/problems/mo-12775.json`
   - Lean: `theorem main : ∀ (V : Type) [DecidableEq V] (H : Set (Finset V)), (∀ e ∈ H, e.card = 3) →     ((∃ i j k : V, Tri H i j k ∧ Adj H i j k) ↔ HasK4 H)`
@@ -61,12 +63,15 @@ Updated `2026-12-07T20:18:53Z` (Cycle #431). Each entry includes the Lean 4 theo
 - **`mo-484619`** (`pending` / `proof`, 2026-12-07) — the simplest non-smooth dg algebra?
   - Repos: `finite-free-heatflow-geometry`, `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/mo-484619.json`
   - Lean: `theorem main :     (∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R], ∃ π : R, Irreducible π) ∧     ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRin`
-- **`mo-491730`** (`pending` / `disproof`, 2026-12-07) — Existence of homotopy that is a variation through geodesics
-  - Repos: `differential-spectral-isoperimetric-geometry`, `exact-complete-carlen-maas-depolarizing`, `extremal-polynomial-approximation-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-491730.json`
-  - Lean: `theorem main :     ∀ (M E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]       [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ⊤ M]       [Sim`
 
-## Domain: `analytic_number_theory_arithmetic` (3290 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3295 enriched items)
 
+- **`oeis-a372409.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A372409: Determinant of the matrix obtained from [Jacobi(i-j, 2*n+1)]_{0<i,j<n} by replacing all the entries in the first row by 1, where J
+  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `det-matrix-product-verification-certificates`, `jacobi-christoffel-toda-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/oeis-a372409.R1.H2.json`
+- **`Green43.green_43.R2.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Ben Green's Open Problem 43
+  - Repos: `respaldo-riemann-prime-resolvent`, `green-problem-22-certified-ramsey-v2`, `green-problem-37-certified-v2` | Detail: `enriched/problems/Green43.green_43.R2.H1.json`
+- **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R3.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R3.H2
+  - Repos: `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-factor1-rigidity`, `affine-subspace-exact-q7` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R3.H2.R1.H2.json`
 - **`oeis-a244349`** (`pending` / `proof`, 2026-12-07) — A244349: Positive integers n such that all the differences prime(n+j) - prime(n+i) with 0 <= i < j <= 9 are practical numbers.
   - Repos: `respaldo-riemann-prime-resolvent`, `affine-subspace-exact-q8`, `jrs-antidistinguishability-all-n`, `jsp-000753-measurable-differences` | Detail: `enriched/problems/oeis-a244349.json`
   - Lean: `theorem main : ∀ m : ℕ, 0 < m →     Set.Infinite {n : ℕ | 0 < n ∧       ∀ i j : ℕ, i < j → j ≤ m → IsPractical (primeAt (n + j) - primeAt (n + i))}`
@@ -116,16 +121,11 @@ Updated `2026-12-07T20:18:53Z` (Cycle #431). Each entry includes the Lean 4 theo
 - **`mo-473998`** (`pending` / `proof`, 2026-12-07) — Exhaustion function with uniform controls of level sets on universal covers of compact manifolds
   - Repos: `differential-spectral-isoperimetric-geometry`, `universal-extraction-sharp-constants`, `convex-variational-ball-geometry`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/mo-473998.json`
   - Lean: `theorem main : ∀ (n : ℕ), 3 ≤ n →     ∀ (M N : Type*) [MetricSpace M] [MetricSpace N]       [ChartedSpace (Model (n + 1)) M] [ChartedSpace (Model (n + 1)) N]       [IsManifold 𝓘(ℝ,`
-- **`mo-375523`** (`pending` / `proof`, 2026-12-07) — What is the orbit of the standard conformal structure on $S^2$ under $\operatorname{SL}(3,\mathbb{R})$?
-  - Repos: `action-memory-diamond-passive-networks-v2`, `det-matrix-product-verification-certificates`, `hypergraph-sre-orbit-phase-transition`, `tetrahedral-echoes-fuzzy-sphere-v2` | Detail: `enriched/problems/mo-375523.json`
-  - Lean: `theorem main : ∀ A B : E ≃ₗ[ℝ] E, A.det = 1 → B.det = 1 →     ((∀ x : E, x ≠ 0 → ∃ c : ℝ, 0 < c ∧ ∀ u v : E,       directionForm A.symm x u v = c * directionForm B.symm x u v) ↔   `
-- **`Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R1.H3.R41.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R1.H3.R41.H2.json`
-- **`Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R3.H3.R41.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R3.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R3.H3.R41.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (2170 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2173 enriched items)
 
+- **`Erdos165.erdos_165.variants.conjecture.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos165.erdos_165.variants.conjecture.R2.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos165.erdos_165.variants.conjecture.R2.H2.R1.H1.json`
 - **`mo-12775`** (`pending` / `proof`, 2026-12-07) — A generalization of Boolean matrix multiplication for order-3 tensors
   - Repos: `det-matrix-product-verification-certificates`, `spectral-graph-extremal-geometry`, `choi-tensor-power-positivity-and-indecomposability`, `hypercube-vertex-q4-q5` | Detail: `enriched/problems/mo-12775.json`
   - Lean: `theorem main : ∀ (V : Type) [DecidableEq V] (H : Set (Finset V)), (∀ e ∈ H, e.card = 3) →     ((∃ i j k : V, Tri H i j k ∧ Adj H i j k) ↔ HasK4 H)`
@@ -173,11 +173,13 @@ Updated `2026-12-07T20:18:53Z` (Cycle #431). Each entry includes the Lean 4 theo
 - **`arxiv-2502.17142`** (`pending` / `disproof`, 2026-12-07) — The feasibility of multi-graph alignment: a Bayesian approach
   - Repos: `free-prob-sparse-hamiltonian-certificates`, `gaussian-steering-analytic-saturation-and-chsh`, `higher-dim-sparse-rulers`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/arxiv-2502.17142.json`
   - Lean: `theorem main :     ∀ (q : ℕ) (intensity s : ℝ), 1 ≤ q → 0 < intensity → 0 < s → s < 1 →       1 < intensity * s * (1 - (1 - s) ^ q) →       ∃ ε : ℝ, 0 < ε ∧         ∃ estimate : (n`
-- **`Erdos654.erdos_654.parts.ii.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos654.erdos_654.parts.ii.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos654.erdos_654.parts.ii.R1.H2.R1.H2.json`
 
-## Domain: `general` (1881 enriched items)
+## Domain: `general` (1890 enriched items)
 
+- **`oeis-a372484.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A372484: Positions of local maxima of the probability that the procedure described in A372422 successfully ends with the selection of a sin
+  - Repos: `local-certification-phase-boundary`, `jsp-000661-local-independence` | Detail: `enriched/problems/oeis-a372484.R1.H2.json`
+- **`oeis-a328078.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A328078: Number of regions after n generations of Jim Conant's iterative dissection of a square.
+  - Repos: none | Detail: `enriched/problems/oeis-a328078.R1.H1.json`
 - **`mo-72699.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Maximum-bend TSP
   - Repos: none | Detail: `enriched/problems/mo-72699.R1.H1.json`
 - **`mo-495109`** (`pending` / `disproof`, 2026-12-07) — Can the fluctuations of an ergodic average be one-sided and large?
@@ -228,13 +230,11 @@ Updated `2026-12-07T20:18:53Z` (Cycle #431). Each entry includes the Lean 4 theo
 - **`mo-321935`** (`pending` / `proof`, 2026-12-07) — Minimum number of balanced partitions
   - Repos: `analytic-slice-partition-rank-separations-finite-fields`, `direct-sum-spectral-fanout-memory-v2`, `erdos-36-minimum-overlap`, `gauge-twisted-quantum-max-cut` | Detail: `enriched/problems/mo-321935.json`
   - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n →     IsLeast {k | ∃ x : Fin (2 * n) → ℝ, (∀ i, 0 < x i) ∧ (balancedPartitions x).card = k}       ((2 * n).choose n / 2)`
-- **`mo-271972.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Is there a simpler proof of the key lemma in the paper by Hiroshi Iriyeh and Masataka Shibata on the 3D Mahler conjecture?
-  - Repos: `convex-body-affine-volume-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `complex-polynomial-szego-mahler-geometry`, `convex-variational-ball-geometry` | Detail: `enriched/problems/mo-271972.R1.H3.json`
-- **`mo-196711.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of "One sided" fast times of Brownian motion
-  - Repos: `bessel-ratio-riccati-hierarchy-v3`, `killed-von-mises-bridge-ratio-monotonicity-v2` | Detail: `enriched/problems/mo-196711.R1.H2.json`
 
-## Domain: `spectral_matrix_operator_pde` (3457 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3461 enriched items)
 
+- **`oeis-a372409.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A372409: Determinant of the matrix obtained from [Jacobi(i-j, 2*n+1)]_{0<i,j<n} by replacing all the entries in the first row by 1, where J
+  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `det-matrix-product-verification-certificates`, `jacobi-christoffel-toda-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/oeis-a372409.R1.H2.json`
 - **`mo-352230`** (`pending` / `disproof`, 2026-12-07) — Eigenvalue distribution of a block tridiagonal matrix
   - Repos: `matrix-isoperimetry-block-zeno-v2`, `pascal-repeated-entries-sharp-density`, `positive-grassmannian-plucker-chasm`, `tensor-perron-frobenius-scaling` | Detail: `enriched/problems/mo-352230.json`
   - Lean: `theorem main :     ∀ (k n s t : ℕ), 0 < s → 0 < t →       ∀ (block : Fin n → Fin (k + 2)), Function.Surjective block →         ∀ (variance : Fin (k + 2) → ℝ)           (M : Fin s →`
@@ -292,9 +292,6 @@ Updated `2026-12-07T20:18:53Z` (Cycle #431). Each entry includes the Lean 4 theo
 - **`mo-490048`** (`pending` / `disproof`, 2026-12-07) — Any positive function from $L^p$ is the modulus of the gradient of a function from $W^{1,p}$?
   - Repos: `harmonic-uncertainty-frame-geometry`, `d4-ym-gradient-flow`, `graph-operator-snf-duality-v2`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-490048.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (Ω : Set (Space n)),       IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω → HasLipschitzBoundary Ω →       ∀ (p : ℝ≥0∞) (v : Space n → ℝ), 1 < p → p `
-- **`mo-473998`** (`pending` / `proof`, 2026-12-07) — Exhaustion function with uniform controls of level sets on universal covers of compact manifolds
-  - Repos: `differential-spectral-isoperimetric-geometry`, `universal-extraction-sharp-constants`, `convex-variational-ball-geometry`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/mo-473998.json`
-  - Lean: `theorem main : ∀ (n : ℕ), 3 ≤ n →     ∀ (M N : Type*) [MetricSpace M] [MetricSpace N]       [ChartedSpace (Model (n + 1)) M] [ChartedSpace (Model (n + 1)) N]       [IsManifold 𝓘(ℝ,`
 
 ## Domain: `yang_mills_lattice_qft` (492 enriched items)
 

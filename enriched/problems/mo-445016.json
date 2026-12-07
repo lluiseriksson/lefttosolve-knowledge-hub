@@ -1,0 +1,36 @@
+{
+  "id": "mo-445016",
+  "title": "Validating a result on evaluating Jack polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/445016",
+  "module": "OMAStatements.S_mo_445016",
+  "file": "statements/mo-445016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently working through the following paper:\n\nLapointe L., Lascoux A., Morse J.\n\nDeterminantal Expression and Recursion for Jack Polynomials\n\nElectron. J. Combin. 7 (2000), Notes 1.\nDOI: 10.37236/1539\n\nand I am having trouble reproducing something from that paper. This is of interest since it shows how one can express the Jack polynomial $J_{\\kappa}^{(\\alpha)}$ corresponding to an integer partition $\\kappa$ as the determinant of an upper Hessenberg matrix (whose determinant is easy to evaluate), with the monomial symmetric polynomials as the basis.\n\nHere is the main result I am concerned with:\n\nThe paper proceeds with an example showing the Jack polynomial corresponding to the integer partition $(4)$:\n\nMy problem with the example above is in the entry $C_{\\lambda\\mu}$, where $\\lambda$ and $\\mu$ are respectively the integer partitions $(2\\:2)$ and $(2\\:1\\:1)$. This corresponds to the $(3,3)$ entry of the determinant in the example. The paper shows that the number is $2$, but I am instead getting $4$ if I follow formula 4 in Theorem 1 that computes this number through the raising operator of a partition.\n\nI find that $C_{\\lambda\\mu}=(\\lambda_i-\\lambda_j)n(\\mu_i) …",
+  "lean": "theorem main : ∀ α : ℚ, ∃ p : R, hamiltonian α m22 = algebraMap R K p ∧\n    p.coeff exponent211 = 2",
+  "solution": {
+    "problem_id": "mo-445016",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209912",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:25.598706+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:29:35Z"
+}

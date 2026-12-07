@@ -1,0 +1,36 @@
+{
+  "id": "mo-186726",
+  "title": "Projective tangent cones, ordinary singularities and blow-ups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186726",
+  "module": "OMAStatements.S_mo_186726",
+  "file": "statements/mo-186726.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186726.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\subset\\mathbb{P}^n$ be a projective variety and let $Y\\subset X$ be the singular locus of $X$. Assume that $Y$ is smooth. I would like to know if the following are equivalent:\n\n• $X$ has an ordinary singularity along $Y$,\n\n• for any $x\\in Y$ the projective tangent cone to $X$ at $x$ is smooth,\n\n• Let $\\pi:Z\\rightarrow \\mathbb{P}^n$ be the blow-up of $Y$ with exceptional divisor $E$. Then the strict transform of $X$ in $Z$ is smooth and intersects $E$ transversally.\n\nI am also a little bit confused about the definition of ordinary singularity. For instance, consider the hypersurface $X$ in $\\mathbb{P}^4$ given by:\n$$x_0x_1x_2x_3+x_0x_1x_2x_4+x_0x_1x_3x_4+x_0x_2x_3x_4+x_1x_2x_3x_4 = 0.$$\nIn some references I found that $X$ has ordinary triple points in the fundamental points of $\\mathbb{P}^4$. On the other hand in such points the projective tangent cone is an irreducible cubic with four singular points. In other places they gave the smoothness of the projective tangent cone as definition of ordinary singularity.",
+  "lean": "theorem main : ∀ q : Q, vertexLine q → (tangentSmooth q ↔ resolvedTransverse q)",
+  "solution": {
+    "problem_id": "mo-186726",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-186726.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:15.118423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:29:22Z"
+}

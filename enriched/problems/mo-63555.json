@@ -1,0 +1,36 @@
+{
+  "id": "mo-63555",
+  "title": "Cholesky Rank-1 downdate extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/63555",
+  "module": "OMAStatements.S_mo_63555",
+  "file": "statements/mo-63555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we have a matrix $K$ we can take do a rank-1 downdate of its Cholesky $L = chol(K)$ to find $L_\\star = chol(K - v v^\\top)$ in $O(N^2)$ time as opposed to $O(N^3)$ time for doing the Cholesky from scratch. It is even implemented in the MATLAB command cholupdate(L',v,'-').\n\nNow, I need to find a similar, but trickier quantity. If I have another matrix $D$, we define $S = L^{-1} D L^{-\\top}$. How can I compute $S_{\\star}$ where\n$S_\\star = L_\\star^{-1} D L_\\star^{-\\top}$,\ngiven I have already computed $L$, $L_\\star$, and $S$ and $K$, $v$, and $D$ are given in $O(N^2)$ time? Computation from scratch would be $O(N^3)$ since it involves solving 2 matrix-matrix systems.\n\nClarifications: $K$ is pos. def., $L$ and $L_\\star$ are lower triangular, $D$, $S$ and $S_\\star$ are symmetric.",
+  "lean": "theorem main : ∀ (n : ℕ) (L J D : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ),\n    lower L → lower J → (∀ i, 0 < L i i) → (∀ i, 0 < J i i) →\n    L * Lᵀ = J * Jᵀ + vecMulVec v v →\n    let z := J⁻¹ *ᵥ v\n    let d := fun i => L i i / J i i\n    let S := L⁻¹ * D * (L⁻¹)ᵀ\n    ∃ c : Fin n → ℝ,\n      (∀ i, c i = z i * (1 - ∑ k ∈ Iio i, c k ^ 2) / d i) ∧\n      J⁻¹ * D * (J⁻¹)ᵀ = (applyUpdate d z c (applyUpdate d z c S)ᵀ)ᵀ",
+  "solution": {
+    "problem_id": "mo-63555",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209776",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:18:58.318764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:29:29Z"
+}

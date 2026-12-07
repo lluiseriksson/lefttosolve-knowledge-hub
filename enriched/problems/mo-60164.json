@@ -1,0 +1,36 @@
+{
+  "id": "mo-60164",
+  "title": "Is there a generalization of Brouwer's fixed point theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/60164",
+  "module": "OMAStatements.S_mo_60164",
+  "file": "statements/mo-60164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In essence, this is the same problem as in \n“The generalization of Brouwer's fixed point theorem?”.\nBut now I am determined to be careful. The main question is \nthe following:\n\nIs there any generalization of Brouwer's fixed point theorem \nin terms of general topology? (That is, without triangulations, \nor vector spaces, or anything else).\n\nThe question is a bit vague, but, I hope, it admits a\nprecise answer. Now, I am trying my best to propose a candidate. \n\nLet $X$ be a contractible locally contractible\nHausdorff second countable compact topological space. \nLet $f\\colon X\\to X$ be a continuous map. \nHas then $f$ a fixed point?",
+  "lean": "theorem main : ∀ f : ℝ → ℝ, ContinuousOn f (Set.Icc 0 1) →\n    Set.MapsTo f (Set.Icc 0 1) (Set.Icc 0 1) → ∃ x ∈ Set.Icc (0 : ℝ) 1, f x = x",
+  "solution": {
+    "problem_id": "mo-60164",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209858",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:27.63942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:29:33Z"
+}

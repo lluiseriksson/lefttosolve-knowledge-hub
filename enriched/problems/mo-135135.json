@@ -1,0 +1,36 @@
+{
+  "id": "mo-135135",
+  "title": "Is there a class of simplicial sets whose weak homotopy type is preserved by symmetrization?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/135135",
+  "module": "OMAStatements.S_mo_135135",
+  "file": "statements/mo-135135.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have the categories, $S$, of simplicial sets and $SS$, of symmetric simplicial sets (whose simplices are unordered). There are functors:\n\n$H:S\\to SS$ forgetting the ordering on simplices and\n\n$L:SS\\to S$ mapping an unordered simplex to all possible ordered simplices that could correspond to it (so an unordered $n$-simplex maps to $n!$ ordered simplices).\n\nA monograph of Denis-Charles Cisinski defined a model-structure on $SS$ and showed that these functors define a Quillen equivalence with the usual model structure on $S$.\n\nFor any simplicial set $X$, there is a canonical cofibration \n\n$\\eta_X:X\\to LHX$ --- every simplex of $X$ is augmented by all possible other orderings of its vertices. \n\nQuestion: Is there a class of simplicial sets (like fibrant ones, for instance) for which $\\eta_X$ is a weak equivalence?",
+  "lean": "theorem main : ∀ A : Type, IsIso (adj.unit.app ((Functor.const _).obj A))",
+  "solution": {
+    "problem_id": "mo-135135",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206833",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:12:02.256049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:29:42Z"
+}

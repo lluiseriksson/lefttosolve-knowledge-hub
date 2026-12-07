@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 431,
-  "last_cycle_utc": "2026-12-07T20:18:53Z",
-  "last_total_solved": 49563,
+  "cycles_run": 432,
+  "last_cycle_utc": "2026-12-07T20:30:15Z",
+  "last_total_solved": 49567,
   "last_by_outcome": {
     "open": 3093,
     "pending": 16496,
     "misstated": 1927,
     "known": 8433,
     "warmup": 82,
-    "step": 19532
+    "step": 19536
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -9703,6 +9703,7 @@
     "Erdos165.erdos_165.variants.conjecture.R1.H1.R1.H2",
     "Erdos165.erdos_165.variants.conjecture.R1.H2",
     "Erdos165.erdos_165.variants.conjecture.R2.H1",
+    "Erdos165.erdos_165.variants.conjecture.R2.H2.R1.H1",
     "Erdos165.erdos_165.variants.lower",
     "Erdos165.erdos_165.variants.lower.R1.H1",
     "Erdos165.erdos_165.variants.lower.R1.H2",
@@ -14789,6 +14790,7 @@
     "Green41.minCopies_set_nonempty",
     "Green42.green_42.variants.dimension_one",
     "Green43.green_43.R1.H1",
+    "Green43.green_43.R2.H1",
     "Green43.green_43.variants.alon_peres.R1.H1",
     "Green43.green_43.variants.general_exponent.R1.H1",
     "Green43.green_43.variants.general_exponent_lt_half",
@@ -15572,6 +15574,7 @@
     "MoserWorm.mosers_worm_problem_upper_bound.R1.H2",
     "MovingSofa.ambidextrousSofaConstant_eq_romiksSofa_area.R1.H2",
     "MovingSofa.romiksSofa_area_le_ambidextrousSofaConstant",
+    "MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture.R1.H1",
     "MultivariableMahlerMeasure.lawton_multivariable_mahler_measure_limit",
     "MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure",
     "NavierStokes.navier_stokes_existence_and_smoothness_R3.R1.H1.R1.H1",
@@ -17342,6 +17345,7 @@
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H1.R1.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H2.R1.H2",
+    "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R3.H2.R1.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R1.H1.R1.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R1.H2.R1.H2.R1.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H1.R1.H1.R1.H2",
@@ -46278,6 +46282,7 @@
     "oeis-a328002",
     "oeis-a328005",
     "oeis-a328040.R1.H1",
+    "oeis-a328078.R1.H1",
     "oeis-a328138",
     "oeis-a328151",
     "oeis-a328164",
@@ -48016,10 +48021,12 @@
     "oeis-a372314",
     "oeis-a372385",
     "oeis-a372394",
+    "oeis-a372409.R1.H2",
     "oeis-a372420",
     "oeis-a372430",
     "oeis-a372484",
     "oeis-a372484.R1.H1",
+    "oeis-a372484.R1.H2",
     "oeis-a372485",
     "oeis-a372527",
     "oeis-a372547",
@@ -49800,21 +49807,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 332,
-      "utc": "2026-12-06T16:15:26Z",
-      "total_solved": 44422,
-      "new_absorbed": 69,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 14070,
-        "misstated": 1926,
-        "known": 8174,
-        "warmup": 82,
-        "step": 17077
-      }
-    },
-    {
       "cycle": 333,
       "utc": "2026-12-06T16:26:31Z",
       "total_solved": 44543,
@@ -51297,6 +51289,21 @@
         "known": 8433,
         "warmup": 82,
         "step": 19532
+      }
+    },
+    {
+      "cycle": 432,
+      "utc": "2026-12-07T20:30:15Z",
+      "total_solved": 49567,
+      "new_absorbed": 7,
+      "enriched_now": 22,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16496,
+        "misstated": 1927,
+        "known": 8433,
+        "warmup": 82,
+        "step": 19536
       }
     }
   ]

@@ -1,0 +1,37 @@
+{
+  "id": "mo-25052",
+  "title": "Constructive aspects of Caratheodory's theorem in convex analysis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/25052",
+  "module": "OMAStatements.S_mo_25052",
+  "file": "statements/mo-25052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-25052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me paraphrase Caratheodory's theorem in a probabilistic setup:\n\nLet $X$ be a real-valued random variable. For $k = 1, \\ldots, m$, let $f_k: \\mathbb{R} \\to \\mathbb{R}$ be a continuous function such that $\\mathbb{E}[f_k(X)]$ is finite. There exist a discrete real-valued random variable $Z$ with at most $m+1$ atoms, such that: \n\n(1) $\\mathbb{E}[f_k(X)] = \\mathbb{E}[f_k(Z)]$ for $k = 1, \\ldots m$.\n\nThis is a simple consequence of Caratheodory's theorem in convex analysis, because the point $P = (\\mathbb{E}[f_1(X)], \\ldots, \\mathbb{E}[f_m(X)])$ belongs to the convex hull of the set $E = \\{(f_1(x), \\ldots, f_m(x)): x \\in \\mathbb{R} \\} \\subset \\mathbb{R}^m$. Therefore $P$ can be written as a convex combination of at most $m+1$ points in $E$.\n\nThe above is an existence result. Here are my questions:\n\n1) Given the density of $X$ and $f_1, \\ldots, f_m$, is there an efficient algorithm to compute the location and weights of $Z$? I know how to do this when polynomials are concerned, i.e., $f_k(x) = x^k$. As elucidated by fedja in reply to a question I asked before, this problem is solved by the Gaussian quadrature, and the locations are given by roots of orthogonal polynomials. The …",
+  "lean": "theorem main : ∀ (n : ℕ) (s : Set (EuclideanSpace ℝ (Fin n))),\n    convexHull ℝ s = ⋃ (t : Finset (EuclideanSpace ℝ (Fin n))) (_ : ↑t ⊆ s)\n      (_ : AffineIndependent ℝ ((↑) : t → EuclideanSpace ℝ (Fin n))), convexHull ℝ ↑t",
+  "solution": {
+    "problem_id": "mo-25052",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209933",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:12:03.769155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:29:37Z"
+}
