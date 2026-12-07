@@ -1,0 +1,36 @@
+{
+  "id": "mo-56572",
+  "title": "Homogeneous system of polynomial equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/56572",
+  "module": "OMAStatements.S_mo_56572",
+  "file": "statements/mo-56572.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all,\n\nPreviously I asked a question that currently has no satisfactory answer Least sum squares given constraints on subcomponents\n\nIt comes from an engineering problem. I was thinking to formulate it differently and hope that someone becomes interested and/or know how to solve it.\n\nBy formulating differently, I will have the following system:\n\n$\\mathbf{D} \\mathbf{R} \\mathbf{\\theta} = \\mathbf{0}_{2N \\times 1}$\n\nD is a $2N \\times 6N$ block diagonal matrix that contains unknowns\n$\\mathbf{D} = diag(\\mathbf{x}^T - a_1 \\mathbf{z}^T, \\mathbf{y}^T - b_1 \\mathbf{z}^T, \\dots, \\mathbf{x}^T - a_N \\mathbf{z}^T, \\mathbf{x}^T - b_N \\mathbf{z}^T)$\nwhere $\\mathbf{x}, \\mathbf{y}, \\mathbf{z}$ are 3x1 orthogonal unit vectors that we need to find (ie., $\\mathbf{x}^T \\mathbf{x} = 1, \\mathbf{x}^T \\mathbf{y} = 0, \\dots$). $a_i, b_i$ are known parameters.\n\nR is a $6N \\times M$ matrix that contains only numerical entries (measured and computed). $\\mathbf{\\theta}$ is a vector of M other unknown parameters.\n\nBy doing so, I isolated unknowns in two separate matrices (vectors). However, it is still not trivial. \n\nI tried to solve this, but there is no obvious way. One way is that I tried to find …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ), 0 < m → m < 2 * n →\n      ∀ (a b : Fin n → ℝ) (u v : BlockData n m),\n      (∃ f θ, IsFrame f ∧ IsUnitVector θ ∧ cost a b u v f θ = 0) →\n      ∀ f θ, IsFrame f → IsUnitVector θ →\n      (∀ g, IsFrame g → cost a b u v f θ ≤ cost a b u v g θ) →\n      (∀ η, IsUnitVector η → cost a b u v f θ ≤ cost a b u v f η) →\n        cost a b u v f θ = 0",
+  "solution": {
+    "problem_id": "mo-56572",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/6109#proofs/mo-56572.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:48:14.411557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:52:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-220490",
+  "title": "Is the sum of spectral projections a projection?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/220490",
+  "module": "OMAStatements.S_mo_220490",
+  "file": "statements/mo-220490.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220490.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a closed operator on a Hilbert space with discrete spectrum. Then for $\\{\\lambda_1,...\\lambda_n\\}\\in\\sigma(T)$ one can define the spectral projections\n$$P_{\\{\\lambda_1,...\\lambda_n\\}}=\\frac{1}{2\\pi i}\\oint_\\gamma(T-z)^{-1}dz,$$\nwhere $\\gamma$ is a smooth curve encircling $\\{\\lambda_1,...\\lambda_n\\}\n$ (and no other eigenvalues). One can show that $P^2=P$.\n\nMy Question: \n\nFormally, one can split the curve $\\gamma$ into $n$ curves encircling only $\\lambda_i$, respectively. This suggests that\n$$P_{\\{\\lambda_1,...\\lambda_n\\}}=\\sum_{i=1}^nP_{\\{\\lambda_i\\}}.$$\nIs this equation true?\n\nIf not, is there any sensible relationship between $P_{\\{\\lambda_1,...\\lambda_n\\}}$and $\\sum_{i=1}^nP_{\\{\\lambda_i\\}}$?",
+  "lean": "theorem main : ∀ n : ℕ, ∀ P Q : Matrix (Fin n) (Fin n) ℂ,\n    P * P = P → Q * Q = Q → ((P + Q) * (P + Q) = P + Q ↔ P * Q + Q * P = 0)",
+  "solution": {
+    "problem_id": "mo-220490",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209475",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:40:13.154732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:52:44Z"
+}

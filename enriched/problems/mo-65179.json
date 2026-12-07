@@ -1,0 +1,37 @@
+{
+  "id": "mo-65179",
+  "title": "what is the cycle length of the maximum normalized cycle in the directed complete graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/65179",
+  "module": "OMAStatements.S_mo_65179",
+  "file": "statements/mo-65179.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65179.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the complete, directed graph on $n$ vertices. Let the edge lengths $\\{X_{ij}: 1 \\leq i, j \\leq n\\}$ be i.i.d standard normal, with the constraint $X_{ij} = -X_{ji}$. The value of a normalized cycle is the sum of the edges involved, divided by the cycle length. We want to know: \n\nFor any fixed $k$ and large $n$, (of particular interest are $k = 3$ and $k = n/2$), what is the probability that the maximum normalized cycle is of length $k$? \n\nSome thoughts: \nNote that $3 \\leq k \\leq n$. There are $\\binom{n}{k}(k-1)!$ directed cycles of length $k$ (except for $k =2$, in which we have $\\binom{n}{k}$ such cycles), and each normalized cycle of length $k$ is Gaussian with variance $\\frac{1}{\\sqrt{k}}$. For small $k$ and large $n$, the number of directed cycles of length $k$ is approximately $n^k$. For $k = n/2$, this number is approximately $\\sqrt{2}(\\frac{2n}{e})^k$. Therefore, cycles of small length has the advantage of having larger variance, cycles of longer length has the advantage that there are many more of them. \n\nTo see that the dependency between cycles really matter, suppose that all cycles are independent. Since max of $m$ i.i.d Gaussian is $\\sqrt{2\\pi \\log m}$, for …",
+  "lean": "theorem main :\n    (∀ n k (hk : 3 ≤ k) (hn : k ≤ n),\n      Tendsto (fun m => approximation n k m hn) atTop (𝓝 (probability n k))) ∧\n    (∀ k, 3 ≤ k → Tendsto (fun n => probability n k) atTop (𝓝 0)) ∧\n    Tendsto (fun k => probability (2*k) k) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-65179",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213446",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:10.120541+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:52:54Z"
+}

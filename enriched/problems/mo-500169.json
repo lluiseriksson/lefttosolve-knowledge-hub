@@ -1,0 +1,36 @@
+{
+  "id": "mo-500169",
+  "title": "Functional equations of Deuring polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500169",
+  "module": "OMAStatements.S_mo_500169",
+  "file": "statements/mo-500169.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500169.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For prime $p$, let\n$$ H_p(t)=\\sum_{i=0}^{(p-1)/2}\\binom{\\frac{p-1}{2}}{i}^2t^i$$\nbe the Deuring polynomial, whose roots correspond to the supersingular elliptic curves of the form\n$$E_t:\\ y^2=x(x-1)(x-t).$$\n\nWe can find families of $t$'s such that $E_t$ has some specific torsion, and dividing by the torsion gives a $t'$ for which $E_{t'}$ is isogenous to $E_t$ and hence has the same number of points mod p and hence the same value of $H_p$. This will give an equation of the form\n$$\nH_p(P(t))=H_p(Q(t))\n$$\n\nfor some rational functions with integer coefficients, or maybe coefficients in a number field. For example, we have $$H_p(t)=(-1)^{\\frac{p-1}{2}}H_p(1-t).$$\n\nAre there any other functional equations for these polynomials?\n\nMeaning, for which rationals functions in finitely many variables is the following equation satisfied non-trivially for all large enough p and all substitutions mod p except maybe a global finite set of rational integers (e.g. we can't substitute 1 for any of the variables, no matter p):\n$$\\sum_i P_i(t_1,...,t_n,s) H_p(Q_i(t_1,...,t_n,s))=0$$\n\nand that the equation does not come directly from a family of isogenies? (where $s:=(-1)^\\frac{p-1}{2}$)\n\nNote: These …",
+  "lean": "theorem main : ∀ p : ℕ, p < 100 → p.Prime → p ≠ 2 →\n    ∀ t : ZMod p, H p t = (-1) ^ ((p - 1) / 2) * H p (1 - t)",
+  "solution": {
+    "problem_id": "mo-500169",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209760",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:24.627492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:52:51Z"
+}

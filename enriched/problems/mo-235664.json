@@ -1,0 +1,36 @@
+{
+  "id": "mo-235664",
+  "title": "Lie algebras whose derivation algebra is nilpotent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/235664",
+  "module": "OMAStatements.S_mo_235664",
+  "file": "statements/mo-235664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a Lie algebra and denote by $\\mathrm{Der}(L)$ the derivation algebra of $L$. If $L$ is finite-dimensional, then a theorem of Leger and Togo (Duke\nMath. J. $\\bf{26}$ (1959), 623 – 628, DOI: 10.1215/S0012-7094-59-02660-2) states that $\\mathrm{Der}(L)$ is nilpotent if and only if $L$ is characteristically nilpotent or 1-dimensional. I recall that a Lie algebra is said to be characteristically nilpotent if all of its derivations are nilpotent linear transformations. \n\n Is there any result of this sort in the infinite-dimensional case?\n What can be said on the structure of $L$ when $\\mathrm{Der}(L)$ is nilpotent? \n\n For an infinite dimensional Lie algebra $L$ admitting a nonnilpotent (outer) derivation, is it possible that $\\mathrm{Der}(L)$ is a nilpotent Lie algebra?",
+  "lean": "theorem main :\n    ∀ (K L : Type*) [Field K] [LieRing L] [LieAlgebra K L],\n      (¬ Module.Finite K L) → LieRing.IsNilpotent (LieDerivation K L L) →\n      LieRing.IsNilpotent L ∧ ∀ D : LieDerivation K L L, IsNilpotent D.toLinearMap",
+  "solution": {
+    "problem_id": "mo-235664",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212840",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:33:06.525436+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:53:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-262106",
+  "title": "Defining a trace-class operator with a Bochner integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262106",
+  "module": "OMAStatements.S_mo_262106",
+  "file": "statements/mo-262106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I had asked this question previously on Math.StacheExchange but did not get an answer there in several months. This isn't strictly speaking research level mathematics but I hope it is sufficiently advanced to tolerate it here. If that is not the case, I apologise. I use the physicists' convention where scalar products are linear in the second argument.\n\nFor complex numbers $z$ consider the system of $L^2(\\mathbb{R})$-vectors with norm equal to $1$\n\\begin{equation}\n\\psi_z=e^{-\\frac{1}{2}|z|^2}\\sum_{n=0}^{\\infty}\\frac{z^n}{\\sqrt{n!}} |n\\rangle,\n\\end{equation}\nwhere $|n\\rangle$ is an orthonormal basis of the hilbert space $L^2(\\mathbb{R})$.\n\n(Actually I'm only interested in the special case where the orthonormal basis is given by\n\\begin{equation}\n|n\\rangle (x)= \\frac{\\pi^{\\frac{1}{4}}}{\\sqrt{2^n n!}}H_n(x)\\exp({-\\frac{x^2}{2}})\n\\end{equation}\nwith the Hermite-Polynomials $H_n$.\nThis is the eigenbasis of the quantum harmonic oscillator with $m\\omega =1=\\hbar$. To add further background, the system $\\psi_z$ are called coherent states and are closely linked to Segal-Bargmann spaces. I don't think the exact choice of basis matters though, in any case it doesn't seem to matter for …",
+  "lean": "theorem main :\n    (∀ (b : HilbertBasis ℕ ℂ H) (P : SignedMeasure ℂ),\n      Integrable (kernel b) P.toJordanDecomposition.posPart ∧\n      Integrable (kernel b) P.toJordanDecomposition.negPart ∧\n      (∀ x, signedAverage b P x =\n        (∫ z, ⟪coherent b z, x⟫_ℂ • coherent b z ∂P.toJordanDecomposition.posPart) -\n        ∫ z, ⟪coherent b z, x⟫_ℂ • coherent b z ∂P.toJordanDecomposition.negPart) ∧\n      ‖signedAverage b P‖ ≤ P.totalVariation.real Set.univ ∧\n      IsSelfAdjoint (signedAverage b P) ∧\n      (∀ b', SelfAdjointTraceClass b' (signedAverage b P) ∧\n        trace b' (signedAverage b P) = P Set.univ) ∧\n      ((signedAverage b P).IsPositive ↔ NonnegativeMoments P) ∧\n      (P.toJordanDecomposition.negPart = 0 → (signedAverage b P).IsPositive)) ∧\n    (∀ b : HilbertBasis ℕ ℂ H,\n      (∃ P : SignedMeasure ℂ, P Set.univ = 1 ∧\n        (∀ᵐ z ∂P.totalVariation, z = 0 ∨ z = 1) ∧ ¬ (signedAverage b P).IsPositive) ∧\n      (∃ P : SignedMeasure ℂ, P Set.univ = 1 ∧ P.totalVariation ≪ (volume : Measure ℂ) ∧\n        (∃ s : Set ℂ, MeasurableSet s ∧ P s < 0) ∧ (signedAverage b P).IsPositive)) ∧\n    (∀ (b : HilbertBasis ℕ ℂ H) (D : 𝓢(ℂ, ℂ) →L[ℂ] ℂ) (U : Set ℂ)\n        (χ : ℂ → ℂ) (hc : HasCompactSupport χ) (hs : ContDiff ℝ ∞ χ) (N : ℕ) (w : ℕ → ℝ),\n      (∀ z ∈ U, χ z = 1) →\n      (∀ f : 𝓢(ℂ, ℂ), (∀ z ∈ U, f z = 0) → D f = 0) →\n      FiniteDiagonalMoments D (cutoffKernel χ hc hs) N w →\n      ∃ T : H →L[ℂ] H, IsSelfAdjoint T ∧\n        (∀ b', PositiveTraceClass b' T ∧ trace b' T = 1) ∧\n        ∀ (χ' : ℂ → ℂ) (hc' : HasCompactSupport χ') (hs' : ContDiff ℝ ∞ χ'),\n          (∀ z ∈ U, χ' z = 1) →\n          ∀ m n, ⟪b m, T (b n)⟫_ℂ = D (cutoffKernel χ' hc' hs' m n))",
+  "solution": {
+    "problem_id": "mo-262106",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212943",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:35.662584+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:52:59Z"
+}

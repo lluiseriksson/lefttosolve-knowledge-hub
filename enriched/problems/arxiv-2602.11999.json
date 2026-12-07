@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.11999",
+  "title": "Local convergence of mean-field Langevin dynamics: from gradient flows to linearly monotone games",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.11999",
+  "module": "OMAStatements.S_arxiv_2602_11999",
+  "file": "statements/arxiv-2602.11999.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.11999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While that question concerns global convergence (which remains open), even local convergence results were previously unavailable.\n\nWe study the local convergence of diffusive mean-field systems, including Wasserstein gradient flows, min-max dynamics, and multi-species games. We establish exponential local convergence in $χ^2$-divergence with sharp rates, under two main assumptions: (i) the stationary measures satisfy a Poincaré inequality, and (ii) the velocity field satisfies a monotonicity condition, which reduces to linear convexity of the objective in the gradient flow case. We do not assume any form of displacement convexity or displacement monotonicity. In the gradient flow case, global exponential convergence is already known under our linear convexity assumption, with an asymptotic rate governed by the log-Sobolev constant of the stationary measure. Our contribution in this setting is to identify the sharp rate near equilibrium governed instead by the Poincaré constant. This rate coincides with the one suggested by Otto calculus (i.e. by a tight positivity estimate of the Wasserstein Hessian), and refines some results of Tamura (1984), extending them beyond quadratic objectives. More importantly, our proof technique extends to certain non-gradient systems, such as linearly monotone two-player and multi-player games. In …",
+  "lean": "theorem main : ∀ (I : Type) [Fintype I] (X : I → Type) [∀ i, MeasurableSpace (X i)]\n    (μ μ' : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (μ i)]\n    [∀ i, IsProbabilityMeasure (μ' i)] (k : ∀ i j, X i × X j → ℝ),\n    (∀ i j z, k i j z = -k j i z.swap) →\n    (∀ i j, Integrable (k i j) ((μ i).prod (μ j)) ∧\n      Integrable (k i j) ((μ i).prod (μ' j)) ∧\n      Integrable (k i j) ((μ' i).prod (μ j)) ∧\n      Integrable (k i j) ((μ' i).prod (μ' j))) →\n    (∑ i, ∑ j, differencePairing (μ i) (μ' i) (μ j) (μ' j) (k i j)) = 0",
+  "solution": {
+    "problem_id": "arxiv-2602.11999",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212748",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T23:29:41.507019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:53:05Z"
+}

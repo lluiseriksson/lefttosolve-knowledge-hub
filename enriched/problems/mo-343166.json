@@ -1,0 +1,36 @@
+{
+  "id": "mo-343166",
+  "title": "Maximum cost optimal transport",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/343166",
+  "module": "OMAStatements.S_mo_343166",
+  "file": "statements/mo-343166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Kantorovich's optimal transportation problem\n\n\\begin{equation}\n\\tau_c(\\mu,\\nu)=\\min\\limits_{\\pi\\in\\Pi(\\nu,\\mu)} \\int_{X\\times Y}c(x,y)d\\pi(x,y)\n\\end{equation}\nwhere $\\Pi(\\mu,\\nu) = \\{\\pi\\in P(X\\times Y); \\pi(A\\times Y) = \\mu(A), \\pi(X\\times B) = \\nu(B) \\}$ \n\nIt is a well-studied topic when cost function $c$ is non-negative. But if $c$ is actually a non-positive function, I could not find any literature researching it. Namely,\nThe problem is equivalent to the maximum cost transport\n\\begin{align}\nM_c(\\mu,\\nu)&:=\\max\\limits_{\\pi\\in\\Pi(\\nu,\\mu)} \\int_{X\\times Y}\\vert c(x,y)\\vert d\\pi(x,y)\\\\\n&=-\\min\\limits_{\\pi\\in\\Pi(\\nu,\\mu)} \\int_{X\\times Y}-\\vert c(x,y)\\vert d\\pi(x,y)\\\\\n&=-\\min\\limits_{\\pi\\in\\Pi(\\nu,\\mu)} \\int_{X\\times Y}c(x,y) d\\pi(x,y)\n\\end{align}\n\nThis problem seems quite different from the optimal transport problem in the sense that it is well-defined and it can yield non-trivial solutions. For example, consider the maximum cost transport in the interval $[0,1]$, with cost function $c(x,y)=\\vert x-y\\vert$\n\n$X=Y=[0,1]$, and $d\\mu(x)=dx$, then obviously, $M_1(\\mu,\\mu)$ is not $0$, and \n\\begin{equation}\nM_1(\\mu,\\mu)\\le\\int_{[0,1]\\times [0,1]}1d\\pi(x,y)=1\n\\end{equation}\n\nActually I …",
+  "lean": "theorem main :\n    ∀ (μ : Measure unitInterval) [IsProbabilityMeasure μ],\n      maximalSelfCost μ = 0 ↔ ∃ x : unitInterval, μ = Measure.dirac x",
+  "solution": {
+    "problem_id": "mo-343166",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209442",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.403161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:52:42Z"
+}

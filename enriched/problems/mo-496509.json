@@ -1,0 +1,37 @@
+{
+  "id": "mo-496509",
+  "title": "Hardness of comparing weight partitions of an affine space over $\\mathbb{F}_2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/496509",
+  "module": "OMAStatements.S_mo_496509",
+  "file": "statements/mo-496509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an affine subspace of $\\mathbb{F}_2^n$. Let $m\\leq n$ and $Q_0, Q_1$ be linear maps $\\mathbb{F}_2^n\\rightarrow\\mathbb{F}_2^m$. Consider the following decision problem: Decide whether or not there exists an $x\\in A$ such that $|Q_0(x)|\\neq |Q_1(x)|$, where $|\\cdot|$ denotes the Hamming weight in $\\mathbb{F}_2^m$. Is this NP-hard? What if $A$ is required to be a vector subspace (i.e $0\\in A$)? My first instinct is that problems related to codeword weight are usually NP-hard, but the setting of this problem looks different (i.e we are considering the weights of \"compressions\" of strings of $\\mathbb{F}_2^n$ into a smaller space). Or is this just easy because of the MacWilliams Extension theorem?",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [AddCommGroup V] [Module (ZMod 2) V] (m : ℕ)\n      (l₀ l₁ : Fin m → V →ₗ[ZMod 2] ZMod 2) (b₀ b₁ : Fin m → ZMod 2),\n      (∀ x : V, weight l₀ b₀ x = weight l₁ b₁ x) ↔\n        (∀ f : V →ₗ[ZMod 2] ZMod 2, signedMultiplicity l₀ b₀ f = signedMultiplicity l₁ b₁ f)",
+  "solution": {
+    "problem_id": "mo-496509",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207897",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T00:03:16.78667+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:53:01Z"
+}

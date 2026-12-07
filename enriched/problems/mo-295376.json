@@ -1,0 +1,36 @@
+{
+  "id": "mo-295376",
+  "title": "Dirichlet series associated with polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295376",
+  "module": "OMAStatements.S_mo_295376",
+  "file": "statements/mo-295376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Yesterday, I was looking for references about meromorphic extensions of certain Dirichlet associated with polynomials. I was surprised to discover that much less than I previously thought was known.\n\nI can now ask two very specific questions regarding the meromorphic extensions of certain Dirichlet series:\n\nLet $P_i(x)=\\prod_{j=1}^k(x+\\delta_j^i)$ be a family of polynomial indexed by $i=1,2\\ldots,$ with real coefficients and $\\mathcal{Re}(\\delta_j^i)>-1$ for $j=1, \\ldots k.$ Assume also that there exists $0<M<\\infty$ such that the absolute values $|\\delta_j^i|<M$ for every $i,j.$ \n\n Is the associated Zeta $$ Z(s)=\\sum_{n=1}^{\\infty}\\frac{1}{P_n(n)^s}$$\n holomorphic for $\\mathcal{Re}(s)>\\frac{1}{k}$ and it has analytic continuation in the whole complex plane with only possible poles at $\\frac{j}{k}$ for $j=1,0,-1,-2,\\ldots$ other than non-positive integers?\n\nI thought this was obviously true, but I was unable to prove it, to disprove it, and not even able to find any proof.\n\nThe cases where $P_i=P_j$ for every $i,j$ is in M. Eie, On a Dirichlet series associated with a polynomial, Proc. Amer. Math. Soc. 110 (1990), no. 3, 583–590.\n\nMy second question is the following. \n\n Assuming …",
+  "lean": "theorem main : ∀ (k : ℕ), 1 ≤ k → ∀ δ : ℕ → Fin k → ℂ,\n    (∀ n i, ((∏ j, (Polynomial.X + Polynomial.C (δ n j))).coeff i).im = 0) →\n    (∀ n j, -1 < (δ n j).re) →\n    (∃ M : ℝ, 0 < M ∧ ∀ n j, ‖δ n j‖ < M) →\n    DifferentiableOn ℂ (Z k δ) {s | 1 / (k : ℝ) < s.re} ∧\n    ∃ F : ℂ → ℂ, DifferentiableOn ℂ F (poleSet k)ᶜ ∧\n      ∀ s : ℂ, 1 / (k : ℝ) < s.re → F s = Z k δ s",
+  "solution": {
+    "problem_id": "mo-295376",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/6064#proofs/mo-295376.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:48:10.033003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:52:40Z"
+}

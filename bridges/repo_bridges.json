@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-07T02:42:05Z",
-  "cycle": 356,
-  "count": 9157,
+  "updated_utc": "2026-12-07T02:53:17Z",
+  "cycle": 357,
+  "count": 9172,
   "items": [
     {
       "problem_id": "oeis-a324309.R1.H1.R1.H1",
@@ -405,6 +405,43 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "arxiv-2201.02781",
+      "title": "An extension on neighbor sum distinguishing total coloring of graphs",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-07T02:24:53.631206+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100848",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2201_02781",
+      "proofFile": "proofs/arxiv-2201.02781.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected → 3 ≤ n →\n    ∃ (fv : Fin n → ℕ) (fe : Sym2 (Fin n) → ℕ),\n      (∀ v, fv v ∈ Finset.Icc 1 3) ∧\n      (∀ x y, G.Adj x y → fe s(x, y) ∈ Finset.Icc 1 3) ∧\n      (∀ x y, G.Adj x y → phi G fv fe x ≠ phi G fv fe y)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "coloring",
+        "graph",
+        "hypercube",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "exact-complete-carlen-maas-depolarizing",
+        "extension-complexity-nonadditivity-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "erdos86-c4-full-q4",
+        "hypercube-edge-c6-q4"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 112
     },
     {
       "problem_id": "oeis-a366105",
@@ -1664,6 +1701,39 @@
       "priority_score": 120
     },
     {
+      "problem_id": "mo-65179",
+      "title": "what is the cycle length of the maximum normalized cycle in the directed complete graph?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T01:59:10.120541+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213446",
+      "fields": [
+        "Probability",
+        "Combinatorics"
+      ],
+      "difficulty": 56,
+      "module": "OMAStatements.S_mo_65179",
+      "proofFile": "proofs/mo-65179.lean",
+      "lean_preview": "theorem main :\n    (∀ n k (hk : 3 ≤ k) (hn : k ≤ n),\n      Tendsto (fun m => approximation n k m hn) atTop (𝓝 (probability n k))) ∧\n    (∀ k, 3 ≤ k → Tendsto (fun n => probability n k) atTop (𝓝 0)) ∧\n    Tendsto (fun k => probability (2*k) k) atTop (𝓝 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "biased-graph-lorentzian-wall-chasm",
+        "hypercube-w4-single-edge-q5",
+        "psd-graph-positivity-clifford-chasm",
+        "gauge-baryonic-graph-chasm",
+        "gauge-twisted-quantum-max-cut"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 106
+    },
+    {
       "problem_id": "mo-118439",
       "title": "If a graph invariant is NP-Hard, is its \"deck ratio\" NP-Hard as well?",
       "outcome": "pending",
@@ -2127,6 +2197,45 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-150462",
+      "title": "Lie algebra cohomology",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T01:15:17.791199+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-150462.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_150462",
+      "proofFile": "proofs/mo-150462.lean",
+      "lean_preview": "theorem main : ∀ (L : Type*) [LieRing L] [LieAlgebra ℂ L] [FiniteDimensional ℂ L]\n    [LieAlgebra.IsSimple ℂ L] (H : LieSubalgebra ℂ L) [H.IsCartanSubalgebra],\n    2 ≤ Module.finrank ℂ H → ∃ F : L →ₗ[ℂ] L →ₗ[ℂ] L,\n    (∀ x, F x x = 0) ∧ Equivariant L F ∧ F ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "casimir",
+        "eigenvalue",
+        "lie algebra",
+        "operator",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "classical-lie-gauge-matching-chasm",
+        "jordan-spin-factor-and-lie-border-rank",
+        "lie-lindblad-milnor-spin-parity",
+        "universal-extraction-sharp-constants",
+        "affine-subspace-even-quadratic",
+        "lie-algebra-trainability-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
+    },
+    {
       "problem_id": "mo-253968",
       "title": "Trivialize a cocycle of a continuous Lie group-cohomology to a coboundary",
       "outcome": "pending",
@@ -2234,6 +2343,39 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-466169",
+      "title": "Some questions about induced subgraphs of the directed hypercube graph",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:32:10.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207791",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_466169",
+      "proofFile": "proofs/mo-466169.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      (∀ S : Finset (Finset (Fin n)), 2 ^ (n - 1) < S.card →\n        1 ≤ min (maxInDeg S) (maxOutDeg S)) ∧\n      (∃ S : Finset (Finset (Fin n)), S.card = 2 ^ (n - 1) + 1 ∧\n        min (maxInDeg S) (maxOutDeg S) = 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph",
+        "hypercube"
+      ],
+      "matched_repos": [
+        "hypercube-edge-c6-q4",
+        "hypercube-edge-khitting-q3-hierarchy",
+        "hypercube-edge-punctured-q3",
+        "hypercube-w4-single-edge-q5",
+        "hypercube-edge-q3",
+        "hypercube-edge-q3-q4"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-411990",
@@ -2372,6 +2514,42 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-262106",
+      "title": "Defining a trace-class operator with a Bochner integral",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:24:35.662584+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212943",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_262106",
+      "proofFile": "proofs/mo-262106.lean",
+      "lean_preview": "theorem main :\n    (∀ (b : HilbertBasis ℕ ℂ H) (P : SignedMeasure ℂ),\n      Integrable (kernel b) P.toJordanDecomposition.posPart ∧\n      Integrable (kernel b) P.toJordanDecomposition.negPart ∧\n      (∀ x, signedAverage b P x =\n        (∫ z, ⟪coherent b z, x⟫_ℂ • coherent b z ∂P.toJordanDecompositio",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "operator",
+        "polynomial",
+        "trace"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "quantum-k-extendibility-geometry",
+        "quantum-entropic-metric-geometry",
+        "direct-sum-spectral-fanout-memory-v2",
+        "harmonic-uncertainty-frame-geometry",
+        "jsp-001003-sums-of-products"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 123
+    },
+    {
       "problem_id": "oeis-a239068",
       "title": "A239068: Triangle read by rows: row n lists the smallest positive ideal non-symmetric multigrade of degree n, or 2n+2 zeros if none.",
       "outcome": "pending",
@@ -2506,6 +2684,42 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-496509",
+      "title": "Hardness of comparing weight partitions of an affine space over $\\mathbb{F}_2$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:03:16.78667+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207897",
+      "fields": [
+        "General Algebra",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_496509",
+      "proofFile": "proofs/mo-496509.lean",
+      "lean_preview": "theorem main :\n    ∀ (V : Type) [Fintype V] [AddCommGroup V] [Module (ZMod 2) V] (m : ℕ)\n      (l₀ l₁ : Fin m → V →ₗ[ZMod 2] ZMod 2) (b₀ b₁ : Fin m → ZMod 2),\n      (∀ x : V, weight l₀ b₀ x = weight l₁ b₁ x) ↔\n        (∀ f : V →ₗ[ZMod 2] ZMod 2, signedMultiplicity l₀ b₀ f = signedMultiplicity l₁ b₁ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "group",
+        "np",
+        "ring"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "extension-complexity-nonadditivity-certificates",
+        "affine-subspace-finite-fields",
+        "affine-subspace-odd-half-barrier",
+        "extension-complexity-cartesian-certificates",
+        "affine-subspace-coprime-barrier"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-352999",
       "title": "On functional equation $f\\circ \\exp=\\exp \\circ Df$ on a Riemannian manifold or a Lie Group",
       "outcome": "pending",
@@ -2575,6 +2789,78 @@
       ],
       "top_repo_score": 10,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-235664",
+      "title": "Lie algebras whose derivation algebra is nilpotent",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T23:33:06.525436+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212840",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_235664",
+      "proofFile": "proofs/mo-235664.lean",
+      "lean_preview": "theorem main :\n    ∀ (K L : Type*) [Field K] [LieRing L] [LieAlgebra K L],\n      (¬ Module.Finite K L) → LieRing.IsNilpotent (LieDerivation K L L) →\n      LieRing.IsNilpotent L ∧ ∀ D : LieDerivation K L L, IsNilpotent D.toLinearMap",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "lie algebra",
+        "ring"
+      ],
+      "matched_repos": [
+        "lie-lindblad-milnor-spin-parity",
+        "lie-algebra-trainability-certificates",
+        "classical-lie-gauge-matching-chasm",
+        "erdos-19-efl-linear-colorings",
+        "grh-lean-linear-window-sharp-bounds",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "arxiv-2602.11999",
+      "title": "Local convergence of mean-field Langevin dynamics: from gradient flows to linearly monotone games",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T23:29:41.507019+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212748",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2602_11999",
+      "proofFile": "proofs/arxiv-2602.11999.lean",
+      "lean_preview": "theorem main : ∀ (I : Type) [Fintype I] (X : I → Type) [∀ i, MeasurableSpace (X i)]\n    (μ μ' : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (μ i)]\n    [∀ i, IsProbabilityMeasure (μ' i)] (k : ∀ i j, X i × X j → ℝ),\n    (∀ i j z, k i j z = -k j i z.swap) →\n    (∀ i j, Integrable (k i j) ((μ i).prod",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "log-sobolev",
+        "monotone",
+        "ring",
+        "sobolev",
+        "wasserstein"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "d4-ym-gradient-flow",
+        "linear-swap-regret-polyhedral-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "finite-free-otto-villani",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 142
     },
     {
       "problem_id": "mo-293066",
@@ -3111,6 +3397,77 @@
       "priority_score": 138
     },
     {
+      "problem_id": "mo-56572",
+      "title": "Homogeneous system of polynomial equations",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T21:48:14.411557+00:00",
+      "pr_url": "https://lefttosolve.com/r/6109#proofs/mo-56572.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_56572",
+      "proofFile": "proofs/mo-56572.lean",
+      "lean_preview": "theorem main :\n    ∀ (n m : ℕ), 0 < m → m < 2 * n →\n      ∀ (a b : Fin n → ℝ) (u v : BlockData n m),\n      (∃ f θ, IsFrame f ∧ IsUnitVector θ ∧ cost a b u v f θ = 0) →\n      ∀ f θ, IsFrame f → IsUnitVector θ →\n      (∀ g, IsFrame g → cost a b u v f θ ≤ cost a b u v g θ) →\n      (∀ η, IsUnitVector η ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "matrix-isoperimetry-block-zeno-v2",
+        "vinogradov-two-source-extractors-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "orth-matrix-rep-phase-transition",
+        "orthogonal-minimax-coherence-and-conference-rigidity"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-295376",
+      "title": "Dirichlet series associated with polynomials",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T21:48:10.033003+00:00",
+      "pr_url": "https://lefttosolve.com/r/6064#proofs/mo-295376.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_295376",
+      "proofFile": "proofs/mo-295376.lean",
+      "lean_preview": "theorem main : ∀ (k : ℕ), 1 ≤ k → ∀ δ : ℕ → Fin k → ℂ,\n    (∀ n i, ((∏ j, (Polynomial.X + Polynomial.C (δ n j))).coeff i).im = 0) →\n    (∀ n j, -1 < (δ n j).re) →\n    (∃ M : ℝ, 0 < M ∧ ∀ n j, ‖δ n j‖ < M) →\n    DifferentiableOn ℂ (Z k δ) {s | 1 / (k : ℝ) < s.re} ∧\n    ∃ F : ℂ → ℂ, DifferentiableOn ℂ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "polynomial",
+        "zeta"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "affine-subspace-even-quadratic",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-112662",
       "title": "Forbidden polynomial identities by the abc conjecture",
       "outcome": "pending",
@@ -3219,6 +3576,39 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-343166",
+      "title": "Maximum cost optimal transport",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:43:34.403161+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209442",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_343166",
+      "proofFile": "proofs/mo-343166.lean",
+      "lean_preview": "theorem main :\n    ∀ (μ : Measure unitInterval) [IsProbabilityMeasure μ],\n      maximalSelfCost μ = 0 ↔ ∃ x : unitInterval, μ = Measure.dirac x",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator",
+        "optimal transport"
+      ],
+      "matched_repos": [
+        "optimal-transport-sinkhorn-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "positive-grassmannian-plucker-chasm",
+        "sparse-monge-optimal-dp-and-rectangle-rank",
+        "functional-operator-fredholm-geometry",
+        "gauge-twisted-quantum-max-cut"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
       "problem_id": "arxiv-1911.08742",
       "title": "On Galois extensions with prescribed decomposition groups",
       "outcome": "pending",
@@ -3287,6 +3677,43 @@
       ],
       "top_repo_score": 7,
       "priority_score": 118
+    },
+    {
+      "problem_id": "mo-220490",
+      "title": "Is the sum of spectral projections a projection?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:40:13.154732+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209475",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_220490",
+      "proofFile": "proofs/mo-220490.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, ∀ P Q : Matrix (Fin n) (Fin n) ℂ,\n    P * P = P → Q * Q = Q → ((P + Q) * (P + Q) = P + Q ↔ P * Q + Q * P = 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix",
+        "np",
+        "operator",
+        "spectral"
+      ],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "clifford-odd-spectral-localiser",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
     },
     {
       "problem_id": "arxiv-1805.12261",
@@ -3401,6 +3828,42 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-382980",
+      "title": "Induction of group von neumann algebra for group homomorphism with amenable kernel",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:21:51.266137+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-382980.lean",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_382980",
+      "proofFile": "proofs/mo-382980.lean",
+      "lean_preview": "theorem main : ¬ ∃ φ, NormalHom φ ∧ φ (fun _ => u) = 1 ∧ φ (fun b _ => sign b) = sign",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "von neumann"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "quantum-hedetniemi-operator-calculus",
+        "erdos-128-one-fortieth",
+        "functional-operator-fredholm-geometry",
+        "hypercube-vertex-q4-q5"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "mo-284413",
       "title": "Riemann-Hilbert correspondence over nodal curve",
       "outcome": "pending",
@@ -3437,6 +3900,43 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-177620",
+      "title": "Topology for bounded operators quotiented by Schatten ideal",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:21:10.596259+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-177620.lean",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_177620",
+      "proofFile": "proofs/mo-177620.lean",
+      "lean_preview": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (p : ℝ), 2 ≤ p → ∀ (S : Submodule ℂ (Ops H)), (∀ A, A ∈ S ↔ Schatten p A) → LocallyConvexSpace ℝ (Ops H ⧸ S) ∧ ∀ A : Ops H, ‖S.mkQ A‖ = Metric.infDist A (⋃ n, rankAtMost ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "hilbert",
+        "ideal",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "quantum-entropic-metric-geometry",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "functional-operator-fredholm-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "airr-science-index"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "oeis-a083480",
       "title": "A083480: Compress the triangular array A049597 by suppressing zero entries and reversing the order of each row.",
       "outcome": "pending",
@@ -3467,6 +3967,42 @@
       ],
       "top_repo_score": 12,
       "priority_score": 106
+    },
+    {
+      "problem_id": "mo-500169",
+      "title": "Functional equations of Deuring polynomial",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T21:15:24.627492+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209760",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_500169",
+      "proofFile": "proofs/mo-500169.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p < 100 → p.Prime → p ≠ 2 →\n    ∀ t : ZMod p, H p t = (-1) ^ ((p - 1) / 2) * H p (1 - t)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "nearly-optimal-integer-roots-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
     },
     {
       "problem_id": "arxiv-2609.31907",
