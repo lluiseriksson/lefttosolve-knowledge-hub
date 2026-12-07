@@ -1,0 +1,37 @@
+{
+  "id": "mo-442553",
+  "title": "The pro-discrete space of quasicomponents of a topological space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442553",
+  "module": "OMAStatements.S_mo_442553",
+  "file": "statements/mo-442553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a topological space.\nConsider the functor $P^X : \\textbf{Set} \\to \\textbf{Set}$ that sends each set $S$ to the set of continuous maps $X \\to S$.\nIt is not hard to check that $P^X : \\textbf{Set} \\to \\textbf{Set}$ preserves finite limits and is accessible, so it is pro-representable.\nLet $\\hat{\\pi}_0 (X)$ be the pro-set representing $P^X$.\nThis is the same pro-set that shape theory (at least in its topos-theoretic form) gives for the path components of the shape of $X$.\nOn the other hand, let $\\pi_0 (X)$ be the space of quasicomponents of $X$, i.e. the set of quasicomponents of $X$ with the quotient topology.\n\nQuestion.\nWhat is the relationship between $\\hat{\\pi}_0 (X)$ and $\\pi_0 (X)$?\n\nSomewhat more precisely, consider the functor $\\left| {-} \\right| : \\textbf{Pro} (\\textbf{Set}) \\to \\textbf{Top}$ that \"realises\" each formal inverse limit of sets as a concrete inverse limit of discrete spaces.\nThis is the right adjoint of $\\hat{\\pi}_0 : \\textbf{Top} \\to \\textbf{Pro} (\\textbf{Set})$.\nThe image of $\\left| {-} \\right|$ is contained in the full subcategory of totally separated spaces.\nThe space of quasicomponents is also totally separated.\nIn fact, $\\pi_0 (X)$ is the …",
+  "lean": "theorem main :\n    (∀ (X : Type u) [TopologicalSpace X] [CompactSpace X],\n      ∃ e : Quotient (quasicomponentSetoid X) ≃ₜ ProDiscrete X,\n        (e : Quotient (quasicomponentSetoid X) → ProDiscrete X) = canonical) ∧\n    (∃ (X : Type) (_ : TopologicalSpace X), ¬ Function.Surjective (canonical (X := X)))",
+  "solution": {
+    "problem_id": "mo-442553",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211799",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:26:53.936355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:41:08Z"
+}

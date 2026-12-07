@@ -1,0 +1,36 @@
+{
+  "id": "mo-321065",
+  "title": "Compact Kaehler submanifolds of projectivized Hilbert space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321065",
+  "module": "OMAStatements.S_mo_321065",
+  "file": "statements/mo-321065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we take a separable complex Hilbert space $H$, its projective space $PH$ is an infinite-dimensional Kähler manifold in a fairly obvious sense (see below). Suppose $M \\subset PH$ is a finite-dimensional compact Kähler submanifold of $PH$. Must there be a finite-dimensional linear subspace $V \\subset H$ such that $M \\subset PV$?\n\n(I don't know a good reference for infinite-dimensional Kähler manifolds but the relevant concept here seems clear. $PH$ is a smooth Hilbert manifold that can be covered with charts modeled on a complex Hilbert space, with transition functions that are holomorphic (given in a neighborhood of each point by an absolutely convergent power series). This makes each tangent space of $PH$ into a complex vector space, and this complex vector space structure extends to a complex Hilbert space structure, which varies smoothly---in fact real-analytically---from point to point. The imaginary part of the inner product gives $PH$ a symplectic structure, and the real part gives $PH$ a Riemannian structure, both of which are strongly nondegenerate: i.e. they each give an isomorphism $T_p PH \\to T^*_p PH$ of the underlying real Hilbert spaces.)",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    [CompleteSpace H] (M : Type*) [TopologicalSpace M] [CompactSpace M]\n    (n : ℕ) (L : M → Submodule ℂ H),\n    (∀ x, Module.finrank ℂ (L x) = 1 ∧ FiniteDimensional ℂ (L x)) →\n    (∀ x : M, ∃ (p : (Fin n → ℂ) → M) (v : (Fin n → ℂ) → H),\n      p 0 = x ∧\n      p '' Metric.ball 0 (1/16 : ℝ) ∈ 𝓝 x ∧\n      DifferentiableOn ℂ v (Metric.ball 0 1) ∧\n      (∀ z ∈ Metric.ball 0 1, v z ∈ L (p z) ∧ (1/2 : ℝ) ≤ ‖v z‖ ∧ ‖v z‖ ≤ 2)) →\n    ∃ V : Submodule ℂ H, FiniteDimensional ℂ V ∧ ∀ x, L x ≤ V",
+  "solution": {
+    "problem_id": "mo-321065",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207412",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:34:13.760103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:41:01Z"
+}

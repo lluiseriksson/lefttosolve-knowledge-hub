@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a322253",
+  "title": "A322253: Number of circular permutations of the integers from 0 to n which generate a complete stepping-on sequence, when the stepping-on d",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A322253",
+  "module": "OMAStatements.S_oeis_a322253",
+  "file": "statements/oeis-a322253.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a322253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that the sequence continues indefinitely. · For the complementary case where stepping-on is always in the same direction, no permutation of 0 to n with n even can generate a complete sequence. For odd n, the number of complete sequences corresponds to A141599((n + 1)/2) for n up to 11, as limited by available computing power - it is conjectured that this correspondence continues indefinitely.",
+  "lean": "theorem main :\n    (∀ k : ℕ, 1 ≤ k → a (2 * k - 1) = A141599 k) ∧\n    (∀ n : ℕ, Odd n → b n = A141599 ((n + 1) / 2))",
+  "solution": {
+    "problem_id": "oeis-a322253",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96941",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T20:27:06.185111+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:41:04Z"
+}

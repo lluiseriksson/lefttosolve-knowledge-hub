@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2202.08565",
+  "title": "Complete intersections on Veronese surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2202.08565",
+  "module": "OMAStatements.S_arxiv_2202_08565",
+  "file": "statements/arxiv-2202.08565.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2202.08565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture for the general case of complete intersection subvarieties of any dimension and we prove it in the case of the quadratic Veronese threefold.\n\nIn this paper we describe all possible reduced complete intersection sets of points on Veronese surfaces. We formulate a conjecture for the general case of complete intersection subvarieties of any dimension and we prove it in the case of the quadratic Veronese threefold. Our main tool is an effective characterization of all possible Hilbert functions of reduced subvarieties of Veronese surfaces.",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]\n    (n d : ℕ) (_hn : 0 < n) (_hd : 0 < d) (t : ℕ),\n    (homogeneousSubmodule (VeroneseVariables n d) K t).map\n        (substitution K n d).toLinearMap =\n      homogeneousSubmodule (Fin (n + 1)) K (t * d)",
+  "solution": {
+    "problem_id": "arxiv-2202.08565",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211914",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T20:38:05.660303+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:40:59Z"
+}

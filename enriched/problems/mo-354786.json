@@ -1,0 +1,37 @@
+{
+  "id": "mo-354786",
+  "title": "Topology and infinite number of primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354786",
+  "module": "OMAStatements.S_mo_354786",
+  "file": "statements/mo-354786.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One of the strange proofs (among the other beautiful proof) in the book \"Proofs from the book\" is the fifth one, which uses a special topology on the set of integer numbers, to prove there are infinite prime numbers.\n\nMy question is:\n\nIs this method special just for this case, or is there anything deeper and this technique (or its generalization) can be used for some other kinds of problems?\n\nA related question (by @ToddTrimble comment):\n\nIs Fürstenberg's topology useful?",
+  "lean": "theorem main : {p : ℕ | p.Prime}.Infinite",
+  "solution": {
+    "problem_id": "mo-354786",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210000",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:05:11.656539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:40:46Z"
+}

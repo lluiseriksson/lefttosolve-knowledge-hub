@@ -1,9 +1,11 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T20:30:15Z` (Cycle #432). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T20:41:30Z` (Cycle #433). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5806 enriched items)
+## Domain: `algebra_complexity_coding_info` (5810 enriched items)
 
+- **`Arxiv.2607.08366.min_modulus.R2.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Arxiv.2607.08366.min_modulus.R2.H2.R1.H2
+  - Repos: `affine-subspace-closure-rigidity`, `gksl-closure-healing-thermal-ricci`, `jsp-000853-set-mappings`, `universal-commutator-closure-ricci` | Detail: `enriched/problems/Arxiv.2607.08366.min_modulus.R2.H2.R1.H2.R1.H1.json`
 - **`MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Boyd's Strict Hierarchy Conjecture
   - Repos: `complex-polynomial-szego-mahler-geometry`, `hypercube-khitting-q4-hierarchy`, `nfce-extensive-form-sharp-gap-and-support`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture.R1.H1.json`
 - **`mo-12775`** (`pending` / `proof`, 2026-12-07) — A generalization of Boolean matrix multiplication for order-3 tensors
@@ -60,12 +62,18 @@ Updated `2026-12-07T20:30:15Z` (Cycle #432). Each entry includes the Lean 4 theo
 - **`mo-385193`** (`pending` / `proof`, 2026-12-07) — Monotone rearrangements of function, constrained optimization in $\mathcal{L}^p$
   - Repos: `monotone-splitting-cayley-geometry`, `harmonic-uncertainty-frame-geometry`, `jsp-000853-set-mappings`, `paper152-monotone-crossing-extremality-rydberg` | Detail: `enriched/problems/mo-385193.json`
   - Lean: `theorem main : ∀ p : ℝ, 1 < p →     ∃ x ∈ Set.Icc (1 / 2 : ℝ) 1, ∃ q ∈ Set.Icc (0 : ℝ) 1,       Admissible (threeLevels x q) ∧       ∀ w : Law, Admissible w → spread p w ≤ spread p`
-- **`mo-484619`** (`pending` / `proof`, 2026-12-07) — the simplest non-smooth dg algebra?
-  - Repos: `finite-free-heatflow-geometry`, `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/mo-484619.json`
-  - Lean: `theorem main :     (∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R], ∃ π : R, Irreducible π) ∧     ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRin`
 
-## Domain: `analytic_number_theory_arithmetic` (3295 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3303 enriched items)
 
+- **`arxiv-2010.05944`** (`pending` / `disproof`, 2026-12-07) — Moments of moments of primes in arithmetic progressions
+  - Repos: `number-theory-explicit-envelopes`, `grh-lean-linear-window-sharp-bounds`, `psd-graph-positivity-clifford-chasm`, `qmbs-dicke-sharp-moments-routing` | Detail: `enriched/problems/arxiv-2010.05944.json`
+  - Lean: `theorem main :     ∀ ε : ℝ, 0 < ε → ∀ n : ℕ, 1 ≤ n → ∀ δ : ℝ, 0 < δ →       ∀ η : ℝ → ℝ, IsAdmissibleWeight δ η →         ∀ c : ℝ, 0 < c → ∃ X : ℝ, ∀ x : ℝ, X ≤ x → ∀ q : ℕ,       `
+- **`oeis-a072190.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A072190: Indices of primes with primitive root 2.
+  - Repos: none | Detail: `enriched/problems/oeis-a072190.R1.H2.json`
+- **`oeis-a071636.R1.H1.R1.H3.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a071636.R1.H1.R1.H3
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a071636.R1.H1.R1.H3.R1.H1.json`
+- **`Arxiv.2607.08366.min_modulus.R2.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Arxiv.2607.08366.min_modulus.R2.H2.R1.H2
+  - Repos: `affine-subspace-closure-rigidity`, `gksl-closure-healing-thermal-ricci`, `jsp-000853-set-mappings`, `universal-commutator-closure-ricci` | Detail: `enriched/problems/Arxiv.2607.08366.min_modulus.R2.H2.R1.H2.R1.H1.json`
 - **`oeis-a372409.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A372409: Determinant of the matrix obtained from [Jacobi(i-j, 2*n+1)]_{0<i,j<n} by replacing all the entries in the first row by 1, where J
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `det-matrix-product-verification-certificates`, `jacobi-christoffel-toda-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/oeis-a372409.R1.H2.json`
 - **`Green43.green_43.R2.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Ben Green's Open Problem 43
@@ -110,20 +118,12 @@ Updated `2026-12-07T20:30:15Z` (Cycle #432). Each entry includes the Lean 4 theo
 - **`mo-249512`** (`pending` / `proof`, 2026-12-07) — Purely inseparable $k$-rational dominant maps between an absolutely irreducible $k$-surface and $\mathbb{P}^2$
   - Repos: `harmonic-uncertainty-frame-geometry`, `respaldo-riemann-prime-resolvent`, `stochastic-martingale-markov-geometry`, `analytic-multiplicative-sieve-diophantine-geometry` | Detail: `enriched/problems/mo-249512.json`
   - Lean: `theorem main :     (∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p]       (_hk : Finite k ∨ IsAlgClosed k)       (K : Type) [Field K] [Algebra k K] (_hK : IsAbsIrredSurfa`
-- **`mo-216323`** (`pending` / `proof`, 2026-12-07) — Functional equation or analytic continuation of certain approximations to $\zeta^z(s)$?
-  - Repos: `iterated-sum-product-dimension-v2`, `erdos-1-sum-distinct-n9`, `harmonic-uncertainty-frame-geometry`, `analytic-multiplicative-sieve-diophantine-geometry` | Detail: `enriched/problems/mo-216323.json`
-  - Lean: `theorem main :     (∀ z : ℂ, AnalyticOnNhd ℂ (F z) {s : ℂ | 1 < s.re} ∧       ∀ s : ℂ, 1 < s.re → Summable (F_term z s) ∧         HasProd (fun p : Nat.Primes => 1 + z * (p : ℂ) ^ (`
-- **`riemannZeta.simple_prop_lt.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of riemannZeta.simple_prop_lt.R1.H1
-  - Repos: `openai-simple-polytope-diameter-certificates` | Detail: `enriched/problems/riemannZeta.simple_prop_lt.R1.H1.R1.H1.json`
-- **`mse-3720724`** (`pending` / `proof`, 2026-12-07) — Conjecture on the sum of prime factors
-  - Repos: `respaldo-riemann-prime-resolvent`, `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2` | Detail: `enriched/problems/mse-3720724.json`
-  - Lean: `theorem main : {n : ℕ | 1 < n ∧ ¬ n.Prime ∧ Squarefree n ∧ sopf n + 1 ∣ n + 1}.Infinite`
-- **`mo-473998`** (`pending` / `proof`, 2026-12-07) — Exhaustion function with uniform controls of level sets on universal covers of compact manifolds
-  - Repos: `differential-spectral-isoperimetric-geometry`, `universal-extraction-sharp-constants`, `convex-variational-ball-geometry`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/mo-473998.json`
-  - Lean: `theorem main : ∀ (n : ℕ), 3 ≤ n →     ∀ (M N : Type*) [MetricSpace M] [MetricSpace N]       [ChartedSpace (Model (n + 1)) M] [ChartedSpace (Model (n + 1)) N]       [IsManifold 𝓘(ℝ,`
 
-## Domain: `erdos_combinatorics_graphs` (2173 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2174 enriched items)
 
+- **`arxiv-2010.05944`** (`pending` / `disproof`, 2026-12-07) — Moments of moments of primes in arithmetic progressions
+  - Repos: `number-theory-explicit-envelopes`, `grh-lean-linear-window-sharp-bounds`, `psd-graph-positivity-clifford-chasm`, `qmbs-dicke-sharp-moments-routing` | Detail: `enriched/problems/arxiv-2010.05944.json`
+  - Lean: `theorem main :     ∀ ε : ℝ, 0 < ε → ∀ n : ℕ, 1 ≤ n → ∀ δ : ℝ, 0 < δ →       ∀ η : ℝ → ℝ, IsAdmissibleWeight δ η →         ∀ c : ℝ, 0 < c → ∃ X : ℝ, ∀ x : ℝ, X ≤ x → ∀ q : ℕ,       `
 - **`Erdos165.erdos_165.variants.conjecture.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos165.erdos_165.variants.conjecture.R2.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos165.erdos_165.variants.conjecture.R2.H2.R1.H1.json`
 - **`mo-12775`** (`pending` / `proof`, 2026-12-07) — A generalization of Boolean matrix multiplication for order-3 tensors
@@ -170,11 +170,8 @@ Updated `2026-12-07T20:30:15Z` (Cycle #432). Each entry includes the Lean 4 theo
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R3.H3.R41.H2.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1.R41.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1.R41.H2.json`
-- **`arxiv-2502.17142`** (`pending` / `disproof`, 2026-12-07) — The feasibility of multi-graph alignment: a Bayesian approach
-  - Repos: `free-prob-sparse-hamiltonian-certificates`, `gaussian-steering-analytic-saturation-and-chsh`, `higher-dim-sparse-rulers`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/arxiv-2502.17142.json`
-  - Lean: `theorem main :     ∀ (q : ℕ) (intensity s : ℝ), 1 ≤ q → 0 < intensity → 0 < s → s < 1 →       1 < intensity * s * (1 - (1 - s) ^ q) →       ∃ ε : ℝ, 0 < ε ∧         ∃ estimate : (n`
 
-## Domain: `general` (1890 enriched items)
+## Domain: `general` (1897 enriched items)
 
 - **`oeis-a372484.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A372484: Positions of local maxima of the probability that the procedure described in A372422 successfully ends with the selection of a sin
   - Repos: `local-certification-phase-boundary`, `jsp-000661-local-independence` | Detail: `enriched/problems/oeis-a372484.R1.H2.json`
@@ -231,7 +228,7 @@ Updated `2026-12-07T20:30:15Z` (Cycle #432). Each entry includes the Lean 4 theo
   - Repos: `analytic-slice-partition-rank-separations-finite-fields`, `direct-sum-spectral-fanout-memory-v2`, `erdos-36-minimum-overlap`, `gauge-twisted-quantum-max-cut` | Detail: `enriched/problems/mo-321935.json`
   - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n →     IsLeast {k | ∃ x : Fin (2 * n) → ℝ, (∀ i, 0 < x i) ∧ (balancedPartitions x).card = k}       ((2 * n).choose n / 2)`
 
-## Domain: `spectral_matrix_operator_pde` (3461 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3466 enriched items)
 
 - **`oeis-a372409.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A372409: Determinant of the matrix obtained from [Jacobi(i-j, 2*n+1)]_{0<i,j<n} by replacing all the entries in the first row by 1, where J
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `det-matrix-product-verification-certificates`, `jacobi-christoffel-toda-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/oeis-a372409.R1.H2.json`

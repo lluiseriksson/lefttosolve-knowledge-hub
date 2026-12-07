@@ -1,0 +1,36 @@
+{
+  "id": "mo-101589",
+  "title": "Convexified threshold of a function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/101589",
+  "module": "OMAStatements.S_mo_101589",
+  "file": "statements/mo-101589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Upd. The question in a nutshell: find convex set on plane which is «closest» to a given non-convex set.\n\nIt is given integrable function $0\\leq f(x,y)\\leq 1$ with bounded support: $f(x,y)=0$ when $x^2+y^2\\geq R$. Needed to find function $t(x,y)$ which takes only two values («binary» function): $t(x,y)\\in\\{0,1\\}$ such as\n$$\\iint\\limits_{x^2+y^2<R}\\left|f(x,y)-t(x,y)\\right|dxdy\\to\\min.$$\nWe will call this task «threshold of a function». The solution is trivial:\n$$t(x,y)=\\left\\{\\begin{array}{cl}0&\\text{if }f(x,y)<1/2;\\\\1&\\text{if }f(x,y)\\geq1/2.\\end{array}\\right.$$\nBut what to do if I need to find threshold having convex support? I.e. I need to find a function $c(x,y)\\in\\{0,1\\}$ that have convex support and satisfies minimization criteria stated above among all binary functions with convex support. I can use any norm which will be convenient.\n\nI also interested in discrete analog of the problem: given set of points $p_i=\\{x_i,y_i\\}\\in\\mathbb{R}^2$, $i=1,...,N$, and values $0\\leq v(p_i)\\leq 1$. Find convex polygon $P$, such as\n$$\\sum_{p_i\\in P}(1-v(p_i))+\\sum_{p_i\\notin P}v(p_i)\\to\\min.$$\nI tried greedy algorithm to solve last problem: take convex hull of all points which have value …",
+  "lean": "theorem main :\n    (∀ (R : ℝ) (f : ℝ × ℝ → ℝ), Integrable f → (∀ q, 0 ≤ f q ∧ f q ≤ 1) →\n      (∀ q : ℝ × ℝ, R ≤ q.1 ^ 2 + q.2 ^ 2 → f q = 0) →\n      ∃ c : ℝ × ℝ → ℝ, IsConvexBinary c ∧\n        ∀ t : ℝ × ℝ → ℝ, IsConvexBinary t → objective R f c ≤ objective R f t) ∧\n    (∀ (N : ℕ) (p : Fin N → ℝ × ℝ) (v : Fin N → ℝ), Function.Injective p →\n      (∀ i, 0 ≤ v i ∧ v i ≤ 1) →\n      ∃ S : Finset (ℝ × ℝ), ∀ T : Finset (ℝ × ℝ),\n        discreteCost p v (convexHull ℝ (S : Set (ℝ × ℝ))) ≤\n          discreteCost p v (convexHull ℝ (T : Set (ℝ × ℝ))))",
+  "solution": {
+    "problem_id": "mo-101589",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211795",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:26:54.11031+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:41:06Z"
+}

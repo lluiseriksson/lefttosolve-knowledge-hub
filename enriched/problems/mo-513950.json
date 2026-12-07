@@ -1,0 +1,36 @@
+{
+  "id": "mo-513950",
+  "title": "Does dualizing the base-change isomorphism for Kähler differentials give the differential of the projection map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513950",
+  "module": "OMAStatements.S_mo_513950",
+  "file": "statements/mo-513950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup. Recall the following standard base-change lemma for Kähler differentials (stated here as in [Kenji Ueno, Algebraic Geometry 3, Further study of schemes, Lemma 7.80(i)], p.n. 89):\n\nLemma 7.80 (i). For the base change $f' = f_{Y'} : X' = X \\times_Y Y' \\to Y'$ of a scheme morphism $f : X \\to Y$ by $g : Y' \\to Y$, we have the isomorphism\n$$\n \\Omega^1_{X'/Y'} \\;\\xrightarrow{\\ \\sim\\ }\\; p^*\\Omega^1_{X/Y},\n$$\nwhere $p : X' = X \\times_Y Y' \\to X$ is the first-component projection.\n\nQuestion. Assume in addition that $\\Omega^1_{X/Y}$ is locally free of finite rank (e.g. $X \\to Y$ smooth). Then $\\Omega^1_{X'/Y'} \\cong p^*\\Omega^1_{X/Y}$ is also locally free of the same finite rank, so applying $\\mathcal{H}om_{\\mathcal{O}_{X'}}(-, \\mathcal{O}_{X'})$ and using $\\mathcal{H}om_{\\mathcal{O}_{X'}}(p^*\\Omega^1_{X/Y}, \\mathcal{O}_{X'}) \\cong p^*\\mathcal{H}om_{\\mathcal{O}_X}(\\Omega^1_{X/Y}, \\mathcal{O}_X)$ (valid since $\\Omega^1_{X/Y}$ is locally free of finite rank) yields a dual isomorphism of tangent sheaves\n$$\nT_{X'/Y'} \\;\\xrightarrow{\\ \\sim\\ }\\; p^*T_{X/Y}.\n$$\n\nDoes this dual isomorphism coincide exactly with the differential\n$$\ndp : T_{X'/Y'} \\longrightarrow p^*T_{X/Y}\n$$\nof the …",
+  "lean": "theorem main :\n    ∀ (R S A B : Type) [CommRing R] [CommRing S] [CommRing A] [CommRing B]\n      [Algebra R S] [Algebra R A] [Algebra R B] [Algebra S B] [Algebra A B]\n      [IsScalarTower R S B] [IsScalarTower R A B] [Algebra.IsPushout R S A B]\n      (θ : Ω[B⁄S] →ₗ[B] B),\n      (θ.comp (KaehlerDifferential.tensorKaehlerEquiv R S A B).toLinearMap)\n          ∘ (fun x : A => (1 : B) ⊗ₜ[A] KaehlerDifferential.D R A x) =\n        (KaehlerDifferential.linearMapEquivDerivation S B θ : B → B) ∘ algebraMap A B",
+  "solution": {
+    "problem_id": "mo-513950",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211896",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T20:38:10.293263+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:40:58Z"
+}
