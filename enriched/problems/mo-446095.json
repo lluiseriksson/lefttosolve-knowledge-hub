@@ -1,0 +1,36 @@
+{
+  "id": "mo-446095",
+  "title": "The dual of elements $E$, $F$, and $H$ of $U_h(\\mathfrak{sl}_2)$ corresponds to which element of $F_h(\\mathrm{SL}_2)$ by isomorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446095",
+  "module": "OMAStatements.S_mo_446095",
+  "file": "statements/mo-446095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\sl}{\\mathfrak{sl}}\\DeclareMathOperator\\SL{SL}$Let $U_h(\\sl_2)$ be the quantized universal enveloping algebra of $\\sl_2(\\mathbb{C})$ and $F_h(\\SL_2)$ be the quantized function algebra of $\\SL(2, \\mathbb{C})$. Theorem 7.1.4 in the book “A Guide to Quantum Groups” by V. Chari and A. N. Pressley shows that the finite dual of $U_h(\\sl_2)$ is isomorphic to $F_h(\\SL_2)$.\n\nQuestion\nThe dual of elements $E$, $F$, and $H$ of $U_h(\\sl_2)$ corresponds to which element of $F_h(\\SL_2)$ by isomorphism?",
+  "lean": "theorem main :\n    ¬ InFiniteDual (pbwCoordinate 0 0 1) ∧\n    ¬ InFiniteDual (pbwCoordinate 1 0 0) ∧\n    ¬ InFiniteDual (pbwCoordinate 0 1 0)",
+  "solution": {
+    "problem_id": "mo-446095",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216924",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:23Z"
+}

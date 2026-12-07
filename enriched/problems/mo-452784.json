@@ -1,0 +1,37 @@
+{
+  "id": "mo-452784",
+  "title": "Geometric properties of the unique solution of an elliptic BVP involving the Lie derivative of the metric by a vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452784",
+  "module": "OMAStatements.S_mo_452784",
+  "file": "statements/mo-452784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setting\n\nLet $(M,g)$ be a compact Riemannian manifold with smooth boundary, and let $\\nabla$ be its associated Levi-Civita connection. Consider the following formally self-adjoint, second order linear operator acting on vector fields $L:\\mathfrak{X}(M)\\rightarrow \\mathfrak{X}(M)$,\n\n$$\nLu=-\\nabla ^*\\nabla u+\\mathrm{grad}\\,\\mathrm{div}\\,u+\\mathrm{Ric}\\,u\n$$\nwhere, in a local orthonormal frame $\\nabla ^*\\nabla u=-\\sum_{i}\\nabla_{E_{i},E_{i}}^{2}u$; the operators $\\mathrm{grad}:C^{\\infty}(M)\\rightarrow\\mathfrak{X}(M)$ and $ \\mathrm{div}:\\mathfrak{X}(M)\\rightarrow C^{\\infty}(M)$ are the usual Riemannian versions of the operators from vector calculus; and $\\mathrm{Ric}:\\mathfrak{X}(M)\\rightarrow \\mathfrak{X}(M)$ is the Ricci operator, given by $\\mathrm{Ric}\\,u=\\sum_{i}R(u,E_{i})E_{i}$, with $R$ being the $(3,1)$-curvature tensor.\n\nThe operator $L$ has the following geometric significance: one can write $L=2\\,\\mathrm{Def}^{*}\\mathrm{Def}$, where $\\mathrm{Def}:\\mathfrak{X}(M)\\rightarrow S^{2}T^{*}M$ is the deformation operator and $\\mathrm{Def}^{*}$ is its formal adjoint (which coincides with the tensor divergence operator). The former is given by either,\n$$\n\\mathrm{Def}\\, …",
+  "lean": "theorem main :\n    CompactSpace Cylinder ∧\n    (∀ t ∈ Icc (1 : ℝ) 2, (0 < metric 0 0 t ∧ 0 < metric 1 1 t) ∧\n      (∀ k j, (∑ m, inverseMetric k m t * metric m j t) =\n        if k = j then 1 else 0) ∧\n      ∀ k i j, christoffel k i j t = leviCivitaFormula k i j t) ∧\n    ∃ f potential : Coeff,\n      ContDiffOn ℝ ⊤ f (Ioi 0) ∧ ContDiffOn ℝ ⊤ potential (Ioi 0) ∧\n      (∀ t ∈ Ioi (0 : ℝ), ∀ i,\n        field f i t = ∑ j, inverseMetric i j t * coordDerivative j potential t) ∧\n      (∀ t ∈ Ioo (1 : ℝ) 2, ∀ i, divergence (lieMetric f) i t = 0) ∧\n      (∀ t : ℝ, t = 1 ∨ t = 2 → ∀ j, lieMetric f 0 j t = metric 0 j t) ∧\n      ∃ t ∈ Ioo (1 : ℝ) 2,\n        lieConnection f 0 0 0 t ≠ 0 ∧ lieCurvature f 1 0 1 0 t ≠ 0",
+  "solution": {
+    "problem_id": "mo-452784",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216923",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-455717",
+  "title": "Serre subcategories of the category of chain complexes of modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/455717",
+  "module": "OMAStatements.S_mo_455717",
+  "file": "statements/mo-455717.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field of characteristic $0$.\n\nLet $R$ be a commutative $k$-algebra.\n\nWe denote by $\\operatorname{Mod}(R), C(R), $ and $ D(R)$ the category of $R$-modules, the category of chain complexes of $R$-modules, and the derived category of $R$-modules, respectively.\n\nThen, it is well-known that the Serre subcategories of $\\operatorname{Mod}(R)$ and the thick subcategories of $D(R)$ are classified by Gabriel and many other mathematicians in many ways.\nIn particular, notions related to $\\operatorname{Spec}(R)$ are useful (for example, specialization closed subset, etc.).\n\nQuestion\nAre there some results about classifications of the Serre subcategories of $C(R)$?\n\nMoreover, let $S$ be a commutative differential graded algebra over $k$.\nThen, are there some results about classifications of the Serre (resp. thick) subcategories of the category of dg-$S$ modules (resp. derived category of dg-$S$ modules) $C(S)$ (resp. $D(S)$).\n\nEdit(10/5) The above questions are open or not?\n\nAny comment is welcome. Thank you!\n\nSee also the helpful comments below.",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] (P : ObjectProperty (ChainComplex (ModuleCat.{u} R) ℤ)),\n      P.IsSerreClass ↔ ∃! Q : ObjectProperty (GradedModules R),\n        Q.IsSerreClass ∧ ∀ X, P X ↔ Q ((grading R).obj X)",
+  "solution": {
+    "problem_id": "mo-455717",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216929",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:29Z"
+}

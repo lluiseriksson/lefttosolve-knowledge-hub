@@ -1,0 +1,37 @@
+{
+  "id": "mo-251068",
+  "title": "Linking formulas by Euler, Pólya, Nekrasov-Okounkov",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 40,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/251068",
+  "module": "OMAStatements.S_mo_251068",
+  "file": "statements/mo-251068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the formal product\n$$F(t,x,z):=\\prod_{j=0}^{\\infty}(1-tx^j)^{z-1}.$$\n(a) If $z=2$ then on the one hand we get Euler's\n$$F(t,x,2)=\\sum_{n\\geq0}\\frac{(-1)^nx^{\\binom{n}2}}{(x;x)_n}t^n,$$\non the other we get Pólya's formula (the \"cycle index decomposition\", see Stanley's EC2, p.19)\n$$F(t,x,2)=\\sum_{n\\geq0}Z(S_n,(1-x)^{-1},\\dots,(1-x^n)^{-1})t^n.$$\n(b) If $t=x$ then we get Nekrasov-Okounkov's\n$$F(x,x,z)=\\sum_{n\\geq0}x^n\\sum_{\\lambda\\vdash n}\\prod_{\\square\\in\\lambda}\\left(1-\\frac{z}{h_{\\square}^2}\\right);$$\nwhere $h_{\\square}$ is the hook-length (for notations and references you may see Theorems, problems and conjectures).\n\nMy Question still waiting for an answer. Is there a unifying combinatorial right-hand side in\n$$\\prod_{j\\geq0}(1-tx^j)^{z-1}=?$$\n\nRemark 1. One possibility is perhaps a refinement in line with (b) involving hook-lengths.\n\nRemark 2. Even special cases, such as evaluation for specific numerical values of $t$ and/or $z$, would be interesting.\n\nRemark 3. Yet another direction is to find a hook-length expansion for $F(t,x,2)$. This could be fascinating because the result will connect the cycle index polynomial with hooks.",
+  "lean": "theorem main : ∀ n d : ℕ,\n    MvPolynomial.coeff (degree n d) (∏ j : Fin (d + 1), factor n j) =\n      ∑ multiplicity ∈ (Finset.univ : Finset (Fin (d + 1) → Fin (n + 1))).filter\n        (fun m => (∑ j : Fin (d + 1), (m j : ℕ)) = n ∧\n          (∑ j : Fin (d + 1), (j : ℕ) * (m j : ℕ)) = d),\n        ∏ j, weight (multiplicity j)",
+  "solution": {
+    "problem_id": "mo-251068",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216840",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-07T08:22:02.985425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:36Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-98575",
+  "title": "Plane Curve invariants via Contour Integrals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/98575",
+  "module": "OMAStatements.S_mo_98575",
+  "file": "statements/mo-98575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We learn in complex analysis class how to find the winding number of the contour $\\Gamma$ around the origin.\n\\[ n = \\frac{1}{2\\pi i} \\oint \\frac{dz}{z} = \\frac{1}{2\\pi i} \\oint d(\\log z)\n= \\frac{1}{2\\pi } \\oint d\\theta \\]\nMy goal had been to count the number of self-intersections of curves. I guessed some integral over a torus $\\Gamma \\times \\Gamma$ which would have a pole-like object whenever $z_1 = z_2$. In the back of my mind, I worried maybe integrating along $t_1 = t_2$ would have zero contribution.\n\\[ \\frac{1}{2\\pi i} \\oint \\oint \\frac{dz_1 dz_2}{z_1 - z_2} \\]\n\nInspired by Kontsevich's integral for knots (and some more recent papers), I learned of something that comes close\n\\[ \\frac{1}{2\\pi i} \\oint \\oint \\frac{dz_1 - dz_2}{z_1 - z_2} \n= \\frac{1}{2\\pi i} \\oint \\oint d \\log(z_1 - z_2) \n= \\frac{1}{2\\pi i} \\oint \\oint \\arg (z_1 - z_2) \\]\nSo formulas like these are measuring how the chords of curves wind around each other. This seems to be known as the Whitney invariant for plane curves, counting signed self-intersections.\n\nIs there a way to get self-intersections all of the same sign? This must be related the Vassiliev invariants as well, but I'd like to focus on plane curves.",
+  "lean": "theorem main :\n    ∀ γ : ParameterCircle → Plane, ContDiff ℝ 1 (lift γ) →\n      (∀ t, deriv (lift γ) t ≠ 0) → Transverse γ → NoTriple γ →\n        (doublePoints γ).Finite ∧\n        ∃ a ε R : ℝ, 0 < ε ∧ 0 < R ∧\n          ∀ r : ℝ, 0 < r → r ≤ R →\n            (∫⁻ p in window a ε ∩ chord γ ⁻¹' disk r,\n              ENNReal.ofReal |cross (deriv (lift γ) p.1) (deriv (lift γ) p.2)|) /\n              volume (disk r) = ((doublePoints γ).ncard : ℝ≥0∞)",
+  "solution": {
+    "problem_id": "mo-98575",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216919",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:18Z"
+}

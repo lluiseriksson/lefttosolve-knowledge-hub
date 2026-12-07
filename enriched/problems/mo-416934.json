@@ -1,0 +1,36 @@
+{
+  "id": "mo-416934",
+  "title": "Upper bound on the bisectional curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416934",
+  "module": "OMAStatements.S_mo_416934",
+  "file": "statements/mo-416934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to the question Schwarz lemma and bisectional curvature lower bound. Looking at the same note Song and Weinkove - Lecture notes on the Kähler–Ricci flow, page 24, the first line reads:\n\nIf $C_N$ is an upper bound for the bisectional curvature of $g_N$ we see that $g^{l \\bar k}g^{\\bar j i}S_{\\alpha \\bar \\beta \\gamma \\bar \\delta}f^{\\alpha}_{i} f^{\\bar \\beta}_{\\bar j} f^{\\gamma}_{k} f^{\\bar \\delta}_{\\bar l} \\leq C_{N} (\\text{tr}_{\\omega} f^{\\ast}\\omega_{N})$.\n\nUsing the same logic as explained in the accepted answer of Schwarz lemma and bisectional curvature lower bound, we want to consider $$ C_{N} = \\sup _{x \\in M} \\inf \\{ S (e_i, \\bar {e_i}, e_j, \\bar {e_j}) \\mid \\{e_1, \\bar {e_1}, \\dotsc, e_n, \\bar {e_n} \\} \\text{ is orthornormal w.r.t. } g \\text{ at } x, \\ i, j = 1, \\dotsc, n\\} \\ .$$\n\nHowever, now $g$ is the evolving Kähler–Ricci flow. Is it still true that the orthonormal frames with respect to all of the Kähler–Ricci flow are compact so that $C_{N}$ is finite? Also on the right hand side of the inequality there is $\\omega_{N}$ but it does not even appear on the left hand side. Why?",
+  "lean": "theorem main :\n    CompactSpace (OnePoint ℂ) ∧\n    (∀ z : ℂ, z ≠ 0 → HasDerivAt (fun w : ℂ => w⁻¹) (-(z ^ 2)⁻¹) z) ∧\n    (∀ t : ℝ, ∀ z : ℂ, z ≠ 0 →\n      metricCoefficient t z⁻¹ * Complex.normSq (-(z ^ 2)⁻¹) = metricCoefficient t z) ∧\n    (∀ t : ℝ, 0 ≤ t → t < 1 → ∀ z : ℂ, 0 < metricCoefficient t z) ∧\n    (∀ t : ℝ, 0 ≤ t → t < 1 → ∀ z : ℂ,\n      HasDerivAt (fun s : ℝ => metricCoefficient s z) (-ricciCoefficient t z) t) ∧\n    ¬ IsCompact unitFramesAtOrigin",
+  "solution": {
+    "problem_id": "mo-416934",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216861",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:22:00.992756+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:41Z"
+}

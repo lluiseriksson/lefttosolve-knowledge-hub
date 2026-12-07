@@ -1,0 +1,36 @@
+{
+  "id": "mo-429566",
+  "title": "How to mix Lagrange mechanics + KKT conditions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429566",
+  "module": "OMAStatements.S_mo_429566",
+  "file": "statements/mo-429566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: How can I mix the concepts of Lagrange Mechanics and KKT conditions? I've learned that Lagrange Mechanics derivation comes from variational calculus, and in some formulations, we can add Lagrange multipliers $\\lambda$ due to equality constraints $\\mathbf{h} = \\mathbf{0}$. But I have no idea how to treat the inequality constraints $\\mathbf{g} \\le \\mathbf{0}$ or even make a variational formulation for it.\nCan anyone help me?\n\nSome reminders of Lagrange Mechanics and KKT conditions are below with an example of two pendulums that can collide with each other.\n\nMy final interest is to get a numerical method (like I do have one that works without $\\mathbf{g}$) such that I only iterate matrix without the verification if $\\mathbf{g}$ is always negative. With that, I can model a bouncing ball or a system with $n$ rigid bodies which can collide with each other.\n\n• Karush-Kuhn-Tucker Condition:\n\nGiven a function $f(\\mathbf{x})$, we want to minimize $f$ subject to functions $\\mathbf{g}$ and $\\mathbf{h}$ such that\n\n$$\n\\mathbf{h}(\\mathbf{x}) = \\mathbf{0} \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\mathbf{g}(\\mathbf{x}) \\le \\mathbf{0}\n$$\n\nThen we define a new function …",
+  "lean": "theorem main :\n    ∀ m h g q₁ q₂ v₁ v₂ : ℝ, 0 < m → 0 < h →\n    let p₁ := freePredictor h g q₁ v₁\n    let p₂ := freePredictor h g q₂ v₂\n    p₁ ∈ angleChart → p₂ ∈ angleChart →\n    let δ := max 0 ((p₂ - p₁) / 2)\n    let a := p₁ + δ\n    let b := p₂ - δ\n    let J := m * δ / h\n    contactStep m h p₁ p₂ (a,b,J) ∧\n    (∀ s, contactStep m h p₁ p₂ s → s = (a,b,J)) ∧\n    a ∈ angleChart ∧ b ∈ angleChart ∧\n    (bob b).1 ≤ (bob a).1 ∧\n    J * ((bob a).1 - (bob b).1) = 0 ∧\n    m * ((a - q₁) / h - approachVelocity h g q₁ v₁) = J ∧\n    m * ((b - q₂) / h - approachVelocity h g q₂ v₂) = -J ∧\n    (∀ q : ℝ, HasDerivAt (fun θ => -(m*g*Real.cos θ)) (m*g*Real.sin q) q) ∧\n    (bob a).1^2 + (bob a).2^2 = 1 ∧\n    (bob b).1^2 + (bob b).2^2 = 1 ∧\n    (∀ u w : ℝ, w ≤ u → kineticDistance m p₁ p₂ a b ≤ kineticDistance m p₁ p₂ u w)",
+  "solution": {
+    "problem_id": "mo-429566",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217004",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:50Z"
+}

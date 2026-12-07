@@ -1,0 +1,37 @@
+{
+  "id": "mo-440232",
+  "title": "Given composition rules, determining whether a continuous map between smooth functions is a pseudodifferential operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/440232",
+  "module": "OMAStatements.S_mo_440232",
+  "file": "statements/mo-440232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a closed manifold, and let $P:C^{\\infty}(M)\\rightarrow C^{\\infty}(M)$ be a continuous linear map in the smooth Fréchet topologies. In what is to come, if it helps, one can assume further that $P:H^{s}(M)\\rightarrow H^{s+m}(M)$ continously for all $s\\in\\mathbb{R}$ for some $m>0$.\n\nSuppose that there are pseudodifferential operators $E,A: C^{\\infty}(M)\\rightarrow C^{\\infty}(M)$, with $E$ elliptic, such that,\n$$\nEP=A.\n$$\nCan one determine that $P$ must also be a pseudodifferential operator? It seems that this cannot be observed directly, because if one composes both sides by a parametrix $E^{-1}$ for $E$, it holds that\n$$\nP+KP=E^{-1}A\n$$\nwhere $E^{-1}E=I+K$, $K$ being a smoothing integral operator. $KP$ seems to be smoothing but I find myself unable to explain why it is within the calculus.\n\nAnother approach I was thinking about is to use the Schwartz kernel theorem to apriori construct the symbol of $P$, and show by the composition above that it must be in the right class, but I got a bit lost in the details.\n\nAny help or reference on this will be most appreciated.",
+  "lean": "theorem main : Target",
+  "solution": {
+    "problem_id": "mo-440232",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216865",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:21:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:00Z"
+}

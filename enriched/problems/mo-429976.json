@@ -1,0 +1,36 @@
+{
+  "id": "mo-429976",
+  "title": "Very slow continued fraction convergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429976",
+  "module": "OMAStatements.S_mo_429976",
+  "file": "statements/mo-429976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a(0)+b(0)/(a(1)+b(1)/(a(2)+b(2)/(a(3)+\\dots)))$ be a continued fraction, and $p(n)/q(n)$ its $n$-th convergent. If it converges (i.e., $p(n)/q(n)$ tends to some limit\n$S$ as $n\\to\\infty$), then $S-p(n)/q(n)$ can tend to $0$ in many different ways, for\ninstance superexponentially ($1/n!$, say), exponentially ($1/A^n$, say), subexponentially\n($1/e^{C\\sqrt{n}}$, say), polynomially ($1/n^k$, say). I noticed recently the apparently\nwell-known fact that it can also tend to $0$ logarithmically ($1/\\log(n)$, say). My\nprecise question is as follows: assume for simplicity that $a(n)=1$ for all $n$, and that\n$b(n)$ is a \"sufficiently nice\" function having asymptotic expansion as $n\\to\\infty$ of\nthe form $$b(n)=-\\dfrac{1}{4}-\\dfrac{1}{16n^2}+\\dfrac{b_3}{n^3}+\\dots$$\nIt is well-known that $-1/4$ is a crucial limit in the theory of CF, but here I also insist on the $-1/16$. Again, assuming $b(n)$ \"nice\", whatever that means, simply to avoid pathological examples, is it always true that the CF will converge (and in that case it will necessarily be in $1/\\log(n)$), or does one need some extra information on $b_3$, etc... ?",
+  "lean": "theorem main :\n    ∀ b : ℕ → ℝ, (∀ n, b n ≠ 0) → (∀ n, (convergentPair b n).2 ≠ 0) →\n      (∃ a : ℝ → ℝ, AnalyticAt ℝ a 0 ∧ ∀ n, b n = a ((n : ℝ)⁻¹)) →\n      (∃ c : ℝ, Tendsto (fun n : ℕ =>\n        (n : ℝ)^3 * (b n + 1/4 + 1/(16 * (n : ℝ)^2))) atTop (𝓝 c)) →\n      ∃ L : ℝ, Tendsto (fun n => (convergentPair b n).1 / (convergentPair b n).2)\n        atTop (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-429976",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216877",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:22:01.105078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:40Z"
+}

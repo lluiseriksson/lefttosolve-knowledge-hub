@@ -1,0 +1,37 @@
+{
+  "id": "mo-418175",
+  "title": "Differentiability of a weak solution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418175",
+  "module": "OMAStatements.S_mo_418175",
+  "file": "statements/mo-418175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d$ be a positive integer with $d \\ge 2$. We write $x=(x_1,\\ldots,x_{d-1},x_d)=(\\hat{x},x_d)$ for $x \\in \\mathbb{R}^d.$ The standard inner product and the Euclidean norm on $\\mathbb{R}^d$ are denoted by $\\langle \\cdot,\\cdot\\rangle$ and $|\\cdot|$, respectively.\n\nLet $\\Phi \\colon \\mathbb{R}^{d-1} \\to \\mathbb{R}$ a $C^\\infty$-function with $\\Phi(0)=0$. Define a domain $D \\subset \\mathbb{R}^d$ by\n\\begin{align*}\nD=\\{(\\hat{x},x_d) \\in \\mathbb{R}^d \\mid x_d>\\Phi(\\hat{x})\\}.\n\\end{align*}\n\nWe fix $R>0$. Let $h\\colon \\overline{D}\\cap B(0,R) \\to \\mathbb{R}$ be a bounded continuous function such that $\\int_{D \\cap B(0,r)}|\\nabla h(x)|^2\\,dx<\\infty$ for every $r<R.$ We assume moreover that for every $r<R$ and $f \\in C_c^\\infty(B(0,r))$,\n\\begin{align}\n\\int_{D \\cap B(0,r)}\\langle \\nabla h(x) ,\\nabla f(x)\\rangle \\,dx=0\\tag{A}.\n\\end{align}\nIn words, $h$ is a harmonic function with Neumann boundary condition.\n\nDefine a bijective map $\\phi\\colon \\mathbb{R}^d \\to \\mathbb{R}^d$ by\n\\begin{align*}\n\\phi(\\hat{x},x_d)=\n(\\hat{x},x_d-\\Phi(\\hat{x})).\n\\end{align*}\nWe write $\\psi$ for the inverse map. Fix $r <R$. We set $U=\\phi(B(0,r))$ and $U^{+}=\\phi(B(0,r) \\cap \\overline{D} )$. For $x \\in U^{+}$, we let …",
+  "lean": "theorem main :\n    ∃ h : ℝ × ℝ → ℝ,\n      (∀ n : ℕ, ContDiff ℝ n h) ∧\n      (∀ z, dx (dx h) z + dy (dy h) z = 0) ∧\n      (∀ x, dx h (x,x) - dy h (x,x) = 0) ∧\n      ¬ DifferentiableAt ℝ (evenReflection h) (0,0)",
+  "solution": {
+    "problem_id": "mo-418175",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216987",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:48Z"
+}

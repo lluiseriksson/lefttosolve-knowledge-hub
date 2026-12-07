@@ -1,0 +1,36 @@
+{
+  "id": "mo-338291",
+  "title": "Monogenic cubic rings and elliptic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338291",
+  "module": "OMAStatements.S_mo_338291",
+  "file": "statements/mo-338291.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338291.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By an elliptic curve over $\\mathbb{Q}$, we mean a genus 1 curve with a $\\mathbb{Q}$-point. By a monogenic cubic order, we mean a unital cubic ring $R$ isomorphic to $\\mathbb{Z}^3$ as a $\\mathbb{Z}$-module such that there exists $\\theta \\in R$ with the property that $\\{1, \\theta, \\theta^2\\}$ is a $\\mathbb{Z}$-basis of $R$ as a $\\mathbb{Z}$-module. \n\nOf course, we know that both objects are naturally associated with monic cubic polynomials: an elliptic curve over $\\mathbb{Q}$ has an integral Weierstrass model of the form\n\n$$\\displaystyle E/\\mathbb{Q} : y^2 = x^3 + Ax + B, A,B \\in \\mathbb{Z}$$\n\nand by Delone-Faddeev correspondence, a monogenic cubic ring is in unique correspondence with the $\\text{GL}_2(\\mathbb{Z})$-equivalence class of a monic binary cubic form, say given by $x^3 + rx^2 y + sxy^2 + ty^3$ with $r, s, t \\in \\mathbb{Z}$ and $r \\in \\{-1,0,1\\}$. \n\nIn their seminal paper proving the boundedness of the average rank of elliptic curves (with respect to the height $\\max\\{4|A|^3, 27B^2\\}$), Bhargava and Shankar made use of this connection. In particular, they used the fact that elliptic curves with partial 2-torsion corresponds to reducible monogenic rings, and used results of …",
+  "lean": "theorem main : Nonempty (AdjoinRoot firstPolynomial ≃ₐ[ℤ] AdjoinRoot secondPolynomial) ∧\n    leftCurve.Δ ≠ 0 ∧ rightCurve.Δ ≠ 0 ∧\n    leftCurve.c₄ ^ 3 / leftCurve.Δ ≠ rightCurve.c₄ ^ 3 / rightCurve.Δ",
+  "solution": {
+    "problem_id": "mo-338291",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216992",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:34:38Z"
+}

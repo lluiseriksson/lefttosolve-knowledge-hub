@@ -1,0 +1,37 @@
+{
+  "id": "mo-292986",
+  "title": "A possible obstruction for existence of limit cycle for analytic vector field on $S^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292986",
+  "module": "OMAStatements.S_mo_292986",
+  "file": "statements/mo-292986.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an analytic vector field $X$,on $S^2$ which possess a limit cycle but $X $, satisfy $\\nabla_X X =0$ or satisfy $\\nabla_X JX= 0$ where $J$ is the standard almost complex structure of $S^2$ and $\\nabla$ is the $LC$,connection associated to the standard metric of the sphere ?",
+  "lean": "theorem main :\n    ∃ X : Ambient → Ambient,\n      IsAnalyticTangentField X ∧ HasLimitCycle X ∧\n        ((∀ x ∈ roundSphere, HasRoundCovariantDerivativeAt X x (X x) 0) ∨\n          (∀ x ∈ roundSphere,\n            HasRoundCovariantDerivativeAt (fun y => sphereJ y (X y)) x (X x) 0))",
+  "solution": {
+    "problem_id": "mo-292986",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216870",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:22:01.37651+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:38Z"
+}

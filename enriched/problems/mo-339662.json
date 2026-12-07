@@ -1,0 +1,36 @@
+{
+  "id": "mo-339662",
+  "title": "Strategy of Responder in Rényi Ulam Liar Games",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/339662",
+  "module": "OMAStatements.S_mo_339662",
+  "file": "statements/mo-339662.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339662.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I tried posting this in Math Stack Exchange but got no responses, so I figured I could try my luck here. My main concern is that I can't figure out how to get started on my \"research\" (bear with me, I'm a high schooler).\n\nWell, here's the original post:\n\nConsider a game between two players, Paul and Carol. Carol thinks of a number k between 1 and n, while Paul must guess the number. The goal is to correctly the guess the number in as little questions as possible, and Paul can only ask questions of the form 'Does the binary of k have substring x? Carol, on the other hand, wants to prolong the length of the game, and is allowed to lie about exactly one of Paul's questions.\n\nThis type of question is clearly a variation on standard Prefix Questions in Rényi Ulam Liar Games (see here: https://www.sciencedirect.com/science/article/pii/0097316588900039). My goal is to try and find a strategy for Paul so he can minimize the number of questions needed to guess k.\n\nIt is important to note that Carol does not necessarily have to think of a number, but rather, answer Paul's questions such that there exists at least 1 satisfying value of k at any point.\n\nAt this point, all I am trying to do is …",
+  "lean": "theorem main :\n    (∀ (n h : ℕ) (S : State n),\n      (win h S = true ↔ ∃ T : Tree n, T.height ≤ h ∧ Wins S T) ∧\n      (1 < (viable S).card → win (h+1) S = true →\n        ∃ q, winningQuestion false h S = some q ∧ ∀ b, win h (step S q b) = true) ∧\n      (∀ q, win (h+1) S = false →\n        let child := step S q (respond h S q)\n        win h child = false ∧ 1 < (viable child).card)) ∧\n    (∀ (n h : ℕ) (S : State n),\n      (exactWin h S = true ↔ ∃ T : Tree n, FixedDepth T h ∧ WinsBy true S T) ∧\n      (exactWin (h+1) S = true →\n        ∃ q, winningQuestion true h S = some q ∧ ∀ b, exactWin h (step S q b) = true) ∧\n      (∀ q, exactWin (h+1) S = false →\n        let child := step S q (!(exactWin h (step S q true)))\n        exactWin h child = false ∧ 1 < (viable child).card)) ∧\n    (∀ n : ℕ,\n      (∀ h, optimal n ≤ h ↔ ∃ T : Tree n, T.height ≤ h ∧ Wins (initial n) T) ∧\n      (optimal n+1) * n ≤ 2 ^ optimal n ∧ optimal n ≤ 4*n.log2+9 ∧\n      0 < exactOptimal n ∧ exactOptimal n ≤ 4*n.log2+9 ∧\n      exactWin (exactOptimal n) (initial n) = true ∧\n      (∀ h, 0 < h → exactWin h (initial n) = true → exactOptimal n ≤ h)) ∧\n    optimal 3 = 5 ∧ optimal 4 = 5",
+  "solution": {
+    "problem_id": "mo-339662",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216893",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:22:03.880713+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:34Z"
+}

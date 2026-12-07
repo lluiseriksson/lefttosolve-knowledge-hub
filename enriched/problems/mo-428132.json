@@ -1,0 +1,37 @@
+{
+  "id": "mo-428132",
+  "title": "Completion of ring as direct limit",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428132",
+  "module": "OMAStatements.S_mo_428132",
+  "file": "statements/mo-428132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X$ is a variety and $x \\in X$, there are several ways to look locally around the point $x$:\n\n• Localisation: taking the direct limit over open immersions around $x$.\n\n• Henselisation: taking the direct limit over étale maps around $x$.\n\n• Completion: taking an inverse limit.\n\nI would like to know if completing can be seen as taking a direct limit over a certain class of maps. Let me state the problem more formally.\n\nLet $A$ be a local ring with maximal ideal $\\frak{m}$ and let $\\hat{A}$ be its completion with respect to $\\mathfrak{m}$.\n\nSuppose that the map $A \\rightarrow \\hat{A}$ is regular (apparently this is the case if $A$ is an excellent local ring). By Popescu's theorem $\\hat{A}$ is a direct limit of smooth (finitely presented) $A$-algebras.\n\nI would like to know if $\\hat{A}$ is actually a direct limit of étale $A$-algebras or if there is another characterisation of such maps.\n\nTo put the result into context, the henselisation $A^h$ of $A$ is obtained as a direct limit of étale $A$-algebras with a distinguished point and prescribed residue field.",
+  "lean": "theorem main :\n    ∃ (R : Type) (_ : CommRing R) (_ : IsLocalRing R) (_ : IsNoetherianRing R)\n      (S : Type) (_ : CommRing S) (_ : Algebra R S),\n      Nonempty (AdicCompletion (IsLocalRing.maximalIdeal R) R ≃ₐ[R] S) ∧\n        RegularAlgebra R S ∧ ¬ IsFilteredEtaleColimit R S",
+  "solution": {
+    "problem_id": "mo-428132",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216863",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:21:57.136744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:34:58Z"
+}

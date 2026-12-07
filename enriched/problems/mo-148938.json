@@ -1,0 +1,37 @@
+{
+  "id": "mo-148938",
+  "title": "Existence of harmonic maps between loops",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/148938",
+  "module": "OMAStatements.S_mo_148938",
+  "file": "statements/mo-148938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Riemannian manifold $M$ and two smooth loops $\\gamma_0, \\gamma_1: S^1 \\longrightarrow M$ in it, I am looking for maps $\\phi: [0, T] \\times S^1 \\longrightarrow M$ which minimize the energy\n$$E[\\phi] = \\iint \\|\\mathrm{d} \\phi(\\theta, t) \\|^2\\, \\mathrm{d}t\\,\\mathrm{d}\\theta$$\nunder the boundary condition\n$$ \\phi(0, \\,\\cdot\\,) = \\gamma_0, ~~~~~~\\phi(1, \\,\\cdot\\,) = \\gamma_1.$$\n\nCan we say anything about existence, assuming that for each $\\theta$, $\\gamma_1(\\theta)$ is in an $\\varepsilon$-neighborhood of $\\gamma_0(\\theta)$? What about uniqueness? Naively, one would expect the image not to leave the given $\\varepsilon$-tube.\n\nA very naive way to get this could be to connect each point $\\gamma_0(\\theta)$ in $M$ with $\\gamma_1(\\theta)$ using the unique minimizing geodesic $l_\\theta$ connecting these points. This will work if for each $\\theta$, $\\gamma_1(\\theta)$ is in some small enough $\\varepsilon$-neighborhood of $\\gamma_0(\\theta)$, and then the map $$\\tilde{\\phi}(\\theta, t) := l_\\theta(t)$$\nwill be smooth. Now what happens if we let it flow with the harmonic map flow? Are there convergence results?\n\nFeel free to make as many assumptions on anything as you please.",
+  "lean": "theorem main :\n    ∃ δ > (0 : ℝ), ∀ ε : ℝ, 0 < ε → ε < δ →\n      ∃ η > (0 : ℝ),\n        radius η 0 = 1 ∧ radius η 1 = 1 + η ∧\n        (∀ x, distanceSq (map η 0 x) (map η 1 x) < ε^2) ∧\n        (∀ U V : Perturbation, dirichlet η 0 0 0 0 ≤\n          dirichlet η U.time U.angle V.time V.angle) ∧\n        (∀ x, ε^2 < distanceSq (map η (1/2) 0) (map η 0 x))",
+  "solution": {
+    "problem_id": "mo-148938",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217031",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:15Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-75390",
+  "title": "When is a vector field on a surface a Lie bracket",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/75390",
+  "module": "OMAStatements.S_mo_75390",
+  "file": "statements/mo-75390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-75390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On a Riemannian 2 manifold, when is a vector field (possibly defined only on the manifold minus a finite number of points) the Lie bracket of two mutually orthogonal vector fields?",
+  "lean": "theorem main :\n    ∃ Z : TorusField,\n      ContMDiff circleProduct\n        (circleProduct.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) ∞\n        (fun q => (⟨q, Z q⟩ : TangentBundle circleProduct (Circle × Circle))) ∧\n      (∀ q, torusTangentSq q (Z q) = 1 / 4) ∧\n      ∀ (S : Set (Circle × Circle)) (_ : S.Finite) (A B : TorusField),\n        (∀ q ∉ S, ContMDiffAt circleProduct\n          (circleProduct.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) 1\n          (fun q => (⟨q, A q⟩ : TangentBundle circleProduct (Circle × Circle))) q) →\n        (∀ q ∉ S, ContMDiffAt circleProduct\n          (circleProduct.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) 1\n          (fun q => (⟨q, B q⟩ : TangentBundle circleProduct (Circle × Circle))) q) →\n        (∀ q ∉ S, torusTangentSq q (A q) = 1 ∧ torusTangentSq q (B q) = 1 ∧\n          torusTangentSq q (A q + B q) = 2) →\n        ¬ (∀ q ∉ S, VectorField.mlieBracket circleProduct A B q = Z q)",
+  "solution": {
+    "problem_id": "mo-75390",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216902",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:22:02.675061+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:34:54Z"
+}

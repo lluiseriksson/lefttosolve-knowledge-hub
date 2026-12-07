@@ -1,0 +1,37 @@
+{
+  "id": "mo-449459",
+  "title": "Questions about proof that all indecomposable module categories over $\\operatorname{Rep}(G)$ are equivalent to $\\operatorname{Rep}^1(H,\\omega)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449459",
+  "module": "OMAStatements.S_mo_449459",
+  "file": "statements/mo-449459.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Rep{Rep}\\DeclareMathOperator\\Hom{Hom}\\DeclareMathOperator\\Ind{Ind}\\DeclareMathOperator\\End{End}$In Ostrik - Module categories, weak Hopf algebras and modular invariants, it is proven in Theorem 2 that all indecomposable module categories over $\\Rep(G)$ are equivalent to $\\Rep^1(H,\\omega)$ for some subgroup $H$ and $\\omega\\in H^2(H,k^*)$. I have a few questions about this proof:\n\nThey begin with that it is easy to see that for any $V\\in\\Rep^1(\\tilde H)$ we have $\\underline{\\Hom}(V,V)=\\Ind^G _H \\End(V)$, but I do not see this. We need a bijection $\\Hom_G(X,\\Ind^G _H\\End(V))\\to\\Hom_{\\tilde H}(X\\otimes V,V)$. I would at least be able to construct this map if $\\Ind$ were a right-adjoint instead of a left-adjoint, but it is not.\n\nSecond, I don't understand their use of the minimal central idempotents. When $A$ is a direct sum of matrix algebras, are these the elements corresponding to the matrices $E_{ii}$? Why can I not use primitive orthogonal idempotents here? The action $G$ is also transitive on them, would they not suffice?\n\nThird, they define $H$ to be the stabilizer of the idempotent $e$. Wouldn't this make the action of $H$ on the subalgebra $eAe$ …",
+  "lean": "theorem main :\n    ∀ (k G K : Type) [Field k] [Group G] [Fintype G] [Group K]\n      (H : Subgroup G) (p : K →* H) (hp : Function.Surjective p) (V : Rep k K),\n      (∀ g : K, p g = 1 → ∃ c : k, ∀ v : V, V.ρ g v = c • v) →\n      ∃ E : Rep k H, Nonempty (Rep.res p E ≅ (Rep.ihom V).obj V) ∧\n        ∀ X : Rep k G, Nonempty\n          ((X ⟶ Rep.ind H.subtype E) ≃\n            ((Rep.res (H.subtype.comp p) X) ⊗ V ⟶ V))",
+  "solution": {
+    "problem_id": "mo-449459",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:34:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-374688",
+  "title": "About the Lipschitz property of stratified analytic, arc-analytic and semianalytic map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374688",
+  "module": "OMAStatements.S_mo_374688",
+  "file": "statements/mo-374688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:U\\to V$ be a $1:1$ map between open subsets $U,V\\subset\\mathbb{C}^N$ such that $f$ and its inverse $f^{-1}$ are both arc-analytic, semianalytic and piece-wisely real analytic with respect to some complex analytic stratifications.\n\nMy question is: Is $f$ locally Lipschitz at every point of $U$?",
+  "lean": "theorem main :\n    ¬ (∀ (N : ℕ) (U V : Set (Fin N → ℂ)) (f g : (Fin N → ℂ) → (Fin N → ℂ)),\n      IsOpen U →\n      IsOpen V →\n      Set.BijOn f U V →\n      Set.MapsTo g V U →\n      Set.LeftInvOn g f U →\n      Set.RightInvOn g f V →\n      ContinuousOn f U →\n      ContinuousOn g V →\n      IsArcAnalyticOn U f →\n      IsArcAnalyticOn V g →\n      IsSemianalyticMap U V f →\n      IsSemianalyticMap V U g →\n      (∃ (ι : Type) (S : ι → Set (Fin N → ℂ)),\n        IsComplexAnalyticStratification U ι S ∧ IsPiecewiseRealAnalyticOn U ι S f) →\n      (∃ (ι' : Type) (S' : ι' → Set (Fin N → ℂ)),\n        IsComplexAnalyticStratification V ι' S' ∧ IsPiecewiseRealAnalyticOn V ι' S' g) →\n      IsLocallyLipschitzOn U f)",
+  "solution": {
+    "problem_id": "mo-374688",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216942",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:34:53Z"
+}

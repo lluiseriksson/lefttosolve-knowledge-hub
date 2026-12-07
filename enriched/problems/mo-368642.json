@@ -1,0 +1,37 @@
+{
+  "id": "mo-368642",
+  "title": "Shape derivative of boundary integrals and differentiability of the integrand on a tubular neighborhood",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368642",
+  "module": "OMAStatements.S_mo_368642",
+  "file": "statements/mo-368642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d\\in\\mathbb N$, $U\\subseteq\\mathbb R^d$ be open, $$\\mathcal A:=\\{\\Omega\\subseteq\\mathbb R^d:\\Omega\\text{ is bounded and open},\\overline\\Omega\\subseteq U\\text{ and }\\partial\\Omega\\text{ is of class }C^1\\}$$ and $$\\mathcal F(\\Omega):=\\int f\\:{\\rm d}\\sigma_{\\partial\\Omega}\\;\\;\\;\\text{for }\\Omega\\in\\mathcal A$$ for some Borel measurable $f:U\\to\\mathbb R$ (what do we need to assume to ensure that $f$ is $\\sigma_{\\partial\\Omega}$-integrable for all $\\Omega\\in\\mathcal A$?\n\nGiven a family $(T_t)_{t\\in[0,\\:\\tau)}$ of $C^1$-diffeomorphisms from $U$ onto $U$, where $\\tau>0$, I want to consider the limit of $$\\frac{\\mathcal F(\\Omega_t)-\\mathcal F(\\Omega_0)}t\\tag1$$ as $t\\to0$, where $\\Omega\\in\\mathcal A$ and $\\Omega_t:=T_t(\\Omega)$ for $t\\in[0,\\tau)$.\n\nThe resulting expression will be the $\\sigma_{\\partial\\Omega}$-integral of an expression involving the gradient of $f$. The question is: What kind of differentiability assumption of $f$ do we need to impose?\n\nIn general, $f$ would be called $C^1$-differentiable on $\\partial\\Omega$ if there is an $\\mathbb R^d$-open neighborhood $O$ of $\\partial\\Omega$ and some $\\tilde f\\in C^1(O)$ with $$\\left.f\\right|_{\\partial\\Omega}=\\left.\\tilde …",
+  "lean": "theorem main :\n    ∃ f : ℂ → ℝ, Continuous f ∧\n      (∀ z ∈ Metric.sphere (0 : ℂ) 1, f z = 1) ∧\n      Tendsto (fun t => (diskBoundaryIntegral f t - diskBoundaryIntegral f 0) / t)\n        (𝓝[>] (0 : ℝ)) atTop",
+  "solution": {
+    "problem_id": "mo-368642",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216995",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:13Z"
+}

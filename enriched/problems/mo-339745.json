@@ -1,0 +1,36 @@
+{
+  "id": "mo-339745",
+  "title": "\"Robust\" Noninjectivity of a Continuous Mapping of a Sphere into the Plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339745",
+  "module": "OMAStatements.S_mo_339745",
+  "file": "statements/mo-339745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=\\mathbb{S}^2$ and $Y=\\mathbb{R}^2$ and $f:X\\to Y$ a continuous mapping. Is it true that there must exist a nonempty set $V\\subset f(X)$, open in $f(X)$ (in the subspace topology), such that each point of $V$ has at least two preimages under $f$?\n\nTwo followup questions:\n\n• If the answer is negative, what additional assumptions can we place on $f$ to make the answer positive? For example, is it enough to assume that $f$ sends open sets in $X$ to sets with nonempty interior in $Y$?\n\n• Is dimension 2 important here?",
+  "lean": "theorem main :\n    ∀ f : C(Sphere, ℝ × ℝ),\n      ∃ V : Set (Set.range f), V.Nonempty ∧ IsOpen V ∧\n        ∀ y ∈ V, ∃ a b : Sphere, a ≠ b ∧ f a = y.val ∧ f b = y.val",
+  "solution": {
+    "problem_id": "mo-339745",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217010",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:17Z"
+}

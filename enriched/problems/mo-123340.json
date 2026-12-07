@@ -1,0 +1,36 @@
+{
+  "id": "mo-123340",
+  "title": "Simplicial localisation and infinity categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/123340",
+  "module": "OMAStatements.S_mo_123340",
+  "file": "statements/mo-123340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $(\\mathcal{C},W)$ is a category with weak equivalences then we may naturally form its Dwyer-Kan simplicial localisation $L(\\mathcal{C}, W)$. This is a simplicial category which naturally gives a simplicial enrichment of the usual 1-categorical localisation $\\mathcal{C}[W^{-1}]$. I have two questions:\n\n• Is the $\\infty$-category associated to $(\\mathcal{C}, W)$ the simplicial nerve of a fibrant replacent of $L(\\mathcal{C}, W)$? \n\n• Is it actually true that $L(\\mathcal{C}, W)$ is a fibrant simplicial category itself, that is all hom-spaces are $\\infty$-groupoids?",
+  "lean": "theorem main :\n    ∃ edge01 edge02 : Edge,\n      source edge01 = source edge02 ∧\n      ¬ ∃ t : Triangle,\n        d1 t = edge02.map Subtype.val ∧ d2 t = edge01.map Subtype.val",
+  "solution": {
+    "problem_id": "mo-123340",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216990",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:11Z"
+}

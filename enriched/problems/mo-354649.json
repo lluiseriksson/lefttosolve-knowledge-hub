@@ -1,0 +1,36 @@
+{
+  "id": "mo-354649",
+  "title": "A possible generalization of Solomonoff's theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354649",
+  "module": "OMAStatements.S_mo_354649",
+  "file": "statements/mo-354649.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354649.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $P$ and $Q$ are probability distribution on the binary tree,\n\ni.e. $P$ and $Q$ are functions $\\{0,1\\}^{*} \\to \\mathbb{R}$ such that:\n\nfor every $x$: $P(x)=P(x0)+P(x1)$ and $P( \\text{empty word})= 1$.\n\nTheorem(Solomonoff)\n\nAssume that for some $c>0$ it holds that for every $x$ $Q(x) \\ge c P(x)$ .\n\nThen:\n$$ \\sum_{x \\in \\{0,1\\}^*} P(x) (P(0 | x) - Q(0 | x))^2 = O(- \\log c).$$\n(the same is true for $(P(1 | x) - Q(1 | x))^2$ since it is equal to \n$(P(0 | x) - Q(0 | x))^2$).\n\nUsually this theorem is formulated in terms of computable (semi-)measures.\nFor the reader's convenience I represent the\n\nsketch of the proof.\nDenote the restrictions of $P$ and $Q$ on $\\{0,1\\}^n$ as $P_n$ and $Q_n$.\n\nThe Kullback–Leibler divergence $D(P_n | Q_n)$ is defined as $\\sum_{x \\in \\{0,1\\}^n} P_n(x) \\log \\frac{P_n(x)}{Q_n(x)}$.\n\nLemma 1 $D(P_1 | Q_1) \\ge (P(0) - Q(0))^2$.\n\nFor $b \\in \\{0,1\\}, x \\in \\{ 0,1 \\}^n$ denote by $P_{n+1}( \\cdot | x)$ the \nprobabilty distribution on $\\{0,1\\}$ with probabilities $P_{n+1}(0|x)$ and $P_{n+1}(1|x)$.\n\nLemma 2\n $$D(P_{n+1} | Q_{n+1}) =D(P_n | Q_n) + \\sum_{x \\in \\{0,1\\}^n}D(P_n(\\cdot |x), Q_n(\\cdot |x)).$$\n\nHence, $D(P_n | Q_n) = \\sum_{k=1}^{n} \\sum_{x \\in …",
+  "lean": "theorem main :\n    (∃ C c₀ : ℝ, 0 < c₀ ∧ ∀ c : ℝ, 0 < c → c < c₀ → Bound C c) ∧\n    ¬ (∃ C : ℝ, ∀ c : ℝ, 0 < c → c < 1 → Bound C c)",
+  "solution": {
+    "problem_id": "mo-354649",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217037",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:28:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:54Z"
+}

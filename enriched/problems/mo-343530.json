@@ -1,0 +1,37 @@
+{
+  "id": "mo-343530",
+  "title": "Principal symbol of a non-local operator and Atiyah–Singer index formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/343530",
+  "module": "OMAStatements.S_mo_343530",
+  "file": "statements/mo-343530.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the Atiyah–Singer index formula for pseudo-differential operators. As far as I understood, the Fredholm index of the operator $A$ on a manifold can be computed just from the knowledge of its associated principal symbol $\\sigma_p(A)$, at least for elliptic operators. However, I am interested in non-local operator of the form\n\n$$\nA(f)(x)= \\int_{\\mathbb R} \\tilde A(x-x') f(x')\\,\\mathrm d x'\n$$\nwith $f$ in the Schwartz space. \n\nThis kind of operators find application in Phisics as they describe non-local responses of materials.\n\nSuppose $B$ acts on $\\mathcal C^{\\infty}(\\mathbb R,\\mathbb R)$ as:\n$$\nB(f)(x)= \\int_{\\mathbb R} e^{-(x-x')^2/2} f(x')\\,\\mathrm d x'\n$$\nand has symbol\n$$\n\\sigma(B)(x,\\xi) = e^{-\\xi^2/2},\\quad(x,\\xi)\\in\\mathbb R^2\n$$\n(notice, no dependence on $x$).\n\n$\\sigma(B)$ is a Hörmander symbol in the class $\\mathcal S^{m}_{1,0}$, $\\forall\\, m\\in \\mathbb R$. \n\nQuestion: Does $\\sigma_p(B)$ exist? Is it a generic feature of non-local operator not to have a principal symbol? Can the Atiyah–Singer index formula be applied to such operators?\n\nN.B. For the notion of Hörmander symbol one can look at the Wikipedia page on pseudo-differential operators.",
+  "lean": "theorem main : ∀ m : ℝ,\n    PrincipalRepresentative m gaussian (fun _ => 0) ∧\n    PrincipalRepresentative m (fun ξ => Real.sqrt (2 * Real.pi) * gaussian ξ)\n      (fun _ => 0)",
+  "solution": {
+    "problem_id": "mo-343530",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216810",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:12:54.211883+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:34:44Z"
+}

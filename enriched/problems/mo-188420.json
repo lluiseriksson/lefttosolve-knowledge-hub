@@ -1,0 +1,36 @@
+{
+  "id": "mo-188420",
+  "title": "Generalization of Jordan Curve Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/188420",
+  "module": "OMAStatements.S_mo_188420",
+  "file": "statements/mo-188420.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188420.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Jordan Curve Theorem says that any plane continuum homeomorphic to $\\mathbb{S}^1$ separates the plane into exactly two components. \n\nNow\n\n\"Let $\\alpha$ and $\\beta$ be two homeomorphic plane continua. Is is true that $\\alpha$ separates the plane into exactly two components if and only if $\\beta$ separates the plane into two components?\"",
+  "lean": "theorem main :\n    ∀ (α β : Set (ℝ × ℝ)),\n      IsCompact α → IsConnected α → IsCompact β → IsConnected β →\n      Nonempty (↥α ≃ₜ ↥β) →\n      (Nat.card (ConnectedComponents ↥(αᶜ)) = 2 ↔\n        Nat.card (ConnectedComponents ↥(βᶜ)) = 2)",
+  "solution": {
+    "problem_id": "mo-188420",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216874",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:22:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:43Z"
+}

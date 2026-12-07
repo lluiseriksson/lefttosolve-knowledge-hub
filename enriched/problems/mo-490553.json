@@ -1,0 +1,36 @@
+{
+  "id": "mo-490553",
+  "title": "Does monoidal enveloping functor Env(-) preserves adjunction?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490553",
+  "module": "OMAStatements.S_mo_490553",
+  "file": "statements/mo-490553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Higher Algebra 2.2.4 about monoidal enveloping, where given an operad $C^{\\otimes}\\to \\text{Comm}^{\\otimes}$, the monoidal enveloping Env$(C)^{\\otimes}$ is defined as $C^{\\otimes}\\times_{\\text{Fun}(\\{0\\},\\text{Comm}^{\\otimes})} \\text{Act}$ where $\\text{Act}\\subset \\text{Fun}([1],\\text{Comm}^{\\otimes})$ is the full subcategory consisting of active maps, and this Env$(C)^{\\otimes}$ will be a symmetric monoidal infinity category. I have several questions on this construction:\n\n$\\textbf{Question 1:}$ Given a pair of symmetric monoidal adjunction $F: C^{\\otimes} \\to D^{\\otimes}: G$ where $F$ is the left adjoint and is symmetric monoidal, while $G$ is the right adjoint which is lax symmetric monoidal, then do we have a pair of adjunction Env$(F):$ Env$(C)^{\\otimes}\\to $ Env($D))^{\\otimes}:$ Env($G)$?\n\nHere is my trial on it: since given a natural transofmration $\\eta: F_1=id\\to F_2=G\\circ F$, which is encoded into a functor $\\eta:[1]\\times C^{\\otimes} \\to D^{\\otimes}$ over $\\text{Comm}^{\\otimes}$, then consider the induced functor Env($\\eta): [1]\\times C^{\\otimes}\\times_{\\text{Fun}(\\{0\\},\\text{Comm}^{\\otimes})}\\text{Act} \\to D^{\\otimes}\\times_{\\text{Fun}(\\{0\\}, …",
+  "lean": "theorem main :\n    (¬ HasColimit countDiagram) ∧\n    HasColimit (pair (ones 1) (ones 1)) ∧\n    ¬ PreservesColimit (pair (ones 1) (ones 1)) prependOne",
+  "solution": {
+    "problem_id": "mo-490553",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216926",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:25Z"
+}

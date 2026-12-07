@@ -1,0 +1,36 @@
+{
+  "id": "mo-265924",
+  "title": "Monoidal structure from a coproduct on a dense subcategory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265924",
+  "module": "OMAStatements.S_mo_265924",
+  "file": "statements/mo-265924.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265924.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in a certain category $\\mathcal D$. \n$\\mathcal D$ is complete and cocomplete. There is a symmetric monoidal structure $(\\mathcal D,\\otimes,I)$ that was introduced a while ago, but it is still not well understood. The unit\nobject $I$ is initial, hence $\\mathcal D$ is a semicocartesian monoidal: every\n$A\\otimes B$ is equipped with a pair of coprojections $j_A\\colon A \\to A\\otimes\nB$ and $j_B\\colon B\\to A\\otimes B$. \n\nWhat I am trying to do now is to characterize/construct the tensor product $\\otimes$ \nin various ways, using as much abstract nonsense as possible.\n\nI have come up with the following construction:\n\nThere is an essentially small dense subcategory of $\\mathcal D$ which I will denote\n$\\mathcal C$. Unlike the category $\\mathcal D$, the category $\\mathcal C$ is well understood and nice. It is finitely\ncomplete and cocomplete, co-exponentially closed. The embedding of $\\mathcal C$\ninto $\\mathcal D$ is full and faithful, preserves finite limits and the initial\nobjects of $\\mathcal C$ and $\\mathcal D$ coincide.\n\nThere is an obviously defined functor $R:\\mathcal D\\to [\\mathcal\nC^{op},\\mathbf{Set}]$ that takes an object $A$ of $\\mathcal D$ to the presheaf …",
+  "lean": "theorem main :\n    ∀ {D : Type 1} [instD : LargeCategory D] [HasLimits D] [HasColimits D]\n      (MD : MonoidalCategory D) (_ : @SymmetricCategory D instD MD)\n      (_hI : IsInitial (@MonoidalCategory.tensorUnit D instD MD.toMonoidalCategoryStruct))\n      {C : Type} [SmallCategory C] [HasFiniteLimits C] [HasFiniteColimits C]\n      (_hcoexp : ∀ X : C, (coprodRight X).IsRightAdjoint)\n      (ι : C ⥤ D) [ι.Full] [ι.Faithful] [PreservesFiniteLimits ι]\n      (_hinit : ∀ X : C, IsInitial X → IsInitial (ι.obj X))\n      (_hdense : ∃ adj : elementsColimit ι ⊣ restrictedYoneda ι, IsIso adj.counit),\n      ∃ (M : MonoidalCategory D) (_ : @SymmetricCategory D instD M),\n        ∀ A B : D, Nonempty\n          (@MonoidalCategory.tensorObj D instD M.toMonoidalCategoryStruct A B ≅\n            colimitCoprod ι A B)",
+  "solution": {
+    "problem_id": "mo-265924",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216937",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:35:05Z"
+}
