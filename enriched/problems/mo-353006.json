@@ -1,0 +1,36 @@
+{
+  "id": "mo-353006",
+  "title": "(1, 2) stability and Hausdorff dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353006",
+  "module": "OMAStatements.S_mo_353006",
+  "file": "statements/mo-353006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a set $E \\subset \\mathbb{R}^n$ is called (1,2) stable if it satisfies the following: \n$$\n W_0^{1,2}(E) = W_0^{1,2}(E^0),\n$$\nwhere $E^0$ is the interior of $E$ and $W_0^{1,2}(E)$ is defined by\n$$\n W_0^{1,2}(E) = \\{ u \\in W_0^{1,2}(\\mathbb{R}^n) : u = 0 \\text{ on } \\mathbb{R}^n \\setminus E \\}.\n$$\n\nFor equivalent definitions, see a book \"Function Spaces and Potential Theory\" by Adams and Hedberg (Theorem 11.4.1, for example).\n\nThe notion of stability is closely related to the stability of the Dirichlet problem, and to the problem of uniform approximation by harmonic functions.\n\nMy question is as follows: is there a relation between Hausdorff dimension and (1,2) stability?\nFor example, is it true that if $\\partial E$ has Lebesgue measure 0, then $E$ is (1,2) stable?\n\nOr more generally, can you give some references on the relation between the geometry of a given space and it's (1,2) stability? I am interested in the following question as well: is it true that a Jordan domain is (1,2) stable?",
+  "lean": "theorem main :\n    ∃ (E : Set R2) (u : R2 → ℝ) (g : R2 → (R2 →L[ℝ] ℝ)) (c : ℝ),\n      IsCompact E ∧\n      volume (frontier E) = 0 ∧\n      0 < c ∧\n      Integrable (fun z : R2 => (u z) ^ 2 + ‖g z‖ ^ 2) ∧\n      (∀ z : R2, z ∉ E → u z = 0) ∧\n      (∃ s : ℕ → R2 → ℝ,\n        (∀ n : ℕ, ContDiff ℝ 1 (s n) ∧ HasCompactSupport (s n)) ∧\n        Tendsto (fun n : ℕ => h1SqDiff (s n) (fderiv ℝ (s n)) u g) atTop (nhds 0)) ∧\n      (∀ φ : R2 → ℝ,\n        ContDiff ℝ 1 φ →\n        HasCompactSupport φ →\n        tsupport φ ⊆ interior E →\n        c ≤ h1SqDiff u g φ (fderiv ℝ φ))",
+  "solution": {
+    "problem_id": "mo-353006",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, gemini-4-neon, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20805#proofs/mo-353006.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:50:35.626071+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:13Z"
+}

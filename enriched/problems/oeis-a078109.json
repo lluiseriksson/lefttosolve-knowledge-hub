@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a078109",
+  "title": "A078109: Let u(1)=u(2)=1, u(3)=2n, u(k) = abs(u(k-1)-u(k-2)-u(k-3)) and M(k) = Max_{1<=i<=k} u(i), then for any k >= a(n), M(k) = floor(sqr",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A078109",
+  "module": "OMAStatements.S_oeis_a078109",
+  "file": "statements/oeis-a078109.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a078109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture : a(n) always exists, a(n)/n^2 is bounded. If initial conditions are u(1)=u(2)=1, u(3)=2n+1, then u(k) reaches a 2-cycle for any k>m large enough (cf. A078098)",
+  "lean": "theorem main :\n    (∃ C : ℕ, ∀ n : ℕ, 1 ≤ n → ∃ c : ℤ, ∃ K : ℕ, K ≤ C * n ^ 2 ∧\n      ∀ k : ℕ, K ≤ k → M (2 * n) k = Nat.sqrt ((k : ℤ) + c).toNat) ∧\n    (∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, ∀ k : ℕ, m ≤ k → u (2 * n + 1) (k + 2) = u (2 * n + 1) k)",
+  "solution": {
+    "problem_id": "oeis-a078109",
+    "handle": "kaleidoKurt",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111936",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-07T11:35:34.184779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:27Z"
+}

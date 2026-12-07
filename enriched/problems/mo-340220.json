@@ -1,0 +1,36 @@
+{
+  "id": "mo-340220",
+  "title": "Constructing a centrally primitive idempotent in the group algebra of the symmetric group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/340220",
+  "module": "OMAStatements.S_mo_340220",
+  "file": "statements/mo-340220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the group algebra of the symmetric group $ \\mathbb{C} S_k$. \nGiven some Young tableau $T$ of shape $\\lambda$, let $a_{\\lambda,T}$ and $b_{\\lambda,T}$ be the row symmetrizer and column antisymmetrizer of the tableau respectively.\n\nIt is known that the Young symmetrizer $c_{\\lambda,T} = a_{\\lambda,T} b_{\\lambda,T}$ is proportional to an idempotent. \nThat is,\n$c_{\\lambda,T}^2 = m_\\lambda c_{\\lambda,T}$ with $m_\\lambda \\in \\mathbb{R}$.\n\nUsing character theory, one can show that the element\n$$\\omega_\\lambda = \\sum_{\\pi \\in S_k} \\pi c_{\\lambda,T} \\pi^{-1}$$ \nis proportional to a centrally primitive idempotent (see e.g. Proposition 2 in the notes by Graham Gill, representation theory of the symmetric group: basic elements). It therefore projects onto the isotypic component associated to $\\lambda$.\n\nIs there a more straightforward way (i.e. one that doesn't use character theory) to show that $\\omega_\\lambda$ is proportional to an idempotent, that is to show that $\\omega_\\lambda^2 = n_\\lambda \\omega_\\lambda$ with $n_\\lambda \\in \\mathbb{R}$?\n\nAlternatively, is there a (published) reference for the construction of $\\omega_\\lambda$ by such averaging operation?\n\nedit: I feel one …",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (μ : YoungDiagram) (T : Fin k ≃ μ.cells),\n      omega T ≠ 0 ∧ ∃ n : ℝ, n ≠ 0 ∧ omega T * omega T = (n : ℂ) • omega T",
+  "solution": {
+    "problem_id": "mo-340220",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, gemini-4-neon, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20787#proofs/mo-340220.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:50:27.153732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:15Z"
+}

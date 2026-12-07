@@ -1,0 +1,36 @@
+{
+  "id": "mo-487454",
+  "title": "On Rational $\\bar{\\mathbb{Q}}$-variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487454",
+  "module": "OMAStatements.S_mo_487454",
+  "file": "statements/mo-487454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an integral variety $X$ defined over $\\bar{\\mathbb{Q}}$. Assume $X_{\\mathbb{C}}:=X\\times_{\\bar{\\mathbb{Q}}}\\mathbb{C}$ is rational, is $X$ also rational as a $\\bar{\\mathbb{Q}}$-variety?\n\nI assume this question may depend on a choice of an embedding of $\\bar{\\mathbb{Q}}$ to $\\mathbb{C}$, but I am not sure if this is a research-level question. Any comments are appreciated!",
+  "lean": "theorem main :\n    ∀ (X : Scheme) (f : X ⟶ Spec (.of (AlgebraicClosure ℚ)))\n      [IsIntegral X] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]\n      (j : AlgebraicClosure ℚ →+* ℂ),\n      Rational (pullback.snd f (Spec.map (CommRingCat.ofHom j))) → Rational f",
+  "solution": {
+    "problem_id": "mo-487454",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219267",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:47:40.408542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:02:23Z"
+}

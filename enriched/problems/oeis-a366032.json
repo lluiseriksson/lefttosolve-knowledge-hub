@@ -1,0 +1,63 @@
+{
+  "id": "oeis-a366032",
+  "title": "A366032: Difference d between the least odd integer that would disprove Gilbreath's conjecture and prime(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A366032",
+  "module": "OMAStatements.S_oeis_a366032",
+  "file": "statements/oeis-a366032.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a366032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Gilbreath's conjecture the leading row lists the primes. In this sequence we take as leading row the first n-1 primes joined with the least odd integer k that disproves Gilbreath's conjecture instead of prime(n). · If we find a term that is zero then k = prime(n) and that would disprove the conjecture. · k=7 is the least odd integer that disproves the conjecture. So, a(3) = k-prime(3) = 7 - 5 = 2.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 3 ≤ n → IsTerm n 0 → ¬ GilbreathConjecture) ∧\n      IsLeast (replacements 3) 7 ∧ IsTerm 3 2",
+  "solution": {
+    "problem_id": "oeis-a366032",
+    "handle": "thread3d",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213904#closed",
+    "points": 2,
+    "contributors": [
+      "circular-reference-101"
+    ],
+    "created_at": "2026-12-07T11:50:58.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a366032.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → IsTerm n 0 → ¬ GilbreathConjecture"
+    },
+    {
+      "id": "oeis-a366032.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "IsLeast (replacements 3) 7"
+    },
+    {
+      "id": "oeis-a366032.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "IsTerm 3 2"
+    }
+  ],
+  "enriched_utc": "2026-12-07T12:00:51Z"
+}

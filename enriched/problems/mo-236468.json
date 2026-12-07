@@ -1,0 +1,36 @@
+{
+  "id": "mo-236468",
+  "title": "Separation-free topological completeness notion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236468",
+  "module": "OMAStatements.S_mo_236468",
+  "file": "statements/mo-236468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cannot really claim that I have immediate urgent motivation to study this question but it appeared to me long ago, I recalled it now by some reason and decided to ask it here.\n\nThere is a strong feeling that there must be some important topological property distinguishing some sort of \"complete\" topological spaces in the same way as complete metric spaces are distinguished among all metric spaces.\n\nI have seen several conditions (like complete uniformizability or Čech completeness), and all of them presume or imply very strong separation properties. Is there any nice property which does not depend on separatedness?\n\nTo try and ask something more precise -\n\n Is there a naturally formulable property of topological spaces such that (a) any uniformizable space with this property is completely uniformizable and any Tychonoff space with this property is Čech complete; (b) any compact space (however non-Hausdorff it might be) has this property.\n\nI am aware that this is still very far from being precise, and most likely I overlooked some trap here, but still let me ask it as it is, maybe with some luck it can be made better with time...",
+  "lean": "theorem main : ∀ (X : Type) (t : TopologicalSpace X),\n  (CompactSpace X → P X) ∧\n  (P X → (∃ u : UniformSpace X, u.toTopologicalSpace = t) →\n    ∃ u : UniformSpace X, u.toTopologicalSpace = t ∧ @CompleteSpace X u) ∧\n  (P X → T35Space X → ∃ (K : Type) (_ : TopologicalSpace K) (_ : CompactSpace K) (_ : T2Space K) (e : X → K), Topology.IsEmbedding e ∧ DenseRange e ∧ IsGδ (range e))",
+  "solution": {
+    "problem_id": "mo-236468",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-236468.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:52.42803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:45Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-474508",
+  "title": "Stable module category of non-Frobenius algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474508",
+  "module": "OMAStatements.S_mo_474508",
+  "file": "statements/mo-474508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is often said that the stable module category $A-\\underline{\\operatorname{mod}}$ for an associative algebra $A$ is triangulated if $A$ is Frobenius (i.e. over $A$ we have projective = injective). However, as far is I understand, there is the Verdier-quotient\n$$ \\mathcal{D}^{\\operatorname{b}}(A-\\operatorname{mod}) / \\mathcal{D}^{\\operatorname{perf}}(A-\\operatorname{mod}) \\cong A-\\underline{\\operatorname{mod}} $$\nfor any associative algebra $A$.\nDoesn't this mean that $A-\\underline{\\operatorname{mod}}$ naturally becomes a triangulated category by inheriting the triangulation from the bounded derived category regardless of $A$ being Frobenius?",
+  "lean": "theorem main : ∀ (k A : Type u) [Field k] [Ring A] [Algebra k A],\n    ∃ e : Stable A ≌ Singularity A,\n      Nonempty (CategoryTheory.Quotient.functor (stableRel A) ⋙ e.functor ≅\n        stalkToSingularity A)",
+  "solution": {
+    "problem_id": "mo-474508",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219215",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:43:49.790943+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:00:57Z"
+}

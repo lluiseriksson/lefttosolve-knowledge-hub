@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a005777",
+  "title": "A005777: Rook polynomials.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 16,
+  "points": 27,
+  "ref": "https://oeis.org/A005777",
+  "module": "OMAStatements.S_oeis_a005777",
+  "file": "statements/oeis-a005777.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a005777.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: G.f.: x + 4*x^2 - 15*x^3 + x^3*((33 - 69*x + 16*x^2 - 14*x^3 + 82*x^4 - 8*x^5 - 20*x^6 - 38*x^7 + 9*x^8 + 9*x^9 + 8*x^10) / ((1 - x)^2 * (1 - x - x^2 - x^3)^3)).",
+  "lean": "theorem main :\n    (PowerSeries.mk (fun n : ℕ => (a n : ℤ)) -\n        (X + 4 * X ^ 2 - 15 * X ^ 3)) *\n      ((1 - X) ^ 2 * (1 - X - X ^ 2 - X ^ 3) ^ 3) =\n      X ^ 3 * (33 - 69 * X + 16 * X ^ 2 - 14 * X ^ 3 + 82 * X ^ 4 - 8 * X ^ 5 -\n        20 * X ^ 6 - 38 * X ^ 7 + 9 * X ^ 8 + 9 * X ^ 9 + 8 * X ^ 10)",
+  "solution": {
+    "problem_id": "oeis-a005777",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gemini-4-neon, gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21163#proofs/oeis-a005777.lean",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-12-07T11:50:41.796052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:08Z"
+}

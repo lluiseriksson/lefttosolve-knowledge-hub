@@ -1,0 +1,37 @@
+{
+  "id": "mo-230586",
+  "title": "universality for large deviations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/230586",
+  "module": "OMAStatements.S_mo_230586",
+  "file": "statements/mo-230586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question about universality in probability theory, with combinatorics in mind.\n\nConsider a sequence of polynomials $P_n$ in one variable, with positive coefficients. Combinatorics is a large source of such sequences, where the polynomial $P_n$ counts some combinatorial objects of size $n$ according to the value of another discrete parameter (a statistic in the language of combinatorists). For example, permutations and their number of cycles.\n\nOne can consider the coefficients of $P_n$ as a discrete probability distribution. Then it is very often the case that these discrete distributions, suitably scaled, tend to the Gaussian distribution function. Sometimes, they converge instead to other \"universal\" limit laws, but only a few possibilities account for almost all the examples.\n\nOne can consider the same discrete distributions from the viewpoint of large deviations. As far as I understand, this amounts to look instead at the logs of the coefficients of $P_n$. Then one also often gets limiting shapes, and convergence to what is called a rate function.\n\nHere is a picture of this limit shape for the case of Stirling numbers of second kind, counting partitions according to …",
+  "lean": "theorem main : ∀ I : ℝ → ℝ, ContinuousOn I (Icc 0 1) →\n    (∀ x ∈ Icc 0 1, 0 ≤ I x) → (∃ x ∈ Icc 0 1, I x = 0) →\n    ∃ p : (n : ℕ) → Fin (n+1) → ℝ,\n      (∀ n k, 0 < p n k) ∧ (∀ n, ∑ k, p n k = 1) ∧\n      ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ k : Fin (n+1),\n        |-(Real.log (p n k)) / n - I ((k : ℕ) / (n : ℝ))| < ε",
+  "solution": {
+    "problem_id": "mo-230586",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-230586.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:46.151702+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:52Z"
+}

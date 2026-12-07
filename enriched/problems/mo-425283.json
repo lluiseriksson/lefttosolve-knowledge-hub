@@ -1,0 +1,37 @@
+{
+  "id": "mo-425283",
+  "title": "Combinatorics of iterated composition of noncrossing partition polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425283",
+  "module": "OMAStatements.S_mo_425283",
+  "file": "statements/mo-425283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A combinatorial problem arises in relating connected and disconnected Green functions associated to a \"zero-dimensional\" quantum field theory presented by Brezin, Itzykson, Parisi, and Zuber in \"Planar Diagrams\" (via Eqn. 31 on p. 42). The first few partition polynomials characterizing this problem are given in OEIS A338135 for the refined $2-$Narayana polynomials as\n\n• $G_2 = 1 g_2$\n\n• $G_4 = 1g_4 + 2 g_2^2$\n\n• $G_6 = 1g_6 + 6 g_2 g_4 + 5 g_2^3$\n\n• $G_8 = 1g_8 + 8 g_2 g_6 + 4 g_4^2 + 28 g_2^2 g_4 + 14 g_2^4$\n\n• $G_{10} = 1g_{10} + 10 g_2 g_8 + 10 g_4 g_6 + 45 g_2^2 g_6 + 45 g_2 g_4^2 + 120 g_2^3 g_4 + 42 g_2^5,$\n\nand Brezin et al. assert $G_{2p}$ enumerates the number of ways $2p$ points on a circle can be connected by non-overlapping clusters of $2q$-plets, which from their multinomial formula can be identified as equivalent to the number of noncrossing partitions (NCP) enumerated and flagged by the nonvanishing partition polynomials $N_n[h_1,h_2,...,h_n]$ of A134264 or Dyck paths of A125181 with $h_0=1$ when $h_k$ for $k$ odd is replaced by zero. (The connection to A134264 implies that the row sums of the coefficients are the Fuss-Catalan numbers OEIS A001764 and that the 'main …",
+  "lean": "theorem main : ∀ n : ℕ,\n    let c : ℕ → MvPolynomial ℕ ℤ := MvPolynomial.X\n    narayana n (fun k => narayana k c) =\n      narayana (2 * n) (fun k => if 2 ∣ k then c (k / 2) else 0)",
+  "solution": {
+    "problem_id": "mo-425283",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20789#proofs/mo-425283.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:50:30.68948+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:00:54Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-171574",
+  "title": "A factorization system on ${\\rm Ch}(R)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/171574",
+  "module": "OMAStatements.S_mo_171574",
+  "file": "statements/mo-171574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a sort of follow up to this MO question.\n\nLet $R$ be a ring (eventually with good properties) and $\\mathrm{Ch}(R)$ be the category of chain complexes of $R$-modules (eventually bounded).\n\nFollowing the hint by F. Muro given in his answer, I would like to know if the following two classes\n$$\n\\begin{align*}\n\\mathcal E &= \\left\\{\n\\left. f:\\begin{array}{c} X\\\\ \\downarrow \\\\ Y\\end{array}\\right|\n\\begin{array}{ccc}\nZ_0 X &\\to & Z_0Y \\\\\n\\downarrow && \\downarrow \\\\\nX_0 & \\underset{f_0}\\to & Y_0\n\\end{array}\n\\text{ is a pushout, } f_n \\text{ iso }\\forall (n<0)\n\\right\\}\\\\\n\\mathcal M &= \\left\\{\n\\left. g:\\begin{array}{c} A\\\\ \\downarrow \\\\ B\\end{array}\\right|\n\\begin{array}{ccc}\nZ_0 A &\\to & Z_0B \\\\\n\\downarrow && \\downarrow \\\\\nA_0 & = & A_0\n\\end{array}\n\\text{ is a pushout, } g_n \\text{ iso }\\forall (n>0)\n\\right\\}\n\\end{align*}\n$$\nform a factorization system on $\\mathrm{Ch}(R)$, where $Z_0(-)\\to (-)_0$ is the inclusion of the 0-cycles.",
+  "lean": "theorem main : ∀ (R : Type) [Ring R],\n    (∀ {X Y : Ch R} (f : X ⟶ Y), ∃ (Z : Ch R) (e : X ⟶ Z) (m : Z ⟶ Y), E e ∧ M m ∧ e ≫ m = f) ∧\n    (∀ {X Y : Ch R} (e : X ⟶ Y), E e ↔ ∀ {A B : Ch R} (m : A ⟶ B), M m → orth e m) ∧\n    (∀ {A B : Ch R} (m : A ⟶ B), M m ↔ ∀ {X Y : Ch R} (e : X ⟶ Y), E e → orth e m)",
+  "solution": {
+    "problem_id": "mo-171574",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-171574.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:34.773888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:02:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-445258",
+  "title": "Iterating the dimensional kernel of a metric space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/445258",
+  "module": "OMAStatements.S_mo_445258",
+  "file": "statements/mo-445258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $n\\in \\mathbb N$. Let $X$ be a separable metric space of (inductive) dimension $n$. Let\n\\begin{align}\n\\Lambda(X)&=\\{x\\in X:X\\text{ is $n$-dimensional at }x\\}\\\\ \\\\\n\\Lambda^2(X)&=\\Lambda(\\Lambda(X))\\\\\n&(=\\{x\\in \\Lambda(X):\\Lambda(X)\\text{ is $n$-dimensional at }x\\})\\\\ \\\\\n\\Lambda^3(X)&=\\Lambda(\\Lambda^2(X))\n\\end{align}\n\nNote that there are weakly $n$-dimensional spaces which have the\nproperty $\\dim(X)=n$ and $\\dim(\\Lambda(X))<n$. In this case,\n$\\Lambda(X)\\neq\\varnothing$ while $\\Lambda^2(X)=\\varnothing$. In\nparticular, $\\Lambda^2(X)\\neq \\Lambda(X)$.\n\nQuestion. Is $\\Lambda^3(X)=\\Lambda^2(X)$?\n\nI am primarily interested in this question when $n=1$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X : Type*) [MetricSpace X] [TopologicalSpace.SeparableSpace X],\n      (smallInductiveDimension X = (n : WithBot ℕ∞)) →\n      let secondKernel := dimensionalKernel n (dimensionalKernel n (Set.univ : Set X))\n      dimensionalKernel n secondKernel = secondKernel",
+  "solution": {
+    "problem_id": "mo-445258",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219217",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T11:43:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:05Z"
+}

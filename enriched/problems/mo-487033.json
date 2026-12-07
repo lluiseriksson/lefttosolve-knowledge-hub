@@ -1,0 +1,53 @@
+{
+  "id": "mo-487033",
+  "title": "Another series for $\\pi^{10}$ with geometric converging rate",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487033",
+  "module": "OMAStatements.S_mo_487033",
+  "file": "statements/mo-487033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Series for $\\pi^{10}$ with geometric converging rate are very rare. In Question 486518, I reported such a series. Now, I'd like to propose another series for $\\pi^{10}$ with geometric converging rate.\n\nIn Question 486961, Deyi Chen conjectured the identity\n$$\\sum_{k=0}^\\infty\\frac{(4k+1)(5460k^4+13499k^3+12601k^2+5265k+831)\\binom{4k}{2k}}\n{(2k+1)^9\\binom{2k}k^8}=\\frac{128\\pi^4}{15}.$$\nI'd like to rewrite this in the following simpler form:\n$$\\sum_{k=1}^\\infty\\frac{P(k)\\binom{4k}{2k}}{(4k-1)k^7\\binom{2k}k^8}=\\frac{\\pi^4}{15},\\tag{1}$$\nwhere $$P(k)=5460k^4-8341k^3+4864k^2-1280k+128.$$\n\nFor each positive integer $m$, the harmonic numbers of order $m$ are given by\n$$H_n^{(m)}:=\\sum_{0<k\\le n}\\frac1{k^m}\\ \\ \\ \\ (n=0,1,2,\\ldots).$$\nIn the spirit of Question 486518,\nI found the following conjectural identities motivated by $(1)$:\n\n\\begin{align}\\sum_{k=1}^\\infty\\frac{\\binom{4k}{2k}(P(k)(H_{2k-1}^{(2)}-2H_{k-1}^{(2)})-(1812k^2-1349k+256)/4)}{(4k-1)k^7\\binom{2k}k^8}&=\\frac{\\pi^6}{189},\\tag{2}\n\\\\\\sum_{k=1}^\\infty\\frac{\\binom{4k}{2k}(P(k)(H_{2k-1}^{(4)}+H_{k-1}^{(4)})+(1796k-705)/(16k))}{(4k-1)k^7\\binom{2k}k^8}&=\\frac{\\pi^8}{1350},\\tag{3}\n\\\\\\sum_{k=1}^\\infty\\frac{\\binom{4k}{2k}(P(k)(H_{2k-1}^{ …",
+  "lean": "theorem main :\n    HasSum (fun j : ℕ => let k := j + 1\n      w k * (P k * (harm 2 (2 * k - 1) - 2 * harm 2 (k - 1)) - (1812 * (k : ℝ) ^ 2 - 1349 * k + 256) / 4))\n      (Real.pi ^ 6 / 189) ∧\n    HasSum (fun j : ℕ => let k := j + 1\n      w k * (P k * (harm 4 (2 * k - 1) + harm 4 (k - 1)) + (1796 * (k : ℝ) - 705) / (16 * k)))\n      (Real.pi ^ 8 / 1350) ∧\n    HasSum (fun j : ℕ => let k := j + 1\n      w k * (P k * (harm 6 (2 * k - 1) - 2 * harm 6 (k - 1)) - 1323 * (4 * (k : ℝ) - 1) / (64 * (k : ℝ) ^ 3)))\n      (2 * Real.pi ^ 10 / 31185)",
+  "solution": {
+    "problem_id": "mo-487033",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219255",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:47:39.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-487033.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "(∑' j : ℕ, let k := j + 1\n    w k * (P k * (harm 2 (2 * k - 1) - 2 * harm 2 (k - 1)) -\n      (1812 * (k : ℝ) ^ 2 - 1349 * k + 256) / 4)) = Real.pi ^ 6 / 189"
+    },
+    {
+      "id": "mo-487033.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "((∑' j : ℕ, let k := j + 1\n    w k * (P k * (harm 4 (2 * k - 1) + harm 4 (k - 1)) +\n      (1796 * (k : ℝ) - 705) / (16 * k))) = Real.pi ^ 8 / 1350) ∧\n  ((∑' j : ℕ, let k := j + 1\n    w k * (P k * (harm 6 (2 * k - 1) - 2 * harm 6 (k - 1)) -\n"
+    }
+  ],
+  "enriched_utc": "2026-12-07T12:01:21Z"
+}

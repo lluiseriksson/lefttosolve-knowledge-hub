@@ -1,0 +1,36 @@
+{
+  "id": "mo-346231",
+  "title": "Signed triangulations of simplicial polyhedra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346231",
+  "module": "OMAStatements.S_mo_346231",
+  "file": "statements/mo-346231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\partial S$ be the boundary of a compact polyhedron $S\\subset\\mathbb{R}^3$, assumed to be generic, in the sense that every face of $S$ is a triangle, and so that there are exactly two triangles on every edge. Thus $\\partial S$ is a triangulated oriented surface, with sets of vertices $V$, edges $E$ and triangles $T$.\n\nNot every $S$ may be traingulated, that is, partitioned into tetrahedra (i.e. full-dimensional simplices), with vertices from $V$ --- a simple example of such $S$ is Schönhardt polyhedron. However, the latter may be sign-trianguled, i.e. decomposed into the difference of two unions of tetrahedra with vertices from $V$: just take its convex closure (an octahedron, a convex polytope, thus it's possible to triangulate it using vertices from $V$ only), and the disjoint union of 3 tetrahedra.\n\nThe conjecture is that such a signed triangulation is possible for any $S$ - I have a sketch of a proof by induction on $|V|$, but perhaps it is well-known?\n\nWeaker forms of this conjecture, in terms of measures, allowing real weights of simplices, or just integer weights, is known to hold in all dimensions, see https://arxiv.org/abs/1210.3193 and …",
+  "lean": "theorem main :\n    ∀ (S : Set E3) (K : Geometry.SimplicialComplex ℝ E3),\n      IsCompact S →\n      (interior S).Nonempty →\n      S = closure (interior S) →\n      K.faces.Finite →\n      frontier S = K.space →\n      Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin 2)) K.space) →\n      (∀ s ∈ K.facets, s.card = 3) →\n      (∀ e ∈ K.faces, e.card = 2 → {s ∈ K.facets | e ⊆ s}.ncard = 2) →\n      ∃ positive negative : Finset (Finset E3),\n        UsesTetrahedraOn positive K.vertices ∧ UsesTetrahedraOn negative K.vertices ∧\n          S = closure (tetrahedralUnion positive \\ tetrahedralUnion negative)",
+  "solution": {
+    "problem_id": "mo-346231",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219288",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:51:01.42445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:00Z"
+}

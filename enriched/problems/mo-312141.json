@@ -1,0 +1,36 @@
+{
+  "id": "mo-312141",
+  "title": "Bessel decay for nonhomogeneous PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/312141",
+  "module": "OMAStatements.S_mo_312141",
+  "file": "statements/mo-312141.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312141.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in the following nonhomogeneous PDE\n$$ (\\Delta-k^{2})u=-g $$\non the upper-half plane with smooth and integrable Dirichlet boundary condition, where $g$ is a smooth positive function satisfying\n$$ g=O\\left(\\frac{e^{-kr}}{\\sqrt{r}}\\right) \\ \\ \\ \\ r\\to +\\infty \\ .$$\nCan we conclude that $u$ has the same asymptotic behaviour?\n\nI know the Green function $G(w,z)$ for the operator $\\Delta-k^2$, that can be written in terms of the modified Bessel functions $K_{0}$ \n$$\nG(z,w)=\\frac{1}{2\\pi}\\left(K_{0}(k|w-z|)-K_{0}(k|w-\\bar{z}|)\\right)$$\nI would like to prove that the integral \n$$ I(z)=\\int_{H^{2}}G(w,z)g(w)dw $$\ndecays like $e^{-kr}/\\sqrt{r}$ for $r\\to +\\infty$. Do you have any idea on how to do this estimate, or do you see any reason why this shouldn't be true?",
+  "lean": "theorem main : ∀ (k : ℝ), 0 < k → ∀ u g : Pt → ℝ,\n    ContDiffOn ℝ ∞ u {p | 0 ≤ p.2} → ContDiffOn ℝ ∞ g {p | 0 ≤ p.2} →\n    ContDiff ℝ ∞ (fun x : ℝ => u (x,0)) → MeasureTheory.Integrable (fun x : ℝ => u (x,0)) →\n    (∀ p, 0 < p.2 → 0 < g p ∧ lap u p - k^2*u p = -g p) → decay k g → decay k u",
+  "solution": {
+    "problem_id": "mo-312141",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-312141.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:06.061737+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:32Z"
+}

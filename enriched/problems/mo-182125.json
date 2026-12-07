@@ -1,0 +1,36 @@
+{
+  "id": "mo-182125",
+  "title": "Mean and variance of a general multivariate skew normal distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182125",
+  "module": "OMAStatements.S_mo_182125",
+  "file": "statements/mo-182125.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182125.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a problem about a general multivariate skew normal distribution. There is a $p\\times 1$ vector, $\\mathbf{y}=(\\mathbf{y}_1',\\mathbf{y}_2',\\ldots,\\mathbf{y}_n')',p>n$, which has the density as\n\n$$f_p(\\mathbf{y})\\propto\\phi_p(\\mathbf{y};\\boldsymbol{\\mu},\\Sigma)\\prod_{i=1}^n\\Phi(c_1+c_2\\mathbf{1}'\\mathbf{y}_i)=\\phi_p(\\mathbf{y};\\boldsymbol{\\mu},\\Sigma)\\Phi_n(c_1+c_2A\\mathbf{y}),$$\n\nwhere $\\phi$ and $\\Phi$ denote the pdf and cdf of the multivariate or univariate normal distribution. $c_1,c_2$ are constant scalars. $A$ is an $n\\times p$ matrix, $A=\\left(\\begin{array}{cccc}\n1,\\ldots,1 & & & 0\\\\\n & 1,\\ldots,1\\\\\n & & \\ddots\\\\\n0 & & & 1,\\ldots,1\n\\end{array}\\right).$\n\nThe goal is to calculate the mean and variance of this distribution. Gupta et al. (2004) have derived them for the case $p=n$ and they seem tedious. I would like to know if there exists a simple solution for my problem. Any clue is welcome! Thanks!",
+  "lean": "theorem main : ∀ {p n : ℕ}, 0 < n → n < p → ∀ (b : Fin p → Fin n), Function.Surjective b → ∀ (Q : Matrix (Fin p) (Fin p) ℝ), Q.PosDef → ∀ (a c : ℝ) (m d : V p) (P : Measure (V p)), IsProbabilityMeasure P → (∀ f : V p → ℝ, (∫ x, f x ∂P) = (∫ x, f x * (kernel Q m x * weight b a c x)) / Z Q b a c m) → (∀ v, 0 < Z Q b a c v) → let u := Q.mulVec d; let X := fun x => u ⬝ᵥ x; let H := fun t : ℝ => Real.exp (t * X m + t^2 * X d / 2) * Z Q b a c (m + t • d) / Z Q b a c m; (∫ x, X x ∂P) = deriv H 0 ∧ (∫ x, (X x)^2 ∂P) - (∫ x, X x ∂P)^2 = iteratedDeriv 2 H 0 - (deriv H 0)^2",
+  "solution": {
+    "problem_id": "mo-182125",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-182125.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:39.457266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:58Z"
+}

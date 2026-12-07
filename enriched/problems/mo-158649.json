@@ -1,0 +1,36 @@
+{
+  "id": "mo-158649",
+  "title": "Sort of units for the Yoneda product (and/or in Hochschild cohomology)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158649",
+  "module": "OMAStatements.S_mo_158649",
+  "file": "statements/mo-158649.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158649.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In an abelian category $\\mathcal A$ with enough projectives, we have the Yoneda pairing\n$$\\operatorname{Ext}^p_{\\mathcal A}(Y,Z)\\otimes \\operatorname{Ext}_{\\mathcal A}^q(X,Y)\\longrightarrow \\operatorname{Ext}_{\\mathcal A}^{p+q}(X,Z),$$\n$$a\\otimes b \\mapsto a\\smile b.$$\nThis pairing induces a graded algebra structure on $\\operatorname{Ext}_{\\mathcal A}^*(X,X)$ for any object $X$.\n\nI'm interested in finding conditions on a given class $b\\in \\operatorname{Ext}_{\\mathcal A}(X,X)^q$, $q>0$, ensuring that\n$$-\\smile b\\colon \\operatorname{Ext}_{\\mathcal A}^p(X,X)\\longrightarrow \\operatorname{Ext}_{\\mathcal A}^{p+q}(X,X)$$\nis an isomorphism for $p>0$ and surjective for $p=0$. I would appreciate (but I'm not restricted to) conditions related to a $q$-fold extension\n$$X\\hookrightarrow P_q\\rightarrow \\cdots\\rightarrow P_0\\twoheadrightarrow X$$\nrepresenting $b$. Notice that this can only happen if $X$ is projective (in this case it's trivial) or of infinite projective dimension.\n\nA sufficient condition would be that we can take all $P_i$ projective, $i=1,\\dots,q$. I don't know if this condition is necessary. Of course, we can always take $P_i$ projective for $i=1,\\dots, q-1$ (not including …",
+  "lean": "theorem main : ∀ [EnoughProjectives C] (X : C) (q : ℕ) (_ : 0 < q) (b : Ext X X q), Admissible X b → ∀ p : ℕ, Function.Surjective (fun a : Ext X X p => b.comp a (show q+p=p+q by omega)) ∧ (0 < p → Function.Injective (fun a : Ext X X p => b.comp a (show q+p=p+q by omega)))",
+  "solution": {
+    "problem_id": "mo-158649",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-158649.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:32.559683+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:02:04Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-249573",
+  "title": "Normalizing a family of plane curves containing a cusp",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249573",
+  "module": "OMAStatements.S_mo_249573",
+  "file": "statements/mo-249573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Caporaso and Harris's paper (http://www.mat.uniroma3.it/users/caporaso/CaporasoHarrisInv.pdf page 368, right before section 3), it is mentioned that if $[X]$ is a point on the variety of plane curves with a given degree $d$ and genus $g$ such that $X$ has a cusp and $\\delta-1=\\binom{d-1}{2}-g-1$ nodes, then we cannot simultaneously normalize the fibers of the universal family $\\mathscr{X}\\subset V\\times\\mathbb{P}^2\\rightarrow V$ in some neighborhood $V$ of $[X]$. \n\nHow do we see this? If it is easier to explain, how do we see this in just one example?",
+  "lean": "theorem main : ∀ (B : Type) [CommRing B] (e x y : B) (q : B →+* Polynomial ℂ),\n  Function.Surjective q → e^2 = 0 → (∀ z, q z = 0 ↔ ∃ w, z = e*w) →\n  (∀ z, e*z = 0 → q z = 0) → q x = X^2 → q y = X^3 →\n  y^2 ≠ x^3 + e*x",
+  "solution": {
+    "problem_id": "mo-249573",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-249573.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:55.071046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:40Z"
+}

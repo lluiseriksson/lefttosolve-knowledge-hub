@@ -1,0 +1,36 @@
+{
+  "id": "mo-238182",
+  "title": "If $A$ is an algebra, $Sym^n(A)$ is an algebra. Where can I learn more about this algebra structure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/238182",
+  "module": "OMAStatements.S_mo_238182",
+  "file": "statements/mo-238182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Vect}{\\mathsf{Vect}}\n\\newcommand{\\nats}{\\mathbb{N}}\n\\newcommand{\\Sym}{\\mathrm{Sym}}\n\\newcommand{\\Alg}{\\mathsf{Alg}}\n\\newcommand{\\CAlg}{\\mathsf{CAlg}}\n\\newcommand{\\Hom}{\\mathrm{Hom}}$\nLet $k$ be a field of characteristic 0, let $\\Vect$ be the category of vector spaces over $k$, and let $n \\in \\nats$ (one can get away with a commutative ring $k$ where $n!$ is invertible). Let $\\Alg$ be the category of $k$-algebras, and $\\CAlg$ the category of commutative $k$-algebras.\n\nConsider the $n$-fold symmetric power $\\Sym^n$, a nonlinear functor. This functor has a lax symmetric monoidal structure given by the map $\\Sym^n V \\otimes \\Sym^n W \\to \\Sym^n(V \\otimes W)$, $v_1 \\cdot \\dots \\cdot v_n \\otimes w_1 \\cdot \\dots \\cdot w_n \\mapsto \\frac{1}{n!} \\sum_{\\sigma \\in S_n} (v_1 \\otimes w_{\\sigma 1}) \\cdot \\dots \\cdot (v_n \\otimes w_{\\sigma n})$ (there is something to check here -- a similar formula, with some signs thrown in, makes sense in the case of the $n$th alternating power $\\wedge^n$, but in that case the requisite diagrams do not commute). As a consequence, we get functors $\\Sym^n: \\Alg \\to \\Alg$ and $\\Sym^n: \\CAlg \\to \\CAlg$. These constructions are not familiar (to me). For …",
+  "lean": "theorem main : ∀ (k A : Type) [Field k] [CharZero k] [Ring A] [Algebra k A] (n : ℕ), ∃ S : Subalgebra k (T k A n), (∀ x, x ∈ S ↔ ∀ p : Equiv.Perm (Fin n), perm p x = x) ∧ ∃ e : (T k A n ⧸ rel k A n) ≃ₗ[k] S, (∀ x, (e ((rel k A n).mkQ x) : T k A n) = (n.factorial : k)⁻¹ • ∑ p : Equiv.Perm (Fin n), perm p x) ∧ (∀ a b : Fin n → A, let q := (rel k A n).mkQ; e.symm (e (q (PiTensorProduct.tprod k a)) * e (q (PiTensorProduct.tprod k b))) = (n.factorial : k)⁻¹ • ∑ p : Equiv.Perm (Fin n), q (PiTensorProduct.tprod k (fun i => a i * b (p.symm i))))",
+  "solution": {
+    "problem_id": "mo-238182",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-238182.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:53.62926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:43Z"
+}

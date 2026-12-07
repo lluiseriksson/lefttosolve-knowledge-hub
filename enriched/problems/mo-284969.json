@@ -1,0 +1,36 @@
+{
+  "id": "mo-284969",
+  "title": "Constructing the Von Neuman Hierarchy at ω+ω in a structural set theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284969",
+  "module": "OMAStatements.S_mo_284969",
+  "file": "statements/mo-284969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working in SEAR which is a relatively new structural set theory, and I am trying to prove the existence of big sets.\n\nSEAR has the collection axiom which is, loosely speaking, that for every formula that describes an indexed family of sets, we get that family reified as a characterizing set which is isomorphic to the index set and has a one-to-many relation into a big set that represents the disjoint union of all the sets in the family.\n\nNow, it is simple enough to make $V_\\omega$: we identify the natural number 0 with the empty set, and every other natural number with the powerset of its predecessor's set. Working with the resulting set formally is a little awkward.\n\nAs far as I can understand, in order to get $V_{\\omega+\\omega}$, we just repeat the process with 0 identified with $V_\\omega$. Is that correct?\n\nETA: Upon further consideration, the construction of $V_\\omega$ may be relatively unimportant in SEAR, seeing as it has the same cardinality as $\\mathbb N$. Question still stands: collecting over $\\mathbb N$, with 0 identified with $\\mathbb N$ and successors identified with powersets of predecessors, do we get $V_{\\omega + \\omega}$?",
+  "lean": "theorem main : ∀ (S : Type*) (El : S → Type) (N E : S) (num : El N ≃ ℕ), IsEmpty (El E) →\n    (∀ x, ∃ y, Nonempty (El y ≃ Set (El x))) →\n    (∀ x y, ∃ z, Nonempty (El z ≃ El x ⊕ El y)) →\n    (∀ a : S, (∀ i : El N, ∃ x, Tower El a (num i) x) →\n      ∃ B, Collected El N (fun i => Tower El a (num i)) B) →\n    ∃ W D T : S,\n      Collected El N (fun i => Tower El E (num i)) W ∧\n      Collected El N (fun i => Tower El W (num i)) D ∧\n      Collected El N (fun i => Tower El N (num i)) T ∧\n      Cardinal.mk (El W) = (ZFSet.vonNeumann Ordinal.omega0).card ∧\n      Cardinal.mk (El D) = (ZFSet.vonNeumann (Ordinal.omega0 + Ordinal.omega0)).card ∧\n      Cardinal.mk (El T) = (ZFSet.vonNeumann (Ordinal.omega0 + Ordinal.omega0)).card",
+  "solution": {
+    "problem_id": "mo-284969",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-284969.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:00.539452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:38Z"
+}

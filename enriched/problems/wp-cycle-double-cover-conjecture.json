@@ -1,0 +1,53 @@
+{
+  "id": "wp-cycle-double-cover-conjecture",
+  "title": "Cycle double cover conjecture",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 98,
+  "ref": "https://en.wikipedia.org/wiki/cycle_double_cover_conjecture",
+  "module": "OMAStatements.S_wp_cycle_double_cover_conjecture",
+  "file": "statements/wp-cycle-double-cover-conjecture.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-cycle-double-cover-conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "every bridgeless graph has a family of cycles that includes each edge twice",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), (∀ e ∈ G.edgeSet, ¬ G.IsBridge e) →\n      ∃ L : List (Σ v : V, G.Walk v v), (∀ c ∈ L, c.2.IsCycle) ∧\n        ∀ e ∈ G.edgeSet, (L.filter fun c => decide (e ∈ c.2.edges)).length = 2",
+  "solution": {
+    "problem_id": "wp-cycle-double-cover-conjecture",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219250",
+    "points": 98,
+    "contributors": null,
+    "created_at": "2026-12-07T11:47:43.571061+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "wp-cycle-double-cover-conjecture.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 49,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.IsEdgeConnected 4 →\n    ∃ L : List (Σ v : V, G.Walk v v), (∀ c ∈ L, c.2.IsCycle) ∧\n      ∀ e ∈ G.edgeSet, (L.filter fun c => decide (e ∈ c.2.edges)).length = 2"
+    },
+    {
+      "id": "wp-cycle-double-cover-conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 49,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), (∀ e ∈ G.edgeSet, ¬ G.IsBridge e) →\n    ¬ G.IsEdgeConnected 4 →\n    ∃ L : List (Σ v : V, G.Walk v v), (∀ c ∈ L, c.2.IsCycle) ∧\n      ∀ e ∈ G.edgeSet, (L.filter fun c => decide (e ∈ c.2.edges)).l"
+    }
+  ],
+  "enriched_utc": "2026-12-07T12:02:17Z"
+}

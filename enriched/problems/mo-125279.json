@@ -1,0 +1,36 @@
+{
+  "id": "mo-125279",
+  "title": "Sequences of non-crossing matchings by mutation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/125279",
+  "module": "OMAStatements.S_mo_125279",
+  "file": "statements/mo-125279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Savitt - Polynomials, meanders, and paths in the lattice of noncrossing partitions, they talk about sequences of non-crossing matchings related by \"flips\".\n\nSavitt counts \"maximal chains of 2-divisible noncrossing partitions to the set of necklaces\" and there seems to be some relation to parking functions.\n\nWhat do these bijections look like?",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∃ e : Necklace n ≃ EvenChain n,\n      ∀ m : Necklace n, ∀ i : Fin (n + 1), (e m).val i = (m.val 0 ⊔ m.val i)) ∧\n    (∃ e : EvenChain n ≃ TwoParking n,\n      ∀ p : EvenChain n, ∀ i : Fin n,\n        HasMergeLabel (p.val i.castSucc) (p.val i.succ) ((e p).val i))",
+  "solution": {
+    "problem_id": "mo-125279",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20783#proofs/mo-125279.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:50:24.172606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:18Z"
+}

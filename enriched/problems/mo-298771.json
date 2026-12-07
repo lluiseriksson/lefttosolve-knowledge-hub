@@ -1,0 +1,36 @@
+{
+  "id": "mo-298771",
+  "title": "What conditions make this embedding become algebraically closed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/298771",
+  "module": "OMAStatements.S_mo_298771",
+  "file": "statements/mo-298771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is just out of curiosity.\n\n Let $\\mathcal{L}$ be the first-order language of theory of rings. Let K and F are two fields such that $K \\subseteq F$. If K is existentially closed in F, then we know that there exists a field K* which is elementary extension of K and F is embedded in K*.\n\nMy question is that for which fields is this embedding algebraically closed ? That is, in what the conditions will F be algebraically closed in K* ?\n\nI know that it's not true for $\\mathbb{C}$ since we can take F as the function field $\\mathbb{C}(t)$ and K* as $\\overline{\\mathbb{C}(t)}$. But I cannot figure out any conditions to make F algebraically closed in K*. Any comments or suggestions are welcomed. Thank you !",
+  "lean": "theorem main : ∀ (K F E : Type*) [Field K] [Field F] [Field E]\n    [Algebra K F] [Algebra F E] [Algebra K E] [IsScalarTower K F E],\n    (∀ p : Polynomial K, (∃ x : E, p.eval₂ (algebraMap K E) x = 0) →\n      ∃ y : K, p.eval y = 0) →\n    (∀ s : Finset F, ∃ σ : E ≃+* E,\n      (∀ a ∈ s, ∃ b : K, σ (algebraMap K E b) = algebraMap F E a) ∧\n      (∀ b : K, ∃ a : F, σ (algebraMap K E b) = algebraMap F E a)) →\n    ∀ x : E, IsAlgebraic F x → ∃ a : F, algebraMap F E a = x",
+  "solution": {
+    "problem_id": "mo-298771",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-298771.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:04.1264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-231646",
+  "title": "Non-self adjoint Sturm-Liouville problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/231646",
+  "module": "OMAStatements.S_mo_231646",
+  "file": "statements/mo-231646.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231646.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm new to this site, but I felt the need to post when I recently came in to an ordinary differential equation/boundary value problem with this form: \n\n$(1)- \\frac{d^2 y}{d x^2} + \\frac{m(m+1)} {x^2(1 + i \\alpha e^{\\beta x})} y = k^2 y$ \n\nwith the boundary conditions $y'(a) = 0$ and $ y'(b) = 0 $. All the constant terms ${\\alpha, \\beta, m}$ are positive real numbers. The differential operator induced, I'll call $L$, where \n\n$(2) L= - \\frac{d^2 }{d x^2} + \\frac{m(m+1)} {x^2(1 + i \\alpha e^{\\beta x})} $ \n\nacts on the Hilbert space $L_2(a,b)$. And $0<a<x<b$, that is, $x$ defined on a positive real interval. \n\nThe problem I'm experiencing stems from the fact that (1) is a non-self adjoint SL problem; where as self-adjoint problems are usually easier and the theory is well known. I'm trying to prove existence and uniqueness of a solution to (1) and know as much as I can about its spectrum and (hopefully) find a rigorous or even a numerical solution (know the eigenvalues/eigenfunctions). But, to be honest, I'm new to functional analysis and advanced differential equations need some advice.\n\nSo far, I've been able to write a formal solution to (1) using the Frobenius method, by rewriting …",
+  "lean": "theorem main : ∀ (a b α β m : ℝ), 0 < a → a < b → 0 < α → 0 < β → 0 < m →\n  ∀ (eig : ℂ) (y v w : ℝ → ℂ),\n  (∀ x ∈ Set.Icc a b, HasDerivAt y (v x) x) →\n  (∀ x ∈ Set.Icc a b, HasDerivAt v (w x) x) → v a = 0 → v b = 0 →\n  (∀ x ∈ Set.Ioo a b, -w x + V α β m x * y x = eig * y x) →\n  (∃ x ∈ Set.Ioo a b, y x ≠ 0) → eig.im < 0",
+  "solution": {
+    "problem_id": "mo-231646",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-231646.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:50.840411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:01:48Z"
+}

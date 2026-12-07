@@ -1,0 +1,36 @@
+{
+  "id": "mo-204409",
+  "title": "A question about finitely additive extensions of Lebesgue measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/204409",
+  "module": "OMAStatements.S_mo_204409",
+  "file": "statements/mo-204409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $m:P([0, 1]) \\to [0, 1]$ is a finitely additive measure extending the Lebesgue measure. Must there exist some $X \\subseteq [0, 1]$ such that $m(X \\cap I) = |I|/2$ for every sub interval $I \\subseteq [0, 1]$?",
+  "lean": "theorem main : ∃ m : Charge, IsExtension m ∧ ¬ IsHalfSplitter m",
+  "solution": {
+    "problem_id": "mo-204409",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216479",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:48:17.520324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:02:05Z"
+}

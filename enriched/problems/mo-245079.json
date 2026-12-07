@@ -1,0 +1,36 @@
+{
+  "id": "mo-245079",
+  "title": "Automorphisms of unipotent groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/245079",
+  "module": "OMAStatements.S_mo_245079",
+  "file": "statements/mo-245079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I start with a hopelessly broad question: what is known about the structure of the automorphism group of a (smooth, connected) unipotent group (over a field), and particularly about the structure of diagonalisable subgroup schemes of the automorphism group? It would be nice, but is not essential, if I could assume a non-algebraically closed field of definition.\n\nI have two, I think sufficiently specifically focussed, questions. Suppose that $\\Gamma$ is a diagonalisable group scheme acting on a unipotent group $U$.\n\n• Can we extend the action of $\\Gamma$ to some torus? (That is, are there a torus $T$ acting on $U$ and a map $\\Gamma \\to T$ such that the obvious diagram commutes?)\n\n• Can we extend the action of $\\Gamma$ to some diagonalisable group scheme $\\tilde\\Gamma$ with the property that there is some cocharacter $\\tilde\\lambda$ of $\\tilde\\Gamma$ such that $\\langle\\tilde\\chi, \\tilde\\lambda\\rangle > 0$ for all non-0 weights $\\tilde\\chi$ of $\\smash{\\tilde\\Gamma}^\\circ$ on $\\mathrm{Lie}(U)$? (If necessary, I can assume here that $\\Gamma$ is a torus.)\n\nEDIT: nfdc23 points out that this is nearly a question about split unipotent groups, since wound groups admit no non-trivial torus …",
+  "lean": "theorem main :\n    ConnectedSpace (Spec (CommRingCat.of (Coord ℂ))) ∧\n    Smooth (Spec.map (CommRingCat.ofHom (algebraMap ℂ (Coord ℂ)))) ∧\n    IsClosedImmersion (Spec.map (CommRingCat.ofHom matrixPullback.toRingHom)) ∧\n    (∀ (R : Type) [CommRing R] [Algebra ℂ R] (p : Coord ℂ →ₐ[ℂ] R),\n      (∀ i j : Fin 6, j < i → p (matrixPullback (MvPolynomial.X (i, j))) = 0) ∧\n      (∀ i : Fin 6, p (matrixPullback (MvPolynomial.X (i, i))) = 1)) ∧\n    ∃ a : DiagonalAction, ¬ExtendsToTorus a",
+  "solution": {
+    "problem_id": "mo-245079",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216485",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:48:16.330634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:02:07Z"
+}
