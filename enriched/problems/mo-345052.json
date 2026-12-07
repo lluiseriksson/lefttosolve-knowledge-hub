@@ -1,0 +1,36 @@
+{
+  "id": "mo-345052",
+  "title": "Lengths of tangles and prime numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345052",
+  "module": "OMAStatements.S_mo_345052",
+  "file": "statements/mo-345052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Akshay Venkatesh recently gave a nice public lecture at the IAS on the analogy between primes and knots. \n\nThe analogy involves a conversion factor, which is described in the talk as follows: given a 100 digit prime number, one digit of the number corresponds to \"2.3 units of length of the tangle\" (this appears at 26:00 in the talk).\n\nMy question is: what is the precise definition of this conversion factor and/or where can I read more about it?\n\nBecause the talk was a public lecture, the description given there was heuristic and references to the literature were not given.",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → ∀ L : ℝ,\n      (∀ s : ℝ, (p : ℝ) ^ (-s) = Real.exp (-s * L)) ↔ L = Real.log p) ∧\n    (∀ n p : ℕ, p.Prime → 1 ≤ n → 10 ^ (n - 1) ≤ p → p < 10 ^ n →\n      ((n : ℝ) - 1) * Real.log 10 ≤ Real.log p ∧ Real.log p < (n : ℝ) * Real.log 10) ∧\n    (2.30 : ℝ) < Real.log 10 ∧ Real.log 10 < (2.35 : ℝ)",
+  "solution": {
+    "problem_id": "mo-345052",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204734",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:59:54.434127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:38Z"
+}

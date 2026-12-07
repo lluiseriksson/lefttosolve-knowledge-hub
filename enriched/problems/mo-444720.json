@@ -1,0 +1,37 @@
+{
+  "id": "mo-444720",
+  "title": "Interpretation of completed tensor product of algebras over lower base",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444720",
+  "module": "OMAStatements.S_mo_444720",
+  "file": "statements/mo-444720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb F$ be a finite field of order $q = p^n$. It is known that\n\n$$\\mathbb F[[x_1]] \\mathbin{\\widehat{\\otimes}_{\\mathbb F}} \\mathbb F[[x_2]] = \\mathbb F[[x_1, x_2]].$$ Geometrically, this is the completed local ring at a smooth closed point of a $2$-dimensional scheme over $\\mathbb F$.\n\nIs there a similarly nice characterisation of\n$$\\mathbb F[[x_1]] \\mathbin{ \\widehat{\\otimes}_{\\mathbb F_p}} \\mathbb F[[x_2]]$$\nin case $\\mathbb F \\neq \\mathbb F_p$? Can it be viewed as some inverse limit of finitely generated algebras?\n\nMy guess is that this is the ring of power series $\\sum_{(k_1, k_2) \\in \\mathbb N^2} a_{k_1, k_2} x_1^{k_1} x_2^{k_2}$ with coefficients in $\\mathbb F$ such that for each power series $f$ there exists a constant $c_f$ such that if $k_1 \\geq c_f$ and $k_2 \\geq c_f$, we have $a_{k_1, k_2} \\in \\mathbb F_p$.\n\nIs this correct? Is there a (somewhat) natural geometric interpretation of this ring? I am interested in higher-dimensional analogues, too.",
+  "lean": "theorem main :\n    (∀ {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (σ : ι → Type*)\n        [∀ i, Finite (σ i)],\n      ∃ (e : ∀ n : ℕ, (PolysPi k K σ ⧸ zeroSectionPi k K σ ^ n) ≃+*\n          (SeriesTensorPi k K σ ⧸ tensorIdealPi k K σ ^ n))\n        (E : AdicCompletion (zeroSectionPi k K σ) (PolysPi k K σ) ≃+* CompletedPi k K σ)\n        (P : CompletedPi k K σ ≃+* MvPowerSeries (VarPi σ) (CoeffPi k K (ι := ι))),\n        (∀ n p, e n (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ (tensorPolynomial k K σ p)) ∧\n        (∀ {m n} (h : m ≤ n) y,\n          Ideal.Quotient.factorPow (tensorIdealPi k K σ) h (e n y) =\n            e m (Ideal.Quotient.factorPow (zeroSectionPi k K σ) h y)) ∧\n        (∀ n x, AdicCompletion.evalₐ (tensorIdealPi k K σ) n (E x) =\n          e n (AdicCompletion.evalₐ (zeroSectionPi k K σ) n x)) ∧\n        (∀ n x, AdicCompletion.evalₐ (tensorIdealPi k K σ) n x =\n          e n (MvPowerSeries.truncTotalAlgHom (VarPi σ) (CoeffPi k K (ι := ι)) n (P x)))) ∧\n    (∀ {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → Type*) [∀ i, Finite (σ i)],\n      Finite K → ∀ n : ℕ,\n        Algebra.FiniteType k (PolysPi k K σ ⧸ zeroSectionPi k K σ ^ n)) ∧\n    (∃! φ : CompletedPi k K (ι := Fin 2) (fun _ : Fin 2 => Unit) →+* MvPowerSeries TwoVar K,\n      IsCanonicalMultiplication k K φ) ∧\n    (¬ Function.Surjective (algebraMap k K) →\n      (∀ φ, IsCanonicalMultiplication k K φ →\n        Set.range φ = Set.univ ∧ ¬ Set.range φ ⊆ proposedSeries k K) ∧\n      (∃ f ∈ proposedSeries k K, ∃ g ∈ proposedSeries k K, f * g ∉ proposedSeries k K))",
+  "solution": {
+    "problem_id": "mo-444720",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213013",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:31.26276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:26Z"
+}

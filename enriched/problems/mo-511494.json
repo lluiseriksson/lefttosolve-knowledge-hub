@@ -1,0 +1,37 @@
+{
+  "id": "mo-511494",
+  "title": "Cliques of mutually farthest points on the surface of a convex solid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511494",
+  "module": "OMAStatements.S_mo_511494",
+  "file": "statements/mo-511494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions: Given a 3D convex body $C$. Let us define a maximal geodesic k-clique on its surface as a set of $k$ surface points such that for any of these points $P$, the remaining $k$-1 points maximize the geodesic distance (measured along the surface) from $P$. We also recall that the geodesic diameter of $C$ is the longest shortest path (geodesic distance) between any two points on the surface of $C$.\n\nExamples: Any point on the surface of a sphere, with its antipodal point, obviously forms a maximal geodesic 2-clique. Take two identical tetrahedra with one large face and the 4th vertex only slightly pulled up from the plane of this large face. Patch the two tets along the big face to form a 'short' triangular bipyramid. The three vertices of the 'equator triangle' appear to constitute a maximal geodesic 3-clique on the bipyramid surface.\n\nQuestion: Given a $k$>=4, can we always find a $C$ which has maximal geodesic $k$-clique?\n\nRemark: In both examples above, the 'max clique distance' is actually the geodesic diameter of the solid. The question does not explicitly need this distance to be the geodesic diameter but it does need the mutual distances to be equal - maybe that …",
+  "lean": "theorem main : ∀ k : ℕ, (4 ≤ k →\n    ∃ C : Set (EuclideanSpace ℝ (Fin 3)),\n      IsCompact C ∧ Convex ℝ C ∧ (interior C).Nonempty ∧\n      ∃ clique : Finset (frontier C), clique.card = k ∧\n        ∀ p : frontier C, (p ∈ clique →\n          ∀ q : frontier C, ((q ∈ clique ∧ q ≠ p) →\n            ∀ r : frontier C, surfaceEDist p r ≤ surfaceEDist p q)))",
+  "solution": {
+    "problem_id": "mo-511494",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212841",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:33:06.097974+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:47Z"
+}

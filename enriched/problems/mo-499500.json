@@ -1,0 +1,37 @@
+{
+  "id": "mo-499500",
+  "title": "Is there a best one-variable approximation to commutativity (either from above or below)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499500",
+  "module": "OMAStatements.S_mo_499500",
+  "file": "statements/mo-499500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T_R$ be the theory of rings in the language $\\{+,\\cdot,-,0,1\\}$. Let $A$ be the set of one-variable sentences which imply commutativity over $T_R$, and let $B$ be the set of one-variable sentences implied by commutativity over $T_R$. Each set is infinite; for $A$ this is a consequence of Jacobson's theorem (e.g. \"$\\forall x(x\\cdot x=x)$\" is in $A$), and for $B$ see this earlier question of mine. Note that \"one-variable sentence\" allows the variable in question to appear under multiple quantifiers, which is the standard convention in finite-variable logic.\n\nBoth $A$ and $B$ are lattices in the usual way; moreover, $A$ has a least element ($\\perp$) and $B$ has a greatest element ($\\top$). However, beyond this it's not clear to me what $A$ and $B$ \"look like.\" To keep things specific, here is a pair of questions I'm interested in:\n\n• Does $A$ have a greatest element?\n\n• Does $B$ have a least element?\n\nI'm happy with an answer to either; since I don't know which is easier, I'm putting them both here. I'd also be happy(er!) with a result connecting the two questions, e.g. \"$A^{\\mathit{op}}\\cong B$\" wouldn't answer either question but would decrease the number of questions by …",
+  "lean": "theorem main :\n    ∃ p : Sentence,\n      ForcesCommutativity p ∧\n        ∀ q : Sentence, ForcesCommutativity q → ImpliesInRings q p",
+  "solution": {
+    "problem_id": "mo-499500",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213895",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:45:39.016852+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:02:20Z"
+}

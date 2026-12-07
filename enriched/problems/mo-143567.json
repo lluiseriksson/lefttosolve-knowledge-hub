@@ -1,0 +1,36 @@
+{
+  "id": "mo-143567",
+  "title": "optimize spectral radius",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143567",
+  "module": "OMAStatements.S_mo_143567",
+  "file": "statements/mo-143567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi I would like to solve the following optimization problem.\n\nLet $A$ be an $n \\times n$ nonnegative real matrix where $A^{-1}$is an M-matrix. \nLet $D=\\text{diag}\\{d_{1}, \\dots , d_{n}\\}$ be a nonnegative real diagonal matrix. Let \n$\\rho(DA)$ denote the spectral radius of $DA$.\n\nIt is known that $\\rho(DA)$ is a convex function over the space of nonnegative diagonal matrices (Friedland(1981), Convex spectral functions. Linear and multilinear algebra, 9,299--316.).\n\nProblem: \\begin{equation*}\n\\begin{split}\n\\text{minimise} &\\rho(DA)\\\\\n\\text{subject to}\\quad & d_{i}\\geq 0,\\ i=1,\\ldots n,\\quad \\sum_{i=1}^{n}d_{i} = b \n\\end{split}\n\\end{equation*}\n\nI thought of solving this problem using the optimality criteria given on page 139 of Boyd and Vandenberghe (2004). The feasible set for this problem is \n$X=\\{D=\\text{diag}\\{d_{1}, \\dots, d_{n}\\}| d_{1}\\geq 0, \\sum_{i=1}^{n}d_{i} = b\\}$.\n\nAnd find a $D^{*} \\in X$ such that: \n\n$\\langle\\nabla\\rho(D_{1}A),(D_{1}-D^{*})\\rangle\\geq 0$\n\nfor all $D_{1}\\in X$.\n\nMy problem is that I do not know how to compute \n$\\nabla\\rho(D_{1}A)$. \n\n Question: Is this the right way to approach this problem? If not, could I please be directed to a correct …",
+  "lean": "theorem main :\n    ((∀ t ∈ Set.Icc (-1 : ℝ) 1, equalWeightLine t ∈ feasible 2) ∧\n      ¬ DifferentiableAt ℝ\n        (fun t => objective (1 : Matrix (Fin 2) (Fin 2) ℝ) (equalWeightLine t)) 0) ∧\n    (∀ {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]\n      (A : Matrix ι ι ℝ), (∀ i j, 0 ≤ A i j) →\n      ∀ (b : ℝ), 0 < b →\n      (∃ d ∈ feasible b, IsMinOn (objective A) (feasible b) d) ∧\n      (∀ m : ℕ, Fintype.card ι < m →\n        ∃ k : GridIndex ι m,\n          gridPoint b k ∈ feasible b ∧\n          (∀ l : GridIndex ι m, objective A (gridPoint b k) ≤ objective A (gridPoint b l)) ∧\n          ∀ d ∈ feasible b,\n            objective A (gridPoint b k) ≤\n              ((m : ℝ) / ((m : ℝ) - Fintype.card ι)) * objective A d))",
+  "solution": {
+    "problem_id": "mo-143567",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213008",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:35.811535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:31Z"
+}

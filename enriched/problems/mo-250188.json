@@ -1,0 +1,36 @@
+{
+  "id": "mo-250188",
+  "title": "When is first group cohomology isomorphic to conjugacy classes of sections?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/250188",
+  "module": "OMAStatements.S_mo_250188",
+  "file": "statements/mo-250188.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I already asked this on Math Stackexchange, but got no answers, so I am trying here. https://math.stackexchange.com/questions/1914836/when-is-first-group-cohomology-isomorphic-to-conjugacy-classes-of-sections\n\nIn chapter 1, exercise $\\S$2.1 of Neukirch's Cohomology of Number Fields page 24, there is the following situation: $G$ is a profinite group, $A$ is a (possibly nonabelian) discrete group with a continuous $G$-action, $\\hat{G} := A \\rtimes G$, and $\\mathrm{SEC}(\\hat{G}\\to G)$ is defined as the $A$-conjugacy classes of homomorphic sections of the natural exact sequence $$1 \\to A \\to \\hat{G} \\xrightarrow{\\pi} G \\to 1.$$\nThe result in question is that if either $G$ or $A$ is finite, then there is a canonical bijection of pointed sets $H^1(G,A) \\cong \\mathrm{SEC}(\\hat{G}\\to G)$.\n\nMy questions are:\n\n(1) Why is it necessary for either $G$ or $A$ to be finite?\n\n(2) Would the result be true if $A$ were not discrete but profinite?\n\n(3) If $A$ were profinite, would the finiteness condition be necessary?",
+  "lean": "theorem main : ∀ (A G : Type*) [Group A] [Group G] [TopologicalSpace A] [TopologicalSpace G]\n    (φ : G →* MulAut A),\n    ∃ e : Quot (CocycleRelated φ) ≃ Quot (SectionRelated φ),\n      e (Quot.mk _ (trivialCocycle φ)) = Quot.mk _ (standardSection φ) ∧\n      ∀ f s, (∀ g, (s.val g).left = f.val g) → e (Quot.mk _ f) = Quot.mk _ s",
+  "solution": {
+    "problem_id": "mo-250188",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208034",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:40:48.962869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:41Z"
+}

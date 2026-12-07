@@ -1,0 +1,37 @@
+{
+  "id": "mo-166303",
+  "title": "Covariance matrix for number of powers in a word",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/166303",
+  "module": "OMAStatements.S_mo_166303",
+  "file": "statements/mo-166303.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-166303.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A word over the alphabet $\\{0,1\\}$ of length $n$ may contain squares, cubes, and generally $k$th powers, where $2\\le k\\le n$. Let $O_k(w)$ denote the number of $k$th power occurrences in the word $w$.\n\n For instance, $w:=000101$ contains three square occurrences (two occurrences of 00 and one occurrence of 0101), and one cube (000). So $O_2(w)=3$ and $O_3(w)=1$.\n\nIf $w$ is selected uniformly randomly from among all words of length $n$, we may ask about the covariance matrix $\\Sigma_n$ of the random variables $O_k$, $2\\le k\\le n$.\n\nFor $n\\le 4$ I got the following (symmetric) matrices:\n$$\n\\Sigma_2 = \\frac14\\left(\\begin{matrix} 1\\end{matrix}\\right)\n$$\n$$\n\\Sigma_3 = \\frac1{16}\\left(\\begin{matrix} 8 & 4 \\\\ . & 3\\end{matrix}\\right)\n$$\n$$\n\\Sigma_4 = \\frac1{64}\\left(\\begin{matrix} 60&40&18\\\\ . & 32 & 12 \\\\ .& .& 7\\end{matrix}\\right)\n$$\nAt this point I am wondering: can we assert that the entries of $\\Sigma_n$ are rather small compared to the means $\\mathbb E(O_k)$ (which I calculated in an answer to another question)?\n\nIntuitively it seems the answer must be yes: most of the contribution to $O_k$ comes from short subwords, and the number of such powers is almost a sum of independent …",
+  "lean": "theorem main :\n    cov 2 2 2 = 1 / 4 ∧\n    cov 3 2 2 = 8 / 16 ∧ cov 3 2 3 = 4 / 16 ∧ cov 3 3 2 = 4 / 16 ∧ cov 3 3 3 = 3 / 16 ∧\n    cov 4 2 2 = 60 / 64 ∧ cov 4 2 3 = 40 / 64 ∧ cov 4 2 4 = 18 / 64 ∧\n    cov 4 3 2 = 40 / 64 ∧ cov 4 3 3 = 32 / 64 ∧ cov 4 3 4 = 12 / 64 ∧\n    cov 4 4 2 = 18 / 64 ∧ cov 4 4 3 = 12 / 64 ∧ cov 4 4 4 = 7 / 64",
+  "solution": {
+    "problem_id": "mo-166303",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207665",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:24.595125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:28Z"
+}

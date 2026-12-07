@@ -1,0 +1,36 @@
+{
+  "id": "mo-128197",
+  "title": "\"Trapping\" of discs after random sequential adsorption",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/128197",
+  "module": "OMAStatements.S_mo_128197",
+  "file": "statements/mo-128197.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine I perform Random Sequential Adsorption (RSA) of discs of some radius $r$ on $[0, 1]^2$, eventually covering the surface to some density $Q \\leq 0.543$ with $N$ total discs (where $\\approx 0.543$ is the approximate jamming limit).\n\nNow imagine I randomly select some disc $c_i \\in C$, and \"glue\" the remaining $(N-1)$ discs in place on the surface. If I can freely move my disc $c_i$, what mean maximum displacement can I hope to be able to achieve from its initial position provided that I cannot intersect any of the \"glued\" discs?",
+  "lean": "theorem main :\r\n    (∀ {n : ℕ} (B : Fin n → Box) (r : ℝ) (locked : Finset Point) (p : Point),\r\n      p ∈ free r locked → (∀ i, (B i).area ⊆ room r) →\r\n      (∀ q ∈ room r, ∃ i, q ∈ (B i).area) → ∀ l u : ℝ,\r\n      (l ≤ 0 ∨ ∃ i, Visits B (fun j => inside r locked (B j)) p i ∧ l ≤ Real.sqrt (farSq (B i) p)) →\r\n      (∀ i, Visits B (fun j => possible r locked (B j)) p i → Real.sqrt (farSq (B i) p) ≤ u) →\r\n      l ≤ travel r locked p ∧ travel r locked p ≤ u) ∧\r\n    (∀ {N : ℕ} (r : ℝ) (c : Fin N → Point) (lo hi : Fin N → ℝ),\r\n      (∀ i, lo i ≤ travel r (others c i) (c i) ∧ travel r (others c i) (c i) ≤ hi i) →\r\n      (N:ℝ)⁻¹ * ∑ i, lo i ≤ meanTravel r c ∧ meanTravel r c ≤ (N:ℝ)⁻¹ * ∑ i, hi i)",
+  "solution": {
+    "problem_id": "mo-128197",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18283#proofs/mo-128197.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:57:53.541049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-36409",
+  "title": "When is a finite matrix a \"good\" approximate representation of an operator?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/36409",
+  "module": "OMAStatements.S_mo_36409",
+  "file": "statements/mo-36409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-36409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in representing an arbitrary charge density (say, of atoms in a molecule) $\\rho(r), \\; r\\in \\mathbb{R}^3$ by a finite linear combination of basis functions\n\n$\\rho(r) = \\sum_{i=1}^N q_i \\phi_i (r) $\n\nwhere $\\phi_i (r)$ is normalized to $\\int_{\\mathbb{R}^3} \\phi_i (r) dr = 1$ and has the interpretation of being the shape of some charge distribution (shape) of a unit charge. $\\rho$ and the $\\phi_i$s are real-valued but may be positive in some regions and negative in others. The basis functions are nonorthogonal and local in space but not strictly compact. Let's say for now that we use spherical Gaussians of the form $\\phi_i (r) \\propto \\exp (-\\alpha_i |r-R_i|^2)$, where $R_i$ is where the basis function is centered around. The number of basis functions chosen scales approximately as the number of atoms, as we expect charge to concentrate around atomic nuclei. (We may add additional basis function per atom of different shapes until we achieve a reasonable approximation to the desired shape of the charge distribution around an atom.)\n\nThe energy of the system can then be given by\n\n$E = \\frac 1 2 \\sum_{i,j=1}^N q_i q_j J_{ij}$\n\nwhere the matrix $J$ has elements\n\n$J_{ij} …",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n (V : Submodule ℝ H) [FiniteDimensional ℝ V] {n : ℕ} (b : Module.Basis (Fin n) ℝ V) (A : H →L[ℝ] H),\n let P := V.starProjection\n let G : Matrix (Fin n) (Fin n) ℝ := fun i j => inner ℝ (b i : H) (b j : H)\n let J : Matrix (Fin n) (Fin n) ℝ := fun i j => inner ℝ (b i : H) (A (b j))\n let C : Matrix (Fin n) (Fin n) ℝ := fun i j => b.repr (V.orthogonalProjectionOnto (A (b j))) i\n G * C = J ∧\n (∀ ε : ℝ, 0 ≤ ε → (‖(A - P.comp A).comp P‖ ≤ ε ↔ ∀ x ∈ V, ‖A x - P (A x)‖ ≤ ε * ‖x‖)) ∧\n (∀ x : H, ‖A x - P (A (P x))‖ ≤ ‖A‖ * ‖x - P x‖ + ‖(A - P.comp A).comp P‖ * ‖x‖) ∧\n (∀ ε : ℝ, 0 ≤ ε → (‖A - (P.comp A).comp P‖ ≤ ε ↔ ∀ x : H, ‖A x - P (A (P x))‖ ≤ ε * ‖x‖))",
+  "solution": {
+    "problem_id": "mo-36409",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204875",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:06:44.274688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:35Z"
+}

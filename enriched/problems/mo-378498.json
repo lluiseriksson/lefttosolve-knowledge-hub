@@ -1,0 +1,36 @@
+{
+  "id": "mo-378498",
+  "title": "subspace of the global sections of $\\mathcal O$$(D)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378498",
+  "module": "OMAStatements.S_mo_378498",
+  "file": "statements/mo-378498.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective surface and $D$ an effective divisor whose complete linear system $|D$ is base point free and $D^2=1$. Suppose the dimension of $|D|$ is greater than or equal to 3. Is there a subspace of the global sections of $\\mathcal O$$(D)$ which is also base point free?",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] [IsAlgClosed k]\n    (X : Scheme.{u}) [IsIntegral X] (f : X ⟶ Spec (.of k)) (D : EffectiveDivisor X),\n    Smooth f → IsProjectiveOver f → topologicalKrullDim X = 2 →\n    let L := D.bundle\n    letI : Module k Γ(L.sheaf, ⊤) := Module.compHom _ (constants f)\n    BasePointFree L Set.univ → SelfIntersectionOne L → 4 ≤ Module.finrank k Γ(L.sheaf, ⊤) →\n    ∃ W : Submodule k Γ(L.sheaf, ⊤), W < ⊤ ∧ BasePointFree L W",
+  "solution": {
+    "problem_id": "mo-378498",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18310#proofs/mo-378498.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:57:54.745902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:52Z"
+}

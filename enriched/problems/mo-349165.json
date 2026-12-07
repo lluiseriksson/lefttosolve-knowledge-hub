@@ -1,0 +1,36 @@
+{
+  "id": "mo-349165",
+  "title": "A vector bundle analogy of the Nash embedding theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349165",
+  "module": "OMAStatements.S_mo_349165",
+  "file": "statements/mo-349165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a Riemannian vector bundle over a manifold. Can $E$ be considered as a subbundle of trivial bundle $M\\times \\mathbb{R}^n$ for some $n$ such that the metric of each fiber is the restriction of Euclidean metric of $\\mathbb{R}^n$?",
+  "lean": "theorem main :\n    ∀ (D : Type*) [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D]\n      (M : Type*) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace D M] [IsManifold 𝓘(ℝ, D) ∞ M]\n      (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n      (V : M → Type*) [TopologicalSpace (TotalSpace F V)]\n      [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]\n      [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, D)]\n      [IsContMDiffRiemannianBundle 𝓘(ℝ, D) ∞ F V],\n      ∃ (n : ℕ) (A : ∀ x : M, V x →ₗ[ℝ] EuclideanSpace ℝ (Fin n)),\n        ContMDiff (𝓘(ℝ, D).prod 𝓘(ℝ, F)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞\n          (fun p : TotalSpace F V => A p.proj p.2) ∧\n        ∀ (x : M) (v w : V x), inner ℝ (A x v) (A x w) = inner ℝ v w",
+  "solution": {
+    "problem_id": "mo-349165",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213934",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:49:59.722628+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:59Z"
+}

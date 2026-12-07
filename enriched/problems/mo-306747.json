@@ -1,0 +1,37 @@
+{
+  "id": "mo-306747",
+  "title": "From Sudakov minoration principle to lowerbounds on Rademacher complexity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/306747",
+  "module": "OMAStatements.S_mo_306747",
+  "file": "statements/mo-306747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a compact subset $S \\subset \\mathbb{R}^n$ (and an implicit metric $d$ on it) and $\\epsilon >0$ lets define the following $2$ standard quantities, \n\n• Let ${\\cal P}(\\epsilon,S,d)$ be the $\\epsilon-$packing number of $S$ under the metric $d$. \n\n• Let $w(S) = \\mathbb{E}_{g \\sim {\\cal N}(0,I)} [\\sup_{x \\in S} \\langle g, x \\rangle]$ be the Gaussian width of $S$ (where ${\\cal N}(0,I)$ denotes the standard normal distribution in $n-$dimensions with mean $0$ and variance $1$ for each coordinate)\n\nLet ${\\cal F}$ be a class of functions and given a set of points, $\\{ x_1,..,x_n\\}$ in the domain of ${\\cal F}$ let $d_n$ be the pseudometric on ${\\cal F}$ defined as $d_n(f,g) = \\frac{1}{n} \\sum_{i=1}^n \\vert f(x_i) - g(x_i) \\vert$. Then here we can define the following quantity, \n\n• ${\\cal N}(\\epsilon, {\\cal F},d_n)$ be the $\\epsilon-$covering number of ${\\cal F}$ under the metric $d_n$. \n\n• One form of the \"Sudakov Minoration Principle\" that I know states that $\\exists$ an universal constant $C >0$ s.t \n\n$$\\log {\\cal P}(\\epsilon,S,d) \\leq C \\left ( \\frac{w(S)}{\\epsilon} \\right )^2$$ \n\n• One form of the \"Sudakov Inequality\" that I know says that there exists an universal constant $c>0$ s.t …",
+  "lean": "theorem main :\n    (∀ C > 0, GaussianMinoration C →\n      ∃ K > 0,\n        (∀ n ≥ 2, ∀ (S : Set (Vec n)) (t : ℝ) (k : ℕ) (r : ℝ), 0 < t →\n          RadUpper S r → (PackLower S t k ∨ CoverLower S t k) →\n          entropy n k t ≤ K * Real.log n * r) ∧\n        (∀ (D : Type) [Fintype D] [Nonempty D], ∀ n ≥ 2,\n          ∀ (F : Set (D → ℝ)) (t : ℝ) (k : (Fin n → D) → ℕ)\n              (r : (Fin n → D) → ℝ), 0 < t →\n          (∀ x, RadUpper (evaluations F x) (r x)) →\n          (∀ x, PackLower (evaluations F x) t (k x) ∨\n                CoverLower (evaluations F x) t (k x)) →\n          average (fun x => entropy n (k x) t) ≤ K * Real.log n * average r)) ∧\n    (∀ K > 0, ∃ (m : ℕ) (F : Finset (Fin (m + 2) → ℝ))\n        (t : ℝ) (k : (Fin 2 → Fin (m + 2)) → ℕ) (x y : Fin 2 → Fin (m + 2)),\n      0 < t ∧\n      (∀ z, PackLower (evaluations (↑F) z) t (k z) ∧\n            CoverLower (evaluations (↑F) z) t (k z)) ∧\n      K * Real.log 2 * rad (finiteEvaluations F x) <\n        average (fun z => entropy 2 (k z) t) ∧\n      K * Real.log 2 * average (fun z : Fin 2 → Fin (m + 2) => rad (finiteEvaluations F z)) <\n        entropy 2 (k y) t) ∧\n    (∀ K > 0, ∃ (m : ℕ) (F : Finset (Fin (m + 2) → ℝ))\n        (t : ℝ) (x : Fin 2 → Fin (m + 2)),\n      0 < t ∧\n      SupPackLower (↑F : Set (Fin (m + 2) → ℝ)) t 2 ∧\n      SupCoverLower (↑F : Set (Fin (m + 2) → ℝ)) t 2 ∧\n      K * Real.log 2 * rad (finiteEvaluations F x) < entropy 2 2 t ∧\n      K * Real.log 2 * average (fun z : Fin 2 → Fin (m + 2) => rad (finiteEvaluations F z)) <\n        entropy 2 2 t)",
+  "solution": {
+    "problem_id": "mo-306747",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213006",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:35.987061+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:29Z"
+}

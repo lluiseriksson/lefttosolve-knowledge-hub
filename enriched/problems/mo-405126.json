@@ -1,0 +1,37 @@
+{
+  "id": "mo-405126",
+  "title": "For a nilpotent matrix A, are the cardinalities of sets: 1) B: commute with A, 2) B: anticommute with A, 3) B: q-commute with A — the same?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405126",
+  "module": "OMAStatements.S_mo_405126",
+  "file": "statements/mo-405126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us work over finite fields $F_{p^k}$. Simulations seems to indicate:\n\nQuestion 1: Consider a nilpotent matrix $A$, consider the set of all matrices $B$, such that $AB-qBA=0$, then cardinality of that set does not depend on $q\\in F: q\\ne 0$, is it true?\nSo in particular for $A$ being a nilpotent, commute with $A$ and anticommute with $A$ — both have the same cardinality.\n\n(Later edit: proved positively by Darij Grinberg).\n\nRemarks: simulations show that the sets themselves depend on $q$ — only cardinalities are the same. Claim above is obviously not true without $A$ being nilpotent e.g. for $A=\\operatorname{Id}$ everything commutes with $A$, but nothing non-zero anticommutes (except $\\operatorname{char}(F)=2$).\n\nQuestion 2: All the same as above seems to be true when $B$ restricted to be nilpotent, is it true?\nI.e. cardinalities of sets $$N_{q,A} = \\{B: \\text{$B$ nilpotent}, AB-qBA=0 \\}$$ do not depend on $q\\ne 0$ (for fixed $A$). Is it true?\n\nMoreover if we stratify nilpotent cone by $B^k=0$, the same seems to be true for each strata:\nQuestion 3: I.e.\n$$N_{q,A,k} = \\{ B: B^k=0 , AB-qBA=0 \\}$$ the cardinality of these sets do not depend on $q\\ne 0$ (for fixed $A$). Is it …",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Finite F] (n : ℕ) (A : Matrix (Fin n) (Fin n) F),\n    IsNilpotent A → ∀ q q' : F, q ≠ 0 → q' ≠ 0 →\n      Nat.card {B : Matrix (Fin n) (Fin n) F // A * B = q • (B * A)} =\n        Nat.card {B : Matrix (Fin n) (Fin n) F // A * B = q' • (B * A)}",
+  "solution": {
+    "problem_id": "mo-405126",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99342",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:31:00.55686+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:23Z"
+}

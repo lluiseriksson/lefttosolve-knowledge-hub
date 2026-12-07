@@ -1,0 +1,36 @@
+{
+  "id": "mo-259162",
+  "title": "Super-extensions of the Poincaré Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259162",
+  "module": "OMAStatements.S_mo_259162",
+  "file": "statements/mo-259162.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259162.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $(\\mathfrak{g},[-,-])$ an ordinary Lie algebra let me say that a super-extension of it (maybe not the best terminology) is a super-Lie algebra $(\\mathfrak{s}, [-,-]_{\\mathfrak{s}})$ whose bosonic component is exactly $(\\mathfrak{g}, [-,-])$, hence whose underlying super vector space is $\\mathfrak{s} \\simeq \\underset{= \\mathfrak{s}_{even}}{\\underbrace{\\mathfrak{g}}} \\oplus \\underset{= \\mathfrak{s}_{odd}}{\\underbrace{S}}$, with super Lie bracket $[-,-]_{\\mathfrak{s}}$ restricting to $[-,-]$ if both arguments are in $\\mathfrak{g}$.\n\nFrom the even-even-odd component of the super-Jacobi identity it is easy to see that the even-odd component of $[-,-]_\\mathfrak{s}$ is necessarily a Lie action $\\rho$ of $\\mathfrak{g}$ on $S$. Similarly from the even-odd-odd component of the super-Jacobi identity it is easy to see that the odd-odd-component of $[-,-]_\\mathfrak{s}$ is necessarily a symmetric bilinear pairing $(-,-) : S \\otimes S \\to \\mathfrak{g}$, which is equivariant with respect to this action.\n\nWhat seems more subtle is to analyze the constraints imposed on this data by the odd-odd-odd component of the super-Jacobi identity. By taking all three arguments equal, one finds that it is …",
+  "lean": "theorem main : ∀ (p : ℕ) (S : Type) [AddCommGroup S] [Module ℝ S] [FiniteDimensional ℝ S]\n    [LieRingModule (poincare p) S] [LieModule ℝ (poincare p) S]\n    (Γ : S →ₗ[ℝ] S →ₗ[ℝ] poincare p), IsSuperExtension Γ →\n    ∀ ψ φ χ : S, ⁅Γ ψ φ, χ⁆ = 0",
+  "solution": {
+    "problem_id": "mo-259162",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213918",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:49:59.351258+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:17Z"
+}

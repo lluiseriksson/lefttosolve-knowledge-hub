@@ -1,0 +1,37 @@
+{
+  "id": "mo-100962",
+  "title": "Actions of the discrete Heisenberg group by formal power series of two variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/100962",
+  "module": "OMAStatements.S_mo_100962",
+  "file": "statements/mo-100962.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100962.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in faithful actions of the discrete Heisenberg group $H$ by smooth diffeomorphisms of a surface $S$, that is, 1-1 homomorphisms $\\phi \\colon H \\to \\text{Diff}^{\\infty}(S)$.\n\nWe say $p \\in S$ is a fixed point if, for every $g \\in H$, $\\phi(g)(p) = p$. In this case, picking coordinates about $p$, the derivative gives us an action $H \\to GL_2(\\mathbb{R})$.\n\nLet $G$ be the following group: $G$ is the set of pairs of formal power series $(\\sum_{i, j} a_{i, j}x^iy^j, \\sum_{i, j} b_{i, j}x^iy^j)$ such that $a_{0,0} = b_{0,0} = 0$, and the determinant $a_{1,0}b_{0,1} - a_{0,1}b_{1,0} \\neq 0$. This forms a group under composition.\n\nIf we keep track of higher derivatives for the action $\\phi$ at the fixed point $p$, we get an action $\\psi \\colon H \\to G$. We have thus turned the analytic problem of understanding homomorphisms $\\phi \\colon H \\to \\text{Diff}^{\\infty}(S)$ into the algebraic problem of understanding homomorphisms $\\psi \\colon H \\to G$.\n\nI know an example of an injective homomorphism $\\psi \\colon H \\to G$. Ideally, I would like to classify (up to conjugacy) all possible injective homomorphisms $\\psi \\colon H \\to G$. Does anyone know something about the algebra of …",
+  "lean": "theorem main :\n    (∀ (f : H → V → A), FormalAction f → Function.Injective f →\n      ∃ a b : ℝ, (b = 0 ∨ b = 1) ∧ RowsSpan (coordEntry f (parabola a b))) ∧\n    (∀ (f k : H → V → A), FormalAction f → FormalAction k →\n      Function.Injective f → Function.Injective k →\n      (CoordConjugate f k ↔ coordSignature f = coordSignature k) ∧\n      (CoordConjugate f k ↔ ∃ K, K ∈ coordSignature f ∧ K ∈ coordSignature k) ∧\n      (∀ q : RawArc, RowsSpan (coordEntry f q) →\n        (CoordConjugate f k ↔ rowKernel (coordEntry f q) ∈ coordSignature k))) ∧\n    (∀ f : H → V → A, FormalAction f → Function.Injective f →\n      ∃ (U : RawTable) (W : D → Weight),\n        Permitted U ∧ ReadsCoefficients U W ∧ representative U W = f) ∧\n    (∀ S : Set Parameter,\n      (∃ f : H → V → A, FormalAction f ∧ Function.Injective f ∧ coordSignature f = S) ↔\n      ∃ (U : RawTable) (W : D → Weight),\n        Permitted U ∧ ReadsCoefficients U W ∧ parameterFamily U W = S) ∧\n    (∀ (U : RawTable) (W : D → Weight), Permitted U → ReadsCoefficients U W →\n      FormalAction (representative U W) ∧ Function.Injective (representative U W) ∧\n      rowKernel (tableEntry U) ∈ coordSignature (representative U W) ∧\n      coordSignature (representative U W) = parameterFamily U W ∧\n      ∀ W' : D → Weight, ReadsCoefficients U W' → representative U W' = representative U W) ∧\n    (∀ (f k : H → V → A) (q r : RawArc) (W : D → Weight),\n      FormalAction f → FormalAction k → (∀ d, ReadsOne (coordEntry f q) d (W d)) →\n      RowsSpan (coordEntry k r) → rowKernel (coordEntry f q) = rowKernel (coordEntry k r) →\n      FormalPair (conjugatingPair k r W) ∧ ∀ g,\n        composePair (conjugatingPair k r W) (f g) = composePair (k g) (conjugatingPair k r W))",
+  "solution": {
+    "problem_id": "mo-100962",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193124",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:40:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:42Z"
+}

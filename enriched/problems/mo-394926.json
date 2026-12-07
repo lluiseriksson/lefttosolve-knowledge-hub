@@ -1,0 +1,37 @@
+{
+  "id": "mo-394926",
+  "title": "Cyclic vectors for the translation operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394926",
+  "module": "OMAStatements.S_mo_394926",
+  "file": "statements/mo-394926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $b\\in \\mathbb{R}\\neq 0$, and consider the translation operators:\n$$\n\\begin{align}\nT_b:C(\\mathbb{R}) & \\rightarrow C(\\mathbb{R})\\\\\n f &\\mapsto f(\\cdot + b).\n\\end{align}\n$$\n*Are there known characterization of:\n\n• $T_b$-cyclic functions $f$; i.e.: $\\overline{\\text{span}(\\{T_b^n(f)\\}_{n=0}^{\\infty})}=C(\\mathbb{R})$?*\n\n• Functions $f\\in C(\\mathbb{R})$ such that $\\overline{\\text{span}(\\{T_b(f)\\}_{b \\in \\mathbb{R}})}=C(\\mathbb{R})$?\n\nWhat I'm looking for: When $C(\\mathbb{R})$ is replaced by $L^1(\\mathbb{R})$ then, the Wiener's Tauberian theorem gives a characterization of functions $f\\in L^1(\\mathbb{R})$ as precisely those $f\\in L^1(\\mathbb{R})$ for which $\\hat{f}(x)\\neq 0$ for all $x \\in \\mathbb{R}$ (where $\\hat{f}$ denote the Fourier-transform of $f$). Is there an analogous \"simple\" criterion/characterization in the case of translation operators on $C(\\mathbb{R})$?\n\nNote: I equip $\\mathbb{C}(\\mathbb{R})$ with the compact-covergence, aka. uniform convergence on compacts, aka compact-open topology not the uniform one",
+  "lean": "theorem main :\n    (∀ f : C(ℝ, ℂ),\n      (∀ b : ℝ, b ≠ 0 →\n        (Dense (Submodule.span ℂ (Set.range fun n : ℕ => shifted f ((n : ℝ) * b)) :\n          Set C(ℝ, ℂ)) ↔ matrixTest f b (fun n => (n : ℝ) * b))) ∧\n      (Dense (Submodule.span ℂ (Set.range fun t : ℝ => shifted f t) :\n        Set C(ℝ, ℂ)) ↔ matrixTest f 1 rationalShift)) ∧\n    (∀ b : ℝ, b ≠ 0 → ∃ f : C(ℝ, ℂ),\n      Integrable (f : ℝ → ℂ) ∧ 𝓕 (f : ℝ → ℂ) 0 = 0 ∧\n      Dense (Submodule.span ℂ (Set.range fun n : ℕ => shifted f ((n : ℝ) * b)) :\n        Set C(ℝ, ℂ)) ∧\n      Dense (Submodule.span ℂ (Set.range fun t : ℝ => shifted f t) : Set C(ℝ, ℂ)))",
+  "solution": {
+    "problem_id": "mo-394926",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213016",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:32.073413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:24Z"
+}

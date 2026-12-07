@@ -1,0 +1,36 @@
+{
+  "id": "mo-122963",
+  "title": "Statistical properties of principal components and their convergence rates.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/122963",
+  "module": "OMAStatements.S_mo_122963",
+  "file": "statements/mo-122963.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-122963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello everyone, I'm interested in doing statistical tests on properties of principal components, but none of the literature I've found so far seems quite right for my purposes. Many articles present asymptotic results like \"the distribution of components converges to normal\", but I haven't found any work describing convergence rates or other properties of the approximation in detail.\n\nIn particular, I've run a number of numerical experiments with differently distributed data which seem to indicate that components contributing only a small amount of variance gravitate towards some platykurtic distribution with parameters largely independent of the inital distribution - even in the finite case. Does anyone have a hint where I might look for helpful results?",
+  "lean": "theorem main :\n    (∀ (n q : ℕ) (hn : 0<n), MeasurePreserving\n      (fun Z : Fin q → E n => fun b => center hn (Z b))\n      (Measure.pi fun _ : Fin q => stdGaussian (E n))\n      (Measure.pi fun _ : Fin q => stdGaussian (H n))) ∧\n    (∀ (n p q : ℕ) (M : Fin p → Fin q → ℝ)\n      (load : (Fin p → Fin p → ℝ) → Fin p → ℝ), Measurable load →\n      ∀ (U : H n ≃ₗᵢ[ℝ] H n),\n        (Measure.pi fun _ : Fin q => stdGaussian (H n)).map\n          (fun Z => ((joint M load Z).1, U (joint M load Z).2)) =\n        (Measure.pi fun _ : Fin q => stdGaussian (H n)).map (joint M load)) ∧\n    (∀ (n p : ℕ) (hn : 1<n) (X : Fin p → H n) (v : Fin p → ℝ)\n      (lambda : ℝ), 0<lambda → ∀ i : Fin n,\n      (∀ a, ∑ b, gram X a b * v b = lambda*v a) → (∑ a, (v a)^2)=1 →\n      ‖normalized (score X v)‖ = 1 ∧\n      Real.sqrt n * ((score X v : H n) : E n) i / Real.sqrt lambda =\n        Real.sqrt ((n:ℝ)-1) * ⟪‖contrast (by omega) i‖⁻¹ • contrast (by omega) i,\n                                  normalized (score X v)⟫) ∧\n    (∀ (n p q : ℕ), 1<n →\n      ∀ (M : Fin p → Fin q → ℝ) (load : (Fin p → Fin p → ℝ) → Fin p → ℝ),\n      Measurable load → ∀ (i : Fin n) (j : Fin (n-1)),\n      (∀ᵐ Z ∂(Measure.pi fun _ : Fin q => stdGaussian (H n)),\n        score (mix M Z) (load (gram (mix M Z))) ≠ 0) →\n      (Measure.pi fun _ : Fin q => stdGaussian (H n)).map\n          (fun Z : Fin q → H n => Real.sqrt n * ((joint M load Z).2 : E n) i) =\n        (product (n-1)).map (fun g => sphereScore g j)) ∧\n    (∀ (d : ℕ), 0<d → ∀ i : Fin d,\n      (product d).map (fun g => g i) = normal ∧\n      Real.sqrt (∫ g, (sphereScore g i-g i)^2 ∂(product d)) ≤ Real.sqrt (2/(d:ℝ)) ∧\n      (∫ g, sphereScore g i ∂(product d)) = 0 ∧\n      (∫ g, (sphereScore g i)^2 ∂(product d)) = 1 ∧\n      (∫ g, (sphereScore g i)^4 ∂(product d)) = 3*d/(d+2)) ∧\n    (∀ (d : ℕ), 1<d → ∀ i : Fin d,\n      (product d).map (fun g => (sphereScore g i)^2 / (d:ℝ)) =\n        betaMeasure (1/2) (((d:ℝ)-1)/2)) ∧\n    (∀ (d : ℝ), 1<d →\n      (∫ x, (d*x)*betaPDFReal (1/2) ((d-1)/2) x) = 1 ∧\n      (∫ x, (d*x)^2*betaPDFReal (1/2) ((d-1)/2) x) = 3*d/(d+2)) ∧\n    (∀ (n : ℕ) (u : Fin n → ℝ) (M : ℝ), (∑ i, u i)=0 →\n      (∑ i, (u i)^2) < n*M^2 →\n      (∑ i : Fin n × Bool, columnA M i) = 0 ∧\n      (∑ i, columnB u i) = 0 ∧ (∑ i, columnA M i * columnB u i) = 0 ∧\n      (∑ i, (columnB u i)^2) < (∑ i : Fin n × Bool, (columnA M i)^2) ∧\n      kurt (columnB u) = kurt u) ∧\n    (∀ k : ℕ, (∑ i, sparse k i) = 0 ∧ kurt (sparse k) = (k+2:ℝ)/2) ∧\n    kurt (fun b : Bool => if b then (1:ℝ) else -1) = 1",
+  "solution": {
+    "problem_id": "mo-122963",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18316#proofs/mo-122963.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T03:57:56.641649+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:02:10Z"
+}

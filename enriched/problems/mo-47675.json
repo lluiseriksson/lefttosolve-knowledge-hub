@@ -1,0 +1,37 @@
+{
+  "id": "mo-47675",
+  "title": "Can we pass to the limit in Poincaré-Jaynes-Bretthorst interpolation and deconvolution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/47675",
+  "module": "OMAStatements.S_mo_47675",
+  "file": "statements/mo-47675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Science and Hypothesis, chapter XI, The calculus of probabilities, Henri Poincaré deals informally with the fundamental problem of interpolation. He concludes (see http://ia600308.us.archive.org/21/items/scienceandhypoth00poinuoft/scienceandhypoth00poinuoft.pdf, page 206):\n\nWhy, then, do I draw a curve without sinuosities? Because I consider a priori a law represented by a continuous function (or function the derivatives of which to a higher order are small), as more probable than a law not satisfying those conditions. But for this conviction the problem would have no meaning; interpolation would be impossible; no law could be deduced from a finite number of observations; science would cease to exist.\n\nTo my knowledge, Poincaré interpolation was finally addressed in 1992 by Bretthorst using Jaynes' Principle of Maximum Entropy. Please refer to Bayesian interpolation and deconvolution, http://bayes.wustl.edu/glb/deconvolution.pdf.\nThe principle is quite simple:\n\n• By Bayes' rule, we just need to assign the prior probability distribution for the smooth theoretical signal $u(t)$ to be estimated (eq. 10).\n\n• Approximate for instance $\\displaystyle …",
+  "lean": "theorem main :\n    (∀ (m : ℕ) (z : ℕ → ℝ) (left right : ℝ),\n      let u := recover m z left right\n      (u (-1) - (999/1000 : ℝ)*u 0 = left) ∧ (u m-b*u (m+1) = right) ∧\n      ∀ k : ℕ, k ≤ m → 2*u k-u (k-1)-u (k+1) = z k) ∧\n    (∀ m k l : ℕ, k ≤ l → l ≤ m → cov m k l = fast m k l) ∧\n    (∀ (m : ℕ) (u v : ℕ → ℝ), blend m u v (cov m) =\n      (∑ i ∈ range (m+1), filtered m u i * filtered m v i) +\n        filtered m u 0 * filtered m v 0 + filtered m u m * filtered m v m / b^2) ∧\n    (Tendsto (fun n : ℕ => (parameters (2*n) 0).1) atTop (𝓝 1) ∧\n     Tendsto (fun n : ℕ => (parameters (2*n) 0).2) atTop (𝓝 0) ∧\n     Tendsto (fun n : ℕ => (parameters (2*n) n).1 / (2*n:ℝ)) atTop (𝓝 ((1/L+1/R)/8)) ∧\n     Tendsto (fun n : ℕ => (parameters (2*n) n).2 / (2*n:ℝ)^2) atTop (𝓝 ((1/L^2-1/(L*R)+1/R^2)/48))) ∧\n    (∀ (N : ℕ) (y c : Fin N → ℝ) (A : Matrix (Fin N) (Fin N) ℝ) (r j s : ℝ),\n      0 < s → (A+r • (1 : Matrix (Fin N) (Fin N) ℝ)).det ≠ 0 →\n      filterParameters y (s*r) (s • A) (s • c) (s*j) = filterParameters y r A c j) ∧\n    (∀ (N : ℕ) (y : Fin N → ℝ) (η j : ℕ → ℝ) (A : ℕ → Matrix (Fin N) (Fin N) ℝ)\n      (c : ℕ → Fin N → ℝ) (A₀ : Matrix (Fin N) (Fin N) ℝ) (c₀ : Fin N → ℝ) (j₀ : ℝ),\n      Tendsto η atTop (𝓝 0) → Tendsto A atTop (𝓝 A₀) → Tendsto c atTop (𝓝 c₀) →\n      Tendsto j atTop (𝓝 j₀) → A₀.det ≠ 0 →\n      Tendsto (fun n => filterParameters y (η n) (A n) (c n) (j n)) atTop\n        (𝓝 (filterParameters y 0 A₀ c₀ j₀)))",
+  "solution": {
+    "problem_id": "mo-47675",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18262#proofs/mo-47675.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:57:52.892848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:02:12Z"
+}

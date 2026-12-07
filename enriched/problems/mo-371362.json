@@ -1,0 +1,36 @@
+{
+  "id": "mo-371362",
+  "title": "Can we make cryptography signature algorithm based on hardness of isomorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/371362",
+  "module": "OMAStatements.S_mo_371362",
+  "file": "statements/mo-371362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In public key cryptography, Alice knows functions $f$ and its inverse\n$f^{-1}$. $f$ is public and $f^{-1}$ is secret. To sign a message\n$m$, she gives $(m,a=f^{-1}(m))$. To verify a signature, the verifier\nchecks if $f(a)=f(f^{-1}(m)) ?= m$.\n\n$f$ and $f^{-1}$ are related by some secret $S$ and it is computationally\ninfeasible an adversary to compute $f^{-1}$ or the secret $S$.\n\nExamples of secrets $S$ are integer factorization and discrete logarithms.\n\nOne possible approach is to take the secret $S$ to be obfuscation permutation\nand $f$,$f^{-1}$ to be some \"objects\" for which isomorphism (and the permutation $S$) is hard to compute, while still have \"some properties\" for signature.\n\nThe question from 2016 Finite objects for which isomorphism is NP-hard or harder? appears to\ngive hard isomorphism.\n\nQ Can we make cryptography signature algorithm based on hardness of isomorphism\nwith security at least NP-hard?\n\nThere is related work based Isomorphism of Polynomials, but we\nbelieve its security is only Graph Isomorphism (could be wrong on this).\n\nNP-hardness of Hamiltonian Cycle is used in Zero-knowledge proof\n\nAdded 2020-09-15\n\nFrom answer the linked question\ntwo candidates for …",
+  "lean": "theorem main : InSigma2P formulaIsoLang ∧ NPHard formulaIsoLang",
+  "solution": {
+    "problem_id": "mo-371362",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213883",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:45:35.192038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-322988",
+  "title": "How can a correlation structure for a stochastic process not correspond to a Toeplitz matrix?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322988",
+  "module": "OMAStatements.S_mo_322988",
+  "file": "statements/mo-322988.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322988.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading the following question: A stochastic process that is 1st and 2nd order (strictly) stationary, but not 3rd order stationary\n\nThe following matrix is given representing the correlation structure of a stochastic process $X[t], X[t+1], X[t+2]$:\n\n$$\\left[\\begin{array}{cc} \n\\sigma^2 & a & b \\newline \na & \\sigma^2 & c \\newline\nb & c& \\sigma^2\n\\end{array}\\right]$$\n\nI noticed that the correlation structure matrix is not a Toeplitz matrix. However, this seems to result in a contradiction: if you take $t=k$ then you find that the correlation between $X(k+1)$ and $X(k+2)$ is $c$, whereas if you take $t=k+1$, then you find that the correlation between $X(k+1)$ and $X(k+2)$ is $a$. This seems to mean that the matrix is not a valid correlation structure unless it is a Toeplitz matrix.\n\nIs my reasoning valid?",
+  "lean": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (X : ℤ → Ω → ℝ),\n      IsProbabilityMeasure μ → (∀ t, MemLp (X t) 2 μ) →\n      (∀ t, windowCovariance μ X t = windowCovariance μ X 0) →\n      Toeplitz (windowCovariance μ X 0)) ∧\n    (∃ (Ω : Type) (m : MeasurableSpace Ω), letI := m\n      ∃ (μ : Measure Ω) (X : ℤ → Ω → ℝ) (v : ℝ),\n        IsProbabilityMeasure μ ∧ 0 < v ∧\n        (∀ t, MemLp (X t) 2 μ ∧ covariance (X t) (X t) μ = v ∧\n          μ.map (X t) = μ.map (X 0)) ∧\n        ¬ Toeplitz (windowCovariance μ X 0))",
+  "solution": {
+    "problem_id": "mo-322988",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207989",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:03:17.257465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:37Z"
+}

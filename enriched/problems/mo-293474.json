@@ -1,0 +1,37 @@
+{
+  "id": "mo-293474",
+  "title": "Random walk on a finite group, converging modulo a function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293474",
+  "module": "OMAStatements.S_mo_293474",
+  "file": "statements/mo-293474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, and let $Q$ be a probability measure on $G$. Suppose that $Q$, as a function on $G$, is supported on a conjugacy class $C$. We denote by $Q^{*k}$ the $k$-fold convolution of $Q$ with itself - again a class function. We denote by $U$ the uniform probability measure on $G$. \n\nLet $H$ be a finite set, and suppose we have a class function $F:G\\to H$. I am interested in upper-bounding the sum\n$$\\sum_{x \\in H} |P_{Q^{*k}}(F(g)=x) - P_{U}(F(g)=x)|,$$\nwhere $g$ is a random element from $G$ chosen w.r.t. $Q^{*k}$ or $U$.\n\n • Is there a general method for bounding such sums?\n\n • Are there examples in the literature where special cases of this problem has been studied?\n\nI have seen two extreme cases of this problem that have been studied before, but although in both cases one can adapt the methods in order to upper-bound the sum above, I feel that such a naive adaptation is not satisfactory. I describe these cases now.\n\nOne approach becomes optimal when $F$ is close to being injective. Indeed, by the triangle inequality,\n$$\\sum_{x \\in H} |P_{Q^{*k}}(F(g)=x) - P_{U}(F(g)=x)|\\le ||Q^{*k} - U||_{1},$$\nand Diaconis and Shahshani, in their 'the upper bound lemma', have …",
+  "lean": "theorem main :\n    ∀ (G H : Type) [Group G] [Fintype G] [DecidableEq G] [Fintype H] [DecidableEq H]\n      (Q : G → ℝ) (F : G → H) (c : G) (k : ℕ),\n      (∀ g, 0 ≤ Q g) → (∑ g, Q g) = 1 →\n      (∀ g, Q g ≠ 0 → IsConj c g) →\n      (∀ x y, IsConj x y → F x = F y) →\n      ∀ l : G → ℝ,\n      let d := discrepancy Q k\n      let r := fun g => d g - l g\n      observed F d ≤ observed F l + Real.sqrt ((Fintype.card G : ℝ) * energy F r) ∧\n      energy F r ≤ (∑ g, r g ^ 2) ∧\n      ∀ (I : Type) [Fintype I] (a : I → ℝ) (φ : I → G → ℝ),\n        (∀ g, r g = ∑ i, a i * φ i g) →\n        energy F r = ∑ i, ∑ j, a i * a j * gram F φ i j",
+  "solution": {
+    "problem_id": "mo-293474",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208051",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:33:06.662377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:01:45Z"
+}
