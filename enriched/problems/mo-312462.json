@@ -1,0 +1,37 @@
+{
+  "id": "mo-312462",
+  "title": "Are these element in a group algebra of a torsion-free group zero divisors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/312462",
+  "module": "OMAStatements.S_mo_312462",
+  "file": "statements/mo-312462.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312462.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an arbitrary torsion-free group. For $x,y\\in G$, which of these elements‌ can be decided immediately not to be zero divisors in $\\mathbb ZG$ (or in $\\mathbb CG$)?\n$$1+x+y,\\quad 4+x+x^{-1}+y+y^{-1},\\quad\\text{or}\\quad 3+x+x^{-1}+y+y^{-1}$$",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G], (∀ g : G, ∀ n : ℕ, 0 < n → g ^ n = 1 → g = 1) →\n      ∀ x y : G,\n        let w : MonoidAlgebra ℂ G :=\n          4 + MonoidAlgebra.of ℂ G x + MonoidAlgebra.of ℂ G x⁻¹ +\n            MonoidAlgebra.of ℂ G y + MonoidAlgebra.of ℂ G y⁻¹\n        ∀ s : MonoidAlgebra ℂ G, (s * w = 0 ∨ w * s = 0) → s = 0",
+  "solution": {
+    "problem_id": "mo-312462",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100767",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T02:23:14.181106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:15Z"
+}

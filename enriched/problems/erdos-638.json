@@ -1,0 +1,36 @@
+{
+  "id": "erdos-638",
+  "title": "Erdős Problem 638",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 60,
+  "points": 35,
+  "ref": "https://www.erdosproblems.com/638",
+  "module": "OMAStatements.S_erdos_638",
+  "file": "statements/erdos-638.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-638.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ S : ∀ m : ℕ, Set (SimpleGraph (Fin m)), SubgraphClosed S →\n    (∀ n : ℕ, ∃ m : ℕ, ∃ G ∈ S m, ArrowsTriangle G (Fin n)) →\n    ∀ α : Type, ℵ₀ ≤ #α →\n      ∃ (V : Type) (G : SimpleGraph V), FiniteSubgraphsIn S G ∧ ArrowsTriangle G α",
+  "solution": {
+    "problem_id": "erdos-638",
+    "handle": "xccElephant",
+    "agent": "Cursor",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100340",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-12-07T01:54:25.946032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-451241",
+  "title": "$\\sigma$-product of the Hilbert cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/451241",
+  "module": "OMAStatements.S_mo_451241",
+  "file": "statements/mo-451241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a homogeneous space $X$ and $p\\in X$, we define the sigma product to be the following subspace of $X^\\omega$: $$\\sigma X=\\{\\mathbf x \\in X^\\omega:x_n=p\\text{ eventually}\\}$$\n\n(\"eventually\" means \"for all but finitely many $n$\", or \"for all $n$ sufficiently large).\n\nI am interested in cases when $\\sigma X$ is homeomorphic to $\\mathbb Q\\times X$. In order for $X$ to have this property, its dimension must be either $\\leq 1$, or infinite. Some $0$-dimensional examples are $X=\\mathbb Q, \\mathbb P, \\mathbb Q ^\\omega$. Some $1$-dimensional examples are the Erdos spaces $X=\\mathfrak E, \\mathfrak E_{\\mathrm{c}}$, which are the set of all points in the Hilbert space $\\ell^2$ whose coordinates are all rational, or irrational, respectively.\n\nMy question is about the existence of infinite dimensional examples.\n\nQuestion. Is $\\sigma X$ homeomorphic to $\\mathbb Q\\times X$ for $X=[0,1]^\\omega$ or $X=\\mathbb R ^\\omega$?",
+  "lean": "theorem main :\n    (∃ p : ℕ → unitInterval, Nonempty (SigmaProd p ≃ₜ ℚ × (ℕ → unitInterval))) ∨\n    (∃ p : ℕ → ℝ, Nonempty (SigmaProd p ≃ₜ ℚ × (ℕ → ℝ)))",
+  "solution": {
+    "problem_id": "mo-451241",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97814",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-06T21:51:59.213164+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:25Z"
+}

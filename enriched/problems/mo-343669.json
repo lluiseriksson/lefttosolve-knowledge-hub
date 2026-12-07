@@ -1,0 +1,36 @@
+{
+  "id": "mo-343669",
+  "title": "Differential graded Lie algebra over an ordinary Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343669",
+  "module": "OMAStatements.S_mo_343669",
+  "file": "statements/mo-343669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a dg (differential graded) Lie algebra $L$ and an ordinary Lie algebra $\\mathfrak{g}$,\nis there written somewhere a formal definition of $L$ as a dg Lie algebra over $\\mathfrak{g}$?",
+  "lean": "theorem main : ∀ (R : Type u) [CommRing R] (A : ℤ → Type v)\n    [∀ n, LieRing (A n)] [∀ n, LieAlgebra R (A n)] (L : DGLie R A)\n    (g : Type w) [LieRing g] [LieAlgebra R g],\n    ∃ Z : LieSubalgebra R (A 0), (∀ x : A 0, x ∈ Z ↔ L.d 0 x = 0) ∧\n      ∃ e : {f : g →ₗ⁅R⁆ A 0 // ∀ x, L.d 0 (f x) = 0} ≃ (g →ₗ⁅R⁆ Z),\n        ∀ f x, ((e f x : Z) : A 0) = f.val x",
+  "solution": {
+    "problem_id": "mo-343669",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218294",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:52.903579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:01Z"
+}

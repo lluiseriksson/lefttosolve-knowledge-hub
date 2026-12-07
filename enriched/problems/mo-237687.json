@@ -1,0 +1,37 @@
+{
+  "id": "mo-237687",
+  "title": "Dimension of curvature invariants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237687",
+  "module": "OMAStatements.S_mo_237687",
+  "file": "statements/mo-237687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT: Let $V$ be a Euclidean space and let $O(V)$ denotes its orthogonal group.\nLet $K(V)\\subset Sym^2(\\wedge^2(V))$ denote the subspace of curvature tensors, i.e. the subspace of elements satisfying the algebraic Bianchi identity\n$R_{i[jkl]}=0$. \n\nLet us denote by $D_k(n)$ the dimension of the subspace of $O(V)$-invariant tensors in $Sym^k(K(V))$ where $n=\\dim V$. It is easy to see that $D_k(n+1)\\geq D_k(n)$. Moreover\n$$D_k(2k)\\geq D_k(2k-1)+1.$$\n\nQuestion.Is it true that $D_k(n)=D_k(2k-1)+1$ for all $n\\geq 2k$?\n\nI think that for $k=1,2$ the answer to this question is positive.\n\nRemark. The motivation of this question comes from an attempt to count polynomial invariants of the Riemann curvature tensor on Riemannian manifolds. The connection is that the curvature tensor of a Riemannian manifold $M$ belongs to $K(TM)$.",
+  "lean": "theorem main :\n    ∀ k n : ℕ, 1 ≤ k → 2 * k ≤ n → D k n = D k (2 * k - 1) + 1",
+  "solution": {
+    "problem_id": "mo-237687",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215926",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:37.480046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-176852",
+  "title": "Looking for N-dimensional spheres in the configuration space of the colorful Tverberg problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/176852",
+  "module": "OMAStatements.S_mo_176852",
+  "file": "statements/mo-176852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here we use standard notation for Tverberg's theorem: Dimension $d$, number of partition blocks $r$, and $N=(r-1)(d+1)$.\n\nThe configuration space of Tverberg's theorem is the simplicial complex $K_1=(\\Delta_N)^{*r}_{\\Delta(2)}$. It has $r\\times (N+1)$ vertices which are often shown as a grid of $r$ columns, and $N+1$ rows. The symmetric group on $r$ elements acts on it by permuting its columns.\n\nOne of the key steps of Vucic & Zivaljevic (1993), Hell (2007) for proving lower bounds on the number of Tverberg partitions is their construction of a large family of subcomplexes of $K_1$ each containing a maximal face corresponding to an ordered (!) Tverberg partition. The subcomplexes are defined by choosing two points from every row of $K_1$. Joining two points from every row leads to a $N$-dimensional sphere in $K_1$.\n\nIn 2009, Blagojevic, Matschke & Ziegler used the simplicial complex $$K_2= \\Delta_{r,C_1} * \\Delta_{r,C_2} *\\cdots * \\Delta_{r,C_m}$$\nto obtain their optimal colorful Tverberg theorem. Here $K_2$ is the join of $m$ chessboard complexes $\\Delta_{r,C_i}$, and \n$\\Delta_{r,C_i}=(C_i)^{*r}_{\\Delta(2)}$ is the\nchessboard complex on $r$ columns and $|C_i|$ rows. $K_2$ is a …",
+  "lean": "theorem main :\n    (∀ {ι κ : Type} [Fintype ι] (r : ℕ) (color : ι → κ) (a : ι → Fin r),\n      smallColors color r → rainbow color a →\n      ∃ b : ι → Fin r, (∀ i, b i ≠ a i) ∧\n        ∀ f : ι → Fin r, inJoin a b f → rainbow color f) ∧\n    (∃ (x : Fin 3 → ℝ) (a : Fin 3 → Fin 2),\n      Function.Injective x ∧ smallColors (id : Fin 3 → Fin 3) 2 ∧ rainbow id a ∧\n      (∃ z, partitionPoint x a z) ∧\n      ∀ b : Fin 3 → Fin 2, (∀ i, b i ≠ a i) →\n        ∃ σ : Equiv.Perm (Fin 2), σ ∘ a ≠ a ∧ inJoin a b (σ ∘ a))",
+  "solution": {
+    "problem_id": "mo-176852",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218257",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:58.349836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:48Z"
+}

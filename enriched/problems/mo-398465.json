@@ -1,0 +1,36 @@
+{
+  "id": "mo-398465",
+  "title": "Do most manifolds have symmetries? or not?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/398465",
+  "module": "OMAStatements.S_mo_398465",
+  "file": "statements/mo-398465.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398465.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us say that a (closed, connected) manifold has a symmetry if it admits a non-trivial action by a finite group. Note that I am not asking the action to be free. So for example rotating the 2-sphere by $\\frac{2 \\pi}{n}$ generates a non-trivial action by the cylic group of order $n$.\n\nMy question now is whether the following is true. (I remember discussing this some time ago in Bonn, but my memory is fuzzy. My internet searching has failed me, and so I ask it here).\n\nStatement: Most manifolds do not admit any symmetries.\n\nQuestion: Is the above statement true?\n\nI think most naturally occurring manifolds, the ones we are familiar with and typically work with, do admit symmetries and so this would give another answer to this recent MO question: Situations where “naturally occurring” mathematical objects behave very differently from “typical” ones\n\nOf course to answer this one needs to make precise what \"most\" means. I am quite flexible on how to interpret this. Also we better restrict to connected manifolds, and maybe also to simply connected manifolds. Is anything known about this question? I am likewise curious about anything known in this sort of direction.\n\nThis question can be …",
+  "lean": "theorem main : ∀ (base : Finset Classes) (N : ℕ),\n    ∃ sample : Finset Classes, base ⊆ sample ∧ sample.Nonempty ∧\n      N * (sample.filter (fun c => ¬ Symmetric c)).card ≤ sample.card",
+  "solution": {
+    "problem_id": "mo-398465",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218274",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:53.65967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:37Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-351133",
+  "title": "Getzler's stable graphs for modular operads",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351133",
+  "module": "OMAStatements.S_mo_351133",
+  "file": "statements/mo-351133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In The semi-classical approximation for modular operads, Getzler displays a table at the bottom of page two enumerating certain stable graphs. (This is related to the MO-Q \"Stable graphs: Feynman diagrams and Deligne Mumford space.\")\n\nThe expression in parentheses in the table can be identified with OEIS A263634, the logarithmic polynomials with important applications to the operator calculus of Appell sequences, to moment-cumulant theory, to isolating indeterminates in the construction of power series compositions, and to the related algebra of symmetric polynomials/functions as an avatar (e.g.f. vs. o.g.f. rep) of the Faber polynomials for transforming the symmetric power sum polynomials into either the complete symmetric polynomials or the elementry symmetric polynomials, i.e., the Newton-Waring identities.\n\nThe partition polynomials preceding the logarithmic polynomials remain relatively mysterious to me. I would like to check if these polynomials or a reduced form of them are already in the OEIS. Does anyone have an extension to higher orders of this part of the table, or can someone present a simple method of extending it?\n\n(The table in the upper part of the page contains …",
+  "lean": "theorem main :\n    ∀ (A a₁ T : Series), constantCoeff T = 0 → advance A T = T →\n      ∀ n : ℕ, coeff n (a₁.subst T) = coeff n (a₁.subst (approximate A (n + 1)))",
+  "solution": {
+    "problem_id": "mo-351133",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218260",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:54.547627+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:06Z"
+}

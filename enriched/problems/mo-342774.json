@@ -1,0 +1,36 @@
+{
+  "id": "mo-342774",
+  "title": "Minimise $\\sum_i \\begin{Vmatrix}\\boldsymbol{x}_i \\\\ \\boldsymbol{y}_i\\end{Vmatrix}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/342774",
+  "module": "OMAStatements.S_mo_342774",
+  "file": "statements/mo-342774.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342774.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider column vectors $\\boldsymbol{z}_i$, $\\quad i=1,\\dots,n$.\n\nEach $\\boldsymbol{z}_i$ has $j$ elements and can be expressed as $\\boldsymbol{z}_i = \\begin{bmatrix} \\boldsymbol{x}_i \\\\ \\boldsymbol{y}_i \\end{bmatrix}$ where by $\\boldsymbol{x}_i$ and $\\boldsymbol{y}_i$ are the first $k$ and last $j-k$ elements respectively.\n\nGiven $\\boldsymbol{y}_1,\\boldsymbol{y}_2,\\dots,\\boldsymbol{y}_n$, find $\\boldsymbol{x}_1,\\boldsymbol{x}_2,\\dots,\\boldsymbol{x}_n$ such that $\\sum_i \\| \\boldsymbol{z}_i \\| $ is minimised and $\\sum_i \\boldsymbol{x}_i = \\boldsymbol{c}$ for some $k$-element column vector $\\boldsymbol{c}$.\n\nIn words: Minimise the sum of lengths of a set of vectors {$\\boldsymbol{z}_i$}. Each vector $\\boldsymbol{z}_i$, has some fixed elements $\\boldsymbol{y}_i$ and some variable elements $\\boldsymbol{x}_i$. Each of the variable elements has a fixed sum across the vectors expressed as $\\sum_i \\boldsymbol{x}_i = \\boldsymbol{c}$. This could also be written $\\sum_i x_{i,m} = c_m$ for each element $m$.\n\nThe solution is $\\boldsymbol{x}_i = \\boldsymbol{c} \\frac{\\| \\boldsymbol{y}_i \\|}{ \\overline{\\|\\boldsymbol{y}\\|} } \\quad $ where …",
+  "lean": "theorem main :\n    ∀ (n k l : ℕ) (y : Fin n → EuclideanSpace ℝ (Fin l)) (c : EuclideanSpace ℝ (Fin k)),\n      0 < ∑ j, ‖y j‖ →\n        (∑ i, (‖y i‖ / ∑ j, ‖y j‖) • c = c) ∧\n        ∀ x : Fin n → EuclideanSpace ℝ (Fin k), ∑ i, x i = c →\n          ∑ i, √(‖(‖y i‖ / ∑ j, ‖y j‖) • c‖ ^ 2 + ‖y i‖ ^ 2) ≤\n            ∑ i, √(‖x i‖ ^ 2 + ‖y i‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-342774",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98925",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T00:02:06.391973+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-355828",
+  "title": "Embedding 2-complexes null homotopically into 2-complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355828",
+  "module": "OMAStatements.S_mo_355828",
+  "file": "statements/mo-355828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Whitehead's conjecture states that if $L$ is an aspherical 2-complex and $K$ is a subcomplex of $L$, then $K$ is also aspherical. It is known by work of Howie and Luft that if the Whitehead conjecture is false, then there is a counterexample where $L$ is constructed as the limit of a series of nested spaces $K= K_0 \\subset K_1 \\subset K_2 \\subset \\cdots$ where the inclusion of $K_i$ in $K_{i+1}$ is nullhomotopic and each $K_i$ is not aspherical (or should I just say spherical?). \n\nI do not think about 2-complexes very often so I apologize if this is too basic, but I can't picture any examples of such inclusions of 2-complexes $A \\subset B$ where the inclusion is null homotopic and $\\pi_2(A) \\neq 0$. What are some examples of this? Ideally, I would like for $A$ and $B$ to both be finite. Any example will probably have $\\pi_2(B) \\neq 0$, since otherwise you solve Whitehead. \n\nGiven a 2-complex $A$, can we always find another 2-complex $B$ containing $A$ as a subcomplex so that $A$ is nullhomotopic in $B$? If you could, then this would yield a solution to the Whitehead conjecture, since you could just do that over and over again, and the resulting limit space would be aspherical by …",
+  "lean": "theorem main : ∃ (X : Type) (_ : TopologicalSpace X) (_ : T2Space X)\n    (_ : CWComplex (Set.univ : Set X)),\n    CWComplex.Finite (Set.univ : Set X) ∧\n    (∀ n : ℕ, 2 < n → IsEmpty (Topology.CWComplex.cell (Set.univ : Set X) n)) ∧\n    ∃ (A : CWComplex.Subcomplex (Set.univ : Set X)) (a : (A : Set X)),\n      Nontrivial (HomotopyGroup (Fin 2) (A : Set X) a) ∧\n      ContinuousMap.Nullhomotopic\n        (⟨Subtype.val, continuous_subtype_val⟩ : C((A : Set X), X))",
+  "solution": {
+    "problem_id": "mo-355828",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218281",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:53.114581+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:38Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-428369",
+  "title": "Are homotopy colimits strict?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/428369",
+  "module": "OMAStatements.S_mo_428369",
+  "file": "statements/mo-428369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say we are working with a fibrant simplicially enriched category $\\mathbf{B}$ that has all limits and all homotopy limits, and let $\\mathbf{A}$ be a full subcategory that is closed under weak equivalences (in the simplicially enriched sense).\n\n• Is it the case that a homotopy limit can be computed as the strict limit of a homotopy equivalent diagram? (In the style of model categories, where we first choose a suitable replacement diagram and then take the strict limit of that, as shown in Chapter 20 of this book in the fullest generality).\n\n• If I know that a certain diagram in $\\mathbf{A}$ has a strict limit, is it true that an objectwise homotopy equivalent diagram also has a strict limit? (Remember that $\\mathbf{B}$ has all of them by assumption, although the inclusion doesn't necessarily preserve them).\n\n• Both the above questions in a particularly explicit example, such as $\\mathcal{sSet}^{\\circ}$, i.e. the simplicial category of all Kan complexes.\n\nThis is possibly related to another question.",
+  "lean": "theorem main :\n    ∃ (P X : SSet.{0}) (a b : P ⟶ X) (collapse : X ⟶ P),\n      Nonempty (IsTerminal P) ∧ KanComplex P ∧ KanComplex X ∧\n      a ≫ collapse = 𝟙 P ∧ b ≫ collapse = 𝟙 P ∧\n      Nonempty (Homotopy (collapse ≫ a) (𝟙 X)) ∧\n      Nonempty (Homotopy (collapse ≫ b) (𝟙 X)) ∧\n      (∃ c : PullbackCone a a, c.pt = P ∧ Nonempty (IsLimit c)) ∧\n      (∀ (Y : SSet.{0}), Nonempty (Y _⦋0⦌) →\n        ∀ (f g : Y ⟶ P), f ≫ a ≠ g ≫ b)",
+  "solution": {
+    "problem_id": "mo-428369",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218212",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:55.930904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:52Z"
+}

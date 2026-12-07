@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.09888",
+  "title": "A new quality preserving polygonal mesh refinement algorithm for Virtual Element Methods",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.09888",
+  "module": "OMAStatements.S_arxiv_2112_09888",
+  "file": "statements/arxiv-2112.09888.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.09888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For finite element methods and triangular meshes, convergence of a posteriori mesh refinement algorithms and optimality properties have been widely investigated, whereas convergence and optimality are still open problems for polygonal adaptive methods. Although these properties are quite common for refinement algorithms of triangular meshes, these issues are still open problems for polygonal meshes\n\nMesh adaptivity is a useful tool for efficient solution to partial differential equations in very complex geometries. In the present paper we discuss the use of polygonal mesh refinement in order to tackle two common issues: first, adaptively refine a provided good quality polygonal mesh preserving quality, second, improve the quality of a coarse poor quality polygonal mesh during the refinement process on very complex domains. For finite element methods and triangular meshes, convergence of a posteriori mesh refinement algorithms and optimality properties have been widely investigated, whereas convergence and optimality are still open problems for polygonal adaptive methods. In this article, we propose a new refinement method for convex cells with the aim of introducing some properties useful to tackle convergence and optimality for adaptive methods. The key issues in refining convex general polygons are: a refinement dependent …",
+  "lean": "theorem main : ∀ B : ℝ, ∃ M : State, ∃ x : ℝ,\n    Relation.ReflTransGen Step starting M ∧ covered M = covered starting ∧\n    (regions M).Pairwise separated ∧ Consecutive M.topVertices 0 x ∧ B < cornerRatio x",
+  "solution": {
+    "problem_id": "arxiv-2112.09888",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215978",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:55.678483+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:27Z"
+}

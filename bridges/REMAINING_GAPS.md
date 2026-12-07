@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-07T10:15:31Z` (Cycle #386).
+Updated `2026-12-07T10:27:21Z` (Cycle #387).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -60,19 +60,19 @@ Updated `2026-12-07T10:15:31Z` (Cycle #386).
   - Open step: `oeis-a217564.R1.H1`
 - **`oeis-a071234`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a071234.R1.H2`
+- **`Erdos6.erdos_6.variants.increasing`** (1 open steps remaining; repos: covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation)
+  - Open step: `Erdos6.erdos_6.variants.increasing.R1.H1.R1.H2`
 - **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, projective-cayley-bacharach-ricci, grid-nogo-combinatorial-certificates-v2, row-sums-method-not-theorem-v2, ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
   - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
-- **`Erdos824.erdos_824.variants.pollack_pomerance`** (1 open steps remaining; repos: erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
-  - Open step: `Erdos824.erdos_824.variants.pollack_pomerance.R1.H1`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `701` steps solved in last 24h (`4243` total solved steps)
-- **`Erdos101.erdos_101`**: `225` steps solved in last 24h (`1363` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `113` steps solved in last 24h (`1063` total solved steps)
-- **`Erdos396.erdos_396`**: `90` steps solved in last 24h (`1041` total solved steps)
+- **`Erdos1052.erdos_1052`**: `700` steps solved in last 24h (`4243` total solved steps)
+- **`Erdos101.erdos_101`**: `226` steps solved in last 24h (`1363` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `111` steps solved in last 24h (`1063` total solved steps)
+- **`Erdos396.erdos_396`**: `89` steps solved in last 24h (`1041` total solved steps)
 - **`arxiv-2402.01471`**: `67` steps solved in last 24h (`73` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `45` steps solved in last 24h (`180` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `46` steps solved in last 24h (`181` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `35` steps solved in last 24h (`66` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `21` steps solved in last 24h (`63` total solved steps)
 - **`arxiv-2608.04760`**: `18` steps solved in last 24h (`62` total solved steps)

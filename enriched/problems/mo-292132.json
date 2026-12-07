@@ -1,0 +1,36 @@
+{
+  "id": "mo-292132",
+  "title": "For any finite-dimensional Hopf C*-algebra, can one make the multiplication and co-multiplication cyclically symmetric simultanously?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292132",
+  "module": "OMAStatements.S_mo_292132",
+  "file": "statements/mo-292132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any finite-dimensional *-algebra, one can choose a basis such that the coefficients tensor of the anti-linear map $(a,b)\\rightarrow (ab)^*$ becomes cyclically symmetric. (Any *-algebra is isomorphic to a direct sum of full matrix algebras which has this property for the basis given by the matrix entries.)\n\nFor finite Hopf C*-algebras (aka finite Kac algebras) it is known that the co-algebra can also be made a *-(co-)algebra (with the adjoint operation given by the product of the antipode and the adjoint operation of the algebra; on the level of the coefficient tensors the axioms for algebra and co-algebra are identical). So one can also choose a basis such that the coefficients tensor for $\\Delta \\circ S \\circ *$ becomes cyclically symmetric.\n\nNow, can one always choose a basis so that both tensors become cyclically symmetric simultanously? All Kac algebras I'm aware of (e.g. all group algebras) have this property.\n\nIf yes, I'd also be interested in the same question for finite involutive weak Hopf C*-algebras.",
+  "lean": "theorem main :\n    ∀ (H : Type) [Ring H] [HopfAlgebra ℂ H] [StarRing H] [StarModule ℂ H],\n      IsKacAlgebra H →\n        ∃ (n : ℕ) (b : Module.Basis (Fin n) ℂ H),\n          IsCyclic (mulStarConstants b) ∧\n            IsCyclic (comulAntipodeStarConstants b)",
+  "solution": {
+    "problem_id": "mo-292132",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218250",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:53.533265+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:03Z"
+}

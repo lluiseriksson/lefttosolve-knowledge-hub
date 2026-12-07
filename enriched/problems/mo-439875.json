@@ -1,0 +1,37 @@
+{
+  "id": "mo-439875",
+  "title": "Toric decomposition of multipartitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/439875",
+  "module": "OMAStatements.S_mo_439875",
+  "file": "statements/mo-439875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $k \\in \\mathbb Z_{>0}$. By a $k$-multipartition $\\lambda=(\\lambda_1,\\dots,\\lambda_k)$ of $N$, I mean that each $\\lambda_i$ is a partition of some $N_i$ and $\\sum N_i = N$.\n\nLet's call $\\lambda$ admissible if $\\lambda_i \\neq \\lambda_j$ for $i \\neq j$, and furthermore define $\\lambda$ to be toric if $\\lambda_i$ is a partition of $i$ (in particular toric implies admissible).\n\nAssociate to such $\\lambda$ the Young diagram $Y_\\lambda=\\sum Y_{\\lambda_i}$ obtained by placing all Young diagrams $Y_{\\lambda_i}$ on top of one another, and arranging the rows in correct order.\n\nAt last, we say that the pair $(\\lambda,\\tau)$ of multipartitions is admissible if $\\lambda$ is admissible, $\\tau$ is toric and each Young diagram satisfies $Y_{\\lambda_i} \\subseteq Y_{\\tau_i}$, with $Y_{\\lambda_i}$ having the same number of rows as $Y_{\\tau_i}$\n\nQuestion 1 Given an admissible pair $(\\lambda,\\tau)$, when does there exist admissible pairs $(\\lambda^{(1)},\\tau^{(1)}),\\dots, (\\lambda^{(r)},\\tau^{(r)})$ with $(\\lambda^{(i)},\\tau^{(i)}) \\neq (\\lambda^{(j)},\\tau^{(j)})$ for all $i \\neq j$ such that\n$$ \\sum_i a_i Y_{\\lambda^{(i)}} = (\\sum_i a_i) Y_{\\lambda} \\quad \\text{and} \\quad \\sum_i a_i Y_{\\tau^{(i)}} …",
+  "lean": "theorem main : ConeClassification ∧ BinaryDecomposition",
+  "solution": {
+    "problem_id": "mo-439875",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218265",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:52.660302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:56Z"
+}

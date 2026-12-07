@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a328685",
+  "title": "A328685: Row sums of A309038.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A328685",
+  "module": "OMAStatements.S_oeis_a328685",
+  "file": "statements/oeis-a328685.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a328685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Colin Barker, Oct 25 2019: G.f.: 4*x*(1 + 5*x + 17*x^2 + 27*x^3 + 46*x^4 + 52*x^5 + 54*x^6 + 28*x^7 + 29*x^8 - 7*x^9+ 5*x^10 - 17*x^11 + 4*x^12 - 6*x^13 + 12*x^14 - 14*x^15 + 8*x^16 - 4*x^17) / ((1 - x)^5*(1 + x)^3*(1 + x^2)^3). a(n) = 2*a(n-1) - a(n-2) + 3*a(n-4) - 6*a(n-5) + 3*a(n-6) - 3*a(n-8) + 6*a(n-9) - 3*a(n-10) + a(n-12) - 2*a(n-13) + a(n-14) for n > 18. · a(n) ~ 5*n^4/8. - Conjectured by Stefano Spezia, Sep 08 2021",
+  "lean": "theorem main :\n    (1-X)^5 * (1+X)^3 * (1+X^2)^3 * G =\n      4*X*(1+5*X+17*X^2+27*X^3+46*X^4+52*X^5+54*X^6+\n        28*X^7+29*X^8-7*X^9+5*X^10-17*X^11+4*X^12-\n        6*X^13+12*X^14-14*X^15+8*X^16-4*X^17) ∧\n    (∀ n : ℕ, 18 < n → a n =\n      2*a (n-1)-a (n-2)+3*a (n-4)-6*a (n-5)+3*a (n-6)-\n      3*a (n-8)+6*a (n-9)-3*a (n-10)+a (n-12)-2*a (n-13)+a (n-14)) ∧\n    Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n      (fun n : ℕ => 5*(n : ℝ)^4/8)",
+  "solution": {
+    "problem_id": "oeis-a328685",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98669",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T23:25:39.107292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:07Z"
+}

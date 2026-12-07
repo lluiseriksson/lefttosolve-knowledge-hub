@@ -1,0 +1,36 @@
+{
+  "id": "mo-119472",
+  "title": "Fibre Mixing for Dynamical Systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/119472",
+  "module": "OMAStatements.S_mo_119472",
+  "file": "statements/mo-119472.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119472.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all,\n\nI'm interested in understanding a fairly difficult theorem of Lindenstrauss Peres and Schlag. In that paper the authors prove that certain dynamical systems related to beta expansions and Bernoulli convolutions satisfy something which I call fibre mixing. I'm interested in whether this notion of fibre mixing is something which is more generally studied or understood in the ergodic theory literature.\n\nWe begin with a very simple example.\n\nLet $T:[0,1]^2\\to[0,1]^2$ be a hyperbolic toral automorphism, perhaps $T(x,y)=(x+2y,x+y)$ mod 1. T preserves two dimensional Lebesgue measure $\\lambda^2$ and is mixing, which means that for any Borel sets $A,B\\subset[0,1]^2$ we have that\n$$\n\\lim_{n\\to\\infty}\\lambda^2(A\\cap T^{-n}(B))\\to\\lambda^2(A)\\lambda^2(B).\n$$\nThis definition of mixing tells us nothing about sets of zero measure.\n\nHowever in this situation we can also pass to a lower dimensional form of mixing. Let $A_x:=\\lbrace(x',y')\\in[0,1]^2:x'=x\\rbrace$. Then for each $x\\in[0,1]$ we have have that for every Borel subset A of $A_x$,\n$$\n\\lim_{n\\to\\infty}\\lambda(A\\cap T^{-n}(B))\\to\\lambda(A)\\lambda^2(B),\n$$\nwhere $\\lambda$ is one dimensional Lebesgue measure (and, in particular, …",
+  "lean": "theorem main :\n    Measurable assemble ∧ Measurable split ∧\n    Function.LeftInverse split assemble ∧ Function.RightInverse split assemble ∧\n    ((coins ℕ).prod (coins ℕ)).map assemble = coins ℤ ∧\n    Measurable parity ∧ (coins ℤ).map parity = coins ℕ ∧\n    Function.Bijective shift ∧ MeasurePreserving shift (coins ℤ) (coins ℤ) ∧\n    (∀ ⦃A B : Set (Bits ℤ)⦄, MeasurableSet A → MeasurableSet B →\n      Tendsto (fun n : ℕ ↦ (coins ℤ).real (A ∩ (shift^[n]) ⁻¹' B)) atTop\n        (𝓝 ((coins ℤ).real A * (coins ℤ).real B))) ∧\n    (∀ y, IsProbabilityMeasure (cond y) ∧ MeasurableSet (fibre y) ∧\n      coins ℤ (fibre y) = 0 ∧ cond y (fibre y) = 1 ∧ (∀ x, cond y {x} = 0)) ∧\n    (∀ ⦃A : Set (Bits ℤ)⦄, MeasurableSet A → Measurable (fun y ↦ cond y A)) ∧\n    (∀ ⦃A : Set (Bits ℤ)⦄ ⦃C : Set (Bits ℕ)⦄, MeasurableSet A → MeasurableSet C →\n      coins ℤ (A ∩ parity ⁻¹' C) = ∫⁻ y in C, cond y A ∂(coins ℕ)) ∧\n    (∀ y ⦃A B : Set (Bits ℤ)⦄, NullMeasurableSet A (cond y) →\n      B ∈ measurableCylinders (fun _ : ℤ ↦ Bool) →\n      Tendsto (fun n : ℕ ↦ (cond y).real (A ∩ (shift^[n]) ⁻¹' B)) atTop\n        (𝓝 ((cond y).real A * (coins ℤ).real B)))",
+  "solution": {
+    "problem_id": "mo-119472",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215894",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.549872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:30Z"
+}

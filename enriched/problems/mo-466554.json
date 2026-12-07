@@ -1,0 +1,37 @@
+{
+  "id": "mo-466554",
+  "title": "On the irreducible submodules of adjoint representations $\\text{ad}^{0}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466554",
+  "module": "OMAStatements.S_mo_466554",
+  "file": "statements/mo-466554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a finite field of characteristic $p$. Let $H$ be a subgroup of $\\rm{GL}_{n}(k)$ of order prime to $p$ where $n\\geq2$. Assume that the representation $H\\hookrightarrow \\rm{GL}_{n}(k)$ is absolutely irreducible. Let $\\text{ad}=M_{n}(k)$ with the action of $H$ coming from the adjoint action of $\\rm{GL}_{n}(k)$ with the inclusion $H\\hookrightarrow \\rm{GL}_{n}(k)$. Let $\\text{ad}^{0}$ be the matrices of trace zero in $ M_{n}(k)$, and we can view $\\text{ad}^{0}$ as a $k[H]$-module. My question is the following:\n\nFor every irreducible $k[H]$-module $A\\subset \\text{ad}^{0}$, is there\nan element $x\\in A$ and a nontrivial element $g\\in H$ such that $x$ is\n$g$ invariant? (That is, the action of $H$ on $A$ is not free.)\n\nOne can show that the answer to the question is Yes when $n=2$ by checking all possible modules $ A$, cf. Lemma 4.1 in [Böckle, G., 1999. Explicit universal deformations of even Galois representations]. So, what if $n\\geq 3$?",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [Fintype k] (p n : ℕ)\n    [Fact p.Prime] [CharP k p] (hn : 2 ≤ n)\n    (H : Subgroup (Matrix (Fin n) (Fin n) k)ˣ)\n    (hcop : Nat.Coprime (Nat.card H) p)\n    (hirr : ∀ W : Submodule (AlgebraicClosure k) (Fin n → AlgebraicClosure k),\n      (∀ (g : H) (v : Fin n → AlgebraicClosure k), v ∈ W →\n        (g.val.val.map (algebraMap k (AlgebraicClosure k))).mulVec v ∈ W) →\n      W = ⊥ ∨ W = ⊤),\n    let conjH := fun (g : H) (x : Matrix (Fin n) (Fin n) k) =>\n      g.val.val * x * (g.val⁻¹).val\n    let stable := fun B : Submodule k (Matrix (Fin n) (Fin n) k) =>\n      ∀ (g : H) (x : Matrix (Fin n) (Fin n) k), x ∈ B → conjH g x ∈ B\n    ∀ A : Submodule k (Matrix (Fin n) (Fin n) k),\n      (∀ x ∈ A, Matrix.trace x = 0) → stable A → A ≠ ⊥ →\n      (∀ B : Submodule k (Matrix (Fin n) (Fin n) k),\n        B ≤ A → stable B → B = ⊥ ∨ B = A) →\n      ∃ x ∈ A, x ≠ 0 ∧ ∃ g : H, g ≠ 1 ∧ conjH g x = x",
+  "solution": {
+    "problem_id": "mo-466554",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218198",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:52.955319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:54Z"
+}

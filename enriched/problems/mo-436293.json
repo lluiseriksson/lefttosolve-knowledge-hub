@@ -1,0 +1,37 @@
+{
+  "id": "mo-436293",
+  "title": "Jucys-Murphy elements and permutation modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436293",
+  "module": "OMAStatements.S_mo_436293",
+  "file": "statements/mo-436293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "So I just learn about Jucys-Murphy elements. They are elements of $\\mathbb{C}[\\mathfrak{S}_n]$, the group algebra of the symmetric group, defined as:\n\n$$\nX_i = \\displaystyle \\sum_{k=1}^{i-1} (k,i)\n$$\n\nfor $1\\leq i \\leq n$. Using them, we can construct the irreducible representations $S^{\\lambda}$ of $\\mathfrak{S}_n$. This approach is due to Vershik and Okounkov. They construct a basis of $\\mathbb{C}[\\mathfrak{S}_n]$ consisting of eigenvectors for the $X_i$’s, with eigenvalues allowing us to distinguish the different irreducible representations. This way, the branching rule is natural, and standard tableaux a corollary of the branching rule; it is the “opposite” point of view compared to the classical construction of Specht modules (as in Fulton’s book). Note that both approaches give that the dimension of $S^{\\lambda}$ is $|\\text{SYT}(\\lambda)|$, where $\\text{SYT}(\\lambda)$ is the set of standard tableaux of shape $\\lambda$.\n\nAs far as I understand (their paper is hard to read, at least for me), every representation of $\\mathfrak{S}_n$ has a (unique up to scaling?) basis consisting of eigenvectors for all $X_i$’s.\n\nMy question is about how we can use them for permutation modules. …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) [FiniteDimensional ℂ V] (ρ : Action n V),\n      DirectSum.IsInternal (Joint ρ)) ∧\n    (∀ (n : ℕ) (ρ : Action n V) (σ : Action n W) (f : V →ₗ[ℂ] W),\n      (∀ g v, f (ρ g v) = σ g (f v)) →\n      ∀ (χ : Fin n → ℂ) (v : V), v ∈ Joint ρ χ → f v ∈ Joint σ χ)",
+  "solution": {
+    "problem_id": "mo-436293",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218261",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:52.275078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-219217",
+  "title": "Order of reduction of infinite order rational point on an Elliptic Curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/219217",
+  "module": "OMAStatements.S_mo_219217",
+  "file": "statements/mo-219217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E/$ℚ be an elliptic curve and $P$ ∈ $E($ℚ$)$ a rational point of infinite order. Does the reduction of $P$ mod $p$ generate a maximal cyclic subgroup of $E(\\mathbb{F}$$p$$)$ for almost all primes $p$?",
+  "lean": "theorem main :\n    ∀ W : WeierstrassCurve ℤ, (rationalModel W).Δ ≠ 0 →\n      ∀ P : (rationalModel W).toAffine.Point, addOrderOf P = 0 →\n        ∃ N : ℕ, ∀ p : ℕ, N < p → ∀ [Fact p.Prime], ReductionAt W P p",
+  "solution": {
+    "problem_id": "mo-219217",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104678",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-07T06:04:38.958461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:32Z"
+}

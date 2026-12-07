@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a001250",
+  "title": "A001250: Number of alternating permutations of order n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A001250",
+  "module": "OMAStatements.S_oeis_a001250",
+  "file": "statements/oeis-a001250.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a001250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "G.f.: conjecture: 2*T(0)/(1-x) -1, where T(k) = 1 - x^2*(k+1)*(k+2)/(x^2*(k+1)*(k+2) - 2*(1-x*(k+1))*(1-x*(k+2))/Q(k+1) ); (continued fraction).",
+  "lean": "theorem main :\n    ¬ ∃ (T Q : ℕ → Series),\n      (∀ k, (T k - 1) * denominator Q k = -(numerator k * Q (k + 1))) ∧\n      (generating + 1) * (1 - X) = 2 * T 0",
+  "solution": {
+    "problem_id": "oeis-a001250",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218262",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T10:15:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:46Z"
+}

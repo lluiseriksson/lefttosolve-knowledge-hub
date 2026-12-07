@@ -1,0 +1,80 @@
+{
+  "id": "Erdos6.erdos_6.variants.increasing",
+  "title": "Erdős Problem 6 — increasing",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 62,
+  "points": 35,
+  "ref": "https://www.erdosproblems.com/6",
+  "module": "FormalConjectures.ErdosProblems.«6»",
+  "file": "FormalConjectures/ErdosProblems/6.lean",
+  "line": 51,
+  "proofFile": "proofs/Erdos6.erdos_6.variants.increasing.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For all $m$, there are infinitely many $n$ such that $d_n < d_{n+1} < \\dots < d_{n+m}$,\nwhere $d$ denotes the prime gap function.\n\nProved by Banks, Freiberg, and Turnage-Butterbaugh [BFT15] with an application of the\nMaynard-Tao machinery concerning bounded gaps between primes [Ma15]",
+  "lean": "theorem erdos_6.variants.increasing (m : ℕ) :\n    {n | ∀ i ∈ Finset.range m, primeGap (n + i) < primeGap (n + i + 1)}.Infinite",
+  "solution": {
+    "problem_id": "Erdos6.erdos_6.variants.increasing",
+    "handle": "Need17Bread",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5589#closed",
+    "points": 2,
+    "contributors": [
+      "faddat",
+      "mattdorman"
+    ],
+    "created_at": "2026-12-07T07:39:54.265381+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos6.erdos_6.variants.increasing.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ A : ℝ, 0<A →\n  (fun x : ℝ => (∑ n ∈ range (⌊x⌋₊+1), (Λ n : ℝ))-x)\n    =o[atTop] fun x : ℝ => x/(log x)^A\n\n/-- Averaged von Mangoldt sums over primitive characters of conductor at least three. -/"
+    },
+    {
+      "id": "Erdos6.erdos_6.variants.increasing.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ A : ℝ, 0<A → ∃ B C : ℝ, A+3≤B ∧ 0<C ∧ ∀ᶠ x : ℝ in atTop,\n  (∑ k ∈ Ico 2 ⌊sqrt x/(log x)^B⌋₊, (1/(Nat.totient (k+1):ℝ)) *\n    ∑ χ ∈ univ.filter (fun χ : DirichletCharacter ℂ (k+1) => χ.IsPrimitive),\n      ‖∑ n ∈ range (⌊x⌋₊+1), χ (n : ZMod"
+    },
+    {
+      "id": "Erdos6.erdos_6.variants.increasing.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ x : ℝ, 3≤x → ∀ Q : ℕ, 1≤Q → (Q:ℝ)≤x →\n  ∀ a : ℕ→ℕ, (∀ q, Nat.Coprime (a q) q) →\n  (∑ q ∈ Icc 1 Q, |∑ p ∈ (range (⌊x⌋₊+1)).filter (fun p => p.Prime ∧ p%q=a q%q),\n    log p - x/(Nat.totient q:ℝ)|) ≤\n    2*Q*sqrt x*log x + 12*log x*(|(∑ n ∈ "
+    },
+    {
+      "id": "Erdos6.erdos_6.variants.increasing.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ A : ℝ, 0 < A → ∃ B C : ℝ, ∀ x : ℝ, 2 ≤ x → ∀ a : ℕ → ℕ, (∀ q, Nat.Coprime (a q) q) →\n    ∑ q ∈ Finset.Icc 1 ⌊Real.sqrt x / Real.log x ^ B⌋₊,\n      |∑ p ∈ (Finset.range (⌊x⌋₊ + 1)).filter (fun p => p.Prime ∧ p % q = a q % q),\n          Rea"
+    },
+    {
+      "id": "Erdos6.erdos_6.variants.increasing.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ A : ℝ, 0 < A → ∃ B C : ℝ, ∀ x : ℝ, 2 ≤ x → ∀ a : ℕ → ℕ, (∀ q, Nat.Coprime (a q) q) →\n    ∑ q ∈ Finset.Icc 1 ⌊Real.sqrt x / Real.log x ^ B⌋₊,\n      |∑ p ∈ (Finset.range (⌊x⌋₊ + 1)).filter (fun p => p.Prime ∧ p % q = a q % q),\n          Re"
+    }
+  ],
+  "enriched_utc": "2026-12-07T10:26:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-157396",
+  "title": "tensorial product with Lp",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/157396",
+  "module": "OMAStatements.S_mo_157396",
+  "file": "statements/mo-157396.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider E a finite-dimensional normed space on $\\mathbb{R}$ and a real number $p\\geq 1$.\nIs it true that the projective tensorial product $E \\widehat{\\otimes}_\\pi L^p(\\mathbb{R},\\mathbb{R})$ is isometric to $L^p(\\mathbb{R},E)$.\n\nThanks",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (p : ℝ) (hp : 1 ≤ p),\n      letI : Fact (1 ≤ ENNReal.ofReal p) := ⟨ENNReal.one_le_ofReal.mpr hp⟩\n      Nonempty (ProjectiveTensor E (Lp ℝ (ENNReal.ofReal p) (volume : Measure ℝ))\n        ≃ᵢ Lp E (ENNReal.ofReal p) (volume : Measure ℝ))",
+  "solution": {
+    "problem_id": "mo-157396",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104116",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T05:34:16.205313+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:13Z"
+}

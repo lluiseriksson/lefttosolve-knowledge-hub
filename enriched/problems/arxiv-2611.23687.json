@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.23687",
+  "title": "Extremal Projectors and the Virasoro Algebra",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2611.23687",
+  "module": "OMAStatements.S_arxiv_2611_23687",
+  "file": "statements/arxiv-2611.23687.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.23687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, we formulate a conjecture for the denominators of the truncated extremal projector of the Virasoro algebra.\n\nExtremal projectors are universal operators projecting onto the highest weight space in a representation. Their existence and uniqueness (as formal series) are known for a broad range of Lie superalgebras and quantum groups. We consider a class of Lie superalgebras that contains reductive finite-dimensional Lie algebras as well as the Virasoro algebra. We prove the existence and uniqueness of an extremal projector for this class. The existence proof is given in terms of a recursive algorithm which can be used to compute the coefficients. To illustrate the method, we compute the terms for the Virasoro extremal projector up to order 6. Furthermore, we formulate a conjecture for the denominators of the truncated extremal projector of the Virasoro algebra. We provide symbolic computational evidence up to order 6 and prove a weaker version of the conjecture.",
+  "lean": "theorem main : ∀ {A : Type*} [Ring A] [Nontrivial A] [Algebra CentralField A]\n    (coeff : Coeff →ₐ[CentralField] A) (Lneg : ℕ → A)\n    (bracket : ∀ m : ℕ, coeff RatFunc.X * Lneg m - Lneg m * coeff RatFunc.X =\n      algebraMap CentralField A (m : CentralField) * Lneg m)\n    (n : ℕ) (parts : List ℕ) (_hpos : ∀ m ∈ parts, 0 < m)\n    (_hsorted : parts.Pairwise (· ≤ ·)) (_hweight : parts.sum = n) (f : Coeff),\n    (parts.reverse.map Lneg).prod * coeff f =\n      coeff (shiftCoeff (-(n : CentralField)) f) * (parts.reverse.map Lneg).prod",
+  "solution": {
+    "problem_id": "arxiv-2611.23687",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207364",
+    "points": 40,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:25.957047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:26:19Z"
+}
