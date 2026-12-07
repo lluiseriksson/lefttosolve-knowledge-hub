@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-06T18:16Z`  
+**Updated (UTC):** `2026-12-07T05:57Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -97,6 +97,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **16 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive cycle-degree doubling `cycle_degree_hits_eq_two_mul`, universal even parity `decompHits_always_even`, refutation of uncut $K_{2k}$ `even_complete_not_cycle_decomposable`, exact BHP reduction budget `bhp_even_product_budget_eq`, kernel `decide` certifications for all `2+5+20` partitions of $K_5, K_6-I, K_7$, Walecki $K_9/K_{11}$, cyclic $\mathrm{STS}(13)$, and `LTS` BHP circulants $G_{16}(w=5)=\{1,2,3,4,6\}$ and $G_{16}(w=6)=\{1,2,3,4,5,7\}$).
     - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_alspach.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`69` complete partitions $K_5..K_8-I$, Walecki $K_3..K_{15}$ & $K_4-I..K_{14}-I$, $n=14$ collapse $77<84$ for $w=6$, $3x+4y+5z=5n$ guarded $(25,0,0)/(25,0,1)$ audit, matching isomorphism $I\leftrightarrow J$).
     - Tests: **62/62** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`).
+19. **`https://github.com/lluiseriksson/erdos-723-projective-plane-kernels`** (`Erdos723.erdos_723.variants.leq_11`)
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **39 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive Bruck subplane slack `(n-m)(n-m^2)` & Baer equality `baer_subplane_tightness`, universal doubly-even $\mathbb{F}_2$ extension `self_orthogonal_doubly_even_fold` for $n \equiv 2 \pmod 4$, uniform $p$-adic infinite descent `bruck_ryser_2p_aux` for $n \in \{6,14,22\}$ vs $n \equiv 0,3 \pmod 4$ solvability `brc_mod03_norm_always_solvable`, exact order-$10$ weight-$19$ conservation $n_5+3n_7+6n_9+10n_{11}=6$ & unique $\{1,3,5\}$ profile $(68,37,6)$, all $8$ Singer difference sets $q \le 11$, $[8,4,4]$ Fano code, and active `LTS` 19-point 6-slot hypergraph `[[3,6,8],[4,5,8]]`).
+    - Exact-$\mathbb{Z}/\mathbb{Q}/\mathbb{F}_q/\mathbb{F}_2$ (`verify_erdos723.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (Three-Regime rank law $q \le 9$, all $4$ order-$9$ planes `PG(2,9)`, Hall $H_9$, Dual Hall $H_9^\top$, Hughes $\mathrm{Hu}_9$ separated via $\mathrm{rank}_{\mathbb{F}_3}$ $37$ vs $41$, Desargues violations $0$ vs $250,279,253$, & quadrangle closures, Gleason $[112,56]$ $A_{20}=355{,}740+495A_{12}+12A_{16}$).
+    - Tests: **60/60** `pytest` checks on OVH; **3** 300-DPI inspected figures; **4-page** `pdflatex` PDF (`0 Overfull \hbox`, `0 Warnings`).
 
 ---
 
