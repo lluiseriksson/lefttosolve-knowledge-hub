@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.09015",
+  "title": "Flagged LLT polynomials, nonsymmetric plethysm, and nonsymmetric Macdonald polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.09015",
+  "module": "OMAStatements.S_arxiv_2506_09015",
+  "file": "statements/arxiv-2506.09015.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.09015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show that these admit both an algebraic and a combinatorial description, that they Weyl symmetrize to the usual symmetric LLT polynomials, and we conjecture that they expand positively in terms of Demazure atoms.\n\nThe plethystic transformation $f[X] \\mapsto f[X/(1-t)]$ and LLT polynomials are central to the theory of symmetric Macdonald polynomials. In this work, we introduce and study nonsymmetric flagged LLT polynomials. We show that these admit both an algebraic and a combinatorial description, that they Weyl symmetrize to the usual symmetric LLT polynomials, and we conjecture that they expand positively in terms of Demazure atoms. Additionally, we construct a nonsymmetric plethysm operator $Π_{t,x}$ on $\\mathfrak{K}[x_1,\\ldots,x_n]$, which serves as an analogue of $f[X] \\mapsto f[X/(1-t)]$. We prove that $Π_{t,x}$ remarkably maps flagged LLT polynomials defined over a signed alphabet to ones over an unsigned alphabet. Our main application of this theory is to formulate a nonsymmetric version of Macdonald positivity, similar in spirit to conjectures of Knop and Lapointe, but with several new features. To do this, we recast the Haglund-Haiman-Loehr formula for nonsymmetric Macdonald polynomials $\\mathcal{E}_{μ}(x;q,t)$ as a positive sum of signed flagged LLT polynomials. Then, after applying a suitable stable limit of …",
+  "lean": "theorem main : ∀ (ν : List SkewDiagram), IsAtomPositive (flaggedLLT ν)",
+  "solution": {
+    "problem_id": "arxiv-2506.09015",
+    "handle": "ChimdinduDenalexOrakwue",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215251",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T06:34:27.269377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:22Z"
+}

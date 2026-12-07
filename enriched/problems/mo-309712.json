@@ -1,0 +1,37 @@
+{
+  "id": "mo-309712",
+  "title": "Valuation with values in a semiring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309712",
+  "module": "OMAStatements.S_mo_309712",
+  "file": "statements/mo-309712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The notion of \"valuation\" on a ring $R$ is peculiar in that as typically presented, it is really two notions, neither of which subsumes the other.\n\n• A valuation can be a homomorphism $v: (R,\\times) \\to \\Gamma \\cup \\{0\\}$ where $\\Gamma$ is an ordered abelian group, which preserves and reflects 0 and satisfies the ultratriangle inequality $v(a+b) \\leq max(v(a),v(b))$ with equality when $a\\neq b$.\n\n• A valuation can be a homomorphism $(R,\\times) \\to \\mathbb [0,\\infty)$ which preserves and reflects 0 and satisfies the triangle inequality $v(a+b) \\leq v(a)+v(b)$.\n\nFor example large function fields tend to fall under (1) but not (2) while $\\mathbb R$ with its usual norm falls under (2) but not (1).\n\nThe justification for having a bifurcative definition like this seems to simply be that in an arbitrary ordered abelian group, one doesn't have an additional operation available to formulate the triangle inequality.\n\nBut it seems to me that there is a natural common generalization of these two definitions:\n\nDefinition: Let $R$ be a ring and $\\Gamma$ an ordered semiring. A valuation $v: R \\to \\Gamma$ is a multiplicative homomorphism preserving and reflecting 0 satisfying the triangle …",
+  "lean": "theorem main : (∀ (R : Type u) [Ring R] (v : R → NNReal), IsSemival v ↔ ∃ a : AbsoluteValue R NNReal, a 1 = 1 ∧ ∀ x, a x = v x) ∧\n (∀ (G : Type w) [LinearOrderedCommGroupWithZero G], ∃ s : CommSemiring G, (∀ x y : G, s.add x y = max x y) ∧ (∀ x y : G, s.mul x y = x*y) ∧ s.zero = (0:G) ∧ s.one = (1:G) ∧ @IsOrderedRing G s.toSemiring _ ∧\n ∀ (R : Type u) [Ring R] (v : R → G), (@IsSemival R G _ s _ v ↔ ∃ a : Valuation R G, (∀ x, a x = v x) ∧ ∀ x, a x = 0 ↔ x = 0) ∧ (@IsSemival R G _ s _ v → ∀ x y, v x ≠ v y → v (x+y) = max (v x) (v y)))",
+  "solution": {
+    "problem_id": "mo-309712",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215266",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:34:25.202091+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:24Z"
+}

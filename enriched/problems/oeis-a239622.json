@@ -1,0 +1,55 @@
+{
+  "id": "oeis-a239622",
+  "title": "A239622: Conjecturally, the irregular triangle of numbers k such that prime(n)^2 is the largest squared prime divisor of binomial(2k,k).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A239622",
+  "module": "OMAStatements.S_oeis_a239622",
+  "file": "statements/oeis-a239622.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a239622.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Row 0 lists the numbers k such that binomial(2k,k) is squarefree. Sequence A110494 lists the first term of each row; A239623 lists the conjectured last term; A239624 lists the conjectured length of each row.",
+  "lean": "theorem main : ∀ n : ℕ, {k : ℕ | InRow n k}.Finite",
+  "solution": {
+    "problem_id": "oeis-a239622",
+    "handle": "grigiq",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178717#reductions/oeis-a239622.R1.lean#closed",
+    "points": 2,
+    "contributors": [
+      "58trgrgy2s-oss"
+    ],
+    "created_at": "2026-12-07T06:30:20.187952+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a239622.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 2 ^ 1617 ≤ n →\n  ∃ p : ℕ, p.Prime ∧ n < p ^ 2 ∧ p ^ 2 ∣ n.centralBinom"
+    },
+    {
+      "id": "oeis-a239622.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 2082 ≤ n → n < 2 ^ 1617 →\n  ∃ p : ℕ, p.Prime ∧ n ≤ 5 * p ^ 2 ∧ p ^ 2 ∣ n.centralBinom"
+    }
+  ],
+  "enriched_utc": "2026-12-07T06:43:03Z"
+}

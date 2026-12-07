@@ -1,0 +1,36 @@
+{
+  "id": "mo-406718",
+  "title": "Ind-etale vs weakly etale",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/406718",
+  "module": "OMAStatements.S_mo_406718",
+  "file": "statements/mo-406718.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this article Bhatt and Scholze consider ind-etale and weakly etale maps of affine schemes. We have two (easy) statements, proven in Prop.2.3.3(1) and (5):\n\n-- any ind-etale map is weakly etale,\n\n-- weakly etale maps satisfy fpqc-descent.\n\nMoreover, it is stated (right after the proof of Prop.2.3.3) that the second claim fails for ind-etale maps. Do someone know\n\n• An example of a weakly etale map (of affine schemes), which is not ind-etale, resp.\n\n• An example of an ind-etale map (of affine schemes), which violates fpqc-descent?\n\nNote that such examples must be of non-finite presentation, as weakly etale + of finite presentation is equivalent to etale, and etale is fpqc-local on the target.",
+  "lean": "theorem main :\n    (∃ (A B : Type) (_ : CommRing A) (_ : CommRing B) (_ : Algebra A B),\n      Algebra.WeaklyEtale A B ∧ ¬ IndEtale (CommRingCat.ofHom (algebraMap A B))) ∧\n    (∃ (A B A' : Type) (_ : CommRing A) (_ : CommRing B) (_ : CommRing A')\n      (_ : Algebra A B) (_ : Algebra A A'),\n      Module.FaithfullyFlat A A' ∧ Algebra.WeaklyEtale A B ∧\n        ¬ IndEtale (CommRingCat.ofHom (algebraMap A B)) ∧\n        IndEtale (CommRingCat.ofHom (algebraMap A' (A' ⊗[A] B))))",
+  "solution": {
+    "problem_id": "mo-406718",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215414",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:38:31.406038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:35Z"
+}

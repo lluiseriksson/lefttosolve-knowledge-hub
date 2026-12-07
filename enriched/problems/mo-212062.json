@@ -1,0 +1,36 @@
+{
+  "id": "mo-212062",
+  "title": "Increasing integral sequence of intermediate growth which is periodic modulo almost all primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/212062",
+  "module": "OMAStatements.S_mo_212062",
+  "file": "statements/mo-212062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Many integral sequences are periodic modulo (almost) all primes.\nHowever all examples I know are either evaluations of suitable polynomials on consecutive integers (trivial examples) or grow at least exponentially fast.\n\nIs there an interesting example with subexpontial growth (ie. the $n$-th term\nis eventually smaller than $(1+\\epsilon)^n$ for every strictly positive $\\epsilon$)?\n\nIn some sense, the interesting question is perhaps: Can an integral sequence\nof intermediary growth have \"natural\" (nice and elementary in some sense) arithmetic properties?\n\nI used \"natural arithmetic properties\" in order to exclude for example the partition function.\nIt has intermediary growth and it has definitively interesting arithmetic properties, but nobody would call them elementary, I think. (Except perhaps reincarnations of Ramanujan.)\n\nAdded: Observe that some \"strong\" condition is needed in order to exclude sequences of intermediate growth. $1,2!,2!,3!,3!,3!,\\dots,4!,4!,\\dots$ with suitably repeated terms can have intermediate growth and has only finitely many non-zero terms modulo every prime-number.",
+  "lean": "theorem main :\n    ∃ a : ℕ → ℕ, StrictMono a ∧\n      (∀ k : ℕ, ∀ᶠ n : ℕ in atTop, n ^ k < a n) ∧\n      (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, (a n : ℝ) < (1 + ε) ^ n) ∧\n      ∃ bound : ℕ, ∀ p : ℕ, bound ≤ p → p.Prime →\n        ∃ t : ℕ, 0 < t ∧ ∀ n : ℕ, a (n + t) ≡ a n [MOD p]",
+  "solution": {
+    "problem_id": "mo-212062",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215094",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:21:30.602551+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:10Z"
+}

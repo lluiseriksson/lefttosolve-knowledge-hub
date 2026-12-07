@@ -1,0 +1,37 @@
+{
+  "id": "mo-512617",
+  "title": "Are adjacent subset-sum neighbors disjoint as often as expected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/512617",
+  "module": "OMAStatements.S_mo_512617",
+  "file": "statements/mo-512617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,\\dots,x_k$ be i.i.d. random variables, say uniform on $[0,1]$. For a subset $S\\subseteq\\{1,\\dots,k\\}$, write\n\n$$ X(S)=\\sum_{i\\in S}x_i.$$\n\nFix $j$, and order the $\\binom{k}{j}$ values $X(S)$, $|S|=j$, increasingly. Since the distribution is continuous, there are almost surely no ties.\n\nCall two $j$-sets $S,T$ an adjacent disjoint pair if\n\n$$ S\\cap T=\\varnothing $$\n\nand $X(S),X(T)$ are consecutive in this ordered list of all $j$-subset sums. Let $N(k,j)$ be the number of adjacent disjoint pairs.\n\nA natural null model would be to regard the order of the $\\binom{k}{j}$ subsets as uniformly random. There are\n\n$$ \\frac12\\binom{k}{j}\\binom{k-j}{j} $$\n\nunordered disjoint pairs of $j$-sets, and in a uniformly random ordering of $M=\\binom{k}{j}$ objects, a fixed unordered pair is adjacent with probability exactly $2/M$. Thus the random-ordering heuristic predicts\n\n$$ \\mathbb E N(k,j)=\\binom{k-j}{j}, $$\n\nwith equality under the null model.\n\nCan one prove even the lower bound?\n\n$$ \\mathbb E N(k,j) \\gg \\binom{k-j}{j} $$\n\nin the proportional regime $j=\\lfloor\\beta k\\rfloor$, uniformly for $\\beta$ in some open interval around\n\n$$ \\beta_\\star=\\frac{5-\\sqrt5}{10}=0.27639\\ldots ? …",
+  "lean": "theorem main :\n    ∃ c epsilon : ℝ, 0 < c ∧ 0 < epsilon ∧\n      ∃ K : ℕ, ∀ k : ℕ, K ≤ k →\n        ∀ beta : ℝ, |beta - betaStar| < epsilon →\n          let j := ⌊beta * (k : ℝ)⌋₊\n          c * ((k - j).choose j : ℝ) ≤ expectedCount k j",
+  "solution": {
+    "problem_id": "mo-512617",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25205#proofs/mo-512617.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:39:26.94861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:15Z"
+}

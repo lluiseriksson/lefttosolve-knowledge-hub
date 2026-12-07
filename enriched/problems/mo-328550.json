@@ -1,0 +1,36 @@
+{
+  "id": "mo-328550",
+  "title": "Convergence rate of the smallest eigenvalue of an integral of a multivariate squared Brownian Motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328550",
+  "module": "OMAStatements.S_mo_328550",
+  "file": "statements/mo-328550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in deriving the convergence rate of the smallest eigenvalue of a sequence of random matrices with diverging dimension. More precisely, let $W_n(r)$ represent an $n$-dimensional standard brownian motion at time $r$, and define $\\lambda_1(A)$ as the minimum eigenvalue of A. Then, I would like to know how fast does $\\lambda_1\\left(\\int_0^1 W_n(r)W_n^\\prime(r)dr\\right)$ converge to zero in probability, as $n \\to \\infty$.\n\nFirst of all, the reason that I believe that the minimum eigenvalue converges to zero in probability is given by the following argument, which was kindly explained to me by fellow MathOverflow user Nate Eldredge. Let $E = \\lbrace e_1,\\ldots,e_n\\rbrace$ represent the collection of basis vectors spanning $\\mathbb{R}^n$. Then, for any $\\epsilon > 0$,\n\n$\\mathbb{P}\\left(\\lambda_1\\left(\\int_0^1 W_n(r)W_n^\\prime(r)dr\\right) > \\epsilon \\right) = \\mathbb{P}\\left(\\underset{x \\in \\mathbb{R}^n\\setminus \\lbrace 0 \\rbrace}{\\inf}\\frac{x^\\prime\\left(\\int_0^1 W_n(r)W_n^\\prime(r)dr\\right)x}{x^\\prime x} > \\epsilon \\right) \\leq \\mathbb{P}\\left(\\underset{x \\in E}{\\inf} x^\\prime\\left(\\int_0^1 W_n(r)W_n^\\prime(r)dr\\right)x > \\epsilon \\right) = \\mathbb{P}\\left(\\underset{1 …",
+  "lean": "theorem main :\n    ∃ a : ℝ, 0 < a ∧\n      ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n        (W : ℕ → ℝ≥0 → Ω → ℝ),\n        (∀ i, IsBrownianReal (W i) P) →\n        iIndepFun (fun i ω t => W i t ω) P →\n        ∀ ε : ℝ, 0 < ε →\n          Tendsto (fun n : ℕ =>\n            (P {ω | ε < ((n + 1 : ℕ) : ℝ) ^ a * leastGramEigenvalue n W ω}).toReal)\n            atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-328550",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215325",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:38:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:21Z"
+}

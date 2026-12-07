@@ -1,0 +1,37 @@
+{
+  "id": "mo-402670",
+  "title": "Enumerating multi-core binary partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402670",
+  "module": "OMAStatements.S_mo_402670",
+  "file": "statements/mo-402670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An integer partition $\\lambda$ of $n$ is called a binary partition provided that its parts are powers of $2$ (dyadic). Example: Let $n=3$. The binary partitions are $\\lambda=(2,1)$ and $\\lambda=(1,1)$ but not $\\lambda=(3)$. If $b(n)$ counts the number of binary partitions of $n$, then\n$$\\sum_{n\\geq0}b(n)x^n=\\prod_{k=0}^{\\infty}\\frac1{1-x^{2^k}}.$$\n\nGiven such a partition $\\lambda$, let $Y_{\\lambda}$ be its corresponding Young diagram. If $\\square$ is a cell in $Y_{\\lambda}$, construct its hook-lengths $h_{\\square}$ in the usual manner. Example: the multi-set of hooks of $\\lambda=(2,1)$ is $\\{h_{\\square}: \\square\\in Y_{\\lambda}\\}=\\{3,1,1\\}$.\n\nA partition $\\lambda$ is called an $(s,t)$-core if both $s$ and $t$ are absent from the hook-lengths in $Y_{\\lambda}$. There has been a flurry of activity regarding this notion.\n\nRecall 1. The number of $(s,s+1)$-core (unrestricted) partitions is the Catalan number $\\frac1{s+1}\\binom{2s}s$.\n\nRecall 2. The number of $(s,s+1)$-core partitions with distinct parts is the Fibonacci number $F_{s+1}$.\n\nI like to ask:\n\nQUESTION. What is the total number $f_{s,s+1}$ of $(s,s+1)$-core binary partitions?\n\nExample. The first few values I can compute: …",
+  "lean": "theorem main : (∀ s : ℕ, 1 ≤ s → {P : Multiset ℕ | IsBinaryCore s P}.ncard = total s) ∧\n    total 13 = 1233",
+  "solution": {
+    "problem_id": "mo-402670",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215173",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:30:17.498943+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:30Z"
+}

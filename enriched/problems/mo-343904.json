@@ -1,0 +1,36 @@
+{
+  "id": "mo-343904",
+  "title": "Does $\\pi_0$ commute with (homotopy) limits?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343904",
+  "module": "OMAStatements.S_mo_343904",
+  "file": "statements/mo-343904.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider in the category sSet of simplicial sets, let $X$ be a $J$-indexed diagram in sSet ($J$ a small category), and for each $j\\in J$, $X_j$ is a Kan complex, then do we have\n\n $\\pi_0({\\rm holim}_{j\\in J} X_j)\\xrightarrow{\\cong}{\\rm lim}_{j\\in J} \\pi_0(X_j)$?\n\nI can show this for $J$ being the poset $\\mathbb{N}^{\\rm op}$ as one can replace the diagram in such a way that all the maps in the (replaced) diagram are fibration, due to its simple shape.\n\nIs it true in general?\n\n(For a Kan complex $K$, $\\pi_0K$ is the (reflexive) coequalizer of the two faces $K_1\\to K_0$. Reflexive coequalizers in Set commute with finite products.)",
+  "lean": "theorem main :\n    ∀ (J : Type) [SmallCategory J] (X : J ⥤ SSet.{0}),\n      (∀ (j : J), SSet.KanComplex (X.obj j)) →\n      Function.Bijective (holimPiZeroComparison X)",
+  "solution": {
+    "problem_id": "mo-343904",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25177#proofs/mo-343904.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:39:25.126045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:31Z"
+}

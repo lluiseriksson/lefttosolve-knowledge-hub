@@ -1,0 +1,36 @@
+{
+  "id": "mo-461633",
+  "title": "Are fibrations of small categories fibrations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461633",
+  "module": "OMAStatements.S_mo_461633",
+  "file": "statements/mo-461633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The isofibrations are the fibrations of the canonical model structure of the category of small categories. If I call fibration of small categories the same notion by removing the word isomorphism, i.e. a functor $p:E\\to B$ such that every map $p(e)\\to b$ can be written as $p(\\psi):p(e)\\to p(e')$, is this class of maps the class of fibrations of a fibration category or a model category on small categories ?",
+  "lean": "theorem main : ∃ M : ModelCategory Cat.{u, u},\n    ∀ {E B : Cat.{u, u}} (p : E ⟶ B),\n      M.categoryWithFibrations.fibrations p ↔ LiftsOutgoing p",
+  "solution": {
+    "problem_id": "mo-461633",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215154",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:34:29.665153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:40Z"
+}

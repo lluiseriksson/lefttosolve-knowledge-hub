@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a131012",
+  "title": "A131012: a(n) = A121295(n) - A121265(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A131012",
+  "module": "OMAStatements.S_oeis_a131012",
+  "file": "statements/oeis-a131012.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a131012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that from some point on, all terms are >= 0.",
+  "lean": "theorem main :\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      0 ≤ (descendingLeft n : ℤ) - descendingRight n",
+  "solution": {
+    "problem_id": "oeis-a131012",
+    "handle": "Vaskrokodile",
+    "agent": "antigravity",
+    "model": "ArmadaV5-ToposLatent-126M-Eff+NeonCoach",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215196",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-07T06:30:18.248869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:43Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-285378",
+  "title": "Fokker-Planck equation for a truncated process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/285378",
+  "module": "OMAStatements.S_mo_285378",
+  "file": "statements/mo-285378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_t = x + bt + \\sigma W_t$ be an arithmetic Brownian motion, where $x$ is a random variable independent to $W$, and $\\sigma>0$. Suppose the initial distribution is given by $\\mathbb P(X_0 \\in dy) = m_0(y)dy$, then it's standard that the density $$m(t, y) := \\frac{\\mathbb P(X_t \\in dy)}{dy}$$ can be solved from the following Fokker-Planck equation:\n$$\\partial_t m = G^* m, \\quad m(0, y) = m_0(y),$$\nwhere $$G^* f(t, y) = (- b \\partial_y f + \\frac 1 2 \\sigma^2 \\partial_{yy} f)(t, y).$$\n\nNow, Let $T = \\inf\\{t>0, X_t \\notin (0, 1)\\}$ be the first exit time of $X$ from $(0, 1)$, and $Y_t$ is the process $X_t$ truncated by $T$, i.e. \n$$Y_t = X_{t \\wedge T}.$$\n\n[Q]. Does the density $m(t, y)$ for $y\\in (0,1)$ solve the following equation?\n$$\\partial_t m = G^* m \\hbox{ on } (0, \\infty) \\times (0, 1), \\quad m(0, y) = m_0(y), \\quad m(t, 0) = m(t, 1) = 0.$$\nIf yes, how does one argue the zero boundairy condition, i.e.\n$$\\lim_{y\\to 0} m(t, y) = \\lim_{y\\to 1} m(t, y) = 0?$$\n\n[Remark]. The density $m(t, y)$ of $Y_t$ is only required on the open interval $(0, 1)$. In other words, the above Parabolic equation with Cauchy-Dirichlet boundary does not and can not intend to provide any probability …",
+  "lean": "theorem main :\n    ∀ (b σ : ℝ), 0 < σ →\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω), IsProbabilityMeasure P →\n    ∀ (W : ℝ≥0 → Ω → ℝ) (x : Ω → ℝ) (m0 : ℝ → ℝ) (m : ℝ → ℝ → ℝ),\n      (∀ t, Measurable (W t)) → Measurable x →\n      (∀ ω, Continuous fun t => W t ω) → (∀ ω, W 0 ω = 0) →\n      (∀ s t : ℝ≥0, s ≤ t →\n        P.map (fun ω => W t ω - W s ω) = gaussianReal 0 (t - s)) →\n      (∀ s t : ℝ≥0, s ≤ t →\n        Indep (MeasurableSpace.comap (fun ω => W t ω - W s ω) inferInstance)\n          (⨆ u ≤ s, MeasurableSpace.comap (W u) inferInstance) P) →\n      Indep (MeasurableSpace.comap x inferInstance)\n        (⨆ u, MeasurableSpace.comap (W u) inferInstance) P →\n      Measurable m0 → ContinuousOn m0 (Ioo (0 : ℝ) 1) →\n      P.map x = volume.withDensity (fun y => ENNReal.ofReal (m0 y)) →\n      ContDiffOn ℝ 2 (Function.uncurry m) (Ici (0 : ℝ) ×ˢ Ioo (0 : ℝ) 1) →\n      (∀ t : ℝ, 0 ≤ t → ∀ A : Set ℝ, MeasurableSet A → A ⊆ Ioo (0 : ℝ) 1 →\n        P ((Y b σ W x t) ⁻¹' A) = ∫⁻ y in A, ENNReal.ofReal (m t y)) →\n      (∀ t : ℝ, 0 < t → ∀ y : ℝ, 0 < y → y < 1 →\n        deriv (fun s => m s y) t =\n          -b * deriv (fun z => m t z) y\n            + σ ^ 2 / 2 * deriv (fun z => deriv (fun w => m t w) z) y) ∧\n      (∀ y : ℝ, 0 < y → y < 1 → m 0 y = m0 y) ∧\n      (∀ t : ℝ, 0 < t →\n        Tendsto (fun y => m t y) (𝓝[>] (0 : ℝ)) (𝓝 0) ∧\n        Tendsto (fun y => m t y) (𝓝[<] (1 : ℝ)) (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-285378",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215372",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T06:38:31.263334+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:38Z"
+}

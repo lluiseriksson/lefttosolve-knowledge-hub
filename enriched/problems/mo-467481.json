@@ -1,0 +1,37 @@
+{
+  "id": "mo-467481",
+  "title": "\"separators\" for nonplanar graphs embedded in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467481",
+  "module": "OMAStatements.S_mo_467481",
+  "file": "statements/mo-467481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a nonplanar graph $G$ drawn in the plane with crossings.\nDoes there exist a small ($o(|V(G)|$) subset $S$ of edges of $G$ such that after the removal of all edges that intersect or share an endpoint of an edge of $S$, each component of the remaining graph has at most $\\frac{2}{3}|V(G)|$ vertices.",
+  "lean": "theorem main :\n    ∃ f : ℕ → ℕ,\n      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → (f n : ℝ) ≤ ε * (n : ℝ)) ∧\n      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (D : PlaneDrawing G),\n        ∃ S : Finset (Sym2 (Fin n)),\n          S.card ≤ f n ∧\n          (∀ e ∈ S, e ∈ G.edgeSet) ∧\n          let G' := removeIntersecting D S\n          ∀ u : Fin n, by\n            classical\n            exact 3 * (Finset.univ.filter (fun v => G'.Reachable u v)).card ≤ 2 * n",
+  "solution": {
+    "problem_id": "mo-467481",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215359",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:38:31.622054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-100026",
+  "title": "Are all the smooth fibers in a fibration always homeomorphic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/100026",
+  "module": "OMAStatements.S_mo_100026",
+  "file": "statements/mo-100026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X \\rightarrow Y$ be a fibration from a complex manifold $X$ to another connected complex manifold $Y$ such that all the fibers are compact, reduced, connected and smooth. Is it possible that some fiber is not homeomorphic to a generic fiber?",
+  "lean": "theorem main :\n    ∃ (m n : ℕ) (X Y : Type)\n      (_ : TopologicalSpace X) (_ : TopologicalSpace Y)\n      (_ : T2Space X) (_ : T2Space Y)\n      (_ : SecondCountableTopology X) (_ : SecondCountableTopology Y)\n      (_ : ChartedSpace (Coordinates m) X) (_ : ChartedSpace (Coordinates n) Y)\n      (_ : IsManifold 𝓘(ℂ, Coordinates m) ω X) (_ : IsManifold 𝓘(ℂ, Coordinates n) ω Y)\n      (_ : ConnectedSpace Y) (f : X → Y),\n      ContMDiff 𝓘(ℂ, Coordinates m) 𝓘(ℂ, Coordinates n) ω f ∧\n      IsProperMap f ∧ Function.Surjective f ∧\n      (∀ y : Y, IsCompact (f ⁻¹' {y}) ∧ IsConnected (f ⁻¹' {y})) ∧\n      (∀ x : X, smoothReducedFiberAt (m := m) (n := n) f x) ∧\n      ∃ (special generic : Y),\n        (∀ x : X, f x = generic →\n          Function.Surjective (mfderiv 𝓘(ℂ, Coordinates m) 𝓘(ℂ, Coordinates n) f x)) ∧\n        ¬ Nonempty ({x : X // f x = special} ≃ₜ {x : X // f x = generic})",
+  "solution": {
+    "problem_id": "mo-100026",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215418",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:38:31.447402+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:33Z"
+}

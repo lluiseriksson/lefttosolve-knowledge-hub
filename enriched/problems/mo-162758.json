@@ -1,0 +1,37 @@
+{
+  "id": "mo-162758",
+  "title": "Equivalence of Gaussian measures on Hilbert space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162758",
+  "module": "OMAStatements.S_mo_162758",
+  "file": "statements/mo-162758.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162758.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have 2 nondegenerate Gaussian measures given by N(0,T) and N(0,S) supported on a separable Hilbert space H. T and S are such that eigenbasis of S lies in the cameron martin space of N(0,T). Furthermore, let S and T have the same eigenvalues.\nDoes there exist a permutation of set of eigenpairs of S such that the resulting Gaussian measure(after the permutation) is absolutely continuous wrt N(0,T)?",
+  "lean": "theorem main :\n    ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E)\n      (_ : CompleteSpace E) (_ : TopologicalSpace.SeparableSpace E)\n      (_ : MeasurableSpace E) (_ : BorelSpace E)\n      (μ ν : Measure E) (ι : Type) (a b : HilbertBasis ι ℝ E)\n      (v : ι → ℝ) (Q : E →L[ℝ] E),\n        CenteredNondegenerate μ ∧ CenteredNondegenerate ν ∧\n        Q.IsPositive ∧ Q.comp Q = covarianceOperator μ ∧\n        (∀ i, covarianceOperator μ (a i) = v i • a i) ∧\n        (∀ i, covarianceOperator ν (b i) = v i • b i) ∧\n        (∀ i, b i ∈ Set.range Q) ∧\n        ¬ ∃ (σ : Equiv.Perm ι) (R : E ≃ₗᵢ[ℝ] E),\n          (∀ i, R (b i) = b (σ i)) ∧ ν.map R.symm ≪ μ",
+  "solution": {
+    "problem_id": "mo-162758",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215175",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:30:18.668054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:05Z"
+}

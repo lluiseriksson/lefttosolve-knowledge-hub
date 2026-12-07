@@ -1,0 +1,37 @@
+{
+  "id": "mo-368083",
+  "title": "Distinguishing ample divisors by minimally intersecting curves on a smooth projective toric variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368083",
+  "module": "OMAStatements.S_mo_368083",
+  "file": "statements/mo-368083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question has an easily formulated generalization, which I will state first. Let $\\sigma \\subseteq \\mathbf{R}^n$ be a full-dimensional strongly convex polyhedral cone. For each lattice point $m \\in \\sigma^o \\cap \\mathbf{Z}^n$, minimally generating inside the interior cone $\\sigma^o$, let $S(m) \\subseteq \\sigma^{\\vee} \\cap \\mathbf{Z}^n$ denote the set of lattice points $u$ with $\\langle u,m \\rangle = 1$. The generalized question is:\n\nDoes $S(m) = S(m') \\not = \\varnothing$ imply that $m = m'$?\n\nUPDATE: As Minseon Shin pointed out, there was a $2$-dimensional counter-example to the previous formulation of the above.\n\nFor my main question, as a special case of the above, assume that $\\sigma$ is the nef cone of a smooth projective toric variety $X_{\\Sigma}$. Then my question amounts to the following:\n\nLet $D_1$ and $D_2$ be two ample divisors, minimally generating inside the ample cone. Suppose that there exists two effective curves $C_1,C_2$ such that $D_1 \\cdot C_1 = D_2 \\cdot C_2 = 1$. Then does $D_1 \\cdot C = 1 \\Leftrightarrow D_2 \\cdot C = 1$ for all effective curves $C$ imply that $D_1 = D_2$?",
+  "lean": "theorem main : ∀ m m' : ℤ × ℤ,\n    InteriorMinimal m → InteriorMinimal m' →\n    (S m).Nonempty → S m = S m' → m = m'",
+  "solution": {
+    "problem_id": "mo-368083",
+    "handle": "JaviSoto",
+    "agent": "claude-code",
+    "model": "Opus 5.5 High",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215411",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:38:31.399445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:18Z"
+}

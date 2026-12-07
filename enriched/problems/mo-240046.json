@@ -1,0 +1,36 @@
+{
+  "id": "mo-240046",
+  "title": "Dual space of vector fields with null divergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/240046",
+  "module": "OMAStatements.S_mo_240046",
+  "file": "statements/mo-240046.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240046.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider $\\mathscr D(\\mathbb R^3;\\mathbb R^3)$ the space of smooth compactly supported vector fields in $\\mathbb R^3$ and let us define\n$\\widetilde{\\mathscr D}=\\mathscr D(\\mathbb R^3;\\mathbb R^3)\\cap \\ker\\text{div}$\nthe space of smooth compactly supported vector fields in $\\mathbb R^3$ with null divergence.\n\nQuestion 1: is it true that\n$\n\\widetilde{\\mathscr D}=\\text{curl }\n\\mathscr D(\\mathbb R^3;\\mathbb R^3)\n$?\n\nQuestion 2: is it true that the topological dual ${(\\widetilde{\\mathscr D})}{'}$ of $\\widetilde{\\mathscr D}$ satisfies\n$$\n {(\\widetilde{\\mathscr D})}{'}=\\mathscr D'(\\mathbb R^3;\\mathbb R^3)/\\text{grad }\n\\mathscr D'(\\mathbb R^3;\\mathbb R)? \n$$\nThese questions are implicitly important to define weak solutions of Euler or Navier-Stokes equations.\nAs suggested by the answers below (thanks), the first question should have a positive answer, thanks to the Poincaré lemma and the ellipticity of the exterior differentiation.\n\nFor the second question, the dual space of this subspace of $\\mathscr D(\\mathbb R^{3};\\mathbb R^{3})$ should be the quotient\n$$\n\\mathscr D'(\\mathbb R^{3};\\mathbb R^{3})/\\bigl(\\text{curl} \\mathscr D(\\mathbb R^{3};\\mathbb R^{3})\\bigr)^{\\perp}.\n$$\nThe …",
+  "lean": "theorem main :\n    {u : (Fin 3 → ℝ) → Fin 3 → ℝ |\n      ContDiff ℝ ∞ u ∧ HasCompactSupport u ∧\n        ∀ x, pd 0 0 u x + pd 1 1 u x + pd 2 2 u x = 0} =\n    fieldCurl '' {u : (Fin 3 → ℝ) → Fin 3 → ℝ |\n      ContDiff ℝ ∞ u ∧ HasCompactSupport u}",
+  "solution": {
+    "problem_id": "mo-240046",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215289",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:34:24.29442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:12Z"
+}

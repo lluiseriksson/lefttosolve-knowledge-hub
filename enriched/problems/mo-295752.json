@@ -1,0 +1,36 @@
+{
+  "id": "mo-295752",
+  "title": "One-parameter unitary group preserving invariant domain of infinitesimal generator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295752",
+  "module": "OMAStatements.S_mo_295752",
+  "file": "statements/mo-295752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{H}$ be a separable Hilbert space (e.g. $L^{2}(\\mathbb{R}^{d}))$, and let $\\mathcal{D}_{1}\\subset\\mathcal{H}$ be a dense subspace (e.g. $\\mathcal{S}(\\mathbb{R}^{d})$). Suppose that an operator $A:\\mathcal{D}_{1}\\rightarrow \\mathcal{D}_{1}$ is essentially self-adjoint. By Stone's theorem, we know that there exists a strongly continuous one-parameter group $e^{itA}$ with infinitesimal generator $A$, i.e.\n\n$$\\lim_{t\\rightarrow 0} \\frac{-i}{t}(e^{itA}-Id)f = Af, \\qquad f\\in Dom(A).$$\n\nMy question is the following.\n\n Question (attempt 1). When does the group $e^{itA}$ preserve the space $\\mathcal{D}_{1}$, which is invariant under $A$?\n\nAs Nate Elredge pointed out in the comments, the preceding question is ill-posed as stated. For example, the Laplacian $\\Delta: C_{c}^{\\infty}(\\mathbb{R}^{d}) \\rightarrow C_{c}^{\\infty}(\\mathbb{R}^{d})$ is an essentially self-adjoint operator on $L^{2}(\\mathbb{R}^{d})$, but $e^{it\\Delta}$ does not preserve compact support.\n\nStone's theorem tells us that for any $t\\in\\mathbb{R}$, $e^{itA}$ preserves $Dom(A)$, but in general $Dom(A)$ will be a larger space than $\\mathcal{D}$. For example, consider the Laplacian $\\Delta$ on $L^{2}(\\mathbb{R})$ …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (a : E d × E d → ℂ) (A : H d →ₗ.[ℂ] H d),\n      HasSymbolEstimates a → HasSchwartzAction A a →\n      A.IsClosable → IsSelfAdjoint A.closure →\n      ∀ U : ℝ → H d ≃ₗᵢ[ℂ] H d, GeneratedBy U A.closure →\n        ∀ (t : ℝ) (φ : 𝓢(E d, ℂ)), ∃ ψ : 𝓢(E d, ℂ),\n          U t (φ.toLp 2 volume) = ψ.toLp 2 volume",
+  "solution": {
+    "problem_id": "mo-295752",
+    "handle": "catyeo18",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215158",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:34:26.927195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:43:01Z"
+}
