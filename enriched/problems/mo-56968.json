@@ -1,0 +1,36 @@
+{
+  "id": "mo-56968",
+  "title": "support of the coupling between two probability measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/56968",
+  "module": "OMAStatements.S_mo_56968",
+  "file": "statements/mo-56968.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56968.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two Borel probability measures $\\mu$ and $\\nu$ on $\\mathbb{R}$, let $\\Pi(\\mu, \\nu)$ denote all couplings between them, i.e., all Borel probability measures on $\\mathbb{R}^2$ such that the marginal distribution of the first and second coordinate are $\\mu$ and $\\nu$ respectively. Can we describe the set of all possible support of the joint law:\n\n$S(\\mu, \\nu) = \\{E \\subset \\mathbb{R}^2: \\exists \\lambda \\in \\Pi(\\mu, \\nu), s.t. \\lambda(E) = 1\\}$.\n\nStrassen (Theorem 11) characterized this collection: $C \\in S(\\mu, \\nu)$ if and only if for all $U$ open in $\\mathbb{R}$, $\\nu(U) \\leq \\mu(U^C)$, where $U^C = \\{x: \\exists y \\in U, s.t. (x,y) \\in C\\}$. But this condition seems not easy to verify! For instance, it is probably not true to only consider open interval $U$. \n\nLet us focus on the normal distribution $\\mu=\\nu=N(0,1)$. Can we characterize $S' = S(N(0,1), N(0,1))$ more explicitly in this case, i.e., what kind of subset in the plane admits a probability measure whose marginals are standard normal? For instance we can ask the following question: for what pair of $a < b$ do we have $\\{(x,y): a \\leq |x-y| \\leq b\\} \\in S'$, that is, can we construct a joint distribution on this strip …",
+  "lean": "theorem main :\n    (∀ E : Set (ℝ × ℝ), IsClosed E →\n      (SupportsCoupling E ↔ ∀ m : ℕ, ∃ w : BinIndex m → BinIndex m → ℝ,\n        HasNormalBinMasses m w ∧ possibleMass E m w = 1)) ∧\n    (∀ E : Set (ℝ × ℝ), MeasurableSet E →\n      (SupportsCoupling E ↔ ∃ K : ℕ → Set (ℝ × ℝ),\n        Monotone K ∧ (∀ k, IsCompact (K k) ∧ K k ⊆ E) ∧\n        ∀ m : ℕ, ∃ w : BinIndex m → BinIndex m → ℝ, HasNormalBinMasses m w ∧\n          ∀ k ≤ m, 1 - (1 / 2 : ℝ) ^ (k + 1) ≤ possibleMass (K k) m w)) ∧\n    (∃! a : ℝ, 0 < a ∧ centerMass a = 1 / 2) ∧\n    (∀ a : ℝ, 0 ≤ a → (SupportsCoupling (openEndedStrip a) ↔ centerMass a ≤ 1 / 2)) ∧\n    (∀ a : ℝ, 0 ≤ a →\n      ((∃ b : ℝ, a < b ∧ SupportsCoupling (finiteStrip a b)) ↔ centerMass a < 1 / 2)) ∧\n    (∀ a b : ℝ, 0 ≤ a → a < b → SupportsCoupling (finiteStrip a b) →\n      2 * centerMass a + 2 * rightTail (b + a / 2) ≤ 1) ∧\n    (∀ a b : ℝ, 0 ≤ a → a < b → 2 * a ≤ b →\n      2 * centerMass a + 4 * rightTail (b / 2) ≤ 1 → SupportsCoupling (finiteStrip a b))",
+  "solution": {
+    "problem_id": "mo-56968",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215851",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:40.649108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:59Z"
+}

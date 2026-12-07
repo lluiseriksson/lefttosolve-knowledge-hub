@@ -1,0 +1,36 @@
+{
+  "id": "mo-375597",
+  "title": "Outer automorphism group of posets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/375597",
+  "module": "OMAStatements.S_mo_375597",
+  "file": "statements/mo-375597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a finite poset (we can assume it is connected) and $A_K(X)$ the incidence algebra of $X$ over a field $K$.\n\nThe following result is well known, see for example corollary 7.3.7 in the book \"Incidence algebras\" by Spiegel and O'Donnell.\n\nTheorem: If there exists an element $x \\in X$ such that every element is comparable to $x$, then every automorphism of $A_K(X)$ is the composition of an inner automorphism of $A_K(X)$ and an automorphism of $X$.\n\nNote that that theorem includes many posets, for example any poset with a global maximum or minimum.\n\nIn particular, this gives an explicit description of the outer automorphism group of $A_K(X)$, which is always finite for such posets $X$.\n\nQuestion: Is a classification of finite posets $X$ such that the outer automorphism group of $A_K(X)$ is always finite for any field $K$ known? In particular, what is any easy example such that the outer automorphism group can be infinite?\n\nThere is a more general result in the book (Theorem 7.3.6.) but it uses multiplicative automorphisms and I do not have a feeling how many there are up to inner automorphisms.",
+  "lean": "theorem main : ∃ (X : Type) (_ : PartialOrder X) (_ : Fintype X) (_ : LocallyFiniteOrder X)\n    (_ : DecidableEq X), PosetConnected X ∧\n    ∃ (K : Type) (_ : Field K), Infinite (OuterAut K X)",
+  "solution": {
+    "problem_id": "mo-375597",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220393",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T13:57:05.488518+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:44Z"
+}

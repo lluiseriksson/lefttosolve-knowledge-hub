@@ -1,0 +1,36 @@
+{
+  "id": "mo-59509",
+  "title": "Classification of Sheaves of Q-modules over R",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/59509",
+  "module": "OMAStatements.S_mo_59509",
+  "file": "statements/mo-59509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every constructible sheaf of $\\mathbb{Q}-$modules over $\\mathbb{R}$ is the direct sum of indecomposable sheaves, which are either sheaves with stalk $\\mathbb{Q}$ at a point or constant sheaves with stalk $\\mathbb{Q}$ on an open interval extended by lower ! or lower * at each endpoint. What happens if we remove the 'constructible' hypothesis? Is there a similar classification?",
+  "lean": "theorem main :\n    ∃ F : (TopCat.of ℝ).Sheaf (ModuleCat.{0} ℚ), ¬ IsZero F ∧\n      ∀ {ι : Type u} (S : ι → (TopCat.of ℝ).Sheaf (ModuleCat.{0} ℚ))\n        (j : ∀ i, S i ⟶ F), IsColimit (Cofan.mk F j) → ∃ i, ¬ Indecomposable (S i)",
+  "solution": {
+    "problem_id": "mo-59509",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215822",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:40.290402+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:10:08Z"
+}

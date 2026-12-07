@@ -1,0 +1,36 @@
+{
+  "id": "mo-177036",
+  "title": "If a compact real submanifold of $\\mathbb{CP}^n$ is approximable by complex algebraic curves, is it algebraic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/177036",
+  "module": "OMAStatements.S_mo_177036",
+  "file": "statements/mo-177036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To make this into a separate question:\n\nIf the supports of a sequence of complex algebraic curves in $\\mathbb{CP}^n$ (images of non-constant holomorphic maps from compact Riemann surfaces) converge to a real compact immersed submanifold $M \\subset \\mathbb{CP}^n$, must this submanifold $M$ be complex (algebraic)?\n\nFor some motivation for this problem, see here:\n\nIf there is a dense geodesic, are almost all geodesics equidistributed? Dense?\n\nNote that if $M$ is complex algebraic, there is certainly a sequence of complex algebraic curves with supports converging to $M$. (In fact, they could be taken lie in $M$). What I ask about is the converse. Unless it has an easy counterexample, this question is somewhat in the spirit of a few famous problems about special subvarieties in diophantine geometry, such as the Manin-Mumford and Andre-Oort questions, or Lang's algebro-geometric conjecture.",
+  "lean": "theorem main :\n    ∀ (n d : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [CompactSpace M] [Nonempty M] [ChartedSpace (EuclideanSpace ℝ (Fin d)) M]\n      [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ M]\n      (e : M → ProjectionMatrix n),\n      Manifold.IsImmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, ProjectionMatrix n) ∞ e →\n      Set.range e ⊆ projection '' {z : Coordinates n | z ≠ 0} →\n      ∀ S : ℕ → Set (Polynomial n),\n        (∀ k p, p ∈ S k → ∃ j : ℕ, p.IsHomogeneous j) →\n        (∀ k, (Ideal.span (S k)).IsPrime ∧\n          ringKrullDim ((Polynomial n) ⧸ Ideal.span (S k)) = 2) →\n        Tendsto (fun k => Metric.hausdorffEDist (zeroLocus (S k)) (Set.range e)) atTop (𝓝 0) →\n        ∃ P : Set (Polynomial n),\n          (∀ p ∈ P, ∃ j : ℕ, p.IsHomogeneous j) ∧ Set.range e = zeroLocus P",
+  "solution": {
+    "problem_id": "mo-177036",
+    "handle": "yofabrick",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/42901#proofs/mo-177036.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:56:07.548044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:10:16Z"
+}

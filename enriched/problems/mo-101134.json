@@ -1,0 +1,53 @@
+{
+  "id": "mo-101134",
+  "title": "Convolution Estimates on a Smooth Manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/101134",
+  "module": "OMAStatements.S_mo_101134",
+  "file": "statements/mo-101134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f,g$ are $a$-Hoelder continuous real-valued functions on some domain $\\Omega \\subset \\mathbb{R}^n$ satisfying \n$$\n\\|f\\|_{C^{0,a}(\\bar\\Omega)},\\|g\\|_{C^{0,a}(\\bar\\Omega)}<\\infty.\n$$\nThen the following inequality holds \n\n$$\n\\|(fg)*\\varphi_{\\ell} - (f*\\varphi_{\\ell})(g*\\varphi_{\\ell})\\|_{C^r(\\bar\\Omega)}\\leq C \\ell^{2 a-r}\\|f\\|_{C^{0,a}(\\bar\\Omega)}\\|g\\|_{C^{0,a}(\\bar\\Omega)}\n$$\n\nwhere $\\varphi \\in C^{\\infty}_c(\\mathbb{R}^n)$ is standard mollifier and \n\n$$\n\\varphi_{\\ell}(x)=\\frac{1}{\\ell^n}\\varphi(x/\\ell).\n$$ \nThe same estimate holds true on a compact smooth manifold. Apparently the proof should be straightforward using a partition of unity argument, but the details are not clear to me. Is this explained somewhere in detail?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type) [TopologicalSpace M] [ChartedSpace (E n) M]\n      [IsManifold (𝓡 n) ∞ M] [CompactSpace M] [T2Space M]\n      (ι : Type) [Fintype ι] (e : ι → OpenPartialHomeomorph M (E n))\n      (ψ : SmoothPartitionOfUnity ι (𝓡 n) M),\n      (∀ i, e i ∈ IsManifold.maximalAtlas (𝓡 n) ∞ M) →\n      ψ.IsSubordinate (fun i => (e i).source) →\n      ∀ φ : E n → ℝ, IsStandardMollifier φ →\n      ∀ a : ℝ≥0, 0 < a → a ≤ 1 → ∀ r : ℕ,\n      ∃ ℓ₀ : ℝ, 0 < ℓ₀ ∧ ∃ C : ℝ, ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ ℓ₀ →\n        ∀ f g : M → ℝ, holderNormM e ψ a f ≠ ⊤ → holderNormM e ψ a g ≠ ⊤ →\n          crNormM e ψ r (fun p => mollify e ψ φ ℓ (fun q => f q * g q) p -\n              mollify e ψ φ ℓ f p * mollify e ψ φ ℓ g p) ≤\n            ENNReal.ofReal (C * ℓ ^ (2 * (a : ℝ) - r)) *\n              holderNormM e ψ a f * holderNormM e ψ a g",
+  "solution": {
+    "problem_id": "mo-101134",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215815",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:08.669386+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-101134.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (n : ℕ) (M : Type) [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold (𝓡 n) ∞ M] [CompactSpace M] [T2Space M]\n    (ι : Type) [Fintype ι] (e : ι → OpenPartialHomeomorph M (E n))\n    (ψ : SmoothPartitionOfUnity ι (𝓡 n) M),\n    (∀ i"
+    },
+    {
+      "id": "mo-101134.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (n : ℕ) (M : Type) [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold (𝓡 n) ∞ M] [CompactSpace M] [T2Space M]\n    (ι : Type) [Fintype ι] (e : ι → OpenPartialHomeomorph M (E n))\n    (ψ : SmoothPartitionOfUnity ι (𝓡 n) M),\n    (∀ i"
+    }
+  ],
+  "enriched_utc": "2026-12-07T14:10:14Z"
+}

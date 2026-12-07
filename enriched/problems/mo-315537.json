@@ -1,0 +1,36 @@
+{
+  "id": "mo-315537",
+  "title": "Homotopy monoidal structure from Hirsch Algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315537",
+  "module": "OMAStatements.S_mo_315537",
+  "file": "statements/mo-315537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper available: https://escholarship.org/uc/item/77r5k6cb\n\nThe differential is defined on page 13. Is this the wrong differential? Where are the $E_{p,q}$ maps coming from the twisted tensor differential?\n\nTo me it seems this is only a differential on the complex when $A$ is commutative but right below he seems to imply it works even when $A$ is not commutative.\nAlso, I computed $d^2$ for a small simple tensor and I did not get $0$ because the $a_i$ do not commute in $A$.",
+  "lean": "theorem main :\n    algebraLaws ∧\n    (∀ u v : Word, curvature u v = 0) ∧\n    (∀ u v w : Word, assocLeft u v w = assocRight u v w) ∧\n    (∀ u : Word, splits u = (List.range (u.length+1)).map (fun i => (u.take i, u.drop i))) ∧\n    (∃ ε : (Coeff →₀ K) ≃ₗ[K] Coordinate, ∀ a i, ε a i = a i) ∧\n    (∃ τ : TensorBar ≃ₗ[K] (Word →₀ K), ∀ u, τ (wordTensor u) = Finsupp.single u 1) ∧\n    (∃ τ : ((Coeff →₀ K) ⊗[K] (TensorBar ⊗[K] TensorBar)) ≃ₗ[K] (Term →₀ K),\n      ∀ a u v, τ (termTensor a u v) = Finsupp.single (a, u, v) 1) ∧\n    (let witness : Term →₀ K := Finsupp.single (none, [x], [y]) 1\n     printed (printed witness) = Finsupp.single (some z, [], []) 1 ∧\n     printed (printed witness) ≠ 0 ∧ corrected (corrected witness) = 0)",
+  "solution": {
+    "problem_id": "mo-315537",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215827",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:41.220854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:51Z"
+}

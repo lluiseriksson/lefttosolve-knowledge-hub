@@ -1,0 +1,37 @@
+{
+  "id": "mo-177018",
+  "title": "The lonely molecule",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/177018",
+  "module": "OMAStatements.S_mo_177018",
+  "file": "statements/mo-177018.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $n$ air molecules (infinitesimal points) are bouncing around in\na unit $d$-dimensional cube, with perfectly elastic wall collisions.\nLet $k=n^{\\frac{1}{d}}$.\nFor example, in 3D, $d=3$, with $n=64$, $k=4$.\nIn analogy with the lonely runner conjecture,\nsay that a molecule $m$ is lonely if it is at least\ndistance $\\frac{1}{k}$ from every other molecule, $\\frac{1}{4}$ in the example.\n\nI am not entirely certain this $\\frac{1}{k}$ distance is the appropriate generalization,\nbut let me proceed nevertheless.\n\n Q1. Assuming the molecules start at random positions, and have distinct speeds\n and distinct, irrational-multiples-of-$\\pi$ initial direction vector angles\n w.r.t. the cube edges—and so never collide—is\n it the case that each molecule is lonely at some time?\n Or more generally, what is the largest\n distance $\\lambda$ for which\n is it guaranteed that each molecule is at least $\\lambda$ from every other\n molecule at some time?\n\n Q2. And an obverse question: Under the same assumptions, what is the smallest\n subcube volume $v$ in which it is guaranteed that all molecules will at some time\n simultaneously reside?\n\nPerhaps $v=(\\frac{1}{k-1})^d$ is the value to beat for Q2?\n\nThese …",
+  "lean": "theorem main :\n    (∀ (n d : ℕ) (x v : Configuration n d), x ∈ unitCube n d →\n      (VisitsEveryConfiguration x v ↔ NoIntegerRelation v)) ∧\n    (∀ (n d : ℕ), 2 ≤ n → 0 < d → ∀ (x v : Configuration n d),\n      x ∈ unitCube n d → NoIntegerRelation v →\n      (∀ i : Fin n, IsLUB {r : ℝ | ∃ t : ℝ, 0 ≤ t ∧\n        ∀ j : Fin n, j ≠ i → r ≤ separation (position x v t i) (position x v t j)}\n        (Real.sqrt d)) ∧\n      IsGLB {vol : ℝ | ∃ t side : ℝ, 0 ≤ t ∧ 0 ≤ side ∧\n        FitsInSubcube (position x v t) side ∧ vol = side ^ d} 0) ∧\n    (∀ (x v : Configuration 2 2), x ∈ unitCube 2 2 →\n      MeetsSpeedAndAngleConditions v → ∃ t : ℝ, 0 ≤ t ∧\n        2 / 3 ≤ separation (position x v t 0) (position x v t 1)) ∧\n    (MeetsSpeedAndAngleConditions exampleVelocity ∧\n      (∀ ε : ℝ, 0 < ε → 0 < volume {x : Configuration 2 2 | x ∈ unitCube 2 2 ∧\n        CollisionFree x exampleVelocity ∧ ∀ t : ℝ, 0 ≤ t →\n          separation (position x exampleVelocity t 0) (position x exampleVelocity t 1) <\n            2 / 3 + ε}) ∧\n      0 < volume {x : Configuration 2 2 | x ∈ unitCube 2 2 ∧\n        CollisionFree x exampleVelocity ∧ ∀ t : ℝ, 0 ≤ t →\n          ¬ FitsInSubcube (position x exampleVelocity t) (1 / 20)})",
+  "solution": {
+    "problem_id": "mo-177018",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215862",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:40.468037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:10:03Z"
+}

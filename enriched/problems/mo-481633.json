@@ -1,0 +1,37 @@
+{
+  "id": "mo-481633",
+  "title": "Transport map to lower dimension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481633",
+  "module": "OMAStatements.S_mo_481633",
+  "file": "statements/mo-481633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S^{d-1}$ be the sphere in $\\mathbb{R}^d$.\n\nGiven a $C^\\infty$ function $f \\colon S^{d-1} \\to \\mathbb{R}$, define $g \\colon S^{d-1} \\to S^{d-1}$ as $g(x) = \\exp_x(\\nabla f(x))$, where $\\nabla f(x)$ is the Riemannian gradient of $f$ and $\\exp$ is the exponential map on the sphere.\n\nThe map $g$ looks similar to the transport plan map appearing in Optimal Transport when pushing one absolutely continuous measure to another one. I'm interested in something different, where $g$ pushes some set of positive measure into something of zero measure.\nMore precisely:\n\nCan we build some $f$ such that there exists a set $S$ with $\\mu(S) > 0$ and $\\mu(g(S)) = 0$ and such that $ I + \\nabla^2 f(x) \\succ 0$ ?\n\nSome motivation: in the Euclidean case, it's quite easy to see that this is impossible.\nIf we take $f$ to be $C^2$ a c-convex function with respect the quadratic cost function $c(x, y) = \\text{dist}(x, y)^2 / 2$ and such that $I + \\nabla^2 f(x) \\succ 0$ (the c-convexity only ensures that $I + \\nabla^2 f(x) \\succeq 0$, if I am not mistaken), then $g$ cannot collapse a positive measure set into a null set, since $Dg(x) = I + \\nabla^2 f(x) \\succ 0$.\n\n[This is a cross-post of this, where I did …",
+  "lean": "theorem main : ∀ d : ℕ, 3 ≤ d →\n    ∃ (f : EuclideanSpace ℝ (Fin d) → ℝ) (S : Set (EuclideanSpace ℝ (Fin d))),\n      ContDiff ℝ (⊤ : ℕ∞) f ∧\n      (∀ x ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1,\n        ∀ v : EuclideanSpace ℝ (Fin d), inner ℝ x v = 0 → v ≠ 0 →\n          0 < onePlusHessianQuad d f x v) ∧\n      S ⊆ Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 ∧\n      0 < Measure.hausdorffMeasure (d - 1 : ℝ) S ∧\n      Measure.hausdorffMeasure (d - 1 : ℝ) (transportMap d f '' S) = 0",
+  "solution": {
+    "problem_id": "mo-481633",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215766",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:08.844514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:10:12Z"
+}

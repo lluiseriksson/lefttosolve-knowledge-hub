@@ -1,0 +1,36 @@
+{
+  "id": "mo-459368",
+  "title": "Distribution of joint Gaussian conditional on their sum of squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459368",
+  "module": "OMAStatements.S_mo_459368",
+  "file": "statements/mo-459368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a random gaussian matrix $\\mathbf{X}$ with zero mean matrix and covariance matrix $\\mathbf{\\Sigma}$, and two deterministic matrices $\\mathbf{A}$ and $\\mathbf{B}$. If I know the value of $\\|\\mathbf{AX}\\|_F^2$, how could I get the pdf of $\\|\\mathbf{BX}\\|_F^2$ ($\\|\\mathbf{P}\\|_F^2$ is the $L^2$ norm of matrix $\\mathbf{P}$)?\n\nIn my opinion, since $\\mathbf{X}$ is a random gaussian matrix, $\\|\\mathbf{AX}\\|_F^2$ follows chi-square distribution and its pdf can be calculated. However, if I obtain the value of the random variable $\\|\\mathbf{AX}\\|_F^2$ without knowing specific $\\mathbf{X}$, the pdf of $\\mathbf{X}$ and the pdf of $\\|\\mathbf{BX}\\|_F^2$ are not obvious.\n\nWhat I want to know is, what are the distributions of $\\mathbf{X}$ and $\\|\\mathbf{BX}\\|_F^2$ given $\\|\\mathbf{AX}\\|_F^2=a$? Or, is there any method to get the pdf of $\\|\\mathbf{BX}\\|_F^2$ given $\\|\\mathbf{AX}\\|_F^2=a$ without calculating the pdf of $\\mathbf{X}$.\n\nI have learned the pdf of $\\mathbf{X}$ given $S=s$, where $S$ is the sum of all elements of $\\mathbf{X}$ from this Math.SE Q&A, but it seems quite different from this question.",
+  "lean": "theorem main :\n    (∀ (n m : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (C : Matrix (Fin n) (Fin n) ℝ),\n      ∃ (r s : ℕ) (e : Fin r ⊕ Fin s ≃ Fin n)\n        (Q : Matrix (Fin n) (Fin n) ℝ) (weight : Fin r → ℝ),\n        Q.transpose * Q = 1 ∧ (∀ i, 0 < weight i) ∧\n        let R := Matrix.of (fun (i : Fin n) (j : Fin r ⊕ Fin s) => (C * Q) i (e j))\n        (A * R).transpose * (A * R) = Matrix.diagonal (observedWeights (s := s) weight)) ∧\n    (∀ (n m r s : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)\n      (R : Matrix (Fin n) (Fin r ⊕ Fin s) ℝ) (weight : Fin r → ℝ),\n      0 < r → (∀ i, 0 < weight i) →\n      (A * R).transpose * (A * R) = Matrix.diagonal (observedWeights (s := s) weight) →\n      (∀ a : ℝ, 0 ≤ a → 0 < ∫ z, angularWeight weight a z ∂(standard (Fin r))) ∧\n      let power := fun z => energy ((A * R).mulVec z)\n      ∀ (g : ℝ → ℝ) (h : (Fin n → ℝ) → ℝ),\n        Continuous g → BoundedTest g → Continuous h → BoundedTest h →\n        (∫ z, g (power z) * h (R.mulVec z) ∂(standard (Fin r ⊕ Fin s))) =\n        (∫ z, g (power z) * conditionalAverage R weight (power z) h\n          ∂(standard (Fin r ⊕ Fin s))))",
+  "solution": {
+    "problem_id": "mo-459368",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220407",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:57:05.348424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:46Z"
+}

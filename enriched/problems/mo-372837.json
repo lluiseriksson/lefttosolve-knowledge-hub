@@ -1,0 +1,36 @@
+{
+  "id": "mo-372837",
+  "title": "Singularity of L^1-solutions to elliptic PDEs on the puntured ball",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372837",
+  "module": "OMAStatements.S_mo_372837",
+  "file": "statements/mo-372837.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372837.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{B}$ be the unit ball in $\\mathbb{R}^n$. Then it is true that if $u\\in L^1(\\mathbb{B})$ such that $\\Delta(u)=0$ on $\\mathbb{B}\\backslash\\{0\\}$, then $\\Delta(u)$, as a distribution on $\\mathbb{B}$, is supported at the origin and has order at most one. This can be shown by noting that the fundamental solution to $\\Delta(F)=\\delta_{0}$ is a constant multiple of $\\log|x|$ (for $n=2$) and $1/|x|^{n-2}$ (for $n\\geq 3$) so its second derivatives do not belong to $L^1$.\n\nDoes this remain true for general elliptic differential operators? More specifically, let $D$ be an elliptic differential operators of order $N$ with smooth coefficients on $\\mathbb{B}$. Suppose $u\\in L^1(\\mathbb{B})$ such that $D(u)=0$ on $\\mathbb{B}\\backslash\\{0\\}$. Consider $D(u)$ as a distribution on $\\mathbb{B}$. It is obvious that the order of $D(u)$ is at most $N$ but must it always be strictly smaller than $N$? What I need is the case $D$ having polynomial coefficients with order $N=n+2$ so if the conclusion is not true in general, would it be true in this case?\n\nUpdate (October 14, 2020): while I still cannot answer the question as originally stated, I think I have a proof if $D$ has smooth …",
+  "lean": "theorem main :\n    ∀ (n N : ℕ), 0 < n →\n    let E := EuclideanSpace ℝ (Fin n)\n    let B : TopologicalSpace.Opens E := ⟨Metric.ball 0 1, Metric.isOpen_ball⟩\n    let μ : MeasureTheory.Measure E := MeasureTheory.volume.restrict (B : Set E)\n    ∀ (a : (k : Fin (N + 1)) → (Fin k.val → Fin n) → E → ℝ)\n      (u : E → ℝ),\n      (∀ k i, ContDiffOn ℝ (↑(⊤ : ENat)) (a k i) (B : Set E)) →\n      (∀ x ∈ (B : Set E), ∀ ξ : E, ξ ≠ 0 →\n        Finset.sum (Finset.univ : Finset (Fin N → Fin n)) (fun i =>\n          a (Fin.last N) i x *\n            Finset.prod (Finset.univ : Finset (Fin N))\n              (fun j => WithLp.ofLp ξ (i j))) ≠ 0) →\n      MeasureTheory.Integrable u μ →\n      let Du (φ : TestFunction B ℝ ⊤) : ℝ :=\n        MeasureTheory.integral μ (fun x =>\n          u x * Finset.sum (Finset.univ : Finset (Fin (N + 1))) (fun k =>\n            Finset.sum (Finset.univ : Finset (Fin k.val → Fin n)) (fun i =>\n              (-1 : ℝ) ^ k.val *\n                iteratedFDerivWithin ℝ k.val (fun y => a k i y * φ y)\n                  (B : Set E) x (fun j => EuclideanSpace.single (i j) 1))))\n      Distribution.IsVanishingOn Du ((B : Set E) \\ ({0} : Set E)) →\n      (∀ φ : TestFunction B ℝ ⊤, Du φ = 0) ∨\n        ∃ m : ℕ, m < N ∧\n          ∃ T : Distribution B ℝ (m : ENat),\n            ∀ φ : TestFunction B ℝ ⊤,\n              T (TestFunction.monoCLM ℝ φ : TestFunction B ℝ (m : ENat)) = Du φ",
+  "solution": {
+    "problem_id": "mo-372837",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:57:05.529399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:36Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-378122",
+  "title": "Classification of special symmetric Frobenius algebras over real vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/378122",
+  "module": "OMAStatements.S_mo_378122",
+  "file": "statements/mo-378122.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a general classification of special symmetric Frobenius algebras over real vector spaces? I know that $n\\times n$ matrix algebras, the quaternions, the complex numbers, the trivial algebra, and products and direct sums of those provide examples. Are there any other (up to isomorphism) known examples?\n\nAs a bonus, I'd also be interested in the same question for the complex case. I couldn't find it spelled out explicitly anywhere just now, but I'd suppose that in this case there aren't any other examples than direct sums of $n\\times n$ matrix algebras?",
+  "lean": "theorem main :\n    (∀ (A : Type) [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A],\n      IsSpecialSymmetricFrobenius ℝ A ↔\n        ∃ (a b c : ℕ) (p : Fin a → ℕ) (q : Fin b → ℕ) (r : Fin c → ℕ),\n          Nonempty (A ≃ₐ[ℝ] (Π i, Matrix (Fin (p i)) (Fin (p i)) ℝ) ×\n            (Π i, Matrix (Fin (q i)) (Fin (q i)) ℂ) ×\n            (Π i, Matrix (Fin (r i)) (Fin (r i)) (Quaternion ℝ)))) ∧\n    (∀ (A : Type) [Ring A] [Algebra ℂ A] [FiniteDimensional ℂ A],\n      IsSpecialSymmetricFrobenius ℂ A ↔\n        ∃ (n : ℕ) (d : Fin n → ℕ),\n          Nonempty (A ≃ₐ[ℂ] Π i, Matrix (Fin (d i)) (Fin (d i)) ℂ))",
+  "solution": {
+    "problem_id": "mo-378122",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220310",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T13:59:16.061162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:34Z"
+}

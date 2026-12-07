@@ -1,0 +1,36 @@
+{
+  "id": "mo-314626",
+  "title": "Cohomology of symmetric groups and the integers mod 12",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 40,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/314626",
+  "module": "OMAStatements.S_mo_314626",
+  "file": "statements/mo-314626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $n \\ge 4$, the third homology group $H_3(S_n,\\mathbb{Z})$ of the symmetric group $S_n$ contains $\\mathbb{Z}_{12}$ as a summand. Using the universal coefficient theorem we get $\\mathbb{Z}_{12}$ as a summand of the cohomology group $H^3(S_n,\\mathbb{Z}_{12})$. \n\nWhat's a nice 'formula' for a $\\mathbb{Z}_{12}$-valued 3-cocycle on $S_n$ that generates this summand of the third cohomology?\n\nIn more concrete terms, I'm looking for a nontrivial recipe to get an element $c(g,g',g'') \\in \\mathbb{Z}_{12}$ from three elements of $S_n$, such that\n\n$$ c(g',g'',g''') - c(gg',g'',g''') + c(g,g'g'',g''') - c(g,g',g''g''') + c(g,g',g'') = 0 $$\n\nfor all $g,g',g'',g''' \\in S_n$. Here \"nontrivial\" means that for all nonzero $\\alpha \\in \\mathbb{Z}_{12}$, we do not have\n\n$$ \\alpha c(g,g',g'') = f(g',g'') - f(gg',g'') + f(g,g'g'') - f(g,g') $$\n\nfor some $f \\colon S_n \\times S_n \\to \\mathbb{Z}_{12}$.",
+  "lean": "theorem main : ∀ n : ℕ, 4 ≤ n →\n    ∃ c : Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → ZMod 12,\n      IsThreeCocycle c ∧\n      ∀ α : ZMod 12, α ≠ 0 → ¬ IsThreeCoboundary (fun g g' g'' => α * c g g' g'')",
+  "solution": {
+    "problem_id": "mo-314626",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215907",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:35.991632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:47Z"
+}

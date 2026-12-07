@@ -1,0 +1,37 @@
+{
+  "id": "mo-472282",
+  "title": "Finite dimensional manifolds as subspace of $\\mathbb{R}^\\mathbb{N}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472282",
+  "module": "OMAStatements.S_mo_472282",
+  "file": "statements/mo-472282.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472282.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For embedded submanifold, specifically with ambient space being $\\mathbb{R}^{n}$, there are many nice properties and results. Specifically there are many examples of matrix manifolds such as the Stiefel manifold, or fixed rank matrices. I'm interested in how much generalizes when working with infinite matrices in $\\mathbb{R}^{\\mathbb{N}}$\n\nSpecifically there are natural examples where the basis are chosen to be (similar as) monomial basis of real polynomials. We have the infinite moment matrix for instance, which is easier to work with than the truncated one.\n\nFor instance, I know\n$$\\mathcal{M}:=\n\\left \\{ \\begin{bmatrix}\nc_{1} & c_{2} & \\dots & c_{r} \\\\\nc_{1}x_{1} & c_{2}x_{2} & \\dots & c_{r}x_{r} \\\\\nc_{1}x_{1}^{2} & c_{2}x_{2}^{2} & \\dots & c_{r}x^{2} \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\nc_{1}x_{1}^{n} & c_{2}x_{2}^{n} & \\dots & c_{r}x_{r}^{n} \n\\end{bmatrix} : \\sum _{i}c_{i} = 1, c_{i} > 0, x_{i} \\in \\mathbb{R} \\right\\}\n$$\nis an embedded submanifold of $\\mathbb{R}^{n \\times r}$, with dimension $2r-1$.\n\nBut what about the case when $n \\to \\infty$? Is the infinite matrix also a $2r-1$ dimension manifold? Theorems such as regular value theorem applies when the embedding space is …",
+  "lean": "theorem main : ∀ n : ℕ,\n    ∃ c : ChartedSpace (Model n) ↥(momentMatrices (n + 1)),\n      letI := c\n      IsManifold (𝓘(ℝ, Model n)) ∞ ↥(momentMatrices (n + 1))",
+  "solution": {
+    "problem_id": "mo-472282",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220336",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:57:05.826774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:42Z"
+}

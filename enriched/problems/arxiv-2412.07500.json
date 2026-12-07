@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.07500",
+  "title": "Lower Bounds for Admissible Values of the Travelling Wave Speed in Asymmetrically Supported Beam",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.07500",
+  "module": "OMAStatements.S_arxiv_2412_07500",
+  "file": "statements/arxiv-2412.07500.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.07500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we formulate a conjecture that the infimum of the admissible wave speed range can be described by the Fučík spectrum of a simple periodic problem.\n\nWe study the admissible values of the wave speed $c$ for which the beam equation with jumping nonlinearity possesses a travelling wave solution. In contrast to previously studied problems modelling suspension bridges, the presence of the term with negative part of the solution in the equation results in restrictions of $c$. In this paper, we provide the maximal wave speed range for which the existence of the travelling wave solution can be proved using the Mountain Pass Theorem. We also introduce its close connection with related Dirichlet problems and their Fučík spectra. Moreover, we present several analytical approximations of the main existence result with assumptions that are easy to verify. Finally, we formulate a conjecture that the infimum of the admissible wave speed range can be described by the Fučík spectrum of a simple periodic problem.",
+  "lean": "theorem main :\n    ∀ q : ℝ, 1 < q → ∃ b : ℝ, IsLUB (betaStarSet q) b ∧ IsLUB (betaHatSet q) b",
+  "solution": {
+    "problem_id": "arxiv-2412.07500",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37323#proofs/arxiv-2412.07500.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T14:03:18.491126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:40Z"
+}

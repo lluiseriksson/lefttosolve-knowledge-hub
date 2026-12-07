@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.10365",
+  "title": "Zero Distribution of $v-$adic Multiple Zeta Values over $\\mathbb{F}_q(t)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.10365",
+  "module": "OMAStatements.S_arxiv_1912_10365",
+  "file": "statements/arxiv-1912.10365.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.10365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "And we conjecture that this result can be generalized to all primes.\n\nThis paper aims to study the zero distribution of $v-$adic multiple zeta values over function fields. We show that the interpolated $v-$adic MZVs at negative integers only vanish at what we call the ''trivial zeros'', for degree one prime over rational function fields. And we conjecture that this result can be generalized to all primes.",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] [Fintype F] (p f : ℕ) [CharP F p],\n      Nat.Prime p → 0 < f → Fintype.card F = p ^ f →\n      ∀ (v : Polynomial F), v.Monic → Irreducible v →\n      ∀ (r : ℕ), 0 < r →\n      ∀ s : Fin r → AdicExponent p (p ^ f) v.natDegree,\n        vanishes v s ↔\n          (1 < r ∧ trivialZero s) ∨\n          (r = 1 ∧ ∃ i : Fin r, (p ^ f - 1) ∣ (s i).rep 0)",
+  "solution": {
+    "problem_id": "arxiv-1912.10365",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215828",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:10:10Z"
+}

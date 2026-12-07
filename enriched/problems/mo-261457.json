@@ -1,0 +1,37 @@
+{
+  "id": "mo-261457",
+  "title": "Smoothness in von Neumann algebra of measurable functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/261457",
+  "module": "OMAStatements.S_mo_261457",
+  "file": "statements/mo-261457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=L^{\\infty}(M)$ be an algebra of essentially bounded measurable function on manifold $M$. Let $D$ be a first order elliptic differential operator acting on some hermitian bundle $S$ over $M$ (think of $D$ as a Dirac or signature operator). How to prove that $f \\in A$ is smooth if and only if $t \\mapsto e^{itD}fe^{-itD}$ is smooth function?",
+  "lean": "theorem main : ∃ f : ℝ → ℂ, ContDiff ℝ ∞ f ∧ MemLp f ⊤ volume ∧\n    ∀ t : ℝ, t ≠ 0 → ¬ (∀ᵐ x : ℝ ∂volume, ‖f (x+t) - f x‖ ≤ 1)",
+  "solution": {
+    "problem_id": "mo-261457",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-261457.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:23.425202+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:09:38Z"
+}
