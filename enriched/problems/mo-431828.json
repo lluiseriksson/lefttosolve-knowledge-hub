@@ -1,0 +1,36 @@
+{
+  "id": "mo-431828",
+  "title": "Special property of flat spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431828",
+  "module": "OMAStatements.S_mo_431828",
+  "file": "statements/mo-431828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading Eschenburg's paper Local convexity and nonnegative curvature — Gromov's proof of the sphere theorem recently. And I meet a little question. In 6.1 he said: let $M=\\mathbb{R}^n$ be the euclidean $n$-space. Let $S$ be a connected hypersurface which is $\\varepsilon$-convex with respect to the unit normal field $N$ on $S$. A special property of the flat space is\n$$\nD^2 d(X, X) \\geqq(d+\\frac{1}{\\varepsilon})^{-1}\\|X\\|^2 \\text { for any } X \\perp \\nabla d\n$$\nat any point where $d$ is smooth, also on $M_{+}^{\\prime}$. I can't understand why this property holds on $M_{+}^{\\prime}$, where $d>0$ and smooth.",
+  "lean": "theorem main : ∀ ε κ t : ℝ, 0 < ε → ε ≤ κ → 0 ≤ t →\n  HasDerivAt (parallel κ) (-(parallel κ t)^2) t ∧\n  (t + 1/ε)⁻¹ ≤ parallel κ t",
+  "solution": {
+    "problem_id": "mo-431828",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210273",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.313591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:48Z"
+}

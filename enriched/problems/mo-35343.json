@@ -1,0 +1,37 @@
+{
+  "id": "mo-35343",
+  "title": "Ideal of \"Compact Operators\" in a W*-algebra which gives the sigma-strong-* topology.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/35343",
+  "module": "OMAStatements.S_mo_35343",
+  "file": "statements/mo-35343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the case of bounded operators on a Hilbert space $\\mathcal{H}$, $L(\\mathcal{H})$, there are multiple descriptions of the $\\sigma$-strong-* topology, namely:\n\n1) As given by seminorms $p_{\\phi},~p_{\\phi}^{*}$, indexed by normal linear functionals on $L(\\mathcal{H})$, and defined on operators $T\\in L(\\mathcal{H})$ by $p_{\\phi}(T)=\\phi(T^{*}T)^{1/2}$ and $p_{\\phi}^{*}(T)=\\phi(TT^{*})^{1/2}$.\n\n2) As given by semi-norms $p_{\\xi_{i}}(T),~p_{\\xi_{i}}^{*}(T)$, indexed by sequences $\\lbrace \\xi_{i}\\rbrace_{i\\in\\mathbb{N}}$ such that $\\sum_{i} ||\\xi_{i}||\\leq \\infty$, and defined on operators $T\\in L(\\mathcal{H})$ by $p_{\\xi_{i}}(T)= \\sum_{i\\in\\mathbb{N}}||T\\xi_{i}||$ and $p_{\\xi_{i}}^{*}(T)=p_{\\xi_{i}}(T^{*})$.\n\n3) The strict topology coming from the strict topology when $L(\\mathcal{H})$ is identified with the multiplier algebra of the compact operators $C(\\mathcal{H})$. More precissely given by the seminorms $p_{K},~p_{K}^{*}$, indexed by operators $K\\in C(\\mathcal{H})$, and defined on operators $T\\in L(\\mathcal{H})$ by $p_{K}(T)=||KT||$ and $p_{K}^{*}(T)=||TK||$.\n\nThe first description is the usual definition of the $\\sigma$-strong-* topology on any W*-algebra, the second is the usual …",
+  "lean": "theorem main : ∃ F : Set Mult, ∀ l : Filter Mult, Strong l ↔ Strict F l",
+  "solution": {
+    "problem_id": "mo-35343",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222566",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T21:53:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:18Z"
+}

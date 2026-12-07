@@ -1,0 +1,37 @@
+{
+  "id": "mo-462715",
+  "title": "Splitting of $\\mathbb{Z}/p\\to E\\to (\\mathbb{Z}/p)^n$ in cohomological terms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462715",
+  "module": "OMAStatements.S_mo_462715",
+  "file": "statements/mo-462715.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d>1$ be an odd integer. Given a simplicial set $X$ and $[\\gamma]\\in H^2(X,\\mathbb{Z}/d)$, there exists a fibration $N\\mathbb{Z}/d\\to E\\to X$, with $$E= X_\\gamma:=N\\mathbb{Z}/d\\times_{\\gamma} X.$$ Conversely, for any \"central extension\" $N\\mathbb{Z}/d\\to E\\to X$, we have that $E\\cong X_\\gamma$, for some normalized cocycle $\\gamma:X_2\\to \\mathbb{Z}/d$. I am interested in simplicial sets $X,E$ with a certain abelian-group-like structure and I would like to understand when $N\\mathbb{Z}/d\\to E\\to X$ splits, assuming that we know explicitly $H^2(X,\\mathbb{Z}/p)$.\n\nFor that purpose, a first step would be to understand the following particular case: let us assume that $d=p$ an odd prime and $X=(\\mathbb{Z}/p)^n$. If a central extension $$\\mathbb{Z}/p\\to E\\to (\\mathbb{Z}/p)^n$$ satisfies that $E$ is abelian and $g^p=1$, for every $g\\in E$, then $[\\gamma]=0$. This is true by the classification of finite abelian groups, but this kind of classification theorem does not work more generally.\n\nIs it possible to give a \"cohomological\" proof of the vanishing of $[\\gamma]$? It means that we can assume $H^{\\ast}((\\mathbb{Z}/p)^n,\\mathbb{F}_p)\\cong \\Lambda(x_1,\\dots,x_n)\\otimes …",
+  "lean": "theorem main : ∀ (p n : ℕ) [Fact p.Prime], Odd p →\n    ∀ {E : Type*} [AddCommGroup E]\n      (i : ZMod p →+ E) (π : E →+ (Fin n → ZMod p)),\n      Function.Injective i → i.range = π.ker →\n      (∀ x : E, p • x = 0) →\n      ∀ (s : (Fin n → ZMod p) → E)\n        (γ : (Fin n → ZMod p) → (Fin n → ZMod p) → ZMod p),\n        (∀ x, π (s x) = x) →\n        (∀ x y, i (γ x y) = s x + s y - s (x + y)) →\n        ∃ b : (Fin n → ZMod p) → ZMod p, ∀ x y, γ x y = b x + b y - b (x + y)",
+  "solution": {
+    "problem_id": "mo-462715",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205968",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.400631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:44Z"
+}

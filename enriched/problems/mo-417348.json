@@ -1,0 +1,37 @@
+{
+  "id": "mo-417348",
+  "title": "Equivalent action of convolution of directional derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/417348",
+  "module": "OMAStatements.S_mo_417348",
+  "file": "statements/mo-417348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked this question a while back on StackExchange but have not received any answer/comment. I received a suggestion to post the same question in here which is more research oriented.\n\nLet $k*f(x)=\\int_{}^{}k(x,t)f(x-t)dt$, where $x,t\\in \\mathbb{R}^{3}$, $f:\\mathbb{R}^{3}\\to\\mathbb{R^{+}}$ and $k:\\mathbb{R}^{3}\\to\\mathbb{R^{+}}$ for a given $t$. Additionally, let $v(x):\\mathbb{R}^{3}\\to\\mathbb{R}^{3}$ and $D_{v(x)}(f(x))$ as directional derivative of $f(x)$ along $v(x)$. Is it possible to write $k*D_{v}(f)$ as a function of $k*f$:\n\n$$k*D_{v}(f)=F(k*f)$$\n\nwhere $k*D_{v}(f)=\\int{}^{}k(x,t)v(x-t)\\nabla^{T}f(x-t)dt.$ Or is there any map/operator $F$ that generates $k*D_{v}(f)$ by acting on $k*f$ ?\n\nIn other words, the objective is finding $F$ in a way that path (1) and (2), in the following diagram, lead to the same function.\n\nNote1: In my problem, $f$ is unknown but $k$, $v$ and $k*f$ are known numerically. Therefore, in addition to $k*f$, the map $F$ can be dependent to $k$ and/or $v$ and/or $k*v$ and/or their derivatives but there should not be any dependency to $f$ or its derivatives.\n\nNote2: I must say that I am not a mathematician and would like to apologize beforehand if …",
+  "lean": "theorem main :\n    ∀ (k : Space → Space → ℝ) (v : Space → Space), (∀ x t, 0 < k x t) →\n      ∃ F : (Space → ℝ) → (Space → ℝ), ∀ f : Space → ℝ,\n        ContDiff ℝ ⊤ f → (∀ x, 0 < f x) →\n        (∀ x, Integrable (fun t => k x t * f (x - t))) →\n        (∀ x, Integrable (fun t => k x t * direction v f (x - t))) →\n        F (transform k f) = transform k (direction v f)",
+  "solution": {
+    "problem_id": "mo-417348",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210279",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.428048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:41Z"
+}

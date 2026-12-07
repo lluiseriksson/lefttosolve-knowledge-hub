@@ -1,0 +1,37 @@
+{
+  "id": "mo-256450",
+  "title": "Shift invariant measurable selection theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/256450",
+  "module": "OMAStatements.S_mo_256450",
+  "file": "statements/mo-256450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\mathcal{F})$ be some measure space and endow $\\mathbb{R}^\\mathbb{Z}$ with the product topology and borel $\\sigma$-field. Let $F$ be a point to set mapping $X^\\mathbb{Z}\\rightarrow \\mathcal{P}(\\mathbb{R}^\\mathbb{Z})$. There are results that ensure that there exists a measurable function $f:X^\\mathbb{Z}\\rightarrow \\mathbb{R}^\\mathbb{Z}$ such that $f(x) \\in F(x)$ for all $x$. \n\nFor example, the Kuratowski-Ryll-Nardzewski theorem states the following sufficient conditions:\n\n• $F(x)$ is closed in $\\mathbb{R}^\\mathbb{Z}$.\n\n• For all open $O\\subset\\mathbb{R}^\\mathbb{Z}$ we have $\\{x\\in X^\\mathbb{Z} \\mid F(x)\\cap O \\neq\\emptyset\\} \\in \\mathcal{F}$.\n\n Question: Let $\\tau$ be the backshift operator on $X^\\mathbb{Z}$ or $\\mathbb{R}^\\mathbb{Z}$, that is\n $$\n\\tau(\\ldots,x_{-1},x_0,x_1,\\ldots) = (\\ldots,x_{0},x_1,x_2,\\ldots).\n$$ \n Suppose that $F(\\tau (x)) = \\tau (F(x))$, where $\\tau$ of a set is defined as the set of the shifted elements. Can we construct $f$ in such a way that $f\\circ\\tau = \\tau\\circ f$?\n\nI tried to adjust the proof of the above theorem. Unfortunately it depends on $\\mathbb{R}^\\mathbb{Z}$ being Polish, i.e. it depends on a complete metric that induces the product …",
+  "lean": "theorem main : ¬ ∀ (X : Type) [MeasurableSpace X] (F : (ℤ → X) → Set (ℤ → ℝ)),\n    (∀ x, (F x).Nonempty) →\n    (∀ x, IsClosed (F x)) →\n    (∀ O : Set (ℤ → ℝ), IsOpen O → MeasurableSet {x | (F x ∩ O).Nonempty}) →\n    (∀ x, F (shift x) = shift '' (F x)) →\n    ∃ f : (ℤ → X) → (ℤ → ℝ), Measurable f ∧ (∀ x, f x ∈ F x) ∧ f ∘ shift = shift ∘ f",
+  "solution": {
+    "problem_id": "mo-256450",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130459",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:46:30.49078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-388694",
+  "title": "Inequalities between $M_k=\\sup \\limits_{\\mathbb{R}}|f^{(k)}(x)|$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/388694",
+  "module": "OMAStatements.S_mo_388694",
+  "file": "statements/mo-388694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "1. Let $f\\in C^{(n)}\\left(]-1,1[\\right)$ and $\\sup \\limits_{-1<x<1} |f(x)|\\leq 1$. Let $m_k(I)=\\inf \\limits_{x\\in I} |f^{(k)}(x)|$, where $I$ is an interval (by interval here I mean closed, open or half-open intervals) contained in $]-1,1[$. Show that\n\na) if $I$ is partitioned into three successive intervals $I_1, I_2$ and $I_3$ and $\\mu$ is the length of $I_2$, then $$m_k(I)\\leq \\dfrac{1}{\\mu}\\left(m_{k-1}(I_1)+m_{k-1}(I_3)\\right);$$\n\nb) If $I$ has length $\\lambda$, then $$m_k(I)\\leq \\dfrac{2^{k(k+1)/2}k^k}{\\lambda^k};$$\n\n2. Let $f$ be twice differentiable on $\\mathbb{R}$. Let $M_k=\\sup \\limits_{x\\in \\mathbb{R}}|f^{(k)}(x)|$ for $k=0,1,2$. Then $M_1\\leq \\sqrt{2M_0M_2}$.\n\n3. Let $f$ is differentiable $p$ times on $\\mathbb{R}$ and the quantities $M_0$ and $M_p=\\sup \\limits_{x\\in \\mathbb{R}}|f^{(p)}(x)|$ are finite, then the quantities $M_k=\\sup \\limits_{x\\in \\mathbb{R}}|f^{(k)}(x)|$, $1\\leq k\\leq p$, are also finite and $$M_k\\leq 2^{k(p-k)/2}M_0^{1-k/p}M_p^{k/p}$$\n\nQuestion: I was able to solve problems 1 and 2 but I have issues with problem 3. The hint to this problem says that we need to use problem 1b), 2) and induction.\n\nSo I suppose that we need to do induction on $p$ and the …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) (f : ℝ → ℝ),\n      (∀ j : ℕ, j < p → Differentiable ℝ (iteratedDeriv j f)) →\n      BddAbove (Set.range fun x : ℝ => |f x|) →\n      BddAbove (Set.range fun x : ℝ => |iteratedDeriv p f x|) →\n      ∀ k : ℕ, 1 ≤ k → k ≤ p →\n        BddAbove (Set.range fun x : ℝ => |iteratedDeriv k f x|) ∧\n        M f k ≤ (2 : ℝ) ^ ((k : ℝ) * ((p : ℝ) - (k : ℝ)) / 2) *\n          M f 0 ^ (1 - (k : ℝ) / (p : ℝ)) * M f p ^ ((k : ℝ) / (p : ℝ))",
+  "solution": {
+    "problem_id": "mo-388694",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222535",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:53:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:57Z"
+}

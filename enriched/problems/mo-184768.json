@@ -1,0 +1,37 @@
+{
+  "id": "mo-184768",
+  "title": "\"Nice\" functions on infinite-dimensional space of germs of continuous functions at a point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/184768",
+  "module": "OMAStatements.S_mo_184768",
+  "file": "statements/mo-184768.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider set of all germs of continuous functions at some point. \n\nQuestion: What are some functions (\"any/nice/constructive/whatever\") from this set to R (reals) ? (Except evalution at point and made of it).\n\nBefore trying to be more precise with \"nice\" let me add some examples of \"nice\" in similar setups.\n\nExample 1. If one considers germs of analytical functions, then derivatives at point are those\n\"nice\" functions and moreover they are \"coordinates\" - i.e. if one knows all derivatives\n- one knows the germ itself and so any other function on germs can be expressed via them.\n\nExamples 2a,b. If one considers not the germs, but continuous functions themselves on say [0 1], then evaluation functionls at points [0 1] are those \"nice\" functions.\nAnd again they are \"coordinates\". As another set of functionals one can take Fourier coefficints.\n\n\"Counter\" Examples: Recent MO question shows that there are NO continuous functions on germs in certain topology on germs. Comments to unasnwered question on Math.SE tells something like if there would be something \"nice\", then everyone would know it. \n\nMotivational Examples If I am not mistaking then, there are certain functions\nwhich are …",
+  "lean": "theorem main :\n    ∀ Φ : C(ℝ, ℝ) → ℝ, Continuous Φ →\n      (∀ f g : C(ℝ, ℝ), (⇑f =ᶠ[nhds (0 : ℝ)] ⇑g) → Φ f = Φ g) →\n      ∀ f g : C(ℝ, ℝ), f 0 = g 0 → Φ f = Φ g",
+  "solution": {
+    "problem_id": "mo-184768",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206015",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.444159+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-402538",
+  "title": "Probabilistic behavior of greedy point selection in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402538",
+  "module": "OMAStatements.S_mo_402538",
+  "file": "statements/mo-402538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{X} = X_1,\\dots,X_n$ be a collection of independent, uniform samples in the unit square. Let $\\mathcal{S}=\\{X_1\\}$, and consider the following process: for $i=2,\\dots,n$, let $x^*$ be the element of $\\mathcal{X}$ that is as far as possible from all points in $\\mathcal{S}$, i.e. $$x^{*}=\\arg\\max_{x\\in\\mathcal{X}}\\min_{s\\in\\mathcal{S}}\\|x-s\\|$$\nand add $x^*$ to $\\mathcal{S}$. My question is: at each iteration of this process, probabilistically speaking, what is the distance from $x^*$ to its nearest point in $\\mathcal{S}$? Below I show a plot for $n=1000$.\n\nUPDATE: I think that the scaling of this process looks like the following: when you add the $i$th point, the distance is proportional to $\\sqrt{\\frac{1-i/n}{i/n}}$. The picture below shows the ratio between my observed distances and this proposed proportionality:",
+  "lean": "theorem main : ∀ {X : Type*} [MetricSpace X] (pool selected : Set X) (hs : selected.Nonempty) (x y : X) (hy : y ∈ pool) (hx : ∀ z ∈ pool, Metric.infDist z selected ≤ Metric.infDist x selected),\n    Metric.infDist y (insert x selected) ≤ Metric.infDist x selected",
+  "solution": {
+    "problem_id": "mo-402538",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210252",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.676899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:54Z"
+}

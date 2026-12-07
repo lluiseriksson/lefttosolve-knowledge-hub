@@ -1,0 +1,37 @@
+{
+  "id": "mo-381854",
+  "title": "Regarding sample continuity of Gaussian Processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/381854",
+  "module": "OMAStatements.S_mo_381854",
+  "file": "statements/mo-381854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a Gaussian Process $X_t$ on $\\mathbb{R}^n$ with mean function $m(t)$ and covariance function $K(t,s)$. Then is $X_t$ being sample continuous (i.e. the sample paths of $X_t$ are almost surely continuous everywhere) equivalent to $X_t$ having a modification that is sample continuous (via for example Kolmogorov's continuity theorem)? I've seen sources use them interchangeably but I don't quite understand why.\n\nI think the idea is because Gaussian Processes are only uniquely defined up to the mean and covariance and therefore not unique (is this correct?), you can 'choose' to define your process to be the version/modification that is sample continuous, but is there a more formal way of saying this?\n\nIn general (i.e. not necessarily just for Gaussian Processes) when is having a sample continuous modification equivalent to sample continuity? Clearly if $X_t$ was sample continuous, you can easily find a modification $Y_t$ that is sample discontinuous (see for example https://math.stackexchange.com/questions/2608352/discontinuous-brownian-motion).",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X : (Fin n → ℝ) → Ω → ℝ), (∀ t, Measurable (X t)) → IsGaussianProcess X P →\n        ((∀ᵐ ω ∂P, Continuous (fun t ↦ X t ω)) ↔\n          ∃ Y : (Fin n → ℝ) → Ω → ℝ, (∀ t, Measurable (Y t)) ∧\n            (∀ t, X t =ᵐ[P] Y t) ∧ ∀ᵐ ω ∂P, Continuous (fun t ↦ Y t ω))",
+  "solution": {
+    "problem_id": "mo-381854",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206013",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.788785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:35Z"
+}

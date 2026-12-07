@@ -1,0 +1,36 @@
+{
+  "id": "mo-278171",
+  "title": "Is there a characterization of a convex polygon in terms of polar coordinates of its vertices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278171",
+  "module": "OMAStatements.S_mo_278171",
+  "file": "statements/mo-278171.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278171.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose the n points ${{v}_{1}},{{v}_{2}},...,{{v}_{n}}$ are vertices of a \"convex polygon\" in the plane and their polar coordinates are $({{r}_{1}},{{\\theta }_{1}}),({{r}_{2}},{{\\theta }_{2}}),...({{r}_{n}},{{\\theta }_{n}})$ , (polar coordinates with respect to an interior point O of the polygon called the center).\nThe question is what properties or algebraic equations must be satisfied by ${{r}_{i}}$ and ${{\\theta }_{i}}$ in order that they \"characterize\" a convex polygon in the plane.?",
+  "lean": "theorem main : ∀ (n : ℕ) (r : Fin n → NNReal) (θ : Fin n → ℝ),\n    let p := fun i => polarPoint (r i) (θ i)\n    (ConvexIndependent ℝ p ∧ (0 : ℝ × ℝ) ∈ interior (convexHull ℝ (range p))) ↔\n      (∀ i, ¬ HasConvexWeights p (univ \\ {i}) (p i)) ∧\n        ∃ ε : ℝ, 0 < ε ∧ ∀ u ∈ ({-ε, ε} : Set ℝ), ∀ v ∈ ({-ε, ε} : Set ℝ),\n          HasConvexWeights p univ (u, v)",
+  "solution": {
+    "problem_id": "mo-278171",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210287",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:36.415807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:42Z"
+}

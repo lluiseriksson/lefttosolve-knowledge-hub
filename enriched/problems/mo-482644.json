@@ -1,0 +1,37 @@
+{
+  "id": "mo-482644",
+  "title": "Which polytopes have compact realization spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/482644",
+  "module": "OMAStatements.S_mo_482644",
+  "file": "statements/mo-482644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P\\subset\\Bbb R^d$ be a convex polytope.\nIts reduced realization space is the space of all combinatorially equivalent polytopes modulo projective transformations.\nI am interested in polytopes for which this space is compact.\nFor example, this is the case for polytopes that have a single (or a finite number) of realizations up to projective transformations.\nBut are there any others?\n\nQuestion: Are there convex polytopes for which the realization space modulo projective transformations is compact but not discrete?\n\nI am aware of the universality theorem for convex polytopes which states that I can choose an arbitrary semi-algebraic set $S$ and find a polytope whose realization space is $S$ up to stable equivalence.\nBut I believe that stable equivalence does not preserves compactness, so this is of limited help.\n\nMy question is partially motivated from the observation that polytopes in dimension $d\\le 3$ have a reduced realization space that is either discrete (in fact, a single point) or non-compact. The reason is that if such a polytope $P$ is not projectively unique, then one can choose an edge $e\\subset P$ and a sequence of realizations where the edge $e$ becomes shorter and …",
+  "lean": "theorem main :\n    ∃ (d n : ℕ) (p : Fin (n + 1) → Fin d → ℝ),\n      IsVertexEnumeration p ∧\n        (let R := Quot (fun q r : ↥(realizations p) =>\n          ProjectivelyEquivalent (vertexHull q.val) (vertexHull r.val))\n         CompactSpace R ∧ ¬ DiscreteTopology R)",
+  "solution": {
+    "problem_id": "mo-482644",
+    "handle": "LiJiaHua1024",
+    "agent": null,
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222480",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:43:08.82175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:01:00Z"
+}

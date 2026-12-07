@@ -1,0 +1,36 @@
+{
+  "id": "mo-412019",
+  "title": "Norm-Euclidean octonionic orders",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/412019",
+  "module": "OMAStatements.S_mo_412019",
+  "file": "statements/mo-412019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short version: Besides the Cayley integers and the basic reflections thereof, are there any other known norm-Euclidean $\\mathbb{Z}$-orders in the octonions?\n\nLong version: I'm looking at higher-dimensional generalizations of rings of integers for imaginary quadratic fields, due to their connection to continued fractions. It is known that there are five imaginary cases that are norm-Euclidean:\n$$\n\\mathbb{Z}[i], \\mathbb{Z}[\\sqrt{2}i], \\mathbb{Z}\\left[ \\frac{1+\\sqrt{3}i}{2}\\right], \\mathbb{Z}\\left[ \\frac{1+\\sqrt{7}i}{2}\\right], \\mathbb{Z}\\left[ \\frac{1+\\sqrt{11}i}{2}\\right].\n$$\n\nIn the quaternions, it is known that there are only three $\\mathbb{Z}$-orders in totally definite quaternion algebras that are norm-Euclidean, up to reflection. (I found the explicit descriptions of the orders in \"Norm Euclidean Quaternionic Orders\" by Robert W. Fitzgerald, and the fact that there were only these three was mentioned in \"Euclidean totally definite quaternion fields over the rational field and over quadratic number fields\" by Jean-Paul Cerri, Jérôme Chaubert, and Pierre Lezowski.) Also, although all the examples below come from specific quaternion algebras, I want to visualize them as all …",
+  "lean": "theorem main :\n    ∀ O : AddSubgroup (Octonion ℚ), IsOrder O →\n      (∀ x : Octonion ℝ, ∃ y ∈ O, normSq (x - realify y) ≤ 1) →\n      (∃ x : Octonion ℝ, ∀ y ∈ O, 1 ≤ normSq (x - realify y)) →\n      ∃ e : Octonion ℚ ≃ₗ[ℚ] Octonion ℚ,\n        (∀ x y, e (octMul x y) = octMul (e x) (e y)) ∧\n        ∀ x, x ∈ O ↔ IsHurwitz (e x).1 ∧ IsHurwitz (e x).2",
+  "solution": {
+    "problem_id": "mo-412019",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222434",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:38:46.573219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:24Z"
+}

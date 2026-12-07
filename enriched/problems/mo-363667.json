@@ -1,0 +1,37 @@
+{
+  "id": "mo-363667",
+  "title": "Lower bounds on analytic functions connected to Fox H",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/363667",
+  "module": "OMAStatements.S_mo_363667",
+  "file": "statements/mo-363667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question is related to the one I asked before and never got an answer to. Fourier transform of $f_a(x)= a^{-2}\\exp(-|x|^a)$, $a \\in (0,2)$, is decreasing in $a$ . I need to demonstrate that the following function is nonnegative for $\\alpha\\in(1,2)$ and $\\delta >1$.\n$$\n \\sum_{m=0}^{\\infty} { (-t^2/4)^{m}\\over (m) !}\n{\n\\Gamma^{\\prime} \\left( { \\alpha +1\\over \\alpha}+ m { 1\\over \\alpha} \\right) \n+\\delta \\Gamma \\left( { 1\\over \\alpha} +m { 2\\over \\alpha}\\right) \\over \\Gamma \\left( { 1\\over 2} +m\\right) },\n$$\nwhere $\\Gamma(\\cdot)$ is a Gamma functions. One can recognize Fox-Wright function in the second term.\n\nHere ia the background. I would like to show that the Fourier transform of\n${1 \\over \\alpha^{\\delta} } \\exp(-|x|^\\alpha)$ is nonincreasing in $\\alpha$. Taking derivative,\n$$\n{\\partial \\over \\partial \\alpha } \\left\\{ {1 \\over \\alpha^{\\delta} } \n \\int_0^{\\infty} \\exp(-x^\\alpha)\\cos(xt) dx \\right\\}=\n$$\n$$-{1 \\over \\alpha^{\\delta} }\\int_0^{\\infty} \\exp(-x^\\alpha)\\{x^\\alpha \\log(x) + \\delta/\\alpha\\}\\cos(xt) dx.\n$$\nUsing Taylor series expansion for $\\cos(\\cdot)$ leads to\n$$\n\\int_0^{\\infty} \\exp(-x^\\alpha)\\{x^\\alpha \\log(x) + \\delta/\\alpha\\}\\cos(xt) dx =\n$$\n$$\n {1\\over \\alpha^2} …",
+  "lean": "theorem main :\n    ∀ δ : ℝ, 1 < δ → ∀ t : ℝ, AntitoneOn (fun α : ℝ => ft δ t α) (Set.Ioo 1 2)",
+  "solution": {
+    "problem_id": "mo-363667",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210277",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:37.56612+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:00:34Z"
+}
