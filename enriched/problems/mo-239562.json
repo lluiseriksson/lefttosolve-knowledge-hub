@@ -1,0 +1,36 @@
+{
+  "id": "mo-239562",
+  "title": "How to model how players affect each others in a cooperative game?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/239562",
+  "module": "OMAStatements.S_mo_239562",
+  "file": "statements/mo-239562.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Shapley value is a very useful concept to evaluate the importance/contribution of a player based on how he affects different possible coalitions. Now based on this information, is it possible to build a network between players that tells us, for each player $p_i$, which relationships can yield more/less successful outcomes ? \n\nTo be clear, let's say that we have a cooperative game with three players : $N=\\{p_1,p_2,p_3\\}$ and an evaluation function $f$ defined over the power set of players. \n\n• I want to know how important each player is with respect to the group (easily done with the Shapley vlue). \n\n• I want to be able to draw conclusions that relate each player to the others, something like : \nPlayer $p_1$ yields better outcome when cooperating with $p_2$ than with $p_3$, and $p_3$ is better off playing by himself. \n\nIs there any concept that can help evaluate such relashionships or maybe build a whole \"social network\" between players ?\n\nThanks !",
+  "lean": "theorem main : ∀ (v : Finset P → ℝ) (s : Finset P) (i j : P), i ≠ j → i ∉ s → j ∉ s →\n  payoff v (insert j s) i - payoff v s i = edge v s i j ∧\n  payoff v (insert i s) j - payoff v s j = edge v s i j",
+  "solution": {
+    "problem_id": "mo-239562",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205861",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.346421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:27:01Z"
+}

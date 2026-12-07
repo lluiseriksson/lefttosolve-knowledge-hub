@@ -1,0 +1,37 @@
+{
+  "id": "mo-441351",
+  "title": "Existence of disintegrations for improper priors on locally-compact groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/441351",
+  "module": "OMAStatements.S_mo_441351",
+  "file": "statements/mo-441351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In wide generality, the disintegration theorem says that Radon probability measures admit disintegrations. I'm trying to understand the case when we weaken this to infinite measures, specifically infinite Haar measures on locally-compact groups. In statistics, these are considered improper priors, which can frequently result in posteriors which are probability measures. However, this is not guaranteed, and is generally a thorny endeavor, so I am trying to tread carefully. See Chang & Pollard 1997 for examples.\n\nLet $\\eta$ be an infinite Haar measure on a locally-compact group $G$. Consider a measurable parameter set $\\Theta$ which $G$ acts measurably on, and consider a random variable $\\gamma : \\Theta \\to G$. For each $\\theta$, define $k_\\gamma^\\theta(g) := \\gamma(g^{-1} \\theta)^{-1} g$, and the push-forward measures $\\kappa_\\gamma^\\theta := \\eta \\circ (k_\\gamma^\\theta)^{-1}$ on $G$, which are infinite when $\\eta$ is infinite.\n\nIf we consider a weighted version of $\\eta$, i.e., $\\alpha \\eta$ for integrable $\\alpha$, then a disintegration of $\\alpha \\eta$ through $k_\\gamma^\\theta$ exists by the disintegration theorem, since $\\alpha \\eta$ is Radon. However, I don't believe this …",
+  "lean": "theorem main :\n    ∃ (γ : ℝ → ℝ) (θ : ℝ), Measurable γ ∧\n      ¬ ∃ K : ℝ → Measure ℝ,\n        ∀ B : Set ℝ, MeasurableSet B →\n          Measurable (fun t ↦ K t B) ∧\n            volume B = ∫⁻ t, K t B ∂(Measure.map (observation γ θ) volume)",
+  "solution": {
+    "problem_id": "mo-441351",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205895",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:16.920854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:27:05Z"
+}

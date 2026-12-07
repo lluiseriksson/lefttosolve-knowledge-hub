@@ -1,0 +1,36 @@
+{
+  "id": "mo-292695",
+  "title": "Conformal $L^p$ rigidity of Riemannian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292695",
+  "module": "OMAStatements.S_mo_292695",
+  "file": "statements/mo-292695.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292695.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\M}{\\mathcal{M}}$\n$\\newcommand{\\N}{\\mathcal{N}}$\n$\\newcommand{\\R}{\\mathbb{R}}$\n$\\newcommand{\\CO}[1]{\\text{CO}(#1)}$\n$\\newcommand{\\dist}{\\operatorname{dist}}$\n$\\newcommand{\\g}{\\mathfrak{g}}$\n$\\newcommand{\\h}{\\mathfrak{h}}$\n$\\newcommand{\\Volg}{\\text{Vol}_\\g}$\n$\\newcommand{\\SO}[1]{\\text{SO}(#1)}$\n\nLet $\\M,\\N$ be compact oriented $d$-dimensional Riemannian manifolds with boundary. \nGiven $x \\in \\M,y \\in N$, we define\n$$\\CO{\\g_x,\\h_y} =\\{\\lambda R : R \\in \\SO{\\g_x,\\h_y} \\, | \\, \\lambda > 0\\} .$$\n\nConsider the following functional $E:C^{\\infty}(\\M,\\N) \\to \\R:$\n\n$$E(f)= \\int_\\M \\dist^p (df,\\CO{\\g,f^*h})\\,\\Volg, $$\n\nwhich measures the deviation of $f$ from being conformal. (The distance on $\\text{Hom}(T_p\\M,T_{f(p)}\\N)$ is the one induced by the metrics).\n\nDefine $F:=\\{ f:\\M \\to \\N \\, | \\,\\, f \\text{ is a smooth immersion}\\}$.\n\n Question: Suppose $ \\inf_{f \\in F}E(f)=0$. Is it true that $\\M$ is conformally immersible in $\\N$? i.e., does there exist a smooth conformal immersion $\\M \\to \\N$?\n\nI assume $p >d$. (This might be necessary, for when $p < \\frac{d}{2}$, then there are regularity issues, at least in the Euclidean case).\n\nComment:\n\nThe conformal group is not closed, as …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (_hd : 1 ≤ d) (p : ℝ) (_hp : (d : ℝ) < p)\n      (M N : SmoothCompactDomain d) (g h : SmoothMetric d),\n      sInf {e : ℝ≥0∞ | ∃ f, IsSmoothImmersion M N f ∧ e = conformalEnergy M g h p f} = 0 →\n      ∃ f, IsSmoothConformalImmersion M g N h f",
+  "solution": {
+    "problem_id": "mo-292695",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222281",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:20:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:40Z"
+}

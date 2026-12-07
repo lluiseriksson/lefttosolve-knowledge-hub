@@ -1,0 +1,36 @@
+{
+  "id": "mo-313235",
+  "title": "Morse index of a closed minimal surface with a small disc removed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313235",
+  "module": "OMAStatements.S_mo_313235",
+  "file": "statements/mo-313235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following observation: \n\n Let $c_1$ be a geodesic on the unit round sphere $S^2$ with length $2\\pi-\\epsilon$, where $\\epsilon$ is sufficiently small. Then $c_1$ has Morse index one because it contains a pair of conjugate points. If we close the gap of $c_1$ and consider the great circle $c_2$, it can be shown that $c_2$ also has index one.\n\nIs this a mere coincidence? Is there any situation that generalizes this phenomenon, say, to the case of minimal surfaces? e.g. I think that if you consider the totally geodesic $S^2$ in $S^3$, when you remove a small disc from it, its Morse index remains one. Is there any theorem that tells us when we can cut out a ball from an embedded closed minimal submanifold and have the Morse index unchanged?",
+  "lean": "theorem main : ∀ L : ℝ, Real.pi < L → L < 2*Real.pi →\n    (Real.pi/L)^2-1 < 0 ∧\n    ∀ n : ℕ, 2 ≤ n → 0 ≤ (((n:ℝ)*Real.pi)/L)^2-1",
+  "solution": {
+    "problem_id": "mo-313235",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210353",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:53.032829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:27:19Z"
+}

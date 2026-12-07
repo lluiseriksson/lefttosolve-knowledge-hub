@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a205493",
+  "title": "A205493: Third row or column of table A205497.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A205493",
+  "module": "OMAStatements.S_oeis_a205493",
+  "file": "statements/oeis-a205493.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a205493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1. a(n) = M{n,3} = M{3,n}, where M = A205497. · Conjecture 2. Let w=2*cos(Pi/9). Then lim{n->oo} a(n+1)/a(n) = w^3-2*w = spectral radius of the 4 X 4 unit-primitive matrix (see [Jeffery]) A{9,3} = [0,0,0,1; 0,0,1,1; 0,1,1,1; 1,1,1,1].",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop\n      (nhds ((2 * Real.cos (Real.pi / 9)) ^ 3 - 2 * (2 * Real.cos (Real.pi / 9))))",
+  "solution": {
+    "problem_id": "oeis-a205493",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222198",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T21:11:34.333828+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a205493.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n m : ℕ, 1 ≤ m → m ≤ 4 →\n    (weakCount (n+5) m : ℝ) = mass (transfer m ^ (n+4))"
+    },
+    {
+      "id": "oeis-a205493.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, (a n : ℝ) =\n    (weakCount (n+5) 4 : ℝ) - ((n+6).choose 1 : ℝ) * weakCount (n+5) 3 +\n      ((n+6).choose 2 : ℝ) * weakCount (n+5) 2 -\n      ((n+6).choose 3 : ℝ) * weakCount (n+5) 1"
+    }
+  ],
+  "enriched_utc": "2026-12-07T21:27:26Z"
+}

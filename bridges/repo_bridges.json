@@ -1,8 +1,591 @@
 {
-  "updated_utc": "2026-12-07T21:16:12Z",
-  "cycle": 436,
-  "count": 11506,
+  "updated_utc": "2026-12-07T21:28:00Z",
+  "cycle": 437,
+  "count": 11541,
   "items": [
+    {
+      "problem_id": "mo-292695",
+      "title": "Conformal $L^p$ rigidity of Riemannian manifolds",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-07T21:20:37.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222281",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_292695",
+      "proofFile": "proofs/mo-292695.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (_hd : 1 ≤ d) (p : ℝ) (_hp : (d : ℝ) < p)\n      (M N : SmoothCompactDomain d) (g h : SmoothMetric d),\n      sInf {e : ℝ≥0∞ | ∃ f, IsSmoothImmersion M N f ∧ e = conformalEnergy M g h p f} = 0 →\n      ∃ f, IsSmoothConformalImmersion M g N h f",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "functional-operator-fredholm-geometry",
+        "quantum-entropic-metric-geometry",
+        "quantum-k-extendibility-geometry",
+        "quantum-wasserstein-qec-geometry",
+        "affine-subspace-factor1-rigidity"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "mo-100975",
+      "title": "What relates to  measure spaces as topological spaces relate to metric spaces ?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:20:33.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222268",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_100975",
+      "proofFile": "proofs/mo-100975.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type u) [MeasurableSpace X] (μ : Measure X),\n      ((@TopologicalSpace.IsTopologicalBasis _ (ballTopology μ) (balls μ)) ↔\n        μ Set.univ < ⊤) ∧\n      (μ Set.univ < ⊤ →\n        (∀ V W : MeasurableSets X,\n          (∀ S : Set (MeasurableSets X), @IsOpen _ (ballTopology μ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph",
+        "hypergraph"
+      ],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "jsp-000493-determined-lines",
+        "jsp-000853-set-mappings",
+        "quantum-entropic-metric-geometry",
+        "d4-ym-topological-admissibility",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "Kurepa.kurepa_conjecture.variants.gcd.R2.H1.R1.H1",
+      "title": "Step H1 of Kurepa.kurepa_conjecture.variants.gcd.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:20:32.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222291",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Kurepa_kurepa_conjecture_variants_gcd_R2_H1_R1",
+      "proofFile": "proofs/Kurepa.kurepa_conjecture.variants.gcd.R2.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a143226.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a143226.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:20:32.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222289",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a143226_R1_H2_R1",
+      "proofFile": "proofs/oeis-a143226.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a182663.R1.H1",
+      "title": "Step H1 of A182663: Number of ordered ways to write n = p + q with q > 0 such that p and 2*p + prime(q) are both prime.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:20:32.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222252",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a182663_R1",
+      "proofFile": "proofs/oeis-a182663.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "wpc-smale-6-central-configurations.R2.H1",
+      "title": "Step H1 of Smale's 6th problem: finiteness of central configurations",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:20:32.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222292",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_wpc_smale_6_central_configurations_R2",
+      "proofFile": "proofs/wpc-smale-6-central-configurations.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000853-set-mappings"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-270821",
+      "title": "The image of annuli of the non-Archimedean projective line by rational functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:15:14.044432+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222231",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_270821",
+      "proofFile": "proofs/mo-270821.lean",
+      "lean_preview": "theorem main :\n    ∀ {K : Type u} [NontriviallyNormedField K] [IsUltrametricDist K] [IsAlgClosed K]\n      [CompleteSpace K] (a : K) {r : ℝ} (_hr : 0 ≤ r) (φ : Polynomial K),\n      ∃ (b : K) (R : ℝ), 0 ≤ R ∧\n        φ.eval '' Metric.closedBall a r = Metric.closedBall b R ∧\n        ∀ (B : Finset K), (",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "exact-complete-carlen-maas-depolarizing",
+        "extremal-polynomial-approximation-geometry",
+        "jrs-antidistinguishability-all-n",
+        "polynomial-master-equations-certificates",
+        "qst-resolvent-monotones-complete-convertibility"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-394633",
+      "title": "Uniform bound on a certain family of hypergeometric functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:15:12.950309+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222192",
+      "fields": [
+        "Harmonic Analysis",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_394633",
+      "proofFile": "proofs/mo-394633.lean",
+      "lean_preview": "theorem main :\n    ∀ a : ℂ, a.re = 1 / 2 → a.im ≠ 0 →\n      ∃ t₀ : ℝ, 0 < t₀ ∧ t₀ < 1 ∧ ∃ C : ℝ, 0 < C ∧\n        ∀ t : ℝ, t₀ < t → t < 1 → ∀ n : ℤ, ∀ k : ℕ, ‖A a n k t‖ ≤ C",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "jrs-antidistinguishability-all-n"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-470464",
+      "title": "On dual notions of morphisms of algebraic structures obtained by replacing equaliser with coequalisers",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:15:10.653823+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222183",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_470464",
+      "proofFile": "proofs/mo-470464.lean",
+      "lean_preview": "theorem main :\n    ∃ (A B C : Type) (instA : Group A) (instB : Group B) (instC : Group C)\n      (f g : B → C) (h : A → B),\n      @cohomEqv B C instB instC f g ∧\n        ¬ @cohomEqv A C instA instC (fun a => f (h a)) (fun a => g (h a))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "primal-dual-2ecss-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "jsp-000853-set-mappings"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a220272.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a220272.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:15:09.919598+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222189",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a220272_R1_H2_R1",
+      "proofFile": "proofs/oeis-a220272.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a053695.R1.H2",
+      "title": "Step H2 of A053695: Differences between record prime gaps.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:35.879453+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222215",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a053695_R1",
+      "proofFile": "proofs/oeis-a053695.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "covering-spectral-gap-dichotomy",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "hypercube-birkhoff-gap-v3",
+        "jsp-000753-measurable-differences",
+        "jsp-000853-set-mappings"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Irrational.irrational_eulerMascheroniConstant.R1.H1",
+      "title": "Step H1 of Open questions on irrationality of numbers — irrational eulerMascheroniConstant",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:35.478554+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222222",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Irrational_irrational_eulerMascheroniConstant_R1",
+      "proofFile": "proofs/Irrational.irrational_eulerMascheroniConstant.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a205493",
+      "title": "A205493: Third row or column of table A205497.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:34.333828+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222198",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a205493",
+      "proofFile": "proofs/oeis-a205493.lean",
+      "lean_preview": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop\n      (nhds ((2 * Real.cos (Real.pi / 9)) ^ 3 - 2 * (2 * Real.cos (Real.pi / 9))))",
+      "open_steps_remaining": [
+        "oeis-a205493.R1.H2"
+      ],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "spectral"
+      ],
+      "matched_repos": [
+        "affine-subspace-f4-spectral-c54",
+        "clifford-odd-spectral-localiser",
+        "covering-spectral-gap-dichotomy",
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a002620.R2.H1.R1.H1",
+      "title": "Step H1 of oeis-a002620.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:34.331582+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222201",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a002620_R2_H1_R1",
+      "proofFile": "proofs/oeis-a002620.R2.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-70444",
+      "title": "Interpreting a non-integer shape parameter for the gamma distribution",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:34.171329+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222172",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_70444",
+      "proofFile": "proofs/mo-70444.lean",
+      "lean_preview": "theorem main :\n    ∀ (lam α : ℝ), 0 < lam → 0 < α → (¬ ∃ n : ℕ, α = n) →\n      ∀ n : ℕ, ∀ c : Fin n → ℝ, (∀ i, 0 < c i) →\n        ¬ (∀ s : ℝ, 0 < s → (lam / (lam + s)) ^ α = ∏ i : Fin n, c i / (c i + s))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "markov-perturbation-variance-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "recoverability-geometry-markov-v2",
+        "stochastic-martingale-markov-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "d4-ym-magic-isotropic-lambda"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R3.H2.R2.H3.R2.H3.R1.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R3.H2.R2.H3.R2.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:32.483504+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222204",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R2_H3_R2_H3_R1",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R3.H2.R2.H3.R2.H3.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-723-projective-plane-kernels"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-369502",
+      "title": "4-dimensional Lie subalgebras of $o(4,\\mathbb{C})$ and of $o(3,\\mathbb{C})\\ltimes\\mathbb{C}^3$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:32.320135+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222229",
+      "fields": [
+        "Differential Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_369502",
+      "proofFile": "proofs/mo-369502.lean",
+      "lean_preview": "theorem main :\n    (∀ i : Fin 3, Module.finrank ℂ (canonO4 i) = 4) ∧\n    (∀ H : LieSubalgebra ℂ (o 4),\n      Module.finrank ℂ H = 4 ↔\n        ∃! i : Fin 3, ∃ (P : Matrix (Fin 4) (Fin 4) ℂ) (hP : Pᵀ * P = 1),\n          H = (canonO4 i).map (conjO P hP).toLieHom) ∧\n    (∀ i : Fin 3, Module.finrank ℂ (c",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-thermomajorization-geometry",
+        "convex-body-affine-volume-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-476708",
+      "title": "Topological interpretation of the existence part of the valuative criterion for properness",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:32.210928+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222186",
+      "fields": [
+        "Algebraic Geometry",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_476708",
+      "proofFile": "proofs/mo-476708.lean",
+      "lean_preview": "theorem main :\n    let Ext : Set ℂ → Prop := fun X =>\n      ∀ g : ℂ → ℂ,\n        DifferentiableOn ℂ g (Metric.ball (0 : ℂ) 1 \\ {0}) →\n        (∀ z ∈ Metric.ball (0 : ℂ) 1 \\ {0}, g z ∈ X) →\n        ∃ G : ℂ → ℂ,\n          DifferentiableOn ℂ G (Metric.ball (0 : ℂ) 1) ∧\n          (∀ z ∈ Metric.ball (0 :",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "convex-variational-ball-geometry",
+        "hypercube-vertex-punctured-q4",
+        "local-certification-phase-boundary",
+        "tropical-kleene-spectral-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-419368",
+      "title": "Bounds on the number of samples needed to learn a real valued function class",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:31.521208+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222224",
+      "fields": [
+        "Probability",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419368",
+      "proofFile": "proofs/mo-419368.lean",
+      "lean_preview": "theorem main :\n    ∀ d : ℕ,\n      ∃ (Fd : Set (Fin d → ℝ)) (L : (Fin d × ℝ) → (Fin d → ℝ)),\n        ShattersAt Fd Finset.univ (1 : ℝ) ∧\n          (∀ f ∈ Fd, ∀ x : Fin d, L (x, f x) = f)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "online-learning-bandits-games-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-191668",
+      "title": "Isometries of Compact Semisimple Lie Groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T21:11:29.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222226",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_191668",
+      "proofFile": "proofs/mo-191668.lean",
+      "lean_preview": "theorem main :\n    ∀ {G : Type*} [Group G] [PseudoMetricSpace G],\n      (∀ a b c : G, dist (a * b) (a * c) = dist b c) →\n      (∀ a b c : G, dist (a * c) (b * c) = dist a b) →\n      (∃ x y : G, x * y ≠ y * x) →\n      Isometry (fun g : G => g⁻¹) ∧\n        ¬ ∃ a b : G, ∀ x : G, x⁻¹ = a * x * b",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "group",
+        "lie group",
+        "riemann"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "lie-lindblad-milnor-spin-parity",
+        "cartan-killing-deligne-quantum-ricci",
+        "classical-lie-gauge-matching-chasm"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 138
+    },
     {
       "problem_id": "mo-240468",
       "title": "Can a finite group have its third cohomology determined by a quotient group?",
@@ -100011,6 +100594,39 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-420383",
+      "title": "Is my open set a ball?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:02:34.867114+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210425",
+      "fields": [
+        "General Topology",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_420383",
+      "proofFile": "proofs/mo-420383.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (P : Set (EuclideanSpace ℝ (Fin n))) (C : Finset (Set (EuclideanSpace ℝ (Fin n))))\n      (U : Set (EuclideanSpace ℝ (Fin n))),\n      IsPolytope P → (interior P).Nonempty → IsSubdivision P C →\n      IsOpen U → Convex ℝ U → U.Nonempty → U ⊆ interior P →\n      Nonempty (ope",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "convex-body-affine-volume-geometry",
+        "coding-discrete-information-geometry",
+        "quantum-entropic-metric-geometry",
+        "submodular-base-polytope-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-331122",
       "title": "Coloring triples in trees",
       "outcome": "pending",
@@ -100574,6 +101190,39 @@
       "priority_score": 99
     },
     {
+      "problem_id": "mo-403021",
+      "title": "$L^\\infty$ solutions for parabolic Neumann problem (heat equation)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:59:18.115176+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210386",
+      "fields": [
+        "Operator Theory",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_403021",
+      "proofFile": "proofs/mo-403021.lean",
+      "lean_preview": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (f : ℕ → Ω → ℝ) (g : Ω → ℝ) (C : ℝ),\n    (∀ n, ∀ᵐ x ∂μ, |f n x| ≤ C) →\n    (∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) →\n    ∀ᵐ x ∂μ, |g x| ≤ C",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "graph-operator-snf-duality-v2",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "jsp-000710-weak-sunflower"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-217990",
       "title": "Connection between the p and q Laplacians",
       "outcome": "pending",
@@ -100840,6 +101489,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 87
+    },
+    {
+      "problem_id": "mo-368780",
+      "title": "What is the convergence rate of the iterative optimization method?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:59:17.751885+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210385",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_368780",
+      "proofFile": "proofs/mo-368780.lean",
+      "lean_preview": "theorem main :\n    (0 : ℝ)^2 ≤ 1 ∧\n    ((1 * 0 * 0 * 1 + 1)⁻¹ * 1 * 0 : ℝ) = 0 ∧\n    (1 * (0 : ℝ) * 0 * 1) = 0 ∧\n    (1 : ℝ)^2 ≤ 1 ∧\n    (1 - 1 * 1 * (1/2 : ℝ))^2 + (1/2 : ℝ)^2 <\n      (1 - 0 * 1 * 0 : ℝ)^2 + 0^2",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "convex-body-affine-volume-geometry",
+        "optimization-splitting-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-277827",
@@ -101210,6 +101891,110 @@
       "priority_score": 120
     },
     {
+      "problem_id": "mo-239562",
+      "title": "How to model how players affect each others in a cooperative game?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:59:17.346421+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205861",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_239562",
+      "proofFile": "proofs/mo-239562.lean",
+      "lean_preview": "theorem main : ∀ (v : Finset P → ℝ) (s : Finset P) (i j : P), i ≠ j → i ∉ s → j ∉ s →\n  payoff v (insert j s) i - payoff v s i = edge v s i j ∧\n  payoff v (insert i s) j - payoff v s j = edge v s i j",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "information"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "edge-reconstruction-certificates-v2",
+        "exact-2d-su2-wilson-evaluation-v2",
+        "game-equilibrium-offset-oscillation-geometry",
+        "hypercube-edge-c6-q4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-379909",
+      "title": "On Serre's \"Local fields\"",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:59:17.285171+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205863",
+      "fields": [
+        "Number Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_379909",
+      "proofFile": "proofs/mo-379909.lean",
+      "lean_preview": "theorem main :\n    (∀ (K k : Type) [Field K] [Field k] [CharZero K]\n      (p : ℕ) [CharP k p], p ≠ 0 →\n      (¬ Nonempty (K →+* k)) ∧ (¬ Nonempty (Module K k))) ∧\n    (∀ (p : ℕ) [Fact p.Prime],\n      (¬ Nonempty (Padic p →+* IsLocalRing.ResidueField (PadicInt p))) ∧\n      (¬ Nonempty (Module (Padic ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "cartier-laurent-residue-certificates-v2",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "condorcet-padic-laurent-xu-v2",
+        "permanent-determinant-tensor-rank-chasm",
+        "respaldo-riemann-prime-resolvent",
+        "border-vp-vnp-residue-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-441351",
+      "title": "Existence of disintegrations for improper priors on locally-compact groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:59:16.920854+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205895",
+      "fields": [
+        "Probability",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_441351",
+      "proofFile": "proofs/mo-441351.lean",
+      "lean_preview": "theorem main :\n    ∃ (γ : ℝ → ℝ) (θ : ℝ), Measurable γ ∧\n      ¬ ∃ K : ℝ → Measure ℝ,\n        ∀ B : Set ℝ, MeasurableSet B →\n          Measurable (fun t ↦ K t B) ∧\n            volume B = ∫⁻ t, K t B ∂(Measure.map (observation γ θ) volume)",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "haar measure"
+      ],
+      "matched_repos": [
+        "jsp-000419-random-poly-max",
+        "jsp-000853-set-mappings",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "hypercube-affine-statistics-infimum",
+        "hypercube-statistics-q5",
+        "hypercube-statistics-q5-records"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "mo-420110",
       "title": "Projections in von Neumann algebra tensor product",
       "outcome": "pending",
@@ -101284,6 +102069,34 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-463338",
+      "title": "Sampling uniformly from the convex cone",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:54.517947+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210341",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_463338",
+      "proofFile": "proofs/mo-463338.lean",
+      "lean_preview": "theorem main : ∀ (n d : ℕ) (hnd : n < d) (v : Fin n → (Fin d → ℝ)),\n    interior {x : Fin d → ℝ | ‖x‖ ≤ 1 ∧\n      ∃ c : Fin n → ℝ, (∀ i, 0 ≤ c i) ∧ x = ∑ i, c i • v i} = ∅ ∧\n    volume {x : Fin d → ℝ | ‖x‖ ≤ 1 ∧\n      ∃ c : Fin n → ℝ, (∀ i, 0 ≤ c i) ∧ x = ∑ i, c i • v i} = 0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "convex-body-affine-volume-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-441952",
       "title": "Find a vector in the null space of a large dense matrix, where elements in the matrix are not directly accessible",
       "outcome": "pending",
@@ -101348,6 +102161,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2309.16872",
+      "title": "The support of mixed area measures involving a new class of convex bodies",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:53.556364+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210363",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2309_16872",
+      "proofFile": "proofs/arxiv-2309.16872.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (K : Set (Space n)), K.Nonempty → IsCompact K → Convex ℝ K →\n    ∀ (W : Submodule ℝ (Space n)) (u : Space n), u ∈ W → u ≠ 0 →\n    let P := W.starProjection '' K\n    (W : Set (Space n)) ∩ normalCone P (exposedFace P u) =\n      (W : Set (Space n)) ∩ normalCone K (exposedFace K",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "hall"
+      ],
+      "matched_repos": [
+        "special-function-complete-monotonicity-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 15,
+      "priority_score": 112
     },
     {
       "problem_id": "mo-298082",
@@ -101420,6 +102265,72 @@
       ],
       "top_repo_score": 12,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-408912",
+      "title": "What is the smallest $\\sigma$-algebra of reals that is closed under addition of sets?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:53.381789+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205908",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_408912",
+      "proofFile": "proofs/mo-408912.lean",
+      "lean_preview": "theorem main :\n  ∀ {A : Type*} [TopologicalSpace A] [Add A],\n    ∃ m : MeasurableSpace A,\n      (∀ s : Set A, @MeasurableSet A m s ↔ ∃ c : SumCode A, c.eval = s) ∧\n      OpenAndAddClosed m ∧ ∀ n : MeasurableSpace A, OpenAndAddClosed n → m ≤ n",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "iterated-sum-product-dimension-v2",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-323166",
+      "title": "Are Chain Complexes Related to the Tangent Bundle Construction?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:53.303453+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205951",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_323166",
+      "proofFile": "proofs/mo-323166.lean",
+      "lean_preview": "theorem main : (∀ {K A : Type} [Field K] [CommRing A] [Algebra K A] (p : A →ₐ[K] K),\n    Nonempty (LiftAt p ≃ DerivationAt p)) ∧\n  (∀ {K : Type} [Field K] (M : ℤ → Type)\n    [∀ i, AddCommGroup (M i)] [∀ i, Module K (M i)]\n    (d : ∀ i : ℤ, M i →ₗ[K] M (i - 1)),\n    (∀ i (x : M i), d (i - 1) (d i x) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "quantum-entropic-metric-geometry",
+        "quantum-thermomajorization-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "mo-476235",
@@ -101599,6 +102510,38 @@
       "priority_score": 118
     },
     {
+      "problem_id": "mo-451832",
+      "title": "On smallest convex $m$-gons that contain a given $n$-gon where $m<n$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:53.121977+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210344",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_451832",
+      "proofFile": "proofs/mo-451832.lean",
+      "lean_preview": "theorem main :\n    (∀ m n : ℕ, 3 ≤ m → m < n → ∀ P Q : Set Plane, IsConvexPolygon n P →\n      IsConvexPolygon m Q → P ⊆ Q →\n      (∀ Q' : Set Plane, IsConvexPolygon m Q' → P ⊆ Q' → volume Q ≤ volume Q') →\n      SharesEdge P Q) ∧\n    (∀ m n : ℕ, 3 ≤ m → m < n → ∀ P Q : Set Plane, IsConvexPolygon n P ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "convex-body-affine-volume-geometry",
+        "coding-discrete-information-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "convex-variational-ball-geometry",
+        "sparse-monge-optimal-dp-and-rectangle-rank",
+        "optimal-transport-sinkhorn-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-208017",
       "title": "The ring of modular forms for $\\Gamma_0(11)$",
       "outcome": "pending",
@@ -101668,6 +102611,132 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-313235",
+      "title": "Morse index of a closed minimal surface with a small disc removed",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:53.032829+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210353",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_313235",
+      "proofFile": "proofs/mo-313235.lean",
+      "lean_preview": "theorem main : ∀ L : ℝ, Real.pi < L → L < 2*Real.pi →\n    (Real.pi/L)^2-1 < 0 ∧\n    ∀ n : ℕ, 2 ≤ n → 0 ≤ (((n:ℝ)*Real.pi)/L)^2-1",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "convex-variational-ball-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "jacobi-christoffel-toda-geometry",
+        "airr-science-index",
+        "bosonic-coincidence-chasm"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-87914",
+      "title": "Solving a nonlinear integral equation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:53.005919+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210347",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_87914",
+      "proofFile": "proofs/mo-87914.lean",
+      "lean_preview": "theorem main : ∀ f g h : ℝ, f = g^2+h^2 →\n  0 ≤ f ∧ g^2 ≤ f ∧ (h = Real.sqrt (f-g^2) ∨ h = -Real.sqrt (f-g^2))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hilbert"
+      ],
+      "matched_repos": [
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "functional-operator-fredholm-geometry",
+        "nonlinear-choi-ando-k-positivity",
+        "nonlinear-choi-degree-d-staircases",
+        "nonlinear-choi-schur-weyl-chasm",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-239261",
+      "title": "Set of singular points for momentum map (with coisotropic action)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:52.981301+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205919",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_239261",
+      "proofFile": "proofs/mo-239261.lean",
+      "lean_preview": "theorem main :\n    ∀ {G : Type*} [Group G] [TopologicalSpace G] [ConnectedSpace M]\n    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]\n    [MulAction G M] [MulAction G W] [ProperSMul G M] [ProperSMul G W]\n    (I : ModelWithCorners ℝ E HM) (J : ModelWithCorners ℝ F HW)\n    [I.Boundaryless] [J.Boundar",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "symplectic-shadow-energy-geometry",
+        "classical-lie-gauge-matching-chasm",
+        "convex-body-affine-volume-geometry",
+        "jacobi-christoffel-toda-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-395864",
+      "title": "How can I show that the map of cut point is continuous?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:55:52.93369+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205912",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_395864",
+      "proofFile": "proofs/mo-395864.lean",
+      "lean_preview": "theorem main :\n    Nonempty (Metric.sphere (0 : Plane) 1) ∧\n    ∀ v ∈ Metric.sphere (0 : Plane) 1,\n      ¬ BddAbove {s : ℝ | 0 < s ∧ dist (s • v) (0 : Plane) = s}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "special-function-complete-monotonicity-geometry",
+        "jacobi-christoffel-toda-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-187460",
@@ -197166,7 +198235,7 @@
     {
       "problem_id": "mo-250669",
       "title": "Distinguishing signals with same frequency but different phase",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-05T12:56:22.108585+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176092#proofs/mo-250669.lean",
@@ -197194,7 +198263,7 @@
         "boolean-fourier-arrow-geometry"
       ],
       "top_repo_score": 9,
-      "priority_score": 105
+      "priority_score": 90
     },
     {
       "problem_id": "mo-421838",
@@ -267485,7 +268554,7 @@
     {
       "problem_id": "mo-247117",
       "title": "Does a bounded convex domain has one smooth boundary point?",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "disproof",
       "created_at": "2026-12-04T21:24:42.278317+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165410",
@@ -267515,7 +268584,7 @@
         "curve-isoperimetric-csf-geometry"
       ],
       "top_repo_score": 13,
-      "priority_score": 123
+      "priority_score": 108
     },
     {
       "problem_id": "Erdos238.erdos_238.R1.H2.R1.H1",
@@ -291315,7 +292384,7 @@
     {
       "problem_id": "mo-389414",
       "title": "What is the determinant of the R-matrix defining the colored Jones polynomial?",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-04T11:12:09.702719+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151257",
@@ -291348,7 +292417,7 @@
         "action-memory-diamond-passive-networks-v2"
       ],
       "top_repo_score": 15,
-      "priority_score": 123
+      "priority_score": 108
     },
     {
       "problem_id": "mo-482878",
@@ -333937,7 +335006,7 @@
     {
       "problem_id": "mo-383336",
       "title": "Concatenation of two radical ideals is radical",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "disproof",
       "created_at": "2026-12-02T09:36:22.714006+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133473",
@@ -333966,7 +335035,7 @@
         "harmonic-uncertainty-frame-geometry"
       ],
       "top_repo_score": 7,
-      "priority_score": 99
+      "priority_score": 84
     },
     {
       "problem_id": "mo-322446",
@@ -358411,7 +359480,7 @@
     {
       "problem_id": "mo-314156",
       "title": "What is the trace of the integral operator $(\\mathcal{L}f)(x)=\\int_0^\\infty (x \\wedge y)f(y) \\, d \\pi(y)$?",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-01T17:39:03.758936+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-314156.lean",
@@ -358441,7 +359510,7 @@
         "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 11,
-      "priority_score": 108
+      "priority_score": 93
     },
     {
       "problem_id": "mo-293993",

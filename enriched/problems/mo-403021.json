@@ -1,0 +1,37 @@
+{
+  "id": "mo-403021",
+  "title": "$L^\\infty$ solutions for parabolic Neumann problem (heat equation)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403021",
+  "module": "OMAStatements.S_mo_403021",
+  "file": "statements/mo-403021.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403021.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the heat equation on a (smooth) domain in $\\mathbb{R}^n$ with homogeneous Neumann BCs:\n\n$$u_t - \\Delta u = f$$\n$$\\partial_\\nu u = 0$$\n$$u|_{t=0} = u_0$$\nwhere $f \\in L^p(0,T;L^r(\\Omega))$ and $u_0 \\in L^q(\\Omega)$ can be smoother if required.\n\nUnder which conditions on $p,r,q$ and $n$ do we get that the weak solution is in $L^\\infty((0,T)\\times \\Omega)$?\n\nI can find something in the LSU book -- but I'm sure there have been improvements. What's the maximal regularity result for this?",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (f : ℕ → Ω → ℝ) (g : Ω → ℝ) (C : ℝ),\n    (∀ n, ∀ᵐ x ∂μ, |f n x| ≤ C) →\n    (∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) →\n    ∀ᵐ x ∂μ, |g x| ≤ C",
+  "solution": {
+    "problem_id": "mo-403021",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210386",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:18.115176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:58Z"
+}

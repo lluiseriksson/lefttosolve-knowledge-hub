@@ -1,0 +1,37 @@
+{
+  "id": "mo-419368",
+  "title": "Bounds on the number of samples needed to learn a real valued function class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/419368",
+  "module": "OMAStatements.S_mo_419368",
+  "file": "statements/mo-419368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us see Theorem 6.8 in this book, https://www.cs.huji.ac.il/w~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf\n\nIt gives us a lowerbound (and also an upperbound) on the number of samples needed to learn a 0/1 valued hypothesis class of finite VC\n\nSuch a Theorem 6.8 for real valued functions is not known to me!\n\n• I am wondering why something like fat-shattering dimension not give such bounds (particularly the lowerbound) for real valued classes. So far I cant spot any such result in literature. Is there a known bottleneck to this?",
+  "lean": "theorem main :\n    ∀ d : ℕ,\n      ∃ (Fd : Set (Fin d → ℝ)) (L : (Fin d × ℝ) → (Fin d → ℝ)),\n        ShattersAt Fd Finset.univ (1 : ℝ) ∧\n          (∀ f ∈ Fd, ∀ x : Fin d, L (x, f x) = f)",
+  "solution": {
+    "problem_id": "mo-419368",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222224",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T21:11:31.521208+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:27:29Z"
+}

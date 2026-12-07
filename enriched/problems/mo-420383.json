@@ -1,0 +1,37 @@
+{
+  "id": "mo-420383",
+  "title": "Is my open set a ball?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420383",
+  "module": "OMAStatements.S_mo_420383",
+  "file": "statements/mo-420383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a polytope of dimension $n$, and let $\\mathcal{C}$ be a polyhedral subdivision of $P$. That means that $\\mathcal{C}$ is a finite collection of polytopes whose union is $P$, such that the intersection of any two elements of $\\mathcal{C}$ is a common face of both and is itself contained in $\\mathcal{C}$.\n\nLet $U$ be a convex open set that is contained in the interior of $P$, and let $A$ be the union of the relative interiors of all elements of $\\mathcal{C}$ that touch $U$. That is,\n$$A := \\bigcup_{\\substack{Q\\in \\mathcal{C}\\\\ Q\\cap U\\neq \\emptyset}} \\operatorname{Int}(Q).$$\nNote that $A$ is an open subset of the interior of $P$.\n\nI would like to prove that $A$ is homeomorphic to a ball. I would be just as happy to prove the following slightly weaker statement:\n$$H_k(P,P\\setminus A; \\mathbb{Q}) \\cong H_k(S^n; \\mathbb{Q})$$ for all $k$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (P : Set (EuclideanSpace ℝ (Fin n))) (C : Finset (Set (EuclideanSpace ℝ (Fin n))))\n      (U : Set (EuclideanSpace ℝ (Fin n))),\n      IsPolytope P → (interior P).Nonempty → IsSubdivision P C →\n      IsOpen U → Convex ℝ U → U.Nonempty → U ⊆ interior P →\n      Nonempty (openStar C U ≃ₜ Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)",
+  "solution": {
+    "problem_id": "mo-420383",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210425",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:02:34.867114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:55Z"
+}

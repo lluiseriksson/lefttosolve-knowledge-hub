@@ -1,0 +1,37 @@
+{
+  "id": "mo-394633",
+  "title": "Uniform bound on a certain family of hypergeometric functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394633",
+  "module": "OMAStatements.S_mo_394633",
+  "file": "statements/mo-394633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have the following problem, which we can't solve.\n\nLet $a \\in \\mathbb{C}$ be fixed, with real part $1/2$ and imaginary part $\\neq 0$. We consider parameters $n \\in \\mathbb{Z}$ and $k \\in \\mathbb{Z}_{\\ge 0}$. We consider the following function, where $F = {}_2 F_1$ is the hypergeometric function: $$ A^a_{n,k} (t) = \\frac{t^{k/2}}{k!} \\cdot (a+n)_k \\cdot F(a-n , \\ a+n+k , \\ 1+k , \\ t).$$\n\nProblem. We want to see that there exist $0 < t_0 < 1$ and $C>0$ such that $|A^a_{n,k} (t)| \\leq C$ for all $t_0 < t < 1$ and all $n \\in \\mathbb{Z}$ and all $k \\in \\mathbb{Z}_{\\ge 0}$.\n\nHere are some possible approach ideas that we were suggested.\n\nOne can rewrite $$ A^a_{n,k} (1-t) = c^a_{n,k} (t) \\cdot F(a-n,a+n+k,2a,t) + c^{\\overline{a}}_{n,k} (t) \\cdot F(\\overline{a}-n,\\overline{a}+n+k,2\\overline{a},t),$$ where $$ c^a_{n,k} (t) := (1-t^{1/2})^k \\cdot \\frac{(a+n)_k}{k!} \\cdot \\frac{\\Gamma (1+k) \\Gamma (1-2a)}{\\Gamma (\\overline{a}+n+k)\\Gamma (\\overline{a}-n)}$$ and one can see that $$ |c^a_{n,k} (t)| = (1 - t^{1/2})^k \\cdot \\left| \\frac{\\Gamma (2 \\overline{a} - 1)}{\\Gamma (\\overline{a})^2} \\right|.$$ So here one needs to bound uniformly an hypergeometric function in the vicinity of $t = …",
+  "lean": "theorem main :\n    ∀ a : ℂ, a.re = 1 / 2 → a.im ≠ 0 →\n      ∃ t₀ : ℝ, 0 < t₀ ∧ t₀ < 1 ∧ ∃ C : ℝ, 0 < C ∧\n        ∀ t : ℝ, t₀ < t → t < 1 → ∀ n : ℤ, ∀ k : ℕ, ‖A a n k t‖ ≤ C",
+  "solution": {
+    "problem_id": "mo-394633",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222192",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:15:12.950309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:46Z"
+}

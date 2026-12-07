@@ -1,0 +1,37 @@
+{
+  "id": "mo-476708",
+  "title": "Topological interpretation of the existence part of the valuative criterion for properness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476708",
+  "module": "OMAStatements.S_mo_476708",
+  "file": "statements/mo-476708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complex analytic space. I am trying to understand if there is a topological counterpart to the existence part of the valuative criterion for properness. The latter reads: every (ADDED: rational) map $\\mathbb{D}^* \\to X$ out of the punctured disk, admits a (not necessarily unique) extension out of the whole disk $\\mathbb{D} \\to X$.\n\nThis looks similar to me to \"local sequential compactness\", i.e. for every $p \\in X$, there exist an open set $p \\in U$ and a sequentially compact set $K$ containing $U$.\n\nAny thoughts/counterexamples? Perhaps I should add some extra hypotheses on $X$?",
+  "lean": "theorem main :\n    let Ext : Set ℂ → Prop := fun X =>\n      ∀ g : ℂ → ℂ,\n        DifferentiableOn ℂ g (Metric.ball (0 : ℂ) 1 \\ {0}) →\n        (∀ z ∈ Metric.ball (0 : ℂ) 1 \\ {0}, g z ∈ X) →\n        ∃ G : ℂ → ℂ,\n          DifferentiableOn ℂ G (Metric.ball (0 : ℂ) 1) ∧\n          (∀ z ∈ Metric.ball (0 : ℂ) 1, G z ∈ X) ∧\n          (∀ z ∈ Metric.ball (0 : ℂ) 1 \\ {0}, G z = g z);\n    Nonempty (↥(Metric.ball (0 : ℂ) 1) ≃ₜ ↥(Set.univ : Set ℂ)) ∧\n    Ext (Metric.ball (0 : ℂ) 1) ∧\n    ¬ Ext (Set.univ : Set ℂ)",
+  "solution": {
+    "problem_id": "mo-476708",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222186",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:11:32.210928+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:54Z"
+}

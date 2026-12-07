@@ -1,0 +1,37 @@
+{
+  "id": "mo-369502",
+  "title": "4-dimensional Lie subalgebras of $o(4,\\mathbb{C})$ and of $o(3,\\mathbb{C})\\ltimes\\mathbb{C}^3$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369502",
+  "module": "OMAStatements.S_mo_369502",
+  "file": "statements/mo-369502.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know all complex 4-dimensional Lie subalgebras of $o(4,\\mathbb{C})$ and of $o(3,\\mathbb{C})\\ltimes\\mathbb{C}^3$.",
+  "lean": "theorem main :\n    (∀ i : Fin 3, Module.finrank ℂ (canonO4 i) = 4) ∧\n    (∀ H : LieSubalgebra ℂ (o 4),\n      Module.finrank ℂ H = 4 ↔\n        ∃! i : Fin 3, ∃ (P : Matrix (Fin 4) (Fin 4) ℂ) (hP : Pᵀ * P = 1),\n          H = (canonO4 i).map (conjO P hP).toLieHom) ∧\n    (∀ i : Fin 3, Module.finrank ℂ (canonEuc i) = 4) ∧\n    (∀ H : LieSubalgebra ℂ EucLie,\n      Module.finrank ℂ H = 4 ↔\n        ∃! i : Fin 3, ∃ (P : Matrix (Fin 3) (Fin 3) ℂ) (hP : Pᵀ * P = 1) (c : Fin 3 → ℂ),\n          H = (canonEuc i).map (conjEuc P hP c).toLieHom)",
+  "solution": {
+    "problem_id": "mo-369502",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222229",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:11:32.320135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:51Z"
+}

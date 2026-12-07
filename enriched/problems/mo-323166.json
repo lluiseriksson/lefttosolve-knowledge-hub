@@ -1,0 +1,36 @@
+{
+  "id": "mo-323166",
+  "title": "Are Chain Complexes Related to the Tangent Bundle Construction?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323166",
+  "module": "OMAStatements.S_mo_323166",
+  "file": "statements/mo-323166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a scheme $X$ over $\\text{Spec}(K)$, we can consider maps $\\text{Sch}(\\text{Spec}(K[d] / d^2), X)$, which we can think of as the tangent bundle over $X$. A map $\\text{Spec}(K) \\rightarrow S$ picks out a point, and a lift of this map along $\\text{Spec}(K) \\rightarrow \\text{Spec}(K[d]/d^2)$ to a map $\\text{Spec}(K[d]/d^2) \\rightarrow X$ gives an element of the tangent space of $X$ at that point.\n\nOn the algebraic side, for a $K$-algebra $A$ with map $A \\rightarrow K$, maps $A \\rightarrow K[d] / d^2$ lifting $A \\rightarrow K$ along $K[d] / d^2 \\rightarrow K$ are in correspondence with the $K$-vector space $\\text{Der}_K (A ,K)$.\n\nNow consider how a chain complex $C_*$ of $K$-modules can be thought of as a $K[d]/d^2$-module: we form $\\bigoplus_{i \\in \\mathbb{Z}} C_i$, a $K$-module, which gets an action from $d$. If we view this as a graded $K$-module, then the action of $d$ descends a degree in the grading.\n\nI wonder whether these two considerations are related. Could someone explain the relationship here? Perhaps it is just coincidence.",
+  "lean": "theorem main : (∀ {K A : Type} [Field K] [CommRing A] [Algebra K A] (p : A →ₐ[K] K),\n    Nonempty (LiftAt p ≃ DerivationAt p)) ∧\n  (∀ {K : Type} [Field K] (M : ℤ → Type)\n    [∀ i, AddCommGroup (M i)] [∀ i, Module K (M i)]\n    (d : ∀ i : ℤ, M i →ₗ[K] M (i - 1)),\n    (∀ i (x : M i), d (i - 1) (d i x) = 0) →\n    ∃! ρ : DualNumber K →ₐ[K] Module.End K (⨁ i, M i),\n      ∀ i (x : M i), ρ DualNumber.eps (DirectSum.lof K ℤ M i x) =\n        DirectSum.lof K ℤ M (i - 1) (d i x))",
+  "solution": {
+    "problem_id": "mo-323166",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205951",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:53.303453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:27:14Z"
+}

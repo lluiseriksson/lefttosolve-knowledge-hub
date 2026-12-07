@@ -1,0 +1,36 @@
+{
+  "id": "mo-100975",
+  "title": "What relates to  measure spaces as topological spaces relate to metric spaces ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/100975",
+  "module": "OMAStatements.S_mo_100975",
+  "file": "statements/mo-100975.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100975.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Has there been study of a generalization of measure spaces along the following or similar lines ?\n\nGiven a measure space $(X, \\Sigma, \\mu)$, define for $U\\in\\Sigma$ a $\\mu$-ball of radius $r$ of $U$ by\n\n$ B(U;r) =$ { $ V\\in\\Sigma : \\mu(U \\cup V) < r $ }\n\nSo a $\\mu$-ball is a set of sets. Then finding suitable properties of the collection of all $\\mu$-balls on $(X, \\Sigma, \\mu)$ to use as axioms for a measure-space analogy of topological spaces, where such spaces that didn't arise from a measure-space would be called non-measurizable.\n\nThe above definition of a $\\mu$-ball is just a simple analogy from an open ball in a metric space, however perhaps a totally different way of generalizing a measure space would more naturally relate to measure spaces as topological spaces relate to metric spaces.\n\nIf connectedness in topological spaces is similar to connectedness in graphs then perhaps connectedness in measure-space analogy of topological spaces is similar to connectedness in hypergraphs.",
+  "lean": "theorem main :\n    ∀ (X : Type u) [MeasurableSpace X] (μ : Measure X),\n      ((@TopologicalSpace.IsTopologicalBasis _ (ballTopology μ) (balls μ)) ↔\n        μ Set.univ < ⊤) ∧\n      (μ Set.univ < ⊤ →\n        (∀ V W : MeasurableSets X,\n          (∀ S : Set (MeasurableSets X), @IsOpen _ (ballTopology μ) S → W ∈ S → V ∈ S) ↔\n            μ (V.val \\ W.val) = 0) ∧\n        ∀ S : Set (MeasurableSets X), @IsOpen _ (ballTopology μ) S →\n          S.Nonempty → (⟨∅, MeasurableSet.empty⟩ : MeasurableSets X) ∈ S)",
+  "solution": {
+    "problem_id": "mo-100975",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222268",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:20:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:41Z"
+}

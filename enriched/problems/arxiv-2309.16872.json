@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.16872",
+  "title": "The support of mixed area measures involving a new class of convex bodies",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.16872",
+  "module": "OMAStatements.S_arxiv_2309_16872",
+  "file": "statements/arxiv-2309.16872.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.16872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A complete characterization of the equality cases in the Alexandrov--Fenchel inequality remains a challenging open problem.\n\nMixed volumes in $n$-dimensional Euclidean space are functionals of $n$-tuples of convex bodies $K,L,C_1,\\ldots,C_{n-2}$. The Alexandrov--Fenchel inequalities are fundamental inequalities between mixed volumes of convex bodies. As very special cases they cover or imply many important inequalities between basic geometric functionals. A complete characterization of the equality cases in the Alexandrov--Fenchel inequality remains a challenging open problem. Major recent progress was made by Yair Shenfeld and Ramon van Handel \\cite{SvH22,SvH23+}, in particular they resolved the problem in the cases where $C_1,\\ldots,C_{n-2}$ are polytopes, zonoids or smooth bodies (under some dimensional restriction). In \\cite{HugReichert23+} we introduced the class of polyoids, which are defined as limits of finite Minkowski sums of polytopes having a bounded number vertices. Polyoids encompass polytopes, zonoids and triangle bodies, and they can be characterized by means of generating measures. Based on this characterization and Shenfeld and van Handel's contribution, we extended their result to polyoids (or smooth bodies). Our previous result was stated in terms of the support of the mixed area measure associated with the …",
+  "lean": "theorem main : ∀ (n : ℕ) (K : Set (Space n)), K.Nonempty → IsCompact K → Convex ℝ K →\n    ∀ (W : Submodule ℝ (Space n)) (u : Space n), u ∈ W → u ≠ 0 →\n    let P := W.starProjection '' K\n    (W : Set (Space n)) ∩ normalCone P (exposedFace P u) =\n      (W : Set (Space n)) ∩ normalCone K (exposedFace K u)",
+  "solution": {
+    "problem_id": "arxiv-2309.16872",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210363",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:53.556364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:27:09Z"
+}

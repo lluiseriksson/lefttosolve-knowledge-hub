@@ -1,0 +1,36 @@
+{
+  "id": "mo-191668",
+  "title": "Isometries of Compact Semisimple Lie Groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/191668",
+  "module": "OMAStatements.S_mo_191668",
+  "file": "statements/mo-191668.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this delightful question, the poster mentioned that the isometry group of a compact Lie group $G$, equipped with the metric from the Killing form, is $G\\times G/Z(G)$, where $Z(G)$ is the center of $G$. I'm specifically interested in the Riemannian case, so I will add the extra condition that $G$ be semisimple.\n\n Is there a concise way to show that $G\\times G/Z(G)$ is the isometry group, other than using the algorithm from the answer?\n\nI can clearly see that it is a subgroup, since the metric coming from the Killing form is bi-invariant, and that quotienting out the center from one of the two copies of $G$ is necessary, because otherwise the action wouldn't be faithful. However, I cannot see how all isometries are of that form. In fact, I'm almost positive that this would exclude something of finite order, like $g\\mapsto g^{-1}$.",
+  "lean": "theorem main :\n    ∀ {G : Type*} [Group G] [PseudoMetricSpace G],\n      (∀ a b c : G, dist (a * b) (a * c) = dist b c) →\n      (∀ a b c : G, dist (a * c) (b * c) = dist a b) →\n      (∃ x y : G, x * y ≠ y * x) →\n      Isometry (fun g : G => g⁻¹) ∧\n        ¬ ∃ a b : G, ∀ x : G, x⁻¹ = a * x * b",
+  "solution": {
+    "problem_id": "mo-191668",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222226",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:11:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:26:39Z"
+}
