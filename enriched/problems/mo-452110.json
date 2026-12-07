@@ -1,0 +1,36 @@
+{
+  "id": "mo-452110",
+  "title": "matrices with all maximal minors non-singular",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452110",
+  "module": "OMAStatements.S_mo_452110",
+  "file": "statements/mo-452110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I encountered a sequence of matrices whose maximal minors seem to be all non-singular.\n\nIn other words, suppose that we have an $m\\times n$ matrix with $m \\leq n$, then any choice of $m$ columns is linearly independent.\n\nHas this property been studied before? Does it have a name? Are there any stronger properties which might be easier to prove?\n\nUpdate: in fact, it seems that all minors are non-zero.",
+  "lean": "theorem main :\n    ∀ {K : Type*} [Field K] [Infinite K] (m n : ℕ),\n      ∃ A : Matrix (Fin m) (Fin n) K,\n        ∀ (k : ℕ) (rows : Fin k ↪ Fin m) (cols : Fin k ↪ Fin n),\n          (A.submatrix rows cols).det ≠ 0",
+  "solution": {
+    "problem_id": "mo-452110",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209187",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:51.076758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:40Z"
+}

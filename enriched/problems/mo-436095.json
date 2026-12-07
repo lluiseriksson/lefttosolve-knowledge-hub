@@ -1,0 +1,37 @@
+{
+  "id": "mo-436095",
+  "title": "Geometric inequality related with convexity of the boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436095",
+  "module": "OMAStatements.S_mo_436095",
+  "file": "statements/mo-436095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm new to Mathoverflow, so hopefully my question is well-posed.\n\nMy problem states as follows:\n\nLet $\\Omega\\subset\\mathbb{R}^n$ be a bounded Lipschitz domain with boundary $\\partial \\Omega$ , $\\delta>0$ and $x_0\\in\\partial\\Omega$ be some fixed point. $B_\\delta(x_0)$ denotes the open ball around $x_0$ with radius $\\delta$. Now suppose that the boundary $\\partial\\Omega$ is given locally around $x_0$ as a graph of a sufficiently \"curved\" function. I want to figure out which assumption is needed.\n\nSome words about regularity: to get some first insights let's assume $C^2$-regularity.\nMoreover let $\\Gamma_\\delta = \\partial \\Omega\\cap \\partial B_\\delta(x_0)$ and $[\\Omega_\\delta]$ be the parametric minimal surface spanned by $\\Gamma_\\delta$. This minimal surface can be characterized as a local perimeter minimizer and is $\\mathcal{H}^{n-1}$-a.e. ($\\mathcal{H}^{n-1}$ denotes the $(n-1)$-dimensional Hausdorff measure) smooth by standard regularity theory (I've used the book of [Maggi, Sets of Finite perimeter and Geometric Variational problems] )\n\nQuestion: Can we prove an estimate as follows:\nThere exist $\\gamma\\in[0,1)$ and $\\tilde{\\delta}>0$ such that\n$$(1-\\gamma) …",
+  "lean": "theorem main :\n(∀ t : ℝ, 0<t → t<Real.pi/2 → chord t < arc t) ∧\n(∀ γ T : ℝ, 0<γ → 0<T → ∃ t : ℝ, 0<t ∧ t<T ∧ t<Real.pi/2 ∧\n  (1-γ)*arc t < chord t) ∧\n(∀ (area : ℝ → ℝ) (s m : ℝ), HasDerivAt area s 0 → s<0 →\n  (∀ t, m≤area t) → m<area 0)",
+  "solution": {
+    "problem_id": "mo-436095",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13171#proofs/mo-436095.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:42.803252+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-487893",
+  "title": "Schur expansion of monomial symmetric functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487893",
+  "module": "OMAStatements.S_mo_487893",
+  "file": "statements/mo-487893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering whether there is a (concise?) combinatorial proof of the following identity. Let $\\lambda$ be a partition of $n$. Then we have\n\\begin{equation} \\label{eq:m=s}\nm_\\lambda = \\sum_{\\alpha\\sim\\lambda} s_\\alpha\n\\end{equation}\nwhere $m_\\lambda$ is the monomial symmetric function indexed by $\\lambda$, and $s_\\alpha$ is the Schur function indexed by a weak composition $\\alpha$. The summation runs over all weak compositions of length $n$ whose weakly decreasing rearrangement is $\\lambda$. The Schur function $s_\\alpha$ is given by a variant of the Jacobi–Trudi identity, or equivalently, the bialternant formula:\n$$\ns_\\alpha = \\det (h_{\\alpha_i-i+j}) _{i,j=1}^n\n= \\frac{a_{\\alpha+\\delta_n}}{a_{\\delta_n}},\n$$\nwhere $h_k$ is the complete homogeneous symmetric function, $\\delta_n = (n-1,\\dots,1,0)$, and $a_\\gamma= \\det (x_i^{\\gamma_{n+1-j}})_{i,j=1}^n $.\n\nFor example, if $\\lambda=(2,1)$, then we have\n\\begin{align*}\nm_{210}\n&= s_{210} + s_{120} + s_{201} + s_{102} + s_{021} + s_{012} \\\\\n&= s_{210} - 2 s_{111},\n\\end{align*}\nbecause $s_{120} = s_{201} = s_{012} = 0$ and $s_{102} = s_{021} = - s_{111}$.\n\nI found this identity in Lascoux's lecture note (link, see Cor 1.8.4 and Eq. …",
+  "lean": "theorem main :\n    (∀ (R : Type) [CommRing R] (n : ℕ) (α : Fin n → ℕ),\n      jacobiTrudi R α * alternant R (delta n) = alternant R (fun i => α i + delta n i)) ∧\n    (∀ (R : Type) [CommRing R] (n : ℕ) (lam : Fin n → ℕ),\n      monomialSymm R lam = ∑ α ∈ rearrangements lam, jacobiTrudi R α) ∧\n    (∀ (R : Type) [CommRing R],\n      jacobiTrudi R (![1, 2, 0]) = 0 ∧\n      jacobiTrudi R (![2, 0, 1]) = 0 ∧\n      jacobiTrudi R (![0, 1, 2]) = 0 ∧\n      jacobiTrudi R (![1, 0, 2]) = -jacobiTrudi R (![1, 1, 1]) ∧\n      jacobiTrudi R (![0, 2, 1]) = -jacobiTrudi R (![1, 1, 1]) ∧\n      monomialSymm R (![2, 1, 0]) =\n        jacobiTrudi R (![2, 1, 0]) - 2 * jacobiTrudi R (![1, 1, 1]))",
+  "solution": {
+    "problem_id": "mo-487893",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130918",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T18:30:08.231839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:32Z"
+}

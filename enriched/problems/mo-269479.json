@@ -1,0 +1,37 @@
+{
+  "id": "mo-269479",
+  "title": "To find a positive function with compact spectrum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269479",
+  "module": "OMAStatements.S_mo_269479",
+  "file": "statements/mo-269479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let \n$e_1=(0,1)^T$, \n$$\nS=\\left\\{x\\in \\mathbb{R}^2\\Big| \\frac{|\\langle x, e_1\\rangle|}{|x|}>\\delta>0\\right\\}, \n$$\nis a cone in $\\mathbb{R}^2$. \n\nI want to find a non-trivial smooth function which satisfies: \n$$\nf\\geq 0; \\ \\ f\\equiv0 \\ \\mbox{on} \\ S^c; \\ \\ \\mbox{supp}\\ \\hat{f}\\subset B_1(0). \n$$\nHere $\\hat{f}$ is the Fourier transform of $f$. I found using so called \"real paley wiener theorem\", which was proved in \"Andersen, Nils, and Marcel de Jeu. Real Paley-Wiener theorems and local spectral radius formulas. Transactions of the American Mathematical Society 362.7 (2010): 3613-3640,\" the last condition can be rewrote as:\n\n$$\n|\\nabla^k f(x)|\\leq Ck^N(1+|x|)^N. \n$$\n\nThanks a lot if one can give me any comment or reference.",
+  "lean": "theorem main : ∃ δ : ℝ, 0 < δ ∧ ∃ f : EuclideanSpace ℝ (Fin 2) → ℝ,\n    ContDiff ℝ (⊤ : ℕ∞) f ∧ (∃ x, f x ≠ 0) ∧ (∀ x, 0 ≤ f x) ∧\n    (∀ x, ¬ (δ < |inner ℝ x e1| / ‖x‖) → f x = 0) ∧\n    ((MeasureTheory.Integrable f ∧ tsupport (𝓕 (fun x => (f x : ℂ))) ⊆ Metric.ball 0 1) ∨\n     (∃ g : EuclideanSpace ℝ (Fin 2) → ℂ, MeasureTheory.Integrable g ∧\n        tsupport g ⊆ Metric.ball 0 1 ∧ ∀ x, (f x : ℂ) = 𝓕⁻ g x))",
+  "solution": {
+    "problem_id": "mo-269479",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/6060#proofs/mo-269479.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:48:08.471315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:53Z"
+}

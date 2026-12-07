@@ -1,0 +1,36 @@
+{
+  "id": "mo-203469",
+  "title": "Categories in which an epimorphism applied to a non-monic epimorphism can be monic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203469",
+  "module": "OMAStatements.S_mo_203469",
+  "file": "statements/mo-203469.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203469.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be a category, and let $A$, $B$, and $C$ be objects.\n\nGiven $A \\xrightarrow{f} B \\xrightarrow{g} C$ such that:\n\n• $f$ is both epic and monic\n\n• $g$ is epic but not monic\n\n• $gf$ is epic and monic\n\nWhat can we infer about $\\mathcal{C}$?\n\nSo far all I've really been able to prove is the obvious: $\\mathcal{C}$ is not balanced, for if it were, $f^{-1}$ would exist and be monic, so $gff^{-1} = g$ would be monic, which is a contradiction. More generally, we can infer that $f$ does not admit a section for the same reason.\n\nIt is also worth noting that this is in fact possible. For example, given the category consisting of precisely $X$, $Y$, and $Z$, with $Hom(X,Y) = \\{x_1, x_2\\}$, $Hom(Y,Z) = \\{y\\}$, and $Hom(X,Z) = \\{x_1y\\} = \\{x_2y\\}$ and $End(–) = \\{Id_–\\}$, $y$ is epic but not monic for the only morphism from $Z$ is $Id_Z$; both $x_1$ and $x_2$ are epic and monic, for the only morphism to $X$ is $Id_X$ and the only non-identity morphism from $Y$ is $y$; and $yx_1 = yx_2$ is epic and monic for similar reasons.\n\nAny pointers will be appreciated!\n\nP.S. I find the idea of using the characterisation of epimorphisms by pushouts (see here) and that of monomorphisms by …",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] {A B D : C} (f : A ⟶ B) (g : B ⟶ D)\n    [Epi f] [Mono f] [Epi g], ¬ Mono g → ∀ [Epi (f ≫ g)] [Mono (f ≫ g)],\n    ∃ (T : C) (k : T ⟶ B), ¬ ∃ (P : C) (e : P ⟶ T) (a : P ⟶ A), Epi e ∧ e ≫ k = a ≫ f",
+  "solution": {
+    "problem_id": "mo-203469",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209353",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:51.133812+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:39Z"
+}

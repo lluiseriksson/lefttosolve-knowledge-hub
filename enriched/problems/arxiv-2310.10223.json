@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.10223",
+  "title": "A Laurent Phenomenon for the Cayley Plane",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.10223",
+  "module": "OMAStatements.S_arxiv_2310_10223",
+  "file": "statements/arxiv-2310.10223.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.10223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the existence of a further finite type LPA, associated to the Freudenthal variety of type $E_7$.\n\nWe describe a Laurent phenomenon for the Cayley plane, which is the homogeneous variety associated to the cominuscule representation of $E_6$. The corresponding Laurent phenomenon algebra has finite type and appears in a natural sequence of LPAs indexed by the $E_n$ Dynkin diagrams for $n\\leq6$. We conjecture the existence of a further finite type LPA, associated to the Freudenthal variety of type $E_7$.",
+  "lean": "theorem main : ∀ (a x z : ℤ → ℂ), Function.Periodic a 12 → Function.Periodic x 12 →\n    Function.Periodic z 3 →\n    (∀ i, x (i + 1) * x (i + 6) =\n      a (i + 6) * x (i + 3) + a (i + 1) * z (i + 2) + a (i + 8) * x (i + 4) + a (i + 3) * a (i + 11)) →\n    (∀ i, x (i + 1) * x (i + 5) =\n      x (i + 3) * z (i + 3) - a (i + 3) * x (i + 2) - a (i + 10) * x (i + 4) + a (i + 1) * a (i + 12)) →\n    (∀ i, z (i + 1) * z (i + 2) =\n      x (i + 3) * x (i + 9) + x (i + 6) * x (i + 12) + a (i + 2) * a (i + 8) + a (i + 5) * a (i + 11)) →\n    y a x z 2 * y a x z 3 = x 1 * x 4 * (a 5 * x 2 + a 7 * x 3 + a 2 * a 10)\n        + a 12 * x 3 * (a 4 * x 1 + a 1 * a 9) + a 12 * x 2 * (a 6 * x 3 + a 8 * x 4 + a 3 * a 11) ∧\n      u a x 2 = u a x 0",
+  "solution": {
+    "problem_id": "arxiv-2310.10223",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209228",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:51.044266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:42Z"
+}

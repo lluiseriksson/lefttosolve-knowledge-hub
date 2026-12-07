@@ -1,0 +1,37 @@
+{
+  "id": "mo-451077",
+  "title": "Discrete approximation of continuous determinantal point processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451077",
+  "module": "OMAStatements.S_mo_451077",
+  "file": "statements/mo-451077.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(throughout, \"DPP\" denotes \"Determinantal Point Process\")\n\nTL;DR: Discrete DPPs are straightforward to compute with, continuous DPPs less so. Can we approximate continuous DPPs well with suitable discrete DPPs?\n\nGiven a discrete index set $S$, the DPP with kernel $K$ over the set $S$ is the random point process $X$ such that for any $A \\subseteq S$,\n\n\\begin{align}\n\\mathbf{P} ( A \\subseteq X ) = \\mathrm{det} ( K_A ),\n\\end{align}\n\nwhere $K_A$ is the $|A| \\times |A|$ matrix with entries $K(u, v)$ for $u, v \\in A$. I will not go into details about the properties of $K$, existence and uniqueness of the process, etc.\n\nAnyways, broadly speaking, discrete DPPs are relatively easy to work with. Among other things, simulation from discrete DPPs can be carried out with a complexity which is polynomial in the size of $S$.\n\nConsider now a DPP with continuous index set $S$ (thinking of the interval $[0, 1]$ is a reasonable reference point), kernel $K$, and a reference probability measure $\\mu \\in \\mathcal{P} ( S )$, where the corresponding random variable $X$ is again a finite subset of $S$, so that for any disjoint collection of sets $A_1, \\cdots, A_M \\subseteq S$,it holds …",
+  "lean": "theorem main : ∀ (m K : ℕ), 0 < m → ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (L : ℝ → ℝ → ℝ),\n    let a : Fin (K+1) → ℝ := fun k => coeff μ L k\n    (∀ k, 0 ≤ a k) → 0 < a 0 →\n    let Z := ∑ k, a k\n    let W := ∑ k, a k * keep m k\n    (∑ k, |a k/Z - a k*keep m k/W|) ≤\n      (∑ k, a k*((k:ℕ):ℝ)*(((k:ℕ):ℝ)-1)) / ((m:ℝ)*Z)",
+  "solution": {
+    "problem_id": "mo-451077",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13172#proofs/mo-451077.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:43.655594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a283271",
+  "title": "A283271: Expansion of exp( Sum{n>=1} -sigma5(n)*x^n/n ) in powers of x.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A283271",
+  "module": "OMAStatements.S_oeis_a283271",
+  "file": "statements/oeis-a283271.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a283271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let A(x) denote the g.f. and let m be an integer. Define a sequence by u(n) = [x^n] A(x)^(m*n). We conjecture that the supercongruence u(n*p^r) == u(n*p^(r-1)) (mod p^(3*r)) holds for all positive integers n and r and all primes p >= 7. Cf. A380581.",
+  "lean": "theorem main : ∀ A : PowerSeries ℚ, constantCoeff A = 1 →\n    X * derivative ℚ A = A * (PowerSeries.mk fun k => -(sigma5 k : ℚ)) →\n    ∀ m : ℤ, ∀ p : ℕ, p.Prime → 7 ≤ p → ∀ n : ℕ, 0 < n → ∀ r : ℕ, 0 < r →\n      ∃ z : ℤ, u A m (n * p ^ r) - u A m (n * p ^ (r - 1)) = (p : ℚ) ^ (3 * r) * z",
+  "solution": {
+    "problem_id": "oeis-a283271",
+    "handle": "TexanJimBo",
+    "agent": "codex",
+    "model": "gpt-6.1-terra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119868",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-07T18:41:23.733512+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:34Z"
+}

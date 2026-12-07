@@ -1,0 +1,37 @@
+{
+  "id": "mo-496063",
+  "title": "Hitting time of the ball for a simple random walk in a Cayley graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/496063",
+  "module": "OMAStatements.S_mo_496063",
+  "file": "statements/mo-496063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Cayley graph of an infinite [finitely generated discrete] group. Consider a simple random walk $(\\gamma_n)_{n \\in \\mathbb{N}}$ on this graph. Let $S_k$ be set of elements at distance exactly $k$ from the identity. Consider the hitting time of this set:\n$$\nT_k = \\min \\{ n \\mid \\gamma_n \\in S_k\\}\n$$\nLet $\\tau_k = \\mathbb{E}(T_k)$.\n\nQuestion: Are there estimates which relate $\\tau_k$ to...\n\n• ...the growth of balls $b_n = |\\cup_{k \\leq n} S_k |$?\n\n• ...the drift (or speed or rate of escape) of the random walk $\\sigma_n := \\mathbb{E}\\big(d(e,\\gamma_n)\\big)$?\n\nFor example, it seems reasonable to believe, that if $\\sigma_n \\asymp n^\\beta$ then $\\tau_n \\preccurlyeq n^{1/\\beta}$. Estimates relating to the isoperimetry or the return probability or the entropy would also be interesting, but they do not seem reasonable candidates...\n\nEDIT (too long for a comment): As a side note, $\\tau_n$ is monotonous w.r.t. epimorphisms. If $G \\twoheadrightarrow H$, then the generating set $S_1$ of $G$ maps onto a generating set $S^H$ of $H$... and the random walk on $G$ maps to a random walk on $H$ (the latter being possibly lazy and may have different weight on the generators).\nConsider the …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Infinite G] (s : Finset G),\n      s.Nonempty →\n      (1 : G) ∉ s →\n      (∀ a ∈ s, a⁻¹ ∈ s) →\n      (∀ x : G, ∃ w : List G, (∀ a ∈ w, a ∈ s) ∧ w.prod = x) →\n      ∀ β : ℝ, 0 < β →\n        (∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ, ∀ n ≥ N,\n          c * (n : ℝ) ^ β ≤ meanDistance s n 1 ∧\n          meanDistance s n 1 ≤ C * (n : ℝ) ^ β) →\n        ∃ K : ℝ, 0 < K ∧ ∃ R : ℕ, ∀ r ≥ R,\n          meanHittingTime s r ≤ ENNReal.ofReal (K * (r : ℝ) ^ (1 / β))",
+  "solution": {
+    "problem_id": "mo-496063",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137867",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T18:30:05.786564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:30Z"
+}

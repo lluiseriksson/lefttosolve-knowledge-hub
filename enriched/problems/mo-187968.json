@@ -1,0 +1,36 @@
+{
+  "id": "mo-187968",
+  "title": "Free action of $\\mathbb{Z}(2^{\\infty})$ on a compact space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/187968",
+  "module": "OMAStatements.S_mo_187968",
+  "file": "statements/mo-187968.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187968.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $X$ is a Hausdorff compact space such that $\\forall n\\in \\mathbb{N}$, we have a free action of $\\mathbb{Z/{2^{n}}\\mathbb{Z}}$ on $X$. Must $\\mathbb{Z}(2^{\\infty})$ act freely on $X$?\n\n Note that we do not assume any compatibility of these actions with the inclusion $\\mathbb{Z/{2^{n}}\\mathbb{Z}}$ in $\\mathbb{Z/{2^{n+1}}\\mathbb{Z}}$. That is: the action of $\\mathbb{Z/{2^{n}}\\mathbb{Z}}$ on $X$ is not necessarily the same action of $\\mathbb{Z/{2^{n}}\\mathbb{Z}}$ as a subgroup of $\\mathbb{Z/{2^{n+1}}\\mathbb{Z}}$.",
+  "lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X],\n      (∀ n : ℕ, ∃ a : AddAction (ZMod (2 ^ n)) X, IsFreeAction (ZMod (2 ^ n)) X a) →\n        ∃ a : AddAction Prufer2 X, IsFreeAction Prufer2 X a",
+  "solution": {
+    "problem_id": "mo-187968",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212264",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:50:49.898695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:50Z"
+}

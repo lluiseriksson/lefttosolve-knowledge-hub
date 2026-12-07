@@ -1,0 +1,36 @@
+{
+  "id": "mo-350445",
+  "title": "Determinantal formula for plane partitions of shifted shape",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350445",
+  "module": "OMAStatements.S_mo_350445",
+  "file": "statements/mo-350445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $\\lambda = (\\lambda_1,\\ldots,\\lambda_{\\ell})$ a partition, a (weak) plane partition of shape $\\lambda$ is a filling of the Young diagram of $\\lambda$ with nonnegative integers such that entries weakly decrease in rows and columns. Let me use $\\mathrm{PP}^{m}(\\lambda)$ to denote the set of plane partitions of shape $\\lambda$ with entries $\\leq m$. MacMahon (see pg. 367 of \"Memoir on the theory of the partitions of numbers. Part VI. Partitions in two-dimesional space, to which is added an adumbration of the theory of the partitions in three-dimensional space\") proved that\n$$ \\# \\mathrm{PP}^{m}(\\lambda) = \\mathrm{det} \\left( \\binom{\\lambda_i + m}{i-j+m} \\right)_{i,j=1,\\ldots,\\ell}$$\n\nRemark 1: Actually, MacMahon proved a $q$-analog; namely, that\n$$ \\sum_{\\pi \\in \\mathrm{PP}^{m}(\\lambda)} q^{\\textrm{sum of entries in $\\pi$}} = \\mathrm{det} \\left( q^{f(i,j)} \\binom{\\lambda_i + m}{i-j+m}_q \\right)_{i,j=1,\\ldots,\\ell}$$\nwhere $\\binom{a}{b}_q$ is the usual $q$-binomial and $f(i,j) := \\begin{cases} \\binom{j-i}{2} &\\textrm{if $j>i$}, \\\\ \\binom{i-j+1}{2} &\\textrm{if $i \\leq j$}. \\end{cases}$\n\nRemark 2: Kreweras (\"Sur une classe de problèmes de dénombrement liés au treillis des partitions …",
+  "lean": "theorem main : ∀ (n m : ℕ) (lam : Fin n → ℕ), Even n → StrictAnti lam →\n    let A := singleBinomial lam m\n    sppViaStembridge lam m = Nat.sqrt (expanded A).det.toNat ∧\n      (expanded A).det = (A * upperOnes (m+n) * A.transpose).det",
+  "solution": {
+    "problem_id": "mo-350445",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/6611#proofs/mo-350445.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:50:13.322455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:46:51Z"
+}
