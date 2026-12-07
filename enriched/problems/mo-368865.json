@@ -1,0 +1,36 @@
+{
+  "id": "mo-368865",
+  "title": "inequality for two integral expressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368865",
+  "module": "OMAStatements.S_mo_368865",
+  "file": "statements/mo-368865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given bounded positive functions $f, g, h \\in L^1$, with $g, h$ finitely supported, I would like to compare the following two expressions:\n$$\\begin{aligned}\na_1 &= \\int_{0}^{\\infty} \\! dx \\, f(x) \\int_{-\\infty}^{\\infty} \\! dy \\, g(y) \\int_{-\\infty}^{\\infty} \\! dz \\, h(z) \\, \\frac{\\sin[x \\, (y-z)]}{\\pi \\, (y-z)} \\\\\na_0 &= \\int_{0}^{\\infty} \\! dx \\, f(x) \\int_{-\\infty}^{\\infty} \\! dy \\, g(y) \\, h(y)\n\\end{aligned}$$\nIn other words, $a_0$ is $a_1$ with the sinc kernel replaced by a delta distribution, so an alternative formulation is to look at the behaviour of\n$$\na_\\epsilon = \\int_{0}^{\\infty} \\! dx \\, f(x) \\int_{-\\infty}^{\\infty} \\! dy \\, g(y) \\int_{-\\infty}^{\\infty} \\! dz \\, h(z) \\, \\frac{\\sin[\\tfrac{x}{\\epsilon} \\, (y-z)]}{\\pi \\, (y-z)} \\\\\n$$\nas $\\epsilon$ goes to zero.\n\nI am interested in conditions for when something can be said about the relative values of $a_0$ and $a_1$. Ideally, there would be some bounds for $a_0$ in terms of $a_1$, but even just conditions for when there is a simple inequality would be helpful.",
+  "lean": "theorem main : ∀ s : ℝ, 0 < s → ∀ v : ℝ, ∃ f g h : ℝ → ℝ,\n    Input f ∧ Admissible g ∧ Admissible h ∧ Azero f g h = s ∧ Aone f g h = v",
+  "solution": {
+    "problem_id": "mo-368865",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219842",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:45Z"
+}

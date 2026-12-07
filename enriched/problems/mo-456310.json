@@ -1,0 +1,37 @@
+{
+  "id": "mo-456310",
+  "title": "Aspherical space whose fundamental group is subgroup of the Euclidean isometry group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/456310",
+  "module": "OMAStatements.S_mo_456310",
+  "file": "statements/mo-456310.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a smooth, compact manifold without a boundary, with its universal covering $\\tilde{M} = \\mathbb{R}^n$. If there exists an injective homomorphism $h: \\pi_1(M) \\rightarrow O(k) \\ltimes \\mathbb{R}^k < {Aff}(\\mathbb{R}^k)$, where $k < n$, how can we describe $M$ and $\\pi_1(M)$? In particular, can we deduce that $M$ is homeomorphic to a torus, up to a finite cover?\n\nThere is a possible solution. Since $M$ is closed manifold, $\\pi_1(M)$ is a finitely generated subgroup of $\\Gamma(k)=O(k) \\ltimes \\mathbb{R}^k $. If $\\pi_1(M)$ is discrete then we can apply Bieberbach theorem and deduce that $\\pi_1(M)$ is virtually Abelian.\n\nThe question arose when I was contemplating a smooth codimension $k$ foliation with a transversal Euclidean structure, whose leaves are diffeomorphic to $\\mathbb{R}^{n-k}$. The developing map yields the homomorphism $h: \\pi_1(M) \\rightarrow Iso(\\mathbb{R}^k)$, and I am interested in knowing whether this implies that the manifold can only be a finite quotient of a torus.",
+  "lean": "theorem main :\n    ∀ (n k : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [CompactSpace M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]\n      [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n)))\n        ((⊤ : ENat) : WithTop ENat) M] (x : M),\n      k < n →\n      (∃ p : EuclideanSpace ℝ (Fin n) → M, IsCoveringMap p ∧ Function.Surjective p) →\n      (∃ h : FundamentalGroup M x →*\n        (EuclideanSpace ℝ (Fin k) ≃ᵢ EuclideanSpace ℝ (Fin k)), Function.Injective h) →\n      ∃ q : UnitAddTorus (Fin n) → M,\n        IsCoveringMap q ∧ Function.Surjective q ∧ ∀ y : M, Finite {t // q t = y}",
+  "solution": {
+    "problem_id": "mo-456310",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219925",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:29Z"
+}

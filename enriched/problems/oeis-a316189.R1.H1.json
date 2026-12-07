@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a316189.R1.H1",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 14,
+  "ref": null,
+  "module": "OMAReductions.R_oeis_a316189_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/oeis-a316189.R1.H1.lean",
+  "parent": "oeis-a316189",
+  "reduction": "oeis-a316189.R1",
+  "statement": "(357745147/1000000000 : ℚ) ≤ ∑ m ∈ (Finset.range 21826615).filter (fun m => (m^2+1).Prime ∧ ((m+2)^2+1).Prime), (1/((m:ℚ)^2+1)+1/(((m:ℚ)+2)^2+1))",
+  "lean": "",
+  "solution": {
+    "problem_id": "oeis-a316189.R1.H1",
+    "handle": "fluorine",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170318#closed",
+    "points": 0,
+    "contributors": [
+      "dogaozden"
+    ],
+    "created_at": "2026-12-07T12:45:49.642893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:00:25Z"
+}

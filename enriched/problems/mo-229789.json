@@ -1,0 +1,37 @@
+{
+  "id": "mo-229789",
+  "title": "Multiplier operators on anisotropic weighted $L^2$ spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/229789",
+  "module": "OMAStatements.S_mo_229789",
+  "file": "statements/mo-229789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathcal{M}$ is a multiplier operator on $L^2(\\mathbb{R})$, in the sense that, for any $u(x)\\in L^2(\\mathbb{R})$,\n\n$\\widehat{\\mathcal{M}u}(k)=m(k)\\hat{u}(k),$\n\nwhere the scalar complex function $m$ and its inverse $m^{-1}$ are bounded, analytic on an infinite strap, that is, on $\\{z\\in\\mathbb{C}\\mid \\mathrm{Im} z\\in[-k_0,k_0], \\mathrm{Re}z\\in\\mathbb{R}\\}$ for some $k_0>0$. \n\nGiven $\\gamma_\\pm\\in\\mathbb{R}$ and denoting the Heaviside function as $H$, we define the anisotropic weighted space\n\n$L^2_{\\gamma_-,\\gamma_+}(\\mathbb{R}):=\\{u\\in L^2_{loc}(\\mathbb{R})\\mid (1+x^2)^{\\gamma_-/2}H(-x)u(x)\\in L^2(\\mathbb{R}),(1+x^2)^{\\gamma_+/2}H(x)u(x)\\in L^2(\\mathbb{R})\\}.$\n\nCan we show that $\\mathcal{M}: L^2_{\\gamma_-,\\gamma_+}(\\mathbb{R})\\to L^2_{\\gamma_-,\\gamma_+}(\\mathbb{R})$ is a bounded invertible operator for any given $\\gamma_\\pm\\in\\mathbb{R}$? \n\nThe result when $\\gamma_-=\\gamma_+$ is classical and thus true. Any ideas for the anisotropic weight case? I have been trying for days and only get a hunch that the result when $\\gamma_-\\neq\\gamma_+$ is probably true.",
+  "lean": "theorem main :\n    ∀ (M : UnweightedL2 → UnweightedL2) (m : ℂ → ℂ),\n      ((∀ u : UnweightedL2,\n          (((𝓕 (M u) : UnweightedL2) : ℝ → ℂ) =ᵐ[volume]\n            fun k => m (k : ℂ) * (𝓕 u : UnweightedL2) k)) →\n        ((∃ k₀ : ℝ, 0 < k₀ ∧ AnalyticOnNhd ℂ m (strip k₀) ∧\n          AnalyticOnNhd ℂ (fun z => (m z)⁻¹) (strip k₀) ∧\n          ∃ C D : ℝ, ∀ z ∈ strip k₀, m z ≠ 0 ∧ ‖m z‖ ≤ C ∧ ‖(m z)⁻¹‖ ≤ D) →\n          ∀ γMinus γPlus : ℝ,\n            ∃ T : WeightedL2 γMinus γPlus ≃L[ℂ] WeightedL2 γMinus γPlus,\n              ∀ (u : UnweightedL2) (v : WeightedL2 γMinus γPlus),\n                (((u : ℝ → ℂ) =ᵐ[volume] (v : ℝ → ℂ)) →\n                  ((M u : ℝ → ℂ) =ᵐ[volume] (T v : ℝ → ℂ)))))",
+  "solution": {
+    "problem_id": "mo-229789",
+    "handle": "LeGenAI",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219919",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:21Z"
+}

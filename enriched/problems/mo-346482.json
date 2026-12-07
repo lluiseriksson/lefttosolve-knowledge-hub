@@ -1,0 +1,37 @@
+{
+  "id": "mo-346482",
+  "title": "Homomorphism of composition to additive structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346482",
+  "module": "OMAStatements.S_mo_346482",
+  "file": "statements/mo-346482.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346482.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following topological groups\n\n• $\\operatorname{Homeo}(\\mathbb{R}^d)$ be the topological group of all homeomorphism from $\\mathbb{R}^d$ onto itself; equipped with the compact-open topology (and composition as operation).\n\n• $G\\triangleq C(\\mathbb{R}^d,\\mathbb{R}^d)$ equipped with pointwise addition as group law; here $C(\\mathbb{R}^d,\\mathbb{R}^d)$ is equipped with the compact-open topology,\n\n• $L^p\\triangleq L^p(\\mathbb{R}^d;\\mathbb{R}^d)$ is the space of Lebesgue-Bochner Integrable Functions on $\\mathbb{R}^d$ with additive group-structure.\n\nIs there a surjective continuous group homomorphism from $\\operatorname{Homeo}(\\mathbb{R}^d)$ onto any $L^p$ (for some $1\\leq p< \\infty$) or onto $G$?\n\nThis is a follow-up/variant of this question, which only requires the map to be a semi-group homomorphism.",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d →\n    ¬ HasAdditiveQuotient d C(Space d, Space d) ∧\n    ∀ (p : ENNReal) (hp : 1 ≤ p), p < ⊤ →\n      letI : Fact (1 ≤ p) := ⟨hp⟩\n      ¬ HasAdditiveQuotient d (MeasureTheory.Lp (Space d) p\n        (MeasureTheory.volume : MeasureTheory.Measure (Space d)))",
+  "solution": {
+    "problem_id": "mo-346482",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219704",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:45:50.089455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:00:01Z"
+}

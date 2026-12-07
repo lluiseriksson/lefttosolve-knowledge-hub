@@ -1,0 +1,36 @@
+{
+  "id": "mo-396756",
+  "title": "Where to locate $0\\in \\Omega$ to get $u_{\\varepsilon}(0)\\neq 0$ where $\\Delta u_{\\varepsilon} + (\\lambda-\\varepsilon) u_{\\varepsilon} = \\frac{1}{|x|}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396756",
+  "module": "OMAStatements.S_mo_396756",
+  "file": "statements/mo-396756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega \\subset \\mathbb{R}^3$ a smooth bounded domain with $0\\in \\Omega$ and $u_\\varepsilon(x)$ the solution to\n$$\n\\Delta u_\\varepsilon + (\\lambda-\\varepsilon) u_\\varepsilon = \\frac{1}{|x|}\\quad \\text{in } \\Omega,\n\\quad u_\\varepsilon(x)=0 \\quad \\text{on }\\partial \\Omega.$$\nHere $\\lambda_{k}<\\lambda-\\varepsilon<\\lambda<\\lambda_{k+1}$ for some $\\lambda_k \\in \\sigma(-\\Delta)$.\nI am interested to find sufficient conditions on the location of $0\\in \\Omega$ to have $u_\\varepsilon(0)\\neq 0$ for almost every $\\varepsilon \\in [0,\\varepsilon_1)$.\n\nFor example, I would like to prove that locating the origin near the boundary is sufficient: if $0<d(0,\\partial \\Omega)<\\varepsilon_0$ for some $\\varepsilon_0$, then $u_\\varepsilon(0)\\neq 0$ for almost every $\\varepsilon \\in [0,\\varepsilon_1)$ for some $\\varepsilon_1=\\varepsilon_1(\\varepsilon_0)$.\n\nThe following are some observations.\n\n• To work with a non-singular source I am studying the problem for $v_\\varepsilon\\in C^{2,1}(\\Omega)$ where $u_\\epsilon(x)=\\frac{1}{2}|x|+v_\\varepsilon(x)$. The problem becomes\n$$\n\\Delta v_\\varepsilon + (\\lambda - \\varepsilon)v_\\varepsilon =-(\\lambda-\\varepsilon)\\frac{|x|}{2}\\quad \\text{in } \\Omega,\\quad …",
+  "lean": "theorem main :\n    ∀ Ω : Set Point, IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω →\n      HasSmoothBoundary Ω → (0 : Point) ∈ Ω →\n      ∀ lower lam upper : ℝ, lower < lam → lam < upper →\n        IsDirichletEigenvalue Ω lower → IsDirichletEigenvalue Ω upper →\n        (∀ t ∈ Set.Ioo lower upper, ¬ IsDirichletEigenvalue Ω t) →\n        ∃ ε₁ : ℝ, 0 < ε₁ ∧ ε₁ ≤ lam - lower ∧\n          ∀ᵐ ε ∂volume.restrict (Set.Ico 0 ε₁),\n            ∃ u : Point → ℝ, WeakDirichlet Ω (lam - ε) (fun x => ‖x‖⁻¹) u ∧\n              u 0 ≠ 0 ∧ ∀ v : Point → ℝ,\n                WeakDirichlet Ω (lam - ε) (fun x => ‖x‖⁻¹) v → v = u",
+  "solution": {
+    "problem_id": "mo-396756",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219907",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:57Z"
+}

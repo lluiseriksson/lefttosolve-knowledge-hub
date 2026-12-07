@@ -1,0 +1,37 @@
+{
+  "id": "mo-324647",
+  "title": "Perturbation theory compact operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/324647",
+  "module": "OMAStatements.S_mo_324647",
+  "file": "statements/mo-324647.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a compact self-adjoint operator on a Hilbert space $H$ such that for some normalized $x \\in H$ and $\\lambda \\in \\mathbb C:$\n\n$\\Vert Kx-\\lambda x \\Vert \\le \\varepsilon.$\n\nIt is well-known that this implies that $d(\\sigma(K),\\lambda) \\le \\varepsilon.$\n\nHowever, I am wondering whether this implies also something about $x.$\n\nFor example, it seems plausible that $x$ cannot be orthogonal to the direct sum of eigenspaces of $K$ with eigenvalues that are close to $\\lambda.$\n\nIn other words, are there any non-trivial restrictions on $x$ coming from the spectral decomposition of $K$?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (K : H →L[ℂ] H), IsCompactOperator K → K.IsSymmetric →\n      ∀ (x : H) (z : ℂ) (ε : ℝ), ‖x‖ = 1 → ‖K x - z • x‖ ≤ ε →\n        (∀ δ : ℝ, 0 < δ →\n          (∑' μ : ℂ, if δ ≤ ‖μ - z‖ then ‖eigenComponent K μ x‖ ^ 2 else 0) ≤\n            (ε / δ) ^ 2) ∧\n        (∀ δ : ℝ, ε < δ →\n          ∃ (μ : ℂ) (v : H), ‖μ - z‖ < δ ∧ K v = μ • v ∧ inner ℂ v x ≠ 0)",
+  "solution": {
+    "problem_id": "mo-324647",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219872",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:20Z"
+}

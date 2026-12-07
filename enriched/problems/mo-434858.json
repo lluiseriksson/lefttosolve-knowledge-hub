@@ -1,0 +1,37 @@
+{
+  "id": "mo-434858",
+  "title": "Commutative local rings which satisfy Krull-Remak-Schmidt",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434858",
+  "module": "OMAStatements.S_mo_434858",
+  "file": "statements/mo-434858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question 1: Can the class of local (always noetherian and commutative) rings be classified for which the Krull-Remak-Schmidt theorem (KRS) holds for finitely generated modules? They contain for example all complete local rings.\n\nQuestion 2: Does every local Cohen-Macaulay ring for which KRS holds for finitely generated modules have a canonical module? This is true for complete local rings.",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]\n      [CategoryTheory.HasExt.{u} (ModuleCat.{u} R)],\n      IsCohenMacaulayLocalRing R →\n        IsKrullRemakSchmidtForFg R →\n          ∃ (ω : ModuleCat.{u} R), IsCanonicalModule R ω",
+  "solution": {
+    "problem_id": "mo-434858",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219805",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:49:44.779251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:31Z"
+}

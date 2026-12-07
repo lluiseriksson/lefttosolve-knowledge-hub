@@ -1,0 +1,36 @@
+{
+  "id": "mo-208366",
+  "title": "Power series with matrix coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208366",
+  "module": "OMAStatements.S_mo_208366",
+  "file": "statements/mo-208366.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A(t)\\in SL_r(\\mathbb C((t)))$ be a formal power series with matrix coefficients, and let $B(t)\\in SL_r(\\mathbb C[t])$ and $C(t)\\in SL_r(\\mathbb C[[t]])$ such that :\n$$A(t)=B(1/t) \\;( ^tA(-t)^{-1})C(t)$$\nThis implies in particular\n$$A(t)=B(1/t) \\;( ^tB(-1/t)^{-1})A(t)(^tC(-t)^{-1})C(t)$$\n\nQuestion: \n\n• Is it true that we must have $(^tC(-t)^{-1})C(t)=1$ and $B(1/t) \\;( ^tB(-1/t)^{-1})=1$?\n\n• What can we say about $C(t)$ and $B(t)$? In particular, what is their degree and order respectively? \n\n• Is there a description of $A^{-1}(t)$? for example, what is its order? and is some coefficients must be invertible? \n\nAny comment or suggest are welcomed\n\nThanks.",
+  "lean": "theorem main :\n    (∃ (A : SL(2, LaurentPolynomial ℂ)) (B C : SL(2, Polynomial ℂ)),\n      compatible A B C ∧\n      evalP t⁻¹ B * ((evalP ((-t)⁻¹) B)⁻¹).transpose ≠ 1 ∧\n      ((evalP (-t) C)⁻¹).transpose * evalP t C ≠ 1) ∧\n    (∀ n : ℕ,\n      (∃ (A : SL(2, LaurentPolynomial ℂ)) (B : SL(2, Polynomial ℂ)),\n        compatible A B 1 ∧ (B 0 1).natDegree = n ∧\n        ((evalA t A)⁻¹) 0 1 = -((↑(t⁻¹) : LaurentSeries ℂ) ^ n)) ∧\n      (∃ (A : SL(2, LaurentPolynomial ℂ)) (C : SL(2, Polynomial ℂ)),\n        compatible A 1 C ∧ (C 0 1).natDegree = n)) ∧\n    (∃ (A : SL(2, LaurentPolynomial ℂ)) (B C : SL(2, Polynomial ℂ)),\n      compatible A B C ∧\n      ∀ k : ℤ, (Matrix.of fun i j => (((evalA t A)⁻¹) i j).coeff k).det = 0)",
+  "solution": {
+    "problem_id": "mo-208366",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219792",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:49:42.273368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:25Z"
+}

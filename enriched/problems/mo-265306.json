@@ -1,0 +1,37 @@
+{
+  "id": "mo-265306",
+  "title": "Is the Euler characteristic of a subfactor planar algebra, nonzero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265306",
+  "module": "OMAStatements.S_mo_265306",
+  "file": "statements/mo-265306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{P}$ be an irreducible subfactor planar algebra and $\\mu$ the Möbius function of its biprojection lattice $[e_1,id]$. Then the Euler characteristic of $\\mathcal{P}$ is defined as follows: \n\n$$\\chi(\\mathcal{P}) := -\\sum_{b \\in [e_1,id]} \\mu(b,id)|id:b|$$\n\nQuestion: Is $\\chi(\\mathcal{P})$ nonzero for any irreducible subfactor planar algebra $\\mathcal{P}$?\n\nNote that $\\mu(id,id)=1$ and $\\mu(b,id) = -\\sum_{b' \\in (b,id]}\\mu(b',id)$, so it is computed recursively.\n\nRemark: we use the name \"Euler characteristic\" because for any interval of finite group $[H,G]$, $$\\chi(H,G) = \\chi(\\mathcal{P}(R \\rtimes H \\subset R \\rtimes G))$$ is the (reduced) Euler characteristic of the order complex of the coset poset $$\\{ Kg \\ | \\ K \\in [H,G), \\ g \\in G \\}. $$\n\nGaschütz showed that $\\chi(G)=\\chi(1,G)$ is nonzero if $G$ is solvable and the question whether $\\chi(G)$ is nonzero for any finite group $G$ is an open problem motivated by Brown (see arXiv:1406.6067).\n\nWe have checked by GAP that $\\chi(G) \\neq 0$ for $|G| \\le 100$, and $\\chi(H,G) \\neq 0$ for $|G:H| \\le 31$. Moreover for $\\hat{\\chi}(H,G) = \\chi(\\mathcal{P}(R^G \\subset R^H))$ and $\\hat{\\chi}(G)=\\hat{\\chi}(1,G)$, same checking as …",
+  "lean": "theorem main :\n    ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n      ∀ (N M : VonNeumannAlgebra H) (ξ : H),\n        N ≤ M → IsIrreducible N M → ¬ FiniteDimensional ℂ M.toStarSubalgebra →\n        ‖ξ‖ = 1 →\n        (∀ x : M.toStarSubalgebra, (x : H →L[ℂ] H) ξ = 0 → x = 0) →\n        (∀ x y : M.toStarSubalgebra, traceValue ξ (x * y) = traceValue ξ (y * x)) →\n        (∃ c > (0 : ℝ), IsIndexBound ξ N M c) →\n        ∀ (S : Finset (VonNeumannAlgebra H)) (μ : VonNeumannAlgebra H → ℤ),\n          (S : Set (VonNeumannAlgebra H)) = Icc N M → IsTopMobius N M S μ →\n          -(∑ P ∈ S, (μ P : ℝ) * jonesIndex ξ P M) ≠ 0",
+  "solution": {
+    "problem_id": "mo-265306",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219893",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:55Z"
+}

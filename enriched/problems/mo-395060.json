@@ -1,0 +1,36 @@
+{
+  "id": "mo-395060",
+  "title": "Does $f \\in L^1([0,T]; S'(\\mathbb R^n))$ define a $(1+n)$-dimensional distribution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/395060",
+  "module": "OMAStatements.S_mo_395060",
+  "file": "statements/mo-395060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : [0,T] \\rightarrow S'(\\mathbb R^n)$ be a family of tempered distributions satisfying\n\n$$\\langle f(t), \\phi \\rangle \\in L^1([0,T])$$\n\nfor any Schwartz function $\\phi \\in S(\\mathbb R^n)$.\n\nDoes $f$ define a $(1+n)$-dimensional tempered distribution ? More precisely, is\n\n$$(\\star) \\int_0^T \\langle f(t), \\phi(t) \\rangle dt, \\ \\phi \\in S(\\mathbb R^{1+n})$$\n\na well-defined tempered distribution (or at least, just a distribution) ?\n\nIf not, what if we require stronger assumptions such as $C^0$ instead of $L^1$ ?\n\nI'm learning about solving PDEs in tempered distribution space and I cannot quite understand the meaning of, say, the PDE\n\n$$\\partial_t f + v \\cdot \\nabla f = g, \\ t \\in [0,T]$$\n\nWith initial data $f(0) = f_0$. The assumptions on $g$, $f$ are usually of the same nature as the above condition on $f$.\n\nAny help or reference is appreciated !\n\nEDIT 1 :\n\nI've a partial answer to my question.\n\nAccording to Schwartz kernel theorem, there exists a unique tempered distribution $\\hat{f} \\in S'(\\mathbb R^{1+n})$ such that\n$$\\langle \\hat{f}, a \\otimes b \\rangle = \\int_0^T \\langle f(t), b \\rangle a(t) dt$$\nfor any $a \\in S(\\mathbb R)$ and $b \\in S(\\mathbb R^n)$. Well, not exactly. We …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (T : ℝ), 0 ≤ T →\n      ∀ (f : ℝ → (SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ →L[ℂ] ℂ)),\n        (∀ φ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ,\n          MeasureTheory.IntegrableOn (fun t => f t φ) (Set.Icc 0 T)) →\n        ∃ Λ : SchwartzMap (ℝ × EuclideanSpace ℝ (Fin n)) ℂ →L[ℂ] ℂ,\n          ∀ Φ : SchwartzMap (ℝ × EuclideanSpace ℝ (Fin n)) ℂ,\n            ∃ slice : ℝ → SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ,\n              (∀ t x, slice t x = Φ (t, x)) ∧\n              MeasureTheory.IntegrableOn (fun t => f t (slice t)) (Set.Icc 0 T) ∧\n              Λ Φ = ∫ t in Set.Icc 0 T, f t (slice t)",
+  "solution": {
+    "problem_id": "mo-395060",
+    "handle": "vavo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219752",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:45:48.208487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:00:09Z"
+}

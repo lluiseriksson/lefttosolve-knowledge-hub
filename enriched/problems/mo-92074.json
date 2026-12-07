@@ -1,0 +1,36 @@
+{
+  "id": "mo-92074",
+  "title": "When does Volterra equation have a log-convex solution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/92074",
+  "module": "OMAStatements.S_mo_92074",
+  "file": "statements/mo-92074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following linear Volterra equation for $x(\\cdot)$:\n\n$x(t)=1-\\int_0^t a(t-s)x(s)ds, \\qquad t\\ge 0.$\n\nThe question is: what are the most general assumptions on $a(\\cdot)$ for the solution to be log-convex. I think it has been shown for $a$ being completely monotone (plus some integrability condition). Is there anything better?",
+  "lean": "theorem main :\n    (∀ a, LocalKernel a →\n      Solves a (kernelSum a) ∧\n      (∀ x, Solves a x → EqOn x (kernelSum a) (Ici 0)) ∧\n      ((∃ x, Solves a x ∧ LogConvex x) ↔ Passes a) ∧\n      (∀ T ≥ 0, ∃ c ≥ 0,\n        (∫ s in Ioc 0 T, ‖a s‖ * Real.exp (-s*c)) ≤ 1/2 ∧\n        ∀ (N : ℕ) t, t ∈ Icc 0 T →\n          ‖kernelSum a t - ∑ n ∈ Finset.range N, coeff a n t‖ ≤\n            2 * (1/2 : ℝ)^N * Real.exp (T*c))) ∧\n    (∃ a x, Continuous a ∧ IntegrableOn a (Ici 0) ∧\n      (∀ t ≥ 0, 0 < a t) ∧ (∃ t > 0, deriv (deriv a) t < 0) ∧\n      Solves a x ∧ LogConvex x)",
+  "solution": {
+    "problem_id": "mo-92074",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219843",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:47Z"
+}

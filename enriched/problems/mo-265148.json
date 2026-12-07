@@ -1,0 +1,37 @@
+{
+  "id": "mo-265148",
+  "title": "Higher dimensional $\\Delta$-system lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265148",
+  "module": "OMAStatements.S_mo_265148",
+  "file": "statements/mo-265148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following statement (called $\\Delta^d(\\kappa^+, \\lambda)$ where $d\\in \\omega$ and $\\kappa<\\lambda$ are cardinals): For every $A': [\\lambda]^d\\to [\\lambda]^{\\leq \\kappa}$, there exist $E\\in [\\lambda]^\\kappa$ and $A: [\\lambda]^{\\leq d} \\to [\\lambda]^{\\leq \\kappa}$ satisfying \n\n• for any $u\\in [E]^d$, $A(u)\\supset A'(u)$\n\n• for any $u,v\\in [E]^d, type(A(u))=type(A(v))$ and the unique isomorphism between $A(u)$ and $A(v)$ takes $u$ to $v$ and $A'(u)$ to $A'(v)$\n\n• for any $u,v\\in [E]^d, A(u)\\cap A(v)=A(u\\cap v)$\n\n• for $u'\\subset u, v'\\subset v$ where $u,v\\in [E]^d$, if $(u,u',\\in)\\simeq (v,v',\\in)$, then $(A(u), A(u'),\\in)\\simeq (A(v),A(v'),\\in)$.\n\nIt's easy to see that when $d=1$ and $\\lambda$ regular satisfying $\\forall \\gamma<\\lambda \\ \\gamma^{\\kappa}<\\lambda$, this is easily implied by the $\\Delta$-system lemma. In fact we get something better, $E\\in[\\lambda]^\\lambda$. When $d>1$, things get a bit trickier. With the right cardinal arithmetic assumption, it can still be made true. In particular, if $\\lambda\\rightarrow (\\kappa)_{2^\\kappa}^{2d}$, this is true (due to Shelah in the proof of Lemma 4.1 in Strong partition relations below the power set: consistency, was …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (κ μ : Cardinal.{0}), 2 ≤ d → ℵ₀ ≤ κ → κ < μ →\n      Delta d κ μ → Arrow μ κ (2 * d) (2 ^ κ)",
+  "solution": {
+    "problem_id": "mo-265148",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219708",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:45:47.943311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:40Z"
+}

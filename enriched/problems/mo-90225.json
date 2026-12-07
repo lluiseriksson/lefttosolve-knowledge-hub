@@ -1,0 +1,37 @@
+{
+  "id": "mo-90225",
+  "title": "maximal subgroups of $GL_2(Z/p^kZ)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90225",
+  "module": "OMAStatements.S_mo_90225",
+  "file": "statements/mo-90225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello, \nis there any classification of proper maximal subroups of $GL_2(\\mathbb{Z}/p^k\\mathbb{Z})$ for $k>1$ (analogous to the one which exist for $GL_2(\\mathbb{Z}/p\\mathbb{Z})$)? \nCould you give me some references? \nthank you very much.",
+  "lean": "theorem main :\n    (∀ p k : ℕ, Nat.Prime p → 0 < k →\n      let r := min k (if p = 2 then 3 else 2)\n      ∀ H : Subgroup (GL2 (p ^ k)), IsCoatom H ↔\n        ∃ M : Subgroup (GL2 (p ^ r)), IsCoatom M ∧\n          H = M.comap (reduce p k r (Nat.min_le_left _ _))) ∧\n    (∀ p k : ℕ, Nat.Prime p → 5 ≤ p → ∀ hk : 0 < k,\n      ∀ H : Subgroup (GL2 (p ^ k)), IsCoatom H ↔\n        (∃ M : Subgroup (GL2 (p ^ 1)), IsCoatom M ∧\n          H = M.comap (reduce p k 1 hk)) ∨\n        (∃ U : Subgroup (ZMod (p ^ k))ˣ, IsCoatom U ∧\n          H = U.comap (det (p ^ k))))",
+  "solution": {
+    "problem_id": "mo-90225",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219712",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:45:49.256106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:00:03Z"
+}

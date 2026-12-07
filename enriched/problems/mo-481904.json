@@ -1,0 +1,36 @@
+{
+  "id": "mo-481904",
+  "title": "Extending triangulations on surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481904",
+  "module": "OMAStatements.S_mo_481904",
+  "file": "statements/mo-481904.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $M$ is a surface (i.e., connected topological 2-manifold, I am willing to assume compact, but possibly with boundary), $K$ a finite simplicial complex, and $f$ an embedding of $K$ into $M$, by which I mean a homeomorphism from a geometric realization of $K$ into $M$. Must there exist a simplicial complex $K'$ which contains $K$ as a subcomplex (not allowing any subdivisions) and a homeomorphism $f'$ of $K'$ onto $M$ which extends $f$?\n\nThere are a few posts on MO about extending triangulations for smooth or PL manifolds and so should apply in the topological setting in dimension 2, but what I've gathered from them and other sources is that triangulations of the boundary $\\partial M$ can be extended to triangulations of $M$. However, as the given $K$ may not have a nice boundary in $M$, I am not sure if that can be applied here, in addition to issues caused by needing to \"smooth\" the given $f$. I am not a topologist, so I may be missing something more straightforward. References always appreciated.",
+  "lean": "theorem main :\n    ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ConnectedSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]\n      (V : Type v) (K : PreAbstractSimplicialComplex V),\n      K.faces.Finite →\n      ∀ (f : ↥(realization K) → M),\n        @Topology.IsEmbedding ↥(realization K) M (realizationTopology K)\n          ‹TopologicalSpace M› f →\n        ∃ (W : Type v) (K' : PreAbstractSimplicialComplex (V ⊕ W)),\n          (∀ s ∈ K.faces, s.map Function.Embedding.inl ∈ K'.faces) ∧\n          ∃ f' : @Homeomorph ↥(realization K') M (realizationTopology K')\n              ‹TopologicalSpace M›,\n            ∀ x : ↥(realization K), ∃ y : ↥(realization K'),\n              y.val = Sum.elim x.val (fun _ => 0) ∧ f' y = f x",
+  "solution": {
+    "problem_id": "mo-481904",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219729",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:45:48.528059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:00:08Z"
+}

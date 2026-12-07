@@ -1,0 +1,36 @@
+{
+  "id": "mo-218510",
+  "title": "Is there an analytic $\\mathrm{P}$- ideal on $\\omega$ which is not $\\Sigma^0_2$ and not $\\Pi^0_3$-complete?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218510",
+  "module": "OMAStatements.S_mo_218510",
+  "file": "statements/mo-218510.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218510.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Soleski proved that for any analytic $\\mathrm{P}$-ideal on $\\omega$ is $\\Pi^0_3$.\nThe usually example , such as the density zero ideal $Z_0$ is $\\Pi^0_3$-complete, $I_{\\frac{1}{n}}$ is $\\Sigma^0_2$-complete.\nIs there an example of analytic $\\mathrm{P}$-ideal which is not $\\Sigma^0_2$ and not $\\Pi^0_3$-complete?",
+  "lean": "theorem main :\n    letI : TopologicalSpace ℕ := ⊥\n    letI : TopologicalSpace (Fin 2) := ⊥\n    ∃ I : Order.Ideal (Set ℕ),\n      let S : Set (ℕ → Fin 2) := {x | {n : ℕ | x n = 1} ∈ I}\n      (Set.univ : Set ℕ) ∉ I ∧\n        (∀ A : Set ℕ, A.Finite → A ∈ I) ∧\n        (∀ A : ℕ → Set ℕ, (∀ n, A n ∈ I) →\n          ∃ B : Set ℕ, B ∈ I ∧ ∀ n, (A n \\ B).Finite) ∧\n        (∃ f : (ℕ → ℕ) → (ℕ → Fin 2), Continuous f ∧ Set.range f = S) ∧\n        ¬ IsGδ Sᶜ ∧\n        ¬ (IsPi03 S ∧ ∀ A : Set (ℕ → ℕ), IsPi03 A →\n          ∃ f : (ℕ → ℕ) → (ℕ → Fin 2), Continuous f ∧ f ⁻¹' S = A)",
+  "solution": {
+    "problem_id": "mo-218510",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219822",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:49:44.071977+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:23Z"
+}

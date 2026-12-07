@@ -1,0 +1,37 @@
+{
+  "id": "mo-254585",
+  "title": "The continuity of $L^2$ gradient on moving domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254585",
+  "module": "OMAStatements.S_mo_254585",
+  "file": "statements/mo-254585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I post this on MSE too. Sorry for this short cross posting. But I stuck in this problem for a while... I don't know what the right tool should be used to handle the moving domain problem...\n\nLet $I:=(0,1)$ be given. Let $\\bar u\\in C^\\infty(\\bar I)$ be given. Define the energy functional, where $x\\in I$ is fixed,\n$$\nT(u,x):=\\int_{I\\setminus \\{x\\}}|u'|^2dx+\\int_I|u-\\bar u|^2dx,\\text{ for }u\\in H^1(I\\setminus \\{x\\})\n$$\nand the function $t$: $I\\to\\mathbb R$ by\n$$\nt(x):=\\inf\\{ T(u,x):\\,\\,u\\in H^1(I\\setminus \\{x\\}\\}\n$$\nHence, $t(x)$ is well defined.\n\nMy question: do we have $t(x)$ is continuous? If yes, what the minimum assumption we need to put on $\\bar u$. So far I give $\\bar u\\in C^\\infty(\\bar I)$, but it would be ideal that $\\bar u\\in BV(I)$.\n\nMoreover, I am also wondering that if I define \n$$\nu_x:=\\operatorname{argmin}\\{ T(u,x):\\,\\,u\\in H^1(I\\setminus \\{x\\}\\}\n$$\nThen do I have $u_x$ is continuous in $L^1$ sense? i.e., if $x\\to x_0$, then $u_x\\to u_{x_0}$ in $L^1$. \n\nThank you!",
+  "lean": "theorem main : ∀ f : C(I, ℝ),\n    (∃ g : ℝ → ℝ, ContDiffOn ℝ ⊤ g (Icc 0 1) ∧ ∀ t : I, g t = f t) →\n    Continuous (minimumEnergy f)",
+  "solution": {
+    "problem_id": "mo-254585",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219883",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:53:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:59:53Z"
+}
