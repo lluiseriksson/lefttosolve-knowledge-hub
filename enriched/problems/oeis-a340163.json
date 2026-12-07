@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a340163",
+  "title": "A340163: For n>=1, smallest integer k such that for all m>=k: m^(1/n)+(m+1)^(1/n) >= (2^n*m+2^(n-1)-1)^(1/n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A340163",
+  "module": "OMAStatements.S_oeis_a340163",
+  "file": "statements/oeis-a340163.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a340163.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For k>1, a(n) <= ceiling(2^(k-3)). This sequence refers to a conjecture, which is a generalization of a Question 723. (iii) from \"Collected Papers\", Srinivasa Ramanujan.",
+  "lean": "theorem main : ∀ n : ℕ, 1 < n → a n ≤ ⌈(2 : ℝ) ^ ((n : ℤ) - 3)⌉₊",
+  "solution": {
+    "problem_id": "oeis-a340163",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98092",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T22:13:45.479213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:23:53Z"
+}

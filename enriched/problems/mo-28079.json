@@ -1,0 +1,37 @@
+{
+  "id": "mo-28079",
+  "title": "Points on binary hemispheres of the n-sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/28079",
+  "module": "OMAStatements.S_mo_28079",
+  "file": "statements/mo-28079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-28079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{S}^{n-1}=${$ x\\in \\mathbb{R}^n| \\sum_{k=1}^n x_k^2 =1 $} be the $n-1$ sphere and $n_i\\in\\mathbb{R}^n$ with components $n_{ij}\\in${$-1,1$}$\\ \\forall\\ j=1,2,\\dots,n$. There are obviously $2^n$ such distinct \"binary\" vectors $n_i$. Now define for every binary vector $n_i$ a Hemisphere $H_i=${$x \\in \\mathbb{S}^{n-1}\\ |\\ (x,n_i)\\geq0$} where $(.,.)$ means the usual inner product $(x,y)=\\sum_{k=1}^n x_k y_k$. \n\nWhat is the Probability that $p$ uniformly distributed vectors on $\\mathbb{S}^{n-1}$ are all on the same of those $H_i$?\n\nEDIT, Will Jagy: evidently these really are hemispheres, Tom Goodwillie pointed out that for $n=3$ they are \n$$ x + y + z \\geq 0, \\; \\; \\; x + y -z \\geq 0, \\; \\; \\; x - y + z \\geq 0, \\; \\; \\; x - y - z \\geq 0 , $$ and their complements.\n$$ -x - y - z \\geq 0, \\; \\; \\; -x - y +z \\geq 0, \\; \\; \\; -x + y - z \\geq 0, \\; \\; \\; -x + y + z \\geq 0 . $$\n\nEDIT,problem poser: \n\nHere is a solution for $n=3$: \n\nThe problem is much easier, if you see the similarity of the sphere with the great arcs that define the $8$ hemispheres and a cuboctahedron (www.wikipedia.org/wiki/Cuboctahedron). \n\nAs you can see the cuboctahedron actually consists only of $2$ distinct …",
+  "lean": "theorem main : ∀ n p : ℕ, 1 ≤ n → sphereProb n p = stringProb n p",
+  "solution": {
+    "problem_id": "mo-28079",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212329",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:27.167088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:24:09Z"
+}

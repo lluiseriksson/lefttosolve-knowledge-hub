@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T18:13:15Z` (Cycle #422). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T18:24:48Z` (Cycle #423). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5686 enriched items)
+## Domain: `algebra_complexity_coding_info` (5695 enriched items)
 
 - **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
   - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`
@@ -59,8 +59,13 @@ Updated `2026-12-07T18:13:15Z` (Cycle #422). Each entry includes the Lean 4 theo
 - **`OeisA117545.conjecture.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (3229 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3235 enriched items)
 
+- **`oeis-a331562`** (`pending` / `proof`, 2026-12-07) — A331562: Number A(n,k) of sequences with k copies each of 1,2,...,n avoiding absolute differences between adjacent elements larger than one
+  - Repos: `respaldo-riemann-prime-resolvent`, `jrs-antidistinguishability-all-n`, `jsp-000753-measurable-differences`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a331562.json`
+  - Lean: `theorem main : ∀ n : ℕ, ∀ p : ℕ, p.Prime → 5 ≤ p → ∀ m r : ℕ, 1 ≤ m → 1 ≤ r →     (A n (m * p ^ r) : ℤ) ≡ (A n (m * p ^ (r - 1)) : ℤ) [ZMOD (p : ℤ) ^ (3 * r)]`
+- **`OeisA1599.eq_one_of_odd_of_a.R1.H2.R2.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of OeisA1599.eq_one_of_odd_of_a.R1.H2
+  - Repos: `respaldo-riemann-prime-resolvent`, `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/OeisA1599.eq_one_of_odd_of_a.R1.H2.R2.H1.json`
 - **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
   - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`
   - Lean: `theorem main : ∀ (K : Type) [Field K] [CharZero K] (a : State K) (s t : K),     flow 0 a = a ∧ flow s (flow t a) = flow (s + t) a ∧     (a.a₃ ≠ 0 → invariant (flow t a) = invariant`
@@ -103,13 +108,8 @@ Updated `2026-12-07T18:13:15Z` (Cycle #422). Each entry includes the Lean 4 theo
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a361534.R1.H2.R1.H2.json`
 - **`oeis-a325480.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A325480: a(n) is the largest integer m such that the product of n consecutive integers starting at m is divisible by at most n primes.
   - Repos: `det-matrix-product-verification-certificates`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/oeis-a325480.R1.H1.json`
-- **`oeis-a291624.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a291624.R1.H2
-  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a291624.R1.H2.R1.H1.json`
-- **`oeis-a377307`** (`pending` / `proof`, 2026-12-07) — A377307: Minimum number of consecutive pieces that must be added to the pattern given by the binary representation of n to produce a winnin
-  - Repos: `erdos-36-minimum-overlap`, `jrs-antidistinguishability-all-n`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a377307.json`
-  - Lean: `theorem main :     ∀ n : ℕ, ∃ k : ℕ, 0 < k ∧ Winning (startingPosition n k)`
 
-## Domain: `erdos_combinatorics_graphs` (2132 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2133 enriched items)
 
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2.R1.H2.json`
@@ -161,8 +161,22 @@ Updated `2026-12-07T18:13:15Z` (Cycle #422). Each entry includes the Lean 4 theo
   - Repos: `extremal-polynomial-approximation-geometry`, `dynamical-contraction-symplectic-geometry`, `spectral-graph-extremal-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/arxiv-2506.15427.json`
   - Lean: `theorem main : ∀ (n : ℕ) (f : AddMonoidAlgebra ℂ (Fin n → ℤ)) (a : ℂ),     period (f + algebraMap ℂ (AddMonoidAlgebra ℂ (Fin n → ℤ)) a) =       PowerSeries.mk (fun i => a ^ i / (i.`
 
-## Domain: `general` (1807 enriched items)
+## Domain: `general` (1817 enriched items)
 
+- **`oeis-a402155.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of A402155: Horizontal coordinates where successive walks from (0,1) first reach the x-axis, guided by arrows that initially point south and t
+  - Repos: `point-span-tangent-absorption`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/oeis-a402155.R1.H3.json`
+- **`oeis-a402155.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A402155: Horizontal coordinates where successive walks from (0,1) first reach the x-axis, guided by arrows that initially point south and t
+  - Repos: `point-span-tangent-absorption`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/oeis-a402155.R1.H2.json`
+- **`mo-55007.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Antisymmetric functions of the roots of unity: an elementary conjecture
+  - Repos: `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-55007.R1.H2.json`
+- **`mo-55007.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Antisymmetric functions of the roots of unity: an elementary conjecture
+  - Repos: `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-55007.R1.H1.json`
+- **`oeis-a279522.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a279522.R1.H2
+  - Repos: `affine-subspace-even-quadratic`, `turan-even-mod3` | Detail: `enriched/problems/oeis-a279522.R1.H2.R1.H2.json`
+- **`oeis-a279522.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a279522.R1.H2
+  - Repos: none | Detail: `enriched/problems/oeis-a279522.R1.H2.R1.H1.json`
+- **`oeis-a273432.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of oeis-a273432.R1.H4
+  - Repos: none | Detail: `enriched/problems/oeis-a273432.R1.H4.R1.H3.json`
 - **`mo-511095`** (`pending` / `disproof`, 2026-12-07) — A model theory conjecture
   - Repos: `finite-free-anticommutator-chasm`, `finite-free-otto-villani`, `jrs-antidistinguishability-all-n`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-511095.json`
   - Lean: `theorem main :     ∀ (L : FirstOrder.Language.{0, 0}) (X : Type) [L.Structure X] (κ : Type) (Y : L.Substructure (κ → X)),       (∀ (F : Finset κ) (g : κ → X), ∃ y ∈ Y, ∀ i ∈ F, y i`
@@ -195,24 +209,8 @@ Updated `2026-12-07T18:13:15Z` (Cycle #422). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     Set.Infinite {p : ℕ × ℕ |       2 * p.2 < p.1 ∧       2 ^ p.1 < (p.1 + 1) * Nat.choose p.1 p.2 ∧       p.1 * Nat.choose p.1 p.2 ≤ 2 ^ p.1}`
 - **`mo-501319.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Are there a finite numbers of zeros in this integer sequence?
   - Repos: `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-501319.R1.H1.json`
-- **`oeis-a279056.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a279056.R1.H2
-  - Repos: none | Detail: `enriched/problems/oeis-a279056.R1.H2.R1.H1.json`
-- **`oeis-a047873.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A047873: a(n) = max_{r=1..n-1} ceiling(t(t(n)-t(r-1))/(n-r+1)), where t() = triangular numbers A000217.
-  - Repos: `gauge-twisted-quantum-max-cut`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/oeis-a047873.R1.H1.json`
-- **`oeis-a282863.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a282863.R1.H2
-  - Repos: none | Detail: `enriched/problems/oeis-a282863.R1.H2.R1.H1.json`
-- **`KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Kaplansky's problem on the values of the $u$-invariant — fifteen
-  - Repos: none | Detail: `enriched/problems/KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1.json`
-- **`mo-511219.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Is the distance sequence of an associahedron log-concave?
-  - Repos: none | Detail: `enriched/problems/mo-511219.R1.H3.json`
-- **`mo-89819`** (`pending` / `disproof`, 2026-12-07) — Finding purely transcendental parts of field extensions
-  - Repos: `extension-complexity-nonadditivity-certificates`, `jsp-000853-set-mappings` | Detail: `enriched/problems/mo-89819.json`
-  - Lean: `theorem main : ∀ (K : Type u) [Field K], Nonempty (K ≃+* RatFunc K) →     ∃ L : Subfield K, L ≠ ⊤ ∧ ¬ Nonempty (L ≃+* RatFunc L) ∧       (letI : Algebra L K := (Subfield.subtype L)`
-- **`oeis-a034175`** (`pending` / `proof`, 2026-12-07) — A034175: a(n) is minimal such that a(n)+a(n-1) is a square and a(n) is not in {a(0), ..., a(n-1)}.
-  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `nonlocal-bochner-davies-d4-minimal-healing` | Detail: `enriched/problems/oeis-a034175.json`
-  - Lean: `theorem main : Function.Bijective a`
 
-## Domain: `spectral_matrix_operator_pde` (3385 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3390 enriched items)
 
 - **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
   - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`

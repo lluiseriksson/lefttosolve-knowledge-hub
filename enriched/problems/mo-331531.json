@@ -1,0 +1,36 @@
+{
+  "id": "mo-331531",
+  "title": "Positivity and zeros of Heun's function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331531",
+  "module": "OMAStatements.S_mo_331531",
+  "file": "statements/mo-331531.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in understanding where in the complex plane a Heun function might vanish, or where it (or its real part) is positive. Consider the case where the Frobenius indices at $0$ are $(0,1- \\gamma)$ with $1- \\gamma < 0$. Then by a Heun function more precisely I am referring to as the unique solution smooth around $0$ with value $1$ at $0$. What can be said about the positivity locally around the point $0$? What about the nonsmooth solution?\n\nI have looked in the book of Ronveaux, as well as the NIST Handbook of mathematical functions and could not find any information on this problem. Is there anything known in that direction? I could find some information on where this happens for a hypergeometric function.",
+  "lean": "theorem main :\n    (∀ (a q α β δ : ℂ) (γ : ℝ) (y : ℂ → ℂ),\n      SolvesHeunNearZero a q α β δ γ y → AnalyticAt ℂ y 0 → y 0 = 1 →\n      ∃ r : ℝ, 0 < r ∧ ∀ z : ℂ, ‖z‖ < r → 0 < (y z).re) ∧\n    (∃ (a q α β δ : ℂ) (y : ℂ → ℂ),\n      SolvesHeunNearZero a q α β δ 2 y ∧\n      Tendsto (fun z : ℂ => z * y z) (𝓝[≠] 0) (𝓝 1) ∧\n      ∀ r : ℝ, 0 < r →\n        (∃ z : ℂ, 0 < ‖z‖ ∧ ‖z‖ < r ∧ 0 < (y z).re) ∧\n        (∃ z : ℂ, 0 < ‖z‖ ∧ ‖z‖ < r ∧ (y z).re < 0))",
+  "solution": {
+    "problem_id": "mo-331531",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208840",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:06.135201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:24:03Z"
+}

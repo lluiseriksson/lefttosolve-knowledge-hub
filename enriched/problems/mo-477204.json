@@ -1,0 +1,36 @@
+{
+  "id": "mo-477204",
+  "title": "Do the denominators of A006571(n)/A366450(n) have a Dirichlet generating function? Because they partially match A071974(n) and A056622(n)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477204",
+  "module": "OMAStatements.S_mo_477204",
+  "file": "statements/mo-477204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the expansion: $$A006571(n) = q \\prod _{k=1}^{\\infty } \\left(1-q^k\\right)^2 \\left(1-q^{11 k}\\right)^2 \\label{1}\\tag{1}$$\nA006571\n\nand the triple sum:\n$$A366450(n)=\\sum _{k=1}^n \\left(\\sum _{y=1}^n \\left(\\sum _{x=1}^n \\frac{g(k)[\\gcd (f(x,y),n)=k]}{n}\\right)\\right) \\label{2}\\tag{2}$$\nA366450\n\nwhere\n\n• the Weierstrass equation is: $$f(x,y)=x^3-x^2-y^2-y,$$\n\n• $[\\;]$ is the Iverson bracket, and\n\n• $g(n)$ is the Dirichlet inverse of Euler totient function A000010, sometimes denoted as:\n$$g(n) = \\varphi^{-1}(n) = \\sum_{d \\mid n} \\mu(d)d.$$\n\nDividing \\eqref{1} and \\eqref{2}:\n$$\\text{ratio}(n)=A006571(n)/A366450(n) \\label{3}\\tag{3}$$\n\nwe get a sequence starting:\n\n$$\\left\\{1,1,1,-\\frac{1}{2},1,1,1,0,\\frac{2}{3},1,1,-\\frac{1}{2},1,1,1,\\frac{1}{4},1,\\frac{2}{3},\\text{Indeterminate},-\\frac{1}{2},1,1,1,0,-\\frac{4}{5},1,-\\frac{5}{9},-\\frac{1}{2},\\text{Indeterminate},1,1,-\\frac{1}{4},1,1,1,-\\frac{1}{3},1,\\text{Indeterminate},1,0,1,1,1,-\\frac{1}{2},\\frac{2}{3},1,1,\\frac{1}{4},\\frac{3}{14},-\\frac{4}{5}\\right\\}$$\n\nSetting $\\text{Indeterminate} = 1$, the denominators of \\eqref{3} …",
+  "lean": "theorem main :\n    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →\n      LSeriesSummable (fun n : ℕ => (denominator n : ℂ)) s",
+  "solution": {
+    "problem_id": "mo-477204",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208909",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:06.936079+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:24:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2108.00226",
+  "title": "A natural basis for intersection numbers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2108.00226",
+  "module": "OMAStatements.S_arxiv_2108_00226",
+  "file": "statements/arxiv-2108.00226.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2108.00226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The claimed naturality of the e_i basis relies in the unexpected vanishing of some coefficients with a clear pattern: we conjecture that $A_{g,n}$ can have at most $g$ factors $e_i$, with $i>1$, in its expansion.\n\nWe advertise elementary symmetric polynomials $e_i$ as the natural basis for generating series $A_{g,n}$ of intersection numbers of genus g and n marked points. Closed formulae for $A_{g,n}$ are known for genera $0$ and $1$ -- this approach provides formulae for $g = 2,3,4$, together with an algorithm to compute the formula for any g. The claimed naturality of the e_i basis relies in the unexpected vanishing of some coefficients with a clear pattern: we conjecture that $A_{g,n}$ can have at most $g$ factors $e_i$, with $i>1$, in its expansion. This observation promotes a paradigm for more general cohomology classes. As an application of the conjecture, we find new integral representations of $A_{g,n}$, which recover expressions for the Weil-Petersson volumes in terms of Bessel functions.",
+  "lean": "theorem main : ∀ {R : Type*} [CommSemiring R] {m n : ℕ}\n    (p : Fin m → R) (v : Fin n → R),\n    ∑ μ ∈ (univ : Finset (Fin n → Fin (m + 1))).image parts,\n        elementaryProduct p μ * monomialSymmetric (m := m) v μ =\n      ∏ i, ∏ j, (1 + p j * v i)",
+  "solution": {
+    "problem_id": "arxiv-2108.00226",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208636",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:07.799017+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:23:59Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-471139",
+  "title": "Searching for a proof of the pattern and identification of integer coefficients for the A329369",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/471139",
+  "module": "OMAStatements.S_mo_471139",
+  "file": "statements/mo-471139.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please see the update given below. Everything you need to know from the old version of the question are the functions $a(n), \\ell(n), s(n), t(n), r(n)$.\n\n• Let $a(n)$ be A329369 (i.e, number of permutations of ${1,2,...,m}$ with excedance set constructed by taking $m-i$ ($0 < i < m$) if $b(i-1) = 1$ where $b(k)b(k-1)\\cdots b(1)b(0)$ ($0 \\leqslant k < m-1$) is the binary expansion of $n$). Here\n\n$$\na(2^m(2k+1)) = \\sum\\limits_{j=0}^{m}\\binom{m+1}{j}a(2^jk), \\\\\na(0) = 1\n$$\n\n• Let\n\n$$\n\\ell(n) = \\left\\lfloor\\log_2 n\\right\\rfloor, \\\\\n\\ell(0) = -1\n$$\n\n• Let $s(n)$ be A090996 (i.e., number of leading $1$'s in binary expansion of $n$). Here $s(n)=k$ for $n=2^k-1$, $s(n)=s\\left(\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)$ otherwise.\n\n• Let $t(n)$ be be A087734. Here\n\n$$\nt(n) = 2t\\left(\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right) + n\\bmod 2 - [n = 2^k - 1], \\\\\nt(0) = t(1) = 0\n$$\n\nHere square bracket denotes Iverson bracket.\n\n• Let $r(n)$ be A279209 (i.e., length of first run of $0$'s in binary expansion of $n$).\n\nTo explain the relationship between these three sequences, it can be noted that\n\n$$\nn = t(n) + (2^{s(n)}-1)2^{r(n)+\\ell(t(n))+1}\n$$\n\nHere the sequences are unique as a solution with …",
+  "lean": "theorem main : ∀ (m q s g t : ℕ), 0<s → 0<g →\n    shifted m q (block s g t) = proposal s g t m q",
+  "solution": {
+    "problem_id": "mo-471139",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208958",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:25.079055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:24:12Z"
+}
