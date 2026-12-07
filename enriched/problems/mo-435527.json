@@ -1,0 +1,36 @@
+{
+  "id": "mo-435527",
+  "title": "A variant of the regularity lemma that depends on the number of vertices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435527",
+  "module": "OMAStatements.S_mo_435527",
+  "file": "statements/mo-435527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G = (U \\cup V,E)$ is a bipartite graph with $n$ vertices on each side.\nFor sets $X \\subseteq U$ and $Y \\subseteq V$,\nlet $d(X,Y) = |(X \\times Y) \\cap E| / (|X||Y|)$ denote the edge density between $X$ and $Y$,\nand say that the pair $(X,Y)$ is $\\varepsilon$-regular if\n$$ |d(A,B) - d(X,Y)| \\lt \\varepsilon $$\nfor every two subsets $A \\subseteq X, B \\subseteq Y$ such that $|A|, |B| \\ge \\varepsilon \\cdot n$.\n\nSzemerédi's Regularity Lemma says that for every $\\varepsilon > 0$ and every bipartite graph $G$, the vertices on each side can be partitioned into classes such that almost all pairs of classes form regular pairs. The number of classes is bounded by a tower function in $1/\\varepsilon$. This implies, in particular, that every bipartite graph $G$ contains an $\\varepsilon$-regular pair with roughly $\\frac{n}{\\mathrm{tower}(1/\\varepsilon)}$ on each side.\n\nIn fact, if all we want to show is that $G$ contains an $\\varepsilon$-regular pair, it is possible to do better in terms of the size of the pair. The following paper shows that it is always possible to find an $\\varepsilon$-regular pair with $\\frac{n}{2^{O(1/\\varepsilon)}}$ vertices on each …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ (edge : Fin n → Fin n → Bool) (ε : ℝ),\n    0 < ε → ε ≤ 1 →\n    ∃ X Y : Finset (Fin n),\n      X.card = sideSize ε n ∧ Y.card = sideSize ε n ∧\n      ε * n ≤ (X.card : ℝ) ∧\n      density edge Finset.univ Finset.univ ≤ density edge X Y ∧\n      (ε ≤ 1 / 2 → 8 ≤ ε ^ 2 * n → ⌈ε * n⌉₊ < X.card ∧ ⌈ε * n⌉₊ < Y.card) ∧\n      (∀ A ⊆ X, ∀ B ⊆ Y, ε * n ≤ (A.card : ℝ) → ε * n ≤ (B.card : ℝ) →\n        |density edge A B - density edge X Y| < ε)",
+  "solution": {
+    "problem_id": "mo-435527",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214446",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:36Z"
+}

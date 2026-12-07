@@ -1,0 +1,36 @@
+{
+  "id": "mo-470620",
+  "title": "A sharp version of a Tauberian theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470620",
+  "module": "OMAStatements.S_mo_470620",
+  "file": "statements/mo-470620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following Tauberian theorem is true (see Theorem I.11.1 of ''Tauberian theory: A century of developments''). Let $ a_n $ a sequence of real numbers.\n\nIf $f(x) = \\sum_{n=1}^\\infty a_n x^n $ converges for $|x|<1$ and the limit $ \\lim_{x\\to 1} (1-x)f(x) = \\ell$ exists and is finite, then under the Tauberian condition $-C \\leq a_n \\leq C$ we have that $$ \\sigma_n:=\\frac{a_1+\\dots a_n}{n} \\to \\ell. $$\n\nQuestion Is it true that under the same Tauberian condition, if\n\n\\begin{align*}\na= \\liminf_{x\\to 1}(1-x)f(x) & \\quad b= \\limsup_{x\\to 1}(1-x) f(x) \\\\ \n\\alpha = \\liminf \\sigma_n & \\quad \\beta = \\limsup_n \\sigma_n\n\\end{align*} Does necessarily then $$ a \\leq \\alpha \\leq \\beta \\leq b ? $$\n\nEDIT:\n\n• Karamata's original proof seems to break down.\n\n• The closest result I could find in the literature is a stream of research which generally goes under the name \"Tauberian constans\" (see for example Maddox, Tauberian Constants) which seem to suggest that under these hypothesis $|\\alpha - a| \\leq \\tau \\sup|a_n|$, with $\\tau$ an absolute constant, but still this is not entirely clear to me.",
+  "lean": "theorem main : ∀ (a : ℕ → ℝ) (C : ℝ), (∀ n : ℕ, 1 ≤ n → -C ≤ a n ∧ a n ≤ C) →\n    Filter.liminf (abelMean a) (nhdsWithin 1 (Set.Iio 1)) ≤\n        Filter.liminf (cesaroMean a) Filter.atTop ∧\n      Filter.liminf (cesaroMean a) Filter.atTop ≤ Filter.limsup (cesaroMean a) Filter.atTop ∧\n      Filter.limsup (cesaroMean a) Filter.atTop ≤\n        Filter.limsup (abelMean a) (nhdsWithin 1 (Set.Iio 1))",
+  "solution": {
+    "problem_id": "mo-470620",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103530",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:53:51.112256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:41Z"
+}

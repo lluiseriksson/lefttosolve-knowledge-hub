@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.12229",
+  "title": "An Explicit Expansion of the Kullback-Leibler Divergence along its Fisher-Rao Gradient Flow",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.12229",
+  "module": "OMAStatements.S_arxiv_2302_12229",
+  "file": "statements/arxiv-2302.12229.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.12229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on our numerics, we conjecture that the asymptotic rates of convergence for Wasserstein-Fisher-Rao gradient flows are possibly related to this expansion in some cases.\n\nLet $V_* : \\mathbb{R}^d \\to \\mathbb{R}$ be some (possibly non-convex) potential function, and consider the probability measure $π\\propto e^{-V_*}$. When $π$ exhibits multiple modes, it is known that sampling techniques based on Wasserstein gradient flows of the Kullback-Leibler (KL) divergence (e.g. Langevin Monte Carlo) suffer poorly in the rate of convergence, where the dynamics are unable to easily traverse between modes. In stark contrast, the work of Lu et al. (2019; 2022) has shown that the gradient flow of the KL with respect to the Fisher-Rao (FR) geometry exhibits a convergence rate to $π$ is that \\textit{independent} of the potential function. In this short note, we complement these existing results in the literature by providing an explicit expansion of $\\text{KL}(ρ_t^{\\text{FR}}\\|π)$ in terms of $e^{-t}$, where $(ρ_t^{\\text{FR}})_{t\\geq 0}$ is the FR gradient flow of the KL divergence. In turn, we are able to provide a clean asymptotic convergence rate, where the burn-in time is guaranteed to be finite. Our proof is based on observing a similarity between FR gradient flows and simulated annealing with linear scaling, and facts about cumulant …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (Y : Ω → ℝ)\n    (hfinite : (0 : ℝ) ∈ interior (integrableExpSet Y μ)),\n    ∃ ε : ℝ, 0 < ε ∧ AnalyticOnNhd ℂ (complexCGF Y μ) (Metric.ball 0 ε) ∧\n      ∀ z ∈ Metric.ball (0 : ℂ) ε,\n        HasSum (fun n : ℕ =>\n          (iteratedDeriv (n + 1) (complexCGF Y μ) 0 / ((n + 1).factorial : ℂ)) *\n            z ^ (n + 1)) (complexCGF Y μ z)",
+  "solution": {
+    "problem_id": "arxiv-2302.12229",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211815",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T20:30:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:12Z"
+}

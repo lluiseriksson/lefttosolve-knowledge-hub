@@ -1,0 +1,37 @@
+{
+  "id": "mo-228881",
+  "title": "Approximation of the cumulative normal distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/228881",
+  "module": "OMAStatements.S_mo_228881",
+  "file": "statements/mo-228881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As is well known, there is no explicit formula for $\\int_{-\\infty}^\\infty step(t−x)\\cdot e^{−t^2/2}dt=\\int_x^\\infty e^{−t^2/2} dt$ for generic $x,$ where $step(z)$ is the step function, $step(z)=1$ for $z>0,$ $step(z)=0$ for $z<0.$\n\nIs there a \"nice\" family of functions $s_\\alpha:{\\mathbb R}\\to [0,1]$ which converge to $step$ as $\\alpha\\to 0$ and such that $\\int_{-\\infty}^\\infty s_\\alpha(t−x)⋅e^{−t^2/2} dt$ can be computed explicitly for generic $x$ and $\\alpha$?\n\nIf not then perhaps a single function $s$ which is a \"reasonable\" approximation of $step$ for which the above integral can be computed for a generic $x$?",
+  "lean": "theorem main :\n    (∀ t : ℝ, t ≠ 0 →\n      Filter.Tendsto (fun α : ℝ => s α t)\n        (nhdsWithin 0 (Set.Ioi 0))\n        (nhds (if 0 < t then (1 : ℝ) else 0))) ∧\n    (∀ (x : ℝ) {α : ℝ}, 0 < α →\n      (∫ t : ℝ, s α (t - x) * Real.exp (-(t ^ 2) / 2))\n        = Real.sqrt (2 * Real.pi) *\n          Φ (-x / Real.sqrt (α ^ 2 + 1)))",
+  "solution": {
+    "problem_id": "mo-228881",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215957",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:55.676258+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:19Z"
+}

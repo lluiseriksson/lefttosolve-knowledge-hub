@@ -1,0 +1,37 @@
+{
+  "id": "mo-463260",
+  "title": "Does the forgetful functor from Lie algebroids to vector bundles have a right adjoint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463260",
+  "module": "OMAStatements.S_mo_463260",
+  "file": "statements/mo-463260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{S}$ be an appropriate category of smooth spaces, and let $\\mathrm{Vect} \\colon \\mathcal{S}^\\mathrm{op} \\to \\mathsf{Cat}$ be the functor sending a space to the category of vector bundles over it, with action on vector bundles via pullback.\n\nSimilarly, let $\\mathrm{LieAlg} \\colon \\mathcal{S}^\\mathrm{op} \\to \\mathsf{Cat}$ be the functor sending a space to the category of Lie algebroids over it.\n\nWe can take the category of Grothendieck lenses for each of these functors, and there is a forgetful functor $\\mathsf{Lens}(\\mathrm{LieAlg}) \\to \\mathsf{Lens}(\\mathrm{Vect})$. Does this functor have a right adjoint? This would be something like the \"cofree\" Lie algebroid on a vector bundle.\n\nSo, specifically, for a vector bundle $E \\choose B$, for any \"dynamical system\" on $E \\choose B$, i.e. a choice of $TX \\choose X$ with a lens to $E \\choose B$, there would be a unique map of Lie algebroids $TX \\choose X$ to the cofree Lie algebroid on $E \\choose B$. So the cofree Lie algebroid is something like the \"universal dynamical system on interface $E \\choose B$\" -- it can simulate any other dynamical system if you start it in the right state.\n\nThe intuition for why this might be the …",
+  "lean": "theorem main : ∀ {C : Type u} {D : Type v} [Category.{h} C] [Category.{k} D]\n    (forget : C ⥤ D) (fibers : D ⥤ RealFibers) (T : ConstantBundles forget fibers)\n    (_ : ComorphismGerms.{u,v,h,k,p} T) (right : D ⥤ C),\n    ¬ Nonempty (forget ⊣ right)",
+  "solution": {
+    "problem_id": "mo-463260",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214439",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.520688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:23Z"
+}

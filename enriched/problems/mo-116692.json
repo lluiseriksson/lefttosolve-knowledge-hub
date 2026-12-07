@@ -1,0 +1,36 @@
+{
+  "id": "mo-116692",
+  "title": "Orthogonality (wrt. Ext, Tor) in commutative noetherian rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/116692",
+  "module": "OMAStatements.S_mo_116692",
+  "file": "statements/mo-116692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nit is a folklore, that:\n\nlet $p$, $q$ be two primes of a commutative Gorenstein ring $R$.\n$$\n\\operatorname{Tor}^k(E(R/p), E(R/q)) \\neq 0 \\iff p = q\\mbox{ and }k = \\operatorname{height} p.\n$$\nwhere $E(R/p)$ is an injective hull of the cyclic module $R/p$ and $\\operatorname{Tor}^k(-,-)$ means $k$-th Tor (derived functor to tensor product).\n\nMy question is: are there some other modules satisfying this orthogonality? (over some commutative noetherian rings)\n\nSo what I'm looking for:\n\nfor any $p \\in \\operatorname{Spec}(R)$ a module $M(p)$ such that $\\operatorname{Ext}^k$ or $\\operatorname{Tor}^k$ of $M(p)$ and $M(q)$ is not zero iff $p=q$ and $k = \\operatorname{height} p$. (so the same as for $M(p) = E(R/p)$ and Tor in the Gorenstein case above)\n\nThank you,",
+  "lean": "theorem main :\n    IsNoetherianRing R ∧\n    (∃ p q : PrimeSpectrum R, p ≠ q) ∧\n    ∃ M : PrimeSpectrum R → ModuleCat R,\n      (∃ p, ¬ Injective (M p)) ∧\n      ∀ (p q : PrimeSpectrum R) (k : ℕ),\n        Nontrivial (Ext (M p) (M q) k) ↔\n          p = q ∧ (k : ℕ∞) = p.asIdeal.height",
+  "solution": {
+    "problem_id": "mo-116692",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214358",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:38.609193+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:28Z"
+}

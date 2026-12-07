@@ -1,0 +1,37 @@
+{
+  "id": "mo-313558",
+  "title": "Minimal number of colours in distinguishing colouring of biconnected graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313558",
+  "module": "OMAStatements.S_mo_313558",
+  "file": "statements/mo-313558.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313558.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A colouring of edges of a graph is distingushing if no non-identity automorphism of the graph preserves this colouring. \n\n Problem. Is it true that each biconnected graph possesses a distinguishing colouring using $1+\\lceil\\Delta^{1/\\delta}\\rceil$ colours? \n\nHere $\\Delta$ and $\\delta$ stand for the largest and smallest degree of a vertex of the graph. The colouring needs not be proper, i.e., adjacent edges can be coloured by the same colour. \n\nA graph is biconnected if it remains connected after removing any vertex and its incident edges.\n\n(The problem is posed 07.04.2018 by Imrich, Kalinowski and Pilsniak on page 21 of Volume 1 of the Lviv Scottish Book).\n\nPrize for solution: Strudel i kawa przed seminarium w Katedrze matematyki dyskretnej AGH, na ktorym autor przedstawi rozwiazanie.",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      IsBiconnected G →\n        ∃ c : Sym2 V → Fin (1 + ⌈(G.maxDegree : ℝ) ^ ((1 : ℝ) / G.minDegree)⌉₊),\n          IsDistinguishing G c",
+  "solution": {
+    "problem_id": "mo-313558",
+    "handle": "Lavi246",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43955#proofs/mo-313558.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T14:42:34.809412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:08Z"
+}

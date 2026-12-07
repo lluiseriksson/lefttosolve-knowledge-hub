@@ -1,0 +1,37 @@
+{
+  "id": "mo-238152",
+  "title": "A question about the definition of complete dg Lie algebras in a paper of Lazarev and Markl",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238152",
+  "module": "OMAStatements.S_mo_238152",
+  "file": "statements/mo-238152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In their paper Disconnected Rational Homotopy Theory, Lazarev and Markl give the following definition (page 23):\n\n Definition: A complete differential graded Lie algebra is an inverse limit of finite-dimensional, nilpotent differential graded Lie algebras (dgla).\n\nThe limit here is taken in the category of dglas, which is complete (and cocomplete). However, a couple of lines later, they show that complete dglas are pronilpotent assuming, apparently without loss of generality, that any complete dgla is a sequential limit of finite-dimensional nilpotent dglas, which I strongly believe is a more stringent condition that being an arbitrary limit. So what am I missing? Is the definition incorrect as stated (in the sense that we allow only some special kinds of limits), is the proof that complete dglas are pronilpotent wrong, or is there some implication or equivalence between various kinds of limits in the category of dglas that I don't know about?\n\nIn particular, I am interested to the model structure that they put on the category of complete dglas a bit later in the paper (page 36). We need the category to be complete and cocomplete, and if we can take arbitrary limits then …",
+  "lean": "theorem main :\n    (∀ s : Finset (ℕ → ℚ), FiniteDimensional ℚ (s → ℚ)) ∧\n    (∀ x : (s : Finset (ℕ → ℚ)) → s → ℚ,\n      (∀ (s t : Finset (ℕ → ℚ)) (h : s ⊆ t) (i : s),\n        x t ⟨i, h i.property⟩ = x s i) →\n      ∃! y : (ℕ → ℚ) → ℚ, ∀ (s : Finset (ℕ → ℚ)) (i : s), y i = x s i) ∧\n    (∀ (V : ℕ → Type) [∀ n, AddCommGroup (V n)] [∀ n, Module ℚ (V n)]\n      [∀ n, FiniteDimensional ℚ (V n)],\n      ¬ ∃ e : ((ℕ → ℚ) → ℚ) → ((n : ℕ) → V n), Function.Injective e)",
+  "solution": {
+    "problem_id": "mo-238152",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220657",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:45:27.129058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:57:10Z"
+}
