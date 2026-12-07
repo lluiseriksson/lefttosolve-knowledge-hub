@@ -1,0 +1,36 @@
+{
+  "id": "mo-101797",
+  "title": "Direct Image of Symmetric Differentials for Cyclic Covers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/101797",
+  "module": "OMAStatements.S_mo_101797",
+  "file": "statements/mo-101797.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101797.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a cyclic cover of smooth complex surfaces. I'm wondering if there is a nice description, in terms of known bundles on the base, for the pushforward of the bundle of symmetric differentials on the cover.\n\nI mainly care about the simplest possible circumstance, a double cover. So let $Y$ be a smooth complex surface with a smooth divisor $D$ and line bundle $\\mathcal{L}$ such that $D \\in |2\\mathcal{L}|$. Let $X$ be the double cover of $Y$ branched over $D$, with finite morphism $\\pi: X \\rightarrow Y$.\n\nEsnault and Viehweg show that $\\pi_* \\Omega_X = \\Omega_Y \\oplus (\\Omega_Y(log D)\\otimes \\mathcal{L}^{-1})$. I'm wondering if we can find a nice description of $\\pi_* S^m \\Omega_X$?\n\nLet $R \\subset X$ be the ramification curve. We know that\n\\begin{equation*}\n\\pi_*S^m \\Omega_X \\hookrightarrow \\pi_* S^m \\Omega_X(log R) = S^m \\Omega_Y(log D) \\otimes (\\mathcal{O}_Y \\oplus \\mathcal{L}^{-1}).\n\\end{equation*}\nWe need to find which local sections are actually contained in $\\pi_* S^m\\Omega_X$.\n\nEven for $m = 2$ it seems that difficulties start to arise because $\\pi_* S^2 \\Omega_X \\cap S^2 \\Omega_Y(log D) \\not= S^2 \\Omega_Y$ because it contains elements like $b (db/b)^2$, where …",
+  "lean": "theorem main : ∀ (A B : Type) [CommRing A] [CommRing B] [Algebra A B]\n    (b : A) (t : B) (e : (A × A) ≃ B),\n    (∀ p : A × A, e p = algebraMap A B p.1 + t * algebraMap A B p.2) →\n    t ^ 2 = algebraMap A B b →\n    ∀ (m : ℕ) (c : Fin (m + 1) → A × A),\n      (∃ a : Fin (m + 1) → B, ∀ i : Fin (m+1), t ^ (i : ℕ) * a i = e (c i)) ↔\n      (∀ i : Fin (m+1), b ^ (((i : ℕ) + 1) / 2) ∣ (c i).1 ∧ b ^ ((i : ℕ) / 2) ∣ (c i).2)",
+  "solution": {
+    "problem_id": "mo-101797",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205532",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:54:59.994658+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:34Z"
+}

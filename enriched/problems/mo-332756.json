@@ -1,0 +1,36 @@
+{
+  "id": "mo-332756",
+  "title": "For a martingale $f_0,f_1,\\ldots $ how can we bound $P(\\frac{1}{n} \\|f_n\\| \\le 1$ for all $ n \\ge N)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332756",
+  "module": "OMAStatements.S_mo_332756",
+  "file": "statements/mo-332756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f_0,f_1, \\ldots$ is a martingale (or i.i.d sequence) in $\\mathbb R^d$ with $f_0=0$ and all $\\|f_n - f_{n-1}\\| \\le L$ say. There are many concentration results for the initial segment of the martingale. For example Theorem 3.5 of this paper of Pinelis leads to the following variant of the Azuma-Hoeffding inequality.\n\n$$P(\\|f_n\\| \\ge \\varepsilon \\text{ for some }n\\le N) \\le \\exp\\left (-\\frac{\\varepsilon^2}{2NL^2} \\right).\\tag 1$$\n\nIn the paper such results are called tail inequalities for martingales. What I'm interested in could also be called a tail inequality, except I am interested in is the behaviour after $N$ rather than before. Of course there's no reason to believe since $f_1,f_2,\\ldots$ should remain bounded, but if we instead focus on the normalised values $\\frac{f_n}{n}$ we can get some bounds. For example taking $\\epsilon = N$ the Pinelis theorem implies\n\n$$P\\bigg (\\frac{1}{N}\\|f_N\\| \\ge 1\\bigg) \\le \\exp\\left (-\\frac{N}{2L^2} \\right).$$\n\nThe crudest thing we can do is take a union bound to get\n\n$$P\\bigg (\\frac{1}{n}\\|f_n\\| \\ge 1\\text{ for some }n\\ge N\\bigg) \\le \\sum_{n=N}^\\infty\\exp\\left (-\\frac{n}{2L^2} \\right).$$\n\nand hence\n\n$$P\\bigg (\\frac{1}{n}\\|f_n\\| \\le …",
+  "lean": "theorem main :\n    ∀ (Ω H : Type) [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (ℱ : Filtration ℕ mΩ) (f : ℕ → Ω → H) (L : ℝ),\n      0 < L →\n      Martingale f ℱ μ →\n      (∀ᵐ ω ∂μ, f 0 ω = 0) →\n      (∀ n : ℕ, ∀ᵐ ω ∂μ, ‖f (n + 1) ω - f n ω‖ ≤ L) →\n      ∀ (N : ℕ) (ε : ℝ), 1 ≤ N → 0 < ε →\n        (μ {ω | ∃ n ≥ N, ε ≤ ‖f n ω‖ / (n : ℝ)} ≤\n          ENNReal.ofReal (2 * Real.exp (-(N : ℝ) * ε ^ 2 / (2 * L ^ 2)))) ∧\n        (ENNReal.ofReal (1 - 2 * Real.exp (-(N : ℝ) * ε ^ 2 / (2 * L ^ 2))) ≤\n          μ {ω | ∀ n ≥ N, ‖f n ω‖ / (n : ℝ) < ε}) ∧\n        (ENNReal.ofReal (1 - 2 * Real.exp (-(N : ℝ) / (2 * L ^ 2))) ≤\n          μ {ω | ∀ n ≥ N, ‖f n ω‖ / (n : ℝ) ≤ 1}) ∧\n        (μ {ω | ∃ n ≤ N, ε ≤ ‖f n ω‖} ≤\n          ENNReal.ofReal (2 * Real.exp (-ε ^ 2 / (2 * (N : ℝ) * L ^ 2))))",
+  "solution": {
+    "problem_id": "mo-332756",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134283",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T15:16:50.997976+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:17Z"
+}

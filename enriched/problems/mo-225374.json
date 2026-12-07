@@ -1,0 +1,37 @@
+{
+  "id": "mo-225374",
+  "title": "Which nice subcategories of $\\mathsf{Top}$ are locally cartesian closed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/225374",
+  "module": "OMAStatements.S_mo_225374",
+  "file": "statements/mo-225374.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225374.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a class $\\mathcal{J}$ of topological spaces, let $\\mathsf{Top}_\\mathcal{J}$ denote the category of $\\mathcal{J}$-generated spaces, i.e. those spaces $X$ such that $U\\subseteq X$ is open iff $f^{-1}(U)$ is open for every continuous $f: J \\to X$ for $J \\in \\mathcal{J}$. Then $\\mathsf{Top}_\\mathcal{J}$ is a coreflective subcategory of $\\mathsf{Top}$.\n\nThen Dugger Prop 1.15, referring to Vogt, section 3, asserts that if every $J \\in \\mathcal{J}$ is exponentiable in $\\mathsf{Top}$ (in particular, if every such $J$ is locally compact Hausdorff), and if $\\mathcal{J}\\times \\mathcal{J}$ maps to $\\mathsf{Top}_\\mathcal{J}$ under binary product in $\\mathsf{Top}$, then $\\mathsf{Top}_\\mathcal{J}$ is cartesian closed.\n\nIn particular, if $\\mathcal{J}$ is compact Hausdorff spaces, we see that the $k$-spaces are cartesian closed. If $\\mathcal{J}$ is the singleton consisting of the one-point compactification of the natural numbers, we see that the sequential spaces are cartesian closed. If $\\mathcal{J}$ is the set of simplices, we see that the $\\Delta$-generated spaces are cartesian closed.\n\nMy question is: under what conditions is $\\mathsf{Top}_\\mathcal{J}$ locally cartesian closed? In …",
+  "lean": "theorem main :\n    (∀ {ι : Type*} (G : ι → Type) [∀ i, TopologicalSpace (G i)],\n      LocallyCartesianClosed G ↔ ∀ i, DiscreteTopology (G i)) ∧\n    (¬ LocallyCartesianClosed CompactHausdorffGenerator) ∧\n    (¬ LocallyCartesianClosed SequenceGenerator) ∧\n    (¬ LocallyCartesianClosed SimplexGenerator) ∧\n    (¬ SliceClosed CountableGenerator Point) ∧\n    (∀ K : TopCat.{0} → Prop, K DiscreteTwo → K IndiscreteTwo →\n      ¬ FullLocallyCartesianClosed K)",
+  "solution": {
+    "problem_id": "mo-225374",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213364",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:13.470474+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:22Z"
+}

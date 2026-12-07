@@ -1,0 +1,37 @@
+{
+  "id": "mo-324135",
+  "title": "Pairs of J-holomorphic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324135",
+  "module": "OMAStatements.S_mo_324135",
+  "file": "statements/mo-324135.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M, \\omega)$ be a symplectic 4-manifold and let $A$ and $B$ be symplectic submanifolds on M such that $A \\cap B = p \\in M$.Under what conditions can I find a $\\omega$-compatible almost complex structure $J$ such that both $A$ and $B$ are J-holomorphic. \n\nI understand that one would require certain necessary conditions like $[A] \\cdot [B] = 1$ (In order to satisfy positivity on intersections in dimension 4) but is this condition sufficient?",
+  "lean": "theorem main :\n  omega a f = 1 ∧ omega b g = 1 ∧\n  (∀ x, A x → B x → x = 0) ∧\n  (∀ x : V, ∃ s t u v : ℝ, x = s • a + t • f + u • b + v • g) ∧\n  volume a f b g > 0 ∧\n  ¬ ∃ J : V →ₗ[ℝ] V, Compatible J ∧\n    (∀ x, A x → A (J x)) ∧ (∀ x, B x → B (J x))",
+  "solution": {
+    "problem_id": "mo-324135",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205627",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:54:51.913868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:43Z"
+}

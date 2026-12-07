@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a381810",
+  "title": "A381810: Array read by downward antidiagonals: A(n,k) is a generalization of odd columns of A125790 defined in Comments for n > 0, k >= 0.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A381810",
+  "module": "OMAStatements.S_oeis_a381810",
+  "file": "statements/oeis-a381810.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a381810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is generalization in the sense that first column of A125790 is A000123(2^(n-1)) while in this square array column zero is conjecturally A000123(n). · Conjecture: sequence A(n,k) for fixed n is a polynomial of degree A070939(n). · Conjectured formulas: A(n,0) = A000123(n) for n > 0. A(n,k) = Sum{j=0..k} A000123(A062383(n)*j+n)*A106400(k-j) for n > 0, k >= 0. If we change vi = A125790(i,2*k+1) to vi = A125790(i,2*k) to get similar generalization of even columns, then for resulting array B(n,k) we have B(n,k) = Sum{j=0..k} A000123(A062383(n)*j+A053645(n))*A106400(k-j) for n > 0, k >= 0. 2*(k+1) divides A(n,k) for n > 0 if (k+1) is a term of A236206. G.f. for n-th row is f(A070939(n)+1,n) for n > 0 where f(n,k) = (Sum{(c0 + c1 + ... + c{n-1}) == 2*k (mod 2^n), 0 <= ci < 2^n, 2^i divides ci} x^((c0 + c1 + ... + c{n-1} - 2*k)/2^n))/(1-x)^n for n > 0, k >= 0. Similarly, g.f. for n-th row o",
+  "lean": "theorem main :\n    (∀ n : ℕ, 0<n → ∃ p : ℚ[X], p.natDegree=n.log2+1 ∧ ∀ k : ℕ,p.eval (k:ℚ)=array n k) ∧\n    (∀ n : ℕ, 0<n → array n 0=binary n) ∧\n    (∀ n k : ℕ, 0<n → array n k=\n      ∑ j∈range (k+1),thue j*binary (2^(n.log2+1)*(k-j)+n)) ∧\n    (∀ n k : ℕ, 0<n → evenArray n k=\n      ∑ j∈range (k+1),thue j*binary (2^(n.log2+1)*(k-j)+(n-2^n.log2))) ∧\n    (Nat.Coprime 11 105 ∧ array 1024 10=520779056150578674558382 ∧\n      ¬∃ z : ℤ, array 1024 10=22*(z:ℚ)) ∧\n    (∀ n : ℕ, 0<n →\n      mk (array n)*(1-X)^(n.log2+2)=sect (2^(n.log2+2)) (2*n) (box (n.log2+1) (n.log2+1)) ∧\n      mk (evenArray n)*(1-X)^(n.log2+2)=sect (2^(n.log2+2)) (2*(n-2^n.log2)) (box (n.log2+1) (n.log2+1))) ∧\n    (∀ n k : ℕ, 0<n →\n      coeff k (mk (array n)*(1-X)^(n.log2+2))=\n        if k<n.log2+1 then ∑ j∈range (k+1),((n.log2+2).choose j:ℚ)*array n (k-j)*(-1)^j else 0) ∧\n    (∀ n : ℕ, congr4 (diagonal (4*n+1)) 2 ∧\n      (morseBit n=1 → congr4 (diagonal (4*n)) 2 ∧ congr4 (diagonal (4*n+2)) 2))",
+  "solution": {
+    "problem_id": "oeis-a381810",
+    "handle": "NOELOO6",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100079",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T01:42:18.772324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:52Z"
+}

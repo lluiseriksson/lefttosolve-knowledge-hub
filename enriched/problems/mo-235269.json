@@ -1,0 +1,37 @@
+{
+  "id": "mo-235269",
+  "title": "Sturmian subword whose reverse is not a subword",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/235269",
+  "module": "OMAStatements.S_mo_235269",
+  "file": "statements/mo-235269.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let ${\\cal L}_n$ be the set of all subwords of length $n$ of a biinfinite Sturmian sequence, induced by a rotation coding with irrational angle $\\theta$.\n\nTake a word $w \\in {\\cal L}_{2^n}$ and write it as the concatenation of its two halves: $w=w_1w_2$.\nSay that $w$ is bad if $w_1 \\neq w_2$ and $w_2w_1 \\in {\\cal L}_{2^n}$. \n\nFor example there is always a bad word for $n=1$: the word $ab$, because $ab, ba \\in {\\cal L}_2$.\n\nI want to know whether there is a value of $\\theta$ for which there is no bad word for $n \\geq 2$. \n\nFor example, using a computer, I find:\n\n• for a small $\\theta \\approx 0.015$ there are some bad words for $n=2$, such as $abbb$;\n\n• for the \"golden\" case $\\theta=1/\\phi^2 \\approx 0.381966$, I found the first bad word for $n=3$, namely $abbabbab$;\n\n• for $\\theta=\\sqrt{2}-1 \\approx 0.4142136$, the first bad word occurs for $n=7$;\n\n• for $\\theta \\approx 0.4548312$, I didn't find any bad word until $n=10$.\n\nThe smallest $n\\geq 2$ for which there is a bad word seems to increase when $\\theta$ increases from $0$ to $1/2$. \n\nI have no reason to expect that there is no bad word for some value of $\\theta$, but I ask this question because a positive answer would help me to …",
+  "lean": "theorem main : ∃ θ : ℝ, Irrational θ ∧ 0 < θ ∧ θ < 1 ∧\n    ∀ n : ℕ, 2 ≤ n → ¬ HasBadWord θ n",
+  "solution": {
+    "problem_id": "mo-235269",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166527",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:54:53.501814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:38Z"
+}

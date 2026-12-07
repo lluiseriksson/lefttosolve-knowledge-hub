@@ -1,0 +1,36 @@
+{
+  "id": "mo-434087",
+  "title": "How large is the set of unimodular lattices whose sucesssive minima cannot be attained by a basis of lattice?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/434087",
+  "module": "OMAStatements.S_mo_434087",
+  "file": "statements/mo-434087.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434087.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that the $i$-th successive minimum of $L\\in \\mathcal L$ (space of full rank lattices in $\\mathbb R^d$), denoted $\\lambda_i(L)$ is the infimum of the radii of the balls containing $i$-linearly independent vectors in $L$. All norms are Euclidean 2-norm.\n\nLet $\\Lambda$ be a unimodular lattice in $\\mathbb R^d$. For $d\\le 4$, it is possible to construct a basis $\\{v_1,\\dots, v_d\\}$ of $\\Lambda$ such that $\\lambda_i(\\Lambda)=\\|v_i\\|$ for any $i$.\n\nIf $d>4$, then the example $\\frac{1}{2^{1/d}}L_0$, where $L_0:=Span_{\\mathbb Z} \\{e_1,\\dots, e_{d-1},\\frac{1}{2}(e_1+\\cdots+e_d) \\}$ shows it may be impossible to find such a basis. The coefficients $\\frac{1}{2^{1/d}}$ is used to scale $L_0$ to a unimodular lattice.\n\nIt seems to me that such examples are really rare, but how rare?\n\nConsider the set $S$ of unimodular lattices whose sucesssive minima cannot be attained by a basis of lattice. Recall the space of unimodular lattices are be identified with the homogeneous space $SL(d,\\mathbb R)/SL(d,\\mathbb Z)$. Can we see that $S$ is contained in (countable union) of submanifold/subvariety of dimension strictly lower than the full dimension? Or show it has Haar measure zero?\n\nIf it does not …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 5 ≤ d →\n      (interior (nonBasisMinimaSet d)).Nonempty ∧\n        ∀ [MeasurableSpace (Matrix.SpecialLinearGroup (Fin d) ℝ)]\n          (μ : MeasureTheory.Measure (Matrix.SpecialLinearGroup (Fin d) ℝ))\n          [μ.IsHaarMeasure],\n          0 < μ (nonBasisMinimaSet d)",
+  "solution": {
+    "problem_id": "mo-434087",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142195",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T15:16:51.13374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:21Z"
+}

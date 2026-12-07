@@ -1,0 +1,37 @@
+{
+  "id": "mo-296236",
+  "title": "Determining whether a morphism is the induced morphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296236",
+  "module": "OMAStatements.S_mo_296236",
+  "file": "statements/mo-296236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F\\colon \\mathcal A \\to \\mathcal B$ be a left exact functor between Grothendieck abelian categories. Given a morphism $f\\colon A\\to B$ in $\\mathcal A$ and a morphism $g\\colon RF(A)\\to RF(B)$ in the derived category of $\\mathcal B$, is there a “standard” technique to determine whether $g=RF(f)$? Take “standard” to mean what you will.",
+  "lean": "theorem main : ∀ {C : Type u₁} [Category.{v₁} C] [Abelian C] [EnoughInjectives C]\n    {D : Type u₂} [Category.{v₂} D] [Abelian D] [EnoughInjectives D] [HasDerivedCategory.{w} D]\n    (F : C ⥤ D) [F.Additive] {X Y : C} (f : X ⟶ Y)\n    (I : InjectiveResolution X) (J : InjectiveResolution Y)\n    (φ : I.cocomplex ⟶ J.cocomplex),\n    I.ι.f 0 ≫ φ.f 0 = f ≫ J.ι.f 0 →\n    ∃ (T : CochainComplex D ℤ) (_ : T.IsStrictlyGE 0) (_ : ∀ n, Injective (T.X n))\n      (j : imageComplex F J ⟶ T), QuasiIso j ∧\n      ∀ g : (derivedOnObjects F).obj X ⟶ (derivedOnObjects F).obj Y,\n        let transported := (comparison F I).inv ≫ g ≫ (comparison F J).hom ≫\n          (localizeComplex D).map j\n        (∃ ψ : imageComplex F I ⟶ T, transported = (localizeComplex D).map ψ) ∧\n        ∀ ψ : imageComplex F I ⟶ T, transported = (localizeComplex D).map ψ →\n          (g = (derivedOnObjects F).map f ↔ Nonempty (Homotopy ψ (imageMap F φ ≫ j)))",
+  "solution": {
+    "problem_id": "mo-296236",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213434",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:09.755178+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:33Z"
+}

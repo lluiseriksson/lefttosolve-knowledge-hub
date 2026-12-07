@@ -1,0 +1,36 @@
+{
+  "id": "mo-417879",
+  "title": "Convolution of continuous compactly supported functions on étale groupoid is continuous",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/417879",
+  "module": "OMAStatements.S_mo_417879",
+  "file": "statements/mo-417879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an étale Hausdorff groupoid, i.e. a topological groupoid $G$ such that the source and range maps $s,r: G \\to G$ are local homeomorphisms.\n\nConsider the complex vector space $C_c(G)$ of compactly supported continuous functions $G \\to \\mathbb{C}$.\n\nGiven $f,g\\in C_c(G)$, we define their convolution by\n$$(f\\star g)(\\gamma):= \\sum_{\\alpha \\beta = \\gamma} f(\\alpha)g(\\beta).$$\n\nI see that this is well-defined because there are only finitely many composable $(\\alpha, \\beta)$ with $f(\\alpha)g(\\beta)\\ne 0$ due to the source and range maps being local homeomorphisms.\n\nI also see that $\\operatorname{supp}(f\\star g)$ is a compact subset, as it is contained in the compact subset $\\operatorname{supp}(f)\\operatorname{supp}(g)$. However, why is $f\\star g: G \\to \\mathbb{C}$ a continuous map?",
+  "lean": "theorem main : ∀ (O : Type u) [Groupoid.{v} O] [TopologicalSpace O]\n    [TopologicalSpace (Arrow O)] [T2Space (Arrow O)],\n    IsLocalHomeomorph (source : Arrow O → O) →\n    IsLocalHomeomorph (target : Arrow O → O) →\n    Continuous (unit : O → Arrow O) →\n    Continuous (inverse : Arrow O → Arrow O) →\n    Continuous (multiply : Composable O → Arrow O) →\n    ∀ (f g : Arrow O → ℂ), Continuous f → Continuous g →\n      HasCompactSupport f → HasCompactSupport g → Continuous (convolution f g)",
+  "solution": {
+    "problem_id": "mo-417879",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134448",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:16:53.536506+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:19Z"
+}

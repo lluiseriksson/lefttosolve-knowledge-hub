@@ -1,0 +1,37 @@
+{
+  "id": "mo-372100",
+  "title": "Products of cones and cones of joins",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372100",
+  "module": "OMAStatements.S_mo_372100",
+  "file": "statements/mo-372100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The join of $A$ and $B$ is the pushout of the diagram\n$$\nCA \\times B \\gets A\\times B \\to A\\times CB,\n$$\nwhich can be formulated in either the pointed or unpointed topological\ncategory. This pushout is naturally a subspace of $CA\\times CB$.\n\nIn the unpointed context, there is a homeomorphism $C(A * B) \\cong CA \\times CB$\nextending the inclusion of the join into the product.\n\nI have also seen it asserted in the pointed\ncontext, with less convincing arguments.\nIn the pointed context, the case in which one\nof the spaces is the one-point space $P$ seems to raise problems:\nsince $CP = P$ and $A*P = CA$,\n$$\nC(A * P) = C(CA) \n\\qquad \n\\mbox{while} \n\\qquad\nCA \\times CP \\cong CA.\n$$\nSo I am reluctantly inclined to believe that the pointed version is false.\n\nQuestion:\nIs there a statement about pointed cones, products and joins that\ndoes roughly the same job as the unpointed\nhomeomorphism $C(A* B) \\cong CA\\times CB$?\n\nEDIT: Perhaps a solution is to restrict to CW complexes (or cell complexes), and prove that the cone and the reduced cone of such a space are homeomorphic, except for the one-point space (it's true for spheres, and probably induction will work).",
+  "lean": "theorem main :\n    (∀ {A B : Type} [TopologicalSpace A] [TopologicalSpace B]\n      [CompactSpace A] [CompactSpace B] [T2Space A] [T2Space B]\n      (a : A) (b : B), ReducedConeJoin a b) ∧\n    (∀ {A : Type} [TopologicalSpace A] (a : A), SingletonCartesianJoin a) ∧\n    ¬ Nonempty (Cone (conePt (0 : Fin 3)) ≃ₜ Cone (0 : Fin 3)) ∧\n    ¬ Nonempty (Cone (conePt (0 : Fin 3)) ≃ₜ (Cone (0 : Fin 3) × Cone ())) ∧\n    ¬ Nonempty (OrdinaryCone (Fin 3) ≃ₜ Cone (0 : Fin 3))",
+  "solution": {
+    "problem_id": "mo-372100",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213442",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:13.010442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:27Z"
+}

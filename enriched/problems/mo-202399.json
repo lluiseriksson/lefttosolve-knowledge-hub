@@ -1,0 +1,36 @@
+{
+  "id": "mo-202399",
+  "title": "Meromorphic extensions of $\\zeta-$functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/202399",
+  "module": "OMAStatements.S_mo_202399",
+  "file": "statements/mo-202399.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202399.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a series $\\zeta_x(s)=\\sum_{n\\geq1}x(n)n^{-s},$ where $x=\\{x(n)\\}_{n\\geq1}$ is a bounded sequence.\n\nClearly, $\\zeta_x$ is analytic function for $\\Re(s)>1.$\n\nQuestion: is there a constructive criterion for $\\zeta_x$ to be meromorphic?",
+  "lean": "theorem main :\n    ∀ x : ℕ → ℂ, (∃ M : ℝ, ∀ n ≠ 0, ‖x n‖ ≤ M) →\n      ((∃ F : ℂ → ℂ, Meromorphic F ∧ EqOn F (LSeries x) halfPlane) ↔\n        ∀ r : ℝ≥0, 0 < r → ∃ d : ℂ → ℤ, d.HasFiniteSupport ∧\n          (∀ a, 0 ≤ d a) ∧ d centre = 0 ∧\n          ∃ C : ℝ, ∀ n, ‖productCoefficient x d n‖ * (r : ℝ) ^ n ≤ C)",
+  "solution": {
+    "problem_id": "mo-202399",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213361",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:10.775381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:29Z"
+}

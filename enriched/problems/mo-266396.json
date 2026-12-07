@@ -1,0 +1,36 @@
+{
+  "id": "mo-266396",
+  "title": "Extension of Gordon's comparison inequality to subgaussian processes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266396",
+  "module": "OMAStatements.S_mo_266396",
+  "file": "statements/mo-266396.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "\"Theorem A\" in this paper by Y. Gordon: \nhttp://www.math.uiuc.edu/~mjunge/Comps/Gordonm.pdf\nis a comparison inequality for Gaussian processes: \n\nIs there an analogue of this result for subgaussian processes? By \"analogous\" I mean to have the process $X_{ij}$ subgaussian with bounded subgaussian norm, and the same conclusion up to constant factors.\n\nThat is, something that would recover Talagrand's comparison inequality for $n=1$ (Corollary 8.5.3 in http://www-personal.umich.edu/~romanv/teaching/2015-16/626/HDP-book.pdf).",
+  "lean": "theorem main : ∀ flip : Bool,\n    (∀ w : Array₂, let p := fun x => project w (process flip x)\n      (∫ x, p x ∂cube signLaw) = 0 ∧\n      HasSubgaussianMGF p (Var[p; cube signLaw]).toNNReal (cube signLaw) ∧\n      HasLaw p (gaussianReal 0 (Var[p; cube signLaw]).toNNReal) (cube (gaussianReal 0 1))) ∧\n    (∫ x, minmax (process flip x) ∂cube signLaw) = (if flip then -1 else 1) ∧\n    (∫ x, minmax (process flip x) ∂cube (gaussianReal 0 1)) = 0 ∧\n    (∀ w : Array₂, let p := fun t => project w (intervalProcess t)\n      (∫ t, p t ∂signLaw) = 0 ∧\n      HasSubgaussianMGF p (Var[p; signLaw]).toNNReal signLaw ∧\n      HasLaw p (gaussianReal 0 (Var[p; signLaw]).toNNReal) (gaussianReal 0 1)) ∧\n    (∀ C c : ℝ, 0 < C → 0 < c → ∃ l u : ℝ, l < 1 ∧ 1 < u ∧\n      C * (gaussianReal 0 1).real (rowEvent (thresholds (c * l) (c * u))) <\n        signLaw.real (rowEvent (thresholds l u)))",
+  "solution": {
+    "problem_id": "mo-266396",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213437",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:13.048424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:25Z"
+}

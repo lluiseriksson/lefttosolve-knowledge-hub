@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 408,
-  "last_cycle_utc": "2026-12-07T15:09:44Z",
-  "last_total_solved": 49225,
+  "cycles_run": 409,
+  "last_cycle_utc": "2026-12-07T15:21:26Z",
+  "last_total_solved": 49237,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16400,
+    "pending": 16404,
     "misstated": 1927,
-    "known": 8396,
+    "known": 8397,
     "warmup": 82,
-    "step": 19327
+    "step": 19334
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -12881,6 +12881,7 @@
     "Erdos704.erdos_704.parts.ii.R1.H2.R1.H1",
     "Erdos704.erdos_704.parts.ii.R1.H2.R2.H1",
     "Erdos704.erdos_704.variants.cube_colouring",
+    "Erdos704.erdos_704.variants.davies_lower",
     "Erdos704.erdos_704.variants.davies_lower.R1.H1",
     "Erdos704.erdos_704.variants.davies_lower.R1.H1.R1.H2",
     "Erdos704.erdos_704.variants.davies_lower.R1.H2",
@@ -15765,6 +15766,7 @@
     "OeisA224.conjecture.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
     "OeisA224.conjecture.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
     "OeisA224.conjecture.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1",
+    "OeisA224.conjecture.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
     "OeisA226163.conjecture",
     "OeisA227923.conjecture_1.R1.H1",
     "OeisA227923.conjecture_2.R1.H1",
@@ -17075,7 +17077,9 @@
     "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1",
     "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H1",
     "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H1.R1.H2",
+    "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H2",
     "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H2.R1.H1",
+    "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H2.R1.H2",
     "WeierstrassCurve.Affine.NumberField.weakBSD.R4.H3.R1.H2.R1.H1",
     "WeierstrassCurve.Affine.NumberField.weakBSD.R4.H3.R2.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H1",
@@ -17086,7 +17090,9 @@
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H2",
+    "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3.R1.H1",
+    "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3.R1.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H3.R1.H3",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H3.R1.H3",
@@ -26428,6 +26434,7 @@
     "mo-332743",
     "mo-33275",
     "mo-332753",
+    "mo-332756",
     "mo-332763",
     "mo-332787",
     "mo-332796",
@@ -29503,6 +29510,7 @@
     "mo-417824",
     "mo-417839",
     "mo-417847",
+    "mo-417879",
     "mo-417881",
     "mo-417927",
     "mo-417930",
@@ -30132,6 +30140,7 @@
     "mo-434018",
     "mo-434028",
     "mo-434049",
+    "mo-434087",
     "mo-434155",
     "mo-434159",
     "mo-434166",
@@ -35874,6 +35883,7 @@
     "oeis-a075375",
     "oeis-a075409.R1.H1",
     "oeis-a075469.R1.H1",
+    "oeis-a075555.R1.H2.R1.H1",
     "oeis-a075568",
     "oeis-a075855",
     "oeis-a075885",
@@ -39680,6 +39690,8 @@
     "oeis-a208141",
     "oeis-a208242.R1.H1",
     "oeis-a208242.R1.H2",
+    "oeis-a208242.R1.H3",
+    "oeis-a208242.R1.H4.R1.H2",
     "oeis-a208243.R1.H1",
     "oeis-a208246.R1.H1",
     "oeis-a208249.R1.H1",
@@ -47245,6 +47257,7 @@
     "oeis-a361036",
     "oeis-a361047",
     "oeis-a361074",
+    "oeis-a361087",
     "oeis-a361129",
     "oeis-a361132",
     "oeis-a361148",
@@ -49446,21 +49459,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 309,
-      "utc": "2026-12-06T11:55:14Z",
-      "total_solved": 43006,
-      "new_absorbed": 34,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 12887,
-        "misstated": 1926,
-        "known": 8139,
-        "warmup": 82,
-        "step": 16879
-      }
-    },
-    {
       "cycle": 310,
       "utc": "2026-12-06T12:06:21Z",
       "total_solved": 43044,
@@ -50943,6 +50941,21 @@
         "known": 8396,
         "warmup": 82,
         "step": 19327
+      }
+    },
+    {
+      "cycle": 409,
+      "utc": "2026-12-07T15:21:26Z",
+      "total_solved": 49237,
+      "new_absorbed": 13,
+      "enriched_now": 28,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16404,
+        "misstated": 1927,
+        "known": 8397,
+        "warmup": 82,
+        "step": 19334
       }
     }
   ]

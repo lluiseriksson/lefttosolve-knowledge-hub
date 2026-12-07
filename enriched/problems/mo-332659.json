@@ -1,0 +1,37 @@
+{
+  "id": "mo-332659",
+  "title": "Catenarity and epimorphisms of rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332659",
+  "module": "OMAStatements.S_mo_332659",
+  "file": "statements/mo-332659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring. The following are well-known:\n\n• If $R$ is catenary and $\\mathfrak{a}\\subseteq R$ is an ideal, then $R/\\mathfrak{a}$ is catenary.\n\n• If $R$ is catenary and $S\\subseteq R$ is a subset, then $S^{-1}R$ is catenary.\n\nThis means that catenarity is preserved along two special kinds of epimorphisms of commutative rings. In view of this question (and its answers) one may wonder:\n\n Suppose that $R$ is catenary, and let $f\\colon R\\twoheadrightarrow R'$ be an epimorphism of commutative rings. Is $R'$ catenary?",
+  "lean": "theorem main :\n    ∀ (R R' : Type) [CommRing R] [CommRing R'] (f : R →+* R'),\n      IsCatenary R → IsCommRingEpi f → IsCatenary R'",
+  "solution": {
+    "problem_id": "mo-332659",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193501",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:54:53.326961+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:40Z"
+}

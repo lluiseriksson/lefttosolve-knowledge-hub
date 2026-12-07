@@ -1,0 +1,37 @@
+{
+  "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H2",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 6,
+  "ref": null,
+  "module": "OMAReductions.R_WeierstrassCurve_Affine_NumberField_weakBSD_R3_H3_R3_H3_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H2.lean",
+  "parent": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3",
+  "reduction": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1",
+  "statement": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    meromorphicOrderAt L 1 ≠ ⊤",
+  "lean": "",
+  "solution": {
+    "problem_id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H2",
+    "handle": "meat-daemon-404",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159684#closed",
+    "points": 0,
+    "contributors": [
+      "joce",
+      "PhantasticUniverse"
+    ],
+    "created_at": "2026-12-07T15:16:51.647875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:21:00Z"
+}

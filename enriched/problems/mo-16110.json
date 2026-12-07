@@ -1,0 +1,36 @@
+{
+  "id": "mo-16110",
+  "title": "What is known about first return times to Markov partitions for Anosov diffeomorphisms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/16110",
+  "module": "OMAStatements.S_mo_16110",
+  "file": "statements/mo-16110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-16110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an Anosov diffeomorphism $T: M \\rightarrow M$ and a corresponding Markov partition $\\mathcal{R}$ of $M$. For $x \\in M$, let $\\mathcal{R}(x)$ denote the element of $\\mathcal{R}$ containing $x$ and let $t_\\infty^{(\\mathcal{R})}(x)$ be the first return to $\\mathcal{R}(x)$, i.e.\n\n$t_\\infty^{(\\mathcal{R})}(x) := \\inf \\{n: \\exists m \\mbox{ s.t. } \\left( 0 < m < n \\land T^mx \\notin \\mathcal{R}(x) \\right) \\land T^nx \\in \\mathcal{R}(x)\\}$.\n\nWhat, if anything, is already known about this quantity? (I am not interested in similar functions [unless perhaps only the first exit requirement is dropped], but only this one; it is of particular interest from the point of view of statistical physics.) Any theorems, references, etc. would be helpful. In particular, I would be interested to know if there are results demonstrating some sort of local product structure w/r/t the expanding and contracting directions of $T$.",
+  "lean": "theorem main :\n    ∀ {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]\n      (T : α → α) (k : ℕ) (C : Fin k → Set α) (cell : α → Fin k)\n      (P : α → Set α),\n    MeasurePreserving T μ μ → (∀ i, MeasurableSet (C i)) →\n    (∀ x, x ∈ C (cell x)) → (∀ x, P x ⊆ C (cell x)) →\n    (∀ x, (∀ i, x ∈ C i → i = cell x) →\n      (∀ j, T x ∈ C j → j = cell (T x)) → MapsTo T (P x) (P (T x))) →\n    let time : α → ℕ∞ := fun x => sInf ((fun n : ℕ => (n : ℕ∞)) ''\n      {n : ℕ | ∃ m : ℕ, 0 < m ∧ m < n ∧ T^[m] x ∉ C (cell x) ∧\n        T^[n] x ∈ C (cell x)})\n    let regular : α → Prop := fun x =>\n      ∀ (n : ℕ) (i : Fin k), T^[n] x ∈ C i → i = cell (T^[n] x)\n    (∀ᵐ x ∂μ, time x < ⊤ ↔ ∃ m : ℕ, 0 < m ∧ T^[m] x ∉ C (cell x)) ∧\n    (∀ x y, regular x → regular y → y ∈ P x → time y = time x)",
+  "solution": {
+    "problem_id": "mo-16110",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205582",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:54:57.647902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:20:36Z"
+}
