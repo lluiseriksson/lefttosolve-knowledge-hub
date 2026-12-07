@@ -1,0 +1,36 @@
+{
+  "id": "mo-412564",
+  "title": "Minimizing quadratic objective under orthogonality constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/412564",
+  "module": "OMAStatements.S_mo_412564",
+  "file": "statements/mo-412564.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following problem is motivated from Generalized Procrustes Analysis. I am wondering if it is possible to obtain a closed form minimizer (which may involve SVD or some other decomposition of a known matrix).\n\nGiven a matrix $\\Omega \\in \\Bbb R^{nd \\times m}$,\n\n$$\\begin{array}{ll} \\underset{R_1, \\dots, R_n \\in \\mathbb{R}^{d \\times d}}{\\text{minimize}} & \\left\\| \\begin{bmatrix} R_1 & R_2 & \\cdots & R_n \\end{bmatrix} \\Omega \\, \\right\\|_{\\text{F}}^2\\\\ \\text{subject to} & R_i^T R_i = I_d, \\quad \\forall i \\in [n]\\end{array}$$\n\nIn words, $R_i$ is a $d \\times d$ real orthogonal matrix for all $i$.\n\nIt seems that a closed form solution may not be possible. I would really appreciate pointers to approximation algorithms with guarantees.\n\nCase of $n=1$. The problem is reduced to\n$$\\begin{array}{ll} \\underset{R_1\\in \\mathbb{R}^{d \\times d}}{\\text{minimize}} & \\left\\| R_1 \\Omega \\, \\right\\|_{\\text{F}}^2\\\\ \\text{subject to} & R_1^T R_1 = I_d\\end{array}$$\n\nIn this case, $\\left\\| R_1 \\Omega \\, \\right\\|_{\\text{F}}^2 = \\text{tr}(R_1\\Omega\\Omega^TR_1^T) = \\text{tr}(R_1^TR_1\\Omega\\Omega^T) = \\text{tr}(\\Omega\\Omega^T)$. So, any orthogonal $R_1$ would minimize the objective.\n\nCase of $n=2$. The …",
+  "lean": "theorem main : ∀ (n d m : ℕ), 0 < n → 0 < d → 0 < m → ∀ A : ℕ → Block d m,\n  (∀ k < n, (rot A k).transpose * rot A k = 1) ∧\n  energy (∑ k ∈ Finset.range n, rot A k * A k) ≤ ∑ k ∈ Finset.range n, energy (A k) ∧\n  ∀ R : ℕ → Block d d, (∀ k < n, (R k).transpose * R k = 1) →\n    energy (∑ k ∈ Finset.range n, rot A k * A k) ≤ energy (∑ k ∈ Finset.range n, R k * A k) + ∑ k ∈ Finset.range n, energy (A k)",
+  "solution": {
+    "problem_id": "mo-412564",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-412564.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:18:40.030452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:30:00Z"
+}

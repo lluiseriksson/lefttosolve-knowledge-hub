@@ -1,0 +1,37 @@
+{
+  "id": "mo-453704",
+  "title": "Connecting the higher energies of GP and KdV via a Riccati equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453704",
+  "module": "OMAStatements.S_mo_453704",
+  "file": "statements/mo-453704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I will describe my set-up and then the problem.\nWe use the branch of the complex square root where\n$$ \\sqrt{re^{i \\phi}} = \\sqrt{r} e^{i \\frac{\\phi}{2}} \\qquad \\forall r > 0 \\,, \\forall \\phi \\in [0, 2 \\pi). $$\n\nLet $u, v \\in \\mathcal{S}(\\mathbb{R}; \\mathbb{R})$ be real-valued Schwartz functions. Let $\\epsilon > 0$, $x \\in \\mathbb{R}$ and $Y \\in \\mathbb{C}$ with $Re Y < 0$. We consider the Riccati-type equation\n\n$$\n0 = - M_x + Y M - \\frac12 (M^2 + (\\sigma_1 M)^2)\n+ \\begin{pmatrix}\n - u - \\frac{\\epsilon^2 v}{2} &\n i \\Big( v - \\frac{\\epsilon^2 v}{2} - \\frac{\\epsilon^2 Y^2}{4} (u + v) \\Big) \\frac{1}{\\sqrt{1 - \\frac{\\epsilon^2 Y^2}{2}}} \\\\\n i \\Big( - u - \\frac{\\epsilon^2 v}{2} + \\frac{\\epsilon^2 Y^2}{4} (u + v) \\Big) \\frac{-1}{\\sqrt{1 - \\frac{\\epsilon^2 Y^2}{2}}} &\n v - \\frac{\\epsilon^2 v}{2} \n\\end{pmatrix} $$\n\nfor $M(x, Y; \\epsilon) \\in \\mathbb{C}^{2 \\times 2}$ with vanishing boundary condition at $|Y| = \\infty$. Here $\\sigma_1 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$.\nA solution can be found via the Ansatz\n\n$$ \n M(x, Y; \\epsilon) = \\sum_{n=0}^\\infty \\frac{M_n(x; \\epsilon)}{Y^n} .\n$$\n\nThis yields an iterative formula for the $M_n$, which may then be computed.\n\nI have …",
+  "lean": "theorem main : ∀ u v : SchwartzMap ℝ ℝ, ∃ (M : ℝ → ℝ → Mat) (s : ℝ → P) (f g : ℝ → P),\n  (∀ e > 0, solves u v e (s e) (M e)) ∧ scalarSol u f ∧ scalarSol (fun x => -v x) g ∧\n  ∀ n x, (fun e => coeff n (M e x 0 0)-coeff n (f x)) =O[nhdsWithin 0 (Set.Ioi 0)] (fun e : ℝ => e^2) ∧\n    (fun e => coeff n (M e x 1 1)-coeff n (g x)) =O[nhdsWithin 0 (Set.Ioi 0)] (fun e : ℝ => e^2)",
+  "solution": {
+    "problem_id": "mo-453704",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-453704.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:30.159384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:49Z"
+}

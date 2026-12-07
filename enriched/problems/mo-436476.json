@@ -1,0 +1,37 @@
+{
+  "id": "mo-436476",
+  "title": "Floquet coefficients under time change",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/436476",
+  "module": "OMAStatements.S_mo_436476",
+  "file": "statements/mo-436476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's consider two ODEs $\\tag{1}\\label{1}\\frac{du}{dt}=\\gamma(u(t))\\ F(u(t))$ and $\\tag{2}\\label{2}\\frac{dv}{d\\tau}=F(v(\\tau))$ where $f\\in C^\\infty(\\mathbb R^n,\\mathbb R^n)$ and $\\gamma\\in C^\\infty(\\mathbb R^{n}, \\mathbb R_+)$ is a positive scalar.\n\nDefining the time change $\\tau_u(t) = \\int_0^t\\gamma(u(s))ds$, there is a mapping between the solutions of the two ODEs, namely\n$$u(t) = v(\\tau_u(t)). $$\nWe now assume that \\eqref{1} has a $T$-periodic orbit $\\bar u(t)$, which implies that \\eqref{2} has a $T_v$-periodic orbit $\\bar v$ with period $T_v=\\int_0^T\\gamma\\circ u$. By the time change, the stability of the two periodic solutions is the same.\n\n• (Question) However I found no easy link between the Fourier multipliers / exponents of the two ODEs, is it obvious to some of you?\n\nVariational equations and Floquet multipliers\n\nFor \\eqref{1}, the variational equations reads\n\n$$\\tag{VE1}\\label{VE1}\\frac{du}{dt} = (d\\gamma(\\bar u(t))\\cdot u(t))\\ F(\\bar u(t)) + \\gamma(\\bar u(t))\\ dF(\\bar u(t))\\cdot u(t) $$\n\nand the Floquet multipliers are the eigenvalues of $u(0)\\to u(T)$.\n\nFor \\eqref{2}, the variational equations reads\n\n$$\\frac{dv}{d\\tau} = dF(\\bar v(\\tau))\\cdot v(\\tau) $$\nwhich after …",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (F : E n → E n) (γ : E n → ℝ) (u : ℝ → E n) (T : ℝ),\n    ContDiff ℝ ∞ F → ContDiff ℝ ∞ γ → (∀ p, 0 < γ p) → 0 < T → Function.Periodic u T → F (u 0) ≠ 0 →\n    (∀ t, HasDerivAt u (γ (u t) • F (u t)) t) → ∀ M N : E n →ₗ[ℝ] E n,\n    (∀ x, ∃ y, VE (fun t => A F γ (u t)) y ∧ y 0 = x) →\n    (∀ y, VE (fun t => A F γ (u t)) y → y T = M (y 0)) →\n    (∀ y, VE (fun t => B F γ (u t)) y → y T = N (y 0)) → ∀ a b : ℝ,\n      (∃ x y, (x ≠ 0 ∨ y ≠ 0) ∧ M x = a • x - b • y ∧ M y = b • x + a • y) ↔\n       ∃ x y, (x ≠ 0 ∨ y ≠ 0) ∧ N x = a • x - b • y ∧ N y = b • x + a • y",
+  "solution": {
+    "problem_id": "mo-436476",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-436476.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:16.222649+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:53Z"
+}

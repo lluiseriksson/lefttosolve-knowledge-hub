@@ -1,0 +1,36 @@
+{
+  "id": "mo-394527",
+  "title": "Density with respect to a family of diagrams, versus a class of weights",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394527",
+  "module": "OMAStatements.S_mo_394527",
+  "file": "statements/mo-394527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Theorem 5.19 of Kelly's Basic Concepts of Enriched Category Theory, it is proven that a fully faithful functor $K \\colon \\mathcal A \\to \\mathcal C$ is dense if and only if $\\mathcal C$ is the closure of $\\mathcal A$ under colimits of a family of diagrams, by which is meant a class of pairs $(F \\colon \\mathcal L^\\circ \\to \\mathcal V, P \\colon \\mathcal L \\to \\mathcal C)$ consisting of a weight and a diagram for that weight, and these colimits are $K$-absolute.\n\nTypically, cocompletions of (enriched) categories are taken with respect to a class of weights, rather than a family of diagrams. However, I have found it difficult to find explicit comparisons between the expressivity of these approaches. I have several related questions.\n\n• Is it possible to characterise those fully faithful functors $K \\colon \\mathcal A \\to \\mathcal C$ that exhibit $\\mathcal C$ as a closure of $\\mathcal A$ under $\\Phi$-weighted colimits which are $K$-absolute (for some class of weights $\\Phi$)? Is this concept strictly less general than density?\n\nAssuming closure under weighted colimits is less general than closure under colimits of a family of diagrams:\n\n• What are some natural examples of dense …",
+  "lean": "theorem main : (∀ s t : C, (∀ a, A a → a ⊆ s → a ⊆ t) ↔ s ⊆ t) ∧\n  ¬ ∃ Φ : Set Weight, (∀ w ∈ Φ, ∀ d : Diagram w, Surj w d) ∧\n    (∀ B : Set C, (∀ a, A a → a ∈ B) → (∀ w ∈ Φ, ∀ d : Diagram w, (∀ i, d.obj i ∈ B) → col w d ∈ B) → ∀ s, s ∈ B)",
+  "solution": {
+    "problem_id": "mo-394527",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-394527.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:18:13.955425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:30:05Z"
+}

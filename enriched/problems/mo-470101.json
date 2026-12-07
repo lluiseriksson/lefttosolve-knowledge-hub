@@ -1,0 +1,36 @@
+{
+  "id": "mo-470101",
+  "title": "Number of rational points of a connected reductive group in a compact subset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470101",
+  "module": "OMAStatements.S_mo_470101",
+  "file": "statements/mo-470101.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470101.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected reductive $\\mathbb{Q}$-group. Let $\\mathbb{A}$ denote the ring of adèles of $\\mathbb{Q}$. Let $B \\subset G(\\mathbb{A})$ be a compact, let $x \\in G(\\mathbb{A})$ and consider the counting problem\n\\begin{equation*}\n\\sum_{\\gamma \\in G(\\mathbb{Q})} \\mathbf{1}_{B}(x^{-1} \\gamma x) = \\text{card} \\big( G(\\mathbb{Q}) \\cap xBx^{-1} \\big)\n\\end{equation*}\nwhere $\\mathbf{1}_B$ is the indicator function of $B$. Let $U \\subset G(\\mathbb{A})$ be a symmetric neighborhood of the identity. Following [Gorodnik, Nevo - Counting lattice points, Lemma 2.1], we have\n\\begin{equation*}\n\\text{card} \\big( G(\\mathbb{Q}) \\cap xBx^{-1} \\big) \\leq \\int_{B^x_+} \\phi_U (g^{-1}) dg\n\\end{equation*}\nwhere $B^x_+ = U (xBx^{-1}) U$ and\n\\begin{equation*}\n\\phi_U (g) = \\sum_{\\gamma \\in G(\\mathbb{Q})} \\text{vol}(U)^{-1} \\mathbf{1}_U (\\gamma g) \\quad (g \\in G(\\mathbb{A})).\n\\end{equation*}\n\nIn the above, we fixed a Haar measure on $G(\\mathbb{A})$ as follows: let $P \\subset G$ be a minimal $\\mathbb{Q}$-parabolic subgroup, with Langlands decomposition $P = NMA$ such that $G(\\mathbb{A}) = P (\\mathbb{A}) K$, where $K = \\prod_p K_p K_{\\infty}$ (with open compact subgroups $K_p \\subset G(\\mathbb{Q}_p)$ and …",
+  "lean": "theorem main : ∀ (μ : @Measure G (borel G)) [@Measure.IsHaarMeasure G _ _ (borel G) μ] (B U : Set G), IsCompact B → (1 : G) ∈ B → 0 < μ.real B → IsCompact U → U ∈ nhds (1 : G) → U⁻¹ = U → 0 < μ.real U →\n  (¬ ∃ c : ℝ, 0 < c ∧ ∀ (t : ℝ) (ht : 0 < t), μ.real (U * box B t ht * U) ≤ c * μ.real B * t) ∧\n  (¬ ∃ c : ℝ, 0 < c ∧ ∀ (t : ℝ) (ht : 0 < t), (rat ⁻¹' box B t ht).Finite ∧ ((rat ⁻¹' box B t ht).ncard : ℝ) ≤ c * μ.real B * t)",
+  "solution": {
+    "problem_id": "mo-470101",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-470101.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:45.710576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:46Z"
+}

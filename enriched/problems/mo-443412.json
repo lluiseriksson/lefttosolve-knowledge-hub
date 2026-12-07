@@ -1,0 +1,36 @@
+{
+  "id": "mo-443412",
+  "title": "Regular hypersurface containing a point of a variety $X$ over perfect field $k$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443412",
+  "module": "OMAStatements.S_mo_443412",
+  "file": "statements/mo-443412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a variety over perfect field $k$ and $x \\in X$ some closed reduced\npoint. (at this point I'm not 100% percent sure if it's neccessary to assume $x$ to be reduced, ie that it's stalk is reduced)\n\nMy question is following:\n\nIs there a relatively 'elementary' argument to show the existence of\na regular hypersurface $Z \\subset X$ containing $x$?\n\nWhat I tried:\n\nIdea no 1: Since $k$ is perfect field a closed point of $X$ is regular if and only\nif it is smooth. The locus of regular points is not empty and\nthe locus of smooth points is open, therefore under the locus of\nregular points $X_{reg} \\subset X$ is open too. Inside $X_{reg}$ we\ncan always find a regular hypersurface $Z' \\subset X_{reg} $. Even the approach appears to me to be most natural and elementary there there is an obvious problem I not know how to overcome: Does this $Z'$ extends to regular hypersurface $Z \\subset X$?\nIf $x$ is not regular in $X$ this approach may not work.\n\nIdea no 2: If $X$ is quasi-projective we can pass to algebraic closure\n$X_{\\overline{k}}:= X \\times \\text{Spec} \\ \\overline{k}$\nand invoke the Theorem of Bertini which says that for\nquasi-projective $X_{\\overline{k}} \\subset …",
+  "lean": "theorem main : ¬ ∃ f : ℚ[X], OnCusp f ∧ f.coeff 0 = 0 ∧ f ≠ 0 ∧\n    ∀ g : ℚ[X], OnCusp g → g.coeff 0 = 0 →\n      ∃ s h : ℚ[X], OnCusp s ∧ s.coeff 0 ≠ 0 ∧ OnCusp h ∧ s*g = h*f",
+  "solution": {
+    "problem_id": "mo-443412",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-443412.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:27.817629+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:51Z"
+}

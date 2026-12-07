@@ -1,0 +1,36 @@
+{
+  "id": "mo-422617",
+  "title": "Problems arising from the Trudinger's paper in 1968 \"Remarks concerning the conformal deformation of riemannian structures on compact manifolds\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/422617",
+  "module": "OMAStatements.S_mo_422617",
+  "file": "statements/mo-422617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading the paper Remarks concerning the conformal deformation of riemannian\nstructures on compact manifolds by NEIL S. TRUDINGER.\n\nI'm stuck with the Theorem 3, which says that let $u$ be a $W_{2}^{1}(M)$ solution of an equation of the form $$\\frac{4(n-1)}{n-2} \\Delta u-R u=-\\bar{R} u^{\\frac{n+2}{n-2}}.$$ Then $u \\in C^{\\infty}(M)$.\n\nThe proof is as follows:\n\nThe function $u$ satisfies\n\\begin{equation}\n\\int_{M}\\left(\\frac{4(n-1)}{n-2} g^{i j} u_{i} \\xi_{j}+R u \\xi\\right) d V=\\bar{R} \\int_{M}|u|^{N-1} \\xi d V \\label{1}\\tag{1}\n\\end{equation}\nfor all $\\xi \\in W_{2}^{1}(M)$, then construct a test function.\n\nDefine $\\bar{u}=\\sup (u, 0)$ and for a fixed $\\beta>1$define the functions\n$$\n\\begin{gathered}\nG(\\bar{u})= \\begin{cases}\\bar{u}^{\\beta} & \\text { if } \\bar{u} \\leq l \\\\\nl^{q-1}\\left(q l^{q-1} \\bar{u}-(q-1) l^{q}\\right) & \\text { if } \\bar{u}>l\\end{cases} \\\\\nF(\\bar{u})= \\begin{cases}\\bar{u}^{q} & \\text { if } \\bar{u} \\leq l \\\\\nq l^{q-1} \\bar{u}-(q-1) l^{q} & \\text { if } \\bar{u}>l \\end{cases}\n\\end{gathered}\n$$\nwhere $2 q=\\beta+1$.\n\nThe function $G(\\bar{u})$ is a uniformly Lipshitz continuous function of $u$ and hence belongs to $W_{2}^{1}(M)$. Likeuise $F(\\bar{u})$. Observe …",
+  "lean": "theorem main : ∀ {M E : Type} [MeasurableSpace M] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (m : Measure M) (n : ℕ) (hn : 2 < n) (q l : ℝ) (_ : 1 < q) (_ : 0 < l)\n    (x η R : M → ℝ) (v w : M → E) (S K : ℝ) (_ : ∀ p, 0 ≤ x p) (_ : ∀ p, |R p| ≤ K),\n    let A : ℝ := 4*((n:ℝ)-1)/((n:ℝ)-2)\n    let N : ℝ := 2*n/((n:ℝ)-2)\n    let energy := fun p => A*(η p)^2*D q l (x p)*‖v p‖^2\n    let cross := fun p => 2*A*η p*G q l (x p)*inner ℝ (v p) (w p)\n    let pot := fun p => R p*x p*(η p)^2*G q l (x p)\n    let source := fun p => S*(x p)^(N-1)*(η p)^2*G q l (x p)\n    let bound := fun p => (2*A*‖w p‖^2+K*(η p)^2)*x p*G q l (x p)+ abs S * (x p)^(N-1)*(η p)^2*G q l (x p)\n    Integrable energy m → Integrable cross m → Integrable pot m → Integrable source m → Integrable bound m →\n    (∫ p, energy p + cross p + pot p ∂m) = ∫ p, source p ∂m →\n    (∫ p, energy p ∂m) ≤ 2 * ∫ p, bound p ∂m",
+  "solution": {
+    "problem_id": "mo-422617",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-422617.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:11.677368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:55Z"
+}

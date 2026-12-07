@@ -1,0 +1,37 @@
+{
+  "id": "mo-382408",
+  "title": "Use of Invariant metric/distances to classify domains in $\\mathbb{C}^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/382408",
+  "module": "OMAStatements.S_mo_382408",
+  "file": "statements/mo-382408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a graduate student in mathematics, who works usually in operator theory. Lately I had to read about about the Lempert’s theorem(a theorem regarding when some pseudometric/distances coincide) and the domains for which the theorem holds. I wanted to know why actually does one study the same.\n\nIt is said on the Introduction of this thesis ‘In order to study domains in $n$-dimensional complex space $\\mathbb{C}^n$, it is important to associate with these domains distance functions which are invariant under biholomorphic mappings. Such functions can then be used as a tool to determine whether domains in $\\mathbb{C}^n$ are biholomorphically equivalent.’\n\nAgain the Introduction in this thesis says that\n‘Biholomorphically invariant metrics appear to be an important tool in Several Complex Variables which generalize the concept of Hermitian metrics. The Carath ́eodory and Kobayashi pseudometrics are instances of such metrics; both generalize the Poincar ́e metric and play an important role in the classification of domains’.\n\nCan anyone tell ‘how’ actually are such invariant distances used as a tool to determine whether domains in $\\mathbb{C}^n$ are biholomorphically equivalent?\nBecause …",
+  "lean": "theorem main : (∀ (n : ℕ) (_ : 0 < n) (U V : Set (Fin n → ℂ)), IsOpen U → IsConnected U → IsOpen V → IsConnected V →\n  ∀ f g : (Fin n → ℂ) → (Fin n → ℂ), DifferentiableOn ℂ f U → DifferentiableOn ℂ g V → MapsTo f U V → MapsTo g V U → LeftInvOn g f U →\n  ∀ x ∈ U, ∀ y ∈ U, nullPair U x y ↔ nullPair V (f x) (f y)) ∧\n  (∀ x y : ℂ, nullPair univ x y) ∧ (∀ x ∈ disk, ∀ y ∈ disk, nullPair disk x y ↔ x = y)",
+  "solution": {
+    "problem_id": "mo-382408",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-382408.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:18:07.730369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:30:08Z"
+}

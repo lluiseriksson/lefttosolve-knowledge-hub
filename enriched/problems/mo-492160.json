@@ -1,0 +1,36 @@
+{
+  "id": "mo-492160",
+  "title": "Characterization of the probability density induced by an antisymmetric wave function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492160",
+  "module": "OMAStatements.S_mo_492160",
+  "file": "statements/mo-492160.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose real-valued wave function $\\psi(r_1,\\dots,r_N)\\in L^2$ (or $H^1$) is unnormalized and antisymmetric, that is:\n$$\\psi(r_{\\sigma(1)},\\dots,r_{\\sigma(N)}) = \\text{sgn}(\\sigma)\\psi(r_1,\\dots,r_N),\\quad \\forall ~\\sigma \\in S_N,~r_i \\in \\mathbb{R}^d,$$\nwhere $S_N$ is the permutation group on $\\{1,\\dots,N\\}$. The joint probability density induced by $\\psi$ is given by:\n$$\\rho(r_1,\\dots,r_N):=\\dfrac{\\psi^2(r_1,\\dots,r_N)}{\\int \\psi^2(r_1,\\dots,r_N)\\mathrm{d} r_1\\cdots\\mathrm{d}r_N}.$$\nDenote the set of such probability densities as $\\mathscr{P}_{\\text{wf}}$:\n$$\n\\mathscr{P}_{\\text{wf}}:= \\left\\{ \\rho:(\\mathbb{R}^d)^N \\mapsto \\mathbb{R} {\\;\\Big|\\;} \\exists~\\psi\\in L^2 (\\text{ or }H^1) \\text{ antisymmetric}, ~\\rho = \\dfrac{\\psi^2}{\\int \\psi^2 \\mathrm{d} r_1\\cdots\\mathrm{d}r_N} \\right\\}.\n$$\nAccording to the antisymmetry of $\\psi$, any $\\rho \\in\\mathscr{P}_{\\text{wf}}$ must satisfy the following properties:\n\n• Symmetry: $\\rho(r_{\\sigma(1)},\\dots,r_{\\sigma(N)}) = \\rho(r_1,\\dots,r_N)$, $\\forall~ \\sigma\\in S_N$.\n\n• If there exists $i\\neq j$, such that $r_i = r_j$, we have $\\rho(r_1,\\dots,r_N)=0$ and $\\nabla \\rho(r_1,\\dots,r_N)=0$.\n\n• $\\rho (r_1,\\dots,r_N)\\ge 0$, $\\forall ~r_i\\in …",
+  "lean": "theorem main : ∀ (n d : ℕ), 0 < n → 0 < d → ∀ ρ : X n d → ℝ,\n    (∃ ψ : X n d → ℝ, MemLp ψ 2 volume ∧ (0 < ∫ x, ψ x ^ 2) ∧\n      (∀ (s : Equiv.Perm (Fin n)) x, ψ (x ∘ s) = (s.sign : ℤ) * ψ x) ∧\n      ∀ x, ρ x = ψ x ^ 2 / (∫ y, ψ y ^ 2)) ↔\n    Integrable ρ ∧ (∫ x, ρ x) = 1 ∧ (∀ x, 0 ≤ ρ x) ∧\n    (∀ (s : Equiv.Perm (Fin n)) x, ρ (x ∘ s) = ρ x) ∧\n    ∀ x, ¬ Function.Injective x → ρ x = 0",
+  "solution": {
+    "problem_id": "mo-492160",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-492160.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:20:21.543926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:38Z"
+}

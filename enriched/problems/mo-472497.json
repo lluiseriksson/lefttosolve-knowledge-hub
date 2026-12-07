@@ -1,0 +1,37 @@
+{
+  "id": "mo-472497",
+  "title": "Holder-Besov space and time continuity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472497",
+  "module": "OMAStatements.S_mo_472497",
+  "file": "statements/mo-472497.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472497.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{T}^d$ be the $d$-dimensional torus, $\\mathscr{S}:=C^\\infty(\\mathbb{T}^d)$ the Schwartz space, $\\mathscr{S}'$ the space of tempered distributions.\n\nWe consider a dyadic partition of unity $(\\rho_{-1},\\rho_{0})$ and define\n$$\n\\rho_{j}(x):=\\rho_0(x2^{-j}),x\\in \\mathbb{T}^d,j \\in \\mathbb{N}.\n$$\nIn most of the papers, publications, Besov-Holder space are defined by\n$$\n\\mathscr{C}^\\alpha:=\\Big\\{f \\in \\mathscr{S}',\\left\\Vert f\\right\\Vert_\\alpha:=\\sup_{j \\geq -1}\\left\\Vert \\mathscr{F}^{-1}_{\\mathbb{T}^d}\\rho_j*f\\right\\Vert_{L^{\\infty}(\\mathbb{T}^d)}<\\infty\\Big\\},\n$$ where $\\mathscr{F}^{-1}_{\\mathbb{T}^d}$ is the inverse Fourier transform on $\\mathbb{T}^d$.\n\nConsider the heat kernel\n$$\np(r,x)=\\sum_{k \\in \\mathbb{Z}^d}e^{2\\pi\\mathrm{i}\\langle x,k\\rangle}e^{-r|k|^2}\\quad x \\in \\mathbb{T}^d,\\alpha\\in]0,2[\n$$ and define $P_0:=\\mathrm{Id}_{\\mathscr{S}'},P_rf:=p(r,\\cdot)*f,f \\in \\mathscr{S}',r>0.$\n\nFor $g \\in \\mathscr{C}^\\alpha,$ can we claim that $r\\longmapsto P_rg$ is continuous at $0$?\n\nWe have, for $r \\in [0,1]$, $j \\in \\mathbb{N}$,\n$$\n\\left\\Vert P_rg-g\\right\\Vert_{\\alpha}\\lesssim 2^{j\\alpha}\\min(1,h^{\\alpha/2})\\left\\Vert g\\right\\Vert_{\\alpha}+\\sup_{m \\in …",
+  "lean": "theorem main : ∀ α : ℝ, 0 < α → α < 2 → ∀ lo hi : ℝ → ℝ,\n  ContDiff ℝ ∞ lo → ContDiff ℝ ∞ hi → (∀ k, 1 ≤ |k| → lo k = 0) →\n  (∀ k, |k| ≤ 1/2 ∨ 2 ≤ |k| → hi k = 0) →\n  (∀ k, lo k + ∑' j : ℕ, hi (k / 2^j) = 1) →\n  ∃ g : Distribution, bound α lo hi g.val 1 ∧\n    ¬ (∀ ε : ℝ, 0 < ε → ∀ᶠ r in 𝓝[>] (0:ℝ), bound α lo hi (heat r g.val - g.val) ε)",
+  "solution": {
+    "problem_id": "mo-472497",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-472497.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:49.608142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:44Z"
+}

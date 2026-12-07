@@ -1,0 +1,36 @@
+{
+  "id": "mo-486686",
+  "title": "A somewhat simple looking question in complex geometry: Levi Civita vs. Chern connection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486686",
+  "module": "OMAStatements.S_mo_486686",
+  "file": "statements/mo-486686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading the following article https://arxiv.org/pdf/2409.04382\n\nI am interested in eq. (4.19). It seems to suggest that on any complex manifold $X$ with Hermitian metric $g$ and fundamental form $\\omega$, one might recover the Levi-Civita connection from the Chern connection (and vice versa) via\n\n$$g(\\nabla_XY,Z) = g(\\nabla^g_XY,Z)-\\frac{1}{2}d\\omega(JX,Y,Z),$$\n\nwhere $\\nabla$ denotes the Chern connection, $\\nabla^g$ the Levi-Civita connection and $J$ the complex structure. It is clearly stated that $\\nabla$ is defined on the holomorphic tangent bundle $T^{1,0}X$ so I assume the above equation to hold for all vector fields on the holomorphic tangent bundle. I have several questions, although this equation might look like a textbook-type exercise to prove.\n\n(1) Does the above equation hold on any complex manifold and how does one prove it? Lee's \"Introduction to Complex Manifolds\" seems not to cover this.\n\n(2) It is well known that $g_{jk} = g_{\\overline j\\overline k} = 0$. Suppose $X$ is a Kähler manifold. Then it is also well-known that that $\\nabla^g_Y(\\Gamma(T^{1,0}X))\\subseteq \\Gamma(T^{1,0}X)$ for any complex or real vector field $Y$. Now, this would mean that …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (U : Set (V n)), IsOpen U → ∀ p ∈ U,\n  ∀ (g : V n → V n →ₗ[ℝ] V n →ₗ[ℝ] ℝ),\n  (∀ x y, ContDiffOn ℝ ∞ (fun q => g q x y) U) →\n  (∀ q ∈ U, ∀ x y, g q x y = g q y x) →\n  (∀ q ∈ U, ∀ x ≠ 0, 0 < g q x x) →\n  (∀ q ∈ U, ∀ x y, g q (J x) (J y) = g q x y) →\n  ∀ (C : V n →ₗ[ℂ] V n →ₗ[ℂ] V n) (L : V n →ₗ[ℝ] V n →ₗ[ℝ] V n),\n  (∀ x y, L x y = L y x) →\n  (∀ x y z, D (fun q => g q y z) p x = g p (C x y) z + g p y (C x z)) →\n  (∀ x y z, D (fun q => g q y z) p x = g p (L x y) z + g p y (L x z)) →\n  (∀ x y z, g p (C x y) z = g p (L x y) z - domega (fun q a b => g q a b) p (J x) y z / 2) ∧\n  ((∀ x y z, domega (fun q a b => g q a b) p x y z = 0) → ∀ x y, C x y = L x y) ∧\n  (∀ v w, gc (g p) (hol v) (hol w) = 0) ∧\n  (∀ v ≠ 0, gc (g p) (hol v) (v, J v) ≠ 0)",
+  "solution": {
+    "problem_id": "mo-486686",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-486686.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:20:13.537384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:40Z"
+}

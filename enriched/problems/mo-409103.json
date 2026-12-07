@@ -1,0 +1,36 @@
+{
+  "id": "mo-409103",
+  "title": "Asymptotics for repulsive aggregation(-diffusion) equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409103",
+  "module": "OMAStatements.S_mo_409103",
+  "file": "statements/mo-409103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the aggregation-diffusion equation\n$$\n\\frac{\\partial \\rho}{\\partial t} = \\nabla (\\rho \\nabla(W\\star \\rho)) + \\nu \\Delta \\rho,\n$$\nwhere $W:\\mathbb{R}^d \\to \\mathbb{R}$ is a twice continuously differentiable interaction potential, $\\nu \\ge 0$, and where $\\star$ denotes convolution, that is, $(W\\star \\rho) (x) = \\int_{\\mathbb{R}^d} W(x-y) \\rho(y) \\mathrm{d}y$. It seems that the case where $W$ is an attractive potential (that is $W(x)$ increases as $x\\to \\infty$) is well-studied, see for example the article I cite below. I suppose that makes sense as it is called aggregation equation.\n\nHowever, I am interested in the case where $W$ is repulsive, on which I have found very little. In that case the solution should converge vaguely to zero, and I would be interested in asymptotic upper bounds on $\\rho_t(0)$ in the case where $\\rho$ is started from something nice and symmetric (say the standard normal density or something compactly supported), and where $W$ is a symmetric repulsive potential, like a standard normal density, a power law, anything really. I would even be interested in the case where $\\nu = 0$, and specifically in $d = 2$.\n\nCarrillo, José A.; Craig, Katy; Yao, Yao, …",
+  "lean": "theorem main : ∀ (ρ : ℝ → E → ℝ), (∀ t ≥ 0, ∀ x, 0 ≤ ρ t x) →\n    (∀ t ≥ 0, Integrable (ρ t) ∧ (∫ y, ρ t y) = 1 ∧\n      Integrable (fun y => ρ t y • y) ∧ (∫ y, ρ t y • y) = 0) →\n    (∀ t ≥ 0, Differentiable ℝ (ρ t)) →\n    (∀ t ≥ 0, ∀ x, HasDerivAt (fun s => ρ s x) (divFlux (ρ t) x) t) →\n    ∀ t ≥ 0, ρ t 0 = ρ 0 0 * Real.exp (-2*t)",
+  "solution": {
+    "problem_id": "mo-409103",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-409103.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:18:21.454811+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:30:03Z"
+}

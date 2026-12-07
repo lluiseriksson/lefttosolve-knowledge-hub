@@ -1,0 +1,37 @@
+{
+  "id": "mo-353659",
+  "title": "A conjectural inequality of the constant terms of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353659",
+  "module": "OMAStatements.S_mo_353659",
+  "file": "statements/mo-353659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could someone help me with the following question? This is equivalent to my previous question \nA conjecture about the barycenter of a polytope\n\nLet $D$ be a differential operator defined as follows,\n\\begin{equation}\n\\begin{split}\nD:=\\prod_{1\\leq i\\leq j\\leq n}(\\partial_{x_i}+\\partial_{x_{i+1}}+\\cdots\\partial_{x_j})^2.\n\\end{split}\n\\end{equation}\nLet $f_j(x_1,\\cdots,x_n)$, $j=1,\\cdots,n$, be linear functions defined as follows.\n\\begin{equation}\n\\begin{split}\n&f_1(x_1,\\cdots,x_n)==2x_1-x_2,\\\\\n&f_2(x_1,\\cdots,x_n)=2x_2-x_3-x_1,\\\\\n&\\cdots\\\\\n&f_j(x_1,\\cdots,x_n)=2x_j-x_{j+1}-x_{j-1},\\\\\n&\\cdots\\\\\n&f_{n-1}(x_1,\\cdots,x_n)=2x_{n-1}-x_n-x_{n-2},\\\\\n&f_n(x_1,\\cdots,x_n)=2x_n-x_{n-1}.\\\\\n\\end{split}\n\\end{equation}\n\nConsider the following functions,\n\\begin{equation}\n\\begin{split}\n&J(y_1,\\cdots,y_n,x_1,\\cdots,x_n):=\\prod_{i=1}^n(\\sum_{k=1}^{\\infty}\\frac{y_i^k}{k!}f_i^{k-1}),\\\\\n&J_1(y_1,\\cdots,y_n,x_1,\\cdots,x_n):=(\\sum_{k=2}^{\\infty}\\frac{y_1^k}{k!}f_1^{k-2})\\cdot\\prod_{i=2}^n(\\sum_{k=1}^{\\infty}\\frac{y_i^k}{k!}f_i^{k-1}),\\\\\n&\\cdots\\\\\n&J_j(y_1,\\cdots,y_n,x_1,\\cdots,x_n):=(\\sum_{k=2}^{\\infty}\\frac{y_j^k}{k!}f_j^{k-2})\\cdot\\prod_{\\substack{i=1\\\\i\\neq …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ j : Fin n,\n    0 < MvPolynomial.constantCoeff (applyD\n      ((∏ i : Fin n, factor i 1) - ∏ i : Fin n, factor i (if i = j then 2 else 1)))",
+  "solution": {
+    "problem_id": "mo-353659",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117869",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T16:12:00.698254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:36Z"
+}

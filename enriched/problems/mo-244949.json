@@ -1,0 +1,36 @@
+{
+  "id": "mo-244949",
+  "title": "A Combinatorial Game: the Snake and the Hunter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 39,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/244949",
+  "module": "OMAStatements.S_mo_244949",
+  "file": "statements/mo-244949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Snake and the Hunter is a game for two players who play in two rounds interchanging the roles of snake and hunter. The game is played in a rectangular grid of points, say $6 \\times 6$. In both rounds the snake plays first and begins the game by joining with a straight line any two adjacent (either vertically or horizontally, but not diagonally) points. Thus the snake is born. From then on players take turns to lengthen the snake by one line on either of its extremes. At no stage can the snake “bite” itself. The round finishes when no further lengthening of the snake is possible, at which point the length of the snake, i.e., the number of its lines, is recorded.\n\nIn the second round players switch roles and the game proceeds in the same fashion. The winner of the game is whoever achieves the longest snake while playing the role of the snake. (The figure below shows a complete game won by the first player.)\n\nFirst player's snake of length 25\n\nSecond player's snake of length 17\n\nIf both players play optimally during a given round, what is the length of the snake obtained?\n\nNote: I originally posted this question in Mathematics Stack Exchange but received no answers.\n\nNow on the …",
+  "lean": "theorem main : gameValue 6 6 = 31",
+  "solution": {
+    "problem_id": "mo-244949",
+    "handle": "zianyan233",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220997",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-07T16:26:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:29:35Z"
+}
