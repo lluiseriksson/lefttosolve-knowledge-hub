@@ -1,0 +1,37 @@
+{
+  "id": "mo-210745",
+  "title": "Isotropic subspaces in a symplectic vectorspace over $GF(q)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/210745",
+  "module": "OMAStatements.S_mo_210745",
+  "file": "statements/mo-210745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a symplectic vectorspace of dimension $2n$, and $r\\mid n$. Is this statement true?\"There is an isotropic spread of $r$ dimensional subspaces in $V$\". By an isotropis subspace I mean a subspace $U$, that $U\\subset U^{\\perp}$.\n\nany comment is appreciated.",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] [Fintype F]\n      (V : Type) [AddCommGroup V] [Module F V] [FiniteDimensional F V]\n      (ω : LinearMap.BilinForm F V),\n      ω.IsAlt → ω.Nondegenerate →\n      ∀ (n r : ℕ), 0 < n → 0 < r → r ∣ n →\n        Module.finrank F V = 2 * n →\n        ∃ S : Set (Submodule F V),\n          (∀ U ∈ S, Module.finrank F U = r) ∧\n          (∀ U ∈ S, ∀ u ∈ U, ∀ v ∈ U, ω u v = 0) ∧\n          (∀ U₁ ∈ S, ∀ U₂ ∈ S, U₁ ≠ U₂ → U₁ ⊓ U₂ = ⊥) ∧\n          (∀ v : V, v ≠ 0 → ∃ U ∈ S, v ∈ U)",
+  "solution": {
+    "problem_id": "mo-210745",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98768",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T23:36:52.979376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:27:13Z"
+}

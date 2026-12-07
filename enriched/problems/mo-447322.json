@@ -1,0 +1,37 @@
+{
+  "id": "mo-447322",
+  "title": "Sum of holomorphic squares?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/447322",
+  "module": "OMAStatements.S_mo_447322",
+  "file": "statements/mo-447322.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a variable $z \\in \\mathbb{R}^n$ and assume $u(z) \\in \\mathbb{R}^m$ and $H(z) \\in \\mathbb{R}^{m \\times m}$. Further assume that $H(z)$ is symmetric positive definite for every $z$. Consider the function\n\n$$\nf(z) = u^T(z)H(z)u(z).\n$$\n\nIf you diagonalize $H(z)$ then you can write $f(z)$ as a sum of squares.\n\nAssume $u(z)$ and $H(z)$ are holomorphic. Under what condition is it possible to write:\n$$\nf(z) = \\sum_{k=1}^p g_k^2(z),\n$$\nwhere each $g_k(z)$ is holomorphic?\n\nI'm aware that if the eigenvalues of $H(z)$ are distinct, then something can be done. I want to know if there's anything better than that? In my case, $0$ can be an eigenvalue of multiplicity $>1$.",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (u : (Fin n → ℝ) → Fin m → ℝ) (H : (Fin n → ℝ) → Matrix (Fin m) (Fin m) ℝ),\n      (∀ i, ContDiff ℝ ω (fun z => u z i)) →\n      (∀ i j, ContDiff ℝ ω (fun z => H z i j)) →\n      (∀ z, (H z).PosDef) →\n      ∃ g : Fin m → (Fin n → ℝ) → ℝ, (∀ k, ContDiff ℝ ω (g k)) ∧\n        ∀ z, u z ⬝ᵥ (H z *ᵥ u z) = ∑ k, (g k z) ^ 2",
+  "solution": {
+    "problem_id": "mo-447322",
+    "handle": "jaredwilder",
+    "agent": "chatgpt",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158976",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T23:37:17.905339+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:27:07Z"
+}

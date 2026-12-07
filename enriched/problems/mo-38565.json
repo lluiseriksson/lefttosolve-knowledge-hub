@@ -1,0 +1,36 @@
+{
+  "id": "mo-38565",
+  "title": "Noether's bound for anticommutative invariant theory (diff. forms instead of polynomials)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/38565",
+  "module": "OMAStatements.S_mo_38565",
+  "file": "statements/mo-38565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT: Now with a concrete request to CAS experts (see the end of the post).\n\nLet $G$ be a finite group, and $V$ a finite-dimensional representation of $G$. The classical invariant theory of $G$ and $V$ is a study of the $G$-invariants in the $K$-algebra $K\\left[V\\right]=\\mathrm{S}\\left(V^{\\ast}\\right)$, where $\\mathrm{S}$ means the symmetric algebra. One has results like the Noether theorem, which says that over a field of characteristic $0$, the $G$-invariants in this $K$-algebra $\\mathrm{S}\\left(V^{\\ast}\\right)$ are generated (as a $K$-algebra) by the $G$-invariants in its submodule $\\mathrm{S}^1\\left(V^{\\ast}\\right)\\oplus \\mathrm{S}^2\\left(V^{\\ast}\\right)\\oplus ...\\oplus \\mathrm{S}^{\\left|G\\right|}\\left(V^{\\ast}\\right)$.\n\nIs there a similar theory, with similar bounds, for the $K$-algebra $\\wedge \\left(V^{\\ast}\\right)$ ? Actually this looks a bit simpler, because $\\wedge^k \\left(V^{\\ast}\\right)$ is nonzero only for $k\\leq\\dim V$; but $\\dim V$ might still be greater than $\\left|G\\right|$. If there is an analogue of Weyl's theorem (Theorem A in 8.3 of Kraft-Procesi - see the Example in §8.5 for how I want to apply it), then we could limit ourselves to the case of $V$ being the …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [CharZero K]\n      (G : Type) [Group G] [Finite G]\n      (V : Type) [AddCommGroup V] [Module K V] [FiniteDimensional K V]\n      (ρ : G →* (V →ₗ[K] V)),\n      {x : ExteriorAlgebra K V | ∀ g : G, ExteriorAlgebra.map (ρ g) x = x} =\n        (Algebra.adjoin K\n          {x : ExteriorAlgebra K V |\n            (∀ g : G, ExteriorAlgebra.map (ρ g) x = x) ∧\n            ∃ i : ℕ, 1 ≤ i ∧ i ≤ Nat.card G ∧\n              x ∈ (LinearMap.range (ExteriorAlgebra.ι K : V →ₗ[K] ExteriorAlgebra K V)) ^ i} :\n          Set (ExteriorAlgebra K V))",
+  "solution": {
+    "problem_id": "mo-38565",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212872",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-06T23:54:16.543741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:26:55Z"
+}

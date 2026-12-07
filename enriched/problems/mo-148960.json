@@ -1,0 +1,36 @@
+{
+  "id": "mo-148960",
+  "title": "CM Hodge structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/148960",
+  "module": "OMAStatements.S_mo_148960",
+  "file": "statements/mo-148960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are several definitions of Hodge structures with complex multiplication. One of them is the following: \n\nDefinition. A Hodge structure $H$ is CM if it is polarizable and its Mumford-Tate group is abelian.\n\nThen one shows that $End(H)$ (as Hodge structures) is a CM field. \n\nBut imagine one consider instead Hodge strctures $H$ such that $End(H)$ contains a number field $F$ with $[F: \\mathbb{Q}]=\\dim H$. My question is:\n\nDoes this imply that $F$ is a CM field? \n\nI don't have the impression this is true, but I'm a bit confused, so any help would be appreciated.",
+  "lean": "theorem main :\n    ∀ (H : PureHodgeStructure) (F : Type) [Field F] [NumberField F],\n      H.IsEffective →\n      H.IsPolarizable →\n      (∃ p q : ℤ, p ≠ q ∧ H.piece p q ≠ ⊥) →\n      Nonempty (F →+* H.EndHS) →\n      Module.finrank ℚ F = Module.finrank ℚ H.carrier →\n      NumberField.IsCMField F",
+  "solution": {
+    "problem_id": "mo-148960",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212850",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:37:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:27:09Z"
+}

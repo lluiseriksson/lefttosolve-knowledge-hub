@@ -1,0 +1,37 @@
+{
+  "id": "mo-368178",
+  "title": "Degree sequences after vertex removals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368178",
+  "module": "OMAStatements.S_mo_368178",
+  "file": "statements/mo-368178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a graph $G=(V, E)$ with $|V|=n$ vertices. Let $(v_1, \\dots, v_n)$ be an ordered list of its vertices. Let $G_i=G[\\{v_{i+1}, \\dots, v_n\\}]$ be the induced subgraph on the last $n-i$ vertices. Let $(d_1, \\dots, d_n)$ be the degree sequence of $G_i$: $d_i$ is the degree of $v_i$ in $G_i$.\n\nI wonder whether such sequences have been studied, as they raise natural and interesting questions.\n\nFor instance, my original motivation is to obtain, for a given graph, such a sequence that is maximum with respect to the majorization order. A natural strategy would be to choose $v_1$ with maximum degree in $G_0$, $v_2$ with maximum degree in $G_1$, and so on. But there is an ambiguity when several vertices have the maximum degree, and other sequences may make sense.\n\nThank you for any information and suggestions.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n      (order : Equiv.Perm (Fin n)), greedy G order →\n      ∀ other : Equiv.Perm (Fin n),\n        majorizes (fun i => remainingDegree G other i i)\n          (fun i => remainingDegree G order i i) →\n        majorizes (fun i => remainingDegree G order i i)\n          (fun i => remainingDegree G other i i)",
+  "solution": {
+    "problem_id": "mo-368178",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208835",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:54:15.35505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:26:57Z"
+}

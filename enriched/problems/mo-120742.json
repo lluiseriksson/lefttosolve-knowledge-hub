@@ -1,0 +1,37 @@
+{
+  "id": "mo-120742",
+  "title": "Growth of inner functions on the disk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/120742",
+  "module": "OMAStatements.S_mo_120742",
+  "file": "statements/mo-120742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that an inner function on the disk $D$ is a bounded analytic function on $D$ having radial limits of modulus one almost everywhere. \n\nThere has been many works on the growth of the inner functions. I wonder if the following question is known or not.\n\n$\\bf Question:$ Does there exists an inner function $\\theta$ on $D$ such that $\\theta(0) = 0$, and $$|\\theta(w)|^2 \\le 1 - (1-|w|^2)^{1/2}, \\quad \\forall w \\in D \\quad ?$$ (Or equivalently $$(1-|w|^2)^{1/2} \\le 1-|\\theta(w)|^2 \\quad \\forall w \\in D.$$)\n\n$\\bf Remark:$ I know that quite a few works are of the following form: Estimate $$\\Delta(r, \\theta) : = 1-\\int|\\theta(re^{it})|^2 dm(e^{it}).$$ And it is known that there is inner function $\\theta$ such that $$\\Delta(r, \\theta) \\ge c(1-r^2)^{1/2}.$$ \n\nIf you have related reference, thank you for telling me ^_^",
+  "lean": "theorem main : ∃ θ : ℂ → ℂ, DifferentiableOn ℂ θ (Metric.ball 0 1) ∧\n    (∃ C : ℝ, ∀ w ∈ Metric.ball (0 : ℂ) 1, ‖θ w‖ ≤ C) ∧\n    (∀ᵐ t : ℝ, ∃ l : ℂ, ‖l‖ = 1 ∧\n      Filter.Tendsto (fun r : ℝ => θ (r * Complex.exp (t * Complex.I)))\n        (nhdsWithin 1 (Set.Iio 1)) (nhds l)) ∧\n    θ 0 = 0 ∧\n    ∀ w ∈ Metric.ball (0 : ℂ) 1, ‖θ w‖ ^ 2 ≤ 1 - Real.sqrt (1 - ‖w‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-120742",
+    "handle": "StanislavHronek94",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23551#proofs/mo-120742.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:36:04.782109+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:27:15Z"
+}

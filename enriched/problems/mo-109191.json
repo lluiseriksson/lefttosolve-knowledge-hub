@@ -1,0 +1,37 @@
+{
+  "id": "mo-109191",
+  "title": "Closure properties of familes of $G_\\delta$ sets.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/109191",
+  "module": "OMAStatements.S_mo_109191",
+  "file": "statements/mo-109191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-109191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a family of sets $G\\subset P(X)$, can one characterize by \"closure properties\" alone whether or not $G$ arises as the family of all $G_\\delta$ for some topology on $X$? some Polish space topology on $X$?\n\nOf course I'm not interested in the trivial answer, namely: if there exists a system of sets $T$ closed under unions and finite intersections such that every $A\\in G$ is a countable intersection of sets in $T$. \n\nI don't feel sure about the best way to bar this non-answer! Feel free to improve my question if you have an answer.\n\nI suppose I'm looking for something like this: (positive) statements with only universal quantifiers over combinatorially-restricted families of sets in $G$. Combinatorially restricted can allows for restrictions on the cardinality of the family, disjointness, nestedness, etc.\n\nThis is the easiest question of this type where I don't know the answer. So how about arbitrary levels of the Borel hierarchy?",
+  "lean": "theorem main :\n    (¬ ∀ X : Type, Characterizable (@Realizable X)) ∧\n    (¬ ∀ X : Type, Characterizable (@PolishRealizable X))",
+  "solution": {
+    "problem_id": "mo-109191",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212859",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:37:19.235245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:27:03Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T17:16:32Z` (Cycle #418). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T17:27:36Z` (Cycle #419). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5655 enriched items)
+## Domain: `algebra_complexity_coding_info` (5665 enriched items)
 
 - **`ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of ERH.extended_riemann_hypothesis.R2.H2.R2.H2
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1.json`
@@ -108,7 +108,7 @@ Updated `2026-12-07T17:16:32Z` (Cycle #418). Each entry includes the Lean 4 theo
 - **`OeisA117545.conjecture.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2129 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2130 enriched items)
 
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2.R1.H2.json`
@@ -160,7 +160,7 @@ Updated `2026-12-07T17:16:32Z` (Cycle #418). Each entry includes the Lean 4 theo
   - Repos: `extremal-polynomial-approximation-geometry`, `dynamical-contraction-symplectic-geometry`, `spectral-graph-extremal-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/arxiv-2506.15427.json`
   - Lean: `theorem main : ∀ (n : ℕ) (f : AddMonoidAlgebra ℂ (Fin n → ℤ)) (a : ℂ),     period (f + algebraMap ℂ (AddMonoidAlgebra ℂ (Fin n → ℤ)) a) =       PowerSeries.mk (fun i => a ^ i / (i.`
 
-## Domain: `general` (1789 enriched items)
+## Domain: `general` (1792 enriched items)
 
 - **`mo-511095`** (`pending` / `disproof`, 2026-12-07) — A model theory conjecture
   - Repos: `finite-free-anticommutator-chasm`, `finite-free-otto-villani`, `jrs-antidistinguishability-all-n`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-511095.json`
@@ -211,7 +211,7 @@ Updated `2026-12-07T17:16:32Z` (Cycle #418). Each entry includes the Lean 4 theo
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `nonlocal-bochner-davies-d4-minimal-healing` | Detail: `enriched/problems/oeis-a034175.json`
   - Lean: `theorem main : Function.Bijective a`
 
-## Domain: `spectral_matrix_operator_pde` (3376 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3379 enriched items)
 
 - **`arxiv-2107.09776`** (`pending` / `disproof`, 2026-12-07) — Anti-Integrability for 3-Dimensional Quadratic Maps
   - Repos: `dynamical-contraction-symplectic-geometry`, `equiangular-lines-dim18-20-certificates`, `graph-operator-snf-duality-v2`, `real-equiangular-lines-18-20-certificates` | Detail: `enriched/problems/arxiv-2107.09776.json`

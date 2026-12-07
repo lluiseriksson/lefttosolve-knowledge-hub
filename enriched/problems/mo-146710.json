@@ -1,0 +1,36 @@
+{
+  "id": "mo-146710",
+  "title": "Try to extend the averaging theory to stochastic case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146710",
+  "module": "OMAStatements.S_mo_146710",
+  "file": "statements/mo-146710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a time-varying linear system\n\\begin{align*}\n\\dot x(t)=A(t)x(t)\n\\end{align*}\nand its average system (the existence is assumed)\n\\begin{align*}\n\\dot x(t)=\\bar A x(t), \\quad \\bar A=\\lim_{t\\rightarrow \\infty}\\frac{ \\int_{t_0}^{t}A(s)ds}{t-t_0}.\n\\end{align*}\nBy the classic averaging theory, if the average system is asymptotically stable, then there exists an $\\varepsilon^* >0$ such that for all $\\varepsilon \\in (0, \\varepsilon^*)$, the following fast time-varying system\n\\begin{align*}\n\\dot x(t)=A(t/\\varepsilon)x(t)\n\\end{align*}\nis asymptotically stable.\n\nCan this result be extended to stochastic case as follows? For the stochastic linear system\n\\begin{align*}\nd x(t)=A(t)x(t)dt+B(t)x(t)dB(t),\n\\end{align*}\nsuppose its time-average system\n\\begin{align*}\nd x(t)=\\bar A x(t)dt+\\bar Bx(t)dB(t), \\quad \\bar A=\\lim_{t\\rightarrow \\infty}\\frac{ \\int_{t_0}^{t}A(s)ds}{t-t_0},\n\\bar B=\\lim_{t\\rightarrow \\infty}\\frac{ \\int_{t_0}^{t}B(s)ds}{t-t_0}\n\\end{align*}\nexists and it is asymptotically stable in a certain sense.\nThen can we conclude that the fast time-varying stochastic system\n\\begin{align*}\nd x(t)=A(t/\\varepsilon)x(t)dt+B(t/\\varepsilon)x(t)dB(t),\n\\end{align*}\nfor all $\\varepsilon \\in (0, …",
+  "lean": "theorem main : ∀ A B : ℝ → ℝ, Continuous A → Continuous B → ∀ a b : ℝ,\n    Average A a → Average B b → 2*a+b^2 < 0 →\n    ∃ d : ℝ, 0 < d ∧ ∀ e ∈ Set.Ioo 0 d,\n    Tendsto (fun t : ℝ => ∫ s in 0..t, (2*A (s/e) + B (s/e)^2)) atTop atBot",
+  "solution": {
+    "problem_id": "mo-146710",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195210",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:54:14.984924+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:27:01Z"
+}

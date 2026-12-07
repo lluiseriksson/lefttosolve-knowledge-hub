@@ -1,0 +1,36 @@
+{
+  "id": "mo-443459",
+  "title": "Does the restriction functor $j^* $ to Zariski open preserve the limit of $j^*$-split cosimplicial diagram?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443459",
+  "module": "OMAStatements.S_mo_443459",
+  "file": "statements/mo-443459.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This might be a trivial question but I could not find a satisfatory answer easily.\n\nLet $X = \\mathbb{C}$ and $U = \\mathbb{C}^*$, and let $j: U \\to X$ denote the open embedding.\n\nConsider $j^* : QCoh(X) \\to QCoh(U)$. It is known that $j^* $ preserves finite limit, however $j^* $ does not preserve arbitrary limit.\n\nFor example,\n$ \\mathbb{C}[[x]]$ is the limit of\n$$ \\cdots \\to \\mathbb{C}[x]/(x^3) \\to \\mathbb{C}[x]/(x^2) \\to \\mathbb{C}[x]/(x) $$\nwhere I abused notation to use quasi-coherent module of $\\mathbb{C}[x]$ to mean objects in $QCoh( \\mathbb{C})$. But when restricted to $U$, all the terms in the diagram become zero, whereas $ \\mathbb{C}[[x]]$ survives to $ \\mathbb{C}((x))$.\n\nThe question is, does $j^* $ preserve the (homotopy) limit of $j^*$-split cosimplicial diagram. You may upgrade $QCoh(X)$ to its appropriate $\\infty$-categorical version. This kind of condition appears in Barr-Beck-Lurie's comonadicity theorem. But I am not sure how to check it by hand (or by any other means).",
+  "lean": "theorem main :\n    (∀ m n (v : Surjection m n → Truncation n),\n      coface (OrderHom.id : Ordinal m →o Ordinal m) v = v) ∧\n    (∀ m l r n (f : Ordinal m →o Ordinal l) (g : Ordinal l →o Ordinal r)\n      (v : Surjection m n → Truncation n), coface g (coface f v) = coface (g.comp f) v) ∧\n    (∀ m (v : (n : ℕ) → Surjection m n → Truncation n),\n      LocalizedModule.mk (S := Submonoid.powers (X : R)) v 1 = 0) ∧\n    (∀ d : ℤ, d ≠ 0 → ∀ v : productTotal d, v = 0) ∧\n    ∃ v : productTotal 0, LocalizedModule.mk (S := Submonoid.powers (X : R)) v 1 ≠ 0",
+  "solution": {
+    "problem_id": "mo-443459",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13593#proofs/mo-443459.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:32:03.822118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:27:19Z"
+}

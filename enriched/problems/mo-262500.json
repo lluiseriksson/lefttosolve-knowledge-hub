@@ -1,0 +1,36 @@
+{
+  "id": "mo-262500",
+  "title": "Integer compositions with quadratic sum constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262500",
+  "module": "OMAStatements.S_mo_262500",
+  "file": "statements/mo-262500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A statistical question I'm studying has led me to the following counting problem: Let $\\lambda_j := \\binom{j}{2}$. For integers $1 \\le q \\le n$ and $1 \\le b \\le \\lambda_n$, determine $X[n,q,b]=$ the number of compositions $(i_1,\\dots,i_q)$ of $n$ (i.e. $\\sum i_j = n$ and $\\min_j i_j \\ge 1$) such that \n$\\sum_{j=1}^q \\lambda_{i_j} = b$. \n\nI can calculate $X[n,q,b]$ by means of the recursion\n$$X[n,q,b] = \\sum_{r=1}^q \\binom{q}{r} X[n-q,r,b+q-n]$$\nwith base cases \n$$\n\\begin{align}\nX[n,n,b] &= \\mathbf{1}\\{b=0\\}\\\\\nX[n,1,b] &= \\mathbf{1}\\{b=\\lambda_n\\}\\\\\nX[n,q,b] &= 0,\\,q>n\\text{ or }b>\\lambda_{n-q+1}.\n\\end{align}\n$$\n\nAt each level $n$ of the recursion there are $O(n^3)$ terms to compute, and each one takes $O(n)$ time, so this trying to solve for $X$ in this way becomes prohibitively slow for large $n$. \n\nI'm wondering if there is a way to speed this computation up, particularly if there is any sort of asymptotic (in $n$) approximation possible. The reason I think there might be is that normalizing the sequence $\\{X[n,q,b]\\}_{b=1}^{\\lambda_n}$ by its sum $\\binom{n-1}{q-1}$ and smoothing the resulting density a bit shows it to have a nice form that looks something like a gamma density, …",
+  "lean": "theorem main :\n    ∀ (n q : ℕ) (i : Fin q → ℕ), 1 ≤ q → (∀ j, 1 ≤ i j) → ∑ j, i j = n →\n      ∑ j, (i j).choose 2 ≤ (n - q + 1).choose 2",
+  "solution": {
+    "problem_id": "mo-262500",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208047",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:03:19.559775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:26:51Z"
+}
