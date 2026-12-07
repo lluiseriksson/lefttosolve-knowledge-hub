@@ -1,0 +1,36 @@
+{
+  "id": "mo-471457",
+  "title": "Does the combination of order isomorphism and manifold homeomorphism imply path topology homeomorphism on a Lorentzian manifold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471457",
+  "module": "OMAStatements.S_mo_471457",
+  "file": "statements/mo-471457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose the time-oriented spacetimes $(M_1 , g_1)$ and $(M_2, g_2)$ are homeomorphic under their manifold topologies $\\mathcal{M}_1$ and $\\mathcal{M}_2$ respectively.\n\nLet's call this map $\\phi: (M_1, \\mathcal{M}_1) \\rightarrow (M_2, \\mathcal{M}_2)$.\n\nThe Lorentzian metrics $g_1$ and $g_2$ induce binary relations $\\ll_1$ and $\\ll_2$ over their manifolds respectively which is defined as\n\n$p \\ll q \\leftrightarrow$ there exists a time-like path connecting $p$ to $q$\n\nSuppose the homeomorphism $\\phi$ is an $\\ll$ isomorphism, meaning:\n\n$$\\forall p,q \\in M_1 : p \\ll_1 q \\leftrightarrow \\phi(p) \\ll_2 \\phi(q) $$\n\nThe path topology on a Lorentzian manifold is defined as\n\nThe finest topology over $M$ such that its open sets induce the same topology on each of the timelike curves in $M$ (subspace topology), as the manifold topology does.\n\nThe question is if $\\phi$ being both a $\\ll$-isomorphism and a manifold topology homeomorphism implies $\\phi$ being a path topology homeomorphism (even if not under exactly the same map, though this is less appreciated, but still valuable).",
+  "lean": "theorem main : ∃ φ : Cylinder ≃ₜ Cylinder,\n    (∀ p q, chartPathChronology p q ↔ chartPathChronology (φ p) (φ q)) ∧\n    ¬ @Continuous Cylinder Cylinder chartPathTopology chartPathTopology φ",
+  "solution": {
+    "problem_id": "mo-471457",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216523",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:47.603827+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-280806",
+  "title": "First Betti number of a Reeb graph is not greater than that of the space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280806",
+  "module": "OMAStatements.S_mo_280806",
+  "file": "statements/mo-280806.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I have asked this question at math stackexchange, it was upvoted but got no answers; maybe you can help.)\n\nIt is well-known that $\\beta_1(R(f))\\le\\beta_1(X)$, where $\\beta_1$ is the first Betti number (number of loops), $X$ is a topological space, $f:X\\to\\mathbb R$ a continuous funcion, and $R(f)$ its Reeb graph, i.e., the space of contours of $f$ (connected components of levels of $f$): see, e.g., Computational Topology: An Introduction by Edelsbrunner & Harer, page 141.\n\nHowever, the commonly given argument looks flawed to me: it is said that the dimensionality of the space of images of all 1-cycles of $X$ in $R(f)$ does not exceed $\\beta_1(X)$, but why cannot $R(f)$ have other 1-cycles not induced from any 1-cycle of $X$?\n\nFor example, the height function $f$ on a Warsaw circle (a topologist's sine curve including a segment at the \"bad\" place, not just a point; plus a piece of a circle) $X$:\n\n or even \n\nis continuous and the $R(f)$ is a circle, $\\beta_1(R(f))=1$, while $\\beta_1(X)=0$ (here, Remark 2.7 on page 7). While it is true that the projection in $R(f)$ of any cycle in $X$ is zero, $R(f)$ has a cycle not projected from any cycle in $X$.\n\nWhere am I wrong? \n\nAnd even if …",
+  "lean": "theorem main : ∀ (X : Type v) [TopologicalSpace X] (f : C(X, ℝ)),\n    bettiOne (Reeb f) ≤ bettiOne X",
+  "solution": {
+    "problem_id": "mo-280806",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11963#proofs/mo-280806.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:41:03.264871+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:56Z"
+}

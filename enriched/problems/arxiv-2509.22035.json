@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2509.22035",
+  "title": "Point evaluation for polynomials on the circle",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Complex Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.22035",
+  "module": "OMAStatements.S_arxiv_2509_22035",
+  "file": "statements/arxiv-2509.22035.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.22035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $\\mathscr{C}_{d,p} \\leq dp/2+1$ for all $p \\geq 2$ and all degrees $d$.\n\nWe study the constant $\\mathscr{C}_{d,p}$ defined as the smallest constant $C$ such that $\\|P\\|_\\infty^p \\leq C\\|P\\|_p^p$ holds for every polynomial $P$ of degree $d$, where we consider the $L^p$ norm on the unit circle. We conjecture that $\\mathscr{C}_{d,p} \\leq dp/2+1$ for all $p \\geq 2$ and all degrees $d$. We show that the conjecture holds for all $p \\geq 2$ when $d \\leq 4$ and for all $d$ when $p \\geq 6.8$.",
+  "lean": "theorem main : ∀ (d : ℕ) (p : ℝ), 2 ≤ p → ∀ P : Polynomial ℂ, P.natDegree ≤ d →\n    ∀ θ : ℝ, ‖P.eval (Complex.exp (θ * Complex.I))‖ ^ p ≤\n      ((d : ℝ) * p / 2 + 1) * lpPow P p",
+  "solution": {
+    "problem_id": "arxiv-2509.22035",
+    "handle": "jakebruce",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186882",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T07:39:57.669663+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2509.22035.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (d : ℕ) (p : ℝ), Even d → 2 ≤ p → ∀ P : Polynomial ℂ,\n  P.natDegree = d → (∀ z : ℂ, ‖z‖ = 1 → P.eval z = z ^ d * (starRingEnd ℂ) (P.eval z)) →\n    (∀ z : ℂ, P.eval z = 0 → ‖z‖ = 1) →\n    ‖P.eval 1‖ ^ p ≤ ((d : ℝ) * p / 2 + 1) * lpPow P p"
+    },
+    {
+      "id": "arxiv-2509.22035.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (d : ℕ) (p : ℝ), Odd d → 2 ≤ p → ∀ P : Polynomial ℂ,\n  P.natDegree = d → (∀ z : ℂ, ‖z‖ = 1 → P.eval z = z ^ d * (starRingEnd ℂ) (P.eval z)) →\n    (∀ z : ℂ, P.eval z = 0 → ‖z‖ = 1) →\n    ‖P.eval 1‖ ^ p ≤ ((d : ℝ) * p / 2 + 1) * lpPow P p"
+    }
+  ],
+  "enriched_utc": "2026-12-07T08:01:14Z"
+}

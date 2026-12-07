@@ -1,0 +1,37 @@
+{
+  "id": "mo-353740",
+  "title": "Singular schemes with a torus action and embedded points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353740",
+  "module": "OMAStatements.S_mo_353740",
+  "file": "statements/mo-353740.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've got a couple rather geometric questions about the following setup.\n\nLet $X$ be a scheme over an algebraically closed field ($\\mathbb{C}$, say) with the action of a torus $T$, such that the action has finitely many fixed points. $X$ may have some mild singularities but is normal, Cohen-Macaulay, etc. Let $\\mathscr{L}$ be a $T$-equivariant line bundle on $X$.\n\nWe can form the $T$-fixed subscheme $X^T$. In general, the $\\mathbb{C}$ points of $X^T$ will be some discrete set, but $X^T$ need not be reduced, so we should think of $X^T$ as some nonreduced scheme supported at some finite set of points.\n\nFurthermore, let me consider a rational curve $Y \\hookrightarrow X$, stable under the $T$ action, joining two $T$-fixed points $p_1$ and $p_2$ in $X$. If I assume that $Z$, the component of $X^T$ supported at $p_2$, is nonreduced, I could consider the scheme $Y'=Y \\cup_{p_2} Z$ (I am not sure exactly how to make this more precise: do I want a pushout of these two schemes?).\n\nQuestion 1: In the above setup, am I justified in viewing this scheme $Y'$ as $Y$ along with some embedded points (corresponding to the non-reduced points over $p_2$)?\n\nQuestion 2: Let $I$ be the ideal sheaf of …",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (J K m : Ideal R),\n      J.IsPrime → m.IsMaximal → J < m → K.radical = m →\n      (J ⊓ K).radical = J ∧\n      (∀ P : Ideal R, P ∈ associatedPrimes R (R ⧸ (J ⊓ K)) ↔\n        P = J ∨ (P = m ∧ ¬ J ≤ K)) ∧\n      (J ⊔ K = m → K < m → m ∈ associatedPrimes R (R ⧸ (J ⊓ K))) ∧\n      Function.Injective (restrictPair J K) ∧\n      (∀ (a : R ⧸ J) (b : R ⧸ K),\n        Ideal.Quotient.factor (le_sup_left : J ≤ J ⊔ K) a =\n          Ideal.Quotient.factor (le_sup_right : K ≤ J ⊔ K) b ↔\n        (a, b) ∈ Set.range (restrictPair J K))",
+  "solution": {
+    "problem_id": "mo-353740",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216608",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:30Z"
+}

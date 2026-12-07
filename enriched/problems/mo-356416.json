@@ -1,0 +1,37 @@
+{
+  "id": "mo-356416",
+  "title": "Algebras from a basis of a Frobenius algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356416",
+  "module": "OMAStatements.S_mo_356416",
+  "file": "statements/mo-356416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative Frobenius algebra over a field $K$ (we can assume that $A$ is local).\nWe can assume $A=K[x_1,...,x_r]/I$ for an ideal $I$ with $J^n \\subseteq I \\subseteq J^2$ where $J=<x_i>$, the ideal of $K[x_1,...,x_r]$.\n\nLet $B=\\{v_i \\}$ be a monomial vector space basis (meaning $v_i$ is a homogeneous polynomial in $x_i$) of $A$ containing the unit of $A$. \nLet $M_i:=v_i A$ and $M:= \\bigoplus_{}^{}{M_i}$ and $C:=\\underline{End_A}(M)$ the stable endomorphism ring of $M$.\n\n Question: Is $C$ independent of the choosen basis $B$ up to isomorphism?",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] (r n : ℕ) (I : Ideal (MvPolynomial (Fin r) K)),\n      let J : Ideal (MvPolynomial (Fin r) K) := Ideal.span (Set.range MvPolynomial.X)\n      let A := MvPolynomial (Fin r) K ⧸ I\n      ∀ [IsLocalRing A] [Module.Finite K A],\n        ((J ^ n ≤ I ∧ I ≤ J ^ 2) →\n          ((∃ ℓ : A →ₗ[K] K, (LinearMap.compr₂ (LinearMap.mul K A) ℓ).Nondegenerate) →\n            ∀ b₁ b₂ : Module.Basis (Fin (Module.finrank K A)) K A,\n              ((IsHomogeneousBasisContainingOne I b₁ ∧ IsHomogeneousBasisContainingOne I b₂) →\n                Nonempty (stableEnd A (basisModule b₁) ≃+* stableEnd A (basisModule b₂)))))",
+  "solution": {
+    "problem_id": "mo-356416",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216330",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:39:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:04Z"
+}

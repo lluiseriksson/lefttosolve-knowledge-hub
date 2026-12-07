@@ -1,0 +1,36 @@
+{
+  "id": "mo-455463",
+  "title": "Non-uniqueness of solutions to a simple nonlinear elliptic PDE in $\\mathbb R^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/455463",
+  "module": "OMAStatements.S_mo_455463",
+  "file": "statements/mo-455463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is about non-uniqueness of solutions of an elliptic PDE in $\\mathbb R^n$ with source term in a scaling-subcritical space (regular, but with too slow decay at infinity), and with some nice a priori bounds. I have zero background in this kind of problems, so I need help to find the relevant references.\n\nNotation. $H^k(\\mathbb R^n)$ denotes the Sobolev space $W^{k,2}(\\mathbb R^n)$. The Sobolev space $W^{k,p}(\\mathbb R^n)$ is the Banach space of functions in $L^p$ with all derivatives up to order $k$ in $L^p$.\n\nConsider a very simple semilinear elliptic PDE:\n$$ \\left\\{\\begin{aligned}\n&-\\Delta u=\\partial_{x}(u^2+f)& &\\text{in } \\mathbb R^3,\\\\\n& \\,\\,\\,u(\\mathbf x)\\to 0\\,,& &\\mathbf x\\to\\infty,\n\\end{aligned}\\right. $$\nwhere $\\mathbf x=(x,y,z)$. The boundary conditions are not rigorous, it is just to describe the kind of solutions we want. The critical Lebesgue spaces with respect to the natural scaling symmetry are:\n$$ u\\in L^{3}(\\mathbb R^3), f\\in L^{3/2}(\\mathbb R^3). $$\nI know two ways of finding solutions.\n\n• Strong solutions.\nBy using the fixed point theorem, it is possible to show that if $f\\in L^{3/2}(\\mathbb R^3)$ is small enough, then there exists a unique small …",
+  "lean": "theorem main :\n    ∀ f u v : Space → ℝ, MemLp f 2 volume →\n      IsWeakSolution f u → IsWeakSolution f v → u =ᵐ[volume] v",
+  "solution": {
+    "problem_id": "mo-455463",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216363",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:43:30.839043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:02Z"
+}

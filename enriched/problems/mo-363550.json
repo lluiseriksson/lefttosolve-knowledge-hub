@@ -1,0 +1,36 @@
+{
+  "id": "mo-363550",
+  "title": "Integral operator with Bessel kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/363550",
+  "module": "OMAStatements.S_mo_363550",
+  "file": "statements/mo-363550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $x,y\\ge 0$, let\n$$\nk(x,y)= \\frac {J_1(2\\sqrt{xy})}{\\sqrt{xy}},\n$$\nwhere $J_1$ is the the Bessel function of the first kind\n$$\nJ_{1}(z)=\\sum_{k=0}^{\\infty}(-1)^{k} \\frac{\\left(\\frac{z}{2}\\right)^{2 k+1}}{k !(k+1) !}.\n$$\nDoes this kernel give a bounded linear operator on $L^2(0,+\\infty)$:\n$$\n Af(x) =\\int_{0}^\\infty k(x,y) f(y) dy.\n$$\nNote that the kernel $k(x,y)$ is not square-integrable since\n$$\n\\int_0^\\infty \\left( \\frac {J_1(2\\sqrt{x})}{\\sqrt{x}}\\right)^2 dx= 1.\n$$\n\nCross post math.stackexchange",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-363550",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216610",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:43Z"
+}

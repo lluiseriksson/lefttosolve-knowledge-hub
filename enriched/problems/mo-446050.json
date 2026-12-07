@@ -1,0 +1,37 @@
+{
+  "id": "mo-446050",
+  "title": "Semi-direct products and associated graded Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446050",
+  "module": "OMAStatements.S_mo_446050",
+  "file": "statements/mo-446050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ and $H$ be groups and $G\\ltimes H$ their semi-direct product given by $f\\colon G\\to \\operatorname{Aut}(H)$ satisfying $f(g)=\\operatorname{id}_H$ in $H/[H,H]\\,$ for all $g\\in G$. In this situation, one can construct the semi-direct product of their associated (to the lower central series) graded Lie algebras by $\\operatorname{gr}f\\colon \\operatorname{gr}G\\to \\operatorname{Der gr}H$.\n\nQuestion: If $G$ and $H$ is residually nilpotent, does $\\operatorname{gr}(G\\ltimes H)\\cong \\operatorname{gr}G\\ltimes \\operatorname{gr}H$ hold?\n\nOne example is pure braid groups and Drinfeld-Kohno Lie algebras: $\\mathrm{PB}_{n+1}=\\mathrm{PB}_n \\ltimes F_n$ and $\\mathfrak{p}_{n+1} = \\mathfrak{p}_n \\ltimes \\mathfrak{lie}_n$. $\\mathrm{PB}_n$ and free groups are both residually nilpotent, so the nilpotency assumption seems plausible.\n\nThank you.",
+  "lean": "theorem main : ∀ (G : Type*) (H : Type*) [Group G] [Group H] (f : G →* MulAut H),\n    TrivialOnAbelianization f → ResiduallyNilpotent G → ResiduallyNilpotent H →\n      GradedLieSplits f",
+  "solution": {
+    "problem_id": "mo-446050",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11969#proofs/mo-446050.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:41:06.516027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:54Z"
+}

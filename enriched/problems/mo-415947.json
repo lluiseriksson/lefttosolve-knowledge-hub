@@ -1,0 +1,36 @@
+{
+  "id": "mo-415947",
+  "title": "Singular complex and homotopy coherent nerve as simplicial sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415947",
+  "module": "OMAStatements.S_mo_415947",
+  "file": "statements/mo-415947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a CW complex.\n\nIs the simplicial set $\\ \\mathrm{Sing}\\ X$ isomorphic to the homotopy coherent nerve of some Kan enriched category?\n\nIs this true for $X$ = the real line?",
+  "lean": "theorem main : ∃ (C : Type) (enrichment : EnrichedCategory SSet.{0} C),\n    letI := enrichment\n    (∀ x y : C, SSet.KanComplex (x ⟶[SSet.{0}] y)) ∧\n      Nonempty ((TopCat.toSSet.obj (TopCat.of ℝ)) ≅\n        SimplicialNerve (ForgetEnrichment SSet.{0} C))",
+  "solution": {
+    "problem_id": "mo-415947",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216655",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:35Z"
+}

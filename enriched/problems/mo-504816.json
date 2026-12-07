@@ -1,0 +1,36 @@
+{
+  "id": "mo-504816",
+  "title": "The image of the spin group of a split real quadratic vector space under a spinor representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504816",
+  "module": "OMAStatements.S_mo_504816",
+  "file": "statements/mo-504816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be an even-dimensional real vector space equipped with a nondegenerate symmetric bilinear form $B$ that is split, e.g., $V = (\\mathbb{R}^d)^\\ast \\oplus \\mathbb{R}^d$ with $B((\\alpha,X),(\\beta,Y)) := \\tfrac{1}{2}(\\alpha(Y)+\\beta(X))$.\nLet $\\operatorname{Cl}(V,B)$ denote the Clifford algebra of $V$ with respect to $B$, let $\\operatorname{Spin}(V,B)$ denote the resulting spin group (with the convention that $x^T x = -1$ is allowed), and let $\\rho : \\operatorname{Cl}(V,B) \\to \\operatorname{End}(S)$ be an irreducible $\\mathbb{Z}/2\\mathbb{Z}$-graded representation.\n\nQuestion: In general, is there a necessary and sufficient condition for $M \\in \\operatorname{GL}(S)$ to lie in $\\rho(\\operatorname{Spin}(V,B))$?\n\nI vaguely recall that there's a theorem of Chevalley (?) according to which $\\rho(\\operatorname{Spin}(V,B)) = \\operatorname{SL}(S)$ whenever $\\dim V = 6$, though I may well have misread Cartan and Chevalley's archaic notation. Beyond that, I know that elements of $\\rho(\\operatorname{Spin}(V,B))$ will have to map pure spinors to pure spinors in general, but I have no idea if this is ever sufficient.\n\nContext: Take $V = (\\mathbb{R}^d)^\\ast \\oplus \\mathbb{R}^d$ with …",
+  "lean": "theorem main :\n    ∃ (ρ : CliffordAlgebra Q →ₐ[ℝ] Mat) (M : Matˣ),\n      Function.Surjective ρ ∧\n      (∀ v : V, ρ (CliffordAlgebra.ι Q v) = gamma v) ∧\n      Matrix.det (M : Mat) = 1 ∧\n      (∀ (s : Spinor) (v : V), gamma v *ᵥ ((M : Mat) *ᵥ s) = 0 ↔ gamma v *ᵥ s = 0) ∧\n      (∀ x : (CliffordAlgebra Q)ˣ, fullSpin x → ρ (x : CliffordAlgebra Q) ≠ (M : Mat))",
+  "solution": {
+    "problem_id": "mo-504816",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216660",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-309566",
+  "title": "Quotient space, homogeneous space, and higher homotopy groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309566",
+  "module": "OMAStatements.S_mo_309566",
+  "file": "statements/mo-309566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Preparation and my input:\n\nFor the quotient space $G/H$, knowing the homotopy\ngroups of $G$ and $H$ one can determine homotopy groups from the long\nexact sequence\n\n$$\n...\n\\to \\pi_n(H) \\to \\pi_n(G) \\to \\pi_n(G/H)\n\\to \\pi_{n-1}(H) \\to \\pi_{n-1}(G) \\to \\pi_{n-1}(G/H) \\to ....\n$$\nBut in practice, this looks not so easy. I wonder can we use whatever tricks or methods to obtain the homopoty groups of the following quotient space $\\pi_n(G/H)$? [With your patience, please see below two questions.]\n\nLet us we take $N=3$ for all $N$.\n\n• Consider the group: \n\n $${G}=\\frac{SU(N)_A \\times SU(N)_{B_1} \\times SU(N)_{B_2} \\times U(1)}{(\\mathbb{Z}_N)^2}\\equiv \\frac{G_0}{G_1},$$\n\nThe $SU(N)$ is a rank-$N$ special unitary matrix (in fundamental representation) containing the identity $\\mathbb{I}_N$ (a rank-$N$ identity) matrix.\n\nthis group can be understood as a 4-multiplet\n$$(g_A, g_{B,1},g_{B,2}, e^{i \\theta}) \\in SU(N)_A \\times SU(N)_{B_1} \\times SU(N)_{B_2}\\times U(1),$$\nsuch that\n$(e^{i \\frac{2\\pi}{N}} \\mathbb{I}_N, \\mathbb{I}_N, \\mathbb{I}_N, e^{-i \\frac{2\\pi}{N}}) \\simeq 1$ is identified as a new identity element, thus the first $\\mathbb{Z}_N$ generator mod out in $G$, while $( …",
+  "lean": "theorem main :\n    K = Subgroup.closure {centerEmbedding (rootOfUnity, 1), centerEmbedding (1, rootOfUnity)} ∧\n      (∀ z : Circle, z ∈ roots 2 ↔ z = 1 ∨ z = -1) ∧\n      (∀ g : SU × roots 2, QuotientGroup.mk' K (graphEmbedding g) = 1 ↔\n        ∃ r : roots 3, g.1 = scalarSU r ∧ g.2 = 1) ∧\n      ∃ e : (G ⧸ H) ≃ₜ (U × SU), ∀ x, e (project x) = coordinates x",
+  "solution": {
+    "problem_id": "mo-309566",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216554",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:47Z"
+}

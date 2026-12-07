@@ -1,0 +1,36 @@
+{
+  "id": "mo-453047",
+  "title": "Is an infinite direct sum of quasi-coherent $\\mathcal{O}_X$-modules quasi-coherent on a complex manifold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453047",
+  "module": "OMAStatements.S_mo_453047",
+  "file": "statements/mo-453047.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On any ringed space $(X,\\mathcal{O}_X)$ we can define quasi-coherent $\\mathcal{O}_X$-modules: A sheaf of $\\mathcal{O}_X$-modules $\\mathcal{F}$ is quasi-coherent if for every point $x\\in X$ there exists an open neighborhood $x\\in U\\subset X$ such that $\\mathcal{F}|_U$ is isomorphic to the cokernel of a map\n\n$$\n\\bigoplus_{j\\in J}\\mathcal{O}_U \\to \\bigoplus_{i\\in I}\\mathcal{O}_U.\n$$\nSee Stack Project Section 17.10.\n\nWe know that in general an infinite direct sum of quasi-coherent $\\mathcal{O}_X$-modules is not necessarily quasi-coherent. See Stack Project Example 17.10.9. On the other hand, if $X$ is a scheme, then any direct sum of quasi-coherent $\\mathcal{O}_X$-modules is still quasi-coherent. See Stack Project Section 26.24.\n\nWe can consider quasi-coherent $\\mathcal{O}_X$-modules over ringed spaces which are not schemes. For example, $X$ is a complex manifold and $\\mathcal{O}_X$ is the sheaf of holomorphic functions.\n\nMy question is: for a complex manifold $X$ with $\\mathcal{O}_X$ the sheaf of holomorphic functions, is an infinite direct sum of quasi-coherent $\\mathcal{O}_X$-modules still quasi-coherent?",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]\n    (X : Type) [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]\n    [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ω X]\n    (ι : Type) [Infinite ι] (F : ι → SheafOfModules.{0} (holomorphicRing (E := E) (X := X))),\n    (∀ i, (F i).IsQuasicoherent) → (∐ F).IsQuasicoherent",
+  "solution": {
+    "problem_id": "mo-453047",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11970#proofs/mo-453047.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:41:07.56626+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:12Z"
+}

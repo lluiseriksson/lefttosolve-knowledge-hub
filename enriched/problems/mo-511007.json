@@ -1,0 +1,37 @@
+{
+  "id": "mo-511007",
+  "title": "A decomposition of an open bounded set into cubes that intersect the boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511007",
+  "module": "OMAStatements.S_mo_511007",
+  "file": "statements/mo-511007.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511007.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\Omega \\subseteq \\mathbb{R}^n$ is an open, non empty bounded set. I would like to construct a family of closed cubes $\\{ Q_j\\}$ with the following properties.\n\n\\begin{align}\n&Q_j^\\circ \\subseteq \\Omega \\\\\n&\\Omega \\subseteq \\bigcup_j Q_j \\\\\n&Q_j^\\circ \\cap Q_k^\\circ = \\emptyset, \\,\\,\\, \\forall k \\neq j \\\\\n&Q_j \\cap \\partial \\Omega \\neq \\emptyset, \\,\\,\\, \\forall j.\n\\end{align}\n\nOf course the property that creates the whole difficulty is the fourth one. I should also mention that for $n=1$ this is trivial, just by taking as $Q_j$ the closures of the connected components of $\\Omega$.\nAlso if it helps one could assume that $\\Omega$ is a Jordan domain with smooth boundary, but I would not like to have geometric conditions such as convexity etc.\n\nI suspect that it might not been possible, since it seems that a simple greedy algorithm fails to do it, but I do not have a counterexample.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (_hn : 0 < n) (Ω : Set (Fin n → ℝ)),\n      IsOpen Ω → Ω.Nonempty → Bornology.IsBounded Ω →\n        ∃ cubes : Set (Set (Fin n → ℝ)),\n          Ω ⊆ ⋃₀ cubes ∧\n          (∀ Q ∈ cubes, (∃ (a : Fin n → ℝ) (s : ℝ), 0 < s ∧ Q = cube a s) ∧\n            interior Q ⊆ Ω ∧ (Q ∩ frontier Ω).Nonempty) ∧\n          cubes.Pairwise (fun Q R => Disjoint (interior Q) (interior R))",
+  "solution": {
+    "problem_id": "mo-511007",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216645",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:33Z"
+}

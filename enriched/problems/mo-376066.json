@@ -1,0 +1,37 @@
+{
+  "id": "mo-376066",
+  "title": "A covariant functor on a given abelian category and comparison of homology in target and source",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376066",
+  "module": "OMAStatements.S_mo_376066",
+  "file": "statements/mo-376066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The definition of cohomology of a complex is based on the following:\n\nWe have a complex (of appropriate objects) $$0\\leftarrow C_0\\leftarrow C_1\\leftarrow C_2\\ldots \\leftarrow C_n\\ldots$$\nThen for an abelian group $G$, we consider the dual complex $$0\\rightarrow Hom(C_0,G)\\rightarrow Hom(C_1,G)\\rightarrow\\ldots Hom(C_n,G)\\ldots$$\nThis complex generates the cohomology associated to the initial complex $C_n$.\n\nNow, for an appropriate object $G$, let's consider the following complex:\n\n$$0\\leftarrow Hom(G,C_0)\\leftarrow Hom(G,C_1)\\ldots \\leftarrow Hom(G,C_n)\\ldots$$\n\nIs there any terminology for this construction? Is there an analogue of the universal coefficient theorem in order to give a relation between the homology of the latter complex and the homology of the initial complex for $C_n$? Are there any applications of this construction which show that the latter homology is more useful or more convenient than the initial one?Can one give some nontrivial examples in algebraic topology?",
+  "lean": "theorem main : ∀ (A : Type u) [Category.{v} A] [Abelian A]\n    (G : A) (K : ChainComplex A ℕ) (n : ℕ), Comparison G K n",
+  "solution": {
+    "problem_id": "mo-376066",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216623",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:32Z"
+}

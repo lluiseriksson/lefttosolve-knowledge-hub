@@ -1,0 +1,37 @@
+{
+  "id": "mo-439385",
+  "title": "What are known properties of the boundary curves of J-holomorphic curve with boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/439385",
+  "module": "OMAStatements.S_mo_439385",
+  "file": "statements/mo-439385.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\Sigma$ be a punctured Riemann surface with punctured boundary, and $(M, J)$ be a $2n$-manifold with almost complex structure $J$. Let $L$ be a totally real submanifolds of $M$ in smooth category.\n\nThen, my question is, what facts are known for the boundaries of J-holomorphic curves $u : \\Sigma \\to M$.\n\n• The regularity of $u(\\partial \\Sigma)$. Does it need to be smooth? or just $C^1$?\n\n• Local structure of $u(\\partial\\Sigma)$, possibly analogy of the Micallef-White theorem or similar things.\n\n• Types of singuarlities on the boundary.\n\n• The nature of J-holomorphic curve near some type of singularities?\n\nMaybe the facts will also depend on the regularity, and additional properties of $L$, but I don't know this neither.\n\nI've already found some papers about this(especially for J-holomorphic disc), but since I don't know what results are known, I would like to know recent developments and collections of results on this topic. I'm worried that this question is too big to ask here.\n\nThis question is asking kind of the converse of related:Which curves are boundary of pseudoholomorphic curves?",
+  "lean": "theorem main :\n    ∃ u : ℂ → ℂ × ℂ,\n      ContDiff ℂ ∞ u ∧ Function.Injective u ∧ Set.MapsTo u boundary realPlane ∧\n      (∀ w : ℂ × ℂ, w ∈ realPlane → Complex.I • w ∈ realPlane → w = 0) ∧\n      (0 : ℂ × ℂ) ∈ u '' boundary ∧\n      ∀ (γ : ℝ → ℂ × ℂ) (v : ℂ × ℂ),\n        γ 0 = 0 → HasDerivAt γ v 0 → (∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ u '' boundary) →\n        v = 0",
+  "solution": {
+    "problem_id": "mo-439385",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216662",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:16Z"
+}

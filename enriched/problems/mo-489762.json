@@ -1,0 +1,37 @@
+{
+  "id": "mo-489762",
+  "title": "Non-topological obstructions to extending the gauge transformation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489762",
+  "module": "OMAStatements.S_mo_489762",
+  "file": "statements/mo-489762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As it is well-known, there may exist topological obstructions to continue the gauge transformations.\n\nSuppose now that $M$ is a compact manifold, $U$ is an open subset, $V = \\bar U$, $W$ is a neighborhood of $V$.\n\n(I am, in fact, more interested in a case when $M$ is a manifold with boundary, and $U$ is a neighborhood of this boundary.)\n\nSuppose that $P \\to M$ is a principal $G$-bundle, and that $g$ is the gauge transformation defined on $W$. Suppose also that \\begin{equation}\\label{vanish} H^{q+1}(M, U, \\pi^{q}(G)) = 0 \\ \\ \\ (*)\\end{equation} for all $q$ .\n\nIs there a way to extend $g$ out of $V$? As the linked question shows, it exists up to homotopy; I am interested if the compactness can give the more precise statement.\n\nP. S. There is a parallel question that I am very much intrigued by as well.\nSuppose that (*) does not hold but $g_t, t \\in [0, 1]$ is a sequence of gauge transformations as above so that each of them is extendable. Does there always exist an extension continuous in $t$?",
+  "lean": "theorem main : ∀ {M P G : Type*} [TopologicalSpace M] [CompactSpace M] [T2Space M]\n    [TopologicalSpace P] [TopologicalSpace G] [Group G] [IsTopologicalGroup G]\n    [MulAction Gᵐᵒᵖ P] (π : P → M) (bundle : IsPrincipalBundle (G := G) π)\n    (U W : Set M) (_hU : IsOpen U) (hW : IsOpen W) (hVW : closure U ⊆ W)\n    (g : C(I × (π ⁻¹' W : Set P), G))\n    (hg : ∀ (t : I) (p : (π ⁻¹' W : Set P)) (k : G),\n      g (t, ⟨MulOpposite.op k • p.val, by\n        change π (MulOpposite.op k • p.val) ∈ W\n        rw [bundle.proj_action]\n        exact p.property⟩) =\n        k⁻¹ * g (t, p) * k)\n    (hExt : ∀ t : I, ∃ a : C(P, G), IsGauge a ∧\n      ∀ (p : P) (hp : π p ∈ closure U), a p = g (t, ⟨p, hVW hp⟩)),\n    ∃ a : C(I × P, G), (∀ t : I, IsGauge fun p => a (t, p)) ∧\n      ∀ (t : I) (p : P) (hp : π p ∈ closure U), a (t, p) = g (t, ⟨p, hVW hp⟩)",
+  "solution": {
+    "problem_id": "mo-489762",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216564",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:44.307182+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:38Z"
+}

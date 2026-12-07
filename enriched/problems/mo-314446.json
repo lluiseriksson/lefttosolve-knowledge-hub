@@ -1,0 +1,37 @@
+{
+  "id": "mo-314446",
+  "title": "Induced Homomorphism on Cohomology of Symmetric Group 3",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314446",
+  "module": "OMAStatements.S_mo_314446",
+  "file": "statements/mo-314446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the symmetric group $S_3$, there is an inclusion $i:\\mathbb{Z}/3\\mathbb{Z}\\hookrightarrow S_3$. How can I assert that the induced homomorphism $$i^{\\ast}:H^{n}(S_3,\\mathbb{Z})\\rightarrow H^{n}(\\mathbb{Z}/3\\mathbb{Z},\\mathbb{Z})$$ is non-trivial? I am interested in the cases $n=4k$, $k>0$, where $i^{\\ast}:\\mathbb{Z}/6\\mathbb{Z}\\rightarrow\\mathbb{Z}/3\\mathbb{Z}$.\n\nThis should be a simple question, but I haven't found an answer.\n\nAlso, it should be useful that $H^{\\ast}(S_3,\\mathbb{Z})$ can be computed with the Lyndon-Hochschild-Serre spectral sequence $$E_{2}^{p,q}=H^{p}(\\mathbb{Z}/2\\mathbb{Z}\\,,\\,H^{q}(\\mathbb{Z}/3\\mathbb{Z}\\,,\\,\\mathbb{Z})),$$ where there is a non-trivial (edge) morphism $$H^{4k}(S_3,\\mathbb{Z})\\rightarrow E_{\\infty}^{0,4k}=H^{0}(\\mathbb{Z}/2\\mathbb{Z}\\,,\\,H^{4k}(\\mathbb{Z}/3\\mathbb{Z}\\,,\\,\\mathbb{Z}))=H^{4k}(\\mathbb{Z}/3\\mathbb{Z},\\mathbb{Z})=\\mathbb{Z}/3\\mathbb{Z}.$$ But I can't affirm that this is $i^{\\ast}$.",
+  "lean": "theorem main :\n    ∀ (i : Multiplicative (ZMod 3) →* Equiv.Perm (Fin 3)),\n      Function.Injective i →\n      ∀ k : ℕ, 0 < k →\n        groupCohomology.map (A := Rep.trivial ℤ (Equiv.Perm (Fin 3)) ℤ) i (𝟙 _) (4 * k) ≠ 0",
+  "solution": {
+    "problem_id": "mo-314446",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216584",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:45.013563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:08Z"
+}

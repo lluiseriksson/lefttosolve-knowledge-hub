@@ -1,0 +1,37 @@
+{
+  "id": "mo-243098",
+  "title": "Banach spaces: A ball being a subset of the interior of the union of two balls",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243098",
+  "module": "OMAStatements.S_mo_243098",
+  "file": "statements/mo-243098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a separable reflexive Banach space and let $A$, $B_1$, and $B_2$ be three closed balls in $X$. Is there a `handy' necessary and sufficient condition for checking whether $A \\subseteq (B_1 \\cup B_2)^{\\circ}$, i. e., whether $A$ is a subset of the interior (w. r. t. the norm topology) of the union of $B_1$ and $B_2$?\n\nIf that is not well-posed, then let me phrase a more concrete instance: Let $X := L^p(\\Omega)$, in which:\n\n• $\\Omega$ is a bounded and smooth subset of $\\mathbb{R}^n$, for some $n > 0$.\n\n• $p \\in (1, \\infty)$ is a computable real number. \n\nNow let $\\mathcal{B}_\\mathbb{Q}$ denote the set of all balls (also called cells) of the form $(x_0,r) := \\{ y \\in X: \\| y - x_0 \\| \\leq r \\}$, where:\n\n• $r \\in \\mathbb{Q}$, i. e., $r$ is a rational number.\n\n• the centre $x_0$ is finitely representable (say, a piece-wise affine function having finitely many pieces with rational coordinates).\n\nThe questions are:\n\n• Is the relation $A \\subseteq (B_1 \\cup B_2)^{\\circ}$ on $\\mathcal{B}_\\mathbb{Q}^3$recursively enumerable? In other words, is there an `algorithm' that takes three balls $A, B_1, B_2 \\in \\mathcal{B}_\\mathbb{Q}$ (which we know are finitely representable), and …",
+  "lean": "theorem main : ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (a b₁ b₂ : E) (r r₁ r₂ : ℝ),\n    Metric.closedBall a r ⊆ interior (Metric.closedBall b₁ r₁ ∪ Metric.closedBall b₂ r₂) ↔\n      ∀ x ∈ Metric.closedBall a r, ∃ ε > 0,\n        ∀ (f g : E →L[ℝ] ℝ), ‖f‖ ≤ 1 → ‖g‖ ≤ 1 →\n          ∃ α β : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ 0 < α + β ∧\n            ε * ‖α • f + β • g‖ ≤ α * (r₁ - f (x - b₁)) + β * (r₂ - g (x - b₂))",
+  "solution": {
+    "problem_id": "mo-243098",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216570",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:44.617738+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:49Z"
+}

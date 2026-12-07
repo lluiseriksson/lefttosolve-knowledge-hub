@@ -1,0 +1,36 @@
+{
+  "id": "mo-426671",
+  "title": "Boundary behavior of conformal map on domain satisfying an exterior sphere condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426671",
+  "module": "OMAStatements.S_mo_426671",
+  "file": "statements/mo-426671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm in the middle of a project concerning a Bernoulli-type free boundary problem in $\\mathbb{R}^2$ and, as part of this project, I would like to understand the boundary behavior of conformal maps on domains that satisfy an exterior sphere condition.\n\nLet $\\Omega \\subset \\mathbb{R}^2$ be a bounded domain (open, connected) and assume that $\\Omega$ satisfies a uniform exterior sphere condition. Let $f: \\Omega \\to D$ be a conformal map, where $D$ is the open unit disk. My first question is the following: what sort of regularity will $f$ have on $\\overline{\\Omega}$ and what is a good reference for this result? I know that, due to results of Lesley and others, $f$ is $C^{0,\\alpha}$ for some $\\alpha \\in (0,1)$; I suspect this holds for any $\\alpha \\in (0,1)$, but could well be wrong. This follows from the fact that $\\Omega$ will satisfy an exterior cone condition. Would anything change if I also assume the domain is Lipschitz?\n\nI'm familiar with the Painlevé-type results that say if $\\partial\\Omega$ is $C^{k+\\varepsilon}$, then $f$ will extend to be univalent and $C^k$ from $\\overline{\\Omega}$ into $\\overline{D}$. However, I'm having some trouble finding results where the regularity of …",
+  "lean": "theorem main :\n    ∃ (Ω : Set ℂ) (f : ℂ → ℂ),\n      IsOpen Ω ∧ IsConnected Ω ∧ Bornology.IsBounded Ω ∧ UniformExteriorSphere Ω ∧\n      ConformalMapOntoDisk Ω f ∧\n      ¬ ∃ F : ℂ → ℂ, ContinuousOn F (closure Ω) ∧ Set.EqOn F f Ω",
+  "solution": {
+    "problem_id": "mo-426671",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216664",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:20Z"
+}

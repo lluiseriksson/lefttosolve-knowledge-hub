@@ -1,0 +1,36 @@
+{
+  "id": "mo-362068",
+  "title": "A subclass of upper semi-Fredholm operators defined by the essential norms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362068",
+  "module": "OMAStatements.S_mo_362068",
+  "file": "statements/mo-362068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an operator $T:X\\rightarrow Y$, we let $\\|T\\|_{e}$ denote the essential norm of $T$, that is, the distance from the compact operators, $$\\|T\\|_{e}:=\\textrm{d}(T,\\mathcal{K}(X,Y)).$$\nWe set $$\\zeta(T):=\\inf\\{\\frac{\\|TS\\|_{e}}{\\|S\\|_{e}}: S\\in \\mathcal{L}(W,X)\\setminus \\mathcal{K}(W,X)\\},$$\nwhere the infimum is taken over all Banach spaces $W$ and all non-compact operators $S:W\\rightarrow X$.\n\nIt is easy to see that $T$ is upper semi-Fredholm whenever $\\zeta(T)>0.$ That is, the class $\\{T:\\zeta(T)>0\\}$ is a subclass of upper semi-Fredholm operators. \n\nQuestion. Are there qualitative characterizations of this class of operators?",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (X Y : BanachSpace.{u} 𝕜) (T : X →L[𝕜] Y),\n      0 < zeta T ↔\n        ∀ W : BanachSpace.{u} 𝕜, ReflectsCompactness T W ∧ HasClosedCompactSum T W",
+  "solution": {
+    "problem_id": "mo-362068",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216609",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:00:42Z"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "mo-499750",
+  "title": "Existence of an odd prime $p$ such that the sum of last two base-$p$ digits is at least $p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/499750",
+  "module": "OMAStatements.S_mo_499750",
+  "file": "statements/mo-499750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I conjecture that\n\nFor every integer $k>78$, there exists an odd prime $p$ such that the sum of last two base-$p$ digits of $k$ is $\\geq p$.\n\nWe may additionally assume that $k+1$ is a prime, a power of 2, or a Giuga number. Otherwise we can take $p\\mid k+1$ such that the last two base-$p$ digits of $k$ are $a,p-1$ for some $a>0$.\n\nIs there a simple argument that covers (any of) those remaining cases?\n\nMotivation. The conjecture would imply the completeness of sequence OEIS A094960 listing the orders of Bernoulli polynomials whose derivative has integer coefficients. However, in this question I'd like to focus on the stated conjecture, not on Bernoulli polynomials.",
+  "lean": "theorem main : ∀ k : ℕ, 78 < k → ∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ≤ k % p + k / p % p",
+  "solution": {
+    "problem_id": "mo-499750",
+    "handle": "lastguru-net",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216435",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:48:09.587772+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-499750.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k : ℕ, 78 < k → (k + 2).Prime →\n  (¬ ∃ r : ℕ, k + 1 = 2 ^ r) →\n  (∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ k + 1 → (k + 1) / p % p = 1) →\n  ∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ≤ k % p + k / p % p"
+    },
+    {
+      "id": "mo-499750.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k : ℕ, 78 < k →\n  let n := k + 2\n  let S := ∑ p ∈ n.primeFactors, n / p\n  Odd n → Squarefree n → ¬n.Prime → 4 ≤ n.primeFactors.card →\n  S ^ 2 + 2 ≡ 3 * S [MOD n] → n + 2 ≤ 2 * S →\n  (∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ k + 1 → (k + 1) / p % p "
+    },
+    {
+      "id": "mo-499750.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ k : ℕ, 78 < k → k < 438244 →\n    (∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ k + 1 → (k + 1) / p % p = 1) →\n    ∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ≤ k % p + k / p % p"
+    },
+    {
+      "id": "mo-499750.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ m : ℕ, 662 ≤ m →\n    ∃ d : ℕ, 1 ≤ d ∧\n      4 + (d - 1) ^ 2 / (m + d) ≤ Nat.primeCounting (m + d) - Nat.primeCounting (m + 1)"
+    },
+    {
+      "id": "mo-499750.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ a b : ℝ, 32 ≤ a → a ≤ b →\n  a / (Real.log a - 11/10) ≤ b / (Real.log b - 11/10)"
+    },
+    {
+      "id": "mo-499750.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, 60184 ≤ n →\n  (Nat.primeCounting n : ℝ) ≤ (n : ℝ) / (Real.log (n : ℝ) - 11/10)"
+    },
+    {
+      "id": "mo-499750.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ k : ℕ, 78 < k →\n  let n := k + 1\n  let S := ∑ p ∈ n.primeFactors, n / p\n  Odd n → Squarefree n → S ≡ 1 [MOD n] → (n.Prime ∨ n + 1 ≤ S) →\n  (∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ k + 2 →\n    1 ≤ (k + 2) / p % p ∧ (k + 2) / p % p ≤ 2) →\n  ∃ p : ℕ,"
+    },
+    {
+      "id": "mo-499750.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ k : ℕ, 78 < k →\n  let n := k + 2\n  let S := ∑ p ∈ n.primeFactors, n / p\n  Odd n → Squarefree n → S ^ 2 + 2 ≡ 3 * S [MOD n] → (n.Prime ∨ n + 2 ≤ 2 * S) →\n  (∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ k + 1 → (k + 1) / p % p = 1) →\n  ∃ p : ℕ, p.Prime ∧"
+    },
+    {
+      "id": "mo-499750.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ x : ℝ, 5393 < x →\n  x / (Real.log x - 1) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ)"
+    },
+    {
+      "id": "mo-499750.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ x : ℝ, 60184 < x →\n  (Nat.primeCounting ⌊x⌋₊ : ℝ) ≤ x / (Real.log x - 11/10)"
+    },
+    {
+      "id": "mo-499750.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ k : ℕ, 78 < k → Odd (k + 1) →\n    (¬ ∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ≤ k % p + k / p % p) →\n    Squarefree (k+1) ∧\n      (∑ p ∈ (k+1).primeFactors, (k+1)/p) ≡ 1 [MOD k+1]"
+    },
+    {
+      "id": "mo-499750.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ k : ℕ, 78 < k →\n    (Even (k+1) ∨ (Squarefree (k+1) ∧\n      (∑ p ∈ (k+1).primeFactors, (k+1)/p) ≡ 1 [MOD k+1])) →\n    ∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ≤ k % p + k / p % p"
+    }
+  ],
+  "enriched_utc": "2026-12-07T08:00:52Z"
+}

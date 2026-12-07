@@ -1,0 +1,37 @@
+{
+  "id": "mo-311436",
+  "title": "Is $\\text{DGA}^{-}$ a monoidal model category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311436",
+  "module": "OMAStatements.S_mo_311436",
+  "file": "statements/mo-311436.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311436.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\text{DGA}^{-}$ denote the category of non-positively graded differential graded algebras with differentials of degree $+1$. It is well-known that $\\text{DGA}^{-}$ has a model structure with \n\n• Weak equivalences are quasi-isomorphisms;\n\n• Fibrations are morphisms that are surjective on all negative degrees;\n\n• Cofibrations are the morphisms having the left-lifting property with respect to acyclic fibrations.\n\nIt is also clear that $\\text{DGA}^{-}$ has a tensor product which makes it a monoidal category.\n\n My question is: Is the model structure compatible with the tensor product? More precisely, is $\\text{DGA}^{-}$ a monoidal model category with the above model structure and tensor product?",
+  "lean": "theorem main : ∀ (k : Type) [Field k], PushoutProductAxiom k",
+  "solution": {
+    "problem_id": "mo-311436",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216574",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:44.303733+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:48Z"
+}

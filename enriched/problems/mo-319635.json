@@ -1,0 +1,36 @@
+{
+  "id": "mo-319635",
+  "title": "What minimal structure is required to define Clifford modules in a way as abstract as possible?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319635",
+  "module": "OMAStatements.S_mo_319635",
+  "file": "statements/mo-319635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Start with a quadratic form $q$ on a vector space $V$. A module $M$ over the corresponding Clifford algebra is determined by a map $\\cdot:V\\otimes M\\to M$ satisfying $v\\cdot(v\\cdot m)=-q(v)m$.\n\nNow try to abstract this as follows. The bilinear form $B(x,y)=q(x)+q(y)-q(x+y)$ determines a natural transformation $\\varepsilon:TT\\to\\text{identity}$, where $T$ is the endofunctor $T=V\\otimes-$ on vector spaces. A Clifford module structure on $M$ in these terms is a morphism $\\mu:TM\\to M$, and - here starts my question - certain relationship between the composite $\\mu\\circ T\\mu:TTM\\to TM\\to M$, and $\\varepsilon_M:TTM\\to M$.\n\nThe question is what minimal structure does one need to capture this relationship. Seemingly either some kind of nonadditive transformation $\\delta:T\\to TT$ is needed to express $v\\mapsto v\\otimes v$, or some kind of self-distributive law $\\text{switch}:TT\\to TT$. In the latter case however one seemingly needs the additive structure to express $x\\cdot(y\\cdot m)+y\\cdot(x\\cdot m)=B(x,y)m$.\n\nHas any of this been carried out somewhere? Is it possible to avoid the additive structure, at least using some restrictions? For example, if $B$ is nondegenerate, the endofunctor …",
+  "lean": "theorem main :\n    ((rankOne K 0).polarBilin = (rankOne K parameter).polarBilin ∧\n      IsEmpty (ModuleCat.{0} (CliffordAlgebra (rankOne K 0)) ≌\n        ModuleCat.{0} (CliffordAlgebra (rankOne K parameter)))) ∧\n    (∀ (F V M : Type) [Field F] [AddCommGroup V] [Module F V]\n      [AddCommGroup M] [Module F M] (q : QuadraticForm F V),\n      IsUnit (2 : Module.End F M) →\n      Nonempty ((CliffordAlgebra (-q) →ₐ[F] Module.End F M) ≃ PolarAction (M := M) (-q)))",
+  "solution": {
+    "problem_id": "mo-319635",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216592",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:47.104037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:01:42Z"
+}
