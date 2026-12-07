@@ -1,0 +1,36 @@
+{
+  "id": "mo-50671",
+  "title": "Quotient of two Laplace integrals (2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/50671",
+  "module": "OMAStatements.S_mo_50671",
+  "file": "statements/mo-50671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-50671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In one attempt to prove a probability theorem (of K.L. Chung and P. Erdős, 1951) using analytic argument, I try to prove the following \nLet $\\varphi(x)$ and $\\psi(x)$ be two\ncomplex-valued continuous functions on $[a,b]$, and let $f(x)$ be\na complex-valued continuously differentiable function on $[a,b]$.\nSuppose that $|f(x)|$ has an absolute maximum at an interior point,\nsay $\\xi$, of the interval, and $f'(\\xi)=0$. Then\n\\begin{equation}\\label{eq3}\n\\lim_{n\\to\\infty}\\frac{\\int_a^b\\varphi(x)[f(x)]^ndx}{\\int_a^b\\psi(x)[f(x)]^ndx}=\\frac{\\varphi(\\xi)}{\\psi(\\xi)}.\n\\end{equation}\n\nRemark 1: This is true for $f(x)\\in C^2$, by Laplace's method. \n\nRemark 2: Michael has given a counter example without the assumption $f'(\\xi)=0$. This is a good example. Please see in the origin version of the problem:\nQuotient of two Laplace integrals \n\nThis problem is still open.\n\nThank you.",
+  "lean": "theorem main :\n    ∀ (a b ξ : ℝ) (φ ψ f : ℝ → ℂ), a < ξ → ξ < b →\n      ContinuousOn φ (Set.Icc a b) → ContinuousOn ψ (Set.Icc a b) →\n      ContDiffOn ℝ 1 f (Set.Icc a b) →\n      (∀ x ∈ Set.Icc a b, x ≠ ξ → ‖f x‖ < ‖f ξ‖) →\n      deriv f ξ = 0 → ψ ξ ≠ 0 →\n      Tendsto (fun n : ℕ => (∫ x in a..b, φ x * f x ^ n) / (∫ x in a..b, ψ x * f x ^ n))\n        atTop (𝓝 (φ ξ / ψ ξ))",
+  "solution": {
+    "problem_id": "mo-50671",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205331",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:22:44.715049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:43Z"
+}

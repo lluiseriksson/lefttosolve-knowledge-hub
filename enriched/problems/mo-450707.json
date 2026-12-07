@@ -1,0 +1,36 @@
+{
+  "id": "mo-450707",
+  "title": "Linear regression with heavy-tailed gradient noise and generalized CLT",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450707",
+  "module": "OMAStatements.S_mo_450707",
+  "file": "statements/mo-450707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to investigate the distribution of the stochastic gradients when applying SGD to linear regression, in very simple but non-trivial situations. For dimension $1$ and when estimating only the slope, the stochastic gradient in step $n$ takes the form\n\n$$G_n(\\theta) = D(\\theta) X_n^2 + X_n \\epsilon_n,$$\n\nwhere $D$ is a function of the current model parameter $\\theta$, $X_n$ is a feature (independent variable) and $\\epsilon_n$ is the corresponding residual, and independent of $X_n$. We assume $\\mathbb E[X_n] = \\mathbb E[\\epsilon_n] = 0$ and that $(X_n)_n$ and $(\\epsilon_n)_n$ are independent iid sequences.\n\nIf $\\mathbb E|X_n|^4 < \\infty$, then using the CLT we can essentially write\n\n$$G_n(\\theta) \\epsilon_n \\approx D(\\theta) + \\Sigma(\\theta) Z$$\n\nfor some Gaussian rv. $Z$, in the sense that\n\n$$\\frac{1}{\\sqrt{N\\Sigma(\\theta)}} \\sum_{n=1}^N (G_n(\\theta) - D(\\theta)) \\Rightarrow \\mathcal N(0,1),$$\nas $N \\to \\infty$.\nIn particular, if $X_n, \\epsilon_n \\sim \\mathcal N(0,1)$, then $\\Sigma(\\theta) = 2 D(\\theta)^2 + 1$.\n\nNow, what happens if $X_n^2$ is heavy-tailed? In particular, we may consider $X_n$ to have symmetric $\\alpha$-stable distribution with scale parameter $\\sigma = 1$. …",
+  "lean": "theorem main : ParetoExample ∧\n    (∀ {Ω : Type} [MeasurableSpace Ω] (p : Measure Ω) [IsProbabilityMeasure p]\n      (X E : ℕ → Ω → ℝ) (a : ℕ → ℝ) (d : ℝ) (ν : ProbabilityMeasure ℝ),\n      (∀ k, Measurable (X k)) → (∀ k, Measurable (E k)) →\n      (∃ C : ℝ, ∀ k, Integrable (fun ω => X k ω * E k ω) p ∧\n        (∫ ω, |X k ω * E k ω| ∂p) ≤ C) →\n      Tendsto (fun n : ℕ => (n : ℝ) * |a n|) atTop (𝓝 0) →\n      (TendstoInDistribution\n        (fun n ω => a n * ∑ k ∈ Finset.range n, (d * X k ω ^ 2 + X k ω * E k ω))\n        atTop id (fun _ => p) (ν : Measure ℝ) ↔\n       TendstoInDistribution\n        (fun n ω => a n * ∑ k ∈ Finset.range n, d * X k ω ^ 2)\n        atTop id (fun _ => p) (ν : Measure ℝ))) ∧\n    (∀ {Ω : Type} [MeasurableSpace Ω] (p : Measure Ω) [IsProbabilityMeasure p]\n      (X E : ℕ → Ω → ℝ) (α : ℝ) (μ η : ProbabilityMeasure ℝ),\n      1 < α → α < 2 → UnitStable α μ →\n      (∀ k, Measurable (X k)) → (∀ k, Measurable (E k)) →\n      (∀ k, Integrable (X k) p) → (∀ k, Integrable (E k) p) →\n      (∀ k, p.map (fun ω => (X k ω, E k ω)) = (μ : Measure ℝ).prod η) →\n      iIndepFun (fun k ω => (X k ω, E k ω)) p →\n      ∃ ν : ProbabilityMeasure ℝ,\n        0 < squareConstant α ∧\n        (∀ᵐ x ∂(ν : Measure ℝ), 0 ≤ x) ∧\n        (∀ s : ℝ, 0 < s →\n          laplace ν s = Real.exp (-(squareConstant α * s ^ (α / 2)))) ∧\n        (∀ d : ℝ, d ≠ 0 →\n          TendstoInDistribution\n            (powerSum (α / 2) (fun k ω => d * X k ω ^ 2 + X k ω * E k ω))\n            atTop (fun x : ℝ => d * x) (fun _ => p) (ν : Measure ℝ)) ∧\n        ((η : Measure ℝ) = fair →\n          TendstoInDistribution (powerSum α (fun k ω => X k ω * E k ω))\n            atTop id (fun _ => p) (μ : Measure ℝ)))",
+  "solution": {
+    "problem_id": "mo-450707",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213370",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:22:45.568566+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:40Z"
+}

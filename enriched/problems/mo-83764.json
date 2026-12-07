@@ -1,0 +1,36 @@
+{
+  "id": "mo-83764",
+  "title": "Invariance of dynamical system under a transformation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/83764",
+  "module": "OMAStatements.S_mo_83764",
+  "file": "statements/mo-83764.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83764.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have come across an interesting property of a dynamical system, being transformed by a map, but i haven't been able to figure out why this is happening (for quite some time now actually). Any help is greatly appreciated. Here goes then:\n\nLet M be a n-D manifold and $\\dot x=F(x)u_1, F\\in \\mathbb{R}^{n\\times m}, x \\in \\mathbb{R}^{n}, u_1 \\in \\mathbb{R}^{m}$ be a control system evolving on M (F is the system matrix i.e. state transition function, and $u_1$ is the input of the system. For all practical purposes $u_1$ is an m-vector from an input space $\\mathbb{R}^{m}$). Now let $x=\\Psi (y)$ be a coordinate change on M and $u_2=M(y)u_1$ a transformation of the input $u_1$ of the first system. By applying these maps on the system, you get the new equations $\\dot y=F(y)u_2$. As you may notice, F is the same in both systems. The problem is why is this happening i.e. for what systems and transformations does this property hold?\n\nA little more elaboration\n\nIt is useful to investigate the maps more closely. In the general case one has\n\n$\\dot x=D\\Psi \\dot y$\n\n$\\dot x= F(x)u_1$\n\nthus\n\n$\\dot y=D\\Psi ^{-1} F(x)u_1$, (1)\n\nwhere $D\\Psi$ is the Jacobian matrix of $\\Psi$. In our case it actually …",
+  "lean": "theorem main : ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (U V : Set (Rn n)), IsOpen U → IsOpen V →\n    ∀ (ψ φ : Rn n → Rn n), Set.MapsTo ψ U V → Set.MapsTo φ V U →\n    Set.LeftInvOn φ ψ U → Set.RightInvOn φ ψ V →\n    ContDiffOn ℝ 1 ψ U → ContDiffOn ℝ 1 φ V →\n    ∀ F : Rn n → Rn m →ₗ[ℝ] Rn n,\n    (∃ M : Rn n → Rn m →ₗ[ℝ] Rn m, ∀ y ∈ U, ∀ u,\n      F (ψ y) u = fderiv ℝ ψ y (F y (M y u))) ↔\n    ∀ y ∈ U, LinearMap.range (F (ψ y)) ≤\n      (LinearMap.range (F y)).map (fderiv ℝ ψ y).toLinearMap",
+  "solution": {
+    "problem_id": "mo-83764",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-83764.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:20:29.469723+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:53Z"
+}

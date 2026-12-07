@@ -1,0 +1,37 @@
+{
+  "id": "mo-462489",
+  "title": "A possible generalization of \"homotopy\" to study group actions of various kinds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462489",
+  "module": "OMAStatements.S_mo_462489",
+  "file": "statements/mo-462489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a naive question about abstract homotopy theory by someone who knows nothing about it, except that it involves some generalization of the notion of \"homotopy\".\n\nIf we think of $O(n)$ as acting via isometries on $\\mathbb{R}^n$, then $SO(n)$ is the group of orientation-preserving isometries. One natural way to define an orientation-preserving isometry is that it is homotopic to the identity map, in the following sense:\n\nLet a path between isometries be defined as a function $f:[0,1]\\rightarrow O(n)$, and we abbreviate $f_t=f(t)$.\n\nThe path $f$ is said to be continuous if for every $p\\in\\mathbb{R}^n$, the trajectory $g:[0,1]\\rightarrow\\mathbb{R}^n$ given by $g(t)=f_t(p)$ is continuous in $\\mathbb{R}^n$.\n\nSo an isometry $\\tau$ is orientation-preserving if there is a continuous path $f:[0,1]\\rightarrow O(n)$ such that $f_0=\\text{identity}$ and $f_1=\\tau$.\n\nPut differently, $\\tau$ is orientation-preserving if there is a homotopy between the identity and $\\tau$.\n\nA more general situation: We have a group $G$ and an object $X$, and $G$ acts on $X$ via structure-preserving transformations.\n\nIs there an interesting way to generalize the notion of \"homotopy\", such that we can say two …",
+  "lean": "theorem main :\n    (∀ {G H P : Type} [Group G] [Group H] [Group P]\n      (act : G →* H) (start finish : P →* H) (_ : ∀ h : H, ∃ p, start p = h ∧ finish p = h),\n      Equivalence (RelativeHomotopic act start finish) ∧\n      (∀ a b c d, RelativeHomotopic act start finish a b →\n        RelativeHomotopic act start finish c d → RelativeHomotopic act start finish (a * c) (b * d)) ∧\n      (∀ g, g ∈ identityClass act start finish ↔ RelativeHomotopic act start finish 1 g)) ∧\n    (∀ (n : ℕ) (a b : Orthogonal n),\n      RelativeHomotopic (MonoidHom.id _) (orthogonalEval n 0) (orthogonalEval n 1) a b ↔\n        ∃ f : I → Orthogonal n, f 0 = a ∧ f 1 = b ∧\n          ∀ x : Fin n → ℝ, Continuous (fun t => (f t).val.mulVec x)) ∧\n    (∀ (n : ℕ) (a : Orthogonal n),\n      RelativeHomotopic (MonoidHom.id _) (orthogonalEval n 0) (orthogonalEval n 1) 1 a ↔\n        a.val ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ) ∧\n    (∀ (F : Type) [Field F] (n : ℕ) (a : Matrix.GeneralLinearGroup (Fin n) F),\n      RelativeHomotopic (MonoidHom.id _) (polynomialEval n (0 : F)) (polynomialEval n (1 : F)) 1 a ↔\n        Matrix.GeneralLinearGroup.det a = 1) ∧\n    (∀ (n : ℕ) (p : Equiv.Perm (Fin n)),\n      RelativeHomotopic (permutationAction n) (orthogonalEval n 0) (orthogonalEval n 1) 1 p ↔\n        p ∈ alternatingGroup (Fin n))",
+  "solution": {
+    "problem_id": "mo-462489",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213368",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:22:45.685222+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:36Z"
+}

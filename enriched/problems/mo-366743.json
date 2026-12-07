@@ -1,0 +1,37 @@
+{
+  "id": "mo-366743",
+  "title": "Image restoration quality general lower bounds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/366743",
+  "module": "OMAStatements.S_mo_366743",
+  "file": "statements/mo-366743.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A typical image restoration model posits that, starting from a true image $f = f(x,y)$, we observe\n$$\n\\tilde f = f \\star h + n\n$$\nwhere $\\star$ is convolution, $h$ is the point spread function (caused, e.g., by diffraction in the optics, but hopefully close to a $\\delta$ function), and $n$ is noise (typically assumed to be independent between pixels, and possibly i.i.d.).\n\nQuestion. Given $h$ and a noise model, are there any usefully-computable lower bounds on reconstruction quality?\n\nThat is, if $\\hat f$ is a reconstruction of the given image $f$, I'm looking for lower bounds on something like\n$$\n\\sup_f \\mathbb{E}\\|\\hat f - f\\|_2,\n$$\nwhere the supremum is universal over the class of reconstruction algorithms. I'd expect the lower bound to mention things like $\\|f\\|_2$, $\\|n\\|_2$, $\\|h\\|_2$ (or possibly other moments, or even the exact shape of $h$). If limiting the class of $f$'s is helpful, I'm happy to do that.\n\nThe closest inequality I know is the Cramér-Rao lower bound, but that's for unbiased estimates; I don't necessarily care about whether the estimator is biased, although I'm potentially willing to constrain the estimator to e.g. be linear or smooth or local or some such.",
+  "lean": "theorem main :\n    ∀ {G : Type} [Fintype G] [AddCommGroup G] (h : Image G)\n      (μ : Measure (Image G)) [IsProbabilityMeasure μ]\n      (S : Set (Image G)) (T : Image G → Image G), Measurable T →\n      (∀ f ∈ S, ∀ g ∈ S, ∀ (ρ : Measure (Image G)) (p q : Image G → ℝ≥0∞),\n        Measurable p → Measurable q →\n        obs h μ f = ρ.withDensity p → obs h μ g = ρ.withDensity q →\n        edist f g * (∫⁻ y, min (p y) (q y) ∂ρ) ≤ 2 * risk h μ S T) ∧\n      ((∃ v : Image G, v ≠ 0 ∧ blur h v = 0 ∧ ∀ a : ℝ, a • v ∈ S) →\n        risk h μ S T = ∞)",
+  "solution": {
+    "problem_id": "mo-366743",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205796",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:23.537729+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:28Z"
+}

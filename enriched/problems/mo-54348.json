@@ -1,0 +1,37 @@
+{
+  "id": "mo-54348",
+  "title": "The self-duality of topological compactness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/54348",
+  "module": "OMAStatements.S_mo_54348",
+  "file": "statements/mo-54348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-54348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The impatient reader can skip my attempt at motivation and go straight my \"Question formulations for the impatient.\"\n\nIn a failed(?) attempt at discovering something new, some years ago I toyed with the idea of dualizing\nthe notion of a compact topological space. So starting from the \"open covers have finite\nsubcovers\" formulation, I viewed covers of a space $X$ as surjective maps, to $X$, from a\ncoproduct of subobjects.\n\nDualizing thus lead me to look at injective maps\n$X\\rightarrow \\prod_{i\\in I} Q_i$ from $X$ to a product of various quotients $Q_i$ of $X$. So\ncall such a thing a co-cover. Given a co-cover and subset $J\\subset I$, projection\nyields $X\\rightarrow \\prod_{i\\in J} Q_i$, so call that a sub-co-cover; and with $J$ finite, call it a finite sub-co-cover.\n\nCall a co-cover $X\\rightarrow \\prod_{i\\in I} Q_i$ of $X$ open, if for each $x\\in X$ there\nexists some finite $K\\subset I$ so that some neighborhood of $x$ maps injectively to $\\prod_{i\\in K} Q_i$.\n\nCall a space opcompact (since cocompact already has a meaning) if every open co-cover has a\nfinite sub-co-cover.\n\nMy disappointment: opcompact turns out equivalent to compact, so nothing new (yet). Proof sketch:\n\nCompact …",
+  "lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X] [T4Space X], ¬ IsCompact (univ : Set X) →\n      ∃ (I : Type) (Q : I → Type) (top : ∀ i, TopologicalSpace (Q i))\n        (_ : ∀ i, @T4Space (Q i) (top i)) (q : ∀ i, X → Q i),\n        (∀ i, IsQuotientMap (q i)) ∧\n        Function.Injective (fun x i => q i x) ∧\n        (∀ x, ∃ (i : I) (V : Set X), IsOpen V ∧ x ∈ V ∧ InjOn (q i) V) ∧\n        ∀ s : Finset I, ¬ Function.Injective (fun x (i : s) => q i x)",
+  "solution": {
+    "problem_id": "mo-54348",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205297",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:22.678373+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:32Z"
+}

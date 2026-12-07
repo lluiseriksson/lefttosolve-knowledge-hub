@@ -1,0 +1,36 @@
+{
+  "id": "mo-218458",
+  "title": "Two cardinal obstructions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218458",
+  "module": "OMAStatements.S_mo_218458",
+  "file": "statements/mo-218458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a theory $T$ and a formula $\\phi(x)$ we say that they admit a $(\\kappa, \\lambda)$ model if there is a model $M$ such that $|M| = \\kappa$ and $|\\phi(M)| = \\lambda$.\n\nIn all examples that I know of that do not admit $(\\kappa, \\lambda)$ models for some pairs (such as $(\\mathbb R, \\mathbb Q, <)$) there is a formula expressing that different elements realise different types over $\\phi$ (such as $\\forall x, y (x < y \\to \\exists z \\in Q (x < z < y))$ for $(\\mathbb R, \\mathbb Q, <)$). Or one can iterate it finitely many times (such as in $(\\cal P(P(\\omega)), P(\\omega), \\omega, \\in)$).\n\nI am wondering if this is the only obstruction to admitting all pairs of cardinals. More concretely a question can be posed as follows. Assume that there is a model $M$ such that for every chain $\\phi(x) = \\psi_0(x), ..., \\psi_n(x) = ``x=x\\text{\"}$ there is some $i < n$ with $\\psi_{i+1}(M)$ containing infinitely many elements that realise the same type over $\\psi_i(M)$. Does it follow that $T$ and $\\phi$ admit a $(\\kappa, \\lambda)$ model for every $\\kappa \\ge\\lambda$?",
+  "lean": "theorem main :\n    ∀ (L : FirstOrder.Language.{0, 0}) (T : L.Theory) (φ : L.Formula Unit),\n      (∃ (M : Type) (str : L.Structure M), letI := str\n        (M ⊨ T) ∧ ChainCondition φ (∅ : Finset M)) →\n      ∀ κ μ : Cardinal, ℵ₀ ≤ μ → μ ≤ κ → Admits T φ κ μ",
+  "solution": {
+    "problem_id": "mo-218458",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213324",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:22:47.13638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:35Z"
+}

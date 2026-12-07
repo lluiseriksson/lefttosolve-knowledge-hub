@@ -1,0 +1,36 @@
+{
+  "id": "mo-447606",
+  "title": "Is the product of two outer regular Radon measures outer regular?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/447606",
+  "module": "OMAStatements.S_mo_447606",
+  "file": "statements/mo-447606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Everything is nice on second countable spaces: the product of two outer regular Radon measure is still an outer regular Radon measure. But what happens without the assumption of second countability?\n\nChecking that the product measure is finite on all compact sets is easy: the projections are continuous, so any compact set of the product is contained in the product of two compact sets, thus has finite measure.\n\nBut what about inner regularity? Outer regularity?\n\nThe motivation comes from this post by @Andromeda, where my answer requires $\\mu\\times\\nu$ to be an outer regular Radon measure.\n\nRadon measures\n\nWorking in the fullest generality, let $X, Y$ be locally compact Hausdorff topological spaces. Most importantly, I do not assume that they are second countable. There are two definitions of Radon measures:\n\nDefinition 1: a Borel measure $\\mu$ on $X$ is Radon if\n\n• for every compact $K\\subset X$, $\\mu(K)<\\infty$\n\n• (inner regularity) for every open set $O$, $\\mu(O) = \\sup \\mu(K)$, where the supremum is over all compact sets $K\\subset O$.\n\nDefinition 2: a Radon measure is a positive linear functional on the space $C_c(X)$ of continuous functions from $X$ to $\\mathbb R$ with compact …",
+  "lean": "theorem main :\n    ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]\n      [LocallyCompactSpace X] [LocallyCompactSpace Y] [T2Space X] [T2Space Y]\n      [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace X] [BorelSpace Y]\n      [BorelSpace (X × Y)]\n      (μ : Measure X) (ν : Measure Y) [SFinite ν],\n      μ.Regular → ν.Regular → (μ.prod ν).OuterRegular",
+  "solution": {
+    "problem_id": "mo-447606",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221021",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T16:03:31.395598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-336535",
+  "title": "Disjoint Common Transversals of Two Families of Sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/336535",
+  "module": "OMAStatements.S_mo_336535",
+  "file": "statements/mo-336535.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336535.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a finite set. Let $d,m,n\\in\\mathbb N$. Let $\\mathcal A:=\\{A_1,\\dots,A_m\\}$ and $\\mathcal B:=\\{B_1,\\dots,B_n\\}$ be two families of subsets of $E$. A partial transversal of $\\mathcal A$ is the image of an injective function from a subset of $\\{1,\\dots,m\\}$ to $E$ such that for all $i$ in the domain of $f$, $f(i)\\in A_i$. A common partial transversal of $\\mathcal A$ and $\\mathcal B$ is a subset that is a partial transversal of $\\mathcal A$ and $\\mathcal B$.\n\nThe family of partial transversals of $\\mathcal A$ is (the family of independent sets of) a matroid on $E$. (See, for example, Theorem 6.5.2 of Mirsky's book, Transversal Theory.)\n\nIf one wants to determine the cardinality of the set of maximum size that is a union of $d$ common partial transversals, is there a way of doing so by considering intersections of independent sets arising from possibly different matroid structures on possibly different sets?\n\nThe inspiration behind this is that if one has a matroid on a set and one wants to find the subset of maximum size that is a union of $d$ independent sets, one can translate this into the problem of finding the subset of maximum size that is independent in two different …",
+  "lean": "theorem main :\n    ∀ {E : Type} [DecidableEq E] {d m n : ℕ}\n      (A : Fin m → Finset E) (B : Fin n → Finset E) (S : Finset E),\n      IsUnionOfCommonPartialTransversals d A B S ↔\n        IsCommonPartialTransversal (repeatFamily d A) (repeatFamily d B) S",
+  "solution": {
+    "problem_id": "mo-336535",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207333",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:23.732979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:22Z"
+}

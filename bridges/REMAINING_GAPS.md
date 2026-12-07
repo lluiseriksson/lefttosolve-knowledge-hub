@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-07T15:56:38Z` (Cycle #412).
+Updated `2026-12-07T16:19:03Z` (Cycle #413).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-07T15:56:38Z` (Cycle #412).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `638` steps solved in last 24h (`4251` total solved steps)
-- **`Erdos101.erdos_101`**: `218` steps solved in last 24h (`1366` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `86` steps solved in last 24h (`1064` total solved steps)
-- **`Erdos396.erdos_396`**: `71` steps solved in last 24h (`1038` total solved steps)
+- **`Erdos1052.erdos_1052`**: `634` steps solved in last 24h (`4251` total solved steps)
+- **`Erdos101.erdos_101`**: `219` steps solved in last 24h (`1366` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `85` steps solved in last 24h (`1064` total solved steps)
+- **`Erdos396.erdos_396`**: `70` steps solved in last 24h (`1038` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `53` steps solved in last 24h (`186` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `34` steps solved in last 24h (`69` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `28` steps solved in last 24h (`69` total solved steps)
@@ -81,8 +81,6 @@ Updated `2026-12-07T15:56:38Z` (Cycle #412).
 - **`Erdos107.erdos_107`**: `12` steps solved in last 24h (`34` total solved steps)
 - **`Erdos1135.erdos_1135`**: `12` steps solved in last 24h (`37` total solved steps)
 - **`erdos-634`**: `12` steps solved in last 24h (`69` total solved steps)
-- **`arxiv-2402.01471`**: `12` steps solved in last 24h (`73` total solved steps)
-- **`arxiv-2608.04760`**: `9` steps solved in last 24h (`63` total solved steps)
 - **`oeis-a350400`**: `9` steps solved in last 24h (`9` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `8` steps solved in last 24h (`133` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`332` total solved steps)
@@ -97,3 +95,5 @@ Updated `2026-12-07T15:56:38Z` (Cycle #412).
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`23` total solved steps)
 - **`opg-directed-cycle-of-length-twice-the-minimum-outdegree`**: `5` steps solved in last 24h (`7` total solved steps)
 - **`oeis-a146126`**: `5` steps solved in last 24h (`5` total solved steps)
+- **`oeis-a208242`**: `4` steps solved in last 24h (`4` total solved steps)
+- **`SerreMultiplicityConjectures.intersectionMultiplicity_nonneg`**: `4` steps solved in last 24h (`7` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "mo-179951",
+  "title": "Stationary point processes with arbitrarily slow decorrelation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/179951",
+  "module": "OMAStatements.S_mo_179951",
+  "file": "statements/mo-179951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A point process $P$ (a probability measure on simple, locally finite point configurations $\\mathcal{C}$ on $\\mathbb{R}$ - I'm restricting to the one-dimensional setting) is stationary when law-invariant under translations. The two-point correlation function $\\rho_2(x,y)$ is defined dually by $\\int \\rho_2(x,y) \\varphi(x,y) = \\mathbb{E}_P[ \\varphi ]$ where $\\mathbb{E}_P[ \\varphi ]$ is understood as the expectation of $\\sum_{x \\neq y \\in \\mathcal{C}} \\varphi(x,y)$ under $dP(\\mathcal{C})$. \n\nWe assume that $\\rho_2$ can be represented by a function and stationarity implies that $\\rho_2(x,y) = \\rho_2(x-y)$. We also assume that $P$ has intensity $1$ (there is a density $1$ of points by unit volume). \n\nLet us say that a stationary point process (s.p.p.) \"decorrelates\" when $\\rho_2(r) \\rightarrow_{r + \\infty} 1$. \n\nWhat are the possible behaviours for $T_2 = \\rho_2 -1$ (the connected correlation function) ? For example the Poisson process decorrelates immediately whereas the Sine-process ($\\beta =2$) decorrelates with $T_2(r) = \\frac{\\sin^2 \\pi r}{\\pi^2 r^2}$. Can decorrelation be arbitrarily slow - not only in terms of a scale ($\\frac{1}{r}$, $\\frac{1}{\\log}$,...) but also, on a given …",
+  "lean": "theorem main :\n    (∀ (g : ℝ → ℝ), Tendsto g atTop (𝓝 0) →\n      ∃ (rate : ℕ → ℝ) (r₀ : ℝ), (∀ n, 0 < rate n) ∧ 0 < r₀ ∧\n        Continuous (correlation rate) ∧ Tendsto (correlation rate) atTop (𝓝 0) ∧\n        ∀ r ≥ r₀, g r ≤ correlation rate r) ∧\n    (∀ (rate : ℕ → ℝ), correlation rate 0 = 1 / 12 ∧ ∀ r, 0 ≤ correlation rate r) ∧\n    (∀ (Ω : Type*) (X : ℕ → ℝ → Ω → ℝ), (∀ n t ω, |X n t ω| ≤ 1) →\n      ∀ t ω, 1 / 2 ≤ mixedIntensity X t ω ∧ mixedIntensity X t ω ≤ 3 / 2) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : ℕ → ℝ → Ω → ℝ) (rate : ℕ → ℝ), (∀ n t, Measurable (X n t)) →\n      (∀ n t ω, |X n t ω| ≤ 1) → (∀ n t, (∫ ω, X n t ω ∂μ) = 0) →\n      (∀ i j s t, (∫ ω, X i s ω * X j t ω ∂μ) =\n        if j = i then Real.exp (-rate i * |s - t|) else 0) →\n      ∀ s t : ℝ,\n        (∫ ω, mixedIntensity X s ω ∂μ) = 1 ∧\n        (∫ ω, mixedIntensity X s ω * mixedIntensity X t ω ∂μ) = 1 + correlation rate (s - t)) ∧\n    (∀ m : ℝ, HasSum (fun n => (-1 : ℝ) ^ n * poissonWeight m n) (Real.exp (-2 * m))) ∧\n    ((∀ u : ℝ, 0 ≤ oneSidedSymbol u ∧ oneSidedSymbol u ≤ 1) ∧ (∫ u, oneSidedSymbol u) = 1) ∧\n    (∀ r : ℝ, (∫ u : ℝ, (oneSidedSymbol u : ℂ) *\n      Complex.exp (((2 * Real.pi * r : ℝ) : ℂ) * Complex.I * (u : ℂ))) = lagKernel r) ∧\n    (∀ r : ℝ, repulsion r = 1 / (1 + (2 * Real.pi) ^ 2 * r ^ 2)) ∧\n    (∀ r : ℝ, 1 ≤ r →\n      (1 / (1 + (2 * Real.pi) ^ 2)) / r ^ 2 ≤ repulsion r ∧\n        repulsion r ≤ (1 / (2 * Real.pi) ^ 2) / r ^ 2)",
+  "solution": {
+    "problem_id": "mo-179951",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177995#proofs/mo-179951.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:21:12.404619+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T16:17:51Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 412,
-  "last_cycle_utc": "2026-12-07T15:56:38Z",
-  "last_total_solved": 49309,
+  "cycles_run": 413,
+  "last_cycle_utc": "2026-12-07T16:19:03Z",
+  "last_total_solved": 49317,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16435,
+    "pending": 16436,
     "misstated": 1927,
     "known": 8398,
     "warmup": 82,
-    "step": 19374
+    "step": 19381
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -30689,6 +30689,7 @@
     "mo-447546",
     "mo-447592",
     "mo-447594",
+    "mo-447606",
     "mo-447614",
     "mo-447655",
     "mo-447657",
@@ -32580,6 +32581,7 @@
     "mo-501265",
     "mo-501281",
     "mo-501318",
+    "mo-501319.R1.H1",
     "mo-501336",
     "mo-501402",
     "mo-501419",
@@ -44499,6 +44501,7 @@
     "oeis-a291584",
     "oeis-a291596",
     "oeis-a291624.R1.H1",
+    "oeis-a291624.R1.H2.R1.H1",
     "oeis-a291635.R1.H1",
     "oeis-a291697",
     "oeis-a291698",
@@ -44891,6 +44894,7 @@
     "oeis-a300751.R1.H1",
     "oeis-a300751.R1.H2.R1.H1",
     "oeis-a300752.R1.H1",
+    "oeis-a300752.R1.H2.R1.H1",
     "oeis-a300789",
     "oeis-a300792",
     "oeis-a300859",
@@ -45887,6 +45891,7 @@
     "oeis-a322286",
     "oeis-a322300",
     "oeis-a322327",
+    "oeis-a322341.R1.H2",
     "oeis-a322466",
     "oeis-a322469",
     "oeis-a322521",
@@ -45961,6 +45966,7 @@
     "oeis-a325350",
     "oeis-a325434",
     "oeis-a325458",
+    "oeis-a325480.R1.H1",
     "oeis-a325498",
     "oeis-a325499",
     "oeis-a325524",
@@ -47345,6 +47351,7 @@
     "oeis-a361504.R1.H1",
     "oeis-a361515",
     "oeis-a361534.R1.H1",
+    "oeis-a361534.R1.H2.R1.H2",
     "oeis-a361551",
     "oeis-a361552",
     "oeis-a361683",
@@ -49430,6 +49437,7 @@
     "wp-sumner-s-conjecture.R1.H1",
     "wp-sumner-s-conjecture.R2.H1",
     "wp-supersingular-primes.R1.H1",
+    "wp-szymanski-s-conjecture.R1.H1",
     "wp-teschner-s-bondage-number-conjecture",
     "wp-thomson-problem",
     "wp-triangular-billiards-does-every-triangle-have-a-periodic-billiards-path.R1.H1",
@@ -49532,21 +49540,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H1"
   ],
   "cycle_history": [
-    {
-      "cycle": 313,
-      "utc": "2026-12-06T12:41:36Z",
-      "total_solved": 43242,
-      "new_absorbed": 37,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 13063,
-        "misstated": 1926,
-        "known": 8139,
-        "warmup": 82,
-        "step": 16939
-      }
-    },
     {
       "cycle": 314,
       "utc": "2026-12-06T12:52:42Z",
@@ -51030,6 +51023,21 @@
         "known": 8398,
         "warmup": 82,
         "step": 19374
+      }
+    },
+    {
+      "cycle": 413,
+      "utc": "2026-12-07T16:19:03Z",
+      "total_solved": 49317,
+      "new_absorbed": 8,
+      "enriched_now": 23,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16436,
+        "misstated": 1927,
+        "known": 8398,
+        "warmup": 82,
+        "step": 19381
       }
     }
   ]

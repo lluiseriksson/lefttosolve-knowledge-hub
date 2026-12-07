@@ -1,9 +1,14 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T15:56:38Z` (Cycle #412). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T16:19:03Z` (Cycle #413). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5593 enriched items)
+## Domain: `algebra_complexity_coding_info` (5603 enriched items)
 
+- **`oeis-a361534.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a361534.R1.H2
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a361534.R1.H2.R1.H2.json`
+- **`mo-82742`** (`pending` / `disproof`, 2026-12-07) — Tor over non-noetherian local ring
+  - Repos: `cubical-hodge-snf-torsion-v2`, `jsp-000661-local-independence`, `local-certification-phase-boundary`, `non-tracial-kms-ancilla-collapse-ricci` | Detail: `enriched/problems/mo-82742.json`
+  - Lean: `theorem main :     ∀ (A : Type) [CommRing A] [IsLocalRing A] (M : Type) [AddCommGroup M] [Module A M],       Module.Finite A M → Module.IsTorsion A M →         Module.Finite A     `
 - **`mo-218280`** (`pending` / `proof`, 2026-12-07) — Is there a distance function on Dyck/Tamari words of arbitrary length?
   - Repos: `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry`, `quantum-cloning-estimation-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-218280.json`
   - Lean: `theorem main : ∀ ρ : LevelDistance, ∃ d : DyckWord → DyckWord → ℝ,     (∀ x y, 0 ≤ d x y) ∧ (∀ x y, d x y = 0 ↔ x = y) ∧     (∀ x y, d x y = d y x) ∧ (∀ x y z, d x z ≤ d x y + d y `
@@ -53,15 +58,18 @@ Updated `2026-12-07T15:56:38Z` (Cycle #412). Each entry includes the Lean 4 theo
 - **`mo-190705`** (`pending` / `proof`, 2026-12-07) — Approximating Lie groups by finite groups
   - Repos: `lie-lindblad-milnor-spin-parity`, `quantum-entropic-metric-geometry`, `classical-lie-gauge-matching-chasm`, `monotone-splitting-cayley-geometry` | Detail: `enriched/problems/mo-190705.json`
   - Lean: `theorem main : ∀ (d : ℕ) (F : Type) [Group F] [Finite F]     (φ : F →* MulAut (Torus d)),     ∃ H : ℕ → Subgroup (SemidirectProduct (Torus d) F φ),       Monotone H ∧ (∀ n, Finite `
-- **`mo-469619`** (`pending` / `proof`, 2026-12-07) — Permutative Gray monoid that can not be strictified
-  - Repos: `det-matrix-product-verification-certificates`, `iterated-sum-product-dimension-v2`, `jrs-antidistinguishability-all-n`, `jsp-001003-sums-of-products` | Detail: `enriched/problems/mo-469619.json`
-  - Lean: `theorem main : ∀ (B : Type u) [Bicategory.{w, v} B] [Bicategory.Strict B]     [MonoidalCategory B] [SymmetricCategory B] (T : PermutativeTwoCategory B),     ¬ BiequivalentToParityS`
-- **`mo-488320`** (`pending` / `disproof`, 2026-12-07) — Tensor operator extension on BMO spaces
-  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `choi-tensor-power-positivity-and-indecomposability`, `extension-complexity-nonadditivity-certificates` | Detail: `enriched/problems/mo-488320.json`
-  - Lean: `theorem main :     ∀ p : ℝ, 1 ≤ p → ∀ T, LocalOperator p T →       ∃ K : ℝ, 0 ≤ K ∧ ∀ (F : ℝ → ℝ → ℝ) (C : ℝ),         PlaneP p F → 0 ≤ C → squareOsc F C →         PlaneP p (tensor`
 
-## Domain: `analytic_number_theory_arithmetic` (3181 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3188 enriched items)
 
+- **`oeis-a361534.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a361534.R1.H2
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a361534.R1.H2.R1.H2.json`
+- **`oeis-a325480.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A325480: a(n) is the largest integer m such that the product of n consecutive integers starting at m is divisible by at most n primes.
+  - Repos: `det-matrix-product-verification-certificates`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/oeis-a325480.R1.H1.json`
+- **`oeis-a291624.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a291624.R1.H2
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a291624.R1.H2.R1.H1.json`
+- **`oeis-a377307`** (`pending` / `proof`, 2026-12-07) — A377307: Minimum number of consecutive pieces that must be added to the pattern given by the binary representation of n to produce a winnin
+  - Repos: `erdos-36-minimum-overlap`, `jrs-antidistinguishability-all-n`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a377307.json`
+  - Lean: `theorem main :     ∀ n : ℕ, ∃ k : ℕ, 0 < k ∧ Winning (startingPosition n k)`
 - **`OeisA117545.conjecture.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H1.json`
 - **`OeisA117545.conjecture.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
@@ -101,18 +109,8 @@ Updated `2026-12-07T15:56:38Z` (Cycle #412). Each entry includes the Lean 4 theo
 - **`mo-368533`** (`pending` / `proof`, 2026-12-07) — Show that the ratio of limits converges to the nearest Riemann zeta zero except when the ratio is a singularity
   - Repos: `jsp-000912-divisor-ratio-sum`, `respaldo-riemann-prime-resolvent`, `iterated-sum-product-dimension-v2`, `bessel-ratio-riccati-hierarchy-v3` | Detail: `enriched/problems/mo-368533.json`
   - Lean: `theorem main : ∀ (s : ℝ) (ρ : ℂ),     let z := Complex.I * (s : ℂ)     ¬ IsZetaZero z → IsZetaZero ρ →     (∀ w : ℂ, IsZetaZero w → w ≠ ρ → ‖z - ρ‖ < ‖z - w‖) →     ∃ a : ℕ → ℂ,   `
-- **`WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R1.H2.R1.H2
-  - Repos: `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-factor1-rigidity`, `affine-subspace-exact-q7` | Detail: `enriched/problems/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R1.H2.R1.H2.R1.H1.json`
-- **`AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1
-  - Repos: `respaldo-riemann-prime-resolvent`, `ac0-not-in-bqac0-qpoly-certificates`, `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2.H2.json`
-- **`mo-345988`** (`pending` / `proof`, 2026-12-07) — Showing that a certain level set of a continuous family of holomorphic maps is locally path connected
-  - Repos: `ternary-cap-set-growth-certificates`, `dynamical-contraction-symplectic-geometry`, `harmonic-uncertainty-frame-geometry`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-345988.json`
-  - Lean: `theorem main : ∀ (n : ℕ) (r : ℝ) (hr : 0 < r)     (P : C(Set.Icc (0 : ℝ) 1 × Ball n r, Space n))     (holomorphic : ∀ t, ∃ f : Space n → Space n,       DifferentiableOn ℂ f (Ball n`
-- **`mo-382968`** (`pending` / `disproof`, 2026-12-07) — Existence of non-zero pseudo-null submodules
-  - Repos: `cubical-hodge-snf-torsion-v2`, `respaldo-riemann-prime-resolvent`, `affine-subspace-finite-fields`, `npt-bound-entanglement-sharp-dimension-family` | Detail: `enriched/problems/mo-382968.json`
-  - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 1 ≤ d →       ∀ (A : ModuleCat.{0} (Iwasawa p d)), Module.Finite (Iwasawa p d) A →         Module.IsTorsion (Iwasawa p d) A →  `
 
-## Domain: `erdos_combinatorics_graphs` (2122 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2125 enriched items)
 
 - **`mo-378330`** (`pending` / `proof`, 2026-12-07) — How to constrain the integral of the control function to a fixed value?
   - Repos: `hitting-time-index-certificates`, `nonlocal-bochner-davies-d4-minimal-healing`, `continuous-delay-quantized-passive-memory-v2`, `curved-gauge-trickling-down` | Detail: `enriched/problems/mo-378330.json`
@@ -165,16 +163,30 @@ Updated `2026-12-07T15:56:38Z` (Cycle #412). Each entry includes the Lean 4 theo
 - **`arxiv-2606.12271.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Average degrees of edge-$Δ$-critical multigraphs
   - Repos: `hypercube-edge-c6-q4`, `hypercube-edge-khitting-q3-hierarchy`, `hypercube-edge-punctured-q3`, `hypercube-w4-single-edge-q5` | Detail: `enriched/problems/arxiv-2606.12271.R1.H1.json`
 
-## Domain: `general` (1756 enriched items)
+## Domain: `general` (1765 enriched items)
 
-- **`oeis-a047873.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A047873: a(n) = max_{r=1..n-1} ceiling(t(t(n)-t(r-1))/(n-r+1)), where t() = triangular numbers A000217.
-  - Repos: `gauge-twisted-quantum-max-cut`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/oeis-a047873.R1.H1.json`
+- **`oeis-a322341.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A322341: The number of digits used in the sequence up to a(n) [a(n) included] is a multiple of a(n). The sequence starts with a(1) = 1 and 
+  - Repos: `jsp-000853-set-mappings` | Detail: `enriched/problems/oeis-a322341.R1.H2.json`
+- **`oeis-a300752.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a300752.R1.H2
+  - Repos: none | Detail: `enriched/problems/oeis-a300752.R1.H2.R1.H1.json`
+- **`mo-447606`** (`pending` / `disproof`, 2026-12-07) — Is the product of two outer regular Radon measures outer regular?
+  - Repos: `d4-ym-topological-admissibility`, `grh-lean-linear-window-sharp-bounds`, `ac0-not-in-bqac0-qpoly-certificates`, `continuous-delay-quantized-passive-memory-v2` | Detail: `enriched/problems/mo-447606.json`
+  - Lean: `theorem main :     ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]       [LocallyCompactSpace X] [LocallyCompactSpace Y] [T2Space X] [T2Space Y]       [MeasurableSpace X] `
+- **`wp-szymanski-s-conjecture.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Szymanski's conjecture
+  - Repos: none | Detail: `enriched/problems/wp-szymanski-s-conjecture.R1.H1.json`
+- **`oeis-a229484`** (`pending` / `proof`, 2026-12-07) — A229484: Pairs of numbers (m,k) such that 2^m/(m+1) < binomial(m,k) <= 2^m/m and k < m/2.
+  - Repos: `jsp-000853-set-mappings`, `paper144-pythagorean-hl-pairs` | Detail: `enriched/problems/oeis-a229484.json`
+  - Lean: `theorem main :     Set.Infinite {p : ℕ × ℕ |       2 * p.2 < p.1 ∧       2 ^ p.1 < (p.1 + 1) * Nat.choose p.1 p.2 ∧       p.1 * Nat.choose p.1 p.2 ≤ 2 ^ p.1}`
+- **`mo-501319.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Are there a finite numbers of zeros in this integer sequence?
+  - Repos: `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-501319.R1.H1.json`
 - **`oeis-a279056.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a279056.R1.H2
   - Repos: none | Detail: `enriched/problems/oeis-a279056.R1.H2.R1.H1.json`
-- **`KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Kaplansky's problem on the values of the $u$-invariant — fifteen
-  - Repos: none | Detail: `enriched/problems/KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1.json`
+- **`oeis-a047873.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A047873: a(n) = max_{r=1..n-1} ceiling(t(t(n)-t(r-1))/(n-r+1)), where t() = triangular numbers A000217.
+  - Repos: `gauge-twisted-quantum-max-cut`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/oeis-a047873.R1.H1.json`
 - **`oeis-a282863.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a282863.R1.H2
   - Repos: none | Detail: `enriched/problems/oeis-a282863.R1.H2.R1.H1.json`
+- **`KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Kaplansky's problem on the values of the $u$-invariant — fifteen
+  - Repos: none | Detail: `enriched/problems/KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1.json`
 - **`mo-511219.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Is the distance sequence of an associahedron log-concave?
   - Repos: none | Detail: `enriched/problems/mo-511219.R1.H3.json`
 - **`mo-89819`** (`pending` / `disproof`, 2026-12-07) — Finding purely transcendental parts of field extensions
@@ -200,22 +212,8 @@ Updated `2026-12-07T15:56:38Z` (Cycle #412). Each entry includes the Lean 4 theo
   - Repos: none | Detail: `enriched/problems/oeis-a061358.R1.H2.R1.H1.json`
 - **`AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2.H3.json`
-- **`AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1
-  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2.H1.json`
-- **`mo-500121`** (`pending` / `proof`, 2026-12-07) — Countable requirements for the boundary of a convex set to be smooth
-  - Repos: `local-certification-phase-boundary`, `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry` | Detail: `enriched/problems/mo-500121.json`
-  - Lean: `theorem main : ¬ (∀ d : ℕ, ∃ D : Set (EuclideanSpace ℝ (Fin d)),     D.Countable ∧ (∀ u ∈ D, ‖u‖ = 1) ∧     ∀ K : Set (EuclideanSpace ℝ (Fin d)), IsCompact K → Convex ℝ K →       (`
-- **`mo-208008`** (`pending` / `disproof`, 2026-12-07) — Existence of finite set of points in the revolving circles
-  - Repos: `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-208008.json`
-  - Lean: `theorem main :     ∃ (n k : ℕ), 0 < n ∧     ∃ (S : Finset Plane),       S.card = k ∧       (∀ p ∈ S, p ∈ Metric.closedBall (0 : Plane) (4 * (n : ℝ))) ∧       ∀ (c₁ c₂ : Plane), IsT`
-- **`oeis-a208242.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of A208242: Perfect powers y^q with y > 1 and q > 1 which are Brazilian repunits with three or more digits in some base.
-  - Repos: `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | Detail: `enriched/problems/oeis-a208242.R1.H3.json`
-- **`oeis-a273432.R1.H4.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a273432.R1.H4
-  - Repos: none | Detail: `enriched/problems/oeis-a273432.R1.H4.R1.H2.json`
-- **`oeis-a306227.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a306227.R1.H2
-  - Repos: none | Detail: `enriched/problems/oeis-a306227.R1.H2.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3343 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3349 enriched items)
 
 - **`mo-349233`** (`pending` / `proof`, 2026-12-07) — Initial value problem with heterogeneous initial values
   - Repos: `noncommutative-trace-operator-mean-geometry`, `srg-quantum-ricci-master-equation`, `ac0-not-in-bqac0-qpoly-certificates`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/mo-349233.json`
