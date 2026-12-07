@@ -1,0 +1,37 @@
+{
+  "id": "mo-294956",
+  "title": "Radial Poincare inequality for Gaussian measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294956",
+  "module": "OMAStatements.S_mo_294956",
+  "file": "statements/mo-294956.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294956.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be a zero mean Gaussian probability measure on $\\mathbb{R}^n$ whose covariance is less than the identity. If $f$ is a $1$-Lipschitz real function on $\\mathbb{R}^n$ such that there exists a radial vector field $v$ with: \n\n$$\n||\\nabla f - v||_{L^2(\\mu)} \\leq \\varepsilon\n$$\n\nIs it true that there exists a radial function $g$ such that:\n\n$$\n||f - g||_{L^2(\\mu)} \\leq O(\\varepsilon)\n$$\n\nBecause of the covariance assumption, $\\mu$ satisfies the usual Poincare inequality. But the radial form above, while plausible, doesn't seem to follow directly from it.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ) (μ : Measure (Space n)), IsGaussian μ →\n        (∫ x : Space n, x ∂μ) = 0 →\n        (∀ u : Space n, covarianceBilin μ u u ≤ ‖u‖ ^ 2) →\n        ∀ (f : Space n → ℝ) (h : ℝ → ℝ) (ε : ℝ),\n          0 ≤ ε → LipschitzWith 1 f →\n          (∀ᵐ x ∂μ, DifferentiableAt ℝ f x) → AEMeasurable (radialField h) μ →\n          eLpNorm (fun x => gradient f x - radialField h x) 2 μ ≤ ENNReal.ofReal ε →\n          ∃ q : ℝ → ℝ, AEMeasurable (fun x : Space n => q ‖x‖) μ ∧\n            eLpNorm (fun x => f x - q ‖x‖) 2 μ ≤ ENNReal.ofReal (C * ε)",
+  "solution": {
+    "problem_id": "mo-294956",
+    "handle": "ilpoli",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162172",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:26:18.810043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:02Z"
+}

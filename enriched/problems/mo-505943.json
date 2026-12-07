@@ -1,0 +1,37 @@
+{
+  "id": "mo-505943",
+  "title": "Criteria for the completion of an ultrabornological locally convex vector space to remain (ultra)bornological",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/505943",
+  "module": "OMAStatements.S_mo_505943",
+  "file": "statements/mo-505943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-505943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In what follows, all vector spaces are over the field of scalars $\\mathbb{K}=\\mathbb{R}$ or $\\mathbb{C}$. One has as basic facts in functional analysis that:\n\n• Any bounded linear operator $T:E\\rightarrow F$ between normed vector spaces $E,F$ (i.e. $T(K)\\subset F$ is bounded whenever $K\\subset E$ is bounded) is continuous;\n\n• If $E,F$ are Banach spaces, $E_1\\subset E$ is a dense subspace and $T:E_1\\rightarrow F$ is a bounded (hence continuous by 1.) linear map, then there is a unique continuous linear extension of $T$ to the whole of $E$ (thus denoted by the same symbol).\n\nMore generally, fact 1. characterizes bornological locally convex vector spaces. Recall that a (Hausdorff) locally vector space (henceforth called lcvs) $E$ (whose locally convex vector topology is denoted by $\\tau_E$) is called bornological if any $U\\subset E$ a bornivorous (i.e. absorbing all bounded subsets of $E$) absolutely convex subset of $E$ is a neighborhood of zero. One can show that $E$ is bornological if and only if:\n\n• Any bounded linear map $T:E\\rightarrow F$ of $E$ into any lcvs $F$ (which can be assumed to be Banach) is continuous;\n\n• $E$ has the so-called Mackey topology $\\mu(E,E')$ ( = topology …",
+  "lean": "theorem main : ∀ (K : Type) [RCLike K] (E : Type) [AddCommGroup E] [Module K E]\n    [UniformSpace E] [IsUniformAddGroup E] [T2Space E] [CompleteSpace E] [ContinuousSMul K E]\n    [Module ℝ E] [IsScalarTower ℝ K E] [LocallyConvexSpace ℝ E] (D : Submodule K E), D ≠ ⊤ → Dense (D : Set E) →\n    (¬ ∃ V ∈ 𝓝 (0 : D), IsVonNBounded K V) → Ultra K D →\n    (∀ x : E, ∃ (B : Type) (_ : NormedAddCommGroup B) (_ : NormedSpace K B) (_ : CompleteSpace B)\n      (g : B →L[K] E) (b : B), g b = x ∧ b ∈ closure (g ⁻¹' (D : Set E))) → Ultra K E",
+  "solution": {
+    "problem_id": "mo-505943",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-505943.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:51.905596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:21Z"
+}

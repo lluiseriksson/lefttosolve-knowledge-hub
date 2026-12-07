@@ -1,0 +1,36 @@
+{
+  "id": "mo-230832",
+  "title": "A quantitative version of Pełczyński's property ($V^{*}$)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230832",
+  "module": "OMAStatements.S_mo_230832",
+  "file": "statements/mo-230832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me first fix some notations. Let $A$ be a bounded subset of a Banach space $X$. Set $$wk_{X}(A)=\\widehat{d}(\\overline{A}^{w^{*}},X)=\\sup\\{d(x^{**},X):x^{**}\\in \\overline{A}^{w^{*}}\\},$$ where $\\overline{A}^{w^{*}}$ denotes the $weak^{*}$ closure of $A$ in $X^{**}$. Let $T\\in \\mathcal{L}(X,Y)$. We set \n$$uc(T)=\\sup\\{\\limsup_{n}\\|Tx_{n}\\|: (x_{n})_{n}\\in l^{w}_{1}(X), (x_{n})_{n}\\subset B_{X}\\},$$ where $l^{w}_{1}(X)$ denotes the space of all weakly unconditionally Cauchy series in $X$. We say that a Banach space $X$ has a quantitative version of Pełczyński's property ($V^{*}$) if there is a constant $C>0$ such that for every space $Y$ and every operator $T: Y\\rightarrow X$, one has $$wk_{X}(T)\\leq C\\cdot uc(T^{*}).$$ Clearly, if a space $X$ has a quantitative version of Pełczyński's property ($V^{*}$), then $X$ has the original Pełczyński's property ($V^{*}$). A natural question arises:\n\nQuestion 1: Is there a space $X$ which has the original Pełczyński's property ($V^{*}$) but fails the quantitative version of Pełczyński's property ($V^{*}$)?\n\nWe say that a space $X$ is $C$-weakly sequentially complete if for every bounded sequence $(x_{n})_{n}$ in $X$, one has …",
+  "lean": "theorem main : ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X], (∃ C : NNReal, 0 < C ∧ ∀ (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y] (T : Y →L[ℝ] X), wk T ≤ C * ucAdj T) → ∃ C : NNReal, 0 < C ∧ ∀ x : ℕ → X, Bornology.IsBounded (range x) → ca x ≤ C * delta x",
+  "solution": {
+    "problem_id": "mo-230832",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-230832.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:10.272126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:40Z"
+}

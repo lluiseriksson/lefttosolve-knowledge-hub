@@ -1,0 +1,37 @@
+{
+  "id": "mo-257853",
+  "title": "$S_n$ action on the sequences of transpositions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/257853",
+  "module": "OMAStatements.S_mo_257853",
+  "file": "statements/mo-257853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-257853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known, that any element $\\rho$ of the symmetric group $S_n$ with $n-p$ cycles admits a unique presentation as a product of a sequence of transpositions $\\{(a_i\\,b_i)\\}_{i = 1}^p$ with $a_i < b_i$ and $b_i < b_{i+1}$ for any $i$. Another way to say it is that the sum $\\sum_{j = 1}^n e_j(J_2,\\ldots,J_n)$ of elementary symmetric polynomials evaluated on Jucys-Murphy elements is a central element of the group algebra $\\mathbb C[S_n]$, that can be presented as $\\sum_{\\tau \\in S_n} \\tau$. We refer to a sequence of transpositions $\\{(a_i\\,b_i)\\}_{i = 1}^p$ with $a_i < b_i$ and $b_i < b_{i+1}$ for any $i$ to as a strictly monotone factorization.\n\nThus, there is a natural action of $S_n$ on the set of strictly monotone factorizations, isomorphic to the action of $S_n$ on itself by conjugations. This action can be completely described in the terms of strictly monotone factorizations only.\n\nWe may also consider the set $M_p$ of weakly monotone factorizations, i.e. the set of sequences $\\{(a_i\\,b_i)\\}_{i = 1}^p$ with $a_i < b_i$ and $b_i \\le b_{i+1}$. This set is naturally related to the complete homogeneous symmetric polynomial $h_p$ evaluated on Jucys-Murphys. The set $M_p$ …",
+  "lean": "theorem main : ∀ n : ℕ, (∀ k (t : G n), count (strict n k) t = if k = t.cycleType.sum - t.cycleType.card then 1 else 0) → ∀ p : ℕ, ∃ A : MulAction (G n) (weak n p).carrier, (∀ g w, (weak n p).prod (A.smul g w) = g * (weak n p).prod w * g⁻¹) ∧ (∀ g u v, (weak n p).prod u = (weak n p).prod v → letters n p u < letters n p v → letters n p (A.smul g u) < letters n p (A.smul g v))",
+  "solution": {
+    "problem_id": "mo-257853",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-257853.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:18.414824+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:38Z"
+}

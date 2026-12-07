@@ -1,0 +1,36 @@
+{
+  "id": "mo-77550",
+  "title": "Symmetrization map for universal enveloppings. What are Harish-Chandra images of symmetrization (poisson-center of S(gl_n) ) ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/77550",
+  "module": "OMAStatements.S_mo_77550",
+  "file": "statements/mo-77550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any Lie algebra symmetrization maps Poisson center of S(g) to center of U(g).\nConsider g=gl_n, the Poisson center of S(gl_n) is isomorphic to algebra of symmetric polynomials in eigenvalues. \nConsider some element c \\in S(gl_n), which corresponds to some symmetric polynomial P(l1,...ln).\n\nQuestion: is there something known about value of symmetrization(c) in irrep of highest weight (w1,...wn), i.e. what is the Harish-Chandra image of symmetrization(c) ?\n\nWe should expect that this value is P(w1,...,wn)+correction, but it is quite difficult to calculate this \"correction\". \n\nFor sl(2) the answer is known - see Kirillov's paper \"Merits and demerits of orbit method\" section 3.5 (http://www.ams.org/bull/1999-36-04/S0273-0979-99-00849-6/S0273-0979-99-00849-6.pdf). Answer and proof are rather non-trivial and obtained with the help of the Duflo map...",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n] (V : Type) [AddCommGroup V] [Module ℂ V]\n    (T : E n → V →ₗ[ℂ] V) (w : Fin n → ℂ) (v : V) (f : V →ₗ[ℂ] ℂ),\n    (∀ a b x, T a (T b x) - T b (T a x) = (if a.2 = b.1 then T (a.1,b.2) x else 0) - (if b.2 = a.1 then T (b.1,a.2) x else 0)) →\n    f v = 1 → (∀ a : E n, a.1 < a.2 → T a v = 0) →\n    (∀ a : E n, a.2 < a.1 → ∀ x, f (T a x) = 0) →\n    (∀ i x, f (T (i,i) x) = w i * f x) →\n    ∀ (r : ℕ) (Q : Fin r → TraceTerm) (P : (Fin n → ℂ) → ℂ),\n    (∀ l, P l = ∑ t, eig (Q t) l) →\n    (∀ l, P l = ∑ t, invariant (Q t) (Matrix.diagonal l)) ∧\n    f (∑ t, (Q t).coeff • ∑ j : Fin (Q t).d → Fin n, (((Q t).d.factorial : ℂ)⁻¹) •\n      ∑ σ : Equiv.Perm (Fin (Q t).d), act T v (List.ofFn (fun i => (j ((Q t).cycle (σ i)), j (σ i))))) =\n    ∑ t, (Q t).coeff * ∑ j : Fin (Q t).d → Fin n, (((Q t).d.factorial : ℂ)⁻¹) *\n      ∑ σ : Equiv.Perm (Fin (Q t).d), hc w (Q t).d (List.ofFn (fun i => (j ((Q t).cycle (σ i)), j (σ i))))",
+  "solution": {
+    "problem_id": "mo-77550",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-77550.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:59.953948+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:17Z"
+}

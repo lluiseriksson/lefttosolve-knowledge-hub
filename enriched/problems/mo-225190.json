@@ -1,0 +1,36 @@
+{
+  "id": "mo-225190",
+  "title": "irreducibility of linear intersection?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/225190",
+  "module": "OMAStatements.S_mo_225190",
+  "file": "statements/mo-225190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\operatorname{Gr}(k,n)$ be the grassmannian of $k$ planes in $\\mathbb{C}^n$. Let $X$ be a fixed nonsingular algebraic variety in $\\mathbb{C}^n$. Let $Z$ be the subset of $\\operatorname{Gr}(k,n)$ consisting of $k$ planes intersecting $X$ with dimension at least one. If there exists a $k$ plane $L\\in Z$ such that $L\\cap X$ is irreducible. Can we say that for a generic element $L'$ in $Z$, $L'\\cap X$ is irreducible? Thanks in advance! \n\nNote: if $\\dim(X)\\ge n-k+1\\ge 2$ then I think the statement is true since one can use Bertini's theorem.",
+  "lean": "theorem main : (∃ a b c d, (sectionSet a b c d).Infinite ∧ irred (sectionSet a b c d)) → ∀ F : MvPolynomial (Fin 4) ℂ, (∃ a b c d, (sectionSet a b c d).Infinite ∧ MvPolynomial.eval ![a,b,c,d] F ≠ 0) → ∃ a b c d, (sectionSet a b c d).Infinite ∧ MvPolynomial.eval ![a,b,c,d] F ≠ 0 ∧ irred (sectionSet a b c d)",
+  "solution": {
+    "problem_id": "mo-225190",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-225190.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:07.41674+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:42Z"
+}

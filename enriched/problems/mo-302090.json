@@ -1,0 +1,36 @@
+{
+  "id": "mo-302090",
+  "title": "What is the relationship between the Fisher Information and the Fisher Information metric?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/302090",
+  "module": "OMAStatements.S_mo_302090",
+  "file": "statements/mo-302090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It seems that there are two separate definitions for the Fisher information, and I'm wondering if there is some relationship between the two.\n\nThe first is the so-called Fisher information which appears in some versions of the log-Sobolev inequality. It has the form $I(f) = \\int_X \\frac{|\\nabla f|^2}{f} dx$. Notice that the derivatives are in the observation space $X$. This quantity seems to be important in functional analysis.\n\nThe second is the so called Fisher information metric or Fisher-Rao metric. For a parameterized family of probability densities $f(x,\\theta)$, we can express it in the following way:\n$$g^{FR}_f(\\theta_i, \\theta_j) = \\int_X \\frac{\\nabla_{\\theta_i} f \\,\\nabla_{\\theta_j} f}{f} dx.$$\n\nNote that the derivatives here are in the statistical manifold, not the observation space. It's straightforward to generalize this to a non-parametrized model with Frechet derivatives. This metric is important in statistics and probability because it is in some sense a canonical metric.\n\nWhat I'm trying to understand is whether there some relationship between these two. I can see that if $X$ is the real line, and we perturb $f$ by translating it, then the $I(f)$ and the norm of …",
+  "lean": "theorem main :\n    (∀ (n m : ℕ) (f : E n → ℝ), Differentiable ℝ f →\n      ∀ (L : E m →L[ℝ] E n) (θ u v : E m),\n        parameterForm f L θ u v = spatialForm f (L u) (L v)) ∧\n    (∀ (n : ℕ) (f : E n → ℝ), Differentiable ℝ f →\n      ∀ (b : OrthonormalBasis (Fin n) ℝ (E n)),\n      (∀ i, Integrable (fun x => (fderiv ℝ f x (b i)) ^ 2 / f x)) →\n      ∀ θ : E n,\n        (∑ i, parameterForm f (ContinuousLinearMap.id ℝ (E n)) θ (b i) (b i)) =\n          ∫ x : E n, (∑ i, (fderiv ℝ f x (b i)) ^ 2) / f x)",
+  "solution": {
+    "problem_id": "mo-302090",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220655",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T15:26:22.710559+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:31:56Z"
+}

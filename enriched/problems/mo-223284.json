@@ -1,0 +1,37 @@
+{
+  "id": "mo-223284",
+  "title": "Holomorphic natural bundles and operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/223284",
+  "module": "OMAStatements.S_mo_223284",
+  "file": "statements/mo-223284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering up to what extent the classical theory of (smooth) natural bundles and natural operations extends to the holomorphic setting.\n\nAfter a quick thought, I've gone through the standard reference (Kolar-Michor-Slovak: Natural operations in differential geometry, Springer, 1993), and through references quoting this, but found nothing about the holomorphic case.\n\nSo, my first question is:\n\n• Is there any reference about natural operations in complex geometry?\n\nAs far as I can see, a big part of the theory is purely \"algebraic\", so it extends without much pain (definition of natural bundle, the universal natural bundle of \"references\", its Galois theory...).\n\nNevertheless, there are some points that seem specific of the smooth case; for example: \n\n• The Peetre-Slovak theorem on the finiteness of the order of local operators (pdf). \n\n• The finiteness of the order of any natural bundle.\n\n• The fact that the regularity condition in the definition of natural bundle can be deduced from the other two.\n\nMy question is:\n\n• Does any of the above facts hold in the holomorphic theory? In particular, is there a version of Peetre's theorem for local operators between holomorphic bundles?",
+  "lean": "theorem main : ∃ D : (ℂ → ℂ) → ℂ → ℂ,\n    (∀ U : Set ℂ, IsOpen U → ∀ f, DifferentiableOn ℂ f U → DifferentiableOn ℂ (D f) U) ∧\n    (∀ f g z, f =ᶠ[𝓝 z] g → D f z = D g z) ∧\n    (∀ U : Set ℂ, IsOpen U → ∀ f g, DifferentiableOn ℂ f U → DifferentiableOn ℂ g U →\n      ∀ a : ℂ, ∀ z ∈ U, D (fun w => a * f w + g w) z = a * D f z + D g z) ∧\n    ∀ k : ℕ, ∃ f g : ℂ → ℂ, Differentiable ℂ f ∧ Differentiable ℂ g ∧\n      (∀ j ≤ k, iteratedDeriv j f 0 = iteratedDeriv j g 0) ∧ D f 0 ≠ D g 0",
+  "solution": {
+    "problem_id": "mo-223284",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-223284.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:05.101867+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:44Z"
+}

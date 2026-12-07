@@ -1,0 +1,36 @@
+{
+  "id": "mo-273645",
+  "title": "Splitting variety for bicyclic algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/273645",
+  "module": "OMAStatements.S_mo_273645",
+  "file": "statements/mo-273645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a field contains a primitive root of unity of order $p$, where $p$ is a prime number. Let $a,b \\in F^\\times$, then one can look at the cyclic algebra $(a,b)_p \\in {_p}Br(F)$ where ${_p}Br(F)$ is the $p$-torsion part of the Brauer group of $F$. It is a well known fact that $(a,b)_p$ splits iff there exist $X \\in F[\\sqrt[p]{a}]$ such that $N_{F[\\sqrt[p]{a}]/F}(X)=b$. This condition can be written as a simple polynomial equation with coefficients in $F$, so the question about $(a,b)_p$ being split is reduced to whether this equation has a solution.\n\nNow for $a,b,c,d \\in F^{\\times}$ one may define $(a,b)_p \\otimes (c,d)_p$ which is a bicyclic algebra over $F$. It is known that there exists a system of polynomial equations which determines whether it splits or not. Is there a description of this system? I would be glad to have a detailed reference about this material.\n\nThank you!",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] (p : ℕ) [Fact p.Prime] [NeZero p]\n    (z : F) (_ : IsPrimitiveRoot z p) (a b c d : Fˣ)\n    (A : Type*) [Ring A] [Algebra F A] (e : Module.Basis (I p) F A),\n    (∀ s t, e s * e t = coeff z a b c d s t • e (addIdx s t)) →\n    (Nonempty (A ≃ₐ[F] M p F) ↔ ∃ (T : I p → M p F) (U : I p → I p → F),\n      (∀ s t, T s * T t = coeff z a b c d s t • T (addIdx s t)) ∧\n      (∀ s t, ∑ i, (T s i.1 i.2 * U i t) = if s = t then 1 else 0) ∧\n      (∀ i j : I p, ∑ s, (U i s * T s j.1 j.2) = if i = j then 1 else 0))",
+  "solution": {
+    "problem_id": "mo-273645",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-273645.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:27.126952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:31Z"
+}

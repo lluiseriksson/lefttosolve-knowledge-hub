@@ -1,0 +1,36 @@
+{
+  "id": "mo-68470",
+  "title": "Mapping into a geometric realization.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/68470",
+  "module": "OMAStatements.S_mo_68470",
+  "file": "statements/mo-68470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $S$ is a simplicial set, $X$ is a space, and we are given a map\n\\[\nf: \\text{Sing}\\,X\\to S.\n\\]\nWhen is is possible to produce a map $X\\to |S|$?\n\nWe can take the realization of $f$, to get $|f|:|\\text{Sing}\\;X|\\to |S|$, and then \nthe question becomes: when does $|f|$ factor through the counit map $|\\text{Sing}\\;X|\\to X$ (at least up to homotopy)?\n\nIt does if $X$ is a CW-complex, which is not the case for my example. What about if $S$ is a Kan complex? Does that help, or are the properties of $X$ really the key here?",
+  "lean": "theorem main : ∃ (X : TopCat.{0}) (f : TopCat.toSSet.obj X ⟶ TopCat.toSSet.obj (TopCat.of Bool)),\n    ¬ ∃ g : X ⟶ SSet.toTop.obj (TopCat.toSSet.obj (TopCat.of Bool)),\n      ContinuousMap.Homotopic (SSet.toTop.map f).hom ((sSetTopAdj.counit.app X ≫ g).hom)",
+  "solution": {
+    "problem_id": "mo-68470",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-68470.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:57.260711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:20Z"
+}

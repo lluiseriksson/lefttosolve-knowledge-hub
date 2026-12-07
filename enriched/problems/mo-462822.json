@@ -1,0 +1,36 @@
+{
+  "id": "mo-462822",
+  "title": "Automorphisms of (nilpotent) groups : torsion cokernel on the abelianisation implies torsion cokernel on the center?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462822",
+  "module": "OMAStatements.S_mo_462822",
+  "file": "statements/mo-462822.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462822.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Aut{Aut}\\DeclareMathOperator\\End{End}\\DeclareMathOperator\\GL{GL}\\DeclareMathOperator\\Z{Z}\\DeclareMathOperator\\Sp{Sp}\\DeclareMathOperator\\Span{Span}\\DeclareMathOperator\\ker{ker}\\DeclareMathOperator\\coker{coker}\\DeclareMathOperator\\im{im}\\newcommand{\\Id}{\\mathrm{Id}}$\n\nNotation\n\nFor a group $L$, denote its center by $\\Z(L)$ and its abelianisation by $L_1 = L/L'$.\n\nAn automorphism $A \\in \\Aut(L)$\n\nrestricts to an automorphism $A_{\\Z} \\in \\Aut(\\Z(L))$ of the center and\n\nquotients to an automorphism $A_1 \\in \\Aut(L_1)$ of the abelianisation.\n\nWe thus have $\\mathbb{Z}$-linear maps $(A_1 - \\Id) \\in \\End(L_1)$ and $(A_{\\Z} - \\Id) \\in \\End(\\Z(L))$.\n\nMain questions\n\nI am very interested in the following questions :\n\n• QA: Suppose that $L_1 / \\im(A_1 - \\Id)$ is torsion, what can we say about $\\Z(L) / \\im(A_{\\Z} - \\Id)$ ?\n\n• QA1: For which groups $L$ can we conclude that $\\Z(L)/\\im(A_{\\Z} - \\Id)$ is torsion ?\n\n• QA2: Can we construct examples where $L_1/\\im(A_1 - \\Id)$ is any torsion abelian group\n\nand $\\Z(L)/\\im(A_{\\Z} - \\Id)$ is any abelian group ?\n\nCan we do so even with $L$ a finitely generated nilpotent group of class 2 ?\n\nThoughts and related questions\n\nOf course …",
+  "lean": "theorem main :\n    ∀ (L : Type) [Group L], Group.IsNilpotent L → ∀ A : L ≃* L,\n      (∀ x : L, ∃ n : ℕ, 0 < n ∧ ∃ y : L,\n        Abelianization.of (x ^ n) = Abelianization.of (A y * y⁻¹)) →\n      (∀ z ∈ Subgroup.center L, ∃ n : ℕ, 0 < n ∧ ∃ w ∈ Subgroup.center L, z ^ n = A w * w⁻¹)",
+  "solution": {
+    "problem_id": "mo-462822",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138940",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:21:41.999141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:00Z"
+}

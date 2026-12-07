@@ -1,0 +1,37 @@
+{
+  "id": "mo-326241",
+  "title": "Extension of Vector Field in the $\\mathcal{C}^r$ topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326241",
+  "module": "OMAStatements.S_mo_326241",
+  "file": "statements/mo-326241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was previously posted on MSE.\n\nLet $M\\subset \\mathbb{R}^n$ be a compact smooth manifold embedded in $\\mathbb{R}^n$, we define $$\\mathfrak{X}(M) := \\{X: M \\to \\mathbb{R}^n;\\ X\\mbox{ is smooth and }\\ X(p) \\in T_p M \\subset \\mathbb{R}^n,\\ \\forall\\ p \\in M \\}.$$\n\nChoosing an atlas $\\{(\\varphi_i,U_i)\\}_{i=1}^{n}$, and compacts $K_i \\subset U_i$, such that $$\\bigcup_{i=1}^n K_i = M,$$ we define the $\\|\\cdot \\|_r$ norm as\n\n\\begin{align*}\\|\\cdot\\|_r : \\mathfrak{X}(M)&\\to \\mathbb{R}\\\\\nX &\\to \\max_{\\substack{i\\in\\{1,...,n\\} \\\\ j\\in \\{0,...,r\\}}}\\left\\{\\sup_{x \\in \\varphi^{-1}_i(K_i)}\\left\\| \\text{d}^{j}\\left( X\\circ\\varphi_i \\right) \\right\\|\\right\\},\n\\end{align*}\n\nthen we named $\\mathfrak{X}^r(M)$ as the complete Banach space $(\\mathfrak{X}(M),\\|\\cdot\\|_r)$ (it is possible to prove that the topology of $\\mathfrak{X}^r(M)$ does not depend on the selected atlas).\n\n My Question: Let $X \\in \\mathfrak{X}(M)$ and $Y$ be a smooth vector field on $M$ defined just in a compact $K \\subset M$ such that\n $$\\max_{\\substack{i\\in\\{1,...,n\\} \\\\ j\\in \\{0,...,r\\}}}\\left\\{\\sup_{x \\in \\varphi^{-1}_i(K_i\\cap K)}\\left\\| \\text{d}^{j}\\left( X\\circ\\varphi_i \\right) - \\text{d}^{j}\\left( Y\\circ\\varphi_i …",
+  "lean": "theorem main : ∃ A : ℝ, 0 < A ∧ ∀ (r : ℕ) (X : ℝ → ℂ), Field X → ∀ (b ε : ℝ), 0 < b → b < 2 * π → 0 < ε →\n ∀ (Y : ℝ → ℂ), ContDiff ℝ ∞ Y → (∀ t ∈ Icc 0 b, isTangent t (Y t)) →\n Close r (Icc 0 b) ε X Y → ∃ Z : ℝ → ℂ, Field Z ∧ EqOn Z Y (Icc 0 b) ∧ Close r univ (A*ε) X Z",
+  "solution": {
+    "problem_id": "mo-326241",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-326241.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:32.179351+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:29Z"
+}

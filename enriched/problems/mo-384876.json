@@ -1,0 +1,36 @@
+{
+  "id": "mo-384876",
+  "title": "Inducing maps between Martin boundaries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384876",
+  "module": "OMAStatements.S_mo_384876",
+  "file": "statements/mo-384876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a reworking of a question I asked on math.se.\n\nGiven two countable discrete metric spaces $X_{1}$ and $X_{2}$, each equipped with a (irreducible and transient)* random walk given by transition functions $p_{1}$, and $p_{2}$ what conditions must be satisfied so that a function $f:X_{1}\\rightarrow X_{2}$ induces a continuous map from the Martin boundary on $X_{1}$ to the Martin boundary on $X_{2}$.\n\nThe following question is related, but doesn't seem to fit the bill:How does a quasi-isometry affect Poisson or Martin boundaries?\n\nLooking through the literature I don't see much (any) attention given to relationships between random walks on different spaces, but surely such relationships must be well known. An answer to my question above or else a reference would greatly appreciated.\n\n*Given a random walk with transition function $p$ on a countable metric space $X$ we define $p_{0}(x,y)=\\delta_{xy},\\,p_{1}(x,y)=p(x,y)$ and for $n\\geq 2$ we define\n\n$$p_{n}(x,y)=\\sum_{z\\in X}p_{n-\n1}(x,z)p_{1}(z,y)$$\n\nThen we define the Green's function $g(x,y)$ by\n\n$$g(x,y)=\\sum_{n=0}^{\\infty}p_{n}(x,y)$$\n\nWe call the random walk transient if $g(x,y)<\\infty$ fo reach $x,y\\in X$. We call the …",
+  "lean": "theorem main : ∀ (X Y : Type) [Countable X] [Countable Y] [MetricSpace X] [DiscreteTopology X] [MetricSpace Y] [DiscreteTopology Y]\n    (a : Walk X) (b : Walk Y), (∀ x y, ∃ n, 0 < step a n x y) → (∀ x y, green a x y < ⊤) →\n    (∀ x y, ∃ n, 0 < step b n x y) → (∀ x y, green b x y < ⊤) →\n    ∀ (K L : Type) [UniformSpace K] [CompactSpace K] [T2Space K] [UniformSpace L] [CompactSpace L] [T2Space L]\n    (A : Realization a K) (B : Realization b L) (f : X → Y),\n    (∃ F : K → L, Continuous F ∧ (∀ x, F (A.vertex x) = B.vertex (f x)) ∧ MapsTo F (range A.vertex)ᶜ (range B.vertex)ᶜ) ↔\n    @UniformContinuous X Y (UniformSpace.comap (coords a) inferInstance) (UniformSpace.comap (coords b) inferInstance) f ∧\n    ∀ y, (f ⁻¹' {y}).Finite",
+  "solution": {
+    "problem_id": "mo-384876",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-384876.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:33.967716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:28Z"
+}

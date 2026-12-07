@@ -1,0 +1,37 @@
+{
+  "id": "mo-500121",
+  "title": "Countable requirements for the boundary of a convex set to be smooth",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500121",
+  "module": "OMAStatements.S_mo_500121",
+  "file": "statements/mo-500121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a random compact convex set $H\\subset\\mathbb{R}^d$. I can show that, for any given direction $\\theta\\in\\mathbb{S}^{d-1}$, with probability 1, the $\\theta$-exposed face (the set of points $x$ where the maximum $\\sup_{y\\in H}\\langle \\theta,y\\rangle$ is attained) is in fact a point and that $H$ is smooth at this $\\theta$-exposed point. (Thus, the hyperplane going through this point and orthogonal to $\\theta$ is the unique supporting hyperplane at this point.) Is there a way to consider a countable set of directions $\\theta$ such that this local smoothness extends to all exposed points or, better yet, to all of $\\partial H$? Another way to phrase this is: for every algebraic direction, points exposed by this direction do not have another exposing direction. Does this property extend to all points?\n\nWhat I've tried: I can show that there are no \"corner points\" points (i.e., points whose normal cone is full dimensional: $d$ hyperplanes orthogonal to directions $\\theta_1,\\ldots,\\theta_d$ that are linearly independent). Indeed, the a.s. local smoothness will simultaneously hold for all directions with algebraic coordinates, say. If such a point $x$ and directions …",
+  "lean": "theorem main : ¬ (∀ d : ℕ, ∃ D : Set (EuclideanSpace ℝ (Fin d)),\n    D.Countable ∧ (∀ u ∈ D, ‖u‖ = 1) ∧\n    ∀ K : Set (EuclideanSpace ℝ (Fin d)), IsCompact K → Convex ℝ K →\n      (∀ u ∈ D, ∃ x, directionalFace K u = {x} ∧ uniqueSupportingPlane K x u) →\n      ∀ u : EuclideanSpace ℝ (Fin d), ‖u‖ = 1 →\n        ∀ x, directionalFace K u = {x} → uniqueSupportingPlane K x u)",
+  "solution": {
+    "problem_id": "mo-500121",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143644",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:21:46.212396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:06Z"
+}

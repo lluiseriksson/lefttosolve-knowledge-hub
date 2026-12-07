@@ -1,0 +1,37 @@
+{
+  "id": "mo-272355",
+  "title": "Characterising critical points of $E(f)=\\int_{M}| \\bigwedge^2 df|^2 \\text{Vol}_{M}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/272355",
+  "module": "OMAStatements.S_mo_272355",
+  "file": "statements/mo-272355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\id}{\\operatorname{Id}}$\n$\\newcommand{\\R}{\\mathbb{R}}$\n$\\newcommand{\\TM}{\\operatorname{TM}}$\n$\\newcommand{\\Hom}{\\operatorname{Hom}}$\n$\\newcommand{\\Cof}{\\operatorname{Cof}}$\n$\\newcommand{\\Det}{\\operatorname{Det}}$\n$\\newcommand{\\M}{\\mathcal{M}}$\n$\\newcommand{\\N}{\\mathcal{N}}$\n$\\newcommand{\\tr}{\\operatorname{tr}}$\n$\\newcommand{\\TM}{\\operatorname{T\\M}}$\n$\\newcommand{\\TN}{\\operatorname{T\\N}}$\n$\\newcommand{\\TstarM}{T^*\\M}$\n\nLet $\\M,\\N$ be $d$-dimensional oriented Riemannian manifolds. Let $\\tilde E:C^{\\infty}(M,N) \\to \\R$ be defined by\n\n$$\\tilde E(f)=\\frac{1}{2}\\int_{\\M} | \\bigwedge^2 df|^2 \\text{Vol}_{\\M}.$$\n$\\tilde E(f)$ measures the mean action of $f$ on 2$D$-cubes. (How $f$ affects areas of surfaces, locally).\n\nNote that $\\bigwedge^2 df\\in \\Omega^2\\big(\\M,\\Lambda_2(f^*{\\TN})\\big)$. Let $\\nabla^{\\Lambda_2(f^*{\\TN})}$ be the induced connection on $\\Lambda_2(f^*{\\TN})$ and let $\\delta_{\\nabla^{\\Lambda_2(f^*{\\TN})}} $ be the adjoint of the covariant exterior derivative $d_{\\nabla^{(f^*{\\TN})}}$.\n\n Question: Does every critical point of $\\tilde E$ satisfy $\\delta_{\\nabla^{\\Lambda_2(f^*{\\TN})}} \\big( \\bigwedge^2 df \\big) =0$?\n\nOf course, by counting degrees of freedom, this …",
+  "lean": "theorem main : ∃ f : V → V, ContDiff ℝ ∞ f ∧ IntegrableOn (density f) domain ∧ stationary f ∧ ∃ p ∈ domain, ∃ a b, curlArea f a b p ≠ 0",
+  "solution": {
+    "problem_id": "mo-272355",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-272355.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:24.40654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:33Z"
+}

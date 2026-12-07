@@ -1,0 +1,37 @@
+{
+  "id": "mo-42912",
+  "title": "Symmetric monoidal structure on cosimplicial spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/42912",
+  "module": "OMAStatements.S_mo_42912",
+  "file": "statements/mo-42912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a monoidal structure on the category $Spc^{\\Delta}$ of cosimplicial spaces such that in the adjunction\n$$\n\\Delta^{\\bullet}\\otimes-\\colon Spc\\leftrightarrows Spc^{\\Delta}\\colon Tot(-)\n$$\nthe left adjoint is (strong) symmetric monoidal? \nIf this is true, can it be generalized by replacing $Spc$ by any symmetric monoidal category?",
+  "lean": "theorem main : ¬ ∃ m : MonoidalCategory (SimplexCategory ⥤ TopCat), letI := m; Nonempty (𝟙_ (SimplexCategory ⥤ TopCat) ≅ delta)",
+  "solution": {
+    "problem_id": "mo-42912",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-42912.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:40.536037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:26Z"
+}

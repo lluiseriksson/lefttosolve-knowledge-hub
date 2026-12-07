@@ -1,0 +1,37 @@
+{
+  "id": "mo-503433",
+  "title": "Compactifications for the space of embeddings from a closed subset of the Cantor set to the sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503433",
+  "module": "OMAStatements.S_mo_503433",
+  "file": "statements/mo-503433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an infinite closed subset of the Cantor set and let $\\mathrm{Emb}(K,\\mathbb{S}^{2})$ be the space of embeddings of $K$ into $\\mathbb{S}^{2}$ equipped with the compact-open topology. On $\\mathrm{Emb}(K,\\mathbb{S}^{2})$ we have a natural continuous action of $\\mathrm{Homeo}(\\mathbb{S}^{2})$, also equipped with the compact-open topology, given by composition.\n\nIs there a natural compactification of $\\mathrm{Emb}(K,\\mathbb{S}^{2})$ for which the action of $\\mathrm{Homeo}(\\mathbb{S}^{2})$ can be continuously extended?\n\nI have read that for finite $K$ there is the Fulton and MacPherson compactification of the configuration space in terms of its smooth/analytic structure, but I am looking for a compactification more in line with the Polish topology of $\\mathrm{Emb}(K,\\mathbb{S}^{2})$.\n\nAny reference is more than appreciated.\n\nEDIT: In fact, I am looking for a more concrete description, if available, of the following compactification.\n\nSince $\\mathrm{Homeo(\\mathbb{S}^2)}$ is a Polish group acting transitively and continuously on $\\mathrm{Emb}(K,\\mathbb{S}^2)$, by Effros Theorem we have that $\\mathrm{Emb}(K,\\mathbb{S}^2)$ is a quotient of $\\mathrm{Homeo}(\\mathbb{S}^2)$ by the …",
+  "lean": "theorem main : ∀ (K : Set (ℕ → Bool)), IsClosed K → K.Infinite →\n    Topology.IsEmbedding (@record K) ∧ IsCompact (closure (range (@record K))) ∧\n    T2Space (Compacts K → Compacts S) ∧ Continuous (fun p : (S ≃ₜ S) × (Compacts K → Compacts S) => move p.1 p.2) ∧\n    (∀ h : S ≃ₜ S, MapsTo (move h) (closure (range (@record K))) (closure (range (@record K)))) ∧\n    (∀ (h : S ≃ₜ S) (f : E K), move h (record f) = record ⟨(⟨h,h.continuous⟩ : C(S,S)).comp f.1, h.isEmbedding.comp f.2⟩)",
+  "solution": {
+    "problem_id": "mo-503433",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-503433.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:48.951155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:32:23Z"
+}
