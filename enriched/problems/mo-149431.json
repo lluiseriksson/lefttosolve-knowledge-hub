@@ -1,0 +1,36 @@
+{
+  "id": "mo-149431",
+  "title": "Greedy interpolation of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/149431",
+  "module": "OMAStatements.S_mo_149431",
+  "file": "statements/mo-149431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:[-1,1]\\rightarrow \\mathbb{R}$ be a continuous function. Consider the following greedy algorithm for interpolation: \n\nSet $r_0 = f$.\n\nfor $k = 0,1,\\ldots,$\n\nFind the location of the global maximum of $|r_k|$, say $x_k\\in[-1,1]$. \n\nLet $p_k$ be the polynomial interpolant of $f$ at $x_0,\\ldots,x_k$.\n\nSet $r_{k+1} = f - p_k$. \n\nend\n\nI am interested to know if $\\|f - p_k\\|_\\infty\\rightarrow0$ as $k\\rightarrow \\infty$. If $\\|f - p_k\\|_\\infty\\not\\rightarrow0$ for all continuous $f$, does it when we assume $f$ is analytic on $[-1,1]$ and analytic continuable to some neighbourhood of $[-1,1]$?",
+  "lean": "theorem main : ∀ f : C(I, ℝ), ∀ x : ℕ → I, ∀ p : ℕ → Polynomial ℝ,\n    Function.Injective x →\n    (∀ t : I, |f t| ≤ |f (x 0)|) →\n    (∀ k, (p k).natDegree ≤ k ∧ ∀ j ≤ k, (p k).eval (x j : ℝ) = f (x j)) →\n    (∀ (k : ℕ) (t : I), |f t - (p k).eval (t : ℝ)| ≤\n      |f (x (k + 1)) - (p k).eval (x (k + 1) : ℝ)|) →\n    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ k ≥ N, ∀ t : I,\n      |f t - (p k).eval (t : ℝ)| < ε",
+  "solution": {
+    "problem_id": "mo-149431",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182286",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:10:13.329477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:33Z"
+}

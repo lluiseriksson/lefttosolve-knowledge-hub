@@ -1,0 +1,36 @@
+{
+  "id": "mo-17211",
+  "title": "To what extent does Spec R determine Spec of the Witt vector ring over R?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 57,
+  "fame": 46,
+  "points": 59,
+  "ref": "https://mathoverflow.net/questions/17211",
+  "module": "OMAStatements.S_mo_17211",
+  "file": "statements/mo-17211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-17211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a perfect $\\mathbb{F}_p$-algebra and write $W(R)$ for the Witt ring [i.e., ring of Witt vectors -- PLC] on $R$. I want to know how much we can deduce about $\\text{Spec } W(R)$ from knowledge of $\\text{Spec } R$. I am especially interested in the case that $R$ is a domain.\n\nSuppose that $R$ is a field. Then it's not hard to see that $W(R)$ is a DVR, so in this case the answer is completely known. For a general $R$, surjections $R \\rightarrow R/\\mathfrak{p}$ lift to surjections $W(R) \\rightarrow W(R/\\mathfrak{p})$, and as the latter is a domain, we get a copy of the spectrum of $R$ inside the spectrum of $W(R)$.\n\nSometimes, though, there are extra primes in the spectrum of $W(R)$! Here's the case that motivated my question. (These rings come up in the study of $(\\phi, \\Gamma)$-modules and in the construction of Fontaine's rings of periods.) Let $R$ be the \"perfection\" of $\\mathcal{O}_{\\mathbb{C}_p}/p$. That is, $R$ is the set of sequences $(x_i)$, $i \\geq 0$, where each $x_i \\in \\mathcal{O}_{\\mathbb{C}_p}/p$ and $x_i^{p} = x_{i-1}$. Note that $R$ is a (non-discrete!) valuation ring; reducing mod the maximal ideal of $\\mathcal{O}_{\\mathbb{C}_p}$ and projecting to the first …",
+  "lean": "theorem main :\n    (∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [PerfectRing k p],\n      IsDiscreteValuationRing (WittVector p k)) ∧\n    (∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [CharP R p] [PerfectRing R p]\n      (P : Ideal R), P.IsPrime →\n        Function.Surjective (WittVector.map (p := p) (Ideal.Quotient.mk P)) ∧\n          IsDomain (WittVector p (R ⧸ P))) ∧\n    (∀ (p : ℕ) [Fact p.Prime], Infinite (WittVector p (ZMod p)))",
+  "solution": {
+    "problem_id": "mo-17211",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182910",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T06:10:09.177235+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:13Z"
+}

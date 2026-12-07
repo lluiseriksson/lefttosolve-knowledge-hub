@@ -1,0 +1,36 @@
+{
+  "id": "mo-433804",
+  "title": "A spherical geometry claim related to the perspective 3-point problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/433804",
+  "module": "OMAStatements.S_mo_433804",
+  "file": "statements/mo-433804.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a simple claim in spherical geometry that has come out of my research into the so-called \"perspective 3-point (pose) problem.\"\nHere it is:\n\nFix three (distinct) great circles on the unit sphere, say a red one, a green one and a blue one. Also, on a movable great circle, put three pairs of antipodal dots (six dots), one pair being red, one pair being green, and one pair being blue. Call this movable circle (with attached dots) \"the ring.\" Going around the ring (in either direction), assume that the length of each arc connecting consecutive dots never exceeds $\\pi/2$. I claim that it is always possible to move the ring, rotating it on the sphere, so as to place the red dots on the red circle, the green dots on the green circle, and the blue dots on the blue circle.\n\nI would be interested in any reference related to this claim, any simple proof of it (I believe I have a not-so-simple proof), a counterexample (if I'm wrong), or any helpful thoughts at all. Note that this claim can be recast in terms of the projective plane instead of the unit sphere.",
+  "lean": "theorem main : ∀ (red green blue : Fin 3 → ℝ),\n    dotProduct red red = 1 → dotProduct green green = 1 → dotProduct blue blue = 1 →\n    |dotProduct red green| < 1 → |dotProduct green blue| < 1 → |dotProduct blue red| < 1 →\n    ∀ a b : ℝ, 0 < a → a < b → b < Real.pi → a ≤ Real.pi/2 →\n    b-a ≤ Real.pi/2 → Real.pi-b ≤ Real.pi/2 →\n    ∃ u w : Fin 3 → ℝ, dotProduct u u = 1 ∧ dotProduct w w = 1 ∧ dotProduct u w = 0 ∧\n      dotProduct red u = 0 ∧ dotProduct green (Real.cos a • u + Real.sin a • w) = 0 ∧\n      dotProduct blue (Real.cos b • u + Real.sin b • w) = 0",
+  "solution": {
+    "problem_id": "mo-433804",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215038",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:17:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:15Z"
+}

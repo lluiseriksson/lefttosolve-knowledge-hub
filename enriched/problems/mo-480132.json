@@ -1,0 +1,36 @@
+{
+  "id": "mo-480132",
+  "title": "Are there two equations with no equation strictly between them, but at least one quasi-equation between them?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480132",
+  "module": "OMAStatements.S_mo_480132",
+  "file": "statements/mo-480132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question on Math Stack Exchange a while ago, but no one has responded yet. So, I am asking it here. Consider the signature of a single binary operation $+$, and consider the set $Eq$ of all equations in that signature, and also consider the set $Qeq$ of quasi-equations in that signature. I define a strict partial $<$ over $Eq$, such that $E < E'$ precisely when $E'$ implies $E$ but is not implied by $E$. Of course, the same definition can be applied to $Qeq$. Are there two equations $E$ and $E'$, such that $E < E'$ and for no equation $E''$ is it the case that $E < E'' < E'$, but there exists a quasi-equation $Q$ such that $E < Q < E'$? If so, can someone give me an example of such $E$, $E'$ and $Q$? If not, can someone prove it?",
+  "lean": "theorem main :\n    ∃ e e' : Equation,\n      strictlyBelow (asQuasi e) (asQuasi e') ∧\n      (¬ ∃ mid : Equation,\n        strictlyBelow (asQuasi e) (asQuasi mid) ∧\n        strictlyBelow (asQuasi mid) (asQuasi e')) ∧\n      ∃ q : QuasiEquation,\n        strictlyBelow (asQuasi e) q ∧ strictlyBelow q (asQuasi e')",
+  "solution": {
+    "problem_id": "mo-480132",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214930",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:06:14.552184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:23Z"
+}

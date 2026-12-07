@@ -1,0 +1,36 @@
+{
+  "id": "mo-353602",
+  "title": "Proving that a quotient of hypergeometric functions is smaller than a certain function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353602",
+  "module": "OMAStatements.S_mo_353602",
+  "file": "statements/mo-353602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Im trying to prove that $\\forall w \\in (0,1), \\forall k \\in \\left(0,\\frac{1}{5}\\right)$:\n$$h_k(w) = \\left[\\frac{_2F_1\\left(\\frac{3}{2},1+\\frac{1}{k};\\frac{1}{2}+\\frac{1}{k};\\frac{1-w}{1+w} \\right) }{_2F_1\\left(\\frac{1}{2},1+\\frac{1}{k};\\frac{1}{2}+\\frac{1}{k};\\frac{1-w}{1+w} \\right) } \\cdot \\frac{1}{1+w}\\left(\\frac{k}{k-1} + w(1-w) \\right)\\right] -1 <0 $$\n\nNumerically I can see that the function between square brackets actually fulfills that $\\forall w \\in (0,1), \\forall k \\in \\left(0,\\frac{1}{5}\\right)$:\n\n$$ h_k(w)+1 < \\frac{1-w}{2} < \\frac{1}{2}$$\n\nOf course if you can prove the second identity you obviously have the first (and room to spare). I have been able to prove the following:\n\n$$\\lim_{k\\rightarrow 0} (h_k(w)+1) = \\frac{1-w}{2}$$\nBut haven't been able to prove that $h_k(w)$ is decreasing in $k$ or anything that might help me. In case you might need it, the way I proved the limit was using the sum definition of the hypergeometric function, taylor expandind around $k=0$ the quotient of Gamma functions to order $k\\sqrt{k}$ , and then doing the sums (which are exact), taylor expanding the denominator around $k=0$ again, and multiplying, which grants me (in this analysis I …",
+  "lean": "theorem main : ∀ w : ℝ, w ∈ Set.Ioo (0 : ℝ) 1 → ∀ k : ℝ, k ∈ Set.Ioo (0 : ℝ) (1 / 5) →\n    h k w < 0 ∧ (h k w + 1 < (1 - w) / 2 ∧ (1 - w) / 2 < 1 / 2)",
+  "solution": {
+    "problem_id": "mo-353602",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214983",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:06:10.279423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:38Z"
+}

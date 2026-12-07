@@ -1,0 +1,36 @@
+{
+  "id": "mo-477425",
+  "title": "Wedderburn-Malcev principal theorem for graded-finite algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477425",
+  "module": "OMAStatements.S_mo_477425",
+  "file": "statements/mo-477425.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477425.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field and $A$ be a noncommutative $k$-algebra with Jacobson radical $J$. If $A$ is finite-dimensional, the Wedderburn-Malcev says that $A$ has a subalgebra $S$ such that $$A = S \\oplus J$$ as vector spaces. Algebras with such a subalgebra $S$ are sometimes called cleft, and $S$ is said to be a cleaving of $A$.\n\nCurtis generalized this to some infinite-dimensional algebras: if $\\cap_n J^n = 0$ and $A$ is complete with respect to the $J$-adic topology, then $A$ is cleft.\n\nI am looking for a generalization of the Wedderburn-Malcev theorem to infinite-dimensional, graded-finite algebras.\n\nConsider the following example not covered by Curtis' result, but for which the conclusion still holds: if $A= k[x]$ has its usual grading, then $A$ has a cleaving, namely $k[x]= k \\oplus (x)$.\n\nLet $A$ be a $\\mathbb{Z}$-graded $k$-algebra which is graded-finite. Let $J$ be its (graded) Jacobson radical. Does $A$ have a subalgebra $S$ such that $A = S\\oplus J$?\n\nEdit: if it helps, we can also assume that $A$ lives in degrees above $l$ for some $l\\in \\mathbb{Z}$.",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] (A : Type*) [Ring A] [Algebra k A]\n      (grading : ℤ → Submodule k A) [GradedAlgebra grading],\n      ((∀ i : ℤ, FiniteDimensional k (grading i)) →\n        ∃ S : Subalgebra k A,\n          IsCompl S.toSubmodule\n            ((gradedJacobsonRadical grading : Submodule A A).restrictScalars k))",
+  "solution": {
+    "problem_id": "mo-477425",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204327",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:10:08.312032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:35Z"
+}

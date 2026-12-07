@@ -1,0 +1,36 @@
+{
+  "id": "mo-250872",
+  "title": "symbolic powers of prime ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/250872",
+  "module": "OMAStatements.S_mo_250872",
+  "file": "statements/mo-250872.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a CM ring and $P$ be a prime ideal. Let $P^{(n)}$ denote the $n$th symbolic power of $P$. \nIs the sequence $\\operatorname {depth} (R/P^{(n)})$ eventually constant?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsNoetherianRing R],\n      IsCohenMacaulayRing R →\n        ∀ (P : Ideal R) [P.IsPrime],\n          ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n            Module.depth R (R ⧸ P.symbolicPower n) =\n              Module.depth R (R ⧸ P.symbolicPower N)",
+  "solution": {
+    "problem_id": "mo-250872",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/26052#proofs/mo-250872.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:55:48.396474+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:08Z"
+}

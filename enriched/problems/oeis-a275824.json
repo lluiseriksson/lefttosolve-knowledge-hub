@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a275824",
+  "title": "A275824: Number of ways to write n as pen(x) + pen(y) + pen (z) + 2*pen(w), where x,y,z,w are nonnegative integers with x <= y <= z, and pe",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A275824",
+  "module": "OMAStatements.S_oeis_a275824",
+  "file": "statements/oeis-a275824.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a275824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n = 0,1,2,...., and a(n) = 1 only for n = 0, 1, 4, 6, 8, 9, 18, 19, 21, 33, 40, 43. · Part (i) of the conjecture is stronger than the classical result that any natural number is the sum of five pentagonal numbers.",
+  "lean": "theorem main : ∀ n : ℕ, 0 < a n ∧ (a n = 1 →\n      n ∈ ({0, 1, 4, 6, 8, 9, 18, 19, 21, 33, 40, 43} : Finset ℕ))",
+  "solution": {
+    "problem_id": "oeis-a275824",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25998#proofs/oeis-a275824.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T05:58:32.816614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:40Z"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "oeis-a057811",
+  "title": "A057811: Numbers k such that pi(k) is even.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A057811",
+  "module": "OMAStatements.S_oeis_a057811",
+  "file": "statements/oeis-a057811.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a057811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Chang & Li show that a(n) < 64n + o(1), and a(n) < 8n + o(1) under the Hardy-Littlewood prime tuples conjecture.",
+  "lean": "theorem main :\n    ∃ f : ℕ → ℝ, Filter.Tendsto f Filter.atTop (nhds 0) ∧\n      ∀ n : ℕ, 1 ≤ n → (a n : ℝ) < 64 * n + f n",
+  "solution": {
+    "problem_id": "oeis-a057811",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26041#proofs/oeis-a057811.lean",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-07T05:55:47.022048+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a057811.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∀ᶠ X : ℕ in atTop,\n  (1/32-ε)*(X : ℝ) ≤ ((∑ m ∈ Finset.range X, (Nat.primeCounting m / 2 - Nat.count Nat.Prime (m+1-⌊Real.log (X : ℝ) / 16⌋₊) / 2)) : ℕ)"
+    },
+    {
+      "id": "oeis-a057811.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∀ᶠ X : ℕ in atTop,\n  (((∑ m ∈ Finset.range X, (Nat.primeCounting m - Nat.count Nat.Prime (m+1-⌊Real.log (X : ℝ) / 16⌋₊)).choose 2) : ℕ) : ℝ) ≤ (1/64+ε)*X"
+    },
+    {
+      "id": "oeis-a057811.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∃ δ : ℝ, 0 < δ ∧ ∀ᶠ X : ℕ in atTop, δ*X ≤ ((∑ m ∈ Finset.range X, if 3 ≤ (Nat.primeCounting m - Nat.count Nat.Prime (m+1-⌊Real.log (X : ℝ) / 16⌋₊)) then 1 else 0 : ℕ) : ℝ)"
+    }
+  ],
+  "enriched_utc": "2026-12-07T06:21:29Z"
+}

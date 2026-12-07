@@ -1,0 +1,36 @@
+{
+  "id": "mo-362652",
+  "title": "Can we combine the symmetries of two polytopes to create a more symmetric polytope?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362652",
+  "module": "OMAStatements.S_mo_362652",
+  "file": "statements/mo-362652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that there are two combinatorially equivalent (convex) polytopes $P_1,P_2\\subset\\Bbb R^d$, that is, both with the same face lattice $\\mathcal L$.\nThe symmetry group $\\mathrm{Aut}(P_i)\\subset\\mathrm O(\\smash{\\Bbb R^d})$ of $P_i$ induces a group $\\Sigma_i\\subseteq\\mathrm{Aut}(\\mathcal L)$ of combinatorial symmetries on the face lattice.\n\nNow, we can generate the larger group $\\Sigma:=\\langle \\Sigma_1,\\Sigma_2\\rangle\\subseteq\\mathrm{Aut}(\\mathcal L)$ of symmetries of $\\mathcal L$.\n\n Question: Is there also a realization of $\\mathcal L$ as a polytope $P\\subset\\smash{\\Bbb R^d}$ whose symmetry group $\\mathrm{Aut}(P)$ induces (at least) $\\Sigma$?\n\nAs an example, here are two quadrangles, one is vertex-transitive, one is edge-transitive, and they combine to a quadrangle that is vertex- and edge-transitive.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (L : Type) [PartialOrder L] (P₁ P₂ : Polytope d)\n      (labels₁ : L ≃o P₁.Face) (labels₂ : L ≃o P₂.Face),\n      ∃ (P : Polytope d) (labels : L ≃o P.Face),\n        inducedGroup P₁ labels₁ ⊔ inducedGroup P₂ labels₂ ≤ inducedGroup P labels",
+  "solution": {
+    "problem_id": "mo-362652",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25993#proofs/mo-362652.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:58:31.997938+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:21:26Z"
+}
