@@ -1,0 +1,36 @@
+{
+  "id": "mo-376538",
+  "title": "Integrability of Gaussian sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/376538",
+  "module": "OMAStatements.S_mo_376538",
+  "file": "statements/mo-376538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_1, \\ldots, X_n)$ be a Gaussian vector, and $Z = \\sum_{i=1}^n |X_i|$.\nSince the map $x \\mapsto e^{x^2}$, is convex, for any $t>0$\n$$\n e^{tZ^2} \\, = \\, e^{t \\big(\\sum_{i=1}^n |X_i| \\big)^2} \n \\, = \\, e^{ \\big(\\frac 1n\\sum_{i=1}^n \\sqrt {t} \\, n|X_i| \\big)^2}\n \\, \\leq \\, \\frac 1n \\sum_{i=1}^n e^{t n^2 X_i^2} .\n$$\nThe law of each $X_i$ has density $\\frac {1}{\\sqrt {2\\pi \\sigma_i^2}} \\, e^{- (x-m_i)^2/2\\sigma_i^2}$,\nso that there exists $t_0 >0$ such that\n$$\n E \\big(e^{t_0Z^2} \\big) \\, \\leq \\, \\frac 1n \\sum_{i=1}^n E \\big (e^{t_0 n^2 X_i^2} \\big)\n \\, < \\, \\infty.\n$$\nBut is there a way to find the largest $t_0 >0$ such that $E(e^{t_0Z^2}) < \\infty$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n      (X : Ω → EuclideanSpace ℝ (Fin n)), HasGaussianLaw X P →\n    ∀ t : ℝ, 0 < t →\n    (Integrable (fun ω => Real.exp (t * absSum (X ω) ^ 2)) P ↔\n      ∀ s : Fin n → Bool, 2 * t * Var[fun ω => signedSum s (X ω); P] < 1)",
+  "solution": {
+    "problem_id": "mo-376538",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161092",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:36:39.05682+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:09:50Z"
+}

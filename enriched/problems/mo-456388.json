@@ -1,0 +1,37 @@
+{
+  "id": "mo-456388",
+  "title": "On the Dunford-Pettis property and multiplier algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/456388",
+  "module": "OMAStatements.S_mo_456388",
+  "file": "statements/mo-456388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not an expert in operator algebras, so if the answer to this question might be trivial, that might be one reason for that:\n\nLet $\\mathcal{A}$ be a $C^\\ast$-algebra. Then $\\mathcal{A}^{\\ast \\ast}$ is a $W^\\ast$-algebra. Consider the multiplier algebra\n$$M(\\mathcal A) = \\lbrace x \\in \\mathcal{A}^{\\ast \\ast} : \\forall a \\in \\mathcal A \\colon ax, xa \\in \\mathcal{A} \\rbrace.$$\nSuppose that $\\mathcal A^\\ast$ has the Dunford-Pettis property. Then one knows that if $(y_n)_n$ and $(x_n)_n$ are sequences in $\\mathcal A^\\ast$ and $\\mathcal A^{\\ast \\ast}$ converging to $0$ with respect to $\\sigma(\\mathcal A^\\ast, \\mathcal A^{\\ast \\ast})$ and $\\sigma(\\mathcal A^{\\ast \\ast}, \\mathcal A^{\\ast \\ast \\ast})$, respectively, then $\\langle x_n, y_n \\rangle \\to 0$ as $n \\to \\infty$.\n\nIs it possible to show from that if $(y_n)_n$ and $(x_n)_n$ are sequences in $\\mathcal A^\\ast$ and $M(\\mathcal A)$ converging to $0$ with respect to $\\sigma(\\mathcal A^\\ast, \\mathcal A^{\\ast \\ast})$ and $\\sigma(M(\\mathcal A), \\mathcal A^\\ast)$, respectively, then $\\langle x_n, y_n \\rangle \\to 0$ as $n \\to \\infty$?\n\nIndeed, in a commutative setting, Gelfand's theorem yields that $\\mathcal A$ is isometrically isomorphic …",
+  "lean": "theorem main :\n    ∀ (A : Type*) [NonUnitalCStarAlgebra A], DualHasDunfordPettis A →\n      ∀ (y : ℕ → StrongDual ℂ A) (x : ℕ → StrongDual ℂ (StrongDual ℂ A)),\n        WeaklyNull y → (∀ n, IsMultiplier (x n)) →\n        (∀ f : StrongDual ℂ A, Tendsto (fun n => x n f) atTop (𝓝 0)) →\n        Tendsto (fun n => x n (y n)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-456388",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212130",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:36:38.98571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:09:51Z"
+}

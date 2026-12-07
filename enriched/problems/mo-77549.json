@@ -1,0 +1,37 @@
+{
+  "id": "mo-77549",
+  "title": "Characterizing invertible nonnegative matrices with bounded sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/77549",
+  "module": "OMAStatements.S_mo_77549",
+  "file": "statements/mo-77549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Almost a year ago, I asked in this question about obtaining a tight bound on the sum of the entries of the inverse of a strictly positive definite matrix. Denis Serre gave a nice counterexample showing that there does not exist such a bound.\n\nI am actually more interested in the following (presumably much harder) question:\n\n Characterize the class of $n \\times n$, elementwise nonnegative, semidefinite matrices with entries in $[0,1]$, whose pseudoinverse satisfies $e^TA^{\\dagger}e \\le n$?\n\nHere $A^\\dagger$ denotes the Moore-Penrose pseudoinverse and $e$ denotes the vector of all ones.\n\nIn particular, I am seeking equivalent conditions so that given an $A$, one can decide whether it belongs to the said class or not. For example, $A=I_n$ belongs to this class, as do the matrices described in this question (with $\\alpha=1/n$).",
+  "lean": "theorem main : ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ),\n    A.PosSemidef → (∀ i j, A i j ∈ Set.Icc (0 : ℝ) 1) → IsMoorePenrose A B →\n    let e : Fin n → ℝ := fun _ => 1\n    (∑ i, (B *ᵥ e) i) ≤ (n : ℝ) ↔\n      ∃ z : Fin n → ℝ,\n        (A.transpose * A * A.transpose) *ᵥ z = A.transpose *ᵥ e ∧\n        (∑ i, (A.transpose *ᵥ z) i) ≤ (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-77549",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209555",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:32:56.198015+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:10:05Z"
+}

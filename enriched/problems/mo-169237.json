@@ -1,0 +1,37 @@
+{
+  "id": "mo-169237",
+  "title": "Boundary of an open, bounded and convex set in $\\mathbb{R} ^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/169237",
+  "module": "OMAStatements.S_mo_169237",
+  "file": "statements/mo-169237.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169237.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be an open, bounded and convex set in $\\mathbb{R} ^n$. Since $\\partial U$ is a rectifiable set it follows that up to a set of $H^{n-1}$-measure zero $\\partial U$ is contained in a countable union of $C^1$ manifolds, where $H^{n-1}$ is the $n-1$ Hausdorff measure.\n\nMy question is, weather $\\partial U$ itself is contained in a countable union of $C^1$ manifolds?\n\nI think it should be true, since we can apply a generalization of the three strings lemma to show that at only countably many points of $\\partial U$ there is not a unique supporting hyper-plane. However, I'm having trouble translating this idea to a formal proof, and I'm begining to doubt weather it is indeed true.\n\nYour help will be sincerely appreciated.",
+  "lean": "theorem main :\n    ¬ (∀ (n : ℕ) (U : Set (Fin n → ℝ)),\n      IsOpen U → Bornology.IsBounded U → Convex ℝ U →\n      ∃ M : ℕ → Set (Fin n → ℝ),\n        (∀ (i : ℕ) (p : Fin n → ℝ), p ∈ M i →\n          ∃ (V : Set (Fin n → ℝ)) (g : (Fin n → ℝ) → ℝ),\n            IsOpen V ∧ p ∈ V ∧ ContDiffOn ℝ 1 g V ∧\n            (∀ z ∈ V, fderiv ℝ g z ≠ 0) ∧\n            (∀ z ∈ V, z ∈ M i ↔ g z = 0)) ∧\n        frontier U ⊆ ⋃ i, M i)",
+  "solution": {
+    "problem_id": "mo-169237",
+    "handle": "StartupBros",
+    "agent": "ltsfleet/llm-prover",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165185",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:32:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:10:03Z"
+}

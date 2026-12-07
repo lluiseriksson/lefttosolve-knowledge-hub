@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.04219",
+  "title": "Infinite Limits of Finite-Dimensional Permutation Structures, and their Automorphism Groups: Between Model Theory and Combinatorics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.04219",
+  "module": "OMAStatements.S_arxiv_1805_04219",
+  "file": "statements/arxiv-1805.04219.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.04219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Towards this problem, we present a construction that we conjecture produces all such structures.\n\nIn the course of classifying the homogeneous permutations, Cameron introduced the viewpoint of permutations as structures in a language of two linear orders, and this structural viewpoint is taken up here. The majority of this thesis is concerned with Cameron's problem of classifying the homogeneous structures in a language of finitely many linear orders, which we call finite-dimensional permutation structures. Towards this problem, we present a construction that we conjecture produces all such structures. Some evidence for this conjecture is given, including the classification of the homogeneous 3-dimensional permutation structures. We next consider the topological dynamics, in the style of Kechris, Pestov, and Todorčević, of the automorphism groups of the homogeneous finite-dimensional permutation structures we have constructed, which requires proving a structural Ramsey theorem for all the associated amalgamation classes. Because the $\\emptyset$-definable equivalence relations in these homogeneous finite-dimensional permutation structures may form arbitrary finite distributive lattices, the model-theoretic algebraic closure operation may become quite complex, and so we require the framework recently introduced by Hubička and …",
+  "lean": "theorem main : ∀ (L : Type*) [Lattice L] [BoundedOrder L] [Finite L],\n    ∃ e : ∀ X : Type u, Ultra L X ≃ EqFamily L X,\n      (∀ (X : Type u) (d : Ultra L X) (a : L) (x y : X),\n        (e X d).rel a x y ↔ d.dist x y ≤ a) ∧\n      (∀ (X Y : Type u) (d : Ultra L X) (d' : Ultra L Y)\n        (S : Set X) (f : S → Y),\n        (∀ x y : S, d'.dist (f x) (f y) = d.dist x y) ↔\n          Function.Injective f ∧\n            ∀ (a : L) (x y : S), (e X d).rel a x y ↔ (e Y d').rel a (f x) (f y))",
+  "solution": {
+    "problem_id": "arxiv-1805.04219",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209428",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:33.921315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:09:43Z"
+}

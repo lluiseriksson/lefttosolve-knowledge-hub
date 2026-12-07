@@ -1,0 +1,37 @@
+{
+  "id": "mo-311221",
+  "title": "Periodic orbit for certain Hamiltonian on the tangent bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311221",
+  "module": "OMAStatements.S_mo_311221",
+  "file": "statements/mo-311221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question a nontrivial periodic orbit is a periodic orbit which is not a singular point.\n\nLet $p: \\mathbb{R}^n \\to \\mathbb{R}$ be a polynomial function. We define the Hamiltonian $H$ on $\\mathbb{R}^n \\times \\mathbb{R}^n$ as follows:\n\n$$H(x,y)= \\sum_{\\alpha}\\frac{1}{\\alpha!} D^{\\alpha} p(x) y^{\\alpha}$$ where $\\alpha$ varies over all multi integer indices and $x,y \\in \\mathbb{R}^n.$\n\nWhat can be said about the dynamics of the corresponding Hamiltonian vector field?\n\nIs there an example of such a Hamiltonian vector field which possess a non trivial periodic orbit?\n\nWe observe that the function $\\sum x_i + \\sum y_i$ is a first integral. Are there some other first integrals, independent of $\\sum x_i + \\sum y_i$? In particular is this Hamiltonian completely integrable?\n\nNow we try to extend this questions on an arbitrary Riemannian manifold. So we consider a kind of Taylor series and we cut the series at its second term. So our question would be the following:\n\nLet $(M,g)$ be a Riemannian manifold and $f:M \\to \\mathbb{R}$ be an smooth map. We define the following Hamiltonian on the tangent bundle $TM$ with its obvious symplectic structure\n\n$$H(x,v)=f(x)+df(x).v +\\frac{1}{2} …",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (U : Set (Fin n → ℝ))\n      (g : (Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ)\n      (f : (Fin n → ℝ) → ℝ)\n      (x v dx dv : ℝ → Fin n → ℝ) (T : ℝ),\n      0 < n ∧\n      IsSmoothRiemannianMetric U g ∧\n      ContDiffOn ℝ ⊤ f U ∧\n      0 < T ∧\n      (∀ t : ℝ, x t ∈ U) ∧\n      (∀ t : ℝ, ∀ i : Fin n,\n        HasDerivAt (fun s => x s i) (dx t i) t ∧\n        HasDerivAt (fun s => v s i) (dv t i) t) ∧\n      (∀ t : ℝ, ∀ δx δv : Fin n → ℝ,\n        omegaG g (x t) (v t) (dx t) (dv t) δx δv =\n          fderiv ℝ (taylorHam2 g f) (x t, v t) (δx, δv)) ∧\n      (∀ t : ℝ, x (t + T) = x t ∧ v (t + T) = v t) ∧\n      (∃ t₁ t₂ : ℝ, (x t₁, v t₁) ≠ (x t₂, v t₂))",
+  "solution": {
+    "problem_id": "mo-311221",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182795",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:32:55.89372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:10:11Z"
+}

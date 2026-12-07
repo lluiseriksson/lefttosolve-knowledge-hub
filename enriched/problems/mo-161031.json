@@ -1,0 +1,36 @@
+{
+  "id": "mo-161031",
+  "title": "Do the automorphism groups of $F_2$ and $G$ act transitively on the surjections from $F_2$ to $G$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/161031",
+  "module": "OMAStatements.S_mo_161031",
+  "file": "statements/mo-161031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite nonabelian group.\n\nLet $F_2$ be the free group with generators $x,y$, then we know its outer automorphism group is isomorphic to $\\text{GL}_2(\\mathbb{Z}$). Let $\\text{Aut}^+(F_2)$ be the (index 2) subgroup of $\\text{Aut}(F_2)$ mapping onto $\\text{SL}_2(\\mathbb{Z})\\subset\\text{GL}_2(\\mathbb{Z})$ (via some fixed isomorphism $\\text{Out}(F_2)\\cong\\text{GL}_2(\\mathbb{Z})$).\n\nLet's say that $G$ is \"nice\" if there is a surjection $\\rho : F_2\\twoheadrightarrow G$ with the property that every surjection $F_2\\twoheadrightarrow G$ can be written as $\\alpha\\circ\\rho\\circ\\varphi$ where $\\alpha\\in\\text{Aut}(G)$, and $\\varphi\\in\\text{Aut}^+(F_2)$.\n\nSay it's \"almost nice\" if we allow $\\varphi\\in\\text{Aut}(F_2)$.\n\nIs every 2-generated group \"nice\" or \"almost nice\"?\n\nIs there some similar class of groups that people have studied? It's important for my research to have a nice characterization of these groups, however I'm not a group theorist and hopefully I won't have to start from scratch when analyzing these groups. \n\nthanks",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G], (¬ ∀ g h : G, g * h = h * g) →\n    (∃ ρ : FreeGroup (Fin 2) →* G, Function.Surjective ρ) → Nice G ∨ AlmostNice G",
+  "solution": {
+    "problem_id": "mo-161031",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212149",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:36:38.622828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:10:00Z"
+}

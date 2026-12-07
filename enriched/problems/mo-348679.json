@@ -1,0 +1,37 @@
+{
+  "id": "mo-348679",
+  "title": "Do we have $M\\hat{\\otimes}_A N\\cong M\\otimes_A N$ if $M$ is a finitely generated projective $A$-module over a nuclear Frechet algebra $A$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348679",
+  "module": "OMAStatements.S_mo_348679",
+  "file": "statements/mo-348679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a nuclear Frechet algebra with unit. Let $M$ be a right Frechet $A$-module and $N$ be a left Frechet $A$-module. Both $M$ and $N$ are assumed to be non-degenerate. We can define the projective tensor product $M\\hat{\\otimes}_A N$ as in The Homology of Banach and Topological Algebras Chapter II, $4.1. Actually we have another, inductive tensor product, but these two construction coincide for Frechet modules.\n\nOn the other hand, we can forget the topologies and consider the algebraic tensor product $M\\otimes_A N$. In general $M\\hat{\\otimes}_A N\\not\\cong M\\otimes_A N$. Nevertheless, if both $M$ and $N$ are finitely generated projective $A$-modules, which means they are direct summands of finite direct sums of $A$, then it is clear that $M\\hat{\\otimes}_A N\\cong M\\otimes_A N$.\n\n My question is: if we only assume $M$ is finitely generated and projective, do we still have $M\\hat{\\otimes}_A N\\cong M\\otimes_A N$? If not, do we have a counter-example?",
+  "lean": "theorem main :\n    ∀ {A M N : Type*}\n    [Ring A] [Algebra ℂ A]\n    [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [ContinuousSMul ℂ A]\n    [LocallyConvexSpace ℝ A] [FirstCountableTopology A] [CompleteSpace A] [T2Space A]\n    [AddCommGroup M] [Module ℂ M] [Module Aᵐᵒᵖ M] [IsScalarTower ℂ Aᵐᵒᵖ M]\n    [UniformSpace M] [IsUniformAddGroup M] [ContinuousSMul ℂ M]\n    [LocallyConvexSpace ℝ M] [FirstCountableTopology M] [CompleteSpace M] [T2Space M]\n    [ContinuousSMul Aᵐᵒᵖ M]\n    [AddCommGroup N] [Module ℂ N] [Module A N] [IsScalarTower ℂ A N]\n    [UniformSpace N] [IsUniformAddGroup N] [ContinuousSMul ℂ N]\n    [LocallyConvexSpace ℝ N] [FirstCountableTopology N] [CompleteSpace N] [T2Space N]\n    [ContinuousSMul A N]\n    [Module.Finite Aᵐᵒᵖ M] [Module.Projective Aᵐᵒᵖ M],\n    Function.Bijective (canonTensorMap A M N)",
+  "solution": {
+    "problem_id": "mo-348679",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221135",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T18:59:51.963135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:09:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-38698",
+  "title": "Standard polynomials applied to matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/38698",
+  "module": "OMAStatements.S_mo_38698",
+  "file": "statements/mo-38698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The standard polynomial in $r$ non-commuting indeterminates $x_1,\\ldots,x_r$ is defined by\n$${\\mathcal S}_r(x_1,\\ldots,x_r):=\\sum_{\\sigma\\in S_r}\\epsilon(\\sigma)x_{\\sigma(1)}x_{\\sigma(2)}\\cdots x_{\\sigma(r)}\\,$$\nwhere $S_r$ is the symmetric group in $r$ letters and $\\epsilon$ is the signature. Each monomial is a word in the letters $x_j$, affected of a sign $\\pm1$. Finally, let us normalize\n$$T_r:={1\\over r!}{\\mathcal S}_r.$$\n\nWhen $r=2$, ${\\mathcal S}_2(x_1,x_2)=x_1x_2-x_2x_1$ is the commutator. When using the Frobenius norm $\\|M\\|=\\sqrt{Tr(M^*M)}$ , we know from [1] that $\\|[A,B]\\|\\le\\sqrt2\\|A\\|\\cdot\\|B\\|$, and $\\sqrt2$ is the least constant in this inequality, whatever the dimension $n\\ge2$.\n\nIf $r\\ge2$, what is the least constant $c(r,n)$ in the inequality\n$$\\|T_r(A_1,\\ldots,A_r)\\|\\le c(r;n)\\prod_{j=1}^r\\|A_j\\|,\\quad\\forall A_1,\\ldots,A_r\\in M_n(\\mathbb{C})?$$\n\nBecause $n\\mapsto c(r,n)$ is non-decreasing, we set $\\tau(r)=\\lim_{n\\rightarrow+\\infty}=\\sup_n c(r,n)$.\n\nBy Amitsur--Levitski Theorem (see [2] for a short proof, or Section 4.4 of the second edition of my book on Matrices), we have $c(r,n)=0$ when $r\\ge2n$. From above, we have $c(2,n)=\\sqrt2/2$. I can also prove the …",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε → ∃ r₀ : ℕ, ∀ r ≥ r₀, ∀ (n : ℕ) (A : Fin r → Mat n),\n      (∀ i, ‖A i‖ ≤ 1) → ‖normalizedStandard A‖ ≤ ε ^ r",
+  "solution": {
+    "problem_id": "mo-38698",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212127",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T21:36:38.744422+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:09:53Z"
+}

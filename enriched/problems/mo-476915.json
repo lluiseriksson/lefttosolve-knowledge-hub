@@ -1,0 +1,36 @@
+{
+  "id": "mo-476915",
+  "title": "Are all solutions to the linear heat equation $\\partial_t u - \\Delta u = 0, u(0,\\cdot) = 0$ continuous at $t = 0$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476915",
+  "module": "OMAStatements.S_mo_476915",
+  "file": "statements/mo-476915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a distributional solution $u(t,\\cdot) \\in C^0([0,T],\\mathcal{D}'(\\mathbb R^n))$ to the linear heat equation with zero initial data\n$$\n\\left\\{\n\\begin{align*}\nu_t - \\Delta u &= 0, \\\\\nu(0,\\cdot) &= 0\n\\end{align*}\\right.\\quad x \\in \\mathbb R^n, t \\in (0,T]\n$$\n\nmeaning that\n$$\n\\langle \\partial_t u - \\Delta u, \\phi \\rangle = \\int_0^{T} \\langle u(t,\\cdot), \\phi(t,\\cdot) \\rangle_{\\mathcal{D}(\\mathbb R^n)} dt = 0 \n$$\nfor any $\\phi \\in C^{\\infty}_c((0,T) \\times \\mathbb R^n)$ and $u$ is weakly continuous at zero\n$$\n\\lim \\limits_{t \\to 0} \\langle u(t, \\cdot), \\phi \\rangle = \\lim \\limits_{t \\to 0} \\int_{\\mathbb R^n} u(t,x) \\phi(x)dx = 0 \\quad \\forall \\phi \\in C^{\\infty}_c(\\mathbb R^n)\n$$\n\nHypoellipticity of the heat operator implies that any solution to this problem is smooth $u \\in C^{\\infty}((0,T) \\times \\mathbb R^n)$ (hence, all the integrals can be understood in a classical sense instead of using the distribution formalism).\n\nIt is also well-known that the solution to this heat equation is not unique (we usually need to add some growth assumption to guarantee uniqueness, for example, asking an integrability condition $u \\in L^p(\\mathbb R^n \\times (0,T))$ is enough to guarantee $u …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (T : ℝ) (u : ℝ → EuclideanSpace ℝ (Fin n) → ℝ), 0 < T →\n      ContDiffOn ℝ ∞ (fun p : ℝ × EuclideanSpace ℝ (Fin n) => u p.1 p.2)\n        (Set.Ioo 0 T ×ˢ Set.univ) →\n      (∀ t ∈ Set.Ioo 0 T, ∀ x : EuclideanSpace ℝ (Fin n),\n        deriv (fun s => u s x) t = laplacian (u t) x) →\n      (∀ φ : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n        Tendsto (fun t => ∫ x, u t x * φ x) (𝓝[>] 0) (𝓝 0)) →\n      ∀ x₀ : EuclideanSpace ℝ (Fin n),\n        Tendsto (fun p : ℝ × EuclideanSpace ℝ (Fin n) => u p.1 p.2)\n          (𝓝[Set.Ioi 0 ×ˢ Set.univ] (0, x₀)) (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-476915",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28151#proofs/mo-476915.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:38:49.632898+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:09:47Z"
+}

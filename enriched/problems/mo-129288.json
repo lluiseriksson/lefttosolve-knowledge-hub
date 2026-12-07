@@ -1,0 +1,36 @@
+{
+  "id": "mo-129288",
+  "title": "Asymptotics vs Puiseux series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/129288",
+  "module": "OMAStatements.S_mo_129288",
+  "file": "statements/mo-129288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define asymptotic as a class of sequences {$ x_i$},$_{i\\in\\mathbb N}$ modulo equivalence {$x_i$}={$y_i$} if $\\lim_{i\\to\\infty} (x_i/y_i)=c\\in\\mathbb R,c\\ne 0$.\n\nMore, we define $X= \\{x_i\\} \\lt Y= \\{ y_i \\}$ if $\\lim_{i\\to\\infty} (x_i/y_i)=0$.\n\nWe can interpret $x_i$ as $f(1/i)$ and say that these asymptotics are precisely aymptotics of functions at 0.\n\nThere is a classic object - Puiseux series $\\{\\sum\\limits_{\\alpha\\in I}a_\\alpha t^{\\alpha}\\}$ (where $I$ is well-ordered set).\n\nAsymptotics and Puiseux series look quite similar, isn't it?\n\nMy question is a bit vague.\n\nSuppose one has a finite set of Puiseux series $X_1\\leq X_2\\leq\\dots X_n$ , linear dependencies between them(so, one can build matroids etc). One proves something about this set - more or less using only valuation map $val(\\sum\\limits_{\\alpha\\in I}) = -\\min\\limits_{\\alpha\\in I}\\alpha$, which is just \"order\" for an asymptotics.\n\nHow to argue that all these arguments which work for Puiseux series work for asymptotics as well?\n\nIn fact one can rewrite all proofs but the problem is that it is not clear what is \"order\" of an asymptotic (and order of a Puiseux series is just a real number).",
+  "lean": "theorem main : ∀ (Γ : Type*) [LinearOrder Γ],\n    ¬ ∃ v : (ℕ → ℝ) → Γ, ∀ f g : ℕ → ℝ,\n      (∀ n, 0 < f n) → (∀ n, 0 < g n) →\n      (v f = v g ↔ ∃ c : ℝ, c ≠ 0 ∧\n        Tendsto (fun n => f n / g n) atTop (𝓝 c)) ∧\n      (v f < v g ↔ Tendsto (fun n => f n / g n) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-129288",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194377",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:33:01.633705+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:10:01Z"
+}
