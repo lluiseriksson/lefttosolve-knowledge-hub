@@ -1,0 +1,36 @@
+{
+  "id": "mo-295021",
+  "title": "Functors preserving $\\Gamma$-colimits are coreflective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295021",
+  "module": "OMAStatements.S_mo_295021",
+  "file": "statements/mo-295021.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295021.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An article by Kennison\n\n On limit preserving functors, Illinois J. Math. Volume 12, Issue 4 (1968), 616-619.\n\nStates the following\n\n Th. Let $C$ be a small category. Then $[C,\\text{Set}]_{\\Gamma}$ is a reflective subcategory of $[C,\\text{Set}]$.\n\nwhere by $[C,\\text{Set}]_{\\Gamma}$ he means those functors preserving $\\Gamma$-limits for $\\Gamma$ a class of cones.\n\nIs it possible to dualize this theorem in the following way:\n\n Conj. Let $C$ be a small category. Then $[C,\\text{Set}]^{\\Gamma}$ is a coreflective subcategory of $[C,\\text{Set}]$.\n\nwhere by $[C,\\text{Set}]^{\\Gamma}$ I mean those functors preserving $\\Gamma$-colimits for $\\Gamma$ a class of cocones.\n\nBut is this dualization sound?\n\nIn this case $[C,\\text{Set}]^{\\Gamma}$ would be the category of fixed points of a suitable comonad $T: [C,\\text{Set}] \\to [C,\\text{Set}]$.\n(A fixed point of $T$ is an object such that $T(X)\\cong X$ via the counit of the comonad.)\n\nI am even more interested in knowing if the following is true.\n\n Hope. Is the $[C,\\text{Set}]^{\\Gamma}$ the category of the fixed points of a pointed (not copointed!) endofunctor $T: [C,\\text{Set}] \\to [C,\\text{Set}]?$",
+  "lean": "theorem main :\n    ∀ (C : Type u) [SmallCategory C] (Γ : Family.{u, v, w} C),\n    ∃ (T : (C ⥤ Type u) ⥤ (C ⥤ Type u)) (η : 𝟭 (C ⥤ Type u) ⟶ T),\n      ∀ F : C ⥤ Type u, IsIso (η.app F) ↔ PreservesFamily Γ F",
+  "solution": {
+    "problem_id": "mo-295021",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216734",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:09:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:25Z"
+}

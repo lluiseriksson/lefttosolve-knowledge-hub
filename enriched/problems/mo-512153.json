@@ -1,0 +1,36 @@
+{
+  "id": "mo-512153",
+  "title": "Continuous homomorphism from the real numbers to the group of diffeomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512153",
+  "module": "OMAStatements.S_mo_512153",
+  "file": "statements/mo-512153.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a well known fact that every continuous homomorphism from the real numbers $\\mathbb{R}$ to a Lie group $G$ is given by the flow of a smooth vector field.\n\nIs every continuous homomorphism from $\\mathbb{R}$ to the group of diffeomorphisms of a compact smooth manifold $M$ with the compact open topology given by the flow of a smooth vector field?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [CompactSpace M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M],\n    ∀ φ : ℝ → Diffeomorph (𝓡 n) (𝓡 n) M M ∞,\n      ((φ 0 = Diffeomorph.refl (𝓡 n) M ∞ ∧\n        (∀ s t : ℝ, φ (s + t) = (φ t).trans (φ s)) ∧\n        Continuous (fun t : ℝ => (⟨φ t, (φ t).continuous⟩ : ContinuousMap M M))) →\n        ∃ V : (x : M) → TangentSpace (𝓡 n) x,\n          ContMDiff (𝓡 n) (𝓡 n).tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle (𝓡 n) M)) ∧\n          ∀ x : M, IsMIntegralCurve (fun t : ℝ => φ t x) V)",
+  "solution": {
+    "problem_id": "mo-512153",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215868",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.230962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-299041",
+  "title": "Regularity of solutions to $-\\Delta u = \\operatorname{div} F$, $F\\in L^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/299041",
+  "module": "OMAStatements.S_mo_299041",
+  "file": "statements/mo-299041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset\\mathbb{R}^n$ be a bounded domain with smooth boundary. \n\n• What are the regularity results for solutions to\n$$\n-\\Delta u= \\operatorname{div} F,\n\\qquad\nF\\in L^1(\\Omega,\\mathbb{R}^n)?\n$$\nCan one find a solution in $W^{1,1}_0(\\Omega)$? (I think the answer is no, but I do not know a counterexample). I know that $-\\Delta u=f\\in L^1$ has a unique solution in $W^{1,p}_0(\\Omega)$ for all $1\\leq p<n/(n-1)$, (see https://mathoverflow.net/a/298962/121665) but now the right hand side is much worse.\n\n• What are the regularity results for solutions to\n$$\n-\\Delta u= {\\rm div }\\, F,\n\\qquad\nF\\in L^p(\\Omega,\\mathbb{R}^n), 1<p<\\infty?\n$$\nIf $1<p<\\infty$ we can solve the quation $-\\Delta U=F$, $U\\in W^{2,p}(\\Omega)$. Then $u={\\rm div}\\, U\\in W^{1,p}$ is a solution to $-\\Delta u=\\operatorname{div} F$, but I do not know if we can take $u\\in W^{1,p}_0(\\Omega)$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n → ∀ Ω : Set (EuclideanSpace ℝ (Fin n)),\n      IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω → HasSmoothBoundary Ω →\n      ∃ F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n), IntegrableOn F Ω ∧\n        ¬ ∃ (u : EuclideanSpace ℝ (Fin n) → ℝ)\n            (Du : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)),\n          MemW110 Ω u Du ∧ SolvesEquation Ω Du F",
+  "solution": {
+    "problem_id": "mo-299041",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19759#proofs/mo-299041.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T23:11:52.808115+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:01Z"
+}

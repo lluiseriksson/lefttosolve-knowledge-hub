@@ -1,0 +1,36 @@
+{
+  "id": "mo-39617",
+  "title": "Geodesic confluence as witness to a local extrinsic bound",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/39617",
+  "module": "OMAStatements.S_mo_39617",
+  "file": "statements/mo-39617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This problem seeks a relationship between the lengths of geodesics\nwhich emanate from a point on a surface in $\\mathbb{R}^3$ and then\ncome together again, and the bounds on the lengths of centred normal\nfibres through them in a maximal tubular neighbourhood of the surface.\n\nLet $S \\subset \\mathbb{R}^3$ be a smooth closed (compact without\nboundary) surface. The local reach is a function $\\rho: S\n\\rightarrow \\mathbb{R}$ such that $\\rho(x)$ is the radius of the\nsmaller of the two maximal empty tangential balls on either side of\n$S$ at $x$. An empty tangential ball at $x$ is an open Euclidean ball\nin $B \\subset \\mathbb{R}^3$ that does not intersect $S$, and whose\nboundary sphere is tangent to $S$ at $x$. It is maximal if it is not\ncontained in any other such ball.\n\nLet $\\alpha$ and $\\gamma$ be two geodesics which emanate from $p \\in\nS$ in distinct directions and then meet again at $q \\in S$.\n\n I wish to show that there exists some point $z$ on either $\\alpha$ or\n $\\gamma$ such that\n $$ \n> \\rho(z) \\leq \\frac{\\ell(\\alpha) + \\ell(\\gamma)}{2\\pi},\n> $$\n where $\\ell(\\alpha)$ is the length of $\\alpha$.\n\nIf for example $\\alpha$ were the shorter geodesic and it contained a\npoint conjugate to …",
+  "lean": "theorem main :\n    ∀ (S : Set Ambient) (n : Ambient → Ambient) (A B : ℝ),\n      (∀ x ∈ S, ‖n x‖ = 1) → 0 < A → 0 < B →\n      ∀ (a : UnitSpeedSurfaceGeodesic S n A) (b : UnitSpeedSurfaceGeodesic S n B),\n        a.pos 0 = b.pos 0 → a.pos A = b.pos B → a.vel 0 ≠ b.vel 0 →\n        ∃ x, (x ∈ a.pos '' Icc 0 A ∨ x ∈ b.pos '' Icc 0 B) ∧\n          ¬ ∃ r, (A + B) / (2 * Real.pi) < r ∧ RollingPair S x (n x) r",
+  "solution": {
+    "problem_id": "mo-39617",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216684",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:00:25.115537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:22Z"
+}

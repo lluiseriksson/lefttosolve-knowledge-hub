@@ -1,0 +1,37 @@
+{
+  "id": "mo-391838",
+  "title": "Decay rate of transition density of a SDE system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/391838",
+  "module": "OMAStatements.S_mo_391838",
+  "file": "statements/mo-391838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following SDE system\n$$dx_t = b(y_t)dt + dw^1_t, \\quad dy_t = dw^2_t.$$\nHere the drift $b(\\cdot)$ is a smooth function that may decay slowly. For example, $|b(x)| \\le C/|x|^\\sigma$ for some $\\sigma > 0$ as $|x| \\to \\infty$. $w^1_t$ and $w^2_t$ are independent standard one-dimensional Brownian motion. We can solve $x_t$ by\n$$x_t = x_0 + w^1_t + \\int_0^tb(y_0+w^2_s)ds.$$\nLet $p(t, \\mathbf{x}, \\mathbf{y})$ denote the transition density of this process, that is, the probability density of this process starting at the point $\\mathbf{x}$ at time $0$ and reaching the point $\\mathbf{y}$ at time $t$.\n\nQuestion: Can we get the decay estimate of the transition density $p(t, \\mathbf{x}, \\mathbf{y})$? For example, can we get Gaussian bound for the density similar to the situation when $b$ is identically zero? How does the decay rate change if we consider the drift function $b(\\cdot)$ with different decay rates?",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (W₁ W₂ : ℝ≥0 → Ω → ℝ),\n      IsBrownianReal W₁ P → IsBrownianReal W₂ P →\n      Measurable (Function.uncurry W₁) → Measurable (Function.uncurry W₂) →\n      IndepFun (fun ω t => W₁ t ω) (fun ω t => W₂ t ω) P →\n      ¬ ∃ C D : ℝ≥0, 0 < C ∧ 0 < D ∧ ∀ t : ℝ≥0, 0 < t →\n        P.map (solutionAt W₁ W₂ t) ≤\n          (C : ℝ≥0∞) • (gaussianReal 0 (D * t)).prod (gaussianReal 0 (D * t))",
+  "solution": {
+    "problem_id": "mo-391838",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216730",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:00:32.645379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:12Z"
+}

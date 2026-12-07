@@ -1,0 +1,37 @@
+{
+  "id": "mo-320147",
+  "title": "Is the Baireness a 3-space property of topological groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320147",
+  "module": "OMAStatements.S_mo_320147",
+  "file": "statements/mo-320147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that the product of two Baire spaces can be meager. \n\nOn the other hand, by a recent result of Li and Zsilinszky the product of two Baire spaces is Baire if one of the spaces is countably cellular (i.e., does not contains an uncountable family of pairwIse disjoint open sets).\n\nThis suggests the following\n\n Problem. Let $H$ be a closed normal subgroup of a topological group $G$, and $G/H$ be the quotient topological group. Assume that the spaces $H$ and $G/H$ are Baire and one of them is countably cellular. Is the space $G$ Baire? \n\nIt seems that this question is open even for locally convex linear topological spaces.\n\nAdded in Edit. I was informed by Gabriel Andre Asmat Medina that the mentioned result of Li and Zsilinszky has some problems in the proof as it contradicts the CH-example of White who constructed a countably cellular Baire Tychonoff space $X$ whose square $X\\times X$ is meager. The example of White has the structure of quasitopological group, but it is not a topological group.",
+  "lean": "theorem main :\n    ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      (H : Subgroup G) [H.Normal],\n      IsClosed (H : Set G) → BaireSpace H → BaireSpace (G ⧸ H) →\n      (CountablyCellular H ∨ CountablyCellular (G ⧸ H)) → BaireSpace G",
+  "solution": {
+    "problem_id": "mo-320147",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19761#proofs/mo-320147.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:11:54.514209+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:59Z"
+}

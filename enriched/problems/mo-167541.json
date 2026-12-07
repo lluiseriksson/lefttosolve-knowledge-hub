@@ -1,0 +1,37 @@
+{
+  "id": "mo-167541",
+  "title": "Number of connected components of a $C^{*}$ algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/167541",
+  "module": "OMAStatements.S_mo_167541",
+  "file": "statements/mo-167541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-167541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by the concept in the following post\nWhat are these compact sets called?\nWe introduce the following concept:\n\nLet $A$ be a unital $C^{*}$ algebra. We consider the unitary equivalent relation on the set of all projections in $A$. We denote by $n(A)$, the number of equivalents classes of projections in $A$. The number of connected components of $A$ is denoted by $ncc(A)$ and is defined by $ncc(A)=log_{2} n(A)$. For a non unital $C^{*}$ algebra $A$, we define $ncc(A)=ncc(M(A))$ where $M(A)$ is the multiplier algebra of $A$. This is a natural definition because for a locally compact Hausdorff space $X$ we have $ncc(C_{0}(X))=$ The number of connected components of $X$.\n\nThe concept in the above post is a motivation to ask: \n\nQuestion 1: Assume that We have an extension $0\\to A\\to B\\to C\\to 0$ of $C^{*}$ algebras with $ncc(A)< \\infty$ and $ncc(C)< \\infty$. Does this implies that $ncc(B)$ is finite, too? How can $ncc(B)$ be controlled by $ncc(A)$ and $ncc(C)$?\n\nQuestion 2: How can $ncc(A\\otimes_{min} B)$ be controlled in term of $ncc(A)$ and $ncc(B)$? When $A$ is commutative, is it true to say that $ncc(A\\otimes B) \\leq ncc(A).ncc(B)$?\n\nNote: The commutative case gives us …",
+  "lean": "theorem main : Nonempty X ∧ CompactSpace X ∧ ConnectedSpace X ∧\n    AtMostClasses C(X, ℂ) 2 ∧ AtMostClasses Mat 3 ∧ ¬ AtMostClasses C(X, Mat) 3",
+  "solution": {
+    "problem_id": "mo-167541",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216724",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:00:25.785101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:36Z"
+}

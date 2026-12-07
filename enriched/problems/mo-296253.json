@@ -1,0 +1,36 @@
+{
+  "id": "mo-296253",
+  "title": "Jones-Wenzl-type projectors for Brauer algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/296253",
+  "module": "OMAStatements.S_mo_296253",
+  "file": "statements/mo-296253.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Jones-Wenzl projectors are an explicit combinatorial description of the central projectors of the Temperley-Lieb algebra.\nThey also describe very explicitly the failure of certain representations to exist for $q$ a root of unity and generate the negligible ideal (the ideal of elements $a$ such that $\\operatorname{tr}(ab) = 0$ for every $b$.)\n\nIs there a similar combinatorial description of such projectors for the Brauer algebra?\nHere the Brauer algebra is drawn with the same diagrams as Temperley-Lieb, but the strands are allowed to cross.\nIt is a graphical description of the decomposition of tensor powers ofan irrep of a classical orthogonal or symplectic algebra.\n\nI think the answer is \"no\" at least for all of the properties I mentioned above, but I'd love to be surprised.\nI also don't think I need all the properties above: just knowing some elements of the negligible ideal (for whichever value of the loop parameter and whatever number of strands) would be useful.\n\nI think this question is related to mine, except that I looked up the book mentioned and didn't find it helpful.\nThe paper \"On central idempotents in the Brauer algebra\" shows how to compute some of the idempotents, …",
+  "lean": "theorem main : ∀ n k : ℕ, n < k →\n    antisym k ≠ 0 ∧ ∀ e : Diagram k, (antisym k).sum (fun d c => c * pairing n d e) = 0",
+  "solution": {
+    "problem_id": "mo-296253",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216736",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T08:09:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:30Z"
+}

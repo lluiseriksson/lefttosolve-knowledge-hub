@@ -1,0 +1,37 @@
+{
+  "id": "mo-303716",
+  "title": "Is Videla's solution of Hilbert's tenth problem for rational functions over field of characteristic 2 wrong?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303716",
+  "module": "OMAStatements.S_mo_303716",
+  "file": "statements/mo-303716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The paper in question.\n\nQuick introduction to the problem: suppose that $F$ is a finite field of characteristic 2 \n(for purposes of this post $F = \\mathbb{F}_2$ will suffice) and let $F[t]$ and $F(t)$ be its ring of polynomials (polynomials over a finite field are clearly finite enumerable objects) and field of rational functions respectively. Let $P_1, P_2, \\ldots P_m$ be polynomials of variables $x_1, \\ldots, x_n$ with coefficients in $F[t]$. \n\nHilbert's tenth problem for $F(t)$ asks whether existence of $x_1, \\ldots, x_n \\in F(t)$ such that \n$P_1 (x_1, x_2, \\ldots, x_n) = P_2 (x_1, x_2, \\ldots, x_n) = \\ldots = P_m (x_1, x_2, \\ldots, x_n) = 0$ is decidable (clearly, $n, m$ and $P_i$ are finite enumerable objects, so the problem is well-posed). Understandably, this problem\nis often called the diophantine problem for $F(t)$ and equations \n$P_i (x_1, x_2, \\ldots, x_n) = 0$ are called diophantine. \n\nPaper in question supposedly proves that answer is indeed \"undecidable\" by reducing a undecidable problem in some first-order logic (that is not relevant to the question, I guess) to the diophantine problem over $F(t)$.\n\nWell, preliminaries end here. I believe that lemma 2.1 (and its …",
+  "lean": "theorem main : ¬ ∀ (F : Type) [Field F] [Fintype F] [CharP F 2] (x : RatFunc F),\n    (∃ n : ℕ, 1 ≤ n ∧ x = RatFunc.X ^ (2 ^ n)) ↔\n    ∃ u v w s : RatFunc F, x + RatFunc.X = u ^ 2 + u ∧ u = w ^ 2 + RatFunc.X ∧\n      x⁻¹ + RatFunc.X⁻¹ = v ^ 2 + v ∧ v = s ^ 2 + RatFunc.X⁻¹",
+  "solution": {
+    "problem_id": "mo-303716",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215855",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:40.257324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:53Z"
+}

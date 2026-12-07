@@ -1,0 +1,36 @@
+{
+  "id": "mo-312858",
+  "title": "another extremal property of regular polygons",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/312858",
+  "module": "OMAStatements.S_mo_312858",
+  "file": "statements/mo-312858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\R}{\\mathbb{R}}\\newcommand{\\D}[1]{\\Delta_{#1}}\\newcommand{\\set}[1]{\\{#1\\}}\\newcommand{\\abs}[1]{\\lvert#1\\rvert}\\newcommand{\\E}{\\mathbb{1}}$\nIn 1984 S.D.Berman, a Soviet mathematician, asked the following minmax question. Let $X$ be a $n \\times 2$ real valued matrix. Let $x_i$ denote the $i$-th row of $X$, and let $\\D{ij} = \\det(x_i,x_j)$ denote the $ij$-minor of $X$. Define\n\\begin{equation}\n \\label{def:E}\n E(X) \\equiv \\frac{\\max_{i<j}\\abs{\\D{ij}}}{\\min_{i<j}\\abs{\\D{ij}}}\n\\end{equation}\nFind $X$ that minimizes $E$.\n\nMy first question states the conjectured solution, Jeopardy-style.\nLet $\\set{c_i \\in \\R^2}_{i=1}^{2n}$ be the vertices of a regular $2n$-polygon, centered at $0$, numbered counterclockwise. Let $C \\equiv [c_1, \\dots, c_n]$ be a row matrix comprised of the first $n$ vertices.\n\n Is it true that $C$ minimizes $E(X)$?\n\nI can prove it for $n=4,5$ using nothing but the Plucker equations.\nIn what follows I ask two specialized questions. An affirmative answer to any of them implies the above conjecture for odd $n$.\n\nLet $n=2d+1$ be an odd integer, and let $\\D{} \\equiv (\\D{1}, \\dots, \\D{n}) \\in \\R^n$, $\\D{s}>1$. Define\n\\begin{equation}\n R_s(\\D{}) = \\D{s-1}^{-1}\n …",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ X : Fin n → ℝ × ℝ, ∃ i j k l : Fin n, i < j ∧ k < l ∧\n    Real.sin (Real.pi * (n / 2 : ℕ) / n) * |Δ X k l| ≤ Real.sin (Real.pi / n) * |Δ X i j|",
+  "solution": {
+    "problem_id": "mo-312858",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106736",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:50:16.737958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-97282",
+  "title": "Bicycles and spanning trees of graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/97282",
+  "module": "OMAStatements.S_mo_97282",
+  "file": "statements/mo-97282.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97282.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A spanning tree in a graph is a connected spanning subgraph with no cycles; it is well known that the number of spanning trees can be found by taking the determinant of a certain matrix related to the graph.\n\nA cycle in a graph (note: not quite usual definition) is a set of edges such that every vertex is incident with an even number of the edges, and a cocycle in a graph is a set of edges that forms an edge cutset. A bicycle is a set of edges that is simultaneously a cycle and a cocycle.\n\nThese concepts are best thought of in terms of the vector space $V = GF(2)^{E(G)}$ where a set of edges is identified with the support of a vector in $V$; if $B$ is the vertex-edge incidence matrix of the graph $G$ then the cocycles are all the vectors in the row-space of $B$, while the cycles are all the vectors in the dual of the row-space of $B$ and the bicycles are the vectors in the intersection of these subspaces.\n\nTherefore a graph always has $2^b$ bicycles for some $b = b(G)$ (and, for those who are interested, this number $2^b$ is given by $\\pm T(-1,-1)$ where $T$ is the Tutte polynomial of $G$).\n\nIf the number of spanning trees of a graph is odd, then it has no non-zero bicycles and …",
+  "lean": "theorem main :\n    ∀ (V A : Type*) [Fintype V] [Fintype A] [DecidableEq V]\n    (root : V) (src : A → V) (rev next : Equiv.Perm A)\n    (hrev : ∀ a, rev (rev a) = a) (hpair : ∀ a, rev a ≠ a)\n    (hconn : ∀ v, Relation.ReflTransGen (fun u w => ∃ a, src a = u ∧ src (rev a) = w) root v)\n    (hsrc : ∀ a, src (next a) = src a)\n    (hcyc : ∀ a b, src a = src b → ∃ n : ℕ, next^[n] a = b),\n    ∃ act : Multiplicative (V → ℤ) →* Equiv.Perm (Trees root src rev),\n      (∀ (v : V) (t : Trees root src rev), ∃ n : ℕ,\n        (step root src rev next)^[n] (v, t.val) =\n          (root, (act (Multiplicative.ofAdd (fun w : V => if w = v then (1 : ℤ) else 0)) t).val)) ∧\n      (∀ t u : Trees root src rev, ∃ d : V → ℤ, act (Multiplicative.ofAdd d) t = u) ∧\n      (∀ d : V → ℤ, act (Multiplicative.ofAdd (d + d)) = 1 ↔\n        ∃ s : V → Bool, Bike root src rev s ∧\n          act (Multiplicative.ofAdd d) = act (Multiplicative.ofAdd (halfCut src rev s))) ∧\n      (∀ (s : V → Bool), Bike root src rev s → ∀ t : Trees root src rev,\n        act (Multiplicative.ofAdd (halfCut src rev s)) t = t ↔ ∀ v, s v = false) ∧\n      (∀ (s u : V → Bool), Bike root src rev s → Bike root src rev u →\n        Bike root src rev (fun v => xor (s v) (u v)) ∧\n        act (Multiplicative.ofAdd (halfCut src rev (fun v => xor (s v) (u v)))) =\n          act (Multiplicative.ofAdd (halfCut src rev s)) *\n          act (Multiplicative.ofAdd (halfCut src rev u)))",
+  "solution": {
+    "problem_id": "mo-97282",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215896",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.845396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:48Z"
+}

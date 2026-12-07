@@ -1,0 +1,37 @@
+{
+  "id": "mo-452239",
+  "title": "Dirichlet series solution to Poisson Point Process question (repost from math.SE)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452239",
+  "module": "OMAStatements.S_mo_452239",
+  "file": "statements/mo-452239.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452239.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Reposting here because the bounty on the original math.SE post expired, with no solutions or comments received.\n\nFor any discrete subset $S$ of $\\mathbb{R}^d$, consider a digraph formed by placing an edge from each point in $S$ to a nearest neighbor. The outdegree of each vertex is $1$; the indegree is at most the kissing number of dimension $d$. Now consider the random graph process that arises when $S$ is sampled from a Homogeneous Poisson Point Process (HPPP). I suspect it's hard to say much about this process for $d>1$. But for $d=1$ the random digraph may be represented as a doubly infinite string of $0$'s and $1$'s representing left- and right-pointing edges, respectively.\n\nI'm interested in $P(0|x)$, the conditional probability of $0$ given the succeeding string $x$. For example, $P(0|x) = 1/(s+2)$ when $x=000...$ is a run of $s$ $0$'s. In particular, let $a(s) = P(0|x)$ when the string $x=101010...$ has length $s$. The first few values are: $$\na(s)=\\frac{1}{2}, \\frac{2}{3}, \\frac{16}{25}, \\frac{61}{96}, \\frac{272}{427},\\frac{1385}{2176}\n$$ for $s=0$ to $5$. I computed these values up to $a(36)$ and noticed some intriguing patterns. My question is how to prove what the …",
+  "lean": "theorem main :\n    Filter.Tendsto (fun s : ℕ => (a s : ℝ)) Filter.atTop (nhds (2 / Real.pi)) ∧\n      ∀ s : ℕ, (a s : ℝ) =\n        2 / Real.pi * ∑' j : ℕ,\n          (-1 : ℝ) ^ (j * s) * (c (2 * j + 1) : ℝ) / ((2 * j + 1 : ℕ) : ℝ) ^ (s + 3)",
+  "solution": {
+    "problem_id": "mo-452239",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215919",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:38.375309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:44Z"
+}

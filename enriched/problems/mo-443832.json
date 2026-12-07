@@ -1,0 +1,36 @@
+{
+  "id": "mo-443832",
+  "title": "What normal variational vector fields are allowed for the area to be preserved?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443832",
+  "module": "OMAStatements.S_mo_443832",
+  "file": "statements/mo-443832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M^3,g)$ be a Riemannian manifold with boundary and let $\\varphi : \\Sigma \\to M$ be a two-sided proper embedding of a compact surface with boundary, with unit normal $N$.\n\nIf $\\varphi$ is not minimal (the mean curvature $H$ is not identically zero), then for every $f \\in C^\\infty(\\Sigma)$ such that $\\int_\\Sigma f H \\, \\mathrm{d} vol_{\\varphi^\\ast g} = 0$ there exists a proper variation $\\varphi_t$ of $\\varphi$ such that\n\n(a) $\\operatorname{Area}(\\Sigma, \\varphi_t^\\ast g) = \\operatorname{Area}(\\Sigma, \\varphi^\\ast g)$ for every $t$; and\n\n(b) $\\frac{\\mathrm{d}}{\\mathrm{d}t} \\varphi_t \\vert_{t=0} = fN$.\n\nWhat are the \"permitted\" $f$ when $\\varphi$ is minimal? To be more precise, let $\\mathcal{F} \\subset C^\\infty(\\Sigma)$ be the subspace of all $f$ such that there exists a variation $\\varphi_t$ of $\\varphi$ satisfying conditions (a) and (b) above. Can we \"describe\" $\\mathcal{F}$ in general? For instance, is this subspace finite or infinite dimensional?",
+  "lean": "theorem main : AreaAdditivityCounterexample",
+  "solution": {
+    "problem_id": "mo-443832",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216733",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:09:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:06Z"
+}

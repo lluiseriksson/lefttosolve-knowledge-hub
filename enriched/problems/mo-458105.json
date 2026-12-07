@@ -1,0 +1,37 @@
+{
+  "id": "mo-458105",
+  "title": "Subrepresentation of a representation of $\\text{Sp}(2n,\\mathbb{R})$ spanned by specific elements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458105",
+  "module": "OMAStatements.S_mo_458105",
+  "file": "statements/mo-458105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Sp{Sp}\\DeclareMathOperator\\Sym{Sym}$Let $V = \\mathbb{R}^{2n}$ be the standard representation of the symplectic group $\\Sp(2n,\\mathbb{R})$, and let $\\{a_1,b_1,\\dotsc,a_n,b_n\\}$ be the standard symplectic basis for $V$. Let\n$$W \\subset \\left(\\bigwedge\\nolimits^2 V\\right)^{\\otimes 2}$$\nbe the $\\Sp(2n,\\mathbb{R})$-subrepresentation spanned by the elements\n$$\\{\\text{$(a_i \\wedge b_i) \\otimes (a_j \\wedge b_j)$ $|$ $1 \\leq i,j \\leq n$}\\}.$$\nIs there a nice description of $W$?\n\nEDIT: Here is one small observation that breaks this up into two problems. The tensor square is the direct sum of the alternating and symmetric tensors, so $W$ is the direct sum of its projections to these two factors. In other words, what we need to do is determine the $\\Sp(2n,\\mathbb{R})$-subrepresentation spanned by\n\n$$\\{(a_i \\wedge b_i) \\wedge (a_j \\wedge b_j) \\mid 1 \\leq i < j \\leq n\\}$$\nin $\\bigwedge\\nolimits^2(\\bigwedge\\nolimits^2 V))$ and by\n$$\\{(a_i \\wedge b_i) \\cdot (a_j \\wedge b_j) \\mid 1 \\leq i,j \\leq n\\}$$\nin $\\Sym^2(\\bigwedge\\nolimits^2 V))$. We've now reached the limits of my knowledge of representation theory!\n\nMore generally, many variants of this question have been arising …",
+  "lean": "theorem main : ∀ n : ℕ, SymOrbit n = symFixed (Biv n)",
+  "solution": {
+    "problem_id": "mo-458105",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216729",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:00:32.318468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-485116",
+  "title": "Sheaves and Fibre Bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/485116",
+  "module": "OMAStatements.S_mo_485116",
+  "file": "statements/mo-485116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a smooth manifold $X$, there is a 1-1 correspondence between locally free sheaves of $O_X$-modules and vector bundles, up to isomorphism. Now I was wondering if a similar correspondence exists for (locally trivial) fibre bundles. Given a fibre bundle $p:M\\to X$, we can consider the sheaf of local sections. This would give a sheaf as we can glue these sections. However, we don't get any algebraic structure in this sheaf. Are there still some necessary and sufficient conditions for a sheaf over $X$ to be associated to a fibre bundle?",
+  "lean": "theorem main :\n    ∀ (S : PlainSheaf B) (IB : ModelWithCorners ℝ EB HB) (IF : ModelWithCorners ℝ EF HF),\n    ∀ [IsManifold IB ∞ B] [IsManifold IF ∞ F],\n    (∃ L : LocalCoordinates (F := F) S IB IF, PointwiseCompatible L ∧ SmoothChanges L) ↔\n      ∃ (E : B → Type) (T : TopologicalSpace (TotalSpace F E)),\n        letI := T\n        ∃ A : SmoothBundleAtlas (F := F) E IB IF, Nonempty (S.presheaf ≅ smoothSectionPresheaf A)",
+  "solution": {
+    "problem_id": "mo-485116",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216777",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:09:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:26Z"
+}

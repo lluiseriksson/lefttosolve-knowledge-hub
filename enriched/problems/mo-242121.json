@@ -1,0 +1,36 @@
+{
+  "id": "mo-242121",
+  "title": "sequence of graphs converge in the sense of varifold to multiplicity 2 plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/242121",
+  "module": "OMAStatements.S_mo_242121",
+  "file": "statements/mo-242121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say in $R^3$, is there a sequence of smooth graphs $f_n$ over some plane P, such that the graphs as submanifolds in $R^3$ converge in the sense of varifold (as Radon measures on $R^3 \\times Gr(2,3)$ ) to a limit V, which is multiplicity 2 of the plane P? Seems impossible but is there a proof?",
+  "lean": "theorem main :\n  ∃ f : ℕ → Base → ℝ, (∀ n, ContDiff ℝ ∞ (f n)) ∧\n    ∀ test : Position × UnitNormal → ℝ,\n      Continuous test → HasCompactSupport test →\n      (∀ p u, test (p, opposite u) = test (p, u)) →\n      Tendsto (fun n => graphIntegral (f n) test) atTop (𝓝 (2 * planeIntegral test))",
+  "solution": {
+    "problem_id": "mo-242121",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105019",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T06:26:55.758963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:35Z"
+}

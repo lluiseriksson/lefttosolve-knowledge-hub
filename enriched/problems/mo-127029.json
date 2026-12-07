@@ -1,0 +1,37 @@
+{
+  "id": "mo-127029",
+  "title": "Memory of Uniformly Random Dyck Paths",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/127029",
+  "module": "OMAStatements.S_mo_127029",
+  "file": "statements/mo-127029.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127029.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D$ be the set of all Dyck paths on square grid of size $n\\times n$. For any particular Dyck path, let $S(t)=X_1+X_2+\\ldots +X_t$ store the path, where $X_i=\\pm 1$. Being a Dyck path, we have $S(0)=0$ and $S(2n)=0$.\n\nConsider picking uniformly random Dyck paths from the set $D$. Let $P_t(x)$ denote the probability distribution of $X_t$ subject to the uniform distribution on Dyck paths. Suppose that $n$ is very large and that I pick a uniformly random Dyck path conditioned on having the first $k$ steps being fixed, where $k=o(n)$. I would like to conclude that $\\mathbb{P}(X_t=x | \\mbox{first $k$ steps})\\approx P_t(x)$ for $t>>k$. Is there a straightforward way of doing this? In other words, far away steps become asymptotically independent from the first $k$ steps. In general, is there a way of extending this to uniformly random paths of fixed length on regular graphs?\n\nI can see that this is probably related to asking a similar question for brownian bridges. Specifically, I am very interested in seeing how one would obtain explicit bounds for the quantity $|\\mathbb{P}(X_t=x | \\mbox{first $k$ steps})-P_t(x)|$ in terms of $n$ and $t$",
+  "lean": "theorem main :\n    ∀ (initial : ℕ → List DyckStep) (t : ℕ → ℕ),\n      (∀ᶠ n in atTop, (initial n).length < t n ∧ t n ≤ 2 * n ∧\n        (completions n (initial n)).Nonempty) →\n      Tendsto (fun n => ((initial n).length : ℝ) / n) atTop (𝓝 0) →\n      Tendsto (fun n => ((initial n).length : ℝ) / t n) atTop (𝓝 0) →\n      ∀ x : DyckStep, Tendsto (fun n =>\n        |stepProbability (completions n (initial n)) (t n) x -\n          stepProbability (Finset.univ : Finset (PathOfSize n)) (t n) x|) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-127029",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216740",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T08:09:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:05Z"
+}

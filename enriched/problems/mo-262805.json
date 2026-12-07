@@ -1,0 +1,36 @@
+{
+  "id": "mo-262805",
+  "title": "A monotonicity property related to Laurent polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262805",
+  "module": "OMAStatements.S_mo_262805",
+  "file": "statements/mo-262805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a Laurent polynomial with real coefficients, i.e.,\n$$L(z)=\\sum_{j=-r}^{s}a_{j}z^{j},$$\nwhere $r,s\\in\\mathbb{N}$ and $a_{j}\\in\\mathbb{R}$. Assume further that the set $L^{-1}(\\mathbb{R})\\subset\\mathbb{C}\\setminus\\{0\\}$ contains a Jordan curve (=simple closed curve). \n\nIt can be shown that there is at most one closed curve in $L^{-1}(\\mathbb{R})$ and, if the curve is present, then it has $0$ in its interior (let me stress here that $0,\\infty\\notin L^{-1}(\\mathbb{R})$). For example, if $L$ is symmetric, i.e., $r=s$ and $a_{-j}=a_{j}$, then the Jordan curve in $L^{-1}(\\mathbb{R})$ is just the unit circle $\\mathbb{T}$. Another (non-symmetric) example is\n$$L(z)=z^{-r}(1+z)^{r+s},$$\nwhere the Jordan curve located in $L^{-1}(\\mathbb{R})$ is given by the parametrization\n$$\\gamma(t)=\\frac{\\sin(\\frac{r}{r+s}t)}{\\sin(\\frac{s}{r+s}t)}e^{it}, \\quad t\\in(-\\pi,\\pi].$$\nNote also that $\\mathbb{R}\\setminus\\{0\\}\\subset L^{-1}(\\mathbb{R})$.\n\nSo assume that $L$ with a Jordan curve $\\gamma:\\mathbb{T}\\to\\gamma(\\mathbb{T})$ in $L^{-1}(\\mathbb{R})$ is given. Put\n$$\\rho_{*}:=\\min_{t\\in\\mathbb{T}}|\\gamma(t)| \\quad \\text{ and } \\quad \\rho^{*}:=\\max_{t\\in\\mathbb{T}}|\\gamma(t)|.$$\nFor …",
+  "lean": "theorem main :\n    ∀ (r s : ℕ) (a : ℤ → ℝ),\n      (∃ j ∈ Finset.Icc (-(r : ℤ)) (s : ℤ), j ≠ 0 ∧ a j ≠ 0) →\n      ∀ γ : Circle → ℂ, Continuous γ → Function.Injective γ →\n        (∀ t, γ t ≠ 0 ∧ (L r s a (γ t)).im = 0) →\n        ∀ ρ : ℝ, (∃ t₁ t₂ : Circle, ‖γ t₁‖ < ρ ∧ ρ < ‖γ t₂‖) →\n          (StrictMonoOn (val r s a ρ) (angles γ ρ) ∨\n            StrictAntiOn (val r s a ρ) (angles γ ρ))",
+  "solution": {
+    "problem_id": "mo-262805",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215858",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:40.154496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:57Z"
+}

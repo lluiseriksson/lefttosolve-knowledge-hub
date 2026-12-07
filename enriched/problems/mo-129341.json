@@ -1,0 +1,37 @@
+{
+  "id": "mo-129341",
+  "title": "Partition relation, almost a Ramsey cardinal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/129341",
+  "module": "OMAStatements.S_mo_129341",
+  "file": "statements/mo-129341.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129341.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it consistent with ZFC to have a cardinal $\\kappa$ which is not Ramsey and\n$\\kappa \\rightarrow [\\kappa]^{<\\omega}_{\\omega,n}$ holds for some $n\\in \\omega$?\n\nThe partition relation $\\kappa \\rightarrow [\\kappa]^{<\\omega}_{\\omega,n}$ holds iff \nfor every function $f:[\\kappa]^{<\\omega}\\rightarrow \\omega$, there is an $A\\in [\\kappa]^\\kappa$ such that for each $l\\in \\omega$,\n $|f''[A]^l|\\leq n$.\n\nRamsey cardinals have $\\kappa \\rightarrow (\\kappa)^{<\\omega}_\\omega$, \nwhich is equivalent to $\\kappa \\rightarrow [\\kappa]^{<\\omega}_{\\omega,1}$.\n\nIt seems to be similar to a \"$n$-Rowbottom cardinal\", but any definition I've seen of $\\gamma$-Rowbottom cardinals are for $\\gamma>\\omega$, which makes me wonder if \"$n$-Rowbottom\" is just equivalent to Ramsey.\n\nFor example the definition from Kanamori's book: \n\n\"If $\\omega < \\gamma < \\kappa$, then $\\kappa $ is $\\gamma$-Rowbottom iff $\\kappa \\rightarrow [\\kappa]^{<\\omega}_{\\lambda,<\\gamma}$ for any $\\lambda<\\kappa$\"\n\nI guess I'm asking if $n>1$ and $\\kappa \\rightarrow [\\kappa]^{<\\omega}_{\\omega,n}$ implies $\\kappa \\rightarrow (\\kappa)^{<\\omega}_\\omega$. I don't think it does, but it would be nice to see an example where cardinals with partition …",
+  "lean": "theorem main :\n    ∀ (κ : Cardinal) (n : ℕ), ℵ₀ ≤ κ → 1 < n →\n      BoundedColors κ n → RamseyPartition κ",
+  "solution": {
+    "problem_id": "mo-129341",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104808",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T06:05:47.078096+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:36Z"
+}

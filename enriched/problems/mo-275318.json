@@ -1,0 +1,36 @@
+{
+  "id": "mo-275318",
+  "title": "Mapping spaces for triples",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/275318",
+  "module": "OMAStatements.S_mo_275318",
+  "file": "statements/mo-275318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\subset B\\subset C$ be cofibrant inclusions. Assume that we know that for any space $X$ and any $f\\colon B\\to X$, the natural inclusion of the space of maps $C\\to X$ fixed as $f$ on B into the mapping space $C\\to X$ fixed as $f$ on $A$ is always a weak equivalence. Is there any necessary and sufficient condition on $(C,B,A)$ that guarantees this?\n\nInitially I thought that this condition is that the inclusion $A\\subset B$ is a weak equivalence. But here is an example, where the above property holds, but $A\\subset B$ is not an equivalence:\n\nLet $T$ be an open tubular neighborhood of a non-trivial knot $K$ in $S^3$, and $S^1$ be a circle bounding a disc $D^2$ that intersects transversally $K$. Then take $A=S^1$, $B=S^3\\setminus T$, $C=S^3$. Note that $C$ is simply connected, thus we can choose $f$ to be constant on $S^1$, but then $B/A$ is contractible. This implies the above property.\n\nAny ideas about the necessary and sufficient condition? \n\nI can show that $B/A$ must be contractible, see discussion below.",
+  "lean": "theorem main :\n    ∀ (A : Set B) (i : C(B, C)), IsClosed A → IsClosedEmbedding i →\n    ((∀ (X : Type u) [TopologicalSpace X] (f : C(B, X)),\n        BijectiveOnComponents (inclusion (A := A) (i := i) f)) ↔ FoldCriterion A i) ∧\n    (FoldCriterion A i → ∀ (X : Type u) [TopologicalSpace X] (f : C(B, X)),\n        ∃ e : ContinuousMap.HomotopyEquiv (FixedOn univ i f) (FixedOn A i f),\n          e.toFun = inclusion f)",
+  "solution": {
+    "problem_id": "mo-275318",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216726",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:00:31.936049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:32Z"
+}

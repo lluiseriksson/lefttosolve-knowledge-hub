@@ -1,0 +1,36 @@
+{
+  "id": "mo-283887",
+  "title": "Gradient Descent with derivative constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/283887",
+  "module": "OMAStatements.S_mo_283887",
+  "file": "statements/mo-283887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "tl;dr: I need bound results for the derivative of some big honking function.\n\ntfa: I am trying to solve an optimization problem:\n\nFind a parameter vector $\\theta$ so that $\\sum_x \\log f(\\theta, x) \\cdot y$ is minimized (it's a probability problem), subject to $\\frac{\\partial f_i}{\\partial x_j}(\\theta, x) \\leq C$ for all $x$ in the input space (\"soft bounds\" would be fine... maybe a monte-carlo sampling procedure is relevant...?)\n\nNote that the \"\"\"subject to $\\frac{\\partial f_i}{\\partial x_j}(\\theta, x) \\leq C$ for all $x$ in the input space\"\"\" bit is the hard part.\n\nMy problem is that estimating the derivative of $f$ at a point $x$ is expensive, and my input space is really, really, really big. In fact, just computing $f(\\theta, x)$ on some \"fine\" grid across my input space would be prohibitively expensive. Are there some handy theorems that may be of use here (even if they are only applicable to certain classes of functions)?\n\nWe may be able to make some simplifying assumptions about $f$, such as convexity, so I am interested in any results that may be even tenuously related.\n\nThe result in [1] may be of use. It's for real-valued functions but probably generalizes (note that $f$ …",
+  "lean": "theorem main :\n    (∀ (samples : Finset ℝ), (↑samples : Set ℝ) ⊆ interval →\n      ∀ C height radius : ℝ, 0 < C → C ≤ height → 0 < radius →\n        ∃ f g : ℝ → ℝ,\n          (∀ x, AnalyticAt ℝ f x ∧ AnalyticAt ℝ g x) ∧\n          isProbabilityComponent f ∧ isProbabilityComponent g ∧\n          (∀ x ∈ interval, |f x - g x| ≤ radius) ∧\n          (∀ x ∈ samples, f x = g x ∧ deriv f x = deriv g x) ∧\n          isDerivativeFeasible f C ∧\n          ∃ x ∈ Ioo (0 : ℝ) 1, x ∉ samples ∧ height < deriv g x) ∧\n    (∀ (X : Type) [PseudoMetricSpace X] (domain : Set X) (samples : Finset X),\n      (↑samples : Set X) ⊆ domain →\n      ∀ (componentDerivative : X → ℝ) (L radius C : ℝ), 0 ≤ L →\n      (∀ x ∈ domain, ∀ y ∈ domain,\n        |componentDerivative x - componentDerivative y| ≤ L * dist x y) →\n      (∀ x ∈ domain, ∃ s ∈ samples, dist x s ≤ radius) →\n      (∀ s ∈ samples, componentDerivative s ≤ C - L * radius) →\n      ∀ x ∈ domain, componentDerivative x ≤ C)",
+  "solution": {
+    "problem_id": "mo-283887",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216727",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:00:32.607478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:14Z"
+}

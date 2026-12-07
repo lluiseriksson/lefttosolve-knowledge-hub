@@ -1,0 +1,36 @@
+{
+  "id": "mo-441305",
+  "title": "Is Morse theory local?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/441305",
+  "module": "OMAStatements.S_mo_441305",
+  "file": "statements/mo-441305.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441305.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently trying to use Morse theory in my work. Say I have $X$ smooth compact manifold and $f : X \\to \\mathbb{R}$ a smooth function. The classical result I know is : when $f$ has non-degenerate critical points such that every level set $f^{-1}(\\{ c \\})$ contains at most one critical point, then $X$ has the homotopy type of a CW-complex.\n\nWhat if there are several critical points in a sublevel set $f^{-1}(\\{ c \\})$ ? It seems to me that it shouldn't change the result.\nMoreover, if we were to look at the persistent homology of $c \\mapsto X \\cap f^{-1}(]-\\infty, c])$, the topological features born/disappearing at $c$ should be independent. My first question would be : is it the case ?\n\nMore precisely, I wanted to formalise it the following way : say we know of $\\mathcal{U}_i, i \\in \\{ 1, \\dots k \\}$ a finite open covering of $X$ such that the CW-homotopy type of $\\mathcal{U_i} \\cap X \\cap f^{-1}(] - \\infty , c])$ is known when $c$ varies.\nMy second question would be : How do I extract the CW-complex homotopy type of $X \\cap f^{-1}(] \\infty, c])$ for every $c$ ? Should I have more assumptions on the $\\mathcal{U}_i$ ?",
+  "lean": "theorem main : ∃ (f g : Circle → ℝ) (U V : Fin 4 → Set Circle),\n    CircleMorse f ∧ CircleMorse g ∧\n    (∀ i, IsOpen (U i) ∧ IsOpen (V i)) ∧\n    (⋃ i, U i) = univ ∧ (⋃ i, V i) = univ ∧\n    (∀ i, ∃ e : U i ≃ₜ V i, ∀ z : U i, g z = f (e z)) ∧\n    (∀ i (c : ℝ), Nonempty\n      ((U i ∩ {z | g z ≤ c} : Set Circle) ≃ₜ (V i ∩ {z | f z ≤ c} : Set Circle))) ∧\n    ¬ Nonempty (ContinuousMap.HomotopyEquiv {z | f z ≤ 0} {z | g z ≤ 0})",
+  "solution": {
+    "problem_id": "mo-441305",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216710",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:00:25.419102+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:20Z"
+}

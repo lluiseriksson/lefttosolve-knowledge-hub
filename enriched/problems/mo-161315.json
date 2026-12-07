@@ -1,0 +1,37 @@
+{
+  "id": "mo-161315",
+  "title": "Is it true that a nondegenerate minimizing periodic orbit of mechanical Hamiltonian system is hyperbolic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/161315",
+  "module": "OMAStatements.S_mo_161315",
+  "file": "statements/mo-161315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider mechanical Hamiltonian system of the form \n$$H(p,q)=\\dfrac{\\Vert p\\Vert^2}{2}+V(q),\\quad (q,p)\\in T^*\\mathbb T^n.$$\n\nHere we suppose the periodic orbit $\\gamma$ minimizes the Lagrangian action\n$$\\int_\\gamma L(q,\\dot q)\\,dt$$ locally. The nondegeneracy means that the second variation restricted as a finite dimensional matrix is not degenerate.\n\nIf we do not assume the \"mechanical\", there are many examples having elliptic minimizing periodic orbits. \n\nOne example is the Lagrangian periodic orbit in three body problem. For some choice of parameters (mass, eccentricity), the orbit can be elliptic. It is also action minimizing as shown by Venturelli. However, if we reduce the angular momentum conservation, the system is not mechanical.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (V : EuclideanSpace ℝ (Fin n) → ℝ),\n      ContDiff ℝ (⊤ : ℕ∞) V →\n      IsTorusPeriodic V →\n      ∀ (T : ℝ) (k : Fin n → ℤ) (γ : ℝ → EuclideanSpace ℝ (Fin n)),\n        IsMechanicalPeriodicOrbit V T k γ →\n        IsLocalActionMinimizer V T k γ →\n        IsNondegenerateSecondVariation V T γ →\n        IsHyperbolicPeriodicOrbit V T γ",
+  "solution": {
+    "problem_id": "mo-161315",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216754",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:09:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:10Z"
+}

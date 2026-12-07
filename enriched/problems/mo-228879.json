@@ -1,0 +1,37 @@
+{
+  "id": "mo-228879",
+  "title": "Are there necessary and sufficient conditions for a chain complex $0 \\to C_0 \\to C_1 \\to C_2 \\to 0$ to be Poincare?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/228879",
+  "module": "OMAStatements.S_mo_228879",
+  "file": "statements/mo-228879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for necessary and/or sufficient conditions for the chain complex $0 \\to C_0 \\to C_1 \\to C_2 \\to 0$ over a principal ideal domain to be Poincare in the sense that $H_0 \\cong H^2$, $H_1 \\cong H^1$ and $H_2 \\cong H^0$ where $H_i$ ($H^i$) is the $i$th (co)homology group. I understand that this question is unlikely to give rise to an \"if and only if\" answer, but am hoping that in the special case of two dimensions there may be a collection of observations an expert could make to get something stronger than trivial \"if\" statements.",
+  "lean": "theorem main :\n    ∀ {R A B C : Type u} [CommRing R]\n      [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]\n      [AddCommGroup C] [Module R C]\n      (f : A →ₗ[R] B) (g : B →ₗ[R] C) (h : g.comp f = 0),\n      (Poincare f g h → ∀ x : ker f, x ≠ 0 → ∃ φ : Dual R (ker f), φ x ≠ 0) ∧\n      (∀ [IsDomain R] [IsPrincipalIdealRing R]\n        [Module.Finite R A] [Module.Finite R B] [Module.Finite R C]\n        [Module.Free R B] [Module.Free R C]\n        [Module.IsTorsionFree R (B ⧸ range f)] [Module.IsTorsionFree R (C ⧸ range g)],\n        Poincare f g h ↔ Module.IsTorsionFree R (ker f) ∧\n          Module.finrank R (C ⧸ range g) = Module.finrank R (ker f))",
+  "solution": {
+    "problem_id": "mo-228879",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215826",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:40.254381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:12:55Z"
+}

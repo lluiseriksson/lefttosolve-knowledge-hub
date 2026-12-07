@@ -1,0 +1,36 @@
+{
+  "id": "mo-251560",
+  "title": "Combinatorial characterization of intersecting intervals in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/251560",
+  "module": "OMAStatements.S_mo_251560",
+  "file": "statements/mo-251560.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $n$ points $A=\\{A_1,\\dotsc,A_n\\}$, and another set of points, $B=\\{B_1,\\dotsc,B_n\\}$ in the plane. We can assume they are all disjoint.\n\nFor each permutation $\\pi$, consider the collection of line segments joining $A_i$ with $B_{\\pi(i)}$, and count the total number of intersections.\nCall this number $int_{AB}(\\pi)$, and define the polynomial \n$$\nP_{AB}(q) = \\sum_{\\pi \\in S_n} q^{int_{AB}(\\pi)}.\n$$\nClearly, $P_{AB}(1)=n!$ and all coefficients are non-negative.\nIt is an easy exercise to show that one can choose $A$ and $B$, such that $P_{AB}(q)=[n]_q!$.\n\nNow, considering all possible choices of $A$ and $B$, there are only a finite set such polynomials. This is clear since there are only a finite number of polynomials with non-negative integer coefficients, with bounded coefficient sum.\n\nHow many polynomials can be constructed using two sets of $n$ points? \n\nCan we characterize this set of polynomials combinatorially? That is, find a discrete set of objects equinumerous with the polynomials obtainable from $n+n$ points, plus a statistic on these objects, that generate these polynomials.\n\nEDIT: It is probably easier to characterize cases where \nwe keep track of all …",
+  "lean": "theorem main : (∀ (n : ℕ) (A B : Fin n → Point) (R : Type) [CommRing R] (z : Pair n → R),\n      ∑ p : Equiv.Perm (Fin n), ∏ ij ∈ crosses A B p, z ij =\n        ∑ U ∈ (geomMask A B).powerset, (weight U : R) * ∏ m ∈ U, (z m.1-1)) ∧\n    (∀ n : ℕ, attainable n = ↑((profiles n).image (fun g => g.comp (X-1))) ∧\n      Nat.card (attainable n) = (profiles n).card) ∧\n    attainable 2 = {(2 : Polynomial ℤ), 1+X, 2*X}",
+  "solution": {
+    "problem_id": "mo-251560",
+    "handle": "nithinlw",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216746",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T08:09:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:13:08Z"
+}
