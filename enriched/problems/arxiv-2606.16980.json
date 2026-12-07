@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.16980",
+  "title": "The stability index and Yau's conjecture for Carlotto-Schulz minimal hypertori, part II",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.16980",
+  "module": "OMAStatements.S_arxiv_2606_16980",
+  "file": "statements/arxiv-2606.16980.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.16980.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that if $n>2$, then the stability index of $X_{CS}^{n}$ is $\\frac{1}{3} \\left(n^3+9 n^2+11 n+3\\right)$ and for the hypertorus in $S^4$ (case $n=2$) the stability index is $27$.\n\nFor any closed minimal hypersurface $M$ in the $N+1$-dimensional Euclidean sphere $S^{N+1}$, $-N$ is an eigenvalue of the stability operator. In this paper we show that the multiplicity of this eigenvalue for the Carlotto and Schulz minimal embedding $X_{CS}^{n}:S^{n-1}\\times S^{n-1}\\times S^{1}\\to S^{2n}$ is at least $2n+1+n^2$. We conjecture that if $n>2$, then the stability index of $X_{CS}^{n}$ is $\\frac{1}{3} \\left(n^3+9 n^2+11 n+3\\right)$ and for the hypertorus in $S^4$ (case $n=2$) the stability index is $27$. We numerically verify the conjecture for the first 100 values of $n$. We also numerically verify that Yau's conjecture on the first eigenvalue of the Laplacian holds when $2\\le n\\le 260$.",
+  "lean": "theorem main : ∀ (n : ℕ) (hn : 1 < n) (r θ α : ℝ → ℝ) (s : ℝ)\n    (hr₀ : r 0 ∈ Set.Ioo 0 Real.pi) (hθ₀ : θ 0 = Real.pi / 4)\n    (hα₀ : α 0 = -(Real.pi / 2)) (hθs : θ s ∈ Set.Ioo 0 (Real.pi / 4))\n    (hrs : r s = Real.pi / 2) (hαs : α s = 0)\n    (a b : Fin n → ℝ) (c : ℝ) (d : Fin n → Fin n → ℝ),\n    (∀ (t : ℝ) (y z : UnitSphere n),\n      normalY (r t) (θ t) (α t) * (∑ i, a i * y.1 i) +\n      normalZ (r t) (θ t) (α t) * (∑ j, b j * z.1 j) +\n      c * normalT (r t) (α t) +\n      mixedWeight n (r t) (θ t) * (∑ i, ∑ j, d i j * y.1 i * z.1 j) = 0) →\n    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0",
+  "solution": {
+    "problem_id": "arxiv-2606.16980",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207506",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:11.906847+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:11Z"
+}

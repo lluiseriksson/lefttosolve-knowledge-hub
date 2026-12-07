@@ -1,0 +1,36 @@
+{
+  "id": "mo-512372",
+  "title": "The space of static feedback controllers stabilizing a linear time invariant system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/512372",
+  "module": "OMAStatements.S_mo_512372",
+  "file": "statements/mo-512372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a linear time invariant (LTI) system $\\dot{x}=Ax+Bu$, where $x\\in\\mathbb{R}^n$, $u\\in\\mathbb{R}^m$, $A\\in\\mathbb{R}^{n\\times n}$, and $B\\in\\mathbb{R}^{n\\times m}$, assume $(A,B)$ is stabilizable, i.e., there exists $K\\in\\mathbb{R}^{m\\times n}$ such that $A+BK$ is Hurwitz stable. Now we define the set of stabilizing controllers as $\\mathcal{S}=\\{K\\in\\mathbb{R}^{m\\times n}: A+BK\\ \\text{is}\\ \\text{stable}\\}$. It is straightforward that $\\mathcal{S}$ is an open manifold. For any $K\\in\\mathcal{S}$, we know the tangent space $T_K\\mathcal{S}$ is isometric to $\\mathbb{R}^{m\\times n}$. Given any two matrices $U,V\\in T_K\\mathcal{S}$, we define an inner product by \\begin{equation}\\label{eq:met}\n g_K(U,V):=Trace(U Y_K^\\alpha V^\\top)=Trace(V^\\top U Y_K^\\alpha ),\n\\end{equation}\nwhere $\\alpha>0$, and $Y_K$ is the unique positive definite solution to\n\\begin{equation}\n (A-BK)Y+Y(A-BK)^\\top+I=0.\n\\end{equation}\n\nI want to know whether the Riemannian manifold $(\\mathcal{S},g)$ is complete under a suitable choice of $\\alpha$. And I suspect that this manifold has a negative curvature almost everywhere. It may behave like the Hyperbolic space. In fact, I can write the geodesic equation, and define …",
+  "lean": "theorem main : ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (A : Mat n n) (B : Mat n m), (∃ K : Mat m n, Hurwitz (A - B * K)) →\n      ∃ α : ℝ, 0 < α ∧ completeGainMetric A B α",
+  "solution": {
+    "problem_id": "mo-512372",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26261#proofs/mo-512372.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:21:00.7314+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:22Z"
+}

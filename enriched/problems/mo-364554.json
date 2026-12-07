@@ -1,0 +1,36 @@
+{
+  "id": "mo-364554",
+  "title": "Does a compact ANR have a local equiconnecting function which connects distinct points by simple paths?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364554",
+  "module": "OMAStatements.S_mo_364554",
+  "file": "statements/mo-364554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that if $X$ is a (metric) ANR, then $X$ is locally equiconnected, that is, there is a neighborhood $V$ of the diagonal $\\Delta X \\subseteq X \\times X$ and a continuous function $$f \\colon V \\times [0,1] \\rightarrow X$$\nsuch that\n\n• For every $(x,y) \\in V$, the path $f(x,y,-) \\colon [0,1] \\rightarrow X$ starts at $x$ and ends at $y$.\n\n• For every $x \\in X$, the path $f(x,x,-) \\colon [0,1] \\rightarrow X$ is the constant path at $x$.\n\n[Side note: Local equiconnectivity is equivalent to the diagonal map $\\Delta \\colon X \\rightarrow X \\times X$ being a Hurewicz cofibration.]\n\nLet us also assume that $X$ is compact. My question is: Can we choose the $V$ and $f$ such that when $x \\neq y$ in the 1st condition, the path connecting them is a simple path?\n\nRemark: It follows from Lemma 2.1 of the paper \"A remark on simple path fields in polyhedra of characteristic zero\" by Fadell that the answer is yes when $X$ is a finite simplicial complex. I am interested in a (strict) generalization of this result.",
+  "lean": "theorem main : ∀ (X : Type u) [MetricSpace X] [CompactSpace X], IsMetricANR X →\n    ∃ (V : Set (X × X)) (diag : ∀ x : X, (x, x) ∈ V),\n      IsOpen V ∧ ∃ f : V × unitInterval → X,\n        Continuous f ∧\n        (∀ p : V, f (p, 0) = p.val.1 ∧ f (p, 1) = p.val.2) ∧\n        (∀ (x : X) (t : unitInterval), f (⟨(x, x), diag x⟩, t) = x) ∧\n        (∀ p : V, p.val.1 ≠ p.val.2 → Function.Injective (fun t : unitInterval => f (p, t)))",
+  "solution": {
+    "problem_id": "mo-364554",
+    "handle": "Ho2ru",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181335#proofs/mo-364554.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:17:45.630055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:27Z"
+}

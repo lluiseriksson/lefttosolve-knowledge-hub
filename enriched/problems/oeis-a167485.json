@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a167485",
+  "title": "A167485: Smallest positive integer m such that n can be expressed as the sum of an initial subsequence of the divisors of m, or 0 if no suc",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A167485",
+  "module": "OMAStatements.S_oeis_a167485",
+  "file": "statements/oeis-a167485.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a167485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It appears that 2 and 5 are the only zeros in this sequence. This would follow from a slightly stronger version of the Goldbach conjecture: every even integer > 22 can be expressed as the sum of two primes p and q, with 5 < p < q < 5p. Then odd numbers can be obtained for pq and even numbers for 5pq.",
+  "lean": "theorem main : ∀ n : ℕ, (∃ m : ℕ, 0 < m ∧ IsInitialDivisorSum m n) ↔ (n ≠ 2 ∧ n ≠ 5)",
+  "solution": {
+    "problem_id": "oeis-a167485",
+    "handle": "JohannesDav",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166596",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T10:48:30.102044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-282659",
+  "title": "Rate of $L_1$ loss in estmating density on $[0,1]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282659",
+  "module": "OMAStatements.S_mo_282659",
+  "file": "statements/mo-282659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a density on $[0,1]$ and let $X_1,X_2,\\ldots$ be $\\textit{iid}$ $f$-distributed. Also, let $f_n$ denote the kernel density estimator, i.e.\n\n$$f_n(x) = \\frac{1}{nh_n} \\sum_{i=1}^n K\\left(\\frac{x-X_i}{h_n}\\right),$$\n\nwhere $K$ is a kernel function (non-negative and integrates to 1) and $h_n$ is an appropriate bandwidth depending on $n$. I'm interested in finding the rate of convergence of the $L_1$ loss\n$$\\mathbb{E}||f-f_n||_1 = \\int_0^1|f(x)-f_n(x)| \\text{d}x.$$\nThe existing literature is quite technical and I'm trying to understand what we need to impose on $f$ in order to get a result like\n$$\\mathbb{E}||f-f_n||_1 = \\mathcal{O}(n^{-s/(2s+1)})$$\nwhen $f$ is $s$ times differentiable (among more restrictions). The literature I have been looking at does not seem to apply to my specific case or makes very technical assumptions (involving Besov norms). Searching for more available literature has not yet brought the desired result. So my question is, does there exists a book or article that clearly states a usable result for this setting? Or is it a matter of digging through a very dense topic?\n\nThese are the books I have been reading:\n\n• Devroye, L. and Györfi, L. …",
+  "lean": "theorem main :\n    (∀ (f : ℝ → ℝ) (n : ℕ) (h L M : ℝ),\n      IsDensity f → 0 < n → 0 < h → h ≤ 1 / 2 →\n      0 ≤ L → (∀ x ∈ unitInterval, f x ≤ M) →\n      (∀ x ∈ unitInterval, ∀ y ∈ unitInterval, |f x - f y| ≤ L * |x - y|) →\n      risk f n h ≤ (L + M) * h / 2 + (Real.sqrt (2 * (n : ℝ) * h))⁻¹) ∧\n    (∀ (f : ℝ → ℝ) (n : ℕ) (h M : ℝ),\n      IsDensity f → 0 < n → 0 < h → h ≤ 1 / 2 →\n      ContDiff ℝ 2 f → (∀ x ∉ unitInterval, f x = 0) →\n      (∀ x, |deriv (deriv f) x| ≤ M) →\n      risk f n h ≤ M * h ^ 2 / 6 + (Real.sqrt (2 * (n : ℝ) * h))⁻¹) ∧\n    (∀ (n : ℕ) (h : ℝ), 0 < n → 0 < h → h ≤ 1 / 2 →\n      h / 2 ≤ risk (fun _ => 1) n h)",
+  "solution": {
+    "problem_id": "mo-282659",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218608",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:40:16.440681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:40Z"
+}

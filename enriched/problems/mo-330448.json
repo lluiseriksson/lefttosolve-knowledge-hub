@@ -1,0 +1,36 @@
+{
+  "id": "mo-330448",
+  "title": "Laplace spectra of \"half\" grid graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330448",
+  "module": "OMAStatements.S_mo_330448",
+  "file": "statements/mo-330448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(E,V)$ be a simple graph. The graph Laplacian is given by $$ L= D-A,$$\nwhere $D$ is the degree matrix (diagonal matrix with entries corresponding to the degree of the vertex) and $A$ the adjacency matrix. Denote with $G_{nm}$ the $n\\times m$ grid graph Example grid graph $G_{66}$. We like to label the vertices row by row with $1,2,...,m,m+1,...,m \\cdot n$ .\nThe Laplacian spectra of a grid graph is well understood. The eigenvalues are\n$$\n\\lambda_{ij} = 4\\sin^2\\left(\\frac{(i-1)\\pi}{2 n }\\right)+4\\sin^2\\left(\\frac{(j-1)\\pi}{2 m }\\right)\n$$\nfor $i\\in\\{1,...,n\\}$ and $j\\in\\{1,...,m\\}$. The corresponding eigenvectors $u_{ij}$ (with normalization $\\langle u_{ij}, u_{ij}\\rangle = 1$) are\n$$\nu_{ij}:(x,y)\\mapsto \\frac{A_iB_j}{\\sqrt{nm}}\\cos\\left[\\left(x-\\frac{1}{2}\\right)\\frac{i\\pi}{n} \\right]\n\\cos\\left[\\left(y-\\frac{1}{2}\\right)\\frac{j\\pi}{m} \\right]\n$$\nfor $x\\in \\{1,...,n\\}$ and $y\\in\\{1,...,m\\}$ where $A_i=1,B_j=1$, except $A_1=B_1 =\\frac{1}{\\sqrt{2}}$.\n\nSee:\nPozrikidis, C., An introduction to grids, graphs, and networks, Oxford: Oxford University Press (ISBN 978-0-19-999672-8/hbk). xii, 284 p. (2014). ZBL1330.00004. - Chapter 3, spectra of lattices.\n\nThis can be easy understood …",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    IsLeast {t : ℝ | t ≠ 0 ∧ ∃ v : {p : Fin n × Fin n // p.1 < p.2} → ℝ,\n        v ≠ 0 ∧ (staircase n).lapMatrix ℝ *ᵥ v = t • v}\n      (4 * Real.sin (Real.pi / (2 * (n : ℝ))) ^ 2)",
+  "solution": {
+    "problem_id": "mo-330448",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218562",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:40:13.305971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:49:52Z"
+}

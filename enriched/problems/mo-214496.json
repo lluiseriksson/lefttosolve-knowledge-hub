@@ -1,0 +1,37 @@
+{
+  "id": "mo-214496",
+  "title": "Finding optimal linear transformation for intersection of convex polytopes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/214496",
+  "module": "OMAStatements.S_mo_214496",
+  "file": "statements/mo-214496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I previously posted this on MathSE and am now trying here.\n\nI have the following situation, as shown in the following diagram:\n\n• $W=\\{w_i\\}_{i=1..|W|}$ is a set of vertices (show in diagram in blue) located within a regular simplex and having coordinates $\\in \\mathbb{R}^n$ . In the diagram, an example $W$ is depicted by three vertices $w_1$, $w_2$, and $w_3$. Some vertices of $w_i$ may be convex combinations of others.\n\n• $A=\\{a_i\\}_{i=1..|A|}$ (orange) and $B=\\{b_i\\}_{i=1..|B|}$ (green) are sets of vertices located within the convex hull of $W$. Examples are shown in the diagram, indicated by $a_1$, $a_2$, $a_3$ and $b_1$, $b_2$, $b_3$. \nThe coordinates of the vertices $A$ and $B$ are held fixed in terms of the coefficients associated with $\\{w_i\\}$ (vertices of $W$), but naturally vary with $W$. \n\n• The convex hulls of $W$, $A$ and $B$ are all guaranteed to include the origin (indicated by the red $+$). \n\n• The intersection of the convex hulls of $A$ and $B$, called by $A \\cap B$, is indicated in grey. Call this region, as a function of the vertices $W$, by $C(W)=Conv(A(W)) \\cap Conv(B(W))$.\n\nI need to maximize a convex function $f$ over the intersection region:\n$$\\max_{W,x\\in …",
+  "lean": "theorem main :\n    (∀ (i j k : Fin 3) (t₀ t s : ℝ),\n      first (vertex i) (vertex j) (vertex k) t₀ = 0 →\n      t₀ ∈ Icc (-1 : ℝ) 1 →\n      first (vertex i) (vertex j) (vertex k) t =\n        second (vertex i) (vertex j) (vertex k) s →\n      first (vertex i) (vertex j) (vertex k) t = 0) ∧\n    (first (vertex 0) (vertex 1) (vertex 2) 0 = 0 ∧\n      second (vertex 0) (vertex 1) (vertex 2) 0 = 0) ∧\n    (let a : Point := (1 / 2, 0)\n     let b : Point := (-1 / 2, 0)\n     let c : Point := (0, 0)\n     a ≠ b ∧ a ≠ c ∧ b ≠ c ∧\n     inTriangle a ∧ inTriangle b ∧ inTriangle c ∧\n     first a b c 0 = 0 ∧ second a b c 0 = 0 ∧\n     (1 / 2 : ℝ) ∈ Icc (-1 : ℝ) 1 ∧ (1 : ℝ) ∈ Icc (-1 : ℝ) 1 ∧\n     first a b c (1 / 2) = second a b c 1 ∧ 0 < (first a b c (1 / 2)).1) ∧\n    (∀ {α β : Type} (T : α → β) (P Q : Set α) (x : β),\n      x ∈ T '' P ∩ T '' Q ↔\n        ∃ p ∈ P, ∃ q ∈ Q, T p = T q ∧ T p = x) ∧\n    (∀ {α β : Type} (T : α → β), Function.Injective T → ∀ P Q : Set α,\n      T '' (P ∩ Q) = T '' P ∩ T '' Q) ∧\n    (∀ {V W : Type} [AddCommMonoid V] [Module ℝ V]\n      [AddCommMonoid W] [Module ℝ W] (T : V →ₗ[ℝ] W)\n      (P : Set V) (y : W →ₗ[ℝ] ℝ),\n      (∀ w ∈ T '' P, y w ≤ 1) ↔ (∀ p ∈ P, (y.comp T) p ≤ 1))",
+  "solution": {
+    "problem_id": "mo-214496",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177995#proofs/mo-214496.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:21:14.842397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:07Z"
+}

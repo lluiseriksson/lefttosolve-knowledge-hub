@@ -1,0 +1,36 @@
+{
+  "id": "mo-488785",
+  "title": "Non-uniform random energy model with site weights $Z=\\sum_i w_i e^{-\\beta E_i}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488785",
+  "module": "OMAStatements.S_mo_488785",
+  "file": "statements/mo-488785.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclaimer. I have very limited and superficial knowledge of statistical physics.\n\nLet $N$ and $n=n(N)$ tend to $\\infty$ such that $(1/N)\\log n \\to \\alpha$ for some fixed \"load\" $\\alpha>0$. Let $E_1,\\ldots,E_n$ be iid from $\\mathcal N(0,N)$ and let $w_1,\\ldots,w_n$ be positive weights. For fixed $\\beta>0$, consider the quantity\n$$\nZ_N(\\beta,w) := \\sum_{i=1}^n w_i e^{-\\beta E_i}.\n$$\n\nI'm interested in a problem which I have ultimately reduced to the problem of understanding the limiting behavior of the \"free energy\" $F_N(\\beta,w) := -\\beta^{-1}\\log Z_N(\\beta,w)$. In the case of uniform weights $w_i=1/n$ for all $i$, it is well-known that\n\n$$\nF_N(\\beta,w)/N \\to -\\varphi(\\beta)/\\beta,\\text{ where }\\varphi(\\beta) := \\begin{cases}\n\\beta^2/2 + \\beta_{crit}^2/2,&\\mbox{ if }\\beta\\le\\beta_{crit},\\\\\n\\beta\\beta_{crit},&\\mbox{ if }\\beta > \\beta_{crit},\n\\end{cases}\n$$\nwhere $\\beta_{crit} := \\sqrt{2\\alpha}$. In particular, when $n = 2^N$, we get the recognizable $\\beta_{crit} = \\sqrt{2\\log 2}$.\n\nQuestion. Can such an analysis be done for more general weights $(w_i)_i$ ?\n\nOne would guess the answer is Yes! The idea is based on entropy. Indeed, (log of) \"effective\" number of states in the system …",
+  "lean": "theorem main :\n    (∀ (s : ℕ → ℕ) (hs : ∀ n, 0 < s n) (β : ℝ), 0 < β →\n      ∀ w : (n : ℕ) → Fin (s n) → ℝ, (∀ n i, 0 < w n i) →\n      ∃ v : (n : ℕ) → Fin (s n) → ℝ,\n        (∀ n i, 0 < v n i) ∧\n        (∀ n i, normalized (v n) i = normalized (w n) i) ∧\n        ∀ E : (n : ℕ) → Fin (s n) → ℝ,\n          ¬ (∃ a b : ℝ,\n            Tendsto (fun n : ℕ => freePerSite β ((n : ℝ) + 1) (E n) (w n)) atTop (𝓝 a) ∧\n            Tendsto (fun n : ℕ => freePerSite β ((n : ℝ) + 1) (E n) (v n)) atTop (𝓝 b))) ∧\n    (∀ (k : ℕ) (A : Fin k → ℝ) (c : Fin k),\n      (∀ i, 0 < A i) → (∀ i, A i ≤ A c) →\n      Real.log (A c) ≤ Real.log (∑ i, A i) ∧\n      Real.log (∑ i, A i) ≤ Real.log (A c) + Real.log k)",
+  "solution": {
+    "problem_id": "mo-488785",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "DeepSeek V4.1 Flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218637",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:44:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:49:58Z"
+}

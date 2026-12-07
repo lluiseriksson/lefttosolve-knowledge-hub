@@ -1,0 +1,36 @@
+{
+  "id": "mo-317685",
+  "title": "On the existence of fixed points of a matrix iteration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/317685",
+  "module": "OMAStatements.S_mo_317685",
+  "file": "statements/mo-317685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\in\\mathbb{R}^{n\\times n}$ be a Hurwitz stable matrix (i.e. all eigenvalues of $A$ have negative real part). Let $\\succeq$ denote the standard partial order in the cone of positive semidefinite matrices, and consider the following iteration, for $k\\in\\mathbb{Z}$, $k\\ge 0$,\n$$\\tag{1}\\label{eq:1}\nX_{k+1} = \\frac{P_k^{1/2}X_k P_k^{1/2}}{\\mathrm{tr}(P_k^{1/2}X_k P_k^{1/2})}, \\ \\ \\ X_0\\succeq 0,\\ \\mathrm{tr}(X_0)=1,\n$$\nwhere $P_k\\succeq 0$ is the solution of $AP_k+P_kA^\\top =-X_k$, and $\\cdot^{1/2}$ denotes the principal matrix square root.\n\nFirst, note that a fixed point of \\eqref{eq:1} always exists by Brouwer's fixed point theorem (indeed, \\eqref{eq:1} is continuous and maps the compact set of unit trace positive semidefinite matrices to itself). However, the fixed point is, in general, not unique.\n\nSecond, if $A+A^\\top \\prec 0$ then there exists a fixed point $\\bar{X}\\succeq 0$ of \\eqref{eq:1} such that $\\bar{P}\\succ 0$, where $\\bar{P}$ is the solution of $A\\bar{P}+\\bar{P}A^\\top =-\\bar{X}$ (to see this pick for instance $\\bar{P}=-\\frac{1}{2\\mathrm{tr}(A)}I$).\n\n Hence, my question: Does there always (i.e., for any Hurwitz stable $A$) exist a fixed point $\\bar{X}\\succeq 0$ of …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ A : Matrix (Fin n) (Fin n) ℝ, IsHurwitz A →\n    ∃ X P S : Matrix (Fin n) (Fin n) ℝ,\n      X.PosSemidef ∧ X.trace = 1 ∧ P.PosDef ∧ A * P + P * Aᵀ = -X ∧\n      S.PosSemidef ∧ S * S = P ∧ (S * X * S).trace ≠ 0 ∧\n      (S * X * S).trace • X = S * X * S",
+  "solution": {
+    "problem_id": "mo-317685",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141659",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:48:28.783211+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:49:54Z"
+}

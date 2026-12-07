@@ -1,0 +1,37 @@
+{
+  "id": "mo-401037",
+  "title": "(Generalized) Uncentered Maximal Function $\\tilde Mf$ in Stein's Harmonic Analysis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401037",
+  "module": "OMAStatements.S_mo_401037",
+  "file": "statements/mo-401037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that on $\\Bbb R^n$, equipped with the usual Lebesgue measure, the standard Hardy-Littlewood maximal function $Mf(x)$ (with respect to averaging on cubes or balls centered at $x$) is essentially equivalent to the uncentered version $\\tilde Mf(x)$. In Stein's Harmonic Analysis, the same claim is made for a generalized version of the maximal functions, where the \"balls\" are only required to satisfy some considerably weak assumptions. However, it is not clear to me how to prove the claim.\n\nI asked the same question here on math.stackexchange over a week ago but so far there has been no reply.\n\nLet me first write down all the definitions from Stein's book. Let $\\mu$ be a fixed Borel measure on $\\Bbb R^n$. For each $x\\in \\Bbb R^n$, a family of balls $\\{B(x,\\delta)\\}_{\\delta>0}$ is associated. Each ball is defined to be a bounded, open set such that the family is monotone in the sense that $B(x,\\delta_1)\\subset B(x,\\delta_2)$ whenever $\\delta_1<\\delta_2$. It is also postulated that $\\cup_{\\delta>0} B(x,\\delta) = \\Bbb R^n$ and $\\cap_{\\delta>0} B(x,\\delta) = \\{x\\}$. The relationship between balls with different centers is given by\n\nThere exists $c_1>1$ such that for any …",
+  "lean": "theorem main : ∃ B : ℝ → ℝ → Set ℝ,\n    (∀ x δ, 0 < δ → IsOpen (B x δ) ∧ Bornology.IsBounded (B x δ)) ∧\n    (∀ x δ₁ δ₂, 0 < δ₁ → δ₁ < δ₂ → B x δ₁ ⊆ B x δ₂) ∧\n    (∀ x, ⋃ δ ∈ Set.Ioi (0 : ℝ), B x δ = Set.univ) ∧\n    (∀ x, ⋂ δ ∈ Set.Ioi (0 : ℝ), B x δ = {x}) ∧\n    (∃ c₃ : ℝ≥0∞, c₃ ≠ ⊤ ∧ ∀ x δ, 0 < δ → volume (starBall B x δ) ≤ c₃ * volume (B x δ)) ∧\n    ∀ C : ℝ≥0∞, C ≠ ⊤ →\n      ∃ f : ℝ → ℝ, LocallyIntegrable f volume ∧ ∃ x, C * M B f x < Mt B f x",
+  "solution": {
+    "problem_id": "mo-401037",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207366",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:27.995233+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:03Z"
+}

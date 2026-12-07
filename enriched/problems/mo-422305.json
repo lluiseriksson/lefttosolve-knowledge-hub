@@ -1,0 +1,36 @@
+{
+  "id": "mo-422305",
+  "title": "Nonlinear automorphisms of projective spaces and the axiom of choice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422305",
+  "module": "OMAStatements.S_mo_422305",
+  "file": "statements/mo-422305.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422305.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field and $\\mathbf{P}$ a projective space over $k$. If we accept the axiom of choice (AC), then $\\mathbf{P}$ has a basis and a dimension $m$, and if $m$ is finite, the automorphism group is given by $\\mathbf{P\\Gamma L}_{m + 1}(k)$, a semidirect product of $\\mathbf{PGL}_{m + 1}(k)$ and the automorphism group of $k$. (I take it that this is also true in infinite dimensions.)\n\nOn the other hand, if we work in ZF without AC, then there are models in which there exist projective spaces without a basis, without a well-defined dimension, and in this post it is even shown that there exist projective spaces with a trivial automorphism group.\n\nAlso, in ZF without AC, it is consistent to say that there are projective spaces of infinite dimension in which any subspace has a finite dimension. So for instance, there are no hyperplanes.\n\nMy question might be very stupid, but taken these weird projective spaces into account, is it clear in ZF without AC, whether all automorphisms of a projective space are (semi)linear, that is, sitting in $\\mathbf{P\\Gamma L}_{\\{\\cdot\\}}(k)$ ? I did not fill out the dimension, as there might not be a dimension; the latter group is defined as the …",
+  "lean": "theorem main :\n    ∀ (k V : Type*) [Field k] [AddCommGroup V] [Module k V],\n      (∀ x y : V, ∃ z : V, ¬ InPlane (k := k) x y z) →\n      ∀ f : Projectivization k V ≃ Projectivization k V, PreservesLines f →\n        ∃ (σ : k ≃+* k) (F : V ≃+ V),\n          (∀ (a : k) (x : V), F (a • x) = σ a • F x) ∧\n          (∀ x : V, x ≠ 0 → Represents f x (F x))",
+  "solution": {
+    "problem_id": "mo-422305",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213441",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:11.417396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:00Z"
+}

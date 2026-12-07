@@ -1,0 +1,37 @@
+{
+  "id": "mo-503383",
+  "title": "On the “canonical” torsion‐free bi-invariant connection ∇ₓY=½[X,Y] and its relation to commutator flow ½-term",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503383",
+  "module": "OMAStatements.S_mo_503383",
+  "file": "statements/mo-503383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a Lie group with Lie algebra $\\mathfrak g$. Consider the connection $\\nabla$ on $TG$ defined on left‐invariant vector fields $X,Y$ by\n$\n \\nabla_XY \\;=\\;\\tfrac12\\,[X,Y].\n$\nIt is well known that this is the unique torsion-free bi-invariant connection (equivalently, the Levi–Civita connection of any bi-invariant metric on $G$). One also observes that the same 1/2 factor appears in the second derivative at $t=0$ of the commutator loop\n$\n c(t)=\\exp(tX)\\,\\exp(tY)\\,\\exp(-tX)\\,\\exp(-tY),\n \\quad\n c''(0)=\\tfrac12\\,[X,Y].\n$\n\nQuestion\n\n1. Is there a more conceptual or functorial explanation for why the factor $\\tfrac12$ in the (Levi-Civita) connection coincides exactly with the $\\tfrac12$ in commutator flow?\n\nProbably to see a connection one should consider the diffeomorphisms group .",
+  "lean": "theorem main :\n    ∀ (A : Type) [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] (X Y : A),\n      iteratedDeriv 2 (fun t : ℝ => NormedSpace.exp (t • X) * NormedSpace.exp (t • Y) *\n        NormedSpace.exp ((-t) • X) * NormedSpace.exp ((-t) • Y)) 0 =\n        (2 : ℝ) • (X * Y - Y * X)",
+  "solution": {
+    "problem_id": "mo-503383",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205222",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:32:13.461417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:16Z"
+}

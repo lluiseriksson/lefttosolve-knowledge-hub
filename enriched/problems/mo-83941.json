@@ -1,0 +1,36 @@
+{
+  "id": "mo-83941",
+  "title": "Green's formula for a Markov process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/83941",
+  "module": "OMAStatements.S_mo_83941",
+  "file": "statements/mo-83941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Markov process $X$ on the Polish space $\\mathscr X$ its transition probability is given by\n$$\nP(x,A) :=\\mathsf P_x (X_1\\in A)\n$$\nand $X$ is time-reversible if there is a probability measure $\\pi$ such that for any $A,B$ in a Borel $\\sigma$-algebra of $\\mathscr X$ denoted by $\\mathscr B(\\mathscr X)$ it holds that\n$$\n\\int\\limits_A P(x,B)\\pi(dx) = \\int\\limits_B P(x,A)\\pi(dx).\n$$\nThe discrete-time Laplacian $\\Delta$ and the gradient $\\nabla_{xy}$ are defined as\n$$\n\\nabla_{xy}f = f(y)-f(x)\n$$\nand\n$$\n\\Delta f(x) = \\int\\limits_\\mathscr Xf(y)P(x,dy)-f(x) = \\int\\limits_\\mathscr X(\\nabla_{xy}f)P(x,dy).\n$$\n\nIn the case when $\\mathscr X$ is countable, for any measurable $A$ the following Green's formula holds:\n$$\n\\int\\limits_A\\Delta f(x)g(x)\\pi(dx) = -\\frac12\\int\\limits_{A}\\nabla_{xy}f\\cdot\\nabla_{xy}g\\;\\pi(dx)+\\int\\limits_{A}\\int\\limits_{A^c}(\\nabla_{xy}f)g(x)P(x,dy)\\pi(dx).\n$$\nThis formula can be generalized for an uncountable state space as well. I wonder though if there is an analogue for the case when $X$ is not time-reverisble.",
+  "lean": "theorem main :\n    ∀ {α : Type*} [MeasurableSpace α]\n      (P : ProbabilityTheory.Kernel α α) [ProbabilityTheory.IsMarkovKernel P]\n      (π : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure π]\n      (f g : α → ℝ) (A : Set α),\n      Measurable f → Measurable g →\n      (∃ C : ℝ, 0 ≤ C ∧ ∀ x, |f x| ≤ C) →\n      (∃ C : ℝ, 0 ≤ C ∧ ∀ x, |g x| ≤ C) →\n      MeasurableSet A →\n      ∫ x in A, Delta P f x * g x ∂π =\n        (-(1 / 2 : ℝ)) * ∫ z in A ×ˢ A, (f z.2 - f z.1) * (g z.2 - g z.1) ∂(MeasureTheory.Measure.compProd π P)\n        + (1 / 2 : ℝ) * (∫ z in A ×ˢ A, (f z.2 - f z.1) * g z.2 ∂(MeasureTheory.Measure.compProd π P)\n            - ∫ z in A ×ˢ A, (f z.2 - f z.1) * g z.2 ∂((MeasureTheory.Measure.compProd π P).map Prod.swap))\n        + ∫ z in A ×ˢ Aᶜ, (f z.2 - f z.1) * g z.1 ∂(MeasureTheory.Measure.compProd π P)",
+  "solution": {
+    "problem_id": "mo-83941",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205224",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:26:16.876206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-68352",
+  "title": "When are all modules direct factors of a direct product of a fixed one?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/68352",
+  "module": "OMAStatements.S_mo_68352",
+  "file": "statements/mo-68352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background: For a ring $R$, we denote by ${\\rm\\mathop Mod}(R)$ the category of all (say right) $R$-modules. If $R$ is pure semisimple, then it is known that ${\\rm\\mathop Mod}(R)={\\rm\\mathop Add}(M)$, for some $M\\in{\\rm\\mathop Mod}(R)$, where by ${\\rm\\mathop Add}(M)$ we understand the full subcategory consisting of all direct summands of arbitrary direct sums of $M$ (see Proposition 2.2 in Stovicek's paper: Locally well generated homotopy categories of complexes). My question is about a sort of dual: if we denote ${\\rm\\mathop Prod}(M)$ the class of all direct factors(=direct summands) of arbitrary products of $M$, when is it true that ${\\rm\\mathop Mod}(R)={\\rm\\mathop Prod}(M)$? It is clear that if $R$ is pure semisimple as above, then the module $M$, for which holds the equality ${\\rm\\mathop Mod}(R)={\\rm\\mathop Add}(M)$, is product-complete, since ${\\rm\\mathop Add}(M)$ is closed under products, thus the equality ${\\rm\\mathop Mod}(R)={\\rm\\mathop Prod}(M)$ holds too. But otherwise? \n\nMy question is related to a question about the homotopy category of complexes: it is shown in the paper Brown representability often fails for homotopy category of complexes by Stovicek and myself, that …",
+  "lean": "theorem main : ∀ (R : Type u) [Ring R] (M : Type u) [AddCommGroup M] [Module Rᵐᵒᵖ M],\n    (∀ (X : Type u) [AddCommGroup X] [Module Rᵐᵒᵖ X], ∃ (I : Type u)\n      (i : X →ₗ[Rᵐᵒᵖ] (I → M)) (p : (I → M) →ₗ[Rᵐᵒᵖ] X), p.comp i = LinearMap.id) ↔\n    (∀ (X Y : Type u) [AddCommGroup X] [Module Rᵐᵒᵖ X] [AddCommGroup Y] [Module Rᵐᵒᵖ Y]\n      (f : X →ₗ[Rᵐᵒᵖ] Y), Function.Surjective (fun g : Y →ₗ[Rᵐᵒᵖ] M => g.comp f) →\n      ∃ r : Y →ₗ[Rᵐᵒᵖ] X, r.comp f = LinearMap.id)",
+  "solution": {
+    "problem_id": "mo-68352",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-68352.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:20:24.280939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:09Z"
+}

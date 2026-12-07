@@ -1,0 +1,36 @@
+{
+  "id": "mo-294118",
+  "title": "\"Optimal\" local limit theorems for densities vanishing at zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294118",
+  "module": "OMAStatements.S_mo_294118",
+  "file": "statements/mo-294118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a nonnegative stable distribution with a density that vanishes at zero, such as\n$$f(t)=\\frac{e^{-1/2t}}{\\sqrt{2\\pi t^3}},\\qquad t\\geq0.$$\n\nSuppose (for simplicity) that we have i.i.d copies $(X_k)$ of a random variable supported on the maximal lattice $\\mathbb Z$ in the domain of attraction of $f$, so that\n$$\\lim_{n\\to\\infty}\\mathbb P[\\frac1{a_n}\\sum_{k=1}^nX_k\\in dt]=\\frac{e^{-1/2t}}{\\sqrt{2\\pi t^3}}dt$$\nfor some norming sequence $a_n$. Then, the local limit theorem states that\n$$\\mathbb P[S_n=x]=a_n^{1/2}\\frac{e^{-a_n/2x}}{\\sqrt{2\\pi x^3}}+\\frac{o(1)}{a_n}\\tag{1}$$\nas $n\\to\\infty$, where $o(1)$ is uniform in $x\\in\\mathbb Z$.\n\nBecause $f$ vanishes at zero, we note that $(1)$ does not necessarily identify the leading order contribution to $\\mathbb P[S_n=x]$ if $x=o(a_n)$, since\n$$a_n^{1/2}\\frac{e^{-a_n/2x}}{\\sqrt{2\\pi x^3}}=o(a_n^{-1})$$\nin that case.\n\n Question. Does there exist general local limit theorems for such $f$ that correctly identify the leading order contribution to $\\mathbb P[S_n=x]$ for $x=o(a_n^{-1})$, such as\n $$\\mathbb P[S_n=x]=a_n^{1/2}\\frac{e^{-a_n/2x}}{\\sqrt{2\\pi x^3}}+o(1)\\frac{a_n}{x^{3/2}}$$\n with $o(1)$ uniform in some range of $x$ that includes …",
+  "lean": "theorem main : AdditiveRemainder ∧ GeometricSeparation",
+  "solution": {
+    "problem_id": "mo-294118",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213003",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:38.210976+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:18Z"
+}

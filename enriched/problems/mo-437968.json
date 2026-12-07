@@ -1,0 +1,36 @@
+{
+  "id": "mo-437968",
+  "title": "Weak Siegel–Walfisz property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/437968",
+  "module": "OMAStatements.S_mo_437968",
+  "file": "statements/mo-437968.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437968.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb N \\to \\mathbb C$ be an arithmetic function. There are various ways to define what the Siegel–Walfisz (S–W) property is for $f(n)$. One simple way is that\nthere exists some function $g(a,q)$ such that for every $q\\leq Q(x)$ and $a$ coprime to $q$, one has\n$$ \\sum_{n\\leq x \\atop n\\equiv a \\bmod q }f(n) =g(a,q) \\left(\\sum_{n\\leq x \\atop \\gcd(n,q)=1 }f(n)\\right)(1+o_{x\\to\\infty}(1) ) .$$ For example, in the case of primes, one can take $g(a,q)=1/\\phi(q)$ and $q$ going all they way up to $$Q(x)= (\\log x)^C$$ for any fixed constant $C>0$.\n\nMy question is whether there exists $f(n)$ for which $Q(x)$ cannot be taken as large as a power of $\\log x$ but instead something like $\\log \\log x $, or even smaller?",
+  "lean": "theorem main : ∃ f : ℕ → ℂ, ∀ C : ℝ, 0 < C → ¬ SW f (fun x => (Real.log x) ^ C)",
+  "solution": {
+    "problem_id": "mo-437968",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99005",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T00:10:03.411857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:29Z"
+}

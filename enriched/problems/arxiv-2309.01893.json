@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.01893",
+  "title": "Synchronization in the quaternionic Kuramoto model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.01893",
+  "module": "OMAStatements.S_arxiv_2309_01893",
+  "file": "statements/arxiv-2309.01893.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.01893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Therefore, we conjecture that Lyapunov stable quaternionic synchronization always exists.\n\nIn this paper, we propose an $N$ oscillators Kuramoto model with quaternions $\\mathbb{H}$. In case the coupling strength is strong, a sufficient condition of synchronization is established for general $N\\geqslant 2$. On the other hand, we analyze the case when the coupling strength is weak. For $N=2$, when coupling strength is weak (below the critical coupling strength $λ_c$), we show that new periodic orbits emerge near each equilibrium point, and hence phase-locking state exists. This phenomenon is different from the real Kuramoto system since it is impossible to arrive at any synchronization when $λ<λ_c$. We prove a theorem that states a set of closed and dense contour forms near each equilibrium point, resembling a tree's growth rings. In other words, the trajectory of phase difference lies on a $4D$-torus surface. Therefore, this implies that the phase-locking state is Lyapunov stable but not asymptotically stable. The proof uses a new infinite buffer method (``$δ/n$ criterion\") and a Lyapunov function argument. This has been studied both analytically and numerically. For $N=3$, we consider the ``Lion Dance flow\", the analog of Cherry flow for our model, to demonstrate that the quaternionic synchronization exists even when the …",
+  "lean": "theorem main : ∀ (f : ℝ × ℝ → ℝ) (g₁ g₂ : ℝ → ℝ) (x₁ x₂ y₁ y₂ : ℝ),\n    x₁ ≤ x₂ → y₁ ≤ y₂ → Continuous f →\n    ContinuousOn g₁ (Icc y₁ y₂) → ContinuousOn g₂ (Icc x₁ x₂) →\n    (StrictMonoOn g₁ (Icc y₁ y₂) ∨ StrictAntiOn g₁ (Icc y₁ y₂)) →\n    (StrictMonoOn g₂ (Icc x₁ x₂) ∨ StrictAntiOn g₂ (Icc x₁ x₂)) →\n    g₁ y₁ = g₂ x₁ → g₁ y₂ = g₂ x₂ →\n    f (x₁, y₁) * f (x₂, y₂) < 0 →\n    ∃ x ∈ Ioo x₁ x₂, ∃ y ∈ Ioo y₁ y₂, f (x, y) = 0 ∧ g₂ x - g₁ y = 0",
+  "solution": {
+    "problem_id": "arxiv-2309.01893",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207583",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T00:36:13.476897+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:15Z"
+}

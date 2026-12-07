@@ -1,0 +1,36 @@
+{
+  "id": "mo-258131",
+  "title": "Are endofunctors of triangulated categories triangulated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/258131",
+  "module": "OMAStatements.S_mo_258131",
+  "file": "statements/mo-258131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{T}$ be a triangulated category, and let $\\mathcal{A}:=\\operatorname{End}(\\mathcal{T})$ be the category of triangulated endofunctors of $\\mathcal{T}$.\n\nIs $\\mathcal{A}$ triangulated?\n\nMy suspicion is no, due to the lack of functoriality of mapping cones, but yes if $\\mathcal{T}$ possesses an enhancement in the sense of Bondal-Kapranov.\n\nThanks!",
+  "lean": "theorem main :\n    ∀ (T : Type u) [Category.{v} T] [HasShift T ℤ] [Preadditive T]\n      [∀ n : ℤ, (shiftFunctor T n).Additive]\n      [HasZeroObject T] [Pretriangulated T] [IsTriangulated T],\n      ∃ (_ : HasShift (TriangulatedEndofunctor T) ℤ)\n        (_ : Preadditive (TriangulatedEndofunctor T))\n        (_ : HasZeroObject (TriangulatedEndofunctor T))\n        (_ : ∀ n : ℤ, (shiftFunctor (C := TriangulatedEndofunctor T) n).Additive)\n        (_ : Pretriangulated (TriangulatedEndofunctor T)),\n        IsTriangulated (TriangulatedEndofunctor T)",
+  "solution": {
+    "problem_id": "mo-258131",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218682",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:48:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:38Z"
+}

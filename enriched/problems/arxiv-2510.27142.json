@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.27142",
+  "title": "Non-Stationary Difference Equation and Affine Laumon Space III: Generalization to $\\widehat{\\mathfrak{gl}}_N$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.27142",
+  "module": "OMAStatements.S_arxiv_2510_27142",
+  "file": "statements/arxiv-2510.27142.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.27142.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the affine Laumon partition function of type $A_{N-1}^{(1)}$ gives a solution to our $\\widehat{\\mathfrak{gl}}_N$ non-stationary difference equation.\n\nIn a series of papers, we have considered a non-stationary difference equation which was originally discovered for the deformed Virasoro conformal block. The equation involves mass parameters and, when they are tuned appropriately, the equation is regarded as a quantum KZ equation for $U_q\\bigl(A_{1}^{(1)}\\bigr)$. We introduce a $\\widehat{\\mathfrak{gl}}_N$ generalization of the non-stationary difference equation. The Hamiltonian is expressed in terms of $q$-commuting variables and allows both factorized forms and a normal ordered form. By specializing the mass parameters appropriately, the Hamiltonian can be identified with the $R$-matrix of the symmetric tensor representation of $U_q\\bigl(A_{N-1}^{(1)}\\bigr)$, which in turn comes from the 3D (tetrahedron) $R$-matrix. We conjecture that the affine Laumon partition function of type $A_{N-1}^{(1)}$ gives a solution to our $\\widehat{\\mathfrak{gl}}_N$ non-stationary difference equation. As a check of our conjecture, we work out the four-dimensional limit and find that the non-stationary difference equation reduces to the Fuji-Suzuki-Tsuda system.",
+  "lean": "theorem main : ∀ {N : ℕ} [NeZero N] (lam μ : YoungDiagram) (k : ZMod N) (u q κ : ℂˣ),\n    nekrasov lam μ k u q κ =\n      (-1 : ℂ) ^ ((colorBoxes lam k).card + (colorBoxes μ (-k - 1)).card) *\n        nekrasov μ lam (-k - 1) u⁻¹ q κ",
+  "solution": {
+    "problem_id": "arxiv-2510.27142",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213206",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T00:58:45.18904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:50:13Z"
+}

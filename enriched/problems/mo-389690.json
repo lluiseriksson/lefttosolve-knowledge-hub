@@ -1,0 +1,36 @@
+{
+  "id": "mo-389690",
+  "title": "Operator norm of triangular truncation on symmetric matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389690",
+  "module": "OMAStatements.S_mo_389690",
+  "file": "statements/mo-389690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by this question.\n\nIt is known that for the matrix $T_n \\in \\mathcal{M}_n$ (the space of real-valued $n \\times n$ matrices) defined by\n\\begin{equation*}\n(T_n)_{ij} = \\begin{cases}\n1 & i \\geq j \\\\\n0 & i < j\n\\end{cases}\n\\end{equation*}\n\nand arbitrary $A \\in \\mathcal{M}_n$, that $\\|T_n \\circ A\\| \\leq \\frac{\\ln n}{\\pi}\\|A\\|$, where $\\circ$ represents Hadamard/Schur multiplication and $\\|\\cdot\\|$ represents the spectral norm.\n\nMy question is this:\n\nLet $B \\in \\mathcal{M}_n$ be symmetric. Is the above inequality still best possible, or can it be improved? To be more exact, is there a sequence of symmetric $n \\times n$ matrices $B_n$ such that $\\|T_n \\circ B_n\\| \\approx \\|B_n\\|\\ln n$ ?\n\nTry as I might, I can find no results in the literature about this (though I can find many about the norm of Hadamard multiplication with $T_n$ acting on $\\mathcal{M}_n$) and I cannot seem to come up with an example of a suitable $\\{B_n\\}$ myself.\n\nAny help would be much appreciated, even if it is to recommend a resource or reference. Thanks so much!",
+  "lean": "theorem main :\n    ∃ B : (n : ℕ) → Matrix (Fin n) (Fin n) ℝ,\n      (∀ n, (B n).IsSymm) ∧\n      ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ, ∀ n ≥ N,\n        let L : Matrix (Fin n) (Fin n) ℝ := fun i j =>\n          if j ≤ i then B n i j else 0\n        0 < ‖B n‖ ∧ c * ‖B n‖ * Real.log (n : ℝ) ≤ ‖L‖ ∧\n          ‖L‖ ≤ C * ‖B n‖ * Real.log (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-389690",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218649",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:44:37.53559+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:49:50Z"
+}
