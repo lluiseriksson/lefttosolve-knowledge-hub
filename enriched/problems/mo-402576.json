@@ -1,0 +1,36 @@
+{
+  "id": "mo-402576",
+  "title": "Generalization(s) of variation diminishing property to multivariate case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402576",
+  "module": "OMAStatements.S_mo_402576",
+  "file": "statements/mo-402576.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402576.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us first define the variation diminishing property for the Gaussian kernel. Consider a function $f: \\mathbb{R} \\to \\mathbb{R}$ that is sufficiently smooth and define\n\\begin{align}\nF(x)= \\int_{-\\infty}^\\infty f(t)\\, \\phi(x-t) {\\rm d} t\n\\end{align}\nwhere $\\phi(t)=\\exp(-t^2)$. Then, the variation diminishing property say that\n\\begin{align}\nS(F) \\le S(f) ,\n\\end{align}\nwhere the quantity $S(g)$ denotes the number of sign changes of a function $g$.\nNote: This property holds not just for Gaussian kernels but for a large class of kernels called Polya frequency functions.\n\nQuestion: We are interested in what are some proper ways of generalizing this property to multivariate settings and counting number sign changes of $F$, and whether such generalizations are available in the literature?\n\nMore specifically, we are interested in a setting\n\n\\begin{align}\nF( u )= \\iint_{\\mathbb{R}^2}f({\\bf t}) \\, \\phi({\\bf r}(u)-{\\bf t}) {\\rm d} {\\bf t}\n\\end{align}\nwhere ${\\bf r}(u)$ is path in $\\mathbb{R}^2$ where now $\\phi ({\\bf t})=\\exp(-\\|{\\bf t}\\|^2)$. The goal is to provide a bound on the number of sign changes of $F$ using some properties of $f$ and ${\\bf r}$. In the univariate case these …",
+  "lean": "theorem main :\n    (∀ z, heat polynomial z = z.1^2 - z.2^4 - 3*z.2^2 - 3/20) ∧\n    IsConnected {z | 0 < polynomial z} ∧\n    ¬ IsConnected {z | 0 < heat polynomial z} ∧\n    (∀ a b c z, heat (affine a b c) z = affine a b c z) ∧\n    Function.Injective path ∧ ContDiff ℝ ⊤ path ∧\n    (∃ u : ℕ → ℝ, StrictMono u ∧\n      ∀ n, heat Prod.fst (path (u n)) * heat Prod.fst (path (u (n + 1))) < 0) ∧\n    (∀ (a b c : ℝ) (r : ℝ → ℝ × ℝ),\n      Monotone (fun u => a * (r u).1 + b * (r u).2) →\n        Monotone (fun u => heat (affine a b c) (r u))) ∧\n    (∀ (f : ℝ × ℝ → ℝ) (b : ℝ × ℝ) (θ : ℝ),\n      (∀ u : ℝ, Integrable\n        (fun t : ℝ × ℝ => f (point b θ (u + t.1) t.2)) (gaussian.prod gaussian)) →\n      Continuous (transverse f b θ) →\n      (∀ u : ℝ, heat f (point b θ u 0) =\n        ∫ x : ℝ, transverse f b θ (u + x) ∂gaussian) ∧\n      (∀ n, alternates (fun u => heat f (point b θ u 0)) n →\n        alternates (transverse f b θ) n))",
+  "solution": {
+    "problem_id": "mo-402576",
+    "handle": "queelius",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222689",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T22:35:04.520095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:39Z"
+}

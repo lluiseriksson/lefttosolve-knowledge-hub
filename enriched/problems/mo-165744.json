@@ -1,0 +1,36 @@
+{
+  "id": "mo-165744",
+  "title": "Convex functions with non-singular hessian measure are continuously differentiable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/165744",
+  "module": "OMAStatements.S_mo_165744",
+  "file": "statements/mo-165744.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165744.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that every convex function $f: \\Omega\\to \\mathbb{R}$, $\\Omega$ convex subset of $\\mathbb{R}^n$, has a weak derivative of bounded variation $Df\\in BV_{loc}(\\mathbb{R}^n)$ (e.g. Evans and Gariepy 1992), and therefore a distributional Hessian $\\mu_{ij}:=[D_i D_j f]$ which is a non-negative definite Radon measure which can be decomposed\nas $\\mu_{ij}=\\mu_{ij}^a+\\mu_{ij}^s$ where $\\mu^s$ is the singular part and $\\mu^a$ is the absolutely continuous part with respect to the Lebesgue measure $\\mathcal{L}^n$.\n\nMy question is: suppose that $\\mu_{ij}^s$ vanishes, does $Df$ admit a continuous representative, and so is $f$ $C^1$? \n\nHere are some comments. For $n=1$ the question is trivial, because $\\mu^s=0$ is equivalent to the absolute continuity of $D f$.\n\nFor $n>1$ the condition that $Df$ has weak derivatives in $L^1$ does not imply that $Df$ is continuous. Perhaps by adding the convexity of $f$ one can conclude that $f$ is $C^1$?\n\nI also know that the singular part decomposes into Cantor and Jump parts $\\mu^s=\\mu^c+\\mu^j$ (e.g.\\ Ambrosio, Fusco, Pallara, 2000), however it is seems to me that as it is defined the Jump set can be empty for discontinuous $Df$. Under convexity of …",
+  "lean": "theorem main : ∀ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin n))) (f : EuclideanSpace ℝ (Fin n) → ℝ),\n    IsOpen Ω → Convex ℝ Ω → ConvexOn ℝ Ω f →\n    (∀ i j : Fin n, ∃ h : EuclideanSpace ℝ (Fin n) → ℝ, LocallyIntegrableOn h Ω ∧\n      ∀ φ : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ →\n        HasCompactSupport φ → tsupport φ ⊆ Ω →\n        ∫ x in Ω, f x * d2 φ i j x = ∫ x in Ω, h x * φ x) →\n    ContDiffOn ℝ 1 f Ω",
+  "solution": {
+    "problem_id": "mo-165744",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209928",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.267433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:33Z"
+}

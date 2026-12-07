@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 442,
-  "last_cycle_utc": "2026-12-07T22:36:42Z",
-  "last_total_solved": 49692,
+  "cycles_run": 443,
+  "last_cycle_utc": "2026-12-07T22:48:30Z",
+  "last_total_solved": 49699,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16514,
+    "pending": 16513,
     "misstated": 1927,
-    "known": 8465,
+    "known": 8467,
     "warmup": 82,
-    "step": 19611
+    "step": 19617
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -17371,6 +17371,7 @@
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H4",
+    "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R3.H1.R1.H1.R1.H3",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R3.H2",
     "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2",
@@ -19571,6 +19572,9 @@
     "arxiv-2608.04760.R1.H4.R1.H2.R1.H1",
     "arxiv-2608.04760.R1.H4.R1.H2.R1.H2",
     "arxiv-2608.04760.R1.H4.R1.H2.R1.H4",
+    "arxiv-2608.04760.R1.H4.R1.H3",
+    "arxiv-2608.04760.R1.H4.R1.H3.R1.H1",
+    "arxiv-2608.04760.R1.H4.R1.H3.R1.H2",
     "arxiv-2608.04760.R2.H2",
     "arxiv-2608.04760.R2.H2.R2.H1",
     "arxiv-2608.04760.R2.H2.R2.H2",
@@ -29204,6 +29208,7 @@
     "mo-402547",
     "mo-402557",
     "mo-402560",
+    "mo-402576",
     "mo-402600",
     "mo-402633",
     "mo-402670",
@@ -33109,6 +33114,7 @@
     "mo-509580",
     "mo-509590",
     "mo-509648",
+    "mo-509684.R1.H1",
     "mo-509689",
     "mo-509747",
     "mo-509799",
@@ -33171,6 +33177,7 @@
     "mo-511107",
     "mo-511194",
     "mo-511197",
+    "mo-511197.R1.H1",
     "mo-511197.R1.H2",
     "mo-511202",
     "mo-511211",
@@ -49934,21 +49941,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 343,
-      "utc": "2026-12-06T18:18:48Z",
-      "total_solved": 45140,
-      "new_absorbed": 23,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 14420,
-        "misstated": 1926,
-        "known": 8192,
-        "warmup": 82,
-        "step": 17427
-      }
-    },
-    {
       "cycle": 344,
       "utc": "2026-12-06T18:30:04Z",
       "total_solved": 45140,
@@ -51431,6 +51423,21 @@
         "known": 8465,
         "warmup": 82,
         "step": 19611
+      }
+    },
+    {
+      "cycle": 443,
+      "utc": "2026-12-07T22:48:30Z",
+      "total_solved": 49699,
+      "new_absorbed": 7,
+      "enriched_now": 22,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16513,
+        "misstated": 1927,
+        "known": 8467,
+        "warmup": 82,
+        "step": 19617
       }
     }
   ]

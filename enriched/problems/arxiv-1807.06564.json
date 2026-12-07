@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1807.06564",
+  "title": "Loop correlations in random wire models",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1807.06564",
+  "module": "OMAStatements.S_arxiv_1807_06564",
+  "file": "statements/arxiv-1807.06564.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1807.06564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that loop correlations of distant points are given by Poisson-Dirichlet correlations in dimensions three and higher.\n\nWe introduce a family of loop soup models on the hypercubic lattice. The models involve links on the edges, and random pairings of the link endpoints on the sites. We conjecture that loop correlations of distant points are given by Poisson-Dirichlet correlations in dimensions three and higher. We prove that, in a specific random wire model that is related to the classical XY spin system, the probability that distant sites form an even partition is given by the Poisson-Dirichlet counterpart.",
+  "lean": "theorem main : ∀ θ : ℝ, 0 < θ → ∀ k : ℕ,\n    Meven θ k = Real.Gamma (2 * k + 1) * Real.Gamma (k + θ / 2) * Real.Gamma θ /\n      (Real.Gamma (2 * k + θ) * Real.Gamma (k + 1) * Real.Gamma (θ / 2))",
+  "solution": {
+    "problem_id": "arxiv-1807.06564",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209977",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.484947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:16Z"
+}

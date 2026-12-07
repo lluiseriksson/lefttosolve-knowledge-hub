@@ -1,0 +1,36 @@
+{
+  "id": "mo-231663",
+  "title": "Bound of solution of pde with a distance function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/231663",
+  "module": "OMAStatements.S_mo_231663",
+  "file": "statements/mo-231663.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231663.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to solve the PDE $\\Delta u=-K$ in $\\Omega$ and $u=0$ on the boundary, where $K$ is some positive constant. I read a paper which stated that $u(x)$ is no less than the distance from $x$ to the boundary of $\\Omega$. How can I obtain this result? Is it by a Schauder estimate? Could you please give me some details?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (_ : 0 < n) (Ω : Set (EuclideanSpace ℝ (Fin n))) (K r : ℝ),\n      0 < K →\n      0 < r →\n      IsOpen Ω →\n      Bornology.IsBounded Ω →\n      (∀ y ∈ frontier Ω,\n        (∃ z : EuclideanSpace ℝ (Fin n), dist z y = r ∧ Metric.ball z r ⊆ Ω) ∧\n        (∃ z' : EuclideanSpace ℝ (Fin n), dist z' y = r ∧ Metric.ball z' r ⊆ Ωᶜ)) →\n      ∀ (u : EuclideanSpace ℝ (Fin n) → ℝ),\n        ContinuousOn u (closure Ω) →\n        ContDiffOn ℝ 2 u Ω →\n        (∀ x ∈ frontier Ω, u x = 0) →\n        (∀ x ∈ Ω, Laplacian.laplacian u x = -K) →\n        ∃ α : ℝ, 0 < α ∧ ∀ x ∈ Ω, α * Metric.infDist x (frontier Ω) ≤ u x",
+  "solution": {
+    "problem_id": "mo-231663",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209989",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:46.728292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:23Z"
+}

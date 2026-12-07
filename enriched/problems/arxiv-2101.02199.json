@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.02199",
+  "title": "Random-field random surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.02199",
+  "module": "OMAStatements.S_arxiv_2101_02199",
+  "file": "statements/arxiv-2101.02199.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.02199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The behavior in dimensions $d\\ge 3$ at strong disorder is left open.\n\nWe study how the typical gradient and typical height of a random surface are modified by the addition of quenched disorder in the form of a random independent external field. The results provide quantitative estimates, sharp up to multiplicative constants, in the following cases. It is shown that for real-valued disordered random surfaces of the $\\nabla φ$ type with a uniformly convex interaction potential: (i) The gradient of the surface delocalizes in dimensions $1\\le d\\le 2$ and localizes in dimensions $d\\ge3$. (ii) The surface delocalizes in dimensions $1\\le d\\le 4$ and localizes in dimensions $d\\ge 5$. It is further shown that for the integer-valued disordered Gaussian free field: (i) The gradient of the surface delocalizes in dimensions $d=1,2$ and localizes in dimensions $d\\ge3$. (ii) The surface delocalizes in dimensions $d=1,2$. (iii) The surface localizes in dimensions $d\\ge 3$ at weak disorder strength. The behavior in dimensions $d\\ge 3$ at strong disorder is left open. The proofs rely on several tools: explicit identities satisfied by the expectation of the random surface, the Efron--Stein concentration inequality, a coupling argument for Langevin dynamics (originally due to Funaki and Spohn) and the Nash--Aronson estimate.",
+  "lean": "theorem main : ∀ {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] [DecidableEq ι]\n    (P : Measure Ω) [IsProbabilityMeasure P] (η η' : Ω → ι → ℝ) (f : (ι → ℝ) → ℝ),\n    Measurable η → Measurable η' → Measurable f →\n    iIndepFun (fun k : ι ⊕ ι => Sum.elim (fun x ω => η ω x) (fun x ω => η' ω x) k) P →\n    (∀ x, IdentDistrib (fun ω => η ω x) (fun ω => η' ω x) P P) →\n    MemLp (fun ω => f (η ω)) 2 P →\n    variance (fun ω => f (η ω)) P ≤\n      (1 / 2) * ∑ x, ∫ ω, (f (η ω) - f (Function.update (η ω) x (η' ω x))) ^ 2 ∂P",
+  "solution": {
+    "problem_id": "arxiv-2101.02199",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209983",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.471023+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-316499",
+  "title": "Is the following variant of the Universal Coefficient Theorem valid?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316499",
+  "module": "OMAStatements.S_mo_316499",
+  "file": "statements/mo-316499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A version of the Universal Coefficient Theorem that relates the integer cohomology of a group $G$ to its cohomology with coefficients in an abelian group $M$ is as follows:\n\n$H^n(G,M) = H^n(G,\\mathbb Z) \\otimes M \\quad \\times \\quad\\text{Tor}_1^{\\mathbb Z}(H^{n+1}(G,\\mathbb Z), M)$ \n\nIt is assumed in this expression that $G$ acts trivially on coefficients. Now suppose $G$ is an extension of the group $\\mathbb Z_2$ by some group $G_0$ and $M = \\mathbb Z_2$. I am interested in finding the cohomology of $G$ with coefficients in the module $\\mathbb Z^{sgn}$, whose coefficients are twisted by the $\\mathbb Z_2$ factor, while $G_0$ has trivial action. I wanted to know if the following statement, which looks like the statement of the UCT, is actually valid:\n\n$H^n(G,\\mathbb Z_2) = H^n(G,\\mathbb Z^{sgn}) \\otimes \\mathbb Z_2 \\quad \\times \\quad\\text{Tor}_1^{\\mathbb Z}(H^{n+1}(G,\\mathbb Z^{sgn}), \\mathbb Z_2)$ \n\n(So just to be clear, the l.h.s. has trivial action on $\\mathbb Z_2$, while the r.h.s. has nontrivial action on $\\mathbb Z^{sgn}$. I have checked this by hand for some simple examples and it works out, but I don't have any proof. )",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (χ : G →* ℤˣ) (n : ℕ),\n    let V := groupCohomology (signRep χ) n\n    let W := groupCohomology (signRep χ) (n + 1)\n    let U := groupCohomology (Rep.trivial ℤ G (ZMod 2)) n\n    Nonempty (U ≃+ (V ⧸ LinearMap.range (LinearMap.id + (LinearMap.id : V →ₗ[ℤ] V))) ×\n      LinearMap.ker (LinearMap.id + (LinearMap.id : W →ₗ[ℤ] W)))",
+  "solution": {
+    "problem_id": "mo-316499",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209886",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.339836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:31Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-262348",
+  "title": "Representations, ADE singularities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262348",
+  "module": "OMAStatements.S_mo_262348",
+  "file": "statements/mo-262348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sounds very classical, but it would be great if someone can point out a reference to me. \n\nLet $G \\leq \\mathrm{SL}(2, \\mathbb{C})$ be a finite group with its natural action on $\\mathbb{C}[x, y]$, and let $R$ be the ring of invariants. Denote the maximal ideal of $R$ by $\\mathfrak{m}$. How is the quotient $\\mathbb{C}[x, y]/\\mathfrak{m}$ decomposed into irreducible representations of $G$?",
+  "lean": "theorem main :\n    ∀ G : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℂ), Finite G → G ≠ ⊥ →\n      ¬ ∃ S : Set (Matrix.SpecialLinearGroup (Fin 2) ℂ),\n        (∀ s ∈ S, IsPseudoReflection s) ∧ Subgroup.closure S = G",
+  "solution": {
+    "problem_id": "mo-262348",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210014",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.497839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:15Z"
+}

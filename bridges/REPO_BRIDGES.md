@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T22:36:42Z` (Cycle #442). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T22:48:30Z` (Cycle #443). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5910 enriched items)
+## Domain: `algebra_complexity_coding_info` (5918 enriched items)
 
+- **`mo-402576`** (`pending` / `proof`, 2026-12-07) — Generalization(s) of variation diminishing property to multivariate case
+  - Repos: `affine-subspace-exact-large-q`, `polynomial-heat-collapse`, `gaussian-steering-analytic-saturation-and-chsh`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-402576.json`
+  - Lean: `theorem main :     (∀ z, heat polynomial z = z.1^2 - z.2^4 - 3*z.2^2 - 3/20) ∧     IsConnected {z | 0 < polynomial z} ∧     ¬ IsConnected {z | 0 < heat polynomial z} ∧     (∀ a b c`
 - **`mo-375301`** (`pending` / `disproof`, 2026-12-07) — Lidskii's theorem for non trace-class operators
   - Repos: `noncommutative-trace-operator-mean-geometry`, `quantum-hedetniemi-operator-calculus`, `iterated-sum-product-dimension-v2`, `direct-sum-spectral-fanout-memory-v2` | Detail: `enriched/problems/mo-375301.json`
   - Lean: `theorem main :     ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]       (T : H →L[ℂ] H) (b : HilbertBasis ℕ ℂ H) (z : ℂ),       Summable (fun n => ‖T`
@@ -58,12 +61,13 @@ Updated `2026-12-07T22:36:42Z` (Cycle #442). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ (K V : Type) [Field K] [CharZero K] [AddCommGroup V] [Module K V]       [FiniteDimensional K V] (q : QuadraticForm K V)       (n k : ℕ) (basis : Module.Basis (`
 - **`ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Artin's Conjecture on Primitive Roots
   - Repos: `respaldo-riemann-prime-resolvent`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2.json`
-- **`mo-449184`** (`pending` / `proof`, 2026-12-07) — Relative position of Borel subgroups for the symplectic group
-  - Repos: `vinogradov-two-source-extractors-certificates`, `dynamical-contraction-symplectic-geometry`, `matrix-logdet-means-resolvent-perron`, `pauli-weyl-quantum-ricci-curvature` | Detail: `enriched/problems/mo-449184.json`
-  - Lean: `theorem main :     ∀ (k : Type) [Field k],       (∀ g : Sp4 k, g ∈ BPlus k ↔ ∀ i j : Fin 4, j < i → g.1 (Pi.single j 1) i = 0) ∧       (∀ (w : WeylSp4) (V : SympFlag k), BorelRelPo`
 
-## Domain: `analytic_number_theory_arithmetic` (3365 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3370 enriched items)
 
+- **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2
+  - Repos: `affine-subspace-odd-half-barrier`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-factor1-rigidity` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.json`
+- **`mo-509684.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Composite number $n$ with most $k \le n$ such that $n \mid \binom nk$
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-509684.R1.H1.json`
 - **`oeis-a117339`** (`pending` / `proof`, 2026-12-07) — A117339: a(n) = a(n-1) + a(n-2); if a(n) is not prime divide a(n) by its largest prime factor.
   - Repos: `respaldo-riemann-prime-resolvent`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ac0-not-in-bqac0-qpoly-certificates`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/oeis-a117339.json`
   - Lean: `theorem main :     ∀ first second : ℕ, 0 < first → 0 < second →       ∃ start period : ℕ, 0 < period ∧         ∀ n ≥ start, term first second (n + period) = term first second n`
@@ -107,12 +111,8 @@ Updated `2026-12-07T22:36:42Z` (Cycle #442). Each entry includes the Lean 4 theo
   - Repos: `respaldo-riemann-prime-resolvent`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2.json`
 - **`oeis-a063535.R4.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A063535: Primes prime(k) such that prime(k+1)^2 < prime(k)*prime(k+2).
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a063535.R4.H1.json`
-- **`oeis-a335976.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a335976.R1.H2
-  - Repos: `respaldo-riemann-prime-resolvent`, `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/oeis-a335976.R1.H2.R1.H1.json`
-- **`oeis-a219923.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a219923.R1.H2
-  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a219923.R1.H2.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2201 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2202 enriched items)
 
 - **`Erdos686.erdos_686.variants.twenty_five.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos686.erdos_686.variants.twenty_five.R1.H2
   - Repos: `envy-free-five-agent-certificates`, `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos686.erdos_686.variants.twenty_five.R1.H2.R1.H2.json`
@@ -160,8 +160,16 @@ Updated `2026-12-07T22:36:42Z` (Cycle #442). Each entry includes the Lean 4 theo
   - Repos: `number-theory-explicit-envelopes`, `grh-lean-linear-window-sharp-bounds`, `psd-graph-positivity-clifford-chasm`, `qmbs-dicke-sharp-moments-routing` | Detail: `enriched/problems/arxiv-2010.05944.json`
   - Lean: `theorem main :     ∀ ε : ℝ, 0 < ε → ∀ n : ℕ, 1 ≤ n → ∀ δ : ℝ, 0 < δ →       ∀ η : ℝ → ℝ, IsAdmissibleWeight δ η →         ∀ c : ℝ, 0 < c → ∃ X : ℝ, ∀ x : ℝ, X ≤ x → ∀ q : ℕ,       `
 
-## Domain: `general` (1961 enriched items)
+## Domain: `general` (1971 enriched items)
 
+- **`arxiv-2608.04760.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of arxiv-2608.04760.R1.H4
+  - Repos: none | Detail: `enriched/problems/arxiv-2608.04760.R1.H4.R1.H3.json`
+- **`arxiv-2608.04760.R1.H4.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of arxiv-2608.04760.R1.H4.R1.H3
+  - Repos: none | Detail: `enriched/problems/arxiv-2608.04760.R1.H4.R1.H3.R1.H2.json`
+- **`arxiv-2608.04760.R1.H4.R1.H3.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of arxiv-2608.04760.R1.H4.R1.H3
+  - Repos: none | Detail: `enriched/problems/arxiv-2608.04760.R1.H4.R1.H3.R1.H1.json`
+- **`mo-511197.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Behavior of quadratic homogeneous mapping in the image
+  - Repos: `affine-subspace-even-quadratic` | Detail: `enriched/problems/mo-511197.R1.H1.json`
 - **`oeis-a085680`** (`pending` / `proof`, 2026-12-07) — A085680: Size of largest code of length n and constant weight 2 that can correct a single adjacent transposition.
   - Repos: `hypercube-w4-single-edge-q5`, `jrs-antidistinguishability-all-n`, `jsp-000753-measurable-differences`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/oeis-a085680.json`
   - Lean: `theorem main :     (∀ n : ℕ, 10 ≤ n →       ((n % 5 = 0 ∨ n % 5 = 1) → a n = (n ^ 2 - n + 20) / 10) ∧       ((n % 5 = 2 ∨ n % 5 = 4) → a n = (n ^ 2 - n + 18) / 10) ∧       (n % 5 =`
@@ -205,19 +213,13 @@ Updated `2026-12-07T22:36:42Z` (Cycle #442). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ n : ℕ,       (∃ i j : ℕ, i < j ∧ j < n ∧ Col (cw i) (cw j) (cw n)) ↔         n ∉ ({0, 1, 2, 4, 5} : Finset ℕ)`
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2
   - Repos: `affine-subspace-closure-rigidity`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.json`
-- **`WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R3.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R3.H2.R1.H2
-  - Repos: `affine-subspace-closure-rigidity`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R3.H2.R1.H2.R1.H1.json`
-- **`arxiv-2203.00163`** (`pending` / `proof`, 2026-12-07) — Symmetry and Asymmetry in the 1+N Coorbital Problem
-  - Repos: `convex-body-affine-volume-geometry`, `dynamical-contraction-symplectic-geometry`, `affine-subspace-even-quadratic`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/arxiv-2203.00163.json`
-  - Lean: `theorem main : ∀ (N : ℕ), 8 < N → Even N → ∀ (s : ℝ), 0 < s →     ∃ (θ m : Fin N → ℝ),       StrictMono θ ∧ (∀ i, θ i ∈ Set.Ioo (-Real.pi) Real.pi) ∧       (∀ i, θ i.rev = -θ i ∧ i`
-- **`oeis-a276464.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a276464.R1.H1
-  - Repos: none | Detail: `enriched/problems/oeis-a276464.R1.H1.R1.H1.json`
-- **`arxiv-2310.07564`** (`pending` / `proof`, 2026-12-07) — $G$ Method in Action: Pivot$^{\text{+}}$ Algorithm for Self-avoiding Walk
-  - Repos: `quantum-k-subcritical-convergence`, `hitting-time-index-certificates`, `xy-chain-cmc-neel-certificates`, `action-memory-diamond-passive-networks-v2` | Detail: `enriched/problems/arxiv-2310.07564.json`
-  - Lean: `theorem main : ∀ (d N : ℕ) (hd : 1 ≤ d), 1 ≤ N →     (∀ g : Fin d → ℤ, ∑ j, g j ^ 2 = 1 →       (firstStepWalks d N g).ncard = (firstStepWalks d N (Pi.single ⟨0, hd⟩ 1)).ncard) ∧  `
 
-## Domain: `spectral_matrix_operator_pde` (3527 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3531 enriched items)
 
+- **`mo-511197`** (`pending` / `proof`, 2026-12-07) — Behavior of quadratic homogeneous mapping in the image
+  - Repos: `quantum-hedetniemi-operator-calculus`, `graph-operator-snf-duality-v2`, `cartan-symmetric-space-synchronization`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-511197.json`
+  - Lean: `theorem main :     ∀ Q : QuadraticMap ℝ (EuclideanSpace ℝ (Fin 4)) (EuclideanSpace ℝ (Fin 3)),       Function.Surjective Q →       ∃ s : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ`
+  - **Open reduction steps remaining (2):** `mo-511197.R1.H1, mo-511197.R1.H2`
 - **`mo-375301`** (`pending` / `disproof`, 2026-12-07) — Lidskii's theorem for non trace-class operators
   - Repos: `noncommutative-trace-operator-mean-geometry`, `quantum-hedetniemi-operator-calculus`, `iterated-sum-product-dimension-v2`, `direct-sum-spectral-fanout-memory-v2` | Detail: `enriched/problems/mo-375301.json`
   - Lean: `theorem main :     ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]       (T : H →L[ℂ] H) (b : HilbertBasis ℕ ℂ H) (z : ℂ),       Summable (fun n => ‖T`
@@ -269,10 +271,6 @@ Updated `2026-12-07T22:36:42Z` (Cycle #442). Each entry includes the Lean 4 theo
 - **`mo-292695`** (`pending` / `disproof`, 2026-12-07) — Conformal $L^p$ rigidity of Riemannian manifolds
   - Repos: `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry`, `quantum-entropic-metric-geometry`, `quantum-k-extendibility-geometry` | Detail: `enriched/problems/mo-292695.json`
   - Lean: `theorem main :     ∀ (d : ℕ) (_hd : 1 ≤ d) (p : ℝ) (_hp : (d : ℝ) < p)       (M N : SmoothCompactDomain d) (g h : SmoothMetric d),       sInf {e : ℝ≥0∞ | ∃ f, IsSmoothImmersion M N`
-- **`oeis-a205493`** (`pending` / `proof`, 2026-12-07) — A205493: Third row or column of table A205497.
-  - Repos: `affine-subspace-f4-spectral-c54`, `clifford-odd-spectral-localiser`, `covering-spectral-gap-dichotomy`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/oeis-a205493.json`
-  - Lean: `theorem main :     Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop       (nhds ((2 * Real.cos (Real.pi / 9)) ^ 3 - 2 * (2 * Real.cos (Real.pi / 9))))`
-  - **Open reduction steps remaining (1):** `oeis-a205493.R1.H2`
 
 ## Domain: `yang_mills_lattice_qft` (499 enriched items)
 

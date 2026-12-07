@@ -1,0 +1,37 @@
+{
+  "id": "mo-308148",
+  "title": "Characterizing compact Hausdorff spaces whose all subsets are Borel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308148",
+  "module": "OMAStatements.S_mo_308148",
+  "file": "statements/mo-308148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in characterizing compact topological spaces all of whose subsets are Borel. In this respect I have the following \n\nConjecture. For a compact Hausdorff space $X$ the following conditions are equivalent:\n\n1) Each subsets of $X$ is Borel.\n\n2) $X$ is scattered of countable scattered height.\n\nRemark. The implication $(2)\\Rightarrow(1)$ is true and can be proved by induction on the scattered height of $X$. So, it remains to prove $(1)\\Rightarrow(2)$.",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X],\n      (∀ s : Set X, @MeasurableSet X (borel X) s) ↔\n        ∃ a : Ordinal.{u}, Countable a.ToType ∧ iteratedDerivedSet (univ : Set X) a = ∅",
+  "solution": {
+    "problem_id": "mo-308148",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92880",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:17:54.675843+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:25Z"
+}

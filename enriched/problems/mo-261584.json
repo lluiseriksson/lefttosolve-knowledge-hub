@@ -1,0 +1,37 @@
+{
+  "id": "mo-261584",
+  "title": "Probability of orthogonal vectors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261584",
+  "module": "OMAStatements.S_mo_261584",
+  "file": "statements/mo-261584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote $\\mathcal I_m=\\{-m,-m+1,\\dots,0,\\dots,m-1,m\\}$ where $m\\geq0$ is an integer. \n\nPick a uniformly random vectors $$\\hat a=(a_n,a_{n-1},\\dots,a_1)\\in(\\mathcal I_{m_1}+\\sqrt{-1}\\cdot\\mathcal I_{m_2})^n$$ $$\\hat b=(b_n,b_{n-1},\\dots,b_1)\\in(\\mathcal I_{m_1'}+\\sqrt{-1}\\cdot\\mathcal I_{m_2'})^n$$\n ($a_i,b_j$ are uniformly distributed (not gaussian) in a region complex plane) where integers $m_1,m_2,m_1',m_2'$ satisfy $0\\leq m_1'\\leq m_1$ and $0\\leq m_2'\\leq m_2$.\n\nWhat is the probability that $\\langle\\hat a,\\hat b\\rangle=0$ holds?\n\nI am not looking for exact answer. I am only looking for sharp asymptotics and approximations.",
+  "lean": "theorem main : forall a b c d : Nat, c <= a -> d <= b ->\n    let u := variance a * variance c + variance b * variance d\n    let v := variance a * variance d + variance b * variance c\n    (0 < u -> 0 < v -> Tendsto (fun n : Nat => (n : Real) * probZero a b c d n)\n      atTop (nhds (1 / (2 * Real.pi * Real.sqrt (u*v))))) /\\\n    (0 < u -> v = 0 -> Tendsto (fun n : Nat => Real.sqrt (n : Real) * probZero a b c d n)\n      atTop (nhds (1 / Real.sqrt (2*Real.pi*u)))) /\\\n    (u = 0 -> 0 < v -> Tendsto (fun n : Nat => Real.sqrt (n : Real) * probZero a b c d n)\n      atTop (nhds (1 / Real.sqrt (2*Real.pi*v)))) /\\\n    (u = 0 -> v = 0 -> forall n : Nat, probZero a b c d n = 1)",
+  "solution": {
+    "problem_id": "mo-261584",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206350",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.607633+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:30Z"
+}

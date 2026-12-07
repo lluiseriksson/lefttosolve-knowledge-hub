@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.04927",
+  "title": "Some unlikely intersections between the Torelli locus and Newton strata in $\\mathcal{A}_g$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.04927",
+  "module": "OMAStatements.S_arxiv_2006_04927",
+  "file": "statements/arxiv-2006.04927.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.04927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This provides evidence for Oort's conjecture that the amalgamation of the Newton polygons of two curves is again the Newton polygon of a curve.\n\nLet $p$ be an odd prime. What are the possible Newton polygons for a curve in characteristic $p$? Equivalently, which Newton strata intersect the Torelli locus in $\\mathcal{A}_g$? In this note, we study the Newton polygons of certain curves with $\\mathbb{Z}/p\\mathbb{Z}$-actions. Many of these curves exhibit unlikely intersections between the Torelli locus and the Newton stratification in $\\mathcal{A}_g$. Here is one example of particular interest: fix a genus $g$. We show that for any $k$ with $\\frac{2g}{3}-\\frac{2p(p-1)}{3}\\geq 2k(p-1)$, there exists a curve of genus $g$ whose Newton polygon has slopes $\\{0,1\\}^{g-k(p-1)} \\sqcup \\{\\frac{1}{2}\\}^{2k(p-1)}$. This provides evidence for Oort's conjecture that the amalgamation of the Newton polygons of two curves is again the Newton polygon of a curve. We also construct families of curves $\\{C_g\\}_{g \\geq 1}$, where $C_g$ is a curve of genus $g$, whose Newton polygons have interesting asymptotic properties. For example, we construct a family of curves whose Newton polygons are asymptotically bounded below by the graph $y=\\frac{x^2}{4g}$. The proof uses a Newton-over-Hodge result for $\\mathbb{Z}/p\\mathbb{Z}$-covers of curves due to the …",
+  "lean": "theorem main : ∀ a : ℝ, 0 ≤ a → a < 1 →\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ g : ℕ, 0 < g →\n      c * (g : ℝ) ^ 2 ≤ latticeCount a g ∧ latticeCount a g ≤ C * (g : ℝ) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2006.04927",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206326",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:46.975497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:22Z"
+}

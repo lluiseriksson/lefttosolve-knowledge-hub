@@ -1,0 +1,37 @@
+{
+  "id": "mo-389678",
+  "title": "Representation of a power of a quadratic form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389678",
+  "module": "OMAStatements.S_mo_389678",
+  "file": "statements/mo-389678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=A^t$ be a non-singular symmetric matrix. For any multi-index $\\gamma=(\\gamma_1,\\dots,\\gamma_n)$ of degree $\\vert \\gamma\\vert=\\gamma_1+\\dots+\\gamma_n=2d$, let $b_\\gamma=\\frac{\\partial}{\\partial y^\\gamma} (y^{\\,t} A^{-1} y)^d$. Now, let us order (in any fixed way) the set $\\{\\alpha,\\beta,...\\}$ of multi-indices of degree $d$ in $n$ variables and consider the Hankel-type matrix $B=(b_{\\alpha+\\beta})$, whose $(\\alpha,\\beta)$th entry equals $b_{\\alpha+\\beta}$. Computer experiments for small $d$ and $n$ seem to suggest that the degree $2d$ form $\\sum_{\\alpha,\\beta} (B^{-1})_{\\alpha,\\beta} x^{\\alpha+\\beta}$ is proportional to the $d$th power of the quadratic form $(x^{\\,t} A x)^d$. We are convinced that this holds in general, but could not prove it. Any ideas?",
+  "lean": "theorem main :\n    ∀ (n d : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n      A.IsSymm →\n      IsUnit A.det →\n      IsUnit (hankelMatrix A d).det ∧\n        ∃ c : ℝ, c ≠ 0 ∧\n          ∑ α : MultiIndex n d, ∑ β : MultiIndex n d,\n            MvPolynomial.C ((hankelMatrix A d)⁻¹ α β) *\n              (∏ i : Fin n, MvPolynomial.X i ^ (α.1 i + β.1 i)) =\n            MvPolynomial.C c * (quadForm A) ^ d",
+  "solution": {
+    "problem_id": "mo-389678",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92792",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:17:30.125279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:47:26Z"
+}
