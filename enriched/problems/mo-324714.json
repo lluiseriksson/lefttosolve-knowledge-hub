@@ -1,0 +1,37 @@
+{
+  "id": "mo-324714",
+  "title": "Does singularity confinement imply a fixed pattern of irreducible factors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/324714",
+  "module": "OMAStatements.S_mo_324714",
+  "file": "statements/mo-324714.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a rational map\n$f \\colon (x_1,\\ldots,x_n) \\mapsto (P_1(x_1,\\ldots,x_n),\\ldots,P_n(x_1,\\ldots,x_n))$, where the $P_i$ are rational functions. Via iteration this map defines a discrete dynamical system on $\\mathbb{k}^n$, where $\\mathbb{k}$ is some algebraically closed field (take $\\mathbb{k}=\\mathbb{C}$ if you want). This system is said to have singularity confinement if all singularities of the system are \"confined\" in the sense that if there is $\\mathbf{x}\\in\\mathbb{k}^n$ for which $f(\\mathbf{x})$ is not defined (because of division-by-zero issues), then there is always some $k\\geq 0$ for which $f^k(\\mathbf{x})$ is defined.\n\nIn fact, for simplicity, in this question we can just consider ``one-dimensional'' dynamics $x_{n+1}=P(x_1,\\ldots,x_n)$ for a rational function $P$. So singularity confinement here means that $x_{n+1}$ might not be defined for a certain choice of $x_1,\\ldots,x_n\\in\\mathbb{k}^n$, but then there must be some $k\\geq 1$ so that $x_{n+k}$ is defined.\n\nOne reason that singularity confinement might hold is because of Laurentification, as explained for instance in Section 4 of https://arxiv.org/abs/1709.00578. This means that there is a sequence of …",
+  "lean": "theorem main :\n  (orbit 1).denom.eval 1 = 0 ∧\n  (∀ (z : ℂ) (n : ℕ), (orbit n).denom.eval z = 0 → (orbit (n + 1)).denom.eval z ≠ 0) ∧\n  ¬ HasLaurentification orbit",
+  "solution": {
+    "problem_id": "mo-324714",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216003",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:10.361046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:44Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-107354",
+  "title": "Theory of (definable) ideals on a multi-dimensional countable set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/107354",
+  "module": "OMAStatements.S_mo_107354",
+  "file": "statements/mo-107354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm wondering if there are any results about definable ideals/filters on $\\omega\\times\\omega$, $\\omega\\times\\omega\\times\\omega$, etc.\n\nTo give a sense of the kind of results I might be looking for: one shining example of a result on definable ideals on a countable set is the following theorem due to Talagrand: (note that definable ideals must have the Baire property and hence b/c of 0-1 laws must be meager)\n\nTheorem. Suppose $\\mathcal{I}$ is an ideal on $\\omega$ which is meager when viewed as a subset of $2^\\omega$. There is a partition $\\omega=\\bigcup_{n<\\omega}I_n$ into intervals so that any set containing infinitely many intervals does not belong to $\\mathcal{I}$.\n\nA natural two-dimensional analogue of this theorem would say that given a definable ideal $\\mathcal{I}$ on $\\omega\\times\\omega$ there is a pair of interval partitions $\\omega=\\bigcup_{n<\\omega}I_n$ and $\\omega=\\bigcup_{n<\\omega}J_n$ such that whenever $A\\subseteq\\omega\\times\\omega$ and ($\\exists^\\infty m)(\\exists^\\infty n) I_m\\times J_n\\subseteq A$ then $A$ does not belong to $\\mathcal{I}$. This two-dimensional analogue does not hold generally for definable ideals but it seems conceivable there are some fairly …",
+  "lean": "theorem main : ∀ (I : Order.Ideal (Set ℕ)) (J : ℕ → Order.Ideal (Set ℕ)),\n    IsMeagreIdeal I → (∀ x, IsMeagreIdeal (J x)) →\n    ∃ p q : ℕ → ℕ, p 0 = 0 ∧ q 0 = 0 ∧ StrictMono p ∧ StrictMono q ∧\n      ∀ A : Set (ℕ × ℕ),\n        (∀ M : ℕ, ∃ m ≥ M, ∀ N : ℕ, ∃ n ≥ N, block p m ×ˢ block q n ⊆ A) →\n        largeRows J A ∉ I",
+  "solution": {
+    "problem_id": "mo-107354",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208345",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:18.713388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:11Z"
+}

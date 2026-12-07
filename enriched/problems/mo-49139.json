@@ -1,0 +1,37 @@
+{
+  "id": "mo-49139",
+  "title": "Monotonic properties of harmonic functions on graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/49139",
+  "module": "OMAStatements.S_mo_49139",
+  "file": "statements/mo-49139.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-49139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question concerning monotonic properties of \"generalized harmonic functions\" on graphs. I am a physicist and I didn't take any separate courses in neither graph theory nor discrete harmonic functions. Therefore, I apologize for the terminology that I use - it might be not consistent with the standard one used in those fields.\n\nTerminology:\n\nConsider a finite, connected graph $G=(V,E)$. For each edge $(i,j)\\in E$ there is a \"weight\" $p_{ij}>0$. In each point $i\\in V $ weights satisfy a normalization condition: $\\sum_{j:(i,j)\\in E} p_{ij}=1$ (note that in general $p_{ij}\\neq p_{ji}$). Separate certain set of points $V_1\\subset V$ . I shall call $V_1$ the boundary of graph $G$. Now, a function $f\\colon V\\rightarrow\\mathbb{R}$ is harmonic on $G$ (with the boundary $V_1$) if $\\ \\forall{i\\in V\\setminus V_1}\\ \\ f(i)=\\sum_{j:(i,j)\\in E} p_{ij}f(j)$ and it satisfies certain boundary conditions on $V_1$.\n\nQuestion:\n\nConsider a source - sink problem. That is: $V_1=V_1^+ \\cup V_1^-$ ($V_1^+\\cap V_1^-=\\emptyset$). Let $f$ be a harmonic function such that $f|_{V_1^+}=1$ and $f|_{V_1^-}=0$. Assume that there are two points $i,j\\in V\\setminus V_1$ such that $(i,j)\\in E$ and …",
+  "lean": "theorem main :\n    ∀ (N : ℕ), 2 ≤ N → ∀ (p : ℤ × ℤ → ℤ × ℤ → ℝ),\n      (∀ i j, (G N).Adj i j → 0 < p i j) →\n      (∀ i ∈ Tri N, ∑ᶠ j ∈ (G N).neighborSet i, p i j = 1) →\n      ∀ f : ℤ × ℤ → ℝ,\n        f (0, 0) = 1 →\n        (∀ v ∈ Tri N, v.1 + v.2 = (N : ℤ) - 1 → f v = 0) →\n        (∀ i, Interior N i → f i = ∑ᶠ j ∈ (G N).neighborSet i, p i j * f j) →\n        ∀ i j, Interior N i → Interior N j → (G N).Adj i j →\n          (G N).dist i (0, 0) < (G N).dist j (0, 0) → f j < f i",
+  "solution": {
+    "problem_id": "mo-49139",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97087",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:47:04.535218+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:20Z"
+}

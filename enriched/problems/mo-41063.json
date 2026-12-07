@@ -1,0 +1,36 @@
+{
+  "id": "mo-41063",
+  "title": "Quantifying that near a point on a smooth hypersurface, it looks like a tangent hyperplane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/41063",
+  "module": "OMAStatements.S_mo_41063",
+  "file": "statements/mo-41063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-41063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $C$ is a smoothly bounded convex body (*) in $\\mathbb{R}^d$, and $p$ is a point on the boundary of $C$. Let $r>0$ and let $B(r)$ denote the ball of radius $r$ centered at $p$.\n\n Is it true that $\\mbox{vol }(B(r) \\cap\n> C) / \\mbox{vol }(B(r)) \\to 1/2$ as $r\n> \\to 0$?\n\nThis seems obvious, but I can't seem to state a good reason why it's true. Does it follow from some well-known theorem?\n\nI would guess that we don't need convexity, and that something similar holds for smoothly embedded hypersurfaces in Euclidean space, and maybe one can relax \"smooth\" to class $C^2$?\n\n(*) My understanding is that \"smoothly bounded convex body\" means a compact, convex set, with nonempty interior, with a unique supporting hyperplane at each point. I am not sure how close this is to a convex image of a smooth embedding of a $d$-dimensional ball, but again, I expect that the statement probably holds in either case.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (C : Set (EuclideanSpace ℝ (Fin d))),\n      IsCompact C → Convex ℝ C → (interior C).Nonempty →\n      (∀ q ∈ frontier C, ∃! H, IsSupportingHyperplaneAt C q H) →\n      ∀ p ∈ frontier C,\n        Tendsto (fun r : ℝ => (volume (ball p r ∩ C)).toReal / (volume (ball p r)).toReal)\n          (𝓝[>] 0) (𝓝 (1 / 2))",
+  "solution": {
+    "problem_id": "mo-41063",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220726",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:39:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:07Z"
+}

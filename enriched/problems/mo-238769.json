@@ -1,0 +1,36 @@
+{
+  "id": "mo-238769",
+  "title": "Restriction of a global moduli functor that admits a coarse moduli space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238769",
+  "module": "OMAStatements.S_mo_238769",
+  "file": "statements/mo-238769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F:(Sch/k)^{o}\\to Sets$ be a functor, where $Sch/k$ is the category of schemes over a field $k$. Suppose that $F$ admits a coarse moduli space, let it be $M$. Consider a $k$-point $x\\in M$ (which corresponds to an element $\\alpha\\in F(Spec(k))$ ). Define the \"restriction\" functor $F_x$ from the category $Art(k)$ of local artin $k$-algebras with residue field $k$ to $Sets$ :\n$$A\\mapsto \\{ \\beta\\in F(Spec(A)): \\beta|_{Spec(k)}=\\alpha \\} $$\nDoes $F$ admit a hull? If it does admit a hull $R$, is it true that the dimension of $R$ is equal to the dimension of the completed local ring $\\hat{\\mathcal O}_{M,x}$? I am asking this because I would like to bound the dimension of the coarse moduli space as in the case of a fine moduli space, where this construction works and gives the desired answers.",
+  "lean": "theorem main :\n    (∃ (k : Type) (_ : Field k) (F : (SchemeOver k)ᵒᵖ ⥤ Type) (M : SchemeOver k)\n        (π : F ⟶ CategoryTheory.yoneda.obj M) (x : overSpec k k ⟶ M)\n        (α : F.obj (op (overSpec k k))),\n        IsCoarseModuliSpace k F M π ∧\n        π.app (op (overSpec k k)) α = x ∧\n        ¬ ∃ (R : Type) (_ : CommRing R) (_ : Algebra k R) (_ : IsLocalRing R)\n            (_ : IsNoetherianRing R) (_ : IsAdicComplete (IsLocalRing.maximalIdeal R) R)\n            (hR : HasResidueField k R), IsHull k F α R hR) ∧\n    (∃ (k : Type) (_ : Field k) (F : (SchemeOver k)ᵒᵖ ⥤ Type) (M : SchemeOver k)\n        (π : F ⟶ CategoryTheory.yoneda.obj M) (x : overSpec k k ⟶ M)\n        (α : F.obj (op (overSpec k k)))\n        (R : Type) (_ : CommRing R) (_ : Algebra k R) (_ : IsLocalRing R)\n        (_ : IsNoetherianRing R) (_ : IsAdicComplete (IsLocalRing.maximalIdeal R) R)\n        (hR : HasResidueField k R),\n        IsCoarseModuliSpace k F M π ∧\n        π.app (op (overSpec k k)) α = x ∧\n        IsHull k F α R hR ∧\n        ringKrullDim R ≠ ringKrullDim (completedStalk M x))",
+  "solution": {
+    "problem_id": "mo-238769",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219406",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:11:30.572154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-292725",
+  "title": "Lifting irreducibility of polynomials over an integral domain to the quotient field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292725",
+  "module": "OMAStatements.S_mo_292725",
+  "file": "statements/mo-292725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $R$ is an integral domain with quotient field $K$ and $f \\in R[x]$ is an irreducible polynomial.\n\nUnder what conditions on $R$ and $f$ can we conclude that $f$ is irreducible in $K[x]$?\n\nIt is well-known that if $R$ is factorial, then this holds for any polynomial. It is perhaps a bit less well-known that factorial can be weakened to GCD domain.\n\nObviously, if $R$ is integrally closed, then this will hold for any monic polynomial.\n\nAre there any other results of the same type?",
+  "lean": "theorem main : ∀ (R K : Type) [CommRing R] [IsDomain R] [IsIntegrallyClosed R]\n    [Field K] [Algebra R K] [IsFractionRing R K] (f : R[X]) (a : R),\n    Irreducible f → IsUnit (f.eval a) → Irreducible (f.map (algebraMap R K))",
+  "solution": {
+    "problem_id": "mo-292725",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211879",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T20:34:14.853148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:21Z"
+}

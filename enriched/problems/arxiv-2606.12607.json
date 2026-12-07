@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.12607",
+  "title": "Compatibility of Higher-Order Slow-Manifold Reduction and Continuum Limits in Adaptive Networks",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.12607",
+  "module": "OMAStatements.S_arxiv_2606_12607",
+  "file": "statements/arxiv-2606.12607.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.12607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether this higher-order structure survives the dense-graph continuum limit, and whether it matters if one first reduces and then passes to the continuum, or first passes to the continuum and then reduces.\n\nAdaptive networks couple the evolution of node states to the evolution of the interactions between them. In fast-adapting phase oscillator networks, a slow-manifold reduction of a pairwise microscopic model can generate effective higher-order terms in the phase dynamics. We ask whether this higher-order structure survives the dense-graph continuum limit, and whether it matters if one first reduces and then passes to the continuum, or first passes to the continuum and then reduces. We prove well-posedness and discrete-to-continuum convergence for the unreduced and first-order reduced models, and we construct the continuum slow manifold directly in a Banach-space setting. Along admissible equal-cell step approximations, the two routes give the same first-order continuum vector field, including the same pairwise correction and triplet operator, up to controlled $O(\\varepsilon^2)$ remainders. A continuum mixed-derivative criterion then shows that, for suitable coupling functions, the resulting triplet operator is genuinely nonpairwise in the smooth bounded-kernel class. Thus the higher-order term is not a finite-network …",
+  "lean": "theorem main :\n    ∀ (P : Coupling), P.Regular → ∀ (ω x : Phase) (ωN xN : ℕ → Phase),\n    (∀ n, StepPhase n (ωN n)) → (∀ n, StepPhase n (xN n)) →\n    Tendsto ωN atTop (𝓝 ω) → Tendsto xN atTop (𝓝 x) →\n    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ k : ℕ, 1 ≤ k → ∃ C : ℝ, 0 < C ∧\n      ∀ ε ∈ Ioc (0 : ℝ) ε₀, ∀ (θ : ℝ → Phase) (a : ℝ → Weights)\n        (θN : ℕ → ℝ → Phase) (aN : ℕ → ℝ → Weights),\n        IsReducedPath P ε ω x θ a →\n        (∀ n, IsFiniteReducedPath P n ε (ωN n) (xN n) (θN n) (aN n)) →\n        ∃ v : Phase, Tendsto (fun n => velocity P (ωN n) (xN n) (aN n 0)) atTop (𝓝 v) ∧\n          ‖v - velocity P ω x (a 0)‖ ≤ C * ε ^ (k + 1)",
+  "solution": {
+    "problem_id": "arxiv-2606.12607",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211936",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T20:38:10.139207+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:28Z"
+}

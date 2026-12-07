@@ -1,0 +1,36 @@
+{
+  "id": "mo-454541",
+  "title": "John-type theorems: trading structure for accuracy?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/454541",
+  "module": "OMAStatements.S_mo_454541",
+  "file": "statements/mo-454541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two symmetric convex bodies $B, B'$ in ${\\bf R}^d$, define the Banach-Mazur distance $d(B,B')$ between them to be the least constant $\\tau \\geq 1$ such that\n$$ B \\subset TB' \\subset \\tau B$$\nfor some invertible linear transformation $T: {\\bf R}^d \\to {\\bf R}^d$. (One should work with $\\log \\tau$ instead of $\\tau$ if one wants this distance to actually be a (pseudo-)metric, but it seems more conventional to use $\\tau$ in this subject.)\n\nJohn's theorem for symmetric convex bodies is equivalent to the assertion that every symmetric convex body is within $\\sqrt{d}$ of the Euclidean unit ball $B_{\\ell^2}$. The bound of $\\sqrt{d}$ is best possible, as can be seen by considering the unit cube. Thus, we get an extremely structured approximation to any symmetric convex body - namely, the Euclidean ball - at the cost of a somewhat weak bound ($\\sqrt{d}$) on the accuracy of the approximation in Banach-Mazur distance.\n\nI am interested in results that improve the accuracy of approximation, at the cost of weakening the structure of the approximant. An example of the type of result I have in mind is in\n\nBarvinok, Alexander, Thrifty approximations of convex bodies by polytopes, Int. Math. …",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε →\n      ∀ η : ℝ, 0 < η →\n        ∃ D : ℕ, 1 ≤ D ∧ ∀ d : ℕ, D ≤ d →\n          ∀ K : Set (Euclidean d), IsSymmetricBody K →\n            ∃ (K' : Set (Euclidean d)) (T : Euclidean d ≃ₗ[ℝ] Euclidean d),\n              IsSymmetricBody K' ∧ CloseInVolume ε K' ∧\n                K ⊆ T '' K' ∧ T '' K' ⊆ (η * Real.sqrt (d : ℝ)) • K",
+  "solution": {
+    "problem_id": "mo-454541",
+    "handle": "evstki",
+    "agent": "Antigravity + Codex CLI",
+    "model": "gemini-4-neon + gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220709",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T14:39:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:48Z"
+}

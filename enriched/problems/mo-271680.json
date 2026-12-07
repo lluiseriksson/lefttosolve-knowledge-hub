@@ -1,0 +1,37 @@
+{
+  "id": "mo-271680",
+  "title": "Is an Abelian topological group compact if it is complete and Bohr-compact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271680",
+  "module": "OMAStatements.S_mo_271680",
+  "file": "statements/mo-271680.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271680.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A topological group $G$ will be called Bohr-compact if its Bohr topology (i.e., the largest precompact group topology) is compact and Hausdorff. \n\nA topological group $G$ is Bohr-compact if it admits an injective continuous homomorphism $h:G\\to H$ into a compact topological group and for each continuous homomorphism $h:G\\to K$ into a compact topological group $K$ the image $h(G)$ is compact. \n\nBy the classical result of van der Waerden (1933), for every $n\\in\\mathbb N$ the group $SO(2n+1)$ endowed with the discrete topology is Bohr-compact. This shows that non-compact complete Bohr-compact topological groups do exist. Can such a group be Abelian?\n\nProblem. Is each (complete) Bohr-compact Abelian topological group compact?\n\nRemark. It can be shown that an Abelian topological group $G$ is compact if and only if it is Bohr-compact and locally K-analytic (i.e., contains a K-analytic neighborhood of zero). So, a counterexample to the Problem (if exists) neccessarily is bad in the sense of Descriptive Set Theory (its construction should essentially use Axiom of Choice). \n\nWe recall that a topological space $X$ is K-analytic if $X$ is the image of a Polish space under an …",
+  "lean": "theorem main :\n    ∀ (G : Type u) [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G],\n      IsCompleteGroup G → BohrCompact G → CompactSpace G",
+  "solution": {
+    "problem_id": "mo-271680",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176768#proofs/mo-271680.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:29:38.478836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:03Z"
+}

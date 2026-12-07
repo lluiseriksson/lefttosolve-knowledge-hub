@@ -1,0 +1,36 @@
+{
+  "id": "mo-304388",
+  "title": "Higher degree of Hilbert's irreducibility theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304388",
+  "module": "OMAStatements.S_mo_304388",
+  "file": "statements/mo-304388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A basic form of Hilbert's irreducibility theorem can be formulated as follows:\n\nLet $f(t,x)\\in\\mathbb{Q}[t,x]\\setminus\\mathbb{Q}[t]$ be an irreducible polynomial. There exist infinitely many linear polynomials $p(t)\\in\\mathbb{Q}[t]$, $p(t)=t-t_0$ such that $(p(t),f(t,x))$ is a maximal ideal of $\\mathbb{Q}[t,x]$.\n\nMy question is: can we drop the \"linear\" assumption above and have polynomials $p(t)$ of arbitrarily high degree? More precisely, is the following true:\n\n Let $f(t,x)\\in\\mathbb{Q}[t,x]\\setminus\\mathbb{Q}[t]$ be an irreducible polynomial. Let $n$ be a positive integer. There exists a polynomial $p(t)\\in\\mathbb{Q}[t]$ such that $\\deg p(t)>n$ and $(p(t),f(t,x))$ is a maximal ideal of $\\mathbb{Q}[t,x]$.\n\nOf course $p(t)$ must be irreducible itself, but that's far from enough.",
+  "lean": "theorem main : ∀ f : Polynomial (Polynomial ℚ), Irreducible f → 0 < f.natDegree →\n    ∀ n : ℕ, ∃ p : Polynomial ℚ, n < p.natDegree ∧\n      (Ideal.span {Polynomial.C p, f}).IsMaximal",
+  "solution": {
+    "problem_id": "mo-304388",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43366#proofs/mo-304388.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T14:36:02.788399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:00Z"
+}

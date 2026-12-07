@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a230073",
+  "title": "A230073: Coefficients of the minimal polynomials of the algebraic numbers sqLhat(2*l) from A230072, l >= 1, related to the square of all le",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A230073",
+  "module": "OMAStatements.S_oeis_a230073",
+  "file": "statements/oeis-a230073.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a230073.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Mustonen's polynomials from his eq. (6) for the even n case coincide with PsqL(l, x) precisely for l = 2^k, k>=1, and for l = 1 (k=0) one has to take the negative. In all other cases the degrees do not fit (Mustonen's polynomials become reducible over the integers). His conjecture for the coefficients can then be rewritten as a conjecture for the present polynomials psqLhat(2^k, x), k >= 0 (see the formula section). · S. Mustonen also conjectured about the other zeros of his polynomials. · Mustonen's conjecture (adapted, see a comment above) is: a(2^k,m) = ((-1)^m)*binomial(2*2^k,2*m), k >= 1, and for k=0 a(1,0) = -1 and a(1,1) = 1 is trivial.",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k →\n    minpoly ℚ (sqLhat (2 * 2 ^ k)) =\n      ∑ m ∈ Finset.range (2 ^ k + 1),\n        C ((-1 : ℚ) ^ m * ((2 * 2 ^ k).choose (2 * m) : ℚ)) * X ^ m",
+  "solution": {
+    "problem_id": "oeis-a230073",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97247",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T20:57:17.314764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:06Z"
+}

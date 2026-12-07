@@ -1,0 +1,37 @@
+{
+  "id": "mo-423475",
+  "title": "A modified version of the converse to the Sard's Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/423475",
+  "module": "OMAStatements.S_mo_423475",
+  "file": "statements/mo-423475.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When I learned Sard's Theorem in differential topology by myself, I was thinking whether it would be possible to prove a converse version of the theorem. That is to say, can we somehow show that each (non-compact) manifold arises as the set of regular points of some smooth map? However, this claim seems too strong to be true, so I have made the claim become less restrictive by only requiring the differentials $df_{x}$ to be nonzero for each $x$, which yields the following claim:\n\nConsider an arbitrary manifold $X$ with dimension $\\dim X \\geq 1$, then there always exists some map $f:X \\rightarrow \\mathbb{R}^2$, such that the differential $df_{x}$ is nonzero for any $x \\in X$\n\nI come up the claim above (simplified version of the converse) by testing on several examples. However, I haven't managed to prove its correctness (though I believe it should be true...) any hints/ideas on this? Also, I would appreciate it if someone can tell me more about developing a converse to the Sard's theorem.\n\nA related question (which shows that some null set can't be expressed as a set of critical values of some map):\n\nhttps://math.stackexchange.com/questions/210036/on-the-converse-of-sards-theorem",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n → ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M],\n      ∃ f : M → EuclideanSpace ℝ (Fin 2), ContMDiff (𝓡 n) (𝓡 2) ∞ f ∧\n        ∀ x : M, mfderiv (𝓡 n) (𝓡 2) f x ≠ 0",
+  "solution": {
+    "problem_id": "mo-423475",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176768#proofs/mo-423475.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T14:29:43.137883+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:45:35Z"
+}
