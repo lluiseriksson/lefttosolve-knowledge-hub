@@ -1,0 +1,36 @@
+{
+  "id": "mo-478852",
+  "title": "Is this family of varieties \"well known\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478852",
+  "module": "OMAStatements.S_mo_478852",
+  "file": "statements/mo-478852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my research, one can find as a special case the following family of varieties. Fix integers $0<k<n$ and let $G=Gr(k,n)$ be the Grassmannian of $k$-planes in an $n$-dimensional vector space $V$ (the base field doesn't really matter, but for me it is $\\mathbb C$). Fix a basis for $V$ and consider the matrices $\\theta_i=\\mathrm{diag}(1,\\dots,1,0,\\dots,0)$ of rank $i$ (equivalently, we fix a flag and consider the projection maps onto the flag). Then let $\\Phi(k,n)$ be the set of $(P_1,\\dots,P_n)\\in G^n$ such that $\\theta_1\\cdot P_1 \\subseteq \\theta_2\\cdot P_2 \\subseteq \\cdots \\subseteq \\theta_n\\cdot P_n =P_n$.\n\nFor $k=1$ and $n=2$, this gives a wedge sum of two projective lines.\n\nClearly this is related to flag varieties. It seems like it might be a Springer fiber; for instance, the fiber of the matrix $ \\begin{bmatrix}\n0 & 0 & 1 \\\\\n0 & 0 & 0 \\\\\n0 & 0 & 0 \\\\\n\\end{bmatrix} $ in $SL_3$ is also a wedge sum of two projective lines. But I wonder if this is also a more antiquated family of varieties known to combinatorial geometers?",
+  "lean": "theorem main : ¬ ∃ U F : Set (ℂ × ℂ), IsOpen U ∧ IsClosed F ∧ slice = U ∩ F",
+  "solution": {
+    "problem_id": "mo-478852",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-478852.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:59.655407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:40Z"
+}

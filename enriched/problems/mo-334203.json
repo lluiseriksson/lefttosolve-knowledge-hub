@@ -1,0 +1,36 @@
+{
+  "id": "mo-334203",
+  "title": "What can be said about percolation clusters after deleting a positive fraction of edges in general?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334203",
+  "module": "OMAStatements.S_mo_334203",
+  "file": "statements/mo-334203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Start with a bond-percolation process just above criticality, say $p=1/2+\\varepsilon$ on the graph $\\mathbb Z^2$ with $\\varepsilon>0$.\n\n• Sample $D\\in\\{0,1\\}^E$ from an independent product measure with $\\mathbb P(D_e=1)=\\delta>0 \\;\\forall e\\in E$.\n\n• Remove all edges $e$ with $D_e=1$ from the percolation process.\n\nClearly one ends up with another percolation process with parameter $p'=(1/2+\\varepsilon)(1-\\delta)<1/2$, i.e. below criticality (for $\\varepsilon$ sufficiently small). In particular the resulting process has no infinite connected components almost surely.\n\nNow what happens if the process $D$ of edges to be removed is not a product measure (but still essentially translation invariant and such that a positive fraction of edges are deleted)? Can we still choose $\\varepsilon$ sufficiently small so that there won't be any infinite connected components after deleting these edges from our original percolation process?\n\n(Partial answer) In case the law of $D$ stochastically dominates some (non-degenerate) Bernoulli product measure, the same reasoning as before applies.\n\n(The problematic case) What if the law of $D$ is strongly \"repellant\"? An extreme example would be a law of …",
+  "lean": "theorem main :\n    ∀ μ : Measure Configuration, IsProbabilityMeasure μ → IsErgodicLaw μ →\n      (∃ vertical : Bool, 0 < μ {d | d (0, vertical) = true}) →\n      ∃ ε : ℝ, 0 < ε ∧\n        ∀ p : Set.Icc (0 : ℝ) 1, 1 / 2 < (p : ℝ) → (p : ℝ) < 1 / 2 + ε →\n          ∀ᵐ ω ∂(μ.prod (bondLaw p)), ∀ v : Vertex,\n            {w | Relation.ReflTransGen (survives ω.1 ω.2) v w}.Finite",
+  "solution": {
+    "problem_id": "mo-334203",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219021",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:24:39.354274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:36Z"
+}

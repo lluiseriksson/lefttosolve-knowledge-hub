@@ -1,0 +1,36 @@
+{
+  "id": "mo-254595",
+  "title": "Extending a Baire-to-Baire-Kernel to a Borel-to-Borel Kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254595",
+  "module": "OMAStatements.S_mo_254595",
+  "file": "statements/mo-254595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that a finite measure on the Baire $\\sigma$-algebra of a, say, compact Hausdorff space can be extended to a unique regular measure defined on the Borel $\\sigma$-algebra. The Baire $\\sigma$-algebra is the smallest $\\sigma$-algebra that makes every real continuous function measurable, and the Borel $\\sigma$-algebra is the smallest $\\sigma$-algebra containing all open sets. I would like to know if one can generalize this to kernels.\n\n Let $X$ and $Y$ be compact Hausdorff spaces, $Ba_X$ and $Ba_Y$ the\n Baire $\\sigma$-algebras on $X$ and $Y$ respectively. Let $B_X$ and\n $B_Y$ be the corresponding Borel $\\sigma$-algebras. \n\n Let $\\kappa:X\\times Ba_Y\\to\\mathbb{R}$ a kernel, so that\n $\\kappa(x,\\cdot)$ is a Baire measure for each $x\\in X$ and\n $\\kappa(\\cdot,E)$ a Baire-measurable function for each Baire set $E\\in Ba_Y$.\n\n Let $\\kappa^*:X\\times B_Y\\to\\mathbb{R}$ be defined by letting\n $\\kappa^*(x,\\cdot)$ be the unique extension of $\\kappa(x,\\cdot)$ to a\n regular Borel measure for each $x\\in X$. \n\n Is $\\kappa^*(\\cdot,F)$ a\n Borel-measurable function for each Borel set $F\\in B_Y$?\n\nThe problem came up in understanding some constructions in statistical decision theory. If it …",
+  "lean": "theorem main :\n    ∀ (X Y : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X]\n      [TopologicalSpace Y] [CompactSpace Y] [T2Space Y] [MeasurableSpace Y] [BorelSpace Y]\n      (κ : @ProbabilityTheory.Kernel X Y (baireSigma X) (baireSigma Y)) (ν : X → Measure Y),\n      (∀ x, IsFiniteMeasure (κ x)) →\n      (∀ x, (ν x).Regular) →\n      (∀ x (E : Set Y), @MeasurableSet Y (baireSigma Y) E → ν x E = κ x E) →\n      ∀ F : Set Y, MeasurableSet F →\n        @Measurable X ℝ (borel X) (borel ℝ) (fun x => (ν x F).toReal)",
+  "solution": {
+    "problem_id": "mo-254595",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219087",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:29:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:39:11Z"
+}

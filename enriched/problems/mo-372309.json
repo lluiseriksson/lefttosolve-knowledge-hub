@@ -1,0 +1,37 @@
+{
+  "id": "mo-372309",
+  "title": "Asymptotic behaviour of an integral. How should I proceed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372309",
+  "module": "OMAStatements.S_mo_372309",
+  "file": "statements/mo-372309.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the following SDE: $$dY_t=b(Y_t)dt+\\sigma(Y_t)dW_t\\tag{1}$$ with $b, \\sigma: (l, r)\\to\\mathbb{R}$, $−\\infty \\leq l < r \\leq \\infty$ bounded functions on compact intervals of $(l, r)$. \n In particular, $$b(Y_t)=(u-(u+i)Y_t)$$ $$\\sigma(Y_t)=o\\sqrt{(Y_t)(1-Y_t)}$$ with $u$, $i$ and $o$ arbitrary parameters.\n Hence, focus will be on the following SDE: $$dY_t=(u-(u+i)Y_t)dt+o\\sqrt{(Y_t)(1-Y_t)}dW_t\\tag{2}$$ I must check whether the process $\\{X_t\\}$ remains within the interval $(l,r)$ or not for each $0\\leq t\\leq T$.\n\nTo this, I use the Feller test for explosions. Such a test requires that the following two integrals must be defined and computed: $$p(x)=\\int_c^x \\exp\\bigg\\{-2\\int_c^{\\xi}\\frac{b(\\zeta)}{\\sigma^2(\\zeta)}d\\zeta\\bigg\\}d\\xi\\tag{3}$$ $$v(x)=\\int_c^x\\frac{2(p(x)-p(y))}{p\\hspace{0.1cm}'(y)\\sigma^2(y)}dy\\tag{4}$$ with $c\\in(l,r)$.\n According to Feller test, probability that the process at least touches the bounds of interval $I$ equals $1$ or is less than $1$ according to whether $v(l+)=v(r-)=\\infty$ or not. Let us fix $(l,r)=(0,1)$ and $c=\\frac{1}{2}$.\n\nI would like to study the asymptotic behaviour of the integral $(4)$ with $c=\\frac{1}{2}$ at bounds $l=0$ and …",
+  "lean": "theorem main : ∀ u i o : ℝ, o ≠ 0 → let a := 2*u/o^2; let b := 2*i/o^2;\n    (endpoint a b o = ⊤ ↔ 1 ≤ a) ∧ (endpoint b a o = ⊤ ↔ 1 ≤ b)",
+  "solution": {
+    "problem_id": "mo-372309",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-372309.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:37.050293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:55Z"
+}

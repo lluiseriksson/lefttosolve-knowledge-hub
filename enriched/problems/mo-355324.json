@@ -1,0 +1,36 @@
+{
+  "id": "mo-355324",
+  "title": "On the subcategory of product-preserving functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355324",
+  "module": "OMAStatements.S_mo_355324",
+  "file": "statements/mo-355324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A well-known theorem of Freyd and Kelly says that the subcategory of functors $F : A \\to Set$ that commute with a prescribed class of limits is reflective inside the whole $[A,Set]$.\n\nThe proof of this statement relies on an application of the small object argument: for a functor $F : A \\to Set$ the following conditions are equivalente: \n\n• $F$ preserves binary products;\n\n• $F \\in \\{g\\}^\\perp$, where $g : A(X,\\_\\ )\\sqcup A(Y,\\_\\ ) \\to A(X\\times Y; \\_\\ )$ is (induced by) the image under Yoneda of the terminal cone $X \\leftarrow X \\times Y \\to Y$.\n\nOf course, the same equivalent conditions apply to more general shapes of diagrams! $F$ preserves all limits of diagrams of shape $\\Gamma \\subset \\sf Cat$ if and only if $F$ is right orthogonal to the set $\\{\\text{colim } A(\\gamma,\\_\\ ) \\to A(\\lim\\gamma, \\_\\ ) \\mid \\gamma \\in\\Gamma\\}$.\n\nNow, the SOA entails that there is a chain of endofunctors $R_\\alpha : [A,Set] \\to [A,Set]$ that \"eventually\" fall into $[A,Set]_\\times$, or $[A,Set]_\\Gamma$: this means that a sufficiently large transfinite composition $R^\\kappa : [A,Set]\\to [A,Set]_\\times$ fall into product-preserving, or $\\Gamma$-continuous, functors.\n\nI have no problem with this …",
+  "lean": "theorem main : ∀ F : A ⥤ Type u, ∃ (R : A ⥤ Type u) (η : F ⟶ R) (i : ∀ X, R.obj X ≃ Q F X), (∀ X x, i X (η.app X x) = Quot.mk _ (.gen x)) ∧ ProductModel R ∧ ∀ (G : A ⥤ Type u), ProductModel G → ∀ e : F ⟶ G, ∃! d : R ⟶ G, η ≫ d = e",
+  "solution": {
+    "problem_id": "mo-355324",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-355324.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:30.755379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:39:00Z"
+}

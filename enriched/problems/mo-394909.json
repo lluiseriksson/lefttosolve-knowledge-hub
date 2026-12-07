@@ -1,0 +1,37 @@
+{
+  "id": "mo-394909",
+  "title": "Global sections of canonical line bundle on projective curve with everywhere vanishing derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394909",
+  "module": "OMAStatements.S_mo_394909",
+  "file": "statements/mo-394909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field of positive characteristic $p$, $C$ be a curve (projective, non-singular, connected) of genus $g\\geq 2$ over $k$ and $\\omega \\in H^0(C, \\Omega_C)$ be a regular differential on $C$ with associated canonical divisor $ Z = \\operatorname{div} \\omega = n_1 P_1+ \\cdots + n_l P_l$.\n\nI am wondering how many elements of $H^0(C, \\mathscr O_C(Z))$ have an everywhere vanishing derivative. To put it differently, if $k(C)$ denotes the function field of $C$, I would like know the dimension of $H^0(C, \\mathscr O_C(Z)) \\cap k(C)^p$. Clearly this vector space is at least one dimensional (containg $k$) and it coincides with $k$ if $n_i < p$ for all $i$. But I have no idea what happens in the case $n_i \\geq p$ for some $i$. It would already be helpful to have an example where the vector space contains a non-constant function.\n\nTo give some context: The dimension $d$ of the vector space $H^0(C, \\mathscr O_C(Z)) \\cap k(C)^p$ is related to the dimension of the tangent space of the stratum of the Hodge bundle at the point $(C,\\omega)$. Indeed, the dimension of said tangent space is $2g-2+l+d$.",
+  "lean": "theorem main : ∀ (k K P : Type) [Field k] [IsAlgClosed k] [Field K] [Algebra k K]\n    (p : ℕ) [Fact p.Prime] [CharP k p] [CharP K p]\n    (ord : P → Kˣ →* Multiplicative ℤ) (L : (P → ℤ) → Submodule k K),\n    (∀ D (u : Kˣ), (u : K) ∈ L D ↔ ∀ x, -(ord x u).toAdd ≤ D x) →\n    ∀ (Z : P →₀ ℕ) (V : Submodule k K),\n    (∀ f, f ∈ V ↔ f ∈ L (fun x => (Z x : ℤ)) ∧ ∃ t : K, t ^ p = f) →\n    Module.finrank k V = Module.finrank k (L (fun x => (Z x : ℤ) / p))",
+  "solution": {
+    "problem_id": "mo-394909",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-394909.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:40.784105+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:50Z"
+}

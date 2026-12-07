@@ -1,0 +1,36 @@
+{
+  "id": "mo-464794",
+  "title": "Large V-categories admitting the construction of V-presheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/464794",
+  "module": "OMAStatements.S_mo_464794",
+  "file": "statements/mo-464794.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464794.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By a result of Foltz, and Freyd and Street, a category $C$ is essentially small (i.e. equivalent to a small category) if and only if both $C$ and $[C^{\\text{op}}, \\mathrm{Set}]$ are locally small. I am interested in knowing to what extent this is true for enriched categories.\n\nQuestion. Is there an example of a non-thin symmetric closed monoidal category $\\mathscr V$ and a $\\mathscr V$-category $C$ satisfying the following two conditions?\n\n• The $\\mathscr V$-enriched presheaf category $[C^{\\text{op}}, \\mathscr V]$ exists.\n\n• $C$ is not Morita-equivalent to a small $\\mathscr V$-category (i.e. there does not exist a small $\\mathscr V$-category $C'$ such that $[C^{\\text{op}}, \\mathscr V] \\simeq [(C')^{\\text{op}}, \\mathscr V])$.\n\nBackground. Conceptually, the obstruction to such examples is the absence of arbitrary large limits in $\\mathscr V$ (needed to form $\\mathscr V$-enriched functor categories). Indeed, if $[C^{\\text{op}}, \\mathscr V]$ exists, then for every pair of $\\mathscr V$-functors $F, G : C^{\\text{op}} \\to \\mathscr V$, we have an end\n$$\\int_{c \\in C^{\\text{op}}} \\mathscr V(Fc, Gc)$$\nin $\\mathscr V$, which in general is a large limit. Since $\\mathscr V$ is itself a large …",
+  "lean": "theorem main : ∃ (A : Type 1) (C : Base A),\n    (∀ F G : Psh C, ∃ (E : Type) (_ : Finite E) (p : Prop) (ev : Wedge F G E),\n      (∀ (T : Type) (w : Wedge F G T), ∃! k : T → E, ∀ a t x, ev.val a (k t) x = w.val a t x) ∧\n      (∀ q : Prop, (q → p) ↔ ∀ a, q → F.flag a → G.flag a)) ∧\n    (∀ (B : Type) (D : Base B) (map : Psh D → Psh C), ∃ F : Psh C,\n      ∀ G : Psh D, ¬ (∀ a, (map G).flag a ↔ F.flag a))",
+  "solution": {
+    "problem_id": "mo-464794",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-464794.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:57.700578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:42Z"
+}

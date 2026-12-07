@@ -1,0 +1,37 @@
+{
+  "id": "mo-387086",
+  "title": "Buchberger's criterion for Gröbner bases in $k$-algebras with multiplicative basis and admissible order",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387086",
+  "module": "OMAStatements.S_mo_387086",
+  "file": "statements/mo-387086.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387086.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an associative $k$-algebra with multiplicative basis $\\mathcal B$ with an admissible order on $\\mathcal B$.\nLet $G \\subseteq R$ be a subset.\n\n• A multiplicative basis $\\mathcal B$ means that $\\mathcal B \\cup \\{0\\}$ is a semigroup and $R = \\operatorname{span}_k \\mathcal B$.\n\n• An admissible order is a well-order on $\\mathcal B$ that is compatible with the multiplication, excluding cases where the multiplication results in $0$.\nThis is a generalization of admissible orderings on the polynomial ring $k[X]$ or $k\\langle X \\rangle$ for a (finite) set $X$, and $\\mathcal B$ is then the monoid consisting of counts/powers(/what is the correct term?) of $X$ or of words in $X$, respectively (and multiplications never result in $0$).\n\n• All usual definitions for (two-sided) Gröbner bases transfer over, such as the leading term $\\operatorname{LT}$, the leading coefficient $\\operatorname{LC}$, the definition of a Gröbner basis itself and S-polynomials.\n\nWhat I want to do is generalize Buchberger's criterion (see below) to the above setup.\n\nLet me briefly give you the prerequisites for Buchberger's criterion (see also [1] and [2]).\n\nWe say $o_{g,h}(u,w;u',w')$ is an obstruction of $G$ …",
+  "lean": "theorem main :\n  (∀ u w, OK u → OK w → u ++ x = x ++ w → ¬ divides x u → ¬ divides x w → ctx u [] - ctx [] w = 0) ∧\n  (∀ u w, OK u → OK w → u ++ x ++ w = x → ctx u w - ctx [] [] = 0) ∧\n  ∃ p ∈ ideal, ∃ s, leading p s ∧ ¬ divides x s",
+  "solution": {
+    "problem_id": "mo-387086",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-387086.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:39.252975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:52Z"
+}

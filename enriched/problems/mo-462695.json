@@ -1,0 +1,36 @@
+{
+  "id": "mo-462695",
+  "title": "How are distributions and divergent series summations related?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462695",
+  "module": "OMAStatements.S_mo_462695",
+  "file": "statements/mo-462695.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462695.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When we do Fourier analysis, we don't always get convergent series. A classic example comes from considering the Sawtooth function. It has Fourier Coefficients\n$$s(x) = \\frac{1}{2} + \\sum_{n \\neq 0} \\frac{1}{2 \\pi i n} e^{-2 \\pi i n x}$$\nThen\n$$s'(x) = 1 - \\sum_{n \\in \\mathbb{Z}} e^{-2 \\pi i n x}$$\nWhich of course doesn't converge. However, if we tack on a smooth cutoff function, then $s'(x) = 1$ at all the non-integers, exactly as we would expect. Indeed, this continues onward, since\n$$s''(x) = \\sum_{n \\in \\mathbb{Z}} 2 \\pi i n e^{-2 \\pi i n x}$$\nWhich we expect to be zero, and is indeed zero with the added smooth cutoff function.\n\nLet's take a slightly more interesting example. Take the Fourier coefficients\n$$2i \\sum_{n=0}^\\infty e^{-2 i (n+1) x} $$\nTacking on a smooth cutoff function allows us to recover that this function is $\\cot(x)$.\n\nA second method we can apply is complex integration. Take the contour from $-1/2 - i \\infty$ up to $-1/2 + i \\infty$ of the series, and we get back $\\cot(x)$. More precisely, we have that\n$$\\cot(x) = \\frac{1}{\\pi} \\int_{-1/2 - i \\infty}^{-1/2 + i \\infty} \\frac{e^{-2 i (n+1) x}}{e^{-2 \\pi i n }-1} dn $$\nThis method also makes it clear that this …",
+  "lean": "theorem main : ∀ a : ℤ → ℂ,\n    (∃ (C : ℝ) (k : ℕ), 0 ≤ C ∧ ∀ n, ‖a n‖ ≤ C * weight k n) ↔\n    (∃ (C : ℝ) (k : ℕ), 0 ≤ C ∧ ∀ b : ℤ → ℂ, Rapid b →\n      Summable (fun n => a n * b n) ∧\n      ‖∑' n, a n * b n‖ ≤ C * ∑' n, weight k n * ‖b n‖ ∧\n      ∀ χ : ℕ → ℤ → ℂ, (∃ M : ℝ, ∀ j n, ‖χ j n‖ ≤ M) →\n        (∀ n, Tendsto (fun j => χ j n) atTop (𝓝 1)) →\n        Tendsto (fun j => ∑' n, χ j n * (a n * b n)) atTop (𝓝 (∑' n, a n * b n)))",
+  "solution": {
+    "problem_id": "mo-462695",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-462695.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:54.799098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:44Z"
+}

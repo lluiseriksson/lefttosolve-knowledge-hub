@@ -1,0 +1,36 @@
+{
+  "id": "mo-325858",
+  "title": "Class of groups closed under \"line supgroup\"ing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325858",
+  "module": "OMAStatements.S_mo_325858",
+  "file": "statements/mo-325858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finitely generated group $H$, say that $G$ is a \"line supgroup\" of $H$ if $H < G$ (not necessarily normal), $G$ is finitely generated and for some set of generators of $G$, the Schreier coset graph of $G/H$ is either (i) finite (ii) an (infinite) line or (iii) a half-line.\n\nThe question would be: how large is the class of groups $\\Gamma$ so that there is a finite chain $\\{1\\} = G_0 < G_1 < \\ldots < G_n = \\Gamma$ where $G_{i+1}$ is a \"line supgroup\" of $G_{i-1}$.\n\nClearly, you get all finite groups. Also since Polycylic admit such finite chains (with $G_{i-1}\\lhd G_i$ and $G_i/G_{i-1}$ cyclic) they are also present.\n\nQuestion: Are there groups in this class which are not finite and polycyclic groups (or extensions of such) ?",
+  "lean": "theorem main : ∃ (Γ : Type) (_ : Group Γ), InLineClass Γ ∧ ¬ IsPolycyclicByFinite Γ",
+  "solution": {
+    "problem_id": "mo-325858",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219106",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:33:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:30Z"
+}

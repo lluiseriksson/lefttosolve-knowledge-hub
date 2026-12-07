@@ -1,0 +1,37 @@
+{
+  "id": "mo-344376",
+  "title": "Can Mellin transform be applied in this function? What's the result?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/344376",
+  "module": "OMAStatements.S_mo_344376",
+  "file": "statements/mo-344376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$$f(x) = \\mathop {\\lim }\\limits_{T \\to \\infty } {i}\\int_{-1/2-i\\,T}^{-1/2+i\\,T} \\frac{(x-1)^{s}}{2^{s+1}}\\,\\frac{1}{sin(\\pi*s)\\,}\\,\\frac{ds}{s}$$",
+  "lean": "theorem main : ∀ x : ℝ, 1 < x →\n    Tendsto (fun T : ℝ => truncated x T) atTop\n      (𝓝 ((Real.log ((x - 1) / (x + 1)) : ℝ) : ℂ))",
+  "solution": {
+    "problem_id": "mo-344376",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219100",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:33:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:39:09Z"
+}

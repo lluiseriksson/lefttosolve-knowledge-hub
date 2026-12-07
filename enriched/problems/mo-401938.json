@@ -1,0 +1,37 @@
+{
+  "id": "mo-401938",
+  "title": "How does the topology of minimal surfaces depend on the radius?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401938",
+  "module": "OMAStatements.S_mo_401938",
+  "file": "statements/mo-401938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M^n \\subset \\mathbf{R}^{n+k}$ be a smooth, properly embedded minimal surface, with boundary $\\partial M$. The convex hull property states that $M$ is contained inside the convex hull of its boundary.\n\nThis has a few topological consequences: the following is an example. Suppose $0 \\in M$, and $\\rho = \\mathrm{dist}(0,\\partial M)$. Then, for all $0 < r < \\rho$, the inclusion $M \\cap B_r \\subset M$ induces an injection on the $(n-1)$th homology group:\n\\begin{equation}\nH_{n-1}(M \\cap B_r;R) \\subset H_{n-1}(M;R),\n\\end{equation}\nregardless of the coefficient ring $R$. (This is Lemma 1.11 in the book of Colding and Minicozzi [1].)\n\nQuestion. Is there any additional information on the topology of $M \\cap B_r$, and how it depends on the radius? For example, presumably the relation above fails for the other homology groups—which surfaces demonstrate this?\n\n[1] Colding, Tobias Holck; Minicozzi, William P., II. A course in minimal surfaces. Graduate Studies in Mathematics, Vol. 121. American Mathematical Society, 2011.",
+  "lean": "theorem main : Differentiable ℂ height ∧ (∀ z : ℂ, ‖z‖ = 100 → 40^2 < radSq z) ∧\n    (0 : ℂ) ∈ slice 5 ∧ (4 : ℂ) ∈ slice 5 ∧\n    ¬ JoinedIn (slice 5) 0 4 ∧ JoinedIn (slice 40) 0 4",
+  "solution": {
+    "problem_id": "mo-401938",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-401938.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:42.897547+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:48Z"
+}

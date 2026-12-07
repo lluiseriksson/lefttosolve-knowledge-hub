@@ -1,0 +1,36 @@
+{
+  "id": "mo-356262",
+  "title": "Question on the center of universal enveloping algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356262",
+  "module": "OMAStatements.S_mo_356262",
+  "file": "statements/mo-356262.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356262.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a unitary group $U(n)$ and $G’$ is a subgroup $U(m)$. (i.e. $m\\le n$)\n\nLet $\\mathfrak{g},\\mathfrak{g}'$ be the complexified Lie algebra of $G,G’$ and $\\mathfrak{z},\\mathfrak{z}’$ be the center their universal enveloping algebra. \n\nLet $\\mathfrak{t}’$ and $\\mathfrak{t}$ be their maximal toral subalgebra of $\\mathfrak{g}'$ and $\\mathfrak{g}$ such that $\\mathfrak{t}’ \\subset \\mathfrak{t}$.\n\nSince $\\mathfrak{t}’ \\subset \\mathfrak{t}$, I guess that there is a natural canonical surjection $\\mathfrak{z}, \\to \\mathfrak{z},’$ which is compatible with domain restriction morphism $C^{\\infty}((U(n)) \\to C^{\\infty}(U(m))$.(Here, we regards elements of $\\mathfrak{z}$ and $\\mathfrak{z}'$ as differential operators.)\n\nMore precisely, I am asking the exitence of canonical surjection $p:\\mathfrak{z}, \\to \\mathfrak{z}’,$ such that for $\\phi \\in C^{\\infty}((U(n))$ and $X \\in \\mathfrak{z}’$, $X \\cdot (\\phi|_{U(m)})=(Y \\cdot \\phi)|_{U(m)}$ where $Y$ is an arbitrary element in $p^{-1}(X)$.\n\nSuch $p$ does exists? If so how can we construct it? Some expert has alluded to me to use Harish-Chandra isomorphism. But I have no idea how to use it in this situation.\n\nThank you in advance!",
+  "lean": "theorem main :\n    (∀ A : M, ⁅Complex.I • (1 : M), A⁆ = 0) ∧\n    ¬ ∃ D : (Circle → ℂ) → Circle → ℂ, ∀ f : (Fin 2 → Fin 2 → ℂ) → ℂ, ContDiff ℝ ∞ f →\n      ∀ z : Circle, D (f ∘ block) z = deriv (fun t : ℝ => f (rotate t (block z))) 0",
+  "solution": {
+    "problem_id": "mo-356262",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-356262.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:32.928788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:58Z"
+}

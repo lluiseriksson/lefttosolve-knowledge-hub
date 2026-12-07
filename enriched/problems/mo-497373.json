@@ -1,0 +1,37 @@
+{
+  "id": "mo-497373",
+  "title": "Maps from the permutahedral variety into the product of projective spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497373",
+  "module": "OMAStatements.S_mo_497373",
+  "file": "statements/mo-497373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper of Batyrev and Blume, they mention that by projecting along the normal of each Weyl hyperplane, we get a map from the fan of the permutahedral variety $X$ to the fan of $\\mathbb{P}^1$ and hence a map from the permutahedral variety to $\\mathbb{P}^1$ for each positive root $\\alpha$. Moreover, by taking the product of these maps, we get a closed embedding $X\\to (\\mathbb{P}^1)^{{n\\choose 2}}.$ I was wondering, is there a natural Lie theoretic way to view this map? We can view the permutahedral variety as a generic torus orbit closure in $G/B$. With respect to this embedding, is there a good way to view this map? I currently only understand it as a map of fans.",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 2 ≤ n) (b : Coords n) (_ : ∀ S, b S ≠ 0) (i j : Fin n) (_ : i < j),\n  (∀ x, OnX b x → (∃ S, i ∉ S ∧ j ∉ S ∧ pair b x S i j ≠ (0,0)) ∧\n    ∀ S T, i ∉ S → j ∉ S → i ∉ T → j ∉ T → agrees (pair b x S i j) (pair b x T i j)) ∧\n  ∀ t c S, i ∉ S → j ∉ S → agrees (pair b (orbit b t c) S i j) ((t i : ℂ),(t j : ℂ))",
+  "solution": {
+    "problem_id": "mo-497373",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-497373.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:07:02.826949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:38Z"
+}

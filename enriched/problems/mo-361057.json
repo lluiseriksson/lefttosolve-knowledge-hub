@@ -1,0 +1,36 @@
+{
+  "id": "mo-361057",
+  "title": "Question on the proper sub-representation of induced representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361057",
+  "module": "OMAStatements.S_mo_361057",
+  "file": "statements/mo-361057.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Ind{Ind}$Let $G$ be a reductive group over a $p$-adic local field $F$, and $P=MN$ a parabolic subgroup.\n\nLet $\\sigma$ be an irreducible representation of $M(F)$ and consider its unnormalized induced representation $\\Ind_P^G(\\sigma)$. Let $\\pi$ be a subrepresentation of $\\Ind_P^G(\\sigma)$. For an arbitrary element $v$ in $\\sigma$, we can choose $f \\in \\pi$ such that $f(e)=v$.\n\nLet $U^-$ be the unipotent radical of the opposite parabolic subgroup $P^-$ of $P$. Then I am wondering whether we can choose $U^-$-invariant $f \\in \\pi$ such that $f(e)=v$? If $\\pi$ is the full induced representation, it is possible because $P \\cap U^- = \\{e\\}$. But I don't know whether it holds for proper sub-representation of $\\Ind_P^G(\\sigma)$. \n\nFurthermore, I am also wondering whether we can choose $f\\in \\pi$ so that $f(e)=v$ and $f$ has small support near $e$. This also holds when $\\pi$ is the full induced representation. But I don't know whether it is possible for proper sub-representation $\\pi$.\n\nThank you very much!\n\n(PS: I am especially think of the case when $\\pi$ is the image of the local intertwining operator $M(s) : \\Ind_P^G(\\sigma\\cdot |\\det|^s) \\to \\Ind_P^G( \\sigma\\cdot …",
+  "lean": "theorem main : (∃ f, Ind f ∧ ¬ PiSub f) ∧ (∃ f, PiSub f ∧ f (e,e) = 1) ∧\n  (¬ ∃ f, Ind f ∧ f (e,e) = 1 ∧ ∀ s t x y, f (lower s x, lower t y) = f (x,y)) ∧\n  (¬ ∃ f, PiSub f ∧ f (e,e) = 1 ∧ f (e,w) = 0)",
+  "solution": {
+    "problem_id": "mo-361057",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-361057.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:33.757454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:57Z"
+}

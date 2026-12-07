@@ -1,0 +1,37 @@
+{
+  "id": "mo-403788",
+  "title": "Sobolev (Triebel-Lizorkin) norm estimate for $F \\circ u - F \\circ v$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403788",
+  "module": "OMAStatements.S_mo_403788",
+  "file": "statements/mo-403788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F \\in C^1(\\mathbb R^d;\\mathbb R)$ be such that $F(0) = 0$ and\n$$|F'(\\tau v + (1 - \\tau)w)| \\leq \\mu(\\tau)(G(v) + G(w))$$\nfor some $\\mu \\in L^1([0,1])$ and some non-negative $G \\in C^0(\\mathbb R^d;\\mathbb R)$.\n\nAssume that $s \\in ]0,1[$, $p \\in ]1,\\infty[$, $q_1 \\in ]1,\\infty]$, $q_2 \\in ]1,\\infty[$, $1/p = 1/q_1 + 1/q_2$.\n\nThen if $u \\in H^{s,q_2}(\\mathbb R^d)$ and $G \\circ u \\in L^{q_1}(\\mathbb R^d)$, it is shown in Chapter 2.5 of M. Taylor \"Tools for PDE\" that $F \\circ u \\in H^{s,p}(\\mathbb R^d)$ and\n\n\\begin{equation}\\|F \\circ u\\|_{H^{s,p}} \\leq C \\cdot \\|G \\circ u\\|_{L^{q_1}} \\cdot \\|u\\|_{H^{s,q_2}}\\tag{0}\\end{equation}\n\nfor some constant $C > 0$ independent of $u$.\n\nI'm interested in proving an estimate of the form\n\\begin{equation}\n\\|F \\circ u - F \\circ v\\|_{H^{s,p}} \\leq C \\cdot \\left( \\|G \\circ u\\|_{L^{q_1}} + \\|G \\circ v\\|_{L^{q_1}} \\right) \\cdot \\|u - v\\|_{H^{s,q_2}}\n\\tag{1}\\end{equation}\ngiven similar hypotheses.\n\nI've tried to adapt Taylor's proof, but I wasn't successful.\n\nI've tried to write the difference as a product $$F\\circ u - F \\circ v = (u-v)\\int_0^1 F'(\\tau u + (1 - \\tau) v)d\\tau$$\nbut the paraproduct estimates given in Taylor's book are not …",
+  "lean": "theorem main : ∃ C : ℝ, 0 < C ∧ ∀ u v w : Idx →₀ ℝ,\n    (∀ x, synth w x = F (synth u x) - F (synth v x)) →\n    hs w ≤ C * Real.sqrt (hs u + hs v) * hs (u-v)",
+  "solution": {
+    "problem_id": "mo-403788",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-403788.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:45.220015+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:46Z"
+}

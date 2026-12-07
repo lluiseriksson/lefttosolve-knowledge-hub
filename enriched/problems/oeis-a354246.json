@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a354246",
+  "title": "A354246: Indices of coefficients of x^(2*k-1) in Integral exp(-x*tan(x))/cos(x) dx at which the signs of the coefficients change: list of k",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A354246",
+  "module": "OMAStatements.S_oeis_a354246",
+  "file": "statements/oeis-a354246.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a354246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: lim_{n->oo} a(n)/n^2 = Pi^2/8 = A111003 = 1.2337...",
+  "lean": "theorem main : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ) ^ 2) Filter.atTop\n    (nhds (Real.pi ^ 2 / 8))",
+  "solution": {
+    "problem_id": "oeis-a354246",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219094",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T11:29:15.059513+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a354246.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n, A n ≠ 0"
+    },
+    {
+      "id": "oeis-a354246.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "let coeff (n : ℕ) : ℝ := A (n-1)*((π/2)^(2*(n-2))/((2*(n-2)).factorial:ℝ))\n  let angle (n : ℕ) : ℝ := √(8*(n:ℝ))+π/4-π/2\n  ∃ c d : ℝ, 0 < c ∧ 0 < d ∧\n  Tendsto (fun n:ℕ => (n:ℝ)^(1/4:ℝ)*coeff n-c*cos (angle n)) atTop (𝓝 0) ∧\n  Tendsto (fun "
+    }
+  ],
+  "enriched_utc": "2026-12-07T11:38:32Z"
+}

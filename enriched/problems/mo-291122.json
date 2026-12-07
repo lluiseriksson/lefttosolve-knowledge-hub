@@ -1,0 +1,37 @@
+{
+  "id": "mo-291122",
+  "title": "Subgroups of $\\mathbb{Z}^{n}$ with rotational symmetries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291122",
+  "module": "OMAStatements.S_mo_291122",
+  "file": "statements/mo-291122.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Schmidt (https://projecteuclid.org/euclid.dmj/1077377618) showed that the number of $m$-dimensional subgroups of $\\mathbb{Z}^{n}$ of covolume $\\leq X$\n is \n$$c_{1}\\left(m,n\\right)X^{n}+O\\left(X^{n-\\delta_{1}\\left(m,n\\right)}\\right)$$\n and that the number of primitive $m$-dimensional subgroups of $\\mathbb{Z}^{n}$ \n of covolume $\\leq X$\n is\n$$c_{2}\\left(m,n\\right)X^{n}+O\\left(X^{n-\\delta_{2}\\left(m,n\\right)}\\right)$$\n for some positive $c_{1}\\left(m,n\\right)$, $c_{2}\\left(m,n\\right)$, \n$\\delta_{1}\\left(m,n\\right)$ and $\\delta_{2}\\left(m,n\\right)$\n whose specific values are not relevant to my question. \n\nI refer to an orthogonal transformation with determinant 1 that is neither plus or minus the identity, as a non-trivial rotation. \n\nMy question is: what can be said about the number of $m$-dimensional subgroups of $\\mathbb{Z}^{n}$ (primitive or not) of covolume $\\leq X$ that satisfy that they are invariant under a non-trivial rotation of their spanned subspace? I am looking for an upper bound, and am only interested in the exponent (and not in the constant). \n\nTwo remarks: \n\n• When considering the similarity classes of $m$-dimensional lattices up to rotation and rescaling, these …",
+  "lean": "theorem main :\n    ∀ n m : ℕ, 0 < m → m < n →\n      ∃ C X₀ : ℝ, 0 < C ∧ 1 ≤ X₀ ∧ ∀ X : ℝ, X₀ ≤ X →\n        (admissible n m X).Finite ∧ (Nat.card (admissible n m X) : ℝ) ≤ C * X ^ (n - 1)",
+  "solution": {
+    "problem_id": "mo-291122",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219001",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:29:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:38:34Z"
+}
