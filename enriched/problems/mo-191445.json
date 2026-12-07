@@ -1,0 +1,36 @@
+{
+  "id": "mo-191445",
+  "title": "What is the probability of B.M. hitting two disjoint spheres $(d\\geq 3)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191445",
+  "module": "OMAStatements.S_mo_191445",
+  "file": "statements/mo-191445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The hitting probability for spheres centered at origin is $P_{x}(T_{B_{r}(0)}<\\infty)=\\frac{r^{d-2}}{|x|^{d-2}}>0$, where $|x|>r$. \n\n1)So I was wondering how can one compute $P_{x}(T_{B_{r}(0)}<\\infty \\cap T_{B_{r}(y)}<\\infty)$ where the spheres are disjoint and x is \"outside\" (eg. for $|y|>2r$ and $|x|>|y|+2r$)?\n\nThe Strong Markov property doesn't apply because the probability of hitting one sphere increases the probability of hitting the other and so one can't separate their laws.\n\nTo make the problem more symmetric, let the starting point x be equidistant to 0 and y. \n\nHow about the average hitting probability i.e. $\\int_{\\mathbb{R}^{n}}P_{x}(T_{B_{r}(0)}<\\infty \\cap T_{B_{r}(y)}<\\infty)dx$? Is that any easier to compute?\n\n2)Is there a PDE whose solution are those paths? \n\n3)How about $P_{x}(T_{B_{r}(0)}<\\infty \\cap T_{B_{r}(y)}<t)$ (*), where I replaced $\\infty$ by time $t>0?$\n\nMy research problem is about getting estimates of probabilities like (*) as $t\\to \\infty$; thus any references and interesting papers are welcomed.\n\nThanks",
+  "lean": "theorem main : ∀ (p : ℕ) (r L R : ℝ) (ν : Measure ℝ) [IsProbabilityMeasure ν],\n    0 < r → 2*r < L → r ≤ R → (∀ᵐ s ∂ν, s ∈ Set.Icc (L-r) (L+r)) →\n    (r/R)^p*(r/(L+r))^p ≤ ordered p r R ν ∧\n    ordered p r R ν ≤ (r/R)^p*(r/(L-r))^p ∧\n    ¬ IntegrableOn (fun s : ℝ => s^(p+1)*(r/s)^p*(r/(L+r))^p) (Set.Ioi 1)",
+  "solution": {
+    "problem_id": "mo-191445",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13160#proofs/mo-191445.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:15.1627+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:06Z"
+}

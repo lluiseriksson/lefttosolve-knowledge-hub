@@ -1,0 +1,36 @@
+{
+  "id": "mo-425679",
+  "title": "Confused about the proof of a lemma about deleted products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/425679",
+  "module": "OMAStatements.S_mo_425679",
+  "file": "statements/mo-425679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am confused about the proof of Lemma 2.1 in the paper Obstructions to the imbedding of a complex in a euclidean space. I: The first obstruction, by A. Shapiro, Ann. Math. 66 (1957).\n\nLet $K$ be a simplicial complex, whose geometric realization is $|K|$. To use the same notation as in the paper, let $|K|^*$ be the topological space $|K|\\times |K| \\setminus |K|$. On the other hand, let $K^*$ denote \"the subcomplex of the cell complex, $K \\times K$, consisting of products of pairs of simplices having no vertex in common\". Let $|K^*|$ be the geometric realization of $K^*$. We have an inclusion of spaces $|K^*|\\hookrightarrow |K|^*$, and Lemma 2.1 says that this inclusion is a ($\\Sigma_2$-equivariant) homotopy equivalence. Here are the lemma and its proof as they appear in the paper (do not worry about $\\bar K$):\n\nMy problem is with the definition of the map $\\beta$. I don't see how it can be continuous in cases when $p$ and $q$ have some coordinates in common.\n\nFor example, suppose $K$ is a $2$-simplex. So $|K|=\\{(x, y, z)\\mid x, y, z\\ge 0, x+y+z=1\\}$. Suppose $p=\\left(\\frac{5}{12}, \\frac{1}{3} + \\epsilon, \\frac{1}{4} -\\epsilon\\right)$, where $0\\le \\epsilon < \\frac{1}{12}$, and …",
+  "lean": "theorem main : ¬ ContinuousWithinAt beta deletedTriangle (p 0, q)",
+  "solution": {
+    "problem_id": "mo-425679",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209412",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.453042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:14Z"
+}

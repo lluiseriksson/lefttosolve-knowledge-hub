@@ -1,0 +1,36 @@
+{
+  "id": "mo-230618",
+  "title": "Is it possible to write down the explicit expressions of some extensions of conformal vector fields on spheres?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230618",
+  "module": "OMAStatements.S_mo_230618",
+  "file": "statements/mo-230618.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let X be a conformal vector field on the standard sphere $S^n$ with standard metric $g_{S^n}$, then there exists a unique conformal vector fields in the unit ball $B_1(0)\\subset \\mathbb{R}^{n+1}$, such that $Y|_{S^n}=X$. As we know, the vector fields $X=\\nabla_{g_{S^n}}x^i,1\\leq i\\leq n+1$ are conformal on $(S^n,g_{S^n})$, where $x^i$ are coordinate functions. Then, is it possible to write down the explicit expressions of such extensions $Y$ for such conformal vector fields $X$ on spheres?",
+  "lean": "theorem main : ∀ (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] (e : E),\n    ContDiff ℝ ⊤ (extension e) ∧\n    (∀ x : E, ⟪x, x⟫_ℝ = 1 → extension e x = e - ⟪e, x⟫_ℝ • x) ∧\n    ∀ x u v : E,\n      ⟪fderiv ℝ (extension e) x u, v⟫_ℝ + ⟪u, fderiv ℝ (extension e) x v⟫_ℝ =\n        -2 * ⟪e, x⟫_ℝ * ⟪u, v⟫_ℝ",
+  "solution": {
+    "problem_id": "mo-230618",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209436",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.320662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:21Z"
+}

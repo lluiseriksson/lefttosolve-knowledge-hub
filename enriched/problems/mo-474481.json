@@ -1,0 +1,36 @@
+{
+  "id": "mo-474481",
+  "title": "How to factorize the ideal (2) in biquadratic number fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/474481",
+  "module": "OMAStatements.S_mo_474481",
+  "file": "statements/mo-474481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the biquadratic number field $K=\\mathbb{Q}(\\sqrt{n}, \\sqrt{m})$, for some square-free integers. My question is how to factorize the ideal $(2)$ in the ring $\\mathcal{O}_K$.\n\n• There is no hope in using only Kummer-Dedekind Theorem, as the above field is not monogenic for most choices of $m$ and $n$.\n\n• I was hoping to use relative Kummer-Dedekind Theorem i.e. to consider $\\mathbb{Q}(\\sqrt{n}, \\sqrt{m})$ as a degree 2 extension over lets, say $\\mathbb{Q}(\\sqrt{n})$. The problem is one usually cannot find $\\theta$ such that $\\mathcal{O}_K=\\mathcal{O}_{\\mathbb{Q}(\\sqrt{n})}[\\theta]$. I tried to do this having integral basis (Marcus, Number Theory, ex. 2.42).\n\nIn total $\\mathbb{Q}(\\sqrt{n}, \\sqrt{m})$ seems to be monogenic over $\\mathbb{Q}(\\sqrt{n})$ in around 1/3 of cases and only if $m,n$ are coprime.\n\nAny comments/help will be appreciated.",
+  "lean": "theorem main :\n    ∀ (m n : ℤ), Squarefree m → Squarefree n → m ≠ 1 → n ≠ 1 → m ≠ n →\n    ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = 4 →\n    ∀ (α β : K), α ^ 2 = (m : K) → β ^ 2 = (n : K) →\n      let g : ℤ := (Int.gcd m n : ℤ)\n      let k : ℤ := (m * n) / (g ^ 2)\n      let γ : K := α * β / (g : K)\n      if m % 8 = 1 ∧ n % 8 = 1 then SplitFour α β\n      else if m % 8 = 1 ∧ n % 8 = 5 then SplitTwo α\n      else if n % 8 = 1 ∧ m % 8 = 5 then SplitTwo β\n      else if m % 8 = 5 ∧ n % 8 = 5 then SplitTwo γ\n      else if m % 8 = 1 then RamifyTwoSplit α n β\n      else if n % 8 = 1 then RamifyTwoSplit β m α\n      else if k % 8 = 1 then RamifyTwoSplit γ m α\n      else if m % 8 = 5 then RamifyTwoInert n β\n      else if n % 8 = 5 then RamifyTwoInert m α\n      else if k % 8 = 5 then RamifyTwoInert m α\n      else if (2 : ℤ) ∣ m ∧ (2 : ℤ) ∣ n then TotallyRamify α β\n      else if (2 : ℤ) ∣ m then TotallyRamify α γ\n      else TotallyRamify β γ",
+  "solution": {
+    "problem_id": "mo-474481",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220962",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T18:51:27.247324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:57:52Z"
+}

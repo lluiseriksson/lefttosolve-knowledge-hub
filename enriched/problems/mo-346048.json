@@ -1,0 +1,36 @@
+{
+  "id": "mo-346048",
+  "title": "On the isomorphism of the lattices of submodules of certain free modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346048",
+  "module": "OMAStatements.S_mo_346048",
+  "file": "statements/mo-346048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K,L$ be two finite extensions of the $p$-adic field\n$\\mathbb{Q}_p$ of the same degree. Let $\\mathcal{O}_K$ and\n$\\mathcal{O}_L$ be the ring of integers of these two fields, and let\n$\\mathcal{O}_K^d$ be the free $\\mathcal{O}_K$-module of rank $d$, and\nsimilarly for $\\mathcal{O}_L^d$. Finally let\n$\\mathfrak{L}(\\mathcal{O}_K^d)$ be the lattice of\n$\\mathcal{O}_K$-submodules of $\\mathcal{O}_K^d$ of finite colength,\nand similarly for $\\mathfrak{L}(\\mathcal{O}_L^d)$.\n\nWhen are $\\mathfrak{L}(\\mathcal{O}_K^d)$ and\n$\\mathfrak{L}(\\mathcal{O}_L^d)$ isomorphic? The two extreme\npossibilities are (1) they are always isomorphic, and (2) they are\nisomorphic only when $K\\cong L$.\n\nThis question arises in trying to characterize $\\mathbb{N}$-graded\nmodular lattices $M$ with finitely many elements of each rank, such\nthat for all $t\\in M$, the principal dual order ideal $V_t:=\\{ s\\in\nM\\colon s\\geq t\\}$ is isomorphic to $M$.",
+  "lean": "theorem main : ∀ (R S : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]\n    [CommRing S] [IsDomain S] [IsDiscreteValuationRing S], Nonempty (LatticeOne R ≃o LatticeOne S)",
+  "solution": {
+    "problem_id": "mo-346048",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13219#proofs/mo-346048.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:44:29.226945+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:09Z"
+}

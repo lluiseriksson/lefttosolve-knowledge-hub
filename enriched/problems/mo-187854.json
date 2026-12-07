@@ -1,0 +1,36 @@
+{
+  "id": "mo-187854",
+  "title": "Simplest form for sum of Binomial Expressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/187854",
+  "module": "OMAStatements.S_mo_187854",
+  "file": "statements/mo-187854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How difficult is the problem of reducing the number of terms in a sum of binomial expressions? Formally:\n\nGiven $a_1, a_2, a_3, … a_n$, and $b_1, b_2, b_3, ... , b_n$, where $a_i, b_i \\in \\mathbb{Z}$, $a_i, b_i \\geq 0$, consider\n\n$$\\sum\\limits_{i=1}^n {s-a_i \\choose r-b_i}$$\n\nFor all integers $s, r \\geq max(a_1, a_2, a_3, … a_n, b_1, b_2, b_3, ... , b_n)$, where ${x \\choose y}=0$ for all $y>x$, and ${x \\choose 0}=1$ for all $x \\geq 0$.\n\nGoal: Find the smallest size $m$ such that, for $c_1, c_2, c_3, … c_m, d_1, d_2, d_3, ... , d_m$, where $c_i, d_i \\in \\mathbb{Z}$, $c_i, d_i \\geq 0$\n\n$$\\sum\\limits_{i=1}^n {s-a_i \\choose r-b_i} = \\sum\\limits_{i=1}^m {s-c_i \\choose r-d_i}$$\n\nFor all integers $s, r \\geq max(a_1, a_2, … a_n, b_1, b_2, ... , b_n, c_1, c_2, ..., c_m, d_1, d_2, ... d_m)$.\n\nAlternatively, find $c_i$ and $d_i$ such that $m$ is as small as possible.\n\nFor example:\n\n• ${s-1 \\choose r-1} + {s-1 \\choose r} = {s \\choose r}$ (Using Pascal's Triangle)\n\n• Any linear dependence $\\sum\\limits_{i=1}^n α_i {r−a_i \\choose s−b_i}=0$ valid for all sufficiently large $r$,$s$ is a linear combination of the Pascal triangle identities ${r−a+1 \\choose s−b+1} − {r−a \\choose s−b+1} − {r−a \\choose …",
+  "lean": "theorem main :\n    ∃ f : List (ℕ × ℕ) → List (ℕ × ℕ), Computable f ∧\n      ∀ xs, equivalent xs (f xs) ∧\n        ∀ ys, equivalent xs ys → (f xs).length ≤ ys.length",
+  "solution": {
+    "problem_id": "mo-187854",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221160",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-07T18:51:27.273845+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:00Z"
+}

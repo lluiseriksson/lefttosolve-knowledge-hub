@@ -1,0 +1,36 @@
+{
+  "id": "mo-141123",
+  "title": "Qualitative weakenings of probabilistic independence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/141123",
+  "module": "OMAStatements.S_mo_141123",
+  "file": "statements/mo-141123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In probability theory, independence of random variables is characterised by\n$$(1)~~X~\\text{independent}~Y \\; \\iff \\; P_{(X,Y)} = P_X \\otimes P_Y \\enspace ,$$\nwhere $P_{(X,Y)}$ is the joint probability law for $(X,Y)$, and \n$P_X \\otimes P_Y$ is the product-measure of the probability laws for $X$ and $Y$.\n\nWeaker notions of independence can be obtained by relaxing the equality on the right-hand side of (1) to equivalence of measure or absolute continuity. This leads to three natural weakenings of independence, obtained by replacing the right-hand equality in (1) by, respectively:\n$$(2)~~P_{(X,Y)} \\equiv P_X \\otimes P_Y \\enspace ,\\quad\n (3)~~P_{(X,Y)} \\ll P_X \\otimes P_Y \\enspace , \\quad\n (4)~~P_{(X,Y)} \\gg P_X \\otimes P_Y \\enspace .$$\nSuch weakenings are plausible candidates for contexts in which a qualitative notion of independence is required.\n\nAll three weakenings above appear in the literature.\nE.g., Hegland and Pestov (Additive models in high dimensions, ANZIAM J. 46, 2004/05) \nconsider (2), under the name quasi-independence;\nSudakov\nconsiders (3) (in the context of measurable decompositions), again under the name quasi-independence; and \nHoffmann-Jørgensen et. al. \nconsider …",
+  "lean": "theorem main : ∀ (P : Measure (ℝ × ℝ)) [IsProbabilityMeasure P] (f g : ℝ → ℝ),\n    Measurable f → Measurable g →\n    (P ≪ independentVersion P → obs f g P ≪ independentVersion (obs f g P)) ∧\n    (independentVersion P ≪ P → independentVersion (obs f g P) ≪ obs f g P) ∧\n    (∀ (u v : ℝ → ℝ), Measurable u → Measurable v →\n      Function.LeftInverse u f → Function.LeftInverse v g →\n      ((P ≪ independentVersion P ↔ obs f g P ≪ independentVersion (obs f g P)) ∧\n      (independentVersion P ≪ P ↔ independentVersion (obs f g P) ≪ obs f g P)))",
+  "solution": {
+    "problem_id": "mo-141123",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13156#proofs/mo-141123.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:11.815438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:08Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-283077",
+  "title": "Properties of solution to Schrödinger equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283077",
+  "module": "OMAStatements.S_mo_283077",
+  "file": "statements/mo-283077.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Schrödinger equation with, let's say continuous, periodic potential\n\n$$-y''(x)+V(x)y(x)=\\lambda y(x)$$\n\nwhere $V(x+1)=V(x)$ and $V$ is even, i.e. for $x \\in (0,\\frac{1}{2})$ we have $V(x+\\frac{1}{2})=V(\\frac{1}{2}-x)$\n\nthen it seems that the two solutions $y_1,y_2$ with initial conditions $y_1(\\lambda,0)=1, y_1'(\\lambda,0)=0$ and $y_2(\\lambda,0)=0,y_2'(\\lambda,0)=1$\n\nhave the property that the function $f(\\lambda):=y_1(\\lambda,1)+\\alpha y_2(\\lambda,1)$, where $\\alpha \\in \\mathbb{R}$, has non-vanishing derivative (w.r.t. $\\lambda$) whenever $\\left\\lvert f(\\lambda) \\right\\rvert <1.$ This is something I noticed in some numerical calculations.\n\nThis is why I think this may hold:\nThis seems to be an extension of Floquet theory, where the Floquet discriminant, in this case, $y_1(\\lambda,1)$ has the property that $\\frac{d}{d\\lambda} y_1(\\lambda,1)$ does not vanish if $\\left\\lvert y_1(\\lambda,1)\\right\\rvert <1.$\n\nDoes anybody know if this conjecture is true and has a reference for a proof of this fact?",
+  "lean": "theorem main : ∀ (V : ℝ → ℝ), Continuous V → Function.Periodic V 1 →\n    (∀ x ∈ Set.Ioo (0 : ℝ) (1/2), V (x+1/2) = V (1/2-x)) →\n    ∀ (y₁ z₁ y₂ z₂ : ℝ → ℝ → ℝ),\n    (∀ E x, SolvesAt V E (y₁ E) (z₁ E) x) →\n    (∀ E x, SolvesAt V E (y₂ E) (z₂ E) x) →\n    (∀ E, y₁ E 0 = 1 ∧ z₁ E 0 = 0 ∧ y₂ E 0 = 0 ∧ z₂ E 0 = 1) →\n    ∀ α E : ℝ, |y₁ E 1 + α*y₂ E 1| < 1 →\n      deriv (fun e => y₁ e 1 + α*y₂ e 1) E ≠ 0",
+  "solution": {
+    "problem_id": "mo-283077",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220971",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T18:55:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:57:56Z"
+}

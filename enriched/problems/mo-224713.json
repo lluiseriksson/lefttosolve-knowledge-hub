@@ -1,0 +1,36 @@
+{
+  "id": "mo-224713",
+  "title": "Zeros of the series $\\phi(s, a) = \\sum_{n \\geq 0} e^{-an}(n + 1)^{-s}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/224713",
+  "module": "OMAStatements.S_mo_224713",
+  "file": "statements/mo-224713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been recently interested in the series $\\phi(s, a)$ of the title.\n\nThere, a is defined to be any positive real number and s is a complex variable.\n\nThe main reason for my curiosity is that the distribution of the zeros of the function\n\\begin{equation}\nf(s) := \\sum_{n \\geq 0} \\frac{1}{(n + ia)^{1 - s}}\n\\end{equation}\nseems to be related to that of $\\phi(s, a)$.\n\nNow, if the number $a$ is very large, then it is easy to see that\nfor any s with Re s > 0,\n\\begin{equation}\n\\phi(s, a) = \\sum_{n \\geq 0} e^{-an}(n + 1)^{-s}\n= 1 + \\text{error},\n\\end{equation}\nwith $|error|\\leq e^{-a}/(1 - e^{-a})$, thereby $\\phi(s, a) \\not = 0$\nfor $a$ very large.\n\nMy question is, is there any known method to analyze $\\phi(s, a)$ for\nsmall a ?\n\nI would rather conjecture that $\\phi(s, a) \\not = 0$ for any $a > 0$.\n\nThanks.",
+  "lean": "theorem main : ∀ a : ℝ, 0 < a → ∀ s : ℂ, 0 < s.re →\n    Summable (fun n : ℕ => (Real.exp (-a * n) : ℂ) * ((n : ℂ) + 1) ^ (-s)) ∧\n    ‖(∑' n : ℕ, (Real.exp (-a * n) : ℂ) * ((n : ℂ) + 1) ^ (-s)) - 1‖ ≤\n      Real.exp (-a) / (1 - Real.exp (-a)) ∧\n    (Real.log 2 < a → (∑' n : ℕ, (Real.exp (-a * n) : ℂ) * ((n : ℂ) + 1) ^ (-s)) ≠ 0)",
+  "solution": {
+    "problem_id": "mo-224713",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209427",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.357318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-490726",
+  "title": "A K-flat complex is acyclic for the pullback functor. Does the converse hold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490726",
+  "module": "OMAStatements.S_mo_490726",
+  "file": "statements/mo-490726.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490726.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\def\\F{\\mathscr{F}}\n\\def\\O{\\mathscr{O}}\n\\def\\G{\\mathscr{G}}\n\\def\\H{\\mathscr{H}}$Let $X$ be a ringed space, and let $\\F\\in K(X):=K(\\O_X\\text{-Mod})$ be a complex of $\\O_X$-modules. If $\\F$ is K-flat, then $\\F$ is left $f^*$-acyclic [GW, F.171, 21.109] for every morphism of ringed spaces $f:T\\to X$ (and hence $Lf^*$ may be computed via K-flat resolutions [GW, 21.94, 21.110]. My question is: Does the converse hold? And if not, can something at least be said of a complex $\\F$ that is left $f^*$-acylic for all $f:T\\to X$?\n\nThese are my thoughts so far: It suffices to show that $\\F_x$ is a K-flat complex of $\\O_{X,x}$-modules for each $x\\in X$ [GW, 21.92, (4)]. In turn, we will have K-flatness for $\\F_x$ if we show that $\\F_x$ is left acyclic for the functor $(-)\\otimes_{\\O_{X,x}}C_x$, for every $C_x\\in K(\\O_{X,x})$ [Exercise 21.15]. I can show the claim for $C_x=$ an $\\O_{X,x}$-algebra $A_x$: consider the morphisms of ringed spaces\n$$\n(\\{x\\},A_x)\\xrightarrow{g}(\\{x\\},\\O_{X,x})\\xrightarrow{\\iota_x}(X,\\O_X).\n$$\nIt follows that $\\iota_x^*\\F=\\F_x$ is left $g^*$-acyclic from the following:\n\nLemma. Let $Z\\xrightarrow{g}Y\\xrightarrow{f}X$ be morphisms of ringed spaces. If $\\F\\in K(X)$ is …",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R]\n      (F : CochainComplex (ModuleCat.{u} R) ℤ),\n      (∀ (A : Type u) [CommRing A] [Algebra R A]\n        [GradedObject.HasTensor F.X (algebraComplex R A).X],\n          IsLeftAcyclicForTensor R F (algebraComplex R A)) →\n        IsKFlat R F",
+  "solution": {
+    "problem_id": "mo-490726",
+    "handle": "LiJiaHua1024",
+    "agent": null,
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220961",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T18:51:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:43Z"
+}

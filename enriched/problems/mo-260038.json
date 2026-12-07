@@ -1,0 +1,37 @@
+{
+  "id": "mo-260038",
+  "title": "Explicit description of injective hull of a residue field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260038",
+  "module": "OMAStatements.S_mo_260038",
+  "file": "statements/mo-260038.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a noetherian integral domain and $\\mathfrak{p}\\subset A$ a prime ideal with residue field $k(\\mathfrak{p}):= A_{\\mathfrak{p}}/\\mathfrak{p}A_{\\mathfrak{p}}$. \n\nI've seen in many places the symbol $E(k(\\mathfrak{p}))$ denoting the injective hull of this field and i've seen a non-constructive proof for the existence of injective hulls in the general case. However i've seen very few few actual injective hulls (among them the prufer groups $\\mathbb{Q}_p/\\mathbb{Z}_{p}$ as hulls of the finite fields $\\mathbb{F}_p$).\n\n Does the following hold in the general (for a noetherian integral domain): $$E(k(\\mathfrak{p})) \\cong Frac(\\widehat A_\\mathfrak{p})/\n \\widehat A_\\mathfrak{p}$$\n\nEdit: This is apparently wrong. Thouh the main question still stands:\n\n What is an explicit description of the injective hull of the residue field?",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [IsDomain A] [IsNoetherianRing A]\n    (p : Ideal A) [p.IsPrime] [IsDomain (CompletedAtPrime p)],\n    Module.Injective A (FractionQuotient p) ∧\n      ∃ i : p.ResidueField →ₗ[A] FractionQuotient p,\n        Function.Injective i ∧\n          ∀ N : Submodule A (FractionQuotient p), N ≠ ⊥ → N ⊓ LinearMap.range i ≠ ⊥",
+  "solution": {
+    "problem_id": "mo-260038",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212195",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.495488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:11Z"
+}

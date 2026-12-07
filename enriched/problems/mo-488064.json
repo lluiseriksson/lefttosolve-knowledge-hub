@@ -1,0 +1,36 @@
+{
+  "id": "mo-488064",
+  "title": "Skew group algebra of semi-simple algebra by $C_2$ in characteristic 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488064",
+  "module": "OMAStatements.S_mo_488064",
+  "file": "statements/mo-488064.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488064.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\sg{\\mathbin\\#}$Question:\nLet $k$ be a field of characteristic 2, and let $A$ be a finite-dimensional semi-simple algebra. Let $C_2 = \\{1, g\\}$ act on $A$ by $k$-linear automorphism. Then I would like to know the structure of the skew group algebra $A\\sg C_2$. In particular is it always isomorphic to $A_1[x]/(x^2) \\times A_2$ for semi-simple algebras $A_1$ and $A_2$?\n\nPartial progress: $C_2$ permutes the primitive central idempotents of $A$, so looking at the orbits we can decompose $A\\sg C_2$ into a product of either $B\\sg C_2$ for a simple algebra $B$ or $B^2 \\sg C_2$ where the action permutes the factors.\n\nIn the second case, an easy computation shows $B^2 \\sg C_2 = M_{2\\times 2}(B)$ is simple.\n\nIn the first case, if the action is trivial $B\\sg C_2 = B[x]/(x^2)$.\n\nIf $B$ is a field then $B\\sg C_2$ is a cyclic algebra, hence simple.\n\nIf $C_2$ fixes the center of $B$, then by Skolem–Noether the action is given by conjugation by a unit $u$. Then $ug$ is in the center of $B\\sg C_2$, so $B\\sg C_2 = B \\otimes_{Z(B)} Z(B)[ug]$, and $Z(B)[ug]$ is either $Z(B)[x]/(x^2)$ or a field depending on whether $u^2$ has a square root in $Z(B)$.\n\nRemaining cases: So the only case …",
+  "lean": "theorem main : ∀ {k A G : Type} [Field k] [CharP k 2]\n    [Ring A] [Algebra k A] [Module.Finite k A] [IsSemisimpleRing A]\n    [Group G] [Fintype G] [MulSemiringAction G A] [SMulCommClass G k A],\n    Fintype.card G = 2 →\n      ∃ (A₁ A₂ : Type) (_ : Ring A₁) (_ : Ring A₂) (_ : Algebra k A₁) (_ : Algebra k A₂),\n        IsSemisimpleRing A₁ ∧ IsSemisimpleRing A₂ ∧\n          Nonempty (SkewMonoidAlgebra A G ≃ₐ[k] TrivSqZeroExt A₁ A₁ × A₂)",
+  "solution": {
+    "problem_id": "mo-488064",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133205",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T18:51:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:57:50Z"
+}

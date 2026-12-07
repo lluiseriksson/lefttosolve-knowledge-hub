@@ -1,0 +1,36 @@
+{
+  "id": "mo-272457",
+  "title": "KL Divergence - Convolution of distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272457",
+  "module": "OMAStatements.S_mo_272457",
+  "file": "statements/mo-272457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $P_1,P_2,P_3$ different to each other pmfs. We would like to find an upper bound for $D_{\\text{KL}}(P_1\\ast P_3||P_2 \\ast P_3)$, where $D_{KL}$ is the Kullback-Leibler divergence and $*$ is convolution. By using the log sum inequality we can get $D_{\\text{KL}}(P_1\\ast P_3||P_2 \\ast P_3) \\leq D_{\\text{KL}}(P_1||P_2 )$. Is there any way to get a tighter bound?",
+  "lean": "theorem main :\n    (∀ (G : Type*) [Fintype G] [AddCommGroup G] (p q r : G → ℝ),\n      IsPMF p → IsPMF q → IsPMF r → (∀ x, 0 < q x) →\n      ∀ a : ℝ, 0 ≤ a → (∀ g, a ≤ overlap r g) →\n        kl (convolution p r) (convolution q r) ≤ (1 - a) * kl p q) ∧\n    (∀ c : ℝ, c < 1 →\n      ∃ p q r : ZMod 2 → ℝ, IsPMF p ∧ IsPMF q ∧ IsPMF r ∧\n        (∀ x, 0 < p x ∧ 0 < q x ∧ 0 < r x) ∧\n        p ≠ q ∧ p ≠ r ∧ q ≠ r ∧\n        c * kl p q < kl (convolution p r) (convolution q r))",
+  "solution": {
+    "problem_id": "mo-272457",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212220",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:18.464024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:02Z"
+}

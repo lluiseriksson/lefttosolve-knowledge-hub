@@ -1,0 +1,36 @@
+{
+  "id": "mo-282403",
+  "title": "The category of elements corresponding to a coend as a higher colimit",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282403",
+  "module": "OMAStatements.S_mo_282403",
+  "file": "statements/mo-282403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D: \\mathcal{C} \\to \\mathbf{Set}$ be a diagram of sets, then we can obtain the colimit of $D$ as the set of connected components of the category of elements of $F$, which we denote by $\\mathrm{el}(F)$. The category $\\mathrm{el}(F)$ in turn is the oplax colimit of the composition of $F$ and the inclusion $\\mathbf{Set} \\hookrightarrow \\mathbf{Cat}$.\n\nNow let us consider a functor $F: \\mathcal{C}^{\\mathrm{op}} \\times \\mathcal{C} \\to \\mathbf{Set}$, then the coend of $F$ can again be constructed as the set of connected components of a category $\\mathrm{el}^\\wedge(F)$ which we now describe: \n\n• The objects are pairs $(X,x)$ with $X \\in \\mathcal{C}$ and $x \\in F(X,X)$. \n\n• A morphism $(X,x) \\to (Y,y)$ is given by a pair $(f,a)$, where $f: X \\to Y$ is a morphism in $\\mathcal{C}$, and $a \\in F(X,Y)$ such that $f_*(x) = f^*(y) = a$. \n\n• Finally composition of two morphisms $(X,x) \\xrightarrow{(f,a)} (Y,y) \\xrightarrow{(g,b)} (Z,z)$ is given by $(g \\circ f, g_*(a)) = (g \\circ f, f^*(b))$. \n\n Does the category $\\mathrm{el}^\\wedge F$ satisfy a similar universal property as $\\mathrm{el}F$? \n\nThe above description of the colimit of $D$ feels very natural to me, and I was hoping that this …",
+  "lean": "theorem main : ∀ (F : Jᵒᵖ ⥤ J ⥤ Type (max w u)),\n    ∃ e : CategoryTheory.ConnectedComponents (diagram F).Elements ≃ Types.coend F,\n      ∀ (j : J) (x : (F.obj (op j)).obj j),\n        e (CategoryTheory.ConnectedComponents.mk (diagonal F j x)) = Types.coend.ι F j x",
+  "solution": {
+    "problem_id": "mo-282403",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209443",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.25331+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:25Z"
+}

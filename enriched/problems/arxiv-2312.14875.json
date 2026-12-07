@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.14875",
+  "title": "Automating the Design of Multigrid Methods with Evolutionary Program Synthesis",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.14875",
+  "module": "OMAStatements.S_arxiv_2312_14875",
+  "file": "statements/arxiv-2312.14875.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.14875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While multigrid represents one of the most effective methods for solving PDEs numerically, in many cases, the design of an efficient or at least working multigrid solver is an open problem.\n\nMany of the most fundamental laws of nature can be formulated as partial differential equations (PDEs). Understanding these equations is, therefore, of exceptional importance for many branches of modern science and engineering. However, since the general solution of many PDEs is unknown, the efficient approximate solution of these equations is one of humanity's greatest challenges. While multigrid represents one of the most effective methods for solving PDEs numerically, in many cases, the design of an efficient or at least working multigrid solver is an open problem. This thesis demonstrates that grammar-guided genetic programming, an evolutionary program synthesis technique, can discover multigrid methods of unprecedented structure that achieve a high degree of efficiency and generalization. For this purpose, we develop a novel context-free grammar that enables the automated generation of multigrid methods in a symbolically-manipulable formal language, based on which we can apply the same multigrid-based solver to problems of different sizes without having to adapt its internal structure. Treating the automated design of an efficient …",
+  "lean": "theorem main : ∀ (n : ℕ) (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ),\n    Tendsto (fun k : ℕ => G ^ k) atTop (𝓝 0) ↔ spectralRadius ℂ G < 1",
+  "solution": {
+    "problem_id": "arxiv-2312.14875",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212211",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:15.772946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:58:04Z"
+}
