@@ -1,0 +1,36 @@
+{
+  "id": "mo-295221",
+  "title": "Holomorphic vector fields and derivations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295221",
+  "module": "OMAStatements.S_mo_295221",
+  "file": "statements/mo-295221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a complex manifold and $U\\subset M$ a domain. \n\nQuestion: Is every derivation of the complex algebra of holomorphic functions $\\mathcal{O}(U)$ induced by a holomorphic vector field defined on $U$? \n\nI think this is true if $M$ is Stein, by a similar proof to the smooth case (using Cartan B instead of bump functions), but I cannot see if it holds in the general case.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type u) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [ChartedSpace (Fin n → ℂ) M]\n      [IsManifold 𝓘(ℂ, Fin n → ℂ) ω M] (U : TopologicalSpace.Opens M),\n      (IsConnected (U : Set M) →\n        ∀ D : Derivation ℂ (HolomorphicFunctions n U) (HolomorphicFunctions n U),\n          ∃ X : (x : U) → TangentSpace 𝓘(ℂ, Fin n → ℂ) x,\n            IsHolomorphicVectorField n U X ∧\n              ∀ (f : HolomorphicFunctions n U) (x : U),\n                (D f) x = mfderiv 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, ℂ) f x (X x))",
+  "solution": {
+    "problem_id": "mo-295221",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213576",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:17:32.39513+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-164484",
+  "title": "Coprime automorphisms of finitely generated pro-$p$ groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/164484",
+  "module": "OMAStatements.S_mo_164484",
+  "file": "statements/mo-164484.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164484.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a finitely generated pro-$p$ group and let $G$ be a semidirect product $P \\rtimes A$, where $A$ is a finite group of order coprime to $p$ that acts faithfully on $P$. Then one can show that $A$ acts faithfully on $P/\\Phi(P)$, so the order of $A$ is bounded in terms of $P$. Does it follow that for fixed $P$, there are only finitely many possibilities for the isomorphism type of $G$?\n\nIf we restrict to the case where $A$ is a $q$-group for a single prime $q$, the answer is 'yes' by Sylow's theorem applied to $\\mathrm{Aut}(P)$. ($\\mathrm{Aut}(P)$ can be made into a profinite group because $P$ has a base of neighbourhoods of the identity consisting of open characteristic subgroups.) If $\\mathrm{Aut}(P)$ is prosoluble, the answer is 'yes' by Hall's theorem. But I don't know how well Hall's theorem generalises to (prosoluble)-by-bounded groups, so as far as I know, $\\mathrm{Aut}(P)$ could have infinitely many conjugacy classes of finite subgroups of order coprime to $p$.\n\nEdit: To answer in the affirmative, it would be enough to prove the following: given a soluble-by-(order $n$) finite group $G$ of order $ab$, where $a$ and $b$ are coprime, then the number of conjugacy …",
+  "lean": "theorem main :\n    ∀ p : ℕ, (p.Prime →\n      ∀ P : ProfiniteGrp.{u}, (HasPGroupQuotients p P →\n        (IsTopologicallyFinitelyGenerated P →\n          Finite (Quot (SemidirectIsomorphic (p := p) (P := P))))))",
+  "solution": {
+    "problem_id": "mo-164484",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213571",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:17:33.226708+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-496669",
+  "title": "Mapping cylinder neighborhoods of subcomplexes of CW complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496669",
+  "module": "OMAStatements.S_mo_496669",
+  "file": "statements/mo-496669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that if $f\\colon A \\rightarrow B$ is a map between topological spaces, the mapping cylinder of $f$ is the space $M_f$ obtained from $(A \\times [0,1]) \\sqcup B$ by identifying $(a,1) \\in A \\times [0,1]$ with $f(a) \\in B$ for all $a \\in A$. Let $\\overset{\\circ}{M}_f$ be the image of $(A \\times (0,1]) \\sqcup B$ in $M_f$, so $\\overset{\\circ}{M}_f$ is an open subset of $M_f$.\n\nIf $X$ is a space and $Y \\subset X$ is a closed subset, then a mapping cylinder neighborhood of $X$ is a closed subset $N$ of $X$ with $Y \\subset N$ such that:\n\n• there exists a space $A$ and a map $f\\colon A \\rightarrow Y$ such that $N \\cong M_f$ via a homeomorphism taking $Y \\subset N$ to $Y \\subset M_f$ by the identity; and\n\n• under the homeomorphism from 1, the subspace $\\overset{\\circ}{M}_f$ corresponds to a subspace of $N$ that is open in $X$.\n\nIt is standard and fairly easy that if a subspace $Y$ of $X$ has a mapping cylinder neighborhood, then $Y \\subset X$ has the homotopy extension property (or in other terminology, that the inclusion $Y \\hookrightarrow X$ is a cofibration). This can be found in Hatcher.\n\nNow let $X$ be a CW complex and $Y \\subset X$ be a subcomplex. It is also the case that $Y …",
+  "lean": "theorem main :\n    ∃ (X : Type) (t : TopologicalSpace X),\n      letI := t\n      T2Space X ∧ ∃ c : CWComplex (univ : Set X),\n        letI := c\n        ∃ Y : CWComplex.Subcomplex (univ : Set X),\n          ¬ HasMappingCylinderNeighborhood (Y : Set X)",
+  "solution": {
+    "problem_id": "mo-496669",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19587#proofs/mo-496669.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:13:45.18371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:51Z"
+}

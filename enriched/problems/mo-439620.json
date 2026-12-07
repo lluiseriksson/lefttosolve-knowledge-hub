@@ -1,0 +1,36 @@
+{
+  "id": "mo-439620",
+  "title": "Practical symmetric equivalent to QR factorization updates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/439620",
+  "module": "OMAStatements.S_mo_439620",
+  "file": "statements/mo-439620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As we know, the QR-factorization $Q\\cdot R=A$ of any real symmetric $n \\times n$ matrix $A$ with full rank is unconditionally numerically stable. Further, when A is rank-1-updated, the factorization can be updated in $\\mathcal{O}(n^2)$, and the factorization remains stable after the update as well!\n\nNow, when $A$ is symmetric, I seek a decomposition with all the same properties, plus that the factorization itself is symmetric. So to summarize, these are the properties of a factorization that I seek:\n\n• The factorization is unconditionally numerically stable (i.e., no conditions on inertia, spectrum, norm, M-property, reodering, growth-factor, etc, are permitted to be imposed on $A$ whatsoever).\n\n• The factorization is inherently symmetric (e.g., $Q^T \\cdot R^T \\cdot D \\cdot R \\cdot Q$), i.e., exact multiplication of the factors yields a symmetric matrix.\n\n• The factorization can be updated in $\\mathcal{O}(n^2)$ and remains stable afterwards.\n\nRemark 1: For general symmetric $A$, no assertions can be given on the stability of LDL-factorizations. (In some cases, reorderings do exist, but upon rank-1-update, the matrix would have to be reordered from the start, thus assertions on the …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (Q R : Mat n), lifted Q R = symmetricPart (Q*R) ∧ (lifted Q R)ᵀ = lifted Q R ∧\n      ((Q*R)ᵀ = Q*R → lifted Q R = Q*R)) ∧\n    (∀ (n : ℕ) (A B : Mat n) (c : ℝ) (v : Fin n → ℝ),\n      ‖symmetricPart B-(symmetricPart A+rankStep c v)‖ ≤ ‖B-(A+rankStep c v)‖) ∧\n    (∀ (n : ℕ) (E : Mat n) (κ : ℝ),\n      (∀ x y : Fin n → ℝ, |x ⬝ᵥ (E *ᵥ y)| ≤ κ*Real.sqrt (x ⬝ᵥ x)*Real.sqrt (y ⬝ᵥ y)) →\n      ∀ x y : Fin n → ℝ, |x ⬝ᵥ (symmetricPart E *ᵥ y)| ≤ κ*Real.sqrt (x ⬝ᵥ x)*Real.sqrt (y ⬝ᵥ y)) ∧\n    (∀ (n : ℕ) (A Q R : ℕ → Mat n) (v : ℕ → Fin n → ℝ) (c δ : ℕ → ℝ),\n      (∀ i, A (i+1) = A i + rankStep (c i) (v i)) →\n      (∀ i, ‖Q (i+1)*R (i+1) - (Q i*R i+rankStep (c i) (v i))‖ ≤ δ i) → ∀ t : ℕ,\n      ‖lifted (Q t) (R t)-A t‖ ≤ ‖lifted (Q 0) (R 0)-A 0‖ + ∑ i ∈ range t, δ i) ∧\n    (∀ (n : ℕ) (Q R : Mat n) (x y : Fin n → ℝ), x ⬝ᵥ x ≠ 0 →\n      let S := lifted Q R\n      let r := y-S *ᵥ x\n      let H := repair x r\n      (S+H)ᵀ = S+H ∧ (S+H) *ᵥ x = y ∧\n        innerF H H = 2*(r ⬝ᵥ r)/(x ⬝ᵥ x)-((x ⬝ᵥ r)/(x ⬝ᵥ x))^2) ∧\n    (∀ (n : ℕ) (x r : Fin n → ℝ), x ⬝ᵥ x ≠ 0 → ∀ A : Mat n, Aᵀ=A → A *ᵥ x=r →\n      innerF (repair x r) (repair x r) ≤ innerF A A)",
+  "solution": {
+    "problem_id": "mo-439620",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18261#proofs/mo-439620.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T02:16:58.122429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:44Z"
+}

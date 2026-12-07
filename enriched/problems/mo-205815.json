@@ -1,0 +1,36 @@
+{
+  "id": "mo-205815",
+  "title": "Convex hulls of quasi-convex sets in proper CAT(0) spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/205815",
+  "module": "OMAStatements.S_mo_205815",
+  "file": "statements/mo-205815.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-205815.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a quasi-convex set in some proper CAT(0) space, $X$, and let $\\mbox{Hull}(A)$ be the intersection of all convex sets containing A. Can we conclude that $\\mbox{Hull}(A)$ is in some bounded neighborhood of $A$?\n\nI'm taking the definition that $A$ is quasi-convex if there is a $d$ such that every geodesic between two points in $A$ lies in the $d$ neighborhood of $A$.\n\nIf there is some obvious counterexample to this that I've missed, then I can restrict it even further to the case that I'm most interested in. We may also assume that every geodesic between points in $A$ is $b$-contracting. i.e. All balls (regardless of size) disjoint from the geodesic project onto it as a set of diameter less than $b$.",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [ProperSpace X], IsCAT0 X →\n      ∀ A : Set X, (∃ d : ℝ, IsQuasiConvex A d) →\n        ∃ r : ℝ, ∀ p ∈ hull A, ∃ a ∈ A, dist p a ≤ r",
+  "solution": {
+    "problem_id": "mo-205815",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213596",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T02:23:05.483267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-432272",
+  "title": "For $\\Phi$ a majorant of $1_{[-1/2,1/2]}$, how small can the total variation of $\\widehat\\Phi$ be?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432272",
+  "module": "OMAStatements.S_mo_432272",
+  "file": "statements/mo-432272.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432272.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Phi:\\mathbb{R}\\to \\mathbb{R}$ be a real-valued, symmetric, non-negative function such that $\\Phi(t)\\geq 1$ for $|t|\\leq 1/2$. Assume furthermore that $\\Phi$ and $\\widehat\\Phi$ are both in $L^1\\cap L^2$ and finally recall that the total variation of a function $f:\\mathbb{R}\\to \\mathbb{R}$ is\n$$\n\\DeclareMathOperator{\\Var}{Var}\n\\Var(f)=\\sup_{n\\in\\Bbb N} \\sup_{x_0<x_1<\\dotsc<x_n} \\sum_{i=1}^n |f(x_i)-f(x_{i-1})|.$$\n\n• How small can the total variation $|\\widehat\\Phi|_{\\textrm{TV}}$ be?\n\n1b. Same question, under the assumption that $\\Phi(0)=1$.\n\n• Same question, under the assumption that $C_{\\Phi}:=\\int_{\\Bbb{R}} \\max(\\widehat\\Phi(x),0)\\; dx$ is $\\leq 1 + \\varepsilon$.\n\n2b. Under the same assumption ($C_{\\Phi}\\leq 1 + \\epsilon$): how small can $\\widehat{\\Phi}(0)$ be?\n\nThe motivation for this question is the same as for my previous question An optimization problem: $\\Phi(0)$, $\\widehat{\\Phi}(0)$, $\\Phi$ a majorant : namely, helping to give an answer to Mean value theorem for Dirichlet series - optimize? and Mean value theorem for Dirichlet series of prime support? . An argument based on the Poisson's summation formula (as in one of Noam Elkies's answers to An optimization problem: …",
+  "lean": "theorem main :\n    (IsLeast {B : ℝ | ∃ f : ℝ → ℝ, Admissible f ∧ VariationAtMost (spectrum f) B} 4) ∧\n    (∃ f : ℝ → ℝ, Continuous f ∧ Admissible f ∧ f 0 = 1 ∧ VariationAtMost (spectrum f) 4)",
+  "solution": {
+    "problem_id": "mo-432272",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19529#proofs/mo-432272.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:13:44.430583+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:53Z"
+}

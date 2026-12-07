@@ -1,0 +1,36 @@
+{
+  "id": "mo-37266",
+  "title": "Recovering a piecewise affine function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/37266",
+  "module": "OMAStatements.S_mo_37266",
+  "file": "statements/mo-37266.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-37266.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lets say I have an piecewise affine convex function $f(x_1,x_2)$, on which the following operations are possible:\n\n• Computing $f(x_1,x_2)$.\n\n• Computing a subgradient to $f$ at $(x_1,x_2)$\n\n• Computing all breakpoints along a line $a_1x_1 + a_2x_2 = a_3$\n\nWhat is an efficient algorithm to compute $f$ completely, i.e. to compute all its breakpoints? Are there any general methods?",
+  "lean": "theorem main :\n    (∀ (f : Pt → ℝ) (s : Finset Plane) (_ : s.Nonempty) (_ : hasSupport f)\n      (_ : ∀ p ∈ s, ∀ x, val p x ≤ f x)\n      (_ : ∀ x, skeleton s x → represented f s x), ∀ x, represented f s x) ∧\n    (∀ (f : Pt → ℝ) (x : Pt) (h k : ℝ) (_ : 0<h) (_ : 0<k)\n      (_ : flatX f x h) (_ : flatY f (sx x h) k)\n      (p : Plane) (_ : touches f p (sy (sx x h) k)),\n      touches f p x ∧ ∀ q, touches f q (sy (sx x h) k) → p=q)",
+  "solution": {
+    "problem_id": "mo-37266",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18260#proofs/mo-37266.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:16:57.414633+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:28Z"
+}

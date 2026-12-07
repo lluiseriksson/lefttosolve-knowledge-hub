@@ -1,0 +1,37 @@
+{
+  "id": "mo-139394",
+  "title": "Hilbert metric of a sum of cones",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139394",
+  "module": "OMAStatements.S_mo_139394",
+  "file": "statements/mo-139394.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139394.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $K_{1}$ and $K_{2}$ are pointed closed cones in a finite-dimensional space $V$ whose Hilbert metrics $d_{1},d_{2}$ are known. Is there a way to express the Hilbert metric of $K_{1}+K_{2}$ in terms of $d_{1}$ and $d_{2}$?",
+  "lean": "theorem main :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (K L : PointedCone ℝ E) (hK : K.toConvexCone.Salient) (hL : L.toConvexCone.Salient)\n    (hKc : IsClosed (K : Set E)) (hLc : IsClosed (L : Set E))\n    (x y : E) (hx : x ∈ mink (K : Set E) (L : Set E)) (hy : y ∈ mink (K : Set E) (L : Set E)),\n    hilbertDist (mink (K : Set E) (L : Set E)) x y =\n      reconstruction (K : Set E) (L : Set E) (hilbertDist (K : Set E)) (hilbertDist (L : Set E)) x y ∧\n    ((interior (K : Set E)).Nonempty → (interior (L : Set E)).Nonempty →\n      y ∈ interior (mink (K : Set E) (L : Set E)) →\n      ∀ d₁ d₂ : E → E → ℝ≥0∞,\n        (∀ u ∈ interior (K : Set E), ∀ v ∈ interior (K : Set E), d₁ u v = hilbertDist (K : Set E) u v) →\n        (∀ u ∈ interior (L : Set E), ∀ v ∈ interior (L : Set E), d₂ u v = hilbertDist (L : Set E) u v) →\n        hilbertDist (mink (K : Set E) (L : Set E)) x y =\n          reconstruction (interior (K : Set E)) (interior (L : Set E)) d₁ d₂ x y)",
+  "solution": {
+    "problem_id": "mo-139394",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/17680#proofs/mo-139394.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:16:47.677399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:31Z"
+}

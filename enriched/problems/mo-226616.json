@@ -1,0 +1,36 @@
+{
+  "id": "mo-226616",
+  "title": "Find the axis of symmetry in a point cloud",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/226616",
+  "module": "OMAStatements.S_mo_226616",
+  "file": "statements/mo-226616.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have some dataset which describes a spherical cloud of points in 4D space. Actually, the coordinates of the points are the coefficients of unit quaternions, so you get the idea on what the data is like.\n\nI have to write a program that verifies the assumption that the cloud has one axis of symmetry, which goes through 2 opposite locations on the sphere, let's say its \"north\" and \"south\" poles, with the points supposedly arranged symmetrically around the axis in \"rings\" of 2-4 points. (existance of any of these is not known, this is the very assumption I want to check)\n\nHowever, it is not known, where exactly are the poles on this sphere and what is the orientation of this axis.\n\nThe question is - how do I find the four-dimensional line which is the axis of the symmetry? If the assumption is wrong and the symmetry does not exist in this point cloud, then this also could serve as an answer.\n\nI would really appreciate some help on this since I'm struggling with this for some quite time already.\n\nIn my attempts I tried to approach the problem by first proving the existance of the point rings around the hypothetical axis. If these rings to be found, they'd give a good hint about the …",
+  "lean": "theorem main :\n    (∀ X : Finset Point, (∃ a, axis X a) ↔ finiteTest X) ∧\n    (∀ (X : Finset Point) (a : Point), axis X a → along a (∑ x ∈ X, x)) ∧\n    (∀ (X : Finset Point) (a b : Point), axis X a → axis X b → (∑ x ∈ X, x) ≠ 0 → along a b) ∧\n    (∀ (n : ℕ), n ≠ 0 → ∀ (p q : Fin n → Point) (ε : ℝ), (∀ i, ‖p i-q i‖ ≤ ε) →\n      ‖mean p - mean q‖ ≤ ε ∧\n      ∀ (u : Point), ‖u‖ = 1 → ⟪u, mean p⟫ = 0 → |⟪u, mean q⟫| ≤ ε) ∧\n(∀ (n p q r : Point), rdot n n = 1 → equilateral p q r →\n      (equilateral (proj n p) (proj n q) (proj n r) ↔ rdot p n = rdot q n ∧ rdot q n = rdot r n)) ∧\n    (∀ (n u v : Point), rdot n n = 1 → rdot u u = rdot v v → rdot u v = 0 →\n      ((rdot (proj n u) (proj n u) = rdot (proj n v) (proj n v) ∧ rdot (proj n u) (proj n v) = 0) ↔\n        rdot u n = 0 ∧ rdot v n = 0))",
+  "solution": {
+    "problem_id": "mo-226616",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18257#proofs/mo-226616.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:16:51.99504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-26152",
+  "title": "A solver of a noisy system containing pairs of very similar linear equations, this is not about accurate solving of ill-cond. s.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/26152",
+  "module": "OMAStatements.S_mo_26152",
+  "file": "statements/mo-26152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-26152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let there be a possibly overdetermined system AX = B, where B are some measured data, with a low noise level. To cancel out the measurement noise, and to allow for more unknowns, a large B is acquired, by making a lot of measurements, every time changing measurement conditions, represented by A, only by a very small step. Thus, subsequent rows in A are almost identical. But, rows that are far apart, are substantially different.\n\nThus, within such a system exist equations that are very similar to each other, so their solution hyperplanes are very close to each other.\n\nAdd a minimal noise, or even arithmetic round--off errors, and intersections of such similar hyperplanes can be practically random. Even worse, possibly with very large absolute values.\n\nBut various least squares solvers I tried take these random intersections into account, and return unusable values of X.\n\nBut, if the equations in the system are divided into a number of subsets of mutually dissimilar equations within each set, each subset solved individually by one of the same solvers, and then the solutions averaged into a single one, it turns out the averaged result can be usable.\n\nThe question is, are there …",
+  "lean": "theorem main :\n    (∀ (m : ℕ) (a b y : Fin m → ℝ), 0 < mass a b →\n      let x₁ := average a b y b\n      let x₂ := average a b a y\n      ∀ s t : ℝ, loss (fun i => a i*x₁+b i*x₂) y ≤ loss (fun i => a i*s+b i*t) y) ∧\n    (∀ (m d : ℕ) (A : Matrix (Fin m) (Fin d) ℝ) (y : Fin m → ℝ),\n      (Aᵀ*A).det ≠ 0 → ∀ j : Fin d, ((Aᵀ*A)⁻¹ *ᵥ (Aᵀ *ᵥ y)) j =\n        (∑ f : Fin d → Fin m, (A.submatrix f id).det^2 *\n            ((A.submatrix f id)⁻¹ *ᵥ (y ∘ f)) j) /\n          (∑ f : Fin d → Fin m, (A.submatrix f id).det^2)) ∧\n    (∀ (m d : ℕ) (A : Fin m → Fin d → ℝ) (x : Fin d → ℝ) (y : Fin m → ℝ),\n      (∀ j, (∑ i, (prediction A x i - y i) * A i j) = 0) →\n      ∀ h : Fin d → ℝ,\n        loss (prediction A (x+h)) y = loss (prediction A x) y + dot (prediction A h) (prediction A h) ∧\n        ∀ k E : ℝ, 0 < k → k * dot h h ≤ dot (prediction A h) (prediction A h) →\n          loss (prediction A (x+h)) y ≤ E → dot h h ≤ (E - loss (prediction A x) y) / k)",
+  "solution": {
+    "problem_id": "mo-26152",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18258#proofs/mo-26152.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:16:54.674421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:44Z"
+}

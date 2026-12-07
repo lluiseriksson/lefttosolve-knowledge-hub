@@ -1,0 +1,36 @@
+{
+  "id": "mo-158066",
+  "title": "A curious class in the Hochschild cohomology of graded algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/158066",
+  "module": "OMAStatements.S_mo_158066",
+  "file": "statements/mo-158066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $A$ is a ($\\mathbb Z$-)graded algebra, we can define its Hochschild cohomology in the usual way, via the standard complex of $A$-bimodules:\n\n$$C_*(A)=\\cdots\\rightarrow A\\otimes A\\otimes A\\rightarrow A\\otimes A.$$\n\nSince $A$ is graded, then so is the envelopìng algebra $A^{op}\\otimes A$, therefore there is a ($\\mathbb Z$-)graded $Hom$ in the category of $A$-bimodules, that we can use to define the Hochschild cohomology complex,\n\n$$C^{*,\\bullet}(A)=Hom_{A^{op}\\otimes A}^{\\bullet}(C_*,A).$$\n\nTherefore Hochschild cohomology is bigraded $HH^{*,\\bullet}(A)$ (I'm just interested in $A$ as a bimodule of coefficients).\n\nFollowing some computations of mine, the $(1,0)$-cochain $\\delta$ which multiplies each homogenoeus element in $A$ by its degree\n\n$$\\delta(x)=|x|\\cdot x$$\n\nseems to be a cocycle, and its cohomology class\n\n$$\\{\\delta\\}\\in HH^{1,0}(A)$$\n\nis surprisingly (in my opinion) non-trivial since it can somehow detect the degree of any other cohomology class $y\\in HH^{p,q}(A)$, $|y|=q$, via the Lie bracket\n$$[\\{\\delta\\},y]=|y|\\cdot y.$$\nThat formula actually holds at the cochain level. It's turned out to play an important role in a current project and I wonder whether anybody has …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [CharZero k] (A : Type) [Ring A] [Algebra k A]\n    (𝒜 : ℤ → Submodule k A) [GradedAlgebra 𝒜],\n    -- `δ` is a Hochschild 1-cocycle (a derivation)\n    (∀ x y : A, eulerDer 𝒜 (x * y) = eulerDer 𝒜 x * y + x * eulerDer 𝒜 y) ∧\n    -- `[δ, y] = q • y` at the cochain level for every `p`-cochain `y` of internal degree `q`\n    (∀ (p : ℕ) (q : ℤ) (y : MultilinearMap k (fun _ : Fin p => A) A),\n      (∀ (d : Fin p → ℤ) (a : Fin p → A), (∀ i, a i ∈ 𝒜 (d i)) → y a ∈ 𝒜 (∑ i, d i + q)) →\n      ∀ a : Fin p → A,\n        eulerDer 𝒜 (y a) - ∑ i, y (Function.update a i (eulerDer 𝒜 (a i))) = (q : k) • y a) ∧\n    -- the class of `δ` in `HH^{1,0}(A)` is non-trivial whenever `δ ≠ 0`\n    (eulerDer 𝒜 ≠ 0 → ¬ ∃ a ∈ 𝒜 0, ∀ x, eulerDer 𝒜 x = a * x - x * a)",
+  "solution": {
+    "problem_id": "mo-158066",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6-astra",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/7012#proofs/mo-158066.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T02:12:38.136825+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:55Z"
+}

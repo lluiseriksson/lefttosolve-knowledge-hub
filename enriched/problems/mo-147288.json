@@ -1,0 +1,36 @@
+{
+  "id": "mo-147288",
+  "title": "Computing a 2D Fourier transform on a disk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/147288",
+  "module": "OMAStatements.S_mo_147288",
+  "file": "statements/mo-147288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-147288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a reliable and fast way of evaluating an integral like\n$$\nF(r, \\phi)= \\int_0^1 \\int_0^{2\\pi} f(\\rho, \\theta) e^{2\\pi i \\rho r \\cos(\\theta - \\phi)}\\rho\\, d\\theta\\,d\\rho,\n$$\nwhere $f$ is a complex-valued function defined on the unit disk $\\mathbb{D}=\\{|z|\\leq 1 \\} $, for many values of $(r, \\phi)$ and for several functions $f$. So, quadrature-based methods shouldn't work well here. Apparently neither the approximation by a discrete Fourier transform (evaluated by the FFT) works well. There is a so-called Extended Nijboer-Zernike (ENZ) Analysis (http://www.nijboerzernike.nl/) that tries to do it semi-analytically, approximating $f$ by Zernike polynomials, but still it is not totally satisfactory.\n\nSo, my question is: what is the state of the art of the numerical computation of such type of integrals?",
+  "lean": "theorem main : ∀ {n : ℕ} (cells : Fin n → Measure Point) [∀ i, IsFiniteMeasure (cells i)]\n    (nodes : Fin n → Point) (samples : Fin n → ℂ) (radius err : Fin n → ℝ)\n    (f : Point → ℂ) (k : Point) (value : ℂ) (tolerance : ℝ)\n    (hcover : diskArea = ∑ i, cells i)\n    (hint : ∀ i, Integrable (fun x => f x * wave k x) (cells i))\n    (hdata : ∀ i, ∀ᵐ x ∂cells i, ‖x - nodes i‖ ≤ radius i ∧ ‖f x - samples i‖ ≤ err i)\n    (hcompute : ‖rule cells nodes samples k - value‖ ≤ tolerance),\n    ‖field f k - value‖ ≤\n      (∑ i, (err i + ‖samples i‖ * (2 * Real.pi * ‖k‖ * radius i)) *\n        (cells i).real univ) + tolerance",
+  "solution": {
+    "problem_id": "mo-147288",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18256#proofs/mo-147288.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:16:49.230041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:27:30Z"
+}
