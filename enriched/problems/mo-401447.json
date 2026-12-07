@@ -1,0 +1,36 @@
+{
+  "id": "mo-401447",
+  "title": "How could this difference in series of power of zeros associated to counting integers and counting primes be explained?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401447",
+  "module": "OMAStatements.S_mo_401447",
+  "file": "statements/mo-401447.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401447.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Introduction:\n\nIn this 1992 paper, J.B. Keiper (an amazing person, who tragically died way too young), derives several power series expansions of the Riemann $\\xi$-function that involve infinite sums of powers of the non-trivial zeros $\\rho$ (taken in pairs).\n\n$$\\sigma_k= \\sum_{\\rho} \\frac{1}{\\rho^k}$$\n\nAnalogy:\n\nWe know that the non-trivial zeros $\\rho$ of $\\zeta(s)$ drive the oscillating (error) term in the prime counting function(s). Analogously, the zeros $\\mu = 0 \\pm 2\\pi n i$ induce the oscillating (sawtooth) behaviour in the integer counting function. The entire function associated with the $\\mu$'s is $\\xi_i(s)=\\frac{2}{s}\\sinh\\left(\\frac{s}{2}\\right)$. Now also define ($\\mu$'s taken in pairs):\n\n$$\\hat{\\sigma}_k= \\sum_{\\mu} \\frac{1}{\\mu^k} = \\frac{\\zeta(1-k)}{\\Gamma(k)}$$\n\nComparison:\n\nI found that all the expansions for $\\xi(s)$ from Keiper's paper can be replicated for $\\xi_i(s)$ and the results/relations are fully equivalent except for these three:\n\n\\begin{align}\n\\sum_{k=1}^\\infty \\frac{\\sigma_k}{k} &=0 \\qquad \\tag{Kei 16}\\\\\n\\sigma_1 &= -\\sum_{k=1}^\\infty \\sigma_k \\qquad \\tag{Kei 17}\\\\\n\\sigma_{j+1} &= (-1)^{j+1} \\sum_{k=1}^\\infty \\binom{k-1}{j}\\sigma_k \\qquad \\tag{Kei …",
+  "lean": "theorem main :\n    ∀ (ρ : PrimeZeros) (r : ℝ≥0∞), 1 < r →\n      HasFPowerSeriesOnBall primeLog (logSeries (primePower ρ)) 0 r →\n      (∀ x, primeLog (1 - x) = primeLog x) ∧\n      (∀ x, integerLog (-x) = integerLog x) ∧\n      HasFPowerSeriesOnBall integerLog (logSeries integerCoeff) 0 2 ∧\n      HasFPowerSeriesOnBall normalizedLog (logSeries normalizedCoeff) 0 2 ∧\n      (valueSum (primePower ρ) = 0 ∧ primePower ρ 1 = -binomialSum (primePower ρ) 0 ∧\n        ∀ j, primePower ρ (j + 1) = (-1 : ℝ) ^ (j + 1) * binomialSum (primePower ρ) j) ∧\n      ((∀ k, Odd k → integerPower k = 0) ∧ specialValue 1 = -1 / 2 ∧\n        ∀ j, specialValue (j + 2) = integerPower (j + 2)) ∧\n      (valueSum normalizedCoeff = -Real.log (Real.exp 1 - 1) ∧\n        -binomialSum normalizedCoeff 0 = 1 / (Real.exp 1 - 1) ∧\n        ∀ j, (-1 : ℝ) ^ (j + 1) * binomialSum normalizedCoeff j =\n          stirlingValue j + if j = 0 then 1 else 0) ∧\n      (valueSum integerCoeff = 1 / 2 - Real.log (Real.exp 1 - 1) ∧\n        ∀ j, binomialSum integerCoeff j =\n          binomialSum normalizedCoeff j + if j = 0 then 1 / 2 else 0)",
+  "solution": {
+    "problem_id": "mo-401447",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213488",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:17.339773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:16Z"
+}

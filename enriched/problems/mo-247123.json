@@ -1,0 +1,36 @@
+{
+  "id": "mo-247123",
+  "title": "Function expansion in high partition Jack polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247123",
+  "module": "OMAStatements.S_mo_247123",
+  "file": "statements/mo-247123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For Jack polynomials $J_\\lambda^\\alpha(x_1,x_2,...,x_n)$ there exists i.e. the following relation\n\n$$\\sum_\\lambda J_\\lambda^\\alpha(x_1,x_2,...,x_n)J_{\\lambda'}^{\\frac{1}{\\alpha}}(y_1,y_2,...,y_m)=\\prod_{i=1}^n\\prod_{j=1}^m(1+x_i y_j)$$\n\nwhere the sum is over all positive integer partitions $\\lambda$, and $\\lambda'$ is the conjugate partition. (See i.e. eq. 3.12 in terms of Macdonald polynomials here, take $q=t^\\alpha$ and $t\\to 1$ to reduce to Jack polynomials.) The sum over $\\lambda$ terminates based on the values of $n$ and $m$. For instance, using eq. (10.15) of this paper in case when $n=m=2$, it is easy to verify explicitly that (suppressing the arguments on the $J$'s)\n\n$$J_{2,2}^\\alpha J_{2,2}^{\\frac{1}{\\alpha}}+J_{2,1}^\\alpha J_{2,1}^{\\frac{1}{\\alpha}}+J_{2,0}^\\alpha J_{1,1}^{\\frac{1}{\\alpha}}+J_{1,1}^\\alpha J_{2,0}^{\\frac{1}{\\alpha}}+J_{1,0}^\\alpha J_{1,0}^{\\frac{1}{\\alpha}}+J_{0,0}^\\alpha J_{0,0}^{\\frac{1}{\\alpha}}=\\prod_{i=1}^2\\prod_{j=1}^2(1+x_i y_j)$$\n\nNow I wonder if similar expansion formulas exist for cases where the partitions $\\lambda$ reach arbitrarily high numbers for small $n$ and $m$? For instance, leaving $n=m=2$, do you know of an expansion of a function …",
+  "lean": "theorem main : ∀ α : ℝ, 0 < α → ∃ P Q : ℕ → ℝ → ℝ → ℝ,\n  (∀ k, RectJack α k (P k) ∧ RectJack α⁻¹ k (Q k)) ∧\n  (∀ k R, RectJack α k R → R = P k) ∧\n  ∀ x₁ x₂ y₁ y₂ : ℝ, 0 < |x₁*x₂*y₁*y₂| → |x₁*x₂*y₁*y₂| < 1 →\n    HasSum (fun k => P k x₁ x₂ * Q k y₁ y₂) (1-x₁*x₂*y₁*y₂)⁻¹ ∧\n    ∀ k : ℕ, P k x₁ x₂ * Q k y₁ y₂ ≠ 0",
+  "solution": {
+    "problem_id": "mo-247123",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-247123.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:23.27379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:38Z"
+}

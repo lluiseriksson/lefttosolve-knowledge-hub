@@ -1,0 +1,37 @@
+{
+  "id": "mo-204066",
+  "title": "How does one calculate/estimate/guarantee the girth of a non-Abelian Cayley graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/204066",
+  "module": "OMAStatements.S_mo_204066",
+  "file": "statements/mo-204066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is in reference to this other question, \n\nCan someone point out references (or explain!) which give techniques of being able to prove for any Cayley graph this property of having a girth logarithmic in size of the group? \n\nThe only example like this that I can see is this argument in theorem 3.4 in this paper, http://math1.math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf but this looks like an extremely specialized calculation and its not clear to me if anything here can be done in other situations. I would like to to know if there are any generic insights known! \n\nI am guessing that there will be a difference in the techniques depending on which of the 3 scenarios in the linked MO question is one trying to address. Given a non-Abelian group proving that (1) there exists a set of generators with this property will possibly entail a totally different proof than proving that (2) any arbitrarily picked large enough symmetric generating set or (3) a symmetric generating set picked uniformly at random has this logarithmic girth property. \n\nAlso if someone can point out methods about finding one such symmetric generating set with this property in …",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∀ p : ℕ, p.Prime →\n    ∀ (v : Matrix.SpecialLinearGroup (Fin 2) (ZMod p))\n      (w : (SimpleGraph.mulCayley (gens p)).Walk v v), w.IsCycle →\n      c * Real.log (Nat.card (Matrix.SpecialLinearGroup (Fin 2) (ZMod p))) ≤ w.length",
+  "solution": {
+    "problem_id": "mo-204066",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214773",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T05:43:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:10Z"
+}

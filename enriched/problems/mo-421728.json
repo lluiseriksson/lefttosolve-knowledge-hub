@@ -1,0 +1,36 @@
+{
+  "id": "mo-421728",
+  "title": "Cohomology of compact open subgroups of semisimple groups over local fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421728",
+  "module": "OMAStatements.S_mo_421728",
+  "file": "statements/mo-421728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a local field, $\\mathcal{O}$ its ring of integers, $k$ its residue field, and $G$ a split semisimple group over $\\mathcal{O}$. Let $K$ be an open subgroup of $G(\\mathcal{O})$; more generally, one could consider any compact open subgroup of the group of rational points of a semisimple group over $E$, but I don't need this.\n\nAssume that the Dynkin type of $G$ is fixed and $V$ is a non-trivial highest weight representation of $G_E$ (assumed to be irreducible). Is there a constant $N(V)$ depending on the weight of $V$ so that $H^1(K, V) = 0$ if $p = \\mathrm{char}(k) > N(V)$, where the cohomology is group cohomology computed with continuous cochains.\n(The main case of interest for me is when $V$ is the adjoint representation.)\n\nIf $\\mathrm{char}(E) = 0$ then the vanishing always holds (in all degrees) by results of M. Lazard in this\npaper; the main point is that Lazard proves that group cohomology (of a finite dimensional representation) is almost the same as Lie algebra cohomology (in all degrees) for any $p$-adic analytic group, and the vanishing of Lie algebra cohomology for semisimple Lie algebras is well-known.\n\nIf $\\mathrm{char}(E) = p$ then the connection with Lie …",
+  "lean": "theorem main : ∀ N : ℕ, ∃ p : ℕ, p.Prime ∧ p > max N 2 ∧ ∃ F : G p → M (R p),\n (∀ n, ∃ m, ∀ g h : G p, Agree m g.val h.val → Agree n (F g) (F h)) ∧\n (∀ g h, F (g*h) = F g * h.val + g.val * F h) ∧\n (∀ g, ((F g) * (g⁻¹).val).trace = 0) ∧\n ¬ ∃ B : M (LaurentSeries (ZMod p)), ∀ g, (F g).map (algebraMap (R p) (LaurentSeries (ZMod p))) = B * g.val.map (algebraMap (R p) (LaurentSeries (ZMod p))) - g.val.map (algebraMap (R p) (LaurentSeries (ZMod p))) * B",
+  "solution": {
+    "problem_id": "mo-421728",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-421728.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:01.313058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:34Z"
+}

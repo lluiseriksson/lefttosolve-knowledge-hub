@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1808.07923",
+  "title": "Boundaries of Baumslag-Solitar Groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1808.07923",
+  "module": "OMAStatements.S_arxiv_1808_07923",
+  "file": "statements/arxiv-1808.07923.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1808.07923.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The general questions of which groups admit $\\mathcal{Z}$- or $\\mathcal{EZ}$-structures remain open.\n\nA $\\mathcal{Z}$-structure on a group $G$ was introduced by Bestvina in order to extend the notion of a group boundary beyond the realm of CAT(0) and hyperbolic groups. A refinement of this notion, introduced by Farrell and Lafont, includes a $G$-equivariance requirement, and is known as an $\\mathcal{EZ}$-structure. The general questions of which groups admit $\\mathcal{Z}$- or $\\mathcal{EZ}$-structures remain open. In this paper we add to the current knowledge by showing that all Baumslag-Solitar groups admit $\\mathcal{EZ}$-structures and all generalized Baumslag-Solitar groups admit $\\mathcal{Z}$-structures.",
+  "lean": "theorem main : ∀ {G X Y : Type u} [Group G] [MetricSpace X] [ProperSpace X]\n    [MulAction G X] [MetricSpace Y] [CompactSpace Y] [Nonempty Y]\n    (Z : Set Y) (e : X → Y), IsEmbedding e → range e = Zᶜ →\n    IsAbsoluteRetract Y → IsZSet Z → IsGeometricAction G X →\n    ((∀ C : Set X, IsCompact C → ∀ U : Set (Set Y), (∀ V ∈ U, IsOpen V) →\n      ⋃₀ U = univ → ∀ᶠ g : G in cofinite, ∃ V ∈ U, translated e C g ⊆ V) ↔\n    (∀ C : Set X, IsCompact C → ∀ ε : ℝ, 0 < ε →\n      ∀ᶠ g : G in cofinite, Metric.diam (translated e C g) < ε))",
+  "solution": {
+    "problem_id": "arxiv-1808.07923",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214872",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-07T05:47:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "wp-universal-point-sets-of-subquadratic-size-for-planar-graphs",
+  "title": "Universal point sets of subquadratic size for planar graphs",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 69,
+  "ref": "https://en.wikipedia.org/wiki/Universal_point_set",
+  "module": "OMAStatements.S_wp_universal_point_sets_of_subquadratic_size_for_planar_graphs",
+  "file": "statements/wp-universal-point-sets-of-subquadratic-size-for-planar-graphs.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-universal-point-sets-of-subquadratic-size-for-planar-graphs.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∃ f : ℕ → ℕ, (fun n => (f n : ℝ)) =o[atTop] (fun n => (n : ℝ) ^ 2) ∧\n      ∀ n : ℕ, ∃ P : Finset (EuclideanSpace ℝ (Fin 2)), P.card ≤ f n ∧\n        ∀ G : SimpleGraph (Fin n), (∃ pos, IsStraightLineDrawing G pos) →\n          ∃ pos, IsStraightLineDrawing G pos ∧ ∀ v, pos v ∈ P",
+  "solution": {
+    "problem_id": "wp-universal-point-sets-of-subquadratic-size-for-planar-graphs",
+    "handle": "ChimdinduDenalexOrakwue",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213289",
+    "points": 69,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:10.252729+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:18Z"
+}

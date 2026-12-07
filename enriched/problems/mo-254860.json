@@ -1,0 +1,37 @@
+{
+  "id": "mo-254860",
+  "title": "Basic question on p-adic Hodge theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/254860",
+  "module": "OMAStatements.S_mo_254860",
+  "file": "statements/mo-254860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am starting to study the rudiments of p-adic Hodge theory and I have the following basic question. Let $\\chi$ be the unramified quadratic character of $G_p = \\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p)$ and let $V=\\mathbb{Q}_p(\\chi)$ denote the $1$-dimensional $p$-adic representation on which $G_p$ acts through $\\chi$.\n\nThen $V$ is cristalline, because $D(V) := (B_{\\mathrm{cris}}\\otimes V)^{G_p} = \\mathbb{Q}_p\\cdot (b\\otimes 1)$, where $b$ is an element on the quadratic unramified extension of $\\mathbb{Z}_p$ on which $G_p$ acts via $\\chi$.\n\nWhat is the definition of Hodge-Tate weight of $V$? Reading Berger's course one finds that $V\\otimes \\mathbb{C_p}$ must be isomorphic as a $G_p$-module to some Tate twist $\\mathbb{C_p}(i) := \\mathbb{C_p}(\\varepsilon^i)$, where $\\varepsilon$ is the cyclotomic character, in which case one says that the Hodge-Tate weight of $V$ is this integer $i$. \n\nBut in this simple example $V=\\mathbb{Q}_p(\\chi)$ and hence $V\\otimes \\mathbb{C_p}=\\mathbb{C}_p(\\chi)$, which is not isomorphic as a $G_p$-module to any $\\mathbb{C_p}(i)$. What elementary thing am I missing? Is it just a matter of conventions?\n\nAnother example that I do not understand is: let …",
+  "lean": "theorem main :\n    ∀ (G K : Type*) [Group G] [Field K] (A : GAction G K)\n      (χ : G →* Kˣ),\n      (∀ g : G, (χ g : K) * (χ g : K) = 1) →\n      ∀ b : K, b ≠ 0 →\n      (∀ g : G, A.act g b = (χ g : K) * b) →\n      ∃ f : K →ₗ[K] K, Function.Bijective f ∧\n        ∀ g x, A.act g (f x) = f ((χ g : K) * A.act g x)",
+  "solution": {
+    "problem_id": "mo-254860",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205127",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:24.228351+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-475605",
+  "title": "Group structure on $\\mathbb{Z}$-points of an algebraic torus over $\\mathbb{Z}[1/N]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/475605",
+  "module": "OMAStatements.S_mo_475605",
+  "file": "statements/mo-475605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the affine conic $C\\subset\\mathbb{A}^2_\\mathbb{Z}$ cut out by $x^2 + axy + y^2 + b$, where $a,b\\in\\mathbb{Z}$.\n\nAssume that $a\\ne \\pm 2$, and that $C$ admits an integral point $(x_0,y_0)$. The quadratic form $x^2+axy+y^2$ has discriminant $a^2-4$. Let $N := b(a^2-4)$. I believe that the base change of $C$ to $\\mathbb{Z}[\\frac{1}{N}]$ is a (nonsplit) algebraic torus over $\\mathbb{Z}[\\frac{1}{N}]$. Is this true?\n\nAssuming this, $C(\\mathbb{Z}[1/N])$ admits a group structure where $(x_0,y_0)$ is the origin. Is there a subset of $C(\\mathbb{Z})$ which is also a group? Does the entirety of $C(\\mathbb{Z})$ admit a group structure?\n\nIf $C$ were an elliptic curve with multiplicative reduction at every non-smooth special fiber, one obtains a group structure on the integral points which lie in the smooth locus. Is something like this still true in our case?",
+  "lean": "theorem main :\n    (∀ a : ℤ, a ≠ 2 → a ≠ -2 →\n      ¬ Nonempty (Quad ℚ (a : ℚ) →ₐ[ℚ] ℚ)) ∧\n    (∀ a b : ℤ, LocalizedConclusion a b) ∧\n    (∀ a b : ℤ, b ≠ 0 → IntegralSubgroup a b) ∧\n    (∀ a : ℤ, a ≠ 2 → a ≠ -2 →\n      Subsingleton (Base a 0) ∧ ∀ z : Conic a 0, z.val = 0) ∧\n    SmoothCounterexample",
+  "solution": {
+    "problem_id": "mo-475605",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213492",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:17.739287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:14Z"
+}

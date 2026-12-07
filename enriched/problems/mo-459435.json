@@ -1,0 +1,36 @@
+{
+  "id": "mo-459435",
+  "title": "Chip firing on hypergraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459435",
+  "module": "OMAStatements.S_mo_459435",
+  "file": "statements/mo-459435.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459435.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A (finite) hypergraph is a pair $(V, \\mathcal{E})$ where $V$ is a finite set of vertices and $\\mathcal{E}\\subseteq\\mathcal{P}(V)$ with each $E\\in\\mathcal{E}$ having at least two elements; a configuration on a hypergraph $(V,\\mathcal{E})$ is a map $c:V\\rightarrow\\mathbb{Z}$. For $v\\in V$ let $A(v)=\\{E\\in\\mathcal{E}: v\\in E\\}$ and let $D(v)=\\vert A(v)\\vert$. Given a configuration $c$ on a hypergraph $(V,\\mathcal{E})$ and a vertex $v\\in V$, there are in general many ways to fire $c$ at $v$. Specifically, write $c\\rightarrow_vc'$ iff there is a function $f: A(v)\\rightarrow V$ such that\n\n• $c'(v)=c(v)-D(v)$,\n\n• $f(E)\\in E\\setminus\\{v\\}$ for each $E\\in A(v)$, and\n\n• for $w\\not=v$ we have $c'(w)=c(w)+\\vert f^{-1}(\\{w\\})$.\n\nBasically, vertex $v$ gives up $D(v)$ \"coins,\" one per \"hyperedge.\" Note that we can have $c'(w)-c(w)>1$ by having multiple \"hyperedges\" containing both $w$ and the firing vertex $v$.\n\nThis notion of firing gives rise to two versions of the chip-firing game, a \"solitaire\" version and a \"competitive\" version.\n\n• Solitaire version $\\mathsf{S}(H,c_0)$: A single player, given a starting configuration $c_0$ on a hypergraph $H$, tries to build a sequence …",
+  "lean": "theorem main : ∀ (n : ℕ) (O : Finset (V n × V n)) (L : Finset (Finset (V n))),\n    (∀ e ∈ O, e.1 < e.2) → (∀ e ∈ L, 3 ≤ e.card) →\n    ((∃ c, Solo O L c ∧ ¬ Force O L c) ↔ L.Nonempty)",
+  "solution": {
+    "problem_id": "mo-459435",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207448",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:37.898403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:24Z"
+}

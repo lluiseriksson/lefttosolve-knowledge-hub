@@ -1,0 +1,37 @@
+{
+  "id": "mo-193755",
+  "title": "Very frustrated reading a proof of the faithfulness of Artin's representation of braid groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/193755",
+  "module": "OMAStatements.S_mo_193755",
+  "file": "statements/mo-193755.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-193755.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading BRAID GROUPS, FREE GROUPS, AND THE LOOP SPACE OF THE 2-SPHERE by F.R. Cohen and J. Wu and here is an extract of the paper:\n\n(The proof is not finished yet but I am very confused by now.)\n\nI couldn't understand the proof at all, will really appreciate if anyone could shed some lights on the proof. It seems to me that the authors did not prove that the Artin's representation is given by the composite $E\\circ I$, and I have no idea why $P_{n+1}$ is isomorphic to the pullback. Here are some information that might be useful:\n\n• Let $G$ be a group and let $\\mathrm{Aut}(G)$ be the automorphism group of $G$. The holomorph of $\\mathrm{Hol}(G)$, is defined as follows:\n\n• As a set, $\\mathrm{Hol}(G)=\\mathrm{Aut}(G)\\times G$;\n\n• For each $x,y\\in G$ and $f,g\\in\\mathrm{Aut}(G)$, the multiplication on $\\mathrm{Hol}(G)$ is defined by $$(f,x)\\cdot(g,y)=(fg, g^{-1}(x)y)\\text{.}$$\n\n• The map $A:B_n\\to \\mathrm{Aut}(F_n)$ is the Artin's representation of braid groups, where $B_n$ is the braid group, $P_n$ is the pure braid group, $F_n$ is the free group of rank $n$.\n\n• The corollary is after the following lemma:\n\n• Theorem 2.3:\n\nHere I am not asking for an alternative proof of the result, …",
+  "lean": "theorem main :\n    ∀ (r : ℕ) (P Q : Type) [Group P] [Group Q]\n      (A : P →* MulAut (OldFree (r + 2)))\n      (forget : Q →* P) (sectionMap : P →* Q) (kernel : OldFree (r + 2) →* Q)\n      (generators : Set P),\n      Function.Injective kernel →\n      (∀ q, forget q = 1 ↔ q ∈ kernel.range) →\n      (∀ b, forget (sectionMap b) = b) →\n      Subgroup.closure generators = ⊤ →\n      (∀ b ∈ generators, ∀ i, kernel (A b (FreeGroup.of i)) =\n        sectionMap b * kernel (FreeGroup.of i) * (sectionMap b)⁻¹) →\n      (∃ equiv : Q ≃* Pullback A,\n        (∀ q, (equiv q).val.1 = forget q) ∧\n        (∀ x, (equiv (kernel x)).val = (1, ⟨x, 1⟩)) ∧\n        (∀ b, (equiv (sectionMap b)).val = (b, ⟨1, A b⟩))) ∧\n      (∀ (artin : Q →* MulAut (NewFree (r + 2))),\n        let i := Fin.last (r + 1)\n        let adjacent := lastArtinGenerator i\n        (artin (kernel (FreeGroup.of i))).toMonoidHom = adjacent.comp adjacent →\n        ∀ I : Q → Hol (r + 2), ∃ q, (artin q).toMonoidHom ≠ holAction (I q))",
+  "solution": {
+    "problem_id": "mo-193755",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213327",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:37.052819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:26Z"
+}

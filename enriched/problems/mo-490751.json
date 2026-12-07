@@ -1,0 +1,36 @@
+{
+  "id": "mo-490751",
+  "title": "Singularities of Dirichlet series replacing coefficients by absolute values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490751",
+  "module": "OMAStatements.S_mo_490751",
+  "file": "statements/mo-490751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s = \\sigma + it$ and $f(s) = \\sum_{n = 1}^{\\infty} a_n n^{-s}$ be a Dirichlet series with complex coefficients $a_n$, absolutely convergent for $\\sigma > 1$, with an Euler product and with a pole of order $m$ at $s = 1$. We can also assume $f$ is a Selberg-class function if necessary.\n\nSuppose that we now replace the coefficients $a_n$ by their absolute values to get the series $g(s) = \\sum_{n = 1}^{\\infty} |a_n| n^{-s}$. The new series $g(s)$ obviously converges absolutely for $\\sigma > 1$ as well.\n\nQuestions: What can we say about its singularities on $\\sigma = 1$? Does it also have a pole of order $m$ at $s = 1$, or can we at least rule out an essential singularity there?",
+  "lean": "theorem main : ∃ a : ℕ → ℂ,\n    a 1 = 1 ∧ (∀ m n : ℕ, m ≠ 0 → n ≠ 0 → a (m * n) = a m * a n) ∧\n    (∀ s : ℂ, 1 < s.re → LSeriesSummable a s) ∧\n    (∃ F : ℂ → ℂ, MeromorphicAt F 1 ∧ meromorphicOrderAt F 1 = ((-1 : ℤ) : WithTop ℤ) ∧\n      ∀ s : ℂ, 1 < s.re → F s = LSeries a s) ∧\n    (∃ G : ℂ → ℂ, MeromorphicAt G 1 ∧ meromorphicOrderAt G 1 = ((-2 : ℤ) : WithTop ℤ) ∧\n      ∀ s : ℂ, 1 < s.re → G s = LSeries (fun n => ((‖a n‖ : ℝ) : ℂ)) s)",
+  "solution": {
+    "problem_id": "mo-490751",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207447",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:25.183704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:28Z"
+}

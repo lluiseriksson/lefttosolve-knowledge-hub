@@ -1,0 +1,37 @@
+{
+  "id": "mo-249652",
+  "title": "Time-dependent Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249652",
+  "module": "OMAStatements.S_mo_249652",
+  "file": "statements/mo-249652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the Sobolev space $H^1((a,b);H^2(\\mathbb{R}))$ and a function $g$ in that space. Consider now another function $f \\in C_c^{\\infty}((a,b) \\times \\mathbb{R}).$ Then\nfor almost any $t \\in (a,b)$ we have $g(t)f(t) \\in H^2(\\mathbb{R}).$ Now, the Laplacian on $\\mathbb{R}$ maps $H^2$ into $L^2$, thus we can apply it\n$\\Delta ( f(t)g(t)) \\in L^2(\\mathbb{R}).$ \n\nWe can also first differentiate the product $\\frac{d}{dt}(f(\\cdot)g(\\cdot)) \\in L^2((a,b); H^2(\\mathbb{R}))$ Then this is pointwise also a.e. in $H^2(\\mathbb{R})$ and can then apply the Laplacian, i.e. $\\Delta \\left( \\frac{d}{dt}(f(t)g(t))\\right) \\in L^2(\\mathbb{R}).$\n\nSo far nothing but the definition. \n\nBut: Is it true that $t \\mapsto \\Delta(f(t)g(t)) \\in H^1((a,b); L^2(\\mathbb{R}))$ and is it then true that $\\frac{d}{dt}\\left(\\Delta(f(t)g(t)) \\right) = \\Delta \\left( \\frac{d}{dt} (f(t)g(t))\\right)$ for a.e. $t$?",
+  "lean": "theorem main : ∀ a b : ℝ, a < b → ∀ u v : ℝ → Jet, (∀ᵐ t ∂volume.restrict (Ioo a b), spatial (u t) ∧ spatial (v t)) → H1 a b u v → H1 a b (fun t => (u t).2.2) (fun t => (v t).2.2)",
+  "solution": {
+    "problem_id": "mo-249652",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-249652.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:29.049642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:36Z"
+}

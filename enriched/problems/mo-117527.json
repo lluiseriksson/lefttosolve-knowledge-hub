@@ -1,0 +1,36 @@
+{
+  "id": "mo-117527",
+  "title": "Reflexive-saturated Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/117527",
+  "module": "OMAStatements.S_mo_117527",
+  "file": "statements/mo-117527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-117527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say that a Banach space $X$ is strongly saturated by reflexive subspaces if every closed subspace $Y\\subset X$ contains a further reflexive subspace $Z\\subset Y$ with $\\mbox{dens }Y=\\mbox{dens Z}$. If I recall correctly, the long James space has this property (it is strongly saturated by Hilbert spaces).\n\nI would like to know how far from a reflexive space can be a space with this property. To quantify \"the distance to a reflexive space\" I ask the following question:\n\nIs there a Banach space $X$ strongly saturated by reflexive subspaces such that $\\ell_\\infty(\\omega_1)$ (or $\\ell_\\infty / c_0$) embeds into $X^{**}$?\n\n(in my vague understanding, containment of $\\ell_\\infty$, say, is still not very far...)",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X),\n      CompleteSpace X ∧\n      IsStronglyReflexiveSaturated X ∧\n      (IsomorphicallyEmbeds ellInftyOmega1 (StrongDual ℝ (StrongDual ℝ X)) ∨\n        EllInftyModC0Embeds (StrongDual ℝ (StrongDual ℝ X)))",
+  "solution": {
+    "problem_id": "mo-117527",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214804",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:43:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:58:12Z"
+}
