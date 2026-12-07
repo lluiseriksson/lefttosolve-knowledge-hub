@@ -1,0 +1,36 @@
+{
+  "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos1057_erdos_1057_variants_agp_infinite_R1_H2_R3_H1_R1_H1_R1_H1_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2.lean",
+  "parent": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1",
+  "reduction": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1",
+  "statement": "∃ Ct : ℝ, 1 ≤ Ct ∧ (∀ {d : ℕ} [NeZero d] {σ t : ℝ} (hσ : 99 / 100 ≤ σ) (hσ1 : σ ≤ 1) (ht : 0 ≤ t) (hLD : 200 ≤ Real.log ((d : ℝ) * (t + 2))) (hT1 : 2 * 10 ^ 14 * Ct * Real.log ((d : ℝ) * (t + 2)) ≤ ((d : ℝ) * (t + 2)) ^ (79 / 4000 : ℝ)) (hT2 : 320000 * (1000000000 : ℝ) * (6432 * 2 * 1200000 * (5184 : ℝ) * Ct ^ 3) * Real.log ((d : ℝ) * (t + 2)) ≤ ((d : ℝ) * (t + 2)) ^ (13 / 500 : ℝ)) {𝒳 : Finset (DirichletCharacter ℂ d)} {good : ℂ → Prop} (hgood : ∀ χ ∈ 𝒳, χ = 1 → ∀ ρ : ℂ, good ρ → (Real.log (Real.log (((d : ℝ) * (t + 2)) : ℝ)) + (6/5) * ((1 - σ) * Real.log (((d : ℝ) * (t + 2)) : ℝ)) + ((Real.log (3200 * Real.exp 1 * 60)) : ℝ) : ℝ) ≤ |ρ.im|) {CM : ℝ} (hCM : 0 ≤ CM) (hMertens : (∏ p₉ ∈ ((Finset.Icc 1 ⌊((((((d : ℝ) * (t + 2)) : ℝ) ^ (1/100 : ℝ) : ℝ)) : ℝ)⌋₊).filter Nat.Prime : Finset ℕ), (1 - (p₉ : ℝ)⁻¹)⁻¹ : ℝ) ≤ CM * Real.log (((((d : ℝ) * (t + 2)) : ℝ) ^ (1/100 : ℝ) : ℝ))) (par : ℕ), (((((𝒳 : Finset (DirichletCharacter ℂ _)) ×ˢ Finset.range ((⌊2 * t * Real.log ((d : ℝ) * (t + 2))⌋₊ : ℕ) + 1)).filter (fun p₉ => (((((Carmichael.finite_LZerosBox (p₉.1 : DirichletCharacter ℂ _) σ t).toFinset : Finset ℂ)).filter (fun ρ₉ : ℂ => good ρ₉ ∧ (⌊((ρ₉ : ℂ).im + t) * Real.log ((d : ℝ) * (t + 2))⌋₊ : ℕ) = (p₉.2 : ℕ)) : Finset ℂ)).Nonempty ∧ p₉.2 % 2 = par) : Finset (DirichletCharacter ℂ _ × ℕ))).card : ℝ) ≤ (3200 * (1000000000 : ℝ) * (CM * (1608 * (1 + (5184 : ℝ)) : ℝ) * (5 + 2 * Real.log 400) : ℝ) : ℝ) * (((((d : ℝ) * (t + 2)) : ℝ) ^ (6/5 : ℝ) : ℝ)) ^ (2 - 2 * σ))",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2",
+    "handle": "vincentmele",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215566#closed",
+    "points": 1,
+    "contributors": [
+      "vincentmele"
+    ],
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:36Z"
+}

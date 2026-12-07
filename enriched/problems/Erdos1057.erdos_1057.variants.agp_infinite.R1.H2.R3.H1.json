@@ -1,0 +1,36 @@
+{
+  "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 2,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos1057_erdos_1057_variants_agp_infinite_R1_H2_R3",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.lean",
+  "parent": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2",
+  "reduction": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3",
+  "statement": "∃ D : ℝ, ∃ z₃ : ℕ, ∀ x L : ℕ, z₃ < x → 1 < L → Squarefree L →\n    (∀ q : ℕ, q.Prime → q ∣ L → (q : ℝ) ≤ (x : ℝ) ^ ((79 : ℝ) / 200)) →\n    (∑ q ∈ L.primeFactors, (1 : ℝ) / q) ≤ 3 / 160 →\n    ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ (x : ℝ) ^ ((79 : ℝ) / 100) ∧ k.Coprime L ∧\n      (2 : ℝ) ^ (-D - 2) / Real.log x *\n        ((L.divisors.filter (fun d : ℕ => (d : ℝ) ≤ (x : ℝ) ^ ((21 : ℝ) / 100))).card : ℝ)\n      ≤ ((L.divisors.filter (fun d => d * k + 1 ≤ x ∧ (d * k + 1).Prime)).card : ℝ)",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1",
+    "handle": "vincentmele",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215533#closed",
+    "points": 1,
+    "contributors": [
+      "vincentmele"
+    ],
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:42Z"
+}

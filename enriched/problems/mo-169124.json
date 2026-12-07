@@ -1,0 +1,37 @@
+{
+  "id": "mo-169124",
+  "title": "Justification of the convolution operation of $L^1(G)$ functions where $G$ is a LCA group (measurability)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/169124",
+  "module": "OMAStatements.S_mo_169124",
+  "file": "statements/mo-169124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a locally compact abelian Hausdorff group (LCA), and $\\lambda$ is the Haar measure on it. We all know the convolution of two $L^1(\\lambda)$ functions $f$ and $g$ on $G$ is defined as\n$$f\\ast g(x) = \\int_G f(x-y) g(y) d\\lambda(y).$$\n\nIn order to show that this is well defined (i.e. the integral converges) for almost all $x$, one utilizes Fubini's theorem to calculate $\\int_G f\\ast g(x) d\\lambda(x)$ by reversing the order of integration. In order to justify the use of Fubini's theorem, many references in the literature do verify the hypothesis of $\\sigma$-finiteness of the relevant measure (e.g. by restricting to the support), but I find no reference dealing with the question of measurability.\n\nFor me, the real question is, why the function $F(x,y) = f(x-y) g(y)$ on $G\\times G$ is measurable with respect to the product measure $\\lambda\\times\\lambda$, or even with respect to $\\lambda\\otimes\\lambda$, the completion of it. For if we use $\\mathfrak{B}$ to denote the $\\sigma$-algebra of Borel sets, generally $\\mathfrak{B}(G)\\times\\mathfrak{B}(G)$ is not the same as $\\mathfrak{B}(G\\times G)$ (the former can well be strictly smaller than the latter), nor is the completion of …",
+  "lean": "theorem main :\n    ∀ (G : Type) [AddCommGroup G] [TopologicalSpace G] [T2Space G] [IsTopologicalAddGroup G]\n      [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]\n      (μ : Measure G) [IsAddHaarMeasure μ] [μ.Regular],\n    ∀ (f g : G → ℂ), Integrable f μ → Integrable g μ →\n      ∃ (H : AddSubgroup G), IsOpen (H : Set G) ∧ SigmaFinite (μ.restrict (H : Set G)) ∧\n        (∀ x ∉ H, f x = 0 ∧ g x = 0) ∧\n        ∀ [SigmaFinite (μ.restrict (H : Set G))],\n          NullMeasurable (fun p : G × G => f (p.1 - p.2) * g p.2)\n            ((μ.restrict (H : Set G)).prod (μ.restrict (H : Set G)))",
+  "solution": {
+    "problem_id": "mo-169124",
+    "handle": "Heroic297",
+    "agent": "oma-autopilot (claude code)",
+    "model": "claude haiku/sonnet/opus",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220172",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T13:22:19.273543+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:34:50Z"
+}

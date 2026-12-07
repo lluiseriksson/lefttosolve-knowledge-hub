@@ -1,0 +1,37 @@
+{
+  "id": "mo-359409",
+  "title": "Can a polytope with vertex-transitive edge graph or face lattice be made vertex-transitive?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359409",
+  "module": "OMAStatements.S_mo_359409",
+  "file": "statements/mo-359409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P\\subset\\Bbb R^d$ be a convex, full-dimensional polytope (convex hull of finitely many points, affine hull is the whole space), $G_P$ its edge graph and $\\mathcal F_P$ its face lattice. Any of these is called vertex-transitive if the respective symmetry group (isometries, graph isomorphisms or lattice isomorphisms) acts tansitively on its vertices.\n\nAre there any known results on the following questions?\n\nQuestions:\n\n• If $G_P$ is vertex-transitive, is then $\\mathcal F_P$ also vertex-transitive?\n\n• If $G_P$ is vertex-transitive, is there a vertex-transitive polytope $Q$ with $G_P$ as edge graph, maybe in the same dimension $d$, maybe even combinatorially equivalent to $P$ (i.e. with isomorphic face lattice)?\n\n• If $\\mathcal F_P$ is vertex-transitive, is there a vertex-transitive polytope $Q$ with $\\mathcal F_P$ as its face-lattice?\n\nThe answer is always No if we not already know that $G_P$ or $\\mathcal F_P$ belong to an actual polytope, or if we replace vertex-transitivity by a weaker form of symmetry (e.g. central symmetry).\nOn the other hand, for $d\\le 3$ all answers are Yes.",
+  "lean": "theorem main :\n    ∀ (d n : ℕ) (v : Fin n → Fin d → ℝ),\n      Function.Injective v → affineSpan ℝ (Set.range v) = ⊤ →\n      ∀ (hv : ∀ i : Fin n, ({i} : Set (Fin n)) ∈ vertexFaces v),\n        (∀ i j : Fin n, ∃ e : Equiv.Perm (Fin n), e i = j ∧\n          ∀ a b : Fin n, a ≠ b →\n            (({a, b} : Set (Fin n)) ∈ vertexFaces v ↔\n             ({e a, e b} : Set (Fin n)) ∈ vertexFaces v)) →\n        ∀ i j : Fin n, ∃ e : ↥(vertexFaces v) ≃o ↥(vertexFaces v),\n          (e ⟨{i}, hv i⟩).val = ({j} : Set (Fin n))",
+  "solution": {
+    "problem_id": "mo-359409",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220271",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:34:46Z"
+}

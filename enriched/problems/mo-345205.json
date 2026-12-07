@@ -1,0 +1,37 @@
+{
+  "id": "mo-345205",
+  "title": "A holomorphic map into a Hilbert space with prescribed orthogonality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345205",
+  "module": "OMAStatements.S_mo_345205",
+  "file": "statements/mo-345205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a variation of my previous question.\n\nLet $X\\subset \\mathbb{C}^n$ be a domain, and let $L:X\\times X\\to \\mathbb{C}$ be such that $L(x,x)>0$, $L(y,x)=\\overline{L(x,y)}$ and $L(\\cdot,y)$ is holomorphic, for every $x,y$.\n\n Does there always exist a holomorphic map $\\lambda:X\\to H\\backslash\\{0\\}$, where $H$ is the Hilbert space, such that $\\lambda(x)\\bot \\lambda(y)$ if and only if $L(x,y)=0$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X : Set (Fin n → ℂ)) (L : (Fin n → ℂ) → (Fin n → ℂ) → ℂ),\n      IsOpen X → IsConnected X →\n      (∀ x ∈ X, 0 < (L x x).re) →\n      (∀ x ∈ X, ∀ y ∈ X, L y x = star (L x y)) →\n      (∀ y ∈ X, DifferentiableOn ℂ (fun x => L x y) X) →\n      ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H), CompleteSpace H ∧\n        ∃ f : (Fin n → ℂ) → H, DifferentiableOn ℂ f X ∧ (∀ x ∈ X, f x ≠ 0) ∧\n          ∀ x ∈ X, ∀ y ∈ X, (inner ℂ (f x) (f y) = 0 ↔ L x y = 0)",
+  "solution": {
+    "problem_id": "mo-345205",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220276",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:34:59Z"
+}

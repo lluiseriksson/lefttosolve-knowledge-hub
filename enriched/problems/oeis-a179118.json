@@ -1,0 +1,63 @@
+{
+  "id": "oeis-a179118",
+  "title": "A179118: Number of Collatz steps to reach 1 starting with 2^n + 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A179118",
+  "module": "OMAStatements.S_oeis_a179118",
+  "file": "statements/oeis-a179118.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a179118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are many long runs of consecutive terms that increase by 1 (see second conjecture in A277109). For n < 40000, the longest run has 1030 terms starting from a(33237) = 244868 and ending with a(34266) = 245897.",
+  "lean": "theorem main :\n    isRun 33237 1030 244868 ∧ hasHeight 34266 245897 ∧\n      ∀ start length height : Nat, isRun start length height → length ≤ 1030",
+  "solution": {
+    "problem_id": "oeis-a179118",
+    "handle": "thread3d",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214042#closed",
+    "points": 2,
+    "contributors": [
+      "sr83"
+    ],
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a179118.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "isRun 33237 1030 244868"
+    },
+    {
+      "id": "oeis-a179118.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "hasHeight 34266 245897"
+    },
+    {
+      "id": "oeis-a179118.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ start length height : Nat, isRun start length height → length ≤ 1030"
+    }
+  ],
+  "enriched_utc": "2026-12-07T13:34:54Z"
+}

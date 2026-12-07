@@ -1,0 +1,37 @@
+{
+  "id": "mo-437679",
+  "title": "Exit path categories of regular CW complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/437679",
+  "module": "OMAStatements.S_mo_437679",
+  "file": "statements/mo-437679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finite, regular CW complex $X$ (by regular, I mean that the gluing maps $D^n \\to X$ from the closed unit ball to $X$ are homeomorphisms onto their image), denote by $S$ the finite partially ordered set of its cells, where the ordering is given by inclusions. I have been wondering about the claim that the $\\infty$-category of exit-paths $\\operatorname{Sing}^S (X)$ is equivalent to (the nerve of) $S$, but I couldn't find a reference for this - is it true?\n\nAs for some more background and indications on why this should hold: First of all, for conically stratified spaces, there always is a conservative functor from the exit-path category into the stratification poset $\\operatorname{Sing}^S(X) \\to N(S)$. The fibers of this map are, by \"Higher Algebra\" A.7.5, given by the homotopy types of the strata, which in out case are contractible (they are just open balls and points respectively). In fact, A.6.10 even tells us that for a simplicial simplicial complex stratified by its poset of simplices, the canonical map from the exit-path category into the nerve of the stratification poset is an equivalence. My hope is that the requirement on a CW complex to be regular is similar to the …",
+  "lean": "theorem main : ∀ (X : Type u) [TopologicalSpace X] [T2Space X]\n    [CWComplex (Set.univ : Set X)] [CWComplex.Finite (Set.univ : Set X)],\n    Regular X → ∃ p : exitSet X ⟶ nerve (Cell X), CategoricalEquivalence p",
+  "solution": {
+    "problem_id": "mo-437679",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16155#proofs/mo-437679.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T13:15:01.675552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:25Z"
+}

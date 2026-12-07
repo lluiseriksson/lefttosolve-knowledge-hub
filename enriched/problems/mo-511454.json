@@ -1,0 +1,36 @@
+{
+  "id": "mo-511454",
+  "title": "Is every left coideal subalgebra of a finite-dimensional C*-Hopf algebra a $*$-subalgebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511454",
+  "module": "OMAStatements.S_mo_511454",
+  "file": "statements/mo-511454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a finite-dimensional $C^*$-Hopf algebra (Kac algebra), and let $K \\subseteq H$ be a left coideal subalgebra, meaning that $K$ is a unital subalgebra of $H$ satisfying $\\Delta(K) \\subseteq H \\otimes K$. If $K$ is additionally closed under the star structure (i.e., $K^* \\subseteq K$), then $K$ is a left coideal $*$-subalgebra.\n\nIn [GX11], Guralnick and Xu classified the left coideal $*$-subalgebras of the finite-dimensional Kac algebras of Izumi–Kosaki type (see [IK96]). Later, Burciu [Bu15] classified the general left coideal subalgebras for the same family of Kac algebras and discovered that the two classes coincide. As explicitly noted in the introduction of [Bu15]:\n\nNote that our results also imply that any left coideal subalgebra of a Kac algebra of Izumi–Kosaki type is automatically closed under the star structure.\n\nQuestion: Let $H$ be a finite-dimensional Kac algebra, and let $K \\subseteq H$ be a left coideal subalgebra. Must $K$ necessarily be left coideal $*$-subalgebra?\n\nMotivation and difficulty\n\nA positive answer would also imply a positive answer to this question in the Kac algebra setting.\n\nAny left coideal subalgebra $K \\subseteq H$ is semisimple and thus …",
+  "lean": "theorem main :\n    ∀ (H : Type) [Ring H] [HopfAlgebra ℂ H] [StarRing H] [StarModule ℂ H],\n      IsKacAlgebra H →\n        ∀ (K : Subalgebra ℂ H),\n          IsLeftCoidealSubalgebra K →\n            ∀ k ∈ K, star k ∈ K",
+  "solution": {
+    "problem_id": "mo-511454",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220272",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:34:55Z"
+}

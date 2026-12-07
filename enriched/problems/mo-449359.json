@@ -1,0 +1,36 @@
+{
+  "id": "mo-449359",
+  "title": "Martingale regularization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449359",
+  "module": "OMAStatements.S_mo_449359",
+  "file": "statements/mo-449359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a submartingale $X,$ then for almost every $\\omega \\in \\Omega,$ for every $v \\in \\mathbb{R},\\lim_{u \\in \\mathbb{{Q},u \\uparrow v}}X_u(\\omega)$ exist in $\\mathbb{R}.$\n\nI was wondering if there are proofs in the literature for this theorem without applying the upcrossing inequality. I know various proofs for the discrete case, but I didn't find a particular one for the above.",
+  "lean": "theorem main :\n    ∀ (Ω : Type*) [m : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℝ m) (X : ℝ → Ω → ℝ), Submartingale X F μ →\n      ∀ᵐ ω ∂μ, ∀ v : ℝ, ∃ c : ℝ,\n        Tendsto (fun u : ℚ => X (u : ℝ) ω) (comap ((↑) : ℚ → ℝ) (𝓝[<] v)) (𝓝 c)",
+  "solution": {
+    "problem_id": "mo-449359",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16158#proofs/mo-449359.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:15:07.4229+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:34:48Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-488540",
+  "title": "The h-vector and toric h-vector of the polytope of partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488540",
+  "module": "OMAStatements.S_mo_488540",
+  "file": "statements/mo-488540.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{P}_n$ denote the convex hull in $\\mathbb{R}^n$ of all\npartitions of $n$. The dimension of $\\mathcal{P}_n$ is $n-1$. For\ninstance, $\\mathcal{P}_4$ is the convex hull of\nthe five vectors $(4,0,0,0)$, $(3,1,0,0)$, $(2,2,0,0)$, $(2,1,1,0)$,\nand $(1,1,1,1)$. Fix $n$. Let $f_i$ denote the number of\n$i$-dimensional faces of $\\mathcal{P}_n$. In particular, $f_{-1}=1$,\ncorresponding to the empty face. Define the $h$-vector\n$h(\\mathcal{P}_n)=(h_0,h_1,\\dots, h_{n-1})$ by $\\sum_{i=0}^{n-1}\nf_{i-1}(x-1)^{n-1-i} = \\sum_{i=0}^{n-1} h_ix^{n-1-i}$.\n\nNormally the $h$-vector is defined only for simplicial polytopes since\nit has no known interesting behavior for arbitrary polytopes. However,\nthe definition still makes sense in the nonsimplicial case. In 2015\nCharles Wang computed the $h$-vector of $\\mathcal{P}_n$ for $n\\leq\n15$. They all have the amazing property that the last $\\left\\lfloor\n\\frac n2\\right\\rfloor +1$ entries are equal to 1. How can this be\nproved? Here are these $h$-vectors.\n$$ h(\\mathcal{P}_3) = (1,1,1) $$\n$$ h(\\mathcal{P}_4) = (1,1,1,1) $$\n$$ h(\\mathcal{P}_5) = (1,2,1,1,1) $$\n$$ h(\\mathcal{P}_6) = (1,2,1,1,1,1) $$\n$$ h(\\mathcal{P}_7) = (1,5,0,1,1,1,1) $$\n$$ …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n → ∀ j : ℕ, j ≤ n / 2 → (hPoly n).coeff j = 1",
+  "solution": {
+    "problem_id": "mo-488540",
+    "handle": "Brean0",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163270",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T13:22:19.091369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:04Z"
+}

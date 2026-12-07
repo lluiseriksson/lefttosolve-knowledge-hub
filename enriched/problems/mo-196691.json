@@ -1,0 +1,36 @@
+{
+  "id": "mo-196691",
+  "title": "Spectrum of primitive nonnegative integer matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/196691",
+  "module": "OMAStatements.S_mo_196691",
+  "file": "statements/mo-196691.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196691.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P(X) = a_nX^n + \\cdots + a_1X + a_0$ with $a_i \\in \\mathbb Z$.\n\n Question 1. Is there an efficient criterion on the $a_i$ to decide if there exists a primitive nonnegative integer matrix with characteristic polynomial equal to $P(X)$?\n [$M$ is primitive if $M^k$ is positive for some $k \\geq 0$.]\n\n Question 2. Given such a polynomial, is there an efficient method to enumerate the valid matrices?\n\nSome remarks.\n\n• An answer in the particular case $a_n = a_0 = 1$ will also make me happy. The polynomials I'm interested in are typically a product of a Perron number and roots of unity, for example $(X^3-X-1)(X-1)^k$.\n\n• A similar question, \"What algebraic numbers are eigenvalues of nonnegative integer matrices?\", is answered here, but I want all the roots of $P(X)$ and no other eigenvalues in the candidate matrices.\n\n• There seems to be many variants of this problem (example), sorry if this question was already answered somewhere.\n\nThanks in advance!",
+  "lean": "theorem main : ExampleClassification ∧ QuadraticClassification",
+  "solution": {
+    "problem_id": "mo-196691",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220273",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:34:57Z"
+}

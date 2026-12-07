@@ -1,0 +1,36 @@
+{
+  "id": "mo-444729",
+  "title": "Two ergodic decomposition theorems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444729",
+  "module": "OMAStatements.S_mo_444729",
+  "file": "statements/mo-444729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact metric space and $T\\colon X \\to X$ a continuous map. Additionally, let $\\mathcal{M}^T(X)$ be the set of $T$-invariant probability measures on $X$ and $\\mathcal{E}^T(X)$ the set of $T$-ergodic probability measures. Ergodic decomposition theorem claims that for every $\\mu \\in \\mathcal{M}^T(X)$ there is a probability measure $\\lambda$ on $\\mathcal{M}^T(X)$ such that $\\lambda$ is supported on $\\mathcal{E}^T(X)$ and $$\n\\int_X f \\ d\\mu = \\int_{\\mathcal{E}^T(X)} \\Bigl( \\int_X f \\ d\\nu \\Bigr) \\ d\\lambda(\\nu) ~\\text{for every}~f \\in C(X).\n$$\nThis is usually proved via Choquet's theorem.\n\nHowever, one can also find in literature a related statement (also known as ergodic decomposition theorem) claiming that there is a map $\\beta \\colon X \\to \\mathcal{E}^T(X)$ such that\n$$\n\\mu(A) = \\int_X \\beta_x(A) \\ d\\mu(x) ~\\text{for every measurable}~A \\subset X.\n$$\nI am wondering if there is a proof of this statement directly from the first one (i.e. which avoids the measure disintegration machinery one usually employs to prove it).",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [MeasurableSpace X]\n    [BorelSpace X] (T : C(X, X)) (μ : InvariantProb T),\n    (∃ mix : ProbabilityMeasure (InvariantProb T),\n      (∀ᵐ ν ∂mix.toMeasure, Ergodic T ν.val.toMeasure) ∧\n      ∀ f : C(X, ℝ), (∫ x, f x ∂μ.val.toMeasure) =\n        ∫ ν, (∫ x, f x ∂ν.val.toMeasure) ∂mix.toMeasure) →\n    ∃ β : X → ErgodicProb T, Measurable β ∧\n      ∀ A : Set X, MeasurableSet A →\n        μ.val.toMeasure A = ∫⁻ x, (β x).val.toMeasure A ∂μ.val.toMeasure",
+  "solution": {
+    "problem_id": "mo-444729",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16156#proofs/mo-444729.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:15:04.32882+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:19Z"
+}

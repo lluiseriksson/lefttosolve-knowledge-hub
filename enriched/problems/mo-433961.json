@@ -1,0 +1,36 @@
+{
+  "id": "mo-433961",
+  "title": "Flatness and locally freeness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433961",
+  "module": "OMAStatements.S_mo_433961",
+  "file": "statements/mo-433961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$, $S$ be integral quasi-projective schemes (over $\\Bbb C$). Let $\\mathcal F$ be a coherent sheaf on $X\\times S$, flat on $S$. Suppose that $x\\in X$, $s\\in S$ are closed points, and ${\\mathcal F}(s)={\\mathcal F}_{\\rvert X\\times\\{s\\}}$. Suppose that ${\\mathcal F}(s)_x$ is a free ${\\mathcal O}_{X,x}$-module. Does this imply that ${\\mathcal F}_{x,s}$ is a free ${\\mathcal O}_{X\\times S,(x,s)}$-module ?",
+  "lean": "theorem main : ∀ (X S : Scheme) (f : X ⟶ complexSpec) (g : S ⟶ complexSpec),\n    IsIntegral X → IsIntegral S → QuasiProjective f → QuasiProjective g →\n    ∀ (F : (pullback f g).Modules), Coherent F → FlatOver F (pullback.snd f g) →\n    ∀ (z : ↥(pullback f g : Scheme)),\n    IsClosed ({pullback.fst f g z} : Set X) → IsClosed ({pullback.snd f g z} : Set S) →\n    Module.Free (FiberRing (pullback.snd f g) z) (FiberStalk F (pullback.snd f g) z) →\n    letI := stalkModule F z\n    Module.Free ((pullback f g).presheaf.stalk z) (Stalk F z)",
+  "solution": {
+    "problem_id": "mo-433961",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16154#proofs/mo-433961.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:15:00.297173+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:27Z"
+}

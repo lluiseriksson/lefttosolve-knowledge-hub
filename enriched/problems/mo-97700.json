@@ -1,0 +1,36 @@
+{
+  "id": "mo-97700",
+  "title": "Monte Carlo sampling high dimensions with the halton sequence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/97700",
+  "module": "OMAStatements.S_mo_97700",
+  "file": "statements/mo-97700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Referring to the Halton Sequence, Swiler et al 2006 state that \n\n In cases where a large number of input variables are sampled,\n Robinson and Atcitty recommend using a leaped sequence, where the\n user does not use every term in the Halton sequence but sets a “leap\n value” to the next prime number larger than the largest prime base. \n Using the leaped values in the sequence can help maintain uniformity\n when generating sample sets for high dimensions.\n\nI can not track down the Robinson and Atcitty (1999) reference. But I am curious what the limitations are of using the Halton sequence to generate a quasi-random sample from an $n$-dimensional parameter space. \n\nI am trying to minimize the number of samples required to estimate a response surface. To do this, I have been taking ~500 to 1000 samples from a set of 15-20 parameters. \n\nHow can I tell if I am having issues with uniformity with my sample - is there a simple visualization or other analysis? Are there alternative algorithms that do not have this problem? What options do I have other than reducing the dimension of parameter space or increasing the number of samples?\n\nAlso, (what is and) how do I implement a \"leaped sequence\". …",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (base : Fin d → ℕ) (perm : Fin d → ℕ → ℕ → ℕ) (r L : ℕ),\n      (∀ i, 2 ≤ base i) → (∀ i j, i ≠ j → Nat.Coprime (base i) (base j)) →\n      ValidDigitMaps base perm → 0 < L →\n      ((∀ i, Nat.Coprime (base i) L) →\n        (∀ (a e : Fin d → ℕ), (∀ i, a i < base i ^ e i) →\n          let M := ∏ i, base i ^ e i\n          ∃ c : Fin M, ∀ k : ℕ,\n            InElementaryBox base a e (leaped base perm r L k) ↔ k % M = c.val) ∧\n        (∀ (N : ℕ) (e : Fin d → ℕ), 0 < N →\n          starDiscrepancy (leaped base perm r L) N ≤\n            (∏ i, (1 + ((base i : ℝ) - 1) * e i)) / N +\n              ∑ i, 1 / (base i : ℝ) ^ e i)) ∧\n      (∀ i, ¬ Nat.Coprime (base i) L → ∀ N : ℕ, 0 < N →\n        1 / (2 * (base i : ℝ)) ≤ starDiscrepancy (leaped base perm r L) N) ∧\n      (Tendsto (starDiscrepancy (leaped base perm r L)) atTop (𝓝 0) ↔\n        ∀ i, Nat.Coprime (base i) L)) ∧\n    (∀ (d N : ℕ) (base : Fin d → ℕ) (i j : Fin d),\n      (∀ k, 2 ≤ base k) → 0 < N → i ≠ j → N < base i → N < base j →\n      (∀ k < N, (base i : ℝ) * ordinary base k i = (base j : ℝ) * ordinary base k j) ∧\n      (1 / 4 : ℝ) - 1 / (2 * (N : ℝ)) ≤ starDiscrepancy (ordinary base) N) ∧\n    (boxCount (ordinary (fun i : Fin 2 => if i = 0 then 41 else 43)) 500\n      (fun i => if i = 0 then 3 / 4 else 2 / 5) = 190) ∧\n    (boxCount (ordinary (fun i : Fin 2 => if i = 0 then 59 else 61)) 1000\n      (fun i => if i = 0 then 7 / 10 else 3 / 10) = 297)",
+  "solution": {
+    "problem_id": "mo-97700",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/190157",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T13:26:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:23Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-398222",
+  "title": "Existence and properties of the solution of a type of PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/398222",
+  "module": "OMAStatements.S_mo_398222",
+  "file": "statements/mo-398222.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398222.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In doing optimal control of Parabolic PDE's we often have to solve a problem like this:\n$$\\begin{cases} \\dfrac{\\partial y}{\\partial t}-d\\Delta y(t,x)=f(y(t,x),p(t,x)) & (t,x)\\in (0,T)\\times\\Omega \\\\ \\dfrac{\\partial p}{\\partial t}(t,x)+d\\Delta p(t,x)=g(y(t,x),p(t,x)) & (t,x)\\in (0,T)\\times\\Omega \\\\ \\dfrac{\\partial y}{\\partial\\nu}(t,x)=\\dfrac{\\partial p}{\\partial \\nu}(t,x)=0 & (t,x)\\in (0,T)\\times\\partial\\Omega \\\\ y(0,x)=y_0(x),\\ p(T,x)=p_T(x) & x\\in\\Omega\\end{cases}$$\nwhere $\\Omega\\subseteq\\mathbb{R}^2$ or $\\mathbb{R}^3$ is a bounded connected set with smooth boundary, and $y,p:[0,T]\\times\\overline{\\Omega}\\to \\mathbb{R}$ are the primal and the dual state. Here $f$, $g$ are two smooth functions from $\\mathbb{R}^2$ to $\\mathbb{R}$. Also $y_0$ and $p_T$ are two given smooth functions.\n\nHow can we deduce the existence and the properties of the solution?\n\nThe difficulty is that if we denote $q(t,x)=p(T-t,x)$ (to transform the problem into an INITIAL VALUE PROBLEM) we come across the following system:\n$$\\begin{cases} \\dfrac{\\partial y}{\\partial t}-d\\Delta y(t,x)=f(y(t,x),q(T-t,x)) & (t,x)\\in (0,T)\\times\\Omega \\\\ \\dfrac{\\partial q}{\\partial t}(t,x)-d\\Delta q(t,x)=-g(y(T-t,x),q(t,x)) & …",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : n = 2 ∨ n = 3) (Ω : Set (Space n)),\n    IsOpen Ω → Ω.Nonempty → Bornology.IsBounded Ω → ∀ d : ℝ, 0 < d →\n    let T := π/2\n    let f : ℝ × ℝ → ℝ := Prod.snd\n    let g : ℝ × ℝ → ℝ := fun q ↦ -q.1\n    (¬ ∃ y p : Field n, NeumannSolution Ω d T f g (fun _ ↦ 0) (fun _ ↦ 1) y p) ∧\n    (∀ A : ℝ, NeumannSolution Ω d T f g (fun _ ↦ 0) (fun _ ↦ 0)\n      (fun t _ ↦ A * sin t) (fun t _ ↦ A * cos t))",
+  "solution": {
+    "problem_id": "mo-398222",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21600#proofs/mo-398222.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T13:15:21.675054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:15Z"
+}

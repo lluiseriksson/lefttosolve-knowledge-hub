@@ -1,0 +1,281 @@
+{
+  "id": "Erdos1057.erdos_1057.variants.agp_infinite",
+  "title": "Erdős Problem 1057 — agp infinite",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 54,
+  "points": 13,
+  "ref": "https://www.erdosproblems.com/1057",
+  "module": "FormalConjectures.ErdosProblems.«1057»",
+  "file": "FormalConjectures/ErdosProblems/1057.lean",
+  "line": 87,
+  "proofFile": "proofs/Erdos1057.erdos_1057.variants.agp_infinite.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Alford, Granville, and Pomerance [AGP94] proved that $C(x)\\to \\infty$.",
+  "lean": "theorem erdos_1057.variants.agp_infinite :\n    Tendsto carmichaelCounting atTop atTop",
+  "solution": {
+    "problem_id": "Erdos1057.erdos_1057.variants.agp_infinite",
+    "handle": "Dugongue",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/3047#closed",
+    "points": 1,
+    "contributors": [
+      "ivillar",
+      "marcusbuffett",
+      "vincentmele"
+    ],
+    "created_at": "2026-12-07T13:27:00.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ Ct : ℝ, 1 ≤ Ct → (∀ m : ℕ, m ≠ 0 → (2 : ℝ) ^ m.primeFactors.card ≤ Ct * (m : ℝ) ^ ((1 : ℝ) / 800)) → ∀ {d : ℕ} [NeZero d] {σ t : ℝ}, let D := (d : ℝ) * (t + 2); let L := Real.log D; 99 / 100 ≤ σ → σ ≤ 1 → 0 ≤ t → 200 ≤ L → 2 * 10 ^ 14 * C"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (N : ℕ) [NeZero N] {D : ℝ}, 1 < D → 2 ≤ Real.log D → ∀ {J : Type} [Fintype J] (ρ : J → ℂ) (χ : J → DirichletCharacter ℂ N) {σ : ℝ}, 0 ≤ σ → (∀ j, σ ≤ (ρ j).re) → let R := D ^ (1 / 100 : ℝ); let z1 := D ^ (31 / 50 : ℝ); let z2 := D ^ (63 /"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ Ct : ℝ, 1 ≤ Ct → (∀ m : ℕ, m ≠ 0 → (2 : ℝ) ^ m.primeFactors.card ≤ Ct * (m : ℝ) ^ ((1 : ℝ) / 800)) → ∀ {d : ℕ} [NeZero d] {σ t : ℝ}, let D := (d : ℝ) * (t + 2); let L := Real.log D; 99 / 100 ≤ σ → 0 ≤ t → 2 ≤ L → ∀ {𝒳 : Finset (DirichletC"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (N : ℕ) {D σ : ℝ}, 1 < D → 200 ≤ Real.log D → 99 / 100 ≤ σ → σ ≤ 1 → let R := D ^ (1 / 100 : ℝ); let z1 := D ^ (31 / 50 : ℝ); let z2 := D ^ (63 / 100 : ℝ); let X := D ^ (6 / 5 : ℝ); let M0 := D ^ (3 / 5 : ℝ); let ell := 1 / 100 * Real.log"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {D σ : ℝ} (hD : 1 < D) (hL : 40 ≤ Real.log D) (hσ : 39/50 ≤ σ) (hσ1 : σ ≤ 1) {ρ : ℂ} (hβ : σ ≤ ρ.re) (hβ1 : ρ.re ≤ 1) (hρ1 : χ = 1 → Real.log D ≤ |ρ.im|) (hLρ : DirichletCharacter.LFunction "
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ Ct : ℝ, 1 ≤ Ct ∧ (∀ {ι : Type} (d : ℕ) [NeZero d] {D t σ : ℝ} (hD : D = d * (t + 2)) (ht : 2 ≤ t) (hL : 40 ≤ Real.log D) (hσ : 39/50 ≤ σ) (_hσ1 : σ ≤ 1) (s : Finset ι) (chi : ι → DirichletCharacter ℂ d) (ρ : ι → ℂ) (hρ : ∀ r ∈ s, σ ≤ (ρ r"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {ι : Type} (d : ℕ) [NeZero d] {D σ t : ℝ} (hD1 : 1 < D) (hL : 40 ≤ Real.log D) (hσ : 39/50 ≤ σ) (hσ1 : σ ≤ 1) (ht : 2 ≤ t) (hdt : (d : ℝ) * t ≤ D) (s : Finset ι) (chi : ι → DirichletCharacter ℂ d) (ρ : ι → ℂ) (hρ : ∀ r ∈ s, |(ρ r).im| ≤ t"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ (CH P c₀ : ℝ) (K : ℕ), 1 ≤ CH ∧ 0 ≤ P ∧ P ≤ 7/2 ∧ 1 ≤ c₀ ∧ c₀ ≤ 5/4 ∧\n    ∀ (d : ℕ) [NeZero d] (t σ : ℝ), 2 ≤ t → 39/50 ≤ σ → σ ≤ 1 →\n      ∑ χ : DirichletCharacter ℂ d,\n          ((∑ᶠ ρ ∈ {s : ℂ | σ ≤ s.re ∧ s.re ≤ 1 ∧ |s.im| ≤ t ∧ s ≠ 1"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ Ct : ℝ, 1 ≤ Ct ∧ (∀ {d : ℕ} [NeZero d] {σ t : ℝ} (hσ : 99 / 100 ≤ σ) (hσ1 : σ ≤ 1) (ht : 0 ≤ t) (hLD : 200 ≤ Real.log ((d : ℝ) * (t + 2))) (hT1 : 2 * 10 ^ 14 * Ct * Real.log ((d : ℝ) * (t + 2)) ≤ ((d : ℝ) * (t + 2)) ^ (79 / 4000 : ℝ)) (hT"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {D σ : ℝ} (hD : 1 < D) (hL : 40 ≤ Real.log D) (hσ : 39/50 ≤ σ) (hσ1 : σ ≤ 1) {ρ : ℂ} (hβ : σ ≤ ρ.re) (hβ1 : ρ.re ≤ 1) (hρ1 : χ = 1 → Real.log D ≤ |ρ.im|) (hLρ : DirichletCharacter.LFunction "
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ Ct : ℝ, 1 ≤ Ct ∧ (∀ {ι : Type} (d : ℕ) [NeZero d] {D t σ : ℝ} (hD : D = d * (t + 2)) (ht : 2 ≤ t) (hL : 40 ≤ Real.log D) (hσ : 39/50 ≤ σ) (_hσ1 : σ ≤ 1) (s : Finset ι) (chi : ι → DirichletCharacter ℂ d) (ρ : ι → ℂ) (hρ : ∀ r ∈ s, σ ≤ (ρ r"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {ι : Type} (d : ℕ) [NeZero d] {D σ t : ℝ} (hD1 : 1 < D) (hL : 40 ≤ Real.log D) (hσ : 39/50 ≤ σ) (hσ1 : σ ≤ 1) (ht : 2 ≤ t) (hdt : (d : ℝ) * t ≤ D) (s : Finset ι) (chi : ι → DirichletCharacter ℂ d) (ρ : ι → ℂ) (hρ : ∀ r ∈ s, |(ρ r).im| ≤ t"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ γ₂ c₀' : ℝ, 1 ≤ γ₂ ∧ 1 ≤ c₀' ∧ c₀' ≤ 2 ∧\n    ∀ (d : ℕ) [NeZero d] (t σ : ℝ), 2 ≤ t → 9/10 ≤ σ → σ ≤ 1 →\n      ∑ χ : DirichletCharacter ℂ d,\n          ((∑ᶠ ρ ∈ {s : ℂ | σ ≤ s.re ∧ s.re ≤ 1 ∧ |s.im| ≤ t ∧ s ≠ 1 ∧\n              DirichletChar"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ (CH P c₀ : ℝ) (K : ℕ), 1 ≤ CH ∧ 0 ≤ P ∧ P ≤ 7/2 ∧ 1 ≤ c₀ ∧ c₀ ≤ 5/4 ∧\n    ∀ (d : ℕ) [NeZero d] (t σ : ℝ), 2 ≤ t → 39/50 ≤ σ → σ ≤ 1 →\n      ∑ χ : DirichletCharacter ℂ d,\n          ((∑ᶠ ρ ∈ {s : ℂ | σ ≤ s.re ∧ s.re ≤ 1 ∧ |s.im| ≤ t ∧ s ≠ 1"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N), (χ ≠ 1 ∨ N = 1) →\n    ∀ {y T : ℝ}, 100 ≤ y → 2 ≤ T → (N : ℝ) ≤ y →\n      ‖(∑ n ∈ Finset.range (⌊y⌋₊ + 1), (ArithmeticFunction.vonMangoldt n : ℂ) * χ (n : ZMod N))\n          - (if χ = 1 then"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ σ ν Z : ℝ, 39/40 ≤ σ → σ ≤ 1 → 1 ≤ ν → 2 ≤ Z →\n    1 - σ < 2 / (10 : ℝ) ^ 12 →\n    1/1000000000 < (1 - σ) * Real.log (Z * (ν + 2)) →\n    ((∑ d ∈ Finset.Icc 1 ⌊Z⌋₊,\n        (if h : d = 0 then 0 else\n          haveI : NeZero d := ⟨h⟩\n      "
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ε < 1 / 3 → ∃ D : ℕ, ∃ x₂ : ℝ, ∃ bad : ℕ → Finset ℕ,\n      (∀ x, (bad x).card ≤ D) ∧ (∀ x, ∀ m ∈ bad x, 2 ≤ m) ∧\n      ∀ (x : ℕ) (d : ℕ) [NeZero d] (a : ZMod d) (y : ℝ), x₂ ≤ x → IsUnit a →\n        (d : ℝ) ≤ (x : ℝ) ^ (191/"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ y₀ : ℕ, ∀ y m : ℕ, y₀ ≤ y → 2 ≤ m → (m : ℝ) ≤ (y : ℝ) ^ ((19 : ℝ) / 20) →\n    ((((Finset.range (y + 1)).filter (fun p => p.Prime ∧ p % m = 1 % m)).card : ℝ))\n      ≤ 3 * y / (Nat.totient m * Real.log ((y : ℝ) / m))"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ D : ℝ, ∃ z₃ : ℕ, ∀ x L : ℕ, z₃ < x → 1 < L → Squarefree L →\n    (∀ q : ℕ, q.Prime → q ∣ L → (q : ℝ) ≤ (x : ℝ) ^ ((79 : ℝ) / 200)) →\n    (∑ q ∈ L.primeFactors, (1 : ℝ) / q) ≤ 3 / 160 →\n    ∃ k : ℕ, 0 < k ∧ (k : ℝ) ≤ (x : ℝ) ^ ((79 : ℝ) / 1"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ E : ℝ, 0 < E ∧ E ≤ 1 / 2 ∧ ∃ γ : ℝ, 0 < γ ∧ ∃ x₁ : ℕ, ∀ x : ℕ, x₁ ≤ x →\n    γ * (((Finset.range (x + 1)).filter Nat.Prime).card : ℝ) ≤\n      (((Finset.range (x + 1)).filter (fun p => p.Prime ∧\n        ∀ q : ℕ, q.Prime → q ∣ p - 1 → (q : ℝ"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : ℝ, 0 < A → ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ d : ℕ, 1 ≤ d → (d : ℝ) ≤ Real.log x ^ A →\n    x / (2 * (Nat.totient d : ℝ) * Real.log x) ≤\n      (((Iic ⌊x⌋₊).filter (fun p : ℕ => p.Prime ∧ p ≡ 1 [MOD d])).card : ℝ)"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ α : ℝ, 0 < α ∧ α < 1 ∧ ∃ z₀ : ℝ, ∀ z : ℝ, z₀ ≤ z →\n    z ^ ((1 + α) / 2) ≤ (((Iic ⌊z⌋₊).filter (fun q : ℕ => q.Prime ∧ z / 2 < q ∧\n      ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ q - 1 → (ℓ : ℝ) ≤ z ^ α)).card : ℝ)"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∀ u : ℝ, 1 < u → ∃ q₀ : ℕ, ∀ q b : ℕ, q₀ ≤ q → b.Coprime q → ∀ x : ℝ,\n    (q : ℝ) ^ u ≤ x →\n    (((Iic ⌊x⌋₊).filter (fun p : ℕ => p.Prime ∧ p ≡ b [MOD q])).card : ℝ) ≤\n      (2 + ε) * x / ((Nat.totient q : ℝ) * Real.log (x "
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (M X₀ K : ℕ) (c ε : ℝ), 0 < c → 0 < ε →\n    ∀ (E : ℕ → Finset ℕ), (∀ X, (E X).card ≤ K ∧ ∀ b ∈ E X, 1 < b) →\n      ∃ (X L : ℕ) (D : Finset ℕ),\n        X₀ ≤ X ∧ 1 ≤ X ∧ M < L ∧\n        (∑ q ∈ L.primeFactors, (1 : ℝ) / (q : ℝ)) ≤ ε ∧\n      "
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ (c ε : ℝ) (X₀ K : ℕ), 0 < c ∧ 0 < ε ∧ 2 ≤ X₀ ∧\n    ∃ E : ℕ → Finset ℕ, (∀ X, (E X).card ≤ K ∧ ∀ b ∈ E X, 1 < b) ∧\n      ∀ (X L : ℕ) (D : Finset ℕ),\n        X₀ ≤ X → 1 ≤ L →\n        (∑ q ∈ L.primeFactors, (1 : ℝ) / (q : ℝ)) ≤ ε →\n        ("
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ M N : ℕ, ∃ (Q : Finset ℕ) (W : ℕ),\n    (∀ q ∈ Q, q.Prime) ∧ M < ∏ q ∈ Q, q ∧ N ≤ Q.card ∧ 0 < W ∧ (∀ q ∈ Q, (q - 1) ∣ W) ∧\n    (1 + Real.log W) ^ 3 ≤ (Q.card : ℝ) ∧ ∀ q ∈ Q, Q.card ^ 2 ≤ q"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ N : ℕ, ∀ (Q : Finset ℕ) (W : ℕ), (∀ q ∈ Q, q.Prime) → N ≤ Q.card → 0 < W →\n    (∀ q ∈ Q, (q - 1) ∣ W) → (1 + Real.log W) ^ 3 ≤ (Q.card : ℝ) → (∀ q ∈ Q, Q.card ^ 2 ≤ q) →\n    ∃ (D : Finset ℕ) (B Y X : ℕ),\n      (∀ d ∈ D, 0 < d ∧ d < ∏ q ∈ "
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (G : Type) [CommGroup G] [Finite G] (T : Finset ℕ) (g : ℕ → G),\n    (Monoid.exponent G : ℝ) * (1 + Real.log ((Nat.card G : ℝ) / (Monoid.exponent G : ℝ)))\n      ≤ (T.card : ℝ) →\n    ∃ I ⊆ T, I.Nonempty ∧ ∏ i ∈ I, g i = 1\n\n/-- The AGP prime"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ M : ℕ, ∃ k L : ℕ, M < L ∧ Nat.Coprime k L ∧ ∃ T : Finset ℕ,\n    (∀ p ∈ T, p.Prime ∧ ¬ p ∣ k * L ∧ k ∣ p - 1 ∧ (p - 1) ∣ k * L ∧ ¬ L ∣ p - 1) ∧\n    (Monoid.exponent (ZMod L)ˣ : ℝ) *\n        (1 + Real.log ((Nat.card (ZMod L)ˣ : ℝ) / (Monoid"
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 1 < n → ¬ n.Prime → Squarefree n →\n    (∀ p : ℕ, p.Prime → p ∣ n → (p - 1) ∣ (n - 1)) → IsCarmichael n\n\n/-- A prime dividing a product of primes is one of them. -/"
+    }
+  ],
+  "enriched_utc": "2026-12-07T13:34:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-134011",
+  "title": "Best approach to solve this PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134011",
+  "module": "OMAStatements.S_mo_134011",
+  "file": "statements/mo-134011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to solve this Partial Differential Equation for $\\lambda(x,y)$, \n\n$$\\frac{\\partial \\lambda}{\\partial x} + h(x,y)\\frac{\\partial \\lambda}{\\partial y} - \\lambda \\frac{\\partial h}{\\partial y} = 0$$ \nwhere $$\\frac{dy}{dx} = h(x,y).$$\n\nThe additional information given is $\\lambda$ is a bivariate polynomial in $x$ and $y$. My initial approach was to try using the method of characteristics, but I know I can't since $y$ is dependent on $x$.\n\nSo I guess I should use some sort of degree bound, and find the coefficients by equating powers on both sides, However I just wanted to know if there is actually a better method to do this before I proceed? And even if it has to be done by powers, how do I get the degree?\n\nAdditional information: And this PDE is part of a Symmetry Solver to find the infinitesimals, $\\xi$ and $\\eta$ of the transformed canonical co-ordinates of a first order differential equation.",
+  "lean": "theorem main :\n    (∀ (h L : ℝ × ℝ → ℝ), ContDiff ℝ 1 h → ContDiff ℝ 1 L →\n      ∀ (y : ℝ → ℝ), Continuous y → ∀ a b : ℝ, a < b →\n      (∀ t ∈ Ioo a b, HasDerivAt y (h (t,y t)) t) →\n      ((∀ t ∈ Ioo a b, fderiv ℝ L (t,y t) (1,h (t,y t)) =\n        L (t,y t) * vertical h (t,y t)) ↔\n       (∀ t ∈ Icc a b, L (t,y t) = L (a,y a) *\n        exp (∫ s in a..t, vertical h (s,y s))))) ∧\n    (∀ H P : Bivar, dx P + H * P.derivative = P * H.derivative ↔\n      ∀ k : ℕ, (P.coeff k).derivative +\n        ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal k, H.coeff ij.1 * (P.coeff (ij.2+1) * (ij.2+1)) =\n        ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal k, P.coeff ij.1 * (H.coeff (ij.2+1) * (ij.2+1))) ∧\n    (∀ H P : Bivar, 2 ≤ H.natDegree → P ≠ 0 →\n      dx P + H * P.derivative = P * H.derivative → P.natDegree = H.natDegree) ∧\n    (∀ N : ℕ, ∃ H P : Bivar, P ≠ 0 ∧ N < P.natDegree ∧\n      dx P + H * P.derivative = P * H.derivative)",
+  "solution": {
+    "problem_id": "mo-134011",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21620#proofs/mo-134011.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T13:15:34.167526+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:35:13Z"
+}
