@@ -1,0 +1,36 @@
+{
+  "id": "mo-437251",
+  "title": "When can convolutional integral operators be sampled",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437251",
+  "module": "OMAStatements.S_mo_437251",
+  "file": "statements/mo-437251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an integral operator $F:C^{1/2}([0,T],\\mathbb{R}^n)\\rightarrow \\mathbb{R}$ of the form\n$$\nf\\mapsto \\int_0^T f(t)^{\\top}\\kappa(T-t)dt,\n$$\nfor some $\\kappa\\in C^{\\infty}(\\mathbb{R})(\\mathbb{R},\\mathbb{R}^d)$ with the property that $\\kappa(s)=0$ whenever $s<0$ or $s>T$. Equip $C^{1/2}([0,T],\\mathbb{R}^n)$ with the uniform convergence norm\n$$\n\\|f\\|:=\\max_{0\\le t\\le T}\\, \\|f(t)\\|_{2},\n$$\nwhere $\\|\\cdot\\|_2$ denotes the Euclidean norm.\n\nAre there conditions on $\\kappa$ and on $f$ such that if $\\|f\\|\\le 1$ then: for every $\\epsilon>0$ there are points $0\\le t_1\\le \\dots\\le t_{N(\\epsilon)}\\le t$ such that:\n$$\n\\max_{\\|f\\|\\le 1}\\, \\Big|\\int_0^T f(t)^{\\top}\\kappa(T-t)\\,dt - \\sum_{n=1}^{N(\\epsilon)} f(t_n)^{\\top}\\kappa(T-t_n)\\,dt\\Big|<\\epsilon?\n$$\n\nMoreover, can we ensure that $N(\\epsilon)= O(\\epsilon^{-1/2})$?",
+  "lean": "theorem main :\n    (∀ (T : ℝ) (n : ℕ) (κ : ℝ → EuclideanSpace ℝ (Fin n)),\n      0 < T →\n      ContinuousOn κ (Set.Icc 0 T) →\n      (∃ t₀ ∈ Set.Icc 0 T, κ (T - t₀) ≠ 0) →\n      0 < ∫ s in (0 : ℝ)..T, ‖κ (T - s)‖ ∧\n      ∀ (N : ℕ) (t : Fin N → ℝ) (w : Fin N → ℝ),\n        (∀ m : Fin N, t m ∈ Set.Icc 0 T) →\n        ∀ η : ℝ, 0 < η →\n          ∃ f : ℝ → EuclideanSpace ℝ (Fin n),\n            (∃ L : NNReal, LipschitzWith L f) ∧\n            (∃ H : ℝ, 0 ≤ H ∧ ∀ s ∈ Set.Icc 0 T, ∀ u ∈ Set.Icc 0 T,\n              ‖f s - f u‖ ≤ H * Real.sqrt |s - u|) ∧\n            (∀ s ∈ Set.Icc 0 T, ‖f s‖ ≤ 1) ∧\n            (∀ m : Fin N, f (t m) = 0) ∧\n            (∫ s in (0 : ℝ)..T, ‖κ (T - s)‖) - η ≤\n              |(∫ s in (0 : ℝ)..T, inner ℝ (f s) (κ (T - s))) -\n                ∑ m : Fin N, w m * inner ℝ (f (t m)) (κ (T - t m))|) ∧\n    (∀ (T : ℝ) (n : ℕ) (κ : ℝ → EuclideanSpace ℝ (Fin n)) (Lκ : NNReal) (M : ℝ),\n      0 < T →\n      LipschitzOnWith Lκ κ (Set.Icc 0 T) →\n      0 ≤ M →\n      ∃ (N : ℝ → ℕ) (t : ∀ ε : ℝ, Fin (N ε) → ℝ) (w : ∀ ε : ℝ, Fin (N ε) → ℝ) (C : ℝ),\n        0 < C ∧\n        (∀ ε : ℝ, 0 < ε → ε ≤ 1 → (N ε : ℝ) ≤ C / ε ^ 2) ∧\n        (∀ ε : ℝ, 0 < ε →\n          (∀ m : Fin (N ε), t ε m ∈ Set.Icc 0 T) ∧\n          Monotone (t ε) ∧\n          ∀ f : ℝ → EuclideanSpace ℝ (Fin n),\n            (∀ s ∈ Set.Icc 0 T, ‖f s‖ ≤ 1) →\n            (∀ s ∈ Set.Icc 0 T, ∀ u ∈ Set.Icc 0 T, ‖f s - f u‖ ≤ M * Real.sqrt |s - u|) →\n            |(∫ s in (0 : ℝ)..T, inner ℝ (f s) (κ (T - s))) -\n              ∑ m : Fin (N ε), w ε m * inner ℝ (f (t ε m)) (κ (T - t ε m))| < ε)) ∧\n    (∀ (T : ℝ) (n : ℕ) (κ : ℝ → EuclideanSpace ℝ (Fin n)) (M₁ M₂ : ℝ),\n      0 < T →\n      ContDiff ℝ 2 κ →\n      0 ≤ M₁ →\n      0 ≤ M₂ →\n      ∃ (N : ℝ → ℕ) (t : ∀ ε : ℝ, Fin (N ε) → ℝ) (w : ∀ ε : ℝ, Fin (N ε) → ℝ) (C : ℝ),\n        0 < C ∧\n        (∀ ε : ℝ, 0 < ε → ε ≤ 1 → (N ε : ℝ) ≤ C / Real.sqrt ε) ∧\n        (∀ ε : ℝ, 0 < ε →\n          (∀ m : Fin (N ε), t ε m ∈ Set.Icc 0 T) ∧\n          Monotone (t ε) ∧\n          ∀ f : ℝ → EuclideanSpace ℝ (Fin n),\n            ContDiff ℝ 2 f →\n            (∀ s ∈ Set.Icc 0 T, ‖f s‖ ≤ 1) →\n            (∀ s ∈ Set.Icc 0 T, ‖deriv f s‖ ≤ M₁) →\n            (∀ s ∈ Set.Icc 0 T, ‖deriv (deriv f) s‖ ≤ M₂) →\n            |(∫ s in (0 : ℝ)..T, inner ℝ (f s) (κ (T - s))) -\n              ∑ m : Fin (N ε), w ε m * inner ℝ (f (t ε m)) (κ (T - t ε m))| < ε))",
+  "solution": {
+    "problem_id": "mo-437251",
+    "handle": "lastguru-net",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222285",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:23:54.048051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:35Z"
+}

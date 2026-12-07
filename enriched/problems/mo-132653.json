@@ -1,0 +1,37 @@
+{
+  "id": "mo-132653",
+  "title": "The balls and bins model: bounding the marginal contributions in the m>>n regime",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/132653",
+  "module": "OMAStatements.S_mo_132653",
+  "file": "statements/mo-132653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the standard balls and bins process, where $m$ balls are thrown into $n$ bins, and consider the case where $m >> n$. Denote the load on bin $i$ by the RV $L_i$.\n\nGiven a set $S \\subseteq [n]$ of size $k$ which does not contain the maximum and minimum load bins, and a threshold $t \\in [m]$, a bin $j$ is pivotal to $S$, if $\\sum_{i \\in S}L_i < t \\leq \\sum_{i \\in S \\cup j}L_i$.\n\nFor a value $k \\in [m-2]$, I want to bound the number of sets of size $k$ for which the maximum load bin is pivotal to, but not the minimum load bin, as a function of $t$.\n\nFor $t$ sufficiently bounded away from $\\frac{km}{n}$, it is not hard to show that, with high probability, bin $i$ is pivotal to set $S$ iff bin $j \\neq i$ is pivotal to $S$, as the difference in the loads of every two bins is $O(\\sqrt{\\frac{m\\log n}{n}})$ w.h.p. (using the Chernoff bound)\n\nHowever, for $t$ very close to $\\frac{km}{n}$, the converse seems to be true (i.e., the maximum load bin is pivotal to many more sets $S$).\n\nNow, from this, we know that if $n\\log n << m < n\\cdot polylog n$, then $L_{max} = \\frac{m}{n} + \\Theta (\\sqrt{\\frac{m\\log n}{n}})$ w.h.p. By showing that w.h.p. $|L_i - \\frac{m}{n}| = O(\\sqrt{\\frac{m\\log …",
+  "lean": "theorem main :\n    (∀ {n : ℕ} (w : Fin n → ℕ) {a b : Fin n}, a ≠ b → ∀ k,\n      ∑ t ∈ Finset.Ioc 0 (load w Finset.univ), count w a b k t =\n        (n-2).choose k * (w b - w a)) ∧\n    (∀ {n : ℕ} (w : Fin n → ℕ) (a b : Fin n) (k t : ℕ),\n      (∀ i, w a ≤ w i) → (∀ i, w i ≤ w b) →\n      (t ≤ (k+1)*w a ∨ (k+1)*w b < t) → count w a b k t = 0) ∧\n    (∀ {n : ℕ} (w : Fin n → ℕ) {a b : Fin n}, a ≠ b → ∀ {k t},\n      k ≤ n-2 → t ≤ load w Finset.univ+1 →\n      count w a b k t = count w a b (n-2-k) (load w Finset.univ+1-t)) ∧\n    (∀ {m n k : ℕ}, 0<n → k≤n → ∀ (low high : ℕ) {h η : ℝ},\n      0<h → 0<η → failureProbability (m:=m) (n:=n) k low high h η ≤\n        (BinExtremes.one n (BinExtremes.below high) m 0)^n +\n        (BinExtremes.one n (BinExtremes.above low) m 0)^n + ((k:ℝ)*((m:ℝ)/n)/h^2)/η) ∧\n    (∀ {m n k : ℕ}, 2≤n → 2*(k+1)≤n → 256≤Real.log (n:ℝ) → Real.log (n:ℝ)≤(m:ℝ)/n →\n      ∀ {ε : ℝ}, 0<ε → centralFailure m n k ε ≤ PivotalLimits.error n ((m:ℝ)/n) k (ε/4)) ∧\n    (∀ (m k : ℕ → ℕ), (∀ᶠ n : ℕ in atTop, Real.log (n:ℝ) ≤ (m n:ℝ)/n) →\n      Tendsto (fun n => (k n:ℝ)/Real.log (n:ℝ)) atTop (𝓝 0) → ∀ ε : ℝ, 0<ε →\n      Tendsto (fun n => centralFailure (m n) n (k n) ε) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-132653",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210303",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:35.898255+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:39:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-243301",
+  "title": "Implicit function theorem and selfadjoint operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243301",
+  "module": "OMAStatements.S_mo_243301",
+  "file": "statements/mo-243301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a version of the implicit function theorem in some space of functions from $[0,1]$ to a Hilbert space $H$ that contains as a special case the unique solvability of the initial-value problem $\\dot u(t) = iAu(t)$, $u(0)=u_0\\in H$ when $A$ is a selfadjoint operator on a dense subspace of $H$?",
+  "lean": "theorem main : ∀ (lambda : ℝ) (u₀ : ℂ),\n    Complex.exp (Complex.I * lambda * (0 : ℂ)) * u₀ = u₀ ∧\n    (∀ t : ℝ, HasDerivAt (fun s : ℝ => Complex.exp (Complex.I * lambda * s) * u₀)\n      (Complex.I * lambda * (Complex.exp (Complex.I * lambda * t) * u₀)) t) ∧\n    (∀ t : ℝ, ‖Complex.exp (Complex.I * lambda * t) * u₀‖ = ‖u₀‖)",
+  "solution": {
+    "problem_id": "mo-243301",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210316",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:38.006138+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:50Z"
+}

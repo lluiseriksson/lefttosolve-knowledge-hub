@@ -1,0 +1,36 @@
+{
+  "id": "mo-449184",
+  "title": "Relative position of Borel subgroups for the symplectic group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449184",
+  "module": "OMAStatements.S_mo_449184",
+  "file": "statements/mo-449184.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449184.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nLet $n$ be a positive integer, let $W$ be the Weyl group of $\\text{GL}_n$.\nIts set of Borel subgroups is isomorphic to the full flag variety $\\mathcal{F}_n$.\n\nIn this question, I studied what it meant for two Borel subgroups to be in relative position $w\\in W$ in terms of the flag variety $\\mathcal{F}_n$.\n\nMy question\n\nI now want to do the same for the symplectic group.\nTo make things easier, I want to restrict to $G=\\text{Sp}_4$ with symplectic basis $(e_1,e_2,e_2',e_1')$.\nI want to understand what it means for a Borel subgroup $B\\subset G$ to be in relative position $w=\\begin{pmatrix}0&1\\\\\\\\\n1&0\\end{pmatrix}$ with the Borel subgroup $B^+$ of symplectic upper triangular matrices, in terms of the flag variety $G/B^+\\subset \\mathcal{F}_4$.\nTo this end, suppose that $(B^+,B)\\in\\mathcal{O}(w)$ and note that $w$ permutes the symplectic basis.\n\nThe standard Borel $B^+$ corresponds to the flag $V^+\\colon \\langle e_1\\rangle \\subset \\langle e_1,e_2\\rangle \\subset \\langle e_1,e_2,e_2'\\rangle$, and that $B=g\\dot w B^+\\dot w^{-1}g^{-1}$ (for some $g\\in B^+$, as $B^+$ and $B$ are in relative position $w$) corresponds to the flag $V\\colon \\langle e_1'\\rangle \\subset \\langle …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k],\n      (∀ g : Sp4 k, g ∈ BPlus k ↔ ∀ i j : Fin 4, j < i → g.1 (Pi.single j 1) i = 0) ∧\n      (∀ (w : WeylSp4) (V : SympFlag k), BorelRelPos k w V ↔ FlagRelPos k w V)",
+  "solution": {
+    "problem_id": "mo-449184",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222390",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:34:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:30Z"
+}

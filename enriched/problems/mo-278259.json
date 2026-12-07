@@ -1,0 +1,36 @@
+{
+  "id": "mo-278259",
+  "title": "Non-standard Turing machines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278259",
+  "module": "OMAStatements.S_mo_278259",
+  "file": "statements/mo-278259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Turing machines can be encoded as natural numbers. In particular, one can (say, by using the binary representation of a computer program) find a bijection between natural numbers and Turing machines. Now, there exist sets which are nonstandard models of the natural numbers.\n\nIs there work exploring what (according to some reasonable encoding) those Turing machines which are encoded by some non-standard naturals do?\n\nIn particular, what, if anything, more can Turing machines in a non-standard model of the integers do that normal Turing machines can't?",
+  "lean": "theorem main :\n    ∀ (U : Ultrafilter ℕ),\n      (∀ s : Set ℕ, sᶜ.Finite → s ∈ U) →\n      ∀ f : ℕ → ℕ,\n        ∃ e : ℕ → Nat.Partrec.Code,\n          ∀ n : ℕ,\n            {i : ℕ | Nat.Partrec.Code.eval (e i) n = Part.some (f n)} ∈ U",
+  "solution": {
+    "problem_id": "mo-278259",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222326",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:28:30.758049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:36Z"
+}

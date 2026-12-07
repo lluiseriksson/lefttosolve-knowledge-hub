@@ -1,0 +1,37 @@
+{
+  "id": "mo-371425",
+  "title": "Diameter comparison for manifolds with $\\text{Ric}\\ge 0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371425",
+  "module": "OMAStatements.S_mo_371425",
+  "file": "statements/mo-371425.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371425.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a Riemannian manifold with $\\text{Sec}\\ge 0$. From Topogonov Theorem follows that for every $p \\in M$ the quantity\n$$\n\\frac{\\text{Diam}(B_r(p))}{r}\n$$\nis non-increasing in $(0,\\infty)$. Does this hold also if we only assume $\\text{Ric}\\ge 0$? I suspect that this is no longer true, however I am not able to build a counterexaple.\n\nClarification: $\\text{Diam}(B_r(p)):=\\sup_{x,y\\in B_r(p)}d(x,y).$",
+  "lean": "theorem main : ∀ p r : ℝ, 0 < r → Metric.diam (Metric.ball p r) / r = 2",
+  "solution": {
+    "problem_id": "mo-371425",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210329",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:52.700863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:44Z"
+}

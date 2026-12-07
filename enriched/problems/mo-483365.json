@@ -1,0 +1,37 @@
+{
+  "id": "mo-483365",
+  "title": "Analogs of Plücker relations in Clifford algebras, and Bott periodicity (?)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483365",
+  "module": "OMAStatements.S_mo_483365",
+  "file": "statements/mo-483365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Classical Plücker relations can be viewed as conditions on coefficients of an element $x=\\sum_Sc_Se_S$, $S=(i_1,...,i_k)$, $i_1<\\cdots<i_k$, $\\{i_1,...,i_k\\}\\subset\\{1,...,n\\}$ of an exterior power $\\bigwedge^k(V)$ of an $n$-dimensional vector space that are necessary and sufficient for $x$ to be of the form $v_1\\land\\cdots\\land v_k$ for some $v_1,...,v_k\\in V$. Assigning to the subspace spanned by $v_1,...,v_k$ the line through $v_1\\wedge\\cdots\\wedge v_k$ determines the Plücker embedding of the Grassmannian $\\operatorname{Gr}(k,V)$ into the projective space $\\operatorname{\\mathbb P}(\\bigwedge^k(V))$, and the Plücker relations describe the image of this embedding.\n\nIn the Clifford algebra $\\operatorname{Cl}(V,q)$ with respect to a quadratic form $q$, elements of the form $v_1\\cdots v_k$ are of importance for the construction of various groups like $\\Gamma_q$, $\\operatorname{Pin}(q)$ and $\\operatorname{Spin}(q)$: these groups consist of elements as above.\n\nAs an aside, if $q$ admits nonzero isotropic elements then not all nonzero $v\\in V$ are invertible in $\\operatorname{Cl}(q)$ and all possible products $v_1\\cdots v_k$ form a semigroup rather than group.\n\nA basis $e_1,...,e_n$ of …",
+  "lean": "theorem main :\n    ∀ (K V : Type) [Field K] [CharZero K] [AddCommGroup V] [Module K V]\n      [FiniteDimensional K V] (q : QuadraticForm K V)\n      (n k : ℕ) (basis : Module.Basis (Fin n) K (CliffordAlgebra q)), 0 < k →\n      ∃ equations : List (MvPolynomial (Fin n) K),\n        ∀ x : CliffordAlgebra q,\n          (∀ p ∈ equations, MvPolynomial.eval (fun i => basis.repr x i) p = 0) ↔\n            ∃ vectors : List V, vectors.length = k ∧ vectorProduct q vectors = x",
+  "solution": {
+    "problem_id": "mo-483365",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222425",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:34:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:38Z"
+}

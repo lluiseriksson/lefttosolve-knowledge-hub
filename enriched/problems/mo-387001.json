@@ -1,0 +1,36 @@
+{
+  "id": "mo-387001",
+  "title": "Exterior product of one-forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387001",
+  "module": "OMAStatements.S_mo_387001",
+  "file": "statements/mo-387001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal M$ be a compact $3D$ differentiable manifold and let $\\alpha, \\beta, \\gamma$ be three one-forms on $\\mathcal M$. I want to consider the scalar quantity\n$$\nF(\\alpha, \\beta, \\gamma)=\\int_\\mathcal M (\\alpha\\wedge \\beta\\wedge \\gamma),\n$$\nand I would like to know if it is possible to relate $F$ to some invariants of the manifold. Most typically, in the non-compact case (and provided that the integral makes sense), I take three vector fields $X,Y,Z$ on $\\mathbb R^3$ and I want to check the quantity\n$$\nf(X,Y,Z)=\\int_{\\mathbb R^3} \\det\\bigl(X(x),Y(x),Z(x)\\bigr) dx.\n$$\nA similar question: may I relate $f$ to some geometric properties of the vector fields $X,Y,Z$?",
+  "lean": "theorem main : ∀ X Y Z : V → V, F X Y Z = -F Y X Z ∧ F X X Z = 0",
+  "solution": {
+    "problem_id": "mo-387001",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210339",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:52.764338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:42Z"
+}

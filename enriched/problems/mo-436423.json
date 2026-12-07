@@ -1,0 +1,37 @@
+{
+  "id": "mo-436423",
+  "title": "Can two eigenfunctions be almost linearly dependent in a region?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436423",
+  "module": "OMAStatements.S_mo_436423",
+  "file": "statements/mo-436423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Schrödinger operator $H=-\\Delta+|x|^a$ on $\\mathbb{R}$, where $a>0$. Since the potential is growing at $\\infty$, we have compact resolvent thus the eigenvalues are discrete and tend to $\\infty$. We denote the eigenvalues by $\\{\\lambda_n\\}_{n=1}^{\\infty}$. Let $\\{\\phi_n\\}$ be the correspoding $L^2$-normalized eigenfunctions. It's trivial that eigenfunctions corresponding to different eigenvalues are orthogonal, i.e.,\n$$\n\\int_{R}\\phi_n\\phi_m=0,\\quad\\text{whenever $m\\ne n$.}\n$$\nBut if we only consider a subregion of $\\mathbb{R}$, for instance, let\n$$\nI_{mn}(\\Omega):=\\int_{\\Omega}\\phi_n\\phi_m,\\quad\\text{where $\\Omega\\subset \\mathbb{R}$,}\n$$\n\nthen this quantity may not vanish. Actually, I'm asking the opposite. How large can $I(\\Omega)$ be? To make it more precise, let $\\Omega=(0, \\infty)$ be the half line. Note that all eigenfunctions are either odd or even, thus one has $\\int_0^{\\infty}\\phi_n^2\\,dx=\\frac12$ for all $n$. Thus by Cauchy inequalty one has the upper bound\n\\begin{align}\\label{eq}\n\\left\\lvert\\int_0^{\\infty}\\phi_n\\phi_m\\right\\rvert\\leq \\frac12.\n\\end{align}\nIs this upper bound the sup of $I_{mn}((0, \\infty))$? or can we find a sequence of eigenfunctions such …",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε → ∃ (φ ψ : ℝ → ℝ) (E₁ E₂ : ℝ), E₁ ≠ E₂ ∧ IsNormEigen φ E₁ ∧\n      IsNormEigen ψ E₂ ∧ 1 / 2 - ε < |∫ x in Set.Ioi (0 : ℝ), φ x * ψ x|",
+  "solution": {
+    "problem_id": "mo-436423",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210300",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:36.066567+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:55Z"
+}

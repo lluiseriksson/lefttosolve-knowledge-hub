@@ -1,0 +1,36 @@
+{
+  "id": "mo-346395",
+  "title": "Integrals in noncommutative graded algebras which are not necessarily Hopf",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346395",
+  "module": "OMAStatements.S_mo_346395",
+  "file": "statements/mo-346395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{k}$ be a field. Let $A$ be a finite dimensional $\\mathbb{Z}_{\\geq 0}$-graded $\\mathbf{k}$-algebra such that $A^0=\\mathbf{k}1$. Let $m$ be the maximal non-negative integer such that $A^m\\neq 0$. Every element $P\\in A^m\\setminus\\{0\\}$ satisfies $AP=PA=\\mathbf{k}P\\neq 0$, i.e. $P$ generates a one-dimensional two-sided ideal in $A$.\n\nOn the other hand, suppose that $I$ is a one-dimensional two-sided ideal in $A$. Under what hypotheses can we conclude that $I\\subseteq A^m$?\n\nOne example of such hypotheses would be that $A$ is in addition a Hopf algebra or braided Hopf algebra by the theory of integrals ([1, Corollary 2.7, Equivalence (2.11)$\\Leftrightarrow$(2.13)] and [2, Subsection 2.3]). Do you know other hypotheses without the Hopf assumption?\n\nRemark. The hypotheses should have nothing to do with commutativity. The algebra $A$ has to be considered as noncommutative.\n\n[1] M. E. Sweedler, Integrals for Hopf algebras, Ann. of Math. (2) 89 (1969), 323-335. MR 0242840\n\n[2] N. Andruskiewitsch and M. Graña, Braided Hopf algebras over non-abelian finite groups, Bol. Acad. Nac. Cienc. (Córdoba) 63 (1999), 45-78, Colloquium on Operator Algebras and Quantum Groups (Spanish) …",
+  "lean": "theorem main : ∀ {k A : Type*} [Field k] [Ring A] [Algebra k A]\n    [FiniteDimensional k A] (𝒜 : ℕ → Submodule k A) [GradedAlgebra 𝒜]\n    (B : A →ₗ[k] A →ₗ[k] k) (m : ℕ) (p : A),\n    𝒜 0 = Submodule.span k {(1 : A)} →\n    𝒜 m ≠ ⊥ →\n    (∀ n : ℕ, m < n → 𝒜 n = ⊥) →\n    (∀ a b c : A, B (a * b) c = B a (b * c)) →\n    (∀ x : A, (∀ y : A, B x y = 0) → x = 0) →\n    p ≠ 0 →\n    (∀ a : A, ∃ c : k, a * p = c • p) →\n    (∀ a : A, ∃ c : k, p * a = c • p) →\n    p ∈ 𝒜 m",
+  "solution": {
+    "problem_id": "mo-346395",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205962",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:35.898839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:39:01Z"
+}

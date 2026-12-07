@@ -1,0 +1,37 @@
+{
+  "id": "mo-463658",
+  "title": "The fluctuations of a random path",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463658",
+  "module": "OMAStatements.S_mo_463658",
+  "file": "statements/mo-463658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a $n \\times n$ square grid and for each square, I assign 1 with probability $\\frac{1}{2}$ and 0 with probability $\\frac{1}{2}$. On the boundary, I put 1s on the lower half and 0s on the upper half.\n\nNow, I look at the boundaries between cells with zeros and ones:\n\nDue to the parity constraints there is necessarily a path from the middle left to the middle right (in fact there are many paths).\n\nNow, I am interested in the path from left to right that have the lowest amount of fluctuations as the size of the grid $n$ tends to infinity.\n\nBy a huge detour chain of reasoning I can prove that with high probability the path will not fluctuate too much as $n \\to \\infty$. But how can I see it directly in this picture?",
+  "lean": "theorem main :\n    (∀ w r, countEvent (@crossing w r) ≤ (2^(2*r+2)-1)^w) ∧\n    ∃ C : ℝ, 0 < C ∧ ∀ w r : ℕ,\n      (countEvent (fun a : CellColouring w r => ¬ crossing a) : ℝ) ≤\n        (Fintype.card (CellColouring w r) : ℝ) * (C * w * Real.exp (-(r:ℝ)/C))",
+  "solution": {
+    "problem_id": "mo-463658",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222430",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:34:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:41Z"
+}

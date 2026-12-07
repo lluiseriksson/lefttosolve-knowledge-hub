@@ -1,0 +1,36 @@
+{
+  "id": "mo-219194",
+  "title": "irregular LDPC code construction algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219194",
+  "module": "OMAStatements.S_mo_219194",
+  "file": "statements/mo-219194.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to construct a sparse random binary matrix ${{\\bf{H}}_{m \\times n}}$ that has the following properties\n\n1- Faction of columns of weight $i$ is ${v_i}$ .\n\n2- Fraction of rows of weight $i$ is ${h_i}$. \n\n3- No two columns in the matrix have an overlap greater than one.\n\nFor instance, for ${v_2} = 7/10,{v_3} = 3/10$ and ${h_4} = 2/5,{h_5} = 3/5$ the random binary matrix can be represented as \n\n${{\\bf{H}}_{5 \\times 10}} = \\left[ {\\begin{array}{*{20}{c}}\n1&1&0&1&1&0&0&1&0&0\\\\\n0&1&1&0&1&1&1&0&0&0\\\\\n0&0&0&1&0&0&0&1&1&1\\\\\n1&1&0&0&0&1&1&0&1&0\\\\\n0&0&1&0&0&1&0&1&0&1\n\\end{array}} \\right]$\n\nThe matrix ${\\bf{H}}$ is called irregular low density parity check matrix in channel coding. There are a few algorithms that have been proposed to construct the matrix for low to moderate dimension (maximum n=10e4,m=n/2) such as progressive edge growth (PEG). How can I construct ${\\bf{H}}$ for given ${v_i}$ and ${h_i}$ and the constraint 3 randomly for large dimension ( for example n=10e5,m=n/2)?",
+  "lean": "theorem main :\n    (Finset.univ.filter (fun i : Fin 5 => (∑ j : Fin 10, H i j) = 4)).card = 2 ∧\n    (Finset.univ.filter (fun i : Fin 5 => (∑ j : Fin 10, H i j) = 5)).card = 3 ∧\n    (Finset.univ.filter (fun j : Fin 10 => (∑ i : Fin 5, H i j) = 2)).card = 7 ∧\n    (Finset.univ.filter (fun j : Fin 10 => (∑ i : Fin 5, H i j) = 3)).card = 3 ∧\n    (Finset.univ.filter (fun p : Fin 10 × Fin 10 => p.1 < p.2 ∧\n      1 < ∑ i : Fin 5, H i p.1 * H i p.2)).card = 8",
+  "solution": {
+    "problem_id": "mo-219194",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210349",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:52.620631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:46Z"
+}

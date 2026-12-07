@@ -1,0 +1,36 @@
+{
+  "id": "mo-389815",
+  "title": "Deduce Sheffer's classification of orthogonal polynomials of A-type 0",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389815",
+  "module": "OMAStatements.S_mo_389815",
+  "file": "statements/mo-389815.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389815.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Theorem 1.9 in Daniel Galiffa and Tanya Riston's paper, An elementary approach to characterizing Sheffer A-type 0 orthogonal polynomial sequences, 2015, presents without proof Isador Sheffer's classification of orthogonal polynomials of A-type 0 into what are now known as Laguerre, Hermite, Charlier, Meixner, Meixner-Pollaczek and Krawtchouk polynomials.\n\nPlease explain how to arrive at this classification. I understand that these are the orthogonal polynomials $P_n(x)$ with $P_{-1}(x)=0$ and $P_0(x)=1$ which are A-type 0, which is to say, they take on the form\n\n$A(t)e^{xH(t)}=\\sum_{n=0}^{\\infty}P_n(x)t^n$\n\nwhere $A(t)=\\sum_{n=0}^{\\infty}a_nt^n$, $a_0=1$, $H(t)=\\sum_{n=1}^{\\infty}h_nt^n$, $h_1=1$. I suppose that all of the coefficients are rational or perhaps complex rational. I understand from their paper that the parameters in the recurrence relation are all determined by the values $a_1$, $a_2$, $h_2$, $h_3$. As an aside, I am curious how these polynomials relate to elements of Lie groups and Lie algebras.\n\nI am not able to access the original paper Sheffer, Some properties of polynomial sets of type zero, 1939. Apparently, it's related to Meixner's earlier work.\n\nI have …",
+  "lean": "theorem main :\n    (∀ (A H : PowerSeries ℝ),\n      PowerSeries.constantCoeff A = 1 →\n      PowerSeries.constantCoeff H = 0 →\n      PowerSeries.coeff 1 H = 1 →\n      (shefferPoly A H 0 = 1 ∧\n        ∀ n : ℕ, (shefferPoly A H n).Monic ∧ (shefferPoly A H n).natDegree = n) ∧\n      (∀ c lam : ℕ → ℝ,\n        IsThreeTermRec (shefferPoly A H) c lam ↔\n          let a₁ := PowerSeries.coeff 1 A\n          let a₂ := PowerSeries.coeff 2 A\n          let h₂ := PowerSeries.coeff 2 H\n          let h₃ := PowerSeries.coeff 3 H\n          let d := -2 * h₂\n          let f := -a₁\n          let g := 4 * h₂ ^ 2 - 3 * h₃\n          let h := a₁ ^ 2 + 2 * a₁ * h₂ - 2 * a₂ - 4 * h₂ ^ 2 + 3 * h₃\n          (∀ n : ℕ, c n = d * (n : ℝ) + f) ∧\n          (∀ n ≥ 1, lam n = (n : ℝ) * (g * (n : ℝ) + h)) ∧\n          ShefferODE A H d f g h)) ∧\n    (∀ (d f g h : ℝ), ∃ r > (0 : ℝ),\n      (∀ t ∈ Set.Ioo (-r) r,\n        0 < 1 + d * t + g * t ^ 2 ∧\n        0 < shefferExplicitA d f g h t ∧\n        HasDerivAt (shefferExplicitH d g) (1 / (1 + d * t + g * t ^ 2)) t ∧\n        HasDerivAt (shefferExplicitA d f g h)\n          (((-f - (g + h) * t) / (1 + d * t + g * t ^ 2)) * shefferExplicitA d f g h t) t) ∧\n      shefferExplicitH d g 0 = 0 ∧\n      shefferExplicitA d f g h 0 = 1 ∧\n      (∀ H₀ A₀ : ℝ → ℝ,\n        H₀ 0 = 0 → A₀ 0 = 1 →\n        (∀ t ∈ Set.Ioo (-r) r,\n          ∃ H' A', HasDerivAt H₀ H' t ∧ HasDerivAt A₀ A' t ∧\n            (1 + d * t + g * t ^ 2) * H' = 1 ∧\n            (1 + d * t + g * t ^ 2) * A' = (-f - (g + h) * t) * A₀ t) →\n        ∀ t ∈ Set.Ioo (-r) r,\n          H₀ t = shefferExplicitH d g t ∧ A₀ t = shefferExplicitA d f g h t))",
+  "solution": {
+    "problem_id": "mo-389815",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222332",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T21:28:32.580535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:38:33Z"
+}
