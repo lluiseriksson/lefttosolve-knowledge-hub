@@ -1,0 +1,37 @@
+{
+  "id": "mo-342213",
+  "title": "Is every locally compact connected homogeneous metric space a manifold cross a continuum?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342213",
+  "module": "OMAStatements.S_mo_342213",
+  "file": "statements/mo-342213.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342213.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $(X,d)$ is a locally compact connected homogeneous metric space, where by homogeneous I mean that for any $x_0,x_1 \\in X$ there exists an isometry $f:X\\rightarrow X$ such that $f(x_0)=x_1$. Does there necessarily exist a connected manifold $M$ and a continuum (compact connected metric space) $K$ such that $X$ and $M\\times K$ (with the max metric) are bi-uniformly equivalent, i.e. there exists a bijection $g:M\\times K \\rightarrow X$ such that $g$ and $g^{-1}$ are both uniformly continuous. If so can $M$ and $K$ be taken to be homogeneous themselves?\n\nWhen I looked for an answer to this question the only thing I could find was this paper of Berestovskii, which, if I'm understanding it correctly, gives a positive answer with the additional assumption that the space has a geodesic metric.",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [LocallyCompactSpace X] [ConnectedSpace X],\n      IsHomogeneousMetric X →\n      ∃ (n : ℕ) (M K : Type) (_ : MetricSpace M) (_ : MetricSpace K),\n        ConnectedSpace M ∧ IsTopManifold n M ∧\n        CompactSpace K ∧ ConnectedSpace K ∧\n        ∃ g : (M × K) ≃ X, UniformContinuous g ∧ UniformContinuous g.symm",
+  "solution": {
+    "problem_id": "mo-342213",
+    "handle": "JJYYY-JJY",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215811",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:08.205445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:42Z"
+}

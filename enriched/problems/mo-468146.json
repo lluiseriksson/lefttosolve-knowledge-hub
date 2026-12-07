@@ -1,0 +1,36 @@
+{
+  "id": "mo-468146",
+  "title": "Optimal set partition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468146",
+  "module": "OMAStatements.S_mo_468146",
+  "file": "statements/mo-468146.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468146.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a set of elements $S=\\{a_1,a_2,\\cdots,a_n\\}$, my problem is to find a partition $P$, i.e., partition $S$ into $g$ subsets, the objective is to maximize a utility function $f(P)$, under the constraint that $d(P)\\le D$, where $d(P)$ is a given function. Is this problem related to some known combinatorial problem?\n\nA few words regarding $d(P)$: suppose $S$ is partitioned into $g$ subsets $S_1,\\cdots,S_g$, $d(P)$ can be expressed as $d(P)=\\sum_{i=1}^g z(S_i)$, where $z(S_i)$ is a positive real-valued function that is monotonous in each element in $S_i$. $f(P)$ has similar structure",
+  "lean": "theorem main : ∀ {α : Type*} [DecidableEq α] (S : Finset α) (g : ℕ)\n    (z u : Finset α → ℝ) (D : ℝ),\n    ∃ e : {P // PartitionOK S g z D P} ≃ {x // BinaryOK S g z D x},\n      ∀ P, (∀ T, (e P).val T = true ↔ T ∈ P.val) ∧\n        (∑ T ∈ columns S, if (e P).val T = true then z T else 0) =\n          (∑ T ∈ P.val, z T) ∧\n        (∑ T ∈ columns S, if (e P).val T = true then u T else 0) =\n          (∑ T ∈ P.val, u T)",
+  "solution": {
+    "problem_id": "mo-468146",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215702",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:53:44.147463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:53Z"
+}

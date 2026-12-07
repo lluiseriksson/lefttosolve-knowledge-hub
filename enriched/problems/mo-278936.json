@@ -1,0 +1,37 @@
+{
+  "id": "mo-278936",
+  "title": "Any chance to get the moments of this exotic distribution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278936",
+  "module": "OMAStatements.S_mo_278936",
+  "file": "statements/mo-278936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us define the following cumulative distribution:\n\\begin{align}\n\\Pr (Y(t)\\geq a)=\\sum_{n=0}^\\infty \\frac{e^{-kt}(kt)^n }{n!}\\int_a^\\infty[\\circledast_{f}\\circ H_a ]^n\\delta (x) dx\n\\end{align}\nwhere the operator $[\\circledast_{f_J}\\circ H_a ]$ denotes the multiplication by a Heaviside function with a cut off at $a$ followed by the convolution by a pdf $f$.\nThis is a cumulative distribution function in the sense that $\\Pr (Y(t)> 0)=0$ and $\\Pr (Y(t)\\geq -\\infty)=1$ (or we could say that $1-\\Pr (Y(t)\\geq a)$ is the CDF).\n\nA global question would be: what can I know about this distribution, given the pdf $f$?\n\nAn intuitive property would be $\\langle Y(t) \\rangle\\xrightarrow[t\\rightarrow +\\infty]{}-\\infty \\quad \\forall f \\;|\\; \\mu_f<0$\n\nA more specific one is: how to compute $\\langle Y(+\\infty) \\rangle$ given $f$?\n\nMy first idea was to notice that for $t\\rightarrow + \\infty$, we can just consider terms with a large $n$ in the series. Then I wanted to take inspiration from the central limit theorem. Given that the pdf $f$ has definite first and second moments:\n\\begin{align}\n[\\circledast_{f}]^n\\delta (x)=f*f*...*f\\sim\\mathcal{N}\\Big(\\frac{x-\\mu_f n}{\\sigma_f \\sqrt{n}}\\Big)\\quad …",
+  "lean": "theorem main : ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],\n    μ ≪ (volume : Measure ℝ) → Integrable (fun x : ℝ => x) μ →\n    (∫ x : ℝ, x ∂μ) < 0 → ∀ k : ℝ≥0, 0 < k →\n      Tendsto (fun t : ℝ≥0 => expectedMinimum μ (k * t)) atTop atBot",
+  "solution": {
+    "problem_id": "mo-278936",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134916",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:07:05.933179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:36Z"
+}

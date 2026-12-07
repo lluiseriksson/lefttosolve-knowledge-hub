@@ -1,0 +1,36 @@
+{
+  "id": "mo-267294",
+  "title": "localization of ringed spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/267294",
+  "module": "OMAStatements.S_mo_267294",
+  "file": "statements/mo-267294.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A primed ringed space is a ringed space $X$ equipped with a prime system $M$, which by definition is a map assigns to each point $x\\in X$ a subset $M_x\\subseteq {\\rm Spec}\\, \\mathcal{O}_{X,x}$. \n\nIn the work Localization of ringed spaces, Gillam construct from each primed ringed spaces $(X,M)$ a natural locally ringed space $(X,M)^{loc}$ together with a morphism of ringed spaces $(X,M)^{loc}\\to X$ enjoying a universal property similar to the localization of a ring at a prime ideal. \n\nMy question is the following: Given a primed ringed space $(X,M)$ with $X$ a scheme, then what condition can be imposed on the prime system $M$ so that the localization $(X, M)^{loc}$ is a scheme? Is every $M_x$ is a closed subset of ${\\rm Spec}\\, \\mathcal{O}_{X,x}$ sufficient?\n\nAny comment is welcome. Thanks a lot!",
+  "lean": "theorem main :\n    ∃ (X : Scheme.{0}) (M : PrimeSystem X),\n      (∀ x, IsClosed (M x) ∧ (M x).Nonempty) ∧\n      ∀ Y : Scheme.{0}, IsEmpty (LocalizedPoint X M ≃ₜ Y)",
+  "solution": {
+    "problem_id": "mo-267294",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215771",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:07.788823+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:44Z"
+}

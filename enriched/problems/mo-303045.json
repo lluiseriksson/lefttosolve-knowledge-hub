@@ -1,0 +1,36 @@
+{
+  "id": "mo-303045",
+  "title": "Upward confluence in the interaction calculus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/303045",
+  "module": "OMAStatements.S_mo_303045",
+  "file": "statements/mo-303045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The lambda calculus is not upward confluent, counterexamples being known for a long time. Now, what about the interaction calculus? Specifically, I am looking for configurations $c_1$ and $c_2$ such that $\\exists c: c_1 \\rightarrow^* c\\ \\wedge\\ c_2 \\rightarrow^* c$, but $\\nexists c': c' \\rightarrow^* c_1\\ \\wedge\\ c' \\rightarrow^* c_2$.\n\nUpdate: a necessary and sufficient condition for strong upward confluence discussed in arXiv:1806.07275v3 which also shows that the condition is not necessary for upward confluence by showing upward confluence for the interaction system of the linear lambda calculus.",
+  "lean": "theorem main : ∃ (n : ℕ) (arity : Fin n → ℕ) (S : System arity) (c₁ c₂ c : Config arity),\n    c₁.Linear ∧ c₂.Linear ∧ c.Linear ∧ Reaches S c₁ c ∧ Reaches S c₂ c ∧\n      ¬ ∃ d : Config arity, d.Linear ∧ Reaches S d c₁ ∧ Reaches S d c₂",
+  "solution": {
+    "problem_id": "mo-303045",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220445",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:07:08.402093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:34Z"
+}

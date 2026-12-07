@@ -1,0 +1,36 @@
+{
+  "id": "mo-374323",
+  "title": "when is the pullback along the shift (decalage) morphism a direct product, in sSets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374323",
+  "module": "OMAStatements.S_mo_374323",
+  "file": "statements/mo-374323.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the meaning of the following condition on a morphism in sSets\nor simplicial topological spaces:\n\na morphism becomes a direct product after the pullback along\nthe shift(decalage) morphism ?\n\nIs it related to being locally trivial ? Is such a morphism necessarily a fibration (say provided the base is fibrant; I understand the decalage morphism is a fibration under this assumption.) ?\n\nLet me explain this in notation. Let $[+1]:\\Delta\\to \\Delta$ be the endomorphism of $\\Delta$, $[+1](n):=1+n$\nadding a new least element, and for a simplicial set $B$ let $B\\circ [+1] \\to B$\nbe the shift(decalage) morphism \"forgetting the first coordinate\".\nLet $f:X\\to B$ be a morphism in sSets.\n\nWhat is the meaning of the condition that $B\\circ [+1]\\times_B X \\to B\\circ [+1]$ is a direct product, i.e. there is $F$ and an isomorphism $B\\circ [+1]\\times F \\approx B\\circ[+1]\\times_B X$ over $B\\circ [+1]$?\n\nI understand that if $B$ is fibrant, then $B\\circ [+1]\\to B$ is a fibration, and if $F$ is fibrant, the map $B\\circ[+1]\\times F\\to B\\circ [+1]$ is a fibration, and so perhaps $X\\to B$ would also be a fibration in this case ?\n\nAny references would be appreciated.\n\nMotivation. There is a …",
+  "lean": "theorem main : ∀ {X B F : SSet.{u}} (f : X ⟶ B),\n    SSet.KanComplex B → SSet.KanComplex F →\n    (∃ e : decalage B ⨯ F ≅ pullback (decalageProjection B) f,\n      e.hom ≫ pullback.fst (decalageProjection B) f = prod.fst) →\n    Fibration f",
+  "solution": {
+    "problem_id": "mo-374323",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132382",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:15:46.498047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:27Z"
+}

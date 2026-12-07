@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1903.05788",
+  "title": "On non-unique solutions in mean field games",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1903.05788",
+  "module": "OMAStatements.S_arxiv_1903_05788",
+  "file": "statements/arxiv-1903.05788.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1903.05788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In contrast to the mean field game, there is a unique Nash equilibrium for finite $N.$ It is shown that fluid limits arising from the Nash equilibria for finite $N$ as $N$ goes to infinity are mean field game Nash equilibria, and evidence is given supporting the conjecture that such limits, among all mean field game Nash equilibria, are the ones that are stable fixed points of the mean field best response mapping.\n\nThe theory of mean field games is a tool to understand noncooperative dynamic stochastic games with a large number of players. Much of the theory has evolved under conditions ensuring uniqueness of the mean field game Nash equilibrium. However, in some situations, typically involving symmetry breaking, non-uniqueness of solutions is an essential feature. To investigate the nature of non-unique solutions, this paper focuses on the technically simple setting where players have one of two states, with continuous time dynamics, and the game is symmetric in the players, and players are restricted to using Markov strategies. All the mean field game Nash equilibria are identified for a symmetric follow the crowd game. Such equilibria correspond to symmetric $ε$-Nash Markov equilibria for $N$ players with $ε$ converging to zero as $N$ goes to infinity. In contrast to the mean field game, there is a unique Nash equilibrium …",
+  "lean": "theorem main : ¬ (∀ (g : Game) (x : ℝ → ℝ),\n    g.fluidLimit x ↔ g.stableFixedPoint x)",
+  "solution": {
+    "problem_id": "arxiv-1903.05788",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211976",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T21:12:04.0429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:23Z"
+}

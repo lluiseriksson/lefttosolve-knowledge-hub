@@ -1,0 +1,36 @@
+{
+  "id": "mo-261719",
+  "title": "Singularities of $Spec(Sym^* E^{\\vee})$ for $E$ a coherent sheaf",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261719",
+  "module": "OMAStatements.S_mo_261719",
+  "file": "statements/mo-261719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth complex algebraic variety, and $\\mathscr{E}$ a torsion-free coherent sheaf on $X$.\n\n Which type of singularities can the total space $\\mathrm{Tot}(\\mathscr{E}):=\\underline{\\mathrm{Spec}}_X(\\mathrm{Sym}^{\\bullet} \\mathscr{E}^{\\vee})$ have (if any)?",
+  "lean": "theorem main :\n    ∀ (B : Type) [CommRing B] [Algebra ℂ B] [Algebra.FiniteType ℂ B],\n      RealizedSingularityTypes B",
+  "solution": {
+    "problem_id": "mo-261719",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215789",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:08.24295+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:40Z"
+}

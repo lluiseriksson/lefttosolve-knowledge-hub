@@ -1,0 +1,37 @@
+{
+  "id": "mo-483839",
+  "title": "Function that is (essentially) a self-convolution but not a multiple of a self-convolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483839",
+  "module": "OMAStatements.S_mo_483839",
+  "file": "statements/mo-483839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Call a function $F:\\mathbb{R}\\to C$ nice if it is of the form $F = f\\ast \\tilde{f}$, where $\\tilde{f}(x) = \\overline{f(-x)}$. (Of course nice functions are precisely those whose Fourier transform is non-negative.)\n\nIs there such a thing as a continuous, compactly supported, nice function $F$ such that $F(t) (1+i t)$ is real-valued, but not itself nice?\n\nRelated question: Functions such that the *integral* of the Fourier transform is non-negative?\n\n(It is not hard to show that, if $F(t) (1+i t)$ is nice, then so is $F(t)$ (at least if you assume $F$ is absolutely continuous, etc.).)",
+  "lean": "theorem main : ∃ F : ℝ → ℂ, Continuous F ∧ HasCompactSupport F ∧ Nice F ∧\n    (∀ t : ℝ, ∃ r : ℝ, F t * (1 + Complex.I * (t : ℂ)) = (r : ℂ)) ∧\n    ¬ Nice (fun t : ℝ => F t * (1 + Complex.I * (t : ℂ)))",
+  "solution": {
+    "problem_id": "mo-483839",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215609",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:49:41.293764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:55Z"
+}

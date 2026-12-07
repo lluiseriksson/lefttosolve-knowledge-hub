@@ -1,0 +1,36 @@
+{
+  "id": "mo-474873",
+  "title": "Smallest dimension, on which a set of matrices acts non-trivially",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474873",
+  "module": "OMAStatements.S_mo_474873",
+  "file": "statements/mo-474873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_i$, $i=1,\\dots,N$, be a finite set of $D<\\infty$ dimensional Hermitian matrices. Let $d$ be the smallest number for which there exists a unitary $D$-dimensional matrix $U$, and Hermitian $d$-dimensional matrix $a_i$, such that\n$$\nU A_i U^\\dagger = a_i\\otimes 1_{D/d}\\,,\n$$\nwhere $1_{D/d}$ is $(D/d)$-dimensional identity.\n\nIs there a name for number $d$, and is there a way of constructing matrix $U$?",
+  "lean": "theorem main :\n    ∀ (d m N : ℕ) (A : Fin N → Mat (Fin d × Fin m)), 0 < d → 0 < m →\n      (∀ i, (A i).conjTranspose = A i) →\n      (HasTensorForm A ↔ HasMatrixUnits A)",
+  "solution": {
+    "problem_id": "mo-474873",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220349",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:15:45.638448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:32Z"
+}

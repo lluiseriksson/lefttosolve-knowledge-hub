@@ -1,0 +1,37 @@
+{
+  "id": "mo-460539",
+  "title": "Can K$_3$ of finite fields be related to Teichmüller cocycles?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460539",
+  "module": "OMAStatements.S_mo_460539",
+  "file": "statements/mo-460539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is sort of a blind shot, but...\n\nFor a ring $R$, its third algebraic K-group is given by $\\operatorname K_3(R)=H_3(\\operatorname{St}(R))$.\n\nTo simplify matters, let $R$ be a finite field $\\mathbb F_q$. By Quillen, $\\operatorname K_3(\\mathbb F_q)$ is $\\mathbb Z/(q^2-1)$. Since $K_2(\\mathbb F_q)$ is zero, by the universal coefficient theorem for any abelian group $A$ and sufficiently large $n$ the group $H^3(\\operatorname{SL}_n(\\mathbb F_q);A)$ is isomorphic to the $q^2-1$-torsion subgroup of $A$. More precisely, there is a universal class in $H^3(\\operatorname{SL}_n(\\mathbb F_q);\\mathbb Z/(q^2-1))$ such that any class for any $A$ is induced by a unique homomorphism $\\mathbb Z/(q^2-1)\\to A$.\n\nOn the other hand, for any finite normal extension of global fields $K/k$, to a finite-dimensional simple $K$-algebra $S$ with the property that any $k$-automorphism of $K$ extends to an automorphism of $S$, corresponds the Teichmüller class $\\xi_S\\in H^3(\\operatorname{Gal}(K/k);K^*)$ representing the obstruction for $S$ to be extended from a simple $k$-algebra. The latter cohomology is actually cyclic, with the generator being the Teichmüller class of an algebra.\n\nCan these two fit …",
+  "lean": "theorem main : IsGalois ℚ K ∧ FiniteDimensional ℚ K ∧\n    ∃ ζ : Kˣ, IsPrimitiveRoot ζ 3 ∧\n      (∃ σ : G, σ (ζ : K) ≠ (ζ : K)) ∧\n      ∀ (n : ℕ) (ρ : G →* SL n),\n        ¬ ∃ φ : Rep.res ρ (Rep.trivial ℤ (SL n) (ZMod 3)) ⟶ Rep.ofAlgebraAutOnUnits ℚ K,\n          φ.hom (1 : ZMod 3) = Additive.ofMul ζ",
+  "solution": {
+    "problem_id": "mo-460539",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215760",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:07.764077+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:46Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-42790",
+  "title": "Decompositions of Euclidean spaces by nontrivial continua",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/42790",
+  "module": "OMAStatements.S_mo_42790",
+  "file": "statements/mo-42790.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42790.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First, a brief introduction of the context. A usc decomposition of a metric space $X$ is a collection $G$ of compact sets which vary semicontinuously. I will be interested in cellular decompositions of $\\mathbb{R}^n$ (that is, the elements of $G$ are decreasing intersections of closed balls).\n\nIn 1967, Jones proved that it is not possible to fill $\\mathbb{R}^n$ with disjoint arcs. This came after Roberts had proven that the plane can be decomposed by cellular sets none of which is a point (or equivalently, there is a lower bound on the diameter of the sets).\n\nAfter some time searching the web, etc, I've found out that there has been a lot of progress towards the understanding of cellular decompositions of manifolds (see Daverman's book) but some kind of questions have been somewhat not treated.\n\nIs there some progress towards the understanding of cellular decompositions of $\\mathbb{R}^n$ with all of the elements of diameter bounded from below? In particular, I am interested in the following questions:\n\nQ1) What is the possible topology of the sets constituting such a decomposition? Mainly, which kind of possible topologies are compatible, etc.\n\nIn general (at least in dimension 2) …",
+  "lean": "theorem main : ∀ (n : ℕ) (f : Space n → Space n),\n    Continuous f → Function.Surjective f → (∀ y, 0 < Metric.ediam (f ⁻¹' {y})) →\n    ∃ U : Set (Space n), IsOpen U ∧ U.Nonempty ∧ IsOpen (f '' U) ∧\n      ∀ y, ¬ (f ⁻¹' {y} ⊆ U)",
+  "solution": {
+    "problem_id": "mo-42790",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215779",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:08.259197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:38Z"
+}

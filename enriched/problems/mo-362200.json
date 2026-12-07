@@ -1,0 +1,36 @@
+{
+  "id": "mo-362200",
+  "title": "Show identity for a norm on Fréchet differentiable functions on a Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362200",
+  "module": "OMAStatements.S_mo_362200",
+  "file": "statements/mo-362200.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a $\\mathbb R$-Banach space, $v:E\\to(0,\\infty)$ be continuous with $$\\inf_{x\\in E}v(x)>0\\tag1,$$ $r\\in(0,1]$ and$^1$ $$\\rho(x,y):=\\inf_{\\substack{c\\:\\in\\:C^1([0,\\:1],\\:E)\\\\ c(0)=x\\\\ c(1)=y}}\\int_0^1v^r\\left(c(t)\\right)\\left\\|c'(t)\\right\\|_E\\:{\\rm d}t\\;\\;\\;\\text{for }x,y\\in E.$$ Note that $\\rho$ is a well-defined metric on $E$. Let $$|f|_{\\operatorname{Lip}(\\rho)}:=\\sup_{\\substack{x,\\:y\\:\\in\\:E\\\\x\\:\\ne\\:y}}\\frac{|f(x)-f(y)|}{\\rho(x,y)}\\;\\;\\;\\text{for }f:E\\to\\mathbb R$$ and $$\\operatorname{Lip}(\\rho):=\\left\\{f:E\\to\\mathbb R\\mid|f|_{\\operatorname{Lip}(\\rho)}<\\infty\\right\\}.$$ $|\\;\\cdot\\;|_{\\operatorname{Lip}(\\rho)}$ is a semi-norm on $\\operatorname{Lip}(\\rho)$. Let $\\mu$ be a probability measure on $(E,\\mathcal B(E))$ with $$\\int\\rho(\\;\\cdot\\;,0)\\:{\\rm d}\\mu<\\infty\\tag2$$ By $(2)$, $$\\operatorname{Lip}(\\rho)\\subseteq\\mathcal L^1(\\mu)$$ and $$\\left\\|f\\right\\|_{\\operatorname{Lip}(\\rho)}:=\\left|\\int f\\:{\\rm d}\\mu\\right|+|f|_{\\operatorname{Lip}(\\rho)}\\;\\;\\;\\text{for }f\\in\\operatorname{Lip}(\\rho)$$ is a norm.\n\n Let $f\\in\\operatorname{Lip}(\\rho)$ be Fréchet differentiable. How can we show that $$\\left\\|f\\right\\|_{\\operatorname{Lip}(\\rho)}=\\sup_{x\\in E}\\frac{\\left\\|{\\rm …",
+  "lean": "theorem main :\n  ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]\n      (v : E → ℝ) (r : ℝ) (μ : Measure E) [IsProbabilityMeasure μ]\n      (f : E → ℝ),\n    Continuous v →\n    (∃ a : ℝ, 0 < a ∧ ∀ x, a ≤ v x) →\n    0 < r → r ≤ 1 →\n    Integrable (fun x => weightedDistance v r x 0) μ →\n    Integrable f μ →\n    Differentiable ℝ f →\n    (∃ C : ℝ, 0 ≤ C ∧\n      ∀ x y : E, |f x - f y| ≤ C * weightedDistance v r x y) →\n    |∫ x, f x ∂μ| + lipSeminorm (weightedDistance v r) f =\n      derivSeminorm v r f + ∫ x, f x ∂μ",
+  "solution": {
+    "problem_id": "mo-362200",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220355",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T14:15:48.887379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:15Z"
+}

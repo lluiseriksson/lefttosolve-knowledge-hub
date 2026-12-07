@@ -1,0 +1,37 @@
+{
+  "id": "mo-80864",
+  "title": "A left inverse for the comultiplication on a Hopf von Neumann algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/80864",
+  "module": "OMAStatements.S_mo_80864",
+  "file": "statements/mo-80864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: incorrect claim at end of earlier version; thanks to Matthew Daws for pointing this out in comments.\n\n$\\newcommand{\\cM}{{\\mathcal M}}\\newcommand{\\stp}{{\\overline{\\otimes}}}$The following technical question arose in some work I'm doing, which concerns traces on Banach algebras, but which has wandered into territory that I don't know well.\n\nLet $(\\cM,\\Delta)$ be a Hopf von Neumann algebra: that is,\n $\\cM$ is a von Neumann algebra and $\\Delta: \\cM\\to \\cM\\stp\\cM$ is a coassociative, injective, normal $*$-homomorphism.\n\n Does there always exist a completely bounded, linear map $T:\\cM\\stp\\cM\\to \\cM$ such that $T\\Delta$ is the identity? If so, can we always choose $T$ to be normal?\n\nThis works for many several examples, for instance when $\\cM$ is injective as a von Neumann algebra [the image of $\\Delta$ is then complemented in $B(H\\otimes H)$ by a norm-one projection], or $\\cM$ is a locally compact quantum group in the sense of Kustermans-Vaes [use the fundamental unitary and then slice]. or if the predual $\\cM_*$ has a bounded approximate identity for the natural product induced by $\\Delta_*$.",
+  "lean": "theorem main : AlwaysSplits false",
+  "solution": {
+    "problem_id": "mo-80864",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220462",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T14:15:45.874649+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:17Z"
+}

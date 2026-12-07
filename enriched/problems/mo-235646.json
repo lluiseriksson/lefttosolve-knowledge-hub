@@ -1,0 +1,36 @@
+{
+  "id": "mo-235646",
+  "title": "Lifting automorphisms of quotient groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/235646",
+  "module": "OMAStatements.S_mo_235646",
+  "file": "statements/mo-235646.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235646.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am concerning here a natural question:\n\n Problem: Let $G$ be a finite group, and let $N$ be a characteristic subgroup of $G$. When can an automorphism $\\varphi\\in\\mathrm{Aut}(G/N)$ be lifted to an automorphism of $G$?\n\nThe problem in general seems difficult, and it has raised four years before in MathOverflow (see this).\n\nQuestion: for which classes (or cases) of groups $G$ or $N$ has this Problem been studied?",
+  "lean": "theorem main :\n    (∀ (A B : Type*) [Group A] [Group B] (ψ : B ≃* B),\n      ∃ φ : (A × B) ≃* (A × B), ∀ x, (φ x).2 = ψ x.2) ∧\n    (Function.Surjective reduceSecond ∧ reduceSecond.ker.Characteristic ∧\n      ¬ ∃ φ : (ZMod 2 × ZMod 4) ≃+ (ZMod 2 × ZMod 4),\n        ∀ x, reduceSecond (φ x) = (reduceSecond x).swap)",
+  "solution": {
+    "problem_id": "mo-235646",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209784",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:28.091497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:20Z"
+}

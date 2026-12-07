@@ -1,0 +1,37 @@
+{
+  "id": "mo-320096",
+  "title": "Is each Choquet topological group strong Choquet?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320096",
+  "module": "OMAStatements.S_mo_320096",
+  "file": "statements/mo-320096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A topological space $X$ is called (strong) Choquet if the player II has a winning strategy in the (strong) Choquet game.\n\nIt is known that a metrizable space $X$ is\n\n$\\bullet$ Choquet if and only if it contains a dense complete-metrizable subspace;\n\n$\\bullet$ strong Choquet if and only if it is complete-metrizable.\n\nSince a topological group is complete-metrizable if and only if it contains a dense complete-metrizable subspace, we obtain the following characterization.\n\nTheorem. A metrizable topological group is Choquet if and only if it is strong Choquet.\n\nCorollary. A cosmic topological group is Choquet if and only if it is strong Choquet.\n\nLet us recall that a regular topological space is cosmic if it has a countable network of the topology. It is easy to show that a topological group is second-countable if it is cosmic and Baire. That is why Corollary follows from Theorem.\n\nTheorem and Corollary suggest the following intriguing\n\nProblem. Is each Choquet topological group strong Choquet?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],\n    (∃ σ : List (Set G) → Set G,\n      (∀ (U : ℕ → Set G) (n : ℕ),\n        (∀ k ≤ n, IsOpen (U k) ∧ (U k).Nonempty ∧\n          ∀ j, k = j + 1 → U k ⊆ σ (List.ofFn fun i : Fin (j + 1) => U i)) →\n        IsOpen (σ (List.ofFn fun i : Fin (n + 1) => U i)) ∧\n          (σ (List.ofFn fun i : Fin (n + 1) => U i)).Nonempty ∧\n          σ (List.ofFn fun i : Fin (n + 1) => U i) ⊆ U n) ∧\n      ∀ U : ℕ → Set G,\n        (∀ k, IsOpen (U k) ∧ (U k).Nonempty ∧\n          ∀ j, k = j + 1 → U k ⊆ σ (List.ofFn fun i : Fin (j + 1) => U i)) →\n        (⋂ n, σ (List.ofFn fun i : Fin (n + 1) => U i)).Nonempty) →\n    ∃ τ : List (G × Set G) → Set G,\n      (∀ (P : ℕ → G × Set G) (n : ℕ),\n        (∀ k ≤ n, IsOpen (P k).2 ∧ (P k).1 ∈ (P k).2 ∧\n          ∀ j, k = j + 1 → (P k).2 ⊆ τ (List.ofFn fun i : Fin (j + 1) => P i)) →\n        IsOpen (τ (List.ofFn fun i : Fin (n + 1) => P i)) ∧\n          (P n).1 ∈ τ (List.ofFn fun i : Fin (n + 1) => P i) ∧\n          τ (List.ofFn fun i : Fin (n + 1) => P i) ⊆ (P n).2) ∧\n      ∀ P : ℕ → G × Set G,\n        (∀ k, IsOpen (P k).2 ∧ (P k).1 ∈ (P k).2 ∧\n          ∀ j, k = j + 1 → (P k).2 ⊆ τ (List.ofFn fun i : Fin (j + 1) => P i)) →\n        (⋂ n, τ (List.ofFn fun i : Fin (n + 1) => P i)).Nonempty",
+  "solution": {
+    "problem_id": "mo-320096",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211986",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:29.298722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:19Z"
+}

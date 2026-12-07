@@ -1,0 +1,37 @@
+{
+  "id": "mo-301559",
+  "title": "Is a Sobolev map with smooth minors smooth on the whole domain?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/301559",
+  "module": "OMAStatements.S_mo_301559",
+  "file": "statements/mo-301559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d\\ge 3$ and $2 \\le k \\le d-1$ be integers, where at least one of $k,d$ is odd. Let $\\Omega \\subseteq \\mathbb{R}^d$ be open, and let $f \\in W^{1,p}(\\Omega,\\mathbb{R}^d)$, for some $p \\ge 1$.\n\n Question: Suppose that $\\det df>0$ a.e. and that $\\bigwedge^k df $ is smooth. Is $f$ smooth?\n\n$f$ must be smooth on $\\Omega_0=\\{ x \\in \\Omega \\, | \\, \\bigwedge^k df_x \\in \\text{GL}(\\bigwedge^{k}\\mathbb{R}^d) \\}$, which is an open subset of full measure on $\\Omega$. I ask if $f$ is smooth on all $\\Omega$.\n\nA proof sketch for regularity on $\\Omega_0$: (for the full details see theorems 1.1 and 1.2 here).\n\nOn $\\Omega_0$, we can smoothly reconstruct $df$ from $\\, \\,\\bigwedge^k df$: If $A,B \\in \\text{GL}^+(\\mathbb{R}^d)$ and $\\bigwedge^k A=\\bigwedge^k B$, then $A=B$. \nThe exterior power map $\\psi: A \\to \\bigwedge^k A$ is a smooth embedding when considered as a map $\\text{GL}^+(\\mathbb{R}^d) \\to \\text{GL}(\\bigwedge^{k}\\mathbb{R}^d)$; $\\text{Image} (\\psi)$ is a closed embedded submanifold of $\\text{GL}(\\bigwedge^{k}\\mathbb{R}^d)$, which makes $\\psi:\\text{GL}^+(\\mathbb{R}^d) \\to \\text{Image} (\\psi)$ a diffeomorphism. Composing $x \\to \\bigwedge^k df_x$ with the smooth inverse of $\\psi$ finishes …",
+  "lean": "theorem main :\n    ∀ (d k : ℕ), 3 ≤ d → 2 ≤ k → k ≤ d - 1 → (Odd k ∨ Odd d) →\n    ∀ (p : ℝ≥0∞), (1 : ℝ≥0∞) ≤ p →\n    ∃ (Ω : Set (EuclideanSpace ℝ (Fin d)))\n      (f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n      (df : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)),\n      IsOpen Ω ∧ Ω.Nonempty ∧\n      IsSobolevW1p Ω p f df ∧\n      (∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), 0 < (df x).det) ∧\n      ContDiffOn ℝ ⊤ (fun x => extPowerPullback k (df x)) Ω ∧\n      ¬ ContDiffOn ℝ ⊤ f Ω",
+  "solution": {
+    "problem_id": "mo-301559",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220351",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T14:15:48.564049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:25Z"
+}

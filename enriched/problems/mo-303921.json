@@ -1,0 +1,36 @@
+{
+  "id": "mo-303921",
+  "title": "A question about Hasse Invariant and Modular curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/303921",
+  "module": "OMAStatements.S_mo_303921",
+  "file": "statements/mo-303921.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N\\geq4$ be a positive integer and p be a prime such that $(p,N)=1$, and $X=X_1(N)$ be the modular curve parameterizing (generalized) elliptic curves with $\\Gamma_1(N)$-level structure. Base change X to $\\mathbb{Z}_p$, and complete along the special fiber, we get a formal scheme $\\hat{X}$. Let $\\pi: E\\to\\hat{X}$ be the universal elliptic curve, and $\\omega$ be the modular sheaf $\\pi_*\\Omega^1_{E/\\hat{X}}$. Let $Spf(R)\\subset{\\hat{X}}$ be an open affine formal sub-scheme such that $\\omega$ is trivialized, so that we can view the Hasse invariant as an element of $R/pR$ (up to units), if H is any lifting of the Hasse invariant in R, do we have $\\mathbb{Z}_p\\langle{H}\\rangle\\subset{R}$ is etale? This is claimed in the proof of Lem.3.3 of the paper Triple product p-adic L-function associated to finite slope p-adic families of modular forms, by saying that Hasse invariant has simple zeroes. But I could understand the logical relation, would anyone please explain a little bit to me? or give another proof? Thanks very much.",
+  "lean": "theorem main :\n    displayHasse (X : P) = (1 - X) * scale X ∧\n      (∃ f : AdicCompletion (twoIdeal IntegralPolynomial) IntegralPolynomial →+*\n          AdicCompletion (twoIdeal IntegralChart) IntegralChart,\n        (∀ n x, AdicCompletion.evalₐ (twoIdeal IntegralChart) n (f x) =\n          completedStage integralCoordinate n x) ∧\n        ¬ f.range.subtype.FormallyUnramified) ∧\n      denominator.eval 1 ≠ 0 ∧ (displayHasse (X : P)).eval 1 = 0 ∧\n      (derivative (displayHasse (X : P))).eval 1 = 1",
+  "solution": {
+    "problem_id": "mo-303921",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215695",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:53:45.559047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:21:50Z"
+}
