@@ -1,0 +1,37 @@
+{
+  "id": "mo-452703",
+  "title": "Higher coherences in $A_\\infty$-spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452703",
+  "module": "OMAStatements.S_mo_452703",
+  "file": "statements/mo-452703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I was learning about $A_\\infty$-spaces. The slogan what they are is: \"Homotopy associative H-spaces with higher coherences for the associativity\".\n\nWhen I first heard the slogan, I thought the definition would be something like this: You have a homotopy associative H-space. 'Higher coherences' then means that two different associators are homotopic to each other, choices of these homotopies are then again homotopic to each other, etc. (Or phrased a bit more concretely, a suitable space of associators is contractible.)\n\nBut the actual definition is completely different: For the actual definition we fix(!) an associator and then the higher coherences mean something completely different than what I thought (they are related to applying the associator to expressions in several variables).\n\nIs there any relation between the actual definition of an $A_\\infty$-space and what I tought the definition should be after hearing the slogan?",
+  "lean": "theorem main : leftProd = rightProd ∧ ∃ p q : Path leftProd rightProd, ¬ p.Homotopic q",
+  "solution": {
+    "problem_id": "mo-452703",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-452703.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:01.392393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:09Z"
+}

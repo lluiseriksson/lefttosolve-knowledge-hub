@@ -1,0 +1,37 @@
+{
+  "id": "mo-282145",
+  "title": "A Stochastic Dynamical Billiard",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/282145",
+  "module": "OMAStatements.S_mo_282145",
+  "file": "statements/mo-282145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following stochastic dynamical system. \n\nFix $a > 0$, $b > 0$ and $v > 0$, and let $\\mathbf{r}(t)=(x(t),y(t))$ be the position at time $t$ of a point which moves in the rectangle $R=\\{ (x,y) \\in \\mathbb{R}^2: 0 \\leq x \\leq a, 0 \\leq y \\leq b \\}$ with velocity of constant magnitude $v$ a according to the following rules:\n\n(i) in the interior of $R$ the point is subject to no force, so that is moves with constant velocity $\\mathbf{v}(t)=\\frac{d\\mathbf{r}}{dt}(t)$;\n\n(ii) when the point reaches one of the vertical sides of $R$ then it is reflected elastically, that is the $y$-component of $\\mathbf{v}$ is preserved, while the $x$-component of $\\mathbf{v}$ changes sign;\n\n(iii) when the point reaches one of the horizontal sides of $R$ then it is reflected diffusely, that is its velocity after the collision has always magnitude $v$, and the convex angle $\\theta$ that $\\mathbf{v}$ makes with the versor $\\mathbf{i}=(1,0)$ takes any value in $[0,\\pi]$ with equal probability (that is $\\theta$ is uniformly distributed on $[0,\\pi]$);\n\n(iv) finally, if the point reaches one of the vertices of $R$, then its velocity after the collision has magnitude $v$ and the convex angle that …",
+  "lean": "theorem main : ∀ (a b v x y : ℝ), 0 < a → 0 < b → 0 < v →\n    x ∈ Set.Ioo 0 a → y ∈ Set.Ioo 0 b →\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P],\n    ¬ Tendsto (fun T : ℝ => (∫ _ω : Ω, (∑ _j ∈ Finset.range ⌊(x + v*T)/a⌋₊, (1 : ℝ)) ∂P) / T)\n      atTop (𝓝 (v / (2*a)))",
+  "solution": {
+    "problem_id": "mo-282145",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-282145.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:25.095507+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:22Z"
+}

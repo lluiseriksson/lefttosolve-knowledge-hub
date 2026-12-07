@@ -1,0 +1,37 @@
+{
+  "id": "mo-384114",
+  "title": "Tools for computing from group presentations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384114",
+  "module": "OMAStatements.S_mo_384114",
+  "file": "statements/mo-384114.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384114.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What are some tools -- either theoretical/by hand or algorithmic/by computer -- that are useful for doing computations in finitely presented groups?\n\nIn my particular case, I'm working with a finitely presented group $G=Mod(S_{0,n})$, the mapping class group of an $n$-punctured sphere. Inside there I have a subgroup $H \\approx \\mathbb{Z}^2$. After adding some relations to $G$ -- namely, killing high powers of the half twist Artin generators -- I expect that the image of $H$ in the quotient should now have rank less than 2. It would be great to actually have in my hand an element of $H$ which is killed by these new relations, and I doubt that guessing words in the generators of $H$ and fiddling with relations for hours by hand would be very productive.\n\nIf folks have general suggestions about tools they use for these sorts of things (not just for my question in particular), that would also be useful.",
+  "lean": "theorem main : ∀ {n : ℕ} (r extra : Finset (F n)) (a b : F n)\n (h : Function.Injective (fun p => valIn r (word a b p)))\n (hc : Commute (valIn r a) (valIn r b)) (p : ℤ × ℤ),\n (∃ k, p ∈ hits r extra a b k) ↔ valIn (r ∪ extra) (word a b p) = 1 ∧ valIn r (word a b p) ≠ 1",
+  "solution": {
+    "problem_id": "mo-384114",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-384114.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:52.696368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:16Z"
+}

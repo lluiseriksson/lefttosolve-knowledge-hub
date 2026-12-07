@@ -1,0 +1,36 @@
+{
+  "id": "mo-458074",
+  "title": "Geometric interpretation of uniform convexity condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458074",
+  "module": "OMAStatements.S_mo_458074",
+  "file": "statements/mo-458074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I first want to recall the moduli of uniform smoothness (US), uniform convexity (UC), asymptotic uniform smoothness (AUS), and asymptotic uniform convexity (AUC). Throughout, let $X$ be an infinite dimensional Banach space and let $\\text{codim}(X)$ denote the set of (closed) subspaces $Y$ of $X$ such that $\\dim X/Y<\\infty$. Fix $\\sigma,\\tau>0$.\n\n$$\\rho(\\sigma)=\\sup\\Bigl\\{\\frac{\\|x+\\sigma y\\|+\\|x-\\sigma y\\|}{2}-1:\\|x\\|,\\|y\\|=1\\Bigr\\}$$\n\n$$\\delta(\\tau)=\\inf\\Bigl\\{1-\\Bigl\\|\\frac{x+y}{2}\\Bigr\\|:x,y\\in B_X, \\|x-y\\|\\geqslant \\tau\\Bigr\\}$$\n\n$$\\overline{\\rho}(\\sigma)=\\underset{x\\in S_X}{\\sup}\\underset{Y\\in \\text{codim}(X)}{\\inf}\\underset{y\\in B_Y}{\\sup} \\|x+\\sigma y\\|-1$$\n\n$$\\overline{\\delta}(\\tau)=\\underset{x\\in S_X}{\\inf}\\underset{Y\\in \\text{codim}(X)}{\\sup}\\underset{y\\in S_Y}{\\inf}\\|x+\\tau y\\|-1.$$\n\nThe moduli are related through the usual Fenchel duality (that is, each is equivalent but in general not equal to the Fenchel dual of the other). Being US is equivalent to $\\inf_{\\sigma>0}\\rho(\\sigma)/\\sigma=0$ and being UC is equivalent to $\\delta(\\tau)>0$ for all $\\tau>0$. Similarly, being AUS is the condition that $\\inf_{\\sigma>0}\\overline{\\rho}(\\sigma)/\\sigma=0$, and being AUC is …",
+  "lean": "theorem main : ∀ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n    (hinf : ¬ FiniteDimensional ℝ X) (p : X → ℝ) (a b c q : ℝ),\n    0 < a → 0 < b → 0 < c → 2 ≤ q →\n    (∀ x, 0 ≤ p x) → (∀ x, a * p x ≤ ‖x‖ ∧ ‖x‖ ≤ b * p x) →\n    (∀ (r : ℝ) x, 0 < r → p (r • x) = r * p x) →\n    (∀ t : ℝ, 0 < t → t < 1 → ∀ x y, p x ≤ 1 → p y ≤ 1 → t ≤ p (x-y) →\n      p ((1/2 : ℝ) • (x+y)) ^ q ≤ 1-c*t^q) →\n    let K := {x | p x ≤ 1}; let H := closure (convexHull ℝ K);\n    H = closure K ∧ ∀ t : ℝ, 0 < t → t < 1 → ∃ r : ℝ, 0 < r ∧ r < 1 ∧\n      ∀ x ∈ H, ∀ y ∈ H, b*t < ‖x-y‖ → r⁻¹ • ((1/2 : ℝ) • (x+y)) ∈ H",
+  "solution": {
+    "problem_id": "mo-458074",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-458074.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:03.356835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:08Z"
+}

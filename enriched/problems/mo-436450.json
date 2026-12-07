@@ -1,0 +1,36 @@
+{
+  "id": "mo-436450",
+  "title": "Which combinatorial class do noncrossing partitions belong to?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436450",
+  "module": "OMAStatements.S_mo_436450",
+  "file": "statements/mo-436450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a nonnegative integer. The set $\\lbrace 1,2,\\ldots, n\\rbrace$ is partitioned into blocks, with $p\\left(n\\right)$ possibilities (e.g., for permutations $p\\left(n\\right)=n!).$ For each block of size $i$, one of $m_i$ possible structures is chosen (for permutations, $m_i = \\left(i-1\\right)!$ since that's the number of ways to place $i$ elements in a cycle of size $i$).\n\nFor noncrossing partitions, is there a relationship between the (exponential) generating function of $p\\left(n\\right)$ and that of $m_i$?\n\nThe combinatorial structures that I have seen are called assemblies, multisets, and selections, and they are classified by a relationship between the exponential generating functions of $\\left(m_i\\right)_{1\\le n}$ and $p\\left(n\\right)$.\n\nFor example, for permutations (which is an example of an assembly), we have $m_i=\\left(i-1\\right)!$ and $p\\left(n\\right)=n!$. In this case, we have the exponential generating functions $$M\\left(x\\right)=\\sum_{i\\ge 1}m_ix^i/i!=\\sum_{i\\ge 1}x^i/i=\\log\\left(\\frac{1}{1-x}\\right)$$\nand\n$$P\\left(x\\right) = \\sum_{n\\ge 0}p\\left(n\\right)x^n/n!=\\sum_{n\\ge 0}x^n = \\frac{1}{1-x}=e^{M\\left(x\\right)}.$$\n\nThe relationship …",
+  "lean": "theorem main :\n    ∀ m : ℕ → ℕ, weightCount m 0 = 1 ∧ ∀ n : ℕ,\n  weightCount m (n+1) =\n    ∑ k ∈ Finset.Icc 1 (n+1), m k *\n      ∑ g ∈ Finset.univ.filter (fun g : Fin k → Fin (n+1) => (∑ j, (g j).val) = n+1-k),\n        ∏ j, weightCount m (g j).val",
+  "solution": {
+    "problem_id": "mo-436450",
+    "handle": "SeonIkJeon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221949",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T20:14:16.351829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:51Z"
+}

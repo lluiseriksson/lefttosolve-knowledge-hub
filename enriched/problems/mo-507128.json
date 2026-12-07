@@ -1,0 +1,36 @@
+{
+  "id": "mo-507128",
+  "title": "Embeddability order on Picard groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/507128",
+  "module": "OMAStatements.S_mo_507128",
+  "file": "statements/mo-507128.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a commutative ring $R$ and its Picard group $\\mathrm{Pic}(R)$. For two invertible $R$-modules $M,N$, we may define $[M]\\le [N]$ to mean that there exists an injective $R$-linear map from $M$ to $N$, which makes $\\mathrm{Pic}(R)$ a (pre)ordered group. The order is trivial if $\\mathrm{Pic}(Q(R))$ is trivial (where $Q$ denotes the total ring of fractions), in particular if $R$ is a domain, because in this case every invertible $R$-module $M$ is isomorphic to an ideal (meaning $[M]\\le [R]$, see this answer) and therefore $[M]=[N][M\\otimes_R N^\\vee]\\le[N][R]=[N]$ for arbitrary $M, N$.\n\nNow let us focus on the case $R=Q(R)$, i.e. every element of $R$ is either a unit or a zero divisor, which implies invertible $R$-modules satisfy the Schröder–Bernstein property, making $\\mathrm{Pic}(R)$ a partially ordered group. (Proof due to Jun Koizumi: if $[M]\\le[R]$ and $[R]\\le[M]$ ($\\iff [M^\\vee]\\le[R]$) but $[R]\\ne[M]$ then $M$ embeds as a proper ideal of $R$, therefore consists purely of zero divisors, but then $[R]=[M][M^\\vee]\\le[M][R]=[M]$ leads to a contradiction since $1\\in R$ is not annihilated by a nonzero element of $R$). Consequently (which Koizumi already showed), no element of …",
+  "lean": "theorem main : ∃ (R : Type) (_ : CommRing R),\n    (∀ r : R, IsUnit r ∨ ∃ s : R, s ≠ 0 ∧ r * s = 0) ∧\n    ∃ I : Ideal R, I ≠ ⊤ ∧ Module.Invertible R I",
+  "solution": {
+    "problem_id": "mo-507128",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221929",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T20:08:21.745039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:44Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-419683",
+  "title": "An oscillatory integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419683",
+  "module": "OMAStatements.S_mo_419683",
+  "file": "statements/mo-419683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s>0, v\\in \\mathbb{R}^d, w\\in \\mathbb{R}, |w|\\leq 1$. Pick a cut-off function $B(0,1)\\prec \\eta \\prec B(0,2)$ and a large real number $N$. Do we have the following type of estimates?\n\\begin{equation}\n\\left|\\int e^{2\\pi i v\\cdot \\xi}e^{-iw|\\xi|^2}\\eta\\Big({\\frac{\\xi}{N}}\\Big)\\frac{1}{\\big(1+|\\xi|^2\\big)^s} d\\xi\\right|\\lesssim \\frac{1}{|v|^m} \n\\end{equation}\nwhere we want the implicit constant independent of $w, N$.\n\nMy attempts:\nWe first tackle the case $w=0$. Denote $\\big((1+|\\xi|^2)^{\\frac{s}{2}}\\big)^{\\vee}$ by $G_s$. $G_s(x)$ behaves like $\\frac{1}{|x|^{d-s}}$ when $|x|\\leq 2$ and has exponential decay when $|x|>2$. We proceed with\n\\begin{equation*}\n\\begin{split}\nLHS=\\left|\\int N^d\\check{\\eta}(Nx)G_{2s}(v-x) dx\\right|&\\lesssim \\left|\\int \\frac{N^d}{(1+N|x|)^L}G_{2s}(v-x) dx\\right| \\\\\n&=\\int_{|v-x|\\leq \\frac{|v|}{2}}+\\int_{|v-x|>\\frac{|v|}{2}} \\\\\n&\\lesssim \\frac{N^d}{(1+N|v|)^L}\\int_{|v-x|\\leq \\frac{|v|}{2}}\\frac{ dx}{|v-x|^{d-2s}} +\\frac{1}{|v|^{d-2s}}\n\\end{split} \n\\end{equation*}\nLet $L=d$, we get a bound $\\frac{1}{|v|^{2d-2s-1}}$. (Note that we have $\\varphi(x)\\varphi(z)$ in $K$, so $|v|$ has an upper bound.) This is not bad in low dimensions.\nFor general $w\\neq 0$, we …",
+  "lean": "theorem main :\n    ¬ (∀ (d : ℕ), 1 ≤ d →\n      ∀ (s : ℝ), 0 < s →\n      ∀ (η : E d → ℝ), IsBump η →\n      ∃ (m C N₀ : ℝ), 0 ≤ m ∧ 0 < C ∧ 1 ≤ N₀ ∧\n        ∀ (v : E d), v ≠ 0 →\n        ∀ (w : ℝ), |w| ≤ 1 →\n        ∀ (N : ℝ), N₀ ≤ N →\n          ‖∫ ξ : E d,\n            Complex.exp (Complex.I * ((2 * Real.pi * inner ℝ v ξ - w * ‖ξ‖ ^ 2 : ℝ) : ℂ)) *\n              ((η ((N⁻¹ : ℝ) • ξ) : ℝ) : ℂ) * (((1 + ‖ξ‖ ^ 2) ^ (-s) : ℝ) : ℂ)‖ ≤ C / ‖v‖ ^ m)",
+  "solution": {
+    "problem_id": "mo-419683",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221898",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T20:03:51.373385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:28Z"
+}

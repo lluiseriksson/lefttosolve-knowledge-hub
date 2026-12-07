@@ -1,0 +1,37 @@
+{
+  "id": "mo-488642",
+  "title": "Bott's Iteration Theorem for a Geodesic on an Ellipsoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488642",
+  "module": "OMAStatements.S_mo_488642",
+  "file": "statements/mo-488642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading about Bott's iteration theorem on the index of iterates of closed geodesics (see, for example, here p.172 and here -- p.224). Here is a summary of the setup and my question.\n\nLet $M$ be a complete, connected, smooth Riemannian manifold. Define\n\\begin{equation}\n\\Lambda(M)=\\{\\,c:[0,1]\\to M \\mid c \\text{ is piecewise smooth and } c(0)=c(1)\\,\\}.\n\\end{equation}\nThe energy of a curve $c$ is given by\n\\begin{equation}\nE(c)=\\frac{1}{2}\\int_0^1 \\langle \\dot{c}(t),\\dot{c}(t)\\rangle\\, dt.\n\\end{equation}\nThe critical points of $E$ are the closed geodesics (and the constant curves).\n\nFor a closed geodesic $c$, let\n\\begin{equation}\nV_\\Lambda(c)=\\{\\,X \\text{ along } c \\mid X \\text{ is piecewise smooth, } \\langle X(t),\\dot{c}(t)\\rangle=0 \\text{ for all } t,\\ X(0)=X(1)\\,\\}.\n\\end{equation}\nThe second variation $H$ of $E$ (see formula (1.1) in this paper) has an index (the number of negative directions) and a nullity (the dimension of its kernel on $V_\\Lambda(c)$).\n\nBott's theorem says that there exist nonnegative integer functions $I(z)$ and $N(z)$ on the unit circle $\\{z\\in\\mathbb{C} : |z|=1\\}$ such that\n\\begin{equation}\n\\operatorname{ind}(c^q)=\\sum_{z^q=1} I(z) \\quad \\text{and} …",
+  "lean": "theorem main : ∃ (z : ℂ) (f v : ℝ → ℂ), z ^ 10 = 1 ∧ z ^ 2 ≠ 1 ∧ f 0 ≠ 0 ∧\n  (∀ t, HasDerivAt f (v t) t ∧ HasDerivAt v (-f t / 100) t) ∧\n  (∀ t, f (t + 2 * Real.pi) = z * f t ∧ v (t + 2 * Real.pi) = z * v t)",
+  "solution": {
+    "problem_id": "mo-488642",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-488642.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:08.836042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:02Z"
+}

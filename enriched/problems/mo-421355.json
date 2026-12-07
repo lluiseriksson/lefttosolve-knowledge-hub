@@ -1,0 +1,36 @@
+{
+  "id": "mo-421355",
+  "title": "Compactness of the integral of a set-valued function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/421355",
+  "module": "OMAStatements.S_mo_421355",
+  "file": "statements/mo-421355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact space (e.g. a compact subset of $\\mathbb R^n$) and $P$ be a probability measure on $X$. Let $A$ be a compact subset of some $\\mathbb R^d$. Finally, let $F$ be the collection of $P$-measurable functions from $X$ to $A$ and let $v$ be an $P$-integrable function from $X$ to $\\mathbb R^d$. Define $S \\subseteq \\mathbb R$ by\n\n$$\nS := \\int_X \\langle F, v\\rangle\\,dP = \\left\\{\\int_X \\langle f(x),v(x)\\rangle\\,dP \\mid f \\in F\\right\\},\n$$\n\nwhere $\\langle a,b\\rangle$ is the inner-product of vectors $a$ and $b$.\n\nQuestion. Under what minimal conditions on $P$ is $S$ compact ?\n\nNote: The case where $P$ has countable support has been solved here (see end of question).\n\nRelated: Under what general conditions is the set $S := \\left\\{\\int_{X}v(x)\\pi(x)\\,\\mathrm{d}P(x) \\mid \\pi: X \\to A\\right\\}$ closed?",
+  "lean": "theorem main :\n    ∀ {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]\n      (P : Measure X) [IsProbabilityMeasure P] (d : ℕ)\n      (A : Set (EuclideanSpace ℝ (Fin d))), IsCompact A →\n      ∀ v : X → EuclideanSpace ℝ (Fin d), Integrable v P →\n        IsCompact {r : ℝ | ∃ f : X → EuclideanSpace ℝ (Fin d),\n          (∀ x, f x ∈ A) ∧ AEStronglyMeasurable f P ∧\n          r = ∫ x, inner ℝ (f x) (v x) ∂P}",
+  "solution": {
+    "problem_id": "mo-421355",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221916",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T20:08:20.572041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:53Z"
+}

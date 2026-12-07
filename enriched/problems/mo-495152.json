@@ -1,0 +1,37 @@
+{
+  "id": "mo-495152",
+  "title": "Tannaka–Krein duality in non-compact case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495152",
+  "module": "OMAStatements.S_mo_495152",
+  "file": "statements/mo-495152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Tannaka-Krein duality states that a compact group can be recovered from its category of representations. The construction takes a topological group and from the set of all tensor-preserving, self-conjugate natural transformations of the forgetful functor from the category of complex representations to complex vector spaces gives another topological group. The Tannaka theorem then says that when G is compact this group is isomorphic to the original.\n\nIm wondering how this can be phrased for non-compact groups. If there are any results in this direction, or classification of the failure of this theorem to be true.\n\nA similar question has been asked before but received no answers.\n\nI am most interested in real Lie groups, so I also wonder what happens when one changes from complex representations to real representations, or smooth representations.\n\nAny pointers to literature would be appreciated. Thanks very much.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Infinite G] [TopologicalSpace G] [DiscreteTopology G],\n    ∀ g : G, g ≠ 1 → ∃ (n : ℕ) (ρ : G →* Matrix.GeneralLinearGroup (Fin n) ℂ), ρ g ≠ 1",
+  "solution": {
+    "problem_id": "mo-495152",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-495152.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:10.806559+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:01Z"
+}

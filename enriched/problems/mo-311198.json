@@ -1,0 +1,37 @@
+{
+  "id": "mo-311198",
+  "title": "Lower bound on $\\epsilon$-covers of arbitrary manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311198",
+  "module": "OMAStatements.S_mo_311198",
+  "file": "statements/mo-311198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M \\subset \\mathbb{R}^d$ be a $k$-dimensional manifold embedded in $\\mathbb{R}^d$. Let $\\mathcal{N}(\\epsilon)$ denote the size of the minimum $\\epsilon$-cover $P$ of $M$, that is for every point $x \\in M$ there exists $p \\in P$ such that $\\|x - p\\|_2\\leq \\epsilon$. What is known about lower bounds on $\\mathcal{N}(\\epsilon)$?\n\nIf $M$ were $d$-dimensional then there is a simple volume argument that shows that\n$\\mathcal{N}(\\epsilon) \\geq \\frac{\\operatorname{vol}_{d}(M)}{\\operatorname{vol}_{d}(B^d_{\\epsilon})}$ in terms of the $d$-dimensional volume of $M$ and a $d$-dimensional ball $B^d_{\\epsilon}$ of radius $\\epsilon$. However I'm interested in the case where $M$ is $k$-dimensional for $k < d$. In particular I'd like a bound in terms of the $k$-dimensional volume $\\operatorname{vol}_{k}(M)$ and the $k$-dimensional ball $B^{k}_{\\epsilon}$. However due to the curvature of $\\mathcal{M}$ it doesn't like the same bound applies with $B^{k}_{\\epsilon}$, but using $B^{d}_{\\epsilon}$ may lead to a less tight result.\n\nI'd also be interested in any known lower bounds, even ones that do not use volume arguments.",
+  "lean": "theorem main : ∀ (d k : ℕ) (M : Set (EuclideanSpace ℝ (Fin d))) (ε : ℝ), 0 < ε →\n    content k (ENNReal.ofReal (2 * ε)) M / (ENNReal.ofReal (2 * ε)) ^ k ≤\n      coveringNumber ε M",
+  "solution": {
+    "problem_id": "mo-311198",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221906",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T20:03:49.620347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:55Z"
+}

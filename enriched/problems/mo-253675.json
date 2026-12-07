@@ -1,0 +1,36 @@
+{
+  "id": "mo-253675",
+  "title": "Asymptotical control of the measure of tubes covering subsets of fixed Hausdorff dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253675",
+  "module": "OMAStatements.S_mo_253675",
+  "file": "statements/mo-253675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(A version of this question was posted on math stack exchange)\n\nLet $M$ be a $C^1$ submanifold of dimension $n$ of $\\mathbb{R}^N$, and denote $\\mu$ the standard surface measure on $M$. \n\nConsider a bounded subset $S$ of $\\overline M$ with Hausdorff dimension $k\\leq n$ (if it helps suppose $S$ is a submanifold of dimension $k$), and denote for all $\\epsilon>0$,\n\n$T(\\epsilon):=\\{x\\in \\mathbb{R}^N : d(x,S)<\\epsilon\\}$ the tube around $S$ at distance $\\epsilon$ (here $d$ is a distance associated to a norm on $\\mathbb{R}^N$).\n\nQuestion : do we have $\\mu(T(\\epsilon)\\cap M)=\\mathcal{O}_{\\epsilon\\to 0}(\\epsilon^{n-k})$ ?\n\nMotivation : On simple examples, this seems to hold. For example, if $S$ is just a point in the plane, then we see indeed that the $\\epsilon$-tube is a disk of radius $\\epsilon$, and so its area will decay as $\\epsilon^2$. For another example, in $M=\\mathbb{R^3}$ if we take $S$ as a circle, the $\\epsilon$-tube will be a filled torus with volume decaying as $\\epsilon^2$. I am wondering how this behavior can be generalized.",
+  "lean": "theorem main : ∀ S : Set ℝ, Bornology.IsBounded S → dimH S = 0 →\n    ∃ C : ℝ, 0 ≤ C ∧ ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ →\n      volume {x : ℝ | ∃ y ∈ S, dist x y < ε} ≤ ENNReal.ofReal (C * ε)",
+  "solution": {
+    "problem_id": "mo-253675",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221903",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T20:03:53.295049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:45Z"
+}

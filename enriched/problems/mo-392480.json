@@ -1,0 +1,36 @@
+{
+  "id": "mo-392480",
+  "title": "On the property of a nonnegative stochastic process \"attracted\" near zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392480",
+  "module": "OMAStatements.S_mo_392480",
+  "file": "statements/mo-392480.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392480.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{X_k\\}$ be a nonnegative stochastic process satisfying\n$$E\\left[ X_{k+1} \\mid \\mathcal{F}_k \\right] \\leq \\rho X_k + c,$$\nwhere $0 < \\rho < 1, c>0$. Intuitively, the process is likely to be attracted to a region near zero due to the effect of $\\rho$. We can construct a supermartingale $Y_k = \\rho^{-k} \\left( X_k - \\frac{c}{1 - \\rho} \\right)$, based on which we can bound the tail probability $P\\left( X_k \\geq M \\right)$ by applying Doob's maximal inequality to $\\left\\{ Y_k \\right\\}$. Now I wonder:\n\n• Has the process been studied in the literature? What is the term for it, if any? It seems like such a form should be common in the study of Lyapunov functions for stochastic dynamical systems.\n\n• Can we go a step further from the tail probability and bound the \"mass\" beyond the threshold, i.e., $E\\left[ X_k \\mathbb{1}_{\\left\\{ X_k \\geq M \\right\\}} \\right]$ for sufficiently large $M$? Intuitively, the quantity should decay quickly as $k$ and $M$ increases because of the \"attraction\".",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω]\n      (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℕ ‹MeasurableSpace Ω›)\n      (X : ℕ → Ω → ℝ)\n      (ρ c : ℝ),\n      0 < ρ →\n      ρ < 1 →\n      0 < c →\n      (∀ k ω, 0 ≤ X k ω) →\n      (∀ k, Measurable[F k] (X k)) →\n      (∀ k, Integrable (X k) μ) →\n      (∀ k, μ[X (k + 1) | F k] ≤ᵐ[μ] fun ω => ρ * X k ω + c) →\n      (∀ k M, 0 < M →\n        (∫ ω, X k ω * (if M ≤ X k ω then (1 : ℝ) else 0) ∂μ) ≤\n          (∫ ω, X k ω ∂μ) ∧\n        (∫ ω, X k ω ∂μ) ≤\n          ρ ^ k * (∫ ω, X 0 ω ∂μ) + c * (1 - ρ ^ k) / (1 - ρ)) ∧\n      (∀ k, Filter.Tendsto\n        (fun M : ℝ => ∫ ω, X k ω * (if M ≤ X k ω then (1 : ℝ) else 0) ∂μ)\n        Filter.atTop (𝓝 (0 : ℝ)))",
+  "solution": {
+    "problem_id": "mo-392480",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207177",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:56Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-07T20:07:10Z` (Cycle #430).
+Updated `2026-12-07T20:18:53Z` (Cycle #431).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -58,33 +58,33 @@ Updated `2026-12-07T20:07:10Z` (Cycle #430).
   - Open step: `oeis-a398550.R1.H1`
 - **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, jsp-000853-set-mappings, unitary-multiplicative-finite-free-info)
   - Open step: `Green4.large_green_4.R2.H2`
+- **`oeis-a244349`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-exact-q8, jrs-antidistinguishability-all-n, jsp-000753-measurable-differences, jsp-000853-set-mappings, nearly-optimal-integer-roots-certificates)
+  - Open step: `oeis-a244349.R1.H1`
 - **`oeis-a181147`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, direct-sum-spectral-fanout-memory-v2, iterated-sum-product-dimension-v2, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a181147.R1.H1`
 - **`oeis-a179536`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, direct-sum-spectral-fanout-memory-v2, iterated-sum-product-dimension-v2, jrs-antidistinguishability-all-n)
   - Open step: `oeis-a179536.R1.H1`
-- **`oeis-a366032`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, nearly-optimal-integer-roots-certificates, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
-  - Open step: `oeis-a366032.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `592` steps solved in last 24h (`4255` total solved steps)
+- **`Erdos1052.erdos_1052`**: `589` steps solved in last 24h (`4255` total solved steps)
 - **`Erdos101.erdos_101`**: `181` steps solved in last 24h (`1366` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `69` steps solved in last 24h (`1064` total solved steps)
-- **`Erdos396.erdos_396`**: `54` steps solved in last 24h (`1037` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `47` steps solved in last 24h (`92` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `66` steps solved in last 24h (`1064` total solved steps)
+- **`Erdos396.erdos_396`**: `53` steps solved in last 24h (`1037` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `46` steps solved in last 24h (`92` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `45` steps solved in last 24h (`186` total solved steps)
-- **`AlspachConjecture.alspach_conjecture.variants.even`**: `31` steps solved in last 24h (`69` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `26` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `20` steps solved in last 24h (`57` total solved steps)
 - **`Green14.W_3_19`**: `17` steps solved in last 24h (`28` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `14` steps solved in last 24h (`81` total solved steps)
 - **`Erdos107.erdos_107`**: `12` steps solved in last 24h (`34` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `12` steps solved in last 24h (`81` total solved steps)
 - **`erdos-634`**: `12` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1135.erdos_1135`**: `11` steps solved in last 24h (`37` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `10` steps solved in last 24h (`332` total solved steps)
 - **`oeis-a350400`**: `9` steps solved in last 24h (`9` total solved steps)
-- **`CollatzConjecture.collatz_conjecture`**: `7` steps solved in last 24h (`54` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `7` steps solved in last 24h (`133` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `8` steps solved in last 24h (`130` total solved steps)
+- **`CollatzConjecture.collatz_conjecture`**: `6` steps solved in last 24h (`54` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`208` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`108` total solved steps)
 - **`Erdos287.erdos_287.variants.prime_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)

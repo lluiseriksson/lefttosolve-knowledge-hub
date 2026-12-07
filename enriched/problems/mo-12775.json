@@ -1,0 +1,37 @@
+{
+  "id": "mo-12775",
+  "title": "A generalization of Boolean matrix multiplication for order-3 tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/12775",
+  "module": "OMAStatements.S_mo_12775",
+  "file": "statements/mo-12775.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-12775.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Boolean matrix product of two 0-1 $n \\times n$ matrices $A$ and $B$ is the matrix $C$ defined as \n$$C[i,j] = \\vee_{k=1}^n (A[i,k] \\wedge B[k,j]).$$ If $A = B$ and the matrix is an adjacency matrix of a graph $G$, then $C$ determines for all pairs of vertices in $G$ whether or not there is a path of length two from one vertex to the other. This operation can be used to detect if a graph has a 3-clique: we check for an $(i,j)$ such that $C[i,j] \\wedge A[i,j] = 1$.\n\nI am interested in a natural generalization of this to 4-cliques in 3-uniform hypergraphs. Let $i,j,k$ be vertices of such a hypergraph $H$. We say that a triangle on $i,j,k$ in $H$ is a set of three edges $e_1,e_2,e_3$ from $H$ of the form $e_1$ = {$\\ell, i,j$}, $e_2$ = {$\\ell, j,k$}, $e_3$ = {$\\ell, k,i$} for some vertex $\\ell$.\n\nLet $T(i,j,k) = 1$ iff there is a triangle on $i,j,k$ in $H$. We can detect if there is a 4-clique in $H$ by checking for $(i,j,k)$ such that $T(i,j,k) \\wedge A(i,j,k) = 1$, where $A$ is the \"adjacency tensor\" of $H$. \n\nMore formally, we can define $$T(i,j,k) = \\vee_{\\ell=1}^n (A(i,j,\\ell)\\wedge A(j,\\ell,k) \\wedge A(\\ell,k,i)).$$ \n\nIs there a name for this type of operation in the …",
+  "lean": "theorem main : ∀ (V : Type) [DecidableEq V] (H : Set (Finset V)), (∀ e ∈ H, e.card = 3) →\n    ((∃ i j k : V, Tri H i j k ∧ Adj H i j k) ↔ HasK4 H)",
+  "solution": {
+    "problem_id": "mo-12775",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221886",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T20:08:22.587024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:39Z"
+}

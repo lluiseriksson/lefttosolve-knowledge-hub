@@ -1,0 +1,36 @@
+{
+  "id": "mo-432371",
+  "title": "Do geodesics avoid regions where the curvature diverges?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/432371",
+  "module": "OMAStatements.S_mo_432371",
+  "file": "statements/mo-432371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M^2,g)$ be a Riemannian manifold, with manifold boundary $\\partial M$. We assume that the metric degenerates at the boundary, in the sense that the (Gauss) curvature diverges like $K \\to +\\infty$ as one approaches it.\n\nQuestion. Is it true that 'nearly all' geodesics avoid the boundary? Perhaps those going to the boundary are meagre in some sense?\n\n• In general, it seems intuitively reasonable that 'most' geodesics would avoid regions where the curvature is 'large and positive'. (This is of course a bit vague—I was unable to come up with a precise formulation.)\n\n• The question is motivated by a comment made in passing by Robert Bryant in his answer to this question, where he discussed the geodesics of a very specific metric.",
+  "lean": "theorem main : ∃ A B : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) A ∧ ContDiff ℝ (⊤ : ℕ∞) B ∧\n    A 0 = 0 ∧ (∀ x > 0, 0 < A x ∧ 0 < B x) ∧\n    Filter.Tendsto (K A B) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop ∧\n    ∃ U : Set (ℝ × ℝ × ℝ), IsOpen U ∧ U.Nonempty ∧\n      ∀ p ∈ U, 0 < p.1 ∧ Hits A B p",
+  "solution": {
+    "problem_id": "mo-432371",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-432371.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:59.251171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:11Z"
+}

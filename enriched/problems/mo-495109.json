@@ -1,0 +1,37 @@
+{
+  "id": "mo-495109",
+  "title": "Can the fluctuations of an ergodic average be one-sided and large?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/495109",
+  "module": "OMAStatements.S_mo_495109",
+  "file": "statements/mo-495109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(X_n)_{n \\in \\mathbb{Z}}$ follows a stationary ergodic distribution, where $X_0 \\in \\{-1,1\\}$ has mean $0$. We know that $S_n/n \\to 0$ where $S_n = \\sum_{i=1}^nX_n$. Can we rule out the possibility that $P(S_n > \\sqrt{n})$ tends to $1$?",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (T : Ω → Ω) (f : Ω → ℝ), Ergodic T μ → Measurable f →\n    (∀ᵐ ω ∂μ, f ω = 1 ∨ f ω = -1) → ∫ ω, f ω ∂μ = 0 →\n    ¬ Filter.Tendsto\n      (fun n : ℕ => μ {ω | Real.sqrt n < ∑ i ∈ Finset.Icc 1 n, f (T^[i] ω)})\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-495109",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221956",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T20:14:17.923034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:17:49Z"
+}

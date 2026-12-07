@@ -1,0 +1,36 @@
+{
+  "id": "mo-224615",
+  "title": "Traces of fractional Sobolev spaces $W^{s,p}$ with $0<s<1/p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224615",
+  "module": "OMAStatements.S_mo_224615",
+  "file": "statements/mo-224615.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've stumbled upon a problem involving the trace of a function in a fractional Sobolev space of the form $W^{s,2}(H)$, where $H$ is a half-plane in $\\mathbb{R}^2$. Would it be possible to define a notion of trace, in the case in which $0<s<\\frac{1}{2}$ ? If yes, is there a characterization of the space of such traces? Are the traces locally integrable? Are you aware of any reference where such information could be found?",
+  "lean": "theorem main : ∀ s : ℝ, 0 < s → s < 1/2 → ∀ (D : Type) [TopologicalSpace D] [T2Space D]\n    (readout : (ℝ → ℝ) → D), readout (fun x => ∫ k in Icc (0:ℝ) 1, Real.cos (k*x)) ≠ readout (fun _ => 0) →\n    ¬ ∃ T : (ℝ → Set.Ici (0:ℝ) → ℝ) → D,\n      (∀ (a b : ℝ) (f : ℝ → ℝ → ℝ), 0 < a → 0 < b → Continuous (Function.uncurry f) →\n        T (fun x y => wave a b f x y) = readout (fun x => wave a b f x 0)) ∧\n      (∀ (a b : ℕ → ℝ) (f : ℕ → ℝ → ℝ → ℝ), (∀ n, 0 < a n ∧ 0 < b n ∧ Continuous (Function.uncurry (f n))) →\n        Tendsto (fun n => energy s (a n) (b n) (f n)) atTop (𝓝 0) →\n        Tendsto (fun n => T (fun x y => wave (a n) (b n) (f n) x y)) atTop (𝓝 (readout (fun _ => 0))))",
+  "solution": {
+    "problem_id": "mo-224615",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-224615.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:17.732076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:24Z"
+}

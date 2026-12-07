@@ -1,0 +1,36 @@
+{
+  "id": "mo-314357",
+  "title": "Periods for Irreducible Holomorphic Symplectic Manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314357",
+  "module": "OMAStatements.S_mo_314357",
+  "file": "statements/mo-314357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathscr{X}\\rightarrow \\operatorname{Def(X)}$ be the Kuranishi family of $X$, where $X$ is an irreducible holomorphic symplectic manifold. After shrinking $\\operatorname{Def}(X)$, we get that all the fibers are irreducible holomorphic symplectic manifolds, and we get a diffeomorphism $u:X\\times \\operatorname{Def(X)}\\rightarrow \\mathscr{X}$. Then for each $t\\in \\operatorname{Def}(X)$, we get a diffeomorphism $u_t:X\\rightarrow \\mathscr{X}_t$, and thus an isomorphism $u_t^*:H^2(\\mathscr{X}_t,\\mathbb{C})\\rightarrow H^2(X,\\mathbb{C})$. We then define the period map\n$$\np:\\operatorname{Def}(X)\\rightarrow \\mathbb{P}H^2(X,\\mathbb{C})\n$$\nby $p(t)=u_t^*[\\varphi_t]$, where $\\varphi_t$ is the unique (up to scaling) holomorphic two form on $\\mathscr{X}_t$. To what extent is this process independent of the choice of trivialization $u$?",
+  "lean": "theorem main : ∀ (B X V : Type) [TopologicalSpace B] [PathConnectedSpace B] [TopologicalSpace X] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (h : Pullback X V) (a : B → X ≃ₜ X), Continuous (fun q : B × X => a q.1 q.2) → ∀ (o : B) (w : B → V), (∀ t, w t ≠ 0) → ∃ e : V ≃ₗ[ℂ] V, e.toLinearMap = h.act (ContinuousMap.mk (a o) (a o).continuous_toFun) ∧ (∀ t, Submodule.span ℂ {h.act (ContinuousMap.mk (a t) (a t).continuous_toFun) (w t)} = (Submodule.span ℂ {w t}).map e.toLinearMap) ∧ (a o = Homeomorph.refl X → e = LinearEquiv.refl ℂ V)",
+  "solution": {
+    "problem_id": "mo-314357",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-314357.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:46.641377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:20Z"
+}

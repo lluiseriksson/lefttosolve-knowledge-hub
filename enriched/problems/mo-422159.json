@@ -1,0 +1,36 @@
+{
+  "id": "mo-422159",
+  "title": "Construction of models for true but unprovable formulas",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/422159",
+  "module": "OMAStatements.S_mo_422159",
+  "file": "statements/mo-422159.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gödel's Completeness Theorem shows that first-order logic is (semantically) complete, namely, provability and validity coincide.\n\nGödel's Incompleteness Theorem shows that there are theories where certain true (in the intended interpretation) formulas are undecidable, and thus such theory is (syntactically) incomplete. So there must exist models of such a theory, where the aforementioned formula is false.\n\nAre there systematic ways to construct such a model, given the theory and formula?\n\nEDIT: Sorry for the confusion. Perhaps a better way to frame the question is: what are the/some known systematic ways to construct such a model, given the theory and formula?",
+  "lean": "theorem main : ∀ (L : FirstOrder.Language.{u,u}) (T : L.Theory) (φ : L.Sentence),\n    (¬ ∃ s : Finset T, ∀ (A : Type u) [Nonempty A] [L.Structure A],\n      (∀ a ∈ s, A ⊨ (a : L.Sentence)) → A ⊨ φ) →\n    ∃ (M : Finset T → Type u) (_ : ∀ s, Nonempty (M s)) (_ : ∀ s, L.Structure (M s))\n      (U : Ultrafilter (Finset T)),\n      (Filter.Product U.toFilter M ⊨ T) ∧ ¬ Filter.Product U.toFilter M ⊨ φ",
+  "solution": {
+    "problem_id": "mo-422159",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-422159.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:57.526219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:13Z"
+}

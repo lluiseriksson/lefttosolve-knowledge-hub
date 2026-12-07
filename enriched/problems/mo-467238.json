@@ -1,0 +1,36 @@
+{
+  "id": "mo-467238",
+  "title": "Projective resolution of a quiver with relations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467238",
+  "module": "OMAStatements.S_mo_467238",
+  "file": "statements/mo-467238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How do we compute the projective resolution of a representation of a quiver with relations.\n\nFor example consider the Beilinson quiver $B_4$\n\n$.\n\nwith the relations ­$\\{\\alpha_j^k\\alpha_i^{k-1}=\\alpha_i^k\\alpha_j^{k-1}:1\\leq i,j\\leq 4,1\\leq k\\leq 3\\}$\n\nSince the Beilinson quiver $B_4$ is derived equivalent to the $\\mathfrak{D}^b(\\mathbb{P}^3)$, it has finite projective dimension. How do we construct the projective resolution for a representation of this quiver?\n\nI had first posted this question on stackexchage, but received no replies there. Thanks in advance!",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (M : Rep K), ∃ (A B C D : Rep K) (a : Hom A M) (b : Hom B A) (c : Hom C B) (d : Hom D C), Proj A ∧ Proj B ∧ Proj C ∧ Proj D ∧ ∀ i, Function.Surjective (a.f i) ∧ LinearMap.range (b.f i) = LinearMap.ker (a.f i) ∧ LinearMap.range (c.f i) = LinearMap.ker (b.f i) ∧ LinearMap.range (d.f i) = LinearMap.ker (c.f i) ∧ Function.Injective (d.f i)",
+  "solution": {
+    "problem_id": "mo-467238",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-467238.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:04.869433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:18:04Z"
+}
