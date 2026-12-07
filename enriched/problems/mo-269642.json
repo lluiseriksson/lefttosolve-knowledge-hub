@@ -1,0 +1,36 @@
+{
+  "id": "mo-269642",
+  "title": "Eigenvalue Spectrum density for a simple non-iid matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269642",
+  "module": "OMAStatements.S_mo_269642",
+  "file": "statements/mo-269642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a part of research, I am studying the eigenvalues spectrum of adjacency matrices. My adjacency matrices are symmetrical. However, their elements are following multivariate gaussian distribution. That means there is a correlation between the elements of adjacency matrix. My goal is trying to explain the shape of eigenvalue spectrum which is deviating from semi-circle law based upon of the correlation coefficients. For now, I am just using up to two body correlations. Is there anyone familiar or has done any studies over eigenvalue spectrum for simple non-i.i.d matrices? Or you can recommend some references related what I have in my mind.\n\nI wrote a simple article explaining my question on overleaf. If you like to take a look on it. \nhttps://www.overleaf.com/read/znkxqcsccrxy",
+  "lean": "theorem main :\n    (∀ (m n : ℕ) (μ : Measure (Block m n)) [IsProbabilityMeasure μ],\n      2 ≤ m → 2 ≤ n → IsGaussian (μ.map vectorize) →\n      ∀ mean variance sameRow sameColumn disjoint : ℝ,\n        (∀ i j, (∫ X, X i j ∂μ) = mean) →\n        (∀ (i k : Fin m) (j l : Fin n),\n          covariance (fun X => X i j) (fun X => X k l) μ =\n            if i = k then (if j = l then variance else sameRow)\n            else (if j = l then sameColumn else disjoint)) →\n        let τ := variance - sameRow - sameColumn + disjoint\n        0 ≤ τ ∧ μ.map doubleCenter = (independentLaw m n τ).map doubleCenter) ∧\n    (∀ (m n : ℕ) (X : Block m n), 2 ≤ m → 2 ≤ n →\n      (X - doubleCenter X).rank ≤ 2 ∧\n      ∀ (C : Block m m) (D : Block n n), C.transpose = C → D.transpose = D →\n        ∀ t : ℝ, |spectralCDF C D X t - spectralCDF C D (doubleCenter X) t| ≤\n          4 / ((m : ℝ) + n))",
+  "solution": {
+    "problem_id": "mo-269642",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212141",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:36:38.784167+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:38Z"
+}

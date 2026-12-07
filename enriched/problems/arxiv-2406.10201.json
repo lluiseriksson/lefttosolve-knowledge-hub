@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2406.10201",
+  "title": "Representation Theory of General Linear Supergroups in Characteristic 2",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2406.10201",
+  "module": "OMAStatements.S_arxiv_2406_10201",
+  "file": "statements/arxiv-2406.10201.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2406.10201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture a Steinberg tensor product theorem for $\\text{Ver}_4^+$ involving the square of the Frobenius map.\n\nWe develop representation theory of general linear groups in the category $\\text{Ver}_4^+$, the simplest tensor category which is not Frobenius exact. Since $\\text{Ver}_4^+$ is a reduction of the category of supervector spaces to characteristic $2$ (by a result of Venkatesh, arXiv:1507.05142), these groups may be viewed as general linear supergroups in characteristic $2$. More precisely, every object in $\\text{Ver}_4^+$ has the form $m\\mathbf{1}+nP$ where $P$ is the indecomposable projective, and $\\text{GL}(m\\mathbf{1}+nP)$ is the reduction to characteristic $2$ of $\\text{GL}(m+n|n)$. We explicitly describe the irreducible representations of $\\text{GL}(P)$ and then use this description to classify the irreducible representations of $\\text{GL}(m\\mathbf{1}+nP)$ for general $m,n$. We also define some subgroups of $\\text{GL}(m\\mathbf{1}+nP)$ and classify their irreducible representations. Finally, we conjecture a Steinberg tensor product theorem for $\\text{Ver}_4^+$ involving the square of the Frobenius map.",
+  "lean": "theorem main : ∀ {A : Type*} [Ring A] [CharP A 2] (d : A →+ A)\n    (h1 : d 1 = 0) (hprod : ∀ a b, d (a * b) = d a * b + a * d b)\n    (_hdd : ∀ a, d (d a) = 0) (_hcomm : ∀ a b, a * b = b * a + d a * d b)\n    (m n : ℕ) (G : Subgroup (Matrix (Indices m n) (Indices m n) A)ˣ),\n    (∀ g, g ∈ G ↔ blockForm d g.val) →\n    ∃ f : G →* (Matrix (Fin m) (Fin m) (fixedRing d h1 hprod))ˣ,\n      ∀ (g : G) (i j : Fin m),\n        ((f g).val i j : A) = (g.val.val (Sum.inl i) (Sum.inl j)) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2406.10201",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211838",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T20:30:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:48Z"
+}

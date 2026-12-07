@@ -1,0 +1,36 @@
+{
+  "id": "mo-415917",
+  "title": "Normal subgroups of non-co-hopfian groups (example)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/415917",
+  "module": "OMAStatements.S_mo_415917",
+  "file": "statements/mo-415917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We call a group $G$ a non-co-hopfian group, if $G$ admits a non-isomorphic injective group homomorphism from $G$ to itself $i\\colon G\\hookrightarrow G$.\n\nConsider a finitely presented non-co-hopfian group $G$ with a self-embedding $i$ whose image has finite index $>1$. Define $G_1=i(G), G_2=i(i(G)),\\ldots$.\n\nLet $H_1\\colon=\\text{Core}_G(G_1)$ and $H_2\\colon=\\text{Core}_{G_1}(G_2)$, where $\\text{Core}_G(H)=\\cap_{g\\in G}g^{-1}Hg$ . Note that $H_i$ are normal subgroups of finite index in $G_i$ respectively for $i=1,2$.\n\nMy question is: Is there such a finitely presented non-co-hopfian group $G$ and self-embedding $i$, such that $H_2$ is not a subgroup of $H_1$ (or $H_2$ is not contained in $H_1$) ?",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G),\n      Group.IsFinitelyPresented G ∧\n      ∃ (i : G →* G),\n        Function.Injective i ∧\n        i.range.FiniteIndex ∧\n        1 < i.range.index ∧\n        let G₁ : Subgroup G := i.range\n        let G₂ : Subgroup G := (i.comp i).range\n        let H₁ : Subgroup G := G₁.normalCore\n        let H₂ : Subgroup G := (G₂.subgroupOf G₁).normalCore.map G₁.subtype\n        ¬ (H₂ ≤ H₁)",
+  "solution": {
+    "problem_id": "mo-415917",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102925",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:16:38.998469+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:51Z"
+}

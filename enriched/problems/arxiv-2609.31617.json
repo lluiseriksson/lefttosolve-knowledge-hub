@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.31617",
+  "title": "Singularity models for the Bernoulli free boundary problem from isoparametric hypersurfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.31617",
+  "module": "OMAStatements.S_arxiv_2609_31617",
+  "file": "statements/arxiv-2609.31617.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.31617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we study the density of the constructed solutions and conjecture that the lowest density among non-flat cones in a given dimension $n \\geq 5$ is attained by an $O(k) \\times O(n-k)$-invariant cone.\n\nWe develop a general construction of homogeneous solutions to the Bernoulli free boundary problem, as well as general extremal domains on the sphere, from isoparametric foliations of the sphere. Our construction produces rich families of infinitely many new examples with sophisticated topologies connected to minimal surfaces of the sphere by smooth families of interpolating capillary surfaces, which include novel singularity models in low dimensions and recover most known homogeneous one-phase solutions. We also introduce a geometric representation for every such homogeneous map and establish a geometric rigidity theorem: for every prescribed isoparametric foliation, and in particular for cohomogeneity-one subgroups of $O(n)$, its radial geometry uniquely determines the corresponding homogeneous solution. Finally, we study the density of the constructed solutions and conjecture that the lowest density among non-flat cones in a given dimension $n \\geq 5$ is attained by an $O(k) \\times O(n-k)$-invariant cone.",
+  "lean": "theorem main : ∀ (I : Set ℝ) (lam σ τ : ℝ) (H φ : ℝ → ℝ),\n    IsOpen I → I.OrdConnected →\n    ContDiffOn ℝ 1 H I → (∀ s ∈ I, 0 < deriv H s) → 0 < lam →\n    σ ∈ I → τ ∈ I → σ < τ →\n    ContDiffOn ℝ 2 φ I →\n    (∀ s ∈ I, deriv (deriv φ) s - H s * deriv φ s + lam * φ s = 0) →\n    φ σ = 0 → deriv φ σ = 1 → φ τ = 0 →\n    (∀ s ∈ Set.Ioo σ τ, 0 < φ s) →\n    ∀ s ∈ Set.Ioo σ τ, 0 < deriv φ s ^ 2 - φ s * deriv (deriv φ) s",
+  "solution": {
+    "problem_id": "arxiv-2609.31617",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209379",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:20.157463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:36Z"
+}

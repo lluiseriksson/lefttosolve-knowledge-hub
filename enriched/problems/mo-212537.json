@@ -1,0 +1,36 @@
+{
+  "id": "mo-212537",
+  "title": "Catenarity of monoid algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/212537",
+  "module": "OMAStatements.S_mo_212537",
+  "file": "statements/mo-212537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring, let $M$ be a commutative monoid, and let $R[M]$ denote the corresponding monoid algebra. Suppose further that $R$ is universally catenary. One may ask for conditions on $M$ such that the ring $R[M]$ is catenary. I know of the following results:\n\n• If $M$ is of finite type then $R[M]$ is catenary. (Trivial.)\n\n• If $M$ is cancellative and torsionfree of rank $1$, then $R[M]$ is catenary. (Follows from Corollary 2.15 in S.Améziane, D.E.Dobbs, S.Kabbaj, On the prime spectrum of commutative semigroup rings, Comm. Alg. 26 (1998), 2559-2589. The noetherian hypothesis is not used in the part relevant to this question.)\n\n• If $M$ is a torsionfree group of finite rank, then $R[M]$ is catenary. (Follows from Theorem 3.3 in S. Améziane, D. Costa, S. Kabbaj, S. Zarzuela, On the spectrum of the group ring, Comm. Alg. 27 (1999), 387-403.\n\nWithout hypothesis on $M$ the ring $R[M]$ need not be catenary. For example, the polynomial ring over $\\mathbb{Q}$ in countably infinitely many indeterminates is not catenary by Example 2.15 in D.E.Dobbs, M.Fontana, S.Kabbaj, Direct limits of Jaffard domains and S-domains, Comment. Math. Univ. St. Pauli 39 (1990).\n\n Are there …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R], IsUniversallyCatenary R →\n    ∀ (r : ℕ) (M : AddSubmonoid (Fin r → ℚ)), IsCatenary (AddMonoidAlgebra R M)",
+  "solution": {
+    "problem_id": "mo-212537",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/28635#proofs/mo-212537.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:35:51.866432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:56Z"
+}

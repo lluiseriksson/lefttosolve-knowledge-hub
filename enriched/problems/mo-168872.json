@@ -1,0 +1,36 @@
+{
+  "id": "mo-168872",
+  "title": "Eigenfunctions to 2nd-order Differential Operators: Relation between Frobenius Series Solution and Eigenfunction Normalised to the Delta Function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168872",
+  "module": "OMAStatements.S_mo_168872",
+  "file": "statements/mo-168872.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the 2nd-order linear ODE $x f^{''}(x) + x (\\beta - 2 \\alpha x) \\kappa / \\sigma f^{'}(x) - 1 / \\sigma \\left[ 2 \\alpha \\kappa - \\lambda^2 (\\beta - 2 \\alpha x)^2 \\right] f(x) = 0$, where $\\sigma>0$, $\\beta>0$, $\\alpha<0$ and $\\kappa>0$. The ODE has a non-essential singularity at $x=0$, and may be regarded as an eigenvalue equation for $\\lambda$. The ODE may be cast in the self-adjoint form, $\\left[ e^{a x + b x^2} f_{\\lambda}^{'}(x) \\right]^{'} - 2 \\alpha \\kappa /\\sigma e^{a x + b x^2} f_{\\lambda}(x) + \\lambda^2 (\\beta - 2 \\alpha x)^2 /x e^{a x + b x^2} f_{\\lambda}(x) = 0 $, where $a = \\kappa \\beta / \\sigma$ and $b = - \\alpha \\kappa / \\sigma $. If one requires the solution be regular at the origin, then \n\n• Is it possible to ensure the normalisation (for the eigenfunctions), $\\int_0^{\\infty} dx \\left[ (\\beta - 2 \\alpha x)^2 / x \\right] e^{a x + b x^2} f_{\\lambda_1}(x) f_{\\lambda_2}(x) = \\delta(\\lambda_1 - \\lambda_2)$, where $\\delta(x)$ is the Dirac delta function?\n\n• What is the asymptotic behaviour for $f_{\\lambda}(x)$? (I expect the set of eigenfunctions to be complete; I suppose that $f_{\\lambda}(x) / \\sqrt{\\rho(x)}$ should behave like sine waves for large $x$ (??), where …",
+  "lean": "theorem main :\n    ∀ (α β κ σ lam : ℝ), α < 0 → 0 < β → 0 < κ → 0 < σ →\n      ∃ (s b c δ A q : ℝ), 0 < s ∧\n        ∀ (u : ℝ → ℝ),\n          (∀ z > 0, DifferentiableAt ℝ u z ∧ DifferentiableAt ℝ (deriv u) z) →\n          ∀ x > 0,\n            eigenOperator α β κ σ lam (fun t => Real.exp (c * t - b * t ^ 2) * u (s * t)) x =\n              Real.exp (c * x - b * x ^ 2) * s * heunOperator δ A q u (s * x)",
+  "solution": {
+    "problem_id": "mo-168872",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/6044#proofs/mo-168872.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:48:02.075285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:34Z"
+}

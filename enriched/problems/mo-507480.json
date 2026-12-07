@@ -1,0 +1,37 @@
+{
+  "id": "mo-507480",
+  "title": "Implication of equivalence of categories on exact sequences, Tannakian formalism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/507480",
+  "module": "OMAStatements.S_mo_507480",
+  "file": "statements/mo-507480.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507480.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F:C_1\\to C_2$ be an equivalence of categories. Suppose that $C_1, C_2$ are both exact categories and $F$ sends short exact sequences (SES) in $C_1$ to SES in $C_2$. Let $G$ be the quasi-inverse of $F$.\n\nQuestion: Are there any conditions we can put on $F, C_1, C_2$ that ensure that $G$ sends SES in $C_2$ to SES in $C_1$? Or what can we say about $G$ regarding SES? (Or how do you check exactness in the two examples in the motivation below?)\n\nIf both $C_1, C_2$ are abelian categories, then this is automatic, as SES are intrinsic to the categories. Yet, for exact categories, SES are extra data.\n\nMotivation:\nBy the Tannakian formalism, a $G$-bundle on a scheme $X$ can be viewed as an exact tensor functor $Rep(G)\\to VB(X)$, where $VB(X)$ is the category of vector bundles on $X$. This often allows us to reduce questions on $G$-bundles to vector bundles.\n\nFor example, say $X=Spec A$, $f$ is a non-zero divisor. The Beauville-Laszlo lemma says that the restriction functor $VB(X)\\to VB(A[\\frac{1}{f}])\\times_{VB(\\hat A[\\frac{1}{f}])} VB(\\hat A)$ is an equivalence of categories, where the right hand side is the 2-fibre product and $\\hat A=\\lim_n A/f^n$. It is often said that with the …",
+  "lean": "theorem main :\n    ∀ (C₁ C₂ A₁ A₂ : Type) [Category C₁] [Category C₂] [Category A₁] [Category A₂]\n      [Preadditive C₁] [Preadditive C₂] [Abelian A₁] [Abelian A₂]\n      (i₁ : C₁ ⥤ A₁) (i₂ : C₂ ⥤ A₂)\n      [i₁.Full] [i₁.Faithful] [i₁.Additive] [i₂.Full] [i₂.Faithful] [i₂.Additive]\n      (F : C₁ ≌ C₂) [F.functor.Additive],\n      (∀ S : ShortComplex C₁, (S.map i₁).ShortExact →\n        ((S.map F.functor).map i₂).ShortExact) →\n      (∀ {X Y : C₁} (f : X ⟶ Y), PreservesLimit (parallelPair f 0) i₁) →\n      (∀ {X Y : C₁} (f : X ⟶ Y), PreservesColimit (parallelPair f 0) i₁) →\n      ∀ S : ShortComplex C₂, (S.map i₂).ShortExact →\n        ((S.map F.inverse).map i₁).ShortExact",
+  "solution": {
+    "problem_id": "mo-507480",
+    "handle": "joce",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28493#proofs/mo-507480.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:35:39.24826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:57Z"
+}

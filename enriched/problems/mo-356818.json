@@ -1,0 +1,36 @@
+{
+  "id": "mo-356818",
+  "title": "Existence of a \"p-adic Mahler measure\" or alternatively, the converge of a p-adic sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/356818",
+  "module": "OMAStatements.S_mo_356818",
+  "file": "statements/mo-356818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f \\in \\mathbb Z_p[[t]]^\\times$ be an invertible power series and let $\\log_p$ be the p-adic logarithm with the normalization that $\\log p = 0$. Consider the sequence:\n\n$$a_n = \\frac{1}{p^{n-1}}\\sum_{(i,p)=1, i=1}^{p^n}\\log_p f(\\zeta_{p^n}^i-1).$$\n\nThis is a p-adic analogue of the Mahler measure. Does this sequence converge (perhaps under suitable conditions on $f$) and if so what is known about the value to which it converges? \n\nI have seen a paper by Besser-Deninger but they study the sum over roots of unity with order coprime to $p$ while I am interested in the exact opposite case. Perhaps someone has also studied this variant?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], ∃ f : PowerSeries ℤ_[p],\n    f.constantCoeff = 1 ∧\n    (∀ k : ℕ, (p : ℤ_[p]) ^ 2 ∣ f.coeff (k + 1)) ∧\n    IsUnit f ∧\n    ¬ ∃ L : ℂ_[p], Tendsto (primitiveAverage p f) atTop (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-356818",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13590#proofs/mo-356818.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:32:01.812915+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:28Z"
+}

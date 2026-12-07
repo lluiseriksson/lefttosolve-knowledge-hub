@@ -1,0 +1,37 @@
+{
+  "id": "mo-143083",
+  "title": "Spin structures and divisibility of cohomology classes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143083",
+  "module": "OMAStatements.S_mo_143083",
+  "file": "statements/mo-143083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me begin with some motivation. In calculating the Chern-Simons invariant of a $U(1)$ connection $A$ on a 3-manifold $M$, we can proceed by picking a bounding 4-manifold $X$ with $\\partial X = M$ and an extension of $A$ to $X$ and write\n$$\nCS(A)=\\frac{k}{4 \\pi^2}\\int_X dA \\wedge dA,\n$$\nwhere the level $k$ must be an integer for this expression to be well-defined up to $2 \\pi i$ when we choose a different bounding 4-manifold. However, if we have a spin structure everywhere, then on a closed 4-manifold, this expression is always an even multiple of $2\\pi i$ since the intersection form is even. Thus, we can let $k$ be a half-integer and still get a well-defined invariant one we exponentiate.\n\nLet me phrase this another way. If you have a spin 4-manifold $X$ and a map $X \\to K(G,2)$, the pullback of a class in $H^4(K(G,2),\\mathbb{R}/\\mathbb{Z})$ is actually defined up to even integers.\n\nI want to know why this happens for $H^4(K(G,2),\\mathbb{R}/\\mathbb{Z})$ and in which other cases it happens. I imagine the answer has to do with relations involving $w_2$ in the $p=2$ Steenrod algebra such as Wu's relation.",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Fin n → Fin n → ℤ),\n    ((∀ P : Fin n → Fin n → ℤ, (∀ i j, P i j = P j i) → (∀ i, 2 ∣ P i i) → 2 ∣ period A P) ↔\n     (∀ i j, i ≠ j → 2 ∣ A i j + A j i)) ∧\n    ((∀ u v : Fin n → ℤ, 2 ∣ period A (fun i j => u i * v j + v i * u j)) ↔\n     (∀ i j, i ≠ j → 2 ∣ A i j + A j i))",
+  "solution": {
+    "problem_id": "mo-143083",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214744",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:39:02.470219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-232311",
+  "title": "Find the number of boolean functions of n variable that satisfy the following condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/232311",
+  "module": "OMAStatements.S_mo_232311",
+  "file": "statements/mo-232311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For how many boolean functions is this true? The length of the shortest disjunctive normal form of that functions is equal to 2^(n-1). And the the number of variable entries in the minimal dnf of that functions is equal to n*(2^(n-1)-1).",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    Nat.card {s : Finset (Vertex n) // Qualifies n s} = if n = 1 then 1 else 2^n",
+  "solution": {
+    "problem_id": "mo-232311",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212459",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:23.248074+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:29Z"
+}

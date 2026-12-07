@@ -1,0 +1,36 @@
+{
+  "id": "mo-437526",
+  "title": "Finding a bigger Frobenius algebra for a given local algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437526",
+  "module": "OMAStatements.S_mo_437526",
+  "file": "statements/mo-437526.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437526.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=K\\langle x_1,\\ldots,x_n\\rangle/I$ be a local finite dimensional algebra with admissible relations $I$.\n\nQuestion: Is there a canonical way to check whether $A$ is isomorphic to $B/\\operatorname{soc}(B)$ for a Frobenius algebra $B$ (and construct the relations of B explicity)? Is there a way to check this with the GAP-package QPA?\n\nIf this is the case, then $B$ is local too and the socle must be one-dimensional. Thus $B$ has exactly vector space dimension $\\dim A+1$.",
+  "lean": "theorem main : ∀ {K : Type} [Field K] {g : ℕ} (I : Ideal (FreeAlgebra K (Fin g)))\n    [I.IsTwoSided] [Module.Finite K (FreeAlgebra K (Fin g) ⧸ I)] (h : Admissible I)\n    {n : ℕ} (e : Basis (Fin n) K (Rad (residue h))),\n    let A := FreeAlgebra K (Fin g) ⧸ I\n    let ε := residue h\n    let m := radMul ε\n    Ring.jacobson A = RingHom.ker ε.toRingHom ∧\n    (HasWitness K A ↔ ∃ b, passes m e b) ∧\n    (∀ {B : Type} [Ring B] [Algebra K B] [Module.Finite K B] (q : B →ₐ[K] A),\n      IsFrobenius K B → SocleQuotient q → Normalized ε q) ∧\n    (∀ b, passes m e b → PresentedWitness ε e b) ∧\n    (∀ b, b ∈ balancedForms m e ↔\n      (equationMatrix m e).mulVec (flatten (gram e b)) = 0) ∧\n    (∀ {d : ℕ} (v : Fin d → Fin n × Fin n → K),\n      (∀ w, Matrix.vecMul w (equationMatrix m e).transpose = 0 ↔ ∃ t : Fin d → K,\n        w = ∑ j, t j • v j) →\n      ∀ grid : Finset K, (n < grid.card ∨ (∀ a : K, a ∈ grid)) →\n        (HasWitness K A ↔ ∃ t : Fin d → K, (∀ i, t i ∈ grid) ∧\n          (gram e (combination (fun j => reshapeForm e (v j)) t)).det ≠ 0))",
+  "solution": {
+    "problem_id": "mo-437526",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212942",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:38.514849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:26Z"
+}

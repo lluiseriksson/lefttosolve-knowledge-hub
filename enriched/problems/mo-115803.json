@@ -1,0 +1,36 @@
+{
+  "id": "mo-115803",
+  "title": "The PDE $u_t=u_{xx}-u_{yy}$: The simplest linear second-order PDE that isn't elliptic, parabolic, or hyperbolic.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/115803",
+  "module": "OMAStatements.S_mo_115803",
+  "file": "statements/mo-115803.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-115803.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that there have been several questions on here and stackexchange about linear PDE's which don't fall into the standard classification, but I had a more focused question which I haven't seen answered. The PDE $u_t=u_{xx}-u_{yy}$ (or, equivalently, $u_t=u_{xy}$), is the simplest linear second-order PDE that is not elliptic, parabolic, or hyperbolic. Its time-invariant solutions are solutions to the one-dimensional wave equation. \n\nMy question is,\n\nHow does this PDE compare to the standard parabolic and hyperbolic PDE's in the following categories:\n\n• Fundamental solution: is there an integral solution which is a convolution with a fundamental solution?\n\n• Smoothness: are solutions infinitely smooth or does the smoothness depend on boundary conditions?\n\n• Propagation speed: infinite or finite?\n\nI only recently read Evan's PDE book, and the only question I really took a crack at was the first. I looked for a solution involving exponentials in t, but I couldn't find one. I am interested in this question purely from a classification standpoint. Thanks!\n\nEdit: As the comments below indicate, there can be no general solution with arbitrary initial conditions analogous to that for …",
+  "lean": "theorem main : ∃ u : ℝ → ℝ → ℝ → ℝ,\n    ContDiff ℝ 2 (fun p : ℝ × ℝ × ℝ => u p.1 p.2.1 p.2.2) ∧\n    (∀ t x y : ℝ, deriv (fun s => u s x y) t =\n      deriv (fun s => deriv (fun r => u t r y) s) x -\n      deriv (fun s => deriv (fun r => u t x r) s) y) ∧\n    ¬ ContDiff ℝ ∞ (fun p : ℝ × ℝ × ℝ => u p.1 p.2.1 p.2.2)",
+  "solution": {
+    "problem_id": "mo-115803",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180073#proofs/mo-115803.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:30:11.662623+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:41Z"
+}

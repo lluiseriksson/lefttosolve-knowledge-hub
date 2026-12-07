@@ -1,0 +1,37 @@
+{
+  "id": "mo-330311",
+  "title": "What is the smallest number of hyperplanes covering $\\ell_2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330311",
+  "module": "OMAStatements.S_mo_330311",
+  "file": "statements/mo-330311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Banach space $X\\ne \\{0\\}$, let $\\mathrm{cov}_H(X)$ be the smallest number of hyperplanes covering $X$. \n\nBy a hyperplane in a Banach space I understand any closed affine subspace of codimension 1.\n\nBy induction it can be shown that every Banach space $X$ of finite positive dimension has $\\mathrm{cov}_H(X)=\\mathfrak c$. \n\n Problem 1. Is it true that $\\mathrm{cov}_H(X)=\\mathfrak c$ for any infinite-dimensional separable Banach space $X$?\n\nIn particular,\n\n Problem 2. Is $\\mathrm{cov}_H(\\ell_2)=\\mathfrak c$?\n\nRemark 1. For any non-separable Hilbert space $X$ we have $\\mathrm{cov}_H(X)=\\omega_1$.",
+  "lean": "theorem main :\n    (∃ S : Set (Set (lp (fun _ : ℕ => ℝ) 2)),\n      (∀ H ∈ S, IsHyperplane H) ∧ ⋃₀ S = Set.univ ∧ Cardinal.mk S = Cardinal.continuum) ∧\n    (∀ S : Set (Set (lp (fun _ : ℕ => ℝ) 2)),\n      (∀ H ∈ S, IsHyperplane H) → ⋃₀ S = Set.univ → Cardinal.continuum ≤ Cardinal.mk S)",
+  "solution": {
+    "problem_id": "mo-330311",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97277",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:57:55.173458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:46:45Z"
+}
