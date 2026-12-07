@@ -1,0 +1,37 @@
+{
+  "id": "mo-336543",
+  "title": "Linear independence of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336543",
+  "module": "OMAStatements.S_mo_336543",
+  "file": "statements/mo-336543.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336543.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,x_2,\\ldots,x_n\\in\\mathbb{R}^d$ be points so that no one point is in the positive span of another. That is, there is no pair of points $x_i,x_j$ such that $x_i=\\alpha x_j$ for a positive scalar $\\alpha$. Also let $\\phi:\\mathbb{R}\\mapsto \\mathbb{R}$ be a function. I am interested in figuring out the most general conditions on the nonlinearity $\\phi$ such that the functions $\\phi(w^Tx_1), \\phi(w^Tx_2), \\ldots, \\phi(w^Tx_n)$ are linearly independent (viewed as functions of $w\\in\\mathbb{R}^d$). While I'm after general conditions under which this is true some simple examples which I would like to show this for are $\\phi(z)=log(1+e^z), \\phi(z)=\\max(0,z)$ and $\\phi(z)=\\frac{1}{1+e^{-z}}$",
+  "lean": "theorem main :\n    IndependentFor (fun z => Real.log (1 + Real.exp z)) ∧\n    IndependentFor (fun z => max 0 z) ∧\n    IndependentFor (fun z => 1 / (1 + Real.exp (-z)))",
+  "solution": {
+    "problem_id": "mo-336543",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96707",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T20:07:03.551456+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:16Z"
+}

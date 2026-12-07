@@ -1,0 +1,36 @@
+{
+  "id": "mo-423971",
+  "title": "Three dimensional Cairo Pentagonal Tiling",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423971",
+  "module": "OMAStatements.S_mo_423971",
+  "file": "statements/mo-423971.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423971.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Cairo pentagonal tiling is an interesting tessellation of the two-dimensional plane by irregular pentagons, which is given by taking two irregular hexagonal tilings, congruent but perpendicular to each other, and overlaying them on top of each other. I've been doing some research into this two-dimensional tiling, and I'm wondering if there is any three-dimensional equivalent of it? Searching the literature for \"three-dimensional Cairo pattern\" and similar phrases has come up blank, but maybe an expert would be able to recognise the same idea under a different name. Is there any three-dimensional process, analogous to the process of forming the Cairo pattern by overlaying two hexagonal tessellations, which gives a tessellation of three-dimensional space by some irregular polyhedron?",
+  "lean": "theorem main :\n    (∀ x : V, ∀ b : ℤ, (b = 0 ∨ b = 1) → ∃ p : Z, colour p = b ∧ cell p x) ∧\n    (∀ p q : Z, (∃ x : V, core p x ∧ core q x) → p = q ∨ step p q) ∧\n    (∀ p q : Z, step p q → colour p ≠ colour q ∧ ∃ x : V, core p x ∧ core q x) ∧\n    (∀ p : Z, colour (turnZ p) = 1 - colour p ∧ ∀ x : V, cell (turnZ p) (turnV x) ↔ cell p x) ∧\n    (∀ x : V, cell origin x ∧ cell east x ↔ bipyramid x) ∧\n    (∀ p q : Z, step p q → ∃ (σ : I ≃ I) (s : ℝ), (s = 1 ∨ s = -1) ∧\n      ∀ x : V, (cell p x ∧ cell q x) ↔ bipyramid (frame p x σ s)) ∧\n    (3/4 : ℝ) ≠ 1",
+  "solution": {
+    "problem_id": "mo-423971",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12888#proofs/mo-423971.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:21.166756+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:29Z"
+}

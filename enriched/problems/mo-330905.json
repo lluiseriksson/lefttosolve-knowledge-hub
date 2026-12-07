@@ -1,0 +1,36 @@
+{
+  "id": "mo-330905",
+  "title": "Integral of complex rational functions in several variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330905",
+  "module": "OMAStatements.S_mo_330905",
+  "file": "statements/mo-330905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D\\subseteq \\mathbb{C}^3$ be an open domain, and let $f:D\\to \\mathbb{C}$ be a rational function. That is: $f$ can be written as a quotient $f=g/h$ where $g,h\\in \\mathbb{C}[z_1,z_2,z_3]$.\n\nQuestion: is there any theorem or algorithm which enables one to write the integral $$\\oint_{|z_2|=0.99}\\oint_{|z_1|=0.99}fdz_1dz_2$$ as a rational function of $z_3$? \nIn the case I am interested in the function $f$ is given as a quotient $f=g/h$ where both $g$ and $h$ decompose as a product of linear polynomials. One can apply of course the residue theorem twice, but I wonder if there is any way which is more direct, as the calculation becomes rather tedious. \n\nEdit: the specific function I have is the following:\n$$f(a,b,x) = g/h$$ where $$g=(a^{-1}-1)(b^{-1}-1)$$ and $$h=(1-abx)(1-ab^{-1}x)(1-a^{-1}bx)(1-a^{-1}b^{-1}x)(1-ax)^2(1-a^{-1}x)^2(1-bx)^2(1-b^{-1}x)^2.$$\nOne can easily eliminate the negative powers of $a,b$. The domain $D$ is given by $$D = \\{(a,b,x)| |x|<0.1, 0.9<|a|<1, 0.9<|b|<1\\}\\subseteq \\mathbb{C}^3$$\n\nTo phrase my question differently: I can apply first the residue theorem for the variable $a$, getting poles of the form $xb$, $x/b$ et cetera, then apply the residue theorem …",
+  "lean": "theorem main :\n    ∃ P Q : Polynomial ℂ, ∀ x : ℂ, ‖x‖ < 1 / 10 →\n      Q.eval x ≠ 0 ∧ doubleIntegral x = P.eval x / Q.eval x",
+  "solution": {
+    "problem_id": "mo-330905",
+    "handle": "WorldianAI",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25646#proofs/mo-330905.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:47:57.965401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:32Z"
+}

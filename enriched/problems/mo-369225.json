@@ -1,0 +1,37 @@
+{
+  "id": "mo-369225",
+  "title": "What is the weak limit of $f_n \\ \\mathrm{sign}(f_n - 1)$ if $f_n \\to f$ weakly in $L^p([0,1])$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369225",
+  "module": "OMAStatements.S_mo_369225",
+  "file": "statements/mo-369225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f_n: [0,1] \\to \\mathbb R$ be a uniformly bounded sequence in $L^p$. Then there exists a subsequence such that $f_{n_k} \\to f$ weakly in $L^p([0,1])$. What is the weak limit of the sequence of functions $$g_{n_k} = f_{n_k} \\ \\mathrm{sign}(f_{n_k} - 1),$$ where sign is the signum function? Can we write it in terms of $f$? Note that $g_{n_k}$ is also uniformly bounded in $L^p$, hence it has a weak limit $g$ (up to subsequences). What is the relationship between $g$ and $f$?",
+  "lean": "theorem main : ∃ (p : ENNReal) (_ : Fact (1 ≤ p)) (Φ : Lp ℝ p μ → Lp ℝ p μ),\n    ∀ (f g : ℕ → Lp ℝ p μ) (F G : Lp ℝ p μ),\n      (∃ C : ℝ, ∀ n, ‖f n‖ ≤ C ∧ ∀ᵐ x ∂μ, |f n x| ≤ C) →\n      (∀ n, (g n : ℝ → ℝ) =ᵐ[μ] fun x => f n x * Real.sign (f n x - 1)) →\n      WeakTendsto f F → WeakTendsto g G → G = Φ F",
+  "solution": {
+    "problem_id": "mo-369225",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135058",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:56.690429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:19Z"
+}

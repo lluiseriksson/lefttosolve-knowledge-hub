@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.00163",
+  "title": "Symmetry and Asymmetry in the 1+N Coorbital Problem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.00163",
+  "module": "OMAStatements.S_arxiv_2203_00163",
+  "file": "statements/arxiv-2203.00163.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.00163.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This result can be generalized to other homogeneous potentials, and we conjecture similar results hold for larger even numbers of infinitesimal masses.\n\nThe relative equilibria of planar Newtonian $N$-body problem become coorbital around a central mass in the limit when all but one of the masses becomes zero. We prove a variety of results about the coorbital relative equilibria, with an emphasis on the relation between symmetries of the configurations and symmetries in the masses, or lack thereof. We prove that in the $N=4$, $N=6$, and $N=8$ Newtonian coorbital problems there exist symmetric relative equilibria with asymmetric positive masses. This result can be generalized to other homogeneous potentials, and we conjecture similar results hold for larger even numbers of infinitesimal masses. We prove that some equalities of the masses in the $1+4$ and $1+5$ coorbital problems imply symmetry of a class of convex relative equilibria. We also prove there is at most one convex central configuration of the symmetric $1+5$ problem.",
+  "lean": "theorem main : ∀ (N : ℕ), 8 < N → Even N → ∀ (s : ℝ), 0 < s →\n    ∃ (θ m : Fin N → ℝ),\n      StrictMono θ ∧ (∀ i, θ i ∈ Set.Ioo (-Real.pi) Real.pi) ∧\n      (∀ i, θ i.rev = -θ i ∧ i.rev ≠ i) ∧\n      (∀ i, 0 < m i) ∧ (∃ i, m i.rev ≠ m i) ∧\n      ∀ i, (∑ j, (if i = j then 0 else interaction s (θ i - θ j)) * m j) = 0",
+  "solution": {
+    "problem_id": "arxiv-2203.00163",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165117",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-07T20:58:33.630224+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:13Z"
+}

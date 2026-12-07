@@ -1,0 +1,36 @@
+{
+  "id": "mo-375255",
+  "title": "Set of discontinuities for Thomae's function in $\\mathbb{R}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375255",
+  "module": "OMAStatements.S_mo_375255",
+  "file": "statements/mo-375255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For this question, label:\n\nPart A: Is $f(x,y)$ integrable? Question $3$-$7$ from Spivak's Calculus on Manifolds \n\nPart B: Prove $f:[0,1]\\times[0,1]→\\mathbb{R}$ is integrable.\n\nFor part A and B question, I believe that the set of points of discontinuity is exactly equal to $[0,1]\\times [0,1]\\cap \\mathbb{Q}\\times \\mathbb{Q}$ because part A is the extension of Thomae's function to $\\mathbb{R}^2$ and part B is produced by taking a cross product of Thomae's function.\n\nBut when I use the sequential continuity definition, I get a larger set.\n\nFor Eg: For this part A; Let $p_n$ be a sequence of rational points converging to $\\frac{1}{\\sqrt{2}}$ but the sequence $f\\left(p_n,\\frac{1}{2}\\right)=\\frac{1}{2}$ doesn't converge to zero i.e. $f\\left(\\frac{1}{\\sqrt{2}},\\frac{1}{2}\\right)=0$\n\nIs there something wrong with the method? Else if the set is larger, what does the set look like?\n\nI have asked this question on MSE but didn't get any answer and couldn't start a bounty due to reputation restrictions. Any Help will be appreciated. Thanks in advance.",
+  "lean": "theorem main :\n    (∀ p ∈ sq, ¬ ContinuousWithinAt fA sq p ↔ ∃ s : ℚ, (s : ℝ) = p.2) ∧\n    (∀ p ∈ sq, ¬ ContinuousWithinAt fB sq p ↔\n      (((∃ r : ℚ, (r : ℝ) = p.1) ∧ 0 < p.1 ∧ p.1 < 1) ∨\n        ((∃ s : ℚ, (s : ℝ) = p.2) ∧ 0 < p.2 ∧ p.2 < 1)))",
+  "solution": {
+    "problem_id": "mo-375255",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132402",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:57.343153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:18Z"
+}

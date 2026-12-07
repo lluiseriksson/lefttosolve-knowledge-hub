@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.11368",
+  "title": "Uniform convergence of finite element method on Bakhvalov-type mesh for a 2-D singularly perturbed convection-diffusion problem with exponential layers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.11368",
+  "module": "OMAStatements.S_arxiv_2304_11368",
+  "file": "statements/arxiv-2304.11368.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.11368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On Bakhvalov-type mesh, uniform convergence analysis of finite element method for a 2-D singularly perturbed convection-diffusion problem with exponential layers is still an open problem.\n\nOn Bakhvalov-type mesh, uniform convergence analysis of finite element method for a 2-D singularly perturbed convection-diffusion problem with exponential layers is still an open problem. Previous attempts have been unsuccessful. The primary challenges are the width of the mesh subdomain in the layer adjacent to the transition point, the restriction of the Dirichlet boundary condition, and the structure of exponential layers. To address these challenges, a novel analysis technique is introduced for the first time, which takes full advantage of the characteristics of interpolation and the connection between the smooth function and the layer function on the boundary. Utilizing this technique in conjunction with a new interpolation featuring a simple structure, uniform convergence of optimal order k+1 under an energy norm can be proven for finite element method of any order k. Numerical experiments confirm our theoretical results.",
+  "lean": "theorem main : ∀ (k : ℕ) (σ β : ℝ), (k : ℝ) + 1 ≤ σ → 0 < β →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (m : ℕ) (ε : ℝ), 2 ≤ m → 0 < ε → ε ≤ ((2 * m : ℕ) : ℝ)⁻¹ →\n      ∀ (i : ℕ) (ρ x : ℝ), i + 2 ≤ m → 0 ≤ ρ → ρ ≤ σ →\n        x ∈ Set.Icc (fineNode σ ε β m i) (fineNode σ ε β m (i + 1)) →\n        (fineNode σ ε β m (i + 1) - fineNode σ ε β m i) ^ ρ *\n          Real.exp (-β * x / ε) ≤ C * ε ^ ρ * (((2 * m : ℕ) : ℝ)⁻¹) ^ ρ",
+  "solution": {
+    "problem_id": "arxiv-2304.11368",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209157",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T17:21:14.427115+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:23Z"
+}

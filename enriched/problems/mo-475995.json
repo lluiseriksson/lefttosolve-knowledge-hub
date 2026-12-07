@@ -1,0 +1,37 @@
+{
+  "id": "mo-475995",
+  "title": "Conditional convergence of sums over infinite sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/475995",
+  "module": "OMAStatements.S_mo_475995",
+  "file": "statements/mo-475995.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475995.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As undergraduates, we learn that conditional convergence of infinite series is highly sensitive to the order structure on $\\mathbb N$: if $\\sum_{n=0}^\\infty x_n$ conditionally converges and $x \\in \\mathbb R$ then there exists a bijection $\\psi: \\mathbb N \\to \\mathbb N$ such that $\\sum_{n=0}^\\infty a_{\\psi(n)} = x$.\n\nOn the other hand, it is often useful to discuss sums over arbitrary infinite sets, not just $\\mathbb N$, and to my knowledge this is usually made rigorous using nets. Let $A$ be an infinite set, and let $[A]^{<\\omega}$ be the set of finite subsets of $A$. The limit of a function $f: [A]^{<\\omega} \\to \\mathbb R$ is characterized by: for every $\\varepsilon > 0$ there exists $b \\in [A]^{<\\omega}$ such that for every $c \\supseteq b$,\n$$\\left|f(c) - \\lim_{a \\in [A]^{<\\omega}} f(a)\\right| \\leq \\varepsilon.$$\nTherefore, the \"natural\" way to define the sum of an indexed set $(x_\\alpha)_{\\alpha \\in A}$ of real numbers is\n$$\\sum_{\\alpha \\in A} x_\\alpha = \\lim_{a \\in [A]^{<\\omega}} \\sum_{\\alpha \\in a} x_\\alpha.$$\nHowever, this notion of summation is much closer to absolute convergence than conditional convergence, because $A$ has no order structure. Indeed, the above …",
+  "lean": "theorem main : ∀ (a : ℕ → ℝ),\n    (∃ L : ℝ, Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, a i) Filter.atTop (nhds L)) →\n    ¬ Summable (fun n => |a n|) →\n    ∀ x : ℝ, ∃ ψ : ℕ → ℕ, Function.Bijective ψ ∧\n      Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, a (ψ i)) Filter.atTop (nhds x)",
+  "solution": {
+    "problem_id": "mo-475995",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204324",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:36.894257+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:26Z"
+}

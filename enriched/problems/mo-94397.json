@@ -1,0 +1,36 @@
+{
+  "id": "mo-94397",
+  "title": "Is any Morse trajectory contained in a contractible open set?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/94397",
+  "module": "OMAStatements.S_mo_94397",
+  "file": "statements/mo-94397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f$ is a Morse function on a Riemannian Hilbert manifold $M$. Let $p_{\\pm}\\in \\text{Crit}(f)$ be given and fix some $u:R\\rightarrow M$ which is an integral curve of $-\\nabla f$ connecting $p_-$ and $p_+.$ Is it true that there is an open contractible set $U\\subseteq M$ containing the image of $u$?",
+  "lean": "theorem main :\n    ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (M : Type*) [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold 𝓘(ℝ,H) ∞ M]\n      (g : SmoothMetric H M) (f : M → ℝ), IsMorse (H := H) f →\n    ∀ (pMinus pPlus : M),\n      mfderiv 𝓘(ℝ,H) 𝓘(ℝ,ℝ) f pMinus = 0 →\n      mfderiv 𝓘(ℝ,H) 𝓘(ℝ,ℝ) f pPlus = 0 →\n    ∀ (u : ℝ → M),\n      IsMIntegralCurve u (negativeGradient g f) →\n      Tendsto u atBot (𝓝 pMinus) →\n      Tendsto u atTop (𝓝 pPlus) →\n      ∃ U : Set M, IsOpen U ∧ Set.range u ⊆ U ∧ ContractibleSpace U",
+  "solution": {
+    "problem_id": "mo-94397",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12721#proofs/mo-94397.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:07.47062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:30Z"
+}

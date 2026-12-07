@@ -1,0 +1,36 @@
+{
+  "id": "mo-362228",
+  "title": "A variant of the capset problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362228",
+  "module": "OMAStatements.S_mo_362228",
+  "file": "statements/mo-362228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p > 2$ be a prime of bounded size.\nSuppose $A$ is a subset of $G = \\mathbf{F}_p^n$ with only degenerate solutions to\n$$x + y = 2a,\\\\\nx+z = 2b,\\\\\ny + z = 2c,$$\nwhere a solution is considered degenerate if any of $x,y,z$ are equal.\nIs there some $\\theta = \\theta(p) < p$ such that $|A| \\leq \\theta^p$?\n\nMy question (which arose in discussions with Freddie Manners) is motivated by trying to understand the limitations of the slice rank method.\nThe above system has complexity 1 in the sense of additive combinatorics,\nso it is \"controlled by Fourier analysis\", and considered not much more difficult than the 3AP system,\nbut it does not seem to yield to an obvious adaptation of the solution for ordinary capsets, as far as I can see.\n\nIn applications of the slice rank method, there are normally two steps: bound the slice rank above and bound it below. For this system, neither part is clear.\n\n• To bound the slice rank above, one expresses the configuration tensor $T$ in a clever way that exhibits low slice rank.\nIn this case, it looks natural to write\n$$\n\\sum_{\\text{solutions}} e_x \\otimes \\cdots \\otimes e_c\n= \\sum_{x,y,z,a,b,c\\in G} \\prod_{i=1}^n (1 - (x_i+y_i-2a_i)^{p-1}) (1 - …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 2 < p → ∃ θ : ℝ, θ < p ∧ ∀ n : ℕ,\n    ∀ A : Finset (Fin n → ZMod p), OnlyDegenerate p n A → (A.card : ℝ) ≤ θ ^ n",
+  "solution": {
+    "problem_id": "mo-362228",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173406",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:02:37.371525+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:15:51Z"
+}
