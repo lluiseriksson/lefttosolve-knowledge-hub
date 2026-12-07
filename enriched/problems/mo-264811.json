@@ -1,0 +1,36 @@
+{
+  "id": "mo-264811",
+  "title": "Interpolation space of mixed Lorentz-Lebesgue spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/264811",
+  "module": "OMAStatements.S_mo_264811",
+  "file": "statements/mo-264811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true that the real interpolation space\n$$ (L^{q_0}_{r_0} L^{p_0}, L^{q_1}_{r_1} L^{p_1})_{\\theta,q} = L^q L^p_q $$\nwith\n$$ \\frac{1}{q} = \\frac{1-\\theta}{q_0} + \\frac{\\theta}{q_1}, \\text{ and } \\frac{1}{p} = \\frac{1-\\theta}{p_0} + \\frac{\\theta}{p_1}?$$\n\nDefinitions and remarks:\n\n• $(X_0,X_1)_{\\theta,q}$ denote the real interpolation space\n\n• $L^{q}_r L^p$ denote the space of functions $f: \\mathbb{R} \\to L^p(\\mathbb{R}^d)$ such that the mapping $t \\mapsto \\|f(t)\\|_p$ is in the Lorentz space $L^q_r$ (the indices are such that $L^q_1 \\subset L^q \\subset L^q_\\infty$).\n\n• For the mixed Lebesgue spaces the complex interpolation holds\n$$ (L^{q_0} L^{p_0}, L^{q_1} L^{p_1})_{[\\theta]} = L^q L^p $$\n(Theorem 5.1.2 in Bergh and Lofstrom.)\n\n• Bergh and Lofstrom also mentions that the real interpolation\n$$ (L^{q_0}L^{p_0}, L^{q_1}L^{p_1})_{\\theta,q} = L^q L^p_q $$\nin comment 5.8.6 (due to Lions-Peetre), and stating that replacing the $q$ on the left hand side by arbitrary $r$ doesn't give anything reasonable (due to Cwikel).\n\n• It certainly is true that\n$$ (L^{q_0}_{r_0} L^p, L^{q_1}_{r_1} L^p)_{\\theta,r} = L^q_r L^p $$\nwhen $q, \\theta, q_0, q_1$ satisfy the usual conditions.",
+  "lean": "theorem main :\n    {f : ℝ × ℝ → ℝ | Measurable f ∧ interpolationSquare f < ∞} =\n      {f : ℝ × ℝ → ℝ | Measurable f ∧ mixedSquare f < ∞}",
+  "solution": {
+    "problem_id": "mo-264811",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213433",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:14.914148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:37Z"
+}

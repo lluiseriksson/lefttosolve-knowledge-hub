@@ -1,0 +1,36 @@
+{
+  "id": "mo-495082",
+  "title": "Weak equivalences for Waldhausen category and exact category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495082",
+  "module": "OMAStatements.S_mo_495082",
+  "file": "statements/mo-495082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been reading two different sources for higher K-Theory. In Rognes's \"lecture notes on algebraic K-Theory\", we have the notion of weak equivalence to define the \"Waldhausen category\". In definition 8.2.1 we have:\n\nLet $\\mathcal{C}$ be a category with cofibrations. A category of weak equivalences in $\\mathcal{C}$ is a subcategory $w\\mathcal{C}\\subset \\mathcal{C}$, whose morphisms are denoted by $X\\overset{\\sim}{\\to} Y$ such that:\n\n• The isomorphisms of $\\mathcal{C}$ are weak equivalences.\n\n• The gluing lemma holds.\n\nIn the second source which is \"Higher algebraic K-Theory\" by Schlichting, we have:\n\nAn exact category with weak equivalences is an exact category $\\mathcal{E}$ together with a set $w ⊂ \\mathrm{Mor} (\\mathcal{E})$ of morphisms in $\\mathcal{E}$ . Morphisms in $w$ are called weak equivalences. The set of weak equivalences is required to contain all identity morphisms; to be closed under isomorphisms, retracts, push-outs along inflations, pull-backs along deflations, composition; and to satisfy the “two out of three” property for compositions: if two of the three maps among $a, b, ab$ are weak equivalences, then so is the third.\n\nWe know that every exact category is …",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C]\n    [HasBinaryBiproducts C] (I D W : MorphismProperty C),\n    IsQuillenExact I D → IsSchlichtingWeakEquivalence I D W → IsWaldhausen I W",
+  "solution": {
+    "problem_id": "mo-495082",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11973#proofs/mo-495082.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:41:10.572511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:24Z"
+}

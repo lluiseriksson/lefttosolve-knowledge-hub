@@ -1,0 +1,36 @@
+{
+  "id": "mo-481379",
+  "title": "Pull back in quotient stacks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481379",
+  "module": "OMAStatements.S_mo_481379",
+  "file": "statements/mo-481379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am started learning about stacks. I am reading Alper's notes Stacks and Moduli. I am getting difficulty to verify the following is a cartesian square. Can someone give some hint how to start? For checking the universal property do I need to define the 2-morphism by hand or they will come from some other property?\n\nHere $U$ is a scheme. $G$ is an algebraic group acting on $U$. $[U/G]$ is the quentient stack. $P$ is a principal $G$-bundle over $T$. $f$ is a $G$-equivarient map.\n\nThanks in advance.",
+  "lean": "theorem main : ∀ {G P U T : Over B} (D : Data G P U T) (S : Over B), ∃ e : Pt P S ≃ Cone D S, ∀ p, (e p).t = p ≫ D.base ∧ (e p).x = p ≫ D.f ∧ ∀ {R} (h : R ⟶ S) a, ((e p).iso h a).1 = D.act (h ≫ p) a",
+  "solution": {
+    "problem_id": "mo-481379",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-481379.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:07:00.566026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:20Z"
+}

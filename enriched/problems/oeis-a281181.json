@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a281181",
+  "title": "A281181: E.g.f. C(x) satisfies C(x) = cosh( Integral C(x)^3 dx ).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A281181",
+  "module": "OMAStatements.S_oeis_a281181",
+  "file": "statements/oeis-a281181.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a281181.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More generally, we conjecture that the sequence {a(n)} reduced modulo a positive integer k is eventually periodic with the period dividing phi(k)^2, where phi(n) = A000010(n). An example is given below.",
+  "lean": "theorem main :\n    ∀ (C S : PowerSeries ℚ) (a : ℕ → ℤ),\n      constantCoeff C = 1 → constantCoeff S = 0 →\n      derivative ℚ S = C ^ 4 → derivative ℚ C = C ^ 3 * S →\n      (∀ n : ℕ, (a n : ℚ) = ((2 * n).factorial : ℚ) * coeff (2 * n) C) →\n      ∀ k : ℕ, 0 < k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        a (n + Nat.totient k ^ 2) ≡ a n [ZMOD (k : ℤ)]",
+  "solution": {
+    "problem_id": "oeis-a281181",
+    "handle": "weizj99",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103677",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-07T05:03:19.415383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:35Z"
+}

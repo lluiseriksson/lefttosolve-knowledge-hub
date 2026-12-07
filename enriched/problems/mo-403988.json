@@ -1,0 +1,36 @@
+{
+  "id": "mo-403988",
+  "title": "Coarse quotient maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403988",
+  "module": "OMAStatements.S_mo_403988",
+  "file": "statements/mo-403988.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403988.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Interesting connections and analogies have been observed between\nnon-linear geometry of Banach spaces and coarse geometry.\nIn the former subject, people have investigated the notion of\nuniform (or Lipschitz) quotient maps. See, e.g., this paper.\nThe corresponding notion for coarse geometry is coarse quotient maps.\nWe say a map $q\\colon X\\to Y$ between metric spaces is a coarse quotient map\nif $\\exists K>0$ $\\forall R>0$ $\\exists S>0$ such that for all $x\\in X$ one has\n$q(B(x,R)) \\subset B(q(x),S)$ and $B(q(x),R) \\subset N_K(q(B(x,S)))$.\nHere $B$ denotes the ball and $N_K$ denotes the $K$-neighborhood.\n\nWhen $G$ is a countable discrete group with a proper left invariant metric,\nevery quasi-morphism $q\\colon G\\to {\\mathbb R}$ is a coarse quotient map.\nIn fact, I view a coarse quotient map from $G$ to ${\\mathbb R}$\nas a metric analogue of a quasi-morphism.\n\nI wonder if coarse quotient maps are worth studying.\n\nHere's a sample question: Does $\\mathrm{SL}(3,\\mathbb{Z})$ admit\na coarse quotient map to ${\\mathbb R}$?\n\nAdded: This notion has been studied in Sheng Zhang\nIsrael Journal of Mathematics volume 207, pages 961-979 (2015) (ArXiv, DOI link, MR link).",
+  "lean": "theorem main :\n    ∀ d : MetricSpace (Matrix.SpecialLinearGroup (Fin 3) ℤ),\n    (∀ g x y : Matrix.SpecialLinearGroup (Fin 3) ℤ,\n      d.dist (g * x) (g * y) = d.dist x y) →\n    (∀ r : ℝ,\n      Set.Finite {g : Matrix.SpecialLinearGroup (Fin 3) ℤ | d.dist 1 g ≤ r}) →\n    ∃ q : Matrix.SpecialLinearGroup (Fin 3) ℤ → ℝ, ∃ K : ℝ, 0 < K ∧\n      ∀ R : ℝ, 0 < R → ∃ S : ℝ, 0 < S ∧\n        ∀ x : Matrix.SpecialLinearGroup (Fin 3) ℤ,\n          (∀ z : Matrix.SpecialLinearGroup (Fin 3) ℤ,\n            d.dist x z < R → |q z - q x| < S) ∧\n          (∀ y : ℝ, |y - q x| < R →\n            ∃ z : Matrix.SpecialLinearGroup (Fin 3) ℤ,\n              d.dist x z < S ∧ |y - q z| < K)",
+  "solution": {
+    "problem_id": "mo-403988",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216859",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:17.001542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:23Z"
+}

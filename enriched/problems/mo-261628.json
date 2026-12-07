@@ -1,0 +1,36 @@
+{
+  "id": "mo-261628",
+  "title": "Existence of a canonical embedding from a quotient of $\\mathscr{F}^\\ast(\\mathcal A(H))$ to another",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261628",
+  "module": "OMAStatements.S_mo_261628",
+  "file": "statements/mo-261628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a multiplicative, commutative monoid, and denote by $H^\\times$ the group of units of $H$, by $\\mathcal A(H)$ the set of atoms (or irreducible elements) of $H$, by $\\mathscr{F}^\\ast(\\mathcal A(H))$ the free monoid with basis $\\mathcal A(H)$, which I will also write multiplicatively, and by $\\pi_H$ the unique homomorphism $\\mathscr{F}^\\ast(\\mathcal A(H)) \\to H$ such that $\\pi_H(a) = a$ for every $a \\in \\mathcal A(H)$, where I'm tacitly assuming, as usual, that $\\mathscr{F}^\\ast(\\mathcal A(H))$ has been realized in a way that $\\mathcal A(H) \\subseteq \\mathscr{F}^\\ast(\\mathcal A(H))$ as sets. Lastly, let $\\mathscr{C}_{\\rm red}$ (respectively, $\\mathscr{C}_H$) be the smallest (monoid) congruence on $\\mathscr{F}^\\ast(\\mathcal A(H))$ for which the following condition holds: \n\n For all non-empty words $\\mathfrak a = a_1 \\cdots a_m$ and $\\mathfrak b = b_1 \\cdots b_n$ in $\\mathscr{F}^\\ast(\\mathcal A(H))$, we have $(\\mathfrak a, \\mathfrak b) \\in \\mathscr{C}_H$ if and only if $m = n$ and there is a permutation $\\sigma \\in \\mathfrak S_n$ such that $b_{\\sigma(i)} \\in a_i H^\\times$ for each $i \\in [\\![1, n ]\\!]$ (respectively, $\\pi_H(\\mathfrak a) = \\pi_H(\\mathfrak b)$, $m = n$, and …",
+  "lean": "theorem main : (∀ a : H, Irreducible a ↔ a.toAdd.1 = 1) ∧\n (∀ a b : A, Associated a.val b.val) ∧\n (∃ s : H ≃* H, ∀ x, s x = shear x) ∧\n ¬ ∃ f : red.Quotient →* fine.Quotient, Function.Injective f ∧\n ∀ (w v v' : W), f (red.mk' w) = fine.mk' v → ev v' = shear (ev v) → deg v' = deg v → f (red.mk' w) = fine.mk' v'",
+  "solution": {
+    "problem_id": "mo-261628",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-261628.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:57.82037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:22Z"
+}

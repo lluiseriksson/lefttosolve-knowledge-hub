@@ -1,0 +1,36 @@
+{
+  "id": "mo-81133",
+  "title": "Calculating Hilbert Symbol for over field extensions,",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/81133",
+  "module": "OMAStatements.S_mo_81133",
+  "file": "statements/mo-81133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be an unramified extension of $Q_2$. How can I compute the Hilbert symbol (a,b) for\n$a,b \\in F^*$. Here, (a,b) is 1 if $ax^2+by^2=z^2$ has a nontrivial solution, and -1 otherwise. \n\nIn the case of $F=Q_2$, I can do this by finding representatives of $Q_2^*/(Q_2^*)^2$, and calculating the Hilbert symbol for each possible pair. However, this becomes a bit unmanageable for larger fields $F$. Is there a better way of approaching this?",
+  "lean": "theorem main :\n    ∀ (O F : Type)\n      [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]\n      [IsAdicComplete (IsLocalRing.maximalIdeal O) O]\n      [Finite (IsLocalRing.ResidueField O)]\n      (h2 : Irreducible (2 : O))\n      [Field F] [Algebra O F] [IsFractionRing O F],\n        (∀ a : F, a ≠ 0 → ∃ m : ℤ, ∃ u : Oˣ, ∃ r w x₀ s : O,\n          IsUnramifiedDecomp O F a m u r w x₀ s) ∧\n        (∀ [Algebra (ZMod 2) (IsLocalRing.ResidueField O)]\n          (a b : F) (m n : ℤ) (u v : Oˣ) (r_u w_u x_u s_u r_v w_v x_v s_v : O),\n          IsUnramifiedDecomp O F a m u r_u w_u x_u s_u →\n          IsUnramifiedDecomp O F b n v r_v w_v x_v s_v →\n          hilbertSymbol F a b =\n            if Algebra.trace (ZMod 2) (IsLocalRing.ResidueField O)\n              ((m : ZMod 2) • IsLocalRing.residue O s_v +\n                (n : ZMod 2) • IsLocalRing.residue O s_u +\n                IsLocalRing.residue O w_u * IsLocalRing.residue O w_v) = 0\n            then 1 else -1)",
+  "solution": {
+    "problem_id": "mo-81133",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222096",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T20:43:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:11Z"
+}

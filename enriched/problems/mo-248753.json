@@ -1,0 +1,36 @@
+{
+  "id": "mo-248753",
+  "title": "Verdier Quotient a quotient?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248753",
+  "module": "OMAStatements.S_mo_248753",
+  "file": "statements/mo-248753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question seems trivial, so hopefully it will be resolved quickly.\n\nAs pointed out in this question on quotient categories and localization, the two constructions are sometimes related, but in general quite different.\n\nLet $C$ be a triangulated subcategory of a triangulated category $D$, and let $$Q: D \\to D/C$$\nbe the Verdier quotient. As I understand it, to show the existence of such a quotient, Verdier constructed it as a localization (see the proof in these notes, for example). But it is still referred to as the Verdier quotient.\n\nMy question is\nIs the Verdier quotient category $D/C$ actually a quotient category of $D$, say in the sense of the Wikipedia article?\n\nThe motivation of this question is that I am looking at a particular Verdier quotient and I want to understand certain properties of the hom-sets, and it would be easier (for me) to think about a quotient, rather than a localization for this.",
+  "lean": "theorem main :\n    ∀ (D : Type) [SmallCategory D] [Preadditive D] [Limits.HasZeroObject D]\n      [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]\n      [IsTriangulated D] (P : ObjectProperty D) [P.IsTriangulated],\n      ∃ (r : HomRel D), Nonempty (CategoryTheory.Quotient r ≌ P.trW.Localization)",
+  "solution": {
+    "problem_id": "mo-248753",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216137",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:05.481611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:30Z"
+}

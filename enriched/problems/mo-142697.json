@@ -1,0 +1,36 @@
+{
+  "id": "mo-142697",
+  "title": "Positiveness of the double integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/142697",
+  "module": "OMAStatements.S_mo_142697",
+  "file": "statements/mo-142697.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142697.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How it can be proved that the following double integral (which emerged in a physics project) $$\\int\\limits_{-1}^1d\\tau\\;\\tau \\int\\limits_0^\\infty dk\\frac{k\\sin{(kr\\tau)}}{(1+\\beta k^\\alpha)^{2/(1-\\alpha)}}$$\nis positive for all $r>0,\\,\\beta>0,\\,0<\\alpha<1$? For $\\alpha\\le\\frac{1}{2}$, the inner integral should be considered as a generalized function.",
+  "lean": "theorem main :\n    ∀ r β α : ℝ, 0 < r → 0 < β → 0 < α → α < 1 →\n      ∃ L : ℝ, 0 < L ∧\n        Tendsto\n          (fun R : ℝ => ∫ τ in (-1 : ℝ)..1, τ *\n            ∫ k in (0 : ℝ)..R, k * Real.sin (k * r * τ) / (1 + β * k ^ α) ^ (2 / (1 - α)))\n          atTop (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-142697",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215937",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:57.149642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:34Z"
+}

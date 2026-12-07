@@ -1,0 +1,37 @@
+{
+  "id": "mo-387399",
+  "title": "Singular del Pezzo surfaces and degeneration of root systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387399",
+  "module": "OMAStatements.S_mo_387399",
+  "file": "statements/mo-387399.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387399.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a smooth del Pezzo surface of degree $d$ and $K_S^*$ the anticanonical class. It is well known that the set of classes\n\n$$R(S)=\\{\\alpha\\in H^2(S,\\mathbb Z)|\\alpha^2=-2,\\alpha\\cdot K_S^*=0\\},$$\n\ntogether with intersection pairing is isomorphic to a root system $R_d$ of rank $9-d$, where $R_d$ from $d=1$ to $6$ is $E_8,E_7,E_6,D_5,A_4,A_2\\times A_1$. Moreover, Each root can be written as $[L_1]-[L_2]$, where $L_1,L_2$ are two disjoint lines on $S$.\n\nI'm particularly interested in the $d=3$ case, where $S$ is a cubic surface, and the corresponding root system $E_6$ has 72 roots. I'd like to know\n\nQuestion 1: Is there a notion of the root system on singular del Pezzo surfaces? Is there any related reference?\n\nNow let $S$ be a normal del Pezzo surface of degree $d$ with at worst ADE singularities. Then there is a minimal resolution $\\pi:S'\\to S$, where $S'$ is a weak del Pezzo surface, which arises blowing up $9-d$ bubble points on $\\mathbb P^2$. Moreover, $\\pi$ is given by anticanonical map $|K_{S'}|$ and contracts all effective $(-2)$ curves. Since $S'$ is deformation equivalent to a smooth del Pezzo surface, the root system of $S'$ is also isomorphic to $R_d$. According …",
+  "lean": "theorem main : ∀ (E : Set H.root),\n    let R := cartanRootSystem H\n    (∀ i, R.root i - R.root i ∉ R.root '' E) ∧\n    (letI : DecidableEq (Degree R E) := Classical.decEq _\n     DirectSum.IsInternal (gradedPiece H E)) ∧\n    (∀ (a c : Degree R E) (x y : L),\n      x ∈ gradedPiece H E a → y ∈ gradedPiece H E c →\n      ⁅x, y⁆ ∈ gradedPiece H E (a + c)) ∧\n    (∀ i j, degree R E (integralRoot R i) = degree R E (integralRoot R j) ↔\n      integralRoot R i - integralRoot R j ∈ exceptionalLattice R E) ∧\n    (∀ a : Degree R E, a ≠ 0 →\n      (gradedPiece H E a ≠ ⊥ ↔ ∃ i, degree R E (integralRoot R i) = a))",
+  "solution": {
+    "problem_id": "mo-387399",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215948",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:57.930034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:32Z"
+}

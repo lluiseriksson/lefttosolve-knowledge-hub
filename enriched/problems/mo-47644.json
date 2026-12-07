@@ -1,0 +1,36 @@
+{
+  "id": "mo-47644",
+  "title": "Is there some way to see a Hilbert space as a C-enriched category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/47644",
+  "module": "OMAStatements.S_mo_47644",
+  "file": "statements/mo-47644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The inner product of vectors in a Hilbert space has many properties in common with a hom functor. I know that one can make a projectivized Hilbert space into a metric space with the Fubini-Study metric and then follow Lawvere in considering it a $[0,\\infty)$-enriched category; it's particularly nice because the distance between two vectors is a function of the inner product.\n\nIs there a way of defining a monoidal structure on $\\mathbb{C}$ such that the inner product is the hom so that we can think of a (perhaps projectivized) Hilbert space as $\\mathbb{C}$-enriched?",
+  "lean": "theorem main :\n    (¬ ∃ C : ComplexBase, Enriches C (fun x y : ℂ => ⟪x, y⟫_ℂ)) ∧\n    (∃ C : ComplexBase, ∀ (H : Type*) [NormedAddCommGroup H]\n      [InnerProductSpace ℂ H] [CompleteSpace H], Enriches C (@rayHom H _ _))",
+  "solution": {
+    "problem_id": "mo-47644",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205926",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:53.170165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:13Z"
+}

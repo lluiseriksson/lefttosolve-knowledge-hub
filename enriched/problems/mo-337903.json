@@ -1,0 +1,36 @@
+{
+  "id": "mo-337903",
+  "title": "Serre presentations over $\\mathbb{Z}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/337903",
+  "module": "OMAStatements.S_mo_337903",
+  "file": "statements/mo-337903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Cartan matrix $A=(a_{ij})_{i,j\\in I}$, a classical result of J.-P. Serre asserts that the complex semisimple Lie algebra $\\mathfrak g=\\mathfrak g(A)$ corresponding to $A$ admits a presentation with generators $e_i,f_i,h_i$ ($i\\in I$) and relations ($*$) as follows:\n\\begin{align}\n&[h_i,h_j]=0, \\quad [h_i,e_j]=a_{ij}e_j, \\quad [h_i,f_j]=-a_{ij}f_j, \\quad [e_i,f_j]=\\delta_{ij}h_i\\quad\\textrm{for all $i,j\\in I$,}\\\\\n&(\\mathrm{ad} e_i)^{|a_{ij}|+1}e_j=0=(\\mathrm{ad} f_i)^{|a_{ij}|+1}f_j\\quad\\textrm{for all $i,j\\in I$ with $i\\neq j$.}\n\\end{align}\nDenote by $\\mathfrak g_{\\mathbb{Z}}$ the $\\mathbb{Z}$-Lie subalgebra of $\\mathfrak g$ generated (as a $\\mathbb{Z}$-Lie algebra) by the $e_i,f_i,h_i$ ($i\\in I$).\n\nIs it known whether ($*$) also defines a presentation of $\\mathfrak g_{\\mathbb{Z}}$ over $\\mathbb{Z}$? \n\nFor instance:\n\n(1) If $A=\\bigg(\\begin{smallmatrix}2&-1&0\\\\-1&2&-1\\\\0&-1&2\\end{smallmatrix}\\bigg)$, then $\\mathfrak g=\\mathfrak{sl}_4(\\mathbb{C})$ and $\\mathfrak g_{\\mathbb{Z}}=\\mathfrak{sl}_4(\\mathbb{Z})$. Does ($*$) define a presentation of $\\mathfrak{sl}_4(\\mathbb{Z})$?\n\nMore generally:\n\n(2) If $A=\\bigg(\\begin{smallmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{smallmatrix}\\bigg)$ …",
+  "lean": "theorem main :\n    Nonempty (Matrix.ToLieAlgebra ℤ A3 ≃ₗ⁅ℤ⁆ LieAlgebra.SpecialLinear.sl (Fin 4) ℤ)",
+  "solution": {
+    "problem_id": "mo-337903",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130762",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T20:43:18.133287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:45Z"
+}

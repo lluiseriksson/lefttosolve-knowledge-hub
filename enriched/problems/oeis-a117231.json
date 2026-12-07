@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a117231",
+  "title": "A117231: Decimal expansion of Integral_{x=0..1} cos((log x)/x)/x dx.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 25,
+  "points": 32,
+  "ref": "https://oeis.org/A117231",
+  "module": "OMAStatements.S_oeis_a117231",
+  "file": "statements/oeis-a117231.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a117231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecturally, the value of the Borel sum of the divergent series Sum_{n >= 1} (-1)^(n+1)*(2*n)^(2*n-1). See Finch, p. 62.",
+  "lean": "theorem main :\n    ∃ (F : ℝ → ℝ) (S : ℝ),\n      AnalyticOnNhd ℝ F (Set.Ici 0) ∧\n      (∀ᶠ t in 𝓝 (0 : ℝ),\n        HasSum (fun k : ℕ =>\n          (-1 : ℝ) ^ k * ((2 * (k + 1) : ℕ) : ℝ) ^ (2 * k + 1)\n            * t ^ (2 * (k + 1)) / ((2 * (k + 1)).factorial : ℝ)) (F t)) ∧\n      Tendsto (fun R : ℝ => ∫ t in (0 : ℝ)..R, Real.exp (-t) * F t) atTop (𝓝 S) ∧\n      Tendsto (fun ε : ℝ => ∫ x in ε..(1 : ℝ), Real.cos (Real.log x / x) / x)\n        (𝓝[>] (0 : ℝ)) (𝓝 S)",
+  "solution": {
+    "problem_id": "oeis-a117231",
+    "handle": "vubui",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162328",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-07T07:35:44.471044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T20:52:27Z"
+}

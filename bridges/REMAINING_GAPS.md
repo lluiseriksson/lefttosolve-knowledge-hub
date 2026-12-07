@@ -1,12 +1,12 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-07T20:41:30Z` (Cycle #433).
+Updated `2026-12-07T20:53:15Z` (Cycle #434).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
-- **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, erdos-723-projective-plane-kernels, hbar-perfect-edmonds-clifford, jrs-antidistinguishability-all-n, jsp-000853-set-mappings, projective-cayley-bacharach-ricci)
+- **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, erdos-723-projective-plane-kernels, exact-eigenvalue-localization-spread-polynomial-root-geometry, hbar-perfect-edmonds-clifford, jrs-antidistinguishability-all-n, jsp-000853-set-mappings)
   - Open step: `arxiv-2107.05744.R3.H1`
-- **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, curve-isoperimetric-csf-geometry, noncommutative-trace-operator-mean-geometry, polynomial-master-equations-certificates, complex-polynomial-szego-mahler-geometry, coding-theory-delsarte-ml-geometry)
+- **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, curve-isoperimetric-csf-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, noncommutative-trace-operator-mean-geometry, polynomial-master-equations-certificates, complex-polynomial-szego-mahler-geometry)
   - Open step: `mo-512692.R1.H3`
 - **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, det-matrix-product-verification-certificates, graph-operator-snf-duality-v2)
   - Open step: `mo-512924.R1.H2`
@@ -20,13 +20,13 @@ Updated `2026-12-07T20:41:30Z` (Cycle #433).
   - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`mo-294407`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-body-affine-volume-geometry, affine-subspace-conic-nonsquare, affine-subspace-exact-q8, affine-subspace-factor1-rigidity, affine-subspace-exact-q7)
   - Open step: `mo-294407.R1.H2`
-- **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, d4-ym-topological-admissibility, point-span-tangent-absorption)
+- **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, d4-ym-topological-admissibility)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
-- **`wpc-illumination-conjecture`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry)
+- **`wpc-illumination-conjecture`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, discrete-integral-hardy-carleman-hilbert-opial-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling)
   - Open step: `wpc-illumination-conjecture.R1.H2`
-- **`oeis-a399659`** (1 open steps remaining; repos: vinogradov-two-source-extractors-certificates, extremal-polynomial-approximation-geometry, openai-strongly-polynomial-lp-certificates, polynomial-master-equations-certificates, quantum-k-polynomial-confinement, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
+- **`oeis-a399659`** (1 open steps remaining; repos: vinogradov-two-source-extractors-certificates, exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, openai-strongly-polynomial-lp-certificates, polynomial-master-equations-certificates, quantum-k-polynomial-confinement)
   - Open step: `oeis-a399659.R1.H1`
-- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, aqft-split-inclusion-series, pascal-repeated-entries-sharp-density, split-graph-2pebbling, submodular-base-polytope-geometry, sunflower-base-certificates)
+- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, aqft-split-inclusion-series, pascal-repeated-entries-sharp-density, split-graph-2pebbling, submodular-base-polytope-geometry)
   - Open step: `oeis-a113917.R1.H2`
 - **`mse-1855226`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, jsp-000656-list-chromatic-random, jsp-000853-set-mappings)
   - Open step: `mse-1855226.R1.H2`
@@ -42,7 +42,7 @@ Updated `2026-12-07T20:41:30Z` (Cycle #433).
   - Open step: `mse-511808.R1.H2`
 - **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, orth-matrix-rep-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max)
   - Open step: `mo-244828.R1.H3`
-- **`oeis-a293659`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, submodular-base-polytope-geometry, sunflower-base-certificates)
+- **`oeis-a293659`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, submodular-base-polytope-geometry)
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
@@ -67,10 +67,10 @@ Updated `2026-12-07T20:41:30Z` (Cycle #433).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `536` steps solved in last 24h (`4255` total solved steps)
-- **`Erdos101.erdos_101`**: `177` steps solved in last 24h (`1366` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `59` steps solved in last 24h (`1064` total solved steps)
-- **`Erdos396.erdos_396`**: `47` steps solved in last 24h (`1033` total solved steps)
+- **`Erdos1052.erdos_1052`**: `535` steps solved in last 24h (`4255` total solved steps)
+- **`Erdos101.erdos_101`**: `176` steps solved in last 24h (`1366` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `58` steps solved in last 24h (`1064` total solved steps)
+- **`Erdos396.erdos_396`**: `47` steps solved in last 24h (`1034` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `46` steps solved in last 24h (`92` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `45` steps solved in last 24h (`187` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `23` steps solved in last 24h (`69` total solved steps)
@@ -85,7 +85,6 @@ Updated `2026-12-07T20:41:30Z` (Cycle #433).
 - **`oeis-a350400`**: `9` steps solved in last 24h (`9` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `8` steps solved in last 24h (`131` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`208` total solved steps)
-- **`CollatzConjecture.collatz_conjecture`**: `5` steps solved in last 24h (`54` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`108` total solved steps)
 - **`Erdos287.erdos_287.variants.prime_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
 - **`oeis-a208242`**: `5` steps solved in last 24h (`5` total solved steps)
@@ -93,6 +92,7 @@ Updated `2026-12-07T20:41:30Z` (Cycle #433).
 - **`oeis-a088647`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a263979`**: `5` steps solved in last 24h (`37` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `5` steps solved in last 24h (`16` total solved steps)
+- **`CollatzConjecture.collatz_conjecture`**: `4` steps solved in last 24h (`54` total solved steps)
 - **`Erdos6.erdos_6.variants.increasing`**: `4` steps solved in last 24h (`11` total solved steps)
 - **`SerreMultiplicityConjectures.intersectionMultiplicity_nonneg`**: `4` steps solved in last 24h (`7` total solved steps)
 - **`Erdos1160.erdos_1160`**: `4` steps solved in last 24h (`10` total solved steps)
