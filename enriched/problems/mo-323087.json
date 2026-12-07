@@ -1,0 +1,37 @@
+{
+  "id": "mo-323087",
+  "title": "Regular functions vs holomorphic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323087",
+  "module": "OMAStatements.S_mo_323087",
+  "file": "statements/mo-323087.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323087.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an affine smooth variety over the complex numbers, $X^{an}$ its associated smooth complex analytic space, and $\\mathcal{O}$, resp. $\\mathcal{O}^{an}$ the respective structure sheaves.\n\nIs the natural map\n\n$$\\mathcal{O}(X)\\to \\mathcal{O}^{an}(X^{an})$$\n\ninjective?\n\nDenoting by $f : X^{an}\\to X_{Zar}$ the morphism of sites, this map is given as the composition\n\n$$\\Gamma(X_{Zar}, \\mathcal{O})\\to \\Gamma(X^{an},f^{-1}\\mathcal{O})\\to \\Gamma(X^{an},\\mathcal{O}^{an})$$\nand in this composition we know the last map is injective (see Serre’s GAGA paper, Prop. 10(b)).\n\nWhat about the first map?\n\nMorally, this map should send a regular function on $X$ to the holomorphic function it induces on $X^{an}$ in an evident way, so I would expect the answer to this question to be trivially yes, but I want to make sure I’m not missing anything.\n\nIf we call $\\alpha$ the map $\\Gamma(X_{Zar}, \\mathcal{O})\\to \\Gamma(X^{an},f^{-1}\\mathcal{O})$, then for any closed point $x\\in X$, $\\alpha(s)_x = \\alpha_x(s_x)$, where $s\\in \\Gamma(X_{Zar}, \\mathcal{O})$, $\\alpha_x$ is the map induced on stalks, and $x$ is also regarded as a point of $X^{an}$, since analytification identifies closed points.\n\nIt is …",
+  "lean": "theorem main :\n    ∀ (σ : Type) [Fintype σ] (I : Ideal (MvPolynomial σ ℂ)),\n      I.IsRadical → ∀ p : MvPolynomial σ ℂ,\n        (∀ x ∈ MvPolynomial.zeroLocus ℂ I, MvPolynomial.aeval x p = 0) → p ∈ I",
+  "solution": {
+    "problem_id": "mo-323087",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222569",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T21:58:03.147877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:53Z"
+}

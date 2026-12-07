@@ -1,0 +1,36 @@
+{
+  "id": "mo-266241",
+  "title": "A variant of set cover problem reformulated",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/266241",
+  "module": "OMAStatements.S_mo_266241",
+  "file": "statements/mo-266241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a universe set $U$ and $n$ sets of sets $A_i$ ($i=1, \\cdots, n$). Each set $A_i$ contains $k_i$ subsets of $U$, i.e., $A_i=\\{B_{ij}: j=1, \\cdots, k_i\\}$ where $B_{ij}$ is a subset of $U$. I have two questions. The first one is to find the minimum number of such $B_{i,j}$ to cover $U$ under the constraint that I can pick at most one such $B_{i,j}$ in each $A_i$. If such solution does not exist, my second question is to choose one set $B_{ij}$ from each set $A_i$ such that the union of the chosen sets covers the maximum number of elements in $U$.",
+  "lean": "theorem main :\n    ∀ {V : Type} [DecidableEq V] (U : Finset V) (groups : List (Finset (Finset V))),\n      (∀ A ∈ groups, ∀ B ∈ A, B ⊆ U) →\n      let coverCosts := ((reachable true groups (∅, 0)).filter fun p => p.1 = U).image Prod.snd\n      let sizes := (reachable false groups (∅, 0)).image fun p => p.1.card\n      (∀ n : ℕ, n ∈ coverCosts ↔\n        ∃ cs, valid true groups cs ∧ applyChoices (∅, 0) cs = (U, n)) ∧\n      (∀ n : ℕ, n ∈ sizes ↔\n        ∃ cs, valid false groups cs ∧ (applyChoices (∅, 0) cs).1.card = n)",
+  "solution": {
+    "problem_id": "mo-266241",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206138",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T15:32:11.732617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:38Z"
+}

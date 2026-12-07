@@ -1,0 +1,36 @@
+{
+  "id": "mo-136770",
+  "title": "Is a circle action on M_n necessarily inner?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/136770",
+  "module": "OMAStatements.S_mo_136770",
+  "file": "statements/mo-136770.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136770.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An action $\\alpha$ of a locally compact topological group G on a unital $C^*$-algebra $A$ is called inner if there exists a continuous group homomorphism $u\\colon G\\to U(A)$ such that $\\alpha_g(a)=u_gau_g^*$ for all $g\\in G$ and all $a\\in A$.\n\nQuestion: let $\\alpha\\colon S^1\\to Aut(M_n)$ be a continuous action. Does it follow that $\\alpha$ is inner? \n\nFor every $\\zeta\\in S^1$, the automorphism $\\alpha_\\zeta$ is inner, say $\\alpha_\\zeta=Ad(u_\\zeta)$ for some unitary $u_\\zeta$ in $M_n$. This unitary is unique up to multiplication by elements of $S^1\\cdot 1_n\\subseteq M_n$ (the unitaries in the center of $M_n$). Is it known whether one can choose the map $\\zeta\\mapsto u_\\zeta$ to be a continuous group homomorphism? \n\nI suppose this may be known to some people but I could not find any references.",
+  "lean": "theorem main :\n    ∀ (n : ℕ)\n      (α : Circle →* (Matrix (Fin n) (Fin n) ℂ ≃⋆ₐ[ℂ] Matrix (Fin n) (Fin n) ℂ)),\n      (∀ A : Matrix (Fin n) (Fin n) ℂ, Continuous fun ζ : Circle => α ζ A) →\n      ∃ u : Circle →* Matrix.unitaryGroup (Fin n) ℂ,\n        Continuous u ∧\n        ∀ (ζ : Circle) (A : Matrix (Fin n) (Fin n) ℂ),\n          α ζ A = (u ζ : Matrix (Fin n) (Fin n) ℂ) * A * star (u ζ : Matrix (Fin n) (Fin n) ℂ)",
+  "solution": {
+    "problem_id": "mo-136770",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210125",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:22.974225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:49Z"
+}

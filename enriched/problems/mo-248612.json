@@ -1,0 +1,37 @@
+{
+  "id": "mo-248612",
+  "title": "Fixed radius mean value property implies harmonicity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248612",
+  "module": "OMAStatements.S_mo_248612",
+  "file": "statements/mo-248612.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a continuous real-valued function on $\\mathbb{R}^n$. It is well known that the following are equivalent:\n\n• $f$ is harmonic.\n\n• $f$ satisfies the ball mean value property\n$$\nf(x)=\\frac{1}{|B(x,r)|}\\int_{B(x,r)}fdV\n$$\nfor all $x\\in \\mathbb{R}^n$ and all $r>0$.\n\n• $f$ satisfies the sphere mean value property\n$$\nf(x)=\\frac{1}{|\\partial B(x,r)|}\\int_{\\partial B(x,r)}fdV\n$$\nfor all $x\\in \\mathbb{R}^n$ and all $r>0$.\n\nQUESTION: Does the above hold if we restrict that the mean value properties hold for some specific $r$ (which may be a function of $x$)?\n\nIn my search for an answer, I have stumbled upon the following hints:\n\n• This M.SE post gives an elementary counter example to the case of $\\mathbb{R}$. A non-harmonic continuous function $f:\\mathbb{R} \\to \\mathbb{R}$ that satisfies both the MVP's with $r=1$ is constructed. \n\n• In this M.OF post there is a counter example to the case of $\\mathbb{R}^2$, altought strictly speaking the function constructed there attains complex values. \n\n• In a series of papers by W. Hansen and N. Nadirashvili, most recent of which is \"A Liouville property for spherical averages in the plane\" (dating 1999), some partial positive results are …",
+  "lean": "theorem main : ∀ (f : ℂ → ℝ) (c : ℂ) (R : ℝ), InnerProductSpace.HarmonicOnNhd f (Metric.closedBall c |R|) →\n    Real.circleAverage f c R = f c",
+  "solution": {
+    "problem_id": "mo-248612",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210174",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:28:52.109484+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:40Z"
+}

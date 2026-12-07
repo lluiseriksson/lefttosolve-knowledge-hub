@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.28614",
+  "title": "Tampered Memory Elephant Random Walk on One-Dimensional Integer Lattice",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.28614",
+  "module": "OMAStatements.S_arxiv_2607_28614",
+  "file": "statements/arxiv-2607.28614.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.28614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the same threshold governs the case when $\\{D_n\\}_{n \\ge 1}$ is random.\n\nOne of the outstanding questions in the theory of elephant random walks as observed by Gut and Stadtmüller (2023), is to determine how much memory is needed for a phase transition between the diffusive, critical and superdiffusive regimes to persist. To investigate this memory breakpoint, we introduce the tampered memory elephant random walk, in which the memory is partitioned into two disjoint sets $D_n$ and $D_n^c$, which may be deterministic or random. On $D_n^c$ the dynamics is the same as an elephant random walk, while on $D_n$ the increments are replaced by independent innovations. The resulting walk is thus driven by two competing components: elephant random walk and an independent simple random walk corresponding to the innovations. We first establish a law of large numbers when the increasing collections $\\{D_n\\}_{n \\ge 1}$ and $\\{D^c_n\\}_{n \\ge 1}$ have a renewal structure with exponential moments. We then identify a sharp threshold that governs the persistence of the phase transition for deterministic memory partitions. We show that if $\\{D_n\\}_{n \\ge 1}$ is non-random increasing collection with increasing complement $\\{D^c_n\\}_{n \\ge 1}$ such that $\\lim_{n \\to \\infty} \\frac{\\lvert D^c_n\\rvert}{n} >1/2$, then a phase …",
+  "lean": "theorem main : ∀ (p l t s : ℝ), p ∈ Set.Icc 0 1 → l ∈ Set.Icc 0 1 →\n    1 ≤ t → 1 ≤ s → ∀ x : Fin 2 → ℝ,\n    Matrix.mulVec (driftMatrix p t s) x + driftOffset l t s = 0 ↔\n      x = ![(2 * l - 1) * t * s / (t + s - (2 * p - 1) * t),\n            (2 * l - 1) * s ^ 2 / (t + s - (2 * p - 1) * t)]",
+  "solution": {
+    "problem_id": "arxiv-2607.28614",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210103",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:23.132295+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:43Z"
+}

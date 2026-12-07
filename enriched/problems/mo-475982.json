@@ -1,0 +1,36 @@
+{
+  "id": "mo-475982",
+  "title": "radius-diameter relationship of balls in metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/475982",
+  "module": "OMAStatements.S_mo_475982",
+  "file": "statements/mo-475982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What necessary and sufficient conditions must a metric $d$ of a metric space $(X,d)$\nfulfill so that the open balls of radius $r$ have diameter $2r$?",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] (x : X) (r : ℝ), 0 < r →\n    (Metric.diam (Metric.ball x r) < 2 * r ↔\n      ∃ ε : ℝ, 0 < ε ∧\n        ∀ y z, r - ε < dist x y → dist x y < r →\n          r - ε < dist x z → dist x z < r →\n          ε ≤ gromovProduct x y z)",
+  "solution": {
+    "problem_id": "mo-475982",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93297",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:20.663043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:32Z"
+}

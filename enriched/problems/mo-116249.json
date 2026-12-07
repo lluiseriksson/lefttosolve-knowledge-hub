@@ -1,0 +1,36 @@
+{
+  "id": "mo-116249",
+  "title": "What is the ideal corresponding to the Plücker embedding?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/116249",
+  "module": "OMAStatements.S_mo_116249",
+  "file": "statements/mo-116249.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a noetherian scheme, $\\mathcal{E}$ a quasi-coherent sheaf on $S$ and let $d \\in \\mathbb{N}$. There is a Plücker embedding $\\omega : \\mathrm{Grass}_d(\\mathcal{E}) \\hookrightarrow \\mathbb{P}(\\wedge^d \\mathcal{E})$. A very elegant functorial construction can be found in EGA I, 9.8. My question is:\n\nHow can we describe the corresponding quasi-coherent ideal $I$ on $\\mathbb{P}(\\wedge^d \\mathcal{E})$ globally? More precisely, if $\\mathcal{E}$ is coherent, then by results of EGA II there is an epimorphism $\\oplus_i M_i \\otimes_{\\mathcal{O}_S} \\mathcal{O}(n_i) \\twoheadrightarrow I$ for some coherent $\\mathcal{O}_S$-modules $M_i$ and integers $n_i$. I would like know if one can write this down without using a presentation of $\\mathcal{E}$.\n\nThe answer in the special case $\\mathcal{E} = \\mathcal{O}_S^{\\oplus I}$ for some set $I$ is well-known (at least when $S$ is a field and $I$ is finite, but the general case works the same. Does anybody know a reference where this is done?): The Plücker relations generate $I$. More precisely, let $\\mathcal{O}_{\\mathbb{P}}(1)$ be the universal invertible sheaf on $\\mathbb{P}(\\wedge^d \\mathcal{E})$ together with its universal epimorphism $s : …",
+  "lean": "theorem main :\n    ∀ (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]\n      (d : ℕ) (p : M [⋀^Fin d]→ₗ[R] R) (v : Fin d → M), p v = 1 →\n      (Plucker p ↔ ∃ q : M →ₗ[R] (Fin d → R), Function.Surjective q ∧\n        ∀ w : Fin d → M, p w = (Matrix.of (q ∘ w)).det)",
+  "solution": {
+    "problem_id": "mo-116249",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93127",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:38:05.684898+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:36Z"
+}

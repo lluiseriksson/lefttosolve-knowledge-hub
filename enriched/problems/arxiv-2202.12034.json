@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2202.12034",
+  "title": "Mixed subdivisions suitable for the Canny-Emiris formula",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2202.12034",
+  "module": "OMAStatements.S_arxiv_2202_12034",
+  "file": "statements/arxiv-2202.12034.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2202.12034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this text, we provide more such cases, and we conjecture which might be the liftings providing minimal size of the resultant matrices.\n\nThe Canny-Emiris formula gives the sparse resultant as the ratio of the determinant of a Sylvester-type matrix over a minor of it, both obtained via a mixed subdivision algorithm. The same authors gave an explicit class of mixed subdivisions for the greedy approach so that the formula holds, and the dimension of the constructed matrices is smaller than that of the subdivision algorithm, following the approach of Canny and Pedersen. Our method improves upon the dimensions of the matrices when the Newton polytopes are zonotopes and the systems are multihomogeneous. In this text, we provide more such cases, and we conjecture which might be the liftings providing minimal size of the resultant matrices. We also describe two applications of this formula, namely in computer vision and in the implicitization of surfaces, while offering the corresponding JULIA code. We finally introduce a novel tropical approach that leads to an alternative proof of one of the results.",
+  "lean": "theorem main : ∀ {n : ℕ} (A : Finset (Fin n → ℤ)) (_hA : A.Nonempty) (x : Point n),\n    let Δ := LatticeHull A\n    (∃ a ∈ Δ, ∃ b ∈ Δ, a ≠ b ∧\n      ∀ c ∈ Δ, dotProduct a x ≤ dotProduct c x ∧ dotProduct b x ≤ dotProduct c x) ↔\n    ∃ F : Set (Point n), IsExposed ℝ Δ F ∧ ¬ F.Subsingleton ∧\n      x ∈ MinNormalCone Δ F",
+  "solution": {
+    "problem_id": "arxiv-2202.12034",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210118",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:23.07805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:47Z"
+}

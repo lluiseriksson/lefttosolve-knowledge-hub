@@ -1,0 +1,37 @@
+{
+  "id": "mo-424176",
+  "title": "Existing work on $\\Delta u=c-h e^{u}$ on compact manifold with dimension n, I have read J.Kazdan's work, the condition $c > 0, n \\ge 3$ is not solved",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424176",
+  "module": "OMAStatements.S_mo_424176",
+  "file": "statements/mo-424176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading Prof. Kazdan's lectures\n\nAt page 69, Prof. Kazdan describes the research on the $\\Delta u=c-h e^{u}$ PDE on a compact $n$-dimensional manifold before 1983. (Here $c$ is a constant while $h$ is a smooth function).\n\nIn this lectures, the condition $c > 0$ is not fully solved, and we only have some results for $n = 2$: the reason we can't find here results for higher dimensions is that he uses the variational method and Moser-Trudinger inequality for dimension $2$.\n\nI tried to find recent works dealing with the conditions $c > 0$ and $n \\ge 3$, but I didn't get any good result. Does anyone know about this ?",
+  "lean": "theorem main : ∀ c : ℝ, 1 < c →\n    (∀ x : ℝ,\n      HasDerivAt Real.sin (Real.cos x) x ∧\n      HasDerivAt Real.cos (-Real.sin x) x ∧\n      0 < (c + Real.sin x) * Real.exp (-Real.sin x) ∧\n      -Real.sin x = c - ((c + Real.sin x) * Real.exp (-Real.sin x)) * Real.exp (Real.sin x)) ∧\n    Function.Periodic Real.sin (2 * Real.pi)",
+  "solution": {
+    "problem_id": "mo-424176",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210256",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.504276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:27Z"
+}

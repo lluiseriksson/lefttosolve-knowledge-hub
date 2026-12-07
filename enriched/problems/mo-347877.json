@@ -1,0 +1,37 @@
+{
+  "id": "mo-347877",
+  "title": "Cut norm versus $l_1$ norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/347877",
+  "module": "OMAStatements.S_mo_347877",
+  "file": "statements/mo-347877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be the set of $n\\times n$ matrices with zero diagonal entries and such that the sum of all entries is zero.\n\nThe cut norm of a $n\\times n$ matrix $M$ is:\n\n$$\ncut(M) = \\sup_{S, T, S\\cap T = \\emptyset} \\left \\vert \\sum_{i\\in S, j\\in T} M_{ij}\\right \\vert\n$$\n\nHow large can $\\sum_{ij}\\vert M_{ij}\\vert$ be for a matrix $M$ in $K$ with cut norm $1$?\n\nIs it possible to build explicit matrices attaining a high value?",
+  "lean": "theorem main : ∀ k : ℕ, ∃ M : Matrix (Fin (2 * 4 ^ k)) (Fin (2 * 4 ^ k)) ℝ,\n    InK M ∧ cutNorm M = 1 ∧ (2 : ℝ) ^ k ≤ ∑ i, ∑ j, |M i j|",
+  "solution": {
+    "problem_id": "mo-347877",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210272",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:48:35.105692+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:12:28Z"
+}
