@@ -1,0 +1,37 @@
+{
+  "id": "mo-471371",
+  "title": "A very specific quotient of a determinantal variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471371",
+  "module": "OMAStatements.S_mo_471371",
+  "file": "statements/mo-471371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interesting in knowing whether a certain variety defined by maximal minors is irreducible. The specific construction is as follows: let $n \\geq 2$ and let $R = \\mathbb{C}[a_1,b_1,c_1,d_1,e_1,f_1,g_1,h_1,a_2, \\ldots, h_n]$ be a polyonomial ring in $8n$ variables. For each $1 \\leq i \\leq n$ form the matrix\n$$M_i = \\begin{pmatrix} a_i &0 & 0& b_i & c_i &0 \\\\0 & d_i &0&0 & e_i& f_i \\\\ e_i & c_i & a_i+d_i & g_i & 0 & h_i \\end{pmatrix}.$$\n\nNow $M$ is the $3n \\times 6$ matrix formed by stacking $M_1, \\ldots, M_n$ vertically. Let $K$ be the affine variety in $\\mathbb{C}^{8n}$ defined by the set of maximal minors of $M$. Is $K$ irreducible?\n\nI understand that, if the repetitions of $c_i$ and $e_i$ and the $a_i+d_i$ on the bottom row were replaced with new independent variables I'd be home and dry, thanks to a result of Guisti and Merle: the largest semi-perimeter of a block of zeros in $M$ is $3 \\leq 6-4$. There's also some results of Eisenbud on quotients of determinantal varieties of \"1- generic\" matrices, but again my matrix seems to have too many zeros for those to apply either. Are there any more recent results which might apply to my matrix?\n\nEdit: In response to Sasha's question …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → @IsIrreducible (Point n) (zariski n) (K n)",
+  "solution": {
+    "problem_id": "mo-471371",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127259",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T20:56:56.4237+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:03:47Z"
+}

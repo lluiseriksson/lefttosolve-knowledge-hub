@@ -1,0 +1,37 @@
+{
+  "id": "mo-450876",
+  "title": "$\\sigma$-compactness of probability measures under a refined topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450876",
+  "module": "OMAStatements.S_mo_450876",
+  "file": "statements/mo-450876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote Polish spaces $(X, \\tau_x)$ and $(Y, \\tau_y)$, where $X$ and $Y$ are closed subsets of $\\mathbb{R}$. Consider a Borel measurable function $f: (X \\times Y, \\tau_x \\times \\tau_y) \\rightarrow \\mathbb{R}$, where $\\mathbb{R}$ is equipped with the usual topology.\n\nAn application of Theorem 13.11 in the book Classical Descriptive Set Theory by Kechris can prove that, there exists a stronger Polish topology $\\tau' \\supseteq \\tau_x\\times\\tau_y$ with the same Borel sets $\\mathcal{B}(\\tau') = \\mathcal{B}(\\tau_x \\times \\tau_y)$, such that $f: (X \\times Y, \\tau') \\rightarrow \\mathbb{R}$ is continuous under this stronger topology.\n\nI have a question in my research as follows. Consider two Borel probability measures $\\mu \\in \\mathcal{P}(X)$ and $\\nu \\in \\mathcal{P}(Y)$. Denote $\\Pi(\\mu, \\nu)$ as the set of Borel probability measures $\\pi \\in \\mathcal{P}(X \\times Y)$ with marginals $\\mu$ and $\\nu$.\n\nMy Question: Can we show $\\Pi(\\mu, \\nu)$ is $\\sigma$-compact under the weak topology corresponding to $C_b(X \\times Y; \\tau')$, that is, continuous and bounded functions under the stronger Polish topology $\\tau'$?\n\nMy thoughts: It's important to note that the refined topology $\\tau'$ is not …",
+  "lean": "theorem main :\n    ∀ (X Y : Set ℝ), IsClosed X → IsClosed Y →\n      ∀ (τ' : TopologicalSpace (X × Y)),\n        τ' ≤ (inferInstance : TopologicalSpace (X × Y)) →\n        @PolishSpace (X × Y) τ' →\n        ∀ (hborel : @BorelSpace (X × Y) τ' inferInstance),\n        ∀ (μ : ProbabilityMeasure X) (ν : ProbabilityMeasure Y),\n          letI : TopologicalSpace (X × Y) := τ'\n          letI : BorelSpace (X × Y) := hborel\n          IsSigmaCompactSet (couplings μ ν)",
+  "solution": {
+    "problem_id": "mo-450876",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211789",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T20:26:52.885072+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:13Z"
+}

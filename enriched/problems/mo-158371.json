@@ -1,0 +1,37 @@
+{
+  "id": "mo-158371",
+  "title": "Finding density of Haar measure relative to the Liouville volume measure on $\\frac{G^{\\mathbb{C}}}{P}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158371",
+  "module": "OMAStatements.S_mo_158371",
+  "file": "statements/mo-158371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected compact Lie group and $G^{\\mathbb{C}}$ be the complexification of the Lie group $G$ then we know that by polar decomposition we can write $G^{\\mathbb{C}}\\cong G\\times \\mathfrak{g}^*\\cong G\\times \\mathfrak{g} \\cong TG\\cong T^*G$ by $$G\\times \\mathfrak{g}\\to G^{\\mathbb{C}}$$ $$(x,Y)\\mapsto x.\\exp(iY)$$\n\nDefine the function $\\mu:G^{\\mathbb{C}}\\to \\mathbb{R} $\n$$\\mu(x,Y)=\\left(\\det \\left(\\frac{sin(ad(Y))}{ad(Y)}\\right)\\right)^{\\frac{1}{2}}$$ where $x\\in G,Y\\in\\mathfrak{g}$. The function $\\mu$ is non-negative real analytic function on $G^{\\mathbb{C}}$. It is known that $\\mu^2$ is density of Haar measure relative to the Liouville volume measure on $G^{\\mathbb{C}}$. Now my question is \n\n How can we find the density of Haar measure relative to the Liouville\n volume measure on $\\frac{G^{\\mathbb{C}}}{P}$ where $P$ is Parabolic\n subgroup of $G^{\\mathbb{C}}$. If there is some reference or idea\n please let me know",
+  "lean": "theorem main :\n    ¬ ∃ μ : Measure (OnePoint ℂ), 0 < μ Set.univ ∧ μ Set.univ < ⊤ ∧\n      ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℂ,\n        MeasurePreserving (fun z : OnePoint ℂ => g.toGL • z) μ μ",
+  "solution": {
+    "problem_id": "mo-158371",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222103",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T20:52:16.146041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:03:50Z"
+}

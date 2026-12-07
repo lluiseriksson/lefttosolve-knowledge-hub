@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2007.15160",
+  "title": "Asymptotics of sloshing eigenvalues for a triangular prism",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2007.15160",
+  "module": "OMAStatements.S_arxiv_2007_15160",
+  "file": "statements/arxiv-2007.15160.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2007.15160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As for the general case, we conjecture an asymptotic expansion by constructing quasimodes for the problem and computing the counting function of the related quasi-eigenvalues.\n\nWe consider the three-dimensional sloshing problem on a triangular prism whose angles with the sloshing surface are of the form $\\fracπ{2q}$, where $q$ is an integer. We are interested in finding a two-term asymptotic expansion of the eigenvalue counting function. When both angles are $\\fracπ{4}$, we compute the exact value of the second term. As for the general case, we conjecture an asymptotic expansion by constructing quasimodes for the problem and computing the counting function of the related quasi-eigenvalues. These quasimodes come from solutions of the sloping beach problem and correspond to two kinds of waves, edge waves and surface waves. We show that the quasi-eigenvalues are exponentially close to real eigenvalues of the sloshing problem. The asymptotic expansion of their counting function is closely related to a lattice counting problem inside a perturbed ellipse where the perturbation is in a sense random. The contribution of the angles can then be detected through that perturbation.",
+  "lean": "theorem main : ∀ (q r : ℕ) (hq : 1 ≤ q) (hr : 1 ≤ r) (hqr : q ≠ 1 ∨ r ≠ 1)\n    (M : ℝ) (hM : 0 < M),\n    (fun σ : ℝ => edgeCount q r M σ -\n      ((((q * r) % 2 : ℕ) : ℝ) * (M * σ / Real.pi) +\n        (∑ m ∈ Finset.range (q / 2), M * σ / (Real.pi * cornerSine q m)) +\n        ∑ m ∈ Finset.range (r / 2), M * σ / (Real.pi * cornerSine r m))) =O[atTop]\n      (fun _ : ℝ => (1 : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2007.15160",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "v7-st1-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211777",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T20:26:52.302036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:15Z"
+}

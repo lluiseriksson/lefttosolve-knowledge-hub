@@ -1,0 +1,36 @@
+{
+  "id": "mo-302614",
+  "title": "Singularities of quotient of a vector bundle by a lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302614",
+  "module": "OMAStatements.S_mo_302614",
+  "file": "statements/mo-302614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a complex vector bundle of rank $g$ over an open unit disc $\\Delta$ and $H$ be a integral local system of rank $2g$ over $\\Delta$ i.e., for every $t \\in \\Delta$, $H_t \\cong \\mathbb{Z}^{2g}$. Suppose that there exists a $\\Delta$-morphism $f:H \\to V$ which is injective over the punctured unit disc $\\Delta^*$, $\\ker(f|_{H_0}:H_0 \\to V_0) \\cong \\mathbb{Z}$, for all $t \\not= 0$, $f(H_t)$ defines a lattice in $V_t$ and $f(H_0)$ generates $V_0$ as a $\\mathbb{C}$-vector space. Then, what kind of singularities does the quotient V/f(H) have? Can the quotient be smooth?",
+  "lean": "theorem main : ∀ (g : ℕ), 0 < g → ∀ (f : D → H g →+ E g),\n  (∀ h, Continuous (fun t => f t h)) →\n  (∀ t ≠ o, Function.Injective (f t) ∧ DiscreteTopology (f t).range ∧ IsCompact (Set.univ : Set (E g ⧸ (f t).range))) →\n  Nonempty ((f o).ker ≃+ ℤ) → Submodule.span ℂ (Set.range (f o)) = ⊤ →\n  ¬ ∃ U : Set (Quotient (rel f)), IsOpen U ∧ Quotient.mk (rel f) (o,0) ∈ U ∧ T2Space U",
+  "solution": {
+    "problem_id": "mo-302614",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-302614.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:45.099674+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:09Z"
+}

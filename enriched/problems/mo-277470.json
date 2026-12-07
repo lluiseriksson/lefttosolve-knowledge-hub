@@ -1,0 +1,37 @@
+{
+  "id": "mo-277470",
+  "title": "A sum with integer parts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277470",
+  "module": "OMAStatements.S_mo_277470",
+  "file": "statements/mo-277470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ \\mathcal{A} $ be a set of reals such that $ \\sum_{a \\in \\mathcal{A} } \\frac{1}{a} = \\infty $ and $ \\sum_{a \\in \\mathcal{A} } \\frac{1}{a^2} < \\infty $. For instance, $ \\mathcal{A} = \\mathbb{N}^* $ or $ \\mathcal{A} = \\{ k \\log(k + 1), k \\in \\mathbb{N}^* \\} $.\n\nLet $ [x] $ denote the integer part of $x$. Define $ \\varphi_n $ for $ x, y \\in \\mathcal{A} $ by\n$$ \\varphi_n(x, y) := \\frac{1}{n} \\left[ \\frac{n}{xy } \\right] - \\frac{1}{n} \\left[ \\frac{n}{x \\vphantom{y} } \\right] \\frac{1}{n} \\left[ \\frac{n}{ y } \\right] \\quad \\textrm{if} \\quad x \\neq y, \\quad \\textrm{and} \\quad \\varphi_n(x, x) = 0. $$\n\nI am interested in the asymptotic behaviour of the sum\n$$ S_n(\\mathcal{A} ) := \\sum_{ x, y \\in \\mathcal{A} } \\varphi_n(x, y) = \\sum_{ x, y \\in \\mathcal{A}, xy \\leqslant n } \\varphi_n(x, y) $$\n\nIf $ \\mathcal{A} = \\mathbb{N}^* $, one can use Riemann sums to prove that $ S_n(\\mathbb{N }^*) $ diverges logarithmically (like $ \\log(n)^2 $ to be precise). But what about $ \\mathcal{A} = \\{ k \\log(k + 1), k \\geqslant 1 \\} $ ? For this last set, numerics show a limit.",
+  "lean": "theorem main : ∃ L : ℝ, Filter.Tendsto\n    (fun n : ℕ => ∑' ij : ℕ × ℕ, term n ij.1 ij.2)\n    Filter.atTop (nhds L)",
+  "solution": {
+    "problem_id": "mo-277470",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211642",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T20:12:47.553611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:17Z"
+}

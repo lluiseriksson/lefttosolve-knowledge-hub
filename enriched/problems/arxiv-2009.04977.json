@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2009.04977",
+  "title": "The hit-and-run version of top-to-random",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2009.04977",
+  "module": "OMAStatements.S_arxiv_2009_04977",
+  "file": "statements/arxiv-2009.04977.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2009.04977.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Analyzing this problem in total variation is an interesting open question.\n\nWe study an example of a {\\em hit-and-run} random walk on the symmetric group $\\mathbf S_n$. Our starting point is the well understood {\\em top-to-random} shuffle. In the hit-and-run version, at each {\\em single step}, after picking the point of insertion, $j$, uniformly at random in $\\{1,\\dots,n\\}$, the top card is inserted in the $j$-th position $k$ times in a row where $k$ is uniform in $\\{0,1,\\dots,j-1\\}$. The question is, does this accelerate mixing significantly or not? We show that, in $L^2$ and sup-norm, this accelerates mixing at most by a constant factor (independent of $n$). Analyzing this problem in total variation is an interesting open question.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (∀ a b : Fin n, 0 ≤ K n a b) ∧\n    K n *ᵥ (fun _ => (1 : ℝ)) = (fun _ => (1 : ℝ)) ∧\n    (∀ i : ℕ, 1 ≤ i → i ≤ n - 1 → K n *ᵥ Ψ n i = (1 - (i : ℝ) / (n : ℝ)) • Ψ n i) ∧\n    (∀ (μ : ℝ) (v : Fin n → ℝ), v ≠ 0 → K n *ᵥ v = μ • v →\n      ∃ i : ℕ, i < n ∧ μ = 1 - (i : ℝ) / (n : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2009.04977",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126267",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-07T20:44:08.154763+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:03:53Z"
+}

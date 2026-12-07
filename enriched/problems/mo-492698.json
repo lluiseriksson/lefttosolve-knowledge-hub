@@ -1,0 +1,36 @@
+{
+  "id": "mo-492698",
+  "title": "Connected components of real cubic hypersurfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492698",
+  "module": "OMAStatements.S_mo_492698",
+  "file": "statements/mo-492698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have looked at results in o-minimality theory, and the cell decomposition theorem imply the following useful corollary\n\nCorollary\nFor $n,d\\in \\mathbb{N}$, there exist a bound $N(n,d)$ such that for all $P\\in \\mathbb{R}[X_1,\\cdots,X_n]$ of degree at most $d$, the set $V(P):=\\{x\\in \\mathbb{R}^n/ P(x)=0\\}$ has at most $N(n,d)$ connected components.\n\nSo I tried to have a feeling about this bound. Hence we have the following obvious observations.\n\n• $ N(n,1)=1$.\n\n• $N(1,d)=d$.\n\n• If $n\\leq n'$ and $d\\leq d'$, then $N(n,d)\\leq N(n',d')$.\n\n• By considering the equation $P=\\sum_{i=1}^n (x_i^2-1)^2$, we have $2^n$ points so, $N(n,4)\\geq 2^n$.\n\nDue to these facts, I am convinced that the bound is really big in general, and for $d\\geq 4$, the progression is probably faster than exponential.\n\nSo I tried to study the cases where $d\\in\\{2,3\\}$.\n\nWhen $d=2$, I am almost convinced that $N(n,2)=2$. Indeed, the algebraic group $O(p,q)$ has 2 connected components, and act transitively on the affine conic $V(Q_{p,q}-a) (*)$ where $Q_{p,q}$ is a non degenerate quadratic form of signature $(p,q)$. The general case has the form\n\n$$V(Q_{p,q}(x_1,\\cdots,x_r)+L(x_{r+1},\\cdots,x_{r+s}))$$\n\nfor an affine …",
+  "lean": "theorem main : Nat.card (ConnectedComponents V) = 4",
+  "solution": {
+    "problem_id": "mo-492698",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207823",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:32:15.731558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:03:56Z"
+}

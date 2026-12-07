@@ -1,0 +1,36 @@
+{
+  "id": "mo-27334",
+  "title": "Existence of weak limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/27334",
+  "module": "OMAStatements.S_mo_27334",
+  "file": "statements/mo-27334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-27334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background: Three months ago, I asked this question, which is a bit related to the following (if the answer to it was Yes, then answer to this one would be Yes too, but since that was a No, it still may be that this one has a positive answer).\n\nQuestion: does existence of RHS imply existence of LHS in this formula:\n$$ w.\\lim_{\\lambda\\to\\lambda_{0}}f_\\lambda(t)=w.\\lim_{\\Delta t\\to 0}\\frac{1}{2\\Delta t}\\left(w.\\lim_{\\lambda\\to\\lambda0}\\int_{t-\\Delta t}^{t+\\Delta t}f_\\lambda(\\tau)d\\tau\\right) $$\n\nwhere $w.\\lim$ is meant to denote the limit in Schwartz distributions space (i.e. weak star limit on test function space), and $f_\\lambda$ are generally distributions from the Schwartz space, parametrized with a real number $\\lambda$ - family of Schwartz distributions. In case that the claim does not hold for all Schwartz distributions, it would be interesting to know whether it holds for locally integrable functions.\n\nProof that the existence of LHS implies existence of RHS is simple, since the integral of a test function is again a test function.\n\nEDIT: As Pietro noted, integral represents the convolution of f with the characteristic function of an interval which is shrinking - so I …",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ → ℝ) (lam0 : ℝ),\n      (∀ l : ℝ, LocallyIntegrable (f l)) →\n      (∃ U : ℝ → (ℝ → ℝ) → ℝ,\n        (∀ᶠ h in 𝓝[>] (0 : ℝ), ∀ φ : ℝ → ℝ, IsTest φ →\n          Tendsto\n            (fun l : ℝ => ∫ t : ℝ, φ t * ((1 / (2 * h)) * ∫ τ in (t - h)..(t + h), f l τ))\n            (𝓝[≠] lam0) (𝓝 (U h φ))) ∧\n        (∀ φ : ℝ → ℝ, IsTest φ →\n          ∃ M : ℝ, Tendsto (fun h : ℝ => U h φ) (𝓝[>] (0 : ℝ)) (𝓝 M))) →\n      ∀ φ : ℝ → ℝ, IsTest φ →\n        ∃ L : ℝ, Tendsto (fun l : ℝ => ∫ t : ℝ, f l t * φ t) (𝓝[≠] lam0) (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-27334",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212394",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:05.40221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:07Z"
+}

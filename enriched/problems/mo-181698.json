@@ -1,0 +1,36 @@
+{
+  "id": "mo-181698",
+  "title": "Integral involving exponential and Marcum-Q function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/181698",
+  "module": "OMAStatements.S_mo_181698",
+  "file": "statements/mo-181698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Do you have any suggestions to solve the following integral:\n\n$\\int\\limits_0^\\infty {{e^{ - a{x^2}}}{Q_1}\\left( {bx,cx} \\right)dx}$\n\nThank you very much.",
+  "lean": "theorem main :\n    ∀ a b c : ℝ, 0 < a → 0 < b → 0 < c →\n      let I₀ : ℝ → ℝ := fun z =>\n        ∑' n : ℕ, (z / 2) ^ (2 * n) / (n.factorial : ℝ) ^ 2\n      let Q₁ : ℝ → ℝ → ℝ := fun α β =>\n        ∫ t in Set.Ioi β, t * Real.exp (-(t ^ 2 + α ^ 2) / 2) * I₀ (α * t)\n      HasSum\n        (fun p : ℕ × ℕ =>\n          let k := p.1\n          let l := p.2\n          b ^ (2 * k + 2 * l) * c ^ (2 * l)\n              * Real.Gamma (1 / 2 + (k : ℝ) + 2 * (l : ℝ)) /\n            ((2 : ℝ) ^ (k + 2 * l + 1) * (l.factorial : ℝ)\n              * Real.Gamma ((l : ℝ) + (k : ℝ) + 1)\n              * (a + (b ^ 2 + c ^ 2) / 2) ^ ((1 : ℝ) / 2 + (k : ℝ) + 2 * (l : ℝ))))\n        (∫ x in Set.Ioi (0 : ℝ), Real.exp (-a * x ^ 2) * Q₁ (b * x) (c * x))",
+  "solution": {
+    "problem_id": "mo-181698",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212352",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T22:24:24.119748+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:06Z"
+}

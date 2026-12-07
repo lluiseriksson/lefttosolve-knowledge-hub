@@ -1,0 +1,36 @@
+{
+  "id": "mo-300299",
+  "title": "Complex integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300299",
+  "module": "OMAStatements.S_mo_300299",
+  "file": "statements/mo-300299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We would like to compute (or bound) the following complex integral:\n\n$$\\int\\limits_0^{\\infty}\\left|\\int\\limits_{-\\infty}^{\\infty}\\frac{e^{its}}{e^s-\\lambda}\\,ds\\right|\\,dt$$\n\nwhere $\\lambda \\notin S_{\\alpha}$, $\\omega >0$, $\\alpha \\in (\\omega, \\pi)$, and $S_{\\alpha}:= \\{z\\in \\mathbb{C}: |\\arg{\\lambda}|<\\alpha \\}.$\n\nWe think it should be at least bounded by $1/\\left|\\lambda\\right|C'$ where $C'$ is some constant, the residue method has given us nothing.",
+  "lean": "theorem main :\n    ∀ (lam : ℂ) (α : ℝ), 0 < α → α ≤ |lam.arg| →\n      ∀ t : ℝ, 0 ≤ t → ¬ ∃ z : ℂ,\n        Tendsto (fun a : ℝ ↦ ∫ s in a..0, integrand lam t s) atBot (𝓝 z)",
+  "solution": {
+    "problem_id": "mo-300299",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208010",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:03:22.080208+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:03:57Z"
+}

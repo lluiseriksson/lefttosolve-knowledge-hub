@@ -1,0 +1,36 @@
+{
+  "id": "mo-25793",
+  "title": "Proving the Special Adjoint Functor Theorem from the general Adjoint Functor Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/25793",
+  "module": "OMAStatements.S_mo_25793",
+  "file": "statements/mo-25793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-25793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Often, when dealing with adjoint functor theorems, people go about proving each one separately, from first principles if you will (this is the course taken in MacLane). However, the names suggest there is a deeper connection between the two. \n\nThese are the relevant theorems:\n\n• AFT: For $D$ a complete locally small category, a functor $G:D\\to C$ has a left adjoint iff it preserves small limits and satisfies the solution set condition (for each object $c$ in $C$ we have a weakly universal set from $c$ to $G$)\n\n• SAFT (general form): Let $D$ be a complete locally small category with a cogenerating set and let there exist pullbacks of classes of subobjects of objects in $D$. Let $C$ be locally small. A functor $G:D \\to C$ has a left adjoint iff it preserves small limits and pullbacks of classes of monics.\n\n• SAFT (classical form): Let $D$ be a complete, well-powered, locally small category with a cogenerating set. Let $C$ be locally small. A functor $G:D \\to C$ has a left adjoint iff it preserves small limits.\n\nI wonder if it is possible to deduce SAFT from AFT; can we, given the hypotheses of SAFT, in some way apply AFT?\n\nOf course this is trivially true. One simply goes through …",
+  "lean": "theorem main : ∀ {D : Type u} [Category.{v} D] {C : Type w} [Category.{v} C] [HasLimits D] (G : D ⥤ C) [PreservesLimits G], Intersects G → ∀ {I : Type v} (Q : I → D), (∀ {A B : D} (f g : A ⟶ B), (∀ i (h : B ⟶ Q i), f ≫ h = g ≫ h) → f = g) → ∀ c : C, ∃ (J : Type v) (R : J → D) (r : ∀ j, c ⟶ G.obj (R j)), ∀ (X : D) (a : c ⟶ G.obj X), ∃ (j : J) (h : R j ⟶ X), r j ≫ G.map h = a",
+  "solution": {
+    "problem_id": "mo-25793",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-25793.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:32.3839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:03:54Z"
+}

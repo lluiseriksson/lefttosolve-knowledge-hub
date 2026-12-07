@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.07564",
+  "title": "$G$ Method in Action: Pivot$^{\\text{+}}$ Algorithm for Self-avoiding Walk",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.07564",
+  "module": "OMAStatements.S_arxiv_2310_07564",
+  "file": "statements/arxiv-2310.07564.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.07564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As to the speed of convergence, we conjecture that the pivot$^{\\text{+}}$ algorithm/chain is faster than the pivot algorithm/chain.\n\nThe pivot algorithm -- we also call it the pivot chain -- is an algorithm for approximately uniform sampling from $Ω_{N},$ the set of $N$-step self-avoiding walks on $\\mathbb{Z}^{d}$ ($N,$ $d\\geq 1$). Based on this algorithm and the $G$ method, we construct another algorithm/chain, called the pivot$^{\\text{+}}$ algorithm/chain, for approximately uniform sampling from $Ω_{N},$ here, $N\\geq 2$. The pivot$^{\\text{+}}$ algorithm samples the pivot from the set $\\left\\{ 1,2,...,N-1\\right\\} $ according to the uniform probability distribution on this set while the pivot algorithm samples the pivot from the set $\\left\\{0,1,2,...,N-1\\right\\} $ according to the uniform probability distribution on this set, so, on the pivot, the pivot$^{\\text{+}}$ algorithm is better than the pivot algorithm. Further, we obtain another important thing, namely, the pivot$^{\\text{+}}$ algorithm/chain enters, at time $1$, a set $2d$ times smaller than $Ω_{N},$ and stays forever in this set, so, at times $1,2,...$ we work with a chain having a state space $2d$ times smaller than $Ω_{N}$. As to the speed of convergence, we conjecture that the pivot$^{\\text{+}}$ algorithm/chain is faster than the pivot algorithm/chain.",
+  "lean": "theorem main : ∀ (d N : ℕ) (hd : 1 ≤ d), 1 ≤ N →\n    (∀ g : Fin d → ℤ, ∑ j, g j ^ 2 = 1 →\n      (firstStepWalks d N g).ncard = (firstStepWalks d N (Pi.single ⟨0, hd⟩ 1)).ncard) ∧\n    {w : Fin (N + 1) → Fin d → ℤ | IsSAW d N w}.ncard =\n      2 * d * (firstStepWalks d N (Pi.single ⟨0, hd⟩ 1)).ncard",
+  "solution": {
+    "problem_id": "arxiv-2310.07564",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126308",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T20:44:13.272745+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:03:51Z"
+}

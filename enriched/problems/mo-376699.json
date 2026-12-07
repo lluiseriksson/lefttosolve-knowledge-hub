@@ -1,0 +1,36 @@
+{
+  "id": "mo-376699",
+  "title": "Dynkin automorphism of $\\mathrm{SO}_{2n}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376699",
+  "module": "OMAStatements.S_mo_376699",
+  "file": "statements/mo-376699.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma$ be a Dynkin automorphism of $G=\\mathrm{SO}_{2n}$. By definition, $\\sigma$ stabilizes a maximal torus $T$ and a Borel subgroup $B$, and preserves a pinning of $G$. My question is how to define this map $\\sigma$ explicitly. I have tried\n$\\sigma:A \\mapsto XAX$\nwhere $$X=\n\\begin{pmatrix}\n-1 & 0 & 0 & \\cdots & 0\\\\\n0 & 1 & 0 & \\cdots & 0\\\\\n0 & 0 & 1 & \\cdots & 0\\\\\n\\vdots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\n0 & 0 & 0 & \\cdots & 1\n\\end{pmatrix}.\n$$\nIs this $\\sigma$ a Dynkin automorphism of $G$? Are there other ways to define such a map $\\sigma$?",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    (∀ A ∈ SO n, sigma n A ∈ SO n) ∧ (∀ A B, sigma n (A * B) = sigma n A * sigma n B) ∧\n    (∀ A, sigma n (sigma n A) = A) ∧\n    ∃ (𝔥 : LieSubalgebra ℂ (so2n n)) (Δ : Fin n → (𝔥 →ₗ[ℂ] ℂ)) (e : Fin n → so2n n),\n      IsPinning 𝔥 Δ e ∧\n      (∀ H : 𝔥, ∃ H' : 𝔥, sigma n ((H : so2n n) : Matrix (Fin (2 * n)) (Fin (2 * n)) ℂ) =\n        ((H' : so2n n) : Matrix (Fin (2 * n)) (Fin (2 * n)) ℂ)) ∧\n      ∃ π : Equiv.Perm (Fin n), π ≠ 1 ∧\n        ∀ i, sigma n ((e i : so2n n) : Matrix (Fin (2 * n)) (Fin (2 * n)) ℂ) =\n          ((e (π i) : so2n n) : Matrix (Fin (2 * n)) (Fin (2 * n)) ℂ)",
+  "solution": {
+    "problem_id": "mo-376699",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222093",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T20:52:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:18Z"
+}

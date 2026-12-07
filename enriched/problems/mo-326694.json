@@ -1,0 +1,37 @@
+{
+  "id": "mo-326694",
+  "title": "Second derivative of a functional defined by an integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326694",
+  "module": "OMAStatements.S_mo_326694",
+  "file": "statements/mo-326694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading the following example from the book Methods in Nonlinear Analysis (Zhang, Springer) on page 10: First, everything was fine:\n\nExample 2. Let $X = C^1(\\overline \\Omega, \\mathbb R^N)$, $Y = \\mathbb R^1$. Suppose that $g \\in C^2(\\overline \\Omega \\times \\mathbb R^n,\\mathbb R^1)$.\nDefine\n$$\nf(u) \n= \n \\frac 1 2 \\int_{\\Omega } |\\nabla u|^2 \n + \n \\int_\\Omega g(x, u(x))\n$$\nas $u \\in X$. By definition, we have\n$$\nf'(u) \\cdot \\varphi \n =\n \\int_\\Omega [\\nabla u(x)\\nabla \\varphi (x) \n + g'_u(x, u(x))\\varphi (x)]dx ,\n$$\nand\n$$\nf''(u)(\\varphi , \\psi) \n =\n\\int_\\Omega [\\nabla \\psi(x)\\nabla \\varphi (x) \n + \n g''_{uu}(x, u(x))\\varphi (x)\\psi(x)]dx .\n$$\nWith some additional growth conditions on $g''_{uu}:$\n$$\n|g''_{uu}(x, u)| \\le a(1 + |u|^{4/(n-2)} ), \n\\ \\ \\ a>0,\\ \\forall u \\in \\mathbb R^N ,\n$$\n$f$ is twice differentiable in $H^1_0(\\Omega ,\\mathbb R^N )$.\n\n Then, suddenly, I got totally lost:\n\nAs an operator from $H^1_0(\\Omega ,\\mathbb R^N )$ into itself,\n\\begin{equation}\nf''(u) = id + (-\\Delta)^{-1} g''_{u}(\\cdot , u(\\cdot )) .\n\\end{equation}\nis self-adjoint, or equivalently, the operator $-\\Delta+g''_{uu}(x, u(x))\\cdot\\ $ defined on $L^2$\nis self-adjoint with domain $H^2 \\cap …",
+  "lean": "theorem main :\n    ∀ (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n      (f : E → ℝ) (u : E) (B : E →L[ℝ] StrongDual ℝ E),\n      (∀ x y, B x y = B y x) →\n      HasFDerivAt (fun x => fderiv ℝ f x) ((energyRiesz E).toContinuousLinearMap + B) u →\n      let A := ContinuousLinearMap.id ℝ E + (energyRiesz E).symm.toContinuousLinearMap.comp B\n      HasFDerivAt (energyGradient f) A u ∧ IsSelfAdjoint A ∧\n      (∀ x y, inner ℝ (A x) y = inner ℝ x y + B x y) ∧\n      (∀ (F : Type v) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]\n        (J : E →L[ℝ] F) (M : F →L[ℝ] F),\n        (∀ x y, B x y = inner ℝ (M (J x)) (J y)) →\n        A = ContinuousLinearMap.id ℝ E + J.adjoint.comp (M.comp J))",
+  "solution": {
+    "problem_id": "mo-326694",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208608",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T20:34:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T21:04:11Z"
+}
