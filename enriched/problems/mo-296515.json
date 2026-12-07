@@ -1,0 +1,37 @@
+{
+  "id": "mo-296515",
+  "title": "Reciprocity for multi-parameter Ehrhart polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296515",
+  "module": "OMAStatements.S_mo_296515",
+  "file": "statements/mo-296515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In McMullen's 1977 paper \"Valuations and Euler-type relations on certain classes of convex polytopes\" (https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/plms/s3-35.1.113), he shows that for $\\mathcal{Q}_1,\\ldots,\\mathcal{Q}_m$ lattice polytopes in $\\mathbb{R}^n$, the quantity\n$$L_{\\mathcal{Q}_1,\\ldots,\\mathcal{Q}_m}(k_1,\\ldots,k_m) := \\#((k_1\\mathcal{Q}_1+\\cdots+k_m\\mathcal{Q}_m)\\cap\\mathbb{Z}^n)$$\nis given by a polynomial in $k_1,\\ldots,k_m$ for $k_1,\\ldots,k_m\\in\\mathbb{Z}_{\\geq0}$. This is a \"multi-parameter\" Ehrhart polynomial. For a usual Ehrhart polynomial $L_{\\mathcal{P}}(k)$ of a lattice polytope $\\mathcal{P}$ in $\\mathbb{R}^n$, we can interpret $L_\\mathcal{P}(-k)$ for $k\\in\\mathbb{Z}_{\\geq0}$ via Ehrhart reciprocity: $L_\\mathcal{P}(-k)=(-1)^{\\mathrm{dim}(\\mathcal{P})}\\cdot \\# (\\,\\mathrm{int}(k\\mathcal{P})\\cap\\mathbb{Z}^n)$. \n\nQuestion: Is there any combinatorial interpretation of $L_{\\mathcal{Q}_1,\\ldots,\\mathcal{Q}_m}(k_1,\\ldots,k_m)$ for $k_1,\\ldots,k_m\\in\\mathbb{Z}$?\n\nIn that same paper McMullen does give a general \"reciprocity\" result for arbitrary polytope valuations as an alternating sum over faces, but here I am asking about a very specific valuation …",
+  "lean": "theorem main : ShellFormula ∧ ReflectedFormula ∧ MixedCounterexample",
+  "solution": {
+    "problem_id": "mo-296515",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214020",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:26.827054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:16Z"
+}

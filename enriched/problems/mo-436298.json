@@ -1,0 +1,36 @@
+{
+  "id": "mo-436298",
+  "title": "Monodromy action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436298",
+  "module": "OMAStatements.S_mo_436298",
+  "file": "statements/mo-436298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the following tower of (finite) ramified Galois covers\n$$S \\xrightarrow{p} \\mathbb{P}_1 \\xrightarrow{q} \\mathbb{P}_1,$$\nwhere $S$ is a Riemann surface. Denote by $R \\subset \\mathbb{P}_1$ the branch locus of $p$ and suppose that $q$ has no ramification points into $R$. Then the map\n$$p_{|S-p^{-1}(R)}:S-p^{-1}(R) \\rightarrow \\mathbb{P}_1-R$$\nis an unramified cover. If we fix a point $x \\in \\mathbb{P}_1-R$ we have a transitive monodromy action of $\\pi_1(\\mathbb{P}_1-R)$ on the fiber $p^{-1}(x)$.\n\nNow, denote by $r$ a point of $R$ and by $r'$ the point $q(r)$, and suppose that $q^{-1}(r') \\subset R$. We can consider the inclusion $i: \\mathbb{P}_1-R \\hookrightarrow \\mathbb{P}_1-q^{-1}(r')$ and the corresponding induced homomorphism $$i_*:\\pi_1(\\mathbb{P}_1-R) \\rightarrow \\pi_1(\\mathbb{P}_1 - q^{-1}(r')).$$\nIs it true that $\\ker{i_*}$ acts transitively (by monodromy) on the fiber $p^{-1}(x)$? If not, is there a counterexample of this?",
+  "lean": "theorem main :\n    ∃ (p q : Sphere → Sphere) (R B : Set Sphere) (r : Sphere) (x : ↥(Rᶜ)),\n      DoubleCover p R ∧ DoubleCover q B ∧ r ∈ R ∧\n      Disjoint R B ∧ Disjoint R (q ⁻¹' B) ∧\n      ∃ h : q ⁻¹' {q r} ⊆ R,\n        ∃ hp : IsCoveringMap (Rᶜ.restrictPreimage p),\n          ∃ u v : (Rᶜ.restrictPreimage p) ⁻¹' {x},\n            ¬ ∃ γ : FundamentalGroup ↥(Rᶜ) x,\n              FundamentalGroup.map (inclusionCompl h) x γ = 1 ∧\n                hp.monodromyPerm x γ u = v",
+  "solution": {
+    "problem_id": "mo-436298",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214009",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:26.867099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:15Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-487650",
+  "title": "Series of the form $\\sum_{a \\in A} c_a e^{iax}$ vanishing on an interval with $A$ \"sparse\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/487650",
+  "module": "OMAStatements.S_mo_487650",
+  "file": "statements/mo-487650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that for a discrete set of points $A \\subseteq \\mathbb R$, it holds that\n$$\n\\limsup_{r \\to \\infty} \\frac{|A \\cap [-r,r]|}{2r} = 0.\n$$\nFurther, let $(c_a)_{a \\in A}$ be a sequence in $\\ell^2(A)$. If the series\n$$\nS(x) = \\sum_{a \\in A} c_a e^{iax}\n$$\nsatisfies $S(x) = 0$ for all $x$ in some interval $I$, does it follow that $c_a=0$ for all $a$?",
+  "lean": "theorem main :\n    ∀ (A : Set ℝ) (_ : DiscreteTopology A)\n      (_ : Filter.limsup (centeredCountingRatio A) Filter.atTop = 0)\n      (c : A → ℂ) (_ : Memℓp c 2)\n      (_ : ∃ S : TemperedDistribution ℝ ℂ,\n        HasExponentialSum c S ∧ ∃ l u : ℝ, l < u ∧ VanishesOn S (Set.Ioo l u))\n      (a : A), c a = 0",
+  "solution": {
+    "problem_id": "mo-487650",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214053",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T04:19:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:07Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-306926",
+  "title": "Loopless algorithm for generating permutations (Steinhaus-Johnson-Trotter)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/306926",
+  "module": "OMAStatements.S_mo_306926",
+  "file": "statements/mo-306926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is a description of the well-known Steinhaus-Johnson-Trotter algorithm to generate all permutations of an $n$-element ground set using adjacent transpositions.\nIn fact, it is a loopless implementation, i.e., the time between two successively generated permutations is constant, independent of $n$.\n\nIn addition to the permutation array $a$, the algorithm uses four auxiliary arrays: the inverse permutation $a'$, the inversion table $c$, and two more arrays $o$ and $e$ as explained in the pseudocode above.\n\nMy question is: Is there a way to do this with fewer than four auxiliary arrays?\n\nI looked into a paper by Sedgewick entitled \"Permutation generation methods\", and there he also uses four auxiliary arrays, though with a slightly different meaning. I know that it can be done with fewer arrays if we don't insist on a loopless algorithm, so I really want to insist on the loopless property. And I don't want to cheat like compressing the $\\pm 1$s of the array $e$ in one of the other arrays, or concatenating two arrays. I am really interested in a genuinely simpler way of keeping track of the information needed.",
+  "lean": "theorem main :\n    (∀ (n : ℕ), 0 < n → ∀ k,\n      atStep arrayStep (encode (start n)) k =\n        (atStep referenceStep (countedStart n) k).map (fun s => encode s.state)) ∧\n    ∀ (n : ℕ) (w : Arrays n),\n      let c := (arrayRun w).cost\n      c.reads ≤ 6 ∧ c.writes ≤ 8 ∧ c.scalar ≤ 15 ∧ c.total ≤ 29",
+  "solution": {
+    "problem_id": "mo-306926",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214022",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:19:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:31Z"
+}

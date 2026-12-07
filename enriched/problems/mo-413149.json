@@ -1,0 +1,36 @@
+{
+  "id": "mo-413149",
+  "title": "Estimate of Wasserstein distance and flow of vector fields under particular assumptions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/413149",
+  "module": "OMAStatements.S_mo_413149",
+  "file": "statements/mo-413149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be a compactly supported absolutely continuous probability measure. Let $v,u$ be Lipschitz vector fields. For a vector field $w$ recall that $\\Phi_t^w$ denotes its flow.\n\nA classical estimate on the Wasserstein distance $W_1(\\Phi^{v+u}_t\\# \\mu, \\mu)$ is $$W_1(\\Phi^{v+u}_t\\# \\mu, \\mu)\\le t \\|v+u\\|_{C^0}.$$\n\nCan this estimate be improved if we additionally assume $\\Phi_t^{v}\\#\\mu = \\mu$ and $\\mathrm{supp}(u) \\subset \\omega$?\n\nFor example, can we show that the right hand-side can be made small (having fixed $t>0$) depending on $\\omega$ (for example, depending on $\\mathrm{meas}(\\omega)$ or $\\mathrm{diam}(\\omega)$)?",
+  "lean": "theorem main : ∀ (n : ℕ) (μ : Measure (Space n)) [IsProbabilityMeasure μ],\n    μ ≪ volume → IsCompact μ.support →\n    ∀ (Lv Lu B : ℝ≥0) (t : ℝ), 0 ≤ t →\n    let C := ENNReal.ofReal (t * Real.exp (((Lv + Lu : ℝ≥0) : ℝ) * t))\n    (∀ (v u : Space n → Space n), LipschitzWith Lv v → LipschitzWith Lu u →\n      ∀ (p q : ℝ → Space n → Space n), IsFlow p v → IsFlow q (v + u) →\n        (∀ s ∈ Icc 0 t, μ.map (p s) = μ) →\n        wassersteinOne (μ.map (q t)) μ ≤ C * (∫⁻ x, ENNReal.ofReal ‖u x‖ ∂μ) ∧\n        ∀ ω : Set (Space n), tsupport u ⊆ ω →\n          (∀ x ∈ μ.support, ‖u x‖ ≤ (B : ℝ)) →\n          wassersteinOne (μ.map (q t)) μ ≤ C * (B : ℝ≥0∞) * μ ω) ∧\n    (∀ ε : ℝ≥0∞, 0 < ε → ∃ δ : ℝ≥0∞, 0 < δ ∧\n      ∀ ω : Set (Space n), MeasurableSet ω → volume ω < δ → C * (B : ℝ≥0∞) * μ ω < ε)",
+  "solution": {
+    "problem_id": "mo-413149",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138115",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:15:16.132085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:24:46Z"
+}

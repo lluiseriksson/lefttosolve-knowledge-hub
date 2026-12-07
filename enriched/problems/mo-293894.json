@@ -1,0 +1,36 @@
+{
+  "id": "mo-293894",
+  "title": "About cartesian closed categories of models of a cartesian theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/293894",
+  "module": "OMAStatements.S_mo_293894",
+  "file": "statements/mo-293894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a small category, and $\\mathrm{Mod}(T)\\subset\\mathrm{Fun}(T,\\textbf{Set})$ the category of cartesian (finite-limit preserving) copresheaves on $T$. If $T$ is a commutative algebraic theory, then $\\mathrm{Mod}(T)$ is cartesian closed (see commutative algebraic theory in nLab). \n\nFirst question: Is the converse implication true? I mean: if $\\mathrm{Mod}(T)$ is cartesian closed, can we prove that $T$ commutative?\n\nFurthermore, if $T$ is the full subcategory of the simplicial category $\\Delta$ with objects $[0], [1], [2], [3]$ (where $[n]$ is the order $0<1<\\dotsm<n$) we have that $\\mathrm{Mod}(T)= \\textbf{Cat}$ is cartesian closed, in fact, such a $T$ is representable as a monoid in the cartesian-monoidal category $\\mathrm{Cat}^{\\mathrm{op}}\\downarrow ([0]\\times [0])$ (equivalently, objects are spans to $[0]$ and $[0]$ in $T$, the monoidal product is by pullbacks) and the image of a model $M$ is just a monoid in $\\textbf{Set}\\downarrow C_0\\times C_0$ (where $C_0=M([0])$), then a small category with $C_0$ as class object. Analogous argument for functors.\n\nSecond question: Does there exist a law to recognize from the diagram structure of $T$ if $\\mathrm{Mod}(T)$ is cartesian …",
+  "lean": "theorem main : ∀ (T : Type) [SmallCategory T] [HasFiniteProducts T] (x : T),\n    (∀ X : T, ∃ n : ℕ, Nonempty (X ≅ ∏ᶜ fun _ : Fin n => x)) →\n    (∃ _ : CartesianMonoidalCategory (Models T), Nonempty (MonoidalClosed (Models T))) →\n    IsCommutative T x",
+  "solution": {
+    "problem_id": "mo-293894",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214034",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T04:19:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:06Z"
+}

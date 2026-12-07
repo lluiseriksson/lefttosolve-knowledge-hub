@@ -1,0 +1,37 @@
+{
+  "id": "mo-486632",
+  "title": "Angle in a non-positively curved CAT(0) manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486632",
+  "module": "OMAStatements.S_mo_486632",
+  "file": "statements/mo-486632.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $M$ is a non-positively curved closed manifold, hence its universal cover $\\widetilde{M}$ is $CAT(0)$. Consider a point $p$ and a geodesic ray $\\gamma: [0,\\infty)\\rightarrow \\widetilde{M}$ which is parametrized by arc-length. Let's assume $\\gamma(0)$ is the nearest point from $p$ on $\\gamma$.\n\nConsider the function $A$ on $[0,\\infty)$ where $t$ goes to the angle $\\angle_p(g_0,g_t)$ where $g_0$ and $g_t$ are the geodesics from $p$ to $\\gamma(0)$ and $\\gamma(t)$ respectively.\n\nIs it true that the function $A$ is non-decreasing?\n\nFor Euclidean or Hyperbolic manifolds it is trivial.",
+  "lean": "theorem main :\n    onHyperboloid origin ∧\n    (∀ t : ℝ, onHyperboloid (ray t)) ∧\n    (∀ s t : ℝ, productDistance (ray s) (ray t) = |s - t|) ∧\n    0 < productDistance origin (ray 0) ∧\n    (∀ t : ℝ, 0 ≤ t → productDistance origin (ray 0) ≤ productDistance origin (ray t)) ∧\n    ∃ s t : ℝ, 0 < s ∧ s < t ∧ viewingAngle t < viewingAngle s",
+  "solution": {
+    "problem_id": "mo-486632",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214011",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:26.415231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:21Z"
+}

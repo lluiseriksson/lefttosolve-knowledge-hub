@@ -1,0 +1,36 @@
+{
+  "id": "mo-272631",
+  "title": "Zero Range Process: Construction of Feller process by the generator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272631",
+  "module": "OMAStatements.S_mo_272631",
+  "file": "statements/mo-272631.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Zero Range Process is the Feller process with generator\n\n$Af(\\eta)=\\sum_{x,y} p(y-x)f(\\eta(x)) (f(\\eta^{x,y}-f(\\eta))$\n\nwhere $\\eta\\in \\mathbb{N}_0^S$ denotes a configuration of particles at sites $S$, $p=(p(x,y)_{x,y})$ is doubly-stochastic translation invariant and $g$ some nondecreasing function. It describes the dynamics of moving particles for a given number of particles on a countable number of sites, where the jump rate depends only on the number of particles at a particular site (hence zero range). We assume first $S$ is finite. \n\nThe question arises what kind of conditions have to be imposed to guarantee existence of a Feller process with the given generator. I often see \n$g^*:=\\sup_k |g(k+1)-g(k)|<\\infty$, but I fail to see how this condition could be helpful in the case of finite site space $S$ (maybe necessary for the hydrodynamic limit?), as in that case I assume you would simply apply the state space $\\mathcal{S}_K:=\\{ \\eta: \\sum_x \\eta_x =K\\}$ for some $K$ and then end up with a bounded operator. A state space of the form $\\mathcal{S}_{fin}\\{ \\eta: \\sum_x \\eta_x <\\infty\\}$ just decomposes into irreducibility classes of the above form. \n\nTo clarify my inquiry: The …",
+  "lean": "theorem main : ∀ (S : Type) [Fintype S] [DecidableEq S] (p : S → S → ℝ) (g : ℕ → ℝ),\n    (∀ x y, 0 ≤ p x y) → (∀ x, ∑ y, p x y = 1) →\n    (∀ y, ∑ x, p x y = 1) → (∀ n, 0 ≤ g n) → g 0 = 0 →\n    ∃ P : (k : ℕ) → ℝ → Matrix (Config S k) (Config S k) ℝ,\n      ConservativeFeller P ∧\n      (∀ k η (f : Config S k → ℝ),\n        HasDerivAt (fun t => ∑ ξ, P k t η ξ * f ξ)\n          (zeroRange p g η f) 0) ∧\n      (∀ f : (k : ℕ) → Config S k → ℝ,\n        (∃ N : ℕ, ∀ k ≥ N, ∀ η, f k η = 0) →\n        ∀ ε > 0, ∃ δ > (0 : ℝ), ∀ t, 0 < t → t < δ → ∀ k η,\n          |t⁻¹ * (act P t f k η - f k η) - zeroRange p g η (f k)| < ε)",
+  "solution": {
+    "problem_id": "mo-272631",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214010",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:23.957013+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:37Z"
+}

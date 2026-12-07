@@ -1,0 +1,36 @@
+{
+  "id": "mo-140916",
+  "title": "$L_1$ and $L_\\infty$ Voronoi diagrams and tropical geometry: Connection?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/140916",
+  "module": "OMAStatements.S_mo_140916",
+  "file": "statements/mo-140916.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I just realized that there is a visual similarity between Voronoi diagrams in\nthe $L_1$ and $L_\\infty$ metrics (two images below)\n\nLeft: O'Rourke, \"Computing Relative Neighborhood graph in the $L_1$ and $L_\\infty$ metrics,\" Pattern Recognition, 1982.\n\nRight: \"What-If Emergency Response Through Higher Order Voronoi Diagrams,\"\nAnn Info Sys Security Info, 2010 (Springer link).\n\nand two-variable polynomial \"curves\" in tropical geometry (two images below):\n\nFrom Wikipedia.\n\nFrom TropicalGeom link\n\nBecause the $L_\\infty$ metric is based on the max coordinate differences, and\ntropical addition is the max of two numbers, and because there is an \nisometry between the $L_1$ and $L_\\infty$ metrics, it makes sense that there\nmight be a connection. I wonder if this is the case; and if so, has it been explored?",
+  "lean": "theorem main :\n (∀ (one : Bool) (x p : Point), dist one x p = max4 (forms one x p)) ∧\n (∀ (one : Bool) (p q x : Point),\n dist one x p = dist one x q ↔\n ∃ i j : Fin 4,\n (∀ k, forms one x p k ≤ forms one x p i) ∧\n (∀ k, forms one x q k ≤ forms one x q j) ∧\n forms one x p i = forms one x q j) ∧\n (∀ (one : Bool) (S : Finset Point) (p q : Point), p ∈ S → q ∈ S →\n ∀ x : Point, x ∈ cell one S p ∩ cell one S q ↔\n ∃ i j : Fin 4,\n (∀ k, forms one x p k ≤ forms one x p i) ∧\n (∀ k, forms one x q k ≤ forms one x q j) ∧\n forms one x p i = forms one x q j ∧\n ∀ r ∈ S, ∃ k : Fin 4, forms one x p i ≤ forms one x r k) ∧\n (∀ x p : Point, dist true x p = dist false (rotate x) (rotate p))",
+  "solution": {
+    "problem_id": "mo-140916",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213943",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:15:11.059831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:24:57Z"
+}

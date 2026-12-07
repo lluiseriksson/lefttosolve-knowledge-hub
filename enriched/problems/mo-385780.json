@@ -1,0 +1,36 @@
+{
+  "id": "mo-385780",
+  "title": "Do you know rings without involutions, auto-anti-isomorphics? In that case, what is the minimal example?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385780",
+  "module": "OMAStatements.S_mo_385780",
+  "file": "statements/mo-385780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Do you know rings without involutions, but auto-anti-isomorphic (isomorphic to their opposite)? In that case, what is the minimal example?\n\nIf a ring has an involution f, then f is an anti-automorphism; but there can be auto-anti-isomorphic ring without involutions.",
+  "lean": "theorem main :\n    ∃ (R : Type) (s : Ring R),\n      letI := s\n      Nonempty (R ≃+* Rᵐᵒᵖ) ∧\n        ¬ ∃ f : R ≃+* Rᵐᵒᵖ,\n          Function.Involutive (fun x : R => MulOpposite.unop (f x))",
+  "solution": {
+    "problem_id": "mo-385780",
+    "handle": "scott-cmd11",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162864",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:26.734907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:20Z"
+}

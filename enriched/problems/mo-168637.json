@@ -1,0 +1,36 @@
+{
+  "id": "mo-168637",
+  "title": "Mixing time for dimers on the square-octagon graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168637",
+  "module": "OMAStatements.S_mo_168637",
+  "file": "statements/mo-168637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the \"fortress graph\" of order $n$ (see Figure 9 of http://faculty.uml.edu/jpropp/tiling/www/mdblum/arctic.html). It's been known empirically for twenty years that if one turns the set of dimer covers (aka perfect matchings) of this graph into the state space of a Markov chain whose moves consist of rotating edges around a random face (assuming that the vertices around that face are matched with each other, and doing nothing otherwise), then the mixing time is exponential in $n$ - despite the fact that we have rapid mixing results for dimer covers of the square grid and the hexagonal grid (due to work of Luby, Randall, Sinclair, Wilson, and perhaps others I'm neglecting to mention; I'll include more names here if people remind me whom to acknowledge).\n\nAnd we even sort of \"know\" why the local differences in the structure of these graphs makes such a big difference for the mixing time. \n\nBut has anyone actually proved it?\n\nI'd be happiest with an answer for the fortress graphs, but nearly as happy for a rigorous proof of slow mixing for some other family of subgraphs of the square-octagon graph.",
+  "lean": "theorem main : ∀ n ≥ 2,\n    LatticeRealization n ∧\n    Function.Injective (@encode n) ∧\n    (∀ m, Matching.Perfect m ↔ ∃ s, encode (n := n) s = m) ∧\n    (∀ f m, Matching.Perfect m → Matching.Perfect (rotate f m) ∧\n      rotate f (rotate f m) = (m : Matching n)) ∧\n    ∀ t ≤ 2 ^ (n - 2), ∃ m : Matching n, m.Perfect ∧ oddProbability n t m < 1 / 4",
+  "solution": {
+    "problem_id": "mo-168637",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214000",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:22.952201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:24:52Z"
+}

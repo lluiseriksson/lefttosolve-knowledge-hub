@@ -1,0 +1,37 @@
+{
+  "id": "mo-271923",
+  "title": "Wolff's article: Note on counterexamples in strong unique continuation problems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271923",
+  "module": "OMAStatements.S_mo_271923",
+  "file": "statements/mo-271923.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271923.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Wolff's Note on counterexamples in strong unique continuation problems:\n\nhttp://www.ams.org/journals/proc/1992-114-02/S0002-9939-1992-1014648-2/S0002-9939-1992-1014648-2.pdf\n\nOn Page 3, he wrote \"Since $Z_n(\\frac {x}{|x|})$\" is a solution to a second order ODE, $\\nabla Z_n$ vanishes only at 0. I got completely lost in this sentence.\n\nThe background is as follows. $Z_n(n\\geq 2)$ is the homogeneous term of degree $n$ in the Taylor expansion of the function $\\frac {1}{|x-e|^{d-2}}$ (the fundamental solution) at $0$, where $d\\geq 3$ is the dimension and $e$ is an arbitrary unit vector in $\\mathbb R^d$.\n\nEdited: I deleted a proposition that I thought to be true. It turns out that was false.",
+  "lean": "theorem main : ∀ d : ℕ, 3 ≤ d → ∀ n : ℕ, 2 ≤ n → ∀ e : EuclideanSpace ℝ (Fin d), ‖e‖ = 1 →\n    ∀ x : EuclideanSpace ℝ (Fin d), x ≠ 0 → fderiv ℝ (Z d n e) x ≠ 0",
+  "solution": {
+    "problem_id": "mo-271923",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213946",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:23.931621+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:39Z"
+}

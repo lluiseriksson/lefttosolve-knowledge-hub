@@ -1,0 +1,56 @@
+{
+  "id": "mo-141190",
+  "title": "Topology of marked groups for different number of generators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/141190",
+  "module": "OMAStatements.S_mo_141190",
+  "file": "statements/mo-141190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A $k$-marked groups is a pair $(G,S)$ where $G$ is a group and $S$ is an ordered set of $k$ generators of $G$. Each such pair can be identified with a normal subgroup of the free group $F_k$ of rank $k$. Hence, the space of $k$-marked groups\n$\\mathcal{M}_k$ can be identified with the set of normal subgroups of $F_k$ which has a natural topology (inherited from the set of all subsets of $F_k$) making it compact and totally disconnected. \n\nMy question is, can $\\mathcal{M}_k$ be homeomorphic to $\\mathcal{M}_\\ell$ when $k\\neq \\ell$?",
+  "lean": "theorem main : ∃ k l : ℕ, k ≠ l ∧ Nonempty (MarkedGroups k ≃ₜ MarkedGroups l)",
+  "solution": {
+    "problem_id": "mo-141190",
+    "handle": "UlteriorAI",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194237#closed",
+    "points": 4,
+    "contributors": [
+      "UlteriorAI"
+    ],
+    "created_at": "2026-12-07T04:15:11.503607+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-141190.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∃ k : ℕ, 2 ≤ k ∧ ∃ (U : Set (MarkedGroups (k + 1))) (V : Set (MarkedGroups k)),\n    IsClopen U ∧ IsClopen V ∧ freePoint (k + 1) ∈ U ∧ Nonempty (U ≃ₜ V)"
+    },
+    {
+      "id": "mo-141190.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (k : ℕ), 2 ≤ k → ∀ (A B : Set (MarkedGroups k)),\n    IsClopen A → IsClopen B → freePoint k ∉ A → ∀ hB : freePoint k ∈ B,\n    ∃ (R : Set B) (V : ℕ → Set B),\n      IsOpen R ∧ (∀ n, IsOpen (V n)) ∧ (∀ n, Disjoint R (V n)) ∧\n      Pairwise (f"
+    }
+  ],
+  "enriched_utc": "2026-12-07T04:25:12Z"
+}

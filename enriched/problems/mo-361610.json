@@ -1,0 +1,36 @@
+{
+  "id": "mo-361610",
+  "title": "Characterization of all-orthogonal tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/361610",
+  "module": "OMAStatements.S_mo_361610",
+  "file": "statements/mo-361610.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper [1], it is proven in Theorem 2 that any $n$-tensor $\\mathcal{A}\\in\\mathbb{R}^{d_1\\times...\\times d_n}$ can be decomposed as \n\n$$ \n\\mathcal{A}=\\mathcal{S} \\times_1 U_1 ...\\times_n U_n \n$$\nwhere $\\times_n$ is the mode-$n$ product defined as $\\mathcal{T}\\times M=\\sum_{i_k}\\mathcal{T}_{i_1...i_k...i_n}M_{i_kj}$ and $U_n$ are appropriately shaped matrices. More interesting is the condition imposed on $\\mathcal{S}$ by the theorem to ensure uniqueness of the decomposition, which the authors label all-orthogonality and which prescribes that\n\n$$\n\\sum_{i_1,...,i_{k-1},\\\\i_{k+1},...,i_n}\\mathcal{S}_{i_1,...,i_k,...,i_n}\\mathcal{S}^{i_1,...,j_k,...,i_n}=\\delta_{i_k}^{j_k}a_{k, i_k} \\quad \\forall k\n$$ \nWhere $\\delta$ is the kronecker delta and $a_k$ is a set of weights particular to each $k$, so that the right-hand side is a diagonal matrix. \nMy question is a bit broad, as I am looking for any possible characterization of the family of all-orthogonal tensors. I would largely be happy with results for $3$-tensors, especially if it's easier to say something concrete. A parameterization or further decomposition into simpler matrix/tensor components would be the ideal, but I'd also …",
+  "lean": "theorem main :\n    ∀ {I J K : Type*} [Fintype I] [Fintype J] [Fintype K] (T : Tensor I J K),\n    (AllOrthogonal T ↔\n      ∃ (U : Tensor I J K) (w : I → ℝ),\n        SliceFrame U ∧ WeightCone U w ∧ fromFrame U w = T) ∧\n    (∀ (U : Tensor I J K) (w : I → ℝ),\n      SliceFrame U → WeightCone U w → fromFrame U w = T →\n      ∀ i, w i = firstGram T i i)",
+  "solution": {
+    "problem_id": "mo-361610",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214007",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:28.09705+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:24:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-496501",
+  "title": "Countable-state shift spaces with greater measure-theoretic entropy than topological entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496501",
+  "module": "OMAStatements.S_mo_496501",
+  "file": "statements/mo-496501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For finite-state shift spaces $(X,\\sigma)$, we have the variational principle:\n$$\nh_\\text{top}(X)=\\sup\\{h_\\mu(\\sigma):\\mu\\text{ is a $\\sigma$-invariant ergodic probability measure}\\}.\n$$\nFrom what I know, this does not always hold for countable-state shift spaces, since there could be no such measure as $\\mu$. But I'm curious if the $\\geq$ direction is known to fail in any cases; i.e., if, denoting by $h_G(X)$ the Gurevich entropy of $X$, we ever have a $\\sigma$-invariant ergodic probability measure $\\nu$ such that $h_G(X)<h_\\nu(\\sigma)$. If not, is there a proof that the $\\geq$ direction always holds?\n\nEdit: Let me describe a tempting proof approach which works in the finite-state setting but which, I think, breaks down in the countable-state setting. I was first made aware of this approach by this question.\n\nGiven a one-sided finite-state shift space $(X,\\sigma)$, we can define the ($m$-block) SFTs\n$$\nX^m:=\\{\\omega_0\\omega_1\\cdots:\\omega_i\\in\\mathcal L_m(X)\\text{ for all }i\\}.\n$$\nWe see that $|\\mathcal L_{mn}(X^m)|\\leq C_n|\\mathcal L_m(X)|^n$ for some $C_n>0$, which gives the following calculation:\n\\begin{equation*}\n\\begin{split}\nh_\\text{top}(X^m) &= \\lim_{n\\to\\infty}\\frac …",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-496501",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214012",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:26.869979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:24:54Z"
+}

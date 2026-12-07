@@ -1,0 +1,37 @@
+{
+  "id": "mo-368145",
+  "title": "Are a map with constant singular values and its inverse always conjugate through isometries?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368145",
+  "module": "OMAStatements.S_mo_368145",
+  "file": "statements/mo-368145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U \\subseteq \\mathbb R^2$ be open, connected and bounded, and let $0<\\sigma_1<\\sigma_2$ satisfy $\\sigma_1 \\sigma_2=1$.\n\nSuppose that $f:U \\to U$ is a diffeomorphism whose singular values (of $df$) are constant $\\sigma_1,\\sigma_2$.\n\nQuestion: Do there exist smooth isometries $\n\\phi_1, \\phi_2:U \\to U$ such that $\\phi_1 \\circ f \\circ \\phi_2=f^{-1}$? ($\\phi_i $ must be affine; I want them to map $U$ into $U$.)\n\nNote that $df^{-1}=(df)^{-1}$ has singular values $\\sigma_1,\\sigma_2$ the same as $df$.\n\nHere are two examples for this phenomena:\n\n1. Affine maps on ellipses:\n\nLet $0<a<b$, $ab=1$, and let\n$$\nU=U_{a,b}=\\biggl\\{(x,y) \\,\\biggm | \\, \\frac{x^2}{a^2} + \\frac{y^2}{b^2} < 1 \\biggr\\}.\n$$\n\nTake $f(x,y)=A\\pmatrix{x\\\\y}$, where $$\\begin{align*} & A=A(\\theta)= \\begin{pmatrix} a& 0 \\\\ 0 & b \\end{pmatrix} \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos \\theta \\end{pmatrix}\\begin{pmatrix} 1/a& 0 \\\\ 0 & 1/b \\end{pmatrix}=\n\\begin{pmatrix} \\cos\\theta & -\\frac ab \\sin\\theta \\\\ \\frac ba \\sin\\theta & \\cos \\theta \\end{pmatrix}\n\\end{align*}.$$\n\nThen $A(\\theta)^{-1}=A(-\\theta)=JA(\\theta) J$, where $J=\\begin{pmatrix} 1& 0 \\\\ 0 & -1 \\end{pmatrix}$ is the reflection around the $y$ …",
+  "lean": "theorem main :\n    ¬ (∀ (U : Set (EuclideanSpace ℝ (Fin 2))) (σ₁ σ₂ : ℝ)\n        (f g : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)),\n      IsOpen U → IsConnected U → Bornology.IsBounded U →\n      0 < σ₁ → σ₁ < σ₂ → σ₁ * σ₂ = 1 →\n      MapsTo f U U → MapsTo g U U →\n      (∀ x ∈ U, g (f x) = x) → (∀ x ∈ U, f (g x) = x) →\n      ContDiffOn ℝ ∞ f U → ContDiffOn ℝ ∞ g U →\n      (∀ x ∈ U,\n        let A : Matrix (Fin 2) (Fin 2) ℝ := fun i j =>\n          fderiv ℝ f x (EuclideanSpace.single j (1 : ℝ)) i\n        (A.transpose * A).charpoly =\n          (Polynomial.X - Polynomial.C (σ₁ ^ 2)) *\n          (Polynomial.X - Polynomial.C (σ₂ ^ 2))) →\n      ∃ φ₁ φ₂ : AffineIsometry ℝ (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 2)),\n        MapsTo φ₁ U U ∧ MapsTo φ₂ U U ∧\n          ∀ x ∈ U, φ₁ (f (φ₂ x)) = g x)",
+  "solution": {
+    "problem_id": "mo-368145",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214013",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:24.018175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:24:56Z"
+}

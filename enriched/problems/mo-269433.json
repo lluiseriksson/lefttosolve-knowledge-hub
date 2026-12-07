@@ -1,0 +1,37 @@
+{
+  "id": "mo-269433",
+  "title": "Elliptic operator applied to the distance function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269433",
+  "module": "OMAStatements.S_mo_269433",
+  "file": "statements/mo-269433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ and open subset of $\\mathbb{R}^n$. Let us consider the following operator:\n$$\n\\Delta_A (u)\\, \\, \\colon= \\text{div}(A \\nabla u ), \\qquad u \\in C^{\\infty}(\\Omega)\n$$\nwhere $A(x)$ is a matrix with smooth coefficients and uniformly elliptic on $\\mathbb{R}^n$, i.e. $A$ is symmetric and there are positive constants $\\lambda$ and $\\Lambda$ such that for all $x \\in \\mathbb{R}^n$ and for all vectors $v, w \\in \\mathbb{R}^n$:\n$$\n\\langle v, A(x) w\\rangle \\le \\Lambda |v||w| \n$$\n$$\n\\langle v, A(x) v\\rangle \\ge \\lambda |v|^2 \n$$\n\nConsider the distance function from the origin $\\rho(x) := dist(x, 0)$. \n\nIs it possible to have an estimate of the kind:\n\n$$\n\\Delta_A(\\rho) \\le \\frac{K_1}{\\rho} + K_2 \\qquad \\text{on } \\Omega = \\mathbb{R}^n \\setminus\\{0\\}\n$$\nwhere $K_1, K_2$ are constants possibly depending on $n$ and on $\\lambda$ and $\\Lambda$?",
+  "lean": "theorem main : ∀ (n : ℕ) (lam Lam : ℝ), 1 ≤ n → 0 < lam → 0 < Lam →\n    ∃ K₁ K₂ : ℝ, ∀ A : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x => A x i j)) →\n      (∀ x, (A x).IsSymm) →\n      (∀ x (v w : EuclideanSpace ℝ (Fin n)),\n        ∑ i, ∑ j, v i * A x i j * w j ≤ Lam * ‖v‖ * ‖w‖) →\n      (∀ x (v : EuclideanSpace ℝ (Fin n)),\n        lam * ‖v‖ ^ 2 ≤ ∑ i, ∑ j, v i * A x i j * v j) →\n      ∀ x : EuclideanSpace ℝ (Fin n), x ≠ 0 → divAGradDist n A x ≤ K₁ / ‖x‖ + K₂",
+  "solution": {
+    "problem_id": "mo-269433",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214063",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:19:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:24:44Z"
+}

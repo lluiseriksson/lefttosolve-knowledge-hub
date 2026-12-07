@@ -1,0 +1,36 @@
+{
+  "id": "mo-121173",
+  "title": "Perturbation of Morse functions at critical points leaving stable manifolds invariant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/121173",
+  "module": "OMAStatements.S_mo_121173",
+  "file": "statements/mo-121173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a given Morse-Smale function $f$ on $\\mathbb R^n$ with finite many critical points and sufficient growth at $\\infty$ like $\\langle x, f(x)\\rangle \\geq |x|$ (cp. MO120858).\n\nIs there a way to find a perturbation $\\tilde f$ of $f$ such that:\n\n• the eigenvalues of the Hessian are controlled in a quantitative way without changing the index\n\n• and the stable manifolds of $\\tilde f$ and $f$ are the same?\n\nOne naive way is to use the local stable manifold theorem to linearize the coordinates of the Morse function $f$ around a critical point $p$ and then do a quadratic perturbation. But this is only sufficient, if there are no other stable manifolds in the neighborhood of the critical point $p$, i.e. only if $W^u_{\\mathrm{loc}}(p)\\cap W^s(q) =\\emptyset$ for all $q\\in\\mathrm{Crit(f)}$. \n\nOn the other hand the Morse-Smale property ensures that $W^u(p)\\cap W^s(q)$ is again a manifold and one can use the fact in the construction. From this point of view such a construction looks possible but technical involved. Is there a more simple approach?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (f : E n → ℝ), ContDiff ℝ ∞ f →\n      (criticalPoints f).Finite →\n      (∀ p ∈ criticalPoints f, ¬ (hessian f p).HasEigenvalue 0) →\n      ∀ B : ℝ, 0 < B →\n      ∃ (g : E n → ℝ) (c : ℝ), 1 ≤ c ∧ ContDiff ℝ ∞ g ∧\n        criticalPoints g = criticalPoints f ∧\n        (∀ p, stableSet g p = stableSet f p) ∧\n        (∀ p, morseIndex g p = morseIndex f p) ∧\n        (∀ p eigenvalue, (hessian g p).eigenspace (c * eigenvalue) = (hessian f p).eigenspace eigenvalue) ∧\n        (∀ p ∈ criticalPoints g, ∀ eigenvalue, (hessian g p).HasEigenvalue eigenvalue → B ≤ |eigenvalue|) ∧\n        (∀ x a, 0 ≤ a → a ≤ inner ℝ x (gradient f x) → a ≤ inner ℝ x (gradient g x))",
+  "solution": {
+    "problem_id": "mo-121173",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214005",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:24.414011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:23Z"
+}

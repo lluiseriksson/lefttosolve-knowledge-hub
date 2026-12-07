@@ -1,0 +1,36 @@
+{
+  "id": "mo-182129",
+  "title": "Can one detect smoothness of $k$-forms with $k$-dimensional manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/182129",
+  "module": "OMAStatements.S_mo_182129",
+  "file": "statements/mo-182129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix an integer $k\\ge 1$. Let $X$ be a smooth manifold. It is well-known, that a real valued function on $X$ is smooth if its restriction along all smooth maps $M\\to X$ for manifolds of dimension $\\le k$ is smooth. A similar assertion seems to be true for $p$-forms on $X$ as long as $p<k$. My question concerns the case $p=k$. \n\nIs it true that\na $k$-form on $X$ is smooth if its restrictions along all smooth maps from manifolds of dimension $\\le k$ are smooth.\n\nThe real question behind this is to understand the sheaf\n$i_*i^{*} \\Omega$ on the category of smooth manifolds, where $i$ is the inclusion of the full subcategory of manifolds of dimension $\\le k$ and $\\Omega$ denotes the de Rham complex.",
+  "lean": "theorem main :\n    ∀ (n k : ℕ), 1 ≤ k →\n      ∀ (V : Set (Coord n)), IsOpen V →\n        ∀ (ω : Coord n → Form n k),\n          (∀ (m : ℕ), m ≤ k →\n            ∀ (U : Set (Coord m)), IsOpen U →\n              ∀ (f : Coord m → Coord n), ContDiffOn ℝ ⊤ f U → Set.MapsTo f U V →\n                ContDiffOn ℝ ⊤\n                  (fun p => (ω (f p)).compContinuousLinearMap (fderivWithin ℝ f U p)) U) →\n          ContDiffOn ℝ ⊤ ω V",
+  "solution": {
+    "problem_id": "mo-182129",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214001",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:10:23.117367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:25:41Z"
+}
