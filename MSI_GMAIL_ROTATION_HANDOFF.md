@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-07T12:49Z`  
+**Updated (UTC):** `2026-12-07T15:36Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -109,6 +109,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **48 theorems** (43 public + 5 private), `0 sorry`, `0 Classical.choice`, `0 grind` (Pl\"ucker syzygy `det2_plucker`, positive $x$-gap identities `gap_monotone_id1`/`2`, geometric signotope bridge `geom_realization_satisfies_packet4`, 8/4/4 quadruple dichotomy, Cup-Cap recurrence `esBound_recurrence` & strict separation `esBound_strict_gap_ge4`, exhaustive 1,024-hypergraph $N=5,k=4$ UNSAT `signotope_n5_no_convex4_free_unsat`, zero-axiom kernel witnesses `geom_n4_exact_witness`, `geom_n8_exact_witness`, `geom_n16_exact_witness`).
     - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_erdos107.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (OEIS `A006245` signotope census $N=3..7$, pure-integer zero-RAT DRAT proofs for $f_{\mathrm{sig}}(4)=5$ [`24` RUP] & $f_{\mathrm{sig}}(5)=9$ [`2,713` RUP], exact $2^{n-2}$-point $\mathbb{Z}^2$ parabolic-cascade tower up to $N=32$ cross-validated via $O(N^3)$ Cup-Cap DP, Harborth empty vs general convex polygons, and $SL_2(\mathbb{Z})$ shear checks).
     - Tests: **60/60** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`, `0 Warnings`).
+22. **`https://github.com/lluiseriksson/erdos-634-congruent-triangle-cuts`** (`erdos-634`)
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): constructive `Init`-only module (`Erdos634Dissections.lean`), `0 sorry`, `0 Classical.choice`, `0 grind` (sum-of-two-squares descent $p\equiv 3\pmod 4$ `anisotropic_7_two_sq_descent`, Eisenstein norm $u^2+uv+v^2$ anisotropy $p\equiv 2\pmod 3$, sawtooth bounds & involution `psi_abs_lt`/`psi_neg_unit`, triangle-sum dichotomy `psi_triangle_sum_pm`, Raabe doubling identity `raabe_doubling_id`, `smooth5_le_200_exact_match`, `degen_25_all_kernel_verified`, and full-rank certs for $\{7,11,14,15,19,21,22,23,25\}$).
+    - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_erdos634.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean ($178{,}522$ coprime scalene non-right triples $3\le n\le 200$: $178{,}497$ full rank, $0$ odd degeneracies across $101{,}716$ triples, $0$ degeneracies for $61\le n\le 200$ or $\ell\ge 7\mid n$, exact $25$ degeneracies confined to $\{8,10,12,18,24,30,60\}$ with $7$ null vectors; $2{,}317{,}600$ sawtooth sum checks $\in\{\pm n\}$; coordinate-exact $\mathbb{Z}^2$ & $\mathbb{Q}(\sqrt{3})^2$ dissections; prime dichotomy $p\le 47$).
+    - Tests: **70/70** `pytest` checks on OVH; **3** 300-DPI inspected figures; **4-page** `pdflatex` PDF (`0 Overfull \hbox`, `0 Warnings`).
 
 ---
 
