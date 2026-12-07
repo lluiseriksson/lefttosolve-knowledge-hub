@@ -1,0 +1,36 @@
+{
+  "id": "mo-134578",
+  "title": "Group cohomology in dimension $-1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134578",
+  "module": "OMAStatements.S_mo_134578",
+  "file": "statements/mo-134578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This may seem like a pie-in-the-sky speculation question, but I have good reasons for asking this.\n\n Is there any sense in which $H^{-1}(G;M)$ is defined for a group $G$ and a $G$-module $M$? \n\nThe reason I suspect this may make sense comes from some of my work with Kassabov and Vogtmann, where we consider cohomology spaces $H^{2n-3}(\\mathrm{Out}(F_n);S(V^{\\otimes n}))$. Here $V=H_1(\\Sigma_{g,1};\\mathbb Q)$ is the first homology of a surface of genus $g$ with one boundary component, $S(V^{\\otimes n})$ is the symmetric algebra on $V^{\\otimes n}$ and $\\mathrm{Out}(F_n)$ acts on $S(V^{\\otimes n})\\cong S(V\\otimes \\mathbb Q^n)$ via the $\\mathrm{GL}_n(\\mathbb Z)$-action on $\\mathbb Q^n$. (Taking the base field to be $\\mathbb Q$.)\n\nThe reason we were interested in these spaces is that we could embed the abelianization of the Lie algebra $\\mathfrak h^+_V$ which is the target of the Johnson homomorphism on $\\mathrm{Mod}(g,1)$ into the direct sum of these cohomology groups. Well, almost. We had a separate discussion for the $n=1$ case, where you would be looking at $H^{-1}(\\mathrm{Out}(F_1);S(V))=H^{-1}(\\mathbb Z_2;S(V))$. Here $\\mathbb Z_2$ acts on the symmetric algebra $S(V)$ by …",
+  "lean": "theorem main : ∀ (k : Type) [CommRing k] (G : Type) [Fintype G] [Group G]\n    (M : Type) [AddCommGroup M] [Module k M] (ρ : Representation k G M),\n    let R : Submodule k M :=\n      Submodule.span k {x : M | ∃ g : G, ∃ m : M, x = ρ g m - m}\n    ∃ N : M →ₗ[k] M, ∃ D : (M ⧸ R) →ₗ[k] ρ.invariants,\n      (∀ m, N m = ∑ g : G, ρ g m) ∧\n      R ≤ N.ker ∧\n      (∀ m, (D (R.mkQ m) : M) = N m) ∧\n      Nonempty ((N.ker ⧸ R.comap N.ker.subtype) ≃ₗ[k] D.ker)",
+  "solution": {
+    "problem_id": "mo-134578",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205530",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:15:25Z"
+}

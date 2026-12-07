@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.12740",
+  "title": "Minimax Rates for Estimating Powered Sliced Wasserstein Functionals",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.12740",
+  "module": "OMAStatements.S_arxiv_2610_12740",
+  "file": "statements/arxiv-2610.12740.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.12740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The exact minimax rate in this critical case remains open.\n\nWe study the two-sample estimation of the powered Sliced Wasserstein functional under projected $r$-th moment assumptions. Let $N=n\\wedge m$, where $n$ and $m$ are two sample sizes. We establish the minimax rates in the noncritical regimes. When $p<r<2p$, the minimax risk is of order $N^{-(r-p)/r}$, while for $r>2p$ it is of order $N^{-1/2}$. In both cases, the natural plug-in estimator is minimax rate-optimal. At the endpoint $r=p$, the minimax risk is bounded away from zero, so uniformly consistent estimation is impossible. At the critical order $r=2p$, we obtain the exact worst-case rate of the plug-in estimator and a lower bound for the minimax risk, leaving a logarithmic gap between the lower and upper bounds. The exact minimax rate in this critical case remains open.",
+  "lean": "theorem main :\n    ∀ p : ℝ, 1 ≤ p → ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N₀ : ℕ,\n      ∀ d n m : ℕ, 0 < d → 3 ≤ min n m → N₀ ≤ min n m → ∀ b : ℝ, 0 < b →\n        ENNReal.ofReal (c * b * rate (min n m)) ≤ minimaxRisk d n m p b ∧\n        minimaxRisk d n m p b ≤ ENNReal.ofReal (C * b * rate (min n m))",
+  "solution": {
+    "problem_id": "arxiv-2610.12740",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99791",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T01:23:15.688103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:15:27Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-455514",
+  "title": "How to bulge out the curved edges of the stereographic tesseract?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/455514",
+  "module": "OMAStatements.S_mo_455514",
+  "file": "statements/mo-455514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "You probably already saw such a representation of the tesseract:\n\nI did something similar on my blog for the truncated tesseract:\n\nThe vertices in 3D are the stereographic projections of the original 4D vertices. This point is clear. However I don't know how the varying radius of the bent tubular edges should be chosen. To get a bent 3D edge, I project the corresponding 4D edge on the 3-sphere and then I stereographically project the bent 4D edge. But how to choose the radii? The way I use on my blog consists in arbitrarily taking a radius \"proportional\" to the norm of the 3D point (e.g. I take $\\log\\bigl((1 + \\lVert M \\rVert)/4\\bigr)/4$, because I empirically found this choice yields a pretty result). Is there a mathematical consideration that would justify to have a radius \"proportional\" to the norm of 3D point? What is the meaning of the value of the radius?\n\nSchleimer and Segerman, the authors of the paper Sculptures in $S^3$ (see Figure 3) have a different approach and I don't understand it:\n\nA better solution is to use tubular neighbourhoods in the intermediate $S^3$ geometry. For this we must parameterise the image of such a tube under stereographic projection. Here the …",
+  "lean": "theorem main : ∀ (x : V) (w r : ℝ), ‖x‖^2 + w^2 = 1 → 0 < r → r < π → w < cos r →\n  {y : V | cos r ≤ (inner ℝ x (invX y)) + w * invW y} =\n    Metric.closedBall ((1 / (cos r-w)) • x) (sin r / (cos r-w)) ∧\n  sin r / (cos r-w) = sin r * (1 + ‖proj x w‖^2) /\n    (2 - (1-cos r)*(1 + ‖proj x w‖^2))",
+  "solution": {
+    "problem_id": "mo-455514",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-455514.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:19:34.7279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:15:35Z"
+}

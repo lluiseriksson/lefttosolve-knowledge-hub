@@ -1,0 +1,37 @@
+{
+  "id": "mo-137513",
+  "title": "Is there a Fourier transform for principal r-discrete groupoids?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/137513",
+  "module": "OMAStatements.S_mo_137513",
+  "file": "statements/mo-137513.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137513.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been looking for an analog of the Fourier transform for groupoids coming from tilings (which are generally principal and r-discrete), however all the generalizations I have found assume that the groupoid: \n\n• is compact (http://arxiv.org/pdf/math/0308260.pdf). \n\n• is a group bundle (http://www.ams.org/journals/tran/1996-348-09/S0002-9947-96-01610-8/S0002-9947-96-01610-8.pdf) pg 3632\n\n• is decomposable (http://cdn.intechopen.com/pdfs/15159/InTech-Fourier_transform_on_group_like_structures_and_applications.pdf) section 7.\n\nAre there any versions of the Fourier transform for a principal r-discrete groupoid?",
+  "lean": "theorem main :\n    ∀ {X : Type} (R : Setoid X) [TopologicalSpace (Arrow R)],\n      (∀ a : Arrow R, ∃ U : Set (Arrow R), IsOpen U ∧ a ∈ U ∧\n        InjOn (fun b => b.val.1) U ∧ InjOn (fun b => b.val.2) U) →\n      (∀ f : Arrow R → ℂ, Continuous f → HasCompactSupport f →\n        (∃! A, Represents f A) ∧\n        (∃! B, Represents (involution f) B) ∧\n        (∃ C : ℝ, 0 ≤ C ∧ ∀ A : Module.End ℂ (X →₀ ℂ), Represents f A →\n          ∀ v, energy (A v) ≤ C ^ 2 * energy v)) ∧\n      (∀ f g : Arrow R → ℂ, ∀ A B : Module.End ℂ (X →₀ ℂ),\n        Represents f A → Represents g B → Represents (convolution f g) (A.comp B)) ∧\n      (∀ f : Arrow R → ℂ, ∀ A B : Module.End ℂ (X →₀ ℂ),\n        Represents f A → Represents (involution f) B →\n        ∀ v w, pairing v (A w) = pairing (B v) w) ∧\n      (∀ f g : Arrow R → ℂ, ∀ A : Module.End ℂ (X →₀ ℂ),\n        Represents f A → Represents g A → f = g)",
+  "solution": {
+    "problem_id": "mo-137513",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213148",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:23.530311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:15:23Z"
+}

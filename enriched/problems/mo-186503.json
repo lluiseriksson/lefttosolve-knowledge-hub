@@ -1,0 +1,36 @@
+{
+  "id": "mo-186503",
+  "title": "Copositivity under tensor products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186503",
+  "module": "OMAStatements.S_mo_186503",
+  "file": "statements/mo-186503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any symmetric real matrix $A$ such that $A^{\\otimes n}$ is copositive for all positive integers $n$, but such that A is neither positive semidefinite nor has just non-negative entries?\n\nComments:\n\n1) $A$ matrix \"$A$\" is copositive if, for any vector $x$ with non-negative entries, $x^T·A·x\\geq0$.\n\n2) For matrices of dimension $2$, the solution to this question is \"no\". This can be seen by taking Hadamard products of $A$ with itself and the matrix $A$' that results when we permute $A$'s rows and columns [i.e., $A'(2,2)=A(1,1), A'(1,1)=A(2,2), A'(1,2)=A'(2,1)=A(1,2)]$.\n\n3) The sets of positive semidefinite matrices and matrices with non-negative entries are both closed under tensors and copositive. They are \"maximal\" in the sense that, for any matrix $B$ that is not positive semidefinite (non-negative), there exists a positive semidefinite (non-negative) matrix $A$ such that $A\\otimes B$ is not copositive.\n\n4) I encountered this problem while I was working on quantum decoherence functionals. The original question was how to find a matrix (or decoherence functional) $A$ that is not positive semidefinite and such that $x^T·A^{\\otimes n}·x\\geq0$ for all vectors $x\\in\\{0,1\\}^m$. …",
+  "lean": "theorem main :\n    ¬ (∃ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℝ),\n      A.IsSymm ∧\n      (∀ n : ℕ, 0 < n → ∀ x : (Fin n → Fin d) → ℝ,\n        (∀ u, 0 ≤ x u) →\n          0 ≤ ∑ u : Fin n → Fin d, ∑ v : Fin n → Fin d,\n            x u * (∏ k : Fin n, A (u k) (v k)) * x v) ∧\n      (¬ A.PosSemidef) ∧ (¬ ∀ i j, 0 ≤ A i j))",
+  "solution": {
+    "problem_id": "mo-186503",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207429",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:24.861396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:15:17Z"
+}

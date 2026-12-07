@@ -1,0 +1,36 @@
+{
+  "id": "mo-40325",
+  "title": "a question about centralizers in semi-simple groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/40325",
+  "module": "OMAStatements.S_mo_40325",
+  "file": "statements/mo-40325.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-40325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question concerning centralizers in real reductive groups. I'd like to know if the following property is available in any references.\n\nLet $L\\subset H\\subset G$ be an inclusion chain of connected semi-simple algebraic groups defined over the real numbers $\\mathbb{R}$. Assume that the centralizers $Z(L,H)$ and $Z(H,G)$ are both compact, can one show that $Z(L,G)$ is also compact? Here one may add the condition that $L$, $H$ are bth stable under a Cartan involution $\\theta$ of $G$.\n\nOr more algebraically, if the groups above are defined over a perfect field $k$ (say of characteristic zero), and that $Z(L,H)$ and $Z(H,G)$ are both $k$-anisotropic, in the sense that they do not contain split $k$-torus of dimension $>0$, then can one show that $Z(L,G)$ is also $k$-anisotropic?\n\nAny examples and counter-examples are also welcome.\n\nMany thanks",
+  "lean": "theorem main : IsCompact (Z L H) → IsCompact (Z H G) → IsCompact (Z L G)",
+  "solution": {
+    "problem_id": "mo-40325",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-40325.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:41:38.80733+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:15:12Z"
+}

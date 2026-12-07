@@ -1,0 +1,36 @@
+{
+  "id": "mo-488863",
+  "title": "When are Hamiltonian symplectomorphisms in the derived subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488863",
+  "module": "OMAStatements.S_mo_488863",
+  "file": "statements/mo-488863.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488863.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a symplectic manifold $(M,\\omega)$, it is known that the Lie bracket $[X,Y]$ of two symplectic vector fields $X,Y$ is a Hamiltonian vector field $Z_f$ with Hamiltonian function $f = \\omega(X,Y)$ (we use the convention $\\iota_{Z_f}\\omega = -\\mathrm df$). Conversely, suppose there is a symplectic vector field $X$ generating a free and proper $\\mathbb R$-action. Then, for any function $f$, we could always solve $L_Xg = f$ for some function $g$ and the associated Hamiltonian vector fields $Z_f$ and $Z_g$ would satisfy $Z_f = [X,Z_g]$. In such a case, the Lie subalgebra of Hamiltonian vector fields within the Lie algebra of symplectic vector fields would be precisely the derived Lie subalgebra.\n\nMy question now concerns actions of some Lie group $G$, possibly $\\operatorname{Symp}(M,\\omega)$ itself, on the symplectic manifold, which is to say a group homomorphism $\\rho\\colon G\\longrightarrow \\operatorname{Symp}(M,\\omega)$ with corresponding Lie algebra homomorphism $\\rho_*\\colon \\mathfrak g\\longrightarrow \\mathfrak{symp}(M,\\omega)$. The first part of the above argument always holds, so $[\\mathfrak g, \\mathfrak g]$ is always contained in the preimage of the Hamiltonian Lie …",
+  "lean": "theorem main : ∀ (D : V →ₗ[ℝ] A →ₗ[ℝ] A) (w : V →ₗ[ℝ] V →ₗ[ℝ] A) (r : G →ₗ⁅ℝ⁆ V),\n    (∀ x y, w x y = - w y x) → (∀ x, (∀ y, w x y = 0) → x = 0) →\n    (∀ x y z, D x (w y z) - D y (w x z) + D z (w x y) - w ⁅x,y⁆ z + w ⁅x,z⁆ y - w ⁅y,z⁆ x = 0) →\n    (∀ a y z, D (r a) (w y z) = w ⁅r a,y⁆ z + w y ⁅r a,z⁆) →\n    ∀ {ι : Type*} (b : ι → G) (B : Module.Basis ι ℝ (G ⧸ derived G)), (∀ i, B i = (derived G).mkQ (b i)) →\n    ((∀ x, x ∈ derived G ↔ ∃ f : A, ∀ z, w (r x) z = -D z f) ↔ LinearIndependent ℝ (fun i => classes D w r (b i)))",
+  "solution": {
+    "problem_id": "mo-488863",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-488863.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:20:19.167431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:15:31Z"
+}
