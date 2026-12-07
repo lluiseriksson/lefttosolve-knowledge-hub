@@ -1,0 +1,36 @@
+{
+  "id": "mo-461291",
+  "title": "Existence of solutions to n-dimensional integral equation with solutions into [0,1]",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461291",
+  "module": "OMAStatements.S_mo_461291",
+  "file": "statements/mo-461291.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461291.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a research problem I am working on where a step involves proving the existence of solutions to a certain kind of integral equation. A statement of this problem is as below. I would appreciate any pointers to relevant literature or hints that might be helpful in attempting to devise a proof.\n\nI would like to understand under conditions will there exist an integer $n$ and $n$ functions $g_i(t):[0,1]\\mapsto [0,1]$ and $n$ non-negative weights $\\gamma_i$, $\\sum^n_i \\gamma_i=1$, such that, for all $x\\in [0,1]$, and for a function $\\lambda(x,y):[0,1]\\times [0,1] \\mapsto [0,1]$ and for fraction $\\lambda_0\\in [0,1]$:\n\\begin{equation}\\label{equation1}\n \\lambda_0 = \\sum^n_i \\gamma_i \\left(\\int^x_0 g_i(s)ds + (1-x) \\lambda\\left(x,\\frac{1}{x}\\int^x_0 g_i(s)ds\\right) \\right)\n \\end{equation}\nWe have the following assumptions on $\\lambda(x,y)$:\n\n• $\\lambda$ is continuous in both arguments, and smooth in the\nfirst argument. $\\lambda$ is smooth almost everywhere in the second\nargument (there are a finite number of `jumps' in derivative).\n\n• For all $x$, there exist $y$ such that $\\lambda(x,y) = \\lambda_0$.\n\n• For all $y$, $\\lambda(0,y) = \\lambda_0$.\n\nThis is a special case of an …",
+  "lean": "theorem main : ∀ (L : ℝ → ℝ → ℝ) (l : ℝ),\n    l ∈ I →\n    (∀ x ∈ I, ∀ y ∈ I, L x y ∈ I) →\n    ContinuousOn (fun p : ℝ × ℝ => L p.1 p.2) (I ×ˢ I) →\n    (∀ y ∈ I, ContDiffOn ℝ ∞ (fun x => L x y) I) →\n    (∀ x ∈ I, ∃ E : Finset ℝ, ContDiffOn ℝ ∞ (L x) (I \\ (E : Set ℝ))) →\n    (∀ x ∈ I, ∃ y ∈ I, L x y = l) →\n    (∀ y ∈ I, L 0 y = l) →\n    ∃ (n : ℕ) (g : Fin n → ℝ → ℝ) (γ : Fin n → ℝ),\n      (∀ i, IntegrableOn (g i) I) ∧\n      (∀ i t, t ∈ I → g i t ∈ I) ∧\n      (∀ i, 0 ≤ γ i) ∧ (∑ i, γ i) = 1 ∧\n      ∀ x ∈ I, l = ∑ i, γ i * ((∫ t in 0..x, g i t) +\n        (1 - x) * L x ((∫ t in 0..x, g i t) / x))",
+  "solution": {
+    "problem_id": "mo-461291",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218509",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:43Z"
+}

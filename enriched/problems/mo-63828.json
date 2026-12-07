@@ -1,0 +1,37 @@
+{
+  "id": "mo-63828",
+  "title": "Ideal membership",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/63828",
+  "module": "OMAStatements.S_mo_63828",
+  "file": "statements/mo-63828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n=2t$ be an even number. Let $F$ denote a finite field where\n$|F|=q$. Let $A_{1}, A_{2},\\ldots, A_{t}$ and\n$B_{1},B_{2},\\ldots,B_{t}$ be distinct matrices in $M_{n}(F)$. Let\n$$ X = \n\\begin{pmatrix}\nx_{11} & x_{12} & \\cdots & x_{1n} \\\\\nx_{21} & x_{22} & \\cdots & x_{2n} \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\nx_{n1} & x_{n2} & \\cdots & x_{nn} \\\\\n\\end{pmatrix}.\n$$ `\nConsider the ideal\n$$I=\\langle x_{11}^{q-1}-x_{11},x_{12}^{q-1}-x_{12},\\ldots,x_{nn}^{q-1}-x_{nn}\\rangle$$\nand the polynomial $$f(X)=f(x_{11},x_{12},\\ldots,x_{nn})=\n\\prod_{i=1}^{t}\\det(X-A_{i})\\prod_{i=1}^{t}(\\det(X-B_{i})^{q-1}-1).$$\nI'm looking for some condition on $F$ such that $f(X) \\notin I$.\nActually I think that $f(X) \\notin I$ if $|F|$ is sufficiently\nlarge. In fact I know that, if $|F|>n^{2}$, then\n$\\prod_{i=1}^{t}\\det(X-A_{i})\\notin I$ and\n$\\prod_{i=1}^{t}(\\det(X-B_{i})^{q-1}-1) \\notin I$, but I can't\nfind similar result about $f$.",
+  "lean": "theorem main : ∀ t : ℕ, ∃ N : ℕ, ∀ (F : Type) [Field F] [Fintype F], N < Fintype.card F →\n    ∀ (A B : Fin t → Matrix (Fin (2*t)) (Fin (2*t)) F),\n    Function.Injective (Sum.elim A B) →\n    (∏ i, d (A i)) * (∏ i, (d (B i) ^ (Fintype.card F - 1) - 1)) ∉ I F (2*t)",
+  "solution": {
+    "problem_id": "mo-63828",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218437",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:31:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:49Z"
+}

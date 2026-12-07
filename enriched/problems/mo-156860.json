@@ -1,0 +1,37 @@
+{
+  "id": "mo-156860",
+  "title": "Non-asymptotic large deviations for a convex set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/156860",
+  "module": "OMAStatements.S_mo_156860",
+  "file": "statements/mo-156860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_1,\\dots,X_n$ be $n$ i.i.d random variables taking values in a Polish vector space $\\mathcal{X}$ and with (Borel) probability distribution $\\mu$.\n\nFor any convex, compact $\\Gamma \\subset \\mathcal{X}$, it can be proved using Sion's minimax theorem (see for example Exercice 4.5.5 in Dembo and Zeitouni) that:\n$$ \\forall n \\quad \\mathbb{P}\\left(\\frac{1}{n}\\sum_{k=1}^{n}{X_k} \\in \\Gamma\\right) \\leq e^{-n \\inf_{x\\in \\Gamma}{I(x)}}$$\nwith $I$ the Fenchel Legendre transform of the moment generating function.\n\nUsing the concept of dominating point (see for example the works of Ney), it can also be shown that for any convex, open set $\\Gamma$ (and a few more assumptions):\n$$ \\forall n \\quad \\mathbb{P}\\left(\\frac{1}{n}\\sum_{k=1}^{n}{X_k} \\in \\Gamma\\right) \\leq e^{-n \\inf_{x\\in \\Gamma}{I(x)}}$$\nThe additional assumptions are actually needed to ensure the existence of a dominating point which implies a much stronger result than just the inequality. It is not obvious to me whether the additional assumptions are needed if we're just interested in this inequality?\n\nActually, let me ask a more general question: are there examples of convex (measurable) $\\Gamma$ such that:\n$$ \\forall n \\quad …",
+  "lean": "theorem main :\n    ∀ (E : Type) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]\n      [ContinuousSMul ℝ E] [PolishSpace E] [MeasurableSpace E] [BorelSpace E]\n      (μ : Measure E) [IsProbabilityMeasure μ] (Γ : Set E), Convex ℝ Γ → MeasurableSet Γ →\n      ∀ n : ℕ, 0 < n →\n        Measure.pi (fun _ : Fin n => μ) {x | ((n : ℝ)⁻¹ • ∑ i, x i) ∈ Γ} ≤\n          EReal.exp (-((n : EReal) * ⨅ x ∈ Γ, rate μ x))",
+  "solution": {
+    "problem_id": "mo-156860",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218516",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:30Z"
+}

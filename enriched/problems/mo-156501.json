@@ -1,0 +1,36 @@
+{
+  "id": "mo-156501",
+  "title": "Is there an universal (dis)similarity measure between two structures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156501",
+  "module": "OMAStatements.S_mo_156501",
+  "file": "statements/mo-156501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm always wondering is there an universal (dis)similarity measure\nbetween two structures (let's say between two undirected simple\ngraphs)? I mean, not \"the measure with universal parameter that we\ncan adapt to our needs\", but rather \"a measure without any parameters,\nmagical, a measure that reads our mind(s)\".\n\nThe normalized compression\ndistance(NCD)\nseems to be a good candidate for such universal measure. But it have\nat least two problems:\n\n• NCD is just an approximation of the information distance\n(ID). Although\nit should be noted that ID cannot be computed at all.\n\n• NCD (and ID) compares not the objects themselves, but their\nrepresentations – we must transform our objects to strings. And\nsometimes this transformation, $\\text{Object} ↦ \\text{String}$, can\nbe very tricky, for example:\n\nTake two graphs $G_1$ and $G_2$. Of course, we can take their\nadjacency matrices: $A_1$ and $A_2$; and NCD will tell us how these\nmatrices are similar. But isomorphic graphs can have very different\nadjacency matrices... Therefore, if we want to capture the graph\nisomorphism by NCD, we must use canonical labeling instead\nof adjacency matrices.\n\nSo, how can we develop an universal (dis)similarity …",
+  "lean": "theorem main :\n    (∀ {m n : ℕ} (G : SimpleGraph (Fin m)) (H : SimpleGraph (Fin n)),\n      0 ≤ graphDistance G H ∧ graphDistance G H ≤ 1 ∧\n      graphDistance G H = graphDistance H G ∧\n      (graphDistance G H = 0 ↔ Nonempty (G ≃g H))) ∧\n    (∀ {m n k : ℕ} (G : SimpleGraph (Fin m)) (H : SimpleGraph (Fin n))\n      (J : SimpleGraph (Fin k)),\n      graphDistance G J ≤ graphDistance G H + graphDistance H J) ∧\n    (∀ {m m' n n' : ℕ} (G : SimpleGraph (Fin m)) (G' : SimpleGraph (Fin m'))\n      (H : SimpleGraph (Fin n)) (H' : SimpleGraph (Fin n')),\n      (G ≃g G') → (H ≃g H') → graphDistance G H = graphDistance G' H') ∧\n    (∀ n : ℕ, 2 ≤ n → ¬ HasNaturalIsoChoice n)",
+  "solution": {
+    "problem_id": "mo-156501",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218349",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:24:43.106773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:56Z"
+}

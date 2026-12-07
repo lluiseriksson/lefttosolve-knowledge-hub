@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a366891",
+  "title": "A366891: Lexicographically earliest infinite sequence such that a(i) = a(j) => A365425(i) = A365425(j), A206787(A163511(i)) = A206787(A1635",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A366891",
+  "module": "OMAStatements.S_oeis_a366891",
+  "file": "statements/oeis-a366891.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a366891.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Restricted growth sequence transform of the triplet [A365425(n), A206787(A163511(n)), A336651(A163511(n))], and also by conjecture, of sequence b(n) = A351040(A163511(n)).",
+  "lean": "theorem main :\n    ∀ n : ℕ, a366891 n = restrictedGrowth (fun k => a351040Original (a163511 k)) n",
+  "solution": {
+    "problem_id": "oeis-a366891",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218220",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T10:24:47.875366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:52Z"
+}

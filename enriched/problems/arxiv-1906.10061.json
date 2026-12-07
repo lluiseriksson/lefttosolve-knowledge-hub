@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1906.10061",
+  "title": "Isoperimetric relations between Dirichlet and Neumann eigenvalues",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1906.10061",
+  "module": "OMAStatements.S_arxiv_1906_10061",
+  "file": "statements/arxiv-1906.10061.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1906.10061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on a combination of analytical and numerical results, we conjecture that this number is controlled by the isoperimetric ratio of the domain.\n\nInequalities between the Dirichlet and Neumann eigenvalues of the Laplacian have received much attention in the literature, but open problems abound. Here, we study the number of Neumann eigenvalues no greater than the first Dirichlet eigenvalue. Based on a combination of analytical and numerical results, we conjecture that this number is controlled by the isoperimetric ratio of the domain. This has applications to the nodal deficiency of eigenfunctions and is closely related to a long-standing conjecture of Yau on the Hausdorff measure of nodal sets.",
+  "lean": "theorem main : ∀ d : ℕ, 1 ≤ d →\n    ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧\n      ∀ Ω : Set (Space (d + 1)), LipschitzDomain Ω →\n        c₁ * isoperimetricRatio Ω ≤ (eigenvalueCount Ω : ℝ) ∧\n          (eigenvalueCount Ω : ℝ) ≤ c₂ * isoperimetricRatio Ω",
+  "solution": {
+    "problem_id": "arxiv-1906.10061",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218235",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-07T10:28:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:37:56Z"
+}

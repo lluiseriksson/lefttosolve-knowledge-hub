@@ -1,0 +1,36 @@
+{
+  "id": "mo-453801",
+  "title": "Maximal entropy distribution on three variables knowing its marginals on any two",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/453801",
+  "module": "OMAStatements.S_mo_453801",
+  "file": "statements/mo-453801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Observation 0: Given a finite set $X$, the probability distribution on $X$ with highest entropy is the uniform one. This is well known.\n\nObservation 1: Given two finite sets $X,Y$ and two probability distributions, $p$ on $X$ and $q$ on $Y$, there always exists a probability distribution on $X\\times Y$ which has these given distributions as marginals, namely the one $p(x)\\,q(y)$ whose projections are independent, and it is the one with highest entropy. (See here and here.)\n\nQuestion: Given three finite sets $X,Y,Z$ and three probability distributions, $p$ on $X\\times Y$, $q$ on $X\\times Z$ and $r$ on $Y\\times Z$:\n\n• how can I decide (in function of $p,q,r$) whether there is a probability distribution on $X\\times Y\\times Z$ which has these given distributions as pairwise marginals? (I mean, is there a simpler way to state this than by writing the obvious linear feasibility problem expressing it?)\n\n• and more importantly, assuming there is one, how can I compute (in function of $p,q,r$) the one with highest entropy? does this distribution (or this problem) at least have a name?\n\nI am interested both in what can theoretically be said about this problem/distribution, and about …",
+  "lean": "theorem main : ∀ p q r : PairTable, IsPairLaw p → IsPairLaw q → IsPairLaw r →\n    let f := signed p q r\n    ((∃ g : Table, IsJointLaw g ∧ HasMarginals g p q r) ↔\n      HasMarginals f p q r ∧ lower f ≤ upper f) ∧\n    (HasMarginals f p q r → lower f ≤ upper f →\n      ∃ t : ℝ, t ∈ Set.Icc (lower f) (upper f) ∧\n        evenProduct (shift f t) = oddProduct (shift f t) ∧\n        (∀ s ∈ Set.Icc (lower f) (upper f),\n          evenProduct (shift f s) = oddProduct (shift f s) → s = t) ∧\n        IsJointLaw (shift f t) ∧ HasMarginals (shift f t) p q r ∧\n        ∀ g : Table, IsJointLaw g → HasMarginals g p q r →\n          g ≠ shift f t → entropy g < entropy (shift f t))",
+  "solution": {
+    "problem_id": "mo-453801",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218240",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:28:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:17Z"
+}

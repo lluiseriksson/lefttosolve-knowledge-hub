@@ -1,0 +1,37 @@
+{
+  "id": "mo-501665",
+  "title": "Counting pairs of subgroups of $\\mathbb{Z}^n$ whose intersection has given prime power index",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/501665",
+  "module": "OMAStatements.S_mo_501665",
+  "file": "statements/mo-501665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime, $n \\geq 1$, and $F(x) := \\prod_{i=0}^{n-1}(1-p^ix) = (1-x)(1-px)\\cdots(1-p^{n-1}x)$.\n\nClaim: For each $k \\geq 1$, the number of ordered pairs $(G,H)$ of subgroups of $\\mathbb{Z}^n$ for which $G\\cap H$ has index $p^k$ in $\\mathbb{Z}^n$ is the coefficient of $x^k$ in $F(x^2)/F(x)^3$.\n\nI know how to prove this claim using some properties of self-similar partially ordered sets (as in https://arxiv.org/abs/2202.12103), but the argument is pretty roundabout, so I wonder:\n\nQuestion: Is there a \"simple\" proof of this claim?\n\nRemark: The number of subgroups $G$ that have index $p^k$ in $\\mathbb{Z}^n$ is the coefficient of $x^k$ in $1/F(x)$, which is easy enough to see from Hermite normal form.\n\nEDIT: I would be happy too with an answer to the question Richard Stanley asks in the comments - can anything similar be said about the number of triples $(G,H,K)$ of subgroups in $\\mathbb{Z}^n$ whose intersection $G\\cap H\\cap K$ has index $p^k$ in $\\mathbb{Z}^n$?",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → ∀ n k : ℕ, 0 < n → 0 < k →\n    PowerSeries.coeff (R := ℚ) k\n        ((↑((F p n).comp (Polynomial.X ^ 2)) : PowerSeries ℚ) *\n          (PowerSeries.invOfUnit (↑(F p n) : PowerSeries ℚ)\n            (Units.mk0 1 one_ne_zero)) ^ 3) =\n      Nat.card {GH : AddSubgroup (Fin n → ℤ) × AddSubgroup (Fin n → ℤ) //\n        (GH.1 ⊓ GH.2).relIndex ⊤ = p ^ k}",
+  "solution": {
+    "problem_id": "mo-501665",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218238",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-07T10:24:44.778923+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:00Z"
+}

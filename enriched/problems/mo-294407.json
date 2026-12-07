@@ -1,0 +1,53 @@
+{
+  "id": "mo-294407",
+  "title": "Isometry group of an integer",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294407",
+  "module": "OMAStatements.S_mo_294407",
+  "file": "statements/mo-294407.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294407.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross post from MSE, as it seems the partial answer I got then was deleted, so I ask it again here.\n\nLet $\\prod_{i\\in I}p_{i}^{a_{i}}$ be the prime factorization of a positive integer $n$ and let's consider the $\\Omega(n)$-parallelotope built with, for all $i\\in I$, $a_{i}$ pairwise orthogonal vectors of norm $p_{i}$, so that there are $\\omega(n)$ different lengths for the sides of this parallelotope. Let's consider the isometry group of this parallelotope, as a part of the affine space $\\mathbb{R}^{\\Omega(n)}$, denoted by $G(n)$. Of course, any permutation of $ I $ gives rise to the same group, and as such should be seen as an automorphism thereof.\n\nCan this group provide information of arithmetical interest about $n$? I'm especially interested in estimating the size of $ \\pi_{G}(x) : =\\{n\\leq x, G(n)\\cong G\\} $.",
+  "lean": "theorem main : Geometry ∧ Counting",
+  "solution": {
+    "problem_id": "mo-294407",
+    "handle": "allgrit",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218505",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:33.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-294407.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "OMA.S_mo_294407.Geometry"
+    },
+    {
+      "id": "mo-294407.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "OMA.S_mo_294407.Counting"
+    }
+  ],
+  "enriched_utc": "2026-12-07T10:38:19Z"
+}

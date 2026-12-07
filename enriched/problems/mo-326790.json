@@ -1,0 +1,37 @@
+{
+  "id": "mo-326790",
+  "title": "Local behaviour of fractions with bounded denominator / Was it already studied?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326790",
+  "module": "OMAStatements.S_mo_326790",
+  "file": "statements/mo-326790.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326790.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is about a point process that I feel it would be natural to study, but that I have never heard of… This point process would represent, morally, the local behaviour of the set of fractions with bounded (but large) denominator, when seen from a random point. I would like to know if any of you has already heard about such a process…?\n\nLet me give a formal definition of the point process that I would like to know more about. For $n$ a (large) integer, denote by $\\mathbf{Q}_n$ the set of fractions with denominator $\\leq n$: $$\\mathbf{Q}_n := \\bigl\\{x \\in \\mathbf{R} \\,\\big|\\, (\\exists q \\in \\{1, \\ldots, n\\}) \\ q x \\in \\mathbf{Z}\\bigr\\}\\text.$$ So, morally this is the set of “simple enough” fractions having a bounded denominator.\n\nYou can look at $\\mathbf{Q}_n$ from a (uniform) random point of the real line (note that $\\mathbf{Q}_n$ is invariant by $1$-translations, so the notion of “uniform random point on the line” makes sense in this context): namely, for $X_0$ a real random variable uniform on $[0, 1)$, consider the point process defined by $$\\mathfrak{N}_n := n^2 \\times (\\mathbf{Q}_n - X_0)$$ (here I see $\\mathfrak{N}_n$ as a random variable whose values are discrete …",
+  "lean": "theorem main :\n    ∃ μ : Measure LatticeSpace, IsProbabilityMeasure μ ∧\n      (∀ g : LatticeGroup, Measure.map (fun L : LatticeSpace => g • L) μ = μ) ∧\n      ∀ (m : ℕ) (a b : Fin m → ℝ) (k : Fin m → ℕ),\n        (∀ n : ℕ, MeasurableSet (Ico (0 : ℝ) 1 ∩ countEvent (zoom n) a b k)) ∧\n        MeasurableSet (countEvent latticePoints a b k) ∧\n        Tendsto\n          (fun n : ℕ => volume (Ico (0 : ℝ) 1 ∩ countEvent (zoom n) a b k))\n          atTop (nhds (μ (countEvent latticePoints a b k)))",
+  "solution": {
+    "problem_id": "mo-326790",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218532",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-361856",
+  "title": "Analytic and algebraic definitions of intersection multiplicity of two complex algebraic curves coincide",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361856",
+  "module": "OMAStatements.S_mo_361856",
+  "file": "statements/mo-361856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are two definitions of intersection multiplicity of two complex algebraic plane curves. One of them is given in An introduction to algebraic curves by Griffiths. Let $t \\mapsto (t^k, y(t) )$ be the local normalization of $V_f$ then $(V_g \\cdot V_f)_P = ord_P(g(t^k, y(t)))$. The other one is given in Algebraic Geometry by Hartshorne. $(V_g \\cdot V_f)_P = \\mathrm{length}(O_p/(f,g))$ as $O_P$ module.\n\nDo these definitions coincide?\n\nThere may be some approaches. Showing that completion preserves length may help cause you can thereby catch the normalization in complex analysis to algebraic one. Showing that $\\mathrm{length}(O_P/(g, f_1 f_2))= \\mathrm{length}(O_P/(g, f_1))+\\mathrm{length}(O_P/(g, f_2))$ is also important.",
+  "lean": "theorem main :\n    ∀ (p : Fin 2 → ℂ) (f g : PlanePoly) (n : ℕ),\n      MvPolynomial.eval p f = 0 → MvPolynomial.eval p g = 0 → 0 < n →\n      ∀ (ν : Normalization (centered p f) n),\n        Module.length PlaneLocal (AlgQuot (centered p f) (centered p g)) ≠ ⊤ →\n          Module.length PlaneLocal (AlgQuot (centered p f) (centered p g)) =\n            ∑ i : Fin n, analyticOrderAt (evalUnivar (ν.pullback (polyToConv _ (centered p g)) i)) 0",
+  "solution": {
+    "problem_id": "mo-361856",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218530",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:37Z"
+}

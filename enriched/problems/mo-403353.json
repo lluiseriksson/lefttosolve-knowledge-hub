@@ -1,0 +1,36 @@
+{
+  "id": "mo-403353",
+  "title": "Number of nonisomorphic weighted hypergraphs of certain type",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403353",
+  "module": "OMAStatements.S_mo_403353",
+  "file": "statements/mo-403353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,E)$ be an unlabeled simple hypergraph with weighted vertices and given properties:\n\n• $|v|⩾max(d(v);\\;3)\\;∀v∈V$, where $|v|$ denotes weight of vertice $v$ and $d(v):=\\#(e:\\;v∈e)$ - number of hyperedges that contain $v$;\n\n• $\\#(v:\\;v∈e_1∧v∈e_2))⩾2⇔e_1=e_2\\;\\;∀e_1,e_2∈E$\n\nLet's say, $G':=\\{G:\\;1)\\;and\\;2)\\;are\\;true\\;for\\;G\\}$.\n\nFor every $G∈G'$ define $ϕ(G)$ as $\\left(∑_\\limits{v∈V}|v|\\right)−\\left(∑_\\limits{e∈E}(d(e)−1)\\right)$, where $d(e):=\\#(v:\\;v∈e)$.\n\n$G_n:=\\#(G∈G':\\;ϕ(G)=n)$\n\nThe question is how to find $G_n$ for every $n$. This problem sounds a bit complicated, so, as it seems to be, there is an easier variation of this problem - for labeled hypergraphs. It would be great to learn some approaches to such problems.\n\nFinally, can you please recommend me some literature on this topic?\n\n[Background: $G_n$ is closely related to the number of nonisomorphic configurations of pairwise non-parallel different $n$ straight lines on $ℝ^2$ (Denote this number as $EC_2(n)$). More precisely, $G_n=EC_2(n)−EC_2(n−1)$.]",
+  "lean": "theorem main : ∀ n : ℕ,\n    (Finite (Unlabeled n) ∧ Nat.card (Unlabeled n) = countFormula n) ∧\n    ∀ v : ℕ,\n      (Finite (Labeled n v) ∧ Nat.card (Labeled n v) = fixedCount n v (Equiv.refl _)) ∧\n      ∀ G : Labeled n v, v ≤ vertexBound n ∧ ∀ x, G.val.weight x ≤ n",
+  "solution": {
+    "problem_id": "mo-403353",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218329",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:24:46.673104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:54Z"
+}

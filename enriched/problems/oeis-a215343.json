@@ -1,0 +1,55 @@
+{
+  "id": "oeis-a215343",
+  "title": "A215343: Fermat pseudoprimes to base 2 that can be written as 2*p^2 - p, where p is also a Fermat pseudoprime to base 2.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A215343",
+  "module": "OMAStatements.S_oeis_a215343",
+  "file": "statements/oeis-a215343.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a215343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: there are infinitely many Poulet numbers that can be written as (n + 1)*p^2 - n*p, where n is natural, n > 0, and p is another Poulet number. · Finally, considering, e.g., that for the Poulet number 645, Poulet numbers were obtained for n = 1, 2, 4 (i.e., 831405, 1246785, 2077545), yet another conjecture: For any Poulet number p, there are infinitely many Poulet numbers that can be written as (n + 1)*p^2 - n*p, where n is natural, n > 0.",
+  "lean": "theorem main :\n    Set.Infinite {m : ℕ | Poulet m ∧ ∃ n p : ℕ, 1 ≤ n ∧ Poulet p ∧ m = (n + 1) * p ^ 2 - n * p} ∧\n      ∀ p : ℕ, Poulet p →\n        Set.Infinite {m : ℕ | Poulet m ∧ ∃ n : ℕ, 1 ≤ n ∧ m = (n + 1) * p ^ 2 - n * p}",
+  "solution": {
+    "problem_id": "oeis-a215343",
+    "handle": "Ciphore",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112321#closed",
+    "points": 2,
+    "contributors": [
+      "dogaozden"
+    ],
+    "created_at": "2026-12-07T10:31:53.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a215343.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "Set.Infinite {m : ℕ | Poulet m ∧ ∃ n p : ℕ, 1 ≤ n ∧ Poulet p ∧ m = (n + 1) * p ^ 2 - n * p}"
+    },
+    {
+      "id": "oeis-a215343.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ p : ℕ, Poulet p → Set.Infinite {m : ℕ | Poulet m ∧ ∃ n : ℕ, 1 ≤ n ∧ m = (n + 1) * p ^ 2 - n * p}"
+    }
+  ],
+  "enriched_utc": "2026-12-07T10:38:21Z"
+}

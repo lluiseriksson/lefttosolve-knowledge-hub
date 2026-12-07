@@ -1,0 +1,37 @@
+{
+  "id": "mo-333362",
+  "title": "Structure of color critical graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333362",
+  "module": "OMAStatements.S_mo_333362",
+  "file": "statements/mo-333362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a $k$-color critical graph on $N$ vertices. It is a known fact that every vertex of $G$ has at least $k-1$ neighbors (there are more results available on minimum number of edges in color critical graphs). I am curious if something like the following is true:\n\nLet $G$ is a $k$-color critical graph, and complement of $G$ is connected.Then there is a proper $k$-coloring such that there are at least $\\frac{N}{k}(1-o(1))$ edges between each pair of color classes. \n\nIf the last statement is not true then under what assumption(s) one can ensure that between each pair of color classes there are at least $\\frac{N}{k}(1-o(1))$ edges?\n\nThank you for your help.",
+  "lean": "theorem main :\n    ¬ (∀ k : ℕ, 0 < k → ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ,\n      ∀ (V : Type) [Fintype V] (G : SimpleGraph V), n₀ ≤ Fintype.card V → Critical G k →\n        (Gᶜ).Connected → ∃ c : G.Coloring (Fin k), ∀ a b : Fin k, a ≠ b →\n          (Fintype.card V : ℝ) / (k : ℝ) * (1 - ε) ≤ (between G c a b : ℝ))",
+  "solution": {
+    "problem_id": "mo-333362",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218395",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:28:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:07Z"
+}

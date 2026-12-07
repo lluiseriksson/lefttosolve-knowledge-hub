@@ -1,0 +1,37 @@
+{
+  "id": "mo-483191",
+  "title": "Functions such that the *integral* of the Fourier transform is non-negative?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483191",
+  "module": "OMAStatements.S_mo_483191",
+  "file": "statements/mo-483191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{R}\\to \\mathbb{R}$ be in $L^1$, with its Fourier transform $\\widehat{f}$ also in $L^1$. What is a necessary and sufficient condition on $f$ so that\n$$\\int_{-\\infty}^x \\widehat{f}(t) dt \\geq 0$$\nholds for every $x$?\n\nAssume, if it helps, that $f$ is even, continuous and of compact support, with $f(0)=1$.",
+  "lean": "theorem main : ∀ (f : ℝ → ℝ), Function.Even f → Continuous f →\n    Integrable f → Integrable (𝓕 (fun y => (f y : ℂ))) →\n    (∀ t : ℝ, (𝓕 (fun y => (f y : ℂ)) t).im = 0) ∧\n    ((∀ x : ℝ, 0 ≤ ∫ t in Iic x, (𝓕 (fun y => (f y : ℂ)) t).re) ↔\n    (∀ x : ℝ, 0 ≤ x → |∫ y, f y * sineKernel x y| ≤ f 0 / 2))",
+  "solution": {
+    "problem_id": "mo-483191",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218468",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:01Z"
+}

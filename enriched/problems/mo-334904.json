@@ -1,0 +1,36 @@
+{
+  "id": "mo-334904",
+  "title": "Amenability of the group of outer automorphisms of a connected compact Lie group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334904",
+  "module": "OMAStatements.S_mo_334904",
+  "file": "statements/mo-334904.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Forgive my ignorance on the Lie theory. I have the following questions in my current work concerning a certain property of compact connected Lie groups.\n\nFirst, allow me to fix some notations.\nLet $G$ be a connected compact Lie group, $\\mathfrak{g}$ its Lie algebra. Then $\\operatorname{Aut}(G)$, the group of (smooth) automorphisms of the $G$, is a closed subgroup of $\\operatorname{Aut}(\\mathfrak{g})$, hence is a Lie group itself. Let $\\operatorname{ad} : G \\to \\operatorname{Aut}(G) \\subseteq \\operatorname{Aut}(\\mathfrak{g})$ be the adjoint representation and denote its image by $\\operatorname{Inn}(G)$, and needless to say, $\\operatorname{Inn}(G)$ is a normal subgroup of $\\operatorname{Aut}(G)$. We denote the quotient group $\\operatorname{Aut}(G) / \\operatorname{Inn}(G)$ by $\\operatorname{Out}(G)$, and this is what I mean when I say the group of outer automorphisms in the title.\n\nQuestion A. When $\\operatorname{Out}(G)$ is countable, is $\\operatorname{Inn}(G)$ always open in $\\operatorname{Aut}(G)$?\n\nMore generally, although this seems to have a higher chance to have a negative answer, one can ask the following question, which I suspect is still true:\n\nQuestion B. Is …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] (G : Type) [Group G] [TopologicalSpace G] [T2Space G]\n    [SecondCountableTopology G] [CompactSpace G] [ConnectedSpace G] [ChartedSpace E G]\n    [LieGroup (𝓘(ℝ, E)) ∞ G],\n    let I := 𝓘(ℝ, E)\n    let inn := (innerSubgroup (G := G) I).carrier\n    let Out := Outer (G := G) I\n    (Countable Out → IsOpen inn) ∧ IsOpen inn ∧ (IsOpen inn → DiscreteAmenable Out)",
+  "solution": {
+    "problem_id": "mo-334904",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218458",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:37:51Z"
+}

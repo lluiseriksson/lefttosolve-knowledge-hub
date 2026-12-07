@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-07T10:27:21Z` (Cycle #387).
+Updated `2026-12-07T10:39:16Z` (Cycle #388).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -18,6 +18,8 @@ Updated `2026-12-07T10:27:21Z` (Cycle #387).
   - Open step: `Erdos911.erdos_911.R1.H2`
 - **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-1-sum-distinct-n9, erdos-1052-unitary-perfect-obstructions, erdos-101-four-collinear-barriers, erdos-128-one-fortieth, erdos-128-sparse-halves)
   - Open step: `Erdos1053.erdos_1053.R1.H2`
+- **`mo-294407`** (1 open steps remaining; repos: coding-discrete-information-geometry, affine-subspace-conic-nonsquare, affine-subspace-factor1-rigidity, quantum-cloning-estimation-geometry, quantum-entropic-metric-geometry, quantum-thermomajorization-geometry)
+  - Open step: `mo-294407.R1.H2`
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, d4-ym-topological-admissibility, point-span-tangent-absorption, respaldo-hausdorff-certificates, respaldo-point-span-tangent-absorption)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
 - **`wpc-illumination-conjecture`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry, quantum-k-extendibility-geometry)
@@ -62,15 +64,13 @@ Updated `2026-12-07T10:27:21Z` (Cycle #387).
   - Open step: `oeis-a071234.R1.H2`
 - **`Erdos6.erdos_6.variants.increasing`** (1 open steps remaining; repos: covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation)
   - Open step: `Erdos6.erdos_6.variants.increasing.R1.H1.R1.H2`
-- **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, projective-cayley-bacharach-ricci, grid-nogo-combinatorial-certificates-v2, row-sums-method-not-theorem-v2, ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
-  - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `700` steps solved in last 24h (`4243` total solved steps)
-- **`Erdos101.erdos_101`**: `226` steps solved in last 24h (`1363` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `111` steps solved in last 24h (`1063` total solved steps)
-- **`Erdos396.erdos_396`**: `89` steps solved in last 24h (`1041` total solved steps)
+- **`Erdos1052.erdos_1052`**: `697` steps solved in last 24h (`4243` total solved steps)
+- **`Erdos101.erdos_101`**: `227` steps solved in last 24h (`1363` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `112` steps solved in last 24h (`1063` total solved steps)
+- **`Erdos396.erdos_396`**: `89` steps solved in last 24h (`1039` total solved steps)
 - **`arxiv-2402.01471`**: `67` steps solved in last 24h (`73` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `46` steps solved in last 24h (`181` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `35` steps solved in last 24h (`66` total solved steps)
@@ -81,15 +81,14 @@ Updated `2026-12-07T10:27:21Z` (Cycle #387).
 - **`Erdos1.erdos_1.variants.least_N_9`**: `9` steps solved in last 24h (`332` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `9` steps solved in last 24h (`208` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `8` steps solved in last 24h (`107` total solved steps)
+- **`Green14.W_3_19`**: `7` steps solved in last 24h (`17` total solved steps)
 - **`Erdos107.erdos_107`**: `7` steps solved in last 24h (`30` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `7` steps solved in last 24h (`52` total solved steps)
 - **`Erdos1135.erdos_1135`**: `7` steps solved in last 24h (`40` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `6` steps solved in last 24h (`16` total solved steps)
-- **`Green14.W_3_19`**: `6` steps solved in last 24h (`16` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `6` steps solved in last 24h (`81` total solved steps)
 - **`Erdos128.erdos_128`**: `6` steps solved in last 24h (`23` total solved steps)
 - **`Erdos99.erdos_99`**: `6` steps solved in last 24h (`11` total solved steps)
-- **`Green14.W_3_15`**: `6` steps solved in last 24h (`50` total solved steps)
 - **`oeis-a263979`**: `5` steps solved in last 24h (`37` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`23` total solved steps)
 - **`opg-directed-cycle-of-length-twice-the-minimum-outdegree`**: `5` steps solved in last 24h (`7` total solved steps)
@@ -97,3 +96,4 @@ Updated `2026-12-07T10:27:21Z` (Cycle #387).
 - **`Erdos883.erdos_883.parts.i`**: `5` steps solved in last 24h (`6` total solved steps)
 - **`oeis-a146126`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`Erdos1029.erdos_1029`**: `4` steps solved in last 24h (`19` total solved steps)
+- **`OeisA247824.conjecture_2`**: `4` steps solved in last 24h (`28` total solved steps)

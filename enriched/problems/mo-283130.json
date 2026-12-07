@@ -1,0 +1,36 @@
+{
+  "id": "mo-283130",
+  "title": "formalization of coordinate-free linear algebra in a proof assistant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283130",
+  "module": "OMAStatements.S_mo_283130",
+  "file": "statements/mo-283130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am aware of projects that formalize linear algebra in existing proof assistants (i.e. Coq), but it seems like most of them are based on matrices. I was wondering if it's done in a coordinate-free way, with operations like taking tensor/wedge powers and dualizing. If so, at least in the finite dimensional case, can one coordinatize and work with matrices?",
+  "lean": "theorem main :\n    (∀ (K V W : Type) [Field K] [AddCommGroup V] [AddCommGroup W]\n      [Module K V] [Module K W] (f : V →ₗ[K] W) (n : ℕ),\n      (∀ v v' : V, TensorProduct.map f f (v ⊗ₜ[K] v') = f v ⊗ₜ[K] f v') ∧\n      (∀ vs : Fin n → V,\n        exteriorPower.map n f (exteriorPower.ιMulti K n vs) =\n          exteriorPower.ιMulti K n (f ∘ vs))) ∧\n    (∀ (K V W : Type) [Field K] [AddCommGroup V] [AddCommGroup W]\n      [Module K V] [Module K W] (m n : ℕ)\n      (b : Module.Basis (Fin m) K V) (c : Module.Basis (Fin n) K W),\n      (∀ A : Matrix (Fin n) (Fin m) K, ∃! f : V →ₗ[K] W, LinearMap.toMatrix b c f = A) ∧\n      (∀ f : V →ₗ[K] W,\n        LinearMap.toMatrix c.dualBasis b.dualBasis (Module.Dual.transpose f) =\n          (LinearMap.toMatrix b c f)ᵀ))",
+  "solution": {
+    "problem_id": "mo-283130",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "DeepSeek V4.1 Flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218230",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:24:43.883204+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:34Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-491993",
+  "title": "Is this condition equivalent to the $C^{\\ast}$-identity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491993",
+  "module": "OMAStatements.S_mo_491993",
+  "file": "statements/mo-491993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a unital Banach $^*$-algebra over $\\mathbb{C}$. Suppose that for every $a\\in A$ there exist $b,c\\in A$ with\n$$\n\\|b\\| = \\|c\\| = 1,\\quad b^*ac = c^*a^*b,\\quad\\text{and}\\quad \\|b^*ac\\| = \\|a\\|.\n$$\nMust $A$ then be a $C^*$-algebra?\nConversely, if $A$ is a unital $C^*$-algebra, it clearly satisfies this condition: one may take $b = a/\\|a\\|$ (for $a\\neq 0$) and let $c = 1$. Is the converse implication valid?\n\nUpdate: Neither the disc algebra nor the unitization of the one-dimensional algebra with product defined by $a\\cdot b=0$ and equipped with the $\\ell^1$-norm satisfies the hypothesis of this theorem. In the disc algebra, for the element\n\n$$\nz + \\frac{i}{2},\n$$\nwhere $z$ is the inclusion map from the disc into $\\mathbb{C}$, there do not exist $b,c$ satisfying the required conditions. Likewise, in the unitized algebra, the element\n$$\n\\frac12 + \\frac{i}{2}\\,\\varepsilon,\n$$\nwhere $\\varepsilon$ is the nilpotent generator, also fails to meet the condition.",
+  "lean": "theorem main :\n    ∀ (A : Type) [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] [NormOneClass A]\n      (s : A → A), IsBanachInvolution s → HasSandwiches s →\n      ∀ a : A, ‖s a * a‖ = ‖a‖ * ‖a‖",
+  "solution": {
+    "problem_id": "mo-491993",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218470",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:59Z"
+}

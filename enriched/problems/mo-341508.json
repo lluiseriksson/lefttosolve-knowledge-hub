@@ -1,0 +1,37 @@
+{
+  "id": "mo-341508",
+  "title": "Is the inclusion $\\Delta^{op} \\to \\Gamma^{op} = Fin_\\ast$ homotopy cofinal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/341508",
+  "module": "OMAStatements.S_mo_341508",
+  "file": "statements/mo-341508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There's a canonical functor $i: \\Delta^{op} \\to Fin_\\ast$. For example, one uses the pullback $i^\\ast$ to turn a $\\Gamma$-space into a simplicial space, and then takes a geometric realization to obtain a delooping.\n\nQuestion: Is the functor $i$ homotopy cofinal?\n\nThat is, can I compute the homotopy colimit of a $\\Gamma$-space, viewed as a functor $Fin_\\ast \\to Top$, by precomposing with $i$ and taking the geometric realization of the resulting simplicial space? Equivalently (by the $\\infty$-categorical Quillen's Theorem A), are the coslice categories $\\langle n \\rangle \\downarrow i$ weakly contractible for each $\\langle n \\rangle \\in Fin_\\ast$?\n\nI'm particularly fond of a description of $i$ that I learned from a paper of Ayala, Francis, and Tanaka. Think of $\\Delta$ as a non-full subcategory of the category of 1-dimensional stratified spaces and stratified maps. Then $i$ is the functor which sends a CW complex $[n]$ to its set $\\langle n \\rangle$ of 1-dimensional strata, plus a disjoint basepoint. A morphism $f$ is sent to the map $f^\\ast$ carrying a 1-dimensional stratum to the (unique if it exists) 1-dimensional stratum mapping to it under $f$, and the basepoint otherwise.",
+  "lean": "theorem main :\n    ∀ A : FinPointed, WeaklyContractible (SSet.toTop.obj (nerve (StructuredArrow A i)))",
+  "solution": {
+    "problem_id": "mo-341508",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218466",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-293654",
+  "title": "Connes-Chern pairing, compatibility with periodicity operator in the odd case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293654",
+  "module": "OMAStatements.S_mo_293654",
+  "file": "statements/mo-293654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an algebra (say unital). For an odd (say $2n-1$) cyclic cocycle $\\varphi$ and a class in $K_1(A)$ represented by invertible $u$ we define \n$$\\langle [\\varphi],[u] \\rangle:=\\frac{2^{-(2n+1)}}{(n-\\frac12)(n-\\frac32) \\cdot \\ldots \\cdot \\frac32 \\cdot \\frac12}\\varphi(u^{-1}-1,u-1,...,u^{-1}-1,u-1).$$\nLet $S$ be a periodicity operator in cyclic cohomology: $S: HC^n(A) \\to HC^{n+2}(A)$. It is defined as the composition of two connecting homomorphisms in two long exact sequence: it can be also defined directly at the level of cocycles as $S=-b(1+2\\lambda+3\\lambda^2+...+(n+2)\\lambda^{n+1})b'$ where $\\lambda$ is the cyclic operator, $b$ is a boundary in Hochschild (or cyclic) cohomology and $b'$ is $b$ without the last term. \n\n How to prove that $\\langle [\\varphi],[u] \\rangle=\\langle S[\\varphi],[u] \\rangle$? \n\nIt is left as an exercise in Connes book or in the IHES paper: it is also left as an exercise in Khalkhali ,,Basic Noncommutative Geometry'' book. In this book the even case is treated using the formula above for the $S$ operator. Connes works with the rather different formula for operator $S$ using the closed graded trace $\\hat{\\varphi}$ defined on the universal …",
+  "lean": "theorem main :\n    ∀ (A : Type*) [Ring A] [Algebra ℂ A] (n : ℕ), 1 ≤ n →\n      ∀ (φ : MultilinearMap ℂ (fun _ : Fin (2*n) => A) ℂ),\n        IsCyclicCocycle (2*n) (eval φ) →\n        ∀ u : Aˣ, pairing n (eval φ) u = pairing (n + 1) (periodicity (eval φ)) u",
+  "solution": {
+    "problem_id": "mo-293654",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218340",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:24:49.04705+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:37:58Z"
+}

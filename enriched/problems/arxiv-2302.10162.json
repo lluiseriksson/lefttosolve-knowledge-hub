@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.10162",
+  "title": "Algebraic approach to the completeness problem for $(k,n)$-arcs in planes over finite fields",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.10162",
+  "module": "OMAStatements.S_arxiv_2302_10162",
+  "file": "statements/arxiv-2302.10162.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.10162.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The above results do not hold true for $r=2$ and there remain open the case $r=3$ for the Hermitian curve, and the cases $r=3,4$ for the rational BKS curve.\n\nIn a projective plane over a finite field, complete $(k,n)$-arcs with few characters are rare but interesting objects with several applications to finite geometry and coding theory. Since almost all known examples are large, the construction of small ones, with $k$ close to the order of the plane, is considered a hard problem. A natural candidate to be a small $(k,n)$-arc with few characters is the set $Ω(\\mathcal{C})$ of the points of a plane curve $\\mathcal{C}$ of degree $n$ (containing no linear components) such that some line meets $\\mathcal{C}$ transversally in the plane, i.e. in $n$ pairwise distinct points. Let $\\mathcal{C}$ be either the Hermitian curve of degree $q+1$ in $\\mathrm{PG}(2,q^{2r})$ with $r\\ge 1$, or the rational BKS curve of degree $q+1$ in $\\mathrm{PG}(2,q^r)$ with $q$ odd and $r\\ge 1$. Then $Ω(\\mathcal{C})$ has four and seven characters, respectively. Furthermore, $Ω(\\mathcal{C})$ is small as both curves are either maximal or minimal. The completeness problem is investigated by an algebraic approach based on Galois theory and on the Hasse-Weil lower bound. Our main result for the Hermitian case is that $Ω(\\mathcal{C})$ is complete for $r\\ge 4$. For …",
+  "lean": "theorem main :\n    (∀ (q : ℕ), IsPrimePow q → ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K],\n      Fintype.card K = q^6 → CompleteArc (hermitian (K := K) q) (q+1)) ∧\n    (∀ (q : ℕ), IsPrimePow q → Odd q →\n      ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K], Fintype.card K = q^3 →\n      (∀ (P : Point K), bks q P = false → (¬ Covered (bks q) (q+1) P ↔ inBase q P = true)) ∧\n      CompleteArc (fun P : Point K => bks q P || inBase q P) (q+1)) ∧\n    (∀ (q : ℕ), IsPrimePow q → Odd q →\n      ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K], Fintype.card K = q^4 →\n      CompleteArc (bks (K := K) q) (q+1))",
+  "solution": {
+    "problem_id": "arxiv-2302.10162",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218522",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T10:35:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:35Z"
+}

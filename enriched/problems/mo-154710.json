@@ -1,0 +1,36 @@
+{
+  "id": "mo-154710",
+  "title": "Domain of the adjoint of the Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/154710",
+  "module": "OMAStatements.S_mo_154710",
+  "file": "statements/mo-154710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a domain $\\Omega \\subset\\Bbb R^n$, consider the set $D := \\{u \\in L^2(\\Omega)| \\Delta u \\in L^2(\\Omega)\\}$, where $-\\Delta$ is the Laplacian.\nI think this is the domain of the adjoint of $-\\Delta$.\n\nMy question: is the set $D$ always identical to the Sobolev space $H^2(\\Omega)$ ?\n\nPerhaps this is dependent on the boundedness or smoothness of $\\Omega$.\nI didn't found anything about this problem in functional analysis textbooks.\nAre such sources known to anybody ?",
+  "lean": "theorem main : ∃ (Ω : Set (ℝ × ℝ)) (u : ℝ × ℝ → ℝ),\n    IsOpen Ω ∧ IsConnected Ω ∧ ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) u ∧\n    MeasureTheory.MemLp u 2 (MeasureTheory.volume.restrict Ω) ∧\n    MeasureTheory.MemLp (fun p : ℝ × ℝ =>\n        iteratedDeriv 2 (fun t : ℝ => u (t, p.2)) p.1 +\n        iteratedDeriv 2 (fun t : ℝ => u (p.1, t)) p.2) 2 (MeasureTheory.volume.restrict Ω) ∧\n    ¬ MeasureTheory.MemLp (fun p : ℝ × ℝ =>\n        deriv (fun t : ℝ => deriv (fun s : ℝ => u (s, t)) p.1) p.2) 2\n        (MeasureTheory.volume.restrict Ω)",
+  "solution": {
+    "problem_id": "mo-154710",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218300",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:28:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:38:15Z"
+}

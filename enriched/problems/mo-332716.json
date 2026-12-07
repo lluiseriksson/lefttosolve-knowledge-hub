@@ -1,0 +1,37 @@
+{
+  "id": "mo-332716",
+  "title": "Spectrum of a linear elliptic operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332716",
+  "module": "OMAStatements.S_mo_332716",
+  "file": "statements/mo-332716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper in quantum fields theory by\nGribov,V.; (1978) \"Quantization of non-Abelian gauge theories\". Nuclear Physics B. 139: 1–19;\nin Section 3 the author makes the following claim from PDE and operators theory without any explanation which I would like to understand.\n\nLet $\\frak{g}$ be a Lie algebra of a compact Lie group. (If you feel uncomfortable with general Lie algebras you may think of a special case $\\frak{g}=\\mathbb{R}^3$ with the operation of Lie bracket $[\\cdot,\\cdot]$ equal to the vector product $\\times $.)\n For $\\mu=1,\\dots,4$ let \n$$A_\\mu\\colon \\mathbb{R}^4\\to \\frak{g}$$\nbe fixed smooth functions with compact support and satisfying $\\partial_\\mu A_\\mu=0$ (where there is a summation convention in repeated indexes).\n\nConsider the differential operator $L$ on $\\frak{g}$-valued functions \n$$L\\alpha =-\\Delta \\alpha +[A_\\mu,\\partial_\\mu \\alpha],$$\nwhere $\\Delta$ is the ordinary Laplacian acting component-wise, $[\\cdot,\\cdot]$ is the Lie bracket. Clearly this is a symmetric operator.\n\n As far as I understand, Gribov claims that $L$ has no negative discrete spectrum provided $A_\\mu$ are very small (in some sense). Why??",
+  "lean": "theorem main : ∀ (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]\n    (G : Type*) [Group G] [TopologicalSpace G] [T2Space G] [CompactSpace G] [ChartedSpace V G]\n    [LieGroup (modelWithCornersSelf ℝ V) ∞ G],\n    letI : LieGroup (modelWithCornersSelf ℝ V) (minSmoothness ℝ 3) G :=\n      LieGroup.of_le (show minSmoothness ℝ 3 ≤ (∞ : WithTop ℕ∞) by\n        rw [minSmoothness_of_isRCLikeNormedField]\n        exact WithTop.coe_le_coe.mpr le_top)\n    letI : Bracket V V :=\n      (inferInstance : Bracket (GroupLieAlgebra (modelWithCornersSelf ℝ V) G)\n        (GroupLieAlgebra (modelWithCornersSelf ℝ V) G))\n    (∀ a b c : V, ⟪⁅a, b⁆, c⟫_ℝ + ⟪b, ⁅a, c⁆⟫_ℝ = 0) →\n    ∃ ε : ℝ, 0 < ε ∧\n      ∀ A : Field V, (∀ i, ContDiff ℝ ∞ (A i)) → (∀ i, HasCompactSupport (A i)) →\n        (∀ x, ∑ i, partialDeriv i (A i) x = 0) → coefficientSize A < ε →\n        ∀ lam : ℝ, lam < 0 → lam ∉ discreteSpectrum (operatorGraph A)",
+  "solution": {
+    "problem_id": "mo-332716",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218428",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:31:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:37:55Z"
+}
