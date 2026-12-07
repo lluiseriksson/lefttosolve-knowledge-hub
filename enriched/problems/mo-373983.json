@@ -1,0 +1,37 @@
+{
+  "id": "mo-373983",
+  "title": "Center of symplectic derivation Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373983",
+  "module": "OMAStatements.S_mo_373983",
+  "file": "statements/mo-373983.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373983.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Morita–Sakasai–Suzuki studied the graded Lie algebra $\\mathfrak{h}_{g,1}$ of symplectic derivations, as well as variations $\\mathfrak{h}_{g,\\ast}$ and $\\mathfrak{h}_g$. This is the Lie algebra of those derivations of a free Lie algebra on $H := H_1(\\Sigma_{g,1};\\mathbb{Q})$ which annihilate the symplectic form $\\sum_{i=1}^g [a_i,b_i] \\in \\Lambda^2(H)$. See for example Symmetry of symplectic derivation Lie algebras of free Lie algebras or Structure of symplectic invariant Lie subalgebras of symplectic derivation Lie algebras by Morita–Sakasai–Suzuki.\n\nIs anything known about the centers of $\\mathfrak{h}_{g,1}$, $\\mathfrak{h}_{g,*}$, and $\\mathfrak{h}_{g}$? Are they trivial?",
+  "lean": "theorem main : ∀ g : ℕ,\n    ∃ D : LieDerivation ℚ (SurfaceLie g) (SurfaceLie g),\n      D ≠ 0 ∧ D (omega g) = 0 ∧\n        ∀ E : LieDerivation ℚ (SurfaceLie g) (SurfaceLie g),\n          E (omega g) = 0 → ⁅E, D⁆ = 0",
+  "solution": {
+    "problem_id": "mo-373983",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218037",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:47.171529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:11Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-272565",
+  "title": "dg-categories and fully faithful functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/272565",
+  "module": "OMAStatements.S_mo_272565",
+  "file": "statements/mo-272565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "dg: is for differential graded \n\nSuppose that $F: C\\rightarrow D$ is a dg-functor between small dg-categories such that:\n\n• F: Objects of $C$ $\\rightarrow$ Objects of $D$ is injective. \n\n• $Hom_{C}(a,b)\\rightarrow Hom_{D}(F(a),F(b))$ induces an isomorphism in homology for any $a, b \\in C$\n\nLet $\\hat{C}$ be the category of dg-$C$-modules. Is it true that the induced dg-functor \n$$\\hat{F}:\\hat{C}\\rightarrow \\hat{D}$$ is faithfull in the sense that \n\nfor any $x,y\\in \\hat{C} $, $Hom_{\\hat{C}}(a,b)\\rightarrow Hom_{\\hat{D}}(\\hat{F}(a),\\hat{F}(b))$ induces an isomorphism in homology. \n\nEdit: I'm also interested in the particular case when $F:C\\rightarrow D$ is an embedding of dg-categories e.g. when $C$ is a full dg-subcategory of $D$.",
+  "lean": "theorem main :\n    (∀ (R : Type u) [CommRing R] (C D : DgCat R) (F : DgFunctor C D),\n      Function.Injective F.obj → (∀ a b, QuasiIso (F.hom a b)) →\n      InductionQuasiFullyFaithful F) ∧\n    (∀ (R : Type u) [CommRing R] (C D : DgCat R) (F : DgFunctor C D),\n      Function.Injective F.obj → (∀ a b, Function.Injective (F.hom a b).lin) →\n      (∀ a b, QuasiIso (F.hom a b)) → InductionQuasiFullyFaithful F) ∧\n    (∀ (R : Type u) [CommRing R] (C D : DgCat R) (F : DgFunctor C D),\n      Function.Injective F.obj → FullyFaithful F → InductionQuasiFullyFaithful F)",
+  "solution": {
+    "problem_id": "mo-272565",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218033",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:46.188804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:15:09Z"
+}

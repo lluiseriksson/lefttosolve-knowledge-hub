@@ -1,0 +1,37 @@
+{
+  "id": "mo-436325",
+  "title": "What are Burnside's \"fixed systems\" in modern language?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436325",
+  "module": "OMAStatements.S_mo_436325",
+  "file": "statements/mo-436325.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I just read Chapter 17, on rational invariants, in Burnside's classic 1911 text Theory of Groups of Finite Order. It was a great read, and mostly it was straightforward to translate the ideas into modern language, but I was confused by one thing, which is what he means by \"fixed systems\". I will give the passage including his definition, as well as the context leading up to it.\n\nParagraph 263, which begins on p. 357, begins with a set $I_1,\\dots,I_n$ of $n$ algebraically independent rational invariants of a degree-$n$ linear representation of a finite group $G$ of order $N$. (He says nothing about the ground field in this chapter but it's pretty clear from context that we can take it to be $\\mathbb{C}$ or an algebraic closure of $\\mathbb{Q}$. I'll go with $\\mathbb{C}$ for the purposes of this post.) Burnside writes:\n\n...consider the simultaneous equations\n$$I_r = a_r,\\quad (r=1,2,\\dots,n)$$\nwhere the $a$'s are constants.\nIf $$x_1=\\alpha_1,x_2=\\alpha_2,\\dots,x_n=\\alpha_n$$\nis a solution of these equations, so also is\n$$x_1=\\alpha_1^{(S)},x_2=\\alpha_2^{(S)},\\dots,x_n=\\alpha_n^{(S)},$$\nwhere $S$ is any substitution of the group. Two such solutions will be called \"equivalent\"; and the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : Type) [Group G] [Finite G]\n      (ρ : G →* (Space n ≃ₗ[ℂ] Space n))\n      (P Q : Fin n → CoordinatePoly n) (x : Space n),\n      (∀ a : Space n, (Set.range fun g : G => ρ g x) ⊆ solutionSet P Q a) ↔\n        (Set.range fun g : G => ρ g x) ⊆ baseLocus P Q",
+  "solution": {
+    "problem_id": "mo-436325",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218103",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:02:56.399578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:15:04Z"
+}

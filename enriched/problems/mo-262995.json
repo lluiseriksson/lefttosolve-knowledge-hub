@@ -1,0 +1,37 @@
+{
+  "id": "mo-262995",
+  "title": "On decidability of an infinite dimensional dynamic system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262995",
+  "module": "OMAStatements.S_mo_262995",
+  "file": "statements/mo-262995.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262995.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider two infinite dimensional Toeplitz integer matrices $A,B$ where $B$ is just a shift operator and an infinite dimensional vector $V_0$.\n\nGiven a prime $p$ and an infinite dimensional integer vector $U_0$ with $\\|U_0\\|_1\\in\\Bbb Z$ and $\\|U_0\\|_1<\\infty$ is it easy to decide whether there is a $k$ such that the sequence of vectors\n\n$$U_k=AU_{k-1}+V_{k}=AU_{k-1}+BV_{k-1}$$ satisfies $\\|U_k\\|_1=p^t$ for some $t$ (any $t\\in\\Bbb N$)?\n\nHow about just the case $t=0$ ($\\|U_k\\|_1=\\|U_k\\|_2=1$ and here $t$ is fixed to $0$)?\n\nCould there be any useful tools here?",
+  "lean": "theorem main :\n    (¬ Decides (fun p T => ∃ k t : ℕ, HasNorm (T k).1 (p ^ t))) ∧\n    (¬ Decides (fun _ T => ∃ k : ℕ, HasNorm (T k).1 1))",
+  "solution": {
+    "problem_id": "mo-262995",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218098",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:02:56.763817+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:56Z"
+}

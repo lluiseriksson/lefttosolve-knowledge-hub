@@ -1,0 +1,37 @@
+{
+  "id": "mo-405180",
+  "title": "Holomorphic retraction $\\implies$ holomorphic tubular neighbourhood?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/405180",
+  "module": "OMAStatements.S_mo_405180",
+  "file": "statements/mo-405180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a complex manifold and $S \\subset M$ a compact complex submanifold together with a holomorphic retraction\n$$r : M \\to S,$$\ni.e. a holomorphic map which restricts to the identity on $S$.\n\nQuestion. Is there a holomorphic tubular neighbourhood of $S$ in $M$?\n\n(That is, a neighbourhood $U$ of the normal bundle of $S$ in $M$ together with a biholomorphism from $U$ to a neighbourhood of $S$ in $M$ which restricts to the identity on $S$.)\n\nRemarks.\n\n(1) If a tubular neighbourhood exists, then the bundle map gives such a retraction (after replacing $M$ by a neighbourhood of $S$ in $M$).\n\n(2) There are well-known obstructions to holomorphic tubular neighbourhoods. For instance [1], if a tubular neighbourhood exists then the short exact sequences\n$$0 \\to \\mathcal{I}_S / \\mathcal{I}_S^{k + 1} \\to \\mathcal{O}_M/\\mathcal{I}_S^{k+1} \\to \\mathcal{O}_S \\to 0$$\nsplit for all $k \\ge 1$. But, of course, in our case all these sequences do split via $r^* : \\mathcal{O}_S \\to \\mathcal{O}_M$. There is a further condition in [1] called $k$-comfortably embedded, but I'm not sure how it relates to a retraction.\n\nReferences.\n\n[1] Abate, M.; Bracci, F.; Tovena, F. Embeddings of submanifolds and …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (EuclideanSpace ℂ (Fin n)) M]\n      [IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin n)) ω M]\n      (S : Type) [TopologicalSpace S] [CompactSpace S]\n      [ChartedSpace (EuclideanSpace ℂ (Fin m)) S]\n      [IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin m)) ω S]\n      (ι : S → M) (r : M → S),\n      MDifferentiable 𝓘(ℂ, EuclideanSpace ℂ (Fin m)) 𝓘(ℂ, EuclideanSpace ℂ (Fin n)) ι →\n      Function.Injective ι →\n      (∀ x : S, Function.Injective\n        (mfderiv 𝓘(ℂ, EuclideanSpace ℂ (Fin m)) 𝓘(ℂ, EuclideanSpace ℂ (Fin n)) ι x)) →\n      MDifferentiable 𝓘(ℂ, EuclideanSpace ℂ (Fin n)) 𝓘(ℂ, EuclideanSpace ℂ (Fin m)) r →\n      (∀ x : S, r (ι x) = x) →\n      ∃ (k : ℕ) (N : S → Type) (_ : ∀ x, AddCommGroup (N x)) (_ : ∀ x, Module ℂ (N x))\n        (_ : ∀ x, TopologicalSpace (N x))\n        (_ : TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℂ (Fin k)) N))\n        (_ : FiberBundle (EuclideanSpace ℂ (Fin k)) N)\n        (_ : VectorBundle ℂ (EuclideanSpace ℂ (Fin k)) N)\n        (_ : ContMDiffVectorBundle ω (EuclideanSpace ℂ (Fin k)) N\n          𝓘(ℂ, EuclideanSpace ℂ (Fin m))),\n        ∃ (U : Set (Bundle.TotalSpace (EuclideanSpace ℂ (Fin k)) N))\n          (Φ : Bundle.TotalSpace (EuclideanSpace ℂ (Fin k)) N → M)\n          (Ψ : M → Bundle.TotalSpace (EuclideanSpace ℂ (Fin k)) N),\n          IsOpen U ∧\n          (∀ x : S, (⟨x, 0⟩ : Bundle.TotalSpace (EuclideanSpace ℂ (Fin k)) N) ∈ U) ∧\n          (∀ x : S, Φ ⟨x, 0⟩ = ι x) ∧\n          MDifferentiableOn\n            ((𝓘(ℂ, EuclideanSpace ℂ (Fin m))).prod 𝓘(ℂ, EuclideanSpace ℂ (Fin k)))\n            𝓘(ℂ, EuclideanSpace ℂ (Fin n)) Φ U ∧\n          IsOpen (Φ '' U) ∧\n          MDifferentiableOn 𝓘(ℂ, EuclideanSpace ℂ (Fin n))\n            ((𝓘(ℂ, EuclideanSpace ℂ (Fin m))).prod 𝓘(ℂ, EuclideanSpace ℂ (Fin k)))\n            Ψ (Φ '' U) ∧\n          Set.LeftInvOn Ψ Φ U ∧\n          Set.RightInvOn Ψ Φ (Φ '' U)",
+  "solution": {
+    "problem_id": "mo-405180",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218175",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T10:06:48.205163+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:49Z"
+}

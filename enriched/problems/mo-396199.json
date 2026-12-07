@@ -1,0 +1,36 @@
+{
+  "id": "mo-396199",
+  "title": "Inequalities in a paper of J.Bourgain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396199",
+  "module": "OMAStatements.S_mo_396199",
+  "file": "statements/mo-396199.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a paper 'Periodic Nonlinear Schrodinger Equation and Invariant Measures' written by J.Bourgain. And I am wondering if I can have some help from this website.\n\nAt (2.13) of the paper, there is a sequence of inequalities as below.\n\n\\begin{align*}\n\\left\\| \\sum_n \\int_{|\\lambda+n^2|>1} d\\lambda \\frac{\\widehat{\\Gamma(u)}(n,\\lambda)}{\\lambda+n^2}e^{i(nx+\\lambda t)} \\right\\|_{L^4(\\pi\\times [0,1])} \n&\\leq C\\left( \\sum_n \\int d\\lambda \\frac{\\left| \\widehat{\\Gamma(u)}(n,\\lambda) \\right|^2}{1+|\\lambda+n^2|^{\\frac{5}{4}}} \\right)^{1/2}\\\\ \n&\\leq C\\left( \\sum_n \\int d\\lambda \\frac{\\left| \\widehat{\\Gamma(u)}(n,\\lambda) \\right|^2}{1+|\\lambda+n^2|^{\\frac{3}{4}}} \\right)^{1/2}\\\\ \n&\\leq C\\| \\Gamma(u) \\|_{L^{\\frac{4}{3}}(\\pi\\times [0,1])} \n\\end{align*}\n\nWhere $\\pi=\\mathbb{R}/\\mathbb{Z}$.\n\nThe second inequality is easy. I have question on first and last inequalities.\n\nAs for last inequality, I have no idea.... :(\n\nAs for first inequality, it feels like it is typo or something.. because, in order to have that inequality, we should have\n\n$$ \\frac{\\left(1+|\\lambda+n^2|\\right)^{3/4}}{(\\lambda+n^2)^2} \\leq \\frac{1}{1+|\\lambda+n^2|^{5/4}} $$\n\nHere, I have used inequality given in (2.6) of the …",
+  "lean": "theorem main :\n    (∀ t : ℝ, 1 ≤ t →\n      (1 + t) ^ (3/4 : ℝ) / t^2 ≤ 4 / (1 + t ^ (5/4 : ℝ)) ∧\n      1 / (1 + t ^ (5/4 : ℝ)) ≤ 1 / (1 + t ^ (3/4 : ℝ))) ∧\n    (∀ {U V : Type} [MeasurableSpace U] [MeasurableSpace V]\n      (μ : Measure U) [SigmaFinite μ] (ν : Measure V) [SigmaFinite ν]\n      (K : U × V → ℂ) (w : U → ℝ) (f : V → ℂ) (B : ℝ),\n      Measurable K → (∀ z, ‖K z‖ = 1) →\n      Measurable w → (∀ u, 1 ≤ w u) →\n      Measurable f → Integrable f ν → 0 ≤ B →\n      synthesisBound μ ν K w f B →\n      (∫⁻ u, ENNReal.ofReal (‖analysis ν K f u‖^2 / w u) ∂μ) ≤\n        ENNReal.ofReal (B^2)) ∧\n    (∀ {U V : Type} [MeasurableSpace U] [MeasurableSpace V]\n      (μ : Measure U) [SigmaFinite μ] (ν : Measure V) [IsFiniteMeasure ν]\n      (K : U × V → ℂ) (w : U → ℝ) (f : V → ℂ) (C : ℝ),\n      Measurable K → (∀ z, ‖K z‖ = 1) →\n      Measurable w → (∀ u, 1 ≤ w u) →\n      Measurable f → MemLp f (ENNReal.ofReal (4/3 : ℝ)) ν → 0 ≤ C →\n      estimate26 μ ν K w C →\n      (∫⁻ u, ENNReal.ofReal (‖analysis ν K f u‖^2 / w u) ∂μ) ≤\n        ENNReal.ofReal ((C * physicalNorm (4/3) ν f)^2)) ∧\n    (∀ {U V : Type} [MeasurableSpace U] [MeasurableSpace V]\n      (μ : Measure U) [SigmaFinite μ] (ν : Measure V) [IsFiniteMeasure ν]\n      (K : U × V → ℂ) (m : U → ℝ) (f : V → ℂ) (C : ℝ),\n      Measurable K → (∀ z, ‖K z‖ = 1) → Measurable m →\n      Measurable f → MemLp f (ENNReal.ofReal (4/3 : ℝ)) ν → 0 ≤ C →\n      estimate26 μ ν K (modulationWeight m) C →\n      let F := analysis ν K f\n      denominatorEnergy μ m (3/4) F ≤\n        2 * ENNReal.ofReal ((C * physicalNorm (4/3) ν f)^2) ∧\n      denominatorEnergy μ m (5/4) F ≤ 2 * denominatorEnergy μ m (3/4) F ∧\n      (∀ s : Set U, MeasurableSet s → μ s < ∞ →\n        physicalNorm 4 ν (synthesis μ K (truncatedCoefficient s m F)) ≤\n          2 * C * Real.sqrt (denominatorEnergy μ m (5/4) F).toReal) ∧\n      (∃ (h : ∀ n, MemLp (synthesis μ K\n          (truncatedCoefficient (spanningSets μ n) m F)) 4 ν) (g : Lp ℂ 4 ν),\n        Tendsto (fun n => (h n).toLp _) atTop (𝓝 g) ∧\n        ‖g‖ ≤ 2 * C * Real.sqrt (denominatorEnergy μ m (5/4) F).toReal))",
+  "solution": {
+    "problem_id": "mo-396199",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218100",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:02:56.526416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:58Z"
+}

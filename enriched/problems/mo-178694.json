@@ -1,0 +1,36 @@
+{
+  "id": "mo-178694",
+  "title": "Steady state expectation of dynamic system of urns & balls",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/178694",
+  "module": "OMAStatements.S_mo_178694",
+  "file": "statements/mo-178694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have a large number of urns $N+1$. (Large means that the relative difference between $N$ and $N+1$ is well within the error bounds that I care about. The reason for the $+1$ will be apparent momentarily.) Designate them $U_1, U_2,\\ldots U_N$, plus $U_E$ for the extra one.\n\nEach urn has a capacity of $C$ balls.\n\nThere are $B$ balls in the system, $B \\le NC$.\n\nAssume to begin that the \"extra\" urn $U_E$, is empty. At a fixed rate, a ball is chosen at random and moved to $U_E$. This continues until $U_E$ is full, at which point the urn with the fewest balls is chosen as the new $U_E$ and the process continues.\n\nI want to find an expression or estimate for the expected number of balls in the new $U_E$ at steady state.\n\nDisclaimer: I am not a mathematician, although I have some appreciation for its intrinsic beauty, and admiration for those who are. This is a practical question, not an academic one. Also, even if a solution isn't apparent, help in reformulating or the problem in language that will be more broadly familiar to others would be helpful.",
+  "lean": "theorem main :\n    (∀ (N C B : ℕ), B < C → ∀ s t : State N C B, kernel s t = 0) ∧\n    ∀ (N C B : ℕ), 0 < C → C ≤ B → B ≤ N*C →\n      (∀ s : State N C B, total s = (B-minimum s.val).choose (B-C) ∧ UrnMix.prob (kernel s)) ∧\n      (∃ a : State N C B, a.val = packed N C B ∧\n        ∀ s, blockMass C B ≤ UrnMix.power kernel (B/C+1) s a) ∧\n      ∃ p : State N C B → ℝ, UrnMix.stationary kernel p ∧\n        (∀ q, UrnMix.stationary kernel q → q=p) ∧\n        (∀ (s : State N C B) (t r : ℕ),\n          |(UrnMix.step kernel)^[(B/C+1)*t+r] (fun z => (minimum z.val : ℝ)) s -\n            ∑ z, p z * minimum z.val| ≤ (1-blockMass C B)^t*C) ∧\n        (∀ s : State N C B, Filter.Tendsto\n          (fun j : ℕ => (UrnMix.step kernel)^[j] (fun z => (minimum z.val : ℝ)) s)\n          Filter.atTop (nhds (∑ z, p z * minimum z.val))) ∧\n        (∀ (h : ℕ) (L U : ℝ),\n          (∀ s : State N C B, C ∈ s.val →\n            L ≤ (UrnMix.step kernel)^[h] (fun z => (minimum z.val : ℝ)) s ∧\n            (UrnMix.step kernel)^[h] (fun z => (minimum z.val : ℝ)) s ≤ U) →\n          L ≤ ∑ z, p z * minimum z.val ∧ (∑ z, p z * minimum z.val) ≤ U)",
+  "solution": {
+    "problem_id": "mo-178694",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218170",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:06:47.802401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:52Z"
+}

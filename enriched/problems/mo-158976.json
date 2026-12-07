@@ -1,0 +1,36 @@
+{
+  "id": "mo-158976",
+  "title": "counterexample to the Chern number inequality on Fano manifold-II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158976",
+  "module": "OMAStatements.S_mo_158976",
+  "file": "statements/mo-158976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Several days ago I asked in\n\ncounterexample to the Chern number inequality on Fano manifold\n\nthat whether there exists an $n$-dimensional Fano manifold such that it does not satisfy Yau's Chern number inequality $nc_1^n\\leq2(n+1)c_2c_1^{n-2}$.\n\nThen abx provided the desired example. This example and its various generalizations can also be found in Olivier Debarre's book \"Higher-dimensional algebraic geometry\" (page 137). \n\nThe automorphism group of this example is not reductive (page 138 of this book) and so the property that it does not have any K-E metric can also be derived from Matsushima's theorem. \n\nSo my question is whether there exists an example whose automorphism group is reductive such that it does not satisfy Yau's Chern number inequality.\n\nThanks in advance.",
+  "lean": "theorem main : AnticanonicalAmple ∧ Reductive ∧\n    18 * mixedChernNumber < 8 * firstChernNumber",
+  "solution": {
+    "problem_id": "mo-158976",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218034",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:47.580074+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:15:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-263135",
+  "title": "Mahler's theorem for certain refinements of binary forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263135",
+  "module": "OMAStatements.S_mo_263135",
+  "file": "statements/mo-263135.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 1933, Kurt Mahler proved the following: Let $F$ be a binary form with integer coefficients which is irreducible over $\\mathbb{Q}$ and has degree $d \\geq 3$. Then the area $A_F$ of the region\n\n$$\\displaystyle \\{(x,y) \\in \\mathbb{R}^2 : |F(x,y)| \\leq 1 \\}$$\n\nis finite. Put\n$$\\displaystyle N_F(Z) = \\#\\{(x,y) \\in \\mathbb{Z}^2 : |F(x,y)| \\leq Z\\}.$$\nThen the asymptotic relation\n\n$$\\displaystyle N_F(Z) = A_F Z^{\\frac{2}{d}} + O_F\\left(Z^{\\frac{1}{d-1}} \\right)$$\nholds. \n\nIndeed, the requirement that $F$ be irreducible can be replaced with $F$ having non-zero discriminant. Moreover, the implied constant of the big-$O$ term is now known to be bounded in terms of a power of the logarithm of the largest coefficient of $F$. \n\nMy question is the following: is there an analogue of Mahler's theorem known for polynomials of the shape $F(x,y^k)$, where $F$ is a binary form of degree $d \\geq 3$ with non-zero discriminant and $k \\geq 2$ an integer?",
+  "lean": "theorem main :\n    ∃ (a b c d : ℤ) (k : ℕ), cubicDiscriminant a b c d ≠ 0 ∧ 2 ≤ k ∧\n      (MeasureTheory.volume {p : ℝ × ℝ |\n        0 < |cubic a b c d p.1 (p.2 ^ k)| ∧ |cubic a b c d p.1 (p.2 ^ k)| ≤ 1}) = ⊤",
+  "solution": {
+    "problem_id": "mo-263135",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218061",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:47.090935+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:38Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-356934",
+  "title": "Colimits of weak Hausdorff $k$-spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356934",
+  "module": "OMAStatements.S_mo_356934",
+  "file": "statements/mo-356934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Notations:\n\n• $\\mathbf{T}$ is the category of weak Hausdorf $k$-spaces.\n\n• $\\mathbf{K}$ is the category of $k$-spaces.\n\nFact: The inclusion functor $\\mathbf{T} \\subset \\mathbf{K}$ is a right adjoint. It does not preserve colimits in general. However, it preserves pushouts of closed inclusions and transfinite compositions of closed inclusions (in fact, the closedness hypothesis can be removed for transfinite compositions).\n\nObservation: The common point between the two colimits preserved by the inclusion functor $\\mathbf{T} \\subset \\mathbf{K}$ is that it exists a degree function (raise the degree where the closed inclusions are) so that the base small category is a Reedy category which has fibrant constants (which implies that in both case, the colimit functor is a left Quillen functor). \n\n Does this situation have a generalization ?\n\nThe most naive generalization I can think of is: for any small diagram $D:I\\to \\mathbf{T}$ such that $I$ is a Reedy category which has fibrant constants, if for all $f\\in \\vec{I}$ (the direct subcategory), $D(f)$ is a closed inclusion, then the colimits of $D$ calculated in $\\mathbf{T}$ and in $\\mathbf{K}$ are equal.",
+  "lean": "theorem main :\n    IsClosedEmbedding (id : Interval → Interval) ∧ IsClosedEmbedding halve ∧\n    CompactlyGeneratedSpace HalvingQuotient ∧\n    Continuous project ∧ (∀ t, project (halve t) = project t) ∧\n    (∀ (Y : Type) [TopologicalSpace Y] (f : Interval → Y), Continuous f →\n      (∀ t, f (halve t) = f t) →\n      ∃! g : HalvingQuotient → Y, Continuous g ∧ ∀ t, g (project t) = f t) ∧\n    project origin ≠ project endpoint ∧\n    (∀ (Y : Type) [TopologicalSpace Y] [T1Space Y] (f : Interval → Y), Continuous f →\n      (∀ t, f (halve t) = f t) → ∀ t, f t = f origin) ∧\n    ¬ T1Space HalvingQuotient",
+  "solution": {
+    "problem_id": "mo-356934",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218032",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:45.534709+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:45Z"
+}

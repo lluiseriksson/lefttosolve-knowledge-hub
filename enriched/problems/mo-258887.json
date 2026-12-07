@@ -1,0 +1,36 @@
+{
+  "id": "mo-258887",
+  "title": "Minimum product of degrees of generators of finite field extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/258887",
+  "module": "OMAStatements.S_mo_258887",
+  "file": "statements/mo-258887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $L/K$ is a finite extension of fields. When is it true that $$\\min_{\\substack{\\{\\alpha_1, \\ldots, \\alpha_n\\} \\\\ L = K(\\alpha_1, \\ldots, \\alpha_n)}} \\left(\\prod_{i=1}^n [K(\\alpha_i): K] \\right) = [L:K]?$$ By the primitive element theorem, this is certainly true if $L/K$ is separable. This paper seems to suggest the condition does not hold in general for purely inseparable extensions. But I cannot find or think of an explicit counterexample; does anybody know of one?",
+  "lean": "theorem main : ∃ (K L : Type) (_ : Field K) (_ : Field L) (_ : Algebra K L),\n    FiniteDimensional K L ∧ IsPurelyInseparable K L ∧\n    ∀ s : Finset L, IntermediateField.adjoin K (s : Set L) = ⊤ →\n      Module.finrank K L < ∏ a ∈ s, Module.finrank K (IntermediateField.adjoin K {a})",
+  "solution": {
+    "problem_id": "mo-258887",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218153",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T10:06:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:22Z"
+}

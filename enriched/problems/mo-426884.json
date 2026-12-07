@@ -1,0 +1,37 @@
+{
+  "id": "mo-426884",
+  "title": "Combinatorial models of the refined inverse Eulerian numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426884",
+  "module": "OMAStatements.S_mo_426884",
+  "file": "statements/mo-426884.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426884.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I evaluate substitution of an infinite set of indeterminates $(c_1,c_2,c_3,\\cdots)$ into the infinite set of refined Eulerian polynomials $[E]$ of OEIS A145271, I obtain the Taylor series coefficients at the origin of the compositional inverse\n\n$f^{(-1)}(x) = x + E_1(c_1) \\frac{x^2}{2!} + E_2(c_1,c_2) \\frac{x^3}{3!} + \\cdots = x + b_1 \\frac{x^2}{2!} + b_2 \\frac{x^3}{3!} + \\cdots$\n\nof the formal Taylor series, or exponential generating function\n\n$f(x) = x + a_1 \\frac{x^2}{2!} + a_2 \\frac{x^3}{3!} + \\cdots $\n\nthat satisfies\n\n$g(x) = 1 + c_1x + c_2 \\frac{x^2}{2!} + c_3 \\frac{x^3}{3!} + \\cdots = \\frac{1}{f'(x)} = \\frac{1}{1 +a_1x+ a_2 \\frac{x^2}{2!} + a_3 \\frac{x^3}{3!} + \\cdots} .$\n\nDenote this transformation by\n\n$[E][c] = [b]$.\n\nThe same results issue from the following substitution into the classic Lagrange inversion polynomials $[L]$ of A134685:\n\n$[L][a] = [b].$\n\nIn addition, if we define the reciprocal polynomials $[P]$ of A133314 by\n\n$\\frac{x}{h(x)} = \\frac{1}{1 + d_1x + d_2 \\frac{x^2}{2!} + d_3 \\frac{x^3}{3!} + \\cdots} = 1 + P_1(d_1) + P_2(d_1,d_2) \\frac{x^2}{2!} + P_3(d_1,d_2,d_3) \\frac{x^3}{3!} + \\cdots$\n\n(which turn out to be the refined Euler characteristic polynomials …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (f inv : PowerSeries R),\n    constantCoeff f = 0 → coeff 1 f = 1 → constantCoeff inv = 0 →\n    subst f inv = X →\n    ∀ n : ℕ, coeff n (subst inv (derivative R f)) = (chainWeights f n).sum",
+  "solution": {
+    "problem_id": "mo-426884",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218060",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:46.374216+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:42Z"
+}

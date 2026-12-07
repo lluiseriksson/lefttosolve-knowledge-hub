@@ -1,0 +1,37 @@
+{
+  "id": "mo-409718",
+  "title": "Perturbing the approximation property from the Lipschitz-free space to stay in the Wasserstein space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409718",
+  "module": "OMAStatements.S_mo_409718",
+  "file": "statements/mo-409718.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d,x)$ be a separable pointed metric space and let $\\mathcal{F}(X)$ be its Arens-Eells (also called its Lipschitz-Free space; in the case where $X$ is Banach) space. We view the $1$-Wasserstein space $\\mathcal{W}(X)$ as a convex subset of $\\mathcal{F}(X)$ via the usual embedding:\n$$\n\\mathcal{W}(X)\\ni \\mu \\mapsto \\left[f\\mapsto \\int_{u\\in X} f(u) [\\mu-\\delta_{x}](du)\\right] \\in \\operatorname{Lip}_0(X)' =:\\mathcal{F}(X); \\qquad \\boldsymbol{(1)}\n$$\nwhere the functions $f$ on the right-hand side belong to $\\operatorname{Lip}_0(X)$ (so $f(x)=0$, but for generality I have defined them on all of $\\operatorname{Lip}(X)$).\n\nTHE ASSUMPTION:\n\nWe assume that $(X,d,x)$ is such that $\\mathcal{F}(X)$ has the bounded approximation property (BAP) (extensive research has been conducted over the last decade on this question, and many \"interesting/typical\" pointed metric spaces satisfy this assumption). Furthermore, in a broad range of \"tame cases\" explicit estimates on the operator-norm of the sequence of operators realizing the bounded-approximation property are known (for instance for any closed-subset of an $N$-dimensional Euclidean space the rate is $C\\sqrt{N}$ for some universal constant …",
+  "lean": "theorem main :\n    ∃ K : Set StarFree, K ⊆ starWasserstein ∧\n      (∃ T : ℕ → StarFree →L[ℝ] StarFree,\n        (∀ n, FiniteDimensional ℝ (LinearMap.range (T n).toLinearMap)) ∧\n        (∀ n, ‖T n‖ ≤ 1) ∧\n        (∀ x : StarFree, Tendsto (fun n => T n x) atTop (𝓝 x))) ∧\n      ¬ ∃ A : ℕ → StarFree →ᵃ[ℝ] StarFree,\n        (∀ n, FiniteDimensional ℝ (LinearMap.range (A n).linear)) ∧\n        (∀ n, Set.MapsTo (A n) K K) ∧\n        (∀ x ∈ K, Tendsto (fun n => A n x) atTop (𝓝 x))",
+  "solution": {
+    "problem_id": "mo-409718",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218062",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:18Z"
+}

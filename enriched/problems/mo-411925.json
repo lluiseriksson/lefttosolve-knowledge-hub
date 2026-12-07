@@ -1,0 +1,36 @@
+{
+  "id": "mo-411925",
+  "title": "Caccioppoli inequality in $ \\mathbb{R}^2 $",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/411925",
+  "module": "OMAStatements.S_mo_411925",
+  "file": "statements/mo-411925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-411925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ \\Omega\\subset\\mathbb{R}^d $ be a Lipschitz domain and $ A=(a_{ij}(y)):\\Omega\\to\\mathbb{R}^{d\\times d} $ be a matrix valued function with uniformly elliptic conditions i.e. $ \\lambda|\\xi|^2\\leq a_{ij}(y)\\xi_i\\xi_j\\leq\\lambda^{-1} |\\xi|^2 $ with $ \\lambda>0 $. Consider the equation\n$$ -\\operatorname{div}(A\\nabla u)=F+\\operatorname{div}(G) $$\nwhere $ F\\in L^q(\\Omega) $ and $ G\\in L^p(\\Omega) $ with $ p,q $ to be determined. For $ \\psi\\in C_0^{\\infty}(\\Omega) $, we can choose test function $ \\psi^2 u $ and get\n$$ \\int_{\\Omega}|\\nabla u|^2|\\psi|^2dx\\leq C\\left\\{\\int_{\\Omega}|u|^2|\\nabla\\psi|^2dx+\\int_{\\Omega}|G|^2|\\psi|^2dx+\\int_{\\Omega}|F||u||\\psi|^2dx\\right\\}. $$\nIf $ B\\subset 2B\\subset\\Omega $ with $ B(x,r) $, we can choose $ \\psi $ be the cut off function $ \\phi\\in C_{0}^{\\infty}(2B) $ with $ \\phi\\equiv 1 $ in $ B $ and $ |\\nabla\\phi|\\leq\\frac{C}{r} $. When $ d\\geq 3 $, we can get that for $ q=2d/(d+2) $,\n\\begin{eqnarray}\n\\int_{\\Omega}\\phi^2|F||u|dx&\\leq&\\left(\\int_{\\Omega}(\\phi|u|)^{2d/(d-2)}dx\\right)^{(d-2)/(2d)}\\left(\\int_{\\Omega}(\\phi|F|)^qdx\\right)^{1/q}\\\\\n&\\leq&\\left(\\int_{\\Omega}|\\nabla(\\phi …",
+  "lean": "theorem main : ∀ M : ℝ, 0 ≤ M →\n    ∃ a : ℝ, 0 < a ∧ a ≤ 1 ∧\n      (∀ t ∈ Set.Icc (0 : ℝ) 4,\n        HasDerivAt (profile a) (slope a t) t ∧\n        HasDerivAt (fun s => -4 * (s * slope a s)) (source a t) t ∧ 0 ≤ source a t) ∧\n      (∫ t in (0 : ℝ)..4, (profile a t)^2) ≤ 100 ∧\n      (∫ t in (0 : ℝ)..4, |source a t|) ≤ 2 ∧\n      M < ∫ t in (0 : ℝ)..1, 4 * t * (slope a t)^2",
+  "solution": {
+    "problem_id": "mo-411925",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218059",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:45.515752+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:15:11Z"
+}

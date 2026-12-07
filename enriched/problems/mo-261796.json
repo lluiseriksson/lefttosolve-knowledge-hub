@@ -1,0 +1,36 @@
+{
+  "id": "mo-261796",
+  "title": "Spectrum of a special sum of matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261796",
+  "module": "OMAStatements.S_mo_261796",
+  "file": "statements/mo-261796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a vector space with a tensor product structure $H = V^{\\otimes m}$ and suppose I have some traceless Hermitian operator $A: V \\otimes V \\rightarrow V \\otimes V$. Denote by $A_{i,j}$ the operator that acts as $A$ on the ordered $(i,j)$th tensor coordinates and as the identity everywhere else. I was wondering if there are any general tricks for either producing the spectrum or upper bounding the Schatten 1-norm of the operator\n\n$$B = \\frac{1}{m(m-1)}\\sum\\limits_{i \\neq j} A_{i,j}. $$\n\nI'm also particularly interested in the case in which the partial trace of A across either subsystem is the identity. Intuitively, I'd like to see how much the \"frustration\" of averaging misaligned operators reduces the spectrum of $B$. Here I suppose the parameters are $m, \\dim(V)$, and $A$ itself. Of course if $A$ is the identity (and certainly not traceless), then there's no \"frustration\" and nothing happens, but what about more general $A$?\n\nThanks!",
+  "lean": "theorem main : ∀ (m d : ℕ) (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n    2 ≤ m → 0 < d → A.IsHermitian → A.trace = 0 →\n    average (m := m) A = average (sym A) ∧\n    (∃ h : (average (m := m) A).IsHermitian,\n      ∀ R : ℝ, (∀ i, ∑ j, ‖sym A i j‖ ≤ R) →\n        (∑ k, |h.eigenvalues k|) ≤ (d : ℝ)^m * R) ∧\n    ¬ (∀ i j : Fin d, (∑ k : Fin d, A (i,k) (j,k)) = if i = j then 1 else 0) ∧\n    ¬ (∀ i j : Fin d, (∑ k : Fin d, A (k,i) (k,j)) = if i = j then 1 else 0)",
+  "solution": {
+    "problem_id": "mo-261796",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218094",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:02:56.342468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:20Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-270221",
+  "title": "Can this set of equations be solved explicitly for algebraic curves?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/270221",
+  "module": "OMAStatements.S_mo_270221",
+  "file": "statements/mo-270221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my recent work I stumbled upon a set of two equations. I'm interested in solving by eliminating auxiliary variable \"$z$\" and getting algebraic curve in terms of $x$ and $y$ given by the zero locus of some polynomial.\n\n$$ \\begin{cases} y = e^{x \\partial_x W (x,z) }= \\frac{(-1)^{C_{11}}x^{C_{11}} z^{1 - C_{11} + C_{12}}}{z-x} \\\\ 1 = e^{z \\partial_z W(x,z)} = \\frac{(-1)^{C_{22}-C_{11}}x^{C_{12}-C_{11}}(x-z) z^{C_{11} - 1 - 2 C_{12} + C_{22}}}{z-1} \\end{cases} $$\n\nor in polynomial form:\n$$ \\begin{cases} P(y,x,z) = z^{C_{12}+1} x^{C_{11}} (-1)^{C_{11}} - y z^{C_{11}+1} + y x z^{C_{11}} = 0 \\\\ Q(y,x,z) = z^{C_{12}+2} - z^{C_{12}+1} + (-1)^{1 - C_{11} + C_{22}} x^{C_{12}-C_{11}} (x-z) z^{C_{22}+ C_{11} +1}=0 \\end{cases} $$\n\n$C_{ij}$ are assumed to be positive (or zero) integer coefficients. Moreover, one of them can be set to zero. There is additionally a symmetry that exchanges $C_{11} \\leftrightarrow C_{22}$ which gives the same algebraic curve. \n\nNote that these equations can be solved by calculating the determinant of the Sylvester matrix of $P$ and $Q$ or the polynomial resultant if we set the coefficients $C_{ij}$ to some value. Also note that algebraic curves can be easily …",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-270221",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218058",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:47.933523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:34Z"
+}

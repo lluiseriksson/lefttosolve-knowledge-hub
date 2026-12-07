@@ -1,0 +1,36 @@
+{
+  "id": "mo-238942",
+  "title": "Chief factors and local formation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238942",
+  "module": "OMAStatements.S_mo_238942",
+  "file": "statements/mo-238942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every thing below is concerned with finite groups.\n\nMy question is about this paper\n\nA class of groups is a collection $\\mathcal{X}$ of groups with the property that \nif $G \\in \\mathcal{X}$ and if $H \\cong G$, then $H \\in \\mathcal{X}$.\n\nA class of groups $\\mathcal{F}$ is called a formation, provided that the following\nconditions are satisfied:\n\n(1) If $G \\in \\mathcal{F}$, then $G/N \\in \\mathcal{F}$ for any normal subgroup $N$ of $G$,\n\n(2) If $G/M$ and $G/N$ are both in $\\mathcal{F}$, then $G/(M \\cap N) \\in \\mathcal{F}$ for any normal subgroups $M$ and $N$ of $G$.\n\nNow let $\\Pi$ be the set of all prime numbers. Then, by a formation function $f$,\nwe mean a function $f$ define on $\\Pi$ such that $f(P)$, possibly empty, is a formation.\nA chief factor $H/K$ of a group $G$ is called $f$-central in $G$ if $G/C_{G}(H/K) \\in f(p)$ for all primes $p$ dividing $|H/K|$. A formation is a local formation if there exists a formation function $f$ such that $\\mathcal{F}$ is a local formation defined by $f$ and we write $\\mathcal{F}=LF(f)$ and call $f$ a local definition of $\\mathcal{F}$.\n\nAmong all the possible local definitions for a local formation , there exists\nexactly one of them, denoted it …",
+  "lean": "theorem main :\n    ∃ (G : Type) (grp : Group G),\n      letI := grp\n      Finite G ∧ 2 ∣ Nat.card G ∧\n      ∃ (H : Subgroup G) (_hH : H.Normal),\n        ¬ 2 ∣ Nat.card H ∧ H ≠ ⊥ ∧\n        (∀ K : Subgroup G, K.Normal → K ≤ H → K = ⊥ ∨ K = H) ∧\n        ∃ (q : ℕ) (_hq : q.Prime),\n          q ∣ Nat.card H ∧\n          ∃ hC : (Subgroup.centralizer (H : Set G)).Normal,\n            letI := hC\n            ¬ HasNormalTwoComplement (G ⧸ Subgroup.centralizer (H : Set G))",
+  "solution": {
+    "problem_id": "mo-238942",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218063",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:47.169159+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:36Z"
+}

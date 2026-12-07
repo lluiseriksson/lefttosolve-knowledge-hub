@@ -1,0 +1,36 @@
+{
+  "id": "mo-145067",
+  "title": "localization of the $L^p$ variation for heat equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145067",
+  "module": "OMAStatements.S_mo_145067",
+  "file": "statements/mo-145067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm struggling with yet another question for the classical heat equation in the whole space $R^d$. This question seems basic at first sight, but I think it is nontrivial in the end so here it is.\n\nThe setting:\n\nLet $E\\subset R^d$ be a closed set with positive finite Lebesgue measure $0<|E|<\\infty$ (no smoothness assumptions at all so $E$ may be very ugly), and consider a nonnegative function $0\\leq u_0\\in L^1\\cap L^p(R^d)$ for some $p>1$ with support $supp(u_0)=E$. Let $\\Gamma_t(z)=\\frac{1}{(4\\pi t)^{d/2}}e^{-\\frac{|z|^2}{4t}}$ be the usual heat kernel, and $u(t,x)=[\\Gamma_t * u_0](x)$ the distributional solution of the heat equation $\\partial_t u=\\Delta u$ in $R^d$ with initial datum $u_0$. We know that $|u(t)|_{L^p(R^d)}\\leq |u_0|_{L^p(R^d)}$ and $|u(t)|_{L^1}=|u_0|_{L^1}$ for all $t\\geq 0$, and by the minimum principle there is instantaneous invasion $u(t,x)>0$ for any $t>0$ and all $x\\in R^d$.\n\nMy question:\n\nIs it true (and how to show) that the variation of the $L^p$ norm at time $t=0$ is concentrated on the initial support $E=supp(u_0)$? More precisely, do we have\n$$\n\\lim\\limits_{t\\downarrow 0}\\frac{|u(t)|_{L^p(E^c)}}{t}=\\lim\\limits_{t\\downarrow …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d →\n      ∀ (E : Set (EuclideanSpace ℝ (Fin d))), IsClosed E →\n        0 < volume E → volume E < ∞ →\n        ∀ (u₀ : EuclideanSpace ℝ (Fin d) → ℝ),\n          (∀ᵐ x ∂volume, 0 ≤ u₀ x) →\n          ∀ (p : ℝ), 1 < p →\n            MemLp u₀ 1 volume → MemLp u₀ (ENNReal.ofReal p) volume →\n            essentialSupport u₀ = E →\n            Tendsto\n              (fun t : Set.Ioi (0 : ℝ) =>\n                eLpNorm (heatEvolution u₀ t) (ENNReal.ofReal p) (volume.restrict Eᶜ) /\n                  ENNReal.ofReal (t : ℝ))\n              (comap (fun t : Set.Ioi (0 : ℝ) => (t : ℝ)) (𝓝[>] (0 : ℝ)))\n              (𝓝 (0 : ℝ≥0∞))",
+  "solution": {
+    "problem_id": "mo-145067",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218084",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:02:56.64787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:26Z"
+}

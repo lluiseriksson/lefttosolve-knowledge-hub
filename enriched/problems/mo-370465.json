@@ -1,0 +1,37 @@
+{
+  "id": "mo-370465",
+  "title": "Finite étale morphism from a scheme to an algebraic space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370465",
+  "module": "OMAStatements.S_mo_370465",
+  "file": "statements/mo-370465.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370465.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : X \\to Y$ be a finite, surjective étale morphism of algebraic spaces (say, of finite type over some noetherian scheme). Assume that $X$ is a scheme. Does this imply that $Y$ is a scheme? Is $Y$ the quotient of $X$ by the relation $R = \\{(x,y) \\in X \\times X \\ : \\ f(x) = f(y) \\} \\subseteq X \\times X$?",
+  "lean": "theorem main : ∀ (X : Scheme.{u}) (Y : SiteSheaf) (f : represented X ⟶ Y),\n    FiniteEtaleCover f →\n    Nonempty (IsColimit (Cofork.ofπ f (pullback.condition (f := f) (g := f))))",
+  "solution": {
+    "problem_id": "mo-370465",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218036",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:59:47.750399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:15:06Z"
+}

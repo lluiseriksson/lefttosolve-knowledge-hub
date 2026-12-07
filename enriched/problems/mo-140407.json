@@ -1,0 +1,36 @@
+{
+  "id": "mo-140407",
+  "title": "Upper bound on the maxima of ratio of expectation of quantities under Gaussian measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/140407",
+  "module": "OMAStatements.S_mo_140407",
+  "file": "statements/mo-140407.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140407.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\lambda,\\eta >0$ be given, and $u:\\mathbb{R}\\rightarrow \\mathbb{R}$ be a real valued function. Define \n$$\\Delta(u)= \\frac{\\int u(h) \\exp(-\\eta u(h))\\exp(-\\frac{\\lambda}{2}h^2)~\\mathrm{d}h}{\\int \\exp(-\\eta u(h))\\exp(-\\frac{\\lambda}{2}h^2)~\\mathrm{d}h}$$\n\nI want to find an upper bound on $P_0$, which is defined as $$P_0=\\sup_{u:\\mathbb{R}\\rightarrow \\mathbb{R}} \\Delta(u),$$ subject to the following two constraints.\n\n• $u(h^*)=0$, for some given $h^*\\in \\mathbb{R}$.\n\n• $u$ is Lipschitz in the Euclidean metric with Lipschitz constant bounded by $L$.\n\nI have been unsuccessful at solving this problem. Here are the things that I have attempted. \n\nSuppose we want an upper bound for the quantity.\n$$P_1= \\max_{x_2,\\ldots x_n} \\frac{\\sum_{i=1}^n p_i x_i \\exp(-\\eta x_i)}{\\sum_{i=1}^n p_i \\exp(-\\eta x_i)}$$ where $x_1$ is fixed at 0, and the vector $[p_1,\\ldots,p_n]$ is a probability vector, i.e. $p_i\\geq 0,\\sum_{i=1}^n p_i=1$. The maxima for the optimization problem involved in the calculation of $P_1$, is attained when $x_2=\\ldots=x_n=x$. One can then show, via straightforward calculations, that $P_1\\leq \\frac{1}{\\eta}\\log(1/p_1)$. Calculation of an upper bound on $P_0$, can be seen as …",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-140407",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218096",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:02:56.711532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T10:14:24Z"
+}
