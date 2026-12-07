@@ -1,0 +1,37 @@
+{
+  "id": "mo-405008",
+  "title": "A projective module over a domain that is not faithfully flat?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/405008",
+  "module": "OMAStatements.S_mo_405008",
+  "file": "statements/mo-405008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a (noncommutative) unital ring which is a domain and let $\\mathcal{N}$ be a non-zero projective (right) module. Projectivity of course implies that $\\mathcal{N}$ is flat, but does the fact that $R$ is also a domain imply that $\\mathcal{N}$ is faithfully flat?",
+  "lean": "theorem main :\n    ∀ (R : Type*) [Ring R] [IsDomain R] (N : Type*) [AddCommGroup N]\n      [Module Rᵐᵒᵖ N] [Nontrivial N] [Module.Projective Rᵐᵒᵖ N],\n      ∀ I : Ideal R, I ≠ ⊤ → rightProducts (N := N) I ≠ ⊤",
+  "solution": {
+    "problem_id": "mo-405008",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218729",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:52:55.755756+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:39Z"
+}

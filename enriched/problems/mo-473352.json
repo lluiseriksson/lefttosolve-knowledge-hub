@@ -1,0 +1,36 @@
+{
+  "id": "mo-473352",
+  "title": "Convex planar regions such that every boundary point has a 'fair bisector' passing thru it",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473352",
+  "module": "OMAStatements.S_mo_473352",
+  "file": "statements/mo-473352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We add a little to On 'fair bisectors' of planar convex regions and A claim on the concurrency of area bisectors of planar convex regions .\n\nA fair bisector of a planar convex region is a line that cuts the region into 2 convex pieces of equal area and equal perimeter.\n\nEvidently, if a planar convex region is centrally symmetric, for every boundary point, the line thru it and the center will be a fair bisector. Here we ask about the converse:\n\n• If a planar convex region is such that there is a fair bisector passing through every one of its boundary points (no further conditions specified), is the region necessarily centrally symmetric?",
+  "lean": "theorem main :\n    ∀ K : Set (EuclideanSpace ℝ (Fin 2)), IsCompact K → Convex ℝ K → (interior K).Nonempty →\n      (∀ x ∈ frontier K, ∃ n : EuclideanSpace ℝ (Fin 2), IsFairBisector K x n) →\n      IsCentrallySymmetric K",
+  "solution": {
+    "problem_id": "mo-473352",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/34869#proofs/mo-473352.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:58:53.839473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:28Z"
+}

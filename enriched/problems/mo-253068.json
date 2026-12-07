@@ -1,0 +1,37 @@
+{
+  "id": "mo-253068",
+  "title": "The asymptotic behavior of the ratio between the largest two of $n$ i.i.d. chi-square random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253068",
+  "module": "OMAStatements.S_mo_253068",
+  "file": "statements/mo-253068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is about the asymptotic behavior of the ratio between the largest and second largest values of $n$ independent chi-square random variables. \n\nLet $X_1, \\ldots, X_n$ be $n$ independent and identically distributed random variables with distribution $\\chi_1^2$. Let $X_{(n)}$ be the largest and $X_{(n-1)}$ be the second largest of these $n$ random variables. I was wondering what is the asymptotic order of $X_{(n)}/ X_{(n-1)}$. My conjecture is that this quantity has the order of $1 + O(1/ \\log n)$. \n\nCan we show that \n\\begin{equation}\n\\frac{X_{(n)}} {X_{(n-1)}} - 1 \\asymp \\frac{C}{\\log n} \n\\end{equation}\nwith high probability, where $C$ is a constant?",
+  "lean": "theorem main : ∃ a b : ℝ, 0 < a ∧ a ≤ b ∧\n    Filter.Tendsto (comparisonProbability a b) Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-253068",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212702",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:16:43.828347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:02Z"
+}

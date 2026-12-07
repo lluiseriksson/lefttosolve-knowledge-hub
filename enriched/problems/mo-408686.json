@@ -1,0 +1,36 @@
+{
+  "id": "mo-408686",
+  "title": "preserving quasi isomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408686",
+  "module": "OMAStatements.S_mo_408686",
+  "file": "statements/mo-408686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question has raised from my current research; the terminology and notation comes from either of C. Weibel's \"introduction to homological algebra\" or \"Methods of Homological algebra\" by S. Gelfand and Y. Manin. Let $I^\\bullet$ be an exact left-bounded complex of modules over a ring $R$ all of whose terms, except for the first leftmost nonzero one, are injective modules. Let $M$ be an $R$-module and take an injective resolution\n$$0\\rightarrow M\\rightarrow E^0\\rightarrow E^1\\rightarrow\\cdots$$\nof $M$; this can be described in terms of a quasi isomorphism $M\\rightarrow E^\\bullet$ where I view $M$ as a complex concentrated in degree zero and $E^\\bullet$ is just the deleted resolution $0\\rightarrow E^0\\rightarrow E^1\\rightarrow\\cdots$. My question is that does the functor $Hom_R^\\bullet(I^\\bullet, -)$, as defined in the aforementioned books, preserve this quasi isomorphism? That is to say, I want to know if the complexes $Hom_R^\\bullet(I^\\bullet, M)$ and $Hom_R^\\bullet(I^\\bullet, E^\\bullet)$ are quasi isomorphic.\n\nMy plan is to use Acyclicity Theorem, mentioned on page 54 of B. Iversen's \"Cohomology of sheaves\". For, I need to show that both $M$ and $E^\\bullet$ are …",
+  "lean": "theorem main :\n    ¬ (∀ (R : Type) [Ring R] (I M E : CochainComplex (ModuleCat.{0} R) ℤ) (f : M ⟶ E),\n      (∀ j : ℤ, I.ExactAt j) →\n      (∃ a : ℤ, (∀ j : ℤ, j < a → IsZero (I.X j)) ∧\n        (∀ j : ℤ, a < j → CategoryTheory.Injective (I.X j))) →\n      (∀ j : ℤ, j ≠ 0 → IsZero (M.X j)) →\n      (∀ j : ℤ, j < 0 → IsZero (E.X j)) →\n      (∀ j : ℤ, CategoryTheory.Injective (E.X j)) →\n      QuasiIso f →\n      ∀ n : ℤ,\n        let Q := HomotopyCategory.quotient (ModuleCat.{0} R) (ComplexShape.up ℤ)\n        Function.Bijective (fun g : Q.obj I ⟶ (Q.obj M)⟦n⟧ =>\n          g ≫ (Q.map f)⟦n⟧'))",
+  "solution": {
+    "problem_id": "mo-408686",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218763",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:52:50.442076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:53Z"
+}

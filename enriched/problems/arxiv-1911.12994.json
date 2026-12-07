@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1911.12994",
+  "title": "An obstruction to small-time controllability of the bilinear Schr{ö}dinger equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1911.12994",
+  "module": "OMAStatements.S_arxiv_1911_12994",
+  "file": "statements/arxiv-1911.12994.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1911.12994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we investigate the conjecture that if the classical system is not small-time controllable, then the corresponding quantum system is not small-time controllable either.\n\nIn this article we discuss which controllability properties of classical Hamiltonian systems are preserved after quantization. We discuss some necessary and some sufficient conditions for small-time controllability of classical systems and quantum systems using the WKB method. In particular, we investigate the conjecture that if the classical system is not small-time controllable, then the corresponding quantum system is not small-time controllable either.",
+  "lean": "theorem main : ∀ {M : Type*} [TopologicalSpace M] (J : M × ℝ≥0 → ℝ),\n    Continuous J → (∀ x, J (x, 0) = 1) →\n    (∀ x, 0 < firstZero J x) ∧ LowerSemicontinuous (firstZero J) ∧\n      ∀ K : Set M, IsCompact K → ∃ ε : ℝ≥0, 0 < ε ∧\n        ∀ x ∈ K, (ε : ℝ≥0∞) ≤ firstZero J x",
+  "solution": {
+    "problem_id": "arxiv-1911.12994",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208831",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T22:20:46.974405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:11Z"
+}

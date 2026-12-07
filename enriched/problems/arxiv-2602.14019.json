@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.14019",
+  "title": "Long time smooth solutions of 2-D quadratic quasilinear wave equations in exterior domains with Neumann boundary conditions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.14019",
+  "module": "OMAStatements.S_arxiv_2602_14019",
+  "file": "statements/arxiv-2602.14019.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.14019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, so far it is still open for the corresponding 2-D Neumann boundary value problem.\n\nFor the 3-D quadratic quasilinear wave equations in exterior domains with Dirichlet or Neumann boundary conditions, the global existence or the maximal existence time of small data smooth solutions have been established in the past. However, so far it is still open for the corresponding 2-D Neumann boundary value problem. In this paper, we investigate the long time existence of small data solutions to 2-D quadratic quasilinear wave equations with homogeneous Neumann boundary values. Our main ingredients include: establishing some new pointwise spacetime decay estimates for the 2-D initial boundary value problem of the divergence form wave equations, and introducing a series of good unknowns to derive the required energy estimates. The obtained results can be directly applied to the initial boundary value problem of 2-D isentropic and irrotational compressible Euler equations for both the polytropic gases and the Chaplygin gases in exterior domains with impermeable conditions, the 2-D relativistic membrane equations and 2-D membrane equations with homogeneous Neumann boundary values.",
+  "lean": "theorem main : ∀ (μ A B C D : ℝ) (f : ℝ → ℝ), 0 ≤ μ → μ < 1 / 2 → 0 ≤ A → 0 < B → 0 ≤ C → 0 ≤ D →\n    ContinuousOn f (Set.Ici 0) → (∀ t, 0 ≤ t → 0 ≤ f t) →\n    (∀ t, 0 ≤ t → f t ≤ A + B * (∫ s in (0 : ℝ)..t, f s / (1 + s) ^ (1 / 2 - μ)) +\n      C * (1 + t) ^ D) →\n    ∀ t, 0 ≤ t → f t ≤ Real.exp (B / (μ + 1 / 2) * (1 + t) ^ (μ + 1 / 2)) * (A + C * (1 + t) ^ D)",
+  "solution": {
+    "problem_id": "arxiv-2602.14019",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209065",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:05.34047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:15Z"
+}

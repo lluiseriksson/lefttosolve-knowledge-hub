@@ -1,0 +1,37 @@
+{
+  "id": "mo-472185",
+  "title": "Are there convex polyhedrons that can be cut into mutually congruent connected pieces only if pieces are non-convex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/472185",
+  "module": "OMAStatements.S_mo_472185",
+  "file": "statements/mo-472185.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472185.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is the 3D (and higher D) version of A claim on partitioning a convex planar region into congruent pieces\n\n• Is there a 3D convex polyhedral solid that can be cut into 2 mutually congruent non-convex polyhedral solids but not into 2 mutually congruent convex solids? The question with say, 3 replacing 2 will also be interesting.\n\nRemark: I had thought that Noam Elkies's pentagon on the above linked page (it allows partition into 2 non-convex and congruent polygons but not into 2 convex congruent polygons) can be 'lofted' into a\npentagonal pyramid - with every horizontal section a scaled down copy of the pentagonal base - that can be cut into 2 congruent non-convex polyhedrons but not into 2 convex and congruent polyhedrons. But it doesn't look obvious that congruence of the 2 pieces can be achieved naturally.\n\nIf a polyhedron with the desired property is found, one could try to characterize all polyhedrons that can be cut into 2 congruent non-convex polyhedrons but not into convex congruent polyhedrons. Increasing the number of pieces in the question might make the question more difficult.\n\nNote: As has been noted more recently in the above linked page, even on the plane, I …",
+  "lean": "theorem main : ∃ P : Set Space, IsConvexPolytope P ∧\n    (∃ A B : Set Space, IsPolyhedralSolid A ∧ IsPolyhedralSolid B ∧ IsCut P A B ∧ Congruent A B) ∧\n    ¬ (∃ A B : Set Space, Convex ℝ A ∧ Convex ℝ B ∧ (interior A).Nonempty ∧ (interior B).Nonempty ∧\n        IsCut P A B ∧ Congruent A B)",
+  "solution": {
+    "problem_id": "mo-472185",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19799#proofs/mo-472185.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T23:12:01.306876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:04Z"
+}

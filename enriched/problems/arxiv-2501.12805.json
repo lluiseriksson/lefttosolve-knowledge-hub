@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.12805",
+  "title": "A fractal local smoothing problem for the wave equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.12805",
+  "module": "OMAStatements.S_arxiv_2501_12805",
+  "file": "statements/arxiv-2501.12805.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.12805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture for $L^p\\to L^q$ generalizations.\n\nFor any given set $E\\subset [1,2]$, we discuss a fractal frequency-localized version of the $L^p$ local smoothing estimates for the half-wave propagator with times in $E$. A conjecture is formulated in terms of a quantity involving the Assouad spectrum of $E$ and the Legendre transform. We validate the conjecture for radial functions. We also prove a similar result for fractal-time $L^2\\to L^q$ and square function bounds, for arbitrary $L^2$ functions and general time sets. We formulate a conjecture for $L^p\\to L^q$ generalizations.",
+  "lean": "theorem main : ∀ (d : ℕ), 1 ≤ d → ∀ (φ : ℝ → ℝ),\n    ContDiff ℝ ⊤ φ → tsupport φ ⊆ Set.Ioo (1 / 4 : ℝ) 4 →\n    ∀ (E : Set ℝ), E ⊆ Set.Icc 1 2 →\n    ∀ (p q s : ℝ), 1 < p → p ≤ q → p / (p - 1) < q →\n      criticalExponent d E p q < s →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ (j : ℕ), 1 ≤ j → ∀ F : Finset ℝ, IsDiscretization E ((2 : ℝ) ^ j)⁻¹ F →\n          ∀ f : SchwartzMap (Space d) ℂ,\n            ENNReal.rpow\n              (∑ t ∈ F, ENNReal.rpow\n                (eLpNorm (localizedHalfWave φ j t f) (ENNReal.ofReal q) volume) q)\n              (1 / q) ≤\n              ENNReal.ofReal (C * (2 : ℝ) ^ ((j : ℝ) * s)) *\n                eLpNorm f (ENNReal.ofReal p) volume",
+  "solution": {
+    "problem_id": "arxiv-2501.12805",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208334",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T22:53:10.823554+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:09Z"
+}

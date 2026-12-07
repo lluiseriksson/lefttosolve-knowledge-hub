@@ -1,0 +1,37 @@
+{
+  "id": "mo-458260",
+  "title": "How a circle $S^1$ acts on the Cayley plane $OP^2$ with exactly three fixed points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458260",
+  "module": "OMAStatements.S_mo_458260",
+  "file": "statements/mo-458260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The complex projective $CP^2$, the quaternionic projective space $HP^2$, and the octonionic projective space $OP^2$ each admit a circle action with $3$ fixed\npoints.\n\nThe circle action on $HP^2$ can be found in https://arxiv.org/abs/1401.4731v2.\n\nBut how the circle acts on $OP^2$ with exactly $3$ fixed points?",
+  "lean": "theorem main : ∃ A : MulAction Circle CayleyPlane,\n    (∃ F : ℂ × Ambient → Ambient,\n      ContDiffOn ℝ ∞ F ((Metric.sphere (0 : ℂ) 1) ×ˢ cayleyPlane) ∧\n        ∀ (z : Circle) (x : CayleyPlane), F (z, x) = (A.smul z x : Ambient)) ∧\n    Set.encard {x : CayleyPlane | ∀ z : Circle, A.smul z x = x} = 3",
+  "solution": {
+    "problem_id": "mo-458260",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218770",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:52:50.745099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2105.06043",
+  "title": "A Decomposition Theorem of Varadhan Type for Co-local Forms on Large Scale Interacting Systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2105.06043",
+  "module": "OMAStatements.S_arxiv_2105_06043",
+  "file": "statements/arxiv-2105.06043.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2105.06043.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the last section, we state a conjecture concerning the decomposition theorem for the $L^2$-case.\n\nIn our previous article with Yukio Kametani, we investigated the geometric structure underlying a large scale interacting system on infinite graphs, via constructing a suitable cohomology theory called uniformly local cohomology, which reflects the geometric property of the microscopic model, using a class of functions called the uniformly local functions. In this article, we introduce the co-local functions on the geometric structure associated to a large scale interacting system. We may similarly define the notion of uniformly local functions for co-local functions. However, contrary to the functions appearing in our previous article, the co-local functions reflect the stochastic property of the model, namely the probability measure on the configuration space. We then prove a decomposition theorem of Varadhan type for closed co-local forms. The space of co-local functions and forms contain the space of $L^2$-functions and forms. In the last section, we state a conjecture concerning the decomposition theorem for the $L^2$-case.",
+  "lean": "theorem main : ∀ (S Λ : Type) [Fintype S] [DecidableEq S] [Fintype Λ] [DecidableEq Λ]\n    (ν : S → ℝ), (∀ s, 0 < ν s) → ∑ s, ν s = 1 →\n    ∀ (Λ' Λ'' : Finset Λ) (f : (Λ → S) → ℝ),\n      condExp ν Λ' (condExp ν Λ'' f) = condExp ν (Λ' ∩ Λ'') f",
+  "solution": {
+    "problem_id": "arxiv-2105.06043",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209203",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:51.345765+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:18Z"
+}

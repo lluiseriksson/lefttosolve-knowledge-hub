@@ -1,0 +1,54 @@
+{
+  "id": "mo-488583",
+  "title": "Expected size of Nearest Neighbor Cliques in Random Point Sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488583",
+  "module": "OMAStatements.S_mo_488583",
+  "file": "statements/mo-488583.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488583.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we are given a random i.i.d. finite pointset in some metric space we can define a graph $G(V,E,k)$ whose vertices represent the points and whose edges are adjacent to a pair of vertices $u$ and $v$ iff either $v$ belongs to the set of $u$'s $k$ nearest neighbors or vice versa; $G$ need not be regular.\n\nQuestion:\n\nwhat is the probability that $G(V,E,k)$ contains a connected component that is a clique of $k+1$ vertices, i.e whose corresponding points define a $k$ nearest neighbors cartell?",
+  "lean": "theorem main :\n    (∀ (M : Type*) [Dist M] (n k : ℕ) (x : Fin n → M),\n      HasCliqueComponent x k ↔\n        ∃ S : Finset (Fin n), S.card = k + 1 ∧\n          (∀ i ∈ S, ∀ j, chooses x k i j ↔ j ∈ S ∧ i ≠ j) ∧\n          ∀ j ∉ S, ∀ i ∈ S, ¬ chooses x k j i) ∧\n    (∀ n k : ℕ, 0 < k →\n      1 - (1 - blockProbability k) ^ (n / (3 * (k + 1))) ≤ probability n k) ∧\n    (∀ k : ℕ, 0 < k → Tendsto (fun n => probability n k) atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "mo-488583",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218688",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:52:49.584762+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-488583.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n k : ℕ, 0 < k → {x : Fin n → ℝ |\n  ∃ (σ : Equiv.Perm (Fin n)) (b : ℕ) (s : ℝ),\n    Monotone (x ∘ σ) ∧ b + 3 * (k + 1) ≤ n ∧ 0 < s ∧\n    ∀ i j : Fin n, j.val = i.val + 1 → b ≤ i.val → j.val < b + 3 * (k + 1) →\n      if j.val = b + k + 1 ∨"
+    },
+    {
+      "id": "mo-488583.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n k : ℕ, 0 < k →\n  1 - (1 - blockProbability k) ^ (n / (3 * (k + 1))) ≤\n  ((unitSamples n) {x : Fin n → ℝ |\n  ∃ (σ : Equiv.Perm (Fin n)) (b : ℕ) (s : ℝ),\n    Monotone (x ∘ σ) ∧ b + 3 * (k + 1) ≤ n ∧ 0 < s ∧\n    ∀ i j : Fin n, j.val = i.va"
+    }
+  ],
+  "enriched_utc": "2026-12-07T11:01:51Z"
+}

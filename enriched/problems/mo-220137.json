@@ -1,0 +1,36 @@
+{
+  "id": "mo-220137",
+  "title": "Constructing an additive set function from on a non-additive one",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/220137",
+  "module": "OMAStatements.S_mo_220137",
+  "file": "statements/mo-220137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "repost from math.se.\n\nI was trying to generalize some results from measure theory to functions that are \"almost\" measures but not additive. Then, I thought it could be interesting to do this in a general fashion, by finding a general way to convert a non-additive set function to an additive one. Here is the general idea.\n\nSuppose $f$ is a a set function. For concreteness, suppose $f$ is defined on the Borel subsets of the real interval $[0,1]$ and satisfies the following properties:\n\n• Continuity: $f(A)=0$ whenever $A$ has Lebesgue measure $0$ (in particular, $f(\\emptyset)=0$).\n\n• Monotonicity: $f(A)\\leq f(B)$ whenever $A\\subseteq B$.\n\n• Non-triviality: $f([0,1])=1$.\n\nI would like to define a function $g$ with the following properties:\n\n• None: $g(A)=0$ whenever $f(A)=0$\n\n• Whole: $g(A)=1$ whenever $f(A)=1$\n\n• Middle:If $C\\supseteq B \\supseteq A$ and $f(C\\setminus B)=f(B\\setminus A)$, then $g(B)=[g(C)+g(A)]/2$,\n\nThe intuition is that, if $B$ is exactly between $A$ and $C$ (according to the function $f$), then its measure is exactly between their measures (according to $g$).\n\nMY QUESTIONS:\n\n• What conditions on $f$ guarantee that such a function $g$ exists?\n\n• If it exists, is it …",
+  "lean": "theorem main :\n    ∀ f : Set ℝ → ℝ,\n      (∀ A, Adm A → volume A = 0 → f A = 0) →\n      (∀ A B, Adm A → Adm B → A ⊆ B → f A ≤ f B) →\n      f (Icc 0 1) = 1 →\n      (∃ g : Set ℝ → ℝ, Additive g ∧\n        (∀ A, Adm A → f A = 0 → g A = 0) ∧\n        (∀ A, Adm A → f A = 1 → g A = 1) ∧\n        (∀ A B C, Adm A → Adm B → Adm C → A ⊆ B → B ⊆ C → f (C \\ B) = f (B \\ A) →\n          g B = (g C + g A) / 2)) →\n      ∃ ν : Set ℝ → ℝ, Additive ν ∧ ∃ φ : ℝ → ℝ, StrictMono φ ∧ ∀ A, Adm A → f A = φ (ν A)",
+  "solution": {
+    "problem_id": "mo-220137",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161375",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T23:37:14.373571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:01:58Z"
+}

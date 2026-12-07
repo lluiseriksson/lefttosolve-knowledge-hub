@@ -1,0 +1,36 @@
+{
+  "id": "mo-384720",
+  "title": "Using linearization trick (free probability) to compute limiting singular-value density of $R=XY+Z+A$ (or equivalently, of $RR^\\top$)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384720",
+  "module": "OMAStatements.S_mo_384720",
+  "file": "statements/mo-384720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclaimer. I only started learning the subject of free probability $1$ day ago, and I'm still trying to absorb the fundamentals, while applying them to my own specific problems arizing in the spectral analysis of certain concrete random matrices.\n\nLet $X_{n,m}$, $Y_{m,k}$, $Z_{m,k}$ be large (large in the sense that $n \\to \\infty$ such that $m/n,k/n \\in (0,\\infty)$, say) independent random matrices with entries from $N(0,1)$ and let $A_{m,k}$ be a deterministic matrix. Consider the random matrix $R_{n,k} := X_{n,m}Y_{m,k}+Z_{m,k}+A_{m,k}$ (or equivalently, of $R_{n,k}R_{n,k}^\\top$).\n\nQuestion. How to use tools from free probability (e.g the \"linearization trick\", etc.) to compute the limiting singular-value distribution of $R_{n,k}$ ?\n\nNote. In particular, (when possible) I'd like to have bounds on the extremities of the support of this distribution, as this is my ultimate goal.",
+  "lean": "theorem main : (∀ (n : ℕ) (B : E n →L[ℝ] E n) (c : ℝ), 0 ≤ c → ∀ v : E n, ‖v‖=1 →\n    c-‖B‖ ≤ ‖c • v + B v‖) ∧\n    (∀ n : ℕ, 0<n →\n      (4*((n:ℝ)^3+(n:ℝ)^2))/((n:ℝ)^3)^2 ≤ 8/(n:ℝ)^3) ∧\n    (∀ (n : ℕ) (B : E n →L[ℝ] E n) (c : ℝ), 0 ≤ c → ‖B‖ ≤ c/2 →\n      ∀ v : E n, ‖v‖=1 → c/2 ≤ ‖c • v + B v‖)",
+  "solution": {
+    "problem_id": "mo-384720",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13170#proofs/mo-384720.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:39.591437+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:21Z"
+}

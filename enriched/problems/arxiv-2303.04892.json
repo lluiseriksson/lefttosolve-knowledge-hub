@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2303.04892",
+  "title": "Some New Results on the Maximum Growth Factor in Gaussian Elimination",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2303.04892",
+  "module": "OMAStatements.S_arxiv_2303_04892",
+  "file": "statements/arxiv-2303.04892.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2303.04892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In contrast to the old conjecture that growth might never be bigger than $n$, it seems likely that the maximum growth divided by $n$ goes to infinity as $n \\rightarrow \\infty$.\n\nThis paper combines modern numerical computation with theoretical results to improve our understanding of the growth factor problem for Gaussian elimination. On the computational side we obtain lower bounds for the maximum growth for complete pivoting for $n=1:75$ and $n=100$ using the Julia JuMP optimization package. At $n=100$ we obtain a growth factor bigger than $3n$. The numerical evidence suggests that the maximum growth factor is bigger than $n$ if and only if $n \\ge 11$. We also present a number of theoretical results. We show that the maximum growth factor over matrices with entries restricted to a subset of the reals is nearly equal to the maximum growth factor over all real matrices. We also show that the growth factors under floating point arithmetic and exact arithmetic are nearly identical. Finally, through numerical search, and stability and extrapolation results, we provide improved lower bounds for the maximum growth factor. Specifically, we find that the largest growth factor is bigger than $1.0045n$ for $n>10$, and the lim sup of the ratio with $n$ is greater than or equal to $3.317$. In contrast to the old conjecture that growth …",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => maxGrowth n / (n : ℝ)) Filter.atTop Filter.atTop",
+  "solution": {
+    "problem_id": "arxiv-2303.04892",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218773",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T10:57:21.386213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:34Z"
+}

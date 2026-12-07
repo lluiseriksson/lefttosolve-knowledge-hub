@@ -1,0 +1,36 @@
+{
+  "id": "mo-488298",
+  "title": "Deformable vs deformable relative to a point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488298",
+  "module": "OMAStatements.S_mo_488298",
+  "file": "statements/mo-488298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the link between \"$X$ deformable (in itself) on a subspace $A$\" and \"$X$ deformable on a subspace $A$ relative to a point\". I know that one does not imply the other: the Comb space deforms on $\\{(0,1)\\}$ but not relative to $(0,1)$. I would like to know if when the chosen point is such that its inclusion in the space is a cofibration, we have equivalence.\n\nMore precisely let $a \\in A \\subset X$ with $X$ a normal space.\nAssume that $\\{a\\} \\to X$ is a (closed) cofibration, so that there is an open neighbourhood $N$ of $\\{a\\}$ in $X$ which is deformable in $X$ into $\\{a\\}$ rel $\\{a\\}$, say with the relative homotopy $G\\colon N \\times I \\to X$. And assume that $X$ is deformable into $A$, say with a free homotopy $H\\colon X\\times I \\to X$. Can we \"combine\" $G$ and $H$ to obtain a deformation of $X$ into $A$ relative to $\\{a\\}$, say with a relative homotopy $K\\colon X\\times I \\to X$.\n\nThanks for help.",
+  "lean": "theorem main :\n    ¬ (∀ (X : Type u) [TopologicalSpace X] [NormalSpace X] (A : Set X) (a : X),\n      a ∈ A → IsClosed ({a} : Set X) →\n      (∃ r : ContinuousMap (X × unitInterval) (X × unitInterval),\n        (∀ x : X, r (x, 0) = (x, 0)) ∧\n        (∀ t : unitInterval, r (a, t) = (a, t)) ∧\n        (∀ z : X × unitInterval, (r z).2 = 0 ∨ (r z).1 = a)) →\n      (∃ H : ContinuousMap (X × unitInterval) X,\n        (∀ x : X, H (x, 0) = x) ∧ (∀ x : X, H (x, 1) ∈ A)) →\n      ∃ K : ContinuousMap (X × unitInterval) X,\n        (∀ x : X, K (x, 0) = x) ∧ (∀ x : X, K (x, 1) ∈ A) ∧\n        (∀ t : unitInterval, K (a, t) = a))",
+  "solution": {
+    "problem_id": "mo-488298",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218706",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:52:52.124306+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-72978",
+  "title": "Radon-Nikodym derivative as a measurable function in a product space.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/72978",
+  "module": "OMAStatements.S_mo_72978",
+  "file": "statements/mo-72978.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Polish space with the probability measure $P$ and the Borel sigma algebra.\nSuppose that $X$ is also a group and the probability $P$ is left and right quasiinvariant.\nLet $P_x$ denote the probability measure $P_x(A)=P(xA)$ for every $x$ in $X$ .Obviously, for each $x$ in $X$, the radon-nikodym derivative $dP_x/dP$ is borel measurable.\n\nI am traying to show that there is a measureable function $\\Phi:X \\times X\\rightarrow[0,\\infty )$ such that for every $x$ in $X$ , $\\Phi(x,y)=(dP_x/dP)(y)$ for a.e. $y$ (notice that $\\Phi$ needs to be measurable with respect to the borel sigma-algebra of the product space).\n\nI can show that there is a measurable function $\\Phi$ such that for $P$ - almost every $x$ in $X$, $\\Phi(x,y)=(dP_x/dP)(y)$ for a.e. $y$ , by taking the derivative $dm/dP\\times P$ , where $m=(P\\times P)\\circ S$ and $S:X \\times X\\rightarrow X\\times X$ is the function $S(x,y)=(x,x^{-1}y)$. But i need the eqaulity for every x in X.\n\nAny suggestions?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [TopologicalSpace G] [MeasurableSpace G]\n      [BorelSpace G] [PolishSpace G] [MeasurableMul₂ G] [MeasurableInv G]\n      (P : MeasureTheory.Measure G) [MeasureTheory.IsProbabilityMeasure P],\n      (∀ x : G, leftTranslate G P x ≪ P) →\n      (∀ x : G, rightTranslate G P x ≪ P) →\n      ∃ Φ : G × G → ℝ,\n        (∀ p : G × G, 0 ≤ Φ p) ∧\n        Measurable Φ ∧\n        ∀ x : G,\n          (fun y : G => Φ (x, y)) =ᵐ[P]\n            (fun y : G => ((leftTranslate G P x).rnDeriv P y).toReal)",
+  "solution": {
+    "problem_id": "mo-72978",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218689",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:52:49.538798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:44Z"
+}

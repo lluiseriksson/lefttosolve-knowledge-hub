@@ -1,0 +1,37 @@
+{
+  "id": "mo-464402",
+  "title": "Can gradient zero implies that a function is constant with Hörmander vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/464402",
+  "module": "OMAStatements.S_mo_464402",
+  "file": "statements/mo-464402.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464402.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=(X_1,\\cdots,X_m)$ be a system of Hörmander vector fields defined on $\\mathbb{R}^n$. The Sobolev space $W_{X}^{1,p}(\\Omega)$ is defined by\n$$W_{X}^{1,p}(\\Omega):=\\{u\\in L^p(\\Omega)|X_iu\\in L^p(\\Omega),~i=1,...,m\\}$$\nendowed with the norm\n$$\\|u\\|_{1,p}=\\|u\\|_{L^p(\\Omega)}+\\|Xu\\|_{L^p(\\Omega)}:=\\|u\\|_{L^p(\\Omega)}+\\sum_{i=1}^m\\|X_iu\\|_{L^p(\\Omega)}.$$\nHere $Xu$ is understood in the weak sense. We denote $W_{X,0}^{1,p}(\\Omega)$ the closure of $C_0^\\infty(\\Omega)$ under the norm $\\|\\cdot\\|_{1,p}$.\n\nQuestion: Suppose $\\Omega\\subset\\mathbb{R}^n$ is an open bounded domain. Let $v\\in W_{X,0}^{1,p}(\\Omega)$ with $\\|Xv\\|_{L^p(\\Omega)}=0$, can we prove $v\\equiv0$ in $\\Omega$? (If not, what conditions can be added to obtain $v\\equiv 0$?)\n\nAttempt: We first have $Xv=0$ a.e. in $\\Omega$, then we can extends $v$ with zero outside $\\Omega$. One can check $v\\in W_{X,0}^{1,p}(\\mathbb{R}^n)$ with $Xv=0$ a.e. in $\\mathbb{R}^n$. Next we have\n$$\\int_{\\mathbb{R}^n}v \\sum_{i=1}^mX_i^*X_i\\phi dx=-\\int_{\\mathbb{R}^n}Xv\\cdot X\\phi dx=0,~~~\\forall \\phi\\in C_0^\\infty(\\mathbb{R}^n).$$\nThen I want to use the hypoellipticity of $\\triangle_X:=-\\sum_{i=1}^mX_i^*X_i$, which implies $u\\in …",
+  "lean": "theorem main : ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (p : ℝ≥0∞), 1 ≤ p →\n    ∀ (X : Fin m → Space n → Space n), Hormander X →\n    ∀ (Ω : Set (Space n)), IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω →\n    ∀ (v : Space n → ℝ) (w : Fin m → Space n → ℝ),\n      InZeroSobolev X Ω p v w →\n      (∑ j, eLpNorm (w j) p (volume.restrict Ω)) = 0 →\n      v =ᵐ[volume.restrict Ω] 0",
+  "solution": {
+    "problem_id": "mo-464402",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218830",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:57:24.007055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:32Z"
+}

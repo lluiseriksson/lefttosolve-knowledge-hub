@@ -1,0 +1,36 @@
+{
+  "id": "mo-300735",
+  "title": "Is this property an isomorphic characterization of $\\ell_1(\\Gamma)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300735",
+  "module": "OMAStatements.S_mo_300735",
+  "file": "statements/mo-300735.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be an infinite set. Then every $(x_i)_{i\\in\\Gamma}\\in \\ell_1(\\Gamma)$ has at most a countable number of components $x_i\\neq 0$. \nAs a consequence, every separable subspace $M$ of $\\ell_1(\\Gamma)$ is contained in an isometric copy of $\\ell_1$ which is $1$-complemented in $\\ell_1(\\Gamma)$. \nIndeed, there exists a countable subset $I$ of $\\Gamma$ such that for each $(x_i)\\in M$, $x_i=0$ for $i\\in \\Gamma\\setminus I$, thus $M$ is contained in $\\ell_1(I)\\subset \\ell_1(\\Gamma)$. \n\nQUESTION: Suppose that $E$ is an infinite dimensional Banach space such that, for every $\\varepsilon>0$, each separable subspace $M$ of $E$ is contained in a $(1+\\varepsilon)$-isometric copy of $\\ell_1$ in $E$ which is $(1+\\varepsilon)$-complemented in $E$.\n\nIs $E$ isomorphic to $\\ell_1(\\Gamma)$ for some $\\Gamma$?",
+  "lean": "theorem main :\n    ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E],\n      ¬ FiniteDimensional ℝ E →\n      (∀ ε : ℝ, 0 < ε → ∀ M : Submodule ℝ E, TopologicalSpace.IsSeparable (M : Set E) →\n        ∃ F : Submodule ℝ E, M ≤ F ∧\n          (∃ T : lp (fun _ : ℕ => ℝ) 1 ≃L[ℝ] F,\n            ‖(T : lp (fun _ : ℕ => ℝ) 1 →L[ℝ] F)‖ *\n              ‖(T.symm : F →L[ℝ] lp (fun _ : ℕ => ℝ) 1)‖ ≤ 1 + ε) ∧\n          (∃ P : E →L[ℝ] E, ‖P‖ ≤ 1 + ε ∧ (∀ x, P x ∈ F) ∧ ∀ x ∈ F, P x = x)) →\n      ∃ Γ : Type u, Nonempty (E ≃L[ℝ] lp (fun _ : Γ => ℝ) 1)",
+  "solution": {
+    "problem_id": "mo-300735",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218690",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T10:52:49.63104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:02:55Z"
+}
