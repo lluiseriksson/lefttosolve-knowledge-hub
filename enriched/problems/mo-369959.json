@@ -1,0 +1,36 @@
+{
+  "id": "mo-369959",
+  "title": "When are two complex Tori biholomorphic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369959",
+  "module": "OMAStatements.S_mo_369959",
+  "file": "statements/mo-369959.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369959.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g \\ge 1$ be a natural number and $\\mathbb{C}^g$ complex vector space which\nis isomorphic to $\\mathbb{R}^{2g}$ is real vector space.\n\nAn additive subgroup $\\Gamma \\subset \\mathbb{C}^g$ is called a\nlattice if there exist $2g$ vectors $\\gamma_1,... \\gamma_{2g}$,\nwhich are linearly independent over $\\mathbb{R}$ such that\n$\\Gamma= \\mathbb{Z} \\gamma_1 + ... + \\mathbb{Z} \\gamma_{2g}$.\n\nLet $\\Gamma, \\Gamma' \\subset \\mathbb{C}^g$ two lattices with\n$\\Gamma= \\mathbb{Z} \\gamma_1 + ... + \\mathbb{Z} \\gamma_{2g}$ and\n$\\Gamma'= \\mathbb{Z} \\gamma' _1 + ... + \\mathbb{Z} \\gamma' _{2g}$.\n\nHere and here is discussed a characterization when two tori\n$\\mathbb{C} / \\Gamma$ and $\\mathbb{C} / \\Gamma'$\nwith lattices $\\Gamma$ and $\\Gamma'$ are biholomorphic.\nThe main result states that\n$\\mathbb{C} / \\Gamma$ and $\\mathbb{C} / \\Gamma'$ are biholomorphic\nif and only if there exist a scalar $\\alpha \\in \\mathbb{C}^*$\nwith $\\alpha \\Gamma = \\Gamma'$.\n\nI'm searching for a similar result for $g \\ge 2$ which characterizes\nfor two lattices $\\Gamma$ and $\\Gamma'$ when the tori\n$\\mathbb{C}^g / \\Gamma $ and $ \\mathbb{C}^g / \\Gamma'$ are\nbiholomorphic.\n\nCan the quoted result for $g=1$ be generalized?\nWhat is well …",
+  "lean": "theorem main : ∀ (g : ℕ), 1 ≤ g →\n    ∀ (Γ Γ' : AddSubgroup (Fin g → ℂ)),\n      IsLattice g Γ → IsLattice g Γ' →\n      (AreBiholomorphic Γ Γ' ↔\n        ∃ A : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ), Γ.map A.toAddMonoidHom = Γ')",
+  "solution": {
+    "problem_id": "mo-369959",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216140",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:09.890134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:31Z"
+}

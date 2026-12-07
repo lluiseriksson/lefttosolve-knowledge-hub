@@ -1,0 +1,37 @@
+{
+  "id": "mo-370077",
+  "title": "Fibration on the category of Lie pseudoalgebras implementing comorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/370077",
+  "module": "OMAStatements.S_mo_370077",
+  "file": "statements/mo-370077.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand comorphisms of Lie pseudoalgebras from the point of view of fibred categories, but failing miserably so far. My question would be:\n\nIs there a (op)fibration $\\mathrm{LiePs} \\to \\mathrm{Alg}$ of the category of Lie pseudoalgebras in the sense of (op)fibred categories such that comorphisms of Lie pseudoalgebras are morphisms in the dual fibration $\\mathrm{LiePs}^*$?\n\nLet me be a bit more precise:\nLie pseudoalgebras (aka Lie-Rinehart algebras or others) can be seen as the algebraic counterparts of Lie algebroids.\n\nDefinition: (Lie Pseudoalgebra)\n\nA Lie pseudoalgebra consists of a commutative algebra $\\mathcal{A}$ and a Lie algebra $\\mathfrak{g}$,\nsuch that $\\mathfrak{g}$ is an $\\mathcal{A}$-module and $\\mathcal{A}$ acts on $\\mathfrak{g}$ by\nderivations, i.e. we have a Lie algebra morphism $\\rho \\colon \\mathfrak{g} \\to \n\\mathrm{Der}(\\mathcal{A})$ which is also an $\\mathcal{A}$-module morphism and we have\n$$ [\\xi_1, a \\xi_2] = a[\\xi_1,\\xi_2] + \\rho(\\xi_1)(a)\\xi_2$$\nfor $\\xi_1, \\xi_2 \\in \\mathfrak{g}$, $a \\in \\mathcal{A}$.\n\nFor Lie pseudoalgebras there is a quite obvious notion of morphism.\n\nDefinition: (Morphism of Lie pseudoalgebras)\n\nA morphism of Lie …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-370077",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216142",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:09.252098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:33Z"
+}

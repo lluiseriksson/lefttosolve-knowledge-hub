@@ -1,0 +1,36 @@
+{
+  "id": "mo-424553",
+  "title": "$\\epsilon$-net for the set of distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424553",
+  "module": "OMAStatements.S_mo_424553",
+  "file": "statements/mo-424553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a space of all distributions over a finite set $X$. What is the size of its $\\epsilon$-net w.r.t. the total variation distance defined as $d(P,Q) = \\frac12 \\sum_{x \\in X} |\\Pr[P=x] - \\Pr[Q=x]|$ i.e. the size of the smallest subset of distributions such that each distribution from $S$ is $\\epsilon$-close to one of the distributions in the subset.\n\nFor small constant $\\epsilon$ the volume of an $\\epsilon$-ball is $(4\\epsilon)^n$ (if we normalize the volume such that the volume of all $S$ is 1) so the size of $\\epsilon$-net should be at least $(4\\epsilon)^{-n}$ where $n=|X|$.\n\nIs there a super polynomial lower bound for the case $\\epsilon = 1 - o(1)$? I am interested in the case where $\\epsilon = 1 - \\frac{1}{\\log^\\alpha |X|}$.",
+  "lean": "theorem main : ∀ (α : ℝ), 0 < α → ∀ d : ℕ, ∃ N : ℕ,\n   ∀ n ≥ N, ∀ C : Finset (Dist n),\n     Cover n (1 - (Real.log (n : ℝ)) ^ (-α)) C → n^d ≤ C.card",
+  "solution": {
+    "problem_id": "mo-424553",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219938",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:57:23.312046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:54Z"
+}

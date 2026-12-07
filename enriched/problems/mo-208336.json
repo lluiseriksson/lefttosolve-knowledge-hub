@@ -1,0 +1,37 @@
+{
+  "id": "mo-208336",
+  "title": "Gradient vector fields defined with respect to two different metrics and Morse theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208336",
+  "module": "OMAStatements.S_mo_208336",
+  "file": "statements/mo-208336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a differentiable manifold $M$, we can equip $M$ with a Riemannian metric $g$ or $g'$ to generate a pair of Riemannian manifolds $(M,g)$ and $(M,g')$, respectively. The gradient vector fields $X_f,X'_f \\in TM$ of a function $f: M \\to \\mathbb{R}$ satisfy, for all $Y \\in TM$,\n\\begin{equation*}\ng(X_f,Y) = df(Y) \\ ,\n\\end{equation*}\n\nand\n\\begin{equation*}\ng'(X'_f,Y) = df(Y) \\ .\n\\end{equation*}\nMy first question is: What intuition can be used to describe the flow of $X'_f$ on $(M,g)$?\n\nNow assume that $f$ is Morse \"with respect to all of the appropriate combinations\". Second question: What would it mean to attempt Morse theory with the flow of $X'_f$ using the Hessian $H_f$ constructed using the Levi-Civita connection $\\nabla$ of $g$, i.e. defined for all $Y,Z \\in TM$ by\n\n\\begin{equation*}\nH_f(Y,Z) =g(\\nabla_Z X'_f,Y) \\ .\n\\end{equation*}\nThe idea being that this Hessian rather than the usual one would be used to index critical points of $f$.",
+  "lean": "theorem main : IndexRecovery.{u, v, w} ∧ Counterexample",
+  "solution": {
+    "problem_id": "mo-208336",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216141",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:10.715208+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:29Z"
+}

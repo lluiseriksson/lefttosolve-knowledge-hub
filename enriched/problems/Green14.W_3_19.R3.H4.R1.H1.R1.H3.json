@@ -1,0 +1,36 @@
+{
+  "id": "Green14.W_3_19.R3.H4.R1.H1.R1.H3",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_Green14_W_3_19_R3_H4_R1_H1_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Green14.W_3_19.R3.H4.R1.H1.R1.H3.lean",
+  "parent": "Green14.W_3_19.R3.H4.R1.H1",
+  "reduction": "Green14.W_3_19.R3.H4.R1.H1.R1",
+  "statement": "∀ w : ℕ → Bool, w 0 = true → w 348 = true →\n    (∀ x : ℕ, 0 < x → x < 348 → w x = true → (52286 : ℕ).testBit (x % 19) = true) →\n    w 154 = true → w 230 = true →\n    w 210 = false →\n    w 186 = true →\n    w 155 = false →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 18) * d < 349 ∧\n      ∀ t : Fin 19, t.val ≤ (if b then 2 else 18) → w (a + t.val * d) = b",
+  "lean": "",
+  "solution": {
+    "problem_id": "Green14.W_3_19.R3.H4.R1.H1.R1.H3",
+    "handle": "ddanila",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215401#closed",
+    "points": 0,
+    "contributors": [
+      "ddanila"
+    ],
+    "created_at": "2026-12-07T12:57:26.120863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:12:10Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-270227",
+  "title": "Subgroups and quotients of an abelian pro-finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/270227",
+  "module": "OMAStatements.S_mo_270227",
+  "file": "statements/mo-270227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that every subgroup $H$ of a finite abelian group $G$ is isomorphic to a quotient of $G$.\nI'm wondering whether there is a counterpart for profinite groups.\n\nFor example is it true that every open subgroup $H$ of an abelian profinite group $G$ isomorphic to a quotient? \n\nwhat about the weaker statement that every open subgroup contains an open subgroup which is isomorphic to a quotient?\n\nIf G is a direct product of finite groups then the second weaker statement is true because every open subgroup $H$ contains a cylinder neighborhood of the origin $H'$ for which $G=H'\\times K$ where $K$ is a finite product of finite \ngroups.\n\nThanks",
+  "lean": "theorem main :\n    ∀ (G : Type) [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]\n      (H : Subgroup G), IsOpen (H : Set G) →\n      ∃ K : Subgroup G, IsClosed (K : Set G) ∧\n        ∃ e : H ≃* G ⧸ K, Continuous e ∧ Continuous e.symm",
+  "solution": {
+    "problem_id": "mo-270227",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216042",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:19:34.857052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:50Z"
+}

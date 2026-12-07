@@ -1,0 +1,36 @@
+{
+  "id": "mo-59173",
+  "title": "Can any radiciel morphism be presented as the composition of a universal homeomorphism with an immersion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/59173",
+  "module": "OMAStatements.S_mo_59173",
+  "file": "statements/mo-59173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\to Y$ be a radiciel (=universally injective) morphism, where $X$ is a regular connected scheme. Can it be presented as the composition of a universal homeomorphism with an immersion? This seems to be equivalent to: the images of points of $X$ yield a subscheme of $Y$.\n\nAs in my previous questions, I am interested in excellent schemes of finite Krull dimension. If the answer to my question is 'no', then I would like to know whether there exists a 'short' characterization of the compositions of universal homeomorphisms with immersions.\n\nUpd. As the comments show, the statement is wrong for trivial reasons if we don't assume that $X$ is connected.",
+  "lean": "theorem main : statement",
+  "solution": {
+    "problem_id": "mo-59173",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216155",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:35.051885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:26Z"
+}

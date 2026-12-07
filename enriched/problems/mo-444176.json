@@ -1,0 +1,37 @@
+{
+  "id": "mo-444176",
+  "title": "Closed embedding into weighted projective stack/space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444176",
+  "module": "OMAStatements.S_mo_444176",
+  "file": "statements/mo-444176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ Z $ be a proper or even, projective scheme. I have two related questions. (everything is over complex numbers)\n\n(1) What is a criteria for a map $ \\phi: Z \\rightarrow \\left[ \\mathbb{A}^{n+1} - (0) / \\mathbb{G}_m \\right] _{a_0, \\cdots , a_n} $ to be a closed embedding? Here the object on the right is the weighted projective stack with weights $ a_0, \\cdots , a_n $.\n\n(2) What is a criteria for a map $ \\psi: Z \\rightarrow \\mathbb{P}(a_0, \\cdots, a_n) $ to be a closed embedding? Here the object on the right is the weighted projective scheme $ \\operatorname{Proj} \\mathbb{C} [x_0, \\cdots , x_n] $ with intederminates $ x_i $ of degree $ a_i $ which is also the coarse moduli space of the stack above.\n\nWhen all weights are equal to $ 1 $, the question of (1) atleast, should reduce to the criteria of sections of a globally generated line bundle separating points and separating tangents that everyone learns as a beginner.",
+  "lean": "theorem main :\n  ∀ (n : ℕ) (weights : Fin (n + 1) → ℕ) (positive : ∀ i, 0 < weights i)\n    (Z : Scheme) (ψ : Z ⟶ weightedProjective weights),\n    IsClosedImmersion ψ ↔ ∀ i,\n      IsAffine ((ψ ⁻¹ᵁ coordinateOpen weights i).toScheme) ∧\n        Subring.closure (chartPullback weights i (positive i) ψ ''\n          (Set.range (chartConstant weights i) ∪ monomialFractions weights i)) = ⊤",
+  "solution": {
+    "problem_id": "mo-444176",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216059",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:08.270589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:38Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-433945",
+  "title": "Is this card shuffling process weakly mixing?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/433945",
+  "module": "OMAStatements.S_mo_433945",
+  "file": "statements/mo-433945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following continuous analogue of a card shuffling process:\n\nLet $Y_i, Z_i$ ($i \\in \\mathbb Z^+$) be sequences of jointly independent uniformly distributed random variables on $[0, 1]$. Denote by $M_i =: [a_i, b_i]$ the closed interval having $Y_i$ and $Z_i$ as endpoints.\n\nFor each $n \\in \\mathbb Z_+$, let $T_n: [0, 1] \\to [0, 1]$ be the (random) map defined by\n\n$$\nT_n (x) = \n\\begin{cases}\nx + b_n - a_n& \\text{if }\\; x < a_n,\\\\\nx - a_n & \\text{if }\\; a_ i \\leq x \\leq b_n,\\\\\nx, &\\text{if }\\; x > b_n.\n\\end{cases}\n$$\n\nThus each $T_n$ takes a random segment from the middle of the deck $[0, 1]$ and places it at the top of the deck.\n\nIt is immediate that $T_n$ are measure preserving with respect to the Lebesgue measure, almost surely.\n\nQuestion: Is it true that $T_n$ are almost surely weakly mixing?",
+  "lean": "theorem main : ∀ᵐ y ∂deck, ∀ᵐ z ∂deck,\n    ¬ WeakMixing (shuffle (min y z) (max y z))",
+  "solution": {
+    "problem_id": "mo-433945",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220055",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T13:01:37.845344+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:17Z"
+}

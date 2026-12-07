@@ -1,0 +1,36 @@
+{
+  "id": "mo-448003",
+  "title": "How many local maxima can $(x_1,\\dots,x_r)\\mapsto\\|x_1A_1+\\dots+x_rA_r\\|_\\infty/\\|(x_1,\\dots,x_r)\\|_2$ have for Hermitian $A_1,\\dots,A_r$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448003",
+  "module": "OMAStatements.S_mo_448003",
+  "file": "statements/mo-448003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K\\in\\{\\mathbb{R},\\mathbb{C},\\mathbb{H}\\}$. Suppose that $A_1,\\dots,A_r\\in M_n(K)$ are all Hermitian.\nDefine a function $f_{A_1,\\dots,A_r}:\\mathbb{RP}^{n-1}\\rightarrow[0,\\infty)$ by setting\n$$f_{A_1,\\dots,A_r}([x_1,\\dots,x_r])=\\frac{\\|x_1A_1+\\dots+x_rA_r\\|_\\infty}{\\|(x_1,\\dots,x_r)\\|_2}.$$\n\nHere, $\\|A\\|_\\infty=\\sup\\{\\|Ax\\|_2:\\|x\\|_2=1\\}$ is just the usual spectral norm. For the quaternionic case, one can just associate each Hermitian matrix in $M_n(\\mathbb{H})$ with a Hermitian matrix in $M_{2n}(\\mathbb{C})$.\n\nDoes $f_{A_1,\\dots,A_r}$ have at most $n$ local maximum values $f_{A_1,\\dots,A_r}([x_1,\\dots,x_r])$? If not, then how many local maximum values can $f_{A_1,\\dots,A_r}$ have?\n\nI have been searching for counterexamples, and while I have been able to get $n$ local maxima, I have not been able to get $n+1$ local maxima. For example, let $e_1,\\dots,e_n$ be an orthonormal basis for $K^n$, and set $A_j=e_je_j^\\ast$ for $1\\leq j\\leq n$. Let $\\mathbf{x}_j=(\\delta_{1,j},\\dots,\\delta_{n,j})$. Then $[\\mathbf{x}_1],\\dots,[\\mathbf{x}_n]$ are $n$ distinct local maxima for $f_{A_1,\\dots,A_n}$.",
+  "lean": "theorem main : hasAtMostNLocalMaxValues ℝ ∧ hasAtMostNLocalMaxValues ℂ",
+  "solution": {
+    "problem_id": "mo-448003",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216105",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:06.721972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:44Z"
+}

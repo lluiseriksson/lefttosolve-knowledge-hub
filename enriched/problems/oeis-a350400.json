@@ -1,0 +1,99 @@
+{
+  "id": "oeis-a350400",
+  "title": "A350400: a(n) is the least k with A350399(k) = n, or 0 if there is no such k.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A350400",
+  "module": "OMAStatements.S_oeis_a350400",
+  "file": "statements/oeis-a350400.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a350400.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n.",
+  "lean": "theorem main : ∀ n : ℕ, 0 < a n",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a350400.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 736 ≤ n → n ≤ 815 → ∃ k : ℕ, 0 < k ∧ b k = n"
+    },
+    {
+      "id": "oeis-a350400.R1.H1.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 816 ≤ n → n ≤ 879 → ∃ k : ℕ, 0 < k ∧ b k = n"
+    },
+    {
+      "id": "oeis-a350400.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n ≤ 543, ∃ k : ℕ, 0 < k ∧ b k = n"
+    },
+    {
+      "id": "oeis-a350400.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 544 ≤ n → n ≤ 735 → ∃ k : ℕ, 0 < k ∧ b k = n"
+    },
+    {
+      "id": "oeis-a350400.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 736 ≤ n → n ≤ 879 → ∃ k : ℕ, 0 < k ∧ b k = n"
+    },
+    {
+      "id": "oeis-a350400.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 880 ≤ n → n ≤ 1000 → ∃ k : ℕ, 0 < k ∧ b k = n"
+    },
+    {
+      "id": "oeis-a350400.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n ≤ 1000, ∃ k : ℕ, 0 < k ∧ b k = n"
+    },
+    {
+      "id": "oeis-a350400.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ m : ℕ, ∃ k d : ℕ, k % 2 = 1 ∧ 0 < d ∧\n    ∀ i : Fin m, let t := (i.1 + 1) * d\n      t*t < k ∧ (k-t).Prime ∧ (k+t).Prime ∧ (k-t*t).Prime"
+    },
+    {
+      "id": "oeis-a350400.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ k : ℕ, 0 < k → 1000 < b k →\n    ∃ j : ℕ, 0 < j ∧ j ≤ 3*k ∧ b j + 1 = b k"
+    }
+  ],
+  "enriched_utc": "2026-12-07T13:12:30Z"
+}

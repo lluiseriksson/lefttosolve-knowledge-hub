@@ -1,0 +1,37 @@
+{
+  "id": "mo-303432",
+  "title": "Dimension of linear complex-symplectic reduction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303432",
+  "module": "OMAStatements.S_mo_303432",
+  "file": "statements/mo-303432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(V,\\omega)$ be a finite-dimensional complex-symplectic vector space and $G$ be a complex reductive group acting linearly on $V$ by preserving $\\omega$. Then, there is a moment map\n$$\\mu:V\\to\\mathfrak{g}^*,\\quad\\mu(v)(x)=\\frac{1}{2}\\omega(xv,v)\\quad(v\\in V,x\\in\\mathfrak{g}).$$\nConsider the algebraic symplectic reduction\n$$V_0 := \\mu^{-1}(0)//G=\\operatorname{Spec}\\mathbb{C}[\\mu^{-1}(0)]^G.$$\nDo all smooth points of $V_0$ have the same dimension?",
+  "lean": "theorem main :\n    (∀ H : Subgroup SL4, H.Normal →\n      (∀ g ∈ H, IsNilpotent ((g : Mat4) - 1)) → H = ⊥) ∧\n    (∀ v : V, omega v v = 0) ∧\n    (∀ v : V, (∀ w, omega v w = 0) → v = 0) ∧\n    (∀ (g : SL4) (v w : V),\n      omega (cotangentRepresentation g v) (cotangentRepresentation g w) = omega v w) ∧\n    (∀ (A B : Mat4),\n      (∀ X : Mat4, X.trace = 0 →\n        (1 / 2 : ℂ) * omega (X * A, -(B * X)) (A, B) = 0) ↔\n        ∃ lam : ℂ, A * B = lam • (1 : Mat4)) ∧\n    (∃ s t : invariants, ChartPointOfDimension s 2 ∧ ChartPointOfDimension t 8)",
+  "solution": {
+    "problem_id": "mo-303432",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216072",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:19:35.06657+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-332796",
+  "title": "Hermitian sectional curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332796",
+  "module": "OMAStatements.S_mo_332796",
+  "file": "statements/mo-332796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N$ be a Riemannian manifold, denote $R$ its purely covariant Riemann curvature tensor with sign convention so that the sectional curvature is $K(X,Y) = R(X,Y,X,Y)$ for an orthonormal pair.\n\nConsider the complexified tangent space $TM \\otimes \\mathbb{C}$ and the complex-linear extension of $R$, which we still denote $R$. By definition, $N$ has nonpositive Hermitian sectional curvature if $R(X, Y, \\bar{X}, \\bar{Y}) \\leqslant 0$ for all $X, Y \\in TM \\otimes \\mathbb{C}$.\n\nObviously, nonpositive Hermitian sectional curvature is stronger than nonpositive sectional curvature. \n\nQUESTION. Is nonpositive Hermitian curvature strictly stronger than nonpositive curvature? \n\nIn other words, are there examples of Riemannian manifolds with nonpositive sectional curvature, but not nonpositive Hermitian sectional curvature?\n\nI expect the answer easily yes, in fact it is claimed in e.g. [1] or [8], but I couldn't find an example in the relevant literature, e.g. [1][2][3][4][5][6][7][8][9].\n\nNB: Yau-Zheng [8] showed that the answer is no for manifolds with negative $\\delta$-pinched sectional curvature with $\\delta \\geqslant 1/4$. According to [9, Theorem 9.26], the answer is no for Kähler …",
+  "lean": "theorem main :\n    ContDiff ℝ ∞ (fun p : V × V × V ↦ metric p.1 p.2.1 p.2.2) ∧\n    (∀ x u v, metric x u v = metric x v u) ∧\n    (∀ x u, u ≠ 0 → 0 < metric x u u) ∧\n    (∀ x u v, connection x u v = connection x v u) ∧\n    (∀ x u v w, along (fun p ↦ metric p v w) x u =\n      metric x (connection x u v) w + metric x v (connection x u w)) ∧\n    ∃ U : Set V, IsOpen U ∧ 0 ∈ U ∧\n      (∀ x ∈ U, ∀ u v, curvature x u v u v ≤ 0) ∧\n      ∃ u v, hermitian 0 u v = 4",
+  "solution": {
+    "problem_id": "mo-332796",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216134",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:08.090606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:40Z"
+}

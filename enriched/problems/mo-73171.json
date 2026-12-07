@@ -1,0 +1,37 @@
+{
+  "id": "mo-73171",
+  "title": "The \"pullback presheaf\" and the proper base change theorem in topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/73171",
+  "module": "OMAStatements.S_mo_73171",
+  "file": "statements/mo-73171.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73171.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\rightarrow Y$ be a continuous map of topological spaces and let $\\mathcal{F}$\nbe a sheaf (say of abelian groups to fix the idea) on $Y$. Define the following rule on open sets of $X$:\n$$\nV\\mapsto f'\\mathcal{F}(V):=\\varinjlim_{U\\supseteq f(V)}\\mathcal{F}(U)\n$$\nOne may check that $f'\\mathcal{F}$ gives a presheaf on $X$. Under some strong assumptions one may show that $f'\\mathcal{F}$ is a sheaf on $X$. Let me give two examples\n\n• If $Y$ is Hausdorff, locally compact and paracompact and $f$ is a closed embedding then $f'\\mathcal{F}$ is actually a sheaf (this is not a trivial exercise, it took me a while to figure that out).\n\n• A variation of 1. is: if $Y$ is Hausdorff and locally compact, \nand $f$ is the embedding of a compact subset $Y\\subseteq X$. \n\nI got interested in this question since it is directly related to the proper base change \ntheorem in topology which says the following:\n\nProper base change theorem: Let $f:X\\rightarrow Y$ be a proper map with \n$Y$ Hausdorff and locally compact and $X$ paracompact. Then for any sheaf\n$\\mathcal{F}$ on $Y$ and $y\\in Y$ one has that\n\\begin{align}\\label{eqn}\nR^qf_*(\\mathcal{F})_y\\simeq H^q(X_y, f|_{X_y}^{-1}\\mathcal{F}) \\hspace{2cm} …",
+  "lean": "theorem main :\n    ∃ (X Y : TopCat.{0}) (f : X ⟶ Y) (F : Y.Sheaf AddCommGrpCat.{0}),\n      CompactSpace X ∧ CompactSpace Y ∧ T2Space Y ∧ LocallyCompactSpace Y ∧\n        ParacompactSpace Y ∧ Topology.IsClosedEmbedding f ∧\n          ¬ ((TopCat.Presheaf.pullback AddCommGrpCat f).obj F.presheaf).IsSheaf",
+  "solution": {
+    "problem_id": "mo-73171",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216040",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:19:37.920097+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:46Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-394854",
+  "title": "Counting lattice polytopes by volume",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394854",
+  "module": "OMAStatements.S_mo_394854",
+  "file": "statements/mo-394854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any $n \\in \\mathbb{N}$ and $B \\in \\mathbb{R}_{\\geq 0}$, let $\\mathcal{P}(n,B)$ be the set of $n$-dimensional convex polytopes $\\Delta \\subseteq \\mathbb{R}^n$, taken up to integral, unimodular affine transformations, whose vertices lie in $\\mathbb{Z}^n$ and whose Lebesgue volume is bounded above by $B$.\nIt is not difficult to see that the set $\\mathcal{P}(n,B)$ is finite.\n\nIs there any known asymptotics for the cardinality of $\\mathcal{P}(n,B)$ as $n \\to +\\infty$ and/or $B \\to +\\infty$?\n\nDo these asymptotics get more pleasing if we consider the cardinality of $\\mathcal{P}\\left(n,\\frac{B}{n!}\\right)$, i.e. if we consider the integral volume of polytopes instead of the Lebesgue one?\n\nAre these asymptotics related to the number of simplices with which one can triangulate $\\Delta \\in \\mathcal{P}(n,B)$?\n\nI could not find anything in the literature, but I am not an expert in convex geometry or combinatorics, so I unfortunately do not know the literature very well.\nThank you very much!",
+  "lean": "theorem main : ∀ v : ℕ, 0 < v → (∀ d : ℕ, (classes d v).Finite) ∧\n    Tendsto (fun d : ℕ => ((classes d v).ncard : ℝ) / ((d : ℝ) + 1) ^ (v-1))\n      atTop (𝓝 ((lawCount v : ℝ) / (v.factorial : ℝ) ^ 2))",
+  "solution": {
+    "problem_id": "mo-394854",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219998",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:57:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:55Z"
+}

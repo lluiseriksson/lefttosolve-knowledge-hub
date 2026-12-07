@@ -1,0 +1,36 @@
+{
+  "id": "mo-488481",
+  "title": "Projective vs conformal Lichnerowicz conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488481",
+  "module": "OMAStatements.S_mo_488481",
+  "file": "statements/mo-488481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conformal Lichnerowicz conjecture (proven for Riemannian, open for Lorentzian signature) states that any Lie group acting conformally on a non-spherical closed conformal manifold must preserve some metric in the conformal class. There is an analogous Lichnerowicz conjecture in projective geometry which is similar but different in an important way, and I would like to understand the reason for the difference.\n\nMy understanding is that the projective Lichnerowicz conjecture (proven for Riemannian, open for pseudo-Riemannian signature) states that any connected Lie group acting on a closed connected pseudo-Riemannian projective manifold (not a finite quotient of a sphere) must preserve all of the metrics in the projective equivalence class. Compared to conformal Lichnerowicz, there is an additional connectedness hypothesis for the Lie group, but it seems like the biggest difference is that the projective transformation group is now expected to preserve every metric in the projective class, not just some metric like in the conformal case. Also, if it were unknown whether or not a connected group of projective transformations always preserved some metric in the projective class, it …",
+  "lean": "theorem main :\n    ∃ (M : Type) (topology : TopologicalSpace M),\n      letI : TopologicalSpace M := topology\n      ∃ charts : ChartedSpace Space M,\n        letI : ChartedSpace Space M := charts\n        ∃ (x : M) (Φ : ℝ × M → M),\n          CompactSpace M ∧ T2Space M ∧ SecondCountableTopology M ∧ ConnectedSpace M ∧\n          IsManifold 𝓘(ℝ, Space) ∞ M ∧ Infinite (FundamentalGroup M x) ∧\n          HasFlatLorentzAtlas M ∧\n          ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Space)) 𝓘(ℝ, Space) ∞ Φ ∧\n          (∀ y, Φ (0, y) = y) ∧ (∀ s t y, Φ (s + t, y) = Φ (s, Φ (t, y))) ∧\n          (∀ (γ : ℝ → M) s t, GeodesicNear γ t → GeodesicNear (fun r => Φ (s, γ r)) t) ∧\n          ¬ HasInvariantMetricForms Φ",
+  "solution": {
+    "problem_id": "mo-488481",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216110",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:09.089218+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:11:34Z"
+}
