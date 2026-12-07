@@ -1,0 +1,36 @@
+{
+  "id": "mo-334801",
+  "title": "Inclusion of the spectrum of two differential operators defined on $L^2[-a,a]$ and $L^2[0, \\infty)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334801",
+  "module": "OMAStatements.S_mo_334801",
+  "file": "statements/mo-334801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be the formal operator defined by $$Tu:= \\sum_{j=0}^{2n} a_j\\frac{d^ju}{dx^j}$$ where $a_j \\in \\mathbb{C}$. Consider the differential operators $T_a: D(T_a)\\subseteq L^2[-a,a] \\to L^2[-a,a]$ and $T_\\infty: D(T_\\infty)\\subseteq L^2[0,\\infty) \\to L^2[0,\\infty)$ defined by\n$$T_af:=Tf, \\ T_bg:=Tg, \\ f \\in D(T_a), g \\in D(T_\\infty),$$\nwhere $$D(T_a):=\\{ f \\in L^2[-a,a] : Tf \\in L^2[-a,a], f^{(j)}(-a)=f^{(j)}(a)=0 \\mbox{ for } 0 \\leq j \\leq n-1\\}$$\nand\n$$D(T_\\infty):=\\{ f \\in L^2[0,\\infty) : Tf \\in L^2[0,\\infty) , f^{(j)}(0)=0 \\mbox{ for } 0 \\leq j \\leq n-1\\}.$$\n\nCan we say that $\\sigma(T_a) \\subseteq \\sigma(T_\\infty)$?. I know that the inclusion is true if we take $Tu:=u''$ or $Tu:=-u''-2u'$, for example.\n\nThanks in advance for any help you are able to provide.",
+  "lean": "theorem main :\n    ∃ (m : ℕ) (a : ℝ) (c : Fin (2 * m + 3) → ℂ) (μ : ℂ),\n      0 < a ∧\n      c (Fin.last (2 * m + 2)) ≠ 0 ∧\n      (∃ f : ℝ → ℂ,\n        ContDiff ℝ ((2 * m + 2 : ℕ) : WithTop ℕ∞) f ∧\n        (∃ x ∈ Set.Ioo (-a) a, f x ≠ 0) ∧\n        (∀ j : Fin (m + 1),\n          iteratedDeriv j.val f (-a) = 0 ∧ iteratedDeriv j.val f a = 0) ∧\n        (∀ x ∈ Set.Icc (-a) a, diffOp c f x = μ * f x)) ∧\n      (∀ u : ℝ → ℂ,\n        ContDiffOn ℝ ((2 * m + 1 : ℕ) : WithTop ℕ∞) u (Set.Ici 0) →\n        IntegrableOn (fun x : ℝ => ‖u x‖ ^ 2) (Set.Ici 0) →\n        (∀ j : Fin (m + 1), iteratedDerivWithin j.val u (Set.Ici 0) 0 = 0) →\n        IsHalfLineSol c μ u (fun _ => 0) →\n        ∀ x : ℝ, 0 ≤ x → u x = 0) ∧\n      (∃ M : ℝ, 0 < M ∧\n        ∀ g : ℝ → ℂ,\n          AEStronglyMeasurable g (volume.restrict (Set.Ici (0 : ℝ))) →\n          IntegrableOn (fun x : ℝ => ‖g x‖ ^ 2) (Set.Ici 0) →\n          ∃ u : ℝ → ℂ,\n            ContDiffOn ℝ ((2 * m + 1 : ℕ) : WithTop ℕ∞) u (Set.Ici 0) ∧\n            IntegrableOn (fun x : ℝ => ‖u x‖ ^ 2) (Set.Ici 0) ∧\n            (∀ j : Fin (m + 1), iteratedDerivWithin j.val u (Set.Ici 0) 0 = 0) ∧\n            IsHalfLineSol c μ u g ∧\n            (∫ x in Set.Ici (0 : ℝ), ‖u x‖ ^ 2) ≤\n              M * (∫ x in Set.Ici (0 : ℝ), ‖g x‖ ^ 2))",
+  "solution": {
+    "problem_id": "mo-334801",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gemini-4-neon, gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219384",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:11:30.212466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:35Z"
+}

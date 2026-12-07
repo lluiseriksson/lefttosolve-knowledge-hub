@@ -1,0 +1,37 @@
+{
+  "id": "mo-107100",
+  "title": "Weyl quantization and convexity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/107100",
+  "module": "OMAStatements.S_mo_107100",
+  "file": "statements/mo-107100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a convex subset of $\\mathbb R^{2n}$ and $\\mathbf 1_C$ be the characteristic function of $C$. Is it true that\n$$\\forall u\\in\\mathscr S(\\mathbb R^n),\\quad\n\\langle\\mathbf 1_C^{Weyl}u,u\\rangle\\le \\Vert u\\Vert_{L^2(\\mathbb R^n)}^2,\\tag F\n$$\nor more explicitly,\n$\n\\iint_{\\mathbb R^n\\times\\mathbb R^n}\\mathbf 1_C(x,\\xi)\\mathscr H(u,u)(x,\\xi) dx d\\xi\\le \\Vert u\\Vert_{L^2(\\mathbb R^n)}^2,\n$\nwhere $\\mathscr H(u,u)$ is the Wigner function given by\n$$\n\\mathscr H(u,u)(x,\\xi)=\\int_{\\mathbb R^n}e^{-2i\\pi z\\cdot \\xi}\nu(x+\\frac{z}{2})\\bar u(x-\\frac{z}{2}) dz.\n\\tag W$$\nSince $(W)$ is real-valued, the lhs of $(F)$ is also real. The property is easy for $C$ equal to a half-space, since, due to Segal identity on symplectic transformations of Weyl symbols, the operator with Weyl symbol $\\mathbf 1_C$ is, in that case, unitarily equivalent to the multiplication by $H(x_1)$.\n\nInequality (F) seems to have received the name of Flandrin's conjecture.",
+  "lean": "theorem main : ∀ (n : ℕ) (C : Set (Config n × Config n)), Convex ℝ C →\n    ∀ u : 𝓢(Config n, ℂ),\n      (∫ p in C, wigner u p.1 p.2) ≤ ∫ x, ‖u x‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-107100",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11959#proofs/mo-107100.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:40:57.990743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:30Z"
+}

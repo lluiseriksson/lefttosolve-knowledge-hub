@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2507.05034",
+  "title": "Fourier Spectral Method for Nonlocal Equations on Bounded Domains",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2507.05034",
+  "module": "OMAStatements.S_arxiv_2507_05034",
+  "file": "statements/arxiv-2507.05034.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2507.05034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While the regularity of solutions to these equations in bounded settings remains an open problem, we conduct numerical experiments to explore this issue, particularly focusing on studying discontinuities.\n\nThis work introduces efficient and accurate spectral solvers for nonlocal equations on bounded domains. These spectral solvers exploit the fact that integration in the nonlocal formulation transforms into multiplication in Fourier space and that nonlocality is decoupled from the grid size, allowing fast and accurate solutions to the nonlocal problems. Our approach extends the spectral solvers developed by Alali and Albin (2020) for periodic domains by incorporating the two-dimensional Fourier continuation (2D-FC) algorithm introduced by Bruno and Paul (2022). We evaluate the performance of the proposed methods on two-dimensional nonlocal Poisson and nonlocal diffusion equations defined on bounded domains. While the regularity of solutions to these equations in bounded settings remains an open problem, we conduct numerical experiments to explore this issue, particularly focusing on studying discontinuities.",
+  "lean": "theorem main :\n    ∀ (Ω : Set Plane) (δ β : ℝ) (f b u : Plane → ℝ),\n      IsConnected Ω → Bornology.IsBounded Ω → HasSmoothBoundary Ω →\n      0 < δ → 3 < β → β < 4 →\n      MemLp f 2 (volume.restrict Ω) →\n      IsSolution Ω δ β f b u →\n      ∃ g : Plane → ℝ, ContinuousOn g Ω ∧ u =ᵐ[volume.restrict Ω] g",
+  "solution": {
+    "problem_id": "arxiv-2507.05034",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/36712#proofs/arxiv-2507.05034.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T12:16:25.33417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:25Z"
+}

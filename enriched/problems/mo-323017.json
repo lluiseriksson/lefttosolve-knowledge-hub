@@ -1,0 +1,36 @@
+{
+  "id": "mo-323017",
+  "title": "Does this definition of the Fourier intensity measure make sense?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323017",
+  "module": "OMAStatements.S_mo_323017",
+  "file": "statements/mo-323017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\epsilon_n$ be a sequence in $\\{-1,1\\}^{\\mathbb Z_+}$.\nFor simplicity, assume that $\\epsilon_n$ is just the Thue-Morse sequence with symbols $1$ and $-1$ (although the following definition is supposed to make sense for more general $\\epsilon_n$ too)\n\nWe define partial Fourier amplitudes\n\n$$G_N(q)=\\sum_{1\\leq n\\leq N} \\epsilon_n \\exp(inq)$$\n\nand the corresponding intensities\n\n$$S_N(q)=\\frac{1}{N}|G_N(q)|^2$$\n\nDoes the limit\n\n$$d\\mu(q)=\\lim_{N\\to\\infty} \\left[ S_N(q) \\frac{dq}{2\\pi}\\right]$$\n\nmake sense? How do we prove rigorously that it exists? \n\nFor context, this definition of $d\\mu(q)$ (the Fourier intensity measure) comes from (2.3) in the following paper:\n\n Luck, J. M. \"Cantor spectra and scaling of gap widths in\n deterministic aperiodic systems.\" Physical Review B 39, no. 9 (1989):\n 5834.\n\nThis paper can be found here (paywalled)\n\nI asked this question previously on Math Stackexchange here. But I think it might be a better fit for Math Overflow",
+  "lean": "theorem main :\n    ∃ μ : ProbabilityMeasure Phase, ∀ f : C(Phase, ℂ),\n      Tendsto (fun N : ℕ => ∫ q, (intensity N q : ℂ) * f q\n          ∂AddCircle.haarAddCircle) atTop (𝓝 (∫ q, f q ∂(μ : Measure Phase)))",
+  "solution": {
+    "problem_id": "mo-323017",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219424",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:11:30.353028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:29Z"
+}

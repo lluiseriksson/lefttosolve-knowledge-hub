@@ -1,0 +1,36 @@
+{
+  "id": "mo-117733",
+  "title": "Kuranishi map, group cohomology and the bar complex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/117733",
+  "module": "OMAStatements.S_mo_117733",
+  "file": "statements/mo-117733.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-117733.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi$ be a group, $G$ a compact lie group with lie algebra $g$, $A:\\pi\\to G$ a representation which composes with the adjoint map to give $g$ a $\\pi$-module structure. I want to construct a Kuranishi map $K:H^1(\\pi;g)\\to H^2(\\pi;g)$ (defined in a nbd of $0$) so that the space of conjugacy classes of representations near $A$ look locally like $K^{-1}(0)/G_A$, where $G_A$ is the stabilizer of the conjugation action of $A$. I want to do this in the bar complex, which has cochains $C^p(\\pi;g)=funct(\\pi^p,g)$, and differentials $\\partial^i$.\n\nAll of this is standard, except one step: I can define the map $K:H^1(\\pi;g)\\to C^2(\\pi;g)/image(\\partial^1)$ but I don't see how to project to $H^2(\\pi;g)$ without increasing the zero set, or to prove the image already lies in $H^2(\\pi;g)$.\n\nMore detail: I start with the \"curvature map\" $F:C^1(\\pi;g)\\to C^2(\\pi,g)$ defined (near 0) by\n$$F(a)(x,y)=\\log(\\exp(a(x))A(x)\\exp(a(y))A(x)^{-1})-a(xy)$$\n which locally cuts out the representations $\\pi\\to G$ near $A$ (i.e. $x\\to \\exp(a(x))A(x)$ for $a\\in F^{-1}(0)$), so that $dF_0=\\partial^1$. I reduce to produce $K$ as above in the usual way by splitting $C^2=image \\ dF_0\\oplus coker \\ dF_0$, project …",
+  "lean": "theorem main :\n    (∀ (P G : Type) [Group P] [Group G] (a : P →* G) (u : P → G) (x y z : P),\n      let b : P → G := fun g => u g * a g\n      curvature b x y * curvature b (x * y) z =\n        (b x * curvature b y z * (b x)⁻¹) * curvature b x (y * z)) ∧\n    (∀ (W : Set Characters), IsOpen W → character 1 ∈ W →\n      ∀ (U : Set (Cohomology 1)) (K : U → Cohomology 2)\n        (s : Setoid {u : U // K u = 0}), ¬ Nonempty (W ≃ Quotient s))",
+  "solution": {
+    "problem_id": "mo-117733",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216374",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:43:30.87492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:17Z"
+}

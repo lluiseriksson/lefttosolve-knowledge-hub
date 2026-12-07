@@ -1,0 +1,36 @@
+{
+  "id": "mo-138156",
+  "title": "simple tensor product of modules over algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/138156",
+  "module": "OMAStatements.S_mo_138156",
+  "file": "statements/mo-138156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$, $N$ be simple modules over associative algebras $A$ and $B$ (over $\\mathbb{C}$), respectively. When is $M\\otimes N$ simple as a $A\\otimes B$-module? \n\nIt is right if $A$ or $B$ has a countable basis over $\\mathbb{C}$. Are there some other general results?",
+  "lean": "theorem main : ∀ [IsSimpleModule A M] [IsSimpleModule B N],\n    letI := externalModule (A := A) (B := B) (M := M) (N := N)\n    IsSimpleModule (A ⊗[ℂ] B) (M ⊗[ℂ] N) ↔ ScalarEnd A M ∨ ScalarEnd B N",
+  "solution": {
+    "problem_id": "mo-138156",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138090",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:11:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-157736",
+  "title": "Tight lower bound for expected maximum of K sums of T Rademacher random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/157736",
+  "module": "OMAStatements.S_mo_157736",
+  "file": "statements/mo-157736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For each $j \\in \\{1, \\ldots, K\\}$, let $(\\varepsilon_{j,t})_{t=1}^T$ be an independent sequence of iid Rademacher random variables (i.e. taking values $\\pm 1$ with equal probability). What is the best lower bound on the expected maximum of the Rademacher sums\n\n\\begin{align*}\n\\mathbb{E} \\max_{j = 1, \\ldots, K} \\sum_{t=1}^T \\varepsilon_{j,t} .\n\\end{align*}\n\nThe result needs to hold for every $K, T \\geq 1$ (no asymptotics allowed).\n\nThe best I have been able to do so far is\n\n\\begin{align*}\n\\frac{1}{L} \\min \\left\\{ \\sqrt{2 T \\log(K)}, 2 T \\right\\} ,\n\\end{align*}\n\nwhere $L$ is a universal constant. I am only interested in the regime when $\\sqrt{2 T \\log(K)} \\leq 2 T$. The above lower bound follows by applying Talagrand's Sudakov minoration for Bernoulli processes result (see Theorem 4.2.4 in Talagrand's book \"Generic chaining\") to a Bernoulli process with a very simple index set, all coefficients being are $0$ or $1$.\n\nThis solution is still not totally satisfying for two reasons. It seems overly sophisticated for what should be a simpler problem. Also, we do not have an explicit numerical constant for $L$, and the presumably-computable value of $L$ from Talagrand's result will likely …",
+  "lean": "theorem main :\n    (∀ k t : ℕ, 0 < k → 0 < t →\n      min (sqrt ((t : ℝ) * log k) / 2) (sqrt 2 / 2 * t) ≤ M k t ∧\n      (log (k : ℝ) ≤ 2 * t → sqrt ((t : ℝ) * log k) / 2 ≤ M k t) ∧\n      M k t ≤ min (t : ℝ) (sqrt (2 * t * log k))) ∧\n    (∀ t : ℕ, M 2 t = (t : ℝ) * (Nat.centralBinom t : ℝ) / 4^t) ∧\n    (∀ k l s t : ℕ, 0 < k → 0 < l → M k s + M l t ≤ M (k * l) (s + t))",
+  "solution": {
+    "problem_id": "mo-157736",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209084",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:39:58.857452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:32Z"
+}

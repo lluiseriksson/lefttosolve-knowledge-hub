@@ -1,0 +1,36 @@
+{
+  "id": "mo-466231",
+  "title": "Is there a simple proof that representations of GL(n,k) are determined by their restriction to diagonal matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/466231",
+  "module": "OMAStatements.S_mo_466231",
+  "file": "statements/mo-466231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field of characteristic zero. The general linear group $\\mathrm{GL}(n,k)$ has a subgroup $\\mathrm{D}(n,k)$ consisting of invertible diagonal matrices. These are linear algebraic groups and the inclusion is a map of linear algebraic groups. So, we can restrict any algebraic representation of the former group to one of the latter, giving us a functor\n\n$$ r_k \\colon \\mathsf{Rep}(\\mathrm{GL}(n,k)) \\to \\mathsf{Rep}(\\mathrm{D}(n,k)) $$\n\nI'm trying to do this:\n\nFind a \"simple\" proof that this functor is essentially injective: i.e., if two representations of $\\mathrm{GL}(n,k)$ become isomorphic when restricted to $D(n,k)$, they had to be isomorphic in the first place.\n\nOf course different people have ideas on what counts as \"simple\". By a \"simple\" proof I mean one that does not rely on developing the representation theory of reductive algebraic groups, or on classifying representations of $\\mathrm{GL}(n,k)$ using Young diagrams and Schur-Weyl duality.\n\nI started trying to take a proof based on the theory of reductive algebraic groups and distill it to the minimum. I got an argument that still seems a bit roundabout and unsatisfying. It goes like this.\n\nFirst consider the case …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [CharZero k] (n m l : ℕ)\n    (ρ : MatrixRepresentation k n m) (σ : MatrixRepresentation k n l),\n    IsAlgebraic ρ → IsAlgebraic σ →\n    (∃ e : (Fin m → k) ≃ₗ[k] (Fin l → k),\n      ∀ (d : Fin n → kˣ) (x : Fin m → k),\n        e (ρ (diagonalInclusion k n d) x) = σ (diagonalInclusion k n d) (e x)) →\n    ∃ e : (Fin m → k) ≃ₗ[k] (Fin l → k),\n      ∀ (g : Matrix.GeneralLinearGroup (Fin n) k) (x : Fin m → k), e (ρ g x) = σ g (e x)",
+  "solution": {
+    "problem_id": "mo-466231",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11972#proofs/mo-466231.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:41:09.577379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:25Z"
+}

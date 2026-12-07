@@ -1,0 +1,36 @@
+{
+  "id": "mo-208009",
+  "title": "3 possible tensors in 2-categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208009",
+  "module": "OMAStatements.S_mo_208009",
+  "file": "statements/mo-208009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "let $\\mathcal{A}$ be a 2-category, consider:\n\n$$ \\mathcal{A}(W \\otimes_i A, X) \\simeq_i \\mathcal{C}at(W, \\mathcal{A}(A, X)) \n \\;\\;\\; i = 1, \\: 2, \\: 3. $$\n\nwhere $W$ is a category, and $A$, $X$ are objects of $\\mathcal{A}$\n\n$\\otimes_1$: $\\simeq_1$ equivalence pseudonatural on $X$\n\n$\\otimes_2$: $\\simeq_2$ isomorphism pseudonatural on $X$\n\n$\\otimes_3$: $\\simeq_3$ isomorphism 2-natural on $X$\n\nThen, \n\n$W \\otimes_1 A$ is a $bitensor$, and it is a pseudofunctor on A. \n\n$W \\otimes_3 A$ is a $tensor$ (in the sense of enriched categories over $\\mathcal{C}at$), and it is a 2-functor on A.\n\nBut, what about $W \\otimes_2 A$ ?.\n\nIt has be considered somewhere ?. Does it have a name (I suggest $pseudotensor$), Is it a 2-functor on A ?. I am not convinced about the suggested name. Actually, $\\otimes_3$ is the pseudotensor = tensor because there are no pseudocones involved.",
+  "lean": "theorem main :\n    ∃ C : Type, ∃ B : Bicategory.{0,0} C,\n      letI : Bicategory.{0,0} C := B\n      ∃ _ : Bicategory.Strict C,\n        (∀ (x y : C) (f g : x ⟶ y), Nonempty (Unique (f ⟶ g))) ∧\n        ∃ H K : C → Pseudofunctor C Cat.{0,0},\n          (∀ a, ModelsHom a (H a) ∧ ModelsWeightedHom a (K a)) ∧\n          (∀ a, ∃ b, Comparison (H b) (K a)) ∧\n          ¬ ∃ F : StrictPseudofunctor C C, ∀ a, Comparison (H (F.obj a)) (K a)",
+  "solution": {
+    "problem_id": "mo-208009",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216465",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:48:15.93098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:00Z"
+}

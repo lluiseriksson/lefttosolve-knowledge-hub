@@ -1,0 +1,36 @@
+{
+  "id": "mo-284192",
+  "title": "Symplectic principal bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/284192",
+  "module": "OMAStatements.S_mo_284192",
+  "file": "statements/mo-284192.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284192.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A symplectic principal bundle is a principal bundle $(X,B, G)$ with projection map $q:X\\to B$ such that $X$ and $B$ are symplectic manifolds and the right action of $G$ preserves the symplectic structure of $X$.\n\n1)Does this imply that $G$ admit a symplectic structure?\n\n2)Under what conditions the following map preserves the standard Poisson Lie structures ?\n\n$$ T:C^{\\infty} (X) \\to C^{\\infty} (B)\\\\ T(f)(b)= \\int_{q^{-1}(b)} fd\\mu $$\n\nHere $\\mu$ is the natural normalized Haar measure of the fibers of $X$.\n\nRemark: Considering the natural principal bundle structure $q:S^3 \\to S^2$, the above construction provides a Lie bracket structure on $C^{\\infty}(S^3)$ with $[f,g]=[T(f),T(g)]\\circ q$ where right hand bracket is the natural Lie bracket on $C^{\\infty}(S^2)$. (But does it satisfy the Leibniz rule, hence giving a poisson structure on $S^3$?)\n\nWith a modification of the same construction one can give an alternative Lie bracket structure on $\\chi^{\\infty}(S^3)$.",
+  "lean": "theorem main :\n  ∃ f g h : S3 → ℝ, SphereSmooth f ∧ SphereSmooth g ∧ SphereSmooth h ∧\n    liftedBracketAtPole f (fun p => g p * h p) ≠\n      liftedBracketAtPole f g * h sourcePole + g sourcePole * liftedBracketAtPole f h",
+  "solution": {
+    "problem_id": "mo-284192",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216506",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:48:10.443947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-440556",
+  "title": "Strong differentiability and Sobolev function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/440556",
+  "module": "OMAStatements.S_mo_440556",
+  "file": "statements/mo-440556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $u: B\\subset\\Bbb R^n\\to R$ is two times differentiable almost everywhere in the unit ball $B=B^n$ that is continuous on boundary and that solves the PDE almost everywhere $$L u(x):=\\sum_{i,j} a_{ij}(x) \\partial_{ij}u(x)=f\\in L^q(\\Omega), \\ \\ q>n/2.$$ Here $L$ is a strongly elliptic operator. Assume in addition that $v\\in W^{2,p}({B})$ for some $p>1$ is weak solution of the same differential equation $Lv=f$ having the same boundary value as $u$. Whether $v=u$ if $u\\in W^{1,n}({B})\\cap W^{2,1}{(B)}$?",
+  "lean": "theorem main :\n    ∃ (a : ℝ × ℝ → Fin 2 → Fin 2 → ℝ) (f u v : ℝ × ℝ → ℝ)\n      (g : Fin 2 → ℝ × ℝ → ℝ) (h : Fin 2 → Fin 2 → ℝ × ℝ → ℝ),\n      (∃ lam Lam : ℝ, 0 < lam ∧ ∀ x ∈ unitDisk,\n        (∀ i j : Fin 2, a x i j = a x j i) ∧\n        ∀ ξ : Fin 2 → ℝ,\n          lam * ∑ i : Fin 2, ξ i ^ 2 ≤ ∑ i : Fin 2, ∑ j : Fin 2, a x i j * ξ i * ξ j ∧\n          ∑ i : Fin 2, ∑ j : Fin 2, a x i j * ξ i * ξ j ≤ Lam * ∑ i : Fin 2, ξ i ^ 2) ∧\n      (∀ x, f x = 0) ∧\n      (∀ x, v x = 0) ∧\n      ContinuousOn u {x : ℝ × ℝ | x.1 ^ 2 + x.2 ^ 2 ≤ 1} ∧\n      (∀ x : ℝ × ℝ, x.1 ^ 2 + x.2 ^ 2 = 1 → u x = v x) ∧\n      MeasureTheory.IntegrableOn (fun x => u x ^ 2) unitDisk ∧\n      (∀ i : Fin 2, MeasureTheory.IntegrableOn (g i) unitDisk ∧\n        MeasureTheory.IntegrableOn (fun x => g i x ^ 2) unitDisk) ∧\n      (∀ i j : Fin 2, MeasureTheory.IntegrableOn (h i j) unitDisk) ∧\n      (∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →\n        tsupport φ ⊆ unitDisk → ∀ i : Fin 2,\n          ∫ x in unitDisk, u x * fderiv ℝ φ x (coordVec i) = - ∫ x in unitDisk, g i x * φ x) ∧\n      (∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →\n        tsupport φ ⊆ unitDisk → ∀ i j : Fin 2,\n          ∫ x in unitDisk, g i x * fderiv ℝ φ x (coordVec j) = - ∫ x in unitDisk, h i j x * φ x) ∧\n      (∀ x ∈ unitDisk, x ≠ 0 →\n        ContDiffAt ℝ 2 u x ∧\n        (∀ i j : Fin 2,\n          h i j x = fderiv ℝ (fun y => fderiv ℝ u y (coordVec i)) x (coordVec j)) ∧\n        ∑ i : Fin 2, ∑ j : Fin 2, a x i j * h i j x = f x) ∧\n      ∃ x ∈ unitDisk, u x ≠ v x",
+  "solution": {
+    "problem_id": "mo-440556",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gemini-4-neon, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219382",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:11:29.723047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:55Z"
+}

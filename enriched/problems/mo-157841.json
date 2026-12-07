@@ -1,0 +1,37 @@
+{
+  "id": "mo-157841",
+  "title": "Non Commutative Hyperspaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/157841",
+  "module": "OMAStatements.S_mo_157841",
+  "file": "statements/mo-157841.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact metric space. Recall that the hyperspace $2^{X}$ is the set of all non empty compact subsets of $X$ with the Hausdorff metric. Assume that $\\mathcal{C}$ is the category of all compact metric spaces. Define a functor $F:\\mathcal{C}\\to \\mathcal{C}$ with $F(X)=2^{X}$. (F can natrually acts on morphisms).\n\nSince the category of compact metric spaces is equivalents to the category of commutative unital separable $C^{*}$ algebras, the above functor $F$ gives us a natural and unique functor $G$ on the category $\\mathcal{S}$ of all commutative unital separable $C^{*}$ algebras:\n\\begin{equation}\nG:\\mathcal{S}\\to \\mathcal{S}\n\\end{equation}\n Let $\\tilde{\\mathcal{S}}$ be the category of all (not necessarily commutative) unital separable $C^{*}$ algebras.\n\nMy question:\n\n What is a natural extension $\\tilde{G}$ of $G$, as a functor $\\tilde{G}:\\tilde{\\mathcal{S}} \\to \\tilde{\\mathcal{S}}$?\n\nIf we construct a nice $\\tilde{G}$ as above, then for every (non commutative) unital separable $C^{*}$ algebra $A$, $\\tilde{G}(A)$ would be called the hyper algebra of $A$. After construction of such $\\tilde{G}$, two possible natural question could be:\n\n 1)If $A$ is an idempotent-less …",
+  "lean": "theorem main :\n    ∃ (F : SepCStar.{u} ⥤ SepCStar.{u}) (ε : F ⟶ 𝟭 SepCStar.{u})\n      (θ : ∀ A : SepCStar.{u}, (∀ a b : A, a * b = b * a) →\n        (F.obj A ≃⋆ₐ[ℂ] Hyperspace A)),\n      (∀ A, Function.Surjective (show F.obj A →⋆ₐ[ℂ] A from ε.app A)) ∧\n      ∀ (A B : SepCStar.{u}) (f : A ⟶ B)\n        (hA : ∀ a b : A, a * b = b * a) (hB : ∀ a b : B, a * b = b * a)\n        (x : F.obj A),\n        θ B hB ((show F.obj A →⋆ₐ[ℂ] F.obj B from F.map f) x) =\n          hyperspaceMap f (θ A hA x)",
+  "solution": {
+    "problem_id": "mo-157841",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216413",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:43:31.591891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:06Z"
+}

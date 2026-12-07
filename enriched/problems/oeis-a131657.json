@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a131657",
+  "title": "A131657: For n >= 1, put An(z) = Sum{j>=0} (n*j)!/(j!^n) * z^j and Bn(z) = Sum{j>=0} (n*j)!/(j!^n) * z^j * (Sum{k=1..j*n} (1/k)), and let b",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A131657",
+  "module": "OMAStatements.S_oeis_a131657",
+  "file": "statements/oeis-a131657.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a131657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Krattenhaler and Rivoal (2007-2009) conjecture that a(n) = n!*Xi(n), where Xi(1) = 1, Xi(7) = 1/140, and Xi(n) = Product{p <= n} p^min(2, vp(Hn)) for n <> 1, 7, where vp(r) is the p-adic valuation of rational r. (Here p indicates a prime and H_n is the n-th harmonic number.) · A formula, conditional on a widely believed conjecture, can be found in Theorem 3 with k = 1 in the article by Krattenthaler and Rivoal (2007-2009) cited in the references; see the remarks before Theorem 4 in that article. · From Petros Hadjicostas, May 24 2020: To illustrate the Krattenhaler-Rivoal conjecture consider the case n = 24. Then H24 = Sum{k=1..24} 1/k = 1347822955/356948592 and {p <= 24} = {2, 3, 5, 7, 11, 13, 17, 19, 23} with {vp(numerator): p <= 24} = {0, 0, 1, 0, 0, 0, 0, 0, 0} and {vp(denominator): p <= 24} = {4, 1, 0, 1, 1, 1, 1, 1, 1}. Thus, the conjectured value for a(24) is 24! * (2^(0-4) * 3^(0",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, (k : ℚ) = (n.factorial : ℚ) * Xi n ∧\n      IsGreatest {b : ℕ | 0 < b ∧ Integral n b} k",
+  "solution": {
+    "problem_id": "oeis-a131657",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/24195#proofs/oeis-a131657.lean",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-07T12:16:15.614083+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-208155",
+  "title": "convex function with distributional Hessian $D^2 f \\leqslant \\lambda$, $\\lambda$-concave?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208155",
+  "module": "OMAStatements.S_mo_208155",
+  "file": "statements/mo-208155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:R^n \\to R$ be convex (may not $C^1$), $$[D^2f]=[D^2f]_{ac}+[D^2f]_s=[h_{ij}] L^n+[D^2f]_s$$ is the Lebesgue decomposition of the Hessian matrix. Where $[h_{ij}]$ is the density w.r.t the Lebesgue measure $L^n$. Then we know that $[h_{ij}](x)$ is non-negatively definite matrix at any point where the absolutely part supports. And the singular part $[D^2f]_s \\geqslant 0$. \n\nIf we assume in addition there is a constant $\\lambda>0$ such that for any $\\psi=(\\psi_1,...,\\psi_n)$ with $\\psi_i \\in C^2_c(R^n)$\n$$\n\\Sigma_{i,j}\\int_{R^n} f \\frac{\\partial^2(\\psi_i\\cdot \\psi_j)}{\\partial x_i \\partial x_j} dx \\leqslant \\lambda \\Sigma_i \\int |\\psi_i|^2\n$$\nThen we have $[h_{ij}]-\\lambda \\cdot I$ is non-positively definite matrix and $[D^2f]_s \\leqslant 0$, where $I$ is the unit $n\\times n$ matrix.\nThus the singular part vanishes $[D^2f]_s=0$.\n\nMy question is \"Is $f$ $\\lambda$-concave?\"\n\nOr for short, equivalently \"Is the Hessian measure of a convex function $f$ has vanished singular part, and at any second differential points $D^2f(x) \\leqslant \\lambda \\cdot I$, is $f$ $\\lambda$-concave?\". \n\nMy calculation is as follows: Let $f_{\\epsilon}$ be the smooth modifiller. If we can get that $D^2 …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (f : Space n → ℝ) (lam : ℝ),\n      ConvexOn ℝ Set.univ f → 0 < lam →\n      (∀ ψ : Fin n → Space n → ℝ,\n        (∀ i, ContDiff ℝ 2 (ψ i)) →\n        (∀ i, HasCompactSupport (ψ i)) →\n        (∑ i, ∑ j, ∫ x, f x * coordinateDeriv i (coordinateDeriv j (fun y => ψ i y * ψ j y)) x) ≤\n          lam * ∑ i, ∫ x, (ψ i x) ^ 2) →\n      ConcaveOn ℝ Set.univ (fun x => f x - (lam / 2) * ‖x‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-208155",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219322",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:01:48.336296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:45Z"
+}

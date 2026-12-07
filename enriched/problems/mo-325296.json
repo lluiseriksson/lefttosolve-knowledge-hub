@@ -1,0 +1,36 @@
+{
+  "id": "mo-325296",
+  "title": "Global functions on a flat proper family",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325296",
+  "module": "OMAStatements.S_mo_325296",
+  "file": "statements/mo-325296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an integral domain. Let $f:X\\rightarrow \\mathrm{Spec}\\,R$ be a flat proper morphism of schemes. Is it possible that $O_X(X)$ is not a flat $R$-module?",
+  "lean": "theorem main :\n    ∃ (R : CommRingCat.{u}) (_ : IsDomain R) (X : Scheme.{u}) (f : X ⟶ Spec R),\n      AlgebraicGeometry.Flat f ∧ IsProper f ∧\n        ¬ RingHom.Flat ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom",
+  "solution": {
+    "problem_id": "mo-325296",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219338",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:21:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:48Z"
+}

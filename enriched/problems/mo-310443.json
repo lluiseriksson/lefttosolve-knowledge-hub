@@ -1,0 +1,37 @@
+{
+  "id": "mo-310443",
+  "title": "Evaluate a curious determinant with Legendre symbol entries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/310443",
+  "module": "OMAStatements.S_mo_310443",
+  "file": "statements/mo-310443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be an odd prime and let $(\\frac{\\cdot}p)$ be the Legendre symbol. R. Chapman's conjecture on the exact value of the determinant of \n$$C_p:=\\left[\\left(\\frac{i-j}p\\right)\\right]_{0\\le i,j\\le (p-1)/2}$$\nwas finally confirmed by M. Vsemirnov [Linear Algebra Appl. 436(2012), 4101-4106; Acta Arith. 159(2013), 331-344]. Here I suggest a variant of this problem.\n\nQUESTION: Let $p>3$ be a prime and let $h(-p)$ be the class number of the imaginary quadratic field $\\mathbb Q(\\sqrt{-p})$. Define $M_p$ as the matrix obtaining from $C_p$ via replacing all the entries in the first row by $1$. Is the equality\n$$\\det M_p=\\begin{cases}(-1)^{(p-1)/4}&\\text{if}\\ p\\equiv 1\\pmod4,\n\\\\(-1)^{(h(-p)-1)/2}&\\text{if}\\ p\\equiv3\\pmod4,\\end{cases}$$\nalways valid?\n\nI have verified the above equality concerning $\\det M_p$ for all primes $p$ with $3<p<2000$. In view of this, I conjecture that the question has an affirmative answer. \n\nFor any odd prime $p$, let $M_p^+$ be the matrix obtaining from \n$[(\\frac{i+j}p)]_{0\\le i,j\\le(p-1)/2}$ via replacing all the entries in the first row by $1$. My computation suggests that \n$$\\det M_p^+=2^{(p-1)/2}\\det M_p.$$\n\nSimilarly, for an odd prime $p$, we define $N_p$ …",
+  "lean": "theorem main : ∀ p : ℕ, (hp : p.Prime) → 3 < p →\n    haveI := Fact.mk hp\n    (M p).det = (if p % 4 = 1 then (-1) ^ ((p - 1) / 4) else (-1) ^ ((h p - 1) / 2).toNat) ∧\n    (Mplus p).det = 2 ^ ((p - 1) / 2) * (M p).det",
+  "solution": {
+    "problem_id": "mo-310443",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24189#proofs/mo-310443.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:16:13.304461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:41Z"
+}

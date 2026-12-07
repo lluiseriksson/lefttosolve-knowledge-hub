@@ -1,0 +1,37 @@
+{
+  "id": "mo-355121",
+  "title": "Does the self-homeomorphism group of a finite CW complex have CW homotopy type?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355121",
+  "module": "OMAStatements.S_mo_355121",
+  "file": "statements/mo-355121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a finite CW complex and form the group $\\mathcal{H}(X)$ of self-homeomorphisms $X\\xrightarrow{\\cong}X$, furnishing it with the compact-open topology. Under the assumptions on our space $\\mathcal{H}(X)$ is a topological group. My very simple question is the following:\n\n If $X$ is a finite CW complex, then does $\\mathcal{H}(X)$ have CW homotopy type?\n\nI couldn't find this question addressed in the literature. To my knowledge it is an open question as to whether $\\mathcal{H}(X)$ is an ANR, even when $X$ is a (smooth) compact manifold (although it is in case that $\\dim X=1,2$). Note however that I am asking for something much weaker.",
+  "lean": "theorem main : ∀ (X : Type u) [TopologicalSpace X] [T2Space X]\n    [Topology.CWComplex (Set.univ : Set X)] [Topology.CWComplex.Finite (Set.univ : Set X)],\n    letI : TopologicalSpace (X ≃ₜ X) :=\n      TopologicalSpace.induced (fun h : X ≃ₜ X ↦ (h : C(X, X))) inferInstance\n    ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : T2Space Y)\n      (_ : Topology.CWComplex (Set.univ : Set Y)),\n      Nonempty (ContinuousMap.HomotopyEquiv (X ≃ₜ X) Y)",
+  "solution": {
+    "problem_id": "mo-355121",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219359",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:01:47.396542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:58Z"
+}

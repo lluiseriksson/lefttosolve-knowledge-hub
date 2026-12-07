@@ -1,0 +1,37 @@
+{
+  "id": "mo-61072",
+  "title": "Is the complex harmonic extension of a $\\mathcal{C^r}$ map from $S^1$ to $\\mathbb{C}$ is smooth upto the boundary ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/61072",
+  "module": "OMAStatements.S_mo_61072",
+  "file": "statements/mo-61072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a map $ h : S^1\\to \\mathbb{C} $ that we know is a $\\mathcal{C^r} $ map ( in the sense of a map between 1-manifold ( or in the sense of a $2\\pi$ periodic map from $\\mathbb{R}\\to \\mathbb{R} $ ). Consider the complex harmonic extension $H$ of that map onto the whole closed unit disk $\\mathbb{D} $. Is $H, $ as a map from the closed unit disk, a $\\mathcal{C^k}(\\mathbb{\\bar{D}}) $map ? From PDE or complex analysis books, $H$ is definitely a $ \\mathcal{C^\\infty}(\\mathbb{D})\\cap \\mathcal{C}(\\mathbb{\\bar{D}}) $ map , but my question is : is there an open set $U$ containing the closed unit disk $\\bar{D}$ such that $H \\in \\mathcal{C^\\infty}(U)$ ?\n\nJust suggest a reference if the answer is pretty long . Thanks.",
+  "lean": "theorem main :\n    ∀ r : ℕ, 1 ≤ r →\n      ∃ h : ℝ → ℂ,\n        (∀ θ : ℝ, h (θ + 2 * Real.pi) = h θ) ∧\n        ContDiff ℝ (r : WithTop ℕ∞) h ∧\n        (∃ H : ℂ → ℂ,\n          InnerProductSpace.HarmonicOnNhd H (Metric.ball (0 : ℂ) 1) ∧\n          ContinuousOn H (Metric.closedBall (0 : ℂ) 1) ∧\n          ∀ θ : ℝ, H (Complex.exp ((θ : ℂ) * Complex.I)) = h θ) ∧\n        (∀ H : ℂ → ℂ,\n          InnerProductSpace.HarmonicOnNhd H (Metric.ball (0 : ℂ) 1) →\n          ContinuousOn H (Metric.closedBall (0 : ℂ) 1) →\n          (∀ θ : ℝ, H (Complex.exp ((θ : ℂ) * Complex.I)) = h θ) →\n          ¬ ∃ (U : Set ℂ) (H_ext : ℂ → ℂ),\n            IsOpen U ∧\n            Metric.closedBall (0 : ℂ) 1 ⊆ U ∧\n            ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) H_ext U ∧\n            Set.EqOn H_ext H (Metric.closedBall (0 : ℂ) 1))",
+  "solution": {
+    "problem_id": "mo-61072",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219395",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:11:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:56Z"
+}

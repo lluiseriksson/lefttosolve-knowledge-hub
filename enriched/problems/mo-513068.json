@@ -1,0 +1,36 @@
+{
+  "id": "mo-513068",
+  "title": "A possible dichotomy in Banach spaces with a tree basis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513068",
+  "module": "OMAStatements.S_mo_513068",
+  "file": "statements/mo-513068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the dyadic tree $T$ we say that $(e_\\alpha)_{\\alpha\\in T}$ is a tree basis in some Banach space $X$ that it generates if the projections on initial levels, finite unions of branches and wedges are uniformly bounded.\n\nTypical examples of tree bases are the basis of James Tree space ($JT$) and the basis of its predual ($JT_*$)\n\nQuestion Let $X$ be a Banach space with a tree basis $(e_\\alpha)_{\\alpha\\in T}$ and not containing $\\ell_1$. Then for every $Y$ subspace of $X$ one of the following holds:\n\n• Either the exists a branch $\\sigma$ such that $P_\\sigma: Y \\to X_\\sigma$ is not strictly singular\n\nor\n\n• There exists a $Z$ subspace of $Y$ such that for every branch $\\sigma$ $P_\\sigma:Z\\to\nX_\\sigma $ is a compact operator.\n\nRemark In the case of JT the dichotomy is true.",
+  "lean": "theorem main :\n    ∀ (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E],\n      ∀ B : TreeBasis 𝕜 E,\n        (¬ ∃ W : Submodule 𝕜 E, IsClosed (W : Set E) ∧\n          Nonempty (lp (fun _ : ℕ ↦ 𝕜) 1 ≃L[𝕜] W)) →\n        ∀ Y : Submodule 𝕜 E, IsClosed (Y : Set E) → ¬ FiniteDimensional 𝕜 Y →\n          (∃ (σ : ℕ → Bool) (W : Submodule 𝕜 E), W ≤ Y ∧\n            IsClosed (W : Set E) ∧ ¬ FiniteDimensional 𝕜 W ∧\n            ∃ c : ℝ, 0 < c ∧ ∀ w : W, c * ‖w‖ ≤ ‖B.projectBranch σ (w : E)‖) ∨\n          ∃ Z : Submodule 𝕜 E, Z ≤ Y ∧ IsClosed (Z : Set E) ∧ ¬ FiniteDimensional 𝕜 Z ∧\n            ∀ σ : ℕ → Bool, IsCompactOperator (fun z : Z ↦ B.projectBranch σ (z : E))",
+  "solution": {
+    "problem_id": "mo-513068",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219363",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T12:01:46.899018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:33Z"
+}

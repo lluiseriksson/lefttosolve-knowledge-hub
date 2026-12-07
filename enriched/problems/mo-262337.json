@@ -1,0 +1,37 @@
+{
+  "id": "mo-262337",
+  "title": "The intrinsic meaning of abelian sheaf cohomology of a category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262337",
+  "module": "OMAStatements.S_mo_262337",
+  "file": "statements/mo-262337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Basically my question is:\n\n Suppose I meet an alien mathematician which understands everything through category theory and category theory alone. How would I convince said mathematician that certain cohomology computations are more meaningful than others?\n\nLet $C \\to P := Psh(C)$ be a category embedded inside its presheaf topos.\n\nOne has the following diagram for abelian group objects in $C$ and $P$ respectively:\n\n$$\\mathsf{AbC \\to AbP \\to Ab}$$\n\nWhere the last morphism comes from the morphism to the terminal topos. \n\nThe right arrow is the global sections for presheaves and is a functor between abelian categories. A priori we don't know that $\\mathsf{AbC}$ is abelian (we expect it not to be in general) so the composition isn't something we can derive to get cohomology. \n\nIn order to define cohomology (so that in particular we get cohomology for abelian group objects) it is reasonable to look for reflective subtoposes of $P$ containing $C$ (image of the yoneda).\n\nSeveral questions arise in this context:\n\n • What is the name for the smallest reflective subtopos of $P$ containing $C$? This should be like the topos of sheaves for the canonical topology - but i'm told that there …",
+  "lean": "theorem main : ∀ (J : GrothendieckTopology Spaces), ∀ [J.Subcanonical],\n    ¬ (PreservesFiniteLimits (compare J) ∧ PreservesFiniteColimits (compare J))",
+  "solution": {
+    "problem_id": "mo-262337",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:48:14.932008+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:02Z"
+}

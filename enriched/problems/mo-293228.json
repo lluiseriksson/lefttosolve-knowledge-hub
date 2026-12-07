@@ -1,0 +1,36 @@
+{
+  "id": "mo-293228",
+  "title": "Causal fermion systems fromm fractal geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293228",
+  "module": "OMAStatements.S_mo_293228",
+  "file": "statements/mo-293228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Okay, first off- I apologise if this is a stupid question. I'm mainly a very young physics guy, but this has primarily math basis. I'm trying to build a theory that is, long story short, some unification of Causal Fermion Systems and Scale Relativity. I am merely 17, and taught myself calculus at 13, able to solve the Einstein field equations by 14 and very philosophical, and very much a physicist. However these topics seem to be rarely mentioned together despite their connections and it's very hard to get anything but confusion from reading the various papers of each individual subject. \n\nThat said- and this likely a silly question- \nI am aware that fractals can apparently be described by spectral triples, and that manifolds with foliations can 'create' noncommutative spaces. \n\nThe questions:\n\nBut what about foliations on fractals with \"non-integer dimensions\"? (i.e., considering the integer dimensions separate) What would the generalization to non-commutative spaces in this case be? \n\nIs there a way to 'get a Causal Fermion System out of a fractal geometry'? \n\nIf this is vague, I completely understand confusion and an explanation of any downvotes would be greatly appreciated...",
+  "lean": "theorem main :\n    (∀ x, SpinOne (F x)) ∧\n    (∃ c : ℝ, 0 < c ∧ ∀ x y, dist (F x) (F y) = c * dist x y) ∧\n    (∃ ρ : Measure {T : Operator // Admissible T}, IsProbabilityMeasure ρ ∧\n      Measure.map Subtype.val ρ = Measure.map (F ∘ decode) coinPath ∧\n      (Measure.map Subtype.val ρ).support = F '' cantorSet ∧\n      dimH (Measure.map Subtype.val ρ).support = dimH cantorSet) ∧\n    (∃ x ∈ cantorSet, ∃ y ∈ cantorSet, x ≠ y ∧\n      poly (F x * F y) = (X - C 2) * (X - C 3)) ∧\n    ∃ x ∈ cantorSet, ∃ y ∈ cantorSet, x ≠ y ∧\n      ∃ z : ℂ, z.im ≠ 0 ∧ poly (F x * F y) = (X - C z) * (X - C (star z))",
+  "solution": {
+    "problem_id": "mo-293228",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216396",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:43:31.240191+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:12Z"
+}

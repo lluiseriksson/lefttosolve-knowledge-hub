@@ -1,0 +1,36 @@
+{
+  "id": "mo-48750",
+  "title": "anisotropic and elliptic tori in GL(n)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/48750",
+  "module": "OMAStatements.S_mo_48750",
+  "file": "statements/mo-48750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a commutative field and $n\\geqslant 2$ be an integer. It is well known that the maximal anisotropic mod center tori in $G={\\rm GL}(n,F)$ are of the form $T = {\\rm Res}_{E/F}\\; {\\mathbb G}_m$,for some degree $n$ separable field extension $E/F$, where ${\\rm Res}$ denotes Weil's restriction of scalar and where ${\\mathbb G}_m$ denotes the $1$-dimensional split torus.\n\nSuch a torus $T$ embeds in $G$ in the following way. One identifies $G$ with ${\\rm Aut}_F\\; (E)$ and make $E^{\\times} =T(F)$ acts on $E$ by multiplication.\n\nOne says that a torus is elliptic if it is not contained in any proper parabolic subgroup of $G$. The tori $T$ described above are elliptic.\n\nMy question is :\n\n Is it true that the subtori of $T$ that are elliptic and anisotropic are of the form :\n $S=\\{ t\\in T\\ ; \\ N_{E/L}(t)=1\\}$, where $L/F$ is a proper subfield extension of $E/F$ ?",
+  "lean": "theorem main :\n    ∀ (F : Type uf) (E : Type ue) [Field F] [Field E] [Algebra F E] [FiniteDimensional F E]\n      [Algebra.IsSeparable F E] (n : ℕ), 2 ≤ n → Module.finrank F E = n →\n    ∀ (K : Type ue) [Field K] [Algebra F K] [FiniteDimensional F K] [IsGalois F K],\n      Nonempty (E →ₐ[F] K) →\n    ∀ S : Submodule ℚ ((E →ₐ[F] K) → ℚ),\n      GaloisStable S → IsElliptic S → IsAnisotropic S →\n      ∃ L : IntermediateField F E, L ≠ ⊤ ∧ ∀ x, x ∈ S ↔ NormZero L x",
+  "solution": {
+    "problem_id": "mo-48750",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219373",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:01:46.906176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:37Z"
+}

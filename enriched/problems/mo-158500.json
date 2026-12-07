@@ -1,0 +1,36 @@
+{
+  "id": "mo-158500",
+  "title": "Making a convex polyhedron with two sheets of paper",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/158500",
+  "module": "OMAStatements.S_mo_158500",
+  "file": "statements/mo-158500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have two sheets of paper $S,T$ and that each of $S,T$ is in the shape of a convex quadrilateral. Also, suppose that the length of the perimeter of $S$ equals that of $T$. (Note that $S$ and $T$ are not necessarily congruent.)\n\nThen, here is my question.\n\nQuestion : If we make a convex polyhedron with these sheets of paper in the following way, then can we make a convex polyhedron with $9$ faces?\n\n(1) You can fold the paper along a line.\n\n(2) You can make a convex polyhedron by pasting them at the edge.\n\nExample : We can make a convex polyhedron with $10$ faces (see the figures below where $S$ and $T$ are congruent squares. Folded along red lines. Each red line crosses the midpoints of edges of the square.).\n\n$\\hspace1in$\n\nLet $N_f$ be the number of the faces of the convex polyhedron.\n\nAt math S.E, it's been proved that $N_f\\le 12$ and that there are examples such that $N_f=4,5,6,7,8,10,11,12$. However, no example for $N_f=9$ can be found.\n\nThis page has a partial list of Enneahedra (polyhedra with 9 faces).\n\nI have a conjecture that we can make the following polyhedron with $9$ faces. ($S$ and $T$ are not necessarily rectangles.) However, I can neither find any …",
+  "lean": "theorem main :\n    ∃ (V : Finset Point) (S T : Set Point) (c d : Fin 4 → Point) (a b : Fin 8 → Point),\n      let K := convexHull ℝ (V : Set Point)\n      (interior K).Nonempty ∧\n      {F | IsSolidFacet K F}.ncard = 9 ∧\n      IsPaperParallelogram S c ∧ IsPaperParallelogram T d ∧\n      seamEdges a = polygonEdges c ∧ seamEdges b = polygonEdges d ∧\n      (∀ e : Fin 8, paperDistance (a e) (a (e+1)) = paperDistance (b e) (b (e+1))) ∧\n      Gluing K S T a b",
+  "solution": {
+    "problem_id": "mo-158500",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216395",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:43:30.889106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:15Z"
+}

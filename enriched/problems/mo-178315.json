@@ -1,0 +1,37 @@
+{
+  "id": "mo-178315",
+  "title": "Can we \"complete\" model categories to compute derived functors in the usual way?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/178315",
+  "module": "OMAStatements.S_mo_178315",
+  "file": "statements/mo-178315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a functor between two model categories $F\\colon \\mathcal{C}\\to \\mathcal{D}$. Suppose we don't know that it is a part of a Quillen pair. Nevertheless, it can still happen that the derived functor $\\mathbb{L}F\\colon \\mathrm{Ho}(\\mathcal{C})\\to \\mathrm{Ho}(\\mathcal{D})$ exists. Then we apriori don't know that it can be computed by the formula $$\\mathbb{L}F(A)=\\gamma F(R)\\phantom{aaaa}(*)$$ for some cofibrant replacement $R\\to A$ of $A$ (here $\\gamma$ denotes the localization funtor).\n\n Can we somehow extend (or maybe we should say \"complete\") the categories $\\mathcal{C}$ and $\\mathcal{D}$ to $\\hat{\\mathcal{C}}$ and $\\hat{\\mathcal{D}}$, and extend the functor $F$ to $\\hat{F}$ so that there will exist $\\mathbb{L}\\hat{F}$ which will restrict to $\\mathbb{L}F$, and such that $\\hat{F}$ can be computed by the formula $(*)$?\n\nIt feels like there should exist something analogous to the case of abelian categories. There, if we don't have enough resolutions, we can always complete our categories and extend the functor in the desired way (like extending category of coherent sheaves to quasi-coherent sheaves in order to have injective resolutions). \n\n Or maybe we can extend …",
+  "lean": "theorem main : ∀ {C D HC HD : Type u} [Category.{v} C] [Category.{v} D]\n    [Category.{v} HC] [Category.{v} HD] [ModelCategory C] [ModelCategory D]\n    (qC : C ⥤ HC) (qD : D ⥤ HD) [qC.IsLocalization (weakEquivalences C)]\n    [qD.IsLocalization (weakEquivalences D)]\n    (F : C ⥤ D) (G : HC ⥤ HD) (e : qC ⋙ G ⟶ F ⋙ qD)\n    [G.IsLeftDerivedFunctor e (weakEquivalences C)], Nonempty (Completion qC qD F G e)",
+  "solution": {
+    "problem_id": "mo-178315",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216424",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:43:29.998196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:20Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-456444",
+  "title": "A curious series for $L(2,(\\frac{-3}{\\cdot}))$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/456444",
+  "module": "OMAStatements.S_mo_456444",
+  "file": "statements/mo-456444.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456444.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n$$K:=L\\left(2,\\left(\\frac{-3}{\\cdot}\\right)\\right)=\\sum_{k=1}^\\infty\\frac{(\\frac k3)}{k^2}=\\sum_{j=0}^\\infty\\left(\\frac1{(3j+1)^2}-\\frac1{(3j+2)^2}\\right),$$ where $(\\frac k3)$ is the Legendre symbol.\nRecently, I found the following (conjectural) curious identity for the constant $K$:\n$$\\sum_{k=1}^\\infty\\frac{(42k^2-27k+4)(-9)^k}{k^3(2k-1)\\binom{2k}k\\binom{3k}k\\binom{4k}{2k}}=-6K.\\label{1}\\tag{1}$$\nThe series has converging rate $-1/48$, and so \\eqref{1} can be easily checked numerically.\n\nMotivated by \\eqref{1}, I also conjecture that\n$$\\sum_{k=1}^\\infty\\frac{(-9)^k\\left((42k^2-27k+4)(H_{3k-1}-H_{k-1})-10k+3\\right)}{k^3(2k-1)\\binom{2k}k\\binom{3k}k\\binom{4k}{2k}}=-\\frac{8\\pi^3}{27\\sqrt3}.\\label{2}\\tag{2}$$\n\nQUESTION. How to deduce the identities \\eqref{1} and \\eqref{2}?\n\nYour comments are welcome!",
+  "lean": "theorem main :\n    HasSum (fun k : ℕ => (42 * ((k + 1 : ℕ) : ℝ) ^ 2 - 27 * ((k + 1 : ℕ) : ℝ) + 4) * e (k + 1))\n      (-6 * K) ∧\n    HasSum (fun k : ℕ => e (k + 1) *\n        ((42 * ((k + 1 : ℕ) : ℝ) ^ 2 - 27 * ((k + 1 : ℕ) : ℝ) + 4) *\n          ((harmonic (3 * k + 2) : ℝ) - harmonic k) - 10 * ((k + 1 : ℕ) : ℝ) + 3))\n      (-8 * Real.pi ^ 3 / (27 * Real.sqrt 3))",
+  "solution": {
+    "problem_id": "mo-456444",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24191#proofs/mo-456444.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:16:14.477297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:53Z"
+}

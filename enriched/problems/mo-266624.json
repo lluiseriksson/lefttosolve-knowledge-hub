@@ -1,0 +1,36 @@
+{
+  "id": "mo-266624",
+  "title": "Asymptotics of Bessel functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/266624",
+  "module": "OMAStatements.S_mo_266624",
+  "file": "statements/mo-266624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "With $J_n$ standing for the Bessel function of first kind, $n\\in \\mathbb N$, I define\n$$\nf_n\n(\\rho)\n=\\int_0^π J_n(\\rho \\sin \\theta) \\sin \\theta \\ d\\theta.$$\nAssuming\n$1\\ll\\rho\\ll n$, I would like to find an equivalent of $f_n(\\rho)$. Is it a straightforward consequence of the known expansions?",
+  "lean": "theorem main : ∀ (order : ℕ → ℕ) (ρ : ℕ → ℝ),\n    Tendsto order atTop atTop → Tendsto ρ atTop atTop →\n    Tendsto (fun k => ρ k / (order k : ℝ)) atTop (𝓝 0) →\n    Tendsto (fun k => fIntegral (order k) (ρ k) / leading (order k) (ρ k))\n      atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-266624",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11962#proofs/mo-266624.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:41:01.837849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:34:27Z"
+}

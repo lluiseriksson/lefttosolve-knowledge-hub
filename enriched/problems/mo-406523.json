@@ -1,0 +1,36 @@
+{
+  "id": "mo-406523",
+  "title": "Decay of solutions to the wave equation $\\ddot\\phi(t, x)+\\frac{n p}{t}\\dot\\phi(t,x)-t^{-2p}\\Delta\\phi(t,x)=0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/406523",
+  "module": "OMAStatements.S_mo_406523",
+  "file": "statements/mo-406523.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the physical motivation of this question, see my question 669101 on physics StackExchange.\n\nThe question is this: Let $\\hat M=\\mathbb R^n$ or $\\hat M =(\\mathbb R/\\mathbb Z)^n$ for some $n\\in\\mathbb N$. Let $$\\phi:]0,\\infty[\\times\\hat M\\to\\mathbb R$$ be a function (a \"field\") with regularity of your choosing (for instance smooth) satisfying the wave equation $$\\ddot\\phi(t, x)+\\frac{n p}{t}\\dot\\phi(t,x)-t^{-2p}\\Delta\\phi(t,x)=0,$$ where $p\\in]0,1[$ and $\\Delta=\\Delta_x$ denotes the Laplace operator. I am mostly interested in the case $n=3, p=\\frac 23$, so feel free to only answer this case.\n\nI want to prove (or disprove) the following Conjecture.\n\nConjecture. In the setting above, we have $$\\lVert\\partial_t\\phi(t,\\cdot)\\rVert_{L^\\infty(\\hat M)}\\lesssim t^{-p\\frac{n+1}2}.$$\n\nNote that, for $p>1$, there are fairly sharp estimates in Theorem 1 of arXiv:1801.08944. However, for $p<1$, the authors give only a \"sketch of a potential proof\" in appendix A (but no full proof) that my conjecture is correct.\n\nMy attempts. I tried using Fourier analysis to turn the PDE into a family of ODEs. To see the Fourier analysis part, see here. Furthermore, you may also have a look at a followup …",
+  "lean": "theorem main : ∀ f : ℝ × Space → ℝ, ContDiffOn ℝ ⊤ f {z | 0 < z.1} →\n    (∀ t : ℝ, 0 < t → ∀ x : Space,\n      deriv (fun s => dt f s x) t + (2 / t) * dt f t x - t ^ (-4/3 : ℝ) * lap f t x = 0) →\n    ∃ C : ℝ, 0 ≤ C ∧ ∃ T : ℝ, 0 < T ∧ ∀ t ≥ T,\n      eLpNormEssSup (dt f t) volume ≤ ENNReal.ofReal (C * t ^ (-4/3 : ℝ))",
+  "solution": {
+    "problem_id": "mo-406523",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219504",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T12:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T12:33:47Z"
+}
