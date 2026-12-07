@@ -1,0 +1,37 @@
+{
+  "id": "mo-286960",
+  "title": "How many CNOT gates are needed to compute scalar multiplication in a finite field of characteristic 2?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/286960",
+  "module": "OMAStatements.S_mo_286960",
+  "file": "statements/mo-286960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to know if scalar multiplication over a finite field of characteristic 2 is generally easier to compute than a linear transformation over a vector space over $F_{2}$.\n\nSuppose that $p(x)$ is an irreducible polynomial over $F_{2}$ of degree $n$.\nThen $F_{2}[x]/\\langle p(x)\\rangle$ is a finite field of cardinality $2^{n}$.\n\nDefine an operation $*$ on $\\{0,1\\}^{n}$ where\n$$(a_{0},...,a_{n-1})*(b_{0},...,b_{n-1})=(c_{0},...,c_{n-1})$$ precisely when\n$$(a_{0}+...+a_{n-1}x^{n-1})\\cdot(b_{0}+...+b_{n-1}x^{n-1})/\\langle p(x)\\rangle=c_{0}+...+c_{n-1}x^{n-1}/\\langle p(x)\\rangle.$$\n\nLet $C_{i,j}:\\{0,1\\}^{n-1}\\rightarrow\\{0,1\\}^{n-1}$ be the mapping defined by\n$$C_{i,j}(x_{1},...,x_{n})=(x_{1},...,x_{i},...,x_{i}\\oplus x_{j},...,x_{n}).$$\nIn other words, $C_{i,j}$ corresponds to the matrix $A$ with $1$'s along the diagonal, a $1$ in the $(j,i)$-th entry and $0$'s elsewhere ($A\\mathbf{x}=C_{i,j}\\mathbf{x}$).\n\nEach $C_{i,j}$ is an elementary linear transformation and each $C_{i,j}$ is a CNOT gate $(x,y)\\mapsto(x,x\\oplus y)$. Suppose that $\\mathbf{r}=(r_{0},...,r_{n-1}),\\mathbf{r}\\neq 0$ and $t_{p(x),\\mathbf{r}}$ is the least number $m$ such that there are …",
+  "lean": "theorem main : ∀ (n : ℕ) (F : Type*) [Field F] [Algebra (ZMod 2) F]\n    (b : Module.Basis (Fin n) (ZMod 2) F) (r : F), r ≠ 0 →\n    ∃ l : List (Gate n), (l.map gateMatrix).prod = scalarMatrix b r ∧\n      l.length < 2 ^ (n * n) ∧\n      (∀ m : List (Gate n), (m.map gateMatrix).prod = scalarMatrix b r → l.length ≤ m.length) ∧\n      (r ≠ 1 → n ≤ l.length)",
+  "solution": {
+    "problem_id": "mo-286960",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206458",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.623053+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-84395",
+  "title": "Certain (pre) simplicial sets have torsion-free homology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/84395",
+  "module": "OMAStatements.S_mo_84395",
+  "file": "statements/mo-84395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ is a pre-simplicial set defined on a finite vertex set $\\{v_1, v_2, \\ldots, v_k\\}$ recursively as follows:\n\n• Let $X_1$ have a single vertex $\\{v_1\\}$.\n\n• For $i > 1$, $X_i$ is obtained from $X_{i-1}$ by attaching the cone of a subcomplex $S \\subseteq X_{i-1}$, $X_i = X_{i-1} \\cup CS$, where we label the apex of $CS$: $v_i$.\n\n• $X = X_k$.\n\nThe point of the construction is that $X$ is built by successively including more simplices, and never identifying any of them. My question is this: Is $H_*(X)$ torsion-free? Small examples seem to indicate 'yes.' A cursory search of the internet does not turn up any results.\n\nNote, if a simplicial complex $Y$ is merely torsion-free, then $Y \\cup CS$ need not be torsion-free, so the recursive construction of $X$ has to play a major role in preventing torsion (if the answer to the question turns out to be yes).\n\nAny references or ideas would be greatly appreciated!",
+  "lean": "theorem main : ¬ ∀ (L : ℕ → Complex) (n : ℕ), TorsionFreeHomology (stage L n)",
+  "solution": {
+    "problem_id": "mo-84395",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206554",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.038606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:22Z"
+}

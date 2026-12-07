@@ -1,0 +1,36 @@
+{
+  "id": "mo-478245",
+  "title": "Catalog of integral symmetric matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478245",
+  "module": "OMAStatements.S_mo_478245",
+  "file": "statements/mo-478245.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g$ be an integral symmetric matrix (perhaps with even diagonal components), and define an equivalence relation $g\\sim g'$ if $g=Ug'U^T$ with $U$ a unimodular integral matrix.\n\nFor fixed $\\det g$ (and size), there are finitely many equivalence classes. I am looking for a catalog of representatives for all classes, for small values of $\\det g$. In a previous laptop I had a bookmark of a webpage with precisely this, but now I cannot find it anymore. Any help is appreciated.\n\nOf course this is equivalent to a catalog of integer (possibly even) lattices, with $g$ the Gram matrix thereof. I am aware of http://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/, unfortunately this webpage does not seem to give the full list (e.g., in dimension 2 they only list A2 and D2).\n\nI would also be happy with a catalog for representatives up to stable equivalence rather than just congruence.",
+  "lean": "theorem main : ∀ (k : ℕ) (d : ℤ),\n    ∃ C : Finset (Matrix (Fin k) (Fin k) ℤ),\n      ∀ A : Matrix (Fin k) (Fin k) ℤ,\n        A.IsSymm → (∀ i, Even (A i i)) → A.det = d →\n        ∃ B ∈ C, Congruent A B",
+  "solution": {
+    "problem_id": "mo-478245",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209824",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.395707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:11Z"
+}

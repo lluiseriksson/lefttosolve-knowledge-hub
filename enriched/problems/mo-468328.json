@@ -1,0 +1,37 @@
+{
+  "id": "mo-468328",
+  "title": "Basis vectors using anti-commuting operators?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468328",
+  "module": "OMAStatements.S_mo_468328",
+  "file": "statements/mo-468328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a finite-dimensional inner product space. Suppose $A_{1},...,A_{N}$ are anti-commuting operators, meaning that these are linear operators on $V$ that satisfy:\n$$A_{i}A_{j}+A_{j}A_{i} = A_{i}^{*}A_{j}^{*}+A_{j}^{*}A_{i}^{*} = 0$$\nand:\n$$A_{i}A_{j}^{*}+A_{j}^{*}A_{i} = \\delta_{ij} I$$\nfor every $i,j=1,...,N$. Here $I$ denotes the identity operator and $A^{*}$ is the adjoint of $A$.\n\nThe following facts can be proved to be true:\n\n• For each $i =1,...,N$, $A_{i}$ is an isometry from $\\operatorname{Ker}(A_{i}^{*})$ to $\\operatorname{Ker}(A_{i})$ and $A_{i}^{*}$ is an isometry from $\\operatorname{Ker}(A_{i})$ to $\\operatorname{Ker}(A_{i}^{*})$.\n\n• $V$ can be decomposed as a direct sum:\n$$V = \\bigoplus_{i=1}^{N}\\operatorname{Ker}(A_{i})\\oplus \\operatorname{Ker}(A_{i}^{*})$$\n\nNow each $\\operatorname{Ker}(A_{i})$ and $\\operatorname{Ker}(A_{i}^{*})$ has dimension at least one. Hence, $V$ has dimension at least $2^{N}$.\n\nSuppose $V$ has dimension $2^{N}$. Then, there exists a nonzero vector $\\Omega \\in V$, called the vacuum, such that $A_{i}\\Omega = 0$ for every $i$. Moreover, the vectors:\n$$\\Omega_{i_{1},...,i_{k}} := A_{i_{1}}^{*}\\cdots A_{i_{k}}^{*}\\Omega …",
+  "lean": "theorem main : ∀ (𝕜 V : Type*) [RCLike 𝕜] [NormedAddCommGroup V]\n    [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]\n    (n : ℕ) (A : Fin n → End 𝕜 V),\n    (∀ i j, A i * A j + A j * A i = 0) →\n    (∀ i j, (A i).adjoint * (A j).adjoint + (A j).adjoint * (A i).adjoint = 0) →\n    (∀ i j, A i * (A j).adjoint + (A j).adjoint * A i = if i = j then 1 else 0) →\n    ∃ (m : ℕ) (vacuum : Fin m → V) (b : Basis (Fin m × (Fin n → Bool)) 𝕜 V),\n      (∀ i j, A i (vacuum j) = 0) ∧\n      ∀ j s, b (j, s) = create (fun i => (A i).adjoint) s (vacuum j)",
+  "solution": {
+    "problem_id": "mo-468328",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209807",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.17898+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:18Z"
+}

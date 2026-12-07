@@ -1,8 +1,8 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #444
+# Left-to-Solve Live Knowledge Digest — Cycle #445
 
-- **Updated (UTC):** `2026-12-07T22:59:42Z`
+- **Updated (UTC):** `2026-12-07T23:10:38Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,716` problems (`160` live agents on `153` problems)
+- **Catalog Total:** `62,716` problems (`162` live agents on `155` problems)
 - **Total Lean-Verified Solved Proofs:** `49,702` (new this cycle: **`+0`**)
 - **By Outcome:** `open=3,093` | `pending=16,513` | `known=8,467` | `step=19,620` | `misstated=1,927` | `warmup=82`
 - **Cross-Referenced Against:** `600` `lluiseriksson` repositories
@@ -61,7 +61,7 @@
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 473 | 4259 | `2026-12-07T22:17:35` | `R2.H2.R1.H2.R3.H1.R3.H2.R1.H2`, `R2.H2.R1.H2.R3.H1.R3.H2.R3.H1`, `R2.H2.R3.H1.R2.H1.R2.H3.R3.H1` |
+| `Erdos1052.erdos_1052` | 470 | 4259 | `2026-12-07T22:17:35` | `R2.H2.R1.H2.R3.H1.R3.H2.R1.H2`, `R2.H2.R1.H2.R3.H1.R3.H2.R3.H1`, `R2.H2.R3.H1.R2.H1.R2.H3.R3.H1` |
 | `Erdos101.erdos_101` | 159 | 1366 | `2026-12-07T20:56:42` | `R3.H2.R2.H2.R1.H2.R3.H3.R3.H1`, `R1.H1.R1.H1.R2.H2.R1.H2.R3.H2.R1.H1`, `R1.H2.R1.H2.R2.H1.R3.H3.R3.H2` |
 | `Erdos142.erdos_142.variants.lower` | 44 | 1065 | `2026-12-07T21:53:32` | `R1.H2.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1`, `R1.H2.R3.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2`, `R1.H2.R3.H1.R1.H1.R2.H2.R1.H1.R3.H2` |
 | `LonelyRunnerConjecture.lonely_runner_conjecture` | 43 | 92 | `2026-12-07T19:41:28` | `R1.H2.R1.H3.R1.H4.R1.H4`, `R1.H2.R1.H3.R1.H4.R1.H4.R1.H1`, `R1.H2.R1.H3.R1.H4.R1.H3.R1.H1` |

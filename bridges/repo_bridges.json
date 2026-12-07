@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-07T22:59:41Z",
-  "cycle": 444,
-  "count": 11712,
+  "updated_utc": "2026-12-07T23:10:37Z",
+  "cycle": 445,
+  "count": 11727,
   "items": [
     {
       "problem_id": "arxiv-2608.04760.R1.H4.R1.H3",
@@ -113627,6 +113627,35 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-181188",
+      "title": "Commutation of simplicial homotopy colimits and homotopy products in spaces",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T15:11:47.297037+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206385",
+      "fields": [
+        "General Topology",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_181188",
+      "proofFile": "proofs/mo-181188.lean",
+      "lean_preview": "theorem main : ∀ (X : ℕ → SSet.{0})\n    (a b : (degreewiseProduct X).obj (Opposite.op (SimplexCategory.mk 0))),\n    (∀ n, ConnectedByEdges (X n) (a n) (b n)) →\n    ConnectedByEdges (degreewiseProduct X) a b",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "aqft-split-inclusion-series",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000455-induced-ramsey",
+        "jsp-001003-sums-of-products",
+        "signed-simplicial-brouwer-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-294898",
       "title": "Graph over unit vectors with adjacent vertices a fixed angle",
       "outcome": "pending",
@@ -113699,6 +113728,40 @@
       "priority_score": 138
     },
     {
+      "problem_id": "mo-341608",
+      "title": "Generalization of Menger's theorem to infinite graphs",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:11:47.05609+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208931",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_341608",
+      "proofFile": "proofs/mo-341608.lean",
+      "lean_preview": "theorem main :\n    ∀ {V : Type} (edge : V → V → Prop) (A B : Set V), Disjoint A B →\n      ∀ (sink : A ↪ B) (choices : A → Finset (V ⊕ A)),\n        (∀ a c, c ∈ choices a →\n          match c with\n          | .inl m => validRoute edge A B a (sink a) (some m)\n          | .inr a' => a' = a ∧ validRoute e",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "classical-lie-gauge-matching-chasm",
+        "hypercube-edge-c6-q4",
+        "hypercube-edge-khitting-q3-hierarchy",
+        "hypercube-edge-punctured-q3",
+        "hypercube-generalized-turan-q4"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-387097",
       "title": "Non-trivial $\\mathbb{R^3}\\rightarrow\\mathbb{R^3}$ maps with constant singular values",
       "outcome": "pending",
@@ -113733,6 +113796,107 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-346888",
+      "title": "Discrete version of Arzela-Ascoli theorem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:11:46.930204+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192347",
+      "fields": [
+        "Combinatorics",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_346888",
+      "proofFile": "proofs/mo-346888.lean",
+      "lean_preview": "theorem main :\n    ∀ (A : Type) [Infinite A],\n      (∀ (X : Type) [MetricSpace X] [CompleteSpace X] [SecondCountableTopology X]\n        (f : ℕ → A → X),\n        (∀ a, TotallyBounded (range fun n => f n a)) →\n        ∃ (σ : ℕ → ℕ) (g : A → X), StrictMono σ ∧\n          ∀ a, Tendsto (fun n => f (σ n) a",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "jrs-antidistinguishability-all-n",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "jsp-000853-set-mappings",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-248275",
+      "title": "Generalizing C*-algebraic results to purely algebraic situations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:11:46.771203+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209254",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_248275",
+      "proofFile": "proofs/mo-248275.lean",
+      "lean_preview": "theorem main :\n    ∀ (K : Type) [Field K], ∃ (A : Type) (_ : Ring A) (_ : Algebra K A) (I J : Submodule K A),\n      IsTwoSided I ∧ IsTwoSided J ∧ I * I = I ∧ J * J = J ∧ I * J = ⊥ ∧ J * I = I ⊓ J ∧\n        I ⊓ J ≠ ⊥ ∧ (I ⊓ J) * (I ⊓ J) = ⊥",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "c*-algebra",
+        "ideal",
+        "ring",
+        "von neumann"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "vinogradov-two-source-extractors-certificates",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "iterated-sum-product-dimension-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-347833",
+      "title": "Partitions of unity with arbitrary Lip-constants",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:11:45.414698+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202857",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_347833",
+      "proofFile": "proofs/mo-347833.lean",
+      "lean_preview": "theorem main :\n    ∀ (ε : ℝ), 0 < ε → ε < 1 → ∀ (φ₁ φ₂ : ℝ → ℝ) (K : NNReal),\n      (∀ x ∈ Set.Icc (-1 : ℝ) 1, φ₁ x + φ₂ x = 1) →\n      (∀ x ∈ Set.Icc (-1 : ℝ) 1, ε ≤ x → φ₁ x = 0) →\n      (∀ x ∈ Set.Icc (-1 : ℝ) 1, x ≤ -ε → φ₂ x = 0) →\n      LipschitzOnWith K φ₁ (Set.Icc (-1 : ℝ) 1) →\n      1 / (2 ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "quantum-k-sudakov-fernique-exact-constant",
+        "universal-extraction-sharp-constants",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "jsp-000853-set-mappings",
+        "jsp-000935-euclidean-partition"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2",
       "outcome": "step",
@@ -113763,6 +113927,35 @@
       ],
       "top_repo_score": 7,
       "priority_score": 61
+    },
+    {
+      "problem_id": "mo-473788",
+      "title": "When do filtered colimits commute with finite products in Top",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:09:40.581387+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92648",
+      "fields": [
+        "General Algebra",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_473788",
+      "proofFile": "proofs/mo-473788.lean",
+      "lean_preview": "theorem main : ∀ [IsFiltered I] [IsFiltered J] (c : Cocone X) (d : Cocone Y),\n    IsColimit c → IsColimit d →\n    (Nonempty (IsColimit (boxCocone c d)) ↔ rectangleTest c d) ∧\n    (hasSection c → hasSection d → Nonempty (IsColimit (boxCocone c d)))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "d4-ym-topological-admissibility",
+        "delegation-downward-closed-certificates",
+        "det-matrix-product-verification-certificates",
+        "downward-closed-delegation-certificates-v2",
+        "iterated-sum-product-dimension-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-327503",
@@ -113830,6 +114023,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2410.04443",
+      "title": "Identification des paramètres d'un modèle logistique en dynamique des populations avec sortie affine",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T15:08:01.560795+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209833",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2410_04443",
+      "proofFile": "proofs/arxiv-2410.04443.lean",
+      "lean_preview": "theorem main :\n    ∀ (h u₀ : ℝ), 0 < h → 0 < u₀ →\n      ∀ (initial : Parameters), initial.Admissible →\n        ∃ estimate, AIGConsistent h u₀ initial estimate",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "affine-subspace-conic-nonsquare",
+        "affine-subspace-factor1-rigidity",
+        "c89c-ramsey-k6-bilinear-refinement",
+        "dynamical-contraction-symplectic-geometry",
+        "affine-subspace-coprime-barrier",
+        "affine-subspace-f4-spectral-c54"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
     },
     {
       "problem_id": "mo-435903",
@@ -113971,6 +114196,42 @@
       "priority_score": 142
     },
     {
+      "problem_id": "mo-286960",
+      "title": "How many CNOT gates are needed to compute scalar multiplication in a finite field of characteristic 2?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:08:00.623053+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206458",
+      "fields": [
+        "General Algebra",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_286960",
+      "proofFile": "proofs/mo-286960.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (F : Type*) [Field F] [Algebra (ZMod 2) F]\n    (b : Module.Basis (Fin n) (ZMod 2) F) (r : F), r ≠ 0 →\n    ∃ l : List (Gate n), (l.map gateMatrix).prod = scalarMatrix b r ∧\n      l.length < 2 ^ (n * n) ∧\n      (∀ m : List (Gate n), (m.map gateMatrix).prod = scalarMatrix b r →",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extension-complexity-cartesian-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "optimal-cnot-hardness-certificates",
+        "quantum-k-polynomial-confinement"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-219262",
       "title": "Statistical independence and the Fourier transform",
       "outcome": "pending",
@@ -114008,6 +114269,34 @@
       ],
       "top_repo_score": 12,
       "priority_score": 138
+    },
+    {
+      "problem_id": "mo-155162",
+      "title": "Power sums and Jack symmetric functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:08:00.528584+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209838",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_155162",
+      "proofFile": "proofs/mo-155162.lean",
+      "lean_preview": "theorem main : ∀ (n k : ℕ), 0 < k → psum (Fin n) ℚ k = (-1) ^ (k + 1) * k * esymm (Fin n) ℚ k -\n    ∑ a ∈ antidiagonal k with a.1 ∈ Set.Ioo 0 k,\n      (-1) ^ a.fst * esymm (Fin n) ℚ a.1 * psum (Fin n) ℚ a.2",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "d4-ym-magic-isotropic-lambda",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "direct-sum-spectral-fanout-memory-v2",
+        "erdos-1033-triangle-degree-sum",
+        "iterated-sum-product-dimension-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-439793",
@@ -114080,6 +114369,38 @@
       "priority_score": 127
     },
     {
+      "problem_id": "mo-478245",
+      "title": "Catalog of integral symmetric matrices",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T15:08:00.395707+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209824",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_478245",
+      "proofFile": "proofs/mo-478245.lean",
+      "lean_preview": "theorem main : ∀ (k : ℕ) (d : ℤ),\n    ∃ C : Finset (Matrix (Fin k) (Fin k) ℤ),\n      ∀ A : Matrix (Fin k) (Fin k) ℤ,\n        A.IsSymm → (∀ i, Even (A i i)) → A.det = d →\n        ∃ B ∈ C, Congruent A B",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "orth-matrix-rep-phase-transition",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-392102",
       "title": "Simultaneous embeddings of ring of integers into product of rings",
       "outcome": "pending",
@@ -114117,6 +114438,34 @@
       "priority_score": 138
     },
     {
+      "problem_id": "mo-504205",
+      "title": "Zeros of the partial sums $\\sum_{k=0}^n (-1)^k/(z-k)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:08:00.366876+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209829",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_504205",
+      "proofFile": "proofs/mo-504205.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, ∀ x : ℝ, P n x ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-odd-half-barrier",
+        "harmonic-uncertainty-frame-geometry",
+        "affine-subspace-even-quadratic",
+        "cartan-symmetric-space-synchronization",
+        "classical-lie-gauge-matching-chasm",
+        "erdos-723-projective-plane-kernels"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
       "problem_id": "mo-489883",
       "title": "Did anybody study the endomorphism rings of infinite (co)powers in additive categories?",
       "outcome": "pending",
@@ -114149,6 +114498,40 @@
       ],
       "top_repo_score": 14,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-466462",
+      "title": "Asymptotics of $\\vartheta(x+y)-\\vartheta(x)$, where $\\vartheta$ is the Chebyshev function, when $y\\in[x^\\alpha, x]$ for some $\\alpha\\in(0,1)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:08:00.347072+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209850",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_466462",
+      "proofFile": "proofs/mo-466462.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, primorial n ≤ 4 ^ n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "respaldo-riemann-prime-resolvent",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "direct-sum-spectral-fanout-memory-v2",
+        "qac0-toffoli-chebyshev-sharp-bounds",
+        "srg-quantum-ricci-master-equation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-331142",
@@ -114214,6 +114597,97 @@
       ],
       "top_repo_score": 7,
       "priority_score": 103
+    },
+    {
+      "problem_id": "mo-468328",
+      "title": "Basis vectors using anti-commuting operators?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:08:00.17898+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209807",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_468328",
+      "proofFile": "proofs/mo-468328.lean",
+      "lean_preview": "theorem main : ∀ (𝕜 V : Type*) [RCLike 𝕜] [NormedAddCommGroup V]\n    [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]\n    (n : ℕ) (A : Fin n → End 𝕜 V),\n    (∀ i j, A i * A j + A j * A i = 0) →\n    (∀ i j, (A i).adjoint * (A j).adjoint + (A j).adjoint * (A i).adjoint = 0) →\n    (∀ i j, A i * (A j).ad",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "direct-sum-spectral-fanout-memory-v2",
+        "det-matrix-product-verification-certificates",
+        "graph-operator-snf-duality-v2",
+        "noncommutative-trace-operator-mean-geometry",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 16,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-40725",
+      "title": "Base locus of divisors on blowings up of the projective space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:08:00.160032+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209802",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_40725",
+      "proofFile": "proofs/mo-40725.lean",
+      "lean_preview": "theorem main : ∀ n r d : ℕ, 1 ≤ n → ∀ hr : 0 < r, ∀ m : Fin r → ℤ, 0 ≤ m ⟨0, hr⟩ →\n    ∃ F : MvPolynomial (Fin r × Fin (n + 1)) ℂ, F ≠ 0 ∧\n      ∀ v : Fin r → Fin (n + 1) → ℂ, (∀ j, v j ≠ 0) →\n        MvPolynomial.eval (fun p : Fin r × Fin (n + 1) => v p.1 p.2) F ≠ 0 →\n        (∃ f, InSystem d m v f",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "projective-cayley-bacharach-ricci",
+        "submodular-base-polytope-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-84395",
+      "title": "Certain (pre) simplicial sets have torsion-free homology?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:08:00.038606+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206554",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_84395",
+      "proofFile": "proofs/mo-84395.lean",
+      "lean_preview": "theorem main : ¬ ∀ (L : ℕ → Complex) (n : ℕ), TorsionFreeHomology (stage L n)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hypercube-single-vertex-conj95-disproof",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "hypercube-w4-single-edge-q5",
+        "cubical-hodge-snf-torsion-v2",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
     },
     {
       "problem_id": "mo-50940",

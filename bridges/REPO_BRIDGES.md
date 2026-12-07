@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T22:59:42Z` (Cycle #444). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T23:10:38Z` (Cycle #445). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5922 enriched items)
+## Domain: `algebra_complexity_coding_info` (5929 enriched items)
 
 - **`mo-402576`** (`pending` / `proof`, 2026-12-07) — Generalization(s) of variation diminishing property to multivariate case
   - Repos: `affine-subspace-exact-large-q`, `polynomial-heat-collapse`, `gaussian-steering-analytic-saturation-and-chsh`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-402576.json`
@@ -62,7 +62,7 @@ Updated `2026-12-07T22:59:42Z` (Cycle #444). Each entry includes the Lean 4 theo
 - **`ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Artin's Conjecture on Primitive Roots
   - Repos: `respaldo-riemann-prime-resolvent`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (3375 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3377 enriched items)
 
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2
   - Repos: `affine-subspace-odd-half-barrier`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-factor1-rigidity` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.json`
@@ -112,7 +112,7 @@ Updated `2026-12-07T22:59:42Z` (Cycle #444). Each entry includes the Lean 4 theo
 - **`oeis-a063535.R4.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A063535: Primes prime(k) such that prime(k+1)^2 < prime(k)*prime(k+2).
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a063535.R4.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2203 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2204 enriched items)
 
 - **`Erdos686.erdos_686.variants.twenty_five.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos686.erdos_686.variants.twenty_five.R1.H2
   - Repos: `envy-free-five-agent-certificates`, `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos686.erdos_686.variants.twenty_five.R1.H2.R1.H2.json`
@@ -160,7 +160,7 @@ Updated `2026-12-07T22:59:42Z` (Cycle #444). Each entry includes the Lean 4 theo
   - Repos: `number-theory-explicit-envelopes`, `grh-lean-linear-window-sharp-bounds`, `psd-graph-positivity-clifford-chasm`, `qmbs-dicke-sharp-moments-routing` | Detail: `enriched/problems/arxiv-2010.05944.json`
   - Lean: `theorem main :     ∀ ε : ℝ, 0 < ε → ∀ n : ℕ, 1 ≤ n → ∀ δ : ℝ, 0 < δ →       ∀ η : ℝ → ℝ, IsAdmissibleWeight δ η →         ∀ c : ℝ, 0 < c → ∃ X : ℝ, ∀ x : ℝ, X ≤ x → ∀ q : ℕ,       `
 
-## Domain: `general` (1975 enriched items)
+## Domain: `general` (1980 enriched items)
 
 - **`arxiv-2608.04760.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of arxiv-2608.04760.R1.H4
   - Repos: none | Detail: `enriched/problems/arxiv-2608.04760.R1.H4.R1.H3.json`
@@ -214,7 +214,7 @@ Updated `2026-12-07T22:59:42Z` (Cycle #444). Each entry includes the Lean 4 theo
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2
   - Repos: `affine-subspace-closure-rigidity`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.json`
 
-## Domain: `spectral_matrix_operator_pde` (3537 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3542 enriched items)
 
 - **`mo-511197`** (`pending` / `proof`, 2026-12-07) — Behavior of quadratic homogeneous mapping in the image
   - Repos: `quantum-hedetniemi-operator-calculus`, `graph-operator-snf-duality-v2`, `cartan-symmetric-space-synchronization`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-511197.json`

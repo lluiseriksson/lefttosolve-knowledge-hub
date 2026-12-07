@@ -1,0 +1,36 @@
+{
+  "id": "mo-347833",
+  "title": "Partitions of unity with arbitrary Lip-constants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/347833",
+  "module": "OMAStatements.S_mo_347833",
+  "file": "statements/mo-347833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lets make things simple. Suppose we have a compact metric space $(X,d)$ and then some Lipschitz partition of unity exists, say a collection $\\mathcal{F}=\\{f_n\\}$ subordinate to some open cover $\\mathcal{U}=\\{U_n\\}$.\n\nAssume that the maximum Lipschitz constant in $\\mathcal{F}$ is $L>0$. \n\nGiven $c>0$, can we alter $\\mathcal{F}$ to some partition of unity $\\mathcal{F}'$ which is still subordinate to $\\mathcal{U}=\\{U_n\\}$ but has Lipschitz constant $\\frac{L}{c}$?\n\nHowever, I don't feel that this can be done for arbitrarily small $c$. \n\nThank you for any idea!",
+  "lean": "theorem main :\n    ∀ (ε : ℝ), 0 < ε → ε < 1 → ∀ (φ₁ φ₂ : ℝ → ℝ) (K : NNReal),\n      (∀ x ∈ Set.Icc (-1 : ℝ) 1, φ₁ x + φ₂ x = 1) →\n      (∀ x ∈ Set.Icc (-1 : ℝ) 1, ε ≤ x → φ₁ x = 0) →\n      (∀ x ∈ Set.Icc (-1 : ℝ) 1, x ≤ -ε → φ₂ x = 0) →\n      LipschitzOnWith K φ₁ (Set.Icc (-1 : ℝ) 1) →\n      1 / (2 * ε) ≤ (K : ℝ)",
+  "solution": {
+    "problem_id": "mo-347833",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202857",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:45.414698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:02Z"
+}

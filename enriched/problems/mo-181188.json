@@ -1,0 +1,37 @@
+{
+  "id": "mo-181188",
+  "title": "Commutation of simplicial homotopy colimits and homotopy products in spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181188",
+  "module": "OMAStatements.S_mo_181188",
+  "file": "statements/mo-181188.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: The claim below is wrong, as explained in the comments,\nbecause infinite homotopy products of simplicial sets require their components to be fibrantly replaced first, unlike finite homotopy products.\n\nSimplicial homotopy colimits (i.e., homotopy colimits indexed by the opposite category of simplices) commute with (small) homotopy products in spaces.\n\nThis can be easily seen by presenting spaces as simplicial sets,\nsimplicial homotopy colimits as the diagonals of the corresponding bisimplicial sets,\nhomotopy products as products,\nand observing that the diagonal functor, being induced by a restriction along an inclusion of categories, preserves all (co)limits because\n(co)limits are computed componentwise in any category of functors.\nIn particular, the diagonal functor commutes with small products, which establishes the desired property.\n\nThe same argument extends to all Grothendieck ∞-toposes (e.g., quasicategorical toposes or model toposes),\nbecause they can be presented as left Bousfield localizations of the categories of simplicial presheaves on small sites,\nand homotopy (co)limits are computed componentwise in any category of simplicial presheaves, or a left Bousfield …",
+  "lean": "theorem main : ∀ (X : ℕ → SSet.{0})\n    (a b : (degreewiseProduct X).obj (Opposite.op (SimplexCategory.mk 0))),\n    (∀ n, ConnectedByEdges (X n) (a n) (b n)) →\n    ConnectedByEdges (degreewiseProduct X) a b",
+  "solution": {
+    "problem_id": "mo-181188",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206385",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:47.297037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:09:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-504205",
+  "title": "Zeros of the partial sums $\\sum_{k=0}^n (-1)^k/(z-k)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504205",
+  "module": "OMAStatements.S_mo_504205",
+  "file": "statements/mo-504205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n$$\nD_n(z)=\\sum_{k=0}^n \\frac{(-1)^k}{z-k}\n=\\frac{P_n(z)}{Q_n(z)}, \\qquad\nQ_n(z) = \\prod_{k=0}^n (z-k).\n$$\n\nWe have $\\deg P_n = n$ ($n$ even), and $\\deg P_n = n-1$ ($n$ odd). Moreover, using the symmetry\n$$\nD_n(n-z) = (-1)^{n+1} D_n(z)\n$$\nand a sign argument on the real axis, one can check that $P_n$ has no real zeros.\nHence all zeros of $D_n$ are non-real and come in conjugate pairs, and are symmetric with respect to the vertical line $\\Re z = n/2$.\n\nI am particularly interested in the case $n = 4m+2$. In that case, there are $n/2 = 2m+1$ conjugate pairs of zeros. If I order the real parts of the zeros in the upper half-plane as\n$$\nx_1 < x_2 < \\dots < x_{2m+1},\n$$\nthen numerically (for many values of $m$), I observe the following rigid pattern:\n\nThere is one “central” pair with\n$$\nx_{m+1} = n/2,\n$$\nfor each $k = 1,\\dots,m$, the zero with real part $x_k$ lies in the left half of an odd interval:\n$$\nx_k \\in (2k-1, 2k-\\tfrac12),\n$$\nby symmetry with respect to $\\Re z = n/2$, the remaining $m$ pairs lie in the corresponding reflected half-intervals on the right:\n$$\nx_{2m+2-k} = n - x_k \\in (n-(2k-\\tfrac12), n-(2k-1)).\n$$\nFor example, for $n=14$, I get real parts\n$$\n1.305,\\ 3.318,\\ …",
+  "lean": "theorem main : ∀ n : ℕ, ∀ x : ℝ, P n x ≠ 0",
+  "solution": {
+    "problem_id": "mo-504205",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209829",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.366876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:12Z"
+}

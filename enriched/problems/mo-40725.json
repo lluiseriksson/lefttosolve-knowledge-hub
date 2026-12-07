@@ -1,0 +1,36 @@
+{
+  "id": "mo-40725",
+  "title": "Base locus of divisors on blowings up of the projective space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/40725/base-locus-of-divisors-on-blowings-up-of-the-projective-space",
+  "module": "OMAStatements.S_mo_40725",
+  "file": "statements/mo-40725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-40725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ n r d : ℕ, 1 ≤ n → ∀ hr : 0 < r, ∀ m : Fin r → ℤ, 0 ≤ m ⟨0, hr⟩ →\n    ∃ F : MvPolynomial (Fin r × Fin (n + 1)) ℂ, F ≠ 0 ∧\n      ∀ v : Fin r → Fin (n + 1) → ℂ, (∀ j, v j ≠ 0) →\n        MvPolynomial.eval (fun p : Fin r × Fin (n + 1) => v p.1 p.2) F ≠ 0 →\n        (∃ f, InSystem d m v f ∧ f ≠ 0) →\n        ∃ f, InSystem d m v f ∧ ¬ VanishesTo (v ⟨0, hr⟩) (m ⟨0, hr⟩ + 1) f",
+  "solution": {
+    "problem_id": "mo-40725",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209802",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.160032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:20Z"
+}

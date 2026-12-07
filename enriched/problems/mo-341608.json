@@ -1,0 +1,36 @@
+{
+  "id": "mo-341608",
+  "title": "Generalization of Menger's theorem to infinite graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/341608",
+  "module": "OMAStatements.S_mo_341608",
+  "file": "statements/mo-341608.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341608.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Aharoni and Berger generalized Menger's Theorem to infinite graphs: For any digraph, and any subsets $A$ and $B$, there is a family $F$ of disjoint paths from $A$ to $B$ and a set separating $B$ from $A$ consisting of one vertex of each path in $F$.\n\nBut what I need is a criterion (at least, a useful sufficient condition) telling me when there is a family of disjoint paths from $A$ to $B$ covering all of $A$. (I only need it for acyclic digraphs in which every path has at most $3$ vertices.) What is known?",
+  "lean": "theorem main :\n    ∀ {V : Type} (edge : V → V → Prop) (A B : Set V), Disjoint A B →\n      ∀ (sink : A ↪ B) (choices : A → Finset (V ⊕ A)),\n        (∀ a c, c ∈ choices a →\n          match c with\n          | .inl m => validRoute edge A B a (sink a) (some m)\n          | .inr a' => a' = a ∧ validRoute edge A B a (sink a) none) →\n        (letI : DecidableEq (V ⊕ A) := Classical.decEq _\n         ∀ s : Finset A, s.card ≤ (s.biUnion choices).card) →\n        ∃ mid : A → Option V,\n          (∀ a : A, validRoute edge A B a (sink a) (mid a)) ∧\n          Pairwise (fun a b : A =>\n            Disjoint (routeVertices (a : V) (sink a : V) (mid a))\n              (routeVertices (b : V) (sink b : V) (mid b)))",
+  "solution": {
+    "problem_id": "mo-341608",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208931",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:47.05609+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:09:57Z"
+}

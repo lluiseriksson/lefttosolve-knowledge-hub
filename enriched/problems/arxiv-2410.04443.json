@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.04443",
+  "title": "Identification des paramètres d'un modèle logistique en dynamique des populations avec sortie affine",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.04443",
+  "module": "OMAStatements.S_arxiv_2410_04443",
+  "file": "statements/arxiv-2410.04443.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.04443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The convergence of the AIG algorithm is an open problem.\n\nWe study the parameters identification of a dynamic model of a population living in a given host environment governed by a logistic law. We use a statistic Kullback-Leibler type method to derive the algorithm for estimating the parameters of the model in two levels. The first level AIG is an offline algorithm and global it is obtained using the critical points of the reestimation transformation between two parameters. It estimates the parameters in a global iterative manner starting from a block of data. The second level ARE is adaptive recursive and is used online. It constitutes a refinement of the AIG algorithm. The convergence of the AIG algorithm is an open problem. The convergence of the ARE algorithm is demonstrated by constructing a new model, a new space and a new probability law.",
+  "lean": "theorem main :\n    ∀ (h u₀ : ℝ), 0 < h → 0 < u₀ →\n      ∀ (initial : Parameters), initial.Admissible →\n        ∃ estimate, AIGConsistent h u₀ initial estimate",
+  "solution": {
+    "problem_id": "arxiv-2410.04443",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209833",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:01.560795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:06Z"
+}

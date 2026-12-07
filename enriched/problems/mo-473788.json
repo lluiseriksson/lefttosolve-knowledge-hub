@@ -1,0 +1,37 @@
+{
+  "id": "mo-473788",
+  "title": "When do filtered colimits commute with finite products in Top",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473788",
+  "module": "OMAStatements.S_mo_473788",
+  "file": "statements/mo-473788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that filtered colimits commute with finite products (more generally any finite limit). This is not the case in general in Top due to Top not being cartesian closed. My question is is there a characterisation as to when these do commute?\n\nSpecifically my question is given filtered diagrams in Top when is $\\text{colim}_{(i,j)}(X_i\\times Y_i) = \\text{colim}_i(X_i)\\times \\text{colim}_j(Y_j)$?\n\nI managed to show that if the morphisms of the diagrams are open maps of topological spaces, then the colimit and product commute. Is this a neccesary condition or are there other situations where this happens?",
+  "lean": "theorem main : ∀ [IsFiltered I] [IsFiltered J] (c : Cocone X) (d : Cocone Y),\n    IsColimit c → IsColimit d →\n    (Nonempty (IsColimit (boxCocone c d)) ↔ rectangleTest c d) ∧\n    (hasSection c → hasSection d → Nonempty (IsColimit (boxCocone c d)))",
+  "solution": {
+    "problem_id": "mo-473788",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92648",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:09:40.581387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:10:04Z"
+}
