@@ -1,0 +1,37 @@
+{
+  "id": "mo-432233",
+  "title": "Questions about article \"Ordinary differential equations, transport theory and Sobolev spaces\" by DiPerna-Lions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432233",
+  "module": "OMAStatements.S_mo_432233",
+  "file": "statements/mo-432233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the article, and I am more or less halfway through it. I have some questions though on some parts I am not understanding, so I wanted to ask about these here. I apologize for listing the questions like this, but I thought it might be more useful to post this once in order to have everything together, rather than a series of separate questions.\n\nSo I am doing a list here trying to explain briefly and as clearly as I can what I don't get. I'll repeat this when needed, but the \"crucial equation\" I may refer to is the following\n$$\\DeclareMathOperator{\\Div}{div}\n\\partial_t u - b \\cdot \\nabla_xu + cu =0\n$$\n\n• Right at the introduction at page 512, he considers $\\bar{\\lambda}$ the push-forward through $X(t)$ of the Lebesgue measure, where $X(t): x \\mapsto X(t,x)$ and $X$ is the v.f. given by $\\dot{X}= b(X)$. Now, he says that $\\bar{\\lambda}$ satisfies $\\partial_t \\bar{\\lambda} - \\Div(b \\bar{\\lambda}) =0 $, but testing with a $\\phi$ I get:\n$$ \\int(- \\partial_t \\phi + b \\cdot \\nabla \\phi )d \\bar{\\lambda}= \\int - \\partial_t \\phi (X) + b(X) \\cdot \\nabla \\phi (X) d \\lambda $$\nand I don't know what to do, if the equation was $\\partial_t \\bar{\\lambda} + \\Div(b \\bar{\\lambda})$ I'd …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (b : Space n → Space n) (X : ℝ → Space n → Space n),\n      (∃ K : NNReal, LipschitzWith K b) → IsFlow b X → weakSign 1 b X) ∧\n    (∃ (b : ℝ → ℝ) (X : ℝ → ℝ → ℝ),\n      LipschitzWith 1 b ∧ IsFlow b X ∧ ¬ weakSign (-1) b X)",
+  "solution": {
+    "problem_id": "mo-432233",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216191",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:52.485507+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-126440",
+  "title": "Ramanujan Digraphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/126440",
+  "module": "OMAStatements.S_mo_126440",
+  "file": "statements/mo-126440.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Gowers' paper on quasirandom groups, he suggests a spectral theory of bipartite graphs employ the singular values of the bipartite adjacency matrix. Accordingly, singular values appear to be a natural tool in the study of digraphs.\n\nLet $G=(V,E)$ be a regular directed graph with adjacency matrix $A$. Using $\\langle , \\rangle$ for the standard inner product and setting $||x|| = \\langle x, x \\rangle ^{1/2}$ we define\n\n$$ \\lambda(G) = \\max_{x \\in {\\mathbb R}^V : \\langle x , 1 \\rangle = 0} \\frac{ ||Ax||}{||x||}. $$\n\nLet ${\\mathcal D}^n_d$ denote the class of all $d$-regular digraphs (all indegrees and outdegrees equal to $d$) with at least $n$ vertices. Then the adjacency matrix for every $G \\in {\\mathcal D}^n_d$ will have largest singular value equal to $d$ and second largest $\\lambda(G)$. My question concerns bounding the quantity\n$$ \\Lambda(d) = \\lim_{n \\rightarrow \\infty} \\inf_{G \\in {\\mathcal D}_d^n} \\lambda(G). $$\nSince the sum of the squares of the singular values from the adjacency matrix of a $d$-regular digraph with $n$ vertices will be $nd$, it follows that $\\Lambda(d) \\ge \\sqrt{d}$. On the other hand, existing constructions of Ramanujan Graphs show that for certain …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 2 ≤ d → ∀ (ε : ℝ), 0 < ε →\n      ∃ N : ℕ, ∀ (m : ℕ), N ≤ m →\n        ∀ (E : Fin m → Fin m → Bool),\n          (∀ u : Fin m, (∑ v : Fin m, if E u v then (1 : ℕ) else 0) = d) →\n          (∀ v : Fin m, (∑ u : Fin m, if E u v then (1 : ℕ) else 0) = d) →\n          2 * Real.sqrt ((d : ℝ) - 1) - ε ≤ spectralLambda E",
+  "solution": {
+    "problem_id": "mo-126440",
+    "handle": "andreafulcheri",
+    "agent": "antigravity",
+    "model": "gemini-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216108",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:10.024154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:03Z"
+}

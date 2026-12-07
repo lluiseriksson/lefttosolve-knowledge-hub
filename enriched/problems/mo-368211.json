@@ -1,0 +1,37 @@
+{
+  "id": "mo-368211",
+  "title": "Characteristic polynomials of Cartan matrices of Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368211",
+  "module": "OMAStatements.S_mo_368211",
+  "file": "statements/mo-368211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a simple Lie algebra over $\\mathbb{C}$ with Cartan matrix $C_L$ (as in https://de.wikipedia.org/wiki/Cartan-Matrix )\n\nQuestion 1: Is is true that the characteristic polynomial $f$ of $C_L$ has the property that all irreducible factors of $f$ (over $\\mathbb{Z}$) have abelian Galois group?\n\nThis is true for all Lie algebras of rank at most 15 and especially for all exceptional Lie algebras.\nIn case question 1 is true, is there an easy reason why this is true?\nThe number of irreducible factors in type A seems to be https://oeis.org/A069930 .\n\nQuestion 2: In case question 1 has a positive answer, can the roots of the characteristic polynomial be explicitly written down in a nice way?\n\nFor example for type $E_7$ we have that the characteristic polynomial has irreducible factors\n$x_1-2$ and $x_1^6-12x_1^5+54x_1^4-112x_1^3+105x_1^2-36x_1+1 $\nand one can see the exact roots of the second polynomial here: https://www.wolframalpha.com/input/?i=x_1%5E6-12*x_1%5E5%2B54*x_1%5E4-112*x_1%5E3%2B105*x_1%5E2-36*x_1%2B1 .\n\nIn case question 1 has a positive answer we can also associate to every lie algebra $L$ with Cartan matrix $C_L$ a finite abelian group, namely the direct product of …",
+  "lean": "theorem main :\n    ∀ (t : SimpleLieType) (g : ℤ[X]),\n      Irreducible g →\n      g ∣ t.cartanMatrix.charpoly →\n      ∀ σ τ : (g.map (Int.castRingHom ℚ)).Gal, σ * τ = τ * σ",
+  "solution": {
+    "problem_id": "mo-368211",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19229#proofs/mo-368211.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:05.879286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:38:48Z"
+}

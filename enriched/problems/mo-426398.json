@@ -1,0 +1,36 @@
+{
+  "id": "mo-426398",
+  "title": "An involution defined on the intersection of opposite Schubert cells in real full flag manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426398",
+  "module": "OMAStatements.S_mo_426398",
+  "file": "statements/mo-426398.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_n$ denote the full flag manifold consisting of all complete flags in $\\mathbb{R}^n$. For the standard basis $\\{ e_1,\\dots,e_n\\}$ of $\\mathbb{R}^n$, denote the standard opposite flags:\n$\\sigma_- = \\{e_1\\} \\subset \\{e_1,e_2\\} \\subset\\dots\\subset \\{ e_1,\\dots,e_n\\}$,\n$\\sigma_+ = \\{e_n\\} \\subset \\{e_n,e_{n-1}\\} \\subset\\dots\\subset \\{ e_n,\\dots,e_1\\}$.\n\nNotation: For a point $\\sigma\\in F_n$, denote by $C(\\sigma)$ the set of all flags transverse to $\\sigma$. This is known as a maximal Schubert cell.\n\nLet $U_n$ denote the set of unipotent upper-triangular matrices in $SL_n(\\mathbb{R})$. The maximal Schubert cell $C(\\sigma_-)$ can be regarded as $U_n$ where the (fixed) identification $U_n \\to C(\\sigma_-)$ is given by $u\\mapsto u\\cdot \\sigma_+$. The intersection $C(\\sigma_+) \\cap C(\\sigma_-)$ is then seen as an open set in $U_n$ which is the complement of the union of the zero sets of $n-1$ polynomials $p_1,\\dots,p_{n-1}$, where\n$p_k (u) = \\det u^{(k)}$ where $u^{(k)}$ denotes the upper-right $k\\times k$ block matrix of $u$.\n\nWe define an involution $\\iota: U_n\\mapsto U_n$, $u\\mapsto u^{-1}$. One can show that the involution preserves the intersection $C(\\sigma_+) \\cap …",
+  "lean": "theorem main :\n    ∃ n : ℕ, 2 ≤ n ∧\n      ∃ C : Set (OpenCell n),\n        (∃ u : OpenCell n, C = connectedComponent u) ∧\n        (∀ x : OpenCell n, ∃ hx : x.1⁻¹ ∈ OpenCell n,\n          (x ∈ C ↔ (⟨x.1⁻¹, hx⟩ : OpenCell n) ∈ C))",
+  "solution": {
+    "problem_id": "mo-426398",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:07.066044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:45Z"
+}

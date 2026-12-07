@@ -1,0 +1,36 @@
+{
+  "id": "mo-281511",
+  "title": "Is composition in a simplicially enriched category always determined by a compatible simplicial tensoring (if such exists)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/281511",
+  "module": "OMAStatements.S_mo_281511",
+  "file": "statements/mo-281511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a simplicially enriched category, i.e., there are\n\n• a collection of objects $ob C$,\n\n• a simplicial set $map_C(X,Y)$ for $X,Y \\in ob C$,\n\n• composition maps $map_C(Y,Z) \\times map_C(X,Y) \\to map (X,Z)_C$, and\n\n• identity maps $\\ast \\to map_C(X,X)$\n\nsubject to associativity and unitality conditions. $C$ has an underlying category $C_0$ with morphism sets $C_0 (X,Y) = map_C(X,Y)_0$.\n\nMoreover, assume that $C$ is simplicially tensored in a compatible way, i.e., there is a bifunctor $\\otimes: C \\times sSet \\to C$ together with a natural isomorphism\n$$ map_C(X \\otimes K, Y) \\cong map_{sSet} (K,map_C(X,Y)). $$\n\nIn particular, any $n$-morphism $f \\in map_C (X,Y)_n$ corresponds to a morphism $X \\otimes \\Delta^n \\to Y$ of $C_0$. Given $(f: X \\otimes \\Delta^n \\to Y) \\in map(X,Y)_n$ and $(g: Y \\otimes \\Delta^n \\to Z) \\in map(Y,Z)_n$, there is an element $g \\diamond f \\in map(X,Z)_n$, namely the composition\n$$ X \\otimes \\Delta^n \\overset{X \\otimes diag}{\\to} X \\otimes (\\Delta^n \\times \\Delta^n) \\cong (X \\otimes \\Delta^n) \\otimes \\Delta^n \\overset{f \\otimes \\Delta^n}{\\to} Y \\otimes \\Delta^n \\overset{g}{\\to} Z $$\nwhich uses the composition of the underlying category $C_0$ …",
+  "lean": "theorem main :\n    ∀ (C : Type u) [Category.{v} C] [SimplicialCategory C]\n      (T : SimplicialTensoring C) (X Y Z : C) (n : ℕ)\n      (f : sHom X Y _⦋n⦌) (g : sHom Y Z _⦋n⦌),\n      T.diamondComp n f g = (sHomComp X Y Z).app (op ⦋n⦌) (f, g)",
+  "solution": {
+    "problem_id": "mo-281511",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19219#proofs/mo-281511.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:29:59.772531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:36Z"
+}

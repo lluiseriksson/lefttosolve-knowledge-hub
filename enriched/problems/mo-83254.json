@@ -1,0 +1,36 @@
+{
+  "id": "mo-83254",
+  "title": "Algebra - Decomposition of a matrix polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/83254",
+  "module": "OMAStatements.S_mo_83254",
+  "file": "statements/mo-83254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Dear All,\n\nThis is related with a problem that I'm trying to solve on my PhD dissertation in econometrics, and I thought that some mathmatician can know the answer. \n\nWhat is known about a possible extension, $E$ , of the ring, $ A$ , of all n-by-n matrices with entries in $\\mathbb{C}$ such that any non-constant polynomial of $ A[x] $ splits in a product of linear factors in $E[x]$?\n\n$ax = xa$ iff $a$ is in the commutator of $E$. Moreover, $ A$ is unitary. \n\nThanks a lot,\n\nFederico Carlini",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ ι : Mat n →ₐ[ℂ] CoeffEnd n,\n      Function.Injective ι ∧\n      Function.Injective (gpMap (E := Mat n) (E' := CoeffEnd n) ι) ∧\n      (∀ a : CoeffEnd n,\n        Commute (coeff (CoeffEnd n) a) (x (CoeffEnd n)) ↔ a ∈ Subring.center (CoeffEnd n)) ∧\n      ∀ f : GP (CoeffEnd n), ∃ fs : List (GP (CoeffEnd n)),\n        fs.prod = f ∧ ∀ g ∈ fs, ∃ a b c : CoeffEnd n,\n          b ≠ 0 ∧ c ≠ 0 ∧\n          g = coeff (CoeffEnd n) a + coeff (CoeffEnd n) b * x (CoeffEnd n) * coeff (CoeffEnd n) c ∧\n          ∀ d : CoeffEnd n, g ≠ coeff (CoeffEnd n) d",
+  "solution": {
+    "problem_id": "mo-83254",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216189",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:41.660847+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:38:46Z"
+}

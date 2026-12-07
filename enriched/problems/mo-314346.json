@@ -1,0 +1,36 @@
+{
+  "id": "mo-314346",
+  "title": "Modal Principles of Field Extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314346",
+  "module": "OMAStatements.S_mo_314346",
+  "file": "statements/mo-314346.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 2007 (with more work done later), J. Hamkins and B. Löwe found that the ZFC provably valid principles of forcing are the assertions of S4.2. In the introduction, they mention field extension as a sort of algebraic analog of forcing. This got me thinking (perhaps naively)...Is there a similar connection to the theory of fields?\n\nSay we read $\\Box \\varphi$ as \"$\\varphi$ holds in every field extension,\" and we define the provably valid principles of field extensions to be the modal sentences $\\psi(p_1, \\cdots, p_n)$ such that, for any substitution $\\psi(\\varphi_1, \\cdots, \\varphi_n)$ of the letters $p_j$ for first-order formulas in the language of fields, $\\psi(\\varphi_1, \\cdots, \\varphi_n)$ holds in every field. What can we say about the provably valid principles of field extensions? Similar question: What if we only care about the valid principles of finite field extensions of $\\mathbb Q$ (number fields)? What about in other classes of fields?\n\nIn either case, the property \"is a field extension of\" is transitive and reflexive, so the modal rules $\\Box p \\to p$ and $\\Box p \\to \\Box\\Box p$ both hold. Necessitation holds rather trivially, and rule $K$ holds because if $\\varphi_1 …",
+  "lean": "theorem main : ∀ φ : ModalFormula, validInFields.{u} φ ↔ validS42 φ",
+  "solution": {
+    "problem_id": "mo-314346",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216265",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:35:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:50Z"
+}

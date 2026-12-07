@@ -1,0 +1,37 @@
+{
+  "id": "mo-480883",
+  "title": "Equivalence of Sobolev norms for smooth functions with compact support",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480883",
+  "module": "OMAStatements.S_mo_480883",
+  "file": "statements/mo-480883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\in C^\\infty_c([0,1]^n)$, then we can extend it to a $1$-periodic smooth function $\\tilde f$. We define the fourier transform (series) of $f$ ($\\tilde f$):$$\n\\hat f(\\xi):=\\int e^{2\\pi i x\\cdot \\xi}f(x)\\,dx,\\quad \\mathcal F\\tilde f(\\tau):=\\int_0^1 e^{2\\pi i\\tau\\cdot x} f(x)\\,dx$$\nfor $\\xi\\in \\mathbb R^n$, $\\tau\\in \\mathbb Z^n$. Let $s>0$, we define the Sobolev norms by $$ \\|f\\|_{H^s(\\mathbb R^n)}^2:=\\int_{\\mathbb R^n} (1+|\\xi|)^{2s} |\\hat f(\\xi)|^2\\,d\\xi,\\quad \\|\\tilde f\\|_{H^s(\\mathbb \\Pi^n)}^2:=\\sum_{\\mathbb Z^n} (1+|\\tau|)^{2s} |\\mathcal F \\tilde f(\\tau)|^2\\,d\\tau.$$\nUnder the condition $f\\in C^\\infty_c([0,1]^n)$, can we show that the two norms above are equivalent? (This holds obviously when $s$ is a positive integer.)",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (s : ℝ), 0 < s →\n      ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n        ∀ f : EuclideanSpace ℝ (Fin n) → ℂ, IsSmoothCompactSupportUnitCube f →\n          c * sobolevTnSq s f ≤ sobolevRnSq s f ∧\n          sobolevRnSq s f ≤ C * sobolevTnSq s f",
+  "solution": {
+    "problem_id": "mo-480883",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19242#proofs/mo-480883.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:10.337083+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:33Z"
+}

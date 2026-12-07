@@ -1,0 +1,36 @@
+{
+  "id": "mo-444848",
+  "title": "Representation of an operator on a generalized eigenfunction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444848",
+  "module": "OMAStatements.S_mo_444848",
+  "file": "statements/mo-444848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post from: https://math.stackexchange.com/questions/4651664/representation-of-an-operator-on-a-generalized-eigenfunction\n\nSuppose we have an (essentially) self adjoint operator $L$ acting on Schwartz functions with a Rigged Hilbert space $S\\subset L^2(\\mathbb{R}) \\subset S^*$.\n\nBy Gel'fand Maurin theorem $L$ should have a complete set of generalized eigenfunctions in $S^*$. Furthermore, suppose we know that $L$ commutes with $\\Delta=\\frac{d^2}{dx^2}$, $\\Delta L\\phi(x)=L\\Delta\\phi(x)$, so that the FT diagonalizes $L$. In this case $\\Delta$ and $L$ should share a common set of generalized eigenfunctions.\n\nFurthermore, we have a representation for the action of $L$ as a countably infinite summation over some basis elements $\\chi$ (not necessarily orthogonal): $$L\\phi(x)=\\sum_n \\omega_n\\chi_n$$, where $\\omega$'s are weights uniquely determined for $\\phi\\in S$ (by some inner product integral) and $\\chi \\notin S$.\n\nQuestion: assuming the representation for $L$, as a summation over $\\chi$, was derived for Schwartz functions (for example, convergence of $\\omega$s was established for $\\phi\\in S$). In general, because we know that $L\\varphi=\\lambda\\varphi$ for a generalized …",
+  "lean": "theorem main :\n    ∃ (A : H →L[ℂ] H) (T : S →L[ℂ] S) (m : ℝ → ℂ),\n      IsSelfAdjoint A ∧\n      (∀ f : S, A (f.toLp 2 volume) = (T f).toLp 2 volume) ∧\n      (∀ f : S, D (D (T f)) = T (D (D f))) ∧\n      (∀ (f : S) (ξ : ℝ), 𝓕 (⇑(T f)) ξ = m ξ * 𝓕 (⇑f) ξ) ∧\n      (∃ f : S, f 1 = 0 ∧ T f 1 ≠ 0) ∧\n      oneWave ≠ 0 ∧ (¬ MemLp (fun _ : ℝ => (1 : ℂ)) 2 volume) ∧\n      (∀ f : S, oneWave (T f) = (2 : ℂ) * oneWave f) ∧\n      ∃ (w : Set H) (b : HilbertBasis w ℂ H) (i : w),\n        Countable w ∧\n        (∀ f : S, HasSum (fun j => (b.repr (A (f.toLp 2 volume)) j) • b j)\n          (A (f.toLp 2 volume))) ∧\n        (∀ (f : S) (j : w), b.repr (A (f.toLp 2 volume)) j =\n          ∫ x : ℝ, ⟪b j x, T f x⟫_ℂ) ∧\n        ¬ Integrable (fun x : ℝ => ⟪b i x, (2 : ℂ)⟫_ℂ) volume",
+  "solution": {
+    "problem_id": "mo-444848",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216179",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:41.552872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:12Z"
+}

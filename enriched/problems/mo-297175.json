@@ -1,0 +1,37 @@
+{
+  "id": "mo-297175",
+  "title": "Solving classical parabolic equation by using Littlewood-Paley theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297175",
+  "module": "OMAStatements.S_mo_297175",
+  "file": "statements/mo-297175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following classical PDE in $R^n$:\n$$\n\\partial_tu(t,x)+\\Delta u(t,x)+b(t,x)\\cdot\\nabla u(t,x)=f(t,x),\\quad u(0,x)=0.\n$$\nIs there any references on solving the above equation by using the Littlewood-Paley theory? More precisely, I wonder whether the following result is known or not:\n$$\nf\\in L^p(R_+\\times R^n),\\quad b\\in L^\\infty(R_+;B^\\alpha_{q,\\infty}(R^n))\n$$\nwith $p>1$ and some conditions on $\\alpha,q$ (especially for $\\alpha<0$), then there exists a unique solution $u$ to the above equation.\n\nMany thanks for the help!",
+  "lean": "theorem main : ∀ F : ℝ → ℝ → ℝ, Measurable (Function.uncurry F) → (∀ s ξ, F s (-ξ) = F s ξ) → (∀ s, MemLp (F s) 2 volume) → MemLp (fun s => eLpNorm (F s) 2 volume |>.toReal) 2 (volume.restrict (Ici 0)) → ∀ t : ℝ, 0 < t → ∃! U : Lp ℝ 2 (volume : Measure ℝ), (U : ℝ → ℝ) =ᵐ[volume] mild F t",
+  "solution": {
+    "problem_id": "mo-297175",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216143",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:09.312809+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:16Z"
+}

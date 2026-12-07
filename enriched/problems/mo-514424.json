@@ -1,0 +1,36 @@
+{
+  "id": "mo-514424",
+  "title": "Interpreting sums of Steiner ellipses",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514424",
+  "module": "OMAStatements.S_mo_514424",
+  "file": "statements/mo-514424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Out of pure curiosity I took the sum of the implicit equations of the circumscribed Steiner ellipses of a Delaunay triangulation and then calculated the smallest enclosing similar ellipse:\n\nQuestions.\n\n• has the sum of Steiner ellipses already been used in discrete geometry n the context of triangulations or its higher dimensional generalizations\n\n• what information about a triangulation can be gained from such sums of circumscribed Steiner ellipses",
+  "lean": "theorem main :\n    (∀ (T : Fin 3 → P), orient (T 0) (T 1) (T 2) ≠ 0 →\n      CenteredEllipseEquation (centroid T) (steiner T) ∧\n      (∀ i, steiner T (T i) = 0) ∧\n      (∀ f, CenteredEllipseEquation (centroid T) f → (∀ i, f (T i) = 0) →\n        f = steiner T)) ∧\n    (∀ (m n : ℕ) (T : Fin m → Fin 3 → P) (U : Fin n → Fin 3 → P),\n      (∀ p, sumSteiner Finset.univ T p = sumSteiner Finset.univ U p) ↔\n        moments Finset.univ T = moments Finset.univ U) ∧\n    (∃ (vs : Fin 6 → P) (T U : Fin 4 → Fin 3 → P),\n      Function.Injective vs ∧ IsDelaunay (range vs) T ∧ IsDelaunay (range vs) U ∧\n      range (fun i => range (T i)) ≠ range (fun i => range (U i)) ∧\n      (∀ p, sumSteiner Finset.univ T p = 16 * (p.1 ^ 2 + p.2 ^ 2) + 8 ∧\n        sumSteiner Finset.univ T p = sumSteiner Finset.univ U p) ∧\n      (∀ r : ℝ, (∀ i, sumSteiner Finset.univ T (vs i) ≤ r) ↔ 24 ≤ r))",
+  "solution": {
+    "problem_id": "mo-514424",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216186",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:41.723399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:10Z"
+}

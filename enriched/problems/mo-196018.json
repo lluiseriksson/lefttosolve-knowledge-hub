@@ -1,0 +1,36 @@
+{
+  "id": "mo-196018",
+  "title": "Galois descent for a non-Galois extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196018",
+  "module": "OMAStatements.S_mo_196018",
+  "file": "statements/mo-196018.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $k$ is an algebraically closed field of characteristic $p > 0$ and $E/k$ is a supersingular elliptic curve equipped with a full level $N$ structure $\\phi$ for some $N \\ge 3$ that is prime to $p$. Let $(E^{(p^{2n})}, \\phi^{(p^{2n})})$ be the $p^{2n}$-Frobenius pullback of $(E, \\phi)$. Suppose that one has a $k$-isomorphism $A\\colon (E, \\phi) \\xrightarrow{\\sim} (E^{(p^{2n})}, \\phi^{(p^{2n})})$. How does it follow \"by Galois descent\" that $(E, \\phi)$ must be defined over $\\mathbb{F}_{p^{2n}}$? \n\nThis is claimed on top of p. 96 of Katz-Mazur, but I cannot understand what descent theorem they are trying to apply: the extension $k/\\mathbb{F}_{p^2}$ is not Galois in general, so it seems that fpqc descent should be involved, but then how does $A$ give rise to a descent datum? I guess that the only role of $\\phi$ is to make some cocycle condition automatic due to rigidity of level $N$ structures.\n\nI know that the proof I am referring to may be alternatively carried out by using $j$-invariants, but I would like to understand the reasoning intended by Katz and Mazur, since such a descent technique seems useful to know.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [IsAlgClosed K] (p n N : ℕ)\n      [Fact p.Prime] [CharP K p],\n      0 < n → 3 ≤ N → p.Coprime N →\n      ∀ (W : WeierstrassCurve K) [W.IsElliptic]\n        (φ : (ZMod N × ZMod N) →+ W.toAffine.Point), FullLevel φ →\n      let σ := iterateFrobenius K p (2 * n)\n      ∀ A : VariableChange K, A • W = W.map σ →\n        (∀ i, pointCoords (φ i) = convertCoords A (mapCoords σ (pointCoords (φ i)))) →\n        Nat.card (fixedField σ) = p ^ (2 * n) ∧\n          ∃ W₀ : WeierstrassCurve (fixedField σ), W₀.IsElliptic ∧\n          ∃ ψ : (ZMod N × ZMod N) →+ W₀.toAffine.Point, FullLevel (W := W₀) (N := N) ψ ∧\n          ∃ B : VariableChange K, B • W = W₀.map (fixedField σ).subtype ∧\n            B.map σ * A = B ∧ ∀ i, pointCoords (φ i) =\n              convertCoords B (mapCoords (fixedField σ).subtype (pointCoords (ψ i)))",
+  "solution": {
+    "problem_id": "mo-196018",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216123",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:23:05.231826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:19Z"
+}

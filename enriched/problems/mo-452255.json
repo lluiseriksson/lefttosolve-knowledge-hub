@@ -1,0 +1,37 @@
+{
+  "id": "mo-452255",
+  "title": "Braided monoidal category of (generalized) operator algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452255",
+  "module": "OMAStatements.S_mo_452255",
+  "file": "statements/mo-452255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper \"Quantum Collections\" Kornell (2016) proved that the category of $W^*$ (von Neumann) (and iirc also $C^*$) algebras, equipped with a suitable choice of tensor product, forms a symmetric monoidal category. Naturally, one would be tempted to ask if one could get a braided but not symmetric monoidal category by enlarging the collection of objects, or by equipping objects with extra structure.\n\nAre there any known braided monoidal categories of (generalized) operator algebras?",
+  "lean": "theorem main :\n    (∀ A : Decorated, Nonempty (CommCStarAlgebra A.Algebra)) ∧\n    (∀ A : Decorated,\n      letI := Fintype.ofFinite A.spectrum\n      ∃ ρ : A.Algebra →⋆ₐ[ℂ]\n          (EuclideanSpace ℂ A.spectrum →L[ℂ] EuclideanSpace ℂ A.spectrum),\n        Function.Injective ρ ∧ Isometry ρ ∧\n          ∀ (a : A.Algebra) (z : EuclideanSpace ℂ A.spectrum) (x : A.spectrum),\n            (ρ a z).ofLp x = a x * z.ofLp x) ∧\n    (∀ A : Decorated, ∃ σ : A.Algebra ≃⋆ₐ[ℂ] A.Algebra,\n      (∀ a, σ a = A.involution a) ∧\n      (∀ a, σ (σ a) = a) ∧\n      star A.projection = A.projection ∧\n      A.projection * A.projection = A.projection ∧\n      σ A.projection = A.projection) ∧\n    (∀ (A B : Decorated) (f : A ⟶ B), ∃! q : B.spectrum ⟶ A.spectrum,\n      ∀ (a : A.Algebra) (x : B.spectrum), f.alg a x = a (q.toFun x)) ∧\n    ∃ m : MonoidalCategory Decorated, ∃ b : @BraidedCategory Decorated _ m,\n      letI : MonoidalCategory Decorated := m\n      letI : BraidedCategory Decorated := b\n      (∀ A B : Decorated, A ⊗ B = A.tensor B) ∧\n      (∀ A B : Decorated,\n        ∃ e : (A.Algebra ⊗[ℂ] B.Algebra) ≃⋆ₐ[ℂ] (A.tensor B).Algebra,\n          ∀ (a : A.Algebra) (b : B.Algebra) (x : A.spectrum) (y : B.spectrum),\n            e (a ⊗ₜ[ℂ] b) (x, y) = a x * b y) ∧\n      (∃ A B : Decorated, Nontrivial A.spectrum ∧ Nontrivial B.spectrum ∧\n        (β_ A B).hom ≫ (β_ B A).hom ≠ 𝟙 (A ⊗ B))",
+  "solution": {
+    "problem_id": "mo-452255",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216006",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:38:59Z"
+}

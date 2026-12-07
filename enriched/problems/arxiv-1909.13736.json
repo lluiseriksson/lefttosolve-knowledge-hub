@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.13736",
+  "title": "On best constants in $L^2$ approximation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.13736",
+  "module": "OMAStatements.S_arxiv_1909_13736",
+  "file": "statements/arxiv-1909.13736.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.13736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on our numerical results we formulate a conjecture on the asymptotic behaviour of the $n$-widths.\n\nIn this paper we provide explicit upper and lower bounds on certain $L^2$ $n$-widths, i.e., best constants in $L^2$ approximation. We further describe a numerical method to compute these $n$-widths approximately, and prove that this method is superconvergent. Based on our numerical results we formulate a conjecture on the asymptotic behaviour of the $n$-widths. Finally we describe how the numerical method can be used to compute the breakpoints of the optimal spline spaces of Melkman and Micchelli, which have recently received renewed attention in the field of Isogeometric Analysis.",
+  "lean": "theorem main : ∀ (a b : ℝ), a < b → ∀ r : ℕ, 1 ≤ r →\n    Tendsto (fun n : ℕ =>\n      |Real.rpow (width a b r n) (-(1 : ℝ) / r) -\n        ((n : ℝ) - ((r : ℝ) - 1) / 2) * Real.pi / (b - a)|)\n      atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "arxiv-1909.13736",
+    "handle": "jakebruce",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188248",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-07T07:35:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:49Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-292417",
+  "title": "What is the value of this simple game with primes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292417",
+  "module": "OMAStatements.S_mo_292417",
+  "file": "statements/mo-292417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following game. Alice selects an integer $n$ from $[1,b]$, while Bob selects an integer $m$ from $(a,b]$ (for concreteness, you may choose $a=10^{10}$ and $b=10^{1000}$). Alice wins if $m-n$ is a positive prime, Bob wins otherwise. Both players are allowed to use mixed strategies (that is, select their integers at random according to any distribution they want). What is the value of this game? That is, what is the maximal winning probability $p^*$ Alice can achieve, no matter how Bob plays? \n\nMy preliminary calculation shows that, for $a$ fixed and $b$ large, $O((\\log b)^{-2}) \\leq p^* \\leq O((\\log b)^{-1})$. The problem is to significantly narrow the gap between these estimates. \n\nUpdate (some details): If Bob selects $m$ uniformly at random from $(a,b]$, then, whatever $n$ Alice selects, her winning probability is at most $\\frac{\\pi(b-n)}{b-a} \\leq \\frac{\\pi(b)}{b-a}$, where $\\pi$ is the prime counting function, which is $O((\\log b)^{-1})$ if $a$ fixed and $b$ large.\n\nNext, let Alice select $n$ from $(2,b]$ with probability $q(n)=\\frac{\\log^2 n-\\log^2(n-1)}{\\log^2 b-\\log^2 2}.$ Then, whatever $m$ Bob selects, Alice wins with probability $\\sum\\limits_{p\\leq …",
+  "lean": "theorem main : ∀ (a b : ℕ), a < b →\n    IsGreatest (mixedGuaranteed a b)\n      (if 3 ≤ a then (∑ i ∈ Finset.range (b - a), weight i)⁻¹ else 0)",
+  "solution": {
+    "problem_id": "mo-292417",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215986",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:11.282266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:43Z"
+}

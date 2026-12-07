@@ -1,0 +1,36 @@
+{
+  "id": "mo-350783",
+  "title": "When is a group scheme a twisted form of a Bruhat-Tits model of its generic fiber?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350783",
+  "module": "OMAStatements.S_mo_350783",
+  "file": "statements/mo-350783.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a compact DVR with field of fractions $K$. \nLet $\\underline{G}$ be an affine, flat and smooth group scheme defined over $\\text{Spec}(R)$, whose generic fiber $G:=\\underline{G} \\otimes_{\\text{Spec}(R)}K$ is (connected) reductive. \n\nMy question is:\n\nUnder what assumption is $\\underline{G}$ isomorphic over some finite etale extension of $R$ to a Bruhat-Tits $R$-model $\\underline{G}_{\\text{BT}}$ of $G$, stabilizing some simplex in the Bruhat-Tits building associated to $G$ ? \n\nFor example, suppose $\\underline{G}(R)$ is a maximal compact subgroup of $G(K)$. May I assume that the Bruhat-Tits model $\\underline{G}_{\\text{BT}}$ stabilizing a special vertex in the building of $G$ such that $\\underline{G}_{\\text{BT}}(R) = \\underline{G}(R)$ is such a twist of $\\underline{G}$ ?\n\nThank you very much !\n\nRony",
+  "lean": "theorem main :\n    IsDiscreteValuationRing ℤ_[2] ∧ IsFractionRing ℤ_[2] ℚ_[2] ∧\n    Algebra.Smooth ℤ_[2] (ModelRing (2 : ℤ_[2])) ∧\n    Module.Flat ℤ_[2] (ModelRing (2 : ℤ_[2])) ∧\n    (∀ (A : Type u) [CommRing A] [Algebra ℤ_[2] A],\n      Function.Bijective (toPoint (t := (2 : ℤ_[2])) (A := A))) ∧\n    (∀ (A B : Type u) [CommRing A] [CommRing B] [Algebra ℤ_[2] A] [Algebra ℤ_[2] B]\n      (f : ModelRing (2 : ℤ_[2]) →ₐ[ℤ_[2]] A) (g : A →ₐ[ℤ_[2]] B),\n      toPoint (g.comp f) =\n        (show DilatationPoint (algebraMap ℤ_[2] B 2) from\n          g.commutes 2 ▸ DilatationPoint.map g.toRingHom (toPoint f))) ∧\n    (∀ (A : Type u) [CommRing A] [Algebra ℚ_[2] A],\n      Function.Bijective (DilatationPoint.toUnits\n        ((algebraMap ℚ_[2] A) ((algebraMap ℤ_[2] ℚ_[2]) 2)))) ∧\n    (fieldUnits.comp (DilatationPoint.toUnits (2 : ℤ_[2]))).range = latticeImageMap.range ∧\n    IsCompact (latticeImageMap.range : Set (ℚ_[2]ˣ)) ∧\n    (∀ H : Subgroup (ℚ_[2]ˣ), IsCompact (H : Set (ℚ_[2]ˣ)) → H ≤ latticeImageMap.range) ∧\n    (∀ (S : Type u) [CommRing S] [Nontrivial S] [Algebra ℤ_[2] S] [Module.Finite ℤ_[2] S],\n      ¬ (∀ (A : Type u) [CommRing A] [Algebra S A],\n        Nonempty (DilatationPoint\n          ((algebraMap S A) ((algebraMap ℤ_[2] S) 2)) ≃* (A ≃ₗ[A] A))))",
+  "solution": {
+    "problem_id": "mo-350783",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215980",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:10.582469+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:26Z"
+}

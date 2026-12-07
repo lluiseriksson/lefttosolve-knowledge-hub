@@ -1,0 +1,37 @@
+{
+  "id": "mo-312158",
+  "title": "Continuous cohomology of a profinite group is not a delta functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/312158",
+  "module": "OMAStatements.S_mo_312158",
+  "file": "statements/mo-312158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a profinite group, then there is a general notion of continuous cohomology groups $H^n_{\\text{cont}}(G, M)$ for any topological $G$-module $M$ (I require topological $G$-modules to be abelian). Although this definition makes perfect sense, it has a drawback that it is not a \"delta-functor\" (the category of topological $G$-modules is not abelian, so I will explain below what I really mean by this). It is stated in various places that this is not true that an arbitrary short exact sequence of topological $G$-modules\n$$\n0 \\to M' \\to M \\to M''\\to 0\n$$\ninduces a long exact sequence of continuous cohomology groups\n$$\n0 \\to H^0_{\\text{cont}}(G, M')\\to H^0_{\\text{cont}}(G, M) \\to H^0_{\\text{cont}}(G, M'') \\to H^1_{\\text{cont}}(G, M') \\to H^1_{\\text{cont}}(G,M) \\to \\dots\n$$\nHowever, I've never seen an example of such a short exact sequence for a profinite group $G$. Before asking a precise question, let me explicitly say what I mean by an exact sequence of topological $G$-modules.\n\nDefinition: A short sequence of topological $G$-modules $0 \\to M' \\to M\\to M'' \\to 0$ is called exact, if it is exact as a sequence of abstract groups, topology on $M'$ is equal to the topology …",
+  "lean": "theorem main :\n    ∃ (G : ProfiniteGrp.{0}) (M' M M'' : TopGModule G)\n      (i : ContGModuleHom G M' M) (p : ContGModuleHom G M M''),\n      T2Space M'.carrier ∧ T2Space M.carrier ∧ T2Space M''.carrier ∧\n      IsShortExactTopGModule i p ∧ ¬ HasLongExactContCohomology i p",
+  "solution": {
+    "problem_id": "mo-312158",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19224#proofs/mo-312158.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:04.877392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:34Z"
+}

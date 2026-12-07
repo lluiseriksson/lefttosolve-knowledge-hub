@@ -1,0 +1,37 @@
+{
+  "id": "mo-426588",
+  "title": "Frobenius kernel by Greenberg functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426588",
+  "module": "OMAStatements.S_mo_426588",
+  "file": "statements/mo-426588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was not able to find much on representation theory (with a geometric perspective) of algebraic groups over local artinian rings. In particular, studying on the classic book of Jantzen, I was asking myself some naive question: Is there a way to define \"Frobenius kernels\" over some ring of characteristic $p^n$ such that they reduce modulo $p$ to the classical ones? Could it (if it exists) be used to describe representation theory of algebraic groups on local artinian rings? This let me to look at some important result of Greenberg, but I am not so confident: this is my reasoning. Let $R$ be an artinian local ring with algebraically closed residue field $k=\\bar{k}$ of characteristic $p>0$ (e.g. $R=W_n(\\overline{\\mathbb{F}_p})$). In \"Schemata over local rings I\" (and Schemata over local rings II), the author introduces representable functors (realizations)\n\\begin{equation}\n\\mathcal{F}_R : Sch^{l.f.t.}/R \\rightarrow Sch^{l.f.t.}/k\n\\end{equation}\n(where l.f.t.= \"locally of finite type\") preserving affine schemes, such that for each $X$ l.f.t over $R$ there is a group isomorphism $\\mathcal{F}_RX(k)\\simeq X(R)$ (see definitions and theorem in section 4 of \"Schemata over local rings I\"). …",
+  "lean": "theorem main :\n    IsArtinianRing R ∧\n      LocallyOfFiniteType projection ∧\n      Nonempty (IsLocalRing.ResidueField R ≃+* K) ∧\n      (∀ x : R, (signChange x).fst = x.fst) ∧\n      Function.Involutive signChange ∧ (signChange : R → R) ≠ id ∧\n      ¬ ∃ f : line ⟶ twistedLine,\n        f ≫ pullback.snd _ _ = projection ∧\n          ∀ x : R, linePoint x ≫ f = connectingPoint x",
+  "solution": {
+    "problem_id": "mo-426588",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216018",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:12.105033+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:31Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-302964",
+  "title": "The closed subgroup of the idele corresponding to the maximal elementary $p$-extension of a global field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302964",
+  "module": "OMAStatements.S_mo_302964",
+  "file": "statements/mo-302964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to know whether for any global number field $k$, the closed subgroup of the idele corresponding to the maximal elementary $p$-extension ($p$ is a prime number) is $k\\ J^p$.\n\nThe critical point is to show that the subgroup $k\\ J^p$ is closed.\n\nIf so, as the idele group is locally compact, the quotient group is totally disconnected such that $k\\ J^p$ is the intersection of open subgroups of $J$ containing $k\\ J^p$. Using the compactness of the quotient group, we see that $k\\ J^p$ corresponds to an infinite Abelian extension. By group theory, the Abelian extension must be the maximal elementary $p$-extension.\n\nI checked this to be true when $k$ is $Q$ or an imaginary quadratic extension. In these cases the above is true because the unit group is finite. For general number fields I haven't checked this yet.\n\nSo I hope someone can give me a reference or show me a proof or a counterexample.\n\nThis fact is of importance, because it is used in the book \"Galois Theory of p-Extensions\" to bound the kernel of the localization map.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [NumberField K], ∀ p : ℕ, Nat.Prime p →\n      IsClosed\n        {x : (NumberField.AdeleRing (NumberField.RingOfIntegers K) K)ˣ |\n          ∃ (a : Kˣ) (y : (NumberField.AdeleRing (NumberField.RingOfIntegers K) K)ˣ),\n            x = Units.map\n              (algebraMap K (NumberField.AdeleRing (NumberField.RingOfIntegers K) K)).toMonoidHom a *\n              y ^ p}",
+  "solution": {
+    "problem_id": "mo-302964",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:12.018155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:23Z"
+}

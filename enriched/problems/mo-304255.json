@@ -1,0 +1,36 @@
+{
+  "id": "mo-304255",
+  "title": "A subadditive bijection on the positive reals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304255",
+  "module": "OMAStatements.S_mo_304255",
+  "file": "statements/mo-304255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posed some time ago this question on MSE, which I am proposing also here since we got no definitive answer.\n\n Question. Does there exist a subadditive bijection $f$ of the positive reals $(0,\\infty)$ such that\n $$\n\\liminf_{x\\to 0^+}f(x)=0 \\,\\,\\,\\text{ and }\\,\\,\\,\\limsup_{x\\to 0^+}f(x)=1\\,?\n$$\n\nAs it is written in the comments therein, the answer would be affirmative if:\n(i) \"bijection\" is replaced with \"injection\";\n(ii) \"$\\limsup_{x\\to 0^+}f(x)=1$\" is replaced with \"$\\limsup_{x\\to 0^+}f(x)\\neq 0$\"; and\n(iii) \"$\\liminf_{x\\to 0^+}f(x)=0$\" is replaced with \"$\\liminf_{x\\to 0^+}f(x)\\neq 0$\".",
+  "lean": "theorem main :\n    ∃ f : ℝ → ℝ, Set.BijOn f (Set.Ioi 0) (Set.Ioi 0) ∧\n      (∀ x y : ℝ, 0 < x → 0 < y → f (x + y) ≤ f x + f y) ∧\n      liminf (fun x => (f x : EReal)) (𝓝[>] 0) = 0 ∧\n      limsup (fun x => (f x : EReal)) (𝓝[>] 0) = 1",
+  "solution": {
+    "problem_id": "mo-304255",
+    "handle": "jakebruce",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158458",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:35:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:47Z"
+}

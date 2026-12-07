@@ -1,0 +1,36 @@
+{
+  "id": "mo-401301",
+  "title": "Wedderburn decomposition of wreath product of cyclic p-groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401301",
+  "module": "OMAStatements.S_mo_401301",
+  "file": "statements/mo-401301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be wreath product of cyclic group of prime order $p$ by itself, i.e. $G=C_p \\wr C_p$, where the action of $C_p$ is taken as cyclic permutation on generators of first $p$ cyclic groups. Can we determine wedderburn decomposition of $F_q(C_p \\wr C_p)$? (where $F_q$ is field containing $q$ elements such that gcd$(p,q)=1$)",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [Fintype F],\n      Nat.Coprime p (Fintype.card F) →\n      let d := orderOf ((Fintype.card F : ℕ) : ZMod p)\n      ∃ (E : Type) (_ : Field E) (_ : Fintype E) (_ : Algebra F E),\n        Fintype.card E = (Fintype.card F) ^ d ∧\n        Nonempty (MonoidAlgebra F (WreathCyclic p) ≃ₐ[F]\n          F × (Fin ((p ^ 2 - 1) / d) → E) ×\n            (Fin ((p ^ (p - 1) - 1) / d) → Matrix (Fin p) (Fin p) E))",
+  "solution": {
+    "problem_id": "mo-401301",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216102",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:19:36.381822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:21Z"
+}

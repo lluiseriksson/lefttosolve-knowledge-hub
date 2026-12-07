@@ -1,0 +1,36 @@
+{
+  "id": "mo-111585",
+  "title": "Is a *complete ring complete in the graded category ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/111585",
+  "module": "OMAStatements.S_mo_111585",
+  "file": "statements/mo-111585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question concerns a definition of Bruns, Herzog: Cohen-Macaulay Rings (before Prop. 3.6.16): \n\n The Noetherian *local ring $(R,m)$ is said to be *complete if $(R_0,m_0)$ is complete. \n\n(a graded ring $R$ is *local if it has a unique maximal homogeneous ideal $m$). \n\nGiven an inverse system of $\\mathbb{Z}$-graded rings $(R^i)_{i \\in I}$, it's routine to show that the inverse limit exists in the category of graded rings and the components are \n$$(\\varprojlim_i R^i)_n = \\varprojlim_i (R^i)_n.$$ \n\nQuestion: Is a Noetherian *complete *local $\\mathbb{Z}$-graded commutative ring a complete object in the category of graded rings ? \n\nIn the $\\mathbb{N}$-graded case, I can answer the question affirmatively, but I don't know if it's also true with $\\mathbb{Z}$-gradings.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsNoetherianRing R]\n      (A : ℤ → AddSubgroup R) [GradedRing A] (m : Ideal R),\n      IsStarLocal A m →\n      IsAdicComplete (m.comap (algebraMap (A 0) R)) (A 0) →\n      ∀ n : ℤ, Function.Bijective (toGradedCompletionComponent A m n)",
+  "solution": {
+    "problem_id": "mo-111585",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19207#proofs/mo-111585.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:29:54.025607+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:08Z"
+}

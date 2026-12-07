@@ -1,0 +1,36 @@
+{
+  "id": "mo-146505",
+  "title": "Density of odd and even eigenstates of an integral operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146505",
+  "module": "OMAStatements.S_mo_146505",
+  "file": "statements/mo-146505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an integral operator $(Kf)(x)=\\int_{-1}^{1}K(x-y)f(y)dy$, where the kernel $K(-x)=K(x)$ is an even function. \n\nLet $\\lambda_n$ be the ordered eigenvalues of $K$ and $f_n(x)$ the corresponding eigenfunctions. The eigenfunctions $f_n(x)$ are either odd or even functions. \n\nIs it generally true that they alternate, i.e. if $f_n(x)$ is even, then $f_{n+1}(x)$ is odd and vice versa? \n\nCan one prove that the density of the eigenvalues corresponding to the even eigenfunctions is equal to the density of states corresponding to the odd eigenfunctions?",
+  "lean": "theorem main :\n    ∀ (K : ℝ → ℝ),\n      ContDiff ℝ ⊤ K →\n      (∀ t : ℝ, K (-t) = K t) →\n      (∀ t : ℝ, 0 < K t) →\n      IsStrictlyPositiveDefinite K →\n      ∀ (μ₁ μ₂ : ℝ), 0 < μ₂ → μ₂ < μ₁ →\n        IsSimpleEigenvalue K μ₁ →\n        IsSimpleEigenvalue K μ₂ →\n        (∀ μ : ℝ, μ₂ < μ → μ < μ₁ → ¬ IsEigenvalue K μ) →\n        ∀ f₁ f₂ : ℝ → ℝ,\n          IsEigenfunction K μ₁ f₁ →\n          IsEigenfunction K μ₂ f₂ →\n          (IsEvenOn f₁ ↔ IsOddOn f₂)",
+  "solution": {
+    "problem_id": "mo-146505",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19210#proofs/mo-146505.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:29:55.470837+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:07Z"
+}

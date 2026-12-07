@@ -1,0 +1,37 @@
+{
+  "id": "mo-368790",
+  "title": "Isomorphism preserving transformation graph to graph of logarithmic boolean width and bounded degeneracy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368790",
+  "module": "OMAStatements.S_mo_368790",
+  "file": "statements/mo-368790.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368790.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The paper On graph classes with logarithmic boolean-width\nclaims that some graph problems are fixed parameter tractable with parameter\nthe boolean width.\n\nIn particular, boolean-width of the complement of $k$-degenerate graph\nis at most $k\\log(n)$.\n\nWe got isomorphism preserving transformation\ngraph $G$ to graph $G_m$ of logarithmic boolean width: set $G'_m$ to be the $m$-subdivision\n(i.e. subdivide each edge $m$ times) and set $G_m$ the complement\nof $G'_m$. $G'_m$ is $2$-degenerate.\n\n$G_m$ is of logarithmic boolean width since its\norder is $O(m n^2)$ and its complement is $2$-degenerate.\n\nFor odd $m$, $G_m$ can be partitioned in two cliques (it is co-bipartite).\n\n• What is the intuition about so low boolean width for all transformed graphs?\n\n• Are there islands of tractable problems on $G_m$ related to problems on $G$?\n\n• Are there graph classes for which the transformation gives bounded\nboolean width?",
+  "lean": "theorem main :\n    ∀ (V : Type u) [Fintype V] (G : SimpleGraph V), G.IsAcyclic →\n      ∀ m : ℕ, 0 < m → hasBooleanWidthAtMost (subdivision G m)ᶜ (Real.logb 2 3)",
+  "solution": {
+    "problem_id": "mo-368790",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215997",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:11.36767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:38:54Z"
+}

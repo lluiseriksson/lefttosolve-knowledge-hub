@@ -1,0 +1,36 @@
+{
+  "id": "mo-231949",
+  "title": "Flat Quotients of Power Series Rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231949",
+  "module": "OMAStatements.S_mo_231949",
+  "file": "statements/mo-231949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize if the question is too elementary. I did not get any response on math stackexchange.\n\nI read the following statement in some algebraic topology notes and I want to know if it is true and, if so, why.\n\nLet $R$ be a commutative ring and $f(x)$ a power series in $R[[x]]$. Suppose that $R[[x]]/(f)$ is a finitely generated $R$-module that is flat over $R$. Then there is some monic polynomial $\\alpha(x)$ such that $f(x)$ and $\\alpha(x)$ generate the same ideal in $R[[x]]$.\n\nSuppose $f(x)=a_0+a_1x+a_2x^2+...$ I can show, without using flatness, that there is some n such that $(a_0,a_1,...,a_n)$ is the unit ideal in $R$. The claimed conclusion would follow if I knew that one of the $a_i$ is actually a unit. Is there some way to use flatness to show this? Alternatively, is there a counterexample?",
+  "lean": "theorem main :\n    ∀ (R : Type*) [CommRing R] (f : PowerSeries R),\n      Module.Finite R (PowerSeries R ⧸ Ideal.span {f}) →\n      Module.Flat R (PowerSeries R ⧸ Ideal.span {f}) →\n      ∃ α : Polynomial R, α.Monic ∧ Ideal.span {f} = Ideal.span {(α : PowerSeries R)}",
+  "solution": {
+    "problem_id": "mo-231949",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19215#proofs/mo-231949.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:29:58.37118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T07:39:28Z"
+}
