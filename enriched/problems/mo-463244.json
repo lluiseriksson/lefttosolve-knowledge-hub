@@ -1,0 +1,36 @@
+{
+  "id": "mo-463244",
+  "title": "Which of these non-well founded set theories is synonymous with ZFC?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463244",
+  "module": "OMAStatements.S_mo_463244",
+  "file": "statements/mo-463244.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463244.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lets add a constant $\\mathcal A$ to the language of $\\sf ZFC$.\n\nLet \"Foundation$_{\\mathcal A}$\" denote the following sentence:\n\n$$ \\forall x: \\forall y \\in x \\exists z \\in y \\cap x \\to \\exists y \\in \\mathcal A \\cap x $$\n\nIn English: all sets that have nonempty intersections with all of their elements, must have a nonempty intersection with set $\\mathcal A$\n\nLet $\\sf ZFC_\\mathcal A$ be $\\sf ZFC$ with Foundation replaced by Foundation$_{\\mathcal A}$ and the rest of axioms modified accordingly.\n\nWhat axioms $\\varphi(\\mathcal A)$ that when added to $\\sf ZFC_{\\mathcal A}$ would render the resulting theory synonymous with $\\sf ZFC$?\n\nIs there a formula that collectively characterizes such sets? That is, it does the above and in addition if $\\neg \\varphi(\\mathcal A)$, then the resulting theory is not synonymous with $\\sf ZFC$.",
+  "lean": "theorem main : ∀ (D : Type*) (mem : D → D → Prop),\n    (∃ e, ∀ y, ¬ mem y e) → ∀ (φ : D → Prop),\n    ¬ ∃ A, FoundationA mem A ∧ φ A",
+  "solution": {
+    "problem_id": "mo-463244",
+    "handle": "andreafulcheri",
+    "agent": "antigravity",
+    "model": "gemini-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215920",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.37113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:58:43Z"
+}

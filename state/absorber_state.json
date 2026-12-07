@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 401,
-  "last_cycle_utc": "2026-12-07T13:47:43Z",
-  "last_total_solved": 49125,
+  "cycles_run": 402,
+  "last_cycle_utc": "2026-12-07T13:59:04Z",
+  "last_total_solved": 49128,
   "last_by_outcome": {
     "open": 3093,
     "pending": 16385,
     "misstated": 1927,
     "known": 8375,
     "warmup": 82,
-    "step": 19263
+    "step": 19266
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -7859,6 +7859,7 @@
     "Erdos116.erdos_116.variants.polya",
     "Erdos116.erdos_116.variants.upper",
     "Erdos1160.erdos_1160.R1.H1.R1.H2",
+    "Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2",
     "Erdos1160.erdos_1160.R1.H2.R1.H1.R1.H2",
     "Erdos1160.erdos_1160.R1.H2.R1.H1.R1.H3",
     "Erdos1160.erdos_1160.R1.H2.R1.H2.R1.H2",
@@ -46171,6 +46172,7 @@
     "oeis-a336279",
     "oeis-a336305",
     "oeis-a336344.R1.H1",
+    "oeis-a336344.R1.H1.R1.H2",
     "oeis-a336351",
     "oeis-a336385",
     "oeis-a336397",
@@ -49328,21 +49330,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 302,
-      "utc": "2026-12-06T10:36:03Z",
-      "total_solved": 42479,
-      "new_absorbed": 45,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 12481,
-        "misstated": 1926,
-        "known": 8129,
-        "warmup": 82,
-        "step": 16768
-      }
-    },
-    {
       "cycle": 303,
       "utc": "2026-12-06T10:48:42Z",
       "total_solved": 42615,
@@ -50825,6 +50812,21 @@
         "known": 8375,
         "warmup": 82,
         "step": 19263
+      }
+    },
+    {
+      "cycle": 402,
+      "utc": "2026-12-07T13:59:04Z",
+      "total_solved": 49128,
+      "new_absorbed": 2,
+      "enriched_now": 17,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16385,
+        "misstated": 1927,
+        "known": 8375,
+        "warmup": 82,
+        "step": 19266
       }
     }
   ]

@@ -1,9 +1,17 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T13:47:43Z` (Cycle #401). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T13:59:04Z` (Cycle #402). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5449 enriched items)
+## Domain: `algebra_complexity_coding_info` (5456 enriched items)
 
+- **`Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1160.erdos_1160.R1.H1.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.json`
+- **`mo-343856`** (`known` / `proof`, 2026-12-07) — Restrictions of a local diffeomorphism
+  - Repos: `local-certification-phase-boundary`, `delegation-downward-closed-certificates`, `downward-closed-delegation-certificates-v2` | Detail: `enriched/problems/mo-343856.json`
+  - Lean: `theorem main : ∀ (m n : ℕ)     (M : Type) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin m)) M]     [IsManifold (𝓡 m) ∞ M] [T2Space M] [SecondCountableTopology M]     (N`
+- **`mo-309455`** (`pending` / `proof`, 2026-12-07) — Energy in doubling measure metric spaces
+  - Repos: `convex-variational-ball-geometry`, `coding-discrete-information-geometry`, `pde-spectral-energy-cfl-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-309455.json`
+  - Lean: `theorem main : ∃ (X : Type) (_ : MetricSpace X) (_ : MeasurableSpace X) (_ : BorelSpace X)     (μ : MeasureTheory.Measure X),     (∀ (x : X) (r : ℝ), 0 < r → 0 < μ (Metric.ball x r`
 - **`Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1
   - Repos: `jsp-000419-random-poly-max`, `jsp-000656-list-chromatic-random`, `affine-subspace-even-quadratic`, `erdos-101-four-collinear-barriers` | Detail: `enriched/problems/Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H3.json`
 - **`wpc-exponential-closedness.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Zilber's exponential-algebraic closedness conjecture
@@ -50,18 +58,11 @@ Updated `2026-12-07T13:47:43Z` (Cycle #401). Each entry includes the Lean 4 theo
 - **`mo-449359`** (`pending` / `proof`, 2026-12-07) — Martingale regularization
   - Repos: `coding-discrete-information-geometry`, `stochastic-martingale-markov-geometry`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-449359.json`
   - Lean: `theorem main :     ∀ (Ω : Type*) [m : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]       (F : Filtration ℝ m) (X : ℝ → Ω → ℝ), Submartingale X F μ →       ∀ᵐ ω ∂μ, ∀`
-- **`mo-446373`** (`pending` / `proof`, 2026-12-07) — $1$-parameter family of metrics preserving the normal direction
-  - Repos: `quantum-entropic-metric-geometry`, `covariant-qec-geometry`, `differential-spectral-isoperimetric-geometry`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/mo-446373.json`
-  - Lean: `theorem main :     ∀ (n : ℕ), 2 ≤ n → ∀ [NeZero n] (M : Type*) [TopologicalSpace M]       [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanHalfSpace n) M]       [IsManifold (I `
-- **`mo-444729`** (`pending` / `proof`, 2026-12-07) — Two ergodic decomposition theorems
-  - Repos: `dynamical-contraction-symplectic-geometry`, `d4-ym-magic-isotropic-lambda`, `erdos-128-one-fortieth`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-444729.json`
-  - Lean: `theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [MeasurableSpace X]     [BorelSpace X] (T : C(X, X)) (μ : InvariantProb T),     (∃ mix : ProbabilityMeasure (Invariant`
-- **`mo-437679`** (`pending` / `proof`, 2026-12-07) — Exit path categories of regular CW complexes
-  - Repos: `signed-simplicial-brouwer-chasm`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/mo-437679.json`
-  - Lean: `theorem main : ∀ (X : Type u) [TopologicalSpace X] [T2Space X]     [CWComplex (Set.univ : Set X)] [CWComplex.Finite (Set.univ : Set X)],     Regular X → ∃ p : exitSet X ⟶ nerve (Ce`
 
-## Domain: `analytic_number_theory_arithmetic` (3090 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3094 enriched items)
 
+- **`Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1160.erdos_1160.R1.H1.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.json`
 - **`wpc-exponential-closedness.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Zilber's exponential-algebraic closedness conjecture
   - Repos: `iterated-sum-product-dimension-v2`, `direct-sum-spectral-fanout-memory-v2` | Detail: `enriched/problems/wpc-exponential-closedness.R1.H1.json`
 - **`mo-98619`** (`pending` / `proof`, 2026-12-07) — Uncountable Lüroth problem
@@ -103,11 +104,11 @@ Updated `2026-12-07T13:47:43Z` (Cycle #401). Each entry includes the Lean 4 theo
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a023037.R1.H1.json`
 - **`Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2.json`
-- **`Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2.R1.H3.json`
 
-## Domain: `erdos_combinatorics_graphs` (2078 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2081 enriched items)
 
+- **`Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1160.erdos_1160.R1.H1.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.json`
 - **`Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1
   - Repos: `jsp-000419-random-poly-max`, `jsp-000656-list-chromatic-random`, `affine-subspace-even-quadratic`, `erdos-101-four-collinear-barriers` | Detail: `enriched/problems/Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H3.json`
 - **`RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2
@@ -149,11 +150,14 @@ Updated `2026-12-07T13:47:43Z` (Cycle #401). Each entry includes the Lean 4 theo
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H2.R1.H1.json`
 - **`Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H1.R1.H3.json`
-- **`Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1057.erdos_1057.variants.agp_infinite.R1.H2.R3.H1.R1.H2.json`
 
-## Domain: `general` (1677 enriched items)
+## Domain: `general` (1683 enriched items)
 
+- **`oeis-a336344.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a336344.R1.H1
+  - Repos: none | Detail: `enriched/problems/oeis-a336344.R1.H1.R1.H2.json`
+- **`oeis-a093585`** (`pending` / `proof`, 2026-12-07) — A093585: Numerators of even raw moments in the distribution of a triangle picked at random from points on the circumference of a unit circl
+  - Repos: `affine-subspace-even-quadratic`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `covariant-qec-geometry` | Detail: `enriched/problems/oeis-a093585.json`
+  - Lean: `theorem main : ∀ n : ℕ, moment (2 * n) =     Real.sqrt 3 * Real.Gamma (n + 2 / 3) * Real.Gamma (n + 1 / 3) * (27 / 16 : ℝ) ^ n /       (2 * Real.pi * ((n.factorial : ℝ)) ^ 2)`
 - **`oeis-a366274.R1.H2.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a366274.R1.H2.R1.H1
   - Repos: `qac0-toffoli-chebyshev-sharp-bounds` | Detail: `enriched/problems/oeis-a366274.R1.H2.R1.H1.R1.H1.json`
 - **`oeis-a384955.R1.H1.R1.H4`** (`step` / `proof`, 2026-12-07) — Step H4 of oeis-a384955.R1.H1
@@ -202,13 +206,12 @@ Updated `2026-12-07T13:47:43Z` (Cycle #401). Each entry includes the Lean 4 theo
 - **`mo-433945`** (`pending` / `proof`, 2026-12-07) — Is this card shuffling process weakly mixing?
   - Repos: `jsp-000419-random-poly-max`, `dynamical-contraction-symplectic-geometry`, `continuous-delay-quantized-passive-memory-v2`, `delegation-downward-closed-certificates` | Detail: `enriched/problems/mo-433945.json`
   - Lean: `theorem main : ∀ᵐ y ∂deck, ∀ᵐ z ∂deck,     ¬ WeakMixing (shuffle (min y z) (max y z))`
-- **`mo-81423.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Secretary problem extensions
-  - Repos: none | Detail: `enriched/problems/mo-81423.R1.H1.json`
-- **`Green14.W_3_19.R3.H4.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Green14.W_3_19.R3.H4.R1.H1
-  - Repos: none | Detail: `enriched/problems/Green14.W_3_19.R3.H4.R1.H1.R1.H3.json`
 
-## Domain: `spectral_matrix_operator_pde` (3282 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3288 enriched items)
 
+- **`mo-309455`** (`pending` / `proof`, 2026-12-07) — Energy in doubling measure metric spaces
+  - Repos: `convex-variational-ball-geometry`, `coding-discrete-information-geometry`, `pde-spectral-energy-cfl-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-309455.json`
+  - Lean: `theorem main : ∃ (X : Type) (_ : MetricSpace X) (_ : MeasurableSpace X) (_ : BorelSpace X)     (μ : MeasureTheory.Measure X),     (∀ (x : X) (r : ℝ), 0 < r → 0 < μ (Metric.ball x r`
 - **`wp-grothendieck-katz-p-curvature-conjecture.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Grothendieck–Katz p-curvature conjecture
   - Repos: `heisenberg-su3-ricci-curvature-chasms`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `nonabelian-su2-ade-ricci-curvature-chasms` | Detail: `enriched/problems/wp-grothendieck-katz-p-curvature-conjecture.R1.H1.json`
 - **`mo-345205`** (`pending` / `disproof`, 2026-12-07) — A holomorphic map into a Hilbert space with prescribed orthogonality
@@ -265,11 +268,8 @@ Updated `2026-12-07T13:47:43Z` (Cycle #401). Each entry includes the Lean 4 theo
 - **`mo-511211`** (`pending` / `proof`, 2026-12-07) — Monotonicity of a real-axis pseudospectral barrier for tridiagonal Toeplitz matrices
   - Repos: `quantum-hedetniemi-operator-calculus`, `cartan-symmetric-space-synchronization`, `det-matrix-product-verification-certificates`, `graph-operator-snf-duality-v2` | Detail: `enriched/problems/mo-511211.json`
   - Lean: `theorem main :     ∀ a : ℝ, 0 < a → a < 1 → ∀ n : ℕ, 2 ≤ n → η (n + 1) a ≤ η n a`
-- **`mo-453889`** (`pending` / `proof`, 2026-12-07) — Eigenfunctions of the integral kernel $1/(x^2 + x'^2)$
-  - Repos: `harmonic-uncertainty-frame-geometry`, `graph-operator-snf-duality-v2`, `quantum-hedetniemi-operator-calculus`, `tensor-perron-frobenius-scaling` | Detail: `enriched/problems/mo-453889.json`
-  - Lean: `theorem main :     ∀ lam : ℝ, 0 < lam →       ∃ f : ℝ → ℝ,         ContinuousOn f (Ioi 0) ∧ IntegrableOn f (Ioi 0) ∧         (∃ x > 0, f x ≠ 0) ∧         ∀ x > 0, lam * f x =      `
 
-## Domain: `yang_mills_lattice_qft` (460 enriched items)
+## Domain: `yang_mills_lattice_qft` (461 enriched items)
 
 - **`mo-330182`** (`pending` / `proof`, 2026-12-07) — HKT manifolds with non trivial canonical bundle
   - Repos: `coadjoint-flag-manifold-synchronization`, `differential-spectral-isoperimetric-geometry`, `magnetic-holonomy-gauge-qms-ricci-collapse`, `optimal-transport-sinkhorn-geometry` | Detail: `enriched/problems/mo-330182.json`

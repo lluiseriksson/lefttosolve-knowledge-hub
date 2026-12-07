@@ -1,0 +1,36 @@
+{
+  "id": "mo-350735",
+  "title": "On dissecting a triangle into another triangle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350735",
+  "module": "OMAStatements.S_mo_350735",
+  "file": "statements/mo-350735.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is easy to see that an equilateral triangle can be cut into 2 identical 30-60-90 degrees right triangles which can then be patched together to form a 30-30-120 degrees triangle. So, via 2 intermediate pieces, we can dissect an equilateral triangle into the 30-30-120 triangle of the same area. \n\nQuestion: Find two equal area, non-congruent triangles T1 and T2 such that T1 can be cut into 3 (and not less than 3) pieces which can be reassembled into T2. Not sure if such a T1-T2 pair exists. \n\nOne can readily generalize and ask for equal area {T1-T2} pairs which can be dissected into each other via n (and not less than n) intermediate pieces (n cannot be arbitrarily large, from the Wallace-Bolyai-Gerwein theorem). \n\nFurther question: What can one say about equal area pairs of triangles which are the worst for mutual dissection - ie for which the number of intermediate pieces is the highest possible? \nGuess: a triangle pair with equal area and equal perimeter is bad for mutual dissection. \n\nFurther Note - Going to Pairs of Quadrilaterals: the problem is trivial for rectangles - indeed, for any rectangle R and any n, there is a different rectangle with same area as R and n times as …",
+  "lean": "theorem main :\n    ∃ A B : Set Plane, IsTriangle A ∧ IsTriangle B ∧ volume A = volume B ∧\n      (¬ ∃ f : Plane ≃ᵢ Plane, f '' A = B) ∧\n      Dissects A B 3 ∧ ∀ n < 3, ¬ Dissects A B n",
+  "solution": {
+    "problem_id": "mo-350735",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215888",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.526058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:58:39Z"
+}

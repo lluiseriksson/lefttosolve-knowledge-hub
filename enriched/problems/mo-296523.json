@@ -1,0 +1,36 @@
+{
+  "id": "mo-296523",
+  "title": "Substructural shuffling: can we avoid a modal collapse in a certain Intuitionistic modal logic via making the logic linear?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/296523",
+  "module": "OMAStatements.S_mo_296523",
+  "file": "statements/mo-296523.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider Propositional Lax Logic ($PLL$)\n\n• https://www.uni-bamberg.de/fileadmin/uni/fakultaeten/wiai_professuren/grundlagen_informatik/papersMM/pll.pdf\n\nThe Hilbert system of $PLL$ takes as axiom schemata all theorems of (or a complete set of axioms for) the Intuitionistic propositional calculus plus the modal axiom schemata $\\bigcirc R, \\bigcirc M, \\bigcirc S$ below. The inference rules are Modus Ponens and the rule \"from $M \\supset N$ infer $\\bigcirc M \\supset \\bigcirc N$\": \n\n$$\\text{Axiom} \\bigcirc R: \\hspace{0.5cm}M \\supset \\bigcirc M$$\n$$\\text{Axiom} \\bigcirc M: \\hspace{0.8cm} (\\thinspace \\bigcirc \\bigcirc M\\thinspace) \\supset \\bigcirc M$$\n$$\\text{Axiom} \\bigcirc S: \\hspace{0.8cm}(\\bigcirc M \\land \\bigcirc N) \\supset \\bigcirc(M \\land N)$$\n\nA proof of the modal collapse (We can derive both $\\bigcirc M \\supset M$ and $M \\supset \\bigcirc M$) of $PLL$ obtained by adding the Excluded Middle (EM) and $\\neg \\bigcirc false$ was given in this answer: Modal collapse upon addition of the law of the excluded middle to an Intuitionistic modal logic. \n\nHowever, I was wondering: \n\n(1) Does the proof of the modal collapse go through if we add the law of the excluded middle and $\\neg …",
+  "lean": "theorem main : (∀ a, M 0 {imp (circ a) a} ∧ M 0 {imp a (circ a)}) ∧\n  (∀ a, S 0 (imp a (circ a))) ∧ ¬ (∀ a, S 0 (imp (circ a) a))",
+  "solution": {
+    "problem_id": "mo-296523",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-296523.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:43.606719+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:58:16Z"
+}

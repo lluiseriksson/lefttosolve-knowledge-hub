@@ -1,0 +1,36 @@
+{
+  "id": "mo-509689",
+  "title": "Does the category of lucid presheaves form a cocompletion under a class of colimits?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509689",
+  "module": "OMAStatements.S_mo_509689",
+  "file": "statements/mo-509689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Following Freyd in Several new concepts: Lucid and concordant functors, pre-limits, pre-completeness, the continuous and concordant completions of categories, call a presheaf $P : \\mathbf A^{\\text{op}} \\to \\mathbf{Set}$\n\n• petty if there exists a family $(A_i)_{i \\in I}$ of objects of $\\mathbf A$ and a (regular) epimorphism $\\coprod_{i \\in I} \\mathbf A(-, A_i) \\twoheadrightarrow P$ in $[\\mathbf A^{\\text{op}}, \\mathbf{Set}]$,\n\n• lucid if it is petty and, for any petty presheaf $Q : \\mathbf A^{\\text{op}} \\to \\mathbf{Set}$ and natural transformations $\\varphi, \\psi : Q \\Rightarrow P$, the equaliser of $\\varphi$ and $\\psi$ is also petty.\n\nIt is observed in Remark 4.39 of Lack--Tendas's Virtual concepts in the theory of accessible categories that the category of petty presheaves on $\\mathbf A$ is the free cocompletion under small colimits and (possibly large) cointersections of regular epimorphisms. Thus, the category of petty presheaves gives a notable example of a cocompletion under a class of large colimits.\n\nQuestion. Does the assignment of a (possibly large) category $\\mathbf A$ to its category of lucid presheaves exhibit a free cocompletion under a class of colimits (by which, to …",
+  "lean": "theorem main :\n    ∃ (Φ : WeightClass.{v, u}),\n      ∀ (A : Type u) [Category.{v} A],\n        ∃ L : A ⥤ LucidPresheaf A, IsFreeCocompletion Φ L",
+  "solution": {
+    "problem_id": "mo-509689",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215886",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:36.342564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:58:45Z"
+}

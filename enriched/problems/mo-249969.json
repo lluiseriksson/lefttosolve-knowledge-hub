@@ -1,0 +1,36 @@
+{
+  "id": "mo-249969",
+  "title": "Product of two random Gaussian matrices - orthant probability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249969",
+  "module": "OMAStatements.S_mo_249969",
+  "file": "statements/mo-249969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X \\in \\mathbb{R}^{m \\times n}$ and $Y \\in \\mathbb{R}^{n \\times k} $ be two independent Gaussian random matrices, i.e., with entries independently sampled from $\\mathcal{N}(0,1)$ (a normal distribution with zero mean and unit variance). We define the positive orthant probability $$p_+(m,n,k) \\triangleq P(\\forall i,j: (XY)_{ij} >0).$$ \nQuestion: How does $\\log_2 p_+(m,n,k)$ behave asymptotically, to leading order, in the limit $ n \\rightarrow \\infty$ and $\\alpha m = \\beta k = n $, for some positive constants $\\alpha$ and $\\beta$?\n\nNote that if $n\\rightarrow \\infty$ but $m$ and $k$ remain fixed, then from the central limit theorem $\\frac{1}{\\sqrt{n}}XY$ becomes a Gaussian matrix with independent entries, and then we get $\\log_2 p_+(m,n,k) = -mk$. However, I wish to know if how this asymptotic behavior persists when $m$ and $k$ are of similar magnitude as $n$. Specifically, what is the largest positive constant $r>1$ for which we have\n\n$$\\lim_{\\underset{\\alpha m = \\beta k = n}{n\\rightarrow\\infty}} \\frac{1}{n^{r}} \\log_2 p_+(m,n,k) < 0 \\,.$$\n\nI guess the answer should depend on $\\alpha$ and $\\beta$. Note I relaxed the conditions in this question from the previous version, since I …",
+  "lean": "theorem main : ∀ α β : ℝ, 0 < α → 0 < β → (dimensionFilter α β).NeBot →\n    ∃ r : ℝ, IsGreatest (exponents α β) r",
+  "solution": {
+    "problem_id": "mo-249969",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215889",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:37.076441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:58:28Z"
+}
