@@ -1,0 +1,37 @@
+{
+  "id": "mo-473998",
+  "title": "Exhaustion function with uniform controls of level sets on universal covers of compact manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473998",
+  "module": "OMAStatements.S_mo_473998",
+  "file": "statements/mo-473998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "recently I encountered the following problem in my research. Roughly speaking, it asks if, on the universal covers of a closed Riemannian manifold, one can find exhaustion functions with uniformly locally controlled level sets.\n\nLet $M^m$ be a closed $m$-dimensional Riemannian manifold of dimension at least $4.$ Suppose the universal cover $\\bar{M}^m$ of $M^m$ is non-compact. Then is it possible to find a smooth function $f:\\bar{M}\\to[0,\\infty)$ defined on $\\bar{M},$ with the following properties?\n\nA. Every sublevel set $f^{-1}([0,t])$ is compact for $t\\in[0,\\infty)$.\n\nB. There exists $r,c>0,$ and a sequence of $\\{t_j\\}\\subset [0,\\infty)$ with $t_j\\to\\infty$ such that\n(i) For any point $p\\in f^{-1}(t_j)$, with any $t_j$ in the sequence $\\{t_j\\},$ there exists a bi-Lipschitz map $\\Gamma_p$ from the radius $r$ geodesic ball $B_r(p)$ centered around $p,$ to the standard unit ball $B_1^m(0)$ in $\\mathbb{R}^m$, i.e.,$$\\Gamma_p:B_r(p)\\to B_1^m(0).$$\n(ii) The map $\\Gamma_p$ satisfies\n\\begin{align}\nc\\le\\operatorname{Lip}\\Gamma_p,\\operatorname{Lip}\\Gamma_p^{-1}\\le c^{-1} ,\\\\\n\\Gamma(f^{-1}(t_j)\\cap B_r(p))=B_1^{m-1}(0).\n\\end{align}\nHere $\\operatorname{Lip}$ is the Lipschitz constant of a …",
+  "lean": "theorem main : ∀ (n : ℕ), 3 ≤ n →\n    ∀ (M N : Type*) [MetricSpace M] [MetricSpace N]\n      [ChartedSpace (Model (n + 1)) M] [ChartedSpace (Model (n + 1)) N]\n      [IsManifold 𝓘(ℝ, Model (n + 1)) ∞ M] [IsManifold 𝓘(ℝ, Model (n + 1)) ∞ N]\n      [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, Model (n + 1)) x)]\n      [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, Model (n + 1)) x)]\n      [IsContMDiffRiemannianBundle 𝓘(ℝ, Model (n + 1)) ∞ (Model (n + 1))\n        (fun x : M => TangentSpace 𝓘(ℝ, Model (n + 1)) x)]\n      [IsContMDiffRiemannianBundle 𝓘(ℝ, Model (n + 1)) ∞ (Model (n + 1))\n        (fun x : N => TangentSpace 𝓘(ℝ, Model (n + 1)) x)]\n      [IsRiemannianManifold 𝓘(ℝ, Model (n + 1)) M]\n      [IsRiemannianManifold 𝓘(ℝ, Model (n + 1)) N]\n      [SecondCountableTopology M] [SecondCountableTopology N]\n      [CompactSpace M] [SimplyConnectedSpace N] (cover : N → M),\n      ¬ IsCompact (univ : Set N) → IsCoveringMap cover → Function.Surjective cover →\n      (∀ x : N, ∃ U : Set N, IsOpen U ∧ x ∈ U ∧\n        ∀ y ∈ U, ∀ z ∈ U, dist (cover y) (cover z) = dist y z) →\n      ∃ f : N → ℝ, ContMDiff 𝓘(ℝ, Model (n + 1)) 𝓘(ℝ, ℝ) ∞ f ∧\n        (∀ x, 0 ≤ f x) ∧ (∀ t : ℝ, 0 ≤ t → IsCompact (f ⁻¹' Icc 0 t)) ∧\n        ∃ (r : ℝ) (c : ℝ≥0) (t : ℕ → ℝ), 0 < r ∧ 0 < c ∧\n          (∀ j, 0 ≤ t j) ∧ Tendsto t atTop atTop ∧\n          ∀ (j : ℕ) (p : N), f p = t j → LevelChart n f (t j) r c p",
+  "solution": {
+    "problem_id": "mo-473998",
+    "handle": "JJYYY-JJY",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221348",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:28:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:37Z"
+}

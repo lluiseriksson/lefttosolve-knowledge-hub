@@ -1,0 +1,37 @@
+{
+  "id": "mo-453817",
+  "title": "Two more topologies on unitary groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453817",
+  "module": "OMAStatements.S_mo_453817",
+  "file": "statements/mo-453817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a separable Hilbert space and let $\\operatorname{U}(H)$ be the group of unitary transformations of $H$. It is well known that the weak, strong and compact-open topologies on $\\operatorname{U}(H)$ all agree (Espinoza and Uribe - Topological properties of the unitary group).\n\nIn particular, they all induce the standard topology on the center $\\operatorname{U}(1) \\subset \\operatorname{U}(H)$, and the quotient $P{\\operatorname{U}(H)} = \\operatorname{U}(H)/{\\operatorname{U}(1)}$ is a topological group.\n\nNow, $P{\\operatorname{U}(H)}$ is the automorphism group of the $C^*$-algebra $A = \\operatorname{B}(H)$, and for generic $C^*$-algebras, one usually considers the \"point-norm-topology\" on the automorphism group $\\operatorname{Aut}(A)$, which is just the restriction of the strong topology on space of all bounded operators on $A$.\n\nOn the other hand, since $\\operatorname{B}(H)$ is a von Neumann algebra, the more natural topology may be Haagerup's u-topology (see Haagerup - The standard form of von Neumann algebras). By Corollary 3.8 in Haagerup's paper, for $\\operatorname{B}(H)$ this coincides with the p-topology, which is the restriction of the locally convex topology on the …",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    [CompleteSpace H] [TopologicalSpace.SeparableSpace H],\n    pointNorm H = haagerup H ∧\n      (pointNorm H = quotientStrong H ∧ haagerup H = quotientStrong H)",
+  "solution": {
+    "problem_id": "mo-453817",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221277",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:14:07.325565+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:30Z"
+}

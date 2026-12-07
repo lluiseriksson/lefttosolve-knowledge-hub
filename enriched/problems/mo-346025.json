@@ -1,0 +1,37 @@
+{
+  "id": "mo-346025",
+  "title": "Tate cohomology for group algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346025",
+  "module": "OMAStatements.S_mo_346025",
+  "file": "statements/mo-346025.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346025.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=kG$ be a group algebra with a finite group $G$ and a field $k$.\nLet $T^i(M,N)= \\underline{Hom_A}(\\Omega^i(M),N)$ be the $i$-th Tate cohomology group. Note $T^i(M,N)= Ext_A^i(M,N)$ in case $i \\geq 1$.\n\n Question: Do we have $dim(T^i(M,M)) \\geq dim(Ext_A^1(M,M))$?\n\nThis is true in case $A$ is representation-finite.",
+  "lean": "theorem main : ∀ (k G : Type) [Field k] [Group G] [Fintype G]\n    (M : Rep.{0} k G) [FiniteDimensional k M] (i : ℤ),\n    Module.finrank k (((Ext k (Rep.{0} k G) 1).obj (Opposite.op M)).obj M) ≤\n      Module.finrank k (tateCohomology ((Rep.ihom M).obj M) i)",
+  "solution": {
+    "problem_id": "mo-346025",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:14:07.048037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:50Z"
+}

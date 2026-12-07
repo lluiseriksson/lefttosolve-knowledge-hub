@@ -1,0 +1,37 @@
+{
+  "id": "mo-490048",
+  "title": "Any positive function from $L^p$ is the modulus of the gradient of a function from $W^{1,p}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/490048",
+  "module": "OMAStatements.S_mo_490048",
+  "file": "statements/mo-490048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true that for any positive function $v\\in L^p(\\Omega)$ one can find a function $w\\in W^{1,p}(\\Omega)$ such that:\n$$\n|\\nabla w(x)|=v(x),\\ \\text{for a.a.}\\ x\\in\\Omega\\;?\n$$\nHere,\n\n• $p\\in (1,\\infty)$,\n\n• $\\Omega\\subset\\mathbb{R}^N,\\ N\\geq 1$ is a bounded, open, connected and Lipschitz domain,\n\n• and finally\n$$\n|\\nabla w(x)|=\\sqrt{\\left(\\dfrac{\\partial w}{\\partial x_1}\\right )^2+\\left(\\dfrac{\\partial w}{\\partial x_2}\\right )^2+\\dots+\\left(\\dfrac{\\partial w}{\\partial x_N}\\right )^2}.\n$$\n\nA good reference which solves the problem or it is close to it is wellcomed.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (Space n)),\n      IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω → HasLipschitzBoundary Ω →\n      ∀ (p : ℝ≥0∞) (v : Space n → ℝ), 1 < p → p < ⊤ →\n        MemLp v p (volume.restrict Ω) → (∀ᵐ x ∂(volume.restrict Ω), 0 < v x) →\n        ∃ (w : Space n → ℝ) (g : Space n → Space n),\n          MemLp w p (volume.restrict Ω) ∧ MemLp g p (volume.restrict Ω) ∧\n            HasWeakGradient Ω w g ∧ (∀ᵐ x ∂(volume.restrict Ω), ‖g x‖ = v x)",
+  "solution": {
+    "problem_id": "mo-490048",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162090",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T19:28:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:39Z"
+}

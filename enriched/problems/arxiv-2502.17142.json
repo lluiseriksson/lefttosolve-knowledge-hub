@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.17142",
+  "title": "The feasibility of multi-graph alignment: a Bayesian approach",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.17142",
+  "module": "OMAStatements.S_arxiv_2502_17142",
+  "file": "statements/arxiv-2502.17142.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.17142.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the sparse Erdős-Rényi model, we rigorously identify a threshold below which no meaningful partial alignment is possible and conjecture that above this threshold, partial alignment can be achieved.\n\nWe establish thresholds for the feasibility of random multi-graph alignment in two models. In the Gaussian model, we demonstrate an \"all-or-nothing\" phenomenon: above a critical threshold, exact alignment is achievable with high probability, while below it, even partial alignment is statistically impossible. In the sparse Erdős-Rényi model, we rigorously identify a threshold below which no meaningful partial alignment is possible and conjecture that above this threshold, partial alignment can be achieved. To prove these results, we develop a general Bayesian estimation framework over metric spaces, which provides insight into a broader class of high-dimensional statistical problems.",
+  "lean": "theorem main :\n    ∀ (q : ℕ) (intensity s : ℝ), 1 ≤ q → 0 < intensity → 0 < s → s < 1 →\n      1 < intensity * s * (1 - (1 - s) ^ q) →\n      ∃ ε : ℝ, 0 < ε ∧\n        ∃ estimate : (n : ℕ) → Observation n q → Alignment n q,\n          Tendsto (fun n => success intensity s ε (estimate n)) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "arxiv-2502.17142",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221313",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T19:20:52.3895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:27Z"
+}

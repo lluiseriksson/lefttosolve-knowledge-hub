@@ -1,0 +1,36 @@
+{
+  "id": "mo-375523",
+  "title": "What is the orbit of the standard conformal structure on $S^2$ under $\\operatorname{SL}(3,\\mathbb{R})$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/375523",
+  "module": "OMAStatements.S_mo_375523",
+  "file": "statements/mo-375523.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SL{SL}\\DeclareMathOperator\\GL{GL}\\DeclareMathOperator\\PSL{PSL}$Consider the group $\\GL_+(3,\\mathbb{R})$ acting on $\\mathbb{R}^3$. It induces an action of $\\GL_+(3,\\mathbb{R})/\\mathbb{R}_+$, which is isomorphic to $SL(3,\\mathbb{R})$, on the \"sphere at infinity\". Moreover, the group of Moebius transformations $\\PSL(2,\\mathbb{C})$ of the sphere at infinity is a $6$-dimensional group (over $\\mathbb{R}$). What is the $\\SL(3,\\mathbb{R})$-orbit of the standard conformal structure $c$ on the $2$-sphere at infinity?\n\nCould someone perhaps describe this homogeneous space more concretely? (I took LSpice's and IanAgol's comments into consideration and re-edited my post!).",
+  "lean": "theorem main : ∀ A B : E ≃ₗ[ℝ] E, A.det = 1 → B.det = 1 →\n    ((∀ x : E, x ≠ 0 → ∃ c : ℝ, 0 < c ∧ ∀ u v : E,\n      directionForm A.symm x u v = c * directionForm B.symm x u v) ↔\n    (∀ u v : E, ⟪A.symm (B u), A.symm (B v)⟫_ℝ = ⟪u, v⟫_ℝ))",
+  "solution": {
+    "problem_id": "mo-375523",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133229",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:25:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:35Z"
+}

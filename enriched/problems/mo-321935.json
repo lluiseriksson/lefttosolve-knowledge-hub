@@ -1,0 +1,36 @@
+{
+  "id": "mo-321935",
+  "title": "Minimum number of balanced partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321935",
+  "module": "OMAStatements.S_mo_321935",
+  "file": "statements/mo-321935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any multiset $x_1,x_2,\\ldots,x_{2n}$ of positive real numbers, a partition into two nonempty subsets $(A,B)$ is called \"balanced\" if $\\text{sum}(A)\\geq\\text{sum}(B)-\\max(B)$ and $\\text{sum}(B)\\geq\\text{sum}(A)-\\max(A)$. \n\nWhat is the minimum number of balanced partitions, in terms of $n$?\n\nThe question received no answer on Math.SE after four months.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    IsLeast {k | ∃ x : Fin (2 * n) → ℝ, (∀ i, 0 < x i) ∧ (balancedPartitions x).card = k}\n      ((2 * n).choose n / 2)",
+  "solution": {
+    "problem_id": "mo-321935",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221291",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:20:52.197126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:48Z"
+}

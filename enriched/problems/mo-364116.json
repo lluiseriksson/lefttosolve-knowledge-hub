@@ -1,0 +1,37 @@
+{
+  "id": "mo-364116",
+  "title": "Toward a cyclotomic Riemann hypothesis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364116",
+  "module": "OMAStatements.S_mo_364116",
+  "file": "statements/mo-364116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an integer $n \\ge 3$, consider the function $$u(n) = \\frac{\\sigma(n)}{n \\log \\log n}$$ with $\\sigma$ the divisor function. Now consider the sequence (bounded below and decreasing) $$v_n = \\sup_{m>n} u(m).$$\n\nThen Robin's theorem states that the Riemann hypothesis (RH) is true if and only if the sequence $(v_n)$ reaches its limit (which means the existence of $m \\in \\mathbb{N}$ such that $v_m = \\lim_{n \\to \\infty} v_n$).\n\nTo illustrate the complexity of the ring $\\mathbb{Z}[\\zeta_r]$ of cyclotomic integers of degree $r$ (with $\\zeta_r=e^{2i\\pi/r}$), here is the picture of the set $$\\{\\sum_{i=0}^4 a_i\\zeta_5^i \\ | \\ a_i \\in \\mathbb{Z}, |a_i| \\le 3 \\} \\subset \\mathbb{Z}[\\zeta_5].$$\n\nConsider the quotient map $$i: \\mathbb{Z}[\\zeta_r] \\to \\mathbb{Z}[\\zeta_r]/\\sim$$ with $x \\sim y$ if and only if there is a unit $u \\in \\mathbb{Z}[\\zeta_r]$ such that $x=uy$. Then consider $$\\mathcal{P}_r = i(\\mathbb{Z}[\\zeta_r] \\cap \\mathbb{R}),$$ where $\\mathbb{Z}[\\zeta_r] \\cap \\mathbb{R}$ is the ring of real cyclotomic integers of degree $r$.\n\nFor $x \\in \\mathcal{P}_r$, and $a \\in i^{-1}(\\{ x\\})$, consider the set of divisors $$D(x)= i(\\{ b \\in \\mathbb{Z}[\\zeta_r] \\cap \\mathbb{R} \\ | \\ a/b \\in …",
+  "lean": "theorem main :\n    ∃ r : ℕ, 1 ≤ r ∧ ∀ n : ℕ, 3 ≤ n →\n      ¬ BddAbove {t : ℝ | ∃ x ∈ P r, (n : ℝ) < tau r x ∧ t = u r x}",
+  "solution": {
+    "problem_id": "mo-364116",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gemini-4-neon, gemini-4-hydrogen, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221323",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:20:53.020931+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:25Z"
+}

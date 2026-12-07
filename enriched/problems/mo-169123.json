@@ -1,0 +1,37 @@
+{
+  "id": "mo-169123",
+  "title": "Asymptotic results in unbalanced left $d$-regular expander graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/169123",
+  "module": "OMAStatements.S_mo_169123",
+  "file": "statements/mo-169123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U = [n]$ and $V = [m]$ be sets of nodes with $n > m$ and $E = U\\times V$ be a set of edges. Let $\\mathcal{N}(S)$ be the set of neighbors of a subset $S$ from $U$ or $V$.\n\nCall a graph $G = (U, V, E)$ $d$-regular if it is bipartite and if $\\mathcal{N}(j) = d$ for all $j \\in U$.\n\nNow, call a $d$-regular graph $G = (U, V, E)$ a $(k, \\varepsilon)$-expander if for any $S \\subset U$ with $|S| \\leq k$ it holds that $|\\mathcal{N}(S)| > (1- \\varepsilon)d |S|$. \n\nIt is true that if $n \\geq 2k \\geq 2$ and $\\varepsilon > 0$ there exists a $(k, \\varepsilon)$-expander with $d = \\mathcal{O}(\\log(\\frac{n}{k})/\\varepsilon)$ and $m = \\mathcal{O}(k \\log(\\frac{n}{k})/\\varepsilon^2)$. This is a well-known result and supposedly it could be proven with Chernoff bounds, but I haven't been able to prove it or find sources with a proof.\n\nI need some help in proving this last statement. If someone can shed some light, I would be very grateful!\n\nThanks!",
+  "lean": "theorem main :\n    ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧\n      ∀ (n k : ℕ) (ε : ℝ), 2 ≤ 2 * k → 2 * k ≤ n → 0 < ε → ε < 1 →\n        ∃ (m d : ℕ) (adj : Fin n → Fin m → Prop),\n          (d : ℝ) ≤ C₁ * Real.log ((n : ℝ) / k) / ε ∧\n          (m : ℝ) ≤ C₂ * (k : ℝ) * Real.log ((n : ℝ) / k) / ε ^ 2 ∧\n          (C₂ * (k : ℝ) * Real.log ((n : ℝ) / k) / ε ^ 2 < n → m < n) ∧\n          IsLeftDRegular adj d ∧\n          IsExpander adj d k ε",
+  "solution": {
+    "problem_id": "mo-169123",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221345",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:28:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:19Z"
+}

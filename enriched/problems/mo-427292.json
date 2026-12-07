@@ -1,0 +1,37 @@
+{
+  "id": "mo-427292",
+  "title": "Hamilton cycles in random graphs with just enough connectivity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427292",
+  "module": "OMAStatements.S_mo_427292",
+  "file": "statements/mo-427292.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427292.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the asymptotic probability that $G$ has a Hamilton cycle if $G$ is a random $n$ vertex $\\frac{4}{3}n$ edge graph, with minimum degree 2 and without degree 2 vertices at distance 1 or 2 to each other?\n\nRemarkably, I expect the answer to be $(C±o(1)) / \\sqrt n$, and that if such $G$ has a Hamilton cycle, then with high probability, the cycle is unique and can be found in polynomial time.\n\nEdit (thanks Brendan McKay for the suggestion): Equivalently, given a random $\\frac{2}{3}n$ vertex cubic graph (weighted by the number of its perfect matchings) and a random perfect matching on it, we want the probability of existence of a Hamilton cycle extending the matching. Also, I do not expect the weighting to change the probability by more than a constant factor.\n\nFinding Hamilton cycles (i.e. a cycle containing all $n$ vertices) is NP complete in general, but the problem is easy on random graphs as we need lots of edges to avoid local obstructions like a vertex of degree 0 or 1, or three degree 2 vertices joining at a vertex. But what if we could eliminate local obstructions, but then reduce the number of edges to the threshold for Hamiltonicity? We would be expect the problem to be …",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      Filter.Tendsto (fun m : ℕ => Real.sqrt (3 * m) * P m) Filter.atTop (nhds C)",
+  "solution": {
+    "problem_id": "mo-427292",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165438",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T19:28:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:21Z"
+}

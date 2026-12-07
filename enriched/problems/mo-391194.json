@@ -1,0 +1,36 @@
+{
+  "id": "mo-391194",
+  "title": "Singling out lower-dimensional components",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/391194",
+  "module": "OMAStatements.S_mo_391194",
+  "file": "statements/mo-391194.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V\\subset \\mathbb{A}^n$ be defined by equations of degree $\\leq D$. (That is, $V$ is an intersection of hypersurfaces of degree $\\leq D$.) Assume $V$ is not pure-dimensional. Let $V^-$ be the union of components of $V$ of less than top dimension; denote their maximal dimension by $d^-$. Can we define a variety $W\\subset \\mathbb{A}^n$ by means of equations of degree $\\leq D$ (or $\\ll D$) in such a way that (a) $W\\cap V$ contains $V^-$, (b) the top dimension of $W\\cap V$ is $d^-$?",
+  "lean": "theorem main :\n    ∃ (degBound : ℕ → ℕ),\n      ∀ (n D : ℕ) (S : Finset (MvPolynomial (Fin n) ℂ)),\n        (∀ f ∈ S, f.totalDegree ≤ D) →\n        let V : Set (Fin n → ℂ) := zeroLocus (S : Set (MvPolynomial (Fin n) ℂ))\n        ¬ IsPureDimensional V →\n        ∃ (T : Set (MvPolynomial (Fin n) ℂ)),\n          (∀ g ∈ T, g.totalDegree ≤ degBound D) ∧\n          let W : Set (Fin n → ℂ) := zeroLocus T\n          lowerUnion V ⊆ W ∩ V ∧\n          closedDim (W ∩ V) = lowerMaxDim V",
+  "solution": {
+    "problem_id": "mo-391194",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221344",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:28:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:40Z"
+}

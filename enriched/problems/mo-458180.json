@@ -1,0 +1,37 @@
+{
+  "id": "mo-458180",
+  "title": "Order bounded version of monotone complete $C^*$-algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/458180",
+  "module": "OMAStatements.S_mo_458180",
+  "file": "statements/mo-458180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a $C^*$-algebra with self-adjoint part $A_{\\operatorname{sa}}$. Then $A$ is called monotone complete if every increasing norm bounded net in $A_{\\operatorname{sa}}$ has a supremum (with respect to the usual order on $A_{\\operatorname{sa}}$ that is induced by the cone of positive semidefinite elements).\nSince the positive part of the unit ball in $A_{\\operatorname{sa}}$ is, when indexed over itself, an increasing net and an approximate unit, it is not difficult to show that every monotone complete $C^*$-algebra is unital.\n\nIf one wants to discuss a related completeness property in non-unital $C^*$-algebras, the following property seems natural to consider:\n\n$(*)$ Every increasing net in $A_{\\operatorname{sa}}$ that is bounded above by an element from $A_{\\operatorname{sa}}$ has a supremum in $A_{\\operatorname{sa}}$.\n\nThe sequence space $c_0$ and the space of compact linear operators on an infinite-dimensional Hilbert space are simple examples of non-unital $C^*$-algebras that have property $(*)$.\n\nQuestion. Has property $(*)$ been systematically studied in $C^*$-algebra theory? (And does it have a name which one can use to find literature about it?)\n\nI did an online …",
+  "lean": "theorem main : ∀ (A : Type) [NonUnitalCStarAlgebra A],\n    PropStar A → MonotoneComplete (Unitization ℂ A)",
+  "solution": {
+    "problem_id": "mo-458180",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221211",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T19:10:28.887365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:31Z"
+}

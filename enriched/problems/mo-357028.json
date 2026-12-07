@@ -1,0 +1,37 @@
+{
+  "id": "mo-357028",
+  "title": "Optimal Poincaré constants under combined boundary and average conditions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357028",
+  "module": "OMAStatements.S_mo_357028",
+  "file": "statements/mo-357028.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357028.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega=[0,1]^2$ be the unit square, $\\Gamma_1=[0,1]\\times\\{0;1\\}$ its horizontal boundary and $\\Gamma_2= \\{0;1\\}\\times[0,1]$ its vertical boundary.\n\nI would like to know the optimal Poincaré constants $C$, defined by\n$$\n\\forall u\\in W^{1,2}(\\Omega)\\quad \\int_\\Omega u^2\\le C\\int_\\Omega |\\nabla u|^2,\n$$ \n\nunder these conditions (separately):\n\ni) $u|_{\\Gamma_1}=0$;\n\nii) $u|_{\\Gamma_1}=0$ and $u$ has zero average: $\\int_\\Omega u=0 $.\n\nUpdated part:\n\nI presume that in the first case the optimal constant is $1/\\pi^2$, if I correctly interpreted the method for finding it (as eigenvalue of the laplacian), realized by the function $u(x,y)=\\sin(\\pi y) $. In the second case I think it could be $1/2\\pi^2$, realized by $u(x,y)=\\cos(\\pi x)\\sin(\\pi y) $.\n\niii) $u|_{\\Gamma_1}=0$, $u$ has zero average: $\\int_\\Omega u=0$ and $u$ is periodic at boundary $\\Gamma_2$, i.e. $u(0,y)=u(1,y) $ \n\nIn this case I guess the constant is $1/4\\pi^2$, realized by $u(x,y)= \\sin(2\\pi y) $.",
+  "lean": "theorem main :\n    IsLeast {C : ℝ | ∀ u : ℝ × ℝ → ℝ, Admissible u → sqNorm u ≤ C * energy u}\n        (1 / (2 * Real.pi ^ 2)) ∧\n      Admissible extremal ∧\n      sqNorm extremal = 1 / (2 * Real.pi ^ 2) * energy extremal",
+  "solution": {
+    "problem_id": "mo-357028",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112202",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:25:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T19:31:46Z"
+}
