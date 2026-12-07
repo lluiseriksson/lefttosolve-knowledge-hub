@@ -1,0 +1,37 @@
+{
+  "id": "mo-416647",
+  "title": "The most pseudorandom subgraph of a dense graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/416647",
+  "module": "OMAStatements.S_mo_416647",
+  "file": "statements/mo-416647.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A bipartite graph $(A,B)$ is $(p, \\beta)$-jumbled if for all subsets $A'\\subseteq A$ and $B'\\subseteq B$ we have that $\\left|\\mathrm{E}(A',B')-p|A'||B'|\\right|\\leq \\beta \\sqrt{|A'||B'|}$. A easy corollary of Szemerédi regularity lemma is that a dense graph (with $\\Omega(n^2)$ edges) contains a $\\Omega(n)$-sized balanced bipartite graph which is $(p,o(n))$-jumbled, for some $p>0$. In fact, any dense graph can essentially be partitioned into such jumbled bipartite graphs.\n\nMy question is the following: Do dense graphs contain jumbled balanced linear sized bipartite graphs with smaller values of $\\beta$? Say $\\beta=O(n^{1-\\varepsilon})$?\n\nIn case this is impossible, what about polynomially sized jumbled graphs? That is, let $m=\\Omega(n^{\\varepsilon})$. Does a dense graph necessarily contain a balanced bipartite graph on $m$ vertices which is $(p,m^{1-\\gamma})$-jumbled, for some $p>0$?",
+  "lean": "theorem main :\n    ∀ (p₀ d α ε γ C : ℝ), 0 < p₀ → 0 < d → 0 < α → 0 < ε → 0 < γ → 0 < C →\n      ∀ n₀ : ℕ, ∃ (t : ℕ) (a : Vertex t → Word t),\n        2 ≤ t ∧ n₀ ≤ 2 ^ t ∧ Dense a ∧\n        (∀ (E : Vertex t → Vertex t → Prop) (A B : Finset (Vertex t)) (p β : ℝ),\n          (∀ v w, E v w → adj a v w) → Disjoint A B → A.card = B.card → p₀ ≤ p →\n          d * (2 : ℝ) ^ t ≤ A.card → Jumbled E A B p β →\n          C * ((2 : ℝ) ^ t) ^ (1 - ε) < β) ∧\n        (∀ (E : Vertex t → Vertex t → Prop) (A B : Finset (Vertex t)) (p β : ℝ),\n          (∀ v w, E v w → adj a v w) → Disjoint A B → A.card = B.card → p₀ ≤ p →\n          ((2 : ℝ) ^ t) ^ α ≤ A.card → Jumbled E A B p β →\n          C * (A.card : ℝ) ^ (1 - γ) < β)",
+  "solution": {
+    "problem_id": "mo-416647",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214210",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:06.58226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:13Z"
+}

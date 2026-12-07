@@ -1,0 +1,36 @@
+{
+  "id": "mo-282931",
+  "title": "Which groups can occur as the group of units of finite-dimensional noncommutative algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282931",
+  "module": "OMAStatements.S_mo_282931",
+  "file": "statements/mo-282931.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282931.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a continuation of a previous question: Connectedness of groups of units in finite-dimensional commutative algebras.\n\n Let $k$ be an algebraically closed field of characteristic $0$. Which algebraic groups / Lie groups (for $k=\\mathbb{C}$) can occur as the groups of units of finite-dimensional noncommutative associative $k$-algebras $A$?\n\nEven though a classification of finite-dimensional commutative $k$-algebras seems (at the moment) out of reach, it turned out that their groups of units are easy to understand (see the linked question). So I am hoping the answer to this new question might also be feasible despite the fact that a classification of finite-dimensional noncommutative $k$-algebras is hopeless.\n\nObviously, $U(A)$ has to contain a copy of $\\mathbb{G}_m$, which automatically excludes all compact Lie groups. Moreover, the following remark of Tom Goodwillie applies:\n\n \"Even without assuming commutativity, the set of non-units is the vanishing set of a not-identically-zero complex polynomial function, the function sending $x$ to the determinant of $y\\mapsto xy$. This has complex codimension $\\ge 1$, so its complement is connected.\" (answer at Oct 28 '15 at 18:41 in …",
+  "lean": "theorem main :\n    Function.Injective engelMatrix ∧\n    (∀ u v : V, engelMatrix (engelMul u v) = engelMatrix u * engelMatrix v) ∧\n    (∀ (u : V) (i j : Fin 4), engelMatrix u i i = 1 ∧\n      (j < i → engelMatrix u i j = 0)) ∧\n    Set.range engelMatrix = {m | engelMatrix (engelCoordinates m) = m} ∧\n    IsClosed (Set.range engelMatrix) ∧ IsConnected (Set.range engelMatrix) ∧\n    (∀ u v w : V, engelMul (engelMul u v) w = engelMul u (engelMul v w)) ∧\n    (∀ u : V, engelMul u 0 = u ∧ engelMul 0 u = u ∧\n      engelMul u (engelInv u) = 0 ∧ engelMul (engelInv u) u = 0) ∧\n    ∀ (A : Type) [NonUnitalNormedRing A] [NormedSpace ℂ A]\n      [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]\n      (f : V ≃ A), ContDiff ℂ 2 f → DifferentiableAt ℂ f.symm (f 0) →\n      (∀ u v : V, f (engelMul u v) = f u + f v + f u * f v) → False",
+  "solution": {
+    "problem_id": "mo-282931",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214294",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:58:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:33Z"
+}

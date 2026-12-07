@@ -1,0 +1,36 @@
+{
+  "id": "mo-281636",
+  "title": "Efficient algorithm for determining if a knot is trivial by querying its crossings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/281636",
+  "module": "OMAStatements.S_mo_281636",
+  "file": "statements/mo-281636.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281636.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the projection of a knot $K$ having $n$ intersections, such as this:\n\nAssume we have prior information that the source knot is equally likely to be any one of the distinguishable knots having this particular projection. (One of these candidate knots is of course the trivial knot or un-knot.)\n\nConsider an algorithm that can select and query any intersection to determine its crossing, all with a goal of determining whether the source knot $K$ is trivial or not. Note that not all intersections need be queried in order to determine this state--for instance intersection $a$ in this projection need never be queried to know that the knot is not trivial.\n\nMoreover, the crossing status of some intersections can make other crossings uninformative to the task at hand.) \n\nSuppose there is a unit cost for querying any intersection in this way. Is there an algorithm that has the lowest average total cost (total intersections queried) to determine if $K$ is trivial or not, when applied to all distinguishable knots whose projections have a given projection? What is the average expected cost, as a function of $n$, say? Can this algorithm be related to solving for a knot invariant, such as …",
+  "lean": "theorem main : ∀ (m n : ℕ) (knotType : (Fin n → Bool) → Fin m)\n    (representative : Fin m → Fin n → Bool) (unknot : Fin m),\n    Function.RightInverse representative knotType →\n    let winners := optimalTrees Finset.univ representative (fun bits => decide (knotType bits = unknot))\n    winners.Nonempty ∧ ∀ best ∈ winners,\n      (∀ k, best.run (representative k) = decide (k = unknot)) ∧\n      meanCost representative best ≤ (n : ℚ) ∧\n      ∀ t : Tree n, (∀ k, t.run (representative k) = decide (k = unknot)) →\n        meanCost representative best ≤ meanCost representative t",
+  "solution": {
+    "problem_id": "mo-281636",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214297",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:02.25236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:52Z"
+}

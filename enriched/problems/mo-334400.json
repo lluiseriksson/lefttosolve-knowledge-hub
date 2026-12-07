@@ -1,0 +1,37 @@
+{
+  "id": "mo-334400",
+  "title": "Nowhere Baire spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334400",
+  "module": "OMAStatements.S_mo_334400",
+  "file": "statements/mo-334400.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334400.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Studying the article \"Barely Baire spaces\" of W. Fleissner and K. Kunen, using stationary sets, they show an example of a Baire space whose square is nowhere Baire (we call a space $X$ nowhere Baire if there is a family $\\mathcal{D}=\\{D_{i}: i\\in\\omega \\}$ of open dense sets so that $\\bigcap \\mathcal{D}$ is empty).\n\nThey comment that generalizing the example mentioned above it is possible to construct a space $X$ so that $X^m$ is nowhere Baire and $X^n$ is Baire for all $n<m$. More specifically, if $m\\leq\\omega$, they construct a space $X$ such that $X^m$ is nowhere Baire and $X^n$ is Baire for all $n <m$. For the proof they consider $\\{A_{y}:y\\in m^{\\omega} \\}$ be disjoint stationary subsets of $C_{\\omega}\\mathfrak{c^{+}}=\\{\\beta<\\mathfrak{c^{+}} : cf(\\beta)=\\omega\\}$ and $B_{y}=\\bigcup\\{A_{y^{\\prime}}: y^\\prime \\in m^{\\omega} \\hspace{0.1cm}\\mbox{and}\\hspace{0.1cm} y^{\\prime}(i)\\not= y(i)\\hspace{0.1cm}\\mbox{for all }\\hspace{0.1cm} i\\in\\omega\\}$. Finally the space is $$X=\\{\\langle y, f \\rangle \\in m^{\\omega} \\times J_{\\mathfrak{c^{+}}}: f^{*}\\in B_{y}\\},$$ where\n\n $$\\begin{array}{cccl} \n *:& (\\mathfrak{c^{+}})^{\\omega} &\\rightarrow & \\mathfrak{c^{+}}\\\\\n & f & \\rightarrow & f^{*}= …",
+  "lean": "theorem main : ∀ [Countable A] [Nontrivial A] [Nonempty O] (S : (ℕ → A) → Set O),\n    (∀ z w : ℕ → A, ∀ γ ∈ S z, γ ∈ S w → z = w) →\n    (∀ (z : ℕ → A) (b : O), ∃ γ ∈ S z, b < γ) →\n    (∀ (z : ℕ → A) (γ : O), γ ∈ S z →\n      ∃ f : ℕ → O, IsSequenceSup f γ ∧ ∀ n, f n < γ) →\n    (∀ t : PairIndex A, CylinderOpen (proposed (S := S) t) ∧\n      CylinderDense (proposed (S := S) t)) ∧\n    ((∃ p : A → Space S, ∀ t : PairIndex A, p ∈ proposed t) ↔\n      ∃ a b c : A, a ≠ b ∧ a ≠ c ∧ b ≠ c) ∧\n    ∃ (I : Type u) (U : I → Set (A → Space S)), Countable I ∧\n      (∀ i, CylinderOpen (U i) ∧ CylinderDense (U i)) ∧\n      ¬ ∃ p, ∀ i, p ∈ U i",
+  "solution": {
+    "problem_id": "mo-334400",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214216",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:08.835439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:12:07Z"
+}

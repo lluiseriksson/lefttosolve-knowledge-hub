@@ -1,0 +1,36 @@
+{
+  "id": "mo-458084",
+  "title": "Can well-ordering of the universe due to global choice survive extensive failure of Extensionality?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458084",
+  "module": "OMAStatements.S_mo_458084",
+  "file": "statements/mo-458084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "That axiom of global choice leads to the well-ordering of the universe given the other axioms of Zermelo set theory is a famous result.\n\nNow, if we weaken the power set axiom to the axiom stating that for any set $X$ there is a set that has a co-extensional copy of every subset of $X$ among its elements. Formally:\n\n$\\forall X \\exists Y \\forall S \\subseteq X \\exists M \\in Y: \\forall k (k \\in M \\leftrightarrow k \\in S)$\n\nLet $\\sf Z^*F^*GC$-$\\sf Ext.$ stand for $\\sf ZF$ with schema of replacement replaced by the Collection schema together with the Separation scheme, and Power set axiom weakened to the above principle, and of course choice replaced by global choice (by adding a new primitive total unary function symbol $C$ and axiomatizing $C(X) \\in X$ for every nonempty $X$ and $C(X)=X$ for each empty $X$). $\\sf Ext$ stands for axiom of Extensionality.\n\nIs the well-ordering of the universe a theorem of $\\sf Z^*F^*GC$-$\\sf Ext.$?",
+  "lean": "theorem main : ∀ (M : Type 1) (E : M → M → Prop) (C : M → M),\n    Models E C → HasDefinableGlobalWellOrder E C",
+  "solution": {
+    "problem_id": "mo-458084",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214218",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:05.797951+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:15Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-306326",
+  "title": "Is there an upper bound on the number of critical points of a spherical harmonic on a local scale?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306326",
+  "module": "OMAStatements.S_mo_306326",
+  "file": "statements/mo-306326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take a spherical harmonic $y_d$ of degree $d$ on the sphere $\\mathbb{S}^2$ and a spherical disk of radius $\\frac{1}{d^2}$ centered at any point (let's say the north pole).\n\n Is there an upper bound, independent of d, to the number of critical points of $y_d$ contained in the spherical disk?\n\n(We may allow $d$ to grow arbitrarily big). This article shows that there always exists a spherical harmonic of degree $d$ with the maximum allowed number of critical points, but the construction it employs cannot put a large number of critical points close together. I was thinking that maybe the geometry can stabilize on a local scale when $d$ gets big.",
+  "lean": "theorem main :\n    ∀ M : ℕ, ∃ (d : ℕ) (p : MvPolynomial (Fin 3) ℝ) (S : Finset (Fin 3 → ℝ)),\n      1 ≤ d ∧\n      IsSphericalHarmonic d p ∧\n      M ≤ S.card ∧\n      ∀ x ∈ S, InNorthPoleDisk d x ∧ IsNonDegenerateSphereCriticalPoint p x",
+  "solution": {
+    "problem_id": "mo-306326",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, gemini-4-neon, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214288",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:01.510271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-198866",
+  "title": "Density of numbers whose prime factors all come from a fixed congruence class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/198866",
+  "module": "OMAStatements.S_mo_198866",
+  "file": "statements/mo-198866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $q$ be a positive integer greater than one, and let $a$ be an integer such that $\\gcd(a,q) = 1$. Define\n$$D(a,q) = \\{n \\in \\mathbb{N} : p | n \\Rightarrow p \\equiv a \\pmod{q} \\}.$$\nDo we know the density of $D(a,q)$ as a subset of the natural numbers? More precisely, define\n$$D(a,q; x) = \\{n \\in \\mathbb{N} : n \\in D(a,q), n \\leq x\\}.$$\nWhat is the limit of \n$$\\lim_{x \\rightarrow \\infty} \\frac{\\#D(a,q;x)}{x}?$$\nMore generally, let $\\mathfrak{P}$ denote a subset of the primes with positive density. Define\n$$D(\\mathfrak{P}) = \\{n \\in \\mathbb{N} : p | n \\Rightarrow p \\in \\mathfrak{P}\\}.$$\nCan we compute the density of $D(\\mathfrak{P})$ as a subset of the natural numbers, given the relative density of $\\mathfrak{P}$ in the primes?",
+  "lean": "theorem main : ∀ q : ℕ, 1 < q → ∀ a : ℤ, Int.gcd a q = 1 →\n    Tendsto (fun x : ℝ => (Set.ncard {n : ℕ | n ∈ D a q ∧ (n : ℝ) ≤ x} : ℝ) / x) atTop\n      (𝓝 (if q = 2 then 1 / 2 else 0))",
+  "solution": {
+    "problem_id": "mo-198866",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214229",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:07.925038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:11Z"
+}

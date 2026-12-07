@@ -1,0 +1,36 @@
+{
+  "id": "mo-131045",
+  "title": "Centers of maximal subgroups in p-groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/131045",
+  "module": "OMAStatements.S_mo_131045",
+  "file": "statements/mo-131045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What can one say about a finite p-group $G$ in which the center of any maximal subgroup is equal to the center of $G$?.\nCH. J.Cossey and T.Hawkes, (Sets of p-powers as conjugacy class sizes, Proc. Amer. Math. Soc. 128 (2000), 49-51.) proved that for any finite set $S$ of powers\nof $p$, including $1$, there exists a p-group (of class 2) whose conjugacy class sizes are exactly the members of $S$. It follows from this that there exists a p-group (of class 2) satisfying the property in the question. I ask particularly if one can find such a p-group with class greater than 2.",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G],\n      (∀ M : Subgroup G, IsCoatom M →\n        (Subgroup.center M).map M.subtype = Subgroup.center G) ↔\n      (∀ M : Subgroup G, IsCoatom M → Subgroup.center G ≤ M) ∧\n        (∀ x : G, x ∉ Subgroup.center G →\n          ¬ IsCoatom (Subgroup.centralizer ({x} : Set G)))) ∧\n    (∀ p : ℕ, p.Prime → ∃ (G : Type) (_ : Group G) (_ : Finite G),\n      IsPGroup p G ∧ 2 < Group.nilpotencyClass G ∧\n        ∀ M : Subgroup G, IsCoatom M →\n          (Subgroup.center M).map M.subtype = Subgroup.center G)",
+  "solution": {
+    "problem_id": "mo-131045",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214214",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:06.602388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:42Z"
+}

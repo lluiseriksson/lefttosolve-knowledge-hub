@@ -1,0 +1,36 @@
+{
+  "id": "mo-153361",
+  "title": "Congruences of binary forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/153361",
+  "module": "OMAStatements.S_mo_153361",
+  "file": "statements/mo-153361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f(x,y) \\in \\mathbb{Z}[x,y]$ is a binary form (that is, homogeneous polynomial in two variables). Further suppose that $f$ is irreducible over $\\mathbb{Z}$ and has no fixed prime divisor. Let $m \\geq 1$ be a fixed modulus. Then the set of solutions to the congruence\n\n$$\\displaystyle f(x,y) \\equiv 0 \\pmod{m}$$\n\nsatisfying $x \\equiv \\omega y \\pmod{m}$ forms a lattice. This in turn allows us to use tools from geometry of numbers to study the problem.\n\nHowever, the same cannot be said when we look at the congruence\n\n$$\\displaystyle f(x,y) \\equiv c \\pmod{m}$$\n\nwhen $c \\ne 0$. \n\nMy questions on this matter are as follows:\n\n1) For small $c$, say square-free, can one expect the number of solutions of $f(x,y) \\equiv c \\pmod{m}$ with $x,y \\in [-B,B]$ to be comparable to the number of solutions to $f(x,y) \\equiv 0 \\pmod{m}$? Why or why not?\n\n2) What can we say about the size of the set of points $(x,y)$ with $x, y \\in [-B, B]$ satisfying for at least one prime $B \\ll p \\ll B^{2-\\delta}$ the congruence $f(x,y) \\equiv c \\pmod{p^k}$ for some fixed positive integer $k \\geq 2$ and some small positive constant $\\delta > 0$?",
+  "lean": "theorem main :\n    Irreducible binaryForm ∧\n    (∀ x y : ℤ, MvPolynomial.eval (fun i => i.elim x (fun _ => y)) binaryForm = form x y) ∧\n    binaryForm.IsHomogeneous 2 ∧\n    (∀ p : ℤ, Prime p → ∃ x y : ℤ, ¬ p ∣ form x y) ∧\n    (∀ (B : ℕ) (x : ℤ), (-(B : ℤ) ≤ x ∧ x ≤ B) ↔ ∃! i, boxPoint B i = x) ∧\n    (∀ j : ℕ,\n      let m := 5 ^ (j + 1)\n      let B := m / 2\n      Nonempty (boxSolutions B m 0) ∧ Nonempty (boxSolutions B m 1) ∧\n        (j + 1) * Fintype.card (boxSolutions B m 1) ≤\n          5 * Fintype.card (boxSolutions B m 0)) ∧\n    (Squarefree (1 : ℤ) ∧ ∀ K : ℕ, ∃ k : ℕ, 2 ≤ k ∧\n      let m := 5 ^ k\n      let B := m / 2\n      Nonempty (boxSolutions B m 1) ∧\n        K * Fintype.card (boxSolutions B m 1) < Fintype.card (boxSolutions B m 0)) ∧\n    (Squarefree (3 : ℤ) ∧ ∀ B : ℕ,\n      B / 2 + 1 ≤ Fintype.card (boxSolutions B 4 0) ∧ IsEmpty (boxSolutions B 4 3))",
+  "solution": {
+    "problem_id": "mo-153361",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214301",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:58:58.40966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:59Z"
+}

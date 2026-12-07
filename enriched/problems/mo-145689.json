@@ -1,0 +1,37 @@
+{
+  "id": "mo-145689",
+  "title": "Categorical Semantics for Second-Order Logics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/145689",
+  "module": "OMAStatements.S_mo_145689",
+  "file": "statements/mo-145689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently doing some work using a categorical semantics of first-order logic. The specific semantics I am using is due to Andrew Pitts, as described in:\n\n Categorical Logic, Andrew M. Pitts, chapter in the Handbook of Logic in Computer Science, Volume VI, 1995.\n\nIn this treatment, the syntax uses terms-in-context and formulae-in-context, instead of just terms and formulae. A context of a term is, loosely, the set of free variables in the term and their types. A formula in classical first-order logic is interpreted using a category $\\mathcal{C}$ with finite products, and a contravariant functor $\\mathit{Prop}_\\mathcal{C}$ from $\\mathcal{C}$ to the category of posets and monotone functions. Propositional connectives are characterized in terms of meets and joins in the category and (generalized) quantifiers arise as adjoints of projections. \n\nThis semantics has the property that over the category of sets, satisfaction agrees with satisfaction in the Tarskian sense. This property is important for the work I am doing. \n\nQuestion. Is there a categorical treatment of (Monadic) Second-Order Logic with the same property? Ideally, a categorical semantics that is transparent in the …",
+  "lean": "theorem main : (∀ (X Y : Type) (π : X → Y), GaloisConnection (Set.image π) (Set.preimage π)) ∧\n    ∀ (A : Type) (R : ℕ → Type) (I : ∀ k, R k → Set (Fin k → A))\n      (n m : ℕ) (f : Form R n m) (e : Env A n m), (interpret (setModel I) f) e ↔ holds I f e.1 e.2",
+  "solution": {
+    "problem_id": "mo-145689",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-145689.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T04:52:25.807341+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:48Z"
+}

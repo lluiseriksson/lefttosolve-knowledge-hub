@@ -1,0 +1,36 @@
+{
+  "id": "mo-458398",
+  "title": "Stein manifolds admitting uniform strictly plurisubharmonic exhaustion functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458398",
+  "module": "OMAStatements.S_mo_458398",
+  "file": "statements/mo-458398.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\omega)$ be a Kähler manifold. Call $X$ uniformly Stein with respect to $\\omega$ if there exists an exhaustion map $\\phi:X\\to \\mathbb{R}$ such that $i\\partial\\bar\\partial \\phi \\ge \\epsilon\\omega$ for some $\\epsilon>0$. This implies that $X$ is a Stein manifold.\n\n• Are there obstructions on $(X,\\omega)$ for $X$ to be uniformly Stein with respect to $\\omega$ ?\n\n• Are there examples of Stein manifolds which are not uniformly Stein with respect to some Kähler metric ?\n\nI am mostly interested in the case where $X$ is the universal cover of a compact Kähler manifold $X/\\Gamma$ and the Kähler metric is the pullback $\\pi^*\\omega$ of some Kähler metric $\\omega$ on $X/\\Gamma$. Being uniformly Stein is then intrinsic, in the sense that it does not depend on the choice of the Kähler metric $\\omega$ on $X/\\Gamma$.\n\n• Are there examples of compact Kähler manifolds whose universal cover is Stein but not uniformly Stein ?\n\nFor universal covers of compact manifolds, it is enough to produce a map $\\phi:X\\to \\mathbb{R}$ such that $i\\partial\\bar\\partial \\phi \\ge \\epsilon\\pi^*\\omega$, because of the existence of an exhaustion whose Levi form is bounded from below (T. Napier. Convexity …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [ProperSpace E]\n      (S : Set E) (q : diskTangents S → ℝ), IsClosed S → IsClosed (diskTangents S) →\n      Continuous q →\n      (∀ (v w : diskTangents S) (r : ℝ), w.val = (v.val.1, r • v.val.2) →\n        q w = r ^ 2 * q v) →\n      ∃ φ : E → ℝ, ContDiff ℝ ∞ φ ∧\n        (∀ a : ℝ, IsCompact {x : S | φ x.val ≤ a}) ∧\n        (∀ (γ : ℂ → E) (hγ : AnalyticAt ℂ γ 0) (x : S) (hx : γ 0 = x.val)\n          (hS : ∀ᶠ z in 𝓝 (0 : ℂ), γ z ∈ S),\n            q ⟨(x, deriv γ 0), γ, hγ, hx, hS, rfl⟩ ≤ diskLevi φ γ)",
+  "solution": {
+    "problem_id": "mo-458398",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214293",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:01.680394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:55Z"
+}

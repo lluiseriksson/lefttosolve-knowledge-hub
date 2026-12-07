@@ -1,0 +1,37 @@
+{
+  "id": "mo-248103",
+  "title": "spin networks and topological states",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/248103",
+  "module": "OMAStatements.S_mo_248103",
+  "file": "statements/mo-248103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an unoriented bipartite quad-graph $\\Gamma$ embedded in a a closed surface $\\Sigma$ and a state space $\\mathcal{H} = \\bigotimes_{\\text{edges}} \\, \\Bbb{C}_e^2$ consisting of spins \nsituated on the edges $e$ of $\\Gamma$. Equip $\\mathcal{H}$ with a family local operators\n$A_v = \\bigotimes_{\\text{edges}} a_e$ and $B_p = \\bigotimes_{\\text{edges}} b_e$ \nrespectively attached to vertices $v$ and plaquettes $p$ (i.e. faces) of the graph defined in the following manner:\nEach tensor factor $a_e$ (respectively $b_e$) act trivially unless $v \\in \\partial e$ (respectively $e \\in \\partial p$) in which case\nit acts by Pauli-matrices $a_e = \\sigma_x$ (respectively $b_e = \\sigma_z$). Define a hamiltonian $H$ by summing\nthese local operators, specifically\n\n\\begin{equation} H \\ = \\ \\sum_{v} \\, A_v \\, + \\, \\sum_{p} \\, B_p \\end{equation}\n\nEach orientation of $\\omega$ of $\\Gamma$ can be encoded as spin-configuration $\\vec{u}_\\omega = \\bigotimes_{\\text{edges}} \\vec{u}_e$ in\n$\\mathcal{H}$ where $\\vec{u}_e$ is the standard basis vector $\\vec{e}_1$ or $\\vec{e}_2$\ndepending on whether $\\omega$ agrees or disagrees with the canonical bipartite orientation (i.e. black points to white).\nTo each …",
+  "lean": "theorem main :\n    ∀ {E V F : Type} [Fintype E] [Fintype V] [Fintype F]\n      (d : E → ℕ) (star : V → Finset E) (face : F → Finset E),\n      Fintype.card E = 2 * Fintype.card F →\n      (∀ (ψ : State d) g, EdgeSymmetric ψ → EdgeSymmetric (diagonal g ψ)) ∧\n      (∀ (ψ : State d) s, EdgeSymmetric ψ → EdgeSymmetric (exchange s ψ)) ∧\n      (∀ (ψ : State d) g s, diagonal g (exchange s ψ) = exchange s (diagonal g ψ)) ∧\n      (∀ (ψ : State d) g,\n        diagonal g (hamiltonian star face ψ) = hamiltonian star face (diagonal g ψ)) ∧\n      (∀ (s : Finset E) (i j : Slot d), i.1 ≠ j.1 → i.1 ∈ s → j.1 ∈ s →\n        ∃ (ψ : State d) (c : Configuration d),\n          EdgeSymmetric ψ ∧ ψ c = 0 ∧ exchange s ψ c ≠ 0) ∧\n      (∃ ψ : State d, ψ ≠ 0 ∧ FullySymmetric ψ) ∧\n      (∀ (ψ : State d), FullySymmetric ψ →\n        (∀ v, exchange (star v) ψ = ψ) ∧ (∀ p, -exchange (face p) ψ = -ψ) ∧\n        hamiltonian star face ψ =\n          ((Fintype.card V : ℂ) - Fintype.card E + Fintype.card F) • ψ)",
+  "solution": {
+    "problem_id": "mo-248103",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214302",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:58:56.901877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:34Z"
+}

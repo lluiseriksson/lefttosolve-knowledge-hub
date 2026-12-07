@@ -1,0 +1,36 @@
+{
+  "id": "mo-428304",
+  "title": "Evaluation of a summation involving Hermite polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/428304",
+  "module": "OMAStatements.S_mo_428304",
+  "file": "statements/mo-428304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I started with the the following four-variable function, $f(s,x,y,u)$, expressed as a summation involving the product of Hermite polynomials.\n\n$f(s,x,y,u)=\\sum_{n=0}^{\\infty}\\frac{H_{n}(x)H_{n}(y)}{(n-s)!}\\big(\\frac{u}{2}\\big)^n \\tag{1}$\n\nI rewrote $(1)$ as follows.\n\n$=u^s\\frac{\\partial^s }{\\partial u^s}\\sum_{n=0}^{\\infty}\\frac{H_{n}(x)H_{n}(y)}{n!}\\big(\\frac{u}{2}\\big)^n \\tag{2}$\n\nUsing the closed-form expression for the sum: $\\sum_{n=0}^{\\infty}\\frac{H_{n}(x)H_{n}(y)}{n!}\\big(\\frac{u}{2}\\big)^n$ given by the Mehler's formula, I wrote $(2)$ as follows.\n\n$=u^s \\frac{\\partial^s }{\\partial u^s}\\exp{\\big(-\\frac{1}{2}\\log{(1-u^2)}+\\frac{2uxy}{1+u}-\\frac{u^2(x-y)^2}{1-u^2}\\big)} \\tag{3}$\n\nNow, using the Faà di Bruno's formula, I expressed the $s^{th}$ partial derivative with respect to $u$ in $(3)$ in terms of a summation involving incomplete Bell polynomials, $B_{s,k}$, as follows.\n\n$=u^s e^{g(x,y,u)}\\sum_{k=1}^{s}B_{s,k}\\big(\\frac{\\partial}{\\partial u}g(x,y,u),\\frac{\\partial^2}{\\partial u^2}g(x,y,u),\\dots,\\frac{\\partial^{s-k+1}}{\\partial u^{s-k+1}}g(x,y,u)\\big) \\tag{4}$\n\nwhere, $g(x,y,u)=-\\frac{1}{2}\\log{(1-u^2)}+\\frac{2uxy}{1+u}-\\frac{u^2(x-y)^2}{1-u^2}$.\n\nI'm wondering how to …",
+  "lean": "theorem main :\n    ∀ (x y u : ℝ) (s : ℕ), |u| < 1 →\n      let value := u ^ s * kernel x y u * ratio x y u s\n      iteratedDeriv s (kernel x y) u = kernel x y u * ratio x y u s ∧\n      (MehlerAt x y → HasSum\n        (fun n : ℕ => hermiteValue (n + s) x * hermiteValue (n + s) y /\n          (n.factorial : ℝ) * (u / 2) ^ (n + s))\n        value)",
+  "solution": {
+    "problem_id": "mo-428304",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214217",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:08.964211+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:22Z"
+}

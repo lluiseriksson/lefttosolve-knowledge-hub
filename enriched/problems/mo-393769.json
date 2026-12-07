@@ -1,0 +1,36 @@
+{
+  "id": "mo-393769",
+  "title": "Singularities of hypersurfaces in projective bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393769",
+  "module": "OMAStatements.S_mo_393769",
+  "file": "statements/mo-393769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am doing some calculation on a toy example from the question here.\n\nLet $\\mathbb P(E) \\rightarrow \\mathbb P^1$ be the projectization of the vector bundle $E = \\mathcal O \\oplus \\mathcal O \\oplus \\mathcal O(-1) \\oplus \\mathcal O(1)$ over $\\mathbb P^1$.\n\nFrom direct calculation on the complete linear system $|\\mathcal O_{\\mathbb P(E) }(4)|$, I found\n\n• The base locus ${\\rm Bl} |\\mathcal O_{\\mathbb P(E) }(4)|$ is the curve $C_0$, where $C_0$ is the image of the composition of $O(-1) \\hookrightarrow E \\rightarrow P(E)$.\n\n• For a generic divisor $X$ in $|\\mathcal O_{\\mathbb P(E) }(4)|$ and generic fiber $F$ of $\\mathbb P(E) \\rightarrow \\mathbb P^1$,\n$X \\cap F$ is a surface (in fact, $K3$) with a Du Val singularity at $F \\cap C_0$.\n\nAre there some general viewpoints, from which one can predict these phenomenons (the base locus and the type of singularity) without doing actual calculation?\nI would like to study $|\\mathcal O_{\\mathbb P(E) }(r)|$ about general $E$ (with $\\deg(E)=0$) of higher rank $r$ in more systematic way.",
+  "lean": "theorem main :\n    (∀ (d : ι → ℤ) (m : ℕ) (x : K) (c : FiberExponent ι m → K),\n      c ∈ chartCoefficients d m x ↔ ∀ a, weight d a.val < 0 → c a = 0) ∧\n    (∀ (d : ι → ℤ) (m : ℕ) (x : K),\n      Ideal.span (chartSectionGenerators d m x) =\n        Ideal.span (weightGenerators d m : Set (MvPolynomial ι K))) ∧\n    (∀ (d : ι → ℤ) (m : ℕ) (p q : K), p ≠ 0 ∨ q ≠ 0 →\n      Ideal.span (fiberSectionGenerators d m p q) =\n        Ideal.span (weightGenerators d m : Set (MvPolynomial ι K))) ∧\n    (∀ (d : ι → ℤ) (m : ℕ), 0 < m → ∀ (p q : K), p ≠ 0 ∨ q ≠ 0 → ∀ z : ι → K,\n      inBaseLocus d m p q z ↔ ∀ i, 0 ≤ d i → z i = 0) ∧\n    (∀ (p q : K), p ≠ 0 ∨ q ≠ 0 → ∀ z : Fin 4 → K,\n      inBaseLocus exampleDegree 4 p q z ↔ z 0 = 0 ∧ z 1 = 0 ∧ z 3 = 0)",
+  "solution": {
+    "problem_id": "mo-393769",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214290",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:01.522577+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:31Z"
+}

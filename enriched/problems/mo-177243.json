@@ -1,0 +1,36 @@
+{
+  "id": "mo-177243",
+  "title": "Gelfand Kirillov dimension of induced modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/177243",
+  "module": "OMAStatements.S_mo_177243",
+  "file": "statements/mo-177243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How does the Gelfand-Kirillov dimension of induced modules behave?\nIn patricular, if $S$ is an Ore extension of $R$, how is the GK-dimension of an $R$-module say $N$ related to the GK dimension of $N \\otimes_R S$ ?",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k],\n    (Function.Injective (baseIncl k) ∧ Function.Injective (twist k) ∧\n      (∀ r : BaseRing k, oreVariable k * baseIncl k r = baseIncl k (twist k r) * oreVariable k) ∧\n      Function.Bijective (fun p : BaseMonoid × ℕ => baseMonomial p.1 * (letter 2)^p.2)) ∧\n    (∀ n, baseGrowth k true n = n + 1 ∧ baseGrowth k false n = n + 1) ∧\n    (∀ n, inducedGrowth k true n ≤ (n + 1)^2) ∧\n    (∀ n, (n + 1)^2 ≤ inducedGrowth k true (2*n)) ∧\n    (∀ n, 2^n ≤ inducedGrowth k false (2*n))",
+  "solution": {
+    "problem_id": "mo-177243",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214300",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:01.704297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:29Z"
+}

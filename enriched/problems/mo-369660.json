@@ -1,0 +1,37 @@
+{
+  "id": "mo-369660",
+  "title": "Uniform closure of a neighbourhood complex in the tritetragonal tiling",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369660",
+  "module": "OMAStatements.S_mo_369660",
+  "file": "statements/mo-369660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a neighbourhood complex of eight vertices (red) with vertex configuration $(3.4)^3$ which gives rise to the tritetragonal tiling of the hyperbolic plane:\n\nNot knowing if this complex can be uniformly closed – by adding edges such that all vertices in the resulting graph have vertex configuration $(3.4)^3$ – one might start trying to do so. Start \"complementing\" the first three vertices (from the top right one down). First create the missing faces virtually:\n\nYou end up with a sequence of connected virtual vertices which now have to be identified with a free sequence on the border of the complex. (\"Free\" means that each vertex in the sequence on the border must have degree $d \\leq 6-k$ where $k$ is the number of new edges attached to the virtual vertex (black) – except for the dummy vertices (pale green).)\n\nYou can continue this process – complementing one vertex with $d < 6$ after the other and identifying the sequence of new virtual vertices with a free sequence – but most probably you will get stuck and not find a free sequence before you are done.\n\nWhat does this mean?\n\n• Will this procedure never be successful for this specific neighbourhood complex?\n\n• If it can be …",
+  "lean": "theorem main :\n    (∀ v : Boundary, ∃ wedge : List Tile,\n      oldWedge v = some wedge ∧\n      (∃ triangleFirst : Bool, (vertexWord triangleFirst).take wedge.length = wedge) ∧\n      ∀ triangleFirst forward : Bool, ∀ start : Boundary,\n        (vertexWord triangleFirst).take wedge.length = wedge →\n        ¬ FitsClosedLinks (singleArc wedge triangleFirst) forward start) ∧\n    (∃ arc : List Tile, picturedArc = some arc ∧\n      ∀ forward : Bool, ∀ start : Boundary, ¬ FitsClosedLinks arc forward start)",
+  "solution": {
+    "problem_id": "mo-369660",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214291",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:02.059014+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:27Z"
+}

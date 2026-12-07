@@ -1,0 +1,37 @@
+{
+  "id": "mo-337304",
+  "title": "Representation theoretic characterisation of symmetric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/337304",
+  "module": "OMAStatements.S_mo_337304",
+  "file": "statements/mo-337304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a simple compact Lie group and $H$ a closed subgroup. \nLet $\\mathfrak{h}\\subset \\mathfrak{g}$ denote the corresponding Lie algebras. Let $\\mathfrak{m}$ be an orthogonal complement to $\\mathfrak{h}$ with respect to the killing form. Then we have a representation of $H$ on $\\mathfrak{m}$, called the isotropy representation. \n\nNow we have the following nice result (see Theorem 2.12.(c) of this article): \n\nIf $G/H$ is a (Riemannian) symmetric space, then the isotropy representation is irreducible of highest weight $\\lambda$ satisfying\n\n(*) $(\\lambda, \\lambda)=2(\\lambda, \\alpha)$ for all simple roots $\\alpha$ such that $(\\lambda,\\alpha)\\neq 0$. \n\nConversely, let $V_\\lambda$ be an irreducible highest weight representation of $H$ where $\\lambda$ satisfies the condition (*). Then there exists a group $G$ containing $H$ such that $\\mathfrak{g}=\\mathfrak{h}\\oplus V_\\lambda$ and $G/H$ is a symmetric space, unless $V_\\lambda$ is the 7-dimensional representation of $G_2$. \n\nWe can summarise the above result as follows: a highest weight representation $V_\\lambda$ defines a symmetric space iff $\\lambda$ satisfies condition $(*)$ and it is not the 7d representation of $G_2$. …",
+  "lean": "theorem main : ∀ {I R V : Type} [Fintype I] [Fintype R] [AddCommGroup V] [Module ℂ V]\n    [DecidableEq R] (simple : Finset R) (weight : I → ℂ) (root : R → I → ℂ)\n    (H : I → V →ₗ[ℂ] V) (E F : R → V →ₗ[ℂ] V) (v : V) (hv : v ≠ 0)\n    (hCartan : ∀ i, H i v = weight i • v)\n    (hRaise : ∀ β, E β v = 0)\n    (hCartanLower : ∀ α ∈ simple, ∀ i, H i (F α v) = (weight i - root α i) • F α v)\n    (hRaiseLower : ∀ α ∈ simple, ∀ β,\n      E β (F α v) = if β = α then weightPair weight (root α) • v else 0),\n    (∀ α ∈ simple, weightPair weight (root α) ≠ 0 →\n      let w := alternatingTensor F v α\n      w ≠ 0 ∧\n        (∀ i, diagonalAction (H i) w = (2 * weight i - root α i) • w) ∧\n        (∀ β, diagonalAction (E β) w = 0) ∧\n        crossCasimir H E F w = (weightPair weight weight - 2 * weightPair weight (root α)) • w) ∧\n    ((∀ α ∈ simple, weightPair weight (root α) ≠ 0 →\n      weightPair weight weight = 2 * weightPair weight (root α)) ↔\n    (∀ α ∈ simple, weightPair weight (root α) ≠ 0 →\n      crossCasimir H E F (alternatingTensor F v α) = 0))",
+  "solution": {
+    "problem_id": "mo-337304",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214212",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:08.931254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:12:05Z"
+}

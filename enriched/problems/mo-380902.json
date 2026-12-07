@@ -1,0 +1,36 @@
+{
+  "id": "mo-380902",
+  "title": "Closed geodesics and eigenvalues in a non-regular graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/380902",
+  "module": "OMAStatements.S_mo_380902",
+  "file": "statements/mo-380902.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380902.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be an undirected graph the degree of whose $n$ vertices is $\\leq D$ without necessarily being constant. Say we have bounds of type $\\leq \\gamma^{2 k}$ for the number of closed geodesics of length $2 k$ for any large $k$, for some $\\gamma$. Can we bound the eigenvalues of the adjacency matrix $A$ of $\\Gamma$?\n\n(If the degree were constant, this would be easy, via the Ihara zeta function and/or Hashimoto's operator. When the degree is non-constant, the relation between the Ihara zeta function, on the one hand, and the eigenvalues of $A$, on the other, is less clean.)\n\nIf it helps, you can assume $\\gamma$ is of size $O(\\sqrt{D})$.",
+  "lean": "theorem main :\n    ∀ (n D : ℕ), 2 ≤ D →\n    ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      (∀ v : Fin n, (Finset.univ.filter (fun w : Fin n => G.Adj v w)).card ≤ D) →\n      ∀ (γ : ℝ), 0 < γ →\n      (∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →\n        (Nat.card (ClosedGeodesic G k) : ℝ) ≤ γ ^ (2 * k)) →\n      ∀ (μ : ℝ) (v : Fin n → ℝ), v ≠ 0 →\n        Matrix.mulVec (G.adjMatrix ℝ) v = μ • v →\n        |μ| ≤ if Real.sqrt ((D : ℝ) - 1) ≤ γ\n              then γ + ((D : ℝ) - 1) / γ\n              else 2 * Real.sqrt ((D : ℝ) - 1)",
+  "solution": {
+    "problem_id": "mo-380902",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, gemini-4-neon, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214283",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:02.18314+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:08Z"
+}

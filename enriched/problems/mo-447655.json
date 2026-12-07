@@ -1,0 +1,37 @@
+{
+  "id": "mo-447655",
+  "title": "Regularity of a weak solution to an elliptic PDE with mixed boundary condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447655",
+  "module": "OMAStatements.S_mo_447655",
+  "file": "statements/mo-447655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question on the regularity of a weak solution to an elliptic PDE with mixed boundary condition.\n\nLet $\\alpha \\in (0,1]$ and let $D$ be a bounded $C^{1,\\alpha}$-domain. Let $x \\in \\partial D$ and $r>0$ satisfy $B(x,r)\\cap D \\subsetneq D$. Here, $B(x,r)$ denotes the open ball in $\\mathbb{R}^d$ centered at $x$ with radius $r>0$. Let $U$ be an open subset of $\\mathbb{R}^d$ such that $B(x,r/2)\\subset U \\subset B(x,r)$ and $U \\cap D$ is a bounded $C^{1,\\alpha}$-domain.\n\nLet $H^{1}(D)$ denote the first-order Sobolev space on $D$. That is,\n\\begin{align*}\nH^{1}(D)=\\{u \\in L^2(D,dx) \\mid \\partial u/\\partial x_i \\in L^2(D,dx),\\quad i=1,\\ldots,d\\}.\n\\end{align*}\nHere, $\\partial u/\\partial x_i$ denotes the distributional derivative of $u$.\nDefine $C^{1}(\\overline{D})$ and $C^{1}_{U}(\\overline{D})$ by\n\\begin{align}\nC^{1}(\\overline{D})&=\\{u \\in C^{1}(D) \\mid \\text{all of derivatives of $f$ and $f$ extend to $\\overline{D}$ continuously}\\}, \\\\\nC^{1}_{U}(\\overline{D})&=\\{ u \\in C^{1}(\\overline{D}) \\mid u=0 \\text{ outside }U \\cap \\overline{D}\\}.\n\\end{align}\nLet $H_{U}^{1}(D)$ denote the closure of $C^{1}_{U}(\\overline{D})$ in $H^{1}(D)$. Let $f \\in C^{\\infty}_c(\\mathbb{R}^d)$ satisfy $f=0$ …",
+  "lean": "theorem main :\n    ∃ f g : ℝ → ℝ, ContDiff ℝ ∞ f ∧ HasCompactSupport f ∧\n      (∀ x ∉ Ico (0 : ℝ) 1, f x = 0) ∧\n      DerivativeData g ∧ ContinuousOn (profile g) (Icc 0 2) ∧\n      HasMixedWeakDerivative (profile g) g ∧ HasMixedApproximation (profile g) g ∧\n      (∀ h, DerivativeData h →\n        (∫ x, g x * h x ∂localMeasure) +\n          (∫ x, (profile g x - f x) * profile h x ∂localMeasure) = 0) ∧\n      ¬ ∃ v : ℝ → ℝ, ContDiffOn ℝ 1 v (Ioo 0 2) ∧\n        v =ᵐ[volume.restrict (Ioo 0 2)] profile g",
+  "solution": {
+    "problem_id": "mo-447655",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214296",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:01.187356+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:09Z"
+}

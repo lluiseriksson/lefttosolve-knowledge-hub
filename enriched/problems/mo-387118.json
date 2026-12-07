@@ -1,0 +1,37 @@
+{
+  "id": "mo-387118",
+  "title": "Local variation of normals on Riemannian submanifolds of $\\mathbb R^D$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387118",
+  "module": "OMAStatements.S_mo_387118",
+  "file": "statements/mo-387118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M^d\\subseteq\\mathbb R^D$ be a compact manifold, $p\\in M$ and $\\nu\\in N_p(M)$. Suppose that all the principal curvatures in direction $\\nu$ are in $[a,b]$ for some $0<a<b<\\infty$. Suppose $\\delta>0$ is small enough and $e\\in \\mathbb R^D$ a uniformly random unit vector. Suppose that $p_e\\in M$ is the point closest to $p$ such that $\\nu+\\delta e\\in N_{p_e}(M)$; can we find an upper bound on $E\\big[\\|{p_e}-p\\|\\big]$, where $E$ denotes expectation?",
+  "lean": "theorem main : ∀ (E H : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ E]\n    [FiniteDimensional ℝ H] [MeasurableSpace H] [BorelSpace H]\n    (C : LocalGraph E H) (ν : H) (a b : ℝ),\n    IsCompact C.manifold → IsNormalAt C.manifold (C.chart 0) ν → 0 < a → a < b →\n    (∀ u : E, a * ‖u‖ ^ 2 ≤ secondFundamentalForm C.chart ν u u ∧\n      secondFundamentalForm C.chart ν u u ≤ b * ‖u‖ ^ 2) →\n    ∃ δ₀ > 0, ∀ δ, 0 < δ → δ < δ₀ →\n      ∀ (μ : Measure H) [IsProbabilityMeasure μ] (closest : H → H),\n      (∀ᵐ e ∂μ, ‖e‖ = 1 ∧\n        IsClosest C.manifold (C.chart 0) (ν + δ • e) (closest e)) →\n      (∫⁻ e, ENNReal.ofReal (dist (closest e) (C.chart 0)) ∂μ) ≤\n        ENNReal.ofReal (2 * δ / a)",
+  "solution": {
+    "problem_id": "mo-387118",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214298",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:59:01.998073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:19Z"
+}

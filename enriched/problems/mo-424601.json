@@ -1,0 +1,36 @@
+{
+  "id": "mo-424601",
+  "title": "Bijection between forests and skew SYT + Cyclic sieving",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/424601",
+  "module": "OMAStatements.S_mo_424601",
+  "file": "statements/mo-424601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the two-row skew shape $\\lambda_n = (2n+1,n)/(1)$.\nThe number of standard Young tableaux of this shape is\n$\\binom{3n}{n}-\\binom{3n}{n-2}$ (since one can easily biject this to the set of non-skew shape $(2n+1,n)$, see A026004 in the OEIS.\n\nLet us now consider the $q$-analog $Y_n(q):= \\sum_{T \\in SYT(\\lambda_n)} q^{maj(T)}$.\nBy a result in this paper, we know that there is some cyclic group $C_n$ of order $n$ acting on $SYT(\\lambda_n)$ such that $(SYT(\\lambda_n),C_n,Y_n(q))$ satisfies the cyclic sieving phenomenon.\n\nNow for the interesting observation: $Y_n(1)$ counts the number of non-crossing forests with exactly two trees, on $n+2$ vertices. This set also satisfies a cyclic sieving phenomenon under rotation, see this paper by S. Kluge. Note that this is a cyclic group action of order $n+2$.\n\nBy computer experiments, it seems that the $q$-analog $Y_n(q)$ evaluates to the\nsame values at $n+2$th roots of unity the $q$-analog on non-crossing forests considered by Kluge:\n$$\nNCF_{n+2,2}(q) = \\frac{[n+2]}{[2n+2]} \\binom{3n+1}{n}_q.\n$$\n\nConjecture: if $\\xi$ is either an $n$th root of unity OR an $(n+2)$th root of unity,\nthen $Y_n(\\xi) = NCF_{n+2,2}(\\xi)$. I think this should be …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      ∃ forest : Polynomial ℂ,\n        qInteger (2 * n + 2) * forest = qInteger (n + 2) * qChoose (3 * n + 1) n ∧\n        ∀ z : ℂ, (z ^ n = 1 ∨ z ^ (n + 2) = 1) →\n          (tableauPolynomial n).eval z = forest.eval z",
+  "solution": {
+    "problem_id": "mo-424601",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214223",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:07.802274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:12:11Z"
+}

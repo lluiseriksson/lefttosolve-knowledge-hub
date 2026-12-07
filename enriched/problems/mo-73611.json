@@ -1,0 +1,36 @@
+{
+  "id": "mo-73611",
+  "title": "Surveys of relational algebra and calculus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/73611",
+  "module": "OMAStatements.S_mo_73611",
+  "file": "statements/mo-73611.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73611.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can anyone point me to short survey articles of mathmatical expositions of Codd's relational algebra and calculus (from database theory)?\n\nI suspect there's some straightforward categorical interpretation of these. (NB I'm aware of David Spivak's[1] intriguing application of category theory to databases, but I'm after an application to the specific models of relational algebra and calculus themselves).\n\n[1] http://math.mit.edu/~dspivak/",
+  "lean": "theorem main : (∀ (X Y : Type u) (f : X → Y), GaloisConnection (Set.image f) (Set.preimage f)) ∧\n    ∀ (D : Type u) (R : ℕ → Type v) (I : ∀ k, R k → Set (Row D k)) (n) (p : Formula R n) (x : Row D n), holds I p x ↔ x ∈ evalAlg I (compile p)",
+  "solution": {
+    "problem_id": "mo-73611",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-73611.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:54:26.568303+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:45Z"
+}

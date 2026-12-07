@@ -1,0 +1,37 @@
+{
+  "id": "mo-246789",
+  "title": "Need a graph theory problem with nontrivial faster approximation algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/246789",
+  "module": "OMAStatements.S_mo_246789",
+  "file": "statements/mo-246789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-246789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A friend of mine who has done some work in approximation algorithm asked me the following question:\n\nCan you find a (graph theory) problem with a faster approximation (deterministic) algorithm? \n\nFor example, is there a linear-time constant-factor approximation algorithm for minimum spanning tree? Or is there is asymptotically faster algorithm for maximum flow? \n\nAdded later. Let me clarify a little bit. Approximation algorithm often refers to NP-hard problem. However, the definition still makes sense for any optimization problems, including those in P.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → (∀ (w : W n), Valid w → ∀ s, row w s ≤ diam w ∧ diam w ≤ 2 * row w s) ∧ (Valid (@unitW n) ∧ ∀ Q, mainCostCert Q → ∀ a b : Fin n, a ≠ b → (a,b) ∈ Q ∨ (b,a) ∈ Q)",
+  "solution": {
+    "problem_id": "mo-246789",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-246789.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T04:52:50.920201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:17Z"
+}

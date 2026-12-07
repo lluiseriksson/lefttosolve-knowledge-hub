@@ -1,0 +1,37 @@
+{
+  "id": "mo-308084",
+  "title": "Continuous Local Martingales under time change under what conditions are they still local martingales?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/308084",
+  "module": "OMAStatements.S_mo_308084",
+  "file": "statements/mo-308084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by reading a section in Continuous Martingales and Brownian Motion by Daniel Revuz, Marc Yor. \n\nIn Chapter V there is a section on time-change:\n\nDefinition:\nA time change $C$ is a family $(C_{t})_{t\\geq 0}$ of stopping times such that the maps $t\\rightarrow C_{t}$ are a.s increasing and right-continuous. If $(X_{t})_{t\\geq 0}$ is a $(\\mathcal{F}_{t})_{t\\geq 0}$-adapted process then we denote $(\\hat{X}_{t})_{t\\geq 0}$ as \n \\begin{align*}\n \\hat{X}_{t}:=X_{C_{t}} \\quad \\text{for}\\quad t\\geq 0\n \\end{align*}\n which is $(\\hat{\\mathcal{F}}_{t})_{t\\geq 0}$-adapted where $\\hat{\\mathcal{F}}_{t}=\\mathcal{F}_{C_{t}}$.\n\nThe following proposition is what really interests me:\n\nProposition:\n Let the time change $C$ be a.s finite and $X$ be a continuous $(\\mathcal{F}_{t})_{t\\geq 0}$ local martingale. If $X$ is $C$-continuous, then $\\hat{X}$ is a continuous $(\\hat{\\mathcal{F}}_{t})_{t\\geq 0}$ local martingale and $\\langle \\hat{X},\\hat{X} \\rangle =\\widehat{\\langle X,X\\rangle}$ (this is predictable quadratic variation).\n\nMy question is if we replace the condition of $C$-continuity then under what conditions do we have such that $\\hat{X}$ is a local martingale that is not …",
+  "lean": "theorem main : ∀ (P : Measure Ω) [IsFiniteMeasure P] (F : Filtration ℝ≥0 m),\n    (F.IsRightContinuous →\n      ∀ (X : ℝ≥0 → Ω → ℝ), StronglyAdapted F X →\n        (∀ ω, Continuous (fun t => X t ω)) →\n      ∀ (C : ℝ≥0 → Ω → ℝ≥0) (hC : ∀ t, IsStoppingTime F (liftTime (C t)))\n        (hmono : ∀ ω, Monotone (fun t => C t ω)),\n      RightContinuousClock C →\n      ∀ (S R : ℕ → Ω → WithTop ℝ≥0),\n        IsLocalizingSequence F S P →\n        (∀ n, Martingale (stoppedProcess X (S n)) F P) →\n        IsLocalizingSequence (clockFiltration F C hC hmono) R P →\n        (∀ n t, ∃ b, ∀ ω, C (cut (R n) t ω) ω ≤ b) →\n        (∀ n t, ∀ᵐ ω ∂P, ⊥ < R n ω →\n          liftTime (fun x => C (cut (R n) t x) x) ω ≤ S n ω) →\n        Locally (fun Y => Martingale Y (clockFiltration F C hC hmono) P)\n          (clockFiltration F C hC hmono) (fun t ω => X (C t ω) ω) P) ∧\n    (∀ (X : ℝ≥0 → Ω → ℝ), Martingale X F P →\n      (∀ ω, Continuous (fun t => X t ω)) →\n      ∀ (C : ℝ≥0 → Ω → ℝ≥0) (hC : ∀ t, IsStoppingTime F (liftTime (C t)))\n        (hmono : ∀ ω, Monotone (fun t => C t ω)),\n      (∀ t, ∃ b, ∀ ω, C t ω ≤ b) →\n      Martingale (fun t ω => X (C t ω) ω) (clockFiltration F C hC hmono) P) ∧\n    (∀ (X : ℝ≥0 → Ω → ℝ), StronglyAdapted F X →\n      (∀ ω, Continuous (fun t => X t ω)) →\n      ∀ (G : Ω → ℝ), Integrable G P → (∀ u, X u =ᵐ[P] P[G | F u]) →\n      ∀ (C : ℝ≥0 → Ω → ℝ≥0) (hC : ∀ t, IsStoppingTime F (liftTime (C t)))\n        (hmono : ∀ ω, Monotone (fun t => C t ω)),\n      Martingale (fun t ω => X (C t ω) ω) (clockFiltration F C hC hmono) P) ∧\n    (∀ (X : ℝ≥0 → Ω → ℝ), Martingale X F P →\n      (∀ ω, Continuous (fun t => X t ω)) → ∀ b : ℝ≥0,\n      ∃ (C : ℝ≥0 → Ω → ℝ≥0) (hC : ∀ t, IsStoppingTime F (liftTime (C t)))\n        (hmono : ∀ ω, Monotone (fun t => C t ω)),\n        (∀ t ω, C t ω = if t < 1 then 0 else b) ∧\n        RightContinuousClock C ∧\n        Martingale (fun t ω => X (C t ω) ω) (clockFiltration F C hC hmono) P ∧\n        ∀ ω, (¬ ContinuousAt (fun t => X (C t ω) ω) 1) ↔ X b ω ≠ X 0 ω)",
+  "solution": {
+    "problem_id": "mo-308084",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214211",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:55:06.485256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:11:23Z"
+}
