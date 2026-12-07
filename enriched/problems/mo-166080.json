@@ -1,0 +1,37 @@
+{
+  "id": "mo-166080",
+  "title": "Is $\\text{Bow}(X,T)$ a Banach Space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/166080",
+  "module": "OMAStatements.S_mo_166080",
+  "file": "statements/mo-166080.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-166080.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=\\{0,1\\}^{\\mathbb{N}}$ be the sequence space and $T:X\\to X$ the left shift mapping. Define the vector space $\\text{Bow}(X,T)$ as \n$$\n\\text{Bow}(X,T)=\\{f\\in C^{0}(X);~\\sup_{n\\in \\mathbb{N}}\\sup_{d_n(x,y)\\leq 1/2} |S_nf(x)-S_nf(y)|<\\infty\\},\n$$\nwhere \n\n• $S_nf=\\sum_{j=0}^{n-1}f\\circ T^j$;\n\n• $d_n(x,y)=\\max\\{d(T^jx,T^jy),~j=0,\\ldots,n-1 \\} $;\n\n• $d(x,y)=2^{-N}$, where $N=\\inf\\{i\\in \\mathbb{N}\\;; x_i\\neq y_i\\}$.\n\nConsider in the $\\text{Bow}(X,T)$ space the norm \n$$\n|f|_{\\text{Bow}}\n=\n2\\,\\|f\\|_{\\infty}\n+\\sup_{n\\geq 1}\\ \n\\max_{d_n(x,y)\\leq 1/2}|\\,S_nf(x)-S_nf(y)\\,|.\n$$\n\n Question: Is $(\\text{Bow}(X,T),|\\cdot|_{\\text{Bow}} )$ a Banach Space?",
+  "lean": "theorem main :\n    ((0 : X → ℝ) ∈ Bow ∧ (∀ f ∈ Bow, ∀ g ∈ Bow, f + g ∈ Bow) ∧\n      (∀ c : ℝ, ∀ f ∈ Bow, c • f ∈ Bow)) ∧\n    ((∀ f ∈ Bow, bowNorm f < ⊤) ∧\n      (∀ f g : X → ℝ, bowNorm (f + g) ≤ bowNorm f + bowNorm g) ∧\n      (∀ (c : ℝ) (f : X → ℝ), bowNorm (c • f) = ‖c‖ₑ * bowNorm f) ∧\n      (∀ f : X → ℝ, bowNorm f = 0 → f = 0)) ∧\n    (∀ u : ℕ → X → ℝ, (∀ k, u k ∈ Bow) →\n      (∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k ≥ K, ∀ m ≥ K,\n        bowNorm (u k - u m) < ENNReal.ofReal ε) →\n      ∃ f ∈ Bow, ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k ≥ K,\n        bowNorm (u k - f) < ENNReal.ofReal ε)",
+  "solution": {
+    "problem_id": "mo-166080",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199433",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T20:30:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:34:55Z"
+}

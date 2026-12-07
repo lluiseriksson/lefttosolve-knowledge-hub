@@ -1,0 +1,36 @@
+{
+  "id": "mo-473545",
+  "title": "Possible obstructions to global Wick-rotation in distinguishing spacetimes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/473545",
+  "module": "OMAStatements.S_mo_473545",
+  "file": "statements/mo-473545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take the time-orientable $3+1$ dimensional spacetime $(M,g)$ that is locally Wick-rotatable at any arbitrary point $p \\in M$ to a Riemannian manifold $(N,h)$.\n\nLocal Wick-rotatability of $(M,g)$ implies that its Riemann curvature tensor and Weyl tensor are both locally purely electric, which means the magnetic part of the Riemann curvature tensor acts as an obstruction to local Wick-rotation.\n\nSince the manifold is time-oriented, one can take a globally defined time-like vector field $u$ over the manifold.\n\nIn $3+1$ dimensions one can equivalently define Pure Electricity by introduction of the tensor:\n$$H_{ab} = \\frac{1}{2} \\epsilon_{acef} {C^{ef}}_{bd} u^c u^d$$\n\nas vanishing of the magnetic part of the Weyl tensor $C_{-}$ locally and so in our case everywhere locally (globally):\n\n$${(C_{-})^{ab}}_{cd} = 2 \\epsilon^{abef} u_{e} u_{[c} H_{d]f} + 2 \\epsilon_{cdef} u^e u^{[a} H^{b]f}=0 $$\n\nSuppose the causal structure introduced by the Lorentzian metric $g$ is that of a \"both past and future distinguishing\" spacetime.\n\nWhat is the nature of a possible obstruction to the global Wick-rotation of the manifold $(M,g)$ to $(N,h)$?\n\nCan one give a few examples of locally but not globally …",
+  "lean": "theorem main :\n  ∀ c : ℝ, 0 < c →\n    (∀ p : R4, complexDevelop c (complexify p) = complexify (develop c p)) ∧\n    (∀ z : C4, complexDevelop c (z + deckStep) = complexBoost c (complexDevelop c z)) ∧\n    (∀ z : C4, AnalyticAt ℂ (complexDevelop c) z ∧\n      Function.Bijective (fderiv ℂ (complexDevelop c) z)) ∧\n    (∀ p ∈ positiveWedge, futureCone (futureVector p)) ∧\n    (∀ s p, futureVector (boost s p) = boost s (futureVector p)) ∧\n    (∀ p : R4, Nonempty (CoordinateSlice (complexify (develop c p)))) ∧\n    (∀ P Q : Spacetime, (∀ R, pathChronological c P R ↔ pathChronological c Q R) → P = Q) ∧\n    (∀ P Q : Spacetime, (∀ R, pathChronological c R P ↔ pathChronological c R Q) → P = Q) ∧\n    ¬ AnalyticWickGluing c",
+  "solution": {
+    "problem_id": "mo-473545",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214533",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:42Z"
+}

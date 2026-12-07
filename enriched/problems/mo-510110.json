@@ -1,0 +1,36 @@
+{
+  "id": "mo-510110",
+  "title": "What is $\\pi_2$ of a tangle exterior?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510110",
+  "module": "OMAStatements.S_mo_510110",
+  "file": "statements/mo-510110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a tangle, which for me means a proper embedding of arcs and circles into $X = [0,1] \\times S^{2}$ (not $[0,1] \\times \\mathbb{R}^{2}$).\nLet $\\nu(T)$ be a regular neighborhood of $T$ and write $A = X \\setminus \\nu(T)$ for the tangle exterior.\n$\\pi_1(A)$ is the tangle group (just like for knots).\nWhat is $\\pi_2(X,A)$?\nIs it an extension of $\\pi_{1}(A)$ by $\\mathbb{Z} = \\pi_{2}(X)$?\n\nThe homotopy long exact sequence is\n$$\n\\pi_{3}(X,A)\n\\to\n\\pi_{2}(A)\n\\to\n\\pi_{2}(X)\n\\to\n\\pi_{2}(X,A)\n\\to\n\\pi_{1}(A)\n\\to\n\\pi_{1}(X)\n$$\nwhich simplifies to\n$$\n\\pi_{3}(X,A)\n\\to\n\\pi_{2}(A)\n\\to\n\\mathbb{Z}\n\\to\n\\pi_{2}(X,A)\n\\to\n\\pi_{1}(A)\n\\to\n0\n$$\nI expect that $\\pi_{2}(A)$ vanishes like for knot exteriors but I'm not sure if this is true.\nPresumably you can use the sphere theorem?\nIf $T$ is a trivial tangle on $n$ strands then $A$ is homotopy equivalent to $S^2$ minus $n$ points and $\\pi_2(A) = 0$.",
+  "lean": "theorem main :\n    IsOpen tube0 ∧ IsOpen tube1 ∧ Disjoint tube0 tube1 ∧\n    (∀ p ∈ tube0, (p.1 : ℝ) < 1/4) ∧ (∀ p ∈ tube1, 3/4 < (p.1 : ℝ)) ∧\n    (∃ (chart0 : I × Disk ≃ₜ tube0) (chart1 : I × Disk ≃ₜ tube1),\n      Topology.IsClosedEmbedding (fun u : I => (chart0 (u, diskZero)).val) ∧\n      Topology.IsClosedEmbedding (fun u : I => (chart1 (u, diskZero)).val) ∧\n      (∀ u d, (chart0 (u, d)).val.1 = 0 ↔ u = 0 ∨ u = 1) ∧\n      (∀ u d, (chart1 (u, d)).val.1 = 1 ↔ u = 0 ∨ u = 1)) ∧\n    (∀ b : Sphere, (half, b) ∈ (tube0 ∪ tube1)ᶜ) ∧\n    (∀ (b : Sphere) (hb : (half, b) ∈ (tube0 ∪ tube1)ᶜ),\n      (∀ c, canonical (tube0 ∪ tube1)ᶜ (half, b) hb c =\n        zeroClass (tube0 ∪ tube1)ᶜ (half, b) hb) ∧\n      (∀ fromInt : ℤ → HomotopyGroup.Pi 2 X (half, b),\n        ¬ Function.Injective\n          (canonical (tube0 ∪ tube1)ᶜ (half, b) hb ∘ fromInt)))",
+  "solution": {
+    "problem_id": "mo-510110",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214529",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:40Z"
+}

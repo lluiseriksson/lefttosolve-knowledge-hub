@@ -1,0 +1,36 @@
+{
+  "id": "mo-470707",
+  "title": "lifting a family of curves to a family of sections of a vector bundle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470707",
+  "module": "OMAStatements.S_mo_470707",
+  "file": "statements/mo-470707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question in obstruction theory. It should be basic but I can't find a reference.\n\nLet's stick to the $C^\\infty$ category, so all objects mentioned are smooth. Let $\\pi: E \\to M$ be a vector bundle over a manifold (everything paracompact, Hausdorff), and let $s(t): [0, 1] \\to E$ be a section of $E$ over a curve $\\gamma(t): [0, 1] \\to M$.\n\nLet $\\gamma(t, \\lambda): [0, 1]^2 \\to M$ be a family of curves such that $\\gamma(t, 0) = \\gamma(t)$.\n\nQuestion: is there a lifting of the family of curves $\\gamma(t, \\lambda)$ to a family of sections $s(t, \\lambda): [0, 1]^2 \\to E$ such that $s(t, 0) = s(t)$?\n\nMy gut feeling is that since the fibers of $\\pi$ are contractible and the total space of $E$ deformation retracts onto the image of the zero-section $s_0(M) \\cong M$, there should be no obstruction to lifting in the topological category, and then by the usual type of perturbation argument, in the smooth category. But I'd like a more precise argument.",
+  "lean": "theorem main :\n    ∀ {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)\n      [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]\n      [ParacompactSpace M] [T2Space M] [NormedAddCommGroup F] [NormedSpace ℝ F]\n      [FiniteDimensional ℝ F] (V : M → Type*) [∀ x, AddCommGroup (V x)]\n      [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]\n      [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]\n      [ContMDiffVectorBundle ∞ F V I] (γ : ContMDiffMap squareModel I Square M ∞)\n      (s : (t : unitInterval) → (γ *ᵖ V) (t, 0)),\n      ContMDiff (𝓡∂ 1) (squareModel.prod 𝓘(ℝ, F)) ∞\n        (fun t ↦ TotalSpace.mk' F (E := γ *ᵖ V) (t, 0) (s t)) →\n      ∃ S : (y : Square) → (γ *ᵖ V) y,\n        ContMDiff squareModel (squareModel.prod 𝓘(ℝ, F)) ∞\n          (fun y ↦ TotalSpace.mk' F (E := γ *ᵖ V) y (S y)) ∧\n        ∀ t, S (t, 0) = s t",
+  "solution": {
+    "problem_id": "mo-470707",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/27342#proofs/mo-470707.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:24:46.25503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:18Z"
+}

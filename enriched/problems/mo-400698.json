@@ -1,0 +1,36 @@
+{
+  "id": "mo-400698",
+  "title": "Eigenvalue perturbation under sparse perturbations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/400698",
+  "module": "OMAStatements.S_mo_400698",
+  "file": "statements/mo-400698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A \\in \\{0,1\\}^{n \\times n}$ be an irreducible matrix whose entries are in $\\{0,1\\}$, and let $\\lambda_1(A)$ be the eigenvalue with the largest magnitude. By Perron–Frobenius theorem, we know that $\\lambda_1(A) \\in \\mathbb{R}$.\n\nNow, define the matrix $B = \\{0,1\\}^{n \\times n}$ to be a matrix satisfying the following conditions:\n\n• $B$ has at most $t$ ones, where $t$ should be regarded as a small constant, e.g. 2.\n\n• If $B_{i,j} = 1$, then $A_{i,j} = 0$.\n\n• $A+B$ is irreducible.\n\nI am interested in estimating $\\lambda_1(A+B)$. The way I had in mind is the following (basically using some perturbation theory). First, define the function $f : [0,1] \\rightarrow \\mathbb{C}$ by $f(\\epsilon) = \\lambda_1(A + \\epsilon B)$.\nThen, it might be possible to write $f$ as a power series around $0$, and use this series up to some order as an estimation.\n\nAll of this is pretty standard, but it is usually used in order to estimate $f$ around $0$, whereas I am interested in estimating $f$ at $1$. The reason I thought this method might still work is that $B$ is very sparse, and so even when $\\epsilon = 1$, the perturbation is still \"small\" in some sense. Are there any known results of this …",
+  "lean": "theorem main : ∀ t : ℕ, ∃ (C : ℝ) (N : ℕ), 0 ≤ C ∧\n    ∀ (n : ℕ), N ≤ n → ∀ A B : Matrix (Fin n) (Fin n) ℝ,\n    binary A → binary B → A.IsIrreducible → (A + B).IsIrreducible →\n    (∀ i j, B i j = 1 → A i j = 0) →\n    Set.ncard {ij : Fin n × Fin n | B ij.1 ij.2 = 1} ≤ t →\n    |radius (A + B) - radius A| ≤ C * (t : ℝ) / n",
+  "solution": {
+    "problem_id": "mo-400698",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/211798",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:26:54.128255+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:34:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-381547",
+  "title": "Isometries of fiber bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/381547",
+  "module": "OMAStatements.S_mo_381547",
+  "file": "statements/mo-381547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F\\to S\\overset{\\pi}{\\to} B$ a Riemannian submersion with totally geodesic fibers.\n\nQuestion: How much information about the isometries of $S$ we have if we know the isometries of $F$ and $B$? For example:\n\n• Is there some natural condition under which the following short exact sequence hold? $$1\\to\\operatorname{Isom}(F)\\to\\operatorname{Isom}(S)\\to\\operatorname{Isom}(B)\\to 1$$\n\n• Even if we don't have such sequence, do we have part of it? For example I guess we always have a map $\\operatorname{Isom}(F)\\to\\operatorname{Isom}(S)$ just sending an isometry of $F$ to a map of $S$ that applies the same isometry to each fiber, but is this an isometry?\n\n• Can we define a map $\\operatorname{Isom}(S)\\to\\operatorname{Isom}(B)$? I guess that if the isometries of $S$ are fiber-preserving we might do so just composing with $\\pi$, but is this an isometry? Do we have conditions under which we know that the isometries of $S$ are fiber-preserving?",
+  "lean": "theorem main :\n    (∃ M : ℝ, ∀ f g : F, dist f g ≤ M) → Nonempty F →\n    ∃ split : ((F ≃ᵢ F) × (B ≃ᵢ B)) ≃* (Total F B ≃ᵢ Total F B),\n      ∀ p (x : Total F B), split p x = WithLp.toLp 2 (p.1 x.fst, p.2 x.snd)",
+  "solution": {
+    "problem_id": "mo-381547",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214532",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:46.268951+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:34Z"
+}

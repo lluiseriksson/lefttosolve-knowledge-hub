@@ -1,0 +1,37 @@
+{
+  "id": "mo-490803",
+  "title": "Normalizer of holonomy of symmetric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490803",
+  "module": "OMAStatements.S_mo_490803",
+  "file": "statements/mo-490803.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490803.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M, g) = G/K$ be a symmetric space, i.e.\n\n• $G$ is a connected Lie group,\n\n• $\\sigma \\colon G \\to G$ is an involution, with fixed locus $G^\\sigma$,\n\n• $\\mathfrak g = \\mathfrak k \\oplus \\mathfrak m$ is the decomposition of the Lie algebra of $G$ into the $\\pm 1$-eigenspaces of $\\sigma$,\n\n• $K \\subset G$ is a compact subgroup with Lie algebra $\\mathfrak k$ and such that $K \\subset G^\\sigma$, and\n\n• $g$ is a $G$-invariant Riemannian metric on $M$, corresponding to an $\\mathrm{Ad}(K)$-invariant inner product $g_0$ on $\\mathfrak m$.\n\nWe consider the adjoint action of $K$ on $\\mathfrak m$.\n(If $M$ is simply connected, then this is just the holonomy group of $(M, g)$.)\n\nQuestion: Is it true that $N_{O(\\mathfrak m)}(K)/K$ is always finite, where $N_{O(\\mathfrak m)}(K)$ denotes the normalizer of $\\mathrm{Ad}(K)$ in the orthogonal group $O(\\mathfrak m, g_0)$?\n\nActually, I am mostly interested in Hermitian symmetric spaces, so any reference or proof in this particular case would already be useful.",
+  "lean": "theorem main :\n    IsSymmetricPair ∧\n    (∀ (c : ℝ → A) v, HasDerivAt c v 0 → HasDerivAt (sigma ∘ c) (sigma v) 0) ∧\n    fixedTangent = {v | v ∈ tangentAtOne ∧ sigma v = v} ∧\n    (∀ k ∈ fixedModel, ∀ (c : ℝ → A) v, HasDerivAt c v 0 →\n      HasDerivAt (fun t => groupMul (groupMul k (c t)) (groupInv k)) (adjoint k v) 0) ∧\n    Set.range tangentVector = negativeTangent ∧ Function.Injective tangentVector ∧\n    (∀ k ∈ fixedModel, ∃ T : O, ∀ x, tangentVector (T x) = adjoint k (tangentVector x)) ∧\n    (∃ x ∈ negativeTangent, ∃ y ∈ negativeTangent, x.1 * y.1 ≠ y.1 * x.1) ∧\n    ∃ K : Subgroup O, (∀ T, T ∈ K ↔ IsIsotropy T) ∧\n      (∃ T ∈ K, T ≠ 1) ∧ Infinite (Subgroup.normalizer (K : Set O) ⧸ K.subgroupOf (Subgroup.normalizer (K : Set O)))",
+  "solution": {
+    "problem_id": "mo-490803",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214522",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:46.00278+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:26Z"
+}

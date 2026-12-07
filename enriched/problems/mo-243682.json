@@ -1,0 +1,37 @@
+{
+  "id": "mo-243682",
+  "title": "Constructive Resolution of Toric Singularities via Model Theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243682",
+  "module": "OMAStatements.S_mo_243682",
+  "file": "statements/mo-243682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Do there exists some language $\\mathcal{L}$ of rational polyhedral cones in rational vector spaces and a theory $T$ over $\\mathcal{L}$ whose models $\\mathcal{M}$ are resolutions of toric singularities?\n\nThe motivation of this question is that if such theory exists, a constructive \nresolution of toric singularities may be a quantifier-free theory equivalent to $T$.",
+  "lean": "theorem main : ¬ SmoothCone singularCone ∧\n    (∀ n : ℕ, ∃ F : Set (Set Point), Subdivision F singularCone ∧ Nonempty (Fin n ↪ ↥F)) ∧\n    (∀ n : ℕ, 2 ≤ n → ¬ SmoothCone (wideCone n) ∧\n      ∀ F, Subdivision F (wideCone n) → Nonempty (Fin (n + 1) ↪ ↥F)) ∧\n    (∀ (L : FirstOrder.Language.{u, v}) (T : L.Theory) (count : ℕ → L.Sentence),\n      ¬ FiniteResolutionTheory T count) ∧\n    (∀ (L : FirstOrder.Language.{u, v}) (T : L.Theory) (count : ℕ → L.Sentence),\n      ¬ ResolvesWideConeFamily T count) ∧\n    (∀ (L : FirstOrder.Language.{u, v}) (T : L.Theory), ¬ ConeUniverseResolutionTheory T)",
+  "solution": {
+    "problem_id": "mo-243682",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214523",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:46.009256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:36Z"
+}

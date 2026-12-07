@@ -1,0 +1,37 @@
+{
+  "id": "mo-312122",
+  "title": "Spectral Gap of Elliptic Operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312122",
+  "module": "OMAStatements.S_mo_312122",
+  "file": "statements/mo-312122.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Under what conditions on $a(x)$ and domain $D$, the spectral gap of the elliptic operator $ \\nabla \\cdot(a(x)\\cdot \\nabla)$ defined on $D$, can be controlled? \n\nThe boundary condition is that the solution at the boundary is zero. Assume that $D$ is a unit ball in $R^{d}$. Since the eigenvalues of this operator are countable and nonnegative, the spectral gap is the difference between its smallest nonzero eigenvalue and zero.",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ (a : Space d → ℝ) (m M C : ℝ), 0 < m → 0 < C →\n    Measurable a → (∀ᵐ x ∂volume.restrict (Ball d), m ≤ a x ∧ a x ≤ M) →\n    (∀ u : Space d → ℝ, Test u → 1 ≤ C * energy (fun _ : Space d => 1) u) →\n    (∃ u : Space d → ℝ, Test u) → 0 < m / C ∧ m / C ≤ bottom a",
+  "solution": {
+    "problem_id": "mo-312122",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214669",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:31:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:34:45Z"
+}

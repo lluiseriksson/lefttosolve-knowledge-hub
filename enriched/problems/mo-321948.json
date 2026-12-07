@@ -1,0 +1,37 @@
+{
+  "id": "mo-321948",
+  "title": "Family of Hodge decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321948",
+  "module": "OMAStatements.S_mo_321948",
+  "file": "statements/mo-321948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that a metric $g$ gives a Hodge decomposition:\n$$\n\\Omega^*(M)=\\mathcal H^*(M)\\oplus d\\Omega^*(M) \\oplus \\delta_g \\Omega^*(M)\n$$\nNote that the usual differential restricts to an isomorphism on $\\delta_g\\Omega^*(M)$, denoted by\n$$\nd_g: \\delta_g\\Omega^*(M) \\to d\\Omega^*(M)\n$$\n(In fact, it is clearly injective and it is surjective since $d\\Omega^*(M)=d\\delta_g\\Omega^*(M)$)\nNow let's say there is a family of Riemannian metrics $g_t, t\\in [0,1]$, then many new operators can be created by taking derivatives,\nlike $\\frac{d }{dt}d_{g_t}$, $\\frac{d}{dt} d_{g_t}^{-1}$ or $\\frac{d}{dt}\\mathrm{proj}_{\\mathcal H_{g_t}^*(M)}$.\nIn particularly, I am interested in the operator\n$$\n\\frac{d}{dt} {d_{g_t}^{-1}}\n$$\nbecause $\\mathrm{image} (d_{g_t}^{-1})=\\delta_{g_t}\\Omega^*(L)$ gives a smooth family of subspaces in $\\Omega^*(L)$, and this derivative is like the infinitesimal deformation of this subspace family.\n\n Question 1: How do we describe the derivative operator $\\frac{d}{dt} {d_{g_t}^{-1}}$? What condition on $(g_t)$ can infer that $\\frac{d}{dt}d_{g_t}^{-1}$ is 'orthogonally transversal' to $d^{-1}_{g_t}$?\n\nAnother probably related question is that\n\n Question 2: Can we regard …",
+  "lean": "theorem main :\n    ∃ (w : ℝ → ℝ → ℝ) (p : ℝ → ℝ → ℝ) (u v : ℝ → ℝ) (t₀ : ℝ),\n      MetricFamily w ∧ t₀ ∈ Set.Ioo (0 : ℝ) 1 ∧ SmoothCircle u ∧ SmoothCircle v ∧\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, ProjectsHarmonically (w t) u (p t)) ∧\n      (∀ t x, p t x - p t₀ x = (t - t₀) * v x) ∧\n      (∀ x, HasDerivAt (fun t => p t x) (v x) t₀) ∧\n      HarmonicOrthogonal (w t₀) u ∧ ¬ HarmonicOrthogonal (w t₀) v",
+  "solution": {
+    "problem_id": "mo-321948",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214526",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:44.544042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:31Z"
+}

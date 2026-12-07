@@ -1,0 +1,37 @@
+{
+  "id": "mo-301381",
+  "title": "sets of partitions associating any two elements exactly once",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/301381",
+  "module": "OMAStatements.S_mo_301381",
+  "file": "statements/mo-301381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There may be a theory that deals with problems like this but I'm not\nenough of a mathematician to know what it is. So far I've looked up\nbraid groups, block design, and the recommended related posts to this\none but the penny hasn't dropped yet.\n\nLet's say I'm trying to organize a speed dating event for androgynous\naliens whose \"couples\" can have arbitrarily many members. Suppose I\ncall a set $K$ of partitions on a finite set $A$ of aliens a \"klatsch\"\nover $A$ if and only if for any distinct $a,b\\in A$ there is a\npartition $P\\in K$ containing exactly one class $C\\in P$ containing\nboth $a$ and $b$, and no such class in any other partition in $K$. For\nexample, the set of three partitions\n$K=\\{\\{\\{a,b\\},\\{c,d\\}\\},\\{\\{a,d\\},\\{b,c\\}\\},\\{\\{a,c\\},\\{b,d\\}\\}\\}$ is\na klatsch over $\\{a,b,c,d\\}$.\n\nIf two klatsches over $A$ are considered isomorphic to each other whenever\na bijection from $A$ to $A$ transforms one to the other, then\n$\\{\\{\\{a\\},\\{b,c\\}\\},\\{\\{b\\},\\{a,c\\}\\},\\{\\{c\\},\\{a,b\\}\\}\\}$ is the\nonly klatsch over a three element set up to isomorphism. My best efforts\nat an exhaustive search indicate 5 klatsches over a 4 element set up to\nisomorphism (of which one involves a triple), 18 over …",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ S : Setoid (Fin n), ∃! r, r ∈ rounds n ∧ ∀ i j, Meets r i j ↔ S.r i j) ∧\n    (∀ K ∈ generate n, IsKlatsch K) ∧\n    (∀ K : Schedule n, IsKlatsch K →\n      (∃! R, R ∈ generate n ∧ ∃ σ : Equiv.Perm (Fin n), relabel σ K = R) ∧\n      K.card ≤ (edges n).card + 1)",
+  "solution": {
+    "problem_id": "mo-301381",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/27375#proofs/mo-301381.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T05:24:50.927257+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:17Z"
+}

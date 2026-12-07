@@ -1,0 +1,36 @@
+{
+  "id": "mo-323221",
+  "title": "Bound for the additive period length of certain Sprague-Grundy functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323221",
+  "module": "OMAStatements.S_mo_323221",
+  "file": "statements/mo-323221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\left( Y_x \\right)_{x=0}^\\infty $ be a sequence of finite subsets of $\\mathbb{Z}$, and let $G : \\mathbb{N}_0 \\to \\mathbb{N}_0$ be a greedy permutation, defined by\n\n$$ G(x) = \\operatorname{mex} \\left( \\left\\{ G(x') | x' < x \\right\\} \\cup Y_x \\right) ,$$\nwhere $\\operatorname{mex}$ is the minimum excluded operator. Such permutations appear as Sprague-Grundy functions in the study of certain combinatorial games like Nim and Wythoff's Game.\n\nDress, Flammenkamp and Pink showed that if $\\left( Y_x \\right)$ is additively periodic, then $G$ also becomes additively periodic. That is, if there exists $p \\in \\mathbb{N}_1$ such that $Y_{x+p} = Y_x + p$ for all $x \\in \\mathbb{N}_0$, then there exists $\\overline{p} \\in \\mathbb{N}_1$ such that $G(x+ \\overline{p} ) = G(x) + \\overline{p}$ for all sufficiently large $x$. A simple proof of this is given by Landman.\n\nQuestion: What is the best bound for $\\overline{p}$ in terms of $p$, if we know $\\overline{M} = \\max_{x \\in \\mathbb{N}_0} (Y_x - x)$ and $\\underline{M} = \\min_{x \\in \\mathbb{N}_0} (Y_x - x)$ ?\n\nThe proof by Landman gives $\\overline{p} \\leq 2^{\\overline{M} + \\underline{M} + 2 } p$, and the original proof gives $\\overline{p} \\leq …",
+  "lean": "theorem main :\n    (∀ (a b p : ℕ) (A : ℕ → Set ℤ) (g : ℕ → ℕ),\n      GreedyRun A g → (∀ n, -(a : ℤ) ∈ A n) → (∀ n, (b : ℤ) ∈ A n) →\n      0 < p → Function.Periodic A p →\n      ∃ q : ℕ, 0 < q ∧ AdditivePeriod g (p * q) ∧\n        ∃ L : Multiset ℕ, L.sum ≤ a + b ∧ L.card ≤ min a b ∧\n          0 < L.lcm ∧ q ∣ L.lcm) ∧\n    (∀ (a b p : ℕ) [NeZero p],\n      (∀ (A : ℕ → Set ℤ) (g : ℕ → ℕ), GreedyRun A g →\n        (∀ n, -(a : ℤ) ∈ A n) → (∀ n, (b : ℤ) ∈ A n) → Function.Periodic A p →\n        ∃ k ≤ bandOptimum a b p, AdditivePeriod g k) ∧\n      ∃ (F : Profile (a + b) p) (g : ℕ → ℕ), GreedyRun (profileAllowed F) g ∧\n        AdditivePeriod g (bandOptimum a b p) ∧\n        ∀ k, AdditivePeriod g k → bandOptimum a b p ≤ k) ∧\n    (∀ (a b p : ℕ) [NeZero p], 0 < a → 0 < b →\n      (∀ (A : ℕ → Set ℤ) (g : ℕ → ℕ), GreedyRun A g →\n        (∀ n, -(a : ℤ) ∈ A n) → (∀ n, (b : ℤ) ∈ A n) → Function.Periodic A p →\n        HasExtrema A a b → ∃ k ≤ extremaOptimum a b p, AdditivePeriod g k) ∧\n      ∃ (F : Profile (a + b) p) (g : ℕ → ℕ), GreedyRun (profileAllowed F) g ∧\n        HasExtrema (profileAllowed F) a b ∧ AdditivePeriod g (extremaOptimum a b p) ∧\n        ∀ k, AdditivePeriod g k → extremaOptimum a b p ≤ k) ∧\n    (∀ (a b : ℕ), 0 < a → 0 < b →\n      ∃ g : ℕ → ℕ, GreedyRun (fun _ => {z | z ≤ -(a : ℤ) ∨ (b : ℤ) ≤ z}) g ∧\n        AdditivePeriod g (a + b) ∧ ∀ k, AdditivePeriod g k → a + b ≤ k) ∧\n    (∀ (A : ℕ → Set ℤ) (g : ℕ → ℕ), GreedyRun A g → (∀ n, 0 ∈ A n) → g = id)",
+  "solution": {
+    "problem_id": "mo-323221",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13568#proofs/mo-323221.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:22:59.176807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:22Z"
+}

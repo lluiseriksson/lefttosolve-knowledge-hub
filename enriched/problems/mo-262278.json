@@ -1,0 +1,37 @@
+{
+  "id": "mo-262278",
+  "title": "Zappa-Szép products of the monoid of integers with itself",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262278",
+  "module": "OMAStatements.S_mo_262278",
+  "file": "statements/mo-262278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\n What are all the functions $\\alpha , \\beta : \\mathbb{N} \\to \\mathbb{N}$ satisfying the following functional equations?\n\n $\\bullet ~~~~ \\alpha(0)=0, \\quad \\beta(0)=0\\\\\n\\bullet ~~~ \\alpha^n(m+m')=\\alpha^n(m) + \\alpha^{\\beta^m(n)}(m')\\\\\n\\bullet ~~~ \\beta^m(n+n') = \\beta^m(n) + \\beta^{\\alpha^n(m)}(n')$\n\nHere, $\\alpha^n$ denotes the $n$-fold composition of $\\alpha$. So far I have only found the following solutions:\n\n1) $\\alpha(n)=n$, $\\beta(n)=pn$, where $p \\in \\mathbb{N}$\n\n2) $\\alpha(n)=pn$, $\\beta(n)=n$, where $p \\in \\mathbb{N}$\n\n3) $\\alpha(n)=\\beta(n)=\\max(n-1,0)$\n\nI am not even sure if there are more solutions. Of course, 1) and 2) agree for $p=1$. Notice that $p=0$ is allowed in both 1) and 2).\n\nBackground\n\nThis is not necessary to understand the question, but I hope that it shows why the question is interesting.\n\nThe Zappa-Szép product $A \\bowtie_{\\sigma} B$ of two monoids $A,B$, written additively for our purposes, with respect to a map $\\sigma=(\\sigma_1,\\sigma_2) : U(B) \\times U(A) \\to U(A) \\times U(B)$ (here $U(A)$ denotes the underlying set of $A$) is a monoid with underlying set $U(A) \\times U(B)$, unit $(0,0)$, and multiplication $(a,b) +_{\\sigma} (a',b') = (a + …",
+  "lean": "theorem main : ∃ α β : ℕ → ℕ, α 0 = 0 ∧ β 0 = 0 ∧\n    (∀ n m m' : ℕ, α^[n] (m + m') = α^[n] m + α^[β^[m] n] m') ∧\n    (∀ m n n' : ℕ, β^[m] (n + n') = β^[m] n + β^[α^[n] m] n') ∧\n    (¬ ∃ p : ℕ, (∀ n, α n = n) ∧ (∀ n, β n = p * n)) ∧\n    (¬ ∃ p : ℕ, (∀ n, α n = p * n) ∧ (∀ n, β n = n)) ∧\n    (¬ ((∀ n, α n = n - 1) ∧ (∀ n, β n = n - 1)))",
+  "solution": {
+    "problem_id": "mo-262278",
+    "handle": "SulkBash",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97195",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T20:48:26.931862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:34:53Z"
+}

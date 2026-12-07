@@ -1,0 +1,36 @@
+{
+  "id": "mo-328391",
+  "title": "Fusion category and induction matrix to its Drinfeld center: combinatorial properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/328391",
+  "module": "OMAStatements.S_mo_328391",
+  "file": "statements/mo-328391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is inspired by this paper of Scott Morrison and Kevin Walker.\n\nConsider a fusion category $\\mathcal{C}$ of rank $r$, and its Drinfeld center $Z(\\mathcal{C})$ of rank $s$.\n\nLet $N_i = (n_{ij}^k)$, $1 \\le i \\le r $, be the $r\\times r$ fusion matrices of $\\mathcal{C}$.\n\nLet $I_{\\mathcal{C}} = (m_{kl})$ be the $r \\times s$ matrix for the induction from $\\mathcal{C}$ to $Z(\\mathcal{C})$. \n\nConsider $c(\\mathcal{C},k,a) = card(\\{ (i,j) \\ | \\ n_{ij}^k = a \\})$ and $c(I_{\\mathcal{C}},k,a) = card(\\{ l \\ | \\ m_{kl} = a \\})$. \n\nQuestion 1: Is the following equality true for $\\mathcal{C} = Rep(G)$ with $G$ a finite group, and $a>0$? $$c(\\mathcal{C},k,a) = c(I_{\\mathcal{C}},k,a)$$ \n\nIt is checked for $G = C_2, C_3, S_3, D_5, A_5$. We also found formal solutions for $I_{\\mathcal{C}}$ with the above equality for $G= A_4, D_4, Q_8$. So is for the Hopf ${\\rm C^*}$-algebras of dimensions $8$ and $12$. Then:\n\nQuestion 2: It is also true for $\\mathcal{C} = Rep(\\mathbb{A})$ with $\\mathbb{A}$ a (finite dimensional) Hopf ${\\rm C^*}$-algebra? \n\nNote that it is false for the Extended-Haagerup fusion categories $EH_1$ and $EH_2$. \n\nWe can check Q1 directly for $G=S_3$ and $A_5$ by observing …",
+  "lean": "theorem main : GroupEquality ∧ Hopf.hopfMultiplicityQuestion",
+  "solution": {
+    "problem_id": "mo-328391",
+    "handle": "saphitv",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/27368#proofs/mo-328391.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T05:24:48.366966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:34:46Z"
+}

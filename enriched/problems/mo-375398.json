@@ -1,0 +1,37 @@
+{
+  "id": "mo-375398",
+  "title": "Saddle point approximation for multiple contour integrals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/375398",
+  "module": "OMAStatements.S_mo_375398",
+  "file": "statements/mo-375398.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "General Question: Is there a reference where the saddle point approximation is applied to multiple contour integrals?\n\nIn particular, say we have the integral\n$$ I_N = \\frac{1}{(2\\pi i)^N} \\oint \\left[\\prod_{\\ell=1}^N \\frac{dq_{\\ell}}{q_{\\ell}^2}\\right] \\left(\\sum_{j=1}^{N} q_{j}\\right)^{N},$$\nwhere we are applying $N$ contour integrations in sequence on curves that circle the origin in the complex plane. Using the multinomial theorem one can show that $I_N = N!$.\n\nUsing elementary symmetric polynomials, one can also show that $I_N$ can be written as\n\n\\begin{equation}\nI_N = \\frac{1}{(2\\pi i)^{2N}} \\oint \\left[\\prod_{\\ell=1}^N\\frac{dz_{\\ell}}{z_{\\ell}^2} \\right] \\left[\\prod_{m=1}^N\\frac{dq_{m}}{q_{m}^2} \\right] \\prod_{i, j=1}^N\\Big(1 + z_i q_j\\Big),\n\\label{eq:INcont}\n\\end{equation}\n\nwhere we are now applying $2N$ contour integrations.\n\nSpecific Question: Is it possible to apply a multi-dimensional saddle point approximation to either form of $I_N$ to derive some form of Stirling's approximation (i.e., $N!\\simeq \\sqrt{2\\pi N} (N/e)^N$)?\n\n(Reposted from stackexchange due to no answers.)",
+  "lean": "theorem main :\n    (∀ m : ℕ, iteratedCircle (3*m) (fun w => (∑ j, w j)^(3*m)) =\n      (3 : ℂ)^(3*m) * balanced m * (iteratedCircle m (fun w => (∑ j, w j)^m))^3) ∧\n    Tendsto (fun n : ℕ => ((n+1 : ℕ) : ℂ) * balanced (n+1)) atTop\n      (𝓝 ((Real.sqrt 3 / (2*Real.pi) : ℝ) : ℂ)) ∧\n    Tendsto (fun n : ℕ => iteratedCircle n (fun w => (∑ j, w j)^n) /\n      (stirlingTerm n : ℂ)) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-375398",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214534",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:45.650046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:29Z"
+}

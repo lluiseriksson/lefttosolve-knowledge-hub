@@ -1,0 +1,36 @@
+{
+  "id": "mo-444276",
+  "title": "Are there good criteria for the topological models where BD-N and BD hold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444276",
+  "module": "OMAStatements.S_mo_444276",
+  "file": "statements/mo-444276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A (non-empty/inhabited) subset $S$ of $\\mathbb{N}$ is said to be pseudo-bounded if for every sequence $x_n$ in $S$ we have\n\n$\\lim_{n\\to \\infty} \\frac{x_n}{n} = 0$\n\nClearly all bounded subsets are pseudo-bounded. The criteria BD is the classically true assertion that the converse holds and that pseudo-bounded subsets are bounded, and the weaker BD-$\\mathbb{N}$ criterion requires the pseudo-bounded set to be countable for the converse to hold, which is a nontrivial extra condition in models where Kripkes schema (that subsets of countable sets are countable) does not hold. This is not assumed by bishop but BD-$\\mathbb{N}$ holds very generally in both Russian and Brouwerian models, and for sheaves over $\\mathbb{R}$. Lubarsky provides an example of a sheaf model where this does not hold.\n\nSo the question is then: are there good criteria for the topological models where BD-$\\mathbb{N}$ and BD holds or do not hold? Can we relate it to standard topological properties like compactness/separability/countability of a space?\n\nFor more context on the axiom and many other related constructive axioms, there is an excellent overview article on constructive reverse mathematics by Hannes Diener …",
+  "lean": "theorem main :\n    (∀ (X : Type u) [TopologicalSpace X] [FirstCountableTopology X], BDN X) ∧\n    (∀ (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X], BDN X) ∧\n    (∀ (X : Type u) [TopologicalSpace X] [FirstCountableTopology X], HasClopenBasis X → BD X) ∧\n    (∀ (X : Type u) [TopologicalSpace X] [FirstCountableTopology X]\n      [T1Space X] [LocallyConnectedSpace X], BD X ↔ DiscreteTopology X)",
+  "solution": {
+    "problem_id": "mo-444276",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214521",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:32Z"
+}

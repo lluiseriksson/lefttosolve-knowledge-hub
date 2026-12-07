@@ -1,0 +1,37 @@
+{
+  "id": "mo-79087",
+  "title": "Subrings of invariants in divided power algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/79087",
+  "module": "OMAStatements.S_mo_79087",
+  "file": "statements/mo-79087.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79087.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering to what extent the functors \"ring of invariants under a group action $G$\"\nand \"divided power envelope with respect to a $G$-stable ideal\" commute. \n\nTo be precise, let $R$ be a commutative ring (with unit) and $G$ a group acting on $R$ \nby ring automorphisms. I am happy to assume that $R$ is a noetherian adic ring \nand that $G$ is profinite acting continuously on $R$, but I do not want to assume that $G$ is finite.\n\nLet $S:=R^G$ be the subring of invariants, and suppose given an ideal $I\\subseteq R$\nwhich is $G$-stable. Denote by $J:=I\\cap S$ the contraction of $J$ to $S$,\nand let $D(R,I)$ and $D(S,J)$ be the divided power envelopes of $R$ with respect to $I$\nand $S$ with respect to $J$. (I should probably also complete these algebras with respect to \na $G$-stable ideal of $R$ that is contained in the ideal of definition, so the induced\n$G$-action on the completed PD algebras is continuous).\n\nThen $G$ acts on $D(R,I)$ and we have $D(S,J)\\subseteq D(R,I)^G$. \n\n Is this inclusion an equality?",
+  "lean": "theorem main : ∃ (A : Type) (_ : CommRing A) (σ : A ≃+* A) (I : Ideal A), (∀ x, σ (σ x) = x) ∧ (∀ x ∈ I, σ x ∈ I) ∧ ∀ (B C : Type) [CommRing B] [CommRing C] (E : Envelope I B) (F : Envelope (I.comap (fixed σ).subtype) C) (h : C →+* B), h.comp F.map = E.map.comp (fixed σ).subtype → ¬ Function.Injective h",
+  "solution": {
+    "problem_id": "mo-79087",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-79087.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:42:03.366079+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:00Z"
+}

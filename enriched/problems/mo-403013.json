@@ -1,0 +1,36 @@
+{
+  "id": "mo-403013",
+  "title": "A question about simple and finitely-generated objects in Grothendieck categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403013",
+  "module": "OMAStatements.S_mo_403013",
+  "file": "statements/mo-403013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{E}$ be a Grothendieck category and consider the following conditions:\n\n(LFG) $\\mathcal{E}$ is locally finitely generated (that is, the finitely generated objects of $\\mathcal{E}$ generate this category);\n\n(S) each non-zero object of $\\mathcal{E}$ has a simple subquotient;\n\n(S') the injective hulls of simple objects of $\\mathcal{E}$ cogenerate it.\n\nIt is easy to see that (LFG)$\\Rightarrow$(S)$\\Leftrightarrow$(S'). It is also classical that (LFG) implies Grothendieck's condition (AB6). It is moreover known that the converse implication fails: Jan-Erik Roos gave a simple and beautiful example of a Grothendieck category satisfying (AB6) – and also (AB4*) – but not (LFG), and even not (S), at the end of his article Derived functors of inverse limits revisited. J. London Math. Soc. (2) 73 (2006), no. 1, 65–83.\n\nMy questions are:\n\n• can one exhibit a Grothendieck category satisfying (S) but not (AB6)?\n\n• can one exhibit a Grothendieck category satisfying (S) and (AB6) but not (LFG)?\n\n(Of course, inspired by Roos example, it would be nice to have also (AB4*).)",
+  "lean": "theorem main :\n    (IsGrothendieckAbelian.{0} (Sheaves (TopCat.of ℚ)) ∧\n      HasSimpleSubquotients (TopCat.of ℚ) ∧ ¬ SheafAB6 (TopCat.of ℚ)) ∧\n    (IsGrothendieckAbelian.{0} (Sheaves (TopCat.of ℝ)) ∧\n      HasSimpleSubquotients (TopCat.of ℝ) ∧ SheafAB6 (TopCat.of ℝ) ∧\n      ¬ SheafLocallyFinitelyGenerated (TopCat.of ℝ))",
+  "solution": {
+    "problem_id": "mo-403013",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13570#proofs/mo-403013.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:23:03.204302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:20Z"
+}

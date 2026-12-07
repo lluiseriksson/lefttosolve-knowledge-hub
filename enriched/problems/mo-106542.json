@@ -1,0 +1,36 @@
+{
+  "id": "mo-106542",
+  "title": "Popular elements in cross-intersecting families",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/106542",
+  "module": "OMAStatements.S_mo_106542",
+  "file": "statements/mo-106542.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{T}$ and $\\mathcal{S}$ be two families of subsets of $[n]$ such that for all $T_i\\in \\mathcal{T}$ and $S_j\\in \\mathcal{S}$, \n\n• $|T_i \\cap S_j| \\neq\\emptyset$\n\n• $|T_i| , |S_j| \\leq t = O(\\log(n))$.\n\nThe union of the sets in $\\mathcal{T}$ cover all of $[n]$, and likewise for $\\mathcal{S}$, and $|\\mathcal{T}| + |\\mathcal{S}| \\leq \\mathrm{poly}(n)$. Furthermore, both $\\mathcal{T}$ and $\\mathcal{S}$ are Sperner families: no $T_i$ is a subset of another $T_j$, and no $S_i$ is a subset of another $S_j$. \n\nLet us say that an element $k\\in [n]$ is $\\delta$-popular in $\\mathcal{T}$ (resp. $\\mathcal{S}$) if $k$ occurs in at least a $\\delta$-fraction of the sets in $\\mathcal{T}$ (resp. $\\mathcal{S}$). The properties (1) and (2) above imply that every $T_i\\in \\mathcal{T}$ contains an element is $(1/t)$-popular in $\\mathcal{S}$, and every $S_j\\in\\mathcal{S}$ contains an element that is $(1/t)$-popular in $\\mathcal{T}$. My question is the following: \n\n Is there always an element $k \\in [n]$ that is $(1/o(t))$-popular in either $\\mathcal{T}$ or $\\mathcal{S}$? \n\nFor the application that I have in mind I may make one further assumption (which as far as I know, may not be necessary): …",
+  "lean": "theorem main : ∀ K D C : ℕ, ∃ T : ℕ, ∀ t ≥ T,\n    ∀ (X I J : Type) [Fintype X] [DecidableEq X] [Fintype I] [Fintype J],\n    2 ^ t ≤ Fintype.card X ^ K →\n    Fintype.card I + Fintype.card J ≤ Fintype.card X ^ D →\n    ∀ A : CrossInstance X I J t, ∃ x : X,\n      C * Fintype.card I < t * count A.rows x ∨\n      C * Fintype.card J < t * count A.cols x",
+  "solution": {
+    "problem_id": "mo-106542",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214642",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:31:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:14Z"
+}

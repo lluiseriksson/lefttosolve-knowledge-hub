@@ -1,0 +1,36 @@
+{
+  "id": "mo-14898",
+  "title": "Relation between full elliptic integrals of the first and third kind",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/14898",
+  "module": "OMAStatements.S_mo_14898",
+  "file": "statements/mo-14898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-14898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a calculation involving the Ronkin function of a hyperplane in 3-space.\nI get a horrible matrix with full elliptic integrals as entries. A priori I know that the matrix is symmetrical and that give me a relation between full elliptic integrals of the first and third kind.\nI can not find transformations in the literature that explain the relation and I think I need one in order to simplify my matrix.\n\nThe relation\n\nWith the notation\n\n$\\operatorname{K}(k) = \\int_0^{\\frac{\\pi}{2}}\\frac{d\\varphi}{\\sqrt{1-k^2\\sin^2\\varphi}},$\n$\\qquad$ $\\Pi(\\alpha^2,k)=\\int_0^{\\frac{\\pi}{2}}\\frac{d\\varphi}{(1-\\alpha^2\\sin^2\\varphi)\\sqrt{1-k^2\\sin^2\\varphi}}$\n\n$k^2 = \\frac{(1+a+b-c)(1+a-b+c)(1-a+b+c)(-1+a+b+c)}{16abc},\\quad a,b,c > 0$\n\nthe following is true:\n\n$2\\frac{(1+a+b-c)(1-a-b+c)(a-b)}{(a-c)(b-c)}\\operatorname{K}(k)+$\n\n$(1-a-b+c)(1+a-b-c)\\Pi\\left( \\frac{(1+a-b+c)(-1+a+b+c)}{4ac},k\\right) +$\n\n$\\frac{(a+c)(1+b)(1-a-b+c)(-1-a+b+c)}{(a-c)(-1+b)}\\Pi\\left( \\frac{(1+a-b+c)(-1+a+b+c)(a-c)^2}{4ac(1-b)^2},k\\right)+$\n\n$(1-a-b+c)(-1+a+b+c)\\Pi\\left( \\frac{(1-a+b+c)(-1+a+b+c)}{4ac},k\\right)+$\n\n$\\frac{(1+a)(b+c)(-1-a+b+c)(-1+a+b-c)}{(1-a)(c-b)}\\Pi\\left( …",
+  "lean": "theorem main : ∀ a b c : ℝ, 0<a → 0<b → 0<c → a≠c → b≠c → a≠1 → b≠1 → 0<M a b c → M a b c<1 → N a b c<1 → N a b c*(a-c)^2/(1-b)^2<1 → R a b c<1 → R a b c*(b-c)^2/(1-a)^2<1 →\n  2*((1+a+b-c)*(1-a-b+c)*(a-b))/((a-c)*(b-c))*P 0 (M a b c) + (1-a-b+c)*(1+a-b-c)*P (N a b c) (M a b c) + ((a+c)*(1+b)*(1-a-b+c)*(-1-a+b+c))/((a-c)*(-1+b))*P (N a b c*(a-c)^2/(1-b)^2) (M a b c) + (1-a-b+c)*(-1+a+b+c)*P (R a b c) (M a b c) + ((1+a)*(b+c)*(-1-a+b+c)*(-1+a+b-c))/((1-a)*(c-b))*P (R a b c*(b-c)^2/(1-a)^2) (M a b c) = 0",
+  "solution": {
+    "problem_id": "mo-14898",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180595#proofs/mo-14898.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:40:58.526944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:03Z"
+}

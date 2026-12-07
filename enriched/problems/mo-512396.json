@@ -1,0 +1,36 @@
+{
+  "id": "mo-512396",
+  "title": "Noether type theorem in relativistic classical mechanics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/512396",
+  "module": "OMAStatements.S_mo_512396",
+  "file": "statements/mo-512396.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that the classical motion of a material point is described by the stationary paths of an action functional $S$. The main assumption on $S$ is that it is invariant under the Lorentz group.\n\nIn each inertial frame, $S$ can be written as\n$$\nS=\\int_{t_1}^{t_2}L(q(t),\\dot q(t),t),dt,\n$$\nwhere $L$ is a Lagrangian (which depends on the choice of inertial frame). Then, as usual, one defines in such a frame the conjugate momentum and the Hamiltonian by\n$$\n\\mathbb{p}=\\frac{\\partial L}{\\partial \\dot q},\\, H=\\mathbb{p}\\cdot\\dot{\\mathbb{q}}-L.\n$$\n\nQuestion. Is it true that $(\\frac{H}{c},\\mathbb{p})$ is a Lorentz vector?\n\nI suspect that this should be related to some version of Noether's theorem. A reference would be appreciated.",
+  "lean": "theorem main :\n    ∀ (L L' : Lagrangian) (Λ : Spacetime ≃L[ℝ] Spacetime),\n      IsLorentz Λ → Regular L → Regular L' →\n      (∀ x u, Timelike u → ∀ r, segmentAction L x u r =\n        segmentAction L' (Λ x) (Λ u) r) →\n      ∀ x u, Timelike u →\n        fourMomentum L' (Λ x) (velocity (Λ u)) = Λ (fourMomentum L x (velocity u))",
+  "solution": {
+    "problem_id": "mo-512396",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214531",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:45.808741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:27Z"
+}

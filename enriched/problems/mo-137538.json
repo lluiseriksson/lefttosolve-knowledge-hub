@@ -1,0 +1,36 @@
+{
+  "id": "mo-137538",
+  "title": "Does the suspension isomorphism $K_1(A) \\to K_0(SA)$ descend from a more refined invariant?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/137538",
+  "module": "OMAStatements.S_mo_137538",
+  "file": "statements/mo-137538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $A$ is a C*-algebra, denote its minimal unitization by $\\tilde A$ and its suspension by $SA$, thought of as all continuous $a:[0,1] \\to A$ with $a(0)=a(1)=0$. The unitized suspension $\\widetilde{SA}$ can then be identified with the algebra of continuous $a:[0,1] \\to B$ such that $a(0)=a(1) \\in \\mathbb{C} \\subset B$ where $B$ is either $A$ or $\\tilde A$ according as $A$ is already unital or not. \n\nIn C*-algebra K-theory, we have the isomorphism $K_1(A) \\to K_0(SA)$. This is not the isomorphism generally equated with Bott periodicty, but it is still a significant isomorphism (note: I am thinking of the definition of $K_1$ in terms of unitaries). In the commutative context, this isomorphism comes from a clutching construction for vector bundles. We could formulate it like this:\n\n For $X = (X,x_0)$ a pointed compact Hausdorff space, let $\\mathrm{Clutch}_n(X)$ denote the set of homotopy classes of maps $X \\to U(n)$ and let $\\mathrm{Vect}_n(X)$ denote the set of isomorphism classes of complex vector bundles over $X$ with $n$-dimensional fibre over $x_0$. Then, there is a bijection\n $$ \\mathrm{Clutch}_n(X) \\to \\mathrm{Vect}_n(SX). $$\n Here, $SX$ is the pointed suspension got by …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-137538",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:18:44.779045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:35:38Z"
+}
