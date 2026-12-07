@@ -1,0 +1,37 @@
+{
+  "id": "mo-371123",
+  "title": "Detecting slow growth in a finite number of queries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/371123",
+  "module": "OMAStatements.S_mo_371123",
+  "file": "statements/mo-371123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question was asked at Can you solve this problem using a finite number of queries?\n:\n\nLet $g:[0,1]\\to[0,1]$ be a continuous monotonically-increasing function. You can access $g$ using queries of two kinds:\n\n• Given $x\\in[0,1]$, return $g(x)$.\n\n• Given $y\\in[0,1]$, return $g^{-1}(y)$.\n\nGiven fixed parameters $s,t\\in (0,1)$, can you find, using finitely many queries, a point $x$ for which\n\n$$\ng(x+s) - g(x) < t\n$$\n(if such $x$ exists)?\n\nOn the same page, this question was answered, affirmatively.\n\nIn a comment, the OP then asked what will happen without the assumption that \"such $x$ exists\".\n\nIt will be shown here that, with a reasonable formal interpretation, the answer will change to \"no\".",
+  "lean": "theorem main : ∀ s ∈ Ioo (0 : ℝ) 1, ∀ t ∈ Ioo (0 : ℝ) 1,\n    ∃ A : Strategy, ∀ g : Input, ∃ n out, run A g n [] = some out ∧ Correct g s t out",
+  "solution": {
+    "problem_id": "mo-371123",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207515",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T00:44:40.181815+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:13Z"
+}

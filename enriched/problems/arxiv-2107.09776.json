@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2107.09776",
+  "title": "Anti-Integrability for 3-Dimensional Quadratic Maps",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2107.09776",
+  "module": "OMAStatements.S_arxiv_2107_09776",
+  "file": "statements/arxiv-2107.09776.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2107.09776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that pairs of periodic orbits in saddle-node or period doubling bifurcations have symbol sequences that differ in exactly one position.\n\nWe study the dynamics of the three-dimensional quadratic diffeomorphism using a concept first introduced thirty years ago for the Frenkel-Kontorova model of condensed matter physics: the anti-integrable (AI) limit. At the traditional AI limit, orbits of a map degenerate to sequences of symbols and the dynamics is reduced to the shift operator, a pure form of chaos. Under nondegeneracy conditions, a contraction mapping argument can show that infinitely many AI states continue to orbits of the deterministic map. For the 3D quadratic map, the AI limit that we study is a quadratic correspondence whose branches, a pair of one-dimensional maps, introduce symbolic dynamics on two symbols. The AI states, however, are nontrivial orbits of this correspondence. The character of these orbits depends on whether the quadratic takes the form of an ellipse, a hyperbola, or a pair of lines. Using contraction arguments, we find parameter domains for each case such that each symbol sequence corresponds to a unique AI state. In some parameter domains, sufficient conditions are then found for each such AI state to continue away from the limit to become an orbit of the original 3D map. Numerical …",
+  "lean": "theorem main :\n    ∀ P : Parameters, P.a ≠ 0 → P.a + P.b + P.c = 1 →\n    ∀ (n : ℕ) (e : ℝ) (p : Continuation P n e),\n      (∀ q : Continuation P n e, SaddleNode p q →\n        ∃ shift : ℤ, DifferenceCount P n (p.state 0) (q.state 0) shift = 1) ∧\n      (∀ q : Continuation P (2 * n) e, PeriodDoubling p q →\n        ∃ shift : ℤ, DifferenceCount P (2 * n) (p.state 0) (q.state 0) shift = 1)",
+  "solution": {
+    "problem_id": "arxiv-2107.09776",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162852",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-07T16:50:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:07Z"
+}

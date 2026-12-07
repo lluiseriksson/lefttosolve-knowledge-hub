@@ -1,0 +1,37 @@
+{
+  "id": "mo-191704",
+  "title": "Derivative of Wronskian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191704",
+  "module": "OMAStatements.S_mo_191704",
+  "file": "statements/mo-191704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the proof of Theorem 2 in this paper here on arxiv on page 10 for $k=2$ it is claimed that if the Wronskian of two solutions $y_1,y_2$ to the differential equation\n\n$$-y''_i(x) + q(x) y_i(x) = \\lambda_i y_i(x)$$ \nis zero at some position $x_0$ (so $W(y_1,y_2)(x_0)=0$) then we also have that $W'(y_1,y_2)(x_0)=0$. I first thought that this is a trivial consequence of Abel's identity, but then I noticed that the two $y_i$'s satisfy different ODE's, in the sense that $\\lambda_1 \\neq \\lambda_2$. Thus, Abel's identity no longer holds and I could not see why this is then the case.\n\nDoes anybody here have an idea, where this comes from?\n\nPlease write a comment, if anything is unclear.",
+  "lean": "theorem main :\n    ∀ (a b : ℝ) (q : ℝ → ℝ) (l₁ l₂ : ℝ) (y₁ y₂ : ℝ → ℝ) (x₀ : ℝ),\n      ContinuousOn q (Ioo a b) → l₁ ≠ l₂ →\n      IsSolution a b q l₁ y₁ → IsSolution a b q l₂ y₂ →\n      x₀ ∈ Ioo a b → wronskian y₁ y₂ x₀ = 0 →\n      deriv (wronskian y₁ y₂) x₀ = 0",
+  "solution": {
+    "problem_id": "mo-191704",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99466",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:41:00.828809+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:15Z"
+}

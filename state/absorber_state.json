@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 416,
-  "last_cycle_utc": "2026-12-07T16:53:31Z",
-  "last_total_solved": 49334,
+  "cycles_run": 417,
+  "last_cycle_utc": "2026-12-07T17:04:59Z",
+  "last_total_solved": 49343,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16430,
+    "pending": 16431,
     "misstated": 1927,
     "known": 8414,
     "warmup": 82,
-    "step": 19388
+    "step": 19396
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -1142,6 +1142,8 @@
     "ERH.extended_riemann_hypothesis.R2.H2.R1.H1.R1.H3.R1.H4",
     "ERH.extended_riemann_hypothesis.R2.H2.R1.H2",
     "ERH.extended_riemann_hypothesis.R2.H2.R1.H3",
+    "ERH.extended_riemann_hypothesis.R2.H2.R2.H1.R1.H1",
+    "ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1",
     "ERH.extended_riemann_hypothesis.R2.H3.R1.H1",
     "ERH.extended_riemann_hypothesis.R2.H3.R1.H2.R1.H1.R1.H1",
     "ERH.extended_riemann_hypothesis.R2.H3.R1.H2.R1.H1.R1.H2",
@@ -18127,6 +18129,7 @@
     "arxiv-2107.09327",
     "arxiv-2107.09726",
     "arxiv-2107.09775",
+    "arxiv-2107.09776",
     "arxiv-2107.09838.R1.H2",
     "arxiv-2107.10918",
     "arxiv-2107.12741",
@@ -49565,21 +49568,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 317,
-      "utc": "2026-12-06T13:26:10Z",
-      "total_solved": 43439,
-      "new_absorbed": 65,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 13228,
-        "misstated": 1926,
-        "known": 8149,
-        "warmup": 82,
-        "step": 16961
-      }
-    },
-    {
       "cycle": 318,
       "utc": "2026-12-06T13:37:17Z",
       "total_solved": 43523,
@@ -51062,6 +51050,21 @@
         "known": 8414,
         "warmup": 82,
         "step": 19388
+      }
+    },
+    {
+      "cycle": 417,
+      "utc": "2026-12-07T17:04:59Z",
+      "total_solved": 49343,
+      "new_absorbed": 3,
+      "enriched_now": 18,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16431,
+        "misstated": 1927,
+        "known": 8414,
+        "warmup": 82,
+        "step": 19396
       }
     }
   ]

@@ -1,9 +1,11 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T16:53:31Z` (Cycle #416). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T17:04:59Z` (Cycle #417). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5636 enriched items)
+## Domain: `algebra_complexity_coding_info` (5644 enriched items)
 
+- **`ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of ERH.extended_riemann_hypothesis.R2.H2.R2.H2
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1.json`
 - **`mo-420866`** (`pending` / `proof`, 2026-12-07) — Property of an integer sequence related to series reversion
   - Repos: `direct-sum-spectral-fanout-memory-v2`, `grid-nogo-combinatorial-certificates-v2`, `iterated-sum-product-dimension-v2`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/mo-420866.json`
   - Lean: `theorem main :     (∃! f : ℚ⟦X⟧, constantCoeff f = 0 ∧ g f = X) ∧       ∀ f : ℚ⟦X⟧, constantCoeff f = 0 → g f = X →         ∀ n : ℕ, 0 ≤ coeff n (g (f - X))`
@@ -56,12 +58,16 @@ Updated `2026-12-07T16:53:31Z` (Cycle #416). Each entry includes the Lean 4 theo
 - **`mo-319024`** (`pending` / `disproof`, 2026-12-07) — Field K and integer n such that the etale fundamental group of (GL_n)_K is the profinite completion of GL_n(K)?
   - Repos: `d4-ym-topological-admissibility`, `jsp-000853-set-mappings`, `nearly-optimal-integer-roots-certificates`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/mo-319024.json`
   - Lean: `theorem main :     ∃ (K : Type u) (_ : Field K) (n : ℕ) (_ : 0 < n) (Ω : Type u)       (_ : Field Ω) (_ : IsAlgClosed Ω) (pt : Coordinate K n →+* Ω),       comparison K n Ω pt`
-- **`mo-438689`** (`pending` / `disproof`, 2026-12-07) — Equation in epidemic SIR model with the influence of vaccinations
-  - Repos: `jrs-antidistinguishability-all-n`, `extensive-form-nfce-sharp-gap-and-hardness`, `sis-epidemic-markov-geometry`, `jsp-000853-set-mappings` | Detail: `enriched/problems/mo-438689.json`
-  - Lean: `theorem main : ∀ α β ψ : ℝ, 0 < α → 0 < β → 0 < ψ → ∀ S I R : ℝ → ℝ,     IsAdmissibleSolution α β ψ S I R →     α * ∫ t in Set.Ioi (0 : ℝ), I t = ψ * ∫ t in Set.Ioi (0 : ℝ), S t`
 
-## Domain: `analytic_number_theory_arithmetic` (3206 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3209 enriched items)
 
+- **`arxiv-2611.16960`** (`known` / `proof`, 2026-12-07) — Non-existence of closed embedded magnetic geodesics
+  - Repos: `bound-entanglement-quantum-ricci-curvature`, `condexp-curvature-jump-popa`, `curve-isoperimetric-csf-geometry`, `delegation-downward-closed-certificates` | Detail: `enriched/problems/arxiv-2611.16960.json`
+  - Lean: `theorem main : ∃ g : MetricField, IsSphereMetric g ∧ ¬HasEmbeddedCurve g (1 / 2)`
+- **`ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of ERH.extended_riemann_hypothesis.R2.H2.R2.H2
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1.json`
+- **`ERH.extended_riemann_hypothesis.R2.H2.R2.H1.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of ERH.extended_riemann_hypothesis.R2.H2.R2.H1
+  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/ERH.extended_riemann_hypothesis.R2.H2.R2.H1.R1.H1.json`
 - **`mo-373497`** (`pending` / `disproof`, 2026-12-07) — Prove that there are no composite integers $n=am+1$ such that $m \ | \ \phi(n)$
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-373497.json`
   - Lean: `theorem main : ∀ a m : ℕ, 1 ≤ a → 1 < m → a < Nat.minFac m →     m ∣ Nat.totient (a * m + 1) → (a * m + 1).Prime`
@@ -101,13 +107,6 @@ Updated `2026-12-07T16:53:31Z` (Cycle #416). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ n : ℕ, ∃ k : ℕ, 0 < k ∧ Winning (startingPosition n k)`
 - **`OeisA117545.conjecture.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H1.json`
-- **`OeisA117545.conjecture.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
-  - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H2.json`
-- **`oeis-a166088`** (`pending` / `disproof`, 2026-12-07) — A166088: Odd integers (that is, of the form 2n+1) for which Sum_{i=1..u} J(i,2n+1) obtains value zero exactly 8 times, when u ranges from 1
-  - Repos: `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser`, `direct-sum-spectral-fanout-memory-v2`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/oeis-a166088.json`
-  - Lean: `theorem main :     {k : ℕ | Odd k ∧ zeroCount k = 8} = ({29, 37, 41, 65, 73, 97, 177, 193} : Set ℕ)`
-- **`oeis-a357741.R2.H4.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a357741.R2.H4
-  - Repos: none | Detail: `enriched/problems/oeis-a357741.R2.H4.R1.H2.json`
 
 ## Domain: `erdos_combinatorics_graphs` (2129 enriched items)
 
@@ -161,7 +160,7 @@ Updated `2026-12-07T16:53:31Z` (Cycle #416). Each entry includes the Lean 4 theo
   - Repos: `extremal-polynomial-approximation-geometry`, `dynamical-contraction-symplectic-geometry`, `spectral-graph-extremal-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/arxiv-2506.15427.json`
   - Lean: `theorem main : ∀ (n : ℕ) (f : AddMonoidAlgebra ℂ (Fin n → ℤ)) (a : ℂ),     period (f + algebraMap ℂ (AddMonoidAlgebra ℂ (Fin n → ℤ)) a) =       PowerSeries.mk (fun i => a ^ i / (i.`
 
-## Domain: `general` (1783 enriched items)
+## Domain: `general` (1788 enriched items)
 
 - **`mo-511095`** (`pending` / `disproof`, 2026-12-07) — A model theory conjecture
   - Repos: `finite-free-anticommutator-chasm`, `finite-free-otto-villani`, `jrs-antidistinguishability-all-n`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-511095.json`
@@ -212,8 +211,11 @@ Updated `2026-12-07T16:53:31Z` (Cycle #416). Each entry includes the Lean 4 theo
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `nonlocal-bochner-davies-d4-minimal-healing` | Detail: `enriched/problems/oeis-a034175.json`
   - Lean: `theorem main : Function.Bijective a`
 
-## Domain: `spectral_matrix_operator_pde` (3365 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3371 enriched items)
 
+- **`arxiv-2107.09776`** (`pending` / `disproof`, 2026-12-07) — Anti-Integrability for 3-Dimensional Quadratic Maps
+  - Repos: `dynamical-contraction-symplectic-geometry`, `equiangular-lines-dim18-20-certificates`, `graph-operator-snf-duality-v2`, `real-equiangular-lines-18-20-certificates` | Detail: `enriched/problems/arxiv-2107.09776.json`
+  - Lean: `theorem main :     ∀ P : Parameters, P.a ≠ 0 → P.a + P.b + P.c = 1 →     ∀ (n : ℕ) (e : ℝ) (p : Continuation P n e),       (∀ q : Continuation P n e, SaddleNode p q →         ∃ shi`
 - **`mo-243621`** (`pending` / `proof`, 2026-12-07) — Trace of roots of unity has valuation more than 1 in uramified field
   - Repos: `extension-complexity-nonadditivity-certificates`, `noncommutative-trace-operator-mean-geometry`, `nonlinear-choi-degree-d-staircases`, `paper151-sharp-low-degree-spectral-tests` | Detail: `enriched/problems/mo-243621.json`
   - Lean: `theorem main : ∀ (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [Algebra A B] [Module.Finite A B]    `
@@ -271,10 +273,8 @@ Updated `2026-12-07T16:53:31Z` (Cycle #416). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ f : Polynomial (Polynomial ℚ), Irreducible f → 0 < f.natDegree →     ∀ n : ℕ, ∃ p : Polynomial ℚ, n < p.natDegree ∧       (Ideal.span {Polynomial.C p, f}).IsMaxima`
 - **`arxiv-2609.27836.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Poincaré's Inequality on Sliding-Window Occupation Count Kernels and the Optimal Normalized Spectral-Gap Constant
   - Repos: `covering-spectral-gap-dichotomy`, `beyond-gap-gibbs-certificates`, `clifford-odd-spectral-localiser`, `hypercube-birkhoff-gap-v3` | Detail: `enriched/problems/arxiv-2609.27836.R1.H2.json`
-- **`arxiv-2611.24563.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Positivity and uniform log-concavity for rank-two Chern coefficients
-  - Repos: `vinogradov-two-source-extractors-certificates`, `psd-graph-positivity-clifford-chasm`, `extremal-polynomial-approximation-geometry`, `localized-weil-positivity-v2` | Detail: `enriched/problems/arxiv-2611.24563.R1.H1.json`
 
-## Domain: `yang_mills_lattice_qft` (478 enriched items)
+## Domain: `yang_mills_lattice_qft` (479 enriched items)
 
 - **`mo-420270`** (`pending` / `disproof`, 2026-12-07) — Homogeneous metrics on compact Lie groups
   - Repos: `quantum-entropic-metric-geometry`, `stabilizer-extent-exact-geometry`, `lie-lindblad-milnor-spin-parity`, `classical-lie-gauge-matching-chasm` | Detail: `enriched/problems/mo-420270.json`

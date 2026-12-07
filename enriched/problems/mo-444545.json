@@ -1,0 +1,37 @@
+{
+  "id": "mo-444545",
+  "title": "Fixing the duality $L^\\infty(X)= L^1(X)^*$ for Radon measure spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444545",
+  "module": "OMAStatements.S_mo_444545",
+  "file": "statements/mo-444545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following fragment from Folland's book \"A course in abstract harmonic analysis\":\n\nLet me denote the Borel subsets of $X$ by $\\mathscr{B}(X)$. Folland claims that if $\\mu$ is a Radon measure on a locally compact Hausdorff space, then the canonical map\n$$L^\\infty(X, \\mu)\\to L^1(X, \\mathscr{B}(X), \\mu)^*$$\n(where $L^\\infty(X, \\mu)$ is \"modified $L^\\infty$\") is surjective.\n\nHow exactly does this follow from decomposability of the Carathéodory extension of a Radon measure? Let us denote the Carathéodory extension by $\\mu^*$. Then given $\\omega \\in L^1(X, \\mu)^*$, since we can identify $L^1(X, \\mu)= L^1(X, \\mu^*)$ as Banach spaces, we can view $\\omega \\in L^1(X, \\mu^*)^*$. By decomposability of $\\mu^*$, we have $L^1(X, \\mu^*)^*= L^\\infty(X, \\mu^*)$ and somehow I want to get to a function in $L^\\infty(X, \\mu)$.\n\nI am beginning to suspect this claim is false. Everywhere I see this, or a similar claim, a text is referenced on which one works with a larger $\\sigma$-algebra than the Borel subsets.",
+  "lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]\n      [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [μ.Regular]\n      (e : (X →₁[μ] ℂ) ≃ₗᵢ[ℂ] @Lp X ℂ μ.toOuterMeasure.caratheodory _ 1 (extension μ)),\n      (∀ v : X → ℂ, Measurable v → ∀ hv : Integrable v μ,\n        ∃ hv' : Integrable[μ.toOuterMeasure.caratheodory] v (extension μ),\n          e (hv.toL1 v) = hv'.toL1 v) →\n      (∀ ω : @DualL1 X μ.toOuterMeasure.caratheodory (extension μ),\n        ∃ f, LocallyMeasurable μ μ.toOuterMeasure.caratheodory f ∧\n          (∃ C ≥ (0 : ℝ), LocallyBoundedBy μ f C) ∧\n          @Represents X μ.toOuterMeasure.caratheodory (extension μ) f ω) →\n      (∀ g, ModifiedRep μ g → ∃ ω, Represents μ g ω) ∧\n      (∀ ω, ∃ g, ModifiedRep μ g ∧ Represents μ g ω) ∧\n      (∀ g ω, ModifiedRep μ g → Represents μ g ω →\n        IsLeast {C : ℝ | 0 ≤ C ∧ LocallyBoundedBy μ g C} ‖ω‖) ∧\n      (∀ g h ω τ, ModifiedRep μ g → ModifiedRep μ h →\n        Represents μ g ω → Represents μ h τ → (ω = τ ↔ LocallyAEq μ g h)) ∧\n      (∀ g h ω τ (a : ℂ), ModifiedRep μ g → ModifiedRep μ h →\n        Represents μ g ω → Represents μ h τ →\n        ModifiedRep μ (fun x => a * g x + h x) ∧\n          Represents μ (fun x => a * g x + h x) (a • ω + τ))",
+  "solution": {
+    "problem_id": "mo-444545",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212955",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:38.933179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:42Z"
+}

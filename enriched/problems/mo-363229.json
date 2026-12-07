@@ -1,0 +1,37 @@
+{
+  "id": "mo-363229",
+  "title": "Modified variational formulation of heat equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363229",
+  "module": "OMAStatements.S_mo_363229",
+  "file": "statements/mo-363229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The heat kernel $u:\\mathbb{R}^n\\times (0,\\infty)$ is defined as the solution to\n$$\nu_t = \\Delta u,\n$$\nsubject to certain boundary conditions and can alternatively be described, in variational form, as the minimizer of\n$$\n\\int_{t,x} \\|u_t - \\Delta u\\|^2 dtdx,\n$$\nover all $C^{1,2}((0,\\infty)\\times \\mathbb{R}^n)$ functions when those boundary conditions are inforced.\n\nWhat can be said about the modified variational problem\n$$\n\\min_{u \\in C^{1,2}}\\int_{t,x} \\|u_t(t,x) - \\Delta u(t,x)\\|^2 \n+\n\\|f(x) - u(t,x)\\|^2\ndt dx ?\n$$\nHere $f$ is a fixed $C^{2}(\\mathbb{R}^n)$ function (note it does not depend on $t$). In general, can we describe $u$ explicitly (or at-least with a power-series (though less-preferably))?",
+  "lean": "theorem main :\n    ∀ {n : ℕ} (f : Space n → ℝ), ContDiff ℝ 2 f →\n    ((∃ u : Spacetime n → ℝ, ClassicalHeat u ∧ cost f u < ⊤) ↔ ∀ x, lap f x = 0) ∧\n    (∀ u : Spacetime n → ℝ, ClassicalHeat u →\n      (cost f u = 0 ↔ (∀ x, lap f x = 0) ∧ EqOn u (stationary f) (positiveTime n))) ∧\n    (∀ u : Spacetime n → ℝ, ClassicalHeat u →\n      ((∀ w : Spacetime n → ℝ, ClassicalHeat w → cost f u ≤ cost f w) ↔\n        (¬ ∀ x, lap f x = 0) ∨ EqOn u (stationary f) (positiveTime n)))",
+  "solution": {
+    "problem_id": "mo-363229",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212950",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:39.951047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:37Z"
+}

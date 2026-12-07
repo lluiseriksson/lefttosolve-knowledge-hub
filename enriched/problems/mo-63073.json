@@ -1,0 +1,36 @@
+{
+  "id": "mo-63073",
+  "title": "Approximating the maximin value of a zero-sum game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/63073",
+  "module": "OMAStatements.S_mo_63073",
+  "file": "statements/mo-63073.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63073.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For square matrix $P$, define\n\n$$V(P) = \\sup_x \\inf_y x^T P y^T$$\n\nwhere $x$ and $y$ lie on the unit $n-1$-simplex.\n\n($P$ is a payoff matrix for a symmetric game, $x$ and $y$ are mixed strategies, and $V$ is the value of the game.)\n\nIt is known that determining $V(P)$ is NP-hard. However, is there some way to bound $V(P)$ by differentiable functions of the elements of $P$? If I am not mistaken, $V$ is monotonic in each element of $P$.\n\nEDIT: The reason I want differentiable approximations for $V(P)$ is because I am interested in solving a system of equations\n\n$p_1 = V(P_1), p_2 = V(P_2), ...$\n\nwhere each $P_i$ depends on $p_1, p_2, ...$",
+  "lean": "theorem main : ∀ (n : ℕ) (P Q : Fin n → Fin n → ℝ),\n    (∀ i j, P i j ≤ Q i j) → value n P ≤ value n Q",
+  "solution": {
+    "problem_id": "mo-63073",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99289",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:24.846024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:33Z"
+}

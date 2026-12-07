@@ -1,0 +1,36 @@
+{
+  "id": "mo-476235",
+  "title": "Can the trace be computed in any Schauder basis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476235",
+  "module": "OMAStatements.S_mo_476235",
+  "file": "statements/mo-476235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm cross-posting this question from Math.SE, as it didn't get much attention there.\n\nLet $H$ be a separable Hilbert space and $T \\in L(H)$ a trace-class operator. It is well known that the trace of $T$, given by $\\operatorname{tr}(T) = \\sum_n \\langle Te_n, e_n\\rangle$ for some orthonormal Hilbert basis $\\{e_n\\}_{n\\in \\mathbb N}$, is independent of the chosen orthonormal basis and even independent of the order of summation.\n\nIn finite dimensions, however, we can represent $T$ as a matrix using any basis, not necessarily orthonormal, and summing the diagonal yields the trace. Thus, one might expect a similar result to hold for arbitrary trace-class operators.\n\nSuppose $\\{f_n\\}_{n \\in \\mathbb N}$ is an ordered Schauder basis for $H$, and let $\\pi_n$ denote the linear functional on $H$ that selects out the coefficient of $f_n$, e.g., $\\pi_1(\\alpha_1f_1 + \\alpha_2 f_2 + \\cdots) = \\alpha_1$. If $T$ is trace class, do we have $\\operatorname{tr}(T) = \\sum_n \\pi_n(Tf_n)$? If so, is the sum always independent of order? If the suggested formula fails in general, what if we restrict to unconditional or symmetric Schauder bases?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (e : HilbertBasis ℕ ℂ H) (T : H →L[ℂ] H), IsTraceClass T →\n      (∀ b : SchauderBasis ℂ H,\n        Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, b.coord n (T (b n))) atTop\n          (𝓝 (hilbertTrace e T))) ∧\n      (∀ b : UnconditionalSchauderBasis ℕ ℂ H,\n        HasSum (fun n : ℕ => b.coord n (T (b n))) (hilbertTrace e T))",
+  "solution": {
+    "problem_id": "mo-476235",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205883",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:55:53.302771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:05Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-386491",
+  "title": "Solving a integro-differential equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386491",
+  "module": "OMAStatements.S_mo_386491",
+  "file": "statements/mo-386491.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to solve an integro-differential equation:\n\n$$ {\\frac{d}{dt}} f(t)=\\int_0^t k(t-\\tau)S(\\tau)f(\\tau) d\\tau $$\n\nwith initial condition $f(0)=1$\n\nIf $k(t)=c\\delta(t)$ with $c$ being constant, the above equation become ODE which is simple to solve.\n\nIf $S(t)=c$ with $c$ being constant, the above equation can be solved using Laplace transform.\n\nWithout above conditions, however, I do not find any method of solving the equation.\n\nI would like to have the method at least when $S(t)=e^{-at}$ or $S(t)=e^{-at}+e^{-bt}$ with $a$ and $b$ being non-zero positive real valued constant. In such case, Laplace transform yields\n\n$$uF(u)-1=K(u)[F(u+a)+F(u+b)]$$\n\nwhere $F(u)$ and $K(u)$ respectively represent the Laplace transform of the functions, $f(t)$ and $k(t)$, i.e.,\n$$\nF(u) = \\int_0^\\infty e^{-ut}f(t)dt,\\quad K(u) = \\int_0^\\infty e^{-ut}k(t)dt\n$$\n\nHelp me if you know any kind of method that solve the above equation. Thanks.",
+  "lean": "theorem main :\n    ∀ (a : ℝ) (ha : 0 < a) (K : ℂ → ℂ) (M U : ℝ) (hM : 0 ≤ M) (hU : 0 < U),\n      (∀ v : ℂ, U ≤ v.re → ‖K v‖ ≤ M) →\n      ∃ F : ℂ → ℂ,\n        (∀ u : ℂ, U ≤ u.re → HasSum (fun n => term K (a : ℂ) u n) (F u)) ∧\n        (∀ u : ℂ, U ≤ u.re → u * F u - 1 = K u * F (u + (a : ℂ))) ∧\n        (∃ C : ℝ, ∀ u : ℂ, U ≤ u.re → ‖F u‖ ≤ C) ∧\n        (∀ G : ℂ → ℂ, (∀ u : ℂ, U ≤ u.re → u * G u - 1 = K u * G (u + (a : ℂ))) →\n          (∃ C : ℝ, ∀ u : ℂ, U ≤ u.re → ‖G u‖ ≤ C) →\n          ∀ u : ℂ, U ≤ u.re → G u = F u)",
+  "solution": {
+    "problem_id": "mo-386491",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205180",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:30.580195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:04:25Z"
+}
