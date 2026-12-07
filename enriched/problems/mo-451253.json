@@ -1,0 +1,37 @@
+{
+  "id": "mo-451253",
+  "title": "Darboux integral for non-polynomial ODEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/451253",
+  "module": "OMAStatements.S_mo_451253",
+  "file": "statements/mo-451253.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a polynomial ODE in $n$-dimensions of maximal degree $d$\n$$ \n \\dot{x}_j=f_j(x)=\\sum_{i_1,\\dots,i_n=1}^d a_{i_1,\\dots,i_n}^j x_1^{i_1}\\dots x_n^{i_n} \\quad \\forall j=1,\\ldots,n\n $$\nwe define an algebraic solution as an any curve $\\gamma: [t_0,t_1] \\rightarrow \\mathbb{R}^n$ solving the ODE and fulfilling\n$$\nG(\\gamma(t))=\\sum_{i_1,\\dots,i_n=1}^{d'} b_{i_1,\\dots,i_{n}}{\\gamma_1(t)}^{i_{1}}\\dots {\\gamma_n(t)}^{i_n}=0 \\quad \\forall t \\in [t_0,t_1]\n$$\nfor some real coefficients $b_{i_1,\\ldots,i_n}$.\n\nThe Darboux theorem states that if it has $p$ irreducible Darboux polynomials and if\n$ p \\geq \\binom{d+n-1}{n}+1$ then it has a Darboux first integral.\n\nLet's assume we are given a linear function space\n$$\\mathcal{B}=\\left\\{ F_j(x)=\\sum_{i=1}^m a_{i,j} \\psi_i(x) \\,\\Big\\vert\\, a \\in \\mathbb{R}^{m \\times n} \\right\\}$$\nby that I mean that we have basis functions $\\psi_i$ and coefficients $a_i$. But these basis functions now can be any smooth function. But clearly only finitely many. E.g. in two dimension functions like $\\sin(x_1 \\cdot x_2), e^{x_1}x_2,cos(x_1+x_2),\\ldots$\n\nMy question: Is there still a form of Darboux's theorem but now with the different basis functions? Can we still …",
+  "lean": "theorem main :\n    (∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      {n : ℕ} (F : E → E) (U : Set E) (f k : Fin n → E → ℝ)\n      (K : Submodule ℝ (E → ℝ)) [FiniteDimensional ℝ K],\n      Module.finrank ℝ K < n →\n      (∀ i, Differentiable ℝ (f i) ∧ k i ∈ K ∧ HasCofactor F (f i) (k i) U) →\n      (∀ x ∈ U, ∀ i, f i x ≠ 0) →\n      (∀ a : Fin n → ℝ, a ≠ 0 → ∃ x ∈ U, ∃ y ∈ U, logSum f a x ≠ logSum f a y) →\n      ∃ a : Fin n → ℝ, a ≠ 0 ∧ FirstIntegralOn F (darbouxProduct f a) U ∧\n        ∃ x ∈ U, ∃ y ∈ U, darbouxProduct f a x ≠ darbouxProduct f a y) ∧\n    ContDiff ℝ ⊤ planeField ∧\n    (∀ f, InPlaneSpan f → ContDiff ℝ ⊤ f) ∧\n    InPlaneSpan (fun p => (planeField p).1) ∧\n    InPlaneSpan (fun p => (planeField p).2) ∧\n    IsOpen strip ∧ strip.Nonempty ∧\n    ∀ n : ℕ, 2 ≤ n →\n      (∀ i : Fin n, InPlaneSpan (lineEquation i) ∧\n        (∀ p ∈ strip, lineEquation i p ≠ 0) ∧\n        (∃ γ : ℝ → ℝ × ℝ, Set.range γ = {p | lineEquation i p = 0} ∧\n          ∀ t : ℝ, HasDerivAt γ (planeField (γ t)) t)) ∧\n      Function.Injective (fun i : Fin n => {p | lineEquation i p = 0}) ∧\n      (∀ (U : Set (ℝ × ℝ)) (a : Fin n → ℝ), IsOpen U → U.Nonempty →\n        (∀ p ∈ U, ∀ i : Fin n, lineEquation i p ≠ 0) →\n        FirstIntegralOn planeField (darbouxProduct lineEquation a) U → a = 0)",
+  "solution": {
+    "problem_id": "mo-451253",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213231",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:02:38.371622+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:49:52Z"
+}

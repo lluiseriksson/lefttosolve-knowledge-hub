@@ -1,0 +1,36 @@
+{
+  "id": "mo-416943",
+  "title": "Exponent of 1 in the extraspecial group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416943",
+  "module": "OMAStatements.S_mo_416943",
+  "file": "statements/mo-416943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\PO{P\\Omega}\\DeclareMathOperator\\SL{SL}$Let $K$ be an algebraically closed field with characteristic not equal 2.\n\nLet $\\PO_8(K)$ be the adjoint algebraic group of type $D_4$. It says a direct computation shows that there is an elementary abelian subgroup $X = 2^2$ such that $C_{\\PO_8(K)}(X) = T_4\\mathbin.2^{1+4}_+$.\n\nQuestion: where does the exponent of 1 in the extraspecial group come from, and how does it act on $T_4$?\n\nI was thinking:\n\nThere is $\\SL_2(K)\\circ_2 \\SL_2(K)\\circ_2 \\SL_2(K)\\circ_2 \\SL_2(K)$ in $\\PO_8(K)$ and there is a quaternion with generators $\\{u_i,v_i\\}$ in each $\\SL_2(K)$. So if I let $X = \\langle(u_1,u_2),(u_3,u_4)\\rangle$, then I get that the $T_4$ are the centralizers of them in the $\\SL_2$. Also, the four $v$'s should centralize $X$, hence the exponent of 4 in the extraspecial group, I suppose? Also, the four $v$'s induce inverse on the $T_4$.",
+  "lean": "theorem main : ∀ (K : Type*) [Field K], (2 : K) ≠ 0 →\n    (∀ M : Matrix Axis Axis K,\n      (M.det = 1 ∧ preserves M ∧ projectivelyCentralizes M) ↔\n      ∃ (u : Plane) (a b c : Bool) (t : Plane → K),\n        (∀ i, t i ≠ 0) ∧ M = monomial (component u a b c) t) ∧\n    (∀ (u v : Plane) (a b c d e f : Bool) (t t' : Plane → K),\n      (∀ i, t i ≠ 0) →\n      monomial (component u a b c) t = monomial (component v d e f) t' →\n      (u, a, b, c) = (v, d, e, f)) ∧\n    (∀ (u v : Plane) (a b c d e f : Bool),\n      component u a b c * component v d e f =\n        component (move u v) (a ^^ d) (b ^^ e) (c ^^ f ^^ (a && v.1) ^^ (b && v.2))) ∧\n    (∀ (u v : Plane) (a b c d e f : Bool),\n      component u a b c = component v d e f → (u, a, b, c) = (v, d, e, f)) ∧\n    (∀ (u : Plane) (a b c : Bool),\n      (∀ (v : Plane) (d e f : Bool),\n        component u a b c * component v d e f = component v d e f * component u a b c) ↔\n      u = (false, false) ∧ a = false ∧ b = false) ∧\n    (∀ (u : Plane) (a b c : Bool) (t x : Plane → K),\n      monomial (component u a b c) t * torus x =\n        torus (transported u a b c x) * monomial (component u a b c) t) ∧\n    (∀ (t x : Plane → K), monomial centerFlip t * torus x =\n      torus (fun i => (x i)⁻¹) * monomial centerFlip t) ∧\n    dihedralRelations ∧\n    (∀ (u v : Plane) (a b c d e f : Bool) (t x : Plane → K),\n      monomial (component u a b c) t * monomial (component v d e f) x =\n        monomial (component u a b c * component v d e f)\n          (fun i => scale t (component v d e f (i,false)) * x i)) ∧\n    (∀ (u : Plane) (a b c : Bool) (t : Plane → K),\n      -monomial (component u a b c) t =\n        monomial (component u a b c) (fun i => -t i)) ∧\n    (∀ (t : Plane → K), monomial (component (false,false) false false false) t = torus t) ∧\n    QuaternionConstruction K",
+  "solution": {
+    "problem_id": "mo-416943",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213241",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:17.442863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:49:47Z"
+}

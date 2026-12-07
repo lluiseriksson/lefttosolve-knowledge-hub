@@ -1,0 +1,36 @@
+{
+  "id": "mse-1141526",
+  "title": "Are all $\\delta$-hyperbolic groups CAT(0)?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 27,
+  "points": 44,
+  "ref": "https://math.stackexchange.com/questions/1141526/are-all-delta-hyperbolic-groups-cat0",
+  "module": "OMAStatements.S_mse_1141526",
+  "file": "statements/mse-1141526.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-1141526.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ (G : Type) [Group G], IsHyperbolicGroup G → IsCAT0Group G",
+  "solution": {
+    "problem_id": "mse-1141526",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213827",
+    "points": 44,
+    "contributors": null,
+    "created_at": "2026-12-07T03:41:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:49:59Z"
+}

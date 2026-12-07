@@ -1,0 +1,36 @@
+{
+  "id": "mo-236606",
+  "title": "What are the eigenvalues of a square matrix added to a diagonal matrix with different diagonal elements?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236606",
+  "module": "OMAStatements.S_mo_236606",
+  "file": "statements/mo-236606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have a positive definite matrix $A$ of size $n$ and a diagonal matrix $D$ with only two different eigenvalues $d_1$ and $d_2$ on its diagonal. We know the eigenvalues and eigenvectors of matrix $A$. In addition, $d_2$ is much larger than $d_1$. My question is: does there exist an approximation approach to computing the new eigenvalues of $A+D$?",
+  "lean": "theorem main :\n    ∀ (m r : ℕ) (Q : Matrix (Index m r) (Index m r) ℝ) (a : Index m r → ℝ)\n      (d₁ d₂ t : ℝ),\n      Qᵀ * Q = 1 → Q * Qᵀ = 1 → (∀ i, 0 < a i) → d₁ < d₂ →\n      (∀ i, t - d₁ - a i ≠ 0) →\n      let A := Q * diagonal a * Qᵀ\n      let D := fromBlocks (d₁ • (1 : Matrix (Fin m) (Fin m) ℝ)) 0 0\n        (d₂ • (1 : Matrix (Fin r) (Fin r) ℝ))\n      let U := fromRows (0 : Matrix (Fin m) (Fin r) ℝ) (1 : Matrix (Fin r) (Fin r) ℝ)\n      let W := Qᵀ * U\n      let l := fun i => t - d₁ - a i\n      (A + D).charpoly.eval t = (∏ i, l i) *\n        det (1 - (d₂-d₁) • (Wᵀ * diagonal (fun i => (l i)⁻¹) * W))",
+  "solution": {
+    "problem_id": "mo-236606",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207564",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:40:33.162197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:49:57Z"
+}

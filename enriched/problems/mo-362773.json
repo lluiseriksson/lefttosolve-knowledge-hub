@@ -1,0 +1,36 @@
+{
+  "id": "mo-362773",
+  "title": "Minimum of a product of polynomial evaluated at primitive roots of unity, given that the value of the polynomial at the same lies on unit circle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362773",
+  "module": "OMAStatements.S_mo_362773",
+  "file": "statements/mo-362773.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362773.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is something that came out of working on a problem:\n\nLet $m$ be an odd positive integer and $f \\in \\mathbb Q[x]$ be a polynomial of degree less than $m$. With $\\zeta_m$ denoting a primitive root of unity, suppose that $|f(\\zeta_m)|=1$ but $f(\\zeta_m)$ is not a root of unity. Find the minimum value of the product\n$$P_{f, m}(n):= \\prod_{a \\in (\\mathbb Z / m \\mathbb Z)^\\times} |f(\\zeta_m^a)^{2^{n+1}} - f(\\zeta_m^{2a})^{2^n}|$$\nover all natural numbers $n$. I would like to know\n\n• The minimum $\\min_{n \\in \\mathbb N} P_{f, m}(n)$ possibly as a function of $m$ and (perhaps) the coefficients of $f$. For which $n$ (of course, allowed to depend on $m$, $f$) is this bound attained?\n\n• If there is any \"absolute\" lower bound on the product $P_{f, m}(n)$ over all natural numbers $n$ and over all polynomials $f \\in \\mathbb Q[x]$ with $\\deg f \\leq m-1$ which is positive (and in terms of $m$). For which $n$ and $f$ (of course, allowed to depend on $m$) is this bound attained?\n\n• (Perhaps too much to hope) Can we describe the behaviour of the function $P_{f, m}(n)$ as a function in $n$, again depending on the given polynomial $f$ and $m$?\n\nSince all the Galois conjugates of $f(\\zeta_m)$ are …",
+  "lean": "theorem main : ∀ (m : ℕ), 0 < m → Odd m → ∀ (f : ℚ[X]), f.natDegree < m →\n    ∀ ζ : ℂ, IsPrimitiveRoot ζ m → ‖aeval ζ f‖ = 1 →\n      (∀ k : ℕ, 0 < k → (aeval ζ f) ^ k ≠ 1) →\n      ∃ (d : ℤ) (g : ℤ[X]), d ≠ 0 ∧\n        g.map (algebraMap ℤ ℚ) = C (d : ℚ) * f ∧\n        ∀ n : ℕ, 0 < rootProduct m f n ∧\n          normalizedLog m f n ≤ 2 * Real.log |(d : ℝ)| + Real.log 2",
+  "solution": {
+    "problem_id": "mo-362773",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:44:40.781327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:49:55Z"
+}

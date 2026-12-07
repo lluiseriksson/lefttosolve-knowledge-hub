@@ -1,0 +1,36 @@
+{
+  "id": "mo-269926",
+  "title": "Tensor Functors and Representations of Wild Quivers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269926",
+  "module": "OMAStatements.S_mo_269926",
+  "file": "statements/mo-269926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A finite-dimensional $K$-algebra $A$ is of wild representation type if and only if there exists a $K\\left<t_1,t_2\\right>$-$A$-bimodule $_{K\\left<t_1,t_2\\right>}M_A$ such that the left $K\\left<t_1,t_2\\right>$-module $_{K\\left<t_1,t_2\\right>}M$ is finitely generated free and the induced functor\n$$-\\otimes_{K\\left<t_1,t_2\\right>}M_A:\\mathrm{fin}\\,K\\left<t_1,t_2\\right>\\rightarrow \\mathrm{mod}\\,A$$\nrespects isomorphism classes and maps indecomposable finite-dimensional $K\\left<t_1,t_2\\right>$-modules to indecomposable finitely generated $A$-modules.\n\nThe algebra $K\\left<t_1,t_2\\right>$ is an infinite-dimensional algebra which can be expressed as the path algebra of the quiver $Q$ with one vertex and two loops $t_1$ and $t_2$.\n\nLet $X$ be a module $X \\in \\mathrm{fin}\\,K\\left<t_1,t_2\\right>$, defined in terms of a quiver representation $(K^n, \\varphi_{t_1}, \\varphi_{t_2})$ of $Q$ (where $\\varphi_{t_1}$ and $\\varphi_{t_2}$ are linear maps $K^n \\rightarrow K^n$).\n\nLet $_{K\\left<t_1,t_2\\right>}M_{KQ'}$ be a $K\\left<t_1,t_2\\right>$-$KQ'$-bimodule, where $KQ'$ is a wild finite-dimensional path algebra. Suppose the right module $M_{KQ'}$, viewed as a representation of $Q'=(Q'_0,Q'_1)$, has the …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (n : ℕ) [Module (R K)ᵐᵒᵖ (X K n)] [IsScalarTower K (R K)ᵐᵒᵖ (X K n)],\n  (∀ (d : ℕ) (Y : Type*) [AddCommGroup Y] [Module K Y] (b : Balanced (K := K) n d Y), ∃! f : (Fin d → X K n) →ₗ[K] Y, ∀ x m, f (pair x m) = b.map x m) ∧\n  (∀ (s t : ℕ) (a : (Fin s → R K) →ₗ[R K] (Fin t → R K)) (x : X K n) (m : Fin s → R K) (i : Fin t), pair x (a m) i = ∑ j, act (pair x m j) (a (basis j) i))",
+  "solution": {
+    "problem_id": "mo-269926",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-269926.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:35.471153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:49:41Z"
+}
