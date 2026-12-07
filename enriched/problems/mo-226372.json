@@ -1,0 +1,36 @@
+{
+  "id": "mo-226372",
+  "title": "What are universal abstract $\\sigma$-algebras on $\\sigma$-frames?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/226372",
+  "module": "OMAStatements.S_mo_226372",
+  "file": "statements/mo-226372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Originally asked on MSE.\n\nIn this paper, the authors make the following definitions:\n\n• An (abstract) $\\sigma$-algebra is a boolean algebra with countable joins.\n\n• A $\\sigma$-frame is a bounded lattice with countable joins, where the distributive law holds ($-\\wedge x$ preserves countable joins)\n\nRespective notions of morphisms are the obvious ones; morphisms preserve all the given structure. On page 7 (above Lemma 3) they claim, that there is a left adjoint to the forgetful functor from the category of $\\sigma$-algebras to the category of $\\sigma$-frames.\n\n How does \"this\" left-adjoint look like explicitely?",
+  "lean": "theorem main : ∀ (A : Type u) (a : Ops A), Frame a → ∃ b : Alg (Free a), Boolean b ∧ Hom a b.toOps (fun x => Quot.mk _ (.gen x)) ∧ ∀ M : Model a, ∃! g : Free a → M.C, (Hom b.toOps M.b.toOps g ∧ ∀ x, g (b.neg x) = M.b.neg (g x)) ∧ ∀ x, g (Quot.mk _ (.gen x)) = M.f x",
+  "solution": {
+    "problem_id": "mo-226372",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-226372.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:45.030536+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:48Z"
+}

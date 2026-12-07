@@ -1,0 +1,36 @@
+{
+  "id": "mo-492537",
+  "title": "Series expansion on Wasserstein space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492537",
+  "module": "OMAStatements.S_mo_492537",
+  "file": "statements/mo-492537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{P}_2(\\mathbb R^d)$ be the space of probability measures with finite second moment and $W_2$ be the Wasserstein distance. Let $\\mu_0 \\in \\mathcal{P}_2(\\mathbb{R}^d)$. Suppose $f(\\mu)$ is regular enough such that we can write the series expansion:\n\\begin{align*}\nf(\\mu) - f(\\mu_0) \n=\\, &\\int_{\\mathbb{R}^d \\times \\mathbb{R}^d} \\partial_\\mu f(\\mu_0, x) \\cdot (y - x) d\\Pi^{\\mu_0,\\mu}(x, y) \\\\\n&+\\int_{\\mathbb{R}^d \\times \\mathbb{R}^d}\\int_0^1 \\left( \\partial_\\mu f\\left(\\Pi^{\\mu_0,\\mu}_\\lambda, x + \\lambda(y - x)\\right) - \\partial_\\mu f(\\mu_0, x) \\right) \\cdot (y - x) d\\lambda d\\Pi^{\\mu_0,\\mu}(x, y)\n\\end{align*}\nwhere $\\Pi^{\\mu,\\nu}$ is any joint law with marignals $\\mu_0$ and $\\mu$; and\n\\begin{align}\n[0,1] \\ni \\lambda \\mapsto \\Pi^{\\mu,\\nu}_\\lambda = \\Pi^{\\mu,\\nu} \\circ \\left( x + \\lambda(y - x) \\right)^{-1} \\in \\mathcal{P}_2(\\mathbb{R}^d). \n\\end{align}\n\nThe question is: I wonder if we can find a joint law $\\Pi^{\\mu_0,\\mu}$ such that\n$$\\partial_\\mu \\left[\\int_{\\mathbb{R}^d \\times \\mathbb{R}^d} \\partial_\\mu f(\\mu_0, x) \\cdot (y - x) d\\Pi^{\\mu_0,\\mu}(x, y)\\right](z)=\\partial_\\mu f(\\mu_0,z),\\tag{1}$$\n$$\\int_{\\mathbb{R}^d \\times \\mathbb{R}^d} \\partial_\\mu f(\\mu_0, x) \\cdot (y - …",
+  "lean": "theorem main : (∀ a : ℝ, HasDerivAt (fun s : ℝ => moment (Measure.dirac s)) (2*a) a) ∧\n (LipschitzWith 2 (fun x : ℝ => 2*x)) ∧\n ¬ ∃ π : ℝ → Measure (ℝ × ℝ), (∀ a, IsProbabilityMeasure (π a) ∧\n (π a).map Prod.fst = Measure.dirac 0 ∧ (π a).map Prod.snd = Measure.dirac a) ∧\n (∀ a, HasDerivAt (fun s => firstTerm (π s)) (2*a) a)",
+  "solution": {
+    "problem_id": "mo-492537",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-492537.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:07:01.620433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:38Z"
+}

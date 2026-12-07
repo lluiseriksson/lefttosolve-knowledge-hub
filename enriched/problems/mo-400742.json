@@ -1,0 +1,36 @@
+{
+  "id": "mo-400742",
+  "title": "Homotopy equivalent cartesian product of closed manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/400742",
+  "module": "OMAStatements.S_mo_400742",
+  "file": "statements/mo-400742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm little bit lost with the following question:\n\nI have four connected closed orientable manifolds $M,N,S,S'$ such that $S$ and $S'$ are homotopy equivalent and $M\\times S$ is homotopy equivalent to $N\\times S'$.\n\nUnder these conditions, it seems to me that $M$ has to be homotopy equivalent to $N$. Am I wrong ?\n\nEDIT: Skupers has answered my question by giving a counterexample, thanks!",
+  "lean": "theorem main :\n    ∀ (nM nN nS nS' : ℕ) (M N S S' : Type)\n      [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M]\n      [ConnectedSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin nM)) M] [IsManifold (𝓡 nM) ∞ M]\n      [TopologicalSpace N] [T2Space N] [SecondCountableTopology N] [CompactSpace N]\n      [ConnectedSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin nN)) N] [IsManifold (𝓡 nN) ∞ N]\n      [TopologicalSpace S] [T2Space S] [SecondCountableTopology S] [CompactSpace S]\n      [ConnectedSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin nS)) S] [IsManifold (𝓡 nS) ∞ S]\n      [TopologicalSpace S'] [T2Space S'] [SecondCountableTopology S'] [CompactSpace S']\n      [ConnectedSpace S'] [ChartedSpace (EuclideanSpace ℝ (Fin nS')) S'] [IsManifold (𝓡 nS') ∞ S'],\n      IsOrientableSmoothManifold nM M →\n      IsOrientableSmoothManifold nN N →\n      IsOrientableSmoothManifold nS S →\n      IsOrientableSmoothManifold nS' S' →\n      Nonempty (S ≃ₕ S') →\n      Nonempty ((M × S) ≃ₕ (N × S')) →\n      Nonempty (M ≃ₕ N)",
+  "solution": {
+    "problem_id": "mo-400742",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181429#proofs/mo-400742.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:18:12.933807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:19Z"
+}

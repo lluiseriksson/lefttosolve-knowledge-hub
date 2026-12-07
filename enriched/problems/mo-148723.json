@@ -1,0 +1,36 @@
+{
+  "id": "mo-148723",
+  "title": "$L^2$ bounds for the gradient of subsolutions to parabolic equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/148723",
+  "module": "OMAStatements.S_mo_148723",
+  "file": "statements/mo-148723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have the differential inequality\n$$\n|\\partial_t{u}+\\Delta{u}|\\leq C(|u|+|\\nabla u|)\n$$\nin $\\mathbb{R}^n\\backslash B_R\\times[0,1]$, where $B_R=\\{x\\in\\mathbb{R}^n,|x|\\leq R\\}$. Then do we have that\n$$\n\\||u|+|\\nabla u|\\|_{L^2(B_{3R}\\backslash B_{2R}\\times[0,\\frac{1}{2}])}\\leq C\\|u\\|_{L^\\infty(B_{4R}\\backslash B_{R}\\times[0,1])}\n$$ \nMaybe this is something standard, but I can't find a reference right now. So my question is how to prove such kind of inequalites. \n\nThanks for any comment and reference.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (R : ℝ), 0 < R → ∀ (C₀ : ℝ), 0 ≤ C₀ →\n      ∃ C' : ℝ, 0 < C' ∧\n        ∀ (u : EuclideanSpace ℝ (Fin n) → ℝ → ℝ),\n          ContDiffOn ℝ 2 (Function.uncurry u)\n            ((Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) R)ᶜ ×ˢ Set.Icc (0 : ℝ) 1) →\n          (∀ x t, R < ‖x‖ → t ∈ Set.Icc (0 : ℝ) 1 →\n            |timeDeriv u x t + spatialLaplacian u x t| ≤\n              C₀ * (|u x t| + ‖spatialGrad u x t‖)) →\n          MeasureTheory.eLpNorm\n            (fun p : EuclideanSpace ℝ (Fin n) × ℝ =>\n              |u p.1 p.2| + ‖spatialGrad u p.1 p.2‖)\n            2\n            (MeasureTheory.volume.restrict (annulus n (2 * R) (3 * R) ×ˢ Set.Icc (0 : ℝ) (1 / 2)))\n            ≤\n          ENNReal.ofReal C' *\n            MeasureTheory.eLpNorm\n              (fun p : EuclideanSpace ℝ (Fin n) × ℝ => u p.1 p.2)\n              ⊤\n              (MeasureTheory.volume.restrict (annulus n R (4 * R) ×ˢ Set.Icc (0 : ℝ) 1))",
+  "solution": {
+    "problem_id": "mo-148723",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219069",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:14:56.475645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-96308",
+  "title": "smooth dependency of eigenvalues of  parametrized unitary matrice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/96308",
+  "module": "OMAStatements.S_mo_96308",
+  "file": "statements/mo-96308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all. I recently encountered a problem as following: if you are given a family of unitary matrices $A(t)$, in which $t\\in\\mathbb{R}$ is the parameter and especially $A(t)$ is smooth in $t$, which means the entries of $A(t)$ can be regarded as smooth functions of $t$. \n\nSo is there a way to label the eigenvalues of $A(t)$ as a series of functions $e^{i\\theta_1(t)},\\ldots, e^{i\\theta_n(t)}$ such that they are all smooth in $t$, globally or at least locally? \n\nI looked into Kato's perturbation of linear operator book but I didn't find this very problem. I though, on the other hand, think it is standard and should be true. So can anybody please hint me about any reference containing a possible proof to this result, if it is really true? Thanks in advance.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (A : ℝ → Matrix (Fin n) (Fin n) ℂ),\n      (∀ t : ℝ, A t ∈ Matrix.unitaryGroup (Fin n) ℂ) →\n      (∀ i j : Fin n, ContDiff ℝ ∞ (fun t : ℝ => A t i j)) →\n      HasGlobalSmoothEigenvalues A ∨ HasLocalSmoothEigenvalues A",
+  "solution": {
+    "problem_id": "mo-96308",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219072",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T11:14:56.89814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:30Z"
+}

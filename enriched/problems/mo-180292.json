@@ -1,0 +1,36 @@
+{
+  "id": "mo-180292",
+  "title": "Linear interpolation in weighted Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180292",
+  "module": "OMAStatements.S_mo_180292",
+  "file": "statements/mo-180292.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180292.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a paper regarding the pricing of certain financial derivatives making use of the finite element method. In this paper the following weighted Sobolev spaces are introduced:\n\n$W_{0}$ = $ \\{ \\phi : \\int_{\\Omega} \\phi^2 dx + \\int_{\\Omega} x^2 (\\phi')^2 dx < \\infty \\} $\n\n$W_{2,0}$ = $ \\{ \\phi : \\int_{\\Omega} \\phi^2 dx + \\int_{\\Omega} x^2 (\\phi')^2 \\int_{\\Omega} x^2 (\\phi'')^2 dx < \\infty \\} $\n\nWith associated norms $\\Vert . \\Vert_{0} $ and $\\Vert . \\Vert_{2,0} $ , $\\Omega = (0,a) $ and where the derivatives are take in the weak sense. \n\nThe author then proceeds to give the following result: \n\n$\\Vert \\phi - \\pi_{h}\\phi \\Vert_{0} \\leq ch \\Vert \\phi \\Vert_{2,0} $ $\\forall \\phi \\in W_{2,0}$, where $\\pi_{h}$ is the piecewise linear interpolant of $\\phi$ over [0,a]. \n\nMy problem is the definition of $\\pi_{h}\\phi$ as the functions in the wighted space need not even be defined at 0. So far I have managed to show that the functions in $W_{2,0}$ can be approximated by bounded $C^{\\infty}$ functions, are bounded and have a classically differentiable version. \n\nI have seen two possible options:\n\n1) Show the embedding $W_{2,0} \\hookrightarrow C(\\bar{\\Omega})$.\n\n2) Show that $\\pi_{h}$ …",
+  "lean": "theorem main : ∀ a : ℝ, 0 < a → ∀ f : ℝ → ℝ, W a f → ∃ F : ℝ → ℝ,\n  ContinuousOn F (Icc 0 a) ∧ f =ᵐ[volume.restrict (Ioo 0 a)] F",
+  "solution": {
+    "problem_id": "mo-180292",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-180292.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:36.013043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:09Z"
+}

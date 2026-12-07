@@ -1,0 +1,37 @@
+{
+  "id": "mo-432849",
+  "title": "Galois representations with semisimple residue representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/432849",
+  "module": "OMAStatements.S_mo_432849",
+  "file": "statements/mo-432849.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432849.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}$Let $\\mathbb{Z}_p$ be the ring of integers of $p$-adic numbers $\\mathbb{Q}_p$, $G$ a profinite group (e.g. Galois group of local field or global field) and $\\rho:G\\to \\GL_n(\\mathbb{Z}_p)$ a continuous homomorphism. If $\\rho$ is semisimple as a representation of $G$, then it's not necessarily true that the reduction $\\overline{\\rho}:G\\to \\GL_n(\\mathbb{F}_p)$ of $\\rho$ is also semisimple. It leads to the following question:\n\nLet $\\rho:G\\to \\GL_n(\\mathbb{Z}_p)$ be a continuous homomorphism, $\\overline{\\rho}$ its reduction and $\\smash{\\overline{\\rho}}^\\text{ss}$ the semisimplification of $\\overline{\\rho}$. Is there a continuous homomorphism $\\rho':G\\to \\GL_n(\\mathbb{Z}_p)$ such that it has the same semisimplification as $\\rho$ and its reduction is $\\smash{\\overline{\\rho}}^\\text{ss}$?\n\nAs pointed out in the comments, the answer to the above question is no. However, we may ask the following modified question:\n\nLet $\\rho:G\\to \\GL_n(\\mathbb{Z}_p)$ be a continuous homomorphism, $m$ a positive integer and $\\overline{\\rho}_m:G\\to \\GL_n(\\mathbb{Z}_p)\\to \\GL_n(\\mathbb{Z}_p/p^m \\mathbb{Z}_p)$ its mod $p^m$ reduction, i.e., the composite of $\\rho$ and the natural …",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] [IsDomain R] (π : R), Prime π →\n    ∀ (G : Type*) [Group G] (n : ℕ), 0 < n →\n    ∀ ρ : Representation (Resid R π) G (Fin n → Resid R π), ¬ CompletelyReducible ρ",
+  "solution": {
+    "problem_id": "mo-432849",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-432849.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:46.246205+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-498671",
+  "title": "Specializing a quantized enveloping algebra at $q=1$ in the reductive case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498671",
+  "module": "OMAStatements.S_mo_498671",
+  "file": "statements/mo-498671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{U}$ be a quantized enveloping algebra defined by a root datum as in Lusztig's book. Even in finite type, this is slightly more general than something like $\\mathbf{U}(\\mathfrak{g})$, which almost every author writing about quantum groups immediately restricts to, where $\\mathfrak{g}$ is a reductive Lie algebra, because it can depend on a choice of lattice between the root lattice and the weight lattice, as I understand it. (I'm being vague but maybe suggestive there; I really mean it depends on the root datum.) Perhaps I should add that reductive groups are classified by their root data, which provides the motivation for working in this generality.\n\nI'm trying to sort out what is known about the specialization $\\mathbf{U}_{1,F}$ at $v = 1$ in a general field $F$ (taken with respect to Lusztig's $\\mathcal{A}$-form $\\mathbf{U}_\\mathcal{A}$, where $\\mathcal{A} = \\mathbb{Z}[v,v^{-1}]$) in the generality of the first paragraph. By specialization I mean that $F$ is regarded as an $\\mathcal{A}$-algebra by means of the usual ring map $\\mathcal{A} \\to F$ defined by sending $v$ to $1$, and then we get $$\\mathbf{U}_{1,F} = \\mathbf{U}_\\mathcal{A} \\otimes_\\mathcal{A} F$$ by change …",
+  "lean": "theorem main : ¬ ∃ p : TorusQ →ₗ[ℚ] (ℤ → ℚ),\n    ((∀ n : ℤ, p (Finsupp.single n (1 : ℚ)) = (fun _ : ℤ => (1 : ℚ))) ∧\n    (∀ f, IsDist f → ∃ a, p a = f))",
+  "solution": {
+    "problem_id": "mo-498671",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-498671.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:07:04.751366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:38Z"
+}

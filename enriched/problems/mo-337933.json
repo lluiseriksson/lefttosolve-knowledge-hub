@@ -1,0 +1,36 @@
+{
+  "id": "mo-337933",
+  "title": "The Lie subgroup corresponding to inner derivations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337933",
+  "module": "OMAStatements.S_mo_337933",
+  "file": "statements/mo-337933.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337933.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a finite-dimensional real or complex Lie algebra. We know that $Aut(\\mathfrak{g})$ is a closed real or complex Lie subgroup of $GL(\\mathfrak{g})$. We also know that the Lie algebra of the former is $Der(\\mathfrak{g}) \\subseteq \\mathfrak{gl(g)}$. We have the adjoint representation $ad \\colon \\mathfrak{g} \\to Der(\\mathfrak{g})$, whose image is the ideal of inner derivations $Inn(\\mathfrak{g}) \\trianglelefteq Der(\\mathfrak{g})$. Therefore, there is a unique connected Lie subgroup $H$ of $Aut(\\mathfrak{g})$ whose Lie algebra is $Inn(\\mathfrak{g})$, and this subgroup is in fact normal. Do we have some explicit description of $H$?\n\nI have come up with one, but it is not so constructive. Let $G$ be the unique simply connected real or complex Lie group whose Lie algebra is isomorphic to $\\mathfrak{g}$. We have a morphism of groups $C \\colon G \\to Aut(G)$, whose image is the normal subgroup of inner automorphisms $Inn(G) \\trianglelefteq Aut(G)$. Moreover, we have an isomorphism of groups $Aut(G) \\cong Aut(\\mathfrak{g}), F \\mapsto F_*$. When we identify these groups via this isomorphism, $C$ becomes $Ad \\colon G \\to Aut(\\mathfrak{g})$, which we know is a morphism of …",
+  "lean": "theorem main : ∀ (𝕜 : Type*) [RCLike 𝕜] (L : Type*) [NormedAddCommGroup L]\n    [NormedSpace 𝕜 L] [FiniteDimensional 𝕜 L]\n    (adL : L →ₗ[𝕜] (L →L[𝕜] L)) (alternating : ∀ x, adL x x = 0)\n    (jacobi : ∀ x y z, adL x (adL y z) = adL (adL x y) z + adL y (adL x z))\n    (H : Type*) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [ConnectedSpace H]\n    (ι : H →* (L →L[𝕜] L)ˣ) (hinj : Function.Injective ι)\n    (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]\n    (dι : E →ₗ[𝕜] (L →L[𝕜] L)) (hr : LinearMap.range dι = LinearMap.range adL)\n    (expH : E → H), Set.range expH ∈ 𝓝 (1 : H) →\n    (∀ v, (ι (expH v)).val = NormedSpace.exp (dι v)) →\n    ι.range = Subgroup.closure {u | ∃ x : L, u.val = NormedSpace.exp (adL x)}",
+  "solution": {
+    "problem_id": "mo-337933",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-337933.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:22.234169+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:40Z"
+}

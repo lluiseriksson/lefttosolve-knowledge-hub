@@ -1,0 +1,37 @@
+{
+  "id": "mo-87050",
+  "title": "Linearization of singular foliation in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/87050",
+  "module": "OMAStatements.S_mo_87050",
+  "file": "statements/mo-87050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI would like to obtain a smooth model around a singular point of a foliation (in my case the model should be the linearization of the foliation). It seems that the answer could be hidden in Grobmann-Hartman, and I apologize for not having read the proof.\n\nHere is my problem:\n\nI have a singular foliation on $\\mathbb{R}^2$ given by the smooth $1$-form\n\n$$\\beta = a(x,y) dx + b(x,y) dy$$\n\nand I assume that $(0,0)$ is a singular point.\n\nAdditionally I suppose that the matrix\n$$\n\\begin{pmatrix}\n \\partial_x b & \\partial_y b \\\\\\\\\n - \\partial_x a & -\\partial_y a\n\\end{pmatrix}\n$$\ndoes not have purely imaginary eigenvalues. (In fact, I have $d\\beta \\ne 0$ so that in the worst case, I could have a 0 eigenvalue, but I assume for now that this is not the case).\n\nSince the kernel of $\\beta$ is spanned by the vector field\n$$\nX = b \\partial_x - a \\partial_y,\n$$\nI can use the Hartman-Grobmann theorem to say that my foliation is homeomorphic to its linearization, but I would like to have a diffeomorphism.\n\nI have seen that there exist counter-examples for vector fields to be smoothly conjugated to its linearization, but on the other hand, I'm not interested in the time parameter of the …",
+  "lean": "theorem main :\n    ¬ (∀ (a b : ℝ × ℝ → ℝ),\n      ContDiff ℝ ∞ a →\n      ContDiff ℝ ∞ b →\n      a (0, 0) = 0 →\n      b (0, 0) = 0 →\n      (linMatrix a b).det ≠ 0 →\n      fderiv ℝ b (0, 0) (1, 0) - fderiv ℝ a (0, 0) (0, 1) ≠ 0 →\n      HasNoPurelyImaginaryEigenvalue (linMatrix a b) →\n      ∃ Φ : ℝ × ℝ → ℝ × ℝ, IsLocalFoliationDiffeo a b Φ)",
+  "solution": {
+    "problem_id": "mo-87050",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219061",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:14:54.764628+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:29Z"
+}

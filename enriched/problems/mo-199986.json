@@ -1,0 +1,36 @@
+{
+  "id": "mo-199986",
+  "title": "How to assess the influence of a specific term in this telescoping series for $\\zeta(s)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/199986",
+  "module": "OMAStatements.S_mo_199986",
+  "file": "statements/mo-199986.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I like to expand on this (unanswered) MSE question.\n\nTake the following, nicely symmetrical, telescoping series for $\\zeta(s)$:\n\n$$\\displaystyle \\zeta(s) = \\frac{1}{2\\,(s-1)} \\left(1+\\sum _{n=1}^{\\infty } \\left( {\\frac {n+1}{(n+1)^{s}}} - \\frac{2\\,(1-s)}{n^s}-{\\frac {n-1}{\\left( n-1 \\right) ^{s}}}\\right) \\right), \\qquad -1<\\Re(s)<1$$\n\nNow remove the $1$-term by subtracting $\\sum _{n=1}^{\\infty } \\left( {\\frac {1}{(n+1)^{s}}} - \\frac{1}{n^s}\\right)=-1$ from the series and we get the following, a bit less symmetrical, series that now also only converges in the critical strip:\n\n$$\\displaystyle \\zeta(s) = \\frac{1}{2\\,(s-1)} \\left(\\sum _{n=1}^{\\infty } \\left( {\\frac {n}{(n+1)^{s}}} - \\frac{1-2\\,s}{n^s} - {\\frac {n-1}{\\left( n-1 \\right) ^{s}}}\\right) \\right), \\qquad 0<\\Re(s)<1$$ \n\nThe numerator of the middle term is the only one dependent on $s$ and interestingly its real part only becomes $0$ when $\\Re(s)=\\frac12$. So, the numerator in the middle being purely imaginary seems to be a critical factor for exactly balancing the sum of the three divergent series to zero (assuming the RH). \n\nI would appreciate any suggestions/tips on how to better assess the impact of the middle term …",
+  "lean": "theorem main : ∀ s : ℂ, 0 < s.re → s.re < 1 →\n    HasSum (term s (1 - 2*s)) (2*(s-1)*riemannZeta s) →\n    ∀ a : ℂ, Summable (term s a) ↔ a = 1 - 2*s",
+  "solution": {
+    "problem_id": "mo-199986",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-199986.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:40.895849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-413704",
+  "title": "In what sense the discrete difference operation is \"almost\" self-adjoint?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/413704",
+  "module": "OMAStatements.S_mo_413704",
+  "file": "statements/mo-413704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that on $L^2[0,1]$, the differential operator $i\\frac{d}{dx}$ is self-adjoint with domain of differentiable, periodic functions on $[0,1]$.\n\nNow, let us discretize $[0,1]$, say $B_N:=\\{ 0, \\frac{1}{N} , \\frac{2}{N} , \\cdots , 1\\}$ for some very large $N$. Next define\n\\begin{equation}\nM(B_N):= \\{ f: B_N \\to \\mathbb{C} \\mid f(0)=f(1) \\}\n\\end{equation}\nThen, obviously, $M(B_N)$ is a finite dimensional Hilbert space with the inner product given by\n\\begin{equation}\n\\langle f , g \\rangle:= \\frac{1}{N}\\sum_{x \\in B_N} f(x) \\overline{g(x)}\n\\end{equation}\n\nUsing the summation by parts formula and the periodicity conditions, it is not hard to show that the linear operator $i\\partial^N : M(B_N) \\to M(B_N)$ defined by\n\\begin{equation}\n(i\\partial^N f)(x):=iN[f(x+1/N)-f(x)]\n\\end{equation}\nhas the adjoint $i\\partial^{-N}$ defined by\n\\begin{equation}\n(i\\partial^{-N} f)(x):=iN[f(x)-f(x-1/N)]\n\\end{equation}\nwith respect to the inner product above.\n\nThus, in the finite lattice, the difference operator is not exactly self-adjoint, but I see that it is 'almost' self-adjoint for all large $N$'s.\n\nDoes this mean that it is possible to have some \"almost\" orthonormal basis of $M(B_N)$ …",
+  "lean": "theorem main : ∀ (N : ℕ) [NeZero N],\n    ∃ b : Module.Basis (ZMod N) ℂ (ZMod N → ℂ),\n      (∀ k, ∃ μ : ℂ, diffOp N (b k) = μ • b k) ∧\n      (∀ k l, innerPer N (b k) (b l) = if k = l then 1 else 0) ∧\n      (∀ k l, ‖innerLit N (b k) (b l) - (if k = l then 1 else 0)‖ ≤ 1 / (N : ℝ))",
+  "solution": {
+    "problem_id": "mo-413704",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205206",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:24:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:15Z"
+}

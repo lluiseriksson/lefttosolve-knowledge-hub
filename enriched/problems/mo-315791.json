@@ -1,0 +1,36 @@
+{
+  "id": "mo-315791",
+  "title": "An upper bound for the number of singularities of a transversal vector field isometric to the zero field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315791",
+  "module": "OMAStatements.S_mo_315791",
+  "file": "statements/mo-315791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a Riemannian manifold. We equip the tangent bundle $TM$ with the Sasaki metric $g_s$.\n\nA smooth vector field $X:M \\to TM$ is called a transversal vector field if $X(M)$ is transverse to the zero section. We say that a vector field $X$ is \"Isometric to the zero field\" if there is an isometry $\\phi$ of $(TM,g_s)$ which maps $X(M)$ to the zero section.\n\n Question:Let $(M,g)$ be a compact Riemannian manifold. Is there a uniform upper bound $N$, depending only on $(M,g)$, such that every transversal vector field $X$ isometric to the zero field has at most $N$ singularities?\n\nWe denote by $n_0$, the infimum of all $N$ with the above property. This $n_0$ is a geometric invariant associated to the Riemannian manifold $(M,g)$.\n\n If the answer of the main question is not affirmative, what about if we merely consider the space of real analytic vector fields, rather than the wider class of all smooth vector fields?",
+  "lean": "theorem main :\n    ∀ {I : Type*} [Fintype I] {M : I → Type*}\n    [∀ i, MetricSpace (M i)] [∀ i, PreconnectedSpace (M i)]\n    {V : ∀ i, M i → Type*} [∀ i p, NormedAddCommGroup (V i p)]\n    [∀ i p, NormedSpace ℝ (V i p)]\n    (G : ∀ i, SasakiData (V i))\n    (bounded : ∀ i, ∃ D : ℝ, 0 ≤ D ∧ ∀ p q : M i, dist p q ≤ D)\n    (perm : Equiv.Perm I)\n    (iso : ∀ i, (Σ p, V i p) ≃ (Σ p, V (perm i) p))\n    (hiso : ∀ i a b, (G (perm i)).distSq (iso i a) (iso i b) = (G i).distSq a b)\n    (X : ∀ i p, V i p)\n    (hgraph : ∀ i, Set.range (fun p => iso i (zeroSection p)) =\n      Set.range (fun p => (⟨p, X (perm i) p⟩ : Σ q, V (perm i) q)))\n    (hisoZero : ∀ i p, X i p = 0 →\n      ∃ r : ℝ, 0 < r ∧ ∀ q, dist q p < r → X i q = 0 → q = p),\n    (∀ i, Nontrivial (M i) → ∀ p, X i p ≠ 0) ∧\n    Finite {p : (Σ i, M i) // X p.1 p.2 = 0} ∧\n    Nat.card {p : (Σ i, M i) // X p.1 p.2 = 0} ≤ Fintype.card I",
+  "solution": {
+    "problem_id": "mo-315791",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219066",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:14:55.655392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-131310",
+  "title": "Removing edges from Erdős–Rényi graph to make two nodes disconnected",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/131310",
+  "module": "OMAStatements.S_mo_131310",
+  "file": "statements/mo-131310.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Erdős–Rényi graph on $n$ nodes, say $1,2,\\ldots,n$, ($n\\geq 3$) such that the probability of edge between any two nodes is $c/n$. I wish to know if there is a result that says \n\n\"There exists $a$ edges such that if they are removed, nodes $1$ and $2$ get disconnected with high probability (as $n\\rightarrow \\infty$), i.e., there are no paths left between nodes $1$ and $2$\".\n\nfor cases $c=\\ln n, (\\ln n)^2$. In particular, I am interested in the least possible value (or scaling) of $a$. \n\nFor example, one way of disconnecting nodes $1$ and $2$ is to isolate node $1$ from its neighbors. Since $c>1$, the maximum degree of node $1$ is bounded above by $2\\ln n/\\ln\\ln n$ with high probability as $n\\rightarrow \\infty$ (this is a known result). So, we can say that the minimum value of $a$ is less than $2\\ln n/\\ln\\ln n$ or it scales as $O(\\ln n/\\ln\\ln n)$.",
+  "lean": "theorem main :\n  (∀ (p : ℕ → ℝ), (∀ᶠ n in atTop, 0 ≤ p n ∧ p n ≤ 1) →\n    Tendsto (fun n : ℕ => (n:ℝ)*p n) atTop atTop →\n    ∀ ε : ℝ, 0 < ε → Tendsto (cutProbability p ε) atTop (𝓝 1)) ∧\n  (∀ (r : ℕ), 0 < r → ∀ ε : ℝ, 0 < ε →\n    Tendsto (cutProbability (CutLimit.log_prob r) ε) atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "mo-131310",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219038",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:14:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:32Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-432901",
+  "title": "On bounded solutions of a given fourth-order linear ODE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432901",
+  "module": "OMAStatements.S_mo_432901",
+  "file": "statements/mo-432901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the fourth-order linear ODE\n$$\n\\label{eq1}\nv^{(4)} + \\frac{-C_2 - 2\\alpha \\phi}{C_4}v'' + \\frac{4\\alpha \\phi'}{C_4}v' + \\frac{k_1 + 3k_3\\phi^2 -2\\alpha \\phi''}{C_4}v = 0.\n$$\nWithout getting into too much details, this ODE is obtained from a linearization of a nonlinear ODE about a solution $\\phi(x) = A \\operatorname{sech}(Bx)^2$ (where the constants $A$, $B$ depend on the parameters $C_2, C_4$, etc.), therefore $\\phi'(x)$ is one bounded solution. My question is, are there good ways to prove it is the only bounded solution, or, if there is another one, can we prove this second solution $w$ has $w(0) = w''(0) = 0$? Are there any methods, which allow one to answer such types of questions?\n\nWe know that in the far field ($x \\to \\pm \\infty$) the ODE looks like\n$$\nv^{(4)} - \\frac{C_2}{C_4}v'' + \\frac{k_1}{C_4}v = 0,\n$$\nand this constant coefficient equation has four solutions $e^{\\pm\\lambda_1 x}$, $e^{\\pm\\lambda_2 x}$ where $0 < \\lambda_1 < \\lambda_2$, Therefore, all solutions of the original equation converge exponentially fast to $0$ or $\\infty$ as $x \\to \\infty$. Furthermore, there are at most two solutions, which converge to zero as $x \\to \\infty$, so there cannot possibly …",
+  "lean": "theorem main :\n    ∀ C4 C2 α k1 k3 A B : ℝ,\n      C4 ≠ 0 → A ≠ 0 → B ≠ 0 →\n      (∃ l r : ℝ, 0 < l ∧ l < r ∧ ∀ z : ℝ,\n        C4 * z ^ 4 - C2 * z ^ 2 + k1 = C4 * (z ^ 2 - l ^ 2) * (z ^ 2 - r ^ 2)) →\n      let φ := profile A B\n      IsBoundedSolution C4 C2 α k1 k3 φ (deriv φ) →\n      ∀ w : ℝ → ℝ,\n        IsBoundedSolution C4 C2 α k1 k3 φ w →\n        (∃ c : ℝ, w = fun x => c * deriv φ x) ∨\n        (w 0 = 0 ∧ iteratedDeriv 2 w 0 = 0)",
+  "solution": {
+    "problem_id": "mo-432901",
+    "handle": "RiverMint78",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181345#proofs/mo-432901.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:17:42.589862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:21Z"
+}

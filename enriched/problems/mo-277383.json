@@ -1,0 +1,36 @@
+{
+  "id": "mo-277383",
+  "title": "An extremal problem in directed path systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277383",
+  "module": "OMAStatements.S_mo_277383",
+  "file": "statements/mo-277383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is a common rephrasing of the well-known open problem in extremal graph theory to (asymptotically) determine $ex(n, C_8)$:\n\n What is the asymptotically maximum $L = L(n)$ such that there exists a \"square-free\" set of $n$ paths through an $n$-node graph $G = (V, E)$, such that each path has length $L$?\n\n By \"square-free,\" we mean that there are no four distinct nodes $a, b, c, d \\in V$ and distinct paths $\\pi_{ab}, \\pi_{bc}, \\pi_{cd}, \\pi_{da}$ with $a, b \\in \\pi_{ab}$, etc.\n\nThe best known bound is $L = O(n^{1/4})$. I am curious about a directed version of the above question, where we view the paths as directed and we are sensitive to the direction of the square's edges. In particular, there are four different ways that the edges of a square can be directed:\n\nThese define four different versions of the above problem, where we view the paths as directed and the goal is to determine $L_a, L_b, L_c,$ or $L_d$ where only the corresponding type of square is forbidden. The first three cases turn out to be not so interesting: it's easy to see $L_a = \\Theta(n)$ (since we can make even a very long path system cycle-free by insisting that the paths are ordered according to a …",
+  "lean": "theorem main : ∀ n m : ℕ, 0 < n → ∀ (P : Paths n m) (rank : Equiv.Perm (Fin 4)), ¬ Square P rank → n * (m / 4)^4 ≤ 3 * n^4",
+  "solution": {
+    "problem_id": "mo-277383",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-277383.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:59.374967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:45Z"
+}

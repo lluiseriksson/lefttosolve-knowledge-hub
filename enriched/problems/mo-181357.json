@@ -1,0 +1,36 @@
+{
+  "id": "mo-181357",
+  "title": "Comodule analogue for statement that a faithful representation of an affine group scheme generates all",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/181357",
+  "module": "OMAStatements.S_mo_181357",
+  "file": "statements/mo-181357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $V$ is a faithful finite dimensional representation of an affine group scheme $G$ over a field $k$, then every finite dimensional representation of $G$ is isomorphic to a subquotient of $\\otimes^n (V \\oplus V^*)$, where $V^*$ is the dual representation (see for instance Milne, Basic theory of affine group schemes, VIII, Theorem 11.7).\n\nThe question is whether there is an analogue of this statement for possibly non-commutative Hopf algebras instead of affine group schemes and comodules instead of representations. The first question is what a is a good analogue of the property of a representation to be faithful. In the case of commutative Hopf algebras a condition is given in VIII, Lemma 11.6 Milnes notes. I am not sure if this is suitable in general. Please excuse this question being rather vague.",
+  "lean": "theorem main : ∀ (K H : Type) [Field K] [Ring H] [HopfAlgebra K H] (d : ℕ)\n    (a : Fin d → Fin d → H), Corep (K := K) a →\n    (∀ l, Corep (K := K) (coeff (K := K) a l)) →\n    (∀ h : H, ∃ (m : ℕ) (l : Fin m → List Bool) (i j : (t : Fin m) → WordIx d (l t))\n      (c : Fin m → K), h = ∑ t, c t • coeff (K := K) a (l t) (i t) (j t)) →\n    ∀ (n : ℕ) (w : Fin n → Fin n → H), Corep (K := K) w →\n    ∃ (T : Type) (_ : Fintype T) (l : T → List Bool)\n      (S : Submodule K ((t : T) → WordIx d (l t) → K)) (q : S →ₗ[K] (Fin n → K)),\n      Function.Surjective q ∧ ∀ (f : H →ₗ[K] K) (x : S),\n        ∃ y : S, (y.val = fun t => act (coeff (K := K) a (l t)) f (x.val t)) ∧\n          q y = act w f (q x)",
+  "solution": {
+    "problem_id": "mo-181357",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-181357.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T11:05:37.158417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:50Z"
+}

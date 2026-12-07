@@ -1,0 +1,36 @@
+{
+  "id": "mo-445780",
+  "title": "Forking in the p-adic field with valuation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/445780",
+  "module": "OMAStatements.S_mo_445780",
+  "file": "statements/mo-445780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I understand that the p-adic field with valuation has NTP2 and so forking=dividing. Does anyone have any explicit examples or a way of characterizing non-forking types and formulas in the theory of $Q_p$ (with valuation)?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], ∃ U : Ultrafilter ℚ_[p],\n    (∀ r : ℝ, 0 < r → {x : ℚ_[p] | x ≠ 0 ∧ ‖x‖ < r} ∈ U) ∧\n    (∀ a : ℚ_[p], ({a}ᶜ : Set ℚ_[p]) ∈ U) ∧\n    ∀ (M : Type) [L.Structure M] (e : L.ElementaryEmbedding ℚ_[p] M)\n      (f : Instance M), {a | holds f (e a)} ∈ U →\n      ∀ (k : ℕ) (g : Fin k → Instance M), (∀ i, obstruction (fun a => e a) (g i)) →\n        ¬ ∀ x, holds f x → ∃ i, holds (g i) x",
+  "solution": {
+    "problem_id": "mo-445780",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-445780.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:49.401381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:02Z"
+}

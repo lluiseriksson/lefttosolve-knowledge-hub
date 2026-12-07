@@ -1,0 +1,37 @@
+{
+  "id": "mo-361446",
+  "title": "Upper bound $\\tau_C := \\int_{\\|x\\| \\le 1}(vol(C \\cap (x + C))/vol(C))dx$ for a convex body $C \\subseteq \\mathbb R^n$, by reducing to a ball",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361446",
+  "module": "OMAStatements.S_mo_361446",
+  "file": "statements/mo-361446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a convex body in $\\mathbb R^n$, i.e a bounded convex subset of $\\mathbb R^n$ which has nonempty interior, and which is (A) open, or (B) closed (I'm not sure one makes more sense; choose the one which works best for you). Consider the number $\\tau_C \\in [0, 1]$ defined by \n\n$$\n\\tau_C := \\frac{1}{\\omega_n}\\int_{\\|x\\| \\le 1}\\frac{vol(C \\cap (x + C))}{vol(C)}dx = \\frac{1}{\\omega_n}\\int_{\\|x\\| \\le 1}\\mu_C(x + C)dx,\n$$\nwhere $\\omega_n$ is the volume of the unit ball in $\\mathbb R^n$ and $\\mu_C$ is the uniform measure of $C$. In general, estimating $\\tau_C$ would be challenging, since $C$ can be very arbitrary. An exception is when $C$ is euclidean ball. The goal is then to obtain good upper-bounds on $\\tau_C$.\n\nThe baseline approach. Let $C'$ be the Steiner symmetrization of $C$ w.r.t a coordinate axis. In this post (claim 4; also see comments under the question), it was shown that $\\tau_C \\le \\tau_{C'}$. On the other hand, it is well-known that $C$ can be symmetrized into a ball $B$ of same volume as $C$, via a process $C \\rightarrow C' \\rightarrow \\ldots \\rightarrow C^{(k)} \\rightarrow \\ldots \\rightarrow B$ (which is convergent in Hausdorff distance), it follows that …",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ C : Set (E n), Bornology.IsBounded C → Convex ℝ C →\n    (interior C).Nonempty → IsClosed C → tau C ≤ min 1 (volume C / omega n)",
+  "solution": {
+    "problem_id": "mo-361446",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-361446.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:34.87645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:12Z"
+}

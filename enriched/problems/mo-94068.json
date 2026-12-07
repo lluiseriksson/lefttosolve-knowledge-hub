@@ -1,0 +1,36 @@
+{
+  "id": "mo-94068",
+  "title": "Definite integral of $\\zeta(s)$ over the critical strip",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/94068",
+  "module": "OMAStatements.S_mo_94068",
+  "file": "statements/mo-94068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take the following definite integral:\n\n$$f(s):=\\int_s^{1-s} \\zeta(x) \\mathrm{d} x$$ \n\nwith $s \\in \\mathbb{C}$, $s=\\sigma \\pm ti$, $0<\\sigma<1$ and $t,\\sigma \\in \\mathbb{R}$.\n\nThe graph of $|f(s)|$ shows a monotonically increasing function for $\\sigma=\\frac12$ (as expected, it 'plateaus' exactly at the $\\rho$s) and an apparently strictly increasing function when $\\sigma\\ne\\frac12$. \n\nThere is however a small 'dip' in the area $1 < t < 3$, that unexpectedly induces a zero at $\\frac12 \\pm 2.50056818181399528638615277529..i$. For $\\sigma\\ne\\frac12$ there are no zeros.\n\nIs there anything known about this zero? Could it be proven that it only exists for $\\sigma=\\frac12$? \n\nThanks!",
+  "lean": "theorem main :\n    ∀ s : ℂ, (0 < s.re ∧ s.re < 1 → (criticalStripIntegral s = 0 → s.re = 1 / 2))",
+  "solution": {
+    "problem_id": "mo-94068",
+    "handle": "IbnouT",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/36396#proofs/mo-94068.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:08:28.614473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:57Z"
+}

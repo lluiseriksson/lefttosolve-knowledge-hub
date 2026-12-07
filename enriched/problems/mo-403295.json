@@ -1,0 +1,37 @@
+{
+  "id": "mo-403295",
+  "title": "Are nearby crossed homomorphisms from compact Lie groups crossed-conjugate?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/403295",
+  "module": "OMAStatements.S_mo_403295",
+  "file": "statements/mo-403295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Charles Rezk had highlighted in MO:q/123624 that \"Nearby homomorphisms from compact Lie groups are conjugate\", and in consequence -- further highlighted in Remark 2.2.1 of his Global Homotopy Theory and Cohesion -- that for $G$ and $\\Gamma$ Lie groups with $G$ compact, the homomorphism space $\\mathrm{Hom}(G,\\Gamma) \\subset \\mathrm{Maps}(G,\\,\\Gamma)$ decomposes under the adjoint action of $\\Gamma$ as:\n\n$$\n \\mathrm{Hom}(G,\\,\\Gamma)\n \\;\\;\\;\\;\\simeq\\;\n \\underset{\n { [\\phi] \\in }\n \\atop\n { H^1_{\\mathrm{Grp}}(G,\\,\\Gamma) }\n }{\\coprod}\n \\;\n \\Gamma/\\mathrm{Stab}_\\Gamma(\\phi)\n \\;\\;\\;\\;\\;\n \\in\n \\Gamma \\mathrm{Act}(\\mathrm{TopSp})\n \\,.\n$$\n\nI am wondering: Is the generalization of this statement to crossed homomorphisms still true?\n\nTo recall, for $G$ and $\\Gamma$ two groups, and in addition for\n\n$$\n \\alpha \\;\\colon\\; G \\longrightarrow \\mathrm{Aut}_{\\mathrm{Grp}}(\\Gamma)\n$$\n\nan action of $G$ on $\\Gamma$ by group automorphisms, a function $\\phi \\;\\colon\\; G \\longrightarrow \\Gamma$ is a crossed homomorphism if\n\n$$\n \\underset{g_1, g_2 \\in G}{\\forall}\n \\;\\;\\;\n \\phi(g_1 \\cdot g_2)\n \\;=\\;\n \\phi(g_1)\n \\cdot\n \\alpha(g_1)\n \\big(\n \\phi(g_2) \n \\big)\n \\,.\n$$\n\nMoreover, a pair $\\phi$, $\\phi'$ of such …",
+  "lean": "theorem main : ∀ {G E : Type*} [Group G] [Group E] [TopologicalSpace G]\n    [TopologicalSpace E] [CompactSpace G] [IsTopologicalGroup G] [IsTopologicalGroup E]\n    (p : E →ₜ* G),\n    (∀ f : G →ₜ* E, ∀ᶠ h in 𝓝 f, ∃ a : E, ∀ x, h x = a⁻¹ * f x * a) →\n    ∀ f : G →ₜ* E, (∀ x, p (f x) = x) → ∀ᶠ h in 𝓝 f,\n      (∀ x, p (h x) = x) → ∃ b : E, p b = 1 ∧ ∀ x, h x = b⁻¹ * f x * b",
+  "solution": {
+    "problem_id": "mo-403295",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-403295.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:43.956318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:16Z"
+}

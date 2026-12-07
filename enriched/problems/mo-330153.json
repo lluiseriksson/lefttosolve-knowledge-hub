@@ -1,0 +1,37 @@
+{
+  "id": "mo-330153",
+  "title": "Point-free topology, but with $\\sigma$-algebras instead of spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330153",
+  "module": "OMAStatements.S_mo_330153",
+  "file": "statements/mo-330153.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about $\\sigma$-algebras in relation to point-free topology. The question was inspired by a comment on a similar question I had:\n\nIf abstract $\\sigma$-algebras (i.e. certain boolean algebras) are to $\\sigma$-algebras on a set as the lattice of open sets is to a topological space, then we may wonder whether there is a correspondence between abstract and embedded $\\sigma$-algebras, just like the correspondence between frames and sober spaces in topology. That is, do we have a correspondence between abstract $\\sigma$-algebras and certain embedded $\\sigma$-algebras? Those certain embedded $\\sigma$-algebras would be analogous to sober spaces in topology.\n\nSpecifically, I want to think about how to modify this theorem:\n\n Theorem: Let $\\text{Frame}$ be the category of frames and let $\\text{Top}$ be the category of frames. There is a functor $\\text{Top} \\rightarrow \\text{Frame}$ sending a topological space $X$ to the hom-set $\\text{Top}(X, \\{ 0, 1\\})$ endowed with a certain lattice structure. There is a functor $\\text{Frame} \\rightarrow \\text{Top}$ sending a frame $F$ to the hom-set $\\text{Frame}(X, \\{0, 1\\})$ endowed with a certain topology. These functors form an …",
+  "lean": "theorem main :\n    (∀ (A : Type u) (o : Ops A) (X : Type v) [MeasurableSpace X],\n      ∃ e : Rep o X ≃ {f : X → Point o // Measurable f},\n        ∀ h x a, ((e h).val x).val a ↔ x ∈ h.val a) ∧\n    (∀ (A : Type u) (o : Ops A),\n      Sober (Point o) ∧ ∀ s : Set (Point o), MeasurableSet s ↔ ∃ a, hat o a = s) ∧\n    (∀ (X : Type v) [MeasurableSpace X],\n      Function.Injective (hat (eventsOps X)) ∧\n      (Sober X ↔ ∃ e : X ≃ᵐ Point (eventsOps X), ∀ x, e x = evalPt x))",
+  "solution": {
+    "problem_id": "mo-330153",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219064",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:14:53.855652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:32Z"
+}

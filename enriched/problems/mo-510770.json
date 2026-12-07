@@ -1,0 +1,37 @@
+{
+  "id": "mo-510770",
+  "title": "Cycle enclosing origin in random graph defined on ${\\bf Z}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/510770",
+  "module": "OMAStatements.S_mo_510770",
+  "file": "statements/mo-510770.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510770.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define a graph on the vertex set ${\\bf Z}^2$ as follows. Independently for each $(i,j)\\in{\\bf Z}^2$, flip a fair coin. If the coin is heads, connect $(i,j)$ with $(i+1,j+1)$, and if the coin is tails, connect $(i, j+1)$ with $(i+1,j)$. (So each vertex $v\\in {\\bf Z}^2$ has $\\deg(v) \\in [0,4]$.)\n\nMy question is: What the probability that there is a finite cycle surrounding the point $(0,1/2)$? (I chose a point that cannot lie on any edge or vertex just to avoid issues with whether a point on the boundary counts as inside or outside. Since the graph is infinite, the precise point doesn't really matter.)\n\nThis has a certain percolation flavour to it and I wonder if it hasn't been studied before. One can also ask the question in the case where the coin is not fair.",
+  "lean": "theorem main : Measure.infinitePi (fun _ : ℤ × ℤ => coin) surroundingCycleEvent = 1",
+  "solution": {
+    "problem_id": "mo-510770",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/36152#proofs/mo-510770.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-07T11:11:29.422288+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:23Z"
+}

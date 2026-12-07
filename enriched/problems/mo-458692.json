@@ -1,0 +1,37 @@
+{
+  "id": "mo-458692",
+  "title": "Dimension of Laplacian eigenspaces along a smooth 1-parameter family of metrics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458692",
+  "module": "OMAStatements.S_mo_458692",
+  "file": "statements/mo-458692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M^n,g)$ be a closed Riemannian manifold, $n \\geq 2$. For a smooth 1-parameter family $g_t$, $t \\in (-\\varepsilon, \\varepsilon)$, of Riemannian metrics on $M$ with $g_0 = g$, let $\\lambda_k(t)$, $k=0,1,2, \\dots$ be the eigenvalues of the Laplacian $\\Delta_{g_t}$ acting on $C^2(M)$, listed with multiplicities. For each $k = 0, 1, 2, \\dots$, let $E_k(t)$ be the eigenspace associated with $\\lambda_k(t)$.\n\nFor some fixed $k \\geq 1$, let $j \\leq k$ be such that $\\lambda_{j}(0) = \\lambda_k(0)$ and $\\lambda_{j-1}(0) < \\lambda_j(0)$.\n\nLet $$\\mathfrak{F}(t) = \\bigcup_{i=0}^{j-1} E_i(t).$$\n\nIn a paper by Fraser and Schoen (Minimal surfaces and eigenvalue problems, Lemma 2.2), they claim that $\\mathfrak{F}(t)$ has constant dimension for small $t$. Could you help me understand why this is true?",
+  "lean": "theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V]\n    (l : ℝ → ℕ → ℝ) (v : ℝ → ℕ → V) (j k : ℕ),\n    0 < j → j ≤ k → l 0 j = l 0 k → l 0 (j-1) < l 0 j →\n    (∀ i, ContinuousAt (fun t => l t i) 0) →\n    (∀ t, Monotone (l t)) → (∀ t, LinearIndependent ℝ (v t)) →\n    ∀ᶠ t in 𝓝 (0 : ℝ), Module.finrank ℝ ↥(⨆ i : Fin j, eig (l t) (v t) i : Submodule ℝ V) = j",
+  "solution": {
+    "problem_id": "mo-458692",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-458692.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:53.355039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:19Z"
+}

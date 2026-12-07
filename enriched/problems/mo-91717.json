@@ -1,0 +1,36 @@
+{
+  "id": "mo-91717",
+  "title": "Dual of idempotent semirings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91717",
+  "module": "OMAStatements.S_mo_91717",
+  "file": "statements/mo-91717.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By an idempotent semiring I mean a set equipped with a join-semilattice with bottom structure $(0,+)$ and a multiplicative monoid $(1,\\cdot)$ such that the following equations hold:\n\n$a \\cdot (b + c) = a \\cdot b + a \\cdot c$\n$\\;\\;\\;\\; (a + b) \\cdot c = a \\cdot c + b \\cdot c$\n$\\;\\;\\;\\; a \\cdot 0 = 0 = 0 \\cdot a$ \n\nLet $\\mathcal{A}$ be the category whose objects are the idempotent semirings and whose morphisms are the algebra morphisms i.e. functions preserving the operations. Is there any known concrete characterisation of $\\mathcal{A}^{op}$? What about in the case where one restricts to the full subcategory of finitely generated algebras?\n\nAny help much appreciated.",
+  "lean": "theorem main : ∀ (R S T : Type*) [Semiring R] [Semiring S] [Semiring T],\n  (∀ x : R, x+x=x) → (∀ x : S, x+x=x) → (∀ x : T, x+x=x) →\n  Function.Bijective (@inv R S _ _) ∧ (inv (RingHom.id R)).map = id ∧\n  (∀ (f : R →+* S) (g : S →+* T), (inv (g.comp f)).map = (inv f).map ∘ (inv g).map) ∧\n  ((∃ F : Finset R, Subsemiring.closure (F : Set R) = ⊤) ↔ AtomsGenerate R)",
+  "solution": {
+    "problem_id": "mo-91717",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-91717.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:07:09.100364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:35Z"
+}

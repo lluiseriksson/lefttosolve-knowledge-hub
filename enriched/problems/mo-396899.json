@@ -1,0 +1,37 @@
+{
+  "id": "mo-396899",
+  "title": "Frobenius algebras associated to posets and coalgebra structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396899",
+  "module": "OMAStatements.S_mo_396899",
+  "file": "statements/mo-396899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a finite poset that we assume for simplicity to be bounded (that is it has a global maximum M and minimum m).\nLet k be a field, then the classical incidence algebra $kP$ has $k$-vector space basis elements $e_i$ for all $i \\in P$ (the primitive idempotents) and $p_{l_2}^{l_1}$ for elements $l_1 < l_2$ in $P$.\n\nNow we define a new finite dimensional algebra called the \"Frobenius incidence algebra\" T(P) associated to $P$ as follows:\nT(P) has vector space basis elements $e_i$ for all $i \\in P$ (the primitive idempotents) and $p_{l_2}^{l_1}$ for elements $l_1 < l_2$ in $P$ and additionally the elements $p_{l_2}^{l_1}$ for $l_1 \\geq l_2$.\nThus the vector space dimension of $T(P)$ is two times the vector space dimension of $kP$.\nThe relations the basis elements satsify look complicated but are quite natural (as in the incidence algebra case):\n\n• $e_{l_1} p_{l_3}^{l_2}= \\delta_{l_1,l_2} p_{l_3}^{l_2}$.\n\n• $p_{l_2}^{l_1} e_{l_3} = \\delta_{l_2 , l_3} p_{l_2}^{l_1}$.\n\n• $e_{l_1} e_{l_2} = \\delta_{l_1,l_2} e_{l_1}$.\n\n• $p_{l_2}^{l_1} p_{l_4}^{l_3} = \\delta_{l_2, l_3} p_{l_4}^{l_1}$.\n\n• $p_{l}^{l} p_{l_2}^{l_1}=0$.\n\n• $p_{l_2}^{l_1} p_{l}^{l}=0$.\n\n• $ p_M^a p_m^M p_b^m$=0 for all …",
+  "lean": "theorem main : ∀ (P k : Type*) [PartialOrder P] [BoundedOrder P] [Fintype P] [Nontrivial P] [Field k] [DecidableEq P] [DecidableLE P],\n  ¬ ∃ ε : Basis P → k, ∀ x j : Basis P, (∑ i : Basis P, ε i * delta x i j) = if x = j then 1 else 0",
+  "solution": {
+    "problem_id": "mo-396899",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-396899.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:41.956466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:26:52Z"
+}

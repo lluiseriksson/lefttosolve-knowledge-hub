@@ -1,0 +1,36 @@
+{
+  "id": "mo-176074",
+  "title": "Density of rational functions in open Stein",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/176074",
+  "module": "OMAStatements.S_mo_176074",
+  "file": "statements/mo-176074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I repost here, after I tried here.\n\nLately I have been wondering on this problem: if $U \\subset \\mathbb C^n$ is an open Stein and I denote by $\\mathcal R(U)$ the set of rational functions on $\\mathbb C^n$ whose restriction to $U$ is holomorphic, is it true that the natural inclusion $\\mathcal R(U) \\to \\mathcal H(U)$ is dense? Here $\\mathcal H(U)$ denotes the algebra of holomorphic functions on $U$ endowed with the topology of uniform convergence over compacts.\n\nI know that when $n = 1$ this is essentially the content of Runge's approximation theorem, but I didn't find any reference for the several variables case in the literature I know, and I do have problems in extending the proof of the $1$-dimensional case. Namely, the difficulty I encountered is the following: given an open Stein $U$, a compact $K \\subset U$, I should provide a uniform approximation of any $f \\in \\mathcal H(K)$ with rational functions which are holomorphic inside $U$, and all what I can do is to approximate $f$ with rational functions which are holomorphic in a sufficiently small neighbourhood of $K$. In fact, if I am not mistaken, if one can prove this, then one can also prove the density of $\\mathcal R(U)$ …",
+  "lean": "theorem main :\n    ¬ (∀ (n : ℕ), 0 < n → ∀ (U : Set (Fin n → ℂ)),\n      IsOpen U →\n      (∀ (K : Set (Fin n → ℂ)), IsCompact K → K ⊆ U →\n        IsCompact {x ∈ U | ∀ (f : (Fin n → ℂ) → ℂ), DifferentiableOn ℂ f U →\n          ∀ M : ℝ, (∀ y ∈ K, ‖f y‖ ≤ M) → ‖f x‖ ≤ M}) →\n      ∀ (f : (Fin n → ℂ) → ℂ), DifferentiableOn ℂ f U →\n      ∀ (K : Set (Fin n → ℂ)), IsCompact K → K ⊆ U →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ (P Q : MvPolynomial (Fin n) ℂ) (g : (Fin n → ℂ) → ℂ),\n          Q ≠ 0 ∧ DifferentiableOn ℂ g U ∧\n          (∀ x ∈ U, MvPolynomial.eval x Q * g x = MvPolynomial.eval x P) ∧\n          ∀ x ∈ K, ‖g x - f x‖ < ε)",
+  "solution": {
+    "problem_id": "mo-176074",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219073",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T11:14:51.467145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T11:27:33Z"
+}
