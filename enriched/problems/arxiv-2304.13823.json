@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.13823",
+  "title": "Minimal log discrepancies of hypersurface mirrors",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.13823",
+  "module": "OMAStatements.S_arxiv_2304_13823",
+  "file": "statements/arxiv-2304.13823.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.13823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these examples are optimal in every dimension.\n\nFor certain quasismooth Calabi-Yau hypersurfaces in weighted projective space, the Berglund-Hübsch-Krawitz (BHK) mirror symmetry construction gives a concrete description of the mirror. We prove that the minimal log discrepancy of the quotient of such a hypersurface by its toric automorphism group is closely related to the weights and degree of the BHK mirror. As an application, we exhibit klt Calabi-Yau varieties with the smallest known minimal log discrepancy. We conjecture that these examples are optimal in every dimension.",
+  "lean": "theorem main : ∀ (k : ℕ) [NeZero k], 2 ≤ k → ∀ b : Fin k → ℚ,\n    (∏ t, b t + (-1) ^ (k - 1) ≠ 0 → (Aloop k b)⁻¹ = Mloop k b) ∧\n    ((∀ t, b t ≠ 0) → (Achain k b)⁻¹ = Mchain k b)",
+  "solution": {
+    "problem_id": "arxiv-2304.13823",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209022",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:04.752962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:40Z"
+}

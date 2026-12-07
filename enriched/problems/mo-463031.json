@@ -1,0 +1,36 @@
+{
+  "id": "mo-463031",
+  "title": "Kernels and cokernels in a quotient of an abelian category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463031",
+  "module": "OMAStatements.S_mo_463031",
+  "file": "statements/mo-463031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the construction of the quotient of an abelian category called the Serre quotient or Gabriel quotient. From the description here: https://en.wikipedia.org/wiki/Quotient_of_an_abelian_category, given an abelian category $\\mathcal{A}$ and its Serre subcategory $\\mathcal{B}$, we form a quotient category $\\mathcal{A}/\\mathcal{B}$ whose objects are those of $\\mathcal{A}$, but the hom-sets are\n\n$$\\operatorname{Hom}_{\\mathcal{A}/\\mathcal{B}}(X,Y)=\\varinjlim \\operatorname{Hom}_{\\mathcal{A}/\\mathcal{B}}(X',Y/Y')$$\n\nwhere the limit is over all $X'\\subset X$ and $Y'\\subset Y$ such that $X/X', Y'\\in \\mathcal{B}$. This quotient category is known to have the structure of an abelian category. How are the kernels and cokernels in the category $\\mathcal{A}/\\mathcal{B}$ defined?",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [Abelian C]\n    (D : Type u') [Category.{v'} D] [Preadditive D]\n    (P : ObjectProperty C) [P.IsSerreClass] (Q : C ⥤ D)\n    [Q.IsLocalization P.isoModSerre] [Q.Additive]\n    (X Y : C) (φ : Q.obj X ⟶ Q.obj Y),\n  ∃ (X' : C) (s : X' ⟶ X) (f : X' ⟶ Y), P.isoModSerre s ∧ Q.map s ≫ φ = Q.map f ∧\n    (∃ h : (Q.map (kernel.ι f) ≫ Q.map s) ≫ φ = 0,\n      Nonempty (IsLimit (KernelFork.ofι (Q.map (kernel.ι f) ≫ Q.map s) h))) ∧\n    (∃ h : φ ≫ Q.map (cokernel.π f) = 0,\n      Nonempty (IsColimit (CokernelCofork.ofπ (Q.map (cokernel.π f)) h)))",
+  "solution": {
+    "problem_id": "mo-463031",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209044",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:38.627412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:36Z"
+}

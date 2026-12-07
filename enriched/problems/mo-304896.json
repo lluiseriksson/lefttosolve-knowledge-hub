@@ -1,0 +1,36 @@
+{
+  "id": "mo-304896",
+  "title": "Closedness of the set of probability measures anihilating a measurable function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304896",
+  "module": "OMAStatements.S_mo_304896",
+  "file": "statements/mo-304896.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304896.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact metrizable topological space and let $f$\nbe a bounded, real valued, Borel function on $X$. Denoting by\n$P(X)$ the collection of all probability measures on $X$,\nconsider the subset\n $$\n Z(f):= \\left\\{μ∈P(X): \\int_X fdμ=0\\right\\}.\n $$\n\n Question: What is the most general condition one should require of $f$\n to ensure that $Z(f)$ is closed in the weak* topology of $P(X)$ (seen\n within the dual Banach space of $C(X)$).\n\nFor obvious reasons $Z(f)$ is closed when $f$ is continuous,\nbut it is also closed if, say, $f$ is the pointwise limit of an increasing\nsequence $\\{f_n\\}_n$ of non-negative continuous functions\n(hence lower semi-continuous). This is because\n $$\n Z(f) = \\bigcap_nZ(f_n),\n $$\n so $Z(f)$ is closed.\n\nOn the other hand, if the Borel subset $A⊆X$ is not open, there\nexists a sequence $\\{x_n\\}_n$ in the complement of $A$,\nconverging to a point $p$ in $A$. In this case the Dirac\nmeasures $δ_{x_n}$ all lie in $Z(1_A)$ (by $1_A$ I mean the\ncharacteristic function of $A$), and they converge weak*ly to\n$δ_p$, which isn't in $Z(1_A)$. Therefore $Z(1_A)$ is not\nclosed!",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]\n      (f : X → ℝ), Measurable f → (∃ B : ℝ, ∀ x, |f x| ≤ B) →\n      (IsClosed {μ : ProbabilityMeasure X | ∫ x, f x ∂(μ : Measure X) = 0} ↔\n        Continuous f ∨\n          (((∀ x, 0 ≤ f x) ∨ (∀ x, f x ≤ 0)) ∧ IsClosed {x | f x = 0}))",
+  "solution": {
+    "problem_id": "mo-304896",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208991",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:04.155518+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:42Z"
+}

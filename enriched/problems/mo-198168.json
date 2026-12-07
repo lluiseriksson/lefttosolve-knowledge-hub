@@ -1,0 +1,36 @@
+{
+  "id": "mo-198168",
+  "title": "Coboundary of a cup-product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/198168",
+  "module": "OMAStatements.S_mo_198168",
+  "file": "statements/mo-198168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\subset X$ be CW-complexes (or even manifolds). In cohomology with coefficients in a commutative ring $R$, we have a long exact sequence\n$$\\cdots \\rightarrow H^p(X,A)\\rightarrow H^p(X)\\rightarrow H^p(A)\\stackrel{\\partial_p }{\\rightarrow }H^{p+1}(X,A)\\rightarrow \\cdots$$\nLet $\\alpha $ in $H^p(A)$, $\\beta$ in $H^q(A)$. Is there a formula for $\\partial_{p+q} (\\alpha \\smile\\beta )$?",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] {C A : ℕ → Type*}\n    [∀ n, AddCommGroup (C n)] [∀ n, Module R (C n)]\n    [∀ n, AddCommGroup (A n)] [∀ n, Module R (A n)]\n    (dC : ∀ n, C n →ₗ[R] C (n + 1)) (dA : ∀ n, A n →ₗ[R] A (n + 1))\n    (res : ∀ n, C n →ₗ[R] A n)\n    (cupC : ∀ p q, C p → C q → C (p + q))\n    (cupA : ∀ p q, A p → A q → A (p + q))\n    (dSquared : ∀ n x, dC (n + 1) (dC n x) = 0)\n    (resSurj : ∀ n, Function.Surjective (res n))\n    (resD : ∀ n x, res (n + 1) (dC n x) = dA n (res n x))\n    (resCup : ∀ p q x y, res (p + q) (cupC p q x y) = cupA p q (res p x) (res q y))\n    (leibniz : ∀ p q x y, dC (p + q) (cupC p q x y) =\n      shiftDegree (cupC (p + 1) q (dC p x) y) + (-1 : R) ^ p • cupC p (q + 1) x (dC q y))\n    (p q : ℕ) (α : A p) (β : A q)\n    (closedCup : dA (p + q) (cupA p q α β) = 0),\n    ∃ x : C p, ∃ y : C q, res p x = α ∧ res q y = β ∧\n      let u := shiftDegree (cupC (p + 1) q (dC p x) y) +\n        (-1 : R) ^ p • cupC p (q + 1) x (dC q y)\n      u = dC (p + q) (cupC p q x y) ∧\n      res (p + q + 1) u = 0 ∧ dC (p + q + 1) u = 0 ∧\n      ∀ x' y', res p x' = α → res q y' = β →\n        ∃ v : C (p + q), res (p + q) v = 0 ∧\n          u - (shiftDegree (cupC (p + 1) q (dC p x') y') +\n            (-1 : R) ^ p • cupC p (q + 1) x' (dC q y')) = dC (p + q) v",
+  "solution": {
+    "problem_id": "mo-198168",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21323#proofs/mo-198168.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T14:02:18.46434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:27Z"
+}

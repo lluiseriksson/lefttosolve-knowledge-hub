@@ -1,0 +1,36 @@
+{
+  "id": "mo-482387",
+  "title": "Surjectivity of irreducible representation of Chevalley algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/482387",
+  "module": "OMAStatements.S_mo_482387",
+  "file": "statements/mo-482387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an associative algebra over an algebraically closed field $k$. The following theorem holds (see, for instance, Theorem $2.5$ on page $24$ in Introduction to Representation Theory by Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Dmitry Vaintrob, and Elena Yudovina, arXiv:0901.0827).\n\nTheorem: If $V$ is an irreducible finite-dimensional representation of $A$, then the map $\\rho: A \\to \\text{End}(V)$ is surjective.\n\nQuestion:\nLet $\\mathcal{L}(\\Phi, R)$ denote a Chevalley algebra over a (commutative) ring $R$ (with unity) of type $\\Phi$. Does an analogous result apply to such an algebra? (If necessary, we may assume that $\\Phi$ is an irreducible root system.)\n\nAny help would be greatly appreciated.",
+  "lean": "theorem main :     (∀ W : Submodule ℂ (Fin 2 → ℂ),\n      (∀ A : LieAlgebra.SpecialLinear.sl (Fin 2) ℂ, ∀ v ∈ W,\n        A.val.mulVec v ∈ W) → W = ⊥ ∨ W = ⊤) ∧\n    ¬ Function.Surjective\n      (fun A : LieAlgebra.SpecialLinear.sl (Fin 2) ℂ => Matrix.toLin' A.val)",
+  "solution": {
+    "problem_id": "mo-482387",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209063",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:31:40.180819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:32Z"
+}

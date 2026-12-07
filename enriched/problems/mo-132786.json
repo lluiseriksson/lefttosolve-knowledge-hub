@@ -1,0 +1,36 @@
+{
+  "id": "mo-132786",
+  "title": "Testing contrasts in statistics: Is this provably a hard problem, or not?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/132786",
+  "module": "OMAStatements.S_mo_132786",
+  "file": "statements/mo-132786.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Scheffé's method for identifying statistically significant contrasts is widely known. A contrast among the means $\\mu_i$, $i=1,\\ldots,r$ of $r$ populations is a linear combination $\\sum_{i=1}^r c_i \\mu_i$ in which $\\sum_{i=1}^r c_i=0$, and a scalar multiple of a contrast is essentially the same contrast, so one could say the set of contrasts is a projective space. Scheffé's method tests a null hypothesis that says all contrasts among these $r$ populations is $0$, and given a significance level $\\alpha$, rejects the null hypothesis with probability $\\alpha$ given that the null hypothesis is true. And if the null hypothesis is rejected, Scheffé points out that his test tells us which contrasts differ significantly from $0$ (I'm not sure the Wikipedia article I linked to points that out).\n\nI would like to know if one can do something similar in a different sort of situation. Consider a simple linear regression model $Y_i = \\alpha + \\beta x_i + \\varepsilon_i$, where $\\varepsilon_i\\sim\\operatorname{i.i.d.}N(0,\\sigma^2)$, $i=1,\\ldots,n$.\n\nThe null hypothesis I want to consider concerns a different sort of contrast. It says there is no subset $A\\subseteq\\lbrace 1,\\ldots,n\\rbrace$ such …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (x : Fin n → ℝ), 2 ≤ n →\n      (∀ y : Fin n → ℝ,\n        (candidates x y).card ≤ (n * (n - 1) / 2 + 1) * (n - 1) ∧\n        (∀ S ∈ candidates x y, S.Nonempty ∧ S ≠ Finset.univ) ∧\n        ∃ S ∈ candidates x y, ∃ s a b : ℝ,\n          alternativeRSS x y = loss x y S s a b ∧\n          ∀ (T : Finset (Fin n)) (s' a' b' : ℝ), T.Nonempty → T ≠ Finset.univ →\n            loss x y S s a b ≤ loss x y T s' a' b') ∧\n      Measurable (gain x) ∧\n      (∀ (a s σ : ℝ), 0 < σ → ∀ (u : Fin n → ℝ),\n        gain x (fun i => a + s * x i + σ * u i) = gain x u) ∧\n      (∀ (a s σ : ℝ), 0 < σ → ∀ α : ENNReal, α ≤ 1 →\n        standardErrors n {u | pValue x (fun i => a + s * x i + σ * u i) ≤ α} ≤ α) ∧\n      (∀ (B : ℕ) (a s σ : ℝ), 0 < σ → ∀ α : ENNReal, α ≤ 1 →\n        (Measure.pi (fun _ : Fin (B+1) => standardErrors n)) {u |\n          monteCarloP x (fun i => a + s * x i + σ * u 0 i) (fun k => u k.succ) ≤ α} ≤ α)",
+  "solution": {
+    "problem_id": "mo-132786",
+    "handle": "queelius",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222769",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T23:32:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:18Z"
+}

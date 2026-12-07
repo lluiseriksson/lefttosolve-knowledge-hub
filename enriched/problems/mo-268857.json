@@ -1,0 +1,36 @@
+{
+  "id": "mo-268857",
+  "title": "For which topological spaces X does an exponential object Y^X exist for all \"nice\" topological spaces Y?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/268857",
+  "module": "OMAStatements.S_mo_268857",
+  "file": "statements/mo-268857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A topological space $X$ is exponentiable, meaning that that an exponential object $Y^X$ exists for every topological space $Y$, iff $X$ is core-compact.\n\nHowever, in the only proof I know of that non-core-compact spaces are non-exponentiable (here: http://www.cs.bham.ac.uk/~mhe/papers/newyork.pdf), the counterexample given is that there is no exponential object $\\mathbb{S}^X$, where $\\mathbb{S}$ is Sierpinski space, which is a kind of strange topological space.\n\nAre there known theorems of the form \"If (and possibly only if) $X$ satisfies some property P (weaker than core-compactness), then an exponential object $Y^X$ exists for every space $Y$ in some class $\\mathcal{C}$ of nice topological spaces\"? Alternatively, is it known that even for certain narrow classes $\\mathcal{C}$ of topological spaces, if an exponential object $Y^X$ exists for every $Y\\in\\mathcal{C}$, then $X$ must be core-compact?",
+  "lean": "theorem main : (∀ (X : Type*) [TopologicalSpace X] [IrreducibleSpace X], HausdorffExponentials X) ∧\n  (@HausdorffExponentials ℝ (cocountable ℝ) ∧ ¬ @CoreCompact ℝ (cocountable ℝ))",
+  "solution": {
+    "problem_id": "mo-268857",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208950",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:24:30.081292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:44Z"
+}

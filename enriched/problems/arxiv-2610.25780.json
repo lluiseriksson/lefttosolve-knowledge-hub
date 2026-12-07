@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.25780",
+  "title": "Convergence of alternating score-system iterations for regularized Landau particle dynamics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.25780",
+  "module": "OMAStatements.S_arxiv_2610_25780",
+  "file": "statements/arxiv-2610.25780.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.25780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Atomic Coulomb and simultaneous particle-zero-regularization limits remain open.\n\nWe analyze an alternating iteration for score-based particle approximations of the homogeneous Landau equation. Each step computes a regularized score along the previous trajectory and recomputes the trajectory with that score frozen. First, at fixed positive regularization, we prove existence, uniqueness, and $W_1$-Lipschitz stability of a Tikhonov score minimizer in a vector-valued reproducing kernel Hilbert space embedded in $C_b^2$. For bounded Lipschitz collision matrices, this yields factorial convergence to the coupled regularized dynamics on every finite interval, with constants independent of particle number. Global objective gaps and system residuals control inexact solves, and structural kernel assumptions ensure momentum and energy conservation. The mean-field and alternating-iteration limits commute at fixed regularization in this regime. Second, score-difference cancellation extends the theory to far-field-truncated Landau kernels with $γ\\geq -2$ and the uncut case $γ=-2$. For the uncut three-dimensional Coulomb kernel, a separate continuum construction gives local factorial convergence from bounded, compactly supported densities. Third, we characterize the obstruction to removing regularization at fixed particle number and establish …",
+  "lean": "theorem main : ∀ (d N : ℕ) (_hN : 0 < N) (T : ℝ) (_hT : 0 < T)\n    (A : Velocity d → Velocity d →L[ℝ] Velocity d)\n    (_hAb : ∃ M : ℝ, ∀ x, ‖A x‖ ≤ M)\n    (_hAl : ∃ L : NNReal, LipschitzWith L A)\n    (even : ∀ x, A (-x) = A x)\n    (symm : ∀ x u v, ⟪u, A x v⟫_ℝ = ⟪A x u, v⟫_ℝ)\n    (radial : ∀ x, A x x = 0)\n    (s : ℝ → Velocity d → Velocity d)\n    (_hs : ContinuousOn (fun p : ℝ × Velocity d => s p.1 p.2)\n      ((Set.Icc 0 T).prod Set.univ))\n    (_hsb : ∃ M : ℝ, ∀ t ∈ Set.Icc 0 T, ∀ x, ‖s t x‖ ≤ M)\n    (z : ℝ → Fin N → Velocity d)\n    (ode : ∀ t ∈ Set.Icc 0 T, ∀ i,\n      HasDerivWithinAt (fun u => z u i) (force A (s t) (z t) i) (Set.Icc 0 T) t),\n    ∀ t ∈ Set.Icc 0 T,\n      (N : ℝ)⁻¹ • (∑ i, z t i) = (N : ℝ)⁻¹ • (∑ i, z 0 i) ∧\n      (N : ℝ)⁻¹ * (∑ i, ‖z t i‖ ^ 2) = (N : ℝ)⁻¹ * (∑ i, ‖z 0 i‖ ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-2610.25780",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209146",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T13:35:04.610623+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:30Z"
+}

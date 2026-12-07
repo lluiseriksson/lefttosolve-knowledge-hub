@@ -1,0 +1,36 @@
+{
+  "id": "mo-422230",
+  "title": "Modules with special properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/422230",
+  "module": "OMAStatements.S_mo_422230",
+  "file": "statements/mo-422230.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\End{End}$Let $A$ be a finite dimensional algebra and $M$ an indecomposable (right) module with the property that every nilpotent element of $\\End_A(M)$ annihilates the socle $\\mathrm{soc}_A(M)$ of $M$. Note that $M$ is an $\\End_A(M)$ left module.\n\nQuestion: Are there equivalent characterisations for modules $M$ with this property, possibly only using the right $A$-module structure of $M$? Is it possible to check whether a given module has this property using the GAP-package QPA?\n\nSuch modules are considered in \"On algebras of finite representation type\" by Spencer Dickson, Trans. AMS 1969 (link at AMS site).",
+  "lean": "theorem main : ∀ (K A M : Type*) [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]\n    [AddCommGroup M] [Module Aᵐᵒᵖ M] [Module K M] [IsScalarTower K Aᵐᵒᵖ M]\n    [SMulCommClass Aᵐᵒᵖ K M] [FiniteDimensional K M] [Nontrivial M]\n    (hind : ∀ S T : Submodule Aᵐᵒᵖ M, IsCompl S T → S = ⊥ ∨ T = ⊥)\n    (r s : ℕ)\n    (radicalBasis : Module.Basis (Fin r) K\n      ((Ring.jacobson (Module.End Aᵐᵒᵖ M)).restrictScalars K))\n    (socleBasis : Module.Basis (Fin s) K ((moduleSocle Aᵐᵒᵖ M).restrictScalars K)),\n    (∀ f : Module.End Aᵐᵒᵖ M, IsNilpotent f → moduleSocle Aᵐᵒᵖ M ≤ LinearMap.ker f) ↔\n      ∀ i j, (radicalBasis i : Module.End Aᵐᵒᵖ M) (socleBasis j : M) = 0",
+  "solution": {
+    "problem_id": "mo-422230",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209123",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:35:05.337776+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:43:28Z"
+}
