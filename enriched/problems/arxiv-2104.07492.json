@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.07492",
+  "title": "The Gaussian Structure of the Singular Stochastic Burgers Equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.07492",
+  "module": "OMAStatements.S_arxiv_2104_07492",
+  "file": "statements/arxiv-2104.07492.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.07492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The number of levels in this decomposition diverges to infinite as we move to the stochastically forced Burgers equation associated to the KPZ equation, which we conjecture is just beyond the validity of our results (and certainly the current proof).\n\nWe consider the stochastically forced Burgers equation with an emphasis on spatially rough driving noise. We show that the law of the process at a fixed time $t$, conditioned on no explosions, is absolutely continuous with respect to the stochastic heat equation obtained by removing the nonlinearity from the equation. This establishes a form of ellipticity in this infinite dimensional setting. The results follow from a recasting of the Girsanov Theorem to handle less spatially regular solutions while only proving absolute continuity at a fixed time and not on path-space. The results are proven by decomposing the solution into the sum of auxiliary processes which are then shown to be absolutely continuous in law to a stochastic heat equation. The number of levels in this decomposition diverges to infinite as we move to the stochastically forced Burgers equation associated to the KPZ equation, which we conjecture is just beyond the validity of our results (and certainly the current proof). The analysis provides insights into the structure of the solution as we approach the …",
+  "lean": "theorem main :\n    ∀ {ι : Type*} (eigen q : ι → ℝ) (n : ℕ) (a₀ : ℝ) (a : Fin (n + 1) → ℝ),\n      (∀ k, 1 ≤ eigen k) → StrictAnti (Fin.cons a₀ a) → Comparable eigen q a₀ →\n      ∃ q₀ : ι → ℝ, ∃ noise : Fin (n + 1) → ι → ℝ,\n        Comparable eigen q₀ a₀ ∧ (∀ i, Comparable eigen (noise i) (a i)) ∧\n        ∀ k, (q k)^2 = (q₀ k)^2 + ∑ i, (noise i k)^2",
+  "solution": {
+    "problem_id": "arxiv-2104.07492",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188705",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:47.817846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:22Z"
+}

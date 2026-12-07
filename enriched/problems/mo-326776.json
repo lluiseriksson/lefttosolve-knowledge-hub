@@ -1,0 +1,36 @@
+{
+  "id": "mo-326776",
+  "title": "Relating the shortest vector of a lattice to the orthogonal complement of the lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326776",
+  "module": "OMAStatements.S_mo_326776",
+  "file": "statements/mo-326776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By a lattice we mean sub-lattice of $\\mathbb{Z}^n \\cap V$, where $V$ is a subspace of $\\mathbb{R}^n$ defined over $\\mathbb{Q}$. We say that a lattice $\\Lambda$ is primitive if a basis of $\\Lambda$ can be extended to form a basis of $\\mathbb{Z}^n$. \n\nFor a given lattice $\\Lambda$, define its orthogonal complement $\\Lambda^\\ast$ by \n\n$$\\displaystyle \\Lambda^\\ast = \\{\\mathbf{x} \\in \\mathbb{Z}^n : \\mathbf{x} \\cdot \\mathbf{y} = 0 \\text{ for all } \\mathbf{y} \\in \\Lambda\\}.$$\n\nIt is known that if $\\Lambda$ is primitive, then $\\det(\\Lambda) = \\det(\\Lambda^\\ast)$.\n\nSuppose that we are given a lattice $\\Lambda$, contained in a proper subspace $V \\subset \\mathbb{Q}^n$. Suppose that we know have an explicit basis for $\\Lambda^\\ast$. Do we then have any control over the length of the shortest vector in $\\Lambda$? Is there any way to explicitly control the length of the shortest basis vector of $\\Lambda$ given data from $\\Lambda^\\ast$?",
+  "lean": "theorem main :\n    (∀ (n r : ℕ), r < n → ∀ (L : Submodule ℤ (Fin n → ℤ)),\n      orthogonal (orthogonal L) = L →\n      ∀ (B : Fin r → Fin n → ℤ),\n        Submodule.span ℤ (Set.range B) = orthogonal L →\n        ∃ v ∈ L, v ≠ 0 ∧\n          squaredLength v ≤ (n : ℤ) * ((2 * (entrySum B : ℤ) + 1) ^ r)^2) ∧\n    (∀ C : ℕ, ∃ L : Submodule ℤ (Fin 2 → ℤ),\n      orthogonal L = orthogonal horizontalAxis ∧ L ≠ ⊥ ∧\n      ∀ v ∈ L, v ≠ 0 → (C : ℤ)^2 < squaredLength v)",
+  "solution": {
+    "problem_id": "mo-326776",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208938",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:47.366561+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:26Z"
+}

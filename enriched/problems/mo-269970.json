@@ -1,0 +1,36 @@
+{
+  "id": "mo-269970",
+  "title": "homotopy type of metric spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269970",
+  "module": "OMAStatements.S_mo_269970",
+  "file": "statements/mo-269970.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269970.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d)$ be a metric space, $p\\in X$ and $U_p$ a neighborhood of $p$ such that there exists a bi-Lipschitz map\n\n$F:U_p\\to \\mathbb{R}^n$\n\n(we regard $\\mathbb{R}^n$ with the usual Euclidean metric). Let us also assume that the Lipschitz constant of $F$ is almost $1$, i.e.,\n\n$ (1+\\varepsilon)^{-1}d(x,y) \\leq \\| F(x)-F(y)\\| \\leq (1+\\varepsilon)d(x,y)$,\n\nwhere $\\varepsilon>0$ is very small (but fixed).\n\nNow, let us denote\n\n$\\overline{B_r(p)} = \\{ x\\in X \\mid d(x,p)\\leq r \\}$\n\n$S_r(p)=\\{x\\in X \\mid d(x,p)=r\\}$\n\nThen for a small enough $r$, so that $\\overline{B_r(p)}\\subseteq U_p$, the bi-Lipschitz condition implies that\n\n$B_{(1+\\varepsilon)^{-1}r}(F(p))\\subset F(B_r(p))\\subset B_{(1+\\varepsilon)r}(F(p))$.\n\nQuestion Is it true that the set $F(S_r(p))$ is homotopy equivalent to $S_{(1+\\varepsilon)r}(F(p))$ (or $S_{(1+\\varepsilon)^{-1}r}(F(p))$) for sufficiently small $r$?\n\nIf this is the case, is it possible to make the homotopy proper?\n\nIf this is too much to ask, is it true if one assumes that $X$ is an Alexandrov space with CBB and $p$ is a regular point?",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ ε : ℝ, 0 < ε →\n    ∃ d : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ,\n      (∀ x, d x x = 0) ∧ (∀ x y, d x y = 0 → x = y) ∧ (∀ x y, d x y = d y x) ∧\n      (∀ x y z, d x z ≤ d x y + d y z) ∧\n      (∀ x y, (1 + ε)⁻¹ * d x y ≤ ‖x - y‖ ∧ ‖x - y‖ ≤ (1 + ε) * d x y) ∧\n      ∀ r₀ : ℝ, 0 < r₀ → ∃ r : ℝ, 0 < r ∧ r < r₀ ∧\n        IsEmpty (ContinuousMap.HomotopyEquiv {x : EuclideanSpace ℝ (Fin n) | d x 0 = r}\n          (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) ((1 + ε) * r))) ∧\n        IsEmpty (ContinuousMap.HomotopyEquiv {x : EuclideanSpace ℝ (Fin n) | d x 0 = r}\n          (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) ((1 + ε)⁻¹ * r)))",
+  "solution": {
+    "problem_id": "mo-269970",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206351",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.044753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:06Z"
+}

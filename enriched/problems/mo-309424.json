@@ -1,0 +1,37 @@
+{
+  "id": "mo-309424",
+  "title": "Geometric meaning of the chi-square \"measure of association\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309424",
+  "module": "OMAStatements.S_mo_309424",
+  "file": "statements/mo-309424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Statistics, there's a standard test of independence of two random variables taking values in finite sets $I,J$. It relies on the computation of $\\chi$-square statistics, \n$$\n\\chi^2:=\\sum_{(i,j)\\in I\\times J}\\frac{(p_{ij}-p_{i+}p_{+j})^2}{p_{i+}p_{+j}}.\n$$\nHere $p_{i,j}$ is the probability that the two variables take values $i,j$ (or, in the statistical context, the observed frequency of the corresponding outcomes), and $p_{i+}=\\sum_jp_{ij}$, $p_{+j}=\\sum_ip_{ij}$. The idea behind the test is that under the null-hypothesis that the variables are independent, and under certain natural assumptions, this will approximately follow $\\chi^2$ distribution, and thus too large a value allows one to reject the null-hypothesis (and, conversely, two small a value is sometimes used as a hint at rigged data). \n\nWhat I'm looking for is a geometric insight into the above quantity. We have a function on the set of $|J|$-tuples of $|I|$-dimensional vectors in the positive cone which sum to a probability vector. This function vanishes iff all the vectors are proportional. I would like to understand its geometric meaning: e. g., is it possible to estimate it accurately from above and below with …",
+  "lean": "theorem main : ∀ {I J : Type*} [Fintype I] [Fintype J]\n    (p : I → J → ℝ) (hp : ∀ i j, 0 ≤ p i j)\n    (ht : ∑ j, ∑ i, p i j = 1),\n    let r : I → ℝ := fun i => ∑ j, p i j\n    let c : J → ℝ := fun j => ∑ i, p i j\n    let q : I × J → ℝ := fun a => r a.1 * c a.2\n    let S := {a : I × J // 0 < q a}\n    let chi : ℝ := ∑ a : S, (p a.val.1 a.val.2 - q a.val)^2 / q a.val\n    let embed : (S → ℝ) → EuclideanSpace ℝ S :=\n      fun f => WithLp.toLp 2 (fun a => Real.sqrt (q a.val) * f a)\n    chi = dist (embed (fun a => p a.val.1 a.val.2 / q a.val)) (embed (fun _ => 1)) ^ 2 ∧\n    (chi = 0 ↔ ∀ i j, p i j = r i * c j) ∧\n    (chi = 0 ↔ ∃ v : I → ℝ, (∀ i, 0 ≤ v i) ∧ (∑ i, v i = 1) ∧\n      ∀ i j, p i j = c j * v i) ∧\n    (∀ l u : ℝ, 0 < l → 0 < u → (∀ a : S, l ≤ q a.val ∧ q a.val ≤ u) →\n      (∑ a : S, (p a.val.1 a.val.2 - q a.val)^2) / u ≤ chi ∧\n      chi ≤ (∑ a : S, (p a.val.1 a.val.2 - q a.val)^2) / l)",
+  "solution": {
+    "problem_id": "mo-309424",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206425",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:47.513408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:25Z"
+}

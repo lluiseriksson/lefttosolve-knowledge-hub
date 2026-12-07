@@ -1,0 +1,36 @@
+{
+  "id": "mo-315078",
+  "title": "Is the Mandelbrot set weakly self-similar?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315078",
+  "module": "OMAStatements.S_mo_315078",
+  "file": "statements/mo-315078.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315078.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A subset $F$ of an Euclidean space $E$ will be called weakly self-similar if for all $x \\in F$ there is $\\epsilon_x>0$ such that for all positive $\\epsilon \\le \\epsilon_x$ there are $y \\in F$, $\\epsilon' \\ge \\epsilon_x$ and a similarity $s$ of $E$ such that $$s(F \\cap B(y,\\epsilon')) = F \\cap B(x,\\epsilon) $$ with $B(z,r)$ the ball of center $z$ and radius $r$.\n\nQuestion: Is the Mandelbrot set weakly self-similar? \n\nIf so: Is there $\\alpha>0$ such that for all $x \\in F$, we can take $\\epsilon_x>\\alpha ?$",
+  "lean": "theorem main : WeaklySelfSimilar mandelbrotSet",
+  "solution": {
+    "problem_id": "mo-315078",
+    "handle": "StarSelena",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/197481",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:47.562488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:23Z"
+}

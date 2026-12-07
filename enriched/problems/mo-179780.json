@@ -1,0 +1,37 @@
+{
+  "id": "mo-179780",
+  "title": "A compactification of the non-negative rationals with the discrete topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/179780",
+  "module": "OMAStatements.S_mo_179780",
+  "file": "statements/mo-179780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be the set of non-negative rational numbers. (If it makes any difference, feel free to take the non-negative dyadic rationals instead.) Let $B=\\ell_\\infty(S)$; as a ${\\rm C}^*$-algebra this is isomorphic to $\\ell_\\infty({\\bf N})$ and so the Gelfand spectrum of $B$ is homeomorphic to $\\beta{\\bf N}$.\n\nNow let\n$$A=\\{ f \\in B \\colon f(t) \\to 0 \\hbox{ as $t\\to+\\infty$} \\}.$$\n (That is, for all $\\varepsilon>0$ there exists $K\\in [0,\\infty)$ such that $|f(t)| < \\varepsilon$ whenever $t\\in S\\cap (K,\\infty)$.)\nThis is a closed ideal in $B$, in particular it's an abelian ${\\rm C}^*$-algebra so we can consider its Gelfand spectrum $\\Phi_A$.\n\nLet $\\Omega_S$ be the one-point compactification of $\\Phi_A$, which is homeomorphic to a quotient of $\\beta {\\bf N}$.\n\n Question. Does this compactification of the discrete space $S$ have a name in the literature, and does it admit any description more concrete than saying \"it consists of equivalence classes of certain ultrafilters\"?\n\nI guess that one could make a more abstract version of the question by looking at a total order on a countable discrete space $T$ and considering the corresponding compactification of $T$. Note that I'm not …",
+  "lean": "theorem main :\n    ∀ (slice : ℕ → Type) [∀ n, TopologicalSpace (slice n)]\n      [∀ n, DiscreteTopology (slice n)] (f : (Σ n, slice n) → ℂ),\n      ((∃ C ≥ 0, ∀ x, ‖f x‖ ≤ C) ∧\n        ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ x : slice n, ‖f ⟨n,x⟩‖ < ε) ↔\n      ∃! F : C(OnePoint (Σ n, StoneCech (slice n)), ℂ),\n        F ∞ = 0 ∧ ∀ n (x : slice n), F ↑(⟨n, stoneCechUnit x⟩ :\n          Σ n, StoneCech (slice n)) = f ⟨n,x⟩",
+  "solution": {
+    "problem_id": "mo-179780",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206448",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:48.143175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:19Z"
+}

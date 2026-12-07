@@ -1,0 +1,36 @@
+{
+  "id": "mo-496157",
+  "title": "An observation regarding cubic norm forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496157",
+  "module": "OMAStatements.S_mo_496157",
+  "file": "statements/mo-496157.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a norm form is typically defined as follows. Let $K$ be a number field of degree $n$ over $\\mathbb{Q}$, and pick any $\\mathbb{Z}$-linearly independent elements $\\{\\omega_1, \\cdots, \\omega_n\\} \\subset \\mathcal{O}_K$, where $\\mathcal{O}_K$ is the ring of integers of $K$. Then the polynomial\n\n$$\\displaystyle F(x_1, \\cdots, x_n) = N_{K/\\mathbb{Q}} (\\omega_1 x_1 + \\cdots + \\omega_n x_n)$$\n\nis called a norm form.\n\nIn my paper On monic abelian cubics, I found the following norm form\n\n$$\\displaystyle G_{c_1, c_2}(u,s,t) = -u^3 + 3c(s^2 - st + t^2)u +c((2c_1 - c_2) s^3 -3(c_1 + c_2)s^2 t + 3(2c_2 - c_1)st^2 + (2c_1 - c_2)t^3 ),$$\n\nwhere $c = c_1^2 - c_1 c_2 + c_2^2$ and $c_1, c_2 \\in \\mathbb{Z}$. Generically, the underlying cubic field is always a cyclic cubic field (as can be inferred from the title of my paper).\n\nThis particular $G_{c_1, c_2}(u,s,t)$ has a salient feature that I did not notice until recently. The $s,t$-part of $G_{c_1, c_2}$ is a binary cubic form $g_{c_1, c_2}(s,t)$, which can be seen to correspond to a cubic order, typically a suborder of the ring of integers of some cyclic cubic field. The $u^1$-coefficient, namely $3c(s^2 - st + t^2)$, can be seen as the …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [NumberField K] [IsGalois ℚ K],\n    Module.finrank ℚ K = 3 → ∀ basis : Module.Basis (Fin 3) ℤ (𝓞 K),\n    basis 0 = 1 → ∃ a b : ℤ, ∃ T : (Fin 3 → ℤ) ≃ₗ[ℤ] (Fin 3 → ℤ),\n      ∀ x, normForm basis x = (cubic a b (T x) : ℚ)",
+  "solution": {
+    "problem_id": "mo-496157",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209863",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:48.012927+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:20Z"
+}

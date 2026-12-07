@@ -1,0 +1,37 @@
+{
+  "id": "mo-190931",
+  "title": "(Affine) Schemes and the point of view of morphisms with values in a field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/190931",
+  "module": "OMAStatements.S_mo_190931",
+  "file": "statements/mo-190931.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190931.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative ring with unity. If $\\varphi_1 : A \\rightarrow K_1$ and $\\varphi_2 : A \\rightarrow K_2$ are ring morphisms from $A$ to fields, $\\varphi_1$ and $\\varphi_2$ are said to $1$-equivalent (resp. $2$-equivalent) if (and only if, but it is a definition) there exists a ring morphism $\\varphi : A \\rightarrow K$ to a field $K$ and field morphisms $i_1 : K\\rightarrow K_1$ and $i_2 : K\\rightarrow K_2$ (resp. field morphisms $i_1 : K_1 \\rightarrow K$ and $i_2 : K_2\\rightarrow K$ ) such that $i_{\\alpha} \\circ \\varphi = \\varphi_{\\alpha}$ (resp. such that $i_{\\alpha} \\circ \\varphi_{\\alpha} = \\varphi$) for $\\alpha = 1,2$. Obviously $\\varphi_1$ and $\\varphi_2$ are $1$-equivalent (resp. $2$-equivalent) if and only if they have the same kernel $\\mathfrak{p}$ (a prime ideal of $A$), and then \"everything will go through the field of fractions $\\kappa(\\mathfrak{p})$ of $A / \\mathfrak{p}$, also residue field of $A$ at $\\mathfrak{p}$. One gets $X = \\textrm{Spec}(A)$ as a set, and one can easily after that get its Zariski site.\n\nThis is classic indeed. The only question remaining is : on what is the $1$ (or $2$)-equivalence defined ? On something that we could write $\\coprod_{K} …",
+  "lean": "theorem main : (∀ x y : Point A, (commonSource x y ↔ RingHom.ker x.map = RingHom.ker y.map) ∧ (commonTarget x y ↔ RingHom.ker x.map = RingHom.ker y.map)) ∧ ∃ e : Quotient (kernelSetoid A) ≃ PrimeSpectrum A, ∀ x : Point A, (e (Quotient.mk _ x)).asIdeal = RingHom.ker x.map",
+  "solution": {
+    "problem_id": "mo-190931",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206388",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:50.788846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:14Z"
+}

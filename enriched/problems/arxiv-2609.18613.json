@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.18613",
+  "title": "Curved commutators in higher dimensions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.18613",
+  "module": "OMAStatements.S_arxiv_2609_18613",
+  "file": "statements/arxiv-2609.18613.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.18613.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This fully solve a key point left open by Bongers, Guo, Li and Wick, which was affirmatively answered recently only for dimension two.\n\nWe complete the characterization of the $L^p$ boundedness of the commutators $[b, H_γ]$ of pointwise multiplication and the Hilbert transform along monomial curves in any dimension. This fully solve a key point left open by Bongers, Guo, Li and Wick, which was affirmatively answered recently only for dimension two. We achieve this by a novel but elementary argument, avoiding the complicated geometry structure in higher dimensions.",
+  "lean": "theorem main :\n    ∀ β₁ β₂ : ℝ, 1 < β₁ → β₁ < β₂ →\n    ∃ N₀ : ℝ, 1 ≤ N₀ ∧ ∀ N : ℝ, N₀ ≤ N → ∀ a : ℝ, 0 < a →\n      (9 / 10 : ℝ) * (β₁ * β₂ * (N * a) ^ (β₁ - 1) * (N * N * a) ^ (β₂ - 1)) ≤\n        (linearization β₁ β₂ a (N * a) (N * N * a)).det",
+  "solution": {
+    "problem_id": "arxiv-2609.18613",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209898",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.080466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:02Z"
+}

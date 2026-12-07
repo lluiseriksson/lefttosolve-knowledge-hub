@@ -1,0 +1,37 @@
+{
+  "id": "mo-200524",
+  "title": "Infinite sums with Mobius Inversion : can we have uniform convergence of inversion formula?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/200524",
+  "module": "OMAStatements.S_mo_200524",
+  "file": "statements/mo-200524.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is on Mobius inversion formula convergence/properties when used with infinite sums of function.\n\nLets consider (on $\\mathbb{R}^{+}$): \n\n$$S(x)= \\sum\\limits_{n=1}^{\\infty} f(nx)$$\n\nWe call $p_i$ the $i^{nth}$ prime number and we define operators $J_{p_i}$ such that:\n\n$$J_{p_i} (g(x))= g(x) - g(p_i x) $$\n\nSo if we apply successively $J_{p_1}$, $J_{p_2}$... to $S(x)$ we obtain:\n\n$$J_{p_j} ... J_{p_1} (S(x)) = S(x) - S(p_1 x) - S(p_2 x)-... + S(p_1 p_2 x)+... + (-1)^j S(p_1 p_2 ... p_jx) = \\sum\\limits_{n=1}^{p_j} \\mu_n S(nx) + \\sum\\limits_{n=p_j+1}^{p_1 ... p_j} r_n \\mu_n S(nx)$$\n\nWhere $\\mu_n$ is the Mobius function and $r_n=1$ if n has only primes $p_1...p_j$ in its prime number decomposition.\n\nOn the other side, using definition of $S(x)$ we see that applying $J_{p_i}$ operators removes the terms in the sum defining $S(x)$ (multiples of $p_1$ are removed then multiple of $p_2$ etc...) We see the inversion in progress as we apply the $J_p$ operators:\n\n$$J_{p_j} ... J_{p_1} (S(x)) = f(x) + \\sum\\limits_{n=p_j+1}^{\\infty} a_n f(nx)$$\n\nIf we continue to infinity we obtain only $f(x)$ and this is due to the Mobius inversion property (Finally we have the inverison formula if …",
+  "lean": "theorem main : ∀ f g : ℕ → ℤ, (∀ n > 0, ∑ i ∈ n.divisors, f i = g n) ↔\n    ∀ n > 0, ∑ x ∈ n.divisorsAntidiagonal, ArithmeticFunction.moebius x.1 * g x.2 = f n",
+  "solution": {
+    "problem_id": "mo-200524",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209942",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.049914+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:59:04Z"
+}
