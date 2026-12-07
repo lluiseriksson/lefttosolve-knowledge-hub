@@ -1,0 +1,36 @@
+{
+  "id": "mo-506793",
+  "title": "Does every topologically trivial compact Lie group bundle have to be (locally) trivial as a bundle of Lie groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506793",
+  "module": "OMAStatements.S_mo_506793",
+  "file": "statements/mo-506793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi:P\\to B$ be a topologically trivial fiber bundle over a nice base space $B$ (say, an open ball in $\\mathbb{R}^n$) with fiber $G$ homeomorphic to a compact Lie group (so one can take $P$ homeomorphic to $G\\times B$ and $\\pi$ the projection). Assume there is a multiplication on each fiber such that the resulting map $m:P\\times_B P\\to P$ is continuous, and such that for each $x\\in B$, the restriction of $m$ to the fiber $\\pi^{-1}(x)\\times\\pi^{-1}(x)$ gives $\\pi^{-1}(x)$ the structure of a compact Lie group. In other words, $\\pi^{-1}(x)$ is continuously isomorphic to a compact Lie group, which implies that $\\pi^{-1}(x)$ admits a smooth structure with respect to which the isomorphism is smooth. One can assume that the map $B\\to P$ that sends $x$ to the identity element of $\\pi^{-1}(x)$ is a continuous section.\n\n• Is it the case that each of the fibers $\\pi^{-1}(x)$ must be isomorphic as Lie groups?\n\n• Assuming the answer to 1. is yes, must there be a trivialization that preserves the group structure? That is, a homeomorphism $h:P\\to G\\times B$ such that $\\text{proj}_B\\circ h = \\pi$ (where $\\text{proj}_B$ is the projection onto $B$) and such that for each $x\\in B$, $h$ restricts …",
+  "lean": "theorem main :\n    ∀ (d g : ℕ) (G : Type)\n      [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [CompactSpace G] [T2Space G] [SecondCountableTopology G]\n      [ChartedSpace (EuclideanSpace ℝ (Fin g)) G]\n      [IsManifold (𝓡 g) ∞ G] [LieGroup (𝓡 g) ∞ G]\n      (law : ContinuousFamilyOfGroupLaws (EuclideanSpace ℝ (Fin d)) G),\n      (∀ x y : EuclideanSpace ℝ (Fin d),\n        ∃ e : G ≃ G, IsTopologicalGroupIso (law.mul x) (law.mul y) e) ∧\n      ∃ h : EuclideanSpace ℝ (Fin d) → (G ≃ G),\n        Continuous (fun p : EuclideanSpace ℝ (Fin d) × G => h p.1 p.2) ∧\n        Continuous (fun p : EuclideanSpace ℝ (Fin d) × G => (h p.1).symm p.2) ∧\n          ∀ x, IsTopologicalGroupIso (law.mul x) (fun a b => a * b) (h x)",
+  "solution": {
+    "problem_id": "mo-506793",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209306",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:51.347145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:13:42Z"
+}

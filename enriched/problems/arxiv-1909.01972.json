@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.01972",
+  "title": "Level-set percolation of the Gaussian free field on regular graphs II: Finite expanders",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.01972",
+  "module": "OMAStatements.S_arxiv_1909_01972",
+  "file": "statements/arxiv-1909.01972.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.01972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It remains open whether in the supercritical phase $h<h_\\star$, as the size of the graphs tends to infinity, one observes the emergence of a (potentially unique) giant connected component of the level set above level $h$.\n\nWe consider the zero-average Gaussian free field on a certain class of finite $d$-regular graphs for fixed $d\\geq 3$. This class includes $d$-regular expanders of large girth and typical realisations of random $d$-regular graphs. We show that the level set of the zero-average Gaussian free field above level $h$ exhibits a phase transition at level $h_\\star$, which agrees with the critical value for level-set percolation of the Gaussian free field on the infinite $d$-regular tree. More precisely, we show that, with probability tending to one as the size of the finite graphs tends to infinity, the level set above level $h$ does not contain any connected component of larger than logarithmic size whenever $h>h_\\star$, and on the contrary, whenever $h<h_\\star$, a linear fraction of the vertices is contained in connected components of the level set above level $h$ having a size of at least a small fractional power of the total size of the graph. It remains open whether in the supercritical phase $h<h_\\star$, as the size of the graphs tends to infinity, one observes the emergence of a (potentially unique) giant …",
+  "lean": "theorem main : ∀ (V Ω : Type*) [Fintype V] [Nonempty V] [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (P : ℝ → V → V → ℝ) (φ : V → Ω → ℝ),\n    (∀ t x, ∑ y, P t x y = 1) →\n    (∀ t y, ∑ x, P t x y = 1) →\n    (∀ x y, IntegrableOn (fun t => P t x y - (Fintype.card V : ℝ)⁻¹) (Set.Ioi 0)) →\n    (∀ x y, Integrable (fun ω => φ x ω * φ y ω) μ) →\n    (∀ x y, ∫ ω, φ x ω * φ y ω ∂μ = green P x y) →\n    (∀ x, ∑ y, green P x y = 0) ∧ (∀ y, ∑ x, green P x y = 0) ∧\n      ∀ᵐ ω ∂μ, (∑ x, φ x ω) / (Fintype.card V : ℝ) = 0",
+  "solution": {
+    "problem_id": "arxiv-1909.01972",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207671",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:29.914959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:13:36Z"
+}

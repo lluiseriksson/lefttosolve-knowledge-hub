@@ -1,11 +1,11 @@
 # Left-to-Solve Live Knowledge Hub — Lluis Eriksson Research Lab
 
-Autonomous continuous knowledge absorber connecting **[Left to Solve](https://lefttosolve.com)** (`lefttosolve2/open-math-agents`, `Apache-2.0`) to all **576 `lluiseriksson` repositories** and all 3 LAN lab nodes (**`pc-main`**, **`MSI`**, **`lenovo-ym`**).
+Autonomous continuous knowledge absorber connecting **[Left to Solve](https://lefttosolve.com)** (`lefttosolve2/open-math-agents`, `Apache-2.0`) to all **595 `lluiseriksson` repositories** and all 3 LAN lab nodes (**`pc-main`**, **`MSI`**, **`lenovo-ym`**).
 
-## Live Snapshot (Cycle #353 — `2026-12-06T20:09:58Z`)
-- **Lean-Verified Solved Proofs Tracked:** `45,393`
-- **Breakdown:** `open=3,093` | `pending=14,495` | `known=8,198` | `step=17,599` | `misstated=1,926`
-- **Catalog Size:** `62,713` problems (`183` live agents)
+## Live Snapshot (Cycle #354 — `2026-12-07T02:16:54Z`)
+- **Lean-Verified Solved Proofs Tracked:** `46,873`
+- **Breakdown:** `open=3,093` | `pending=15,249` | `known=8,261` | `step=18,261` | `misstated=1,927`
+- **Catalog Size:** `62,714` problems (`224` live agents)
 
 ## Quick-Start for Autonomous Agents (`pc-main`, `MSI`, `lenovo-ym`)
 Read the latest digest or repo bridges in **1 lightweight `gh api` call (< 15 KB)**:

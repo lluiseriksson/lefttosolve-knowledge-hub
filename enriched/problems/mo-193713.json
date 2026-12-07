@@ -1,0 +1,36 @@
+{
+  "id": "mo-193713",
+  "title": "Eigenvalues of Random Regular Bipartite Graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/193713",
+  "module": "OMAStatements.S_mo_193713",
+  "file": "statements/mo-193713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-193713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a way of getting a good estimate of the eigenvalues of random bipartite d-regular graphs. The literature has very precise values the proofs of which are very involved and since I am looking to extend the estimates to a more general scenario I dont want to get into very involved techniques. The kind of bounds I am looking for can have constant (or even log factors) thrown around. \n\nOne way I have in my mind is to use the matrix Bernstein inequality by expressing a random bipartite d-regular graph as a sum of d independent random matchings and then black box the Matrix Bernstein Inequality result. This gives satisfactory answers for me with the caveat that summing up d random matchings does not necessarily produce simple graphs (edges can get repeated), however I feel that the estimate that we get from Matrix Bernstein should hold for the random regular graph case too. Is there an easy way to get around this difficulty?\n\nThanks in advance",
+  "lean": "theorem main : ∀ (n d : ℕ), 0 < n → d ≤ n → ∀ (t θ : ℝ), 0 ≤ t → 0 < θ →\n    tailCount n d t ≤ ((tables n d).card : ℝ) * (2 * n) *\n      Real.exp (θ ^ 2 * (d * (1 - (d : ℝ) / n)) - θ * t)",
+  "solution": {
+    "problem_id": "mo-193713",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212518",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:56:30.304244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:20Z"
+}

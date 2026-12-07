@@ -1,0 +1,37 @@
+{
+  "id": "mo-144496",
+  "title": "Is there an algorithm to compute group presentations of or find generators for the centralizer of a matrix in $GL(n, \\mathbb{Z})$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/144496",
+  "module": "OMAStatements.S_mo_144496",
+  "file": "statements/mo-144496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M \\in H \\leq GL(n, \\mathbb{Z})$. Is there an algorithm that computes either matrix generators or even a group presentation for $C_H(M)$ given generators or a presentation of $H$? Also is $C_H(M)$ necessarily finitely generated if $H$ is?\n\nI realize that you can view $C_H(M)$ as the set of integer solutions of the equations $MAM^{-1} = A$ where $A \\in H$, but I wasn't sure how one can find generators. \n\nEdit: We can assume that $H$ has decidable membership problem. In the context that I am working in, $H$ will be the centralizer of a previous matrix so membership is solvable by the above logic. I also have no idea if anything even exists in the case $H = GL(n, \\mathbb{Z})$.",
+  "lean": "theorem main : ∀ (n : ℕ) (H : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℤ)), H.FG →\n    ∀ M ∈ H, (Subgroup.centralizer {M} ⊓ H).FG",
+  "solution": {
+    "problem_id": "mo-144496",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176062#proofs/mo-144496.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:03:19.893448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:04Z"
+}

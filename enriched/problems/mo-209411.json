@@ -1,0 +1,37 @@
+{
+  "id": "mo-209411",
+  "title": "Dilation of positive operators into martingales",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209411",
+  "module": "OMAStatements.S_mo_209411",
+  "file": "statements/mo-209411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Rota's paper (An Alternierende Verfahren for General Positive Operators), Theorem 2 says that: Let $P$ be a doubly stochastic operator which is selfadjoint in $L^2 (S, \\Sigma, \\mu)$. Then there is a dilation of the sequence of operators $P^{2n}$ into a martingale $E_n$.\n\nMy question is, what does he mean by a dilation? Is he referring to the definition of dilation: $Q$ is a dilation of $T$ in $T^n = EQ^n D$ where $T:V\\to V$, $Q:W\\to W$ and $D: V\\to W$?",
+  "lean": "theorem main : ∀ (N : ℕ) (P : Matrix (Fin N) (Fin N) ℝ) (w f : Fin N → ℝ),\n  (∀ i, 0<w i) → (∑ i, w i)=1 → (∀ i j, 0≤P i j) → (∀ i, (∑ j, P i j)=1) →\n  (∀ i j, w i * P i j = w j * P j i) → ∀ n : ℕ, ∀ i : Fin N,\n    (∑ j, (P^n) i j*backwards (P^n) w f j) = ((P^(2*n)).mulVec f) i",
+  "solution": {
+    "problem_id": "mo-209411",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13243#proofs/mo-209411.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:48:49.63961+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:26Z"
+}

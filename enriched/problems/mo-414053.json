@@ -1,0 +1,37 @@
+{
+  "id": "mo-414053",
+  "title": "Fourier type of asymptotic-$\\ell_{2}$ Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414053",
+  "module": "OMAStatements.S_mo_414053",
+  "file": "statements/mo-414053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Banach space $X$ is said to have Fourier type $p\\in[1,2]$ if the Fourier transform $\\hat{f}(s):=\\int_{\\mathbb{R}}e^{-ist}f(t)dt$ defines a bounded linear operator from $L_{p}(\\mathbb{R},X)$ to $L_{p'}(\\mathbb{R},X)$ where $p'$ is the Holder conjugate of $p$.\n\nIt is well-known that $X$ is a Hilbert space iff it has Fourier type $p=2$, whereas every Banach space has Fourier type $p=1$. See this paper by Girardi and Weis, Definition 2.2.\n\nIt is natural to ask whether or not various Hilbert-like spaces have Fourier type $p$ for some $p\\in(1,2)$. In particular, my question is: must $X$ have Fourier type $p$ for some $p\\in(1,2)$ if $X$ is asymptotic-$\\ell_{2}$ w.r.t. a normalized (conditional or unconditional) basis?\n\nNote: $X$ is asymptotic-$\\ell_{2}$ w.r.t. to a normalized basis $(b_{k})_{k}$ if there exist $C_{1},C_{2}>0$ such that for all $n\\in\\mathbb{N}$,\n\\begin{equation*} C_{1}\\left(\\sum_{j=1}^{n}\\|x_{j}\\|^{2}\\right)^{\\frac{1}{2}}\\leq\\left\\Vert\\sum_{j=1}^{n}x_{j}\\right\\Vert\\leq C_{2}\\left(\\sum_{j=1}^{n}\\|x_{j}\\|^{2}\\right)^{\\frac{1}{2}}\\end{equation*}\nfor all block sequences $(x_{j})_{j=1}^{n}$ of $(b_{k})_{k}$ with $\\min\\text{supp}(x_{1})\\geq n$.\n\nI suspect that the answer to …",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℂ X), CompleteSpace X ∧\n      ∃ b : ℕ → X, IsNormalizedBasis b ∧ IsAsymptoticL2 b ∧\n        ∀ p : ℝ, 1 < p → p < 2 → ¬ HasFourierType X p",
+  "solution": {
+    "problem_id": "mo-414053",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19784#proofs/mo-414053.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:11:58.535008+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:19Z"
+}

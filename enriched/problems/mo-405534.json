@@ -1,0 +1,37 @@
+{
+  "id": "mo-405534",
+  "title": "Automorphism group of a Lie group $G$ vs that of a covering group $\\tilde G$: same or not?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405534",
+  "module": "OMAStatements.S_mo_405534",
+  "file": "statements/mo-405534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true or false that the Inner (Inn), Outer (Out) and Total (Aut) Automorphism of a Lie group $G$ is the same as the covering group of the Lie group, say $\\tilde G$ (regardless of how many types of covering groups of $G$ has:\n$\\tilde G_1$, $\\tilde G_2$, $\\tilde G_3$, ... )?\n\nNote that Inn$(G)=G/Z(G)$, so this seems to be true for the inner automorphism,\nsince we have\n$$\\text{Inn}(G)=G/Z(G)=\\tilde G/Z(\\tilde G)=\\text{Inn}(\\tilde G). \\tag{1}$$\nAlso\n$$\n\\text{Aut}(G)=\\text{Inn}(G) \\rtimes \\text{Out}(G), \n$$\nso we only need to prove\n$$\n\\text{Out}(G)=\\text{Out}(\\tilde G) (?) \\tag{2}\n$$ to show that\nalso $$\\text{Aut}(G) =\\text{Aut}(\\tilde G) (?)\\tag{3}\n$$\n\nFor example,\n\n• For the $G=SO(3)=PSU(2)$, there is a double cover $\\tilde G =SU(2)$, such that\nindeed\n$$\\text{Inn}(PSU(2))=\\text{Inn}(SU(2))=PSU(2)=SO(3).$$\nAlso\n$$\\text{Inn}(PSU(2))=\\text{Inn}(SU(2))=PSU(2)=SO(3).$$\n\n• For the $G=PSU(N)$, there is a double cover $\\tilde G =SU(N)$, such that\nindeed\n$$\\text{Inn}(PSU(N))=\\text{Inn}(SU(N))=PSU(N).$$\n$$\\text{Out}(PSU(N))=\\text{Out}(SU(N))=\\mathbb{Z}/2.$$\n$$\\text{Aut}(PSU(N))=\\text{Aut}(SU(N))=PSU(N) \\rtimes \\mathbb{Z}/2.$$\n\n• So ar the following statements generally true?\neq 1, 2, and …",
+  "lean": "theorem main :\n    (∀ {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]\n      [IsTopologicalGroup G] [ConnectedSpace G] (q : G →* H)\n      [DiscreteTopology (MonoidHom.ker q)], Function.Surjective q → Continuous q →\n      ∃ e : (G ⧸ Subgroup.center G) ≃* (H ⧸ Subgroup.center H),\n        ∀ g, e (QuotientGroup.mk g) = QuotientGroup.mk (q g)) ∧\n    (IsCoveringMap ((↑) : ℝ → AddCircle (1 : ℝ)) ∧\n      ¬ ∃ e : (ℝ ≃ₜ+ ℝ) ≃ (AddCircle (1 : ℝ) ≃ₜ+ AddCircle (1 : ℝ)),\n        ∀ a b, e (a.trans b) = (e a).trans (e b))",
+  "solution": {
+    "problem_id": "mo-405534",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205218",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:32:12.155097+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:06Z"
+}

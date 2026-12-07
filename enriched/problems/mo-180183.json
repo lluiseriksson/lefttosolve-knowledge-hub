@@ -1,0 +1,36 @@
+{
+  "id": "mo-180183",
+  "title": "RIP of the sensing matrix sampled from biased Bernoulli distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180183",
+  "module": "OMAStatements.S_mo_180183",
+  "file": "statements/mo-180183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have recently worked toward applying compressed sensing technique to the case of which \nsensing matrix is sampled from biased Bernoulli distribution.\n\nSo far I have found literature demonstrating that the sensing matrix sampled from gaussian distribution or symmetric Bernoulli distribution more or less satisfies RIP condition. \n\nHowever, I haven't came across with the works demonstrating for the matrix sampled from biased Bernoulli distribution. Any comments/feedback/reference to the related works will be much appreciated. \n\nAlso, I have got some feedback that If I construct the sensing matrix by subtracting the average from the initial matrix(which is sampled from biased Bernoulli distribution), that matrix will likely to satisfy RIP.Is there a paper/work out there that I can make sense of this (non-math, non-CS major), please do let me know. \n\nThank you very much!",
+  "lean": "theorem main : ∀ (p d : ℝ), 0 < p → p < 1 → p ≠ 1/2 → 0 < d → d < (2*p-1)^2 →\n  ∀ n m : ℕ, rows p (n+1) m (fun A => if RIP A d then 1 else 0) ≤ 1 / ((m+1) * ((2*p-1)^2-d)^2)",
+  "solution": {
+    "problem_id": "mo-180183",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-180183.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:15:25.784725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:01Z"
+}

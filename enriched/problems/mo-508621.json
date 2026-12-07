@@ -1,0 +1,36 @@
+{
+  "id": "mo-508621",
+  "title": "Primes of the form $x^2+ny^2$ when the class group is $C_2C_4$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508621",
+  "module": "OMAStatements.S_mo_508621",
+  "file": "statements/mo-508621.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508621.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my previous question, I asked about the quadratic forms of class number 8. While it answered my question about how to get the correct splitting polynomial, I'm still curious about conditions on the representable primes.\n\nSpecificially, I would like to know a proof (or counterexample) to the conjectures:\n\nConjecture 1: If $q$ and $r$ are $5$(mod $8$), with $q=a^2+b^2$ and $r=c^2+d^2$, with $a+bi$ and $c+di$ primary ($b,d>0$ are even and $a+b$ and $c+d$ are congruent to $1$ mod $4$) and $h(-qr)=8$, then $p=x^2+qry^2$ if and only if $q, r,$ and $(a+bi)(c+di)$ are quadratic residues mod $p$.\n\nFor an example: $q=5$ and $r=13$. The corresponding primary Gaussian primes are $-1+2i$ and $3+2i$. Multiplying them you get $-7+4i$. This is what must be a quadratic residue mod $p$ (along with $q$ and $r$) so that $p=x^2+qry^2$\n\nEDIT: The main thing that concerns me is dealing with the $C_4$ part of the form class group. The remaining cases can be split with congruence conditions. For example, for $n=65$, as Will Jagy pointed out, the main cases to distinguish are $x^2+65y^2$ and $9x^2+8xy+9y^2$. I conjecture that the quadratic residuacity of $(a+bi)(c+di)$ is enough to distinguish them. …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → p < 500 → p ≠ 2 → p ≠ 5 → p ≠ 13 →\n    ((∃ x y : ℕ, p = x ^ 2 + 65 * y ^ 2) ↔\n      (IsSquare (5 : ZMod p) ∧ IsSquare (13 : ZMod p) ∧\n        ∃ s : ZMod p, s ^ 2 = -1 ∧ IsSquare (-7 + 4 * s)))",
+  "solution": {
+    "problem_id": "mo-508621",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207927",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:03:18.039003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:15Z"
+}

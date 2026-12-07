@@ -1,0 +1,37 @@
+{
+  "id": "mo-188392",
+  "title": "NP hard problems on geometric graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/188392",
+  "module": "OMAStatements.S_mo_188392",
+  "file": "statements/mo-188392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have posted this question before but i don't feel i expressed my confusion clearly enough. So i would like to try and explain again. This is a proof of the minimum vertex cover for unit disk graphs being NP-complete.\n\nThe following lemma 2.1 is used \n\nLemma 2.1 (Valiant [19]). A planar graph $G$ with maximum degree 4 can be embedded in the plane using $O(|V|)$ area in such a way that its vertices are at integer coordinates and its edges are drawn so that they are made up of line segments of the form $x=i$ or $y=j$,for integers $i$ and $j$.\n\nSo in particular i'm now reading the section on UD vertex cover being NP hard (page 172)\n\nTHEOREM: UD Vertex cover is NP-Complete\n\nProof. The reduction is from PLANAR VERTEX COVER with maximum degree 3, which was shown NP-complete in [4]. As before, we transform the planar graph $G$ with maximum degree 3 to a unit disk graph $G’$ such that $G$ has a vertex cover $S$ with $|S|\\leq k$ if and only if $G’$ has a vertex cover $S’$ with $|S'|\\leq k’$.\n\nWe draw $G$ in the plane using Lemma 2.1. We then replace each edge $\\{u, v\\}$ by a path having an even number $2k_{uv}$,, of intermediate vertices, in such a way that an intersection model can be …",
+  "lean": "theorem main :\n(∀ (m : ℕ) (x y u v : ℤ), Walk m x y u v →\n  (u+v-x-y-(m:ℤ)) % 2 = 0) ∧\n(∀ k l r, cost (2*k) l r = k+(if l && r then 0 else 1) ∧\n  cost (2*k+1) l r = k+1+(if l || r then 0 else 1))",
+  "solution": {
+    "problem_id": "mo-188392",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13159#proofs/mo-188392.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:14.315459+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:30Z"
+}

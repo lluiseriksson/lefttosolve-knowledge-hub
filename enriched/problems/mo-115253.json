@@ -1,0 +1,53 @@
+{
+  "id": "mo-115253",
+  "title": "Which integer polynomials represent fewer primes, in terms of order of magnitude, when shifted by a constant integer?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/115253",
+  "module": "OMAStatements.S_mo_115253",
+  "file": "statements/mo-115253.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-115253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(x_1,\\dots,x_n) \\in \\mathbb{Z}[x_1,\\dots,x_n]$ be a polynomial for which the set of integers not represented by it is infinite. I'm curious about cases in which there exists an integer $c$ such that the density of primes represented by $f$ and those represented by $f+c$ differ in their orders of magnitude.\n\n[EDIT: It seems that the previous condition on the set of integers not represented by $f$ needs to be improved to: not $o(N/\\log N)$. The example of $f(x,y,z)=2x^2+xy+3y^2+z^3-z$ in this interesting question, Integers not represented by $2x^2+xy+3y^2+z^3-z$, makes one aware of this. Thank you for the hint!]\n\n[EDIT: A slightly more specific and maybe better way to phrase the question is: For which $f\\in \\mathbb{Z}[x_1,\\dots,x_n]$ do we have $f$, $f+1$ both representing an infinite amount of primes and\n\n$$\n\\sum_{\\substack{p \\leq N\\\\p-1 = f(x_1,\\dots,x_n)}} 1 = o\\left(\\sum_{\\substack{p \\leq N\\\\p = f(x_1,\\dots,x_n)}} 1\\right)?\n$$\n\nThanks to js who points out that if one believes the Bateman-Horn conjecture, then this phenomenon is specific to multivariate polynomials.]\n\nMotivation: These two questions, Integers represented by the polynomial $a^2+b^3+c^6$ and Primes …",
+  "lean": "theorem main :\n∀ (K : Type*) [Field K] [NumberField K] (_hK : 1 < Module.finrank ℚ K),\n    Tendsto (fun X : ℕ =>\n      (shiftedNormPrimeCount K X : ℝ) / ((X : ℝ) / Real.log (X : ℝ))) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-115253",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26141#proofs/mo-115253.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:20:40.222604+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-115253.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K], 1 < Module.finrank ℚ K →\n    ∀ B : ℝ, ∃ S : Finset ℕ,\n      (∀ q ∈ S, q.Prime ∧ ∀ n : ℕ, q ∣ n → ¬ q ^ 2 ∣ n →\n        ¬ ∃ x : 𝓞 K, Algebra.norm ℤ x = (n : ℤ)) ∧\n      B < ∑ q ∈ S, (q : ℝ)⁻¹"
+    },
+    {
+      "id": "mo-115253.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "let center := fun (q p : ℕ) =>\n    (if q ∣ p - 1 ∧ ¬ q ^ 2 ∣ p - 1 then (1 : ℝ) else 0) - (q : ℝ)⁻¹\n  ∀ q r : ℕ, q.Prime → r.Prime →\n    Tendsto (fun X : ℕ =>\n      (∑ p ∈ (Finset.range (X + 1)).filter Nat.Prime, center q p * center r p) /\n"
+    }
+  ],
+  "enriched_utc": "2026-12-07T02:14:12Z"
+}

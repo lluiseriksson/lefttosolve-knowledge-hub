@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.00830",
+  "title": "Morse theory for discrete magnetic operators and nodal count distribution for graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.00830",
+  "module": "OMAStatements.S_arxiv_2212_00830",
+  "file": "statements/arxiv-2212.00830.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.00830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In general, we conjecture that the nodal surplus distribution converges to a Gaussian in a CLT fashion as the first Betti number of $G$ goes to infinity.\n\nGiven a discrete Schrödinger operator $h$ on a finite connected graph $G$ of $n$ vertices, the nodal count $φ(h,k)$ denotes the number of edges on which the $k$-th eigenvector changes sign. A {\\em signing} $h'$ of $h$ is any real symmetric matrix constructed by changing the sign of some off-diagonal entries of $h$, and its nodal count is defined according to the signing. The set of signings of $h$ lie in a naturally defined torus $\\mathbb{T}_h$ of ``magnetic perturbations\" of $h$. G. Berkolaiko discovered that every signing $h'$ of $h$ is a critical point of every eigenvalue $λ_k:\\mathbb{T}_h \\to \\mathbb{R}$, with Morse index equal to the nodal surplus. We add further Morse theoretic information to this result. We show if $h_α \\in \\mathbb{T}_h$ is a critical point of $λ_k$ and the eigenvector vanishes at a single vertex $v$ of degree $d$, then the critical point lies in a nondegenerate critical submanifold of dimension $d+n-4$, closely related to the configuration space of a planar linkage. We compute its Morse index in terms of spectral data. The average nodal surplus distribution is the distribution of values of $φ(h',k)-(k-1)$, averaged over all signings $h'$ of $h$. If …",
+  "lean": "theorem main : Conjecture",
+  "solution": {
+    "problem_id": "arxiv-2212.00830",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212542",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T22:45:48.5984+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:22Z"
+}

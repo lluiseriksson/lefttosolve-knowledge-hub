@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-06T20:09:58Z` (Cycle #353).
+Updated `2026-12-07T02:16:54Z` (Cycle #354).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -10,7 +10,7 @@ Updated `2026-12-06T20:09:58Z` (Cycle #353).
   - Open step: `mo-512924.R1.H2`
 - **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
-- **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: ternary-cap-set-growth-certificates, jsp-000493-determined-lines, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves)
+- **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: ternary-cap-set-growth-certificates, jsp-000493-determined-lines, quantum-cloning-estimation-geometry, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth)
   - Open step: `Erdos1159.erdos_1159.R2.H1`
 - **`Erdos911.erdos_911`** (1 open steps remaining; repos: erdos-128-one-fortieth, jsp-000455-induced-ramsey, spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, c89c-ramsey-k6-bilinear-refinement, erdos-101-four-collinear-barriers)
   - Open step: `Erdos911.erdos_911.R1.H2`
@@ -18,7 +18,7 @@ Updated `2026-12-06T20:09:58Z` (Cycle #353).
   - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, d4-ym-topological-admissibility, hausdorff-certificates, point-span-tangent-absorption, respaldo-hausdorff-certificates, respaldo-point-span-tangent-absorption)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
-- **`wpc-illumination-conjecture`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry, symplectic-shadow-energy-geometry)
+- **`wpc-illumination-conjecture`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry, quantum-k-extendibility-geometry)
   - Open step: `wpc-illumination-conjecture.R1.H2`
 - **`oeis-a202274`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser)
   - Open step: `oeis-a202274.R1.H2`
@@ -67,33 +67,33 @@ Updated `2026-12-06T20:09:58Z` (Cycle #353).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `449` steps solved in last 24h (`4014` total solved steps)
-- **`Erdos101.erdos_101`**: `131` steps solved in last 24h (`1258` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `120` steps solved in last 24h (`1037` total solved steps)
-- **`Erdos396.erdos_396`**: `97` steps solved in last 24h (`1011` total solved steps)
-- **`arxiv-2402.01471`**: `72` steps solved in last 24h (`73` total solved steps)
-- **`arxiv-2608.04760`**: `59` steps solved in last 24h (`59` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `33` steps solved in last 24h (`75` total solved steps)
+- **`Erdos1052.erdos_1052`**: `624` steps solved in last 24h (`4138` total solved steps)
+- **`Erdos101.erdos_101`**: `148` steps solved in last 24h (`1293` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `140` steps solved in last 24h (`1050` total solved steps)
+- **`Erdos396.erdos_396`**: `100` steps solved in last 24h (`1036` total solved steps)
+- **`arxiv-2402.01471`**: `71` steps solved in last 24h (`73` total solved steps)
+- **`arxiv-2608.04760`**: `55` steps solved in last 24h (`59` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `36` steps solved in last 24h (`78` total solved steps)
 - **`Erdos19.erdos_19`**: `29` steps solved in last 24h (`39` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `15` steps solved in last 24h (`332` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `13` steps solved in last 24h (`144` total solved steps)
-- **`Erdos107.erdos_107`**: `13` steps solved in last 24h (`23` total solved steps)
-- **`Erdos99.erdos_99`**: `9` steps solved in last 24h (`11` total solved steps)
-- **`AlspachConjecture.alspach_conjecture.variants.even`**: `8` steps solved in last 24h (`50` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `28` steps solved in last 24h (`160` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `23` steps solved in last 24h (`66` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `10` steps solved in last 24h (`60` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `9` steps solved in last 24h (`332` total solved steps)
+- **`erdos-634`**: `9` steps solved in last 24h (`66` total solved steps)
+- **`CollatzConjecture.collatz_conjecture`**: `8` steps solved in last 24h (`50` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`52` total solved steps)
-- **`CollatzConjecture.collatz_conjecture`**: `7` steps solved in last 24h (`47` total solved steps)
+- **`Erdos99.erdos_99`**: `7` steps solved in last 24h (`11` total solved steps)
 - **`arxiv-2302.11668`**: `7` steps solved in last 24h (`7` total solved steps)
-- **`Green14.W_3_15`**: `7` steps solved in last 24h (`55` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `6` steps solved in last 24h (`135` total solved steps)
-- **`Green14.W_3_19`**: `6` steps solved in last 24h (`11` total solved steps)
-- **`riemannZeta.distinct_prop_lt`**: `6` steps solved in last 24h (`16` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `5` steps solved in last 24h (`59` total solved steps)
-- **`LatinSquare.growthRateZn`**: `5` steps solved in last 24h (`6` total solved steps)
-- **`Erdos883.erdos_883.parts.i`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`Erdos723.erdos_723.variants.leq_11`**: `4` steps solved in last 24h (`103` total solved steps)
-- **`ERH.extended_riemann_hypothesis`**: `4` steps solved in last 24h (`37` total solved steps)
-- **`oeis-a131617`**: `4` steps solved in last 24h (`5` total solved steps)
-- **`oeis-a367711`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`Constant14.c14_upper_bound`**: `4` steps solved in last 24h (`8` total solved steps)
-- **`oeis-a387947`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`Erdos128.erdos_128`**: `4` steps solved in last 24h (`20` total solved steps)
+- **`Green14.W_3_15`**: `7` steps solved in last 24h (`50` total solved steps)
+- **`Erdos128.erdos_128`**: `6` steps solved in last 24h (`23` total solved steps)
+- **`Erdos883.erdos_883.parts.i`**: `6` steps solved in last 24h (`6` total solved steps)
+- **`Erdos107.erdos_107`**: `6` steps solved in last 24h (`24` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `6` steps solved in last 24h (`131` total solved steps)
+- **`Erdos40.erdos_40.variants.weaker`**: `5` steps solved in last 24h (`6` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `5` steps solved in last 24h (`46` total solved steps)
+- **`Erdos1160.erdos_1160.variants.sum`**: `5` steps solved in last 24h (`205` total solved steps)
+- **`ComplexityTheory.P_ne_NP`**: `5` steps solved in last 24h (`7` total solved steps)
+- **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`36` total solved steps)
+- **`oeis-a146126`**: `5` steps solved in last 24h (`5` total solved steps)
+- **`oeis-a246907`**: `4` steps solved in last 24h (`4` total solved steps)
+- **`Constant14.c14_lower_bound_improved`**: `4` steps solved in last 24h (`10` total solved steps)

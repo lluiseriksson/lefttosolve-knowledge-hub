@@ -1,0 +1,36 @@
+{
+  "id": "mo-284413",
+  "title": "Riemann-Hilbert correspondence over nodal curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/284413",
+  "module": "OMAStatements.S_mo_284413",
+  "file": "statements/mo-284413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a micro-local version of Riemann-Hilbert correspondence over nodal curve $X$ given by Roman Bezrukavnikov Mikhail Kapranov in the paper: Micro-local sheaves and quiver varieties\n\nThe de Rham side of the Riemann-Hilbert correspondence is the category of $de\\ Rham\\ microlocal\\ sheaves$. The definition of $de\\ Rham\\ microlocal\\ sheaves$ is defined as follows:\n\nMy Question is: Is there a geometric meaning (origin) for the back and forth morphisms $u_x, v_x$ in above definition? Why is this kind of definition the \"right one\" for Riemann Hilbert correspondence?",
+  "lean": "theorem main : ∀ (m n : ℕ) [NeZero m] [NeZero n]\n    (u : Matrix (Fin n) (Fin m) ℂ) (v : Matrix (Fin m) (Fin n) ℂ)\n    (R : Matrix (Fin m) (Fin m) ℂ) (S : Matrix (Fin n) (Fin n) ℂ),\n    (R = v * u ∧ S = -(u * v)) ↔\n    ∀ (A : Matrix (Fin m) (Fin m) ℂ) (B : Matrix (Fin n) (Fin n) ℂ),\n      (R * A).trace + (S * B).trace = (v * (u * A - B * u)).trace",
+  "solution": {
+    "problem_id": "mo-284413",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-284413.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:26.493405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:35Z"
+}

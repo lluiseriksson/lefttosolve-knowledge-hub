@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.31907",
+  "title": "Dual reflection groups for three-dimensional Artin--Schelter regular algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.31907",
+  "module": "OMAStatements.S_arxiv_2609_31907",
+  "file": "statements/arxiv-2609.31907.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.31907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, we conjecture that the relations must be binomial when $A_e$ contains no elements of degree $1$, and we prove this for nonabelian gradings in dimension $3$.\n\nBy definition, a dual reflection group is a finite group which grades an Artin--Schelter regular algebra $A$ such that the identity component $A_e$ is again regular. In this paper, we completely classify the nonabelian dual reflection groups for regular algebras of dimension $3$: we first classify all possible nonabelian gradings which refine the natural $\\mathbb{N}$-grading of the algebra, and then determine which of these gradings yield dual reflection groups. We show that none of the cubic algebras admit dual reflection groups, while for quadratic algebras, the dual reflection groups arise either from Ore extensions of two-dimensional regular algebras, or from the Sklyanin algebras $S_{q,0,1}$. In the Sklyanin case, the dual reflection groups form a new infinite family of groups $Δ_n$ of order $27n^3$, answering a question of Goetz, Kirkman, Moore, and Vashaw. We also extend the four-dimensional examples of the same authors to two new infinite families of dual reflection groups. Finally, we show that an AS regular algebra admitting a dual reflection group need not have binomial relations, answering another of their questions. However, we conjecture that the …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (a b c : G),\n    b * c = a ^ 2 → c * a = b ^ 2 → a * b = c ^ 2 →\n    Subgroup.closure ({a, b, c} : Set G) = ⊤ →\n    (a ∈ Subgroup.closure ({a * c * b, b * a * c, c * b * a} : Set G) ∨\n      b ∈ Subgroup.closure ({a * c * b, b * a * c, c * b * a} : Set G) ∨\n      c ∈ Subgroup.closure ({a * c * b, b * a * c, c * b * a} : Set G)) →\n    ∀ x y : G, x * y = y * x",
+  "solution": {
+    "problem_id": "arxiv-2609.31907",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209907",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:24.115049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:36Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-462057",
+  "title": "Distance distribution for Cayley graphs of the fintie Heisenberg groups H3(Z/nZ) approaches Gaussian for large \"n\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462057",
+  "module": "OMAStatements.S_mo_462057",
+  "file": "statements/mo-462057.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wonder several questions about Cayley graphs of finite Heisenberg groups H3(Z/nZ).\n\nQuestion 1: do we know the diameter dependence on \"n\", at least for the standard choice of generators ? What about some other choices ?\n\nQuestion 2: Is it true/known that the distance distribution approaches the Gaussian for large \"n\" ? What are the m,sigma ? What is the rate of the convergence ? (For standard generators and is something known for other choices of generators ? ).\n\nMotivation: As far as I understand for generic non-commutative groups/their generators we can expect exponential growth at least to nearby diameter, while for commutative-like the the distribution would be Gaussian like with the mode of the distribution placed quite far from the diameter. See examples e.g. here .\n\nQuestion 3: Are there some general results stating that for some class on say nilpotent groups, for their finite quotients, the distance distribution would tend to Gaussian ? (For example unitriangular/related matrices over Z/nZ).\n\nPS\n\nHere are some simulation for Heisenberg groups for standard and a bit-bit non-standard generators. One can find some more background/info at the head of the linked …",
+  "lean": "theorem main : TendstoInDistribution standardized atTop (fun x : ℝ => x)\n    (fun _ => (volume : Measure Cube)) (gaussianReal 0 1)",
+  "solution": {
+    "problem_id": "mo-462057",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212311",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:21.805003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:13:37Z"
+}

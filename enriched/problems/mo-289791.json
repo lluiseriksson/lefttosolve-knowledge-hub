@@ -1,0 +1,36 @@
+{
+  "id": "mo-289791",
+  "title": "A set-family where in each coloring, at least one set is single-colored",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289791",
+  "module": "OMAStatements.S_mo_289791",
+  "file": "statements/mo-289791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an integer $k$, we would like a family of $k$-sized sets such that, in any coloring of the items with two colors, at least one set is single-colored. What is the smallest number of sets we need?\n\nObviously $s(1)=1$, and it is easy to prove that $s(2)=3$. What about $k\\geq 3$?\n\nAs a side-question: I often run into similar questions regarding set-families, and I feel I am missing some background to approach them. What is a good textbook to study about such problems?",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k → IsLeast {m : ℕ | ∃ n, ∃ F : Finset (Finset (Fin n)),\n    F.card = m ∧ (∀ A ∈ F, A.card = k) ∧ forces F} (answer k)",
+  "solution": {
+    "problem_id": "mo-289791",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-289791.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:39.849043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:13:58Z"
+}

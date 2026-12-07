@@ -1,0 +1,36 @@
+{
+  "id": "mo-344982",
+  "title": "Connecting Wasserstein distance with mutual information?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344982",
+  "module": "OMAStatements.S_mo_344982",
+  "file": "statements/mo-344982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have Markov chains:\n$$X \\rightarrow f(X) \\rightarrow g(X)$$\n$$Y \\rightarrow f(Y) \\rightarrow g(Y)$$\n\nwhere it is known that minimizing the $\\mathbb{E}(g(X)) - \\mathbb{E}(g(Y))$ minimizes the Wasserstein distance between X and Y, and that $f$ and $g$ are 1-Lipschitz, and $g = h \\circ f$ where $h$ is also 1-Lipschitz.\n\nFirstly, suppose now I maximize the mutual informations $I(f(X); g(Y))$ and $I(f(Y); g(X))$ through some MI estimator, does this show that $I(f(X); f(Y))$ and $I(g(X); g(Y))$ is also maximized?\n\nIf so, does the maximization of $I(g(X); g(Y))$ lead to a decrease in the Wasserstein distance between $X$ and $Y$? \n\nIt seems intuitive that maximizing the MI between 2 random variables also minimize their wasserstein distance. However, in this case I am minimizing the processed version of the random variables down the markov chain, and not the variables themselves.\n\nAny help would be greatly appreciated.",
+  "lean": "theorem main :\n    (∀ {s a : ℕ}, 0 < s → ∀ (x : Fin s → Fin a) (y : Fin s → Fin 2),\n      fair y → information x y ≤ Real.log 2) ∧\n    (∀ i j, Nat.dist (bit i).val (bit j).val ≤ Nat.dist i.val j.val) ∧\n    (∃ x y : Fin 16 → Fin 8,\n      (∀ j, mass x j = 1/8 ∧ mass y j = 1/8) ∧ fair (bit ∘ x) ∧ fair (bit ∘ y) ∧\n      information x (bit ∘ y) = Real.log 2 ∧ information y (bit ∘ x) = Real.log 2 ∧\n      information x (bit ∘ x) = Real.log 2 ∧\n      information x y = Real.log 4 ∧ information x x = Real.log 8 ∧\n      information (bit ∘ x) (bit ∘ y) = 0 ∧ information (bit ∘ x) (bit ∘ x) = Real.log 2 ∧\n      Wasserstein (mass x) (mass y) 0 ∧ mean (bit ∘ x) - mean (bit ∘ y) = 0) ∧\n    (∃ x y₀ y₁ : Fin 4 → Fin 3,\n      information x y₀ = 0 ∧ information x y₁ = Real.log 2 ∧\n      Wasserstein (mass x) (mass y₀) 0 ∧ Wasserstein (mass x) (mass y₁) 1 ∧\n      mean x - mean y₀ = 0 ∧ mean x - mean y₁ = 1)",
+  "solution": {
+    "problem_id": "mo-344982",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12908#proofs/mo-344982.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:46:54.65614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:13:43Z"
+}

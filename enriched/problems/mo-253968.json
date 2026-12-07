@@ -1,0 +1,37 @@
+{
+  "id": "mo-253968",
+  "title": "Trivialize a cocycle of a continuous Lie group-cohomology to a coboundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253968",
+  "module": "OMAStatements.S_mo_253968",
+  "file": "statements/mo-253968.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253968.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Someone recently asks a question $SO(3)$ 2-cocycle trivialized to a 2-coboundary in $SU(2)$? now inspires me to revisit an earlier general question to ask an example of 3-cocycle \n$\\omega_3^G$ of a cohomology group $H^3[G,\\mathbb{R}/\\mathbb{Z}]$ for the case when $G$ is a continuous group, say $G=U(1)=SO(2)$, instead of a finite group.\n\nWe already know that:\n\n $$\\omega_3^G \\in H^3[G,\\mathbb{R}/\\mathbb{Z}]=\\mathbb{Z}$$ \n\nConsider a $3$-cocycle $\\omega_3^G \\in H^3(U(1),\\mathbb{R}/\\mathbb{Z})=\\mathbb{Z}$ in the cohomology group of a group $G$ with $U(1)=\\mathbb{R}/\\mathbb{Z}$ coefficient. There are $\\mathbb{Z}$ classes of $\\omega_3^G$.\n\n Question: We ask whether there exists some group $N$ as a normal subgroup of some bigger group $J$, such that $G$ is the quotient group\n $$\n\\frac{J}{N}=G\n$$\n and such that we can always trivialize the $3$-cocycle $\\omega_3^G$ of $G=U(1)$ into $3$-coboundary if we lift $G$ into a larger group $J$? Given that we know the group homomorphism $r$:\n $$J \\overset{r}{\\rightarrow} G.$$\n Namely,\n $$\n\\omega_3^G(g_i,\\dots)=\\omega_3^G(r(j_i),\\dots)=\n\\delta \\beta_{2}^J(j_i,\\dots). \n$$\n with $g \\in G, j \\in J$. Here $\\beta_{2}^J$ is a 2-cochain of $J$.\n\n Guess: I …",
+  "lean": "theorem main :\n    IsCoveringMap project ∧ Function.Surjective project ∧\n    (∀ x : ℝ, project x = 0 ↔ ∃ m : ℤ, x = (m : ℝ)) ∧\n    (∃ w : Circle → Circle → Circle → Circle, BorelThree w ∧ IsThreeCocycle w ∧\n      ¬ ∃ v : Circle → Circle → Circle, BorelTwo v ∧\n        ∀ x y z, w x y z = deltaTwo v x y z) ∧\n    (CyclicThird → ∀ w : Circle → Circle → Circle → Circle, BorelThree w → IsThreeCocycle w →\n      ∃ v : ℝ → ℝ → Circle, BorelTwo v ∧\n        ∀ x y z, w (project x) (project y) (project z) = deltaTwo v x y z)",
+  "solution": {
+    "problem_id": "mo-253968",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213249",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:16.337004+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:02Z"
+}

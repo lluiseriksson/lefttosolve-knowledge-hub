@@ -1,0 +1,36 @@
+{
+  "id": "mo-112662",
+  "title": "Forbidden polynomial identities by the abc conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/112662",
+  "module": "OMAStatements.S_mo_112662",
+  "file": "statements/mo-112662.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112662.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Mason–Stothers theorem states \n\nLet $a(t), b(t)$, and $c(t)$ be relatively prime polynomials such that $a + b = c$, with coefficients that are either real numbers or complex numbers. Then $\\max\\{\\deg(a),\\deg(b),\\deg(c)\\} \\le \\deg(\\operatorname{rad}(abc))-1$\n\nIt is generalized to multivariate polynomials. \nThe bound is tight for 3 polynomials in the sense that there are examples $\\deg(c)=\\deg(\\operatorname{rad}(abc)) - 1$.\n\nThe abc conjecture for integers appears to forbid some polynomial identities for multivariate polynomials\nthat are seemingly allowed by the polynomial abc theorems.\n\nLet $a,b,c$ be relatively prime polynomials with integer coefficients in $x,y$ and $a+b=c$.\n\nSuppose $\\deg(c) = \\deg(\\operatorname{rad}(abc)) - 1 $ and $x y$ divides $\\operatorname{rad}(abc)$.\nSetting $x,y$ to large coprime integer powers in practice will make $x y$ vanish in the radical, \n$c = O(x^{(\\operatorname{rad}(a(x,y)b(x,y)c(x,y)) - 1)})$ while \n$\\operatorname{rad}(abc)=O(x^{(\\operatorname{rad}(a(x,y)b(x,y)c(x,y)) - 2)})$\n in a sense decreasing the \"degree\" of the radical by $2$ and giving an infinite family of counterexamples to abc.\n\nAnother forbidden identity appears to occur if …",
+  "lean": "theorem main : ∀ a b c : Poly, a * b * c ≠ 0 → IsRelPrime a b → a + b = c →\n    let x : Poly := MvPolynomial.X 0\n    let y : Poly := MvPolynomial.X 1\n    let product := a * b * c\n    let radical := rad product\n    let conic := x ^ 2 - y ^ 2 - 1\n    (x * y ∣ radical → radical.totalDegree ≠ c.totalDegree + 1) ∧\n    (x * y * conic ∣ radical → ¬ conic ∣ c → radical.totalDegree ≠ c.totalDegree + 2) ∧\n    (∀ k : ℤ, positiveRankQuartic k → x ^ 4 + MvPolynomial.C k * y ^ 4 ∣ product →\n      radical.totalDegree ≠ c.totalDegree + 1)",
+  "solution": {
+    "problem_id": "mo-112662",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212212",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:18.170798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T02:14:28Z"
+}
