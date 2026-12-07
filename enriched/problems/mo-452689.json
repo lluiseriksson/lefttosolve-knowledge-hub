@@ -1,0 +1,37 @@
+{
+  "id": "mo-452689",
+  "title": "Riesz’s representation theorem in a weak form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452689",
+  "module": "OMAStatements.S_mo_452689",
+  "file": "statements/mo-452689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a bounded domain with smooth boundary in $\\mathbb{R}^N$ $(N\\geq 3)$, $\\phi\\in H_0^1(\\Omega)$ is a solution of $$\n\\begin{cases}\\Delta \\phi+ \\phi=h & \\text { in } \\Omega, \\\\ \\phi=0 & \\text { on } \\partial \\Omega,\\end{cases}\n$$where $h\\in C^{\\alpha}(\\Omega)$ for some $0<\\alpha<1$. Wirte the above equation in a weak form: finding a $\\phi\\in H_0^1(\\Omega)$ such that\n$$\n\\langle\\phi, \\psi\\rangle_{H_0^1(\\Omega)}=\\int_{\\Omega}(\\phi-h)\\psi,\\quad \\forall \\psi\\, \\in H_0^1(\\Omega).\n$$My question is: How to use Riesz’s representation theorem to rewrite the above equation in $H_0^1(\\Omega)$ in\nthe operational form\n$\\phi=T(\\phi)+\\tilde{h}$\nwith certain $\\tilde{h}\\in H_0^1(\\Omega)$ which depends linearly in $h$ and where $T$ is a compact operator in $H_0^1(\\Omega)$. This problem is motivated by using Fredholm’s alternative theorem to study the existence of solutions.",
+  "lean": "theorem main :\n    ∀ {H E : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (J : H →L[ℝ] E), IsCompactOperator J →\n    ∃ (T : H →L[ℝ] H) (L : E →L[ℝ] H),\n      IsCompactOperator T ∧\n      (∀ φ ψ : H, inner ℝ (T φ) ψ = inner ℝ (J φ) (J ψ)) ∧\n      (∀ e : E, ∀ ψ : H, inner ℝ (L e) ψ = - inner ℝ e (J ψ)) ∧\n      (∀ (h : E) (φ : H),\n        (∀ ψ : H, inner ℝ φ ψ = inner ℝ (J φ - h) (J ψ)) →\n        φ = T φ + L h)",
+  "solution": {
+    "problem_id": "mo-452689",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210095",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:22.820179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:23:47Z"
+}

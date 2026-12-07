@@ -1,8 +1,38 @@
 {
-  "updated_utc": "2026-12-07T22:13:18Z",
-  "cycle": 440,
-  "count": 11634,
+  "updated_utc": "2026-12-07T22:24:31Z",
+  "cycle": 441,
+  "count": 11650,
   "items": [
+    {
+      "problem_id": "Erdos388.erdos_388.R1.H1.R2.H1",
+      "title": "Step H1 of Erdos388.erdos_388.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T22:15:14.84601+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222612",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos388_erdos_388_R1_H1_R2",
+      "proofFile": "proofs/Erdos388.erdos_388.R1.H1.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-723-projective-plane-kernels"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-471778",
       "title": "How to construct an explicit isomorphism of the split Quaternion Algebra $(a,b)_F$ over the field $F$ to $\\mathrm{Mat}_2(F)$",
@@ -109411,6 +109441,66 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-452689",
+      "title": "Riesz’s representation theorem in a weak form",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:25:22.820179+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210095",
+      "fields": [
+        "Operator Theory",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_452689",
+      "proofFile": "proofs/mo-452689.lean",
+      "lean_preview": "theorem main :\n    ∀ {H E : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (J : H →L[ℝ] E), IsCompactOperator J →\n    ∃ (T : H →L[ℝ] H) (L : E →L[ℝ] H),\n      IsCompactOperator T ∧\n      (∀ φ ψ : H,",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "graph-operator-snf-duality-v2",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-307386",
+      "title": "When is a bisimplicial set diagonal fibrant",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:25:22.754468+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206256",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_307386",
+      "proofFile": "proofs/mo-307386.lean",
+      "lean_preview": "theorem main : ∀ (X : BiSSet), SSet.KanComplex (diagonal.obj X) →\n    ∀ (R : SSet ⥤ BiSSet) (_ : diagonal ⊣ R),\n      (∃ (K : SSet) (_ : SSet.KanComplex K) (s : X ⟶ R.obj K) (r : R.obj K ⟶ X),\n        s ≫ r = 𝟙 X) → DiagonalFibrant X",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000710-weak-sunflower",
+        "jsp-000853-set-mappings",
+        "signed-simplicial-brouwer-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-162852",
       "title": "coin reversal puzzle with one hand and two stacks",
       "outcome": "pending",
@@ -109441,6 +109531,40 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-514521",
+      "title": "Regarding the outcome of a game",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T15:25:22.717569+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210094",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_514521",
+      "proofFile": "proofs/mo-514521.lean",
+      "lean_preview": "theorem main : Forced true start ∨ Forced false start",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "ring"
+      ],
+      "matched_repos": [
+        "special-function-complete-monotonicity-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-128-one-fortieth",
+        "game-equilibrium-offset-oscillation-geometry",
+        "quantum-mixed-state-grassmannian-antidistinguishability"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "arxiv-2609.33372",
@@ -109478,6 +109602,154 @@
       ],
       "top_repo_score": 13,
       "priority_score": 142
+    },
+    {
+      "problem_id": "mo-491022",
+      "title": "Nonempty proper subset of reals with countably many affine transforms?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:25:22.696715+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210092",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_491022",
+      "proofFile": "proofs/mo-491022.lean",
+      "lean_preview": "theorem main : ∃ A : Set ℝ, A.Nonempty ∧ A ≠ Set.univ ∧\n    {S : Set ℝ | ∃ x y : ℝ, y ≠ 0 ∧ S = (fun t : ℝ => x + y * t) '' A}.Countable",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "affine-subspace-conic-nonsquare",
+        "affine-subspace-exact-q13",
+        "affine-subspace-factor1-rigidity",
+        "affine-subspace-closure-rigidity",
+        "affine-subspace-coprime-barrier"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "mo-143272",
+      "title": "Compute the discriminant for reductive groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:25:22.633351+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210112",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_143272",
+      "proofFile": "proofs/mo-143272.lean",
+      "lean_preview": "theorem main : ∀ (F : Type) [Field F] (a b : F),\n    Matrix.charpoly (Matrix.diagonal ![a, b]) =\n        Polynomial.X ^ 2 - Polynomial.C (a + b) * Polynomial.X + Polynomial.C (a * b) ∧\n      discrim 1 (-(a + b)) (a * b) = (b - a) ^ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "det-matrix-product-verification-certificates",
+        "extremal-polynomial-approximation-geometry",
+        "lean-transfer-matrix",
+        "openai-strongly-polynomial-lp-certificates",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "arxiv-2103.13182",
+      "title": "On the number of antipodal or strictly antipodal pairs of points in finite subsets of $\\mathbb{R}^d$, III",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:25:22.605866+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210114",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2103_13182",
+      "proofFile": "proofs/arxiv-2103.13182.lean",
+      "lean_preview": "theorem main : ∀ (d : ℤ), 4 ≤ d →\n    (∀ k : ℤ, ∃ z : ℤ, bound d k = z) ∧\n    StrictAntiOn (bound d) (Set.Icc (1 : ℤ) (d - 1)) ∧\n    ∀ k : ℤ, 2 ≤ k → k ≤ d - 2 →\n      bound (d - 1) (k - 1) * ((d : ℚ) + k) / ((d : ℚ) + k - 2) ≤\n        bound (d - 1) k + ((d : ℚ) + k - 1)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "affine-subspace-odd-half-barrier",
+        "convex-body-affine-volume-geometry",
+        "affine-subspace-finite-fields",
+        "unary-tracker-t-count-lower-bounds",
+        "affine-subspace-closure-rigidity"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-50726",
+      "title": "Hodge-to-de Rham and algebraic analogues of the ddbar lemma",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:25:22.327121+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206260",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_50726",
+      "proofFile": "proofs/mo-50726.lean",
+      "lean_preview": "theorem main : ∀ (K : Type) [Field K] [CharZero K] [IsAlgClosed K],\n    ¬ (∀ u v c : L K, Cyc u v c →\n      ∃ u' v' c' a b : L K, Cyc u' v' c' ∧ (∀ n, D c' n = 0) ∧\n        U a ∧ V b ∧\n        (∀ n, (u.1 n - u'.1 n, u.2 n - u'.2 n) = D a n) ∧\n        (∀ n, (v.1 n - v'.1 n, v.2 n - v'.2 n) = D b n) ∧",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "cubical-hodge-snf-torsion-v2",
+        "aqft-split-inclusion-series",
+        "coadjoint-flag-manifold-synchronization",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "mo-407264",
+      "title": "Computing global maximum",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:25:21.267398+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210086",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_407264",
+      "proofFile": "proofs/mo-407264.lean",
+      "lean_preview": "theorem main : ∀ (h : ℝ → ℝ) (l : ℝ),\n    Set.range (objective h (-l)) = Set.range (objective h l)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "d4-ym-global-coset-gap-sos-and-l6-isotropy",
+        "harmonic-uncertainty-frame-geometry",
+        "jsp-000853-set-mappings",
+        "d4-ym-magic-isotropic-lambda",
+        "gauge-twisted-quantum-max-cut",
+        "jsp-000419-random-poly-max"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "arxiv-2010.07521",
@@ -109585,6 +109857,38 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-116719",
+      "title": "Localization of a pure-injective module is pure-injective?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:22:07.70726+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210072",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_116719",
+      "proofFile": "proofs/mo-116719.lean",
+      "lean_preview": "theorem main :\n    ¬ ∀ (R : Type) [CommRing R] [IsNoetherianRing R] (S : Submonoid R) (M : Type)\n      [AddCommGroup M] [Module R M],\n      IsPureInjective R M → IsPureInjective R (LocalizedModule S M)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid",
+        "ring"
+      ],
+      "matched_repos": [
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "delegation-downward-closed-certificates",
+        "downward-closed-delegation-certificates-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-325410",
       "title": "Is there a fast way to compute the lowest eigenvalue of this symmetric PD matrix in this specific scenario?",
       "outcome": "pending",
@@ -109654,6 +109958,34 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-180445",
+      "title": "Concentration of weighted random chirp",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T15:22:07.61526+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206289",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_180445",
+      "proofFile": "proofs/mo-180445.lean",
+      "lean_preview": "theorem main :\n    ∀ x : (n : ℕ) → Fin n → ℂ,\n      (∀ n, 0 < n → ∑ k : Fin n, ‖x n k‖ ^ 2 = 1) →\n      ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ ∃ N : ℕ, ∀ n ≥ N,\n        volume {u : ℝ | u ∈ Set.Icc (0 : ℝ) 1 ∧\n          (Real.log (n : ℝ)) ^ α ≤ ‖chirp (x n) u‖} ≤\n            ENNReal.ofReal (((n : ℝ) ^ β)⁻¹)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000419-random-poly-max",
+        "jsp-000468-hypercube-random"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-271194",
@@ -109728,6 +110060,42 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-393468",
+      "title": "What can we say about the intersection of an algebraic and product set?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:22:07.511026+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210058",
+      "fields": [
+        "Algebraic Geometry",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_393468",
+      "proofFile": "proofs/mo-393468.lean",
+      "lean_preview": "theorem main :\n    ∀ {K : Type*} [Field K] [DecidableEq K] {d : ℕ}\n      (A : Fin d → Finset K) (Q : Finset (MvPolynomial (Fin d) K))\n      (p : MvPolynomial (Fin d) K), p ∈ Q → p ≠ 0 →\n        ((Fintype.piFinset A).filter (fun x => ∀ q ∈ Q, MvPolynomial.eval x q = 0)).card /\n          (∏ i, ((A i).",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "design",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "ternary-cap-set-growth-certificates",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "coding-theory-delsarte-ml-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-412548",
       "title": "A generalisation of closed and bounded subsets of non-Archimedean fields to topological spaces",
       "outcome": "pending",
@@ -109759,6 +110127,38 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-289463",
+      "title": "Does rate of convergence in probability come from a metric?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T15:22:07.483125+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210055",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_289463",
+      "proofFile": "proofs/mo-289463.lean",
+      "lean_preview": "theorem main : ∀ (Ω : Type) (mΩ : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →\n    ∃ d : MetricSpace (Ω →ₘ[P] ℝ),\n      (∀ (X : ℕ → (Ω →ₘ[P] ℝ)) (Y : Ω →ₘ[P] ℝ),\n        Tendsto (fun n => d.dist (X n) Y) atTop (𝓝 0) ↔\n          TendstoInMeasure P (fun n => (X n : Ω → ℝ)) atTop (Y : Ω",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "affine-subspace-even-quadratic",
+        "det-matrix-product-verification-certificates",
+        "jsp-000419-random-poly-max",
+        "iterated-sum-product-dimension-v2",
+        "quantum-k-subcritical-convergence"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "arxiv-1909.00459",
@@ -109827,6 +110227,40 @@
       "priority_score": 105
     },
     {
+      "problem_id": "mo-487472",
+      "title": "Is it possible to transform a univariate congruence equation into a multivariable system of congruence equations for solving?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:22:07.450035+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206344",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_487472",
+      "proofFile": "proofs/mo-487472.lean",
+      "lean_preview": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (d : ZMod p) (n : ℕ) (c : Fin n → ZMod p),\n      S p d n c = R p d ↔\n        ∀ y : ZMod p, y ∉ R p d →\n          ∃ i : Fin n, y = - c i ∧ (c i) ^ 2 ≠ d",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "row-sums-method-not-theorem-v2",
+        "affine-subspace-even-quadratic",
+        "respaldo-riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-416768",
       "title": "Finitely presentable group with purely infinite full group $C^*$-algebra?",
       "outcome": "pending",
@@ -109892,6 +110326,72 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-507979",
+      "title": "Normal Generation by a Single Elementary Transvection",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:22:07.404779+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210056",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_507979",
+      "proofFile": "proofs/mo-507979.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] (n : ℕ) (hn : 3 ≤ n),\n      let i : Fin n := ⟨0, by omega⟩\n      let j : Fin n := ⟨1, by omega⟩\n      let t : SpecialLinearGroup (Fin n) (R × ZMod 2) :=\n        transvection (show i ≠ j by intro h; have := congrArg Fin.val h; simp [i, j] at this) (0, 1)\n ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "information",
+        "ring"
+      ],
+      "matched_repos": [
+        "classical-lie-gauge-matching-chasm",
+        "coding-discrete-information-geometry",
+        "hypercube-w4-single-edge-q5",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-56749",
+      "title": "Methods to determine whether a given set is the sum of other sets",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:22:07.238539+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210065",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_56749",
+      "proofFile": "proofs/mo-56749.lean",
+      "lean_preview": "theorem main : ∀ m n t : ℕ,\n    (∃ a b : ℕ, a ≤ m ∧ b ≤ n ∧ t = a + b) ↔ t ≤ m + n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "iterated-sum-product-dimension-v2",
+        "jsp-000853-set-mappings",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "mo-373299",
@@ -271504,7 +272004,7 @@
     {
       "problem_id": "oeis-a065306",
       "title": "A065306: The Goldbach permutation: take A065305, cross out repetitions and subtract 2 from each term.",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-04T21:21:18.2491+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76741",
@@ -271532,7 +272032,7 @@
         "turan-even-mod3"
       ],
       "top_repo_score": 7,
-      "priority_score": 97
+      "priority_score": 82
     },
     {
       "problem_id": "mo-377453",
@@ -330219,7 +330719,7 @@
     {
       "problem_id": "oeis-a070548",
       "title": "A070548: a(n) = Cardinality{ k in range 1 <= k <= n such that Moebius(k) = 1 }.",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-03T13:15:03.595277+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142832",
@@ -330248,7 +330748,7 @@
         "sharp-costs-semigroups-forgotten-order-v2"
       ],
       "top_repo_score": 7,
-      "priority_score": 95
+      "priority_score": 80
     },
     {
       "problem_id": "mo-252263",
@@ -357757,7 +358257,7 @@
     {
       "problem_id": "arxiv-2007.14674",
       "title": "A factorization of a quadratic pencils of accretive operators and applications",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-01T21:15:27.396464+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120076",
@@ -357787,7 +358287,7 @@
         "graph-operator-snf-duality-v2"
       ],
       "top_repo_score": 10,
-      "priority_score": 127
+      "priority_score": 112
     },
     {
       "problem_id": "mo-454906",

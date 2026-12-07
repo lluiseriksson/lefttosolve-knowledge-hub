@@ -1,0 +1,36 @@
+{
+  "id": "mo-116719",
+  "title": "Localization of a pure-injective module is pure-injective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/116719",
+  "module": "OMAStatements.S_mo_116719",
+  "file": "statements/mo-116719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nis there some work on localization of pure-injective modules? Is a localization of a pure-injective module pure-injective?\n\nBy localization I mean the standard localization defined for any multiplicatively closed subest S of the ring R.\n\nI'm interested in this question for modules over commutative (noetherian) rings.\n\nThank you,",
+  "lean": "theorem main :\n    ¬ ∀ (R : Type) [CommRing R] [IsNoetherianRing R] (S : Submonoid R) (M : Type)\n      [AddCommGroup M] [Module R M],\n      IsPureInjective R M → IsPureInjective R (LocalizedModule S M)",
+  "solution": {
+    "problem_id": "mo-116719",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210072",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.70726+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:24:05Z"
+}

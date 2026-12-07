@@ -1,0 +1,37 @@
+{
+  "id": "mo-393468",
+  "title": "What can we say about the intersection of an algebraic and product set?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393468",
+  "module": "OMAStatements.S_mo_393468",
+  "file": "statements/mo-393468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is a bit vague by design. Let $F$ be a field. I'm mostly interested in finite fields, but would also be interested in $R$ or $C$.\n\nLet $S \\subset F^d$ be an algebraic set and let $A = A_1 \\times A_2 \\times \\ldots \\times A_d$ be a product set in $F^d$. I'd like to know of any results that give upper bounds on the size of $A \\cap S$.\n\nI would expect any theorem here will have dependencies on the degree and complexity of the algebraic set and one probably has to exclude some degenerate cases.\n\nOne can do a bit better than the completely trivial estimate, just from the factor theorem. If S has a fixed degree, by fixing all but one coordinate, it isn't hard to see that $|A \\cap S | \\lesssim \\frac{\\prod_i |A_i|}{\\max_i |A_i|}$, but I'd imagine one can do much better than this in many situations.",
+  "lean": "theorem main :\n    ∀ {K : Type*} [Field K] [DecidableEq K] {d : ℕ}\n      (A : Fin d → Finset K) (Q : Finset (MvPolynomial (Fin d) K))\n      (p : MvPolynomial (Fin d) K), p ∈ Q → p ≠ 0 →\n        ((Fintype.piFinset A).filter (fun x => ∀ q ∈ Q, MvPolynomial.eval x q = 0)).card /\n          (∏ i, ((A i).card : ℚ≥0)) ≤\n        p.support.sup (fun m => ∑ i, (m i : ℚ≥0) / (A i).card)",
+  "solution": {
+    "problem_id": "mo-393468",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210058",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.511026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:24:08Z"
+}

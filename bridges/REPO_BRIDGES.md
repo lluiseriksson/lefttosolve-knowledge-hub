@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T22:13:19Z` (Cycle #440). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T22:24:32Z` (Cycle #441). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5890 enriched items)
+## Domain: `algebra_complexity_coding_info` (5898 enriched items)
 
 - **`mo-471778`** (`pending` / `proof`, 2026-12-07) — How to construct an explicit isomorphism of the split Quaternion Algebra $(a,b)_F$ over the field $F$ to $\mathrm{Mat}_2(F)$
   - Repos: `det-matrix-product-verification-certificates`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-471778.json`
@@ -63,7 +63,7 @@ Updated `2026-12-07T22:13:19Z` (Cycle #440). Each entry includes the Lean 4 theo
   - Repos: `quantum-entropic-metric-geometry`, `exact-complete-carlen-maas-depolarizing`, `extremal-polynomial-approximation-geometry`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/mo-270821.json`
   - Lean: `theorem main :     ∀ {K : Type u} [NontriviallyNormedField K] [IsUltrametricDist K] [IsAlgClosed K]       [CompleteSpace K] (a : K) {r : ℝ} (_hr : 0 ≤ r) (φ : Polynomial K),       `
 
-## Domain: `analytic_number_theory_arithmetic` (3356 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3359 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R2.H1.R41.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R2.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R2.H1.R41.H2.json`
@@ -111,8 +111,10 @@ Updated `2026-12-07T22:13:19Z` (Cycle #440). Each entry includes the Lean 4 theo
 - **`Kurepa.kurepa_conjecture.variants.gcd.R2.H1.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Kurepa.kurepa_conjecture.variants.gcd.R2.H1
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Kurepa.kurepa_conjecture.variants.gcd.R2.H1.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2195 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2197 enriched items)
 
+- **`Erdos388.erdos_388.R1.H1.R2.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos388.erdos_388.R1.H1
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos388.erdos_388.R1.H1.R2.H1.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R2.H1.R41.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R2.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R2.H1.R41.H2.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H1
@@ -156,11 +158,8 @@ Updated `2026-12-07T22:13:19Z` (Cycle #440). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ (V : Type) [DecidableEq V] (H : Set (Finset V)), (∀ e ∈ H, e.card = 3) →     ((∃ i j k : V, Tri H i j k ∧ Adj H i j k) ↔ HasK4 H)`
 - **`Erdos1107.erdos_1107.variants.two.R3.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1107.erdos_1107.variants.two.R3.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-101-four-collinear-barriers`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1107.erdos_1107.variants.two.R3.H2.R1.H1.json`
-- **`mo-84850`** (`pending` / `proof`, 2026-12-07) — Cohomology of a space with coefficients in a Lie group?
-  - Repos: `graph-operator-snf-duality-v2`, `spectral-graph-extremal-geometry`, `hypercube-vertex-q3`, `hypercube-vertex-q4-q5` | Detail: `enriched/problems/mo-84850.json`
-  - Lean: `theorem main : ∀ {V G : Type*} [LinearOrder V] [Group G] (Γ : SimpleGraph V),     Γ.Connected → Nonempty (Edge Γ) →     (((∀ f : Edge Γ → G, shift Γ 1 f = f) ∧        (∀ (g h : V →`
 
-## Domain: `general` (1948 enriched items)
+## Domain: `general` (1954 enriched items)
 
 - **`arxiv-2608.04760.R1.H4.R1.H2.R1.H4`** (`step` / `proof`, 2026-12-07) — Step H4 of arxiv-2608.04760.R1.H4.R1.H2
   - Repos: `killed-von-mises-bridge-ratio-monotonicity-v2`, `signed-perm-maximality-f4-bridge`, `spatial-z2-gibbs-transfer-bridge-v2` | Detail: `enriched/problems/arxiv-2608.04760.R1.H4.R1.H2.R1.H4.json`
@@ -215,7 +214,7 @@ Updated `2026-12-07T22:13:19Z` (Cycle #440). Each entry includes the Lean 4 theo
 - **`oeis-a096303.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A096303: Number of iterations of n -> n + (number of 1's in binary representation of n) needed for the trajectory of n to join the trajecto
   - Repos: none | Detail: `enriched/problems/oeis-a096303.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3521 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3523 enriched items)
 
 - **`mo-471778`** (`pending` / `proof`, 2026-12-07) — How to construct an explicit isomorphism of the split Quaternion Algebra $(a,b)_F$ over the field $F$ to $\mathrm{Mat}_2(F)$
   - Repos: `det-matrix-product-verification-certificates`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-471778.json`

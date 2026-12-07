@@ -1,0 +1,36 @@
+{
+  "id": "mo-514521",
+  "title": "Regarding the outcome of a game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514521",
+  "module": "OMAStatements.S_mo_514521",
+  "file": "statements/mo-514521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation:\n\nI am a junior high school student (graduating from elementary school, entering junior high in one week). I love math. Recently, when my classmates and I went out to play, since we didn't bring our phones, we played a classic game created by elementary school students:\n\n$$1 + 1$$\n\nTopic: The mathematical meaning behind a game played by elementary school students...\n\nConsider a two-player game on the state vector $S = (\\mathbf{a}, \\mathbf{b})$, where $\\mathbf{a} = (a_1, a_2)$ and $\\mathbf{b} = (b_1, b_2)$ represent the hands of player 1 and player 2, respectively. The initial state is $((1, 1), (1, 1))$.\n\nA player's turn consists of one of the following valid moves:\n\n• Attack Move: Choose a starting component $a_i \\neq 0$ and attack $b_j \\neq 0$. This is updated using the answer modulo 5 (I'm not sure if I'm using formal mathematical language):\n\n$$b_j' = (b_j + a_i) \\bmod 5$$\n\nIf $b_j' = 0$, the component becomes dead (it cannot perform any actions unless something is explained later).\n\n• Special Move: Replace $\\mathbf{a} = (a_1, a_2)$ with a new component pair $(a_1', a_2')$ such that:\n\n$$a_1' + a_2' \\equiv a_1 + a_2 \\pmod 5 \\quad \\text{and} \\quad \\{a_1', a_2'\\} \\neq …",
+  "lean": "theorem main : Forced true start ∨ Forced false start",
+  "solution": {
+    "problem_id": "mo-514521",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210094",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:22.717569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:23:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-56749",
+  "title": "Methods to determine whether a given set is the sum of other sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/56749",
+  "module": "OMAStatements.S_mo_56749",
+  "file": "statements/mo-56749.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56749.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Tao and Vu's Additive Combinatorics, it is mentioned that \"if we replace the additive set $A$ by a larger set, such as $A+B$, $A+A+A$, or $2A - 2A$, then one can locate significantly larger progressions inside these sets...\" Thus it would see quite interesting to investigate under what circumstances a given set is of the forms above.\n\nOn one note, there has been some work done to investigate what $B$ could be if $A, A+B$ are known, namely the complementary base problem. In particular, Vu proved in 2002 that if $\\mathcal{P}$ is the set of primes, then there exists a set $B$ such that $|B \\cap [1,n]| = O(\\log n)$ and the set {$p + b : p \\in \\mathcal{P}, b \\in B$} $= \\mathbb{N} \\setminus C$, where $C$ is a finite set. \n\nMy question is, if we know about a set $S$, are there any methods to detect if it contains or is equal to a set of the form $A+B, A+A+A, 2A-2A$ etc.?",
+  "lean": "theorem main : ∀ m n t : ℕ,\n    (∃ a b : ℕ, a ≤ m ∧ b ≤ n ∧ t = a + b) ↔ t ≤ m + n",
+  "solution": {
+    "problem_id": "mo-56749",
+    "handle": "PhantasticUniverse",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210065",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.238539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:24:14Z"
+}

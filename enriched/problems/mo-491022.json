@@ -1,0 +1,36 @@
+{
+  "id": "mo-491022",
+  "title": "Nonempty proper subset of reals with countably many affine transforms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491022",
+  "module": "OMAStatements.S_mo_491022",
+  "file": "statements/mo-491022.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491022.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a nonempty proper subset $A$ of $\\mathbb R$ such that $A$ has countably many non-degenerate affine transforms, i.e., $\\{ x+yA : x,y\\in\\mathbb R, y\\ne 0 \\}$ is countable?\n\nThere are non-empty proper subsets of the reals that have countably many translates (they are all nonmeasurable) and hence there are proper subsets besides $\\varnothing$ and $\\{0\\}$ that have countably many dilates, but I don't know about the combination of translates and dilates.",
+  "lean": "theorem main : ∃ A : Set ℝ, A.Nonempty ∧ A ≠ Set.univ ∧\n    {S : Set ℝ | ∃ x y : ℝ, y ≠ 0 ∧ S = (fun t : ℝ => x + y * t) '' A}.Countable",
+  "solution": {
+    "problem_id": "mo-491022",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210092",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:22.696715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:23:56Z"
+}

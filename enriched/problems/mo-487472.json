@@ -1,0 +1,36 @@
+{
+  "id": "mo-487472",
+  "title": "Is it possible to transform a univariate congruence equation into a multivariable system of congruence equations for solving?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487472",
+  "module": "OMAStatements.S_mo_487472",
+  "file": "statements/mo-487472.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487472.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Considering a quadratic congruence equation\n$$\nx^2 = d \\pmod{p} \\label{1}\\tag{1}\n$$\nI have a strange idea: what if we construct a system of congruence equations in multiple variables based on the properties of its roots\n$$ \n\\begin{cases}\nf_{10}(x_1, x_0) = x_1 x_0 + c_1 x_1 - c_1 x_0 - d = 0 \\pmod{p} \\\\\nf_{20}(x_2, x_0) = x_2 x_0 + c_2 x_2 - c_2 x_0 - d = 0 \\pmod{p} \\\\\n\\qquad\\vdots \\\\\nf_{n0}(x_n, x_0) = x_n x_0 + c_n x_n - c_n x_0 - d = 0 \\pmod{p}\n\\end{cases} \\label{2}\\tag{2}\n$$\nClearly, the roots of equation \\eqref{1} are contained within equation \\eqref{2} (Because if $x_0 = x_1 = x_2 = \\dots = x_n$, the equation (2) will become equation (1)). Therefore, I can solve this system of congruence equations by applying the multivariable Coppersmith method as used by\nJun Xu, Santanu Sarkar, Lei Hu, Huaxiong Wang and Yanbin Pan, Revisiting modular inversion hidden number problem and its applications, IEEE Trans. Inf. Theory 69, No. 8, 5337-5356 (2023), MR4624735, Zbl 1546.94123, provided that the roots of the quadratic congruence equation satisfy\n$$X < p^{1 - \\frac{1}{s+1}-o\\left( \\frac{1}{s} \\right)}$$\nHowever, I believe this approach may not yield solutions to the equation, as the …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (d : ZMod p) (n : ℕ) (c : Fin n → ZMod p),\n      S p d n c = R p d ↔\n        ∀ y : ZMod p, y ∉ R p d →\n          ∃ i : Fin n, y = - c i ∧ (c i) ^ 2 ≠ d",
+  "solution": {
+    "problem_id": "mo-487472",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206344",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.450035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:24:11Z"
+}

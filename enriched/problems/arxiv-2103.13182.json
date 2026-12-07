@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.13182",
+  "title": "On the number of antipodal or strictly antipodal pairs of points in finite subsets of $\\mathbb{R}^d$, III",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.13182",
+  "module": "OMAStatements.S_arxiv_2103_13182",
+  "file": "statements/arxiv-2103.13182.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.13182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The cases $d \\ge 5 $ and $d+2 \\le n \\le 2d - 2$ remain open, but we give a lower and an upper bound on ${\\underline{sa}}^s_d(n)$ for them, which are of the same order of magnitude, namely $Θ\\left( (d-k)d \\right) $.\n\nWe improve our earlier upper bound on the numbers of antipodal pairs of points among $n$ points in ${\\mathbb{R}}^3$, to $2n^2/5+O(n^c)$, for some $c<2$. We prove that the minimal number of antipodal pairs among $n$ points in convex position in ${\\mathbb{R}}^d$, affinely spanning ${\\mathbb{R}}^d$, is $n + d(d - 1)/2 - 1$. Let ${\\underline{sa}}^s_d(n)$ be the minimum of the number of strictly antipodal pairs of points among any $n$ points in ${\\mathbb{R}}^d$, with affine hull ${\\mathbb{R}}^d$, and in strictly convex position. The value of ${\\underline{sa}}^s_d(n)$ was known for $d \\le 3$ and any $n$. Moreover, ${\\underline{sa}}^s_d(n) = \\lceil n/2\\rceil $ was known for $n \\ge 2d$ even, and $n \\ge 4d+1$ odd. We show ${\\underline{sa}}^s_d(n) = 2d$ for $2d+1 \\le n \\le 4d-1$ odd, we determine ${\\underline{sa}}^s_d(n)$ for $d=4$ and any $n$, and prove ${\\underline{sa}}^s_d(2d -1) = 3(d - 1)$. The cases $d \\ge 5 $ and $d+2 \\le n \\le 2d - 2$ remain open, but we give a lower and an upper bound on ${\\underline{sa}}^s_d(n)$ for them, which are of the same order of magnitude, namely $Θ\\left( (d-k)d \\right) $. We present a simple …",
+  "lean": "theorem main : ∀ (d : ℤ), 4 ≤ d →\n    (∀ k : ℤ, ∃ z : ℤ, bound d k = z) ∧\n    StrictAntiOn (bound d) (Set.Icc (1 : ℤ) (d - 1)) ∧\n    ∀ k : ℤ, 2 ≤ k → k ≤ d - 2 →\n      bound (d - 1) (k - 1) * ((d : ℚ) + k) / ((d : ℚ) + k - 2) ≤\n        bound (d - 1) k + ((d : ℚ) + k - 1)",
+  "solution": {
+    "problem_id": "arxiv-2103.13182",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210114",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:22.605866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:24:00Z"
+}

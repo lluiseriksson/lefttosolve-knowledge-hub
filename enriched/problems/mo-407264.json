@@ -1,0 +1,36 @@
+{
+  "id": "mo-407264",
+  "title": "Computing global maximum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407264",
+  "module": "OMAStatements.S_mo_407264",
+  "file": "statements/mo-407264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $\\lambda\\in\\mathbb{R}$, I want to find the expression of $f(\\lambda)$:\n$$f(\\lambda)=\\max_{E\\in\\mathbb{C}}arccosh{\\frac{|E^2+i\\lambda E|+|E^2+i\\lambda E-4|}{4}}-arccosh{\\frac{|E^2-i\\lambda E|+|E^2-i\\lambda E-4|}{4}}$$\nthat is\n$$A={\\sqrt{a^2+b^2} \\sqrt{a^2+(b+\\lambda )^2}+\\sqrt{\\left(a^2-b^2-b \\lambda -4\\right)^2+(2 a b+a \\lambda )^2}+\\sqrt{\\left(\\sqrt{a^2+b^2} \\sqrt{a^2+(b+\\lambda )^2}+\\sqrt{\\left(a^2-b^2-b \\lambda -4\\right)^2+(2 a b+a \\lambda )^2}\\right)^2-16}}$$\n$$B={\\sqrt{a^2+b^2} \\sqrt{a^2+(b-\\lambda )^2}+\\sqrt{\\left(a^2-b^2+b \\lambda -4\\right)^2+(2 a b-a \\lambda )^2}+\\sqrt{\\left(\\sqrt{a^2+b^2} \\sqrt{a^2+(b-\\lambda )^2}+\\sqrt{\\left(a^2-b^2+b \\lambda -4\\right)^2+(2 a b-a \\lambda )^2}\\right)^2-16}}$$\n$$f(\\lambda)=\\max_{a\\in\\mathbb{R},b\\in\\mathbb{R}}\\log\\frac{A}{B} $$",
+  "lean": "theorem main : ∀ (h : ℝ → ℝ) (l : ℝ),\n    Set.range (objective h (-l)) = Set.range (objective h l)",
+  "solution": {
+    "problem_id": "mo-407264",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210086",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:21.267398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:24:03Z"
+}

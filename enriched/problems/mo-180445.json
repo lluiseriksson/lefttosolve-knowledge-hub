@@ -1,0 +1,36 @@
+{
+  "id": "mo-180445",
+  "title": "Concentration of weighted random chirp",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180445",
+  "module": "OMAStatements.S_mo_180445",
+  "file": "statements/mo-180445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in seeing whether the following is true. Assume $u$ is uniform on $[0,1]$. For a fixed $x\\in\\mathbb{C}^n$ with $\\|x\\|_{2}=1$ we have\n\\begin{align*}\n\\mathbb{P}\\Big\\{\\Big|\\sum_{k=0}^{n-1}x_ke^{2\\pi i u k^2}\\Big|\\ge (\\log n)^\\alpha\\Big\\}\\le \\frac{1}{n^\\beta}\n\\end{align*}\nfor some $\\alpha>0$ and $\\beta>0$. Note that $x$ is a fixed vector. Larger $\\beta$ and smaller $\\alpha$ is of course better. \n\nPlease note that I do not want this result for all $x$. Just for a fixed x. That is we have a fixed x and then draw the random variable $u$.",
+  "lean": "theorem main :\n    ∀ x : (n : ℕ) → Fin n → ℂ,\n      (∀ n, 0 < n → ∑ k : Fin n, ‖x n k‖ ^ 2 = 1) →\n      ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ ∃ N : ℕ, ∀ n ≥ N,\n        volume {u : ℝ | u ∈ Set.Icc (0 : ℝ) 1 ∧\n          (Real.log (n : ℝ)) ^ α ≤ ‖chirp (x n) u‖} ≤\n            ENNReal.ofReal (((n : ℝ) ^ β)⁻¹)",
+  "solution": {
+    "problem_id": "mo-180445",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206289",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.61526+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:24:06Z"
+}
