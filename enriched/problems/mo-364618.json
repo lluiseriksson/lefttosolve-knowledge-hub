@@ -1,0 +1,37 @@
+{
+  "id": "mo-364618",
+  "title": "Full measure properties for Zariski open subsets in $p$-adic situation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364618",
+  "module": "OMAStatements.S_mo_364618",
+  "file": "statements/mo-364618.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a $p$-adic field and let $X$ be a smooth integral variety over $F$ (I am chiefly interested in the case when $X$ is a connected reductive group over $F$). Let $U$ be a non-empty open subset of $X$ with complement $Z$.\n\nWe can endow $X(F)$ with the Serre–Oesterlé measure (e.g., as in [1, Section 2.2] or [2, Section 7.4])—this is just the standard measure coming from a top form of $X$).\n\nMy question is then whether one knows a simple proof/reference for the following:\n\nClaim: The subset $Z(F)$ of $X(F)$ has measure zero.\n\nI think this is proven in [1, Lemma 2.14]—but this is concerned with a more specific context which makes it non-ideal as a reference.\n\nAny help is appreciated!\n\n[1] Magni - $p$-adic integration and birational Calabi–Yau varieties.\n\n[2] Igusa, J.I., 2007. An introduction to the theory of local zeta functions (Vol. 14). American Mathematical Soc.",
+  "lean": "theorem main : ∀ (F : Type u) [NontriviallyNormedField F] [IsUltrametricDist F]\n    [LocallyCompactSpace F] [CharZero F] (X : Scheme.{u}) (f : X ⟶ FieldSpec F)\n    [IsIntegral X] [Smooth f] [QuasiCompact f] [IsSeparated f]\n    (U : X.Opens), (U : Set X).Nonempty →\n      SerreOesterleNull (closedComplementPoints (f := f) U)",
+  "solution": {
+    "problem_id": "mo-364618",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11877#proofs/mo-364618.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:10:00.493347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:31Z"
+}

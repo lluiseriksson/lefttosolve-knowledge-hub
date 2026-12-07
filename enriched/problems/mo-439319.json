@@ -1,0 +1,37 @@
+{
+  "id": "mo-439319",
+  "title": "Jacobi equation and conjugate points on solution curves of the Van der Pol vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/439319",
+  "module": "OMAStatements.S_mo_439319",
+  "file": "statements/mo-439319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a geodesible non vanishing vector field on a manifold $M$. Namely there is a Riemannian structure $(M,g)$ such that all integral curves of $M$ are unparametrized geodesics of the metric $g$. This is a beautiful non example\n\nIs the index of an orbit or a closed orbit (i.e the index of a geodesic or a closed geodesics ) encoded in the vector field $X$? Namely can we compute the number of conjugate points on a (closed) orbits of $X$ with information just from the vector field and nothing else?\n\nThis question could play a crucial role in investigation of the following post about a negatively curved structure on the punctured plane for which the solution curves of the Van der Pol equation would be geodesics.The post search for a negative curvature metric on the punctured plane for which the Van der Pol foliation is a foliation by geodesics.\n\nBecause if the answer to this current question is affirmative(or there are some modified way to compute the index of the closed orbits of the underling vector field as closed geodesics of the corresponding compatible metric) and we get a non zero index, then this would implies that there is no any metric with negative curvature on the …",
+  "lean": "theorem main :\n    -- (1) Negative answer to Q1 on S³ via the Berger sphere family for the Hopf flow:\n    (∃ (g : ℝ → MetricS3)\n       (nabla : ℝ → ((Fin 4 → ℝ) → (Fin 4 → ℝ)) → ((Fin 4 → ℝ) → (Fin 4 → ℝ)) →\n         (Fin 4 → ℝ) → (Fin 4 → ℝ)),\n      -- Every g ε (ε > 0) has Levi-Civita connection nabla ε making all Hopf orbits geodesics\n      (∀ ε : ℝ, 0 < ε →\n        IsLeviCivitaS3 (g ε) (nabla ε) ∧\n        (∀ p ∈ S3, (g ε).val p (ε⁻¹ • hopfField p) (ε⁻¹ • hopfField p) = 1) ∧\n        (∀ p ∈ S3, nabla ε (fun q => ε⁻¹ • hopfField q) (fun q => ε⁻¹ • hopfField q) p = 0)) ∧\n      -- (1a) At ε = 1/2: ZERO interior conjugate points on (0, π] along γ_{1/2}\n      (∀ s0 : ℝ, 0 < s0 → s0 ≤ Real.pi →\n        ∀ J : ℝ → Fin 4 → ℝ,\n          IsNormalJacobiS3 (g (1 / 2)) (nabla (1 / 2)) (fun q => (1 / 2 : ℝ)⁻¹ • hopfField q)\n            (fun s => hopfOrbit0 (s / (1 / 2))) J →\n          J 0 = 0 → J s0 = 0 → ∀ s ∈ Set.Icc (0 : ℝ) s0, J s = 0) ∧\n      -- (1b) At ε = 1: interior conjugate point at s = π AND exact closed-geodesic Morse index 2\n      ((∃ J : ℝ → Fin 4 → ℝ,\n          IsNormalJacobiS3 (g 1) (nabla 1) (fun q => (1 : ℝ)⁻¹ • hopfField q)\n            (fun s => hopfOrbit0 (s / 1)) J ∧\n          J 0 = 0 ∧ J Real.pi = 0 ∧ J (Real.pi / 2) ≠ 0) ∧\n       (∃ P1 P2 : ℝ → Fin 4 → ℝ,\n          (∀ c1 c2 : ℝ, (c1 ≠ 0 ∨ c2 ≠ 0) →\n            let W : ℝ → Fin 4 → ℝ := fun s => c1 • P1 s + c2 • P2 s\n            ContDiff ℝ (⊤ : ℕ∞) W ∧\n            (∀ s, W (s + 2 * Real.pi) = W s) ∧\n            (∀ s, IsTangentS3 (hopfOrbit0 s) (W s)) ∧\n            (∀ s, (g 1).val (hopfOrbit0 s) (W s) (hopfField (hopfOrbit0 s)) = 0) ∧\n            indexFormS3 (g 1) (nabla 1) (fun q => (1 : ℝ)⁻¹ • hopfField q)\n              (fun s => hopfOrbit0 (s / 1)) W (2 * Real.pi) < 0) ∧\n          (∀ W : ℝ → Fin 4 → ℝ,\n            ContDiff ℝ (⊤ : ℕ∞) W →\n            (∀ s, W (s + 2 * Real.pi) = W s) →\n            (∀ s, IsTangentS3 (hopfOrbit0 s) (W s)) →\n            (∀ s, (g 1).val (hopfOrbit0 s) (W s) (hopfField (hopfOrbit0 s)) = 0) →\n            (∫ s in (0 : ℝ)..(2 * Real.pi), (g 1).val (hopfOrbit0 s) (W s) (P1 s)) = 0 →\n            (∫ s in (0 : ℝ)..(2 * Real.pi), (g 1).val (hopfOrbit0 s) (W s) (P2 s)) = 0 →\n            0 ≤ indexFormS3 (g 1) (nabla 1) (fun q => (1 : ℝ)⁻¹ • hopfField q)\n              (fun s => hopfOrbit0 (s / 1)) W (2 * Real.pi)))) ∧\n      -- (1c) For every m ≥ 1: at least 2m² - 1 interior conjugate points AND a 2(2m² - 1)-dim\n      -- subspace of 2πm-periodic normal variations with strictly negative index form\n      (∀ m : ℕ, 1 ≤ m →\n        let L : ℝ := 2 * Real.pi * (m : ℝ)\n        let γm : ℝ → Fin 4 → ℝ := fun s => hopfOrbit0 (s / (m : ℝ))\n        let Tm : (Fin 4 → ℝ) → (Fin 4 → ℝ) := fun q => ((m : ℝ)⁻¹) • hopfField q\n        (∃ S : Finset ℝ, S.card = 2 * m ^ 2 - 1 ∧\n          ∀ s0 ∈ S, 0 < s0 ∧ s0 < L ∧\n            ∃ J : ℝ → Fin 4 → ℝ,\n              IsNormalJacobiS3 (g m) (nabla m) Tm γm J ∧\n              J 0 = 0 ∧ J s0 = 0 ∧ ∃ s1, J s1 ≠ 0) ∧\n        (∃ B : Fin (2 * (2 * m ^ 2 - 1",
+  "solution": {
+    "problem_id": "mo-439319",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/31622#proofs/mo-439319.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:00:57.196206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:36Z"
+}

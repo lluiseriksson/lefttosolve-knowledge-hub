@@ -1,0 +1,37 @@
+{
+  "id": "mo-255343",
+  "title": "Integrality of complex infinite series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/255343",
+  "module": "OMAStatements.S_mo_255343",
+  "file": "statements/mo-255343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(a_n)$ be a (double-sided) sequence of complex numbers satisfying\n$$\\sum_{\\mathbb{Z}}\\vert n\\vert\\,\\vert a_n\\vert^2<\\infty, \\tag1$$\n$$\\sum_{\\mathbb{Z}}a_n\\bar{a}_{n+k}=\\delta_0(k), \\qquad \\forall k\\in\\mathbb{Z}. \\tag2$$\n\nEDIT (revealing previously withheld information). \nA theorem of Boutet de Monvel and Gabber states that under these conditions, $\\sum_{\\mathbb Z}n|a_n|^2$ converges to an integer. This proof is high-tech and goes through an analysis of circle-valued functions of the circle to the circle that belong to the Sobolev space $H^{1/2}(\\mathbb S^1)$. (The $a_n$ are the Fourier coefficients of the function and the integer is the \"degree of the function\" - a concept generalizing the classical \"winding number\" of a function around the unit circle).\n\n QUESTION. \n Can you give a proof based on basic complex analysis?\n\nREMARK. Condition (1) is an alternative Sobolev space qualification for $f\\in H^{1/2}(\\mathbb{S}^1)$ in terms of the Fourier coefficients $a_n$ of $f\\in L^2(\\mathbb{S}^1)$. Condition (2) ensures that $f$ is circle-valued. The quantity $\\sum_{\\mathbb Z}n|a_n|^2$ is $(1/2\\pi i)\\int \\bar f(z)\\,f'(z)\\,dz=(1/2\\pi i)\\int f'(z)/f(z)\\,dz$, which is the winding …",
+  "lean": "theorem main : ∀ a : ℤ → ℂ,\n    Summable (fun n : ℤ => |(n : ℝ)| * ‖a n‖ ^ 2) →\n    (∀ k : ℤ, ∑' n : ℤ, a n * starRingEnd ℂ (a (n + k)) = if k = 0 then 1 else 0) →\n    ∃ m : ℤ, HasSum (fun n : ℤ => (n : ℝ) * ‖a n‖ ^ 2) (m : ℝ)",
+  "solution": {
+    "problem_id": "mo-255343",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217513",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T09:12:11.693508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:19Z"
+}

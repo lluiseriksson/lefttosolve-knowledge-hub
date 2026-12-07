@@ -1,0 +1,36 @@
+{
+  "id": "mo-332183",
+  "title": "A question about dominating circuits in cubic graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332183",
+  "module": "OMAStatements.S_mo_332183",
+  "file": "statements/mo-332183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a 3-connected cubic graph with a dominating circuit $C$, that is, a circuit such that all edges in $G$ have at least one endvertex in $C$. Let $D$ be another circuit and let the symmetric difference $C+D$ be the 2-regular graph induced by $E(C)\\cup E(D)-E(C)\\cap E(D)$. A chord of $C$ is an edge with both endvertices in $C$. A dominated vertex is a vertex not in $C$. The vertices in $C$ adjacent to a dominated vertex $v$ are the feet of $v$.\n\nThe question is as follows:\n\n Question I: \n\n Given dominating circuit $C$ in $G$ cubic 3-connected, is there a another circuit $D$ (OR under what conditions is this true) such that:\n\n • $C+D$ is connected;\n\n • $D$ contains all the endvertices of chords of $C$;\n\n • if $D$ does not contain a foot of some dominated vertex $v$, then it contains $v$.\n\n We may even ask that:\n\n • $D$ does not contain some foot of every dominated vertex.\n\nWe will call D a ${\\it vertocircuit}$ or ${\\it vertocycle}$ of $C$ (see ensuing discussion below in METAQUESTION). If condition (4) is satisfied, then we call it a ${\\it total\\ vertocycle}$.\n\nNote the following: a stable circuit $C$ in a cubic graph $G$ is a circuit such that there is no distinct circuit …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), ThreeConnected G →\n      (∀ v, (G.neighborSet v).ncard = 3) →\n      ∀ C : G.Subgraph, IsCircuit C → Dominates C → Stable C →\n        ∃ D : G.Subgraph, IsVertocycle C D",
+  "solution": {
+    "problem_id": "mo-332183",
+    "handle": "thijsmissiaen",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/34750#proofs/mo-332183.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:01:14.973288+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:04Z"
+}

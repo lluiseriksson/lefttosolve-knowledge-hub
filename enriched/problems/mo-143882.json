@@ -1,0 +1,36 @@
+{
+  "id": "mo-143882",
+  "title": "How many n/2-cycles can a cubic graph have",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143882",
+  "module": "OMAStatements.S_mo_143882",
+  "file": "statements/mo-143882.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143882.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a simple cubic graph with $n$ vertices (which implies that $n$ is even), what is a good upper bound on the number of cycles of length $n/2$ it can have?\n\nA random cubic graph has $\\Theta((4/3)^n/n)$ cycles of length $n/2$, if I did my sums right. So do random cubic bipartite graphs. Also the whole cycle space has size $2^{n/2+1}$, so twice that is a (silly) upper bound.\n\nWhere's the truth?\n\nADDED: Counts for n=4,6,...,24: 0,2,6,12,20,20,48,48,132,118,312 (not in OEIS). All these are unique except that for 20 vertices there are two graphs.",
+  "lean": "theorem main :\n    (∀ k : ℕ, 3 ≤ k → ∀ G : Cubic (2 * k), halfCycles k G ≤ 3 * 2 ^ (k - 2)) ∧\n    (∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ K : ℕ, ∀ k : ℕ, K ≤ k →\n      let scale := (4 / 3 : ℝ) ^ (2 * k) / (2 * (k : ℝ))\n      c * scale ≤ average k ∧ average k ≤ C * scale)",
+  "solution": {
+    "problem_id": "mo-143882",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217301",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:47:11.762417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:18:57Z"
+}

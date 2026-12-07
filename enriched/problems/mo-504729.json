@@ -1,0 +1,36 @@
+{
+  "id": "mo-504729",
+  "title": "Non-separated finite type morphism with affine and irreducible fibres?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504729",
+  "module": "OMAStatements.S_mo_504729",
+  "file": "statements/mo-504729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is really just an attempt to understand non-separated schemes, and an attempt to understand whether the typical examples (i.e. $X$ with $n$-fold $Y$) are \"all\" of them.\n\nIn particular, let $f: X \\rightarrow S$ be a finite-type morphism of noetherian schemes, and suppose that $S$ is affine. Suppose further that $f$ has affine and irreducible fibres. Would this then imply that $X$ is separated?",
+  "lean": "theorem main : ∀ (X S : Scheme.{u}) (f : X ⟶ S),\n    IsNoetherian X → IsNoetherian S → IsAffine S →\n    LocallyOfFiniteType f → QuasiCompact f →\n    (∀ s : S, IsAffine (f.fiber s) ∧ IrreducibleSpace (f.fiber s)) →\n    X.IsSeparated",
+  "solution": {
+    "problem_id": "mo-504729",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11887#proofs/mo-504729.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:10:19.223396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:10Z"
+}

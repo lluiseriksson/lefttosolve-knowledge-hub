@@ -1,0 +1,36 @@
+{
+  "id": "mo-184542",
+  "title": "Average entropy of quantum system in bipartite pure state for finite temperature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/184542",
+  "module": "OMAStatements.S_mo_184542",
+  "file": "statements/mo-184542.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[I got halfway through writing this when I found the paper that answers the question in (essentially) the affirmative. I'll post it anyways in case anyone is interested.]\n\nBackground: If a random vector $\\psi$ (pure quantum state) is drawn from a $NM$-dimensional vector space for finite $N$ according to the Haar measure, then the entanglement entropy \n$$S(\\rho_N) = \\mathrm{Tr}[\\rho_N \\mathrm{log} \\rho_N], \\qquad \\rho_N = \\mathrm{Tr}_M[\\psi\\psi^\\dagger]$$\nacross a tensor decomposition into $N$ and $M$ dimensional vector spaces (subsystems) is highly likely to be almost the maximum\n$$S_{\\mathrm{max}} = \\mathrm{log}_2(\\mathrm{min}(N,M)) \\,\\, \\mathrm{bits},$$\n for any such choice of decomposition. More precisely, if we fix $\\alpha=M/N$ and let $N\\to \\infty$, then the fraction of the Haar volume of states that have entanglement entropy more than an exponentially small (in $N$) amount away from the maximum is suppressed exponentially (in $N$). In physics this was known as Page's conjecture (later proved), and for mathematicians it is a simple consequence of the concentration of measure phenomenon. \n\nFor any given Hermitian operator $H$ on the vector space acting as a Hamiltonian, we can …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (p : Fin (n + 1) → ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 →\n      0 ≤ entropyDeficit p ∧ entropyDeficit p ≤ purityDeficit p) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (n : ℕ) (p : Ω → Fin (n + 1) → ℝ) (E : Ω → ℝ) (β : ℝ),\n      (∀ i, Measurable (fun x => p x i)) →\n      (∀ x i, 0 ≤ p x i) → (∀ x, (∑ i, p x i) = 1) →\n      Measurable E → (∀ x, 0 ≤ E x) → (∀ x, E x ≤ 1) → 0 ≤ β →\n      gibbsTilt μ E β Set.univ = 1 ∧\n      ∀ t : ℝ≥0∞,\n        t * gibbsTilt μ E β {x | t ≤ ENNReal.ofReal (entropyDeficit (p x))} ≤\n          ENNReal.ofReal (Real.exp β) *\n            ∫⁻ x, ENNReal.ofReal (purityDeficit (p x)) ∂μ) ∧\n    ∀ β : ℝ, 0 < β → Real.binEntropy (1 / (1 + Real.exp β)) < Real.log 2",
+  "solution": {
+    "problem_id": "mo-184542",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178115#proofs/mo-184542.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:50:20.259262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:18:36Z"
+}

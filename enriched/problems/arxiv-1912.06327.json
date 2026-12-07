@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.06327",
+  "title": "Nonnegative Whitney Extension Problem for $C^1(\\mathbb{R}^n)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.06327",
+  "module": "OMAStatements.S_arxiv_1912_06327",
+  "file": "statements/arxiv-1912.06327.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.06327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The nonnegative extension problem for $ m \\geq 2 $ remains open.\n\nLet $ f $ be a real-valued function on a compact subset in $ \\mathbb{R}^n $. We show how to decide if $ f $ extends to a nonnegative and $ C^1 $ function on $ \\mathbb{R}^n $. There has been no known result for nonnegative $ C^m $ extension from a general compact set $ E $ when $ m > 0 $. The nonnegative extension problem for $ m \\geq 2 $ remains open.",
+  "lean": "theorem main : ∀ (n : ℕ) (E : Set (EuclideanSpace ℝ (Fin n))) (f : EuclideanSpace ℝ (Fin n) → ℝ),\n    IsCompact E → (∀ y ∈ E, 0 ≤ f y) → ∀ x ∈ E,\n      (0 < f x → G f x = H f x) ∧ (f x = 0 → G f x = {0})",
+  "solution": {
+    "problem_id": "arxiv-1912.06327",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217547",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-07T09:15:29.580346+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:06Z"
+}

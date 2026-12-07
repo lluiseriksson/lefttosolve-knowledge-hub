@@ -1,0 +1,37 @@
+{
+  "id": "mo-489065",
+  "title": "A continuous global section of a submersion can be approximated by smooth global sections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/489065",
+  "module": "OMAStatements.S_mo_489065",
+  "file": "statements/mo-489065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know how to solve the following problem:\n\nLet $p:M\\rightarrow N$ be a smooth submersion between two smooth\nmanifolds, such that\nthere exists a continuous global section $f:N\\rightarrow M$ of it\n(meaning $p\\circ f=\\text{Id}_N$). Then there always exists a smooth\nglobal section $g:N\\rightarrow M$ that is sufficiently close to $f$ in\nthe strong topology of $\\mathcal C^0(N,M)$.\n\nI know this result is true $-$for example, it appears as exercise 3(b) from Hirsch's Differential Topology book, ch. 2 $\\S$2)$-$, and I guess that can it be proved following the steps in the proof of Theorem 2.2 of the aforementioned book $-$where it is proved that $\\mathcal C^\\infty(X,\\mathbb R^n)$ is dense in $\\mathcal C^0(X,\\mathbb R^n)$, $X$ a smooth manifold$-$ once we fix an atlas of $M$ consisting of tubular neighbourhoods for the fibers of the submersion.\n\nHowever, I don't know how should we use partitions of unity in this case so that:\n\n• Fibers are preserved locally,\n\n• $g$ can be defined globally.\n\nThanks in advance for your answers!",
+  "lean": "theorem main :\n    ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (B : Type*) [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]\n      (M : Type*) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n        [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]\n      (N : Type*) [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]\n        [ChartedSpace B N] [IsManifold 𝓘(ℝ, B) ∞ N]\n      (p : M → N), (∀ m, Manifold.IsSubmersionAt 𝓘(ℝ, E) 𝓘(ℝ, B) ∞ p m) →\n      ∀ f : N → M, Continuous f → Function.LeftInverse p f →\n      ∀ W : Set (N × M), IsOpen W → (∀ x, (x, f x) ∈ W) →\n      ∃ g : N → M, ContMDiff 𝓘(ℝ, B) 𝓘(ℝ, E) ∞ g ∧ Function.LeftInverse p g ∧\n        ∀ x, (x, g x) ∈ W",
+  "solution": {
+    "problem_id": "mo-489065",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11886#proofs/mo-489065.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T09:10:16.841579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:23Z"
+}

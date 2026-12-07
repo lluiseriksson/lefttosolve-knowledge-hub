@@ -1,0 +1,37 @@
+{
+  "id": "mo-458991",
+  "title": "What is known about the analytic continuation of Maz'ya's modified harmonic zeta function $\\sum_{n=1}^{\\infty} e^{-zH_n}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/458991",
+  "module": "OMAStatements.S_mo_458991",
+  "file": "statements/mo-458991.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question:\n\nIf we let $H_n = \\sum_{k=1}^{n} \\frac{1}{k}$ be the harmonic numbers then we can consider the modified zeta function\n\n$$ f(z) = \\sum_{n=1}^{\\infty} e^{-zH_n } = \\sum_{n=1}^{\\infty} e^{-z(\\ln(n)+\\gamma +...)} $$\n\nI'm curious what is known about the analytic continuation of this function to all of $\\mathbb{C}$?\n\nContext:\n\nCompare this with\n\n$$ \\zeta(z) = \\sum_{n=1}^{\\infty} e^{-z\\ln(n)} $$\n\nI was made aware of this function by page 36 problem 72 of the article \"Seventy Five (Thousand) Unsolved Problems in Analysis and Partial Differential Equations\" by Vladimir Maz’ya.\n\nMaz'ya states the analytic continuation of the fundamental solution (lets call it $U$) to\n\n$$ \\left( \\frac{d}{dx} + A\\right)[U] = \\delta(x)$$\n\nIs an open problem. Here $A$ is the operator given by a line integral over the complex unit circle $C$ and $y$ is some parametrization of the unit circle from $t_0, t_1$: (Credit to @Kakashi for clarifying the notation)\n\n$$ A[G](x) = \\int_{\\text{C}} \\frac{G(x)-G(y)}{|x-y|}|dy| = \\int_{t_0}^{t_1} \\frac{G(x)-G(y(t))}{|x-y(t)|}|y'(t)| dt$$\n\nMaz'ya states that this $U$ function is reminiscent of the \"modified zeta function\" at the start of this question. I personally …",
+  "lean": "theorem main :\n    ∃ F : ℂ → ℂ,\n      MeromorphicOn F Set.univ ∧\n      DifferentiableOn ℂ F (Set.univ \\ {z : ℂ | ∃ k : ℕ, z = 1 - (k : ℂ)}) ∧\n      (∀ z : ℂ, 1 < z.re →\n        F z = ∑' n : ℕ, Complex.exp (-z * ((harmonic (n + 1) : ℚ) : ℂ))) ∧\n      Filter.Tendsto (fun z : ℂ => (z - 1) * F z) (nhdsWithin 1 {1}ᶜ)\n        (nhds (Complex.exp (-(Real.eulerMascheroniConstant : ℂ))))",
+  "solution": {
+    "problem_id": "mo-458991",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217507",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T09:12:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:18:45Z"
+}

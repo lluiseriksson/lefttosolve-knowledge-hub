@@ -1,0 +1,36 @@
+{
+  "id": "mo-306280",
+  "title": "Faces of polyhedral cones and open immersions of affine toric schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306280",
+  "module": "OMAStatements.S_mo_306280",
+  "file": "statements/mo-306280.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306280.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be an $\\mathbb{R}$-vector space of finite dimension, let $N$ be a $\\mathbb{Z}$-structure on $V$, and let $M$ be its dual $\\mathbb{Z}$-structure on the dual space $V^*$.\n\nLet $\\sigma\\subseteq V$ be an $N$-rational pointed polyhedral cone and let $R$ be a ring. The intersection $\\sigma^\\vee_M$ of the dual cone of $\\sigma$ with $M$ is a monoid, and thus gives rise to the $R$-algebra $R[\\sigma^\\vee_M]$. Its spectrum $X_\\sigma(R)$ is known as the affine toric scheme over $R$ associated with $\\sigma$.\n\nLet $\\tau\\subseteq V$ be a further $N$-rational pointed polyhedral cone, and suppose that $\\tau$ is a subset of $\\sigma$. The above procedure then yields an injection of monoids $\\sigma^\\vee_M\\hookrightarrow\\tau^\\vee_M$ and thus a morphism of $R$-schemes $h_{\\tau,\\sigma}(R)\\colon X_\\tau(R)\\rightarrow X_\\sigma(R)$.\n\nIt is a well-known and basic fact in the theory of toric varieties that if $\\tau$ is a face of $\\sigma$, then the above morphism of $R$-schemes $h_{\\tau,\\sigma}(R)$ is an open immersion. I wonder about the converse, and I would be surprised if the following is not true:\n\n Conjecture: If the canonical morphism $h_{\\tau,\\sigma}(R)\\colon X_\\tau(R)\\rightarrow X_\\sigma(R)$ …",
+  "lean": "theorem main : ∀ (V : Type*) [AddCommGroup V] [Module ℝ V]\n    (N : Submodule ℤ V), IsIntegralStructure N →\n    ∀ (σ τ : PointedCone ℝ V), IsRationalPolyhedral N σ → IsRationalPolyhedral N τ →\n    σ.toConvexCone.Salient → τ.toConvexCone.Salient → ∀ (h : τ ≤ σ),\n    (∃ (R : Type*) (r : CommRing R), letI := r; Nontrivial R ∧ IsOpenImmersion (toricMap R N h)) →\n    τ.IsFaceOf σ",
+  "solution": {
+    "problem_id": "mo-306280",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11871#proofs/mo-306280.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:09:49.990764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:32Z"
+}

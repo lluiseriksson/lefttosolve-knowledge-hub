@@ -1,0 +1,37 @@
+{
+  "id": "mo-313024",
+  "title": "Fraction fields of strict henselizations of DVRs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313024",
+  "module": "OMAStatements.S_mo_313024",
+  "file": "statements/mo-313024.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_{1},A_{2}$ be discrete valuation rings whose fraction fields are isomorphic. Let $A_{i}^{\\mathrm{sh}}$ be the strict henselization of $A_{i}$, and let $K_{i}$ be the fraction field of $A_{i}^{\\mathrm{sh}}$. Are $K_{1},K_{2}$ isomorphic?",
+  "lean": "theorem main : ∀ (A₁ A₂ : Type) [CommRing A₁] [CommRing A₂] [IsDomain A₁] [IsDomain A₂]\n    [IsDiscreteValuationRing A₁] [IsDiscreteValuationRing A₂]\n    (F₁ F₂ : Type) [Field F₁] [Field F₂] [Algebra A₁ F₁] [Algebra A₂ F₂]\n    [IsFractionRing A₁ F₁] [IsFractionRing A₂ F₂]\n    (L₁ L₂ : Type) [Field L₁] [Field L₂] [Algebra F₁ L₁] [Algebra F₂ L₂]\n    [Algebra A₁ L₁] [Algebra A₂ L₂] [IsScalarTower A₁ F₁ L₁] [IsScalarTower A₂ F₂ L₂]\n    [IsSepClosure F₁ L₁] [IsSepClosure F₂ L₂]\n    (P₁ : (IsLocalRing.maximalIdeal A₁).primesOver (integralClosure A₁ L₁))\n    (P₂ : (IsLocalRing.maximalIdeal A₂).primesOver (integralClosure A₂ L₂)),\n    Nonempty (F₁ ≃+* F₂) →\n    Nonempty (strictHenselFraction A₁ F₁ L₁ P₁.1 ≃+* strictHenselFraction A₂ F₂ L₂ P₂.1)",
+  "solution": {
+    "problem_id": "mo-313024",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11873#proofs/mo-313024.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:09:55.865667+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:02Z"
+}

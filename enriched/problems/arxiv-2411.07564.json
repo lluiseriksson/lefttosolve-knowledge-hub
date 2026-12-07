@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2411.07564",
+  "title": "On multiplicity bounds for eigenvalues of the clamped round plate",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2411.07564",
+  "module": "OMAStatements.S_arxiv_2411_07564",
+  "file": "statements/arxiv-2411.07564.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2411.07564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether the only multiplicities in the spectrum of the clamped round plate are trivial, i.e., whether all existing multiplicities are due to the isometries of the sphere, or, equivalently, whether any eigenfunction is separated.\n\nWe ask whether the only multiplicities in the spectrum of the clamped round plate are trivial, i.e., whether all existing multiplicities are due to the isometries of the sphere, or, equivalently, whether any eigenfunction is separated. We prove that any eigenfunction can be expressed as a sum of at most two separated ones, by showing that otherwise the corresponding eigenvalue is algebraic, contradicting the Siegel-Shidlovskii theory. In two dimensions it follows that no eigenvalue is of multiplicity greater than four. The proof exploits a linear recursion of order two for cross-product Bessel functions with coefficients which are not even algebraic functions, though they do satisfy a non-linear algebraic recursion.",
+  "lean": "theorem main : ∀ m x : ℝ, 0 < x →\n    besselJ (m + 1) x = 2 * m / x * besselJ m x - besselJ (m - 1) x ∧\n    besselI (m + 1) x = -(2 * m / x) * besselI m x + besselI (m - 1) x ∧\n    (besselI (m - 1) x ≠ 0 →\n      W (m + 1) x = 2 * m * F m x * W m x - (1 - 2 * m * F m x) * W (m - 1) x) ∧\n    (besselI (m + 1) x ≠ 0 →\n      W (m - 1) x = 2 * m * G m x * W m x - (1 + 2 * m * G m x) * W (m + 1) x)",
+  "solution": {
+    "problem_id": "arxiv-2411.07564",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217568",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T09:15:31.599753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:00Z"
+}

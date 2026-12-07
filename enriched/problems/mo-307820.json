@@ -1,0 +1,36 @@
+{
+  "id": "mo-307820",
+  "title": "On a real part of a series with complex numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307820",
+  "module": "OMAStatements.S_mo_307820",
+  "file": "statements/mo-307820.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307820.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P(z)=\\sum_{m=0}^na_mz^m $ be a polynomial of degree $n$ having all its zeros in $|z|\\leq 1.$ Then what is the best value for 'L' in\n$$\\Re\\left(\\sum_{k=1}^nP(zw_k)\\frac{w_k}{(w_k-1)^2}\\right)\\geq L$$ on $|z|=1$ where $w_k,\\; 1\\leq k\\leq n$ are the $n$ roots of the polynomial $z^n+|a_0|=0?$",
+  "lean": "theorem main : ∀ P : ℂ[X], P ≠ 0 → (∀ z, P.IsRoot z → ‖z‖ ≤ 1) →\n    ∃ z ∈ candidates (weightedPolynomial P),\n      IsLeast (objective P '' {w | ‖w‖ = 1}) (objective P z) ∧\n      ∀ w ∈ candidates (weightedPolynomial P), objective P z ≤ objective P w",
+  "solution": {
+    "problem_id": "mo-307820",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217462",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:12:11.762681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:17Z"
+}

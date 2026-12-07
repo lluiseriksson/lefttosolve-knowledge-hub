@@ -1,0 +1,36 @@
+{
+  "id": "mo-284791",
+  "title": "Properties of the Yoneda extension of $F$ from properties of $F$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/284791",
+  "module": "OMAStatements.S_mo_284791",
+  "file": "statements/mo-284791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a presheaf $F: \\mathcal{A} \\to \\text{Set}$, a classical result shows a connection between the limits preserved by $F$, the limits preserved by its Yoneda extension, and a property of the category of elements of $F$:\n\n TFAE:\n\n • $\\text{Lan}_{y}F=:\\text{Yan}(F)$ preserves finite limits;\n\n • $\\text{Elts}(F)^{\\text{op}}$ is cofiltered.\n\n If $\\mathcal A$ has finite limits, this is in turn equivalent to\n\n • $F$ preserves finite limits.\n\nThis classical result was significantly improved in [1], unveiling the connection between the shapes of limits $D\\in\\mathsf{Shapes}$ preserved by $F$ (and $\\text{Yan}(F)$) and the fact that the category of elements of $F$ belongs to the \"sound doctrine\" (see [1] for the terminology) of categories $J$ such that colimits over $J$ commute with limits over each $D\\in\\mathsf{Shapes}$:\n\n [1, Thm. 2.4]\n Let $\\mathbb{D}$ be sound a doctrine, then TFAE for a functor $F: \\mathcal{A} \\to \\text{Set}$ with a small domain:\n\n • $\\text{Lan}_{y}(F)$ preserves $\\mathbb{D}$-limits of representables;\n\n • $\\text{Lan}_{y}(F)$ preserves $\\mathbb{D}$-limits;\n\n • $F$ is a $\\mathbb{D}$-filtered colimit of representables;\n\n • $\\text{Elts}(F)^{\\text{op}}$ is …",
+  "lean": "theorem main : ∀ (C : Type u) [SmallCategory C] (F : C ⥤ Type u)\n    (L : (Cᵒᵖ ⥤ Type u) ⥤ Type u) (R : Type u ⥤ Cᵒᵖ ⥤ Type u)\n    (adj : L ⊣ R) (e : F ≅ uliftYoneda.{u} ⋙ L),\n    (F.Faithful ↔ ∀ X : C, Mono (adj.unit.app (uliftYoneda.{u}.obj X))) ∧\n      (F.Faithful ↔ SeparatesParallel F)",
+  "solution": {
+    "problem_id": "mo-284791",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217467",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:12:18.391025+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:14Z"
+}

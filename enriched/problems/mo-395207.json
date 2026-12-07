@@ -1,0 +1,37 @@
+{
+  "id": "mo-395207",
+  "title": "Is there a non geodesible vector field $P\\partial_x+Q\\partial_y$ which satisfies $P_xP_y+Q_xQ_y=0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395207",
+  "module": "OMAStatements.S_mo_395207",
+  "file": "statements/mo-395207.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395207.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by the following two posts\n\nFinding a 1-form adapted to a smooth flow\n\nDoes $P_xP_y+Q_xQ_y=0 \\implies$ \"non-existence of limit cycle\" for $P\\partial_x+Q\\partial_y$\"? (Complex dilatation and limit cycle theory)\n\nwhose subjects are potentially related to limit cycle theory, we ask the question below:\n\nQuestion: Is there a vector field $X=P\\partial_x +Q\\partial_y$ on $\\mathbb{R}^2$ which satisfy $P_xP_y+Q_xQ_y=0$ but $X$ is not a geodesible vector field on $X\\setminus S$ where $S$ is the set of singular points of $X$.\n\nRemark 1: A geodesible vector field is a vector field $X$ which admit a Riemannian metric $g$ on $X\\setminus S$, the complement of its singular set, such that all non singular solution curves of $X$ are unparametrized geodesics with respect to metric $g$.\n\nRemark 2: There are two class of vector fields which lies in both class \"gedesible vector fields\" and \"vector fields $X$ whose two columns of Jacobian matrix $JX$ are perpendicular to each other: The holomorphic one and $f(x)\\partial_x+g(y)\\partial_y$",
+  "lean": "theorem main :\n    ∃ X : (Fin 2 → ℝ) → (Fin 2 → ℝ),\n      ContDiff ℝ (⊤ : ℕ∞) X ∧\n      (∀ p : Fin 2 → ℝ,\n        partialDeriv 0 (fun q => X q 0) p * partialDeriv 1 (fun q => X q 0) p +\n        partialDeriv 0 (fun q => X q 1) p * partialDeriv 1 (fun q => X q 1) p = 0) ∧\n      ¬ IsGeodesibleOn {p : Fin 2 → ℝ | X p ≠ 0} X",
+  "solution": {
+    "problem_id": "mo-395207",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/31159#proofs/mo-395207.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:58:09.018435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:40Z"
+}

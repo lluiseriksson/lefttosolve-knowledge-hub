@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.07974",
+  "title": "A note on the maximal operator on weighted Morrey spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.07974",
+  "module": "OMAStatements.S_arxiv_2211_07974",
+  "file": "statements/arxiv-2211.07974.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.07974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the case of the global Morrey spaces (when ${\\mathcal F}$ is the family of all cubes in ${\\mathbb R}^n$) this question is still open.\n\nIn this paper we consider weighted Morrey spaces ${\\mathcal M}_{λ, {\\mathcal F}}^p(w)$ adapted to a family of cubes ${\\mathcal F}$, with norm $$\\|f\\|_{{\\mathcal M}_{λ, {\\mathcal F}}^p(w)}:=\\sup_{Q\\in {\\mathcal F}}\\left(\\frac{1}{|Q|^λ}\\int_Q|f|^pw\\right)^{1/p},$$ and the question we deal with is whether a Muckenhoupt-type condition characterizes the boundedness of the Hardy--Littlewood maximal operator on ${\\mathcal M}_{λ, {\\mathcal F}}^p(w)$. In the case of the global Morrey spaces (when ${\\mathcal F}$ is the family of all cubes in ${\\mathbb R}^n$) this question is still open. In the case of the local Morrey spaces (when ${\\mathcal F}$ is the family of all cubes centered at the origin) this question was answered positively in a recent work of Duoandikoetxea--Rosenthal \\cite{DR21}. We obtain an extension of \\cite{DR21} by showing that the answer is positive when ${\\mathcal F}$ is the family of all cubes centered at a sequence of points in ${\\mathbb R}^n$ satisfying a certain lacunary-type condition.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (p lam : ℝ) (w : (Fin (n + 1) → ℝ) → ℝ≥0∞),\n      1 < p → 0 < lam → lam < 1 → locIntegrable volume (cubes n) w →\n      testing volume (cubes n) p lam w → bounded volume (cubes n) p lam w",
+  "solution": {
+    "problem_id": "arxiv-2211.07974",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/34716#proofs/arxiv-2211.07974.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-07T09:01:14.291509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:18:50Z"
+}

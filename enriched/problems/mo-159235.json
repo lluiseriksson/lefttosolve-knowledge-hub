@@ -1,0 +1,37 @@
+{
+  "id": "mo-159235",
+  "title": "Connections between Riemann hypothesis for curves over finite fields and Ramanujan property for graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159235",
+  "module": "OMAStatements.S_mo_159235",
+  "file": "statements/mo-159235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "this question relates to the beautiful construction of expander graphs using Cayley graphs of $PGL_2(\\mathbb{F}_q)$, as exposited by Davidoff-Sarnak-Valette in their book, Elementary Number Theory, Group Theory and Ramanujan Graphs.\n\nI have heard rumors of a different proof of the main result -- that the Cayley graphs $\\Gamma(p,q)$ constructed from $PGL_2(\\mathbb{F}_q)$ and a generating set $S_p$ have the Ramanujan bound on their largest real eigenvalue -- which relies on the following series of ideas.\n\n• One defines the Ihara Zeta function of the graph, and shows that the expander property for a graph (this is an inequality on its largest real eigenvalue) is equivalent to the Riemann hypothesis for the Ihara Zeta function, i.e. the assertion that it has poles only along $z=q^{1/2}$.\n\n• One identifies the Ihara Zeta function for $\\Gamma(p,q)$ with the Zeta function for some curve over $\\mathbb{F}_q$, presumably it is something double coset space $H\\backslash PGL_2(\\mathbb{F}_q) / H,$ for some canonical subgroup $H$. Herein lies my question!\n\n• One then applies the Weil conjectures/Riemann hypothesis for curves over finite fields, to determine that the $\\Gamma(p,q)$ have the …",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]\n      (A : Matrix V V ℚ) (p q : ℚ) (e k : ℕ) (d : Fin k → ℕ),\n      1 < p → 0 < q → p ≠ q →\n      (∀ i, ∑ j, A i j = p + 1) →\n      (∀ j, 0 < d j) →\n      ∀ P : ℚ[X], curveDenominator q d ≠ P * bassDenominator A p e",
+  "solution": {
+    "problem_id": "mo-159235",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217398",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:50:27.422773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:18:35Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-134498",
+  "title": "Khintchine theorem - necessity of monotonicity in divergence condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/134498",
+  "module": "OMAStatements.S_mo_134498",
+  "file": "statements/mo-134498.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nI'm trying to get a hold of Khintchine theorem in metric Diophantine approximation. Right now I'm interested in the divergence condition, namely: \n\n If $\\sum_{q=1}^\\infty\\psi(q) = \\infty\n> $ and $\\psi$ monotonically decreasing\n then $\\lambda(\\phi-approx)^c)=0$ (when\n $\\psi(q) = q\\phi(q)$, and\n $\\phi-approx$ is the set of all\n $\\theta$ such that there is an\n infinite number of solutions to\n $\\|\\theta - \\frac{p}{q}\\| < \\phi(q)$).\n\nI'm having trouble finding an example for the necessity of the monotonicity condition (=given a function that is not, $\\lambda(\\phi-approx)=0$). After some searching, I've found it mentioned in an article \"Khintchine’s problem in metric Diophantine approximation\" by R. J. Duffin, A. C. Schaeffer. Unfortunately I don't have access to it (and neither my university library). Maybe someone has a free access link to it or could explain it shortly?\n\nThanks in advance.",
+  "lean": "theorem main : ∃ φ : ℕ → ℝ, (∀ q, 0 ≤ φ q) ∧\n    ¬ AntitoneOn (fun q : ℕ => (q : ℝ) * φ q) (Set.Ici 1) ∧\n    Tendsto (fun n : ℕ => ∑ q ∈ Finset.Icc 1 n, (q : ℝ) * φ q) atTop atTop ∧\n    volume {θ : ℝ | {pq : ℤ × ℕ | 0 < pq.2 ∧\n      |θ - (pq.1 : ℝ) / (pq.2 : ℝ)| < φ pq.2}.Infinite} = 0",
+  "solution": {
+    "problem_id": "mo-134498",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181021#proofs/mo-134498.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T08:59:52.781294+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:38Z"
+}

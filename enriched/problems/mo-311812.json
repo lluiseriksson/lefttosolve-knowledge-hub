@@ -1,0 +1,37 @@
+{
+  "id": "mo-311812",
+  "title": "Tannakian theory for Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311812",
+  "module": "OMAStatements.S_mo_311812",
+  "file": "statements/mo-311812.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive (just in case) linear algebraic group over $\\mathbb{C}$ and let $\\mathfrak{g}$ be the Lie algebra of $G$. Consider the category $\\operatorname{Rep}(G)$ of finite dimensional representations of $G$. Let $F\\colon \\operatorname{Rep}(G) \\rightarrow \\operatorname{Vect}_{\\mathbb{C}}$ be the forgetfull (fiber) functor. According to the Tannkian formalism, group $G$ coincides with the group of tensor authomorphisms of the functor $F$. \n\nIs it true that the Lie algebra $\\mathfrak{g}$ is nothing else but the Lie algebra of endomorphisms $E\\colon F \\rightarrow F $ such that for any two representations $V,W \\in \\operatorname{Rep}(G)$ the following map\n$ F(V) \\otimes F(W) \\xrightarrow{E(V)\\otimes \\operatorname{Id} + \\operatorname{Id} \\otimes E(W)} F(V)\\otimes F(W)\n$\ncoincides with the map $F(V\\otimes W) \\xrightarrow{E(V\\otimes W)} F(V\\otimes W)$\nwith respect to the identification $F(V)\\otimes F(W) \\simeq F(V\\otimes W)$?",
+  "lean": "theorem main : ∀ (A : Type u) [CommRing A] [HopfAlgebra ℂ A]\n    [Algebra.FiniteType ℂ A] [IsReduced A], Nonempty (CoordinateDecomposition A) →\n    ∃ (g : LieSubalgebra ℂ (Dual A)) (e : g ≃ₗ⁅ℂ⁆ TensorDerivations A),\n      (∀ d : Dual A, d ∈ g ↔ IsIdentityDerivation d) ∧\n      (∀ d : g, (e d : Family A) = differentiate d.1)",
+  "solution": {
+    "problem_id": "mo-311812",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11872#proofs/mo-311812.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:09:52.558804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:18:49Z"
+}

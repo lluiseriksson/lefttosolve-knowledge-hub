@@ -1,0 +1,36 @@
+{
+  "id": "mo-406365",
+  "title": "Can homotopy limits of simplicial sheaves be calculated (correctly) using sheaves of Kan complexes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/406365",
+  "module": "OMAStatements.S_mo_406365",
+  "file": "statements/mo-406365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\holim{holim}$\nLet $sSh$ be the category of simplicial sheaves on some site (I like using the psychological crutch of the site having enough points; further, to clarify a bit, \"simplicial sheaf $F$\" here means each level $F_n$ is an honest/old fashioned sheaf). For a (small) diagram $X\\colon I\\to sSh$, define the simplicial sheaf $\\widetilde X$ by\n\n$$ \\widetilde{X}(U) = \\holim_I X(U) $$\n\nwhere the right hand side is \"the\" (really \"an\") explicit model for the homotopy limit of simplicial sets (as described, say, on p.23 here by the \"equalizer formula\").\n\nSuppose that $Y\\colon I \\to sSh$ is another diagram, and that the components of both $X$ and $Y$ are sheaves of Kan complexes. Further, assume $X \\to Y$ is a local weak equivalence (if the site had enough points, \"local weak equivalence\" = \"weak equivalence of simplicial sets on all stalks\").\n\nQuestion: Is the induced map $\\widetilde X \\to \\widetilde Y$ a local weak equivalence?\n\nTo put it a bit informally: can homotopy limits be calculated correctly using Kan/locally fibrant models instead of injective/globally fibrant models?\n\nI am also happy imposing conditions such as the diagram is finite, if it …",
+  "lean": "theorem main :\n    ∀ (C : Type u) [SmallCategory C] (J : GrothendieckTopology C)\n      (I : Type u) [SmallCategory I] (X Y : I ⥤ Cᵒᵖ ⥤ SSet.{u}) (f : X ⟶ Y),\n      (∀ i, DegreewiseSheaf J (X.obj i)) →\n      (∀ i, DegreewiseSheaf J (Y.obj i)) →\n      (∀ i U, SSet.KanComplex ((X.obj i).obj U)) →\n      (∀ i U, SSet.KanComplex ((Y.obj i).obj U)) →\n      (∀ i, LocalWeakEquivalence J (f.app i)) →\n      LocalWeakEquivalence J (sectionwiseHolim.map f)",
+  "solution": {
+    "problem_id": "mo-406365",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11879#proofs/mo-406365.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:10:05.731592+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:19:26Z"
+}

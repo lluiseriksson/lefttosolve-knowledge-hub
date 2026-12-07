@@ -1,0 +1,36 @@
+{
+  "id": "mo-244018",
+  "title": "Distance metric on Riemannian quotient manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244018",
+  "module": "OMAStatements.S_mo_244018",
+  "file": "statements/mo-244018.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's well known that if I have a Riemannian manifold $M$ and a Lie group of isometries $G$ that acts freely and properly on $M$, then the quotient $M/G$ is a manifold and inherits the Riemannian metric from $M$.\n\nGiven this, say I know the Riemannian distance metric on $M$, say $d(x,y)$. I want to compute the distance metric on $M/G$. My ansatz is:\n\n$d_{M/G}([x],[y]) = \\inf \\{ d(x,y) ~|~ x \\in [x], y \\in [y]\\}$\n\ni.e., the smallest distance between any two points in the respective orbits $[x],[y]$.\n\nFor example, if we take $S^{2n-1} \\subset \\mathbb{C}^n$ to be the standard unit sphere in $\\mathbb{C}^n$, the distance metric is given by:\n\n$$d(x,y) = \\cos^{-1}(\\Re\\{\\langle x,y\\rangle \\})$$\n\nIf I form the quotient $S^{2n-1}/U(1)$ (where the group acts by phase shifts), my ansatz formula yields:\n\n$$d([x],[y]) = \\cos^{-1}(|\\langle x,y\\rangle|)$$\n\nwhich is the distance metric induced by the Fubini-Study metric on $\\mathbb{CP}^n$.\n\nThis seems intuitive, but I haven't been able to find an explicit reference. I tried to prove it, but ran into some technical issues related to lifting paths on $M/G$ to paths on $M$.\n\nIs there something that prevents this working generally, or am I just not …",
+  "lean": "theorem main : ∀\n    (E F K : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]\n    (M Q G : Type*) [EMetricSpace M] [EMetricSpace Q] [Group G] [TopologicalSpace G]\n    [T2Space G] [SecondCountableTopology G] [SecondCountableTopology M] [SecondCountableTopology Q]\n    [ChartedSpace E M] [ChartedSpace F Q] [ChartedSpace K G]\n    [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, F) ∞ Q]\n    [LieGroup 𝓘(ℝ, K) ∞ G] [MulAction G M] [ContMDiffSMul 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ G M]\n    [IsCancelSMul G M] [ProperSMul G M] [IsIsometricSMul G M]\n    [RiemannianBundle (TangentSpace 𝓘(ℝ, E) (M := M))]\n    [RiemannianBundle (TangentSpace 𝓘(ℝ, F) (M := Q))]\n    [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (TangentSpace 𝓘(ℝ, E) (M := M))]\n    [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (TangentSpace 𝓘(ℝ, F) (M := Q))]\n    [IsRiemannianManifold 𝓘(ℝ, E) M] [IsRiemannianManifold 𝓘(ℝ, F) Q]\n    (p : M → Q), Topology.IsQuotientMap p →\n    (∀ x y, p x = p y ↔ ∃ g : G, g • x = y) →\n    IsRiemannianSubmersion (E := E) (F := F) p →\n    ∀ a b : Q, edist a b = orbitDistance p a b",
+  "solution": {
+    "problem_id": "mo-244018",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11865#proofs/mo-244018.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:09:42.414375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:18:58Z"
+}
