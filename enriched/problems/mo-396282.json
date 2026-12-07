@@ -1,0 +1,36 @@
+{
+  "id": "mo-396282",
+  "title": "Are a.e. derivatives of continuous $VBG_*$ functions Denjoy–Perron integrable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396282",
+  "module": "OMAStatements.S_mo_396282",
+  "file": "statements/mo-396282.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396282.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to ask a question pertaining to the Denjoy–Perron (Henstock–Kurzweil) theory of integration. It is simple enough that I have entertained the idea that perhaps an answer is known, but I have not stumbled upon a definite answer in the literature yet.\n\nI will ask the question using the terminology of $VBG_*$ and $ACG_*$ functions, but my interest lies in the more modern language of variational measures. If $f:[a, b] \\rightarrow \\mathbb{R}$ coincides a.e. with the derivative of a continuous $VBG_*$ function $F:[a, b] \\rightarrow \\mathbb{R}$, is it then the case that $f$ is Denjoy–Perron integrable? It may be that integration does not allow us to construct $F$ from $f$, but this is not a problem for I am merely interested in the integrability of $f$.\n\nLet $E$ denote the subset of $[a, b]$ on which $F$ admits an infinite derivative. If $\\mu(F(E)) = 0$ then standard results allow us to conclude that $f$ is Denjoy–Perron integrable. The case $\\mu(F(E))>0$ appears to be a bit more difficult, at least for me. To my understanding $F$ is quite well-behaved on the set of points at which it does not admit a derivative (finite or infinite), so much of my attention has gone towards …",
+  "lean": "theorem main :\n    ∀ (a b : ℝ) (_ : a ≤ b) (f : ℝ → ℝ),\n      ((∃ F : ℝ → ℝ, ContinuousOn F (Set.Icc a b) ∧ IsVBGStarOn F (Set.Icc a b) ∧\n          (∀ᵐ x ∂(volume.restrict (Set.Icc a b)), HasDerivWithinAt F (f x) (Set.Icc a b) x)) →\n        DenjoyPerronIntegrableOn f a b)",
+  "solution": {
+    "problem_id": "mo-396282",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220596",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:28:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:32:58Z"
+}

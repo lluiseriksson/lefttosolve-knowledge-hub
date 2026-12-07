@@ -1,0 +1,36 @@
+{
+  "id": "mo-440826",
+  "title": "maximizing number of lattice points with bounded diameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/440826",
+  "module": "OMAStatements.S_mo_440826",
+  "file": "statements/mo-440826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a lattice $L$ that's just $\\mathbb{Z}^k$ but scaled in every coordinate by some (potentially different) real numbers. Now I want to construct a finite set of lattice points $S \\subset L$ such that I know $S$'s $L_1$-diameter (max of pairwise $L_1$ distances) is bounded above by some $d$. I want to maximize $|S|$.\n\nI looked around and couldn't find an answer. Naively, it seems like the following argument should work:\n\n• This should be \"almost like\" maximizing the volume of a convex (if there are \"holes\" you can move extremal points into the holes without increasing the diameter) body $B$ (in our case it seems we can assume a polytope, but not necessarily a lattice polytope) with diameter $d$.\n\n• The $B$ that solves this constraint \"should\" be the $L_1$-ball, which should have volume $d^k/k!$.\n\n• $B$ should have \"about\" $\\frac{d^k}{k! \\operatorname{vol}(L_0)}$ lattice points, where $\\operatorname{vol}(L_0)$ is the volume of the fundamental parallelopiped of $L$.\n\nI'm having trouble making these arguments rigorously and I'm a bit wary of reinventing the wheel, so... does this approach \"morally\" work? If so, are there good references? Most of the sources I've seen start …",
+  "lean": "theorem main : ∀ (k : ℕ) (a : Fin k → ℝ), (∀ i, 0 < a i) →\n    (∀ d : ℝ, 0 ≤ d →\n      (∃ w ∈ candidates a d, Admissible a d (strips a d w) ∧\n        (strips a d w).card = largest a d) ∧\n      (∀ S : Finset (Site k), Admissible a d S → S.card ≤ largest a d) ∧\n      d^k / ((k.factorial : ℝ) * ∏ i, a i) ≤ (largest a d : ℝ) ∧\n      (largest a d : ℝ) ≤ (d + ∑ i, a i)^k / ((k.factorial : ℝ) * ∏ i, a i)) ∧\n    Tendsto (fun d : ℝ => (largest a d : ℝ) / d^k) atTop\n      (𝓝 (1 / ((k.factorial : ℝ) * ∏ i, a i)))",
+  "solution": {
+    "problem_id": "mo-440826",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215470",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:42:22.862479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:10Z"
+}

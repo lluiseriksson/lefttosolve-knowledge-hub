@@ -1,0 +1,37 @@
+{
+  "id": "mo-453474",
+  "title": "Noncommutative maximal weak $L_1$ norms with respect to sub algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453474",
+  "module": "OMAStatements.S_mo_453474",
+  "file": "statements/mo-453474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathcal M,\\tau)$ be a von Neumann algebra with normal finite faithful trace $\\tau.$ For any sequence $(x_n)_{n\\geq 1}\\in \\mathcal M$ define $\\|(x_n)\\|_{\\Lambda_{1,\\infty}(\\mathcal M;\\ell_\\infty)}:=\\sup_{\\lambda>0}\\lambda\\inf\\{\\tau(1-e):e\\in\\mathcal P(\\mathcal M)\\ \\text{such that}\\sup_{n\\geq 1}\\|ex_ne\\|_\\infty<\\lambda\\}$ where $\\mathcal{P}(\\mathcal M)$ is the lattice of projections. Let $\\mathcal N$ be a von Neumann sub algebra of $\\mathcal M.$ Is it true that that for all $(x_n)\\in\\mathcal N$ we have $\\|(x_n)\\|_{\\Lambda_{1,\\infty}(\\mathcal N;\\ell_\\infty)}\\leq C \\|(x_n)\\|_{\\Lambda_{1,\\infty}(\\mathcal M;\\ell_\\infty)}$ for some positive constant $C$ which does not depend on the sequence? This is true when the sequence $(x_n)$ is positive. The proof can be seen through the following fact: if $e\\in\\mathcal P(\\mathcal M)$ be such that $\\sup_{n\\geq 1}\\|ex_ne\\|_\\infty<\\lambda$ and $\\tau(1-e)\\leq \\frac{C}{\\lambda}$ for some $C$ and $\\lambda$ positive, there exists $\\widetilde{e}\\in \\mathcal P(\\mathcal N)$ be such that $\\sup_{n\\geq 1}\\|\\widetilde{e}x_n\\widetilde{e}\\|_\\infty<4\\lambda$ and $\\tau(1-\\widetilde{e})\\leq \\frac{2C}{\\lambda}$. Take $\\mathcal E$ to be the canonical trace …",
+  "lean": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (M N : StarSubalgebra ℂ (H →L[ℂ] H)), IsVonNeumann M → IsVonNeumann N →\n    N ≤ M → ∀ (τ : M →ₗ[ℂ] ℂ), IsFaithfulNormalTrace M τ →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ x : ℕ → M, (∀ n, (x n : H →L[ℂ] H) ∈ N) →\n          weakMaximalNorm τ {e | (e : H →L[ℂ] H) ∈ N} x ≤\n            ENNReal.ofReal C * weakMaximalNorm τ Set.univ x",
+  "solution": {
+    "problem_id": "mo-453474",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220558",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:28:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:32Z"
+}

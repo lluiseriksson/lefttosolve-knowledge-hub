@@ -1,0 +1,37 @@
+{
+  "id": "mo-143522",
+  "title": "Weighted projective space with rational or real weights",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/143522",
+  "module": "OMAStatements.S_mo_143522",
+  "file": "statements/mo-143522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The most common formulation of the weighted projective space is perhaps the global quotient\n$$\n(\\mathbb{C}^{n+1} \\setminus \\{(0,\\ldots,0\\}) / \\mathbb{C}^\\ast\n$$\nwith the $\\mathbb{C}^\\ast$ group action given by\n$$\n\\lambda \\cdot (x_0,\\ldots,x_n) = (\\lambda^{w_0} x_0, \\ldots, \\lambda^{w_n} x_n),\n$$\nusing positive integer weights $(w_0, \\ldots, w_n)$. Of course, it can also be, equivalently, defined as a toric variety using an appropriate lattice.\n\nMy question is: (1) is there any classification on weighted projective space with rational weights? (i.e. $w_0, \\ldots, w_n$ are nonzero rational numbers). It seems to me that many of the results should remain valid. In particular, all the singularities should still be of the cyclic quotient singularity type.\n\n(2) How about using real weights? (let $w_0, \\ldots, w_n$ be real numbers) With a properly chosen branch of logarithm, powers like $\\lambda^{w_0}$ are still meaningful. Is there any classification results on such weighted projective spaces?",
+  "lean": "theorem main :\n    (∀ {n : ℕ} (q : Fin n → ℚ), (∀ i, q i ≠ 0) →\n      ∃ (d : ℕ) (a : Fin n → ℤ), 0 < d ∧\n        (∀ i, (a i : ℝ) = (d : ℝ) * (q i : ℝ) ∧ a i ≠ 0) ∧\n        (∀ x y, coverOrbit (fun i => (q i : ℝ)) x y ↔ intOrbit a x y) ∧\n        (∀ (j : Fin n) (x : Fin n → ℂ), x j ≠ 0 →\n          ∃ y : slice j, intOrbit a x y.val) ∧\n        (∀ (j : Fin n) (x y : slice j), intOrbit a x.val y.val ↔\n          ∃ z : ℂ, z ^ (a j).natAbs = 1 ∧ ∀ i, y.val i = z ^ a i * x.val i)) ∧\n    (∀ {n : ℕ} (w : Fin n → ℝ),\n      (∀ (s t : ℂ), Complex.exp s = Complex.exp t →\n        ∀ i, Complex.exp ((w i : ℂ) * s) = Complex.exp ((w i : ℂ) * t)) ↔\n      ∃ a : Fin n → ℤ, ∀ i, w i = (a i : ℝ))",
+  "solution": {
+    "problem_id": "mo-143522",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215584",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T06:49:40.245093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:01Z"
+}

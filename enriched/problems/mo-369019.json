@@ -1,0 +1,37 @@
+{
+  "id": "mo-369019",
+  "title": "Existence of inner twisting preserve the $*$ action on simple roots",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369019",
+  "module": "OMAStatements.S_mo_369019",
+  "file": "statements/mo-369019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been trying to learn the theory of inner and outer Galois twisting in algebraic groups.\n\nLet $k$ be a field of characteristic 0, and let $k^s$ be a separable closure. Let $G$ be a connected semisimple group over $k$. Then it is an inner $k$-form of some $k$-quasisplit group, say $G'$. There is an isomorphism $f:G \\rightarrow G'$ defined over $k^s$ such that for all $\\gamma$ in the Galois group $\\Gamma(k^s/k)$ of $k^s/k$, we have $f^{-1} \\cdot\\, ^\\gamma\\! f \\in \\text{Int}(G)$.\n\nChoose a Borel subgroup $B$ of $G$ (resp. $B'$ of $G'$) and a maximal torus $T$ (resp. $T'$) of $B$ (resp. $B'$), all defined over $k^s$. Let $\\Delta$ and $\\Delta'$ be the set of simple roots of $(G,T)_{k^s}$ and $(G',T')_{k^s}$. The Galois group $\\Gamma(k^s/k)$ acts on each of these via the $*$-action. In the case of $G'$, since $G'$ is quasisplit, the $*$-action is just the standard action on the character lattice. Let $\\rho$ be a bijection from the set of orbits in $\\Delta$ onto the set of orbits in $\\Delta'$.\n\nQuestion: Does there exist an isomorphism $f:G \\rightarrow G'$ defined over $k^s$ such that for all $\\gamma \\in \\Gamma(k^s/k)$, we have $f^{-1} \\cdot\\, ^\\gamma\\! f \\in \\text{Int}(G)$, and such …",
+  "lean": "theorem main :\n    ¬ ∃ f : BasedRootDatumAut, ∀ i,\n      starOrbit (f.simpleMap i) = starOrbit (orbitBijection i)",
+  "solution": {
+    "problem_id": "mo-369019",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214360",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:40.330031+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:24Z"
+}

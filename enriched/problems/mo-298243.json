@@ -1,0 +1,36 @@
+{
+  "id": "mo-298243",
+  "title": "Does a fibrant simplicial set give fibrant diagram",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/298243",
+  "module": "OMAStatements.S_mo_298243",
+  "file": "statements/mo-298243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $Y$ is a fibrant simplicial set and $\\Delta^{\\bullet}$ is the cosimplicial simplicial set, is $Y(\\Delta^{\\bullet})$ (i.e. $n^{th}$ simplicial set is $n \\mapsto Y(\\Delta^{n})=Hom(\\Delta^{n},Y)$) a (Reedy) fibrant bisimplicial set?",
+  "lean": "theorem main : ∀ (Y : SSet) [SSet.KanComplex Y] (n : ℕ),\n    Fibration ((MonoidalClosed.pre (∂Δ[n]).ι).app Y)",
+  "solution": {
+    "problem_id": "mo-298243",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215534",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:46:08.545043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:09Z"
+}

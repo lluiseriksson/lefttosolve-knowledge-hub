@@ -1,0 +1,37 @@
+{
+  "id": "mo-229761",
+  "title": "Existence of non-negative extensions of smooth functions on axes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/229761",
+  "module": "OMAStatements.S_mo_229761",
+  "file": "statements/mo-229761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am struggling to solve an extension problem of smooth functions, and I would like someone to help me.\nThe setting is as follows:\n\nLet $X_1$, $X_2$, and $T$ be either the real lines $\\mathbb R$ or the half lines $\\mathbb R_+$.\nSuppose we have two smooth functions $f_1:X_1\\times T\\to\\mathbb R$ and $f_2:X_2\\times T\\to\\mathbb R$ which agree with each other on the common submanifold $0\\times T$.\nFurthermore, we require $f_1$ and $f_2$ to be non-negative around the origin.\n\n Problem:\n Find a smooth function $f:X_1\\times X_2\\times T\\to\\mathbb R$ which restricts to $f_1$ and $f_2$ on $X_1\\times0\\times T$ and $0\\times X_2\\times T$ respectively.\n In addition, can one require $f$ to be non-negative around the origin ?\n\nNote that, without non-negative requirement, we have a naive extension\n$$f(x_1,x_2,t) = f_1(x_1,t) + f_2(x_2,t) - f_1(0,t).\\tag{1}$$\nThis extension, however, fails to be non-negative in general.\nFor example consider the functions\n$$f_1(x_1,t) = (x_1-t)^2,\\ f_2(x_2,t) = (x_2-t)^2.\\tag{2}$$\nThen (1) is negative on the subspace $\\{x_1=x_2=t\\neq 0\\}$.\nBut, of course, we can take a \"right\" solution\n$$f(x_1,x_2,t)=(x_1+x_2-t)^2$$\nso (2) is not a counterexample of the problem …",
+  "lean": "theorem main : ExtensionClaim false ∧ ExtensionClaim true",
+  "solution": {
+    "problem_id": "mo-229761",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105035",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:27:19.890051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:12Z"
+}

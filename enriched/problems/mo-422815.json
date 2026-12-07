@@ -1,0 +1,36 @@
+{
+  "id": "mo-422815",
+  "title": "Maximal function to high power",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422815",
+  "module": "OMAStatements.S_mo_422815",
+  "file": "statements/mo-422815.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422815.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following maximal function : in dimension $n$ consider $B(0,1)\\subset \\mathbb{R}^n$ the unit ball, if $f\\in L^1(B(0,1))$, $\\alpha\\geq 0$ :\n$$\nM_\\alpha f : x \\mapsto \\sup \\left\\{ \\frac{1}{r^n} \\left( \\int_{B(x,r)} |f| \\right)^{1+\\alpha} :r>0\\ \\text{such that } B(x,r)\\subset B(0,1) \\right\\}\n$$\nWhere $B(x,r) = \\{ y\\in \\mathbb{R}^n : |x-y|<r\\}$.\n\nIf $\\alpha=0$, then $M_0 : L^1 \\to L^{(1,\\infty)}$ is bounded, where $L^{(1,\\infty)}$ is the weak $L^1$ space. If $\\alpha>0$, we still have a bound of the form\n$$\n\\| M_\\alpha f\\|_{L^{(1,\\infty)}} \\leq C_{n,\\alpha} \\|f\\|_{L^1}^{1+\\alpha}\n$$\nThe question is : can we improve this inequality if $\\alpha>0$ ? More precisely, can we find a strict subspace $X\\subset L^{(1,\\infty)}$ such that $M_\\alpha : L^1 \\to X$ is bounded ?\n\nI look for a norm $\\|\\cdot \\|_X$ on $X$ which is strictly better than $\\|\\cdot \\|_{L^{(1,\\infty)}}$ in the sense that there exists $C>0$ satisfying $\\forall f\\in X,\\ \\|f\\|_{L^{(1,\\infty)}(B(0,1))} \\leq C\\|f\\|_X$, and that $L^{(1,\\infty)}\\setminus X$ is not empty.\n\nAnd $M_\\alpha : L^1\\to X$ is bounded means that there exists $C>0$ such that $\\forall f\\in L^1(B(0,1)),\\ \\|M_\\alpha f\\|_X \\leq C\\|f\\|_{L^1}$, or maybe …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E],\n    0 < Module.finrank ℝ E → ∀ a : ℝ, 0 < a →\n    ∃ (X : Submodule ℝ (Classes (E := E))) (N : X → ℝ), NormsSubspace X N ∧\n      (∃ g : Classes (E := E), Weak g ∧ g ∉ X) ∧\n      ∃ C : ℝ, 0 < C ∧ ∃ p : ℝ, (p = 1 ∨ p = 1 + a) ∧ ∀ f : E → ℝ,\n        Integrable f (μ : Measure E) →\n        ∃ hf : AEStronglyMeasurable (maximal a f) (μ : Measure E),\n          ∃ h : AEEqFun.mk (maximal a f) hf ∈ X,\n            N ⟨AEEqFun.mk (maximal a f) hf, h⟩ ≤\n              C * (∫ x, |f x| ∂(μ : Measure E)) ^ p",
+  "solution": {
+    "problem_id": "mo-422815",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220586",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:28:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:34Z"
+}

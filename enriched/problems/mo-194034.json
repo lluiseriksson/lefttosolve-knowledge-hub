@@ -1,0 +1,36 @@
+{
+  "id": "mo-194034",
+  "title": "long time existence of a nonlinear parabolic equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/194034",
+  "module": "OMAStatements.S_mo_194034",
+  "file": "statements/mo-194034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am thinking about a geometric problem which boils down to the following parabolic equation:\nSuppose $u=u(r,t)$, $r$ is defined on $[0,1]$ and $t>0$\n$$\\begin{cases}\\displaystyle \\frac{\\partial u}{\\partial t}=(\\ln u)''+\\frac{1}{r}(\\ln u)'-4u(k\\sqrt{u(1)}-1)\\\\u'(0)=0\\\\u'(1)=2u(1)(k\\sqrt{u(1)}-1)\\end{cases}$$\nHere $'$ means differentiating respect to $r$. $u(1)$ is $u(1,t)$ for short. $k$ is some nice positive constant fixed. You can assume it is very small.\n\nObviously this is a nonlocal quasilinear equation with nonlinear neumann boundary condition. We always assume that the initial data $u(\\cdot,0)>0$. And it has a particular solution which is $u\\equiv \\frac{1}{k^2}$. A nice property of this equation is $\\int_0^1 ru(r,t)dr$ is unchanged along the flow. \n\nI am very interested in the long time existence of this equation. Suppose we have very nice initial data which is positive\n\n(1)Will $u$ exists forever? \n\n(2)If this is true, will $u$ converge to some solution? \n\n(3) What about the stability of this particular solution?\n\n(4)All the above question is linked to examine the behavior of $u(1)$. If one can control $u(1)$, then it is done. Can anyone construct one solution $u$ such that …",
+  "lean": "theorem main :\n    ∃ k₀ : ℝ, 0 < k₀ ∧\n      ∀ (k : ℝ), 0 < k → k < k₀ → ∀ (f : ℝ → ℝ), IsInitialData k f →\n        ∃ u : ℝ → ℝ → ℝ, SolvesGlobally k f u",
+  "solution": {
+    "problem_id": "mo-194034",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215623",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:49:38.936396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:05Z"
+}

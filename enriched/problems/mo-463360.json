@@ -1,0 +1,37 @@
+{
+  "id": "mo-463360",
+  "title": "How many simplicial spheres with $n$ vertices and $N$ facets?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/463360",
+  "module": "OMAStatements.S_mo_463360",
+  "file": "statements/mo-463360.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s_d(n,N)$ be the number of different $d$-dimensional simplicial spheres on $n$ labelled vertices and $N$ facets (= $d$-simplices). I am in search for the best know upper bounds, especially for $d\\ge 3$. In particular, is there any hope for the following:\n\nQuestion: Is $s_d(n,N) = O(n^{N/d})$?\n\nBut I am generally interested in any non-trivial upper bound.\nWhat I know so far:\n\n• Counting labelled simplicial complexes with $n$ vertices and $N$ facets gives an upper bound of $\\sim n^{(d+1)N}$.\n\n• It is an open question whether there is an exponential upper bound on the number of $d$-spheres with $N$ facets.\n\n• There has been much research into upper bounds for simplicial spheres in terms of vertex count only. For example, Kalai poved that there are at most $\\smash{2^{O(n^{\\lceil d/2\\rceil}\\log(n))}}$ $n$-vertex $d$-spheres. I am asking about a more fine grained counting, distinguishing by number of facets. Considering the lower and upper bound theorems, my hope seems justified in the extreme cases $N\\sim dn$ and $N\\sim n^{\\lceil d/2\\rceil}$.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, ∀ n N : ℕ,\n      (s d n N : ℝ) ≤ C * (n : ℝ) ^ ((N : ℝ) / (d : ℝ))",
+  "solution": {
+    "problem_id": "mo-463360",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215610",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T06:49:40.255401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:00Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-389412",
+  "title": "An easy way to recognize the edges of an orbit polytope?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389412",
+  "module": "OMAStatements.S_mo_389412",
+  "file": "statements/mo-389412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finite (orthogonal) matrix group $\\Gamma\\subseteq\\mathrm O(\\Bbb R^d)$ and a point $x\\in\\Bbb R^d$. The corresponding orbit polytope is\n\n$$\\mathrm{Orb}(\\Gamma,x):=\\mathrm{conv}\\{Tx\\mid T\\in \\Gamma\\}.$$\n\nI always wondered whether there is an easy way to decide whether two vertices of the orbit polytope define an edge. More precisely, I wonder the following:\n\nQuestion: Given vertices $v,w$ of $P$, is it true that $\\mathrm{conv}\\{v,w\\}$ is an edge of $P$ if and only if the linear functional $\\langle v+w,\\cdot\\rangle$ (as map on the vertices of $P$) is maximized exactly on $v$ and $w$?\n\nThis can fail for inscribed polytopes, so the symmetry might be relevant.\nI suspect that this is too naive, but I found no counterexample.",
+  "lean": "theorem main : ∀ (d : ℕ) (G : Subgroup (Matrix.orthogonalGroup (Fin d) ℝ)), Finite G →\n    ∀ x v w : Fin d → ℝ, v ∈ orb d G x → w ∈ orb d G x → v ≠ w →\n      (IsExposed ℝ (convexHull ℝ (orb d G x)) (segment ℝ v w) ↔\n        {u | u ∈ orb d G x ∧ ∀ y ∈ orb d G x, (v + w) ⬝ᵥ y ≤ (v + w) ⬝ᵥ u} = {v, w})",
+  "solution": {
+    "problem_id": "mo-389412",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104935",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:17:02.958663+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:14Z"
+}

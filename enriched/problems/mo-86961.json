@@ -1,0 +1,36 @@
+{
+  "id": "mo-86961",
+  "title": "Invertible elements in generalized fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/86961",
+  "module": "OMAStatements.S_mo_86961",
+  "file": "statements/mo-86961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Durov's theory of generalized rings also includes generalized fields (5.7.6), which are defined as generalized rings, which are not subtrivial and whose proper strict quotients are subtrivial. For example, a classical ring is a generalized field iff it is a classical field. Nonclassical examples include $F_1$ (\"the field with one element\"), $F_{\\infty}$ (\"the residue field of the valuation ring of $\\mathbb{R}$\") and $F_{\\emptyset}$ (the initial field).\n\nNow Durov mentions (6.1.16) that every generalized field $K$ embeds into its generalized ring of total fractions $K':=T^{-1} K$ and that $K'$ is a generalized field such that every non-zero element of $|K'|$ is invertible.\n\nQuestion 1. Is there a generalized field $K$ such that $K \\neq K'$, or in other words, such that not every non-zero element of $|K|$ is invertible?\n\nDurov mentions (5.7.9) that this is unclear. I think that there should be a counterexample, but not within the generalized fields mentioned above. \n\nQuestion 2. Does every non-subtrivial generalized domain $A$ embed into a generalized field?\n\nNote that $A$ embeds into its total ring of fractions $A'$, which has again the property that every non-zero element of …",
+  "lean": "theorem main : NoninvertibleField ∧ DomainWithoutFieldEmbedding.{u}",
+  "solution": {
+    "problem_id": "mo-86961",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214347",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.649357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T14:33:27Z"
+}
