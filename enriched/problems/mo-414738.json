@@ -1,0 +1,37 @@
+{
+  "id": "mo-414738",
+  "title": "Binary operation approximating \"addition\" on $2^\\omega$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414738",
+  "module": "OMAStatements.S_mo_414738",
+  "file": "statements/mo-414738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation. In computer science, addition of integers $a+b$ can be approximated by a very fast operation: $(a,b)\\mapsto (a\\oplus b) \\oplus ((a\\land b) \\ll 1)$, where $\\oplus$ denotes bitwise XOR, $\\land$ is bitwise AND, and $\\ll 1$ is the left shift by one position. The purpose of $\\ldots \\oplus ((a\\land b) \\ll 1)$ is to simulate carry propagation. This mechanism can be generalized to an operation $2^\\omega \\times 2^\\omega \\to 2^\\omega$, as described below.\n\nFormal setting. Let $2 = \\{0,1\\}$ and let $\\omega$ denote the first infinite ordinal. If $A, B$ are sets, by $B^A$ we denote the set of functions $f:A\\to B$.\n\nWe define the following operations on $2^\\omega$:\n\n• $\\ll 1\\; :\\; 2^\\omega \\to 2^\\omega$: $f \\mapsto s(f)$ where $s(f)(0) = 0$ and $s(f)(n+1) = f(n)$ for all $n\\in\\omega$.\n\n• $\\oplus : 2^\\omega \\times 2^\\omega \\to 2^\\omega$: $(f,g) \\mapsto (f\\oplus g)$ where $(f\\oplus g)(n) = f(n) + g(n)$ for all $n\\in \\omega$, and $+$ denotes addition modulo $2$.\n\n• $\\land : 2^\\omega \\times 2^\\omega \\to 2^\\omega$: $(f,g) \\mapsto (f\\land g)$ where $(f\\land g)(n) = \\inf\\{f(n), g(n)\\}$ for all $n\\in \\omega$.\n\nFinally we define $+'\\;:\\; 2^\\omega \\times 2^\\omega \\to 2^\\omega$ by …",
+  "lean": "theorem main : ∃ S : Set (ℕ → Bool), ¬ S.Countable ∧\n    (∀ a ∈ S, ∀ b ∈ S, padd a b ∈ S) ∧\n    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, padd (padd a b) c = padd a (padd b c))",
+  "solution": {
+    "problem_id": "mo-414738",
+    "handle": "oceancheol",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102277",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T03:47:35.062302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:08:56Z"
+}

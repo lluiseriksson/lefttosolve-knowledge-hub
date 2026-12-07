@@ -1,0 +1,36 @@
+{
+  "id": "mo-495339",
+  "title": "Is a space homeomorphic to $[0,1)$ a closed retract of this metric space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/495339",
+  "module": "OMAStatements.S_mo_495339",
+  "file": "statements/mo-495339.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495339.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An arc is a space $B$ homeomorphic to $[0,1]$. If $\\phi:[0,1]\\to B$ is the homeomorphism, we will denote the arc as $[a,b]$ if $\\phi(0)=a$ and $\\phi(1)=b$.\n\nA chain of arcs in a topological space $X$ is a series of infinitely many arcs $[a_0,a_1],[a_1,a_2],[a_2,a_3],\\dots$. It is locally finite if for every element $x\\in X$, there is an open subset containing $x$ that intersects only finitely many members of the chain of arcs.\n\nLet $X$ be a metric space containing a locally finite chain of arcs. Let $A$ be the union of the arcs and let $A\\cup\\{\\infty\\}$ be the $1$-point compactification of $A$ ($\\infty\\notin X$). Assume $[a,\\infty]$ is an arc in $A\\cup\\{\\infty\\}$.\n\nWhy should $[a,\\infty]\\setminus\\{\\infty\\}$ be a closed retract of $X$?\n\nThe answer may be contained in the proof of Theorem 2 of E. H. Connell, \"Properties of Fixed Point Spaces,\" which depends on the proof of 13 Theoreme and 14 Corollaire of Borsuk, \"Sur les retractes.\"\n\nIt may be that a translation of Borsuk would answer both questions for me.",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MetricSpace X] (arcs : ℕ → Set X) (p : ℕ → X),\n      LocallyFinite arcs →\n      (∀ n, ∃ f : Icc (0 : ℝ) 1 → X, IsEmbedding f ∧ range f = arcs n ∧\n        f ⟨0, by norm_num⟩ = p n ∧ f ⟨1, by norm_num⟩ = p (n + 1)) →\n      ∀ (a : (⋃ n, arcs n : Set X))\n        (e : Icc (0 : ℝ) 1 → OnePoint (⋃ n, arcs n : Set X)),\n        IsEmbedding e →\n        e ⟨0, by norm_num⟩ = ↑a →\n        e ⟨1, by norm_num⟩ = OnePoint.infty →\n        let R : Set X := Subtype.val '' (((↑) : (⋃ n, arcs n : Set X) → OnePoint _) ⁻¹' range e)\n        IsClosed R ∧ ∃ r : C(X, R), ∀ x : R, r x.val = x",
+  "solution": {
+    "problem_id": "mo-495339",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102600",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T03:56:08.941522+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:08:55Z"
+}

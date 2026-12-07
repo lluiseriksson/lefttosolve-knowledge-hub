@@ -1,0 +1,36 @@
+{
+  "id": "mo-414387",
+  "title": "Erdős–Turán inequality for complex numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414387",
+  "module": "OMAStatements.S_mo_414387",
+  "file": "statements/mo-414387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following set of complex numbers in the upper half plane: $$\\{ic_n \\pm \\gamma_n: 0 \\leq n \\leq N, \\hspace{1 mm} c_0=\\gamma_0=0, c_n,\\hspace{1 mm} \\gamma_n>0\\}.$$\nAssume that this set has very small Fourier coefficients: $$\\sum_{n=0}^{N} e^{im(ic_n \\pm \\gamma_n)}= 1+ 2\\sum_{n=1}^{N} e^{-c_n m}\\cos(\\gamma_n m)= O(e^{-m}), \\tag{$\\star$}\\label{star}$$\nfor $1 \\leq m <M$ with $M \\asymp N$.\n\nI would like to show that $\\gamma_n$ are uniformly distributed.\n\n• If $c_n=0, 1\\leq n \\leq N$ I can prove this using the Erdős–Turán inequality. This comes from the fact that we can approximate the characteristic function of an interval in terms of a trigonometric polynomial. For example we have $$\\mathbb{1}_{(-\\delta, \\delta)}(\\gamma) \\simeq 2\\delta + 2 \\sum_{n=1}^{N} \\frac{\\sin(2\\pi n \\delta)}{\\pi n} \\cos(2 n \\gamma).$$\nIf we sum the above over $\\gamma_n$, assuming $c_n=0$, and using \\eqref{star}, we get $\\sum_{n}\\mathbb{1}_{(-\\delta, \\delta)}(\\gamma_n) \\simeq 2\\delta(2N+1)$.\n\n• We might try to imitate this and define a complex function $$I_{(-\\delta, \\delta)}(\\gamma + ic) :=2\\delta + 2 \\sum_{n=1}^{N} \\frac{\\sin(2\\pi n \\delta)}{\\pi n} e^{-2nc} \\cos(2 n \\gamma).$$ Summing over $\\{ic_n …",
+  "lean": "theorem main : ∀ k : ℕ, 2 ≤ k →\n    ∃ c γ : Fin k ⊕ Fin k → ℝ,\n      (∀ j, 0 < c j ∧ 0 < γ j ∧ γ j < Real.pi) ∧\n      Function.Injective γ ∧\n      (∀ m : ℕ, 1 ≤ m → m ≤ 2 * k →\n        |dampedFourier c γ m| ≤ 2 * Real.exp (-(m : ℝ))) ∧\n      (1 : ℝ) / 8 ≤ (∑ j, Real.cos (γ j)) / (2 * (k : ℝ)) ∧\n      (∀ j : Fin k, 2 * (k : ℝ) < c (Sum.inr j))",
+  "solution": {
+    "problem_id": "mo-414387",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213489",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:17.394807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:12Z"
+}

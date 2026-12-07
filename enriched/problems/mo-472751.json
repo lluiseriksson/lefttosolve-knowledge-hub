@@ -1,0 +1,36 @@
+{
+  "id": "mo-472751",
+  "title": "Is the topological dimension of spacetime fixed for causally isomorphic spacetimes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472751",
+  "module": "OMAStatements.S_mo_472751",
+  "file": "statements/mo-472751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose time-oriented spacetimes $(M_1 , g_1)$ and $(M_2, g_2)$ are not homeomorphic under their manifold topologies $\\mathcal{M}_1$ and $\\mathcal{M}_2$ respectively.\n\nThe Lorentzian metrics $g_1$ and $g_2$ induce binary relations $\\ll_1$ and $\\ll_2$ over their manifolds respectively which is defined as such:\n\n$p \\ll q \\leftrightarrow$ there exists a time-like path connecting $p$ to $q$\n\nLet's call the bijective map $\\phi: M_1 \\rightarrow M_2$ a $\\ll$-isomorophism which means\n\n$p \\ll q$ if and only if $\\phi(p) \\ll \\phi(q)$\n\nSuppose that spacetimes $(M_1,g_1)$ and $(M_2,g_2)$ are $\\ll$-isomorphic.\n\nAre the topological dimensions of $(M_1,\\mathcal{M}_1)$ and $(M_2 ,\\mathcal{M}_2)$ necessarily the same if the spacetimes are causal?\n\nA spacetime is called casual iff there exists no non-spacelike closed paths in it.\n\nPS:Who knows, if such two non-homeomorphic but causally $\\ll$-isomorphic spacetimes are possible, they appear as topological indeterminacy to the causal observer(an observer limited by the constraint of causality), it might be one cause of the quantum indeterminacy.",
+  "lean": "theorem main :\n    Causal (n := 0) ∧ Causal (n := 1) ∧\n    Nonempty (ChartedSpace (Cover 0) (Spacetime 0)) ∧\n    Nonempty (ChartedSpace (Cover 1) (Spacetime 1)) ∧\n    Module.finrank ℝ (Cover 0) ≠ Module.finrank ℝ (Cover 1) ∧\n    ¬ Nonempty (Spacetime 0 ≃ₜ Spacetime 1) ∧\n    ∃ f : Spacetime 0 ≃ Spacetime 1, ∀ x y, Chronological x y ↔ Chronological (f x) (f y)",
+  "solution": {
+    "problem_id": "mo-472751",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213487",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:16.032637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:16Z"
+}

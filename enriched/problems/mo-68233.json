@@ -1,0 +1,36 @@
+{
+  "id": "mo-68233",
+  "title": "Simple Ore extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/68233",
+  "module": "OMAStatements.S_mo_68233",
+  "file": "statements/mo-68233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R[x;\\sigma,\\delta]$ be an Ore extension, where $R$ is an associative and unital ring and $\\sigma : R\\to R$ is a (not necessarily injective!) ring endomorphism. (In the literature it is often assumed to be injective).\n\nMy question is the following:\n\nIf $R[x;\\sigma,\\delta]$ is a simple ring, is $\\sigma$ necessarily an injective map?\n\nNote that the answer is affirmative in the case when the maps $\\sigma$ and $\\delta$ commute. Does anyone know of an example of a simple Ore extension where $\\sigma$ is NOT injective?",
+  "lean": "theorem main :\n    ∀ (R : Type u) [Ring R] (σ : R →+* R) (δ : R →+ R)\n      (A : Type v) [Ring A] (ι : R →+* A) (x : A),\n      (IsOreExtension σ δ ι x → (IsSimpleRing A → Function.Injective σ))",
+  "solution": {
+    "problem_id": "mo-68233",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213504",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:17.284153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:14Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a293881",
+  "title": "A293881: Number T(n,k) of linear chord diagrams having n chords and minimal chord length k (or k=0 if n=0); triangle T(n,k), n>=0, 0<=k<=n,",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A293881",
+  "module": "OMAStatements.S_oeis_a293881",
+  "file": "statements/oeis-a293881.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a293881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: column k>0 is asymptotic to (exp(-k+1) - exp(-k)) * 2^(n + 1/2) * n^n / exp(n).",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k →\n      Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (T n k : ℝ))\n        (fun n : ℕ => (Real.exp (-(k : ℝ) + 1) - Real.exp (-(k : ℝ))) *\n          (2 : ℝ) ^ ((n : ℝ) + 1 / 2) * (n : ℝ) ^ n / Real.exp (n : ℝ))",
+  "solution": {
+    "problem_id": "oeis-a293881",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101218",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T02:54:43.790346+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:04Z"
+}

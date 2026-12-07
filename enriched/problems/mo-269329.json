@@ -1,0 +1,37 @@
+{
+  "id": "mo-269329",
+  "title": "Universal property of $A_{\\mathrm{cris}}/p^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269329",
+  "module": "OMAStatements.S_mo_269329",
+  "file": "statements/mo-269329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that the ring $A_{\\mathrm{cris}}$ of Fontaine is the universal $p$-adically complete divided power thickening of $\\mathcal{O}_{\\mathbb{C}_p}$ over $\\mathbb{Z}_p$; in fact, this is one possible definition for $A_{\\mathrm{cris}}$. Why does it follow, as is claimed without proof at the end of section 2.1.2 of Fontaine's \"Le corps de periodes p-adiques,\" that $A_{\\mathrm{cris}}/p^n$ is the universal divided power thickening of $\\mathcal{O}_{\\mathbb{C}_p}/p^n$ over $\\mathbb{Z}/p^n\\mathbb{Z}$?\n\nLet me rephrase the question more concretely: for every surjection $R \\twoheadrightarrow \\mathcal{O}_{\\mathbb{C}_p}/p^n$ of $\\mathbb{Z}/p^n\\mathbb{Z}$-algebras whose kernel is equipped with a divided power structure that is compatible with that on $p\\mathbb{Z}/p^n\\mathbb{Z}$ we want to produce a unique morphism $A_{\\mathrm{cris}}/p^n \\rightarrow R$ that is compatible with divided powers and with morphisms towards $\\mathcal{O}_{\\mathbb{C}_p}/p^n$. Such would surely exist by the universal property of $A_{\\mathrm{cris}}$ if $R$ lifted to a $p$-adically complete divided power thickening $\\widetilde{R} \\twoheadrightarrow \\mathcal{O}_{\\mathbb{C}_p}$ over $\\mathbb{Z}_p$, but does it …",
+  "lean": "theorem main :\n    ∀ (Λ B A : Type u) [CommRing Λ] [CommRing B] [CommRing A]\n      (π : Λ) (δ : DividedPowers (Ideal.span {π}))\n      (b : Λ →+* B) (a : Λ →+* A) (θ : A →+* B)\n      (γ : DividedPowers (RingHom.ker θ)),\n      θ.comp a = b → Function.Surjective θ →\n      Function.Injective (fun x : B => b π * x) → CompleteAt (b π) →\n      CompleteAt (a π) → Compatible π δ a θ γ → Initial π δ a b θ γ →\n      ∀ n : ℕ, 0 < n →\n      let qA := Ideal.Quotient.mk (principalPower (a π) n)\n      let qB := Ideal.Quotient.mk (principalPower (b π) n)\n      ∃ (θn : A ⧸ principalPower (a π) n →+* B ⧸ principalPower (b π) n)\n        (γn : DividedPowers (RingHom.ker θn)),\n        θn.comp qA = qB.comp θ ∧ Function.Surjective θn ∧\n        γ.IsDPMorphism γn qA ∧ Compatible π δ (qA.comp a) θn γn ∧\n        ∀ (R : Type u) [CommRing R] (r : Λ →+* R)\n          (σ : R →+* B ⧸ principalPower (b π) n)\n          (η : DividedPowers (RingHom.ker σ)),\n          (r π) ^ n = 0 → σ.comp r = qB.comp b → Function.Surjective σ →\n          Compatible π δ r σ η →\n          (∃ (U : Type u) (_ : CommRing U) (u : Λ →+* U) (g : U →+* B)\n            (e : U →+* R) (ξ : DividedPowers (RingHom.ker g)),\n            g.comp u = b ∧ e.comp u = r ∧ σ.comp e = qB.comp g ∧\n            Function.Surjective g ∧ Function.Surjective e ∧\n            RingHom.ker e = principalPower (u π) n ∧ CompleteAt (u π) ∧\n            Compatible π δ u g ξ ∧ ξ.IsDPMorphism η e ∧\n            (∀ y : RingHom.ker σ, ∃! x : RingHom.ker g, e x = y)) ∧\n          (∃! h : A ⧸ principalPower (a π) n →+* R,\n            h.comp (qA.comp a) = r ∧ σ.comp h = θn ∧ γn.IsDPMorphism η h)",
+  "solution": {
+    "problem_id": "mo-269329",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213363",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:14.812785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:22Z"
+}

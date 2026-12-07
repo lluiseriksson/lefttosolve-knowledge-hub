@@ -1,0 +1,36 @@
+{
+  "id": "mo-377328",
+  "title": "Evaluating the Euler class of a circle bundle on fibers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377328",
+  "module": "OMAStatements.S_mo_377328",
+  "file": "statements/mo-377328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand what kind on information the Euler class provides about certain submanifolds of a given circle bundle.\nThis might be completely obvious, but I don't see how to answer the following question : let $\\pi^* : V \\to M$ be a principal $S^1$-bundle, and denote by $eu(\\pi) \\in H^2(M; \\mathbb{Z})$ its Euler class. Is it true that there always exists a 2-cycle on which the Euler class evaluates to 1 ? In other words, do we always have : $\\langle eu(\\pi), H_2(M; \\mathbb{Z}) \\rangle = \\mathbb{Z}$ ?",
+  "lean": "theorem main :\n    ∀ (M V : Type u) [TopologicalSpace M] [TopologicalSpace V] [AddAction CircleGroup V]\n      (π : C(V, M)), IsPrincipalCircleBundle π →\n      ∃ (e : EulerCocycle π) (c : SingularChain M 2),\n        boundary 1 c = 0 ∧ Finsupp.linearCombination ℤ e.value c = 1",
+  "solution": {
+    "problem_id": "mo-377328",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213514",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:21.329153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:06Z"
+}

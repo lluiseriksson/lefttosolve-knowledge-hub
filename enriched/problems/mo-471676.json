@@ -1,0 +1,36 @@
+{
+  "id": "mo-471676",
+  "title": "Power series expansions and limits of knot invariants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471676",
+  "module": "OMAStatements.S_mo_471676",
+  "file": "statements/mo-471676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is moved from math stackexchange which I posted several days ago without an answer.\n\nBackground(ignore this paragraph if you know finite type invariants well): Recall that a finite type invariant of degree $n$ is an invariant $V$ such that $V^{(n+1)}=0$ where $V^{(n+1)}$ is the extension of $V$ to $(n+1)$-singular knots. Fix a base field $\\mathbb F$ of characteristc $0$. Let $\\mathcal V_n$ be the space of type $n$ invariants and $\\mathcal K_n$ be the linear space spanned by the complete resolution of $n$-singular knots(these are commone zeros of type $n-1$ invariants), and let $\\mathcal V$ and $\\mathcal K$ be the corresponding filtered space of finite type invariants and knots. The relations not distinguished by the whole finite type invariants $\\mathcal V=\\bigcup\\mathcal V_n$ is $\\bigcap\\mathcal K_n=\\text{ker} (\\mathcal K\\to\\hat{\\mathcal K})$, and Vassiliev conjecture is that $\\mathcal K\\to\\hat{\\mathcal K}$ is injective. Note that every finite type invariant factors through the Kontsevich integral $Z:\\mathcal K\\to\\hat{\\mathcal A}$, which takes value in the completion of space of chord diagrams mod 1T/4T relations, by a weight system(a function on $\\hat{\\mathcal A}$ …",
+  "lean": "theorem main :\n  ∀ (K : Type) (e : ℕ → K), Function.Surjective e →\n    ∀ R : Filtration K, Antitone R →\n    (1 : K → ℝ) ∈ ofType R 0 →\n    (∀ {m n : ℕ} {f g : K → ℝ},\n      f ∈ ofType R m → g ∈ ofType R n → f * g ∈ ofType R (m + n)) →\n    (Function.Injective (completionMap R) ↔ SeparatesKnots R) ∧\n    (Function.Injective (completionMap R) ↔ Factorization R) ∧\n    (Function.Injective (completionMap R) ↔ SeriesExpansion R) ∧\n    (Function.Injective (completionMap R) ↔ GradedLimit R) ∧\n    (Function.Injective (completionMap R) ↔ FiniteTypeLimit R)",
+  "solution": {
+    "problem_id": "mo-471676",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213491",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:18Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-332689",
+  "title": "$G^F$ conjugacy class of $F$-stable maximal tori, in an algebraic group $G$ defined over $\\mathbb{F}_{q}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332689",
+  "module": "OMAStatements.S_mo_332689",
+  "file": "statements/mo-332689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an affine algebraic group over $k=\\bar{\\mathbb{F}_{p}}$. Let $q$ be a power of $p$, and assume that $G$ is defined over $\\mathbb{F}_q$. Let $\\mathcal{T}$, be the collection of all maximal tori of $G$. Let $F$ be the Frobenius map from $G$ onto $G$. \n\nClearly $G$ acts on $\\mathcal{T}$, by conjugation and this action is transitive. Further if we assume that $G$ is connected, by standard theory in \"Finite groups of Lie type\", $G^{F}$, acts on $\\mathcal{T}^{F}$ by conjugation,where $G^{F}$ denote the set of $F$-rational points of $G$, which is the finite algebraic group associated to $G$, and $\\mathcal{T}^{F}$, denote the collection of $F-$ stable maximal tori of $G$,that is,\n\n$$\\mathcal{T}^{F}=\\{ T\\in \\mathcal{T} | F(T)=T \\}. $$\n\nWe know, $G^F$ need not act transitively on $\\mathcal{T}^F$. For each $T\\in \\mathcal{T}^F$, Let $T^F$, denote the $F-$ rational points in $T$. Now, let\n$$\\mathcal{T}^{[F]}= \\{ T^F | T\\in \\mathcal{T}^{F} \\}.$$\n\nIt is clear that $G^F$ acts on $\\mathcal{T}^{[F]}$, by conjugation. Also, if $T_1, T_2 \\in \\mathcal{T}^F$ are in same orbit under $G^F$ action then $T_1^{F},T_2^{F}$ are also in same orbit under $G^F$ action.\n\n Is it true other way around, …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [CharP K 2] [IsAlgClosed K],\n      ∃ B C : Mat K, B.det ≠ 0 ∧ C.det ≠ 0 ∧\n        stable (torus B) ∧ stable (torus C) ∧\n        {X | X ∈ torus B ∧ rational X} = {X | X ∈ torus C ∧ rational X} ∧\n        ¬ ∃ g : Mat K, rational g ∧ ∀ X : Mat K,\n          X ∈ torus B ↔ conjugate g X ∈ torus C",
+  "solution": {
+    "problem_id": "mo-332689",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213435",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:13.763359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:09:24Z"
+}

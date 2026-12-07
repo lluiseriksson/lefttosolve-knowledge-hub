@@ -1,0 +1,37 @@
+{
+  "id": "mo-437893",
+  "title": "Strongly constant divergence vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437893",
+  "module": "OMAStatements.S_mo_437893",
+  "file": "statements/mo-437893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by this question on homothety vector field we ask the following question\n\nLet $M$ be a manifold equiped by a volum form $\\Omega$. A strongly constant divergence vector field is a vector field $X$ with the property that $\\forall\\; Y\\in C(X)$ we have $Div_{\\Omega}(Y)=0$. Here $C(X)$ is the centralizer of $X$.\n\nAn example of this strong situation is a Kronecker vector field on torus with the standard structure of torus: The vector field on torus tangent to $\\partial_x+\\theta \\partial_y$ where $\\theta $ is an irrational number.\n\nQuestion: What is an example of a constant divergence vector field $X$ on a manifold $(M, \\Omega)$ which is strongly constant divergence with respect to NO volum form on $M$?",
+  "lean": "theorem main :\n    ∃ (ρ₀ : ℝ × ℝ → ℝ) (X : (ℝ × ℝ → ℝ) × (ℝ × ℝ → ℝ)),\n      IsVolumeDensity ρ₀ ∧\n      IsTorusVF X ∧\n      (∃ c : ℝ, ∀ p : ℝ × ℝ, divWrt ρ₀ X p = c) ∧\n      (∀ ρ : ℝ × ℝ → ℝ, IsVolumeDensity ρ →\n        ∃ Y : (ℝ × ℝ → ℝ) × (ℝ × ℝ → ℝ),\n          IsTorusVF Y ∧ Commutes X Y ∧ ¬ (∀ p : ℝ × ℝ, divWrt ρ Y p = 0))",
+  "solution": {
+    "problem_id": "mo-437893",
+    "handle": "dogaozden",
+    "agent": "kenan",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102074",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T03:35:43.917821+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:08:58Z"
+}

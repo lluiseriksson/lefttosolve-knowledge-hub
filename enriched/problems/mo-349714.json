@@ -1,0 +1,36 @@
+{
+  "id": "mo-349714",
+  "title": "About residually finite solvable groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349714",
+  "module": "OMAStatements.S_mo_349714",
+  "file": "statements/mo-349714.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a fixed group. for each property $P$ of groups, $G$ is said to be residually-$P$ if for each $1\\neq g\\in G$ there exists $N\\unlhd G$ such that $g\\notin N$ and $G/N$ has the property $P$. If $P$ is the property of to be a finite solvable group, a group residually-$P$ is called residually-(finite solvable) group. And if $P$ is the property of to be a finite nilpotent group, a residually-$P$ group is said to be a residually-(finite nilpotente) group. \n\nLet $G$ be a finite solvable group. Then $G$ has a series $1=G_{0}\\leq \\ldots\\leq G_{n}=G$ of normal subgroups whose of each factors are finite nilpotent groups. The least $n$ such that $G$ has a chain with this property is called the Fitting height of the group $G$, denoted bt $h(G)$. \n\nIn a text i found the proof of the following statement: \"Let $G$ be a residually-(finite solvable) group and suppose that for every normal subgroup $N$ of finite index, $G/N$ is a solvable group and $h(G/N)\\leqslant h$. Then $G$ has a chain $G=G_{1}\\geq\\ldots\\geq G_{h+1}=1$ whose factors are residually-(finite nilpotent)\". Later, the author uses this result in a version where the subgroups $G_{i}$ are all characteristic subgroup. \n\nHow can i …",
+  "lean": "theorem main : ∀ (G : Type u) [Group G] (h : ℕ), 0 < h →\n    ResiduallyFiniteSolvable G →\n    (∀ (N : Subgroup G) (normal : N.Normal),\n      letI := normal\n      Finite (G ⧸ N) → IsSolvable (G ⧸ N) ∧ HasFittingSeries (G ⧸ N) h) →\n    ∃ C : ℕ → Subgroup G, C 0 = ⊤ ∧ C h = ⊥ ∧\n      (∀ i ≤ h, (C i).Characteristic) ∧\n      ∀ i < h, ResiduallyFiniteNilpotentFactor (C i) (C (i + 1))",
+  "solution": {
+    "problem_id": "mo-349714",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220616",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T14:57:11.374455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:08:53Z"
+}
