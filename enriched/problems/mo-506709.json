@@ -1,0 +1,37 @@
+{
+  "id": "mo-506709",
+  "title": "Are all Rajah loops elementary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506709",
+  "module": "OMAStatements.S_mo_506709",
+  "file": "statements/mo-506709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Rajah{Rajah}$A loop $X$ is called elementary if every element of $X$ is contained in a cyclic subgroup of prime order.\n\nIt is known that every elementary finite Moufang loop $X$ of odd order has order $p^n$ or $p^nq$ for some prime numbers $p,q$ and some $n\\in\\mathbb N$.\n\nIn his paper of 2001 Andrew Rajah, for any odd prime number $q$ and any odd prime number $p$ dividing $q-1$ constructed a non-associative Moufang loop of order $pq^3$ (the construction of this loop also depends on two integer parameters $\\mu,\\phi$ satisfying certain restrictions). I will denote this Moufang loop by $\\Rajah(p,q,\\mu,\\phi)$. Computer calculations confirm that for $q<100$ all Rajah loops $\\Rajah(p,q,\\mu,\\phi)$ are elementary, and motivate the following\n\nProblem. Are all Rajah loops $\\Rajah(p,q,\\mu,\\phi)$ indeed elementary?",
+  "lean": "theorem main :\n    ∀ (p q : ℕ) (μ φ : ℤ),\n      p.Prime → q.Prime → p ≠ 2 → q ≠ 2 → p ∣ q - 1 →\n      (μ : ZMod q) ^ p = 1 → (μ : ZMod q) ≠ 1 →\n      (p = 3 ∨ (φ : ZMod q) * ((μ : ZMod q) - 1) = -2) →\n      IsElementary (rajahMul p q μ φ) (rajahOne p q)",
+  "solution": {
+    "problem_id": "mo-506709",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207143",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:29:59.927382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:21:14Z"
+}

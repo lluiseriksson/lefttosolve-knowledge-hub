@@ -1,0 +1,36 @@
+{
+  "id": "mo-282979",
+  "title": "Generate non-negative linear combinations of non-negative vectors with different supports",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282979",
+  "module": "OMAStatements.S_mo_282979",
+  "file": "statements/mo-282979.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I will not be surprised if this problem has been solved and/or has a trivial solution – I just do not know the right terminology to google for it.)\n\nSo the problem is as follows. I have an $m \\times n$ matrix consisting of zeroes and ones. I treat the rows $\\mathbf r_1, \\mathbf r_2, \\dotsc, \\mathbf r_m$ of the matrix as vectors in $\\mathbb R^n$ (or, to be more precise, in $\\mathbb R_{\\geq 0}^n$) and want to generate linear combinations that give vectors with non-negative entries:\n\n$$\n\\alpha_1 \\mathbf r_1 + \\alpha_2 \\mathbf r_2 + \\dotsb \\alpha_m \\mathbf r_m = \\mathbf h = (h_1, h_2, \\dotsc, h_n) \\in \\mathbb R_{\\geq 0}^n \\,,\n$$\nwhere the coefficients of the combination can be bothe positive, zeroes, and negative: $\\alpha_1, \\alpha_2, \\dotsc, \\alpha_m \\in \\mathbb R$.\n\nIn other words, I want to find many vectors from $\\operatorname{span} \\{\\mathbf r_1, \\mathbf r_2, \\dotsc, \\mathbf r_m\\}$ that have non-negative entries. It goes without saying, that number of such vectors is infinite. But I am paricularly interested in generating vectors with different supports — this requires that some of $\\alpha_1, \\alpha_2, \\dotsc, \\alpha_m$ are sometimes negative. The routine can be (or should be?) …",
+  "lean": "theorem main : ∀ {m n : ℕ} (A : Fin m → Fin n → Bool) (S : Finset (Fin n)),\n    (∃ c : Fin m → ℝ, (∀ j, 0 ≤ rowCombo A c j) ∧\n      ∀ j, (rowCombo A c j ≠ 0 ↔ j ∈ S)) ↔\n    ∃ c : Fin m → ℝ, (∀ j ∈ S, 1 ≤ rowCombo A c j) ∧\n      ∀ j ∉ S, rowCombo A c j = 0",
+  "solution": {
+    "problem_id": "mo-282979",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206504",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:04:39.778517+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:21:12Z"
+}

@@ -1,9 +1,15 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T23:10:38Z` (Cycle #445). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T23:21:30Z` (Cycle #446). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5929 enriched items)
+## Domain: `algebra_complexity_coding_info` (5938 enriched items)
 
+- **`mo-291619`** (`pending` / `proof`, 2026-12-07) — Specifying cokernels of all powers of $p$-adic matrix
+  - Repos: `det-matrix-product-verification-certificates`, `coding-discrete-information-geometry`, `grid-nogo-combinatorial-certificates-v2`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/mo-291619.json`
+  - Lean: `theorem main : ∀ (p d : ℕ) [Fact p.Prime] (A : Matrix (Fin d) (Fin d) ℤ_[p]),     A.det ≠ 0 → ∀ k ≤ d, ∃ (N T : ℕ) (initial : Fin (N + T) → ℚ) (ratio : ℚ),       0 < T ∧ (∀ i : Fin`
+- **`mo-488064`** (`pending` / `proof`, 2026-12-07) — Skew group algebra of semi-simple algebra by $C_2$ in characteristic 2
+  - Repos: `det-matrix-product-verification-certificates`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `openai-simple-polytope-diameter-certificates`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/mo-488064.json`
+  - Lean: `theorem main : ∀ {k A G : Type} [Field k] [CharP k 2]     [Ring A] [Algebra k A] [Module.Finite k A] [IsSemisimpleRing A]     [Group G] [Fintype G] [MulSemiringAction G A] [SMulCom`
 - **`mo-402576`** (`pending` / `proof`, 2026-12-07) — Generalization(s) of variation diminishing property to multivariate case
   - Repos: `affine-subspace-exact-large-q`, `polynomial-heat-collapse`, `gaussian-steering-analytic-saturation-and-chsh`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-402576.json`
   - Lean: `theorem main :     (∀ z, heat polynomial z = z.1^2 - z.2^4 - 3*z.2^2 - 3/20) ∧     IsConnected {z | 0 < polynomial z} ∧     ¬ IsConnected {z | 0 < heat polynomial z} ∧     (∀ a b c`
@@ -56,14 +62,12 @@ Updated `2026-12-07T23:10:38Z` (Cycle #445). Each entry includes the Lean 4 theo
 - **`mo-463658`** (`pending` / `proof`, 2026-12-07) — The fluctuations of a random path
   - Repos: `grid-nogo-combinatorial-certificates-v2`, `jsp-000419-random-poly-max`, `paper152-monotone-crossing-extremality-rydberg`, `parity-entropy-code-tensorization-v3` | Detail: `enriched/problems/mo-463658.json`
   - Lean: `theorem main :     (∀ w r, countEvent (@crossing w r) ≤ (2^(2*r+2)-1)^w) ∧     ∃ C : ℝ, 0 < C ∧ ∀ w r : ℕ,       (countEvent (fun a : CellColouring w r => ¬ crossing a) : ℝ) ≤     `
-- **`mo-483365`** (`pending` / `disproof`, 2026-12-07) — Analogs of Plücker relations in Clifford algebras, and Bott periodicity (?)
-  - Repos: `affine-subspace-even-quadratic`, `frame-erasure-grassmannian-geometry`, `coding-theory-delsarte-ml-geometry`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/mo-483365.json`
-  - Lean: `theorem main :     ∀ (K V : Type) [Field K] [CharZero K] [AddCommGroup V] [Module K V]       [FiniteDimensional K V] (q : QuadraticForm K V)       (n k : ℕ) (basis : Module.Basis (`
-- **`ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Artin's Conjecture on Primitive Roots
-  - Repos: `respaldo-riemann-prime-resolvent`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (3377 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3379 enriched items)
 
+- **`mo-291619`** (`pending` / `proof`, 2026-12-07) — Specifying cokernels of all powers of $p$-adic matrix
+  - Repos: `det-matrix-product-verification-certificates`, `coding-discrete-information-geometry`, `grid-nogo-combinatorial-certificates-v2`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/mo-291619.json`
+  - Lean: `theorem main : ∀ (p d : ℕ) [Fact p.Prime] (A : Matrix (Fin d) (Fin d) ℤ_[p]),     A.det ≠ 0 → ∀ k ≤ d, ∃ (N T : ℕ) (initial : Fin (N + T) → ℚ) (ratio : ℚ),       0 < T ∧ (∀ i : Fin`
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2
   - Repos: `affine-subspace-odd-half-barrier`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-factor1-rigidity` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.json`
 - **`mo-509684.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Composite number $n$ with most $k \le n$ such that $n \mid \binom nk$
@@ -109,10 +113,8 @@ Updated `2026-12-07T23:10:38Z` (Cycle #445). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ (z₀ u : ℂ) (a b : ℝ), ‖u‖ = 1 → 0 < a → 0 < b →     (IsArcLengthQuadratureDomain z₀ u a b ↔ a = b)`
 - **`ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Artin's Conjecture on Primitive Roots
   - Repos: `respaldo-riemann-prime-resolvent`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R2.H2.json`
-- **`oeis-a063535.R4.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A063535: Primes prime(k) such that prime(k+1)^2 < prime(k)*prime(k+2).
-  - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a063535.R4.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2204 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2205 enriched items)
 
 - **`Erdos686.erdos_686.variants.twenty_five.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos686.erdos_686.variants.twenty_five.R1.H2
   - Repos: `envy-free-five-agent-certificates`, `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos686.erdos_686.variants.twenty_five.R1.H2.R1.H2.json`
@@ -160,7 +162,7 @@ Updated `2026-12-07T23:10:38Z` (Cycle #445). Each entry includes the Lean 4 theo
   - Repos: `number-theory-explicit-envelopes`, `grh-lean-linear-window-sharp-bounds`, `psd-graph-positivity-clifford-chasm`, `qmbs-dicke-sharp-moments-routing` | Detail: `enriched/problems/arxiv-2010.05944.json`
   - Lean: `theorem main :     ∀ ε : ℝ, 0 < ε → ∀ n : ℕ, 1 ≤ n → ∀ δ : ℝ, 0 < δ →       ∀ η : ℝ → ℝ, IsAdmissibleWeight δ η →         ∀ c : ℝ, 0 < c → ∃ X : ℝ, ∀ x : ℝ, X ≤ x → ∀ q : ℕ,       `
 
-## Domain: `general` (1980 enriched items)
+## Domain: `general` (1984 enriched items)
 
 - **`arxiv-2608.04760.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of arxiv-2608.04760.R1.H4
   - Repos: none | Detail: `enriched/problems/arxiv-2608.04760.R1.H4.R1.H3.json`
@@ -214,8 +216,11 @@ Updated `2026-12-07T23:10:38Z` (Cycle #445). Each entry includes the Lean 4 theo
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2
   - Repos: `affine-subspace-closure-rigidity`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.json`
 
-## Domain: `spectral_matrix_operator_pde` (3542 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3549 enriched items)
 
+- **`mo-291619`** (`pending` / `proof`, 2026-12-07) — Specifying cokernels of all powers of $p$-adic matrix
+  - Repos: `det-matrix-product-verification-certificates`, `coding-discrete-information-geometry`, `grid-nogo-combinatorial-certificates-v2`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/mo-291619.json`
+  - Lean: `theorem main : ∀ (p d : ℕ) [Fact p.Prime] (A : Matrix (Fin d) (Fin d) ℤ_[p]),     A.det ≠ 0 → ∀ k ≤ d, ∃ (N T : ℕ) (initial : Fin (N + T) → ℚ) (ratio : ℚ),       0 < T ∧ (∀ i : Fin`
 - **`mo-511197`** (`pending` / `proof`, 2026-12-07) — Behavior of quadratic homogeneous mapping in the image
   - Repos: `quantum-hedetniemi-operator-calculus`, `graph-operator-snf-duality-v2`, `cartan-symmetric-space-synchronization`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-511197.json`
   - Lean: `theorem main :     ∀ Q : QuadraticMap ℝ (EuclideanSpace ℝ (Fin 4)) (EuclideanSpace ℝ (Fin 3)),       Function.Surjective Q →       ∃ s : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ`
@@ -268,11 +273,8 @@ Updated `2026-12-07T23:10:38Z` (Cycle #445). Each entry includes the Lean 4 theo
 - **`mo-437251`** (`pending` / `proof`, 2026-12-07) — When can convolutional integral operators be sampled
   - Repos: `monotone-splitting-cayley-geometry`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `quantum-hedetniemi-operator-calculus`, `direct-sum-spectral-fanout-memory-v2` | Detail: `enriched/problems/mo-437251.json`
   - Lean: `theorem main :     (∀ (T : ℝ) (n : ℕ) (κ : ℝ → EuclideanSpace ℝ (Fin n)),       0 < T →       ContinuousOn κ (Set.Icc 0 T) →       (∃ t₀ ∈ Set.Icc 0 T, κ (T - t₀) ≠ 0) →       0 < `
-- **`mo-292695`** (`pending` / `disproof`, 2026-12-07) — Conformal $L^p$ rigidity of Riemannian manifolds
-  - Repos: `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry`, `quantum-entropic-metric-geometry`, `quantum-k-extendibility-geometry` | Detail: `enriched/problems/mo-292695.json`
-  - Lean: `theorem main :     ∀ (d : ℕ) (_hd : 1 ≤ d) (p : ℝ) (_hp : (d : ℝ) < p)       (M N : SmoothCompactDomain d) (g h : SmoothMetric d),       sInf {e : ℝ≥0∞ | ∃ f, IsSmoothImmersion M N`
 
-## Domain: `yang_mills_lattice_qft` (499 enriched items)
+## Domain: `yang_mills_lattice_qft` (500 enriched items)
 
 - **`mo-389815`** (`pending` / `proof`, 2026-12-07) — Deduce Sheffer's classification of orthogonal polynomials of A-type 0
   - Repos: `classical-lie-gauge-matching-chasm`, `immanant-hermite-wronskian-calogero`, `paper134-walled-brauer-classification-npt-bound-entanglement`, `extremal-polynomial-approximation-geometry` | Detail: `enriched/problems/mo-389815.json`

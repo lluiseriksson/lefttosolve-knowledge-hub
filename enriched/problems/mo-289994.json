@@ -1,0 +1,37 @@
+{
+  "id": "mo-289994",
+  "title": "Implicit function theorem metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289994",
+  "module": "OMAStatements.S_mo_289994",
+  "file": "statements/mo-289994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there versions of the implicit function theorem in spaces that lack a natural linear structure, e.g. metric spaces. A quick google search has found me no results.\n\nI am specifically interested in applying such results to the space of probability measures on some Polish space equipped with the $p$-Wasserstein metric.",
+  "lean": "theorem main :\n    ∀ {P Y : Type} [TopologicalSpace P] [MetricSpace Y] [CompleteSpace Y]\n      (T : P → Y → Y) (x₀ : P) (y₀ : Y) (K : ℝ≥0) (r : ℝ),\n      K < 1 → 0 < r → T x₀ y₀ = y₀ →\n      (∀ x, LipschitzWith K (T x)) → (∀ y, Continuous fun x => T x y) →\n      ∃ s : Set P, IsOpen s ∧ x₀ ∈ s ∧\n        ∃ f : s → Y, Continuous f ∧\n          ∀ x : s, ∀ y : Y,\n            (y ∈ Metric.closedBall y₀ r ∧ T x y = y) ↔ y = f x",
+  "solution": {
+    "problem_id": "mo-289994",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206684",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:04:40.3349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:21:08Z"
+}

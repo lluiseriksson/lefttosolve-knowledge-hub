@@ -1,0 +1,36 @@
+{
+  "id": "mo-351704",
+  "title": "Which finite solvable groups have solvable automorphism groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351704",
+  "module": "OMAStatements.S_mo_351704",
+  "file": "statements/mo-351704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to give a reasonable description of those finite solvable groups $G$ such that $A = {\\rm Aut}(G)$ is also solvable?\n\nThe central case to deal with is that in which $G$ is a $p$-group of nilpotence class $2$ (and $G$ may be assumed to be of exponent $p$ if $p$ is odd and exponent dividing $4$ if $p = 2$). All other cases can be reduced to this one: here is a sketch of the argument (via fairly standard group theory):\n\nFirstly, let $G$ be a general finite solvable group, and $A$ be its automorphism group. Let $F = F(G)$ be the Fitting subgroup of $G$, and let $C = C_{A}(F)$. Then $[G,F,C] = [F,C,G] = 1$, so $[C,G,F] = 1$. Hence $[G,C] \\leq Z(F)$ and $[G,C,C] = [C,G,C] = 1$. Then $[C,C,G] = 1$ and so $C$ is Abelian. Hence $A$ is solvable if and only if $A/C$ is solvable. But $A/C$ embeds in ${\\rm Aut}(F)$. Hence if ${\\rm Aut}(F)$ is solvable, then so is $A$.\n\nWe are now effectively reduced to the case that $G$ is a $p$-group. Now known results (for example of J.G. Thompson and H. Bender) show that there is a characteristic subgroup $H$ of $G$ with $C_{G}(H) \\leq H$ such that $H$ has nilpotence class at most $2$ (and exponent as stated above depending on whether $p$ is …",
+  "lean": "theorem main :\n    ∀ (p : ℕ), p.Prime →\n      ∀ (G : Type) [Group G] [Finite G], IsPGroup p G →\n        ∃ ρ : MulAut G →* MulAut (G ⧸ frattini G),\n          (∀ (α : MulAut G) (x : G),\n            ρ α (QuotientGroup.mk x) = QuotientGroup.mk (α x)) ∧\n          IsPGroup p ρ.ker ∧\n          (Group.IsSolvable (MulAut G) ↔ Group.IsSolvable ρ.range)",
+  "solution": {
+    "problem_id": "mo-351704",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206497",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:04:42.591067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:21:01Z"
+}

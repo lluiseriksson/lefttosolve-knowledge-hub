@@ -1,0 +1,36 @@
+{
+  "id": "mo-316816",
+  "title": "Convergence acceleration of successions with logarithms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316816",
+  "module": "OMAStatements.S_mo_316816",
+  "file": "statements/mo-316816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a numerical question regarding acceleration of a succession.\n\nA preliminary: suppose that I have a succession $a_g$ that, for high $g$, asymptotically goes as\n$$\na_g=s_0+\\frac{s_1}g+\\frac{s_2}{g^2}+...=\\sum_{k=0}^\\infty \\frac{s_k}{g^k}.\n$$\nI am interested in computing the coefficients $s_k$, but in particular I am interested in computing the leading coefficient $s_0$ (that would also be the limit of the succession as $g\\to\\infty$). A way to accelerate this convergence is given by the Richardson transform: by defining the succession\n$$\na_g^{(N)}=\\sum_{n=0}^N(-1)^{n+N}\\frac{(g+n)^N}{n!(N-n)!}a_{g+n},\n$$\nit can be proven that $a_g^{(N)}$ goes to the same limit as $a_g$, but the succession is accelerated as the asymptotic behavior is\n$$\na_g^{(N)}\\simeq s_0+\\sum_{k=N+1}^\\infty \\frac{d_k}{g^k}.\n$$\nThis works nicely and gives very good numerical results in the examples I've used.\n\nThe problem is that I'm now working with more general successions, of the form\n$$\nb_g=\\sum_{t=0}^T\\left(\\sum_{k=0}^\\infty \\frac{s_{(k,t)}}{g^k}\\right)\\frac{1}{(\\log g)^t}\n$$\n$T$ is a finite integer, the logarithm powers are finite. The coefficients $s_{(k,t)}$ are arbitrary coefficients, in principle not …",
+  "lean": "theorem main : ∀ (T : ℕ) (b : ℕ → ℝ) (c : Fin (T + 1) → ℝ),\n    (fun g => b g - ∑ t : Fin (T + 1), c t * (Real.log (g : ℝ))⁻¹ ^ t.val)\n      =O[atTop] (fun g : ℕ => (g : ℝ)⁻¹) →\n    (fun g => (∑ i : Fin (T + 1), weight i * b (g ^ (i.val + 1))) - c 0)\n      =O[atTop] (fun g : ℕ => (g : ℝ)⁻¹)",
+  "solution": {
+    "problem_id": "mo-316816",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:04:40.808915+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:21:06Z"
+}

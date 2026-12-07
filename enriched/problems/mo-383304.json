@@ -1,0 +1,36 @@
+{
+  "id": "mo-383304",
+  "title": "The group of sequences in $G^{\\mathbb{N}}$ that converge to $(0,0,0,\\dots)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383304",
+  "module": "OMAStatements.S_mo_383304",
+  "file": "statements/mo-383304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a discrete abelian group and $G^{\\mathbb{N}}$ be the direct product (with the product topology), which consists of sequences $(a_1,a_2,a_3,\\dots)$ of elements of $G$.\n\nLet $G^{\\infty}$ denote the group of sequences with values in $G^{\\mathbb{N}}$, which converge to the identity $(0,0,0,\\dots)\\in G^{\\mathbb{N}}$. Hence, $G^{\\infty}$ is naturally a subgroup of $(G^{\\mathbb{N}})^{\\mathbb{N}}$.\n\nIs it possible to characterize the isomorphism type of $G^{\\infty}$ in terms of the group $G$ or, perhaps, in terms of the structural characterization of infinite abelian groups, à la Fuchs, given a structural characterization of $G$?\n\nI am curious about the general problem but am most interested in the case where $G$ is finitely generated. Also, I am aware of several results that help identify the isomorphism type of various subgroups of the Baer-Specker group $\\mathbb{Z}^{\\mathbb{N}}$ but it's not so clear to me how this applies or if it informs this more general situation.",
+  "lean": "theorem main : ∀ (G : Type) [AddCommGroup G] [TopologicalSpace G] [DiscreteTopology G],\n    Nonempty (nullSequences G ≃+ (ℕ → ℕ →₀ G))",
+  "solution": {
+    "problem_id": "mo-383304",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:07:59.813292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:20:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2507.22381",
+  "title": "Interrelation among Solvable Potentials and Extensions of SWKB Quantization Condition",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2507.22381",
+  "module": "OMAStatements.S_arxiv_2507_22381",
+  "file": "statements/arxiv-2507.22381.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2507.22381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on the findings, we conjecture about the implication of the exactness of the SWKB formula in relation to the classical orthogonal polynomials.\n\nThe exactly solvable Schrödinger equations with the conventional shape-invariant potentials are known to be related with each other through point cannonical transformations. In this paper, we extend the idea to integral formulae called the SWKB integrals. By virtue of this, we derive extended forms of the SWKB quantization condition for certain classes of Natanzon potentials. We further demonstrate that the same idea can also be applied to obtain an exact quantization rule for a subclass of quantum systems with position-dependent effective masses, provided their solutions involve the classical orthogonal polynomials. Based on the findings, we conjecture about the implication of the exactness of the SWKB formula in relation to the classical orthogonal polynomials.",
+  "lean": "theorem main : ∀ (n : ℕ) (ω : ℝ), 0 < ω →\n    let a := Real.sqrt (2 * (n : ℝ) / ω)\n    (∫ z in (-a)..a, Real.sqrt (2 * (n : ℝ) * ω - ω ^ 2 * z ^ 2)) =\n      (n : ℝ) * Real.pi",
+  "solution": {
+    "problem_id": "arxiv-2507.22381",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206059",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T15:04:47.028043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:20:54Z"
+}

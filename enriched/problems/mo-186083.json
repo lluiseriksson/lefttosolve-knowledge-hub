@@ -1,0 +1,36 @@
+{
+  "id": "mo-186083",
+  "title": "Maximum of a mollified/convolution function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/186083",
+  "module": "OMAStatements.S_mo_186083",
+  "file": "statements/mo-186083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a function $f:{\\mathbb R}\\rightarrow {\\mathbb R}_+$ which has a unique maximum at $x=0$. $f$ can be symmetric or asymmetric. I am interested on the mollified-f function\n\n$$\\tilde{f}(x)=\\int_{-\\epsilon}^{\\epsilon}\\varphi(y)f(x-y)dy,\\,\\,\\, \\epsilon>0$$\n\nI wonder if there are general results on the Mollifier $\\varphi$, such that $\\tilde{f}$ also has a unique maximum (not necessarily at $0$).",
+  "lean": "theorem main : ∀ (φ : ℝ → ℝ), ContDiff ℝ ⊤ φ → (∀ y, 0 ≤ φ y) →\n    (∀ y, y ∉ Icc (-1 : ℝ) 1 → φ y = 0) →\n    (∫ y in (-1 : ℝ)..1, φ y) = 1 →\n    ∃ f : ℝ → ℝ, Continuous f ∧ (∀ x, 0 ≤ f x) ∧\n      (∀ x ≠ 0, f x < f 0) ∧\n      ∃ u v : ℝ, u ≠ v ∧ (∀ x, mollify φ f x ≤ mollify φ f u) ∧\n        (∀ x, mollify φ f x ≤ mollify φ f v)",
+  "solution": {
+    "problem_id": "mo-186083",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206587",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:04:44.318792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:20:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-200550",
+  "title": "Find matrices which generate a given set of vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200550",
+  "module": "OMAStatements.S_mo_200550",
+  "file": "statements/mo-200550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've got a finite set of vectors in $Z^3$, which I know to be of the form $A^{i_1}B^{i_2}A^{i_3}B^{i_4}\\dots v$ for some unknown vector $v\\in Z^3$ and two unknown matrices $A$ and $B$ with integer entries, and where $i_j$ are small non-negative integers. How do I compute $v$ and $A$ and $B$?",
+  "lean": "theorem main :\n    ∀ data : Finset Vec,\n      (∃ c : Candidate, ∀ x ∈ data, ∃ w : List Bool, recover c w = x) →\n      (∀ b c, c ∈ search data b → ∀ x ∈ data, ∃ w : List Bool, recover c w = x) ∧\n      ∃ b, (search data b).Nonempty",
+  "solution": {
+    "problem_id": "mo-200550",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206615",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:04:42.372487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:21:02Z"
+}
