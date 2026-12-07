@@ -1,0 +1,37 @@
+{
+  "id": "mo-22805",
+  "title": "Finite subgroups of the symplectic group that don't act on simple principally polarized abelian varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/22805",
+  "module": "OMAStatements.S_mo_22805",
+  "file": "statements/mo-22805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-22805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm sorry if this question is awkwardly phrased -- I'm very much an amateur at algebraic geometry, but this question came up in my research.\n\nHere goes. Let $\\mathbb{H}^g$ be the genus $g$ Siegel upper half plane. Thus the symplectic group $Sp_{2g}(\\mathbb{Z})$ acts on $\\mathbb{H}^g$ with quotient the moduli space of principally polarized abelian varieties (PPAV's). Let $\\Gamma < Sp_{2g}(\\mathbb{Z})$ be a finite subgroup. Define $X(\\Gamma) \\subset \\mathbb{H}^g$ to be the set of all $p$ such that $\\gamma(p)=p$ for all $\\gamma \\in \\Gamma$. The set $X(\\Gamma)$ is then an analytic subvariety and $\\Gamma$ acts as a group of automorphisms of the PPAV's corresponding to the points of $X(\\Gamma)$.\n\nRecall that a PPAV is simple if it doesn't split as a nontrivial direct sum of PPAV's. I'm interested in finite subgroups $\\Gamma < Sp_{2g}(\\mathbb{Z})$ such that none of the PPAV's corresponding to points of $X(\\Gamma)$ are simple. A dream would be to have a classification of such subgroups, but even interesting examples would be very helpful.",
+  "lean": "theorem main : S.transpose * form * S = form ∧ S * S = 1 ∧ S ≠ 1 ∧ ∀ Z : M, siegel Z → (act Z = Z ↔ ∃ a b : ℂ, 0 < a.im ∧ 0 < b.im ∧ Z = diagonal ![a,b])",
+  "solution": {
+    "problem_id": "mo-22805",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-22805.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:20.332718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:42Z"
+}

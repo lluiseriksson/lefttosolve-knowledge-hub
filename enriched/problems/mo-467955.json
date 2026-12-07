@@ -1,0 +1,37 @@
+{
+  "id": "mo-467955",
+  "title": "Covering base sets $X$ with a subset family satisfying a \"partial covering property\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467955",
+  "module": "OMAStatements.S_mo_467955",
+  "file": "statements/mo-467955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an $n$ element base set. Suppose I have a subset family $\\mathscr{F} \\subset 2^X$ satisfying the following property:\n\n(*) For any subset $Y \\subset X$, we can find an element $F \\in \\mathscr{F}$ such that $|F \\cap Y| \\geq 0.01 |Y|$. In other words, $F$ \"partially covers\" $Y$.\n\nI want to find a family of sets $F_1, \\cdots, F_t$ in $\\mathscr{F}$ such that $F_1 \\cup \\cdots \\cup F_t = X$ (they cover $X$), with $t$ as small as possible. How small can $t$ be in general in terms of $|X| = n$?\n\nIt is not hard to show that $t = O(\\log n)$ by a greedy algorithm: each iteration, if $Y$ is the set of uncovered elements, we can use (*) to choose one $F \\in \\mathscr{F}$ and shrink $Y$ by a constant factor.\n\nOn the other hand, I have an example showing that $t = \\Omega(\\log n / \\log\\log n)$. The example is to set $X = \\{1,2,\\cdots, 100 k!\\}$, and $\\mathscr{F}$ consists of sum-free subsets of $X$. Then (*) is satisfies with $0.01$ replaced with $1/3$ due to a classical probabilistic argument. On the other hand, Schur's theorem shows that $X$ cannot be written as the union of $k$ sum-free subsets. So $t \\geq k = \\Omega(\\log n / \\log\\log n)$.\n\nI also know a probabilistic construction …",
+  "lean": "theorem main :\n    ∃ C : ℕ, ∀ (X : Type) [Fintype X] [DecidableEq X] (𝓕 : Finset (Finset X)),\n      (∀ Y : Finset X, ∃ F ∈ 𝓕, Y.card ≤ 100 * (F ∩ Y).card) →\n        ∃ T ⊆ 𝓕, (∀ x : X, ∃ F ∈ T, x ∈ F) ∧\n          T.card ≤ C * (Nat.log 2 (Fintype.card X) + 1)",
+  "solution": {
+    "problem_id": "mo-467955",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207164",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:18:54.245192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:51Z"
+}

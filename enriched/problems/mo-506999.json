@@ -1,0 +1,37 @@
+{
+  "id": "mo-506999",
+  "title": "Is there a Lipschitz and complete functional calculus for tracial von Neumann algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506999",
+  "module": "OMAStatements.S_mo_506999",
+  "file": "statements/mo-506999.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is an attempt at understanding why, precisely, the free entropy dimension approach to solving the free group factor problem fails. My understanding of the problem is that not all elements of, say, $L(\\mathbb{F}_2)$, are \"Lipschitz functions\" applied to the standard free generators. However, I've never seen a formalized version of this assertion, let alone a proof of it. So, here is my understanding of what it actually means, in formal terms. To start with, let me define, in very general terms, what a functional calculus is:\n\nDefinition: Fix a positive integer $n$. Let $\\mathcal{C}$ be a category whose objects are all of the form $(M, x_1, \\cdots, x_n)$, where $M$ is a (complex, associative) algebra and $x_1, \\cdots, x_n \\in M$; and whose morphisms from $(M, x_1, \\cdots, x_n)$ to $(N, y_1, \\cdots, y_n)$ are all of the form $\\phi: M \\to N$, algebra homomorphisms s.t. $\\phi(x_i) = y_i$ for all $1 \\leq i \\leq n$. (Note that $\\text{Obj}(\\mathcal{C})$ needs not contain all such $(M, x_1, \\cdots, x_n)$, nor does the sets of morphisms need to contain all such $\\phi$. To put it another way, $\\mathcal{C}$ is a (not necessarily full) subcategory of the category of $n$-pointed algebras.) …",
+  "lean": "theorem main : ∀ (k : ℕ) (_ : 0 < k) (x : MatrixSequence k) (f : Assignment k),\n    MomentsConverge x → IsAssignment f →\n    ∃ g : Assignment k, IsAssignment g ∧ IsUniformlyLipschitz g ∧\n      Tendsto (fun i => normTwo (f (x i).1 (x i).2 - g (x i).1 (x i).2)) atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-506999",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212017",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:18:54.083428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:51Z"
+}

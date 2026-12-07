@@ -1,0 +1,37 @@
+{
+  "id": "mo-373782",
+  "title": "Non-commutative duality II: The two algebras of a groupoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373782",
+  "module": "OMAStatements.S_mo_373782",
+  "file": "statements/mo-373782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is in a sense the continuation of my previous one, Non-commutative duality I: Which C*-algebras are (isomorphic to a) convolution algebra?. Reading the great answers and the equally good comments, I have recognized several key points.\n\nHere I would like to focus on the first of them, namely the Cartan subalgebra.\n\nWhat is it? At some basic level, it is almost a trivial idea:\n\na groupoid is made of two ingredients, the underlying space, and the \"path space\".\n\nIf we start from a locally compact groupoid and we assume a minimum of regularity, the space is also a compact one, and carries its own commutative algebra, namely the functions on points. Now, the obvious observation is that this algebra is (or better can be modeled as) a distinguished commutative subalgebra of the convolution algebra .\n\nIf one thinks of the pair of C* algebras, the enlightening counterexample provided by Simon Henry breaks down: $\\mathbb{BZ}$ and $\\mathbb{U}$ are not anymore the same (in the first case the \"space\" subalgebra is simply $\\mathbb{C}$ (one point) , whereas in the other case it is the entire convolution algebra).\n\nThe above consideration seems to suggest that to establish the golden …",
+  "lean": "theorem main : (¬ Nonempty (C ≃+ V)) ∧ ∃ e : (C → ℂ) ≃ₗ[ℂ] (V → ℂ),\n  (∀ f g, e (conv f g) = conv (e f) (e g)) ∧ (∀ f, e (adj f) = adj (e f)) ∧ (∀ z, e (diag z) = diag z)",
+  "solution": {
+    "problem_id": "mo-373782",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-373782.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:49.776813+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:39Z"
+}

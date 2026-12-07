@@ -1,0 +1,36 @@
+{
+  "id": "mo-255996",
+  "title": "Localization of a symmetric monoidal category is monoidal when the morphisms being inverted are closed under tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/255996",
+  "module": "OMAStatements.S_mo_255996",
+  "file": "statements/mo-255996.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the answer to question Localization of symmetric monoidal category, it was mentioned that '' Assuming that the tensor product of two morphisms in $S$ is again in $S$, the localised category should inherit a symmetric monoidal structure, just by the universal property.''\n\nSo I want to know by which universal property we can show that $\\mathcal{M}[S^{-1}]$ inherit a symmetric monoidal structure?\n\nSince I cannot comment on the original answer, I posted this as a new (stupid) question.",
+  "lean": "theorem main :\n    (∀ {C D : Type} [Category C] [Category D] [MonoidalCategory C] [SymmetricCategory C]\n      (W : MorphismProperty C) [W.IsMultiplicative]\n      (_ : ∀ {X₁ X₂ Y₁ Y₂ : C} (f : X₁ ⟶ X₂) (g : Y₁ ⟶ Y₂),\n        W f → W g → W (f ⊗ₘ g))\n      (L : C ⥤ D) [L.IsLocalization W],\n      (L.prod L).IsLocalization (W.prod W) ∧\n        (∃ M : MonoidalCategory D,\n          letI : MonoidalCategory D := M\n          ∃ _ : L.Monoidal, ∃ _ : SymmetricCategory D, Nonempty L.Braided)) ∧\n    (∃ (C : Type) (cat : Category.{0} C),\n      letI : Category.{0} C := cat\n      ∃ (M : MonoidalCategory C),\n        letI : MonoidalCategory C := M\n        ∃ (_ : SymmetricCategory C) (W : MorphismProperty C),\n          (∀ {X₁ X₂ Y₁ Y₂ : C} (f : X₁ ⟶ X₂) (g : Y₁ ⟶ Y₂),\n            W f → W g → W (f ⊗ₘ g)) ∧\n          ∃ (A B Z : C) (f : A ⟶ B), W f ∧ ¬ IsIso (W.Q.map (f ▷ Z)))",
+  "solution": {
+    "problem_id": "mo-255996",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209107",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T04:51:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:28Z"
+}

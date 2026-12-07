@@ -1,0 +1,37 @@
+{
+  "id": "mo-374296",
+  "title": "Condition on kernel convolution operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374296",
+  "module": "OMAStatements.S_mo_374296",
+  "file": "statements/mo-374296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying O'Neil's convolution inequality. Let $\\Phi_1$ and $\\Phi_2$ be $N$-functions, with\n$$\n\\Phi_i(2t)\\approx \\Phi_i(t), \\quad i=1,2\n$$ with $t\\gg 1$ and let $k \\in M_+(\\mathbf R^n)$ is the kernel of a convolution operator.\n\nFurthermore let $\\rho$ be an r.i. norm on $M_+(\\mathbf R^n)$ given in terms of the r.i norm $\\bar \\rho$ on $M_+(\\mathbf R_+)$ by\n$$\n\\rho(f)=\\bar \\rho(f^*), \\quad f \\in M_+(\\mathbf R_+)\n$$\nDenote Orlicz gauge norms, $\\rho_{\\Phi}$, for which\n$$\n(\\bar \\rho_{\\Phi})_d\\approx \\bar \\rho_{\\Phi}\\left(\\int_0^t h/t\\right).\n$$\nIt is stated that\n$$\n\\rho_{\\Phi_1}(k+f)\\leq C \\rho_{\\Phi_2}(f)\n$$\nif\n$$\n\\begin{align}\n\\bar \\rho_{\\Phi_1}\\left(\\frac 1t \\int_0^t k^*(s)\\int_0^sf^*\\right) &\\leq C \\bar \\rho_{\\Phi_2}(f^*)\\label{1}\\tag{i}\\\\\n\\bar \\rho_{\\Phi_1}\\left (\\frac 1t\\int_0^t f^*(s)\\int_0^sk^*\\right) &\\leq C \\bar \\rho_{\\Phi_2}(f^*)\\label{2}\\tag{ii}\\\\\n\\quad \\bar \\rho_{\\Phi_1}\\left(\\int_t^{\\infty}k^*f^*\\right)& \\leq C \\bar \\rho_{\\Phi_2}(f^*)\\label{3}\\tag{iii}.\n\\end{align}\n$$\n\nI cannot understand under which conditions on the kernel those inequalities \\eqref{1},\\eqref{2} and \\eqref{3} would hold.",
+  "lean": "theorem main : IntegrableCriterion ∧ EnvelopeCriterion",
+  "solution": {
+    "problem_id": "mo-374296",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214186",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:43:42.817477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:33Z"
+}

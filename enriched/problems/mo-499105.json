@@ -1,0 +1,36 @@
+{
+  "id": "mo-499105",
+  "title": "Comparing $i$ th minima of a lattice and discrete subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499105",
+  "module": "OMAStatements.S_mo_499105",
+  "file": "statements/mo-499105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a continuation of the previous question Comparison between first minimum of a lattice and a discrete subgroup in function field. Let $\\mathbb{F}_q(T)$ denote the function field over $\\mathbb{F}_q$, where $q$ is a prime power. The norm in this field is defined by\n\n$\n\\left| \\frac{f}{g} \\right| = q^{\\deg(f) - \\deg(g)},\n$\nfor $f, g \\in \\mathbb{F}_q[T^{-1}]$. Consider the field of Laurent series over $\\mathbb{F}_q$, denoted by $\\mathbb{F}_q((T^{-1}))$. It is well known that the set\n$\ng \\mathbb{F}_q[T]^d\n$\nforms a lattice in the vector space $\\mathbb{F}_q((T^{-1}))^d$, where $g \\in SL(d, \\mathbb{F}_q((T^{-1})))$.\n\nNow, let us extend the field $\\mathbb{F}_q((T^{-1}))$ by adjoining $T^{\\frac{1}{2}}$, and denote this extension by $K$. In this setting, the ring extension $\\mathbb{F}_q[T^{\\frac{1}{2}}]$ forms a lattice in $K$, whereas $\\mathbb{F}_q[T]$ does not. Given $\\frac{f_1}{g_1}, \\frac{f_2}{g_2} \\in \\mathbb{F}_q(T)^2$, we have $(f_1, f_2, g) \\in \\mathbb{F}_q[T]^3$.\n\nConsider the flow\n$\ng_t = \\operatorname{diag}\\left(T^{\\frac{1}{2}}, T^{\\frac{1}{2}}, T^{-1}\\right)\n$\nacting on $K^3$, and denote by $g_t \\mathbb{F}_q[T^{\\frac{1}{2}}]^3$ and $g_t \\mathbb{F}_q[T]^3$ the corresponding …",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] (i : ℕ), 1 ≤ i → i ≤ 3 → minimum F 1 i = minimum F 2 i",
+  "solution": {
+    "problem_id": "mo-499105",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-499105.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:12.898145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:37Z"
+}

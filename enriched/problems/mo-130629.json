@@ -1,0 +1,36 @@
+{
+  "id": "mo-130629",
+  "title": "Convergence at the radius of convergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/130629",
+  "module": "OMAStatements.S_mo_130629",
+  "file": "statements/mo-130629.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130629.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have (roughly speaking) a multivalued meromorphic function $f(z)$ on all of $\\mathbb{C}$ that is single-valued and holomorphic on the open unit disc and has some branch points of finite order (but no poles) on the unit circle. Does the Taylor series always converge uniformly to $f(z)$ on the closed unit disc? This seems very likely but I do not think I have ever seen a proof.\n\nI know an argument that works for the simplest possible case, namely the function $f(z)=\\sqrt{1-z}$.",
+  "lean": "theorem main :\n    ∀ f : ℂ → ℂ, DifferentiableOn ℂ f (Metric.ball 0 1) →\n      (∀ u : ℂ, ‖u‖ = 1 → ∃ (n : ℕ) (ρ : ℝ) (H : ℂ → ℂ), 0 < n ∧ 0 < ρ ∧\n        DifferentiableOn ℂ H (Metric.ball 0 ρ) ∧\n        ∀ z ∈ Metric.ball (0 : ℂ) 1, ‖z - u‖ < ρ ^ n →\n          f z = H ((1 - starRingEnd ℂ u * z) ^ ((1 : ℂ) / n))) →\n      ∃ F : ℂ → ℂ, ContinuousOn F (Metric.closedBall 0 1) ∧ Set.EqOn F f (Metric.ball 0 1) ∧\n        Summable (fun m : ℕ => ‖(m.factorial : ℂ)⁻¹ * iteratedDeriv m f 0‖) ∧\n        TendstoUniformlyOn\n          (fun N z => ∑ m ∈ Finset.range N, (m.factorial : ℂ)⁻¹ * iteratedDeriv m f 0 * z ^ m)\n          F Filter.atTop (Metric.closedBall 0 1)",
+  "solution": {
+    "problem_id": "mo-130629",
+    "handle": "zaileron",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195260",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T04:51:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:00:13Z"
+}

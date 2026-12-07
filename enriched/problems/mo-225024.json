@@ -1,0 +1,36 @@
+{
+  "id": "mo-225024",
+  "title": "Characterizing regular Galois extensions by the set of their specializations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/225024",
+  "module": "OMAStatements.S_mo_225024",
+  "file": "statements/mo-225024.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ and $F$ be two regular Galois extensions of $\\mathbb{Q}(t)$ with group $G$, and let $E_{t_0}$ resp. $F_{t_0}$ be the residue fields corresponding to specializing $t\\mapsto t_0\\in \\mathbb{Q}$. If $\\{E_{t_0}\\mid t_0\\in \\mathbb{Q}\\}=\\{F_{t_0}\\mid t_0\\in \\mathbb{Q}\\}$, can we conclude that $E$ and $F$ are the same up to some automorphism of $\\mathbb{Q}(t)$ (extended to $E$)?\n(One certainly has to allow automorphisms here, as e.g.\\ $\\mathbb{Q}(\\sqrt{t})$ and $\\mathbb{Q}(\\sqrt{t-1})$ of course yield the same set of specializations.)\n\nIn other words, does the set of specializations already fix the regular extension $E$ up to $PGL_2$-equivalence? If so, how far can the condition\n$\\{E_{t_0}\\mid t_0\\in \\mathbb{Q}\\}=\\{F_{t_0}\\mid t_0\\in \\mathbb{Q}\\}$ be relaxed? (I'm thinking something like \"equality up to finitely many exceptions\", or \"up to a thin set\")",
+  "lean": "theorem main : ∀ a b : ℚ, a ≠ 0 → b ≠ 0 → specs a = specs b →\n ∃ p q r s : ℚ, p*s-q*r ≠ 0 ∧ ∀ x z : ℝ,\n branch b x z = 0 ↔ branch a (p*x+q*z) (r*x+s*z) = 0",
+  "solution": {
+    "problem_id": "mo-225024",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-225024.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:18.918956+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:44Z"
+}

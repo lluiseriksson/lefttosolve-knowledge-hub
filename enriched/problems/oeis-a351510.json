@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a351510",
+  "title": "A351510: G.f. A(x) = lim_{n->infinity} (1 - P(n,x))/(-2*x)^n, where P(1,x) = 1/sqrt(1 - 4*x), and P(n+1,x) = 1/sqrt(1 - 4*x + 4*x*P(n,x)) f",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A351510",
+  "module": "OMAStatements.S_oeis_a351510",
+  "file": "statements/oeis-a351510.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a351510.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) ~ 4^n/n.",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (a n : ℝ) / ((4 : ℝ) ^ n / (n : ℝ)))\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "oeis-a351510",
+    "handle": "Jerry1-cell",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164112",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T04:51:31.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a351510.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ t : ℂ, 0 < ‖t‖ → ‖t‖ < 1/8 →\n    let p : ℕ → ℂ := Nat.rec 0 (fun _ v => (1+t*(v-1))^(-(1:ℂ)/2))\n    ∃ S : ℂ, HasSum (fun n : ℕ => ((a n:ℚ):ℂ)/(4:ℂ)^n*t^n) S ∧\n      Tendsto (fun k : ℕ => (1-p k)/(-t/2)^k) atTop (𝓝 S)"
+    },
+    {
+      "id": "oeis-a351510.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ b : ℕ → ℂ, (∀ t : ℂ, 0 < ‖t‖ → ‖t‖ < 1/8 →\n    let p : ℕ → ℂ := Nat.rec 0 (fun _ v => (1+t*(v-1))^(-(1:ℂ)/2))\n    ∃ S : ℂ, HasSum (fun n : ℕ => b n*t^n) S ∧\n      Tendsto (fun k : ℕ => (1-p k)/(-t/2)^k) atTop (𝓝 S)) →\n  ∃ g : ℝ → ℂ, Integ"
+    }
+  ],
+  "enriched_utc": "2026-12-07T05:00:11Z"
+}

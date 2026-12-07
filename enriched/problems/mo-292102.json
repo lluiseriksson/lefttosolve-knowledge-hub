@@ -1,0 +1,37 @@
+{
+  "id": "mo-292102",
+  "title": "Ramsey's theorem for the first uncountable ordinal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/292102",
+  "module": "OMAStatements.S_mo_292102",
+  "file": "statements/mo-292102.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sierpiński proved that a version of Ramsey's theorem for colourings of pairs of countable ordinals fails miserably by comparing the ordering of $\\omega_1$ with the linear ordering of (a subset of) the real line. This counterexample is thus reliant on some form of AC, hence quite non-constructive. \n\n Are there any positive results concerning Ramsey's theorem for $\\omega_1$ that would assume some regularity conditions on the colouring? (For example, such as being Borel with respect to the order topology.)",
+  "lean": "theorem main : ∀ c : I × I → Bool, Continuous c → ∃ a : I, ∃ b : Bool,\n    ∀ x y : I, a ≤ x → x < y → c (x,y) = b",
+  "solution": {
+    "problem_id": "mo-292102",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-292102.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:40.224061+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:41Z"
+}

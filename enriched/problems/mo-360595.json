@@ -1,0 +1,37 @@
+{
+  "id": "mo-360595",
+  "title": "Which metric spaces embed isometrically in $\\ell_p$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360595",
+  "module": "OMAStatements.S_mo_360595",
+  "file": "statements/mo-360595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that each metric space $X$ embeds isometrically in the Banach space\n$\\ell_\\infty(X)$ of bounded (not necessarily continuous) functions $X \\to \\mathbb R$. Since $\\ell_\\infty(X)$ does not care about the topology on $X$ it can be viewed as a \"sequence space\" of all functions $\\alpha \\to \\mathbb R$ for the cardinal number $\\alpha= |X|$.\n\nI am curious about which metric spaces we can embed in $\\ell_p(\\alpha)$ for some cardinal $\\alpha$. Here we define\n\n$$\\ell_p(\\alpha) = \\Big \\{x: \\alpha \\to \\mathbb R: \\sum_{a \\in \\alpha} |x(a)|^p \\text{ converges}\\Big\\}$$\n\nConvergence is understood as the net of elements $x(A) = \\sum_{a \\in A} |x(a)|^p $ indexed by the finite subsets $A \\subset \\alpha$ under reverse-inclusion.\n\nThe big difference between the $\\ell_p$ and $\\ell_\\infty$ spaces is the former are absolutely convex and the latter are not. One definition of absolute convexity is that for any two points there is a unique geodesic connecting them. Namely the shortest line segment joining the two points. One the other hand for $\\ell_\\infty(2)$ say there are many geodesics connecting $(0,-1)$ to $(0,1)$. For example we have also the line segment from $(0,-1)$ to $(b,0)$ to $(0,1)$ …",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X], UniquelyGeodesic X →\n    ∃ (p : ENNReal) (hp : Fact (1 ≤ p)) (α : Type) (f : X → lp (fun _ : α => ℝ) p),\n      1 < p ∧ p < ⊤ ∧ Isometry f",
+  "solution": {
+    "problem_id": "mo-360595",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214149",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T04:43:39.08039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:00:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-265544",
+  "title": "Bounding Ramsey numbers with quadratic or higher residues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265544",
+  "module": "OMAStatements.S_mo_265544",
+  "file": "statements/mo-265544.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265544.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For parameters $m,k$, we call a graph on $n$ vertices Ramsey if it contains no complete subgraph on $m$ vertices and its complement contains no complete subgraph on $k$ vertices (or vice versa). The existence of a Ramsey graph of size $n$ implies that the Ramsey number $R(m,k)>n$.\n\nIt is common to use quadratic, cubic, or higher-order residues to construct candidate Ramsey graphs; the vertices of the graph are numbered $0,\\ldots,n-1$, and an edge $(i,j)$ exists if $min\\{(i-j)\\ (mod\\ n), (j-i)\\ (mod\\ n)\\}\\equiv x^c$ for some $x\\in\\mathbb{Z}_n$. There is a lot of literature on using this technique to bound Ramsey numbers, including the original Greenwood and Gleason and many more recent papers (one example).\n\nDo we know if there is a tangible relationship here? Or is it just the \"law of small numbers,\" a coincidence that the class of residue graphs happens to contain some Ramsey graphs for small $n$?",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → (IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3)",
+  "solution": {
+    "problem_id": "mo-265544",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209848",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:26.263723+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:56Z"
+}

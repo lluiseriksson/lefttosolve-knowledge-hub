@@ -1,0 +1,71 @@
+{
+  "id": "oeis-a123689",
+  "title": "A123689: Number of points in a square lattice covered by a circle of diameter n if the center of the circle is chosen such that the circle ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A123689",
+  "module": "OMAStatements.S_oeis_a123689",
+  "file": "statements/oeis-a123689.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a123689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using brute force computation and a step size of 1/1000 (though 1/200 suffices), the [conjectured] terms a(21) to a(40) would be: 332, 374, 408, 438, 484, 522, 560, 608, 648, 698, 740, 794, 846, 894, 952, 1006, 1060, 1124, 1184, 1248.",
+  "lean": "theorem main :\n    (List.range 20).map (fun i => a (21 + i)) =\n      [332, 374, 408, 438, 484, 522, 560, 608, 648, 698,\n       740, 794, 846, 894, 952, 1006, 1060, 1124, 1184, 1248]",
+  "solution": {
+    "problem_id": "oeis-a123689",
+    "handle": "ddanila",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207693#closed",
+    "points": 3,
+    "contributors": [
+      "ddanila"
+    ],
+    "created_at": "2026-12-07T04:48:09.921382+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a123689.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "a 21 = 332 ∧ a 22 = 374 ∧ a 23 = 408 ∧ a 24 = 438 ∧ a 25 = 484"
+    },
+    {
+      "id": "oeis-a123689.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "a 26 = 522 ∧ a 27 = 560 ∧ a 28 = 608 ∧ a 29 = 648 ∧ a 30 = 698"
+    },
+    {
+      "id": "oeis-a123689.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "a 31 = 740 ∧ a 32 = 794 ∧ a 33 = 846 ∧ a 34 = 894 ∧ a 35 = 952"
+    },
+    {
+      "id": "oeis-a123689.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "a 36 = 1006 ∧ a 37 = 1060 ∧ a 38 = 1124 ∧ a 39 = 1184 ∧ a 40 = 1248"
+    }
+  ],
+  "enriched_utc": "2026-12-07T05:00:00Z"
+}

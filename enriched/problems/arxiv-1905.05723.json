@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.05723",
+  "title": "Positivity determines the quantum cohomology of Grassmannians",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.05723",
+  "module": "OMAStatements.S_arxiv_1905_05723",
+  "file": "statements/arxiv-1905.05723.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.05723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the same is true for any flag variety X = G/P of simply laced Lie type. For the variety GL(n)/B of complete flags, this conjecture is equivalent to Fomin, Gelfand, and Postnikov's conjecture that the quantum Schubert polynomials of type A are uniquely determined by positivity properties.\n\nWe prove that if X is a Grassmannian of type A, then the Schubert basis of the (small) quantum cohomology ring QH(X) is the only homogeneous deformation of the Schubert basis of the ordinary cohomology ring of X that multiplies with non-negative structure constants. This implies that the (three point, genus zero) Gromov-Witten invariants of X are uniquely determined by Witten's presentation of QH(X) and the fact that they are non-negative. We conjecture that the same is true for any flag variety X = G/P of simply laced Lie type. For the variety GL(n)/B of complete flags, this conjecture is equivalent to Fomin, Gelfand, and Postnikov's conjecture that the quantum Schubert polynomials of type A are uniquely determined by positivity properties. Our proof for Grassmannians answers a question of Fulton.",
+  "lean": "theorem main : ∀ m k : ℕ,\n    (∀ lam : ℕ → ℕ, IsPartitionIn m k lam →\n      ((∑ p ∈ Finset.range (m + k), size m ((seidelShift m k)^[p] lam) : ℕ) : ℚ) =\n        1 / 2 * k * m * (m + k)) ∧\n    (∀ lam mu : ℕ → ℕ, IsPartitionIn m k lam → IsPartitionIn m k mu →\n      size m mu < size m lam →\n      ∃ p : ℕ, size m ((seidelShift m k)^[p] lam) < size m ((seidelShift m k)^[p] mu))",
+  "solution": {
+    "problem_id": "arxiv-1905.05723",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209911",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T21:15:25.234481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:58Z"
+}

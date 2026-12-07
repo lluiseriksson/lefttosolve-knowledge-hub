@@ -1,0 +1,37 @@
+{
+  "id": "mo-290565",
+  "title": "Increasing sequences in polynomial progressions modulo p",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290565",
+  "module": "OMAStatements.S_mo_290565",
+  "file": "statements/mo-290565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a random permutation on $n$ elements one expects the largest increasing and decreasing sequences to have size $(2+o(1))\\sqrt{n}$. Is it known if this same property holds in sequences given by polynomial progressions? Say that $p$ is a prime and we consider the map $\\pi$ sending $x$ to $x^2$ modulo $p$. Then what is the largest $k$ such that there exists $0 \\le a_1< \\cdots <a_k$ so that $a_i^2$ are (say, nonstrictly) increasing modulo $p$? What if we instead consider the map $x^{-1}$, or some other polynomial or rational map?\n\nThe collisions should not be an important issue in general as there are only $O(1)$ of them at each point, and we can break ties arbitrarily. But in any case, I am curious if these maps modulo $p$ are \"psuedorandom\" in some sense. My first idea for the polynomial case is to try degree reduction. For $x^2$, this map looks locally linear in that $(x+1)^2-x^2 \\equiv 2x+1$ does not vary by much when $x$ varies over an interval of length $o(p)$.",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ p : ℕ, p.Prime → N ≤ p →\n    |(squareLIS p : ℝ) / Real.sqrt p - 2| < ε",
+  "solution": {
+    "problem_id": "mo-290565",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212033",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:16.100194+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T04:59:37Z"
+}
