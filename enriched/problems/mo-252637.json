@@ -1,0 +1,36 @@
+{
+  "id": "mo-252637",
+  "title": "Cheeger--Gromoll's splitting theorem with weaker assumptions on the geodesic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252637",
+  "module": "OMAStatements.S_mo_252637",
+  "file": "statements/mo-252637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cheeger and Gromoll proved the well known splitting theorem:\n\n If $(M,g)$ is a complete manifold with $Ric\\geq 0$ that contains a line, then $M$ splits isometrically as $M' \\times \\mathbb{R}$. \n\nHere, line means that for any $R>0$, $\\gamma|_{[-R,R]}$ has minimal length when compared to any geodesic with endpoints $\\gamma(-R)$ and $\\gamma(R)$. \n\nWhat happens if we only assume that $\\gamma$ is homotopically length minimizing? \n\nIn other words, assume that for any $R>0$, $\\gamma|_{[-R,R]}$ has minimal length when compared to any geodesic with endpoints $\\gamma(-R)$ and $\\gamma(R)$ that is homotopic to $\\gamma|_{[-R,R]}$ relative to the endpoints? \n\nIs the splitting theorem still true under this weaker hypothesis? What if one replaces homotopy by homology? Isotopy? Essentially, I am asking for any counterexample or result where \"line\" is replaced by something more restrictive in the statement.",
+  "lean": "theorem main :\n    CompleteSpace Torus ∧\n    (∀ q : Torus, ∃ x : Plane, Nonempty (Metric.ball x (1 / 4) ≃ᵢ Metric.ball q (1 / 4))) ∧\n    Function.Injective line ∧\n    (∀ s t : ℝ, |s - t| * ‖direction‖ ≤ 1 / 2 →\n      dist (line s) (line t) = |s - t| * ‖direction‖) ∧\n    (∀ R > 0, Topology.IsEmbedding (segment R)) ∧\n    (∀ R > 0, ∀ c : C(unitInterval, Torus),\n      (segment R).HomotopicRel c ({0, 1} : Set unitInterval) →\n      eVariationOn (segment R) univ ≤ eVariationOn c univ) ∧\n    ¬ ∃ (X : Type) (_ : MetricSpace X), Nonempty (Torus ≃ᵢ WithLp 2 (X × ℝ))",
+  "solution": {
+    "problem_id": "mo-252637",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214423",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:46Z"
+}

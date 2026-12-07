@@ -1,0 +1,37 @@
+{
+  "id": "mo-126644",
+  "title": "Find a lower bound for a pre-invariant $Fol(L(F_m), X_m)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/126644",
+  "module": "OMAStatements.S_mo_126644",
+  "file": "statements/mo-126644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper of Bannon and Ravichandran, A Folner invariant for type $\\rm{II}_1$ factors, they defined an invariant $Fol(M)$ for a separable type $\\rm{II}_1$ factor $M$, especially for the free group factor $M=L(F_m)$, where $F_m$ is the non-abelian free group on $m$ generators $\\{a_1, \\cdots, a_m\\}$, by measuring how badly $M$ fails to satisfy Connes' Folner-type condition. \n\nLet us focus on the pre-invariant $Fol(L(F_m), X_m)$, where $X_m=\\{U_{a_1},\\cdots, U_{a_m}\\}$.\n\nHere $U_{a_l}: l^2(F_m)\\to l^2(F_m)$ are the unitary operators defined by $U_{a_l}(\\sum_{g\\in F_m}x_g\\delta_g)=\\sum_{g\\in F_m}(x_g\\delta_{a_lg})$, for any $\\sum_{g\\in F_m}x_g\\delta_g\\in l^2(F_m)$. \n\nNote that $\\delta_g\\in l^2(F_n)$ denotes the characteristic function on the word $g$.\n\nIn their paper, they defined \n\n$$Fol(L(F_m), X_m)=inf \\lbrace \\epsilon>0: Q(X_m,\\epsilon) \\rbrace$$\n\nHere, we write $Q(X_m, \\epsilon)$ to denote the following property holds:\n\nThere exists a nonzero finite-rank, say rank $k$, projection $e\\in B(l^2(F_m))$ such that $\\forall l\\in\\{1, 2, \\cdots, m\\}$,\n\n$$\\sum_{i,j=1}^k|T^l_{i,j}|^2\\geq k(1-\\frac{\\epsilon^2}{2})$$ and $$|\\sum_{i=1}^kT^l_{i,i}|\\leq k\\epsilon$$\n\nwhere, …",
+  "lean": "theorem main :\n    (∀ m : ℕ, 2 ≤ m →\n      0 < Real.sqrt (2 * (1 - Real.sqrt (2 * (m : ℝ) - 1) / (m : ℝ))) ∧\n      Real.sqrt (2 * (1 - Real.sqrt (2 * (m : ℝ) - 1) / (m : ℝ))) ≤ folInvariant m) ∧\n    folInvariant 2 < folInvariant 162",
+  "solution": {
+    "problem_id": "mo-126644",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214425",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.631457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:47Z"
+}

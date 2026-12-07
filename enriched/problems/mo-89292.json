@@ -1,0 +1,36 @@
+{
+  "id": "mo-89292",
+  "title": "Asymptotics of quasilinear elliptic equations with Dirac right hand side",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/89292",
+  "module": "OMAStatements.S_mo_89292",
+  "file": "statements/mo-89292.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89292.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On a small open neighborhood $U$ of $0 \\in \\mathbb{R}^n$, consider the quasilinear (possibly monotone) elliptic, scalar PDE in divergence form \n$$\\nabla \\cdot(a(x,u,\\nabla u)\\nabla u) = \\alpha \\delta_0\\ .$$\nHere $\\delta_0$ is the Dirac distribution in $0$, $\\alpha \\in \\mathbb{R}\\setminus \\{ 0 \\}$, and $a\\in C_b^\\infty$, $0 < c \\leq a\\leq C < \\infty$, so that the homogeneous Dirichlet problem is uniformly elliptic (and possibly monotone). \n\nI'm interested in the asymptotic behavior of generalized solutions $u$ at $0$ in dimension $n>1$ (in any sense). For example, if a=1, it is easy to see that $u-\\alpha E$ is smooth at 0, if $E$ is a fundamental solution of the Laplacian.\n\nQuestions: \n\n• Let $u \\in W^{s,q}(U)$ be a generalized solution of the nonlinear problem. Does $u$ admit an asymptotic expansion near $0$? \n\n• More modestly, under which conditions is there a $c \\in \\mathbb{R}$ such that $u-c E$ is more regular than $u$?",
+  "lean": "theorem main :\n    ∃ (a : ℝ → ℝ) (u : ℝ × ℝ → ℝ) (g : ℝ × ℝ → ℝ × ℝ),\n      ContDiff ℝ ∞ a ∧\n      (∀ k : ℕ, ∃ C : ℝ, ∀ t : ℝ, |iteratedDeriv k a t| ≤ C) ∧\n      (∀ t : ℝ, 1 ≤ a t ∧ a t ≤ 5) ∧\n      IntegrableOn u disk ∧ IntegrableOn g disk ∧\n      (∀ (φ : ℝ × ℝ → ℝ), ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ disk →\n        ∀ b : Bool,\n          (∫ x in disk, u x * fderiv ℝ φ x (axis b) + component b (g x) * φ x) = 0) ∧\n      (∀ (φ : ℝ × ℝ → ℝ), ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ disk →\n        (∫ x in disk, -a (u x) * fderiv ℝ φ x (g x)) = (-2 * Real.pi) * φ (0, 0)) ∧\n      (∀ (c M ε : ℝ), 0 < ε → ∃ x : ℝ × ℝ,\n        0 < radius x ∧ radius x < min ε 1 ∧\n        logProfile (radius x) / 8 ≤ |u x - c * logProfile (radius x)| ∧\n        M < |u x - c * logProfile (radius x)|)",
+  "solution": {
+    "problem_id": "mo-89292",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214343",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.559133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:19Z"
+}

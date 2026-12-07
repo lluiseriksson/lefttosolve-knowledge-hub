@@ -1,0 +1,36 @@
+{
+  "id": "mo-429599",
+  "title": "Abelianisation of Groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429599",
+  "module": "OMAStatements.S_mo_429599",
+  "file": "statements/mo-429599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering what a good source for the properties (or even the existence) of the abelianisation of a (2-) groupoid would be? A naive construction would certainly be to abelianise the automorphisms (this is also mentioned here) but maybe that isn't the best construction?\n\nAs for basic properties I'm curious about: is this an exact (or rather $2$-exact) functor and adjoint to the inclusion-functor of groupoids into abelian groupoids (by which I should probably mean abelian objects in the category of categories?)",
+  "lean": "theorem main :\n    (∀ x : G, ∃ f : x ⟶ x, f ≠ 𝟙 x) ∧\n    (∀ (T : Grpd.{0, 0}) (f : T ⥤ G × G),\n      (functorProdFunctorEquiv T G G).inverse.obj f = (f ⋙ leftLeg, f ⋙ rightLeg)) ∧\n    ∀ (A B : CommGrp Cat.{0, 0}) (p q : A ⟶ B)\n      (unitProduct : G × G ⥤ A.X) (unit : G ⥤ B.X),\n      (∀ (D : CommGrp Cat.{0, 0}) (f : G × G ⥤ D.X),\n        ∃ u : A ⟶ D, Nonempty (unitProduct ⋙ (U.map u).toFunctor ≅ f)) →\n      Nonempty (unitProduct ⋙ (U.map p).toFunctor ≅ leftLeg ⋙ unit) →\n      Nonempty (unitProduct ⋙ (U.map q).toFunctor ≅ rightLeg ⋙ unit) →\n      ¬ (comparison p q).Full",
+  "solution": {
+    "problem_id": "mo-429599",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214434",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.95604+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-67477",
+  "title": "How can the topological entropy and $L^2$ mixing rate be related?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/67477",
+  "module": "OMAStatements.S_mo_67477",
+  "file": "statements/mo-67477.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67477.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a product of otherwise identical systems evolving at different rates, the toplogical entropy and a quantity very closely related to (indeed, identifiable with a nondegenerate variant of) the $L^2$ mixing rate behave quite similarly. \n\nSpecifically, the topological entropy of such a flow satisfies \n\n$h(\\prod_m \\phi_{c_m t}) = \\sum_m c_m \\cdot h(\\phi_t)$,\n\nwhere we assume $c_m > 0$. Meanwhile, if $f$ is a function extremizing the Rayleigh quotient $\\mathcal{E}(f)/Var(f)$ associated to a Markov generator $Q$ (here $\\mathcal{E}$ is the Dirichlet form and the implied measure is obtained from $Q$) and we consider the tensor sum $Q^\\otimes := \\sum_m I^{\\otimes(m-1)} \\otimes c_m Q \\otimes I^{\\otimes(N-m)}$, the corresponding quotient \n\n$\\mathcal{E}^\\otimes(f^{\\otimes N})/Var(f^{\\otimes N}) = \\sum_m c_m \\cdot \\mathcal{E}(f)/Var(f)$ \n\nis also an extremum (but not a global one, as that corresponds to ignoring all the factors save the one with the least $c_m$). Ignoring degenerate extrema leads to the variant of the $L^2$ mixing rate alluded to above (and recovers the usual mixing rate for non-product systems).\n\nNow in some sense the above is a glorified scaling argument, and not much …",
+  "lean": "theorem main : separation ∧ completeGraphRelation ∧ fixedClockSeparation ∧ sampledProductRelation",
+  "solution": {
+    "problem_id": "mo-67477",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214442",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:02Z"
+}

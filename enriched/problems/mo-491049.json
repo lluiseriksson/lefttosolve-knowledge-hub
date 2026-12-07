@@ -1,0 +1,36 @@
+{
+  "id": "mo-491049",
+  "title": "Maximising the probability a Brownian bridge lies under the curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491049",
+  "module": "OMAStatements.S_mo_491049",
+  "file": "statements/mo-491049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a constant $A$, among integrable functions $f: [0,1] \\to \\mathbb{R}^{+}$ such that $\\int_0^1f(x)\\mathrm{d}x= A$ and $f(0)=f(1)=0$, which function(s) maximise the probability $$\\mathbb{P}(X_t \\leq f(t) \\ \\ \\forall t\\in[0,1]),$$\n\nwhere $X_t$ is a Brownian bridge (i.e. $X_0=0=X_1$, and $X_t=Z_t - t Z_1$ where $Z_t$ is a Gaussian random walk.)\n\nThis really comes from a discrete problem: Consider an $n$ by $n$ grid of points, and the set of Dyck paths from $(0,0)$ to $(n,n)$ (i.e. paths where steps are either a jump one to the right, or one up). Suppose you are allowed to pick any subset of points of size $A$, which subset should you pick to maximise the number of Dyck paths that lie entirely inside your set?\n\nIt isn't too hard to see that compressions parallel to the main diagonal are always a good idea: Suppose we currently have a set of vertices $S$, and we consider the line $y = x + c$, with $c > 0$. Let $R: [n]^2 \\to [n]^2$ take $(a,b)$ to $(a,b)$ if $b <= a + c$, and $(b-c, a+c)$ otherwise (i.e. reflects points above the line, towa rds the main diagonal). Let $$S' = \\{(a,b) \\in S : R((a,b)) \\in S\\} \\cup \\{R((a,b) : (a,b) \\in S\\},$$ the compression of $S$ towards the main …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (B : ℝ≥0 → Ω → ℝ),\n      IsPreBrownianReal B P → ∀ a b : ℝ,\n      bridgeProbability P B a b ≤ bridgeProbability P B ((a + b) / 2) ((a + b) / 2) ∧\n      (bridgeProbability P B a b = bridgeProbability P B ((a + b) / 2) ((a + b) / 2) ↔\n        a = b)",
+  "solution": {
+    "problem_id": "mo-491049",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214422",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:40.006226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:44Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-306278",
+  "title": "Pullback of Morse form satisfies Palais Smale",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306278",
+  "module": "OMAStatements.S_mo_306278",
+  "file": "statements/mo-306278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\alpha,g)$ be a Morse-Smale pair on a closed smooth manifold $M$, i.e. $\\alpha$ is a Morse form and $g$ a Riemannian metric on $M$ such that stable and unstable manifolds of the gradient vector field $X$ intersect transversally. \n\nLet $\\pi \\colon \\tilde{M} \\to M$ be the associated cover to $\\ker [\\alpha]$. Denote by $\\tilde{f} \\colon \\tilde{M} \\to \\mathbb{R}$ a primitive of the exact pullback $\\pi^* \\alpha$ and set $\\tilde{g}=\\pi^*g$. \n\nIt is clear that $(\\tilde{f},\\tilde{g})$ is a Morse-Smale pair on the cover $\\tilde{M}$ and it is also clear that $\\tilde{M}$ is non-compact whenever the Morse form $\\alpha$ is non-exact. This leads to the natural question:\n\n Does $\\tilde{f} \\colon \\tilde{M} \\to \\mathbb{R}$ satisfy the Palais-Smale condition in the non-exact case?\n\nFor various reasons I'd like this to be true, but I'm not able to find a proof for this (neither by looking in the literature, nor by trying myself).\nIs anyone aware of some place in the literature that answers this (or vaguely related) question?\n\nEDIT 1:\n\nI think that I have a valid argument for the special case of $\\mathrm{Deck}(\\tilde{M})\\cong \\mathbb{Z}$, but the proof is slightly akward as it does not use all …",
+  "lean": "theorem main : ¬ PalaisSmale F gradF",
+  "solution": {
+    "problem_id": "mo-306278",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214457",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:15:19.340223+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:35Z"
+}

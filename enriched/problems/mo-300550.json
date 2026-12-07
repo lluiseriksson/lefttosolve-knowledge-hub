@@ -1,0 +1,37 @@
+{
+  "id": "mo-300550",
+  "title": "Constructing Graph V from De Grey´s Minimum Bound For the Chromatic Number of a Plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300550",
+  "module": "OMAStatements.S_mo_300550",
+  "file": "statements/mo-300550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background information:\n\nIn section 4.2, paragraph 2 of De Grey´s recently published paper (De Grey's Paper pdf), he constructs a graph V, which is used to construct the graphs W, M, and eventually the unit graph with a minimum bound of 5 on the chromatic number. \n\nHowever, I am slightly confused as to how he constructed V. \nHe begins with graph U. \nThis is U: \n\nU is rotationally symmetric at 120 degrees and is comprised of 3 unit-Moser Spindles. He begins constructing graphs made by rotating and translating copies of U on itself. In these graphs, all edges fall into one of the three equivalence classes:\n\nWhen he does not retrieve the desires results, he adds classes based on the relative orientations of spindles that share a lot of vertices (ex is the middle figure in the earlier picture). The maximum possible degree of a vertex goes from 18 to 30. This allows for the creation of graph V (right figure in the earlier picture).\n\nI am not quite sure by what triangle-symmetry guidelines he created the first three classes, nor am I sure how adding new classes based on relative orientation allows for the creation of a graph V. \n\nI had trouble finding other descriptions of V online and …",
+  "lean": "theorem main :\n    (∀ u v, plane (mul u v) = complexProduct (plane u) (plane v)) ∧\n    plane hex = rotationVector (Real.pi / 3) ∧\n    plane tilt = rotationVector tiltAngle ∧\n    plane tiltInv = rotationVector (-tiltAngle) ∧\n    U.length = 15 ∧\n    (∀ t, t ∈ directions (U.map plane) ↔ t ∈ threeClasses.map plane) ∧\n    (threeClasses.map plane).Nodup ∧ threeClasses.length = 18 ∧\n    (∀ p t, t ∈ directions (placedU p) ↔ t ∈ threeClasses.map plane) ∧\n    (∀ copies, copies ≠ [] → ∀ t,\n      t ∈ unionDirections copies ↔ t ∈ threeClasses.map plane) ∧\n    (∀ base p, onLattice base p.1 → ∀ w ∈ placedU p, onLattice base w) ∧\n    (∀ base p q w, onLattice base p.1 → w ∈ placedU p → w ∈ placedU q →\n      onLattice base q.1) ∧\n    (∀ base copies, copies ≠ [] → (∀ p ∈ copies, onLattice base p.1) → ∀ t,\n      t ∈ directions (combinedVertices copies) ↔ t ∈ threeClasses.map plane) ∧\n    (∀ copies, OverlapAssembly copies → ∀ t,\n      t ∈ directions (combinedVertices copies) ↔ t ∈ threeClasses.map plane) ∧\n    (∀ t, t ∈ (turnedSpindle tiltInv).map plane ∧\n        t ∈ (turnedSpindle tilt).map plane ↔ t ∈ sharedRhombus.map plane) ∧\n    (∀ t, t ∈ directions (tightSpindles.map plane) ↔ t ∈ fiveClasses.map plane) ∧\n    (V.map plane).Nodup ∧ V.length = 31 ∧\n    (∀ t, t ∈ directions (V.map plane) ↔ t ∈ fiveClasses.map plane) ∧\n    (∀ t, t ∈ fiveClasses.map plane ↔ ∃ (i : Fin 6) (j : ℤ), -2 ≤ j ∧ j ≤ 2 ∧\n      t = rotationVector ((i.val : ℝ) * (Real.pi / 3) + (j : ℝ) * tiltAngle)) ∧\n    (∀ t ∈ V.map plane, unit (difference t (plane origin)) ↔ t ∈ fiveClasses.map plane)",
+  "solution": {
+    "problem_id": "mo-300550",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214307",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:15.924013+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:11Z"
+}

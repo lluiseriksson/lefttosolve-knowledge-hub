@@ -1,0 +1,37 @@
+{
+  "id": "mo-373418",
+  "title": "How to get the jet extension over the whole of $X$ in Popovici's article?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373418",
+  "module": "OMAStatements.S_mo_373418",
+  "file": "statements/mo-373418.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373418.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I am reading D. Popovici's article $L^2$ extension for jets of holomorphic sections of a Hermitian line bundle, https://arxiv.org/pdf/math/0409170.pdf where some parts possibly confuse me.\n\nI have two questions:\n\n First, I wonder how to get the jet extension over the whole of $X$ in Main Theorem 0.1.4? In page 19, para -1, we have got the extension and the $L^2$ estimate of it on $X_c$. It seems that the classical method of passing to the limit with $c\\rightarrow\\infty$ doesn't work due to the dependence of the estimate on $X_c$. \n\nSecond, in Theorem 0.1.5, why can we get the holomorphic function (jet extension) $F_k$ and the estimate on $\\Omega$? In my opinion, although now $\\Omega\\subset\\mathbb C^n$ is a bounded pseudoconvex open set, we still need to work on a relatively compact set $\\Omega_c$. As I have mentioned above, I don't think the process of $c\\rightarrow\\infty$ will work.\n\nAny help would be appreciated. Thanks a lot!",
+  "lean": "theorem main :\n    ¬ ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, ∃ F : ℂ × ℂ → ℂ, Extends n F ∧\n      euclideanWeightedCost F ≤ ENNReal.ofReal C * jetNormSq n",
+  "solution": {
+    "problem_id": "mo-373418",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214436",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:40.590408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:58Z"
+}

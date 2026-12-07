@@ -1,0 +1,37 @@
+{
+  "id": "mo-486994",
+  "title": "Question about the proof of John's Theorem from Convex Geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486994",
+  "module": "OMAStatements.S_mo_486994",
+  "file": "statements/mo-486994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the proof of John's theorem from The John Ellipsoid Theorem by\nRalph Howard, which asserts that if $K\\subset\\mathbb{R}^n$ is a convex body, then there exists an ellipsoid $\\mathcal{E}$ (which turns out to be of maximal volume) contained in $K$ such that $K\\subset n\\mathcal{E}$. Let me first give an overview of the proof(for $n=2$).\n\nBy affine transformation we can assume that Euclidean $n$-ball $B^n$ is the ellipsoid of maximal volume contained in $K$. Then proof then boils down to showing that $\\forall p\\in K$, $\\Vert p\\Vert \\leq n$. Assume not, i.e. $\\exists p\\in K$ such that $\\Vert p\\Vert > n$. Then the proof proceeds by showing that there is an ellipsoid $\\mathcal{E}^\\prime \\subset conv(B^n \\cup\\{p\\}) \\subset K$ with volume strictly larger than that of $B^n$, contradicting the maximality of $B^n$.\n\nSince ellipsoid are affine transformation of $B^n$, one need to find appropriate affine transformation. The affine transformation defined in the aforementioned paper is the following (we are working in the plane as of now)\n\n$\\Phi^\\lambda_t(x,y) = (-1+e^t(1+x), e^{-\\lambda t}y)$.\n\nHere $\\lambda > 0$ is some parameter. For fixed $t$ this is an affine map. …",
+  "lean": "theorem main :\n    (∀ (l t s : ℝ) (p : Plane),\n      flow l 0 p = p ∧ flow l (t + s) p = flow l t (flow l s p) ∧\n      (flow l t (-1, p.2)).1 = -1 ∧\n      HasDerivAt (fun u => (flow l u p).1) (1 + (flow l t p).1) t ∧\n      HasDerivAt (fun u => (flow l u p).2) (-l * (flow l t p).2) t) ∧\n    (∀ (r a b c : ℝ), 1 < r →\n      (fun p : Plane => (c + a * p.1, b * p.2)) '' disk ⊆ hull r → a - 1 ≤ c) ∧\n    (∀ (r a b : ℝ), 1 < r → 1 ≤ a → 0 < b → b ≤ 1 →\n      (deform a b '' disk ⊆ hull r ↔ 2 * (a - 1) ≤ (r - 1) * (1 - b ^ 2))) ∧\n    (∀ (r l : ℝ), 1 < r → 0 < l →\n      ((∀ᶠ t in 𝓝[>] (0 : ℝ), flow l t '' disk ⊆ hull r) ↔ 1 < (r - 1) * l)) ∧\n    (∀ (l t : ℝ), volume (flow l t '' disk) =\n      ENNReal.ofReal (Real.exp ((1 - l) * t)) * volume disk) ∧\n    (∀ r : ℝ, 2 < r → ∃ l : ℝ, 0 < l ∧\n      ∀ᶠ t in 𝓝[>] (0 : ℝ),\n        flow l t '' disk ⊆ hull r ∧ volume disk < volume (flow l t '' disk))",
+  "solution": {
+    "problem_id": "mo-486994",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214362",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:12.177738+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:30Z"
+}

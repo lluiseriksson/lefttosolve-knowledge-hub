@@ -1,0 +1,36 @@
+{
+  "id": "mo-287190",
+  "title": "Determining the multiple solutions for $\\mathrm{GF}(2)$ discrete logarithms of polynomials with partially known coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287190",
+  "module": "OMAStatements.S_mo_287190",
+  "file": "statements/mo-287190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an LFSR, essentially $x^k \\bmod p(x)$ for some characteristic primitive polynomial of degree $N$ with coefficients in $\\mathrm{GF}(2)$, as outlined in Clark and Weng's article: it has a period $2^N - 1$ (= order of the associated finite field) that is a \"smooth\" integer (prime factors are small), e.g. $N=48$ (largest factor of 673) or $N=60$ (largest factor of 1321).\n\nI know how to compute discrete logarithms using Silver-Pohlig-Hellmann given a completely determined polynomial, so if you told me, Hey you! I have $$x^{23} + x^{16} + x ^ {14} + 1 \\equiv x^k \\pmod {p(x)}$$ so what's $k$ ? Then I could tell you by following the algorithm.\n\nBut what if I don't know all of the coefficients, e.g. all I know is\n\n$$a_{31}x^{31} + a_{30}x^{30} + a_{29}x^{29} + x^{23} + a_{20}x^{20} + x^{16} + x ^ {14} + a_2x^2 + 1 \\equiv x^k \\pmod {p(x)}$$\n\nand I don't know the five unknown $a_j$'s (so $k$ has $2^5 = 32$ principal solutions). Aside from running through each of the possibilities, is there a way to figure out $k$ from one of them (e.g. set the unknown $a_j$ to zero, then take discrete logarithm), and then determine the rest?\n\nI am interested in a couple of variants of this problem, in …",
+  "lean": "theorem main :\n    ∀ {F : Type} [Field F] [CharP F 2] (g b : F)\n      (N : ℕ) (lo hi : ℕ) (unknown factors : List ℕ),\n    2 ≤ N → orderOf g = 2 ^ N - 1 → factors.prod = 2 ^ N - 1 →\n    (∀ k : ℕ,\n      (lo ≤ k ∧ k ≤ hi ∧ k % (2 ^ N - 1) ∈\n        solve g b (2 ^ N - 1) lo hi unknown factors) ↔\n      (lo ≤ k ∧ k ≤ hi ∧ BinarySpan (unknown.map fun i => g ^ i) (g ^ k - b))) ∧\n    (∀ r ∈ solve g b (2 ^ N - 1) lo hi unknown factors,\n      let k := firstInClass lo (2 ^ N - 1) r\n      k % (2 ^ N - 1) = r ∧ lo ≤ k ∧ k ≤ hi ∧\n        BinarySpan (unknown.map fun i => g ^ i) (g ^ k - b))",
+  "solution": {
+    "problem_id": "mo-287190",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214444",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:06Z"
+}

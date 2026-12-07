@@ -1,0 +1,36 @@
+{
+  "id": "mo-420635",
+  "title": "Definition of sectional curvature of graph and relation to smooth sectional curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420635",
+  "module": "OMAStatements.S_mo_420635",
+  "file": "statements/mo-420635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a Riemannian manifold.\nLet $\\tau$ be a triangulation, i.e. a simplicial complex together with a fixed homeomorphism to $M$.\nBy forgetting about all cells except $0$-cells and $1$-cells of the complex, we get a graph $\\Gamma_{\\tau}$.\nWrite $\\tau_k$ for the $k$-th barycentric subdivision of $\\tau$, i.e. $\\tau_k$ are finer and finer triangulations of $M$ as $k \\rightarrow \\infty$.\n\nIs there a notion of sectional curvature for graphs with the property that the sectional curvature of $\\Gamma_{\\tau_k}$ \"converges\" to the sectional curvature of $(M,g)$ as $k \\rightarrow \\infty$?\n\nHere, \"converges\" is in quotation marks, because the sectional curvature of a graph and of a manifold live in different spaces, so some work would need to go into making this precise.\n\nIn the article \"Ollivier-Ricci curvature convergence in random geometric graphs\" by\nPim van der Hoorn, William J. Cunningham, Gabor Lippner, Carlo Trugenberger, Dmitri Krioukov something like this is described for the Ricci curvature.",
+  "lean": "theorem main : ∀ graphs : ℕ → EmbeddedGraph,\n    ¬ ∃ estimate : (ℕ → EmbeddedGraph) → ℕ → Plane → ℝ,\n      ∀ (g : WarpedMetric) (p : Plane),\n        Tendsto (fun n => estimate graphs n p) atTop (𝓝 (sectionalCurvature g p))",
+  "solution": {
+    "problem_id": "mo-420635",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214356",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.825947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:22:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-444277",
+  "title": "Homotopy theory for small strict semimonoidal topologically enriched categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444277",
+  "module": "OMAStatements.S_mo_444277",
+  "file": "statements/mo-444277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I work with the category of $\\Delta$-generated spaces. I call reparametrization category a small strict semimonoidal topologically enriched category $(\\mathcal{P},\\otimes)$ such that $\\mathcal{P}(\\ell,\\ell')$ is contractible for all objects $\\ell,\\ell'$ and such that for all maps $\\phi:\\ell\\to \\ell'$, and all $\\ell'_1,\\ell'_2$ such that $\\ell'_1\\otimes \\ell'_2=\\ell'$, there exist $\\phi_1:\\ell_1\\to \\ell'_1$ and $\\phi_2:\\ell_2\\to \\ell'_2$ such that $\\phi=\\phi_1\\otimes \\phi_2$.\n\nI work with three reparametrization categories: the terminal category, and $\\mathcal{G}$ and $\\mathcal{M}$ defined as follows. The semigroup of objects is $(]0,+\\infty[,+)$, $\\mathcal{G}(\\ell,\\ell')$ is the space of nondecreasing homeomorphisms from $[0,\\ell]$ to $[0,\\ell']$ and $\\mathcal{M}(\\ell,\\ell')$ is the space of nondecreasing surjective maps from $[0,\\ell]$ to $[0,\\ell']$.\n\nI wonder to what extend $\\mathcal{G}$ and $\\mathcal{M}$ could be considered as cofibrant replacements of the terminal category. Hence the following question:\n\nI wonder what kind of model structure could be put on the category of\nsmall strict semimonoidal topologically enriched categories. I am a\nbit lost in the literature about …",
+  "lean": "theorem main :\n    ObjectSurjectiveHomwiseHomeomorphism lengthFunctor ∧\n    ∀ (C : SemiMonoidalTopCat) (e : C.Obj ≃ PositiveLength),\n      ∀ (he : ∀ x y, e (C.mulObj x y) = e x * e y),\n        ¬ ∃ lift : StrictFunctor C (chaotic (FreeSemigroup PositiveLength)),\n          ∀ x, lengthFunctor.obj (lift.obj x) = (toChaotic e he).obj x",
+  "solution": {
+    "problem_id": "mo-444277",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214346",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.670419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:39Z"
+}

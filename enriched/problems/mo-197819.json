@@ -1,0 +1,37 @@
+{
+  "id": "mo-197819",
+  "title": "A Characterization of Closed Ideals in $C^{\\infty}(\\mathbb{R}^n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/197819",
+  "module": "OMAStatements.S_mo_197819",
+  "file": "statements/mo-197819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-197819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The space $C^{\\infty}(\\mathbb{R}^n)$ can be turned into a topological ring using the Whitney topology. Whitney's Spectral Theorem says that the closure of an ideal in this ring is the ideal of all functions whose Taylor expansion up to order $r \\in \\mathbb{N}$ at any point equals the Taylor expansion up to order $r$ of some function in the ideal. I'm interested in a characterization of the closed ideals of this ring.\n\nBy Neil Strickland's answer here--Ideals of the ring of smooth functions, using Whitney's Spectral Theorem, one may describe the closed ideals in $C^{\\infty}(\\mathbb{R})$ as having the form $$\\{f : f^{(i)}=0 \\, \\, \\text{on} \\, \\, X \\, \\, \\text{for all} \\, \\, i \\leq n\\}$$ for some closed set $X \\subset \\mathbb{R}$. This is probably very simple, but could someone quickly explain in more detail how Whitney's Spectral Theorem implies this result?\n\nMore generally, I'm interested in whether or not the question Martin Brandenburg hinted at in the comment section of that post is true--do the closed ideals arise as intersections of sets of the following form\n\n$$\\{f : f(p)=0 \\,\\, \\text{and}\\,\\, \\forall \\,\\, i\\leq \\alpha_i,\\, j \\leq n, \\,\\, (\\partial_1^{\\alpha_1}\\dots …",
+  "lean": "theorem main :\n    (Whitney → ∀ I : Ideal (Smooth ℝ), IsClosed (I : Set (Smooth ℝ)) →\n      (∀ n, IsClosed (vanishingSet I n)) ∧\n        ∀ f : Smooth ℝ, f ∈ I ↔\n          ∀ n p, p ∈ vanishingSet I n → ∀ i ≤ n, derivative i f p = 0) ∧\n    (∃ I : Ideal (Smooth ℝ), IsClosed (I : Set (Smooth ℝ)) ∧\n      ∀ (X : Set ℝ) (n : ℕ),\n        ¬ ∀ f : Smooth ℝ, f ∈ I ↔ ∀ p ∈ X, ∀ i ≤ n, derivative i f p = 0) ∧\n    (∃ I : Ideal (Smooth (ℝ × ℝ)), IsClosed (I : Set (Smooth (ℝ × ℝ))) ∧\n      ∀ S : Set ((ℝ × ℝ) × (Σ n : ℕ, (Fin n → Fin 2))),\n        ¬ ∀ f : Smooth (ℝ × ℝ), f ∈ I ↔ ∀ pj ∈ S, coordinateJet pj.2 f pj.1 = 0)",
+  "solution": {
+    "problem_id": "mo-197819",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214357",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:40.758376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:26Z"
+}

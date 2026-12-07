@@ -1,0 +1,36 @@
+{
+  "id": "mo-480700",
+  "title": "Ordering of norms and the Shapovalov form on highest weight modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480700",
+  "module": "OMAStatements.S_mo_480700",
+  "file": "statements/mo-480700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a complex semisimple Lie algebra, and let $\\mathfrak{U}(\\mathfrak{g})$ be its universal enveloping algebra. Fix a Cartan subalgebra $\\mathfrak{h} \\subset \\mathfrak{g}$, and denote the dual space by $\\mathfrak{h}^{\\ast}$. The associated root system is denoted by $\\Delta$. Fix a positive system $\\Delta^{+}$ with associated Borel $\\mathfrak{b} = \\mathfrak{h} \\oplus \\mathfrak{n}^{+}$, where $\\mathfrak{n}^{+} := \\sum_{\\alpha \\in \\Delta^{+}}\\mathfrak{g}^{\\alpha}$. Let $\\omega$ be an anti-linear involution on $\\mathfrak{g}$, and let $\\mathfrak{g}^{\\mathbb{R}}$ be the associated real form. We extend $\\omega$ naturally to $\\mathfrak{U}(\\mathfrak{g})$.\n\nI am interested in unitarizable highest weight modules over $\\mathfrak{g}$ with respect to the real form $\\mathfrak{g}^{\\mathbb{R}}$. That is, a $\\mathfrak{g}$-module $M$ such that there exists a non-trivial $v_{\\Lambda} \\in M$ for which:\n$$\n(1) \\ \\mathfrak{U}(\\mathfrak{g})v_{\\Lambda} = M; \\qquad (2) \\ \\mathfrak{n}^{+}v_{\\Lambda} = 0; \\qquad (3) \\ Hv_{\\Lambda} = \\Lambda(H)v_{\\Lambda} \\ \\text{for all} \\ H \\in \\mathfrak{h},\n$$\nand there exists a positive definite Hermitian form such that\n$$\n\\langle Xv,w \\rangle = \\langle …",
+  "lean": "theorem main :\n    LieAlgebra.IsSimple ℂ G ∧\n    diagonalCartan.IsCartanSubalgebra ∧\n    Function.Involutive compactConjugation ∧\n    (∀ X Y : G, compactConjugation (X + Y) = compactConjugation X + compactConjugation Y) ∧\n    (∀ (a : ℂ) (X : G), compactConjugation (a • X) = star a • compactConjugation X) ∧\n    (∀ X Y : G, compactConjugation ⁅X, Y⁆ = ⁅compactConjugation X, compactConjugation Y⁆) ∧\n    (∀ (a : ℂ) (U V W : G),\n      hermitian (a • U + V) W = a * hermitian U W + hermitian V W) ∧\n    (∀ V W : G, star (hermitian V W) = hermitian W V) ∧\n    (∀ V : G, V ≠ 0 → 0 < squaredNorm V) ∧\n    (∀ X V W : G, hermitian ⁅X, V⁆ W = hermitian V ⁅compactAdjoint X, W⁆) ∧\n    (∀ X V W : G, compactConjugation X = X → hermitian ⁅X, V⁆ W = -hermitian V ⁅X, W⁆) ∧\n    (∃ v : G, highestWeight v) ∧\n    ∃ (α β : PositiveRoot) (X Y v : G),\n      rootLe α β ∧ ¬ rootLe β α ∧ rootVector α X ∧ rootVector β Y ∧\n      (∃ (γ : PositiveRoot) (Z : G), rootVector γ Z ∧\n        ∀ H : G, rootValue β H = rootValue α H + rootValue γ H) ∧\n      squaredNorm X = 1 ∧ squaredNorm Y = 1 ∧ reversesOrder X Y v ∧\n      (∀ X' Y' : G, rootVector α X' → rootVector β Y' → ∃ v' : G, reversesOrder X' Y' v')",
+  "solution": {
+    "problem_id": "mo-480700",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214344",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:39.314469+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:04Z"
+}

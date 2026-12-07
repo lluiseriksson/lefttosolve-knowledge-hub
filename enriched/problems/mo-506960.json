@@ -1,0 +1,37 @@
+{
+  "id": "mo-506960",
+  "title": "For a finitely generated group $(G, \\mu)$ with a finitely supported measure does every geodesic ray converge to a point in Martin boundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506960",
+  "module": "OMAStatements.S_mo_506960",
+  "file": "statements/mo-506960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since we know that for well-behaved groups ( Gromov-hyperbolic groups and for Liouville groups), every geodesic ray in G has a unique limit in the Martin boundary of G. I wonder if this holds true for all groups G. It is known that for non-amenable groups G and for finitely supported measures $\\mu$ on them, the word metric on G is quasi-isometric to the Green metric d_G(x,y) = ln G(e,e) - ln G(x,y) and that therefore geodesic rays are quasi-geodesic rays in the Green and the Martin boundary after all is the horofunction compactification of G with the Green's metric.\n\nHowever in R^n with the Euclidean metric, one can easily find quasigeodesics which do not converge to any point in the horofunction compactification so it made me wonder if there is a group $(G, \\mu)$ which has a geodesic ray which does not converge to the Martin boundary.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G]\n      (S : Finset G) (hS_one : (1 : G) ∉ S) (hS_sym : ∀ s ∈ S, s⁻¹ ∈ S)\n      (hS_gen : Subgroup.closure (S : Set G) = ⊤)\n      (μ : G → ℝ) (hμ_pos : ∀ s ∈ S, 0 < μ s) (hμ_supp : ∀ g, g ∉ S → μ g = 0)\n      (hμ_sum : ∑ s ∈ S, μ s = 1)\n      (h_trans : ∀ g : G, Summable (fun n => walkProb S μ n g))\n      (γ : ℕ → G) (hγ : IsGeodesicRay S γ),\n      ∀ x : G, ∃ l : ℝ,\n        Filter.Tendsto (fun n => martinKernel S μ x (γ n)) Filter.atTop (nhds l)",
+  "solution": {
+    "problem_id": "mo-506960",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214348",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:38.299043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:22:57Z"
+}

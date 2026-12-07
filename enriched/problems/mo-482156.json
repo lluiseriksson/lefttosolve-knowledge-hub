@@ -1,0 +1,36 @@
+{
+  "id": "mo-482156",
+  "title": "Descending universal branched cover",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482156",
+  "module": "OMAStatements.S_mo_482156",
+  "file": "statements/mo-482156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Lawrence-Venkatesh, they tried to descend their construction of universal branched $G$-cover $Z^\\circ\\to Y^2-\\Delta$ in Lemma 7.4. I have several questions about the proof.\n\n• They said the commuting action $\\Gamma\\times G$ on $S(\\Gamma,c,G)$ defines a cover over $Y-\\{y_0\\}$, which is precisely the disjoint union of all $G$-covers branched at $y$, I could not understand this correspondence.\n\n• He said the action of $\\Gamma$ on $S(\\Gamma,c,G)/G$ is trivial, maybe this follows from easy calculation. But why then the action of $\\tilde{\\Gamma}$ factors through $\\pi_1(Y_K,y_0)$.",
+  "lean": "theorem main :\n    ∀ [CompactSpace T] [TopologicalSpace P] [T2Space P] [Finite G] [DiscreteTopology G]\n      (q : T →* P) (b : P →* A) (hq : Continuous q) {N : Subgroup T} [N.Normal]\n      (hN : N ≤ (b.comp q).ker) (hA : Function.Surjective (b.comp q))\n      (hgeom : Function.Surjective (geometricProjection q b))\n      (hex : (fiberInclusion q b hN).range = (geometricProjection q b).ker)\n      (c : L →* N) (hc : PreservesInertia c),\n    (∃ e : (T ⧸ N) ≃* P, ∀ t : T, e (QuotientGroup.mk t) = q t) ∧\n    (∀ (n : N) (s : Classes N c G), classAction hc n s = s) ∧\n    ∃! ρ : P →* Equiv.Perm (Classes N c G),\n      (∀ (t : T) (s : Classes N c G), ρ (q t) s = classAction hc t s) ∧\n      ∀ s s' : Classes N c G, IsOpen {p : P | ρ p s = s'}",
+  "solution": {
+    "problem_id": "mo-482156",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214435",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:40.841364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-237187",
+  "title": "Result of Larsen and Lunts on rationality of power series with coefficients in a free abelian group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237187",
+  "module": "OMAStatements.S_mo_237187",
+  "file": "statements/mo-237187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a free abelian group (not necessarily finitely-generated) and $F$ be the fraction field of the group ring of $G$. Let $\\Theta$ be the set of power series in $F[[t]]$ such that each nonzero coefficient is in $G$.\n\nThe following theorem of Larsen and Lunts ([1], Proposition 2.6) characterizes rational power series in $\\Theta$.\n\nTheorem. Let $f=\\sum_{i\\ge 0} g_i t^i\\in \\Theta$. Then $f$ is rational if and only if there exists a positive integer $n$ and sequence $h_0,h_1,\\ldots,h_{n-1}\\in G$ such that $g_{i+n}=h_{i \\bmod n}g_i$ for $i$ large enough.\n\nIn their proof, they use the following lemma without proof (in second paragraph of the proof of Lemma 2.8).\n\nLemma. Let $f\\in \\Theta$ be rational. Let $q(t)$ be a polynomial in $F[t]$ such that $q(t) f(t)\\in F[t]$. Let $m$ be the degree of $q$.\n\nLet $f_1,\\ldots,f_r\\in \\Theta$ be a sequence such that\n\n(1) $f_1+\\cdots+f_r=f$.\n\n(2) Write $f_i=\\sum_{j\\ge 0} g_j^i t^j$. There exists a finite set $K\\subset G$ such that for all $|j-k|\\le m$ such that $g_j^i$ and $g_k^i$ are nonzero, we have $g_j^i(g_k^i)^{-1}\\in K$.\n\n(3) $r$ is minimal among all such sequences.\n\nThen for any finite set $S\\subset G$, there exists infinitely many …",
+  "lean": "theorem main :\n    ∀ {G : Type*} [AddCommGroup G] (u : ℕ → Option G) (m r : ℕ)\n      (c : ℕ → Fin r), HasRecurrence u m → BoundedRatios u m c →\n      (∀ s (e : ℕ → Fin s), BoundedRatios u m e → r ≤ s) →\n      ∀ S : Finset G, ∀ N : ℕ, ∃ n ≥ N,\n        ∀ i j a b, n ≤ i → i ≤ n + m → n ≤ j → j ≤ n + m →\n          u i = some a → u j = some b → c i ≠ c j → a - b ∉ S",
+  "solution": {
+    "problem_id": "mo-237187",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214315",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:17.735405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:10Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-373893",
+  "title": "Computing the Hilbert series of an irreducible component of a complete intersection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373893",
+  "module": "OMAStatements.S_mo_373893",
+  "file": "statements/mo-373893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There's a nice formula for the Hilbert series of any complete intersection of hypersurfaces $X_1\\cap\\cdots\\cap X_i\\subseteq\\mathbb{P}^n$ in terms of the degrees of $X_1,\\ldots,X_i$. Is there a way to compute the Hilbert series of an irreducible component of $X_1\\cap\\cdots\\cap X_i$ in terms of the Hilbert series of $X_1\\cap\\cdots\\cap X_i$?\n\nMore precisely, let $k$ be a field. Suppose $f_1,\\ldots,f_i\\in R:=k[x_0,\\ldots,x_n]$ are homogeneous of degrees $d_1,\\ldots,d_i$. Also suppose that $(f_1,\\ldots,f_i)$ is a regular sequence in $R$, so that the ideal $I:=(f_1,\\ldots,f_i)$ defines a complete intersection $X\\subseteq\\mathbb{P}^n$ of dimension $n-i$. Since $I$ is homogeneous, we can look at its Hilbert series $HS_I$. Any minimal prime $\\mathfrak{p}$ associated to $I$ is also homogeneous, so we can take its Hilbert series $HS_\\mathfrak{p}$.\n\nQuestion: Is there any tractable relationship between $HS_I$ and $HS_\\mathfrak{p}$?\n\nI'm actually interested in computing (an upper bound on) $\\dim_k\\mathfrak{p}_{d}$ in terms of $d_1,\\ldots,d_i$ for any $d\\leq\\min\\{ d_1,\\ldots,d_i \\}$, and Hilbert series seem like the best tool to use. One could try fiddling around with Gröbner bases, but I …",
+  "lean": "theorem main :\n    (∀ (k : Type) [Field k] (N r : ℕ) (_ : r ≤ N)\n      (f : Fin r → MvPolynomial (Fin N) k) (p : Ideal (MvPolynomial (Fin N) k)),\n      p ∈ (Ideal.span (Set.range f)).minimalPrimes → ∀ d : ℕ,\n      Module.finrank k (idealPiece (Ideal.span (Set.range f)) d) ≤\n        Module.finrank k (idealPiece p d) ∧\n      Module.finrank k (idealPiece p d) ≤ N.multichoose d - (N - r).multichoose d) ∧\n    (∃ (f : MvPolynomial (Fin 3) ℚ) (p q : Ideal (MvPolynomial (Fin 3) ℚ)),\n      f.IsHomogeneous 3 ∧ f ≠ 0 ∧\n      p ∈ (Ideal.span {f}).minimalPrimes ∧ q ∈ (Ideal.span {f}).minimalPrimes ∧\n      Module.finrank ℚ (idealPiece p 1) ≠ Module.finrank ℚ (idealPiece q 1))",
+  "solution": {
+    "problem_id": "mo-373893",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214316",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:17.61475+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T05:23:23Z"
+}
