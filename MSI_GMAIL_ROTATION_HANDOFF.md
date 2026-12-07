@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-07T05:57Z`  
+**Updated (UTC):** `2026-12-07T09:26Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -101,6 +101,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **39 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive Bruck subplane slack `(n-m)(n-m^2)` & Baer equality `baer_subplane_tightness`, universal doubly-even $\mathbb{F}_2$ extension `self_orthogonal_doubly_even_fold` for $n \equiv 2 \pmod 4$, uniform $p$-adic infinite descent `bruck_ryser_2p_aux` for $n \in \{6,14,22\}$ vs $n \equiv 0,3 \pmod 4$ solvability `brc_mod03_norm_always_solvable`, exact order-$10$ weight-$19$ conservation $n_5+3n_7+6n_9+10n_{11}=6$ & unique $\{1,3,5\}$ profile $(68,37,6)$, all $8$ Singer difference sets $q \le 11$, $[8,4,4]$ Fano code, and active `LTS` 19-point 6-slot hypergraph `[[3,6,8],[4,5,8]]`).
     - Exact-$\mathbb{Z}/\mathbb{Q}/\mathbb{F}_q/\mathbb{F}_2$ (`verify_erdos723.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (Three-Regime rank law $q \le 9$, all $4$ order-$9$ planes `PG(2,9)`, Hall $H_9$, Dual Hall $H_9^\top$, Hughes $\mathrm{Hu}_9$ separated via $\mathrm{rank}_{\mathbb{F}_3}$ $37$ vs $41$, Desargues violations $0$ vs $250,279,253$, & quadrangle closures, Gleason $[112,56]$ $A_{20}=355{,}740+495A_{12}+12A_{16}$).
     - Tests: **60/60** `pytest` checks on OVH; **3** 300-DPI inspected figures; **4-page** `pdflatex` PDF (`0 Overfull \hbox`, `0 Warnings`).
+20. **`https://github.com/lluiseriksson/freiman-lev-restricted-sumsets`** (`arxiv-2402.01471`, `arxiv-2608.04760`)
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): **32 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive Erd\H{o}s--Heilbronn lower bound `erdos_heilbronn_lower_bound` & AP exactness `ap_restricted_sumset_exact`, affine shift invariance `restrictedSumset_shift_card`, universal $k=7$ bilinear $E_7(p,q)$ bound `k7_bilinear_card_le_13`, tight $3k-7$ congruence bounds `extMod0_upper_bound_3k_minus_7` & `extMod1_upper_bound_3k_minus_7` for $k \equiv 0, 1 \pmod 3$, $k=7 \to 8$ single-extension restoration `k8_single_ext_from_e7_14_always_restores_fl`, and active `LTS` mod-$\ell$ coset kernel `lts_2608_q7_coset_tight_example`).
+    - Exact-$\mathbb{Z}/\mathbb{Q}$ (`verify_freiman_lev.py` on OVH): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`0` violations across `2,001` sets for $k \le 6$ and `11,432` sets for $k=8, \ell \le 16$, $8/8$ $k=7$ anomalies explained by $E_7(p,q)$, `C07` coset checks across $q \in \{7,8,9\}$, Cauchy--Schwarz energy & Pollard $N_r$ conservation).
+    - Tests: **74/74** `pytest` checks on OVH; **3** 300-DPI inspected figures; **3-page** `pdflatex` PDF (`0 Overfull \hbox`).
 
 ---
 
