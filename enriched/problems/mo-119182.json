@@ -1,0 +1,36 @@
+{
+  "id": "mo-119182",
+  "title": "Asymptotics of system of linear equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/119182",
+  "module": "OMAStatements.S_mo_119182",
+  "file": "statements/mo-119182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post with minor edits of the unanswered question https://math.stackexchange.com/questions/269904/pair-of-recurrence-relations.\n\nI have a system of equations as follows.\n\n $$M(p) = 1+\\frac{n-p-1}{n}M(n-1) + \\frac{2}{n} N(p-1) + \\frac{p-1}{n}M(p-1)$$\n $$N(p) = 1+\\frac{n-p-1}{n}M(n-1) + \\frac{p}{n}N(p-1)$$\n $$M(1) = 1+\\frac{n-2}{n}M(n-1) + \\frac{2}{n}N(0)$$\n $$N(0) = 1+\\frac{n-1}{n}M(n-1)$$\n\n$M(p)$ is defined for $1 \\leq p \\leq n-1$. $N(p)$ is defined for $0 \\leq p \\leq n-2$. Is it possible to work out what $M(n-1)$ is even approximately? I am interested in large $n$ solutions.\n\nExamples. $n=2$ gives $M(1)=1+1+\\frac{1}{2}M(1) \\implies M(1) = 4$. $n=3$ gives four equations in four unknowns and $M(2) = \\frac{33}{5}$. \n\nThere is a graph of the solutions for $M(n-1)$ for $n\\leq 10000$ in the math.stackexchange version of the question (new users can't post images here). Using least squares fitting, the curve is roughly $0.7n^{1.49}+301$. The crosses represent the fitted points which we can see are very close to the line.\n\nIn fact by solving instances as large as $n =1000000$ it appears the value of $M(n-1)$ is $\\Theta(n^{3/2})$. Does anyone have any idea how to attempt to …",
+  "lean": "theorem main : ∀ (n : ℕ) (M N : ℕ → ℝ), 2 ≤ n →\n  (N 0 = 1 + ((n : ℝ) - 1) / n * M (n - 1)) →\n  (M 1 = 1 + ((n : ℝ) - 2) / n * M (n - 1) + (2 : ℝ) / n * N 0) →\n  (∀ p : ℕ, 1 ≤ p → p ≤ n - 2 →\n    N p = 1 + ((n : ℝ) - p - 1) / n * M (n - 1) + (p : ℝ) / n * N (p - 1)) →\n  (∀ p : ℕ, 2 ≤ p → p ≤ n - 1 →\n    M p = 1 + ((n : ℝ) - p - 1) / n * M (n - 1) +\n      (2 : ℝ) / n * N (p - 1) + ((p : ℝ) - 1) / n * M (p - 1)) →\n  M (n - 1) = (n : ℝ) * (1 + a n (n - 2) / b n (n - 2))",
+  "solution": {
+    "problem_id": "mo-119182",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206329",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.505045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:31Z"
+}

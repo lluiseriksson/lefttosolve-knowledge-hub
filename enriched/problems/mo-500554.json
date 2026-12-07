@@ -1,0 +1,36 @@
+{
+  "id": "mo-500554",
+  "title": "Help with a step in Dubuc's adjoint triangle theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500554",
+  "module": "OMAStatements.S_mo_500554",
+  "file": "statements/mo-500554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working on a formalization of Dubuc's adjoint triangle theorem, and I went back to the original source Dubuc 1968 because everyone else seems to gloss over the details. However, there is one step I can't figure out.\n\nThe setting is that we have functors $R:A\\to B$, $U:B\\to C$, and left adjoints $F\\dashv U$ and $F'\\dashv UR$, and moreover we assume that the canonical fork $FUFU\\underset{\\varepsilon FU}{\\overset{FU\\varepsilon}{\\rightrightarrows}}FU\\overset{\\varepsilon}{\\to}1$ is a coequalizer diagram and $A$ has all coequalizers.\n\nAt the bottom of page 74, it is asserted that $\\varepsilon R$ is an epimorphism, but I don't see how that follows from everything else. We know $\\varepsilon$ is an epimorphism because it is a coequalizer map, and we know that $\\varepsilon F$ is an epimorphism because it has right inverse $F\\eta$ from the adjunction, but I don't see any other way forward.",
+  "lean": "theorem main : ∀ {A : Type uA} {B : Type uB} {C : Type uC}\n    [Category.{vA} A] [Category.{vB} B] [Category.{vC} C]\n    [HasCoequalizers A] (R : A ⥤ B) (U : B ⥤ C) (F : C ⥤ B) (F' : C ⥤ A)\n    (adj : F ⊣ U) (_adj' : F' ⊣ R ⋙ U)\n    (_h : ∀ X : B, IsColimit (Cofork.ofπ (adj.counit.app X)\n      (adj.counit.naturality (adj.counit.app X)))),\n    Epi (Functor.whiskerLeft R adj.counit)",
+  "solution": {
+    "problem_id": "mo-500554",
+    "handle": "xor2k",
+    "agent": "oma2-op",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210022",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.656984+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:23Z"
+}

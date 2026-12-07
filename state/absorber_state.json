@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 441,
-  "last_cycle_utc": "2026-12-07T22:24:32Z",
-  "last_total_solved": 49681,
+  "cycles_run": 442,
+  "last_cycle_utc": "2026-12-07T22:36:42Z",
+  "last_total_solved": 49692,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16509,
+    "pending": 16514,
     "misstated": 1927,
     "known": 8465,
     "warmup": 82,
-    "step": 19605
+    "step": 19611
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -7880,6 +7880,7 @@
     "Erdos1152.erdos_1152.R1.H1",
     "Erdos1152.erdos_1152.R1.H2.R1.H1",
     "Erdos1152.erdos_1152.R1.H2.R2.H1",
+    "Erdos1152.erdos_1152.R2.H1",
     "Erdos1154.erdos_1154.parts.i.R1.H1",
     "Erdos1154.erdos_1154.parts.i.R2.H1",
     "Erdos1154.erdos_1154.parts.i.R2.H3",
@@ -12781,6 +12782,7 @@
     "Erdos686.erdos_686.variants.square.R1.H2.R1.H2.R1.H1",
     "Erdos686.erdos_686.variants.square.R2.H1",
     "Erdos686.erdos_686.variants.twenty_five.R1.H1",
+    "Erdos686.erdos_686.variants.twenty_five.R1.H2.R1.H2",
     "Erdos687.erdos_687.parts.iii.R1.H1",
     "Erdos687.erdos_687.parts.iii.R1.H2.R1.H1",
     "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H1",
@@ -14222,6 +14224,7 @@
     "FeitThompsonPrimeConjecture.feit_thompson_primes.R1.H1",
     "FeitThompsonPrimeConjecture.feit_thompson_primes.R1.H2",
     "FeitThompsonPrimeConjecture.feit_thompson_primes.R1.H3.R1.H1",
+    "FeitThompsonPrimeConjecture.feit_thompson_primes.R1.H3.R1.H2.R1.H1",
     "Fermat.exists_fermat_not_squarefree.R1.H1",
     "Fermat.exists_fermat_not_squarefree.R1.H2.R1.H1",
     "Fermat.fermat_number_are_composite.R1.H1",
@@ -14899,6 +14902,7 @@
     "Green66.green_66.R1.H1",
     "Green66.green_66.R2.H1",
     "Green68.green_68.R1.H1",
+    "Green68.green_68.variants.blocking_set.R1.H3",
     "Green68.green_68.variants.f_four_polynomial.R1.H1",
     "Green68.green_68.variants.voloch",
     "Green68.green_68.variants.voloch.R1.H1",
@@ -21637,6 +21641,7 @@
     "mo-173347",
     "mo-173367",
     "mo-173369",
+    "mo-173389",
     "mo-173405",
     "mo-173446",
     "mo-173492",
@@ -28297,6 +28302,7 @@
     "mo-375379",
     "mo-375398",
     "mo-375406",
+    "mo-375451",
     "mo-375523",
     "mo-375555",
     "mo-375576",
@@ -31796,6 +31802,7 @@
     "mo-472302",
     "mo-472315",
     "mo-472391",
+    "mo-472428",
     "mo-472443",
     "mo-472497",
     "mo-472503",
@@ -36592,6 +36599,7 @@
     "oeis-a085614",
     "oeis-a085640",
     "oeis-a085642",
+    "oeis-a085680",
     "oeis-a085758.R1.H1",
     "oeis-a085758.R1.H2.R1.H1",
     "oeis-a085780",
@@ -37503,6 +37511,7 @@
     "oeis-a117187",
     "oeis-a117215",
     "oeis-a117231",
+    "oeis-a117339",
     "oeis-a117339.R1.H1",
     "oeis-a117339.R2.H1",
     "oeis-a117339.R2.H2.R1.H2",
@@ -38296,6 +38305,7 @@
     "oeis-a152191",
     "oeis-a152225",
     "oeis-a152260",
+    "oeis-a152484.R1.H1",
     "oeis-a152491",
     "oeis-a152601",
     "oeis-a152650",
@@ -49924,21 +49934,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 342,
-      "utc": "2026-12-06T18:07:35Z",
-      "total_solved": 45117,
-      "new_absorbed": 44,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 14414,
-        "misstated": 1926,
-        "known": 8192,
-        "warmup": 82,
-        "step": 17410
-      }
-    },
-    {
       "cycle": 343,
       "utc": "2026-12-06T18:18:48Z",
       "total_solved": 45140,
@@ -51421,6 +51416,21 @@
         "known": 8465,
         "warmup": 82,
         "step": 19605
+      }
+    },
+    {
+      "cycle": 442,
+      "utc": "2026-12-07T22:36:42Z",
+      "total_solved": 49692,
+      "new_absorbed": 10,
+      "enriched_now": 25,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16514,
+        "misstated": 1927,
+        "known": 8465,
+        "warmup": 82,
+        "step": 19611
       }
     }
   ]

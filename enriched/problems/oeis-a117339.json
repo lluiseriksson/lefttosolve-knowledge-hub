@@ -1,0 +1,117 @@
+{
+  "id": "oeis-a117339",
+  "title": "A117339: a(n) = a(n-1) + a(n-2); if a(n) is not prime divide a(n) by its largest prime factor.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A117339",
+  "module": "OMAStatements.S_oeis_a117339",
+  "file": "statements/oeis-a117339.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a117339.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sequence repeats cyclically. Conjecture: sequence ends with cycle for any positive a(1) and a(2). This has been checked for a(1)=1 and a(2)=1,...,2000. Some other cases shown below: a(1), a(2), length of s, sequence s 1,1,10,{1,1,2,3,5,4,3,7,2,3}, 1,2,9,{1,2,3,5,4,3,7,2,3}, 1,3,9,{1,3,2,5,7,4,11,3,2}, 1,4,20,{1,4,5,3,4,7,11,6,17,23,8,31,3,2,5,7,4,11,3,2}, 1,5,12,{1,5,2,7,3,2,5,7,4,11,3,2}, 1,6,23,{1,6,7,13,4,17,3,4,7,11,6,17,23,8,31,3,2,5,7,4,11,3,2}, 1,7,9,{1,7,4,11,3,2,5,7,4}, 1,8,30,{1,8,3,11,2,13,3,8,11,19,6,5,11,8,19,9,4,13,17,6,23,29,4,3,7,2,3,5,4,3}, 1,9,34,{1,9,2,11,13,8,3,11,2,13,3,8,11,19,6,5,11,8,19,9,4,13,17,6,23,29,4,3,7,2,3,5,4,3}, 1,10,10,{1,10,11,3,2,5,7,4,11,3}. Even exotic seeds give no long sequences, e.g. 967,3000,24,{967,3000,3967,6967,154,7121,75,28,103,131,18,149,167,4,9,13,2,3,5,4,3,7,2,3}. For a(1)=1, maximal length = 55 is found for a(2)=1207: 1,1207,55,{1,1207,",
+  "lean": "theorem main :\n    ∀ first second : ℕ, 0 < first → 0 < second →\n      ∃ start period : ℕ, 0 < period ∧\n        ∀ n ≥ start, term first second (n + period) = term first second n",
+  "solution": {
+    "problem_id": "oeis-a117339",
+    "handle": "schwein-zheng",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222639",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-07T22:24:51.376781+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a117339.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a b : ℕ, 0 < a → 0 < b → ∃ i : ℕ, i ≤ 2 * max a b ∧\n    let x := term a b i\n    let y := term a b (i+1)\n    (x=y ∧ reduceSum (x+y)=x ∧ ∃ e : ℕ, 0 < e ∧ x=2^e) ∨\n    (0 < x ∧ x < y ∧ y.Prime)"
+    },
+    {
+      "id": "oeis-a117339.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a p : ℕ, 0 < a → a < p → p.Prime →\n    ∃ start period : ℕ, 0 < period ∧\n      ∀ n ≥ start, term a p (n+period) = term a p n"
+    },
+    {
+      "id": "oeis-a117339.R2.H2.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ a b : ℕ, 0<a → 0<b → a.Coprime b → 128<a+b →\n  (∀ p ∈ (a+b).primeFactorsList, p≤7) → ∃ i : ℕ,\n  (∀ p ∈ (term a b i + term a b (i+1)).primeFactorsList, p≤7) ∧\n    2*(term a b i + term a b (i+1)) ≤ a+b"
+    },
+    {
+      "id": "oeis-a117339.R2.H2.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ u v k : ℕ, 0<u → 0<v → u.Coprime v → 128<u+v → 1<k → Odd k → k.primeFactorsList.length<18 →\n  (∀ p ∈ (k*(u+v)).primeFactorsList, p≤7) → ∃ i : ℕ,\n    let x := term (k*u) (k*v) i\n    let y := term (k*u) (k*v) (i+1)\n    (∀ p ∈ (x+y).primeFac"
+    },
+    {
+      "id": "oeis-a117339.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b → ∃ B, ∀ i : ℕ,\n    let s := term a b i + term a b (i + 1)\n    let q := if s.Prime then 1 else s.primeFactorsList.getLastD 1\n    2 ∣ s → s ≤ 2 * ((3220 ^ (200000 : ℕ)) ^ 2 * (8050 * (q ^ 200000) ^ 3)) "
+    },
+    {
+      "id": "oeis-a117339.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b → ∃ B, ∀ i : ℕ,\n    let s := term a b i + term a b (i + 1)\n    let q := if s.Prime then 1 else s.primeFactorsList.getLastD 1\n    (¬ 2 ∣ s) → s ≤ 2 * ((3220 ^ (200000 : ℕ)) ^ 2 * (8050 * (q ^ 200000) ^ "
+    },
+    {
+      "id": "oeis-a117339.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ a b : ℕ, 0 < a → 0 < b → (∀ p ∈ (a + b).primeFactorsList, p ≤ 7) →\n  64 ≤ a + b → ∃ i : ℕ,\n    ((∀ p ∈ (term a b i + term a b (i + 1)).primeFactorsList, p ≤ 7) ∧\n      term a b i + term a b (i + 1) ≤ (a + b) / 2) ∨\n    (∀ m ≥ i, term a b "
+    },
+    {
+      "id": "oeis-a117339.R2.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ a b : ℕ, 0 < a → 0 < b → (∀ p ∈ (a + b).primeFactorsList, p ≤ 7) →\n  a + b < 64 → ∃ s d : ℕ, 0 < d ∧ ∀ n ≥ s, term a b (n + d) = term a b n"
+    },
+    {
+      "id": "oeis-a117339.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ a b : ℕ, 0<a → 0<b → ∃ i : ℕ, i ≤ 3751 * max a b ∧\n    let x := term a b i\n    let y := term a b (i+1)\n    0<x ∧ 0<y ∧ ∀ p ∈ (x+y).primeFactorsList, p≤7"
+    },
+    {
+      "id": "oeis-a117339.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ a b : ℕ, 0<a → 0<b → (∀ p ∈ (a+b).primeFactorsList, p≤7) →\n    ∃ s d : ℕ, 0<d ∧ ∀ n ≥ s, term a b (n+d)=term a b n"
+    }
+  ],
+  "enriched_utc": "2026-12-07T22:35:00Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-93897",
+  "title": "Why groups that admit Folner Sequences are amenable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/93897",
+  "module": "OMAStatements.S_mo_93897",
+  "file": "statements/mo-93897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been looking at Folner's Condition recently, and I'm struggling to find a proof for why the existence of a Folner sequence on a locally compact group implies that it is amenable (and the converse to this).\n\n[EDIT: So far I've looked at amenability in terms of invariant means, so my question should be:\n\n\"How does to existence of a Folner sequence imply the existence of a left invariant mean on a locally compact group?\"]\n\nIf anyone could give a proof for this or point me in the direction of one on the internet that I can read that would be really helpful - have struggled to find anything myself.\n\nThanks in advance,\nJo",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [MeasurableSpace G] [MeasurableMul G]\n    (μ : Measure G) [μ.IsMulLeftInvariant] (S : ℕ → Set G),\n    (∀ n, MeasurableSet (S n) ∧ 0 < μ (S n) ∧ μ (S n) < ⊤) →\n    (∀ g : G, Tendsto (fun n => μ.real ((g • S n) ∆ S n) / μ.real (S n)) atTop (𝓝 0)) →\n    ∃ mean : (G → ℝ) → ℝ,\n      mean 1 = 1 ∧\n      (∀ f g : G → ℝ, boundedMeasurable f → boundedMeasurable g →\n        mean (f + g) = mean f + mean g) ∧\n      (∀ (c : ℝ) (f : G → ℝ), boundedMeasurable f → mean (c • f) = c * mean f) ∧\n      (∀ f : G → ℝ, boundedMeasurable f → (∀ x, 0 ≤ f x) → 0 ≤ mean f) ∧\n      (∀ (g : G) (f : G → ℝ), boundedMeasurable f → mean (fun x => f (g * x)) = mean f) ∧\n      (∀ f g : G → ℝ, boundedMeasurable f → boundedMeasurable g →\n        f =ᵐ[μ] g → mean f = mean g)",
+  "solution": {
+    "problem_id": "mo-93897",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210062",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.067059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:09Z"
+}

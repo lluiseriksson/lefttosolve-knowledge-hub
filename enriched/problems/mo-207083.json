@@ -1,0 +1,36 @@
+{
+  "id": "mo-207083",
+  "title": "Projecting a convex partition onto a convex set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/207083",
+  "module": "OMAStatements.S_mo_207083",
+  "file": "statements/mo-207083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say that $X$ and $Y$ are two convex regions in the plane, and suppose that $X \\subset Y$. Further suppose that $Y$ is partitioned into disjoint convex subsets $Y_1 ,\\dots, Y_n$. Is there a way of using $Y_1,\\dots,Y_n$ to induce a partition of $X$ that also consists of $n$ convex subsets, call it $X_1,\\dots,X_n$, such that all $X_i$ are non-empty? Obviously, if we just defined $X_i = X \\cap Y_i$, it could happen that some subsets would be empty.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X Y : Set (Fin 2 → ℝ)) (P : Fin n → Set (Fin 2 → ℝ)),\n      X.Infinite → Convex ℝ X → Convex ℝ Y → X ⊆ Y →\n      (∀ i, (P i).Nonempty ∧ Convex ℝ (P i)) →\n      Pairwise (fun i j => Disjoint (P i) (P j)) →\n      (⋃ i, P i) = Y →\n      ∃ Q : Finset (Set (Fin 2 → ℝ)),\n        Q.card = n ∧\n        (∀ s ∈ Q, s.Nonempty ∧ Convex ℝ s ∧ ∃ i, s ⊆ P i) ∧\n        (Q : Set (Set (Fin 2 → ℝ))).PairwiseDisjoint id ∧\n        ⋃₀ (Q : Set (Set (Fin 2 → ℝ))) = X",
+  "solution": {
+    "problem_id": "mo-207083",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210060",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.031032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:11Z"
+}

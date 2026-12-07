@@ -1,0 +1,36 @@
+{
+  "id": "mo-375451",
+  "title": "Subgroups of infinite solvable groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/375451",
+  "module": "OMAStatements.S_mo_375451",
+  "file": "statements/mo-375451.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for results of the form \"every infinite solvable group contains <...> as a subgroup\". Specifically, I believe:\n\nIf $G$ is infinite solvable, finitely generated and not virtually cyclic, then $G$ contains as subgroup either the metabelian group $\\mathbb Z[1/mn]\\rtimes\\mathbb Z$, with $\\mathbb Z$ acting by multiplication by $m/n$ [possibly $m=n=1$], or the wreath product $\\mathbb Z/p\\wr\\mathbb Z$ for some prime $p$.\n\n(I know that every infinite solvable group contains one of these two subgroups as a section [= quotient of two subgroups], by Kropholler's 1984 result; but really need them as subgroups. In fact, if the answer to the question is \"no\", I'm very much interested in a corrected statement with as few extra cases as possible.)",
+  "lean": "theorem main :\n    ¬ ∀ (G : Type) [Group G],\n      Infinite G → Group.IsSolvable G → Group.FG G → ¬ IsVirtuallyCyclic G →\n        (∃ (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0),\n          ∃ f : RatSemidirect m n hm hn →* G, Function.Injective f) ∨\n        (∃ (p : ℕ), Nat.Prime p ∧\n          ∃ f : Lamplighter p →* G, Function.Injective f)",
+  "solution": {
+    "problem_id": "mo-375451",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222674",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T22:24:47.118866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:04Z"
+}

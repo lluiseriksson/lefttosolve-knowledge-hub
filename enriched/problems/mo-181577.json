@@ -1,0 +1,37 @@
+{
+  "id": "mo-181577",
+  "title": "On a problem of sphere-packing for Reed-Solomon codes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/181577",
+  "module": "OMAStatements.S_mo_181577",
+  "file": "statements/mo-181577.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have an $[n, k+1, n-k]$ Reed Solomon code $\\mathcal C$ over $\\mathbb F_q$, where $n-k=d$ is the minimum distance, and suppose that $d=2t+1$. We know that for every $r \\in \\mathbb F_q^n$ the ball \n$$ B(r,t):=\\left\\{x \\in \\mathbb F_q^n \\;|\\; d(x,r) \\leq t \\right\\}$$\ncentered in $r$ with radius $t$ contains at most one codeword $c\\in \\mathcal C$. \nObviously also the sphere\n$$ S(r,t):=\\left\\{x \\in \\mathbb F_q^n \\;|\\; d(x,r) = t \\right\\}$$\nhas the same property.\n( $d(-,-)$ is the Hamming distance).\n\nNow fix an integer $e$ with $t<e<2t$\nI have some questions.\n\nQ1) I would like to know (or to estimate) the probability that, given an $r \\in \\mathbb F_q^n$, we have\n$$ \\left|B(r,e) \\cap \\mathcal C\\right| \\geq 2.$$\nIn particular I am interested in the case when $e=t+1$\n\nQ2) I would like to know (or to estimate) the probability that, given an $r \\in \\mathbb F_q^n$, we have\n$$ \\left|S(r,e) \\cap \\mathcal C\\right| =1.$$\nIn particular I' d like to compute it when $e=t+1$\n\nEdit:\nQ3) I want to estimate the expected value of :\n $$ \\left|B(r,t+1)\\cap \\mathcal C\\right|, \\;\\;\\; \\mbox{ and }$$\n $$ \\left|S(r,t+1) \\cap \\mathcal C\\right|$$\nThanks for your help!",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F] (n k e : ℕ) (α : Fin n → F),\n    Function.Injective α → k + 1 ≤ n →\n    (∑ r : Fin n → F, (Set.ncard {c : Fin n → F | c ∈ RS n k α ∧ hammingDist c r ≤ e} : ℚ))\n        / (Fintype.card F : ℚ) ^ n\n      = (Fintype.card F : ℚ) ^ (k + 1)\n          * (∑ i ∈ Finset.range (e + 1), (n.choose i : ℚ) * ((Fintype.card F : ℚ) - 1) ^ i)\n          / (Fintype.card F : ℚ) ^ n\n    ∧\n    (∑ r : Fin n → F, (Set.ncard {c : Fin n → F | c ∈ RS n k α ∧ hammingDist c r = e} : ℚ))\n        / (Fintype.card F : ℚ) ^ n\n      = (Fintype.card F : ℚ) ^ (k + 1) * ((n.choose e : ℚ) * ((Fintype.card F : ℚ) - 1) ^ e)\n          / (Fintype.card F : ℚ) ^ n",
+  "solution": {
+    "problem_id": "mo-181577",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210024",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.546908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:27Z"
+}

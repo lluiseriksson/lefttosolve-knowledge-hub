@@ -1,0 +1,36 @@
+{
+  "id": "mo-472428",
+  "title": "Closest vertices of an AABB to a ray in n-dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/472428",
+  "module": "OMAStatements.S_mo_472428",
+  "file": "statements/mo-472428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across this computational geometry problem and have not been able to find a satisfactory solution for it. A ray is known to originate from within an n-dimensional hypercube (AABB) in any direction. I need to determine the vertices of the AABB closest to the ray in order of their distance to it.\n\nThe most obvious brute-force solution would be to calculate the distance of all vertices to the ray and then sort them. However, because the number of vertices is exponential ($2^n$, where n is the dimension), ideally it would be an online algorithm that generates one solution at a time, already in the correct order. Each iteration should run in polynomial time, and the algorithm can be stopped after a condition is met.\n\nHere is a graphic illustrating the concept for the 2d and 3d cases.\n\nAn approach using an infinite line instead of a ray would also be acceptable.\n\nThe ray is given as an origin point and a directional unit vector. If anyone knows of an algorithm or relevant formula that fits the description or could point me in the right direction it would be greatly appreciated.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (lo hi o d : Fin n → ℝ),\n      (∀ i, lo i < hi i ∧ o i ∈ Set.Icc (lo i) (hi i)) →\n      normSq d = 1 →\n      (∀ v, IsLeast {r | ∃ t : ℝ, 0 ≤ t ∧\n        r = normSq (fun i => point lo hi v i - ray o d t i)}\n        (distanceSq lo hi o d v)) ∧\n      (∀ (k : ℕ) (p : Vertex n), k ≤ n →\n        (shortlist lo hi o d k p).card ≤ n - k + 1 ∧\n        (∀ v ∈ shortlist lo hi o d k p, agreesOnPrefix k p v) ∧\n        ∃ v ∈ shortlist lo hi o d k p, ∀ w, agreesOnPrefix k p w →\n          distanceSq lo hi o d v ≤ distanceSq lo hi o d w) ∧\n      (∀ (k : ℕ) (p v : Vertex n), agreesOnPrefix k p v →\n        ∀ w : Vertex n, (agreesOnPrefix k p w ∧ w ≠ v) ↔\n          ∃! i : Fin n, k ≤ i.val ∧ agreesOnPrefix (i.val + 1) (nextPrefix v i) w)",
+  "solution": {
+    "problem_id": "mo-472428",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222644",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T22:24:47.448459+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:33Z"
+}

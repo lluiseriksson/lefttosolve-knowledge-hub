@@ -1,0 +1,36 @@
+{
+  "id": "mo-173389",
+  "title": "Invariants of the symmetric group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/173389",
+  "module": "OMAStatements.S_mo_173389",
+  "file": "statements/mo-173389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V_\\lambda$ be an irreducible representation of the symmetric group $S_n$ as usual labeled by parition $\\lambda$ of $n.$\n\nQuestion. \nIs there any general information about the algebra of invariants $\\mathbb{C}[V_\\lambda]^{S_n}$: minimal generating set, number of generators, constructive algorithms, usefull isomorphisms, Hilbert series?",
+  "lean": "theorem main : ∀ (n d k : ℕ) (act : G n →* (P d →ₐ[ℂ] P d))\n    (keep : ∀ g (p : H d k), act g p.val ∈ H d k)\n    {ι : Type} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ (H d k)),\n    let L : G n → H d k →ₗ[ℂ] H d k := fun g => (act g).toLinearMap.restrict (fun x hx => keep g ⟨x,hx⟩)\n    Module.finrank ℂ ↥(⨅ g, LinearMap.ker (L g - LinearMap.id)) =\n      (∑ g, LinearMap.toMatrix b b (L g)).rank",
+  "solution": {
+    "problem_id": "mo-173389",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222603",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T22:24:51.78646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:03Z"
+}

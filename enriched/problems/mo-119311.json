@@ -1,0 +1,36 @@
+{
+  "id": "mo-119311",
+  "title": "Compactness-like property for universal generalization?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/119311",
+  "module": "OMAStatements.S_mo_119311",
+  "file": "statements/mo-119311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all! I have the following problem. Suppose I have a sequence of models $M_1,M_2,...$, all of which have the same countable domain (call it $D$). $x_1,x_2,...$ is a well-ordering of $D$. $\\phi(x)$ is a formula. For each $n$, I have $M_n \\models \\phi(x_1),...,\\phi(x_n)$. I wish to construct a model $M'$, ideally again having the same domain $D$, such that $M' \\models \\forall x (\\phi(x))$.\n\nYou can see that what I want here is similar to an argument by compactness; but as far as I understand, the compactness theorem doesn't apply here. I've also done some fiddling with ultraproducts; but the problem I run into there is that the ultraproduct expands the universe. I don't have any objection to expanding the universe, but it keeps me from concluding $\\forall x (\\phi(x))$, because (at least in the approach I took, with the ultrafilter being the set of cofinite subsets), Los's theorem only gives me $\\phi$ for objects of the form $(x_i,x_i, x_i, ...)$, modulo the equivalence relation.\n\nAny ideas? Thank you!",
+  "lean": "theorem main : ∃ (L : FirstOrder.Language.{0, 0}) (φ : L.Formula Unit) (M : ℕ → L.Structure ℕ),\n  (∀ n k, k ≤ n → @Language.Formula.Realize L ℕ (M n) Unit φ (fun _ => k)) ∧\n  ¬ ∃ (N : Type*) (_ : Nonempty N) (S : L.Structure N),\n    ∀ x : N, @Language.Formula.Realize L N S Unit φ (fun _ => x)",
+  "solution": {
+    "problem_id": "mo-119311",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210040",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:06.847712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:14Z"
+}

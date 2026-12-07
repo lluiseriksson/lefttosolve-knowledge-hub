@@ -1,0 +1,37 @@
+{
+  "id": "mo-266040",
+  "title": "Embedding powers of a subshift into full shifts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266040",
+  "module": "OMAStatements.S_mo_266040",
+  "file": "statements/mo-266040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a subshift over a finitely generated group $G$.\n\nLet $K(X)$ denote the smallest cardinality of any alphabet $A$ such that $X$ embeds (continuously and $G$-equivariantly) into $A^G$. For example, if $G$ is surjunctive, and $X$ is the full shift on $d$ letters, then $K(X)=d$.\n\nLet $X^n$ denote the cartesian product of $n$ copies of $X$, equipped with the diagonal $G$-action--this is again a subshift over $G$. For example, if $X$ is the full shift on $d$ letters, then $X^n$ is the full shift on $d^n$ letters.\n\nBecause $K(X\\times Y)\\leq K(X)K(Y)$, the function $n\\mapsto \\log(K(X^n))$ is manifestly subadditive, so we know that $\\frac{\\log(K(X^n))}{n}$ converges. Let $K^*(X)=\\exp\\left(\\lim_{n\\rightarrow\\infty}\\frac{\\log(K(X^n))}{n}\\right)$. For example, if $G=\\mathbb{Z}$ and $X$ consists of $6$ points, each having stabilizer $2\\mathbb{Z}$, then $K^*(X)=6^{1/2}$, since if $\\#A=d$, then $A^\\mathbb{Z}$ has $d^2-d$ points of period exactly $2$.\n\nQuestions\n\nFirst, is this invariant (i.e., $K^*$) well known?\n\nSecond, does $K^*(A^G)=\\#A$ for all finite sets $A$ and all finitely generated groups $G$?\n\nFinally, if $X$ is an nontrivial SFT over $G=\\mathbb{Z}$, is it always true that …",
+  "lean": "theorem main : ∀ (G A : Type*) [Group G] [Group.FG G] [Fintype A],\n    Tendsto (fun n : ℕ => (alphabetSize G A n : ℝ) ^ (n⁻¹ : ℝ)) atTop\n      (𝓝 (Fintype.card A : ℝ))",
+  "solution": {
+    "problem_id": "mo-266040",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210023",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.539975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:29Z"
+}

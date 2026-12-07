@@ -1,0 +1,36 @@
+{
+  "id": "mo-484262",
+  "title": "Stability of stochastic differential equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/484262",
+  "module": "OMAStatements.S_mo_484262",
+  "file": "statements/mo-484262.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484262.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an SDE of the form\n$$dX^\\mu_t = a(t, X^\\mu_t) dt + \\sigma(t, X^\\mu_t) dB_t$$\nwith initial condition $X^\\mu_0 \\sim \\mu$, where $\\mu$ is some measure on $\\mathbb{R}^d$.\nI am searching for stability results of the following form:\n$$\\mu_n \\longrightarrow \\mu \\qquad \\Longrightarrow \\qquad Law(X^{\\mu_n}_t) \\longrightarrow Law(X^\\mu_t) \\,.$$\nHere the convergence could be in the weak topology, for example. As far as I understand, supposing some well-posedness theory, the mapping\n$$(\\mu, t) \\longrightarrow Law(X^\\mu_t)$$\nshould be well-defined, and hence my question should make sense.\n\nPerhaps I don't know the right terminology but my search hasn't been successfull so far.\n\nI would like to apply the Fokker-Planck/Kolmogorov forward equation in a setting where the initial distribution is a Dirac-delta. Instead of using some weak formulation it would be easiest for me to use an approximation result and work with a smooth distribution of intitial data. That's why I am searching for such a stability result.\n\nThank you!",
+  "lean": "theorem main :\n    ∀ (a : ℝ → ℝ) (_ : Measurable a) (_ : ∀ x, 0 ≤ a x ∧ a x ≤ 1)\n      (Φ : ℝ → ℝ → ℝ),\n      (∀ x, ∃! u : ℝ → ℝ,\n        Continuous u ∧ (∀ t < 0, u t = x) ∧\n        ∀ t ≥ 0, u t = x + ∫ s in (0 : ℝ)..t, a (u s)) →\n      (∀ x, Continuous (Φ x) ∧ (∀ t < 0, Φ x t = x) ∧\n        ∀ t ≥ 0, Φ x t = x + ∫ s in (0 : ℝ)..t, a (Φ x s)) →\n      (∀ t, Measurable (fun x => Φ x t)) →\n      ∀ (μn : ℕ → Measure ℝ) (μ : Measure ℝ),\n        (∀ n, IsProbabilityMeasure (μn n)) → IsProbabilityMeasure μ →\n        (∀ f : BoundedContinuousFunction ℝ ℝ, Tendsto (fun n => ∫ x, f x ∂μn n) atTop (𝓝 (∫ x, f x ∂μ))) →\n        ∀ t ≥ 0, ∀ f : BoundedContinuousFunction ℝ ℝ,\n          Tendsto (fun n => ∫ x, f x ∂Measure.map (fun y => Φ y t) (μn n)) atTop\n            (𝓝 (∫ x, f x ∂Measure.map (fun y => Φ y t) μ))",
+  "solution": {
+    "problem_id": "mo-484262",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206308",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:06.942522+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T22:35:13Z"
+}
