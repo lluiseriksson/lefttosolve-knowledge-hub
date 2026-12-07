@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a258333",
+  "title": "A258333: Number of (primitive) weird numbers of the form 2^n*p*q, with odd primes p < q.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A258333",
+  "module": "OMAStatements.S_oeis_a258333",
+  "file": "statements/oeis-a258333.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a258333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From M. F. Hasler, Jul 16 2016: However, p is not unique in general, e.g.: - for k = 3, p = 19 we have two pwn (with q = 61 and q = 71), - for k = 5, p = 71 yields two pwn (with q = 523 and q = 541) and p = 67 yields three pwn (for q = 887, 971 and 1021). I conjecture that there is an increasing number of pwn with, e.g., p = nextprime(2^(k+1)). Also, if 2^k p q and 2^k p' q are both weird, then usually 2^k p\" q is weird for all p\" between p and p'. The first exceptions are: - for k = 10, [p, p', q] = [2713, 2729, 8191]; - for k = 11, five exceptions: [6197, 6203, 12049], [6113, 6131, 12289], [6113, 6131, 12301], [6121, 6133, 12323], and [5441, 5449, 16411]; - for k = 12 there are seven exceptions. These exceptions occur when q/p is close to an integer, (p, q) ~ (3/4, 3/2)*2^(k+2) or (2/3, 2)*2^(k+2).",
+  "lean": "theorem main :\n    NextPrimeAbove (2 ^ (11 + 1)) 4099 ∧\n    NextPrimeAbove (2 ^ (12 + 1)) 8209 ∧\n    (slice 11 4099).Finite ∧ (slice 12 8209).Finite ∧\n    (slice 12 8209).ncard < (slice 11 4099).ncard",
+  "solution": {
+    "problem_id": "oeis-a258333",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213233",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-07T01:02:39.091241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:02Z"
+}

@@ -1,12 +1,21 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T05:59:27Z` (Cycle #373). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T06:10:39Z` (Cycle #374). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (4961 enriched items)
+## Domain: `algebra_complexity_coding_info` (4974 enriched items)
 
+- **`mo-136188`** (`pending` / `proof`, 2026-12-07) — When does order matter when decomposing a boundedly generated group
+  - Repos: `det-matrix-product-verification-certificates`, `npt-bound-entanglement-sharp-dimension-family`, `sharp-costs-semigroups-forgotten-order-v2`, `unitary-multiplicative-finite-free-info` | Detail: `enriched/problems/mo-136188.json`
+  - Lean: `theorem main : ∃ (G : Type) (_ : Group G), Group.FG G ∧ AllOrders G ∧     ¬ ∃ H : Subgroup G, H.FiniteIndex ∧ Polycyclic H`
+- **`mo-112469`** (`pending` / `proof`, 2026-12-07) — Characterization of the elements of an infinite simple group
+  - Repos: `row-sums-method-not-theorem-v2`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates`, `covering-spectral-gap-dichotomy` | Detail: `enriched/problems/mo-112469.json`
+  - Lean: `theorem main :     ∀ f : Equiv.Perm ℤ,       f ∈ classTranspositionGroup ↔         IsResidueClassWiseAffine f ∧ ∀ x : ℤ, 0 ≤ f x ↔ 0 ≤ x`
 - **`arxiv-1808.07923`** (`pending` / `proof`, 2026-12-07) — Boundaries of Baumslag-Solitar Groups
   - Repos: `quantum-entropic-metric-geometry`, `sharp-costs-semigroups-forgotten-order-v2`, `local-certification-phase-boundary`, `beyond-gap-gibbs-certificates` | Detail: `enriched/problems/arxiv-1808.07923.json`
   - Lean: `theorem main : ∀ {G X Y : Type u} [Group G] [MetricSpace X] [ProperSpace X]     [MulAction G X] [MetricSpace Y] [CompactSpace Y] [Nonempty Y]     (Z : Set Y) (e : X → Y), IsEmbeddi`
+- **`mo-194894`** (`pending` / `proof`, 2026-12-07) — Can every finite abelian $p$-group with duality pairing be written as cokernel of a symmetric matrix over the $p$-adic integers?
+  - Repos: `det-matrix-product-verification-certificates`, `c89c-ramsey-k6-bilinear-refinement`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-194894.json`
+  - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (G : Type) [AddCommGroup G] [Finite G],       (∀ g : G, ∃ k : ℕ, p ^ k • g = 0) →       ∀ δ : G →+ (G →+ RationalCircle),         (∀ g h`
 - **`mo-117527`** (`pending` / `proof`, 2026-12-07) — Reflexive-saturated Banach spaces
   - Repos: `functional-numradius-mercer-banach-lp`, `affine-subspace-even-quadratic`, `openai-omega-nine-fourths-lower-bound-certificates`, `openai-strongly-polynomial-lp-certificates` | Detail: `enriched/problems/mo-117527.json`
   - Lean: `theorem main :     ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X),       CompleteSpace X ∧       IsStronglyReflexiveSaturated X ∧       (IsomorphicallyEmbeds ellInft`
@@ -45,42 +54,36 @@ Updated `2026-12-07T05:59:27Z` (Cycle #373). Each entry includes the Lean 4 theo
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R1.H2.R3.H2.R1.H2.R1.H2.R1.H2.json`
 - **`Erdos101.erdos_101.R1.H2.R1.H2.R2.H2.R2.H3.R2.H4`** (`step` / `proof`, 2026-12-07) — Step H4 of Erdos101.erdos_101.R1.H2.R1.H2.R2.H2.R2.H3
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R1.H2.R2.H2.R2.H3.R2.H4.json`
-- **`mo-301381`** (`pending` / `proof`, 2026-12-07) — sets of partitions associating any two elements exactly once
-  - Repos: `jsp-000935-euclidean-partition`, `erdos-128-one-fortieth`, `extension-complexity-cartesian-certificates`, `extension-complexity-nonadditivity-certificates` | Detail: `enriched/problems/mo-301381.json`
-  - Lean: `theorem main : ∀ n : ℕ,     (∀ S : Setoid (Fin n), ∃! r, r ∈ rounds n ∧ ∀ i j, Meets r i j ↔ S.r i j) ∧     (∀ K ∈ generate n, IsKlatsch K) ∧     (∀ K : Schedule n, IsKlatsch K →  `
-- **`mo-328391`** (`pending` / `disproof`, 2026-12-07) — Fusion category and induction matrix to its Drinfeld center: combinatorial properties
-  - Repos: `orth-matrix-rep-phase-transition`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-verification-sharp-constant-and-nonscalar` | Detail: `enriched/problems/mo-328391.json`
-  - Lean: `theorem main : GroupEquality ∧ Hopf.hopfMultiplicityQuestion`
-- **`mo-470707`** (`pending` / `proof`, 2026-12-07) — lifting a family of curves to a family of sections of a vector bundle?
-  - Repos: `npt-bound-entanglement-sharp-dimension-family`, `curve-isoperimetric-csf-geometry`, `d4-ym-topological-admissibility`, `coadjoint-flag-manifold-synchronization` | Detail: `enriched/problems/mo-470707.json`
-  - Lean: `theorem main :     ∀ {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]       [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)       [TopologicalSp`
 
-## Domain: `analytic_number_theory_arithmetic` (2798 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (2809 enriched items)
 
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R3.H3.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R3.H3
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R3.H3.R41.H3.json`
 - **`Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H2.R3.H1.R3.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H2.R3.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H2.R3.H1.R3.H3.json`
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R41.H3.json`
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3.json`
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H2.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H2.R41.H1.json`
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1.json`
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3.json`
 - **`oeis-a245396.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A245396: Largest prime not exceeding prime(n)^(1 + 1/n).
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/oeis-a245396.R1.H1.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1.json`
 - **`Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2.R41.H3.json`
 - **`OeisA218656.conjecture_3.R2.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Partitions $2n + 1 = x + y$ with $x^4 + y^4$ prime — conjecture 3
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `paper150-higher-dim-partitions` | Detail: `enriched/problems/OeisA218656.conjecture_3.R2.H1.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1.json`
+- **`mo-194894`** (`pending` / `proof`, 2026-12-07) — Can every finite abelian $p$-group with duality pairing be written as cokernel of a symmetric matrix over the $p$-adic integers?
+  - Repos: `det-matrix-product-verification-certificates`, `c89c-ramsey-k6-bilinear-refinement`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-194894.json`
+  - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (G : Type) [AddCommGroup G] [Finite G],       (∀ g : G, ∃ k : ℕ, p ^ k • g = 0) →       ∀ δ : G →+ (G →+ RationalCircle),         (∀ g h`
 - **`mo-204066`** (`pending` / `proof`, 2026-12-07) — How does one calculate/estimate/guarantee the girth of a non-Abelian Cayley graph?
   - Repos: `monotone-splitting-cayley-geometry`, `biased-graph-lorentzian-wall-chasm`, `gauge-baryonic-graph-chasm`, `non-tracial-kms-ancilla-collapse-ricci` | Detail: `enriched/problems/mo-204066.json`
   - Lean: `theorem main : ∃ c : ℝ, 0 < c ∧ ∀ p : ℕ, p.Prime →     ∀ (v : Matrix.SpecialLinearGroup (Fin 2) (ZMod p))       (w : (SimpleGraph.mulCayley (gens p)).Walk v v), w.IsCycle →       c`
@@ -99,35 +102,33 @@ Updated `2026-12-07T05:59:27Z` (Cycle #373). Each entry includes the Lean 4 theo
 - **`mo-312122`** (`pending` / `proof`, 2026-12-07) — Spectral Gap of Elliptic Operator
   - Repos: `covering-spectral-gap-dichotomy`, `pde-spectral-energy-cfl-geometry`, `beyond-gap-gibbs-certificates`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/mo-312122.json`
   - Lean: `theorem main : ∀ (d : ℕ), 0 < d → ∀ (a : Space d → ℝ) (m M C : ℝ), 0 < m → 0 < C →     Measurable a → (∀ᵐ x ∂volume.restrict (Ball d), m ≤ a x ∧ a x ≤ M) →     (∀ u : Space d → ℝ, `
-- **`oeis-a210480.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A210480: Number of primes p<n with p-1 and p+1 both practical, and n-p prime or practical.
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a210480.R1.H1.json`
 
 ## Domain: `erdos_combinatorics_graphs` (1955 enriched items)
 
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R3.H3.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R3.H3
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R3.H3.R41.H3.json`
 - **`Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H2.R3.H1.R3.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H2.R3.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H2.R3.H1.R3.H3.json`
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R41.H3.json`
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3.json`
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R1.H1.R41.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H2.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H2.R41.H1.json`
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.R41.H1.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1.json`
-- **`Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2.R41.H3.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R2.H3.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R2.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R2.H3.R3.H2.json`
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H3.R41.H3.json`
 - **`Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R3.H2.R1.H2.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R3.H2.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R3.H2.R1.H2.R3.H2.json`
+- **`Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R1.H2.R41.H3.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R3.H1.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R2.H3.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R2.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R2.H3.R3.H2.json`
 - **`mo-204066`** (`pending` / `proof`, 2026-12-07) — How does one calculate/estimate/guarantee the girth of a non-Abelian Cayley graph?
   - Repos: `monotone-splitting-cayley-geometry`, `biased-graph-lorentzian-wall-chasm`, `gauge-baryonic-graph-chasm`, `non-tracial-kms-ancilla-collapse-ricci` | Detail: `enriched/problems/mo-204066.json`
   - Lean: `theorem main : ∃ c : ℝ, 0 < c ∧ ∀ p : ℕ, p.Prime →     ∀ (v : Matrix.SpecialLinearGroup (Fin 2) (ZMod p))       (w : (SimpleGraph.mulCayley (gens p)).Walk v v), w.IsCycle →       c`
@@ -149,8 +150,11 @@ Updated `2026-12-07T05:59:27Z` (Cycle #373). Each entry includes the Lean 4 theo
 - **`Erdos101.erdos_101.R1.H2.R1.H2.R3.H2.R2.H3.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos101.erdos_101.R1.H2.R1.H2.R3.H2.R2.H3.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R1.H2.R3.H2.R2.H3.R1.H2.R1.H2.json`
 
-## Domain: `general` (1509 enriched items)
+## Domain: `general` (1510 enriched items)
 
+- **`oeis-a179772`** (`pending` / `proof`, 2026-12-07) — A179772: Position of ones in A179771.
+  - Repos: none | Detail: `enriched/problems/oeis-a179772.json`
+  - Lean: `theorem main : ∀ n : ℕ, 167 ≤ n → A179771 n = 1`
 - **`oeis-a117150.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A117150: Retrograde trajectory of 4 under map k -> A094077(k).
   - Repos: none | Detail: `enriched/problems/oeis-a117150.R1.H1.json`
 - **`mo-143083`** (`pending` / `proof`, 2026-12-07) — Spin structures and divisibility of cohomology classes
@@ -205,11 +209,12 @@ Updated `2026-12-07T05:59:27Z` (Cycle #373). Each entry includes the Lean 4 theo
   - Repos: `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/oeis-a067803.R1.H1.R1.H2.json`
 - **`oeis-a395513.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A395513: a(n) is the smallest number where the largest density of numbers with the same signature as A025487(n) among the first a(n) positi
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Detail: `enriched/problems/oeis-a395513.R1.H1.json`
-- **`oeis-a247034.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A247034: Smallest integer x such that the number of integers y<x satisfying sigma(y)/y > sigma(x)/x is exactly n.
-  - Repos: `nearly-optimal-integer-roots-certificates`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/oeis-a247034.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (2985 enriched items)
+## Domain: `spectral_matrix_operator_pde` (2993 enriched items)
 
+- **`mo-194894`** (`pending` / `proof`, 2026-12-07) — Can every finite abelian $p$-group with duality pairing be written as cokernel of a symmetric matrix over the $p$-adic integers?
+  - Repos: `det-matrix-product-verification-certificates`, `c89c-ramsey-k6-bilinear-refinement`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-194894.json`
+  - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (G : Type) [AddCommGroup G] [Finite G],       (∀ g : G, ∃ k : ℕ, p ^ k • g = 0) →       ∀ δ : G →+ (G →+ RationalCircle),         (∀ g h`
 - **`mo-117527`** (`pending` / `proof`, 2026-12-07) — Reflexive-saturated Banach spaces
   - Repos: `functional-numradius-mercer-banach-lp`, `affine-subspace-even-quadratic`, `openai-omega-nine-fourths-lower-bound-certificates`, `openai-strongly-polynomial-lp-certificates` | Detail: `enriched/problems/mo-117527.json`
   - Lean: `theorem main :     ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X),       CompleteSpace X ∧       IsStronglyReflexiveSaturated X ∧       (IsomorphicallyEmbeds ellInft`
@@ -266,12 +271,12 @@ Updated `2026-12-07T05:59:27Z` (Cycle #373). Each entry includes the Lean 4 theo
 - **`mo-131371`** (`pending` / `disproof`, 2026-12-07) — Non-crystallographic cluster algebras
   - Repos: `clifford-odd-spectral-localiser`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-131371.json`
   - Lean: `theorem main : ∀ x : ℕ → ℝ, (∀ i, 0 < x i) →     (∀ i, 1 ≤ i → x (i - 1) * x (i + 1) = (if Even i then x i ^ a else x i ^ (1:ℝ)) + 1) →     ∀ i, x (i + 14) = x i`
-- **`mo-463965`** (`pending` / `proof`, 2026-12-07) — SDE driven by Lévy processes
-  - Repos: `stochastic-martingale-markov-geometry`, `openai-omega-nine-fourths-lower-bound-certificates`, `spectral-switch-wigner-smith-memory-v2`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/mo-463965.json`
-  - Lean: `theorem main :     Measurable switch ∧ (∀ x, switch x = 0 ∨ switch x = 1) ∧     ∀ (Ω : Type*) [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]       (F : Filtration`
 
-## Domain: `yang_mills_lattice_qft` (410 enriched items)
+## Domain: `yang_mills_lattice_qft` (411 enriched items)
 
+- **`mo-194894`** (`pending` / `proof`, 2026-12-07) — Can every finite abelian $p$-group with duality pairing be written as cokernel of a symmetric matrix over the $p$-adic integers?
+  - Repos: `det-matrix-product-verification-certificates`, `c89c-ramsey-k6-bilinear-refinement`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-194894.json`
+  - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (G : Type) [AddCommGroup G] [Finite G],       (∀ g : G, ∃ k : ℕ, p ^ k • g = 0) →       ∀ δ : G →+ (G →+ RationalCircle),         (∀ g h`
 - **`mo-312122`** (`pending` / `proof`, 2026-12-07) — Spectral Gap of Elliptic Operator
   - Repos: `covering-spectral-gap-dichotomy`, `pde-spectral-energy-cfl-geometry`, `beyond-gap-gibbs-certificates`, `clifford-odd-spectral-localiser` | Detail: `enriched/problems/mo-312122.json`
   - Lean: `theorem main : ∀ (d : ℕ), 0 < d → ∀ (a : Space d → ℝ) (m M C : ℝ), 0 < m → 0 < C →     Measurable a → (∀ᵐ x ∂volume.restrict (Ball d), m ≤ a x ∧ a x ≤ M) →     (∀ u : Space d → ℝ, `
@@ -329,7 +334,4 @@ Updated `2026-12-07T05:59:27Z` (Cycle #373). Each entry includes the Lean 4 theo
 - **`mo-396680`** (`pending` / `disproof`, 2026-12-07) — Is the natural map from the free Lie algebra to the free associative algebra injective?
   - Repos: `universal-commutator-closure-ricci`, `lie-algebra-trainability-certificates`, `lie-lindblad-milnor-spin-parity`, `universal-ancilla-collapse-ricci-curvature` | Detail: `enriched/problems/mo-396680.json`
   - Lean: `theorem main : ∃ (R : Type u) (X : Type v) (ring : CommRing R),     letI : CommRing R := ring     Nontrivial R ∧ ¬ Function.Injective (rho R X)`
-- **`mo-386764`** (`pending` / `proof`, 2026-12-07) — Commutators and brackets in nilpotent Lie algebras
-  - Repos: `coding-theory-delsarte-ml-geometry`, `lie-lindblad-milnor-spin-parity`, `universal-commutator-closure-ricci`, `five-level-inverse-commutator-cost-v2` | Detail: `enriched/problems/mo-386764.json`
-  - Lean: `theorem main : ∀ {k L G : Type*} [Field k] [CharZero k] [LieRing L] [LieAlgebra k L]     [Group G] (e : L ≃ G) (hzero : e 0 = 1) (hinv : ∀ x : L, e (-x) = (e x)⁻¹)     (n : ℕ) (wor`
 

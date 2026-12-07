@@ -1,0 +1,36 @@
+{
+  "id": "mo-471521",
+  "title": "Congruences between hypergeometric functions coming from modular forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/471521",
+  "module": "OMAStatements.S_mo_471521",
+  "file": "statements/mo-471521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the formal power series\n$${}_2F_1(1/12,5/12;1;z)^{24}-{}_2F_1(1/12,7/12;1;z)^{24}=-z/3-z^2/2-(320293/559872)z^3-\\cdots$$\nIt follows from a theorem on modular forms that for $p\\ge5$ the coefficient of $z^{p-1}$ is divisible by $p$ (more is true when considering the coefficient of $z^{p^r-1}$). Can this be proved directly without appealing to mfs ? (just out of curiosity).\n\nSame question for\n$${}_2F_1(1/12,7/12;1,z)^{18}-{}_2F_1(1/6,5/6;1,z)^{18}$$\n\nADDED:\n\nI realize that I should have asked first much simpler similar questions:\n${}_2F_1(1/12,5/12;1,z)^k$ for $k=1,2,3,4,5,6,8,10$, and\n${}_2F_1(1/12,7/12;1,z)^k$ for $k=1,2,3,4,6,7,9$.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 5 ≤ p → p < 50 →\n    (p : ℤ) ∣ (PowerSeries.coeff (p - 1) (F (1 / 12) (5 / 12) ^ 24 - F (1 / 12) (7 / 12) ^ 24)).num",
+  "solution": {
+    "problem_id": "mo-471521",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207793",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:24.723623+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:15Z"
+}

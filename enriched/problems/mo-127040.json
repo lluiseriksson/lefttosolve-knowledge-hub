@@ -1,0 +1,37 @@
+{
+  "id": "mo-127040",
+  "title": "Matula-Goebel ordering of rooted trees intrinsic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/127040",
+  "module": "OMAStatements.S_mo_127040",
+  "file": "statements/mo-127040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was somewhat recently introduced to the Matula-Goebel bijection between rooted trees and natural numbers. (nicely illustrated here http://keithbriggs.info/matula.html) Looking through them, I noticed that smaller integers were repeated as 'terminal subtrees' more often, which led me to wonder whether the MG numbering actually provided a perfect index of how frequently a given rooted tree would appear as such in the set of ALL rooted trees. I already knew that Schenk's Theorem implied that any (rooted) subtree would eventually occur in almost all (rooted) trees, and thus have asymptotic density of 1, but perhaps some subtrees raced to that density reliably faster than others? \n\nTo find the set of trees containing our subtree of interest, we start with a set containing only the integer representing that subtree.\n\n• for every n in the set, find the nth prime.\n\n• add all multiples of this prime to the set.\n\n• goto 1\n\nIt seems entirely believable that the asymptotic density of all such sets must be 1 regardless of the starting integer...but larger starting n consistently have larger gaps in the final sequence. For two sets starting from different n, clearly there were at most a …",
+  "lean": "theorem main :\n    (∀ (a b : Tree) (n : ℕ), nodes a = nodes b →\n      Nonempty (Hosts a n ≃ Hosts b n)) ∧\n    matula limb18 = 18 ∧ matula limb19 = 19 ∧\n    (∀ n ≥ 7, Nat.card (Hosts limb18 n) < Nat.card (Hosts limb19 n)) ∧\n    (∀ t, treeRaw false t = matula t) ∧\n    (∀ odd, Function.Surjective (treeRank odd)) ∧\n    (∀ odd a t, treeRank odd a = treeRank odd t ↔ Iso a t) ∧\n    (∀ odd a t, Reaches odd (treeRank odd a) (treeRank odd t) ↔ Has a t) ∧\n    (∀ odd m, Filter.Tendsto (frequency odd m) Filter.atTop (nhds 1)) ∧\n    (∀ odd m n, m < n → ∀ X, prefixCount odd n X ≤ prefixCount odd m X) ∧\n    (∀ odd m n, m < n → ∀ X > n,\n      prefixCount odd n X + powerGap (rankPrime odd m) (rankPrime odd n) (rawCode odd (X - 1))\n        ≤ prefixCount odd m X) ∧\n    (∀ odd m n, m < n → ∀ K : ℕ, ∀ᶠ X in Filter.atTop,\n      prefixCount odd n X + K ≤ prefixCount odd m X) ∧\n    treeRank false cherry < treeRank false chainFour ∧\n    treeRank true chainFour < treeRank true cherry",
+  "solution": {
+    "problem_id": "mo-127040",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213010",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:38.034564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-459602",
+  "title": "Does any warped product metric with harmonic Weyl curvature admit a structure of zero radial Weyl curvature?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459602",
+  "module": "OMAStatements.S_mo_459602",
+  "file": "statements/mo-459602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Riemannian manifold $(M, g)$ has harmonic Weyl curvature iff its Schouten tensor is Codazzi, and if there exists $f: M \\to \\mathbb{R}$ such that $W(\\bullet, \\bullet, \\bullet, \\nabla f) = 0$, one says $(M, g, f)$ has zero radial Weyl curvature. Some papers show that under certain conditions in addition to zero radial curvature the manifold decomposes as a warped product (see, for instance, this paper). I'm interested in the reciprocal: if $M = B \\times_h N$ is a warped product (which does not reduce to a Riemannian product) with harmonic Weyl curvature (which, in particular, implies that $N$ is Einstein), is it true that there exists a non constant $f: M \\to \\mathbb{R}$ (or non constant $f: B \\to \\mathbb{R}$) such that $W(\\bullet, \\bullet, \\bullet, \\nabla f) = 0$? I think it might be useful to suppose $B = I \\times_{\\tilde{h}} \\tilde{N}$ itself is a warped product over a one-dimensional base and $h$ depends only on $I$.",
+  "lean": "theorem main :\n    (∀ i (n : ℕ), ContDiff ℝ n (fun x => weight x i)) ∧\n    (∀ x u, u ≠ 0 → 0 < metric x u u) ∧\n    (∀ x u v, metric x u v =\n      weight x 0 ^ 2 * u 0 * v 0 + innerWarp x ^ 2 * (u 1 * v 1) +\n      outerWarp x ^ 2 * (u 2 * v 2 + u 3 * v 3 + u 4 * v 4)) ∧\n    (∀ x, 0 < innerWarp x ∧ 0 < outerWarp x) ∧\n    (∃ x y, innerWarp x ≠ innerWarp y ∧ outerWarp x ≠ outerWarp y) ∧\n    (∀ x i j, metric x (frame x i) (frame x j) = delta i j) ∧\n    (∀ x i j, ricci x i j = 0) ∧\n    (∀ x i j k, schoutenDerivative x i j k = schoutenDerivative x j i k) ∧\n    (∀ x v : Point,\n      (∀ i j k, ∑ l, weyl x i j k l * v l = 0) → v = 0) ∧\n    (∀ f : Point → ℝ, Differentiable ℝ f →\n      (∀ x i j k, ∑ l, weyl x i j k l * direction x l f = 0) →\n      ∀ x y, f x = f y)",
+  "solution": {
+    "problem_id": "mo-459602",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213242",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:16.468838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:09:59Z"
+}

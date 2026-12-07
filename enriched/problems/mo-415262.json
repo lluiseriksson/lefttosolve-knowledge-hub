@@ -1,0 +1,36 @@
+{
+  "id": "mo-415262",
+  "title": "Exponentials and other functions of sums of anti-commuting operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/415262",
+  "module": "OMAStatements.S_mo_415262",
+  "file": "statements/mo-415262.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415262.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that if $A$ and $B$ are commuting operators, then $\\exp(A+B) = \\exp(A) \\exp(B)$. Is there a similar formula if $A$ and $B$ are anti-commuting (that is, $AB+BA = 0$)?\n\nI have developed a formula for $f(A+B)$ when $f$ is analytic and $A$ and $B$ anti-commute, and I want to know if this is already in the literature.\n\nWe can formally write $f(z) = g(z^2) + z h(z^2)$ where $g(z) = \\dfrac{f(\\sqrt z) + f(-\\sqrt z)}2$ and $h(z) = \\dfrac{f(\\sqrt z) - f(-\\sqrt z)}{2\\sqrt z}$. Then\n$$ f(A+B) = g(A^2 + B^2) + (A+B) h(A^2 + B^2) .$$\nSince $A^2$ and $B^2$ commute, $g$ and $h$ can be expanded as power series in the traditional manner.\n\nIt is not hard to prove, and I think it is quite cute.",
+  "lean": "theorem main : ∀ (𝔸 : Type) [NormedRing 𝔸] [NormedAlgebra ℂ 𝔸] [CompleteSpace 𝔸] (A B : 𝔸)\n    (a : ℕ → ℂ), A * B + B * A = 0 → Summable (fun k => ‖a k‖ * ‖A + B‖ ^ k) →\n      ∑' k, a k • (A + B) ^ k =\n        ∑' k, a (2 * k) • (A ^ 2 + B ^ 2) ^ k +\n          (A + B) * ∑' k, a (2 * k + 1) • (A ^ 2 + B ^ 2) ^ k",
+  "solution": {
+    "problem_id": "mo-415262",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99002",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T00:09:49.039371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:22Z"
+}

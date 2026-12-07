@@ -1,0 +1,36 @@
+{
+  "id": "mo-475177",
+  "title": "Problem Deducing the value of Quadratic Hilbert Symbol from Explicit Formulas",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/475177",
+  "module": "OMAStatements.S_mo_475177",
+  "file": "statements/mo-475177.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475177.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question concerns the explicit law for the Hilbert Symbol given in Sur les lois de réciprocfites explicites I by Henniart. I am trying to deduce the classical value of the Hilbert Symbol in $\\mathbb{Q}_2$ with the method explained here but I simply do not get the right answer.\nI am not a native French speaker so I might be misunderstanding something or making a silly mistake, but I do not see it.\n\nIn any case, we want to compute $(u, 2)$. Using the uniformizer $\\pi = 2$ we can expand $u$ in a power series and get $u = 1 + a_1*2 + a_2*2^2 + ...$, which in turn produces the series\n\n$$f(X) = 1 + a_1X + a_2X^2 + ...$$\n\nThe results of the paper imply that the Hilbert Symbol coincides with a residue at $0$ of a series. The residue being\n\n$$Res\\left(\\dfrac{\\rho l(f)}{X}\\right).$$\nIn here, $l(f)$ is the Artin-Hasse-Shafarevic logarithm and it is defined in the paper as\n\n$$l(f) = \\dfrac{1}{2}\\log\\left(\\dfrac{f^2}{\\Delta(f)}\\right),$$\n\nwhere $\\Delta$ is the action of Frobenius in coefficients and sends $X$ to $X^2$. I have never seen this Artin-Hasse logarithm defined like this before, I see it as $\\left(1-\\dfrac{\\Delta}{2}\\right)\\log(f)$.\n\nAlso $\\rho$ is a certain series he …",
+  "lean": "theorem main :\n    (((1 + rootLift) ^ 2 - 1) * (1 - X) ^ 2 : PowerSeries ℤ_[2]) = X * (2 - X) ∧\n    IsHenniartSeries (fun i ↦ (geometricInverse i : ℚ_[2])) ∧\n    (∀ i, 2 * geometricInverse i - geometricInverse (i - 1) =\n      if i = 0 then 1 else 0) ∧\n    (∀ n : ℕ, originInverse n = ((2 : ℚ_[2])⁻¹) ^ (n + 1)) ∧\n    ¬ IsHenniartSeries originInverse ∧\n    (∀ c, correction 1 1 c = 0) ∧\n    (∀ (L : PowerSeries ℤ_[2]), constantCoeff L = 0 →\n      Summable (fun j : ℕ ↦ geometricInverse (Int.negSucc j) *\n        coeff (j + 2) ((1 - X) ^ 2 * L)) ∧\n      (∀ c, henniartResidue c L = (integralResidue L : ℚ_[2])) ∧\n      PadicInt.toZMod (integralResidue L) = PadicInt.toZMod (coeff 2 L)) ∧\n    ∀ u : ℤ_[2]ˣ,\n      let f := (binaryLift (u : ℤ_[2])).map PadicInt.Coe.ringHom\n      let a := digit (u : ℤ_[2]) 1\n      let b := digit (u : ℤ_[2]) 2\n      (∀ n, digit (u : ℤ_[2]) n < 2) ∧\n      HasSum (fun n : ℕ ↦ (digit (u : ℤ_[2]) n : ℤ_[2]) * 2 ^ n) (u : ℤ_[2]) ∧\n      henniartLog f = logOf f - C (1 / 2 : ℚ_[2]) * expand 2 (by decide) (logOf f) ∧\n      residueAtOrigin (henniartLog f) = (a : ℚ_[2]) / 2 ∧\n      ∃ (L : PowerSeries ℤ_[2]) (e : ℤ_[2]),\n        L.map PadicInt.Coe.ringHom = henniartLog f ∧\n        (e : ℚ_[2]) = (((u : ℤ_[2]) : ℚ_[2]) ^ 2 - 1) / 8 ∧\n        (∀ c, henniartResidue c L = (integralResidue L : ℚ_[2])) ∧\n        PadicInt.toZMod (integralResidue L) = (a : ZMod 2) + b ∧\n        PadicInt.toZMod (integralResidue L) = PadicInt.toZMod e ∧\n        sign (PadicInt.toZMod (integralResidue L)) = sign (PadicInt.toZMod e)",
+  "solution": {
+    "problem_id": "mo-475177",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213240",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:10.796793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:01Z"
+}

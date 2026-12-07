@@ -1,0 +1,37 @@
+{
+  "id": "mo-462340",
+  "title": "$L^{p}$ estimate for $\\Delta|\\nabla u|$ on a manifold with bounded Ricci curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462340",
+  "module": "OMAStatements.S_mo_462340",
+  "file": "statements/mo-462340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a more advanced question than Estimates of $\\Delta|\\nabla u|$ for harmonic function $u$ .\nThe Bochner formula and refined Kato inequality tells us that on a Riemannian manifold $(M^{n},g)$, if $u$ is a harmonic function in $B_{2}(x)\\subset (M^{n},g)$, then\n$$\n\\frac{1}{n}|\\nabla^{2}u|^{2}\\leqslant |\\nabla^{2}u|^{2}-|\\nabla|\\nabla u||^{2}=|\\nabla u|\\Delta|\\nabla u|-Ric(\\nabla u,\\nabla u)\\leqslant |\\nabla^{2}u|^{2}.\n$$\nMy question is how to obtain an analogous $L^{p}$ estimate for $\\Delta|\\nabla u|$. Let me fully state my question below.\n\nFor any $\\delta>0$, does there exist $\\epsilon>0$ such that if $(M^{n},g)$ is a manifold with $|Ric|\\leqslant\\epsilon$ and $u$ is a harmonic function in $B_{2}(x)\\subset (M^{n},g)$ with\n$$\n\\begin{split}\n&|\\nabla u|\\leqslant 1,\\\\\n&\\int_{B_{2}}||\\nabla u|-1|<\\epsilon, \\\\\n&\\int_{B_{2}}|\\nabla^{2}u|^{2p} < \\epsilon\n\\end{split}\n$$ for some integer $p\\geqslant1$, then\n$$\n\\int_{B_{1}}(\\Delta|\\nabla u|)^{p}<\\delta \\ ?\n$$\nThis problem has been solved in the case of Euclidean space. See Estimates of $\\Delta|\\nabla u|$ for harmonic function $u$ . But on a manifold with $|Ric|\\leqslant\\epsilon$, that method seems to not work, since we cannot get …",
+  "lean": "theorem main :\n    ∀ (p : ℕ), 2 ≤ p → ∀ ε : ℝ, 0 < ε →\n    ∃ L a : ℝ, 0 < L ∧ 0 < a ∧\n      (∀ q : Cover, laplacian (potential a) q = 0) ∧\n      (∀ q ∈ cylinderBall L 2, 0 < gradientLength (potential a) q ∧\n        gradientLength (potential a) q ≤ 1) ∧\n      (∫⁻ q in cylinderBall L 2, ENNReal.ofReal |gradientLength (potential a) q - 1|)\n        < ENNReal.ofReal ε ∧\n      (∫⁻ q in cylinderBall L 2, ENNReal.ofReal (hessianSq (potential a) q ^ p))\n        < ENNReal.ofReal ε ∧\n      (1 ≤ ∫⁻ q in cylinderBall L 1,\n        ENNReal.ofReal (laplacian (gradientLength (potential a)) q ^ p)) ∧\n      (∫⁻ q in cylinderBall L 1,\n        ENNReal.ofReal (laplacian (gradientLength (potential a)) q ^ p)) < ⊤",
+  "solution": {
+    "problem_id": "mo-462340",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212964",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:28:31.263251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:13Z"
+}

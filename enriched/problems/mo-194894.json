@@ -1,0 +1,36 @@
+{
+  "id": "mo-194894",
+  "title": "Can every finite abelian $p$-group with duality pairing be written as cokernel of a symmetric matrix over the $p$-adic integers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/194894",
+  "module": "OMAStatements.S_mo_194894",
+  "file": "statements/mo-194894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite abelian $p$-group (where $p$ is a prime). Suppose there exists a symmetric bilinear map $\\delta\\colon G\\times G\\to \\mathbb{Q}/\\mathbb{Z}$ such that the induced map $g\\to\\langle g,\\;\\rangle$, is an isomorphism from $G$ to $\\mathrm{Hom} (G, \\mathbb{Q}/\\mathbb{Z})$.\n\nThen, is it true that $G$ can be written as $\\mathbf{Z}_p^n/\\,\\mathrm{im} (A)$ for some symmetric matrix (i.e. a linear map) $A\\colon\\mathbf{Z}_p^n\\to\\mathbf{Z}_p^n$ for some positive integer $n$? (Here $\\mathbf{Z}_p$ denotes the $p$-adic integers)\n\nEDIT2: As user74230 has pointed out, the isomorphism $G\\to \\mathbf{Z}_p^n/\\,\\mathrm{im} (A)$ has to respect the evident bilinear forms on both sides. (Otherwise, the answer is trivial and $A$ does not depend on $\\delta$ as Amritanshu Prasad has pointed out).\n\nEDIT1: I had this question while reading the following paper: http://arxiv.org/pdf/1402.5129v1. In Theorem 2 of page 4 it says that, given a $p$-group with duality pairing $(G,\\delta )$ the probability (w.r.t. Haar measure) that $\\mathrm{coker}(A)\\cong (G,\\delta)$ converges to Cohen-Lenstra type probability measure when $n\\to\\infty$. The existance of the duality pairing seems relevant for this …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (G : Type) [AddCommGroup G] [Finite G],\n      (∀ g : G, ∃ k : ℕ, p ^ k • g = 0) →\n      ∀ δ : G →+ (G →+ RationalCircle),\n        (∀ g h, δ g h = δ h g) → Function.Bijective δ →\n        ∃ (ι : Type) (_ : Fintype ι) (_ : DecidableEq ι), Nonempty ι ∧\n          ∃ A : Matrix ι ι ℤ_[p], A.IsSymm ∧ (A.map (algebraMap ℤ_[p] ℚ_[p])).det ≠ 0 ∧\n            ∃ e : ((ι → ℤ_[p]) ⧸ matrixImage p A) ≃+ G,\n              ∀ x y : ι → ℤ_[p],\n                linkingValue p A x y = rationalToPadic p (δ (e x) (e y))",
+  "solution": {
+    "problem_id": "mo-194894",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104401",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T05:44:48.869896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:09:53Z"
+}

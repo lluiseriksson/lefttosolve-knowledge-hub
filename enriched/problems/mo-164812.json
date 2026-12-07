@@ -1,0 +1,37 @@
+{
+  "id": "mo-164812",
+  "title": "A question on Hilbert geometries as metric-measure spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/164812",
+  "module": "OMAStatements.S_mo_164812",
+  "file": "statements/mo-164812.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a Hilbert geometry is the interior of a convex body $K \\subset \\mathbb{R}^n$ provided with the metric\n$$\nd(x,y) = \\frac{1}{2} \\ln\\left(\\frac{|x-b|}{|y-b|}\\frac{|y-a|}{|x-a|}\\right) ,\n$$\nwhere $a$ and $b$ are the points of intersection of the boundary of $K$ and the straight line determined by $x$ and $y$ with the provision that $x$ lie in the segment $ay$ (and $y$ lie in the segment $xb$).\n\n Question. Given two metric balls $B_1$ and $B_2$ of finite Hausdorff measure $\\nu > 0$ in a Hilbert geometry $(K,d_K)$, is it true that the Hausdorff measure of $(B_1 + B_2)/2$, defined as the set formed by the midpoints for the Hilbert metric of all line segments having one endpoint in $B_1$ and another endpoint in $B_2$, is never greater than $\\nu$?\n\nThe idea is to see if Hilbert geometries behave as Hadamard manifolds in some sense.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (K : Set (Point n)), IsCompact K → Convex ℝ K → (interior K).Nonempty →\n    ∀ hilbertMetric : MetricSpace ↥(interior K), IsHilbertMetric K hilbertMetric →\n    letI : MetricSpace ↥(interior K) := hilbertMetric\n    letI : MeasurableSpace ↥(interior K) := borel ↥(interior K)\n    letI : BorelSpace ↥(interior K) := ⟨rfl⟩\n    ∀ (c₁ c₂ : ↥(interior K)) (r₁ r₂ : ℝ) (ν : ENNReal),\n      0 < ν → ν < ⊤ →\n      let B₁ := Metric.ball c₁ r₁\n      let B₂ := Metric.ball c₂ r₂\n      let μ : Measure ↥(interior K) := Measure.hausdorffMeasure (n : ℝ)\n      μ B₁ = ν → μ B₂ = ν →\n      μ {z | ∃ x ∈ B₁, ∃ y ∈ B₂,\n        (z : Point n) ∈ segment ℝ (x : Point n) (y : Point n) ∧\n        dist x z = dist z y} ≤ ν",
+  "solution": {
+    "problem_id": "mo-164812",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212831",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:33:06.552197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:24Z"
+}

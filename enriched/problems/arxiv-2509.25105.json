@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.25105",
+  "title": "A posteriori existence of strong solutions to the Navier-Stokes equations in 3D",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.25105",
+  "module": "OMAStatements.S_arxiv_2509_25105",
+  "file": "statements/arxiv-2509.25105.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.25105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Global existence of strong solutions to the three-dimensional incompressible Navier-Stokes equations remains an open problem.\n\nGlobal existence of strong solutions to the three-dimensional incompressible Navier-Stokes equations remains an open problem. A posteriori existence results offer a way to rigorously verify the existence of strong solutions by ruling out blow-up on a certain time interval, using only numerical solutions. In this work we present such a result for the Navier-Stokes equations subject to periodic boundary conditions, which makes use of a version of the celebrated blow-up criterion in the critical space $L^\\infty(L^3)$ by Iskauriaza, Serëgin and Shverak (2003). Our approach is based on a conditional stability estimate in $L^2$ and $L^3$. The a posteriori criterion that, if satisfied, verifies existence of strong solutions, involves only negative Sobolev norms of the residual. We apply the criterion to numerical approximations computed with mixed finite elements and an implicit Euler time discretisation. A posteriori error estimates allow us to derive a fully computable criterion without imposing any extra assumptions on the solution. While limited to short time intervals, with sufficient computational resources in principle the criterion might allow for a verification over longer time intervals than what can be achieved by theoretical means.",
+  "lean": "theorem main : ∀ (u v w : Fin 3 → Space → ℝ),\n    (∀ i, ContDiff ℝ ∞ (u i)) → (∀ i, ContDiff ℝ ∞ (v i)) →\n    (∀ i, ContDiff ℝ ∞ (w i)) →\n    (∀ i, UnitPeriodic (u i)) → (∀ i, UnitPeriodic (v i)) →\n    (∀ i, UnitPeriodic (w i)) →\n    (∀ x, ∑ i, coordDeriv i (u i) x = 0) →\n    convection u v w = -convection u w v",
+  "solution": {
+    "problem_id": "arxiv-2509.25105",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207507",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T00:58:43.768646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T06:10:11Z"
+}
