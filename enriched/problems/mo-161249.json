@@ -1,0 +1,36 @@
+{
+  "id": "mo-161249",
+  "title": "Example for a dynamical system which is not point-distal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/161249",
+  "module": "OMAStatements.S_mo_161249",
+  "file": "statements/mo-161249.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X, d)$ be a compact metric space, let $T$ be a group of actions on $X$. Then $(X,T)$ is a topological dynamical system with transformation group $T$, and we denote it by $(X,T)$. We say points $x, y\\in X$ are proximal when we have that $$\\inf_{t\\in T}\\ d(tx, ty)=0.$$ A point $x\\in X$ is called distal if it is only proximal to itself.\n\nA topological dynamical system $(X,T)$ is called point-distal if there exists a point $x\\in X$ such that $x$ is distal and the orbit of $x$ is dense in $X$. \n\nMinimal systems which are not point-distal are not hard to be produced. But when $T$ is abelian, there does not seem to be a large store of examples, according to Veech's paper \"point-distal flow\"(MR0267560). In this paper, Veech gave a example of a type of minimal systems which are not point-distal: the horocycle flows. \n\nMy question is that: when $T=\\mathbb{Z}$, except the horocycle flows, is there any other example of minimal dynamical system which is not point distal? I think such system exists, but I don't know how to construct one.",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : MetricSpace X) (_ : CompactSpace X) (_ : Nonempty X)\n      (_ : TotallyDisconnectedSpace X) (T : X ≃ₜ X),\n      IsMinimal T ∧ ¬ IsPointDistal T",
+  "solution": {
+    "problem_id": "mo-161249",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215930",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:59.252062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:47:00Z"
+}

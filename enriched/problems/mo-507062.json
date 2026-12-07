@@ -1,0 +1,36 @@
+{
+  "id": "mo-507062",
+  "title": "Stability of Pontryagin difference",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507062",
+  "module": "OMAStatements.S_mo_507062",
+  "file": "statements/mo-507062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my scientific work a lot depends on the so called Pontryagin difference which is sort of the opposite operation for the famous Minkowski sum and can be defined as follows$\\colon$\n\nDefinition.\nFor two subsets $X, Y\\subset\\mathbb{R}^n$, we denote $\\{s\\in\\mathbb{R}^n\\vert s+X\\subset Y\\}$ by $Y\\ominus X$. It is called the Pontryagin difference.\n\nWe will say that $Y$ is $X$ decomposable if $Y=X+(Y\\ominus X)$.\n\nWe may wonder does this property hold when we shift the facets of $Y$ a little bit using the set of parameters $t_i$. Namely\n\nDefinition.\nLet $Y$ be given by the system of linear inequalities $\\{\\alpha_i.x\\leq b_i\\}_{i=1}^{F}$ where $F$ is the number of facets of $Y$. We will denote $\\{\\alpha_i.x\\leq tb_i(1+s_i)\\}_{i=1}^{F}$ by $X(t,s)$ for any $s=(s_1,\\ldots,s_i,\\ldots, s_F)$. We will say that $Y$ is stably $X$ decomposable if there exists $\\epsilon>0$ such that $Y(1,s)=X+(Y(1,s)\\ominus X)$ for all $s_i$ from the range $0<s_i<\\epsilon$.\n\nIn my preprint, section 5, I have shown the following fact which I believe is correct since I didn't find any mistakes in it yet, but I cannot know for sure because it is very technical, though it relies on a property of $\\ominus$ which is …",
+  "lean": "theorem main : ∀ (F : ℕ) (A : Fin F → P) (b : Fin F → ℝ) (X : Set P),\n  (∃ p, ∀ i, dot (A i) p < b i) →\n  (∀ i, ∃ p, b i < dot (A i) p ∧ ∀ j, j ≠ i → dot (A j) p ≤ b j) →\n  (∃ R : ℝ, ∀ p ∈ poly A b, |p.1| ≤ R ∧ |p.2| ≤ R) →\n  decom (poly A b) X → ∃ ε : ℝ, 0 < ε ∧ ∀ s : Fin F → ℝ,\n  (∀ i, 0 < s i ∧ s i < ε) → decom (poly A (fun i => b i * (1+s i))) X",
+  "solution": {
+    "problem_id": "mo-507062",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215951",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:55.450755+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:47:06Z"
+}

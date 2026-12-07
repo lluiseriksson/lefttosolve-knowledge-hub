@@ -1,0 +1,37 @@
+{
+  "id": "mo-350802",
+  "title": "Small set in partition-large class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350802",
+  "module": "OMAStatements.S_mo_350802",
+  "file": "statements/mo-350802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A collection $\\mathcal{A}\\subseteq \\mathcal{P}(X)$\nis $k$-large in $X$\nif for every $k$-partition\n of $X$ namely\n$X_1,\\cdots,X_k$, there exists an $i\\leq k$ such that $X_i\\in \\mathcal{A}$;\n$\\mathcal{A}$ is upward closed if for every $X\\subseteq Y$,\n$X\\in \\mathcal{A}$ implies $Y\\in \\mathcal{A}$.\n\nFix a $0<\\delta<1/2$, $k\\in\\mathbb{N}$. Let $N$ be very large, $\\mathcal{A}\\subseteq\\mathcal{P}(\\{1,\\cdots,N\\})$ is $k$-large in $\\{1,\\cdots,N\\}$ and upward closed. Let $Z$ be a uniformly random $N/k$-element subset of $\\{1,\\cdots,N\\}$.\n\n Question: Is it true that there exists a $\\delta N$-element subset $Z'$ of $\\{1,\\cdots,N\\}$ such that with high probability (as $N\\rightarrow\\infty$): $Z\\cup Z'\\in\\mathcal{A}$.\n\nKatona, Gyula (1975) The Hamming-sphere has minimum boundary. STUDIA SCIENTIARUM MATHEMATICARUM HUNGARICA, 10. pp. 131-140. ISSN 0081-6906\n\nTheorem 3 of [KG1975] gives the following:\nfor every $\\mathcal{A}'\\subseteq 2^N$ with $|\\mathcal{A}'|/2^N=c>0$,\nlet $\\rho\\in 2^N$ be uniformly random, then $d_H(\\rho,\\mathcal{A}) = O_p(\\sqrt{N})$. Where $d_H$ denote the Hamming distance. This implies a weaker \"answer\" of above question:\nwith high probability, there exists a $Z'$ (depending on …",
+  "lean": "theorem main : PartitionQuestion ∧ AgreementQuestion",
+  "solution": {
+    "problem_id": "mo-350802",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215935",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:47:07Z"
+}

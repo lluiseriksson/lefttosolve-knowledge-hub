@@ -1,0 +1,37 @@
+{
+  "id": "mo-130123",
+  "title": "Splay trees and Thompson's group $F$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/130123",
+  "module": "OMAStatements.S_mo_130123",
+  "file": "statements/mo-130123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "( I apologize for only indicating some easy to find references, but new users are not allowed to link more than five). This is very speculative, but:\n\nQuestion: Is there a reformulation of the Dynamic Optimality Conjecture of Sleator and Tarjan in terms of Thompson's group $F$? (eg. computing lengths of elements wrt some generating set)\n\nBackground and reasons to speculate:\n\n• In the 80s Sleator and Tarjan invented splay trees, a very celebrated binary search tree which seems to perform better than other search trees. The main question left (and still) open is the conjecture mentioned in the question. For background on this see Sleator and Tarjan, Journal of ACM 1985 or wikipedia: http://en.wikipedia.org/wiki/Splay_tree or the MIT course on data structures by Demaine and Pătrașcu (lecture 3): http://courses.csail.mit.edu/6.897/spring05/lec.html . For background on Thompson's group $F$, the standard reference is http://www.math.binghamton.edu/matt/thompson/cfp.pdf (see also \"What is...\" Notices AMS 2011)\n\n• In a superb failed attempt to solve this problem, Sleator, Tarjan and Thurston (JAMS 1988 http://www.ams.org/mathscinet-getitem?mr=928904) considered the easiest of the …",
+  "lean": "theorem main :\n    (∃ C K : ℕ, ∀ R : Shape, DynamicOptimality (treeMachine R) C K) ↔\n    (∃ C K : ℕ, ∀ R : Shape, DynamicOptimality (thompsonMachine R) C K)",
+  "solution": {
+    "problem_id": "mo-130123",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215994",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:46:45Z"
+}

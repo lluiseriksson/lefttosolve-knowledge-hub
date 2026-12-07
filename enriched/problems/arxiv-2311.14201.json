@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.14201",
+  "title": "On the convergence of adaptive approximations for stochastic differential equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.14201",
+  "module": "OMAStatements.S_arxiv_2311_14201",
+  "file": "statements/arxiv-2311.14201.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.14201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for adaptive SDE solvers more generally, convergence is still possible provided the method does not introduce \"Lévy area bias\".\n\nIn this paper, we study numerical approximations for stochastic differential equations (SDEs) that use adaptive step sizes. In particular, we consider a general setting where decisions to reduce step sizes are allowed to depend on the future trajectory of the underlying Brownian motion. Since these adaptive step sizes may not be previsible, the standard mean squared error analysis cannot be directly applied to show that the numerical method converges to the solution of the SDE. Building upon the pioneering work of Gaines and Lyons, we instead use rough path theory to establish pathwise convergence for a wide class of adaptive numerical methods on general Stratonovich SDEs (with sufficiently smooth vector fields). To our knowledge, this is the first convergence guarantee that applies to standard solvers, such as the Milstein and Heun methods, with non-previsible step sizes. In our analysis, we require adaptive step sizes to have a \"no skip\" property and to take values at only dyadic times. Secondly, in contrast to the Euler-Maruyama method, we require the SDE solver to have unbiased \"Lévy area\" terms in its Taylor expansion. We conjecture that for adaptive SDE solvers more generally, …",
+  "lean": "theorem main : Counterexample",
+  "solution": {
+    "problem_id": "arxiv-2311.14201",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216001",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:46:47Z"
+}

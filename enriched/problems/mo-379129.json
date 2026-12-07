@@ -1,0 +1,36 @@
+{
+  "id": "mo-379129",
+  "title": "Do gerbes induce surjections on etale fundamental groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379129",
+  "module": "OMAStatements.S_mo_379129",
+  "file": "statements/mo-379129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : \\mathcal{X}\\rightarrow\\mathcal{Y}$ be a morphism of algebraic stacks which is a gerbe in the sense of the stacks project. Must $f$ induce a surjection of etale fundamental groups? I'm happy to assume that $\\mathcal{Y}$ admits a coarse space $Y$.\n\nBy Theorem 7.11 in Noohi, the coarse map $\\mathcal{Y}\\rightarrow Y$ induces a surjection on fundamental groups, so for my question it would suffice to show that the composition $\\mathcal{X}\\rightarrow\\mathcal{Y}\\rightarrow Y$ is also a coarse space for $\\mathcal{X}$. Is this true? Gerbes are universal homeomorphisms, and at least if we work with the etale topology then gerbes induce bijections on sets of $k$-points for algebraically closed fields $k$, but it's not clear to me why the universal property of coarse spaces must hold.\n\nIf not, are there any reasonable positive results?",
+  "lean": "theorem main :\n    ∀ {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (F G : StackDiagram C)\n    [∀ U : Cᵒᵖ, IsGroupoid (Fiber F U)] [∀ U : Cᵒᵖ, IsGroupoid (Fiber G U)]\n    (η : F.StrongTrans G), GerbeMorphism J η →\n    (∀ Z : Sheaf J (Type (max u v)),\n      Function.Bijective (fun t : G.StrongTrans (discreteDiagram Z.obj) => η.vcomp t)) ∧\n    (∀ Z : Sheaf J (Type (max u v)),\n      Function.Bijective (fun t : classes G ⟶ Z.obj => classesMap η ≫ t)) ∧\n    (∀ (Y Z : Sheaf J (Type (max u v))) (p : classes G ⟶ Y.obj),\n      Function.Bijective (fun t : Y ⟶ Z => p ≫ t.hom) →\n      Function.Bijective (fun t : Y ⟶ Z => (classesMap η ≫ p) ≫ t.hom))",
+  "solution": {
+    "problem_id": "mo-379129",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215974",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:57.102654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:47:01Z"
+}

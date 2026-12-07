@@ -1,0 +1,37 @@
+{
+  "id": "mo-277690",
+  "title": "Formal smoothness implies local freeness of the sheaf of relative differentials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277690",
+  "module": "OMAStatements.S_mo_277690",
+  "file": "statements/mo-277690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the least restrictive finiteness assumptions guaranteeing that for a formally smooth morphism of schemes $f:X\\rightarrow Y$, the sheaf of relative differentials $\\Omega _{X/Y}$ would be locally free? What is the least restrictive finiteness assumptions under which one can give a relatively easy/short proof of this fact?\nWhat changes (if anything) in the answers to these questions if we assume $X$ and $Y$ to be affine and test formal smoothness only against affine schemes?\n\nI'm asking these questions for two reasons:\n\n(1) I can not read french, nor do I have a copy of EGA $0_\\text{IV}$, and:\n\n(2) About 50 years have passed since the writing of EGA $0_\\text{IV}$ and I'm sure that some results have been generalized and easier proofs have been found.\n\nAnything (especially readable texts) on this matter would be great.",
+  "lean": "theorem main :\n    (∀ (R A : Type) [CommRing R] [CommRing A] [Algebra R A] [Algebra.FormallySmooth R A],\n      Module.Finite A Ω[A⁄R] ↔ ∀ p : PrimeSpectrum A, ∃ b : A, b ∉ p.asIdeal ∧\n        Module.Free (Localization.Away b) Ω[Localization.Away b⁄R] ∧\n        Module.Finite (Localization.Away b) Ω[Localization.Away b⁄R]) ∧\n    Algebra.FormallySmooth Base Total ∧\n    (∀ b : Total, IsLocalizedModule (Submonoid.powers b)\n      (KaehlerDifferential.map Base Base Total (Chart b))) ∧\n    ∀ b : Total, limitPoint ∈ PrimeSpectrum.basicOpen b →\n      ¬ Module.Free (Chart b) Ω[Chart b⁄Base]",
+  "solution": {
+    "problem_id": "mo-277690",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216011",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:10.41505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:46:42Z"
+}

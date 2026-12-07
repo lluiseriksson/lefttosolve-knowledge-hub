@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 400,
-  "last_cycle_utc": "2026-12-07T13:36:07Z",
-  "last_total_solved": 49120,
+  "cycles_run": 401,
+  "last_cycle_utc": "2026-12-07T13:47:43Z",
+  "last_total_solved": 49125,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16384,
+    "pending": 16385,
     "misstated": 1927,
     "known": 8375,
     "warmup": 82,
-    "step": 19259
+    "step": 19263
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -12224,6 +12224,7 @@
     "Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H2",
     "Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H2.R1.H1",
     "Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H2.R1.H2",
+    "Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R1.H3",
     "Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R3.H1",
     "Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R3.H2",
     "Erdos556.erdos_556.variants.benevides_skokan_large_even.R2.H1.R3.H3",
@@ -16509,6 +16510,8 @@
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R1.H3",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R1.H4",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H4",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H1",
@@ -33694,6 +33697,7 @@
     "mo-98511",
     "mo-98575",
     "mo-98592",
+    "mo-98619",
     "mo-98690",
     "mo-98703",
     "mo-98704",
@@ -47401,6 +47405,7 @@
     "oeis-a366219",
     "oeis-a366271",
     "oeis-a366274.R1.H1.R1.H1",
+    "oeis-a366274.R1.H2.R1.H1.R1.H1",
     "oeis-a366274.R1.H2.R1.H2",
     "oeis-a366274.R1.H2.R1.H2.R1.H1",
     "oeis-a366274.R1.H2.R1.H2.R1.H2",
@@ -49121,6 +49126,7 @@
     "wp-generalized-star-height-problem",
     "wp-gnrs-conjecture.R1.H2",
     "wp-goldberg-seymour-conjecture.R1.H1",
+    "wp-grothendieck-katz-p-curvature-conjecture.R1.H1",
     "wp-hadamard-s-maximal-determinant-problem",
     "wp-hadwiger-conjecture.R1.H1",
     "wp-hadwiger-conjecture.R1.H1.R1.H1",
@@ -49270,6 +49276,7 @@
     "wpc-entropy-influence-conjecture.R1.H1",
     "wpc-entropy-influence-conjecture.R1.H2.R1.H1",
     "wpc-entropy-influence-conjecture.R3.H1",
+    "wpc-exponential-closedness.R1.H1",
     "wpc-final-state-conjecture",
     "wpc-graph-isomorphism-in-p.R1.H1",
     "wpc-hilbert-twelfth-problem",
@@ -49320,21 +49327,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H1"
   ],
   "cycle_history": [
-    {
-      "cycle": 301,
-      "utc": "2026-12-06T10:24:50Z",
-      "total_solved": 42431,
-      "new_absorbed": 119,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 12440,
-        "misstated": 1926,
-        "known": 8129,
-        "warmup": 82,
-        "step": 16761
-      }
-    },
     {
       "cycle": 302,
       "utc": "2026-12-06T10:36:03Z",
@@ -50818,6 +50810,21 @@
         "known": 8375,
         "warmup": 82,
         "step": 19259
+      }
+    },
+    {
+      "cycle": 401,
+      "utc": "2026-12-07T13:47:43Z",
+      "total_solved": 49125,
+      "new_absorbed": 7,
+      "enriched_now": 22,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16385,
+        "misstated": 1927,
+        "known": 8375,
+        "warmup": 82,
+        "step": 19263
       }
     }
   ]

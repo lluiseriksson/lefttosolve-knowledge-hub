@@ -1,0 +1,36 @@
+{
+  "id": "mo-278606",
+  "title": "Will a slightly differently shaped torus make this guess about plane sections of a torus true?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278606",
+  "module": "OMAStatements.S_mo_278606",
+  "file": "statements/mo-278606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Jacobi's elliptic functions and plane sections of a torus\n\nAfter Greg Egan posted an excellent answer to a question of mine, which I accepted, I posted my own answer, linked above. The question hazarded a conjecture that is trivially true in two trivial cases and whose truth in another case follows from something proved in the 1890s, but only approximately true more generally.\n\nMy present question is the one with which I ended the answer links above: If, instead of revolving a circle about a line, getting a standard embedded torus, one revolves some slightly different simple closed curve about that line, does the conjecture become true? And if so, can anything of interest be said about that curve beyond just computing it numerically?\n\nTo keep this self-contained, here is that earlier question:\n\nIn $\\mathbb R^3$ with Cartesian coordinates $(x,y,z),$ revolve the circle $(x-\\sqrt 2)^2+z^2 =1,\\ y=0$ about the $z$-axis.\n\nThis yields a torus embedded in $3$-space that is conformally equivalent to the flat torus $(\\mathbb R/(2\\pi))^2,$ via a mapping that takes $(x,y,z)=(1+\\sqrt 2,0,0)$ to $(0,0)$ and $(x,z) = (-1-\\sqrt 2,0, 0)$ to $(0,\\pi),$ and $(-1+\\sqrt 2,0,0)$ to $(\\pi,0)$ and …",
+  "lean": "theorem main : ∃ (T : Profile) (S : SphereMap T), MatchesSections T S",
+  "solution": {
+    "problem_id": "mo-278606",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216022",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:10.564892+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:46:40Z"
+}

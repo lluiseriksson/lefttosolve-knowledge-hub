@@ -1,0 +1,37 @@
+{
+  "id": "mo-511701",
+  "title": "Pointwise hinge comparison implies local Alexandrov CBB",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/511701",
+  "module": "OMAStatements.S_mo_511701",
+  "file": "statements/mo-511701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be locally compact length space.\nWe say that $X$ satisfies pointwise hinge comparison if for every hinge $(\\gamma_1, \\gamma_2)$\nat every point $p \\in X$ there exists $\\varepsilon = \\varepsilon(p,\\gamma_1,\\gamma_2) > 0$ such that\n$$\n\\measuredangle [p^{\\gamma_1}_{\\gamma_2}] \\geq \\tilde\\measuredangle^\\kappa\\left(p^{\\gamma(s)}_{\\gamma(t)}\\right),\\quad\n\\text{for all}~s,t\\in[0,\\varepsilon_0(p,\\gamma_1, \\gamma_2)).\n$$\n\nIn this inequality $\\gamma_i$ are geodesics and we admit that the angle exists. I want to prove that $X$ is locally CBB or in different terms that on small compacts one can find a positive $\\varepsilon$ such that the hinge comparison holds uniformly for every hinge in this compact.\n\nI don't have any clue if it is true but I can't find any counterexample.\nA naive idea would be to proceed by contradiction and use a compactness argument. Then using Arzela-Ascoli one can find sequences $(\\gamma_1^n),(\\gamma_2^n)$ of geodesics such that there exist times $s_n,t_n\\to 0$ at which the hinge comparison fails. Then on the limit hinge $(\\gamma_1,\\gamma_2)$ one has, by hypothesis, the pointwise hinge comparison and so comparison should hold on hinges $(\\gamma_1^n,\\gamma_2^n)$ …",
+  "lean": "theorem main :\n    ∀ κ : ℝ, ¬ (∀ (X : Type) [MetricSpace X] [LocallyCompactSpace X],\n      IsGeodesicSpace X → PointwiseHingeComparison κ X → UniformLocalHingeComparison κ X)",
+  "solution": {
+    "problem_id": "mo-511701",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215960",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:54.537978+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T13:47:09Z"
+}
