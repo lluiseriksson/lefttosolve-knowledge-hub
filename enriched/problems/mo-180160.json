@@ -1,0 +1,36 @@
+{
+  "id": "mo-180160",
+  "title": "An upper bound for the growth of a Galton-Watson tree with binomial offspring distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180160",
+  "module": "OMAStatements.S_mo_180160",
+  "file": "statements/mo-180160.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Galton-Watson tree with offspring distribution $\\text{B}(n,p)$, for some constant $n$ and $p$. Let $a_i$ denote the number of vertices on the $i$'th level of the tree. It then holds that:\n\n$a_0=1$ \n\n$a_{i+1}\\sim \\text{B}(n\\cdot a_i,p)$\n\nI am looking for a probabilistic upper bound on the tree's growth. For example, a Theorem that gives an upper bound on $\\Pr(a_i > c\\cdot (np)^i)$, for $c>1$, would be nice. \n\nMy guess is that something like this should be known, but I haven't managed to locate it so far. I would be thankful if anyone can point me where to look.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (p : I) (μ : ℕ → Measure ℕ),\n      μ 0 = Measure.dirac 1 →\n      (∀ i, μ (i + 1) = (μ i).bind (fun k => binomial (n * k) p)) →\n      ∀ (i m : ℕ) (s : ℝ), 1 < s →\n        μ i {k | m ≤ k} ≤ (ENNReal.ofReal ((offspring n p)^[i] s)) /\n          ENNReal.ofReal (s^m)",
+  "solution": {
+    "problem_id": "mo-180160",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208981",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:21.21591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:56Z"
+}

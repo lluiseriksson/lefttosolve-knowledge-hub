@@ -1,0 +1,37 @@
+{
+  "id": "mo-450832",
+  "title": "How is differentiation defined on the Green-Griffiths jet bundles?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450832",
+  "module": "OMAStatements.S_mo_450832",
+  "file": "statements/mo-450832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In their original paper Green and Griffiths remark that there is a differentiation operation on their jet bundles:\n\n$$ (-)' : \\mathcal{J}_{k,m} \\to \\mathcal{J}_{k+1,m+1} $$\n\nWhich they define on p.47 via\n\n$$ \\phi'(j_{k+1}(f))(z) = \\frac{d}{dz} \\phi(j_k(f))(z) $$\n\nfor a section $\\phi$ of $\\mathcal{J}_{k,m}$ and a holomorphic arc $f : \\Delta \\to X$ where $j_k$ is jet prologation. Why is this well-defined?\n\nMoreover, following Vojta's notes I am thinking of the Green-Griffiths jet bundles as graded parts of the sheaf of algebras $\\mathrm{HS}_X$ which represents Hasse-Schmidt derivations. For a ring $A$ this has an explicit presentation,\n\n$$ \\mathrm{HS}_A = A[\\mathrm{d}_i(a)]_{i > 0, a \\in A} / \n \\left( \\substack{ \\mathrm{d}_i(a + b) - \\mathrm{d}_i(a) - \\mathrm{d}_i(b) \\\\\n\\mathrm{d}_i(ab) - \\sum_{p + q = i} \\mathrm{d}_p(a) \\mathrm{d}_q(b) }\\right) $$\n\nThen $\\mathcal{J}_{k,m} \\subset \\mathrm{HS}_X$ is the subsheaf of terms with only $\\mathrm{d}_i$ for $i \\le k$ and total degree $m$ where $\\mathrm{d}_i$ is given degree $i$. For example, differentiation should be a nonlinear map,\n\n$$ \\Omega^1_X = \\mathcal{J}_{1,1} \\to \\mathcal{J}_{2,2} $$\n\nwhich according to Green-Griffiths is supposed …",
+  "lean": "theorem main : ∃ D : HS A →+ HS A,\n    (∀ x y : HS A, D (x*y) = x * D y + D x * y) ∧\n    (∀ (n : ℕ) (a : A), D (d A n a) = d A (n+1) a * (n+1)) ∧\n    (∀ (k m : ℕ) (x : HS A), JetPiece A k m x → JetPiece A (k+1) (m+1) (D x))",
+  "solution": {
+    "problem_id": "mo-450832",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217092",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:32:44.70362+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:32Z"
+}

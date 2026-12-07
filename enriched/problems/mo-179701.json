@@ -1,0 +1,37 @@
+{
+  "id": "mo-179701",
+  "title": "Helmholtz equation Poynting vector integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/179701",
+  "module": "OMAStatements.S_mo_179701",
+  "file": "statements/mo-179701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Maxwell's equation for harmonic time dependent field in vacuum is\n\\begin{align}\n\\nabla \\times B + i\\omega E &= 0\\\\\n\\nabla \\times E - i\\omega B &= 0 \\\\\n\\nabla \\cdot B &= 0 \\\\\n\\nabla \\cdot E &= 0\n\\end{align}\nwhere $\\omega$ is a real number, $i$ is the unit pure imaginary number, $E$ and $B$ are both complex valued 3-d vector function of 3-d space variables: $R^3\\rightarrow Z^3$. As a consequence, we have the Helmholtz equation \n\\begin{align}\n(\\nabla^2+\\omega^2)E&=0 \\\\\n(\\nabla^2+\\omega^2)B&=0\n\\end{align}\nSuppose these holds in the interior of a compact simply connected domain $\\Omega$ in $R^3$ with piecewise smooth boundary. Let $n$ be the unit normal vector to the surface at a point of the boundary pointing inward, we have the following boundary condition.\n\\begin{align}\nn\\times E&=0 \\\\\nn\\cdot B&=0\n\\end{align}\nNow the Helmholtz equation becomes an eigenvalue boundary value problem with eigenvalue $-\\omega^2$.\nDefine Poynting vector $S = E\\times B^*$, where $^*$ denotes complex conjugation. Is the following true, and if it is, what is the proof?\n\\begin{equation}\n\\int_\\Omega SdV=0.\n\\end{equation}\n\nI conjecture this proposition is true due to either the Poynting vector volume …",
+  "lean": "theorem main : statement",
+  "solution": {
+    "problem_id": "mo-179701",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216426",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T07:43:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:52Z"
+}

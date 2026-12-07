@@ -1,0 +1,36 @@
+{
+  "id": "mo-365502",
+  "title": "Regularity properties of Minakshisundaram–Pleijel zeta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365502",
+  "module": "OMAStatements.S_mo_365502",
+  "file": "statements/mo-365502.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a closed (compact, no boundary) smooth $n$-dimensional Riemannian manifold. The Laplace–Beltrami operator $\\Delta_g$ on $M$ has discrete spectrum $(\\lambda_j)_j$ (indexed without multiplicity) with corresponding eigenfunctions $(\\psi_j)_j$, normalized in $L^2(\\rm{vol}_g)$. The MP zeta function of $\\Delta_g$ at a point $p$ in $M$ is defined as\n$$\\zeta^{\\Delta_g}_p(s):=\\sum_j \\lambda_j^{-s} \\psi_j(p)^2, \\qquad s\\in \\mathbb C.$$\n\nQuestion: Is something known about the continuity/differentiability of $p\\mapsto \\zeta^{\\Delta_g}_p(s)$ as a real-valued function on $M$, say, for real $s>n/2$ ?\n\nAs far as I understand, the original paper by Minakshisundaram and Pleijel is only concerned with properties of $\\zeta^{\\Delta_g}_p(s)$ as a meromorphic function of $s$, holomorphic for $\\Re(s)>n/2$. However, it seems to me that the authors do not discuss the properties of $p\\mapsto \\zeta^{\\Delta_g}_p(s)$ for fixed $s$ (equivalently, of the polynomials $A$ in Eqn. (28) in their paper).\n\nBased on Hörmander-type estimates on the $L^\\infty$-norm of $\\psi_j$ and Weyl's asymptotic, one can show that, for large enough $s$ (e.g. $s\\geq n$), the function $p\\mapsto \\zeta^{\\Delta_g}_p(s)$ is …",
+  "lean": "theorem main :\n    (∀ k : ℕ, 0 < eigenvalue k ∧\n      Function.Periodic (mode k) 1 ∧\n      (∀ x : ℝ, -deriv (deriv (mode k)) x = eigenvalue k * mode k x) ∧\n      (∫ x in (0 : ℝ)..1, mode k x ^ 2) = 1) ∧\n    StrictMono eigenvalue ∧\n    (∀ (l : ℝ), 0 < l → ∀ (f : ℝ → ℝ), Differentiable ℝ f →\n      Differentiable ℝ (deriv f) → Function.Periodic f 1 → f ≠ 0 →\n      (∀ x, -deriv (deriv f) x = l * f x) → ∃ k, l = eigenvalue k) ∧\n    Continuous localZeta ∧ ¬ DifferentiableAt ℝ localZeta 0",
+  "solution": {
+    "problem_id": "mo-365502",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:50Z"
+}

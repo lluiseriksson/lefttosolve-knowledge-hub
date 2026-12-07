@@ -1,0 +1,37 @@
+{
+  "id": "mo-331890",
+  "title": "Inferring properties of toric manifolds through Delzant's description",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331890",
+  "module": "OMAStatements.S_mo_331890",
+  "file": "statements/mo-331890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,\\omega, \\mathbb{T})$ be a symplectic toric manifold. It is well-known that the properties of $M$ can be retrieved by looking at the moment polytope $\\Delta$ image of the momentum map\n$$\n\\mu : M \\to \\text{Lie}(\\mathbb{T})^*, \\quad \\Delta := \\mu(M)\n$$\nassociated with the $\\mathbb{T}$-action on $M$. If $\\Delta$ has $n$ facets, it is given by\n$$\n\\Delta = \\lbrace x \\in \\text{Lie}(\\mathbb{T})^* \\ | \\ \\langle x, v_j \\rangle + a_j \\geq 0, \\ \\text{for all} \\ j=1,...,n \\rbrace,\n$$\nwhere $\\langle.,.\\rangle$ denotes the natural pairing between $\\text{Lie}(\\mathbb{T})$ and its dual $\\text{Lie}(\\mathbb{T})^*$, the $v_j$'s are primitive vectors in the integer lattice $\\text{Lie}(\\mathbb{T})_{\\mathbb{Z}} := \\exp(\\text{Lie}(\\mathbb{T}) \\to \\mathbb{T})$, and $a = (a_1,...,a_n) \\in \\mathbb{R}_{\\geq 0}^n \\setminus \\{0\\}$.\nFor instance, we have:\n\n• $M$ is smooth if and only if each $k$-codimensional face of $\\Delta$ is the intersection of exactly $k$ facets;\n\n• $M$ is compact if and only if the $k$ conormals associated to any such $k$-codimensional face can be extended to an integer basis of the lattice $\\text{Lie}(\\mathbb{T})_{\\mathbb{Z}}$.\n\n• The integral cohomology of $M$ can be described …",
+  "lean": "theorem main : ∀ (A : (ι → ℝ) →L[ℝ] E) (p : E)\n    (K : Subgroup (ι → ℂˣ))\n    (hK : ∀ k : K, ∀ i, ‖(((k : ι → ℂˣ) i : ℂˣ) : ℂ)‖ = 1)\n    (q : Level A p → Q) (hq : Topology.IsQuotientMap q)\n    (horbit : ∀ x y : Level A p, q x = q y ↔\n      ∃ k : K, ∀ i, (y : ι → ℂ) i = (((k : ι → ℂˣ) i : ℂˣ) : ℂ) * (x : ι → ℂ) i)\n    (hlevel : Nonempty (Level A p)),\n    CompactSpace Q ↔ (∀ u : ι → ℝ, (∀ i, 0 ≤ u i) → A u = 0 → u = 0)",
+  "solution": {
+    "problem_id": "mo-331890",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217238",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:19.787579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:19Z"
+}

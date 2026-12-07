@@ -1,0 +1,37 @@
+{
+  "id": "mo-339483",
+  "title": "implicit function theorem and harmonic mapping",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339483",
+  "module": "OMAStatements.S_mo_339483",
+  "file": "statements/mo-339483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given two Riemannian manifolds $M,N$ of dimension $m$ and $n$ and a function $G \\colon M \\times N \\to \\mathbb{R}^n$ which satisfies the assumptions of the implicit function theorem, meaning that there exists a smooth map $\\Phi \\colon M \\to N$ which locally parameterizes - with respect to $M$ - the $0$-level set of $G$: $G(x,\\Phi(x)) = 0$.\n\nI'm looking for a criterion on $G$ in order to check that the map resulting from the implicit theorem is harmonic as a map between two Riemannian manifolds, if such criterion exists. Recall that a map is said to be harmonic if the associate tension field $\\mathrm{Tr}(\\nabla d u)$ vanishes.\n\nI tried to do some computation but I can't handle them well enough to say something interesting. \n\nDoes anyone have an idea on the question?",
+  "lean": "theorem main : ∀ {m n : ℕ} (G : Model m × Model n → Model n)\n    (φ : Model m → Model n) (x : Model m)\n    (A : Model n ≃L[ℝ] Model n) (ΓM : Christoffel m) (ΓN : Christoffel n),\n    ContDiff ℝ 2 G → ContDiff ℝ 2 φ →\n    (∀ᶠ y in 𝓝 x, G (graphMap φ y) = 0) →\n    (∀ w, fderiv ℝ G (graphMap φ x) (0, w) = A w) →\n    (tension φ ΓM ΓN x = 0 ↔ criterion G (graphMap φ x) A ΓM ΓN = 0)",
+  "solution": {
+    "problem_id": "mo-339483",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217234",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:19.43609+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:26Z"
+}

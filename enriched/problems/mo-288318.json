@@ -1,0 +1,37 @@
+{
+  "id": "mo-288318",
+  "title": "Topological criterion for GIT semistability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288318",
+  "module": "OMAStatements.S_mo_288318",
+  "file": "statements/mo-288318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complex algebraic variety and $G$ a complex reductive group acting on $X$. Let $L$ be a linearization of this action, i.e. a line bundle with a linear action of $G$ covering that of $X$. Recall that a point $x\\in X$ is semistable if there is an invariant section $\\sigma\\in H^0(X,L^r)^G$ for some $r\\ge0$ such that $\\sigma(x)\\neq 0$.\n\nWhen $X$ is affine there is a useful criterion for semistability (A. D. King, Quart. J. Math. Oxford (2), 45 (1994), 515-530):\n\nProposition. A point $x\\in X$ is semistable if and only if for any non-zero lift $\\hat{x}\\in L$ of $x$ the orbit closure $\\overline{G\\cdot\\hat{x}}$ is disjoint from the zero-section.\n\nIs this criterion also valid in the general case?",
+  "lean": "theorem main :\n    (∀ p q : Frame × ℂ, ChangeFrame p q →\n      (q.2 = coordinate q.1 ↔ p.2 = coordinate p.1)) ∧\n    (∀ (t : ℂˣ) (v : Frame), coordinate (torusFrame t v) = coordinate v) ∧\n    coordinate testFrame ≠ 0 ∧\n    (zeroSection ∩ closure liftOrbit).Nonempty",
+  "solution": {
+    "problem_id": "mo-288318",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217223",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:19.722958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:21Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-458104",
+  "title": "Is this a well known space? Perhaps homogeneous Sobolev-like space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458104",
+  "module": "OMAStatements.S_mo_458104",
+  "file": "statements/mo-458104.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458104.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The homogeneous Sobolev space $\\dot H^s(\\mathbb{R}^n) $ is often defined as the closure of $\\mathcal{S}(\\mathbb{R}^n)$ under the norm\n\n$$ || |\\omega|^s \\widehat{f} ||_{L^2(\\mathbb{R}^d)} =\\int_{\\mathbb{R}^n} |\\omega|^{2s} ||\\widehat{f}(\\omega)|^2 d \\omega$$\n\nI am asking about the following space: Take a non-zero vector $v \\in \\mathbb{R}^n$. Denote by $D_v f$ the derivative of $f$ in the direction of $v$:\n\n$$D_v f = \\sum_{i=1}^n v_i \\frac{\\partial f}{\\partial x_i} $$\n\nwhere $v = (v_1, \\dots v_n)$. The space I want to know about is the closure of $\\mathcal{S}(\\mathbb{R}^n)$ under the following norm:\n\n$$||D_v f ||_{L^2(\\mathbb{R^n})} $$\n\nor equivalently on the Fourier domain, it's the closure of $\\mathcal{S}(\\mathbb{R}^n)$ under the norm:\n\n$$\\int_{\\mathbb{R}^n} |\\langle v, \\omega \\rangle|^2 |\\widehat{f}(\\omega)|^2 d \\omega $$\n\nThis space contains $\\dot H^1(\\mathbb{R}^n)$ since for any $ f \\in \\mathcal{S}(\\mathbb{R}^n)$\n\n\\begin{equation}\n\\int_{\\mathbb{R}^n} |\\langle v, \\omega \\rangle|^2 |\\widehat{f}(\\omega)|^2 d \\omega \\leq ||v||^2\\int_{\\mathbb{R}^n} ||\\omega||^2 |\\widehat{f}(\\omega)|^2 d \\omega\n\\end{equation}\n\nIt looks similar $\\dot H^1(\\mathbb{R}^n)$, but is clearly not. Is this …",
+  "lean": "theorem main : ∀ (v : E), v ≠ 0 →\n    ∃ T : 𝓢(E,ℂ) →ₗ[ℂ] Lp ℂ 2 (freqMeasure v),\n      DenseRange T ∧\n      ∀ f, T f =ᵐ[freqMeasure v] ((𝓕 f : 𝓢(E,ℂ)) : E → ℂ) ∧\n        ‖T f‖ₑ = eLpNorm ((∂_{v} f : 𝓢(E,ℂ)) : E → ℂ) 2 volume",
+  "solution": {
+    "problem_id": "mo-458104",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217093",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:32:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:34Z"
+}

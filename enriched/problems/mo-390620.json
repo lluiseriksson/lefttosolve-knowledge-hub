@@ -1,0 +1,36 @@
+{
+  "id": "mo-390620",
+  "title": "Convexity of integral trajectories of rational vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390620",
+  "module": "OMAStatements.S_mo_390620",
+  "file": "statements/mo-390620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a vector field determined by a rational function,\nof the form\n$$\nR(z) = \\alpha i z + \\sum_{j=1}^k \\frac{c_j}{z-r_j}\n$$\nwhere $\\alpha \\in \\mathbb{R}$, and the other constants are in $\\mathbb{R}$.\nThat is, for each point $z \\in \\mathbb{C}$, $R(z)$ gives a complex number which we interpret as a vector. Note that with this particular choice, the integral curves, (curves following the field), look almost like large circles far away from the origin. This is due to\n$\\infty$ being neither repelling nor attracting (since $\\alpha \\in \\mathbb{R}$).\nSee the attached figure for an example.\n\nSuppose now we have a closed integral curve $\\gamma$, where all zeros and poles of $R(z)$\nare in the interior. Let $\\gamma_0$ be the smallest (intuitively) such integral curve.\n\nFar away from the origin, $\\gamma$ is more or less a circle, and thus convex. Now, as we 'shrink' $\\gamma$, at some point (as in our figure), the integral curve cease to be convex.\n\nNow, as $\\gamma$ shrinks and gets more similar to $\\gamma_0$,\nwe go from convex to non-convex.\n\nIs it possible that we go from non-convex back to convex again?\n\nPhrased in a different manner: let $\\gamma$ be a non-convex integral curve …",
+  "lean": "theorem main :\n    ∃ (k : ℕ) (α : ℝ) (c r : Fin k → ℝ) (γ : ℝ → ℂ),\n      IsEnclosingOrbit α c r γ ∧ ¬ Convex ℝ (enclosedRegion γ) ∧\n      ∃ γstar : ℝ → ℂ,\n        IsEnclosingOrbit α c r γstar ∧ Set.range γstar ⊆ enclosedRegion γ ∧\n        Convex ℝ (enclosedRegion γstar)",
+  "solution": {
+    "problem_id": "mo-390620",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217083",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:32:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:36Z"
+}

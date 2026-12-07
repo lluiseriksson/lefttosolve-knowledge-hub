@@ -1,0 +1,36 @@
+{
+  "id": "mo-264528",
+  "title": "Is there invariant for regions of central hyperplane arrangement?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264528",
+  "module": "OMAStatements.S_mo_264528",
+  "file": "statements/mo-264528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider central hyperplane arrangement A with normal vectors with all combinations of -1 and 1 (is there name for it?).\nThere is simple invariant for each chamber of A: sum of vectors, corresponding to hyperplanes, which are directed towards chamber. For example, chamber containing point (0, -1, 0) have invariant (0, -4, 0). If we get absolute values and sort it, resulting sequence (0, 0, 4) will correspond to all chambers of same shape. Is there similar invariant for joined chambers, i.e. chambers of subarrangement of A? Simple sum not working anymore.",
+  "lean": "theorem main :\n    ∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] [DecidableEq E] (S R : Finset E) (q : ℝ),\n    (∀ v ∈ S, ⟪v, v⟫_ℝ = q) → (∀ v ∈ R, ⟪v, v⟫_ℝ = q) →\n    (chamber S).Nonempty → (chamber R).Nonempty →\n    (∃ T, Reduced S T) ∧ (∃ U, Reduced R U) ∧\n      ∀ T U, Reduced S T → Reduced R U →\n        (SameGram T U ↔\n          ∃ e : E ≃ₗᵢ[ℝ] E, ∀ x, x ∈ chamber S ↔ e x ∈ chamber R)",
+  "solution": {
+    "problem_id": "mo-264528",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213250",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:07:17.392387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:14Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-350227",
+  "title": "For a manifold of positive curvature, can we lower bound the distance between unit normals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350227",
+  "module": "OMAStatements.S_mo_350227",
+  "file": "statements/mo-350227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $M \\subset \\mathbb R^d$ is a $C^2$ $(d-1)$-manifold. In particular I am interested in when $M$ is the set $\\{x \\in \\mathbb R^d: f(x) \\le 1\\}$ for some $C^2$ function $f:\\mathbb R^d \\to \\mathbb R$. Suppose also the curvature at each point at least $m \\ge 0$. There are loads of equivalent definitions of this. For example \n\n• For every twice-differentiable path $\\gamma:(0,1) \\to M$ with all $\\|\\gamma'(t)\\| =1 $ we have $\\|\\gamma''(t)\\| \\ge m$ for all and $t \\in (0,1)$. Here $\\|\\cdot\\| $ is the Euclidean norm.\n\n• For each point $x \\in M$ if we locally represent the manifold as the graph of a function $F:\\mathbb R^{d-1} \\to \\mathbb R$ that is minimised at $x$ then the Hessian $H$ of $F$ at $x$ has $v^T H v \\ge m \\|v\\|^2$ for all $v$ in the tangent space at $x$.\n\nThe curvature at $x$ describes how quickly the unit normal $N_y$ changes as we vary the basepoint $y$ in a small region about $x$. Thus one would expect we could bound $\\|N_a-N_b\\|$ from below by integrating the infinitesimal change along a path from $a$ to $b$.\n\n Suppose $M \\subset \\mathbb R^d$ is a $C^2$ $(d-1)$-manifold with curvature at each point at least $m \\ge 0$. Is there $C \\ge 0$ such that $\\|N_x-N_y\\| \\ge Cm …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n      (M : Set E) (m : ℝ),\n      RegularHypersurface M → 0 ≤ m → CurvatureAtLeast M m →\n      ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ M, ∀ y ∈ M, ∀ nx ny,\n        UnitNormalAt M x nx → UnitNormalAt M y ny →\n        C * m * ‖x - y‖ ≤ ‖nx - ny‖",
+  "solution": {
+    "problem_id": "mo-350227",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "DeepSeek V4.1 Flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215501",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:46:09.741511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:07Z"
+}

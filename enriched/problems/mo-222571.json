@@ -1,0 +1,36 @@
+{
+  "id": "mo-222571",
+  "title": "homotopy groups of an orbifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/222571",
+  "module": "OMAStatements.S_mo_222571",
+  "file": "statements/mo-222571.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222571.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The isometry group of the 3-dimensional hyperbolic space $\\mathbb{H}^{3}$ is $PSL(2,\\mathbf{C})$. What are the homotopy groups of the quotient space $\\mathbb{H}^{3}/PSL(2,\\mathbf{Z})$ ?",
+  "lean": "theorem main : PathConnectedSpace ModularQuotient ∧\n    ∀ (n : ℕ) (x : ModularQuotient), 0 < n → Subsingleton (HomotopyGroup (Fin n) ModularQuotient x)",
+  "solution": {
+    "problem_id": "mo-222571",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217232",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:19.301751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:24Z"
+}

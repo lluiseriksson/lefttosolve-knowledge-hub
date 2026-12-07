@@ -1,0 +1,36 @@
+{
+  "id": "mo-230541",
+  "title": "splitting property of etale covering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230541",
+  "module": "OMAStatements.S_mo_230541",
+  "file": "statements/mo-230541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Theorem (Global Splitting): Let $X$ be an integral separated normal scheme flat and of finite type over $\\mathbb Z$. Let $\\phi: Y\\rightarrow X$ be a connected etale covering which splits completely over all closed points of $X$. Then Generalized Chebotare density implies that $\\phi$ is an isomorphism.\n\nThe above theorem can be found in Moritz Kerz's paper \"Higher class field theory and the connected component\"(Proposition 3.1).\n\n Question: \n\n 1) If $X$ is a spectrum of an excellent regular henselian local ring, and $\\phi: Y\\rightarrow X$ is a connected non-abelian Galois covering which splits completely over all closed points of $X$, is $\\phi$ an isomorphism? \n\n 2) For general $X$, does the above theorem true? How far away can one generalize the above theorem? Counterexamples are welcomed...",
+  "lean": "theorem main :\n    IsDiscreteValuationRing Base ∧ IsDomain Cover ∧ Module.Finite Base Cover ∧\n    Algebra.Etale Base Cover ∧ ¬ Function.Surjective (algebraMap Base Cover) ∧\n    Nonempty ((Cover ⧸ (IsLocalRing.maximalIdeal Base).map (algebraMap Base Cover)) ≃+*\n      IsLocalRing.ResidueField Base × IsLocalRing.ResidueField Base)",
+  "solution": {
+    "problem_id": "mo-230541",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217226",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:38Z"
+}

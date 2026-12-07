@@ -1,0 +1,37 @@
+{
+  "id": "mo-476138",
+  "title": "Identification of Maharam extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476138",
+  "module": "OMAStatements.S_mo_476138",
+  "file": "statements/mo-476138.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476138.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "All definitions used in this post are from Björklund, Kosloff, and Vaes - Ergodicity and type of nonsingular Bernoulli actions. This post is inspired by the beginning of Section 2.2 in the same paper, and the following set-up for my question is cited from Section 2.2 in the same paper.\n\nLet $G$ be a countable group that defines a non-singular action on a measure space $(X, \\mu)$. Define the following mapping:\n\n$$\n\\alpha: G\\times X\\rightarrow \\mathbb{R}, \\hspace{0.2cm} (g, x) \\mapsto \\log\\frac{d\\,g\\mu}{d\\,\\mu}(x) = \\frac{d\\,\\mu(g\\,\\cdot\\,x)}{d\\,\\mu(x)}\n$$\n\nThe mapping $\\alpha$ satisfies the $1$-cocycle identity:\n\n$$\n\\alpha(gh, x) = \\alpha(g, h\\,\\cdot\\,x)+\\alpha(h, x)\n$$\n\nfor all $g, h\\in G$ and for $\\mu$-almost every $x\\in X$. Then for each $g\\in G$, the group action defined on $X\\times \\mathbb{R}$:\n\n$$\ng\\,\\cdot\\,(x, t) = (g\\,\\cdot\\,x, \\alpha(g, x)+t)\n$$\n\nis called the Maharam extension of $G\\curvearrowright(X, \\mu)$. Observe that the measure $d\\mu \\times e^{-t}\\,dt$ on $X\\times \\mathbb{R}$ is $G$-invariant. The $G$-action on $X\\times \\mathbb{R}$ commutes with the $\\mathbb{R}$-action on $X\\times \\mathbb{R}$ where the latter one is defined by $s\\,\\cdot\\,(x, t) = (x, s+t)$. Let $(Z, …",
+  "lean": "theorem main :\n    (∀ n, MeasurePreserving (shift n) (Measure.count : Measure Base) Measure.count) ∧\n    ∃ a b : ℤ → Base → ℝ, Cocycle a ∧ Cocycle b ∧ a ≠ 0 ∧ b ≠ 0 ∧\n      (∃ e : (Base × ℝ) ≃ (Base × ℝ), Measurable e ∧ Measurable e.symm ∧\n        ∀ n x, e (skew 0 n x) = skew a n (e x)) ∧\n      ¬ Conjugate 0 b ∧\n      ∀ (F : Base → ℝ), (∀ n x, F (shift n x) = F x) →\n        ∀ n x, F (skew a n x).1 = F x.1 ∧ F (skew b n x).1 = F x.1",
+  "solution": {
+    "problem_id": "mo-476138",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217096",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:32:45.231136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-332407",
+  "title": "Properties of rings of global functions of open subschemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332407",
+  "module": "OMAStatements.S_mo_332407",
+  "file": "statements/mo-332407.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332407.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known (although maybe not so well) that there are nice algebraic varieties whose ring of global functions is not finitely generated over the ground field. One can find examples on the web, but they are somewhat scarce. In thinking about this question, one can try to describe the ring of functions as an algebra over the function ring of another variety. Eventually this lead me to the following question:\n\nLet $S$ be an affine noetherian scheme and let $U\\subset S$ be an open subscheme. When is the map of function rings $f:\\mathcal{O}(S)\\to\\mathcal{O}(U)$ finitely generated? flat? étale?\n\nComments:\n\n1) example: the map $f$ is étale if $S$ is integral, S2 and every divisor is locally set-theoretically principal. Indeed, in this case by the S2 condition only the codimension 1 part of $S\\setminus U$ contributes to the function ring, and then locally $U$ is a principal open. This includes locally factorial schemes, reduced curves, and the affine quadric cone $xy=z^2$.\n\n2) I'm interested also in reducible and/or nonreduced examples. I'm interested in all three properties (f.g., flat, étale). All kinds of examples and counterexamples are very welcome.\n\n3) The similar MO question …",
+  "lean": "theorem main : ∀ (k : Type) [Field k],\n    IsNoetherianRing (meetingPlanes k) ∧\n      ¬ Module.Flat (meetingPlanes k) (ActualSections (meetingPlanes k) (fourChartOpen k))",
+  "solution": {
+    "problem_id": "mo-332407",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217228",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:17Z"
+}

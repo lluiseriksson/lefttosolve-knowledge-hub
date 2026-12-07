@@ -1,0 +1,36 @@
+{
+  "id": "mo-221293",
+  "title": "Does the fast diffusion equation (or singular PME) on a manifold lose mass if the exponent is small enough?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221293",
+  "module": "OMAStatements.S_mo_221293",
+  "file": "statements/mo-221293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the singular porous medium equation\n$$u_t - \\Delta (|u|^{m-1}u) = 0$$\n$$u(0)=u_0$$\ngiven $u_0$ bounded, where $m \\in (0,1)$.\n\nWhen posed on $\\mathbb{R}^n$, it is well known that mass is conserved when $m \\in (m_c, 1)$ and mass is lost when $m \\in (0,m_c)$, where $m_c$ is a number that depends on the dimension $n$.\n\nWhen we pose this equation on a $n-$dimensional compact closed manifold, does this still hold true? Do we still get a range for which mass is lost, i.e.,\n$$\\int_M u(t,x)dx \\neq \\int_M u_0?$$\n\nI've tried to find papers but there is not much on manifolds. \n\nThe solution satisfies $u \\in C([0,T);L^2(M))$ with $|u|^{m-1}u \\in L^2(0,T;H^1(M))$ and\n$$-\\int_M u_0\\phi(0) + \\int_0^T \\int_M (-u\\phi_t + \\nabla |u|^{m-1}u \\nabla \\phi) = 0$$ for all test functions vanishing at $t=T$. So it is not clear how to proceed?",
+  "lean": "theorem main : ∀ (T : ℝ), 0 < T →\n    ∀ (u : ℝ → Lp ℝ 2 μ) (u₀ : Lp ℝ 2 μ)\n    (flux : ℝ → ∀ x : X, TangentSpace I x),\n    ContinuousOn u (Ico 0 T) →\n    (∀ (ψ : ℝ → ℝ) (χ : X → ℝ), ContDiff ℝ (⊤ : ℕ∞) ψ → ψ T = 0 →\n      ContMDiff I 𝓘(ℝ, ℝ) (⊤ : ℕ∞) χ →\n      -(ψ 0 * (∫ x, u₀ x * χ x ∂μ)) +\n        (∫ t in 0..T, ∫ x, -(deriv ψ t) * (u t x * χ x) +\n          ψ t * (mvfderiv I χ x (flux t x)) ∂μ) = 0) →\n    ∀ t ∈ Ico 0 T, SpatialMass μ (u t) = SpatialMass μ u₀",
+  "solution": {
+    "problem_id": "mo-221293",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217089",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:32:44.906301+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:30Z"
+}

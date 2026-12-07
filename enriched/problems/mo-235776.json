@@ -1,0 +1,36 @@
+{
+  "id": "mo-235776",
+  "title": "Is there a \"last mile\" criterion for a generalization of planar convex hulls to symmetric weighted graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235776",
+  "module": "OMAStatements.S_mo_235776",
+  "file": "statements/mo-235776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by an almost successful attempt to define planar convex hulls of a finite set of isolated points only via subset sums of the distances between point-pairs; the advantage of such a definition would be its immediate applicability to weighted symmetric graphs, even if no straignt-line embedding into the euclidean plane is possible. \n\nThe original idea, that led nowhere, was to generalize the notion of convexity to $K4$ subgraphs and, if that had been possible, to remove from \"non-convex\" $K4$ the vertex, that is no corner of the largest triangle. \n\nA minor success was the identification of a sufficient criterion for the convexity of planar embeddings of $K4$, namely that the two longest edges constitute to the maximum-weight matching.\n\nIdentifying those $K4$ in planar pointsets and removing their maximum-weight edges preserved the convex hull, but the remaining set of edges was still quite dense (experimentation with about 500 points randomly distributed in a square indicated an average degree of about 16). \n\n Now, the big surprise and the subject of this question is based on a different observation: one of the edges constituting to the maximum-weight …",
+  "lean": "theorem main :\n    (∀ n (p : Fin n → Point) size g, pruned p size g → 3 * edgeCount g ≤ n ^ 2) ∧\n    (∀ a b c d : Point, sideCertificate a b c d = 4 * turn a b c * turn a b d) ∧\n    (∀ n (p : Fin n → Point) a b, hullSide p a b ↔ numericalSide p a b) ∧\n    (∀ n : ℕ, ∃ p q : Label n → Point,\n      Function.Injective p ∧ Function.Injective q ∧\n      (∀ s t : Finset (Sym2 (Label n)), total p s ≤ total p t ↔ total q s ≤ total q t) ∧\n      (∀ k, k ≠ .row 0 → k ≠ .moving → 0 < turn (p (.row 0)) (p .moving) (p k)) ∧\n      (∃ i j, turn (q (.row 0)) (q .moving) (q i) < 0 ∧\n        0 < turn (q (.row 0)) (q .moving) (q j)))",
+  "solution": {
+    "problem_id": "mo-235776",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12906#proofs/mo-235776.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:46:53.13766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:02Z"
+}

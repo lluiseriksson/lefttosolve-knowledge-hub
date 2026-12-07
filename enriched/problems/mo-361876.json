@@ -1,0 +1,37 @@
+{
+  "id": "mo-361876",
+  "title": "On grades of torsion modules in noetherian rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361876",
+  "module": "OMAStatements.S_mo_361876",
+  "file": "statements/mo-361876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a (not necessarily commutative) two-sided noetherian ring with minimal injective coresolution $(I_i)$ of the regular module $A$ as a right module.\nSay that $A$ has dominant dimension $n$ in case $n$ is the smallest integer such that $I_n$ is not flat (or say that the dominant dimension is infinite in case all $I_i$ are flat).\n\nFor a finitely generated module $M$ let $ev_M:M \\rightarrow M^{**}$ be the evaluation map, where $M^{*}:=Hom_A(M,A)$ and let $t(M):=ker(ev_M)$ be the torsion module of $M$.\n\nRecall that the grade $gr(M)$ of a module $M$ is defined as $gr(M):= inf \\{ i \\geq 0 | Ext_A^i(M,A) \\neq 0 \\}$.\n\nIn the article \"Homological theory of noetherian rings\" Reiten proved in theorem 5.2. that the following are equivalent for a noetherian ring of global dimension 2:\n\na) $gr(t(M)) \\geq 2$ for all finitely generated $M$.\n\nb) $A$ has dominant dimension at least 2.\n\nQuestion: Is the following more general statement true?\n\nLet $A$ be a noetherian ring (so we have no restriction on the global dimension now) and $n \\geq 2$. Then $A$ has dominant dimension at least $n$ iff $gr(t(M)) \\geq n$ for all finitely generated $M$.\n\nOne can show that dominant dimension at least $n$ …",
+  "lean": "theorem main :\n    ∀ (A : Type) [Ring A] [IsNoetherianRing A] [IsNoetherianRing Aᵐᵒᵖ] (n : ℕ),\n      2 ≤ n →\n      (HasFlatInjDomDimGe A n ↔\n        ∀ (M : Type) [AddCommGroup M] [Module A M] [Module.Finite A M],\n          (n : ℕ∞) ≤ grade A (torsionSubmodule A M))",
+  "solution": {
+    "problem_id": "mo-361876",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19767#proofs/mo-361876.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:11:56.632093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:40Z"
+}

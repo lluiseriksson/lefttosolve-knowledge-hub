@@ -1,0 +1,36 @@
+{
+  "id": "mo-345798",
+  "title": "Bézout ring with non-trivial Picard group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/345798",
+  "module": "OMAStatements.S_mo_345798",
+  "file": "statements/mo-345798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[I asked this on stackexchange here a few weeks ago to no response]\n\nA ring is called Bézout when its finitely generated ideals are principal. \n\n Q: Is there a nice example of a Bézout ring $R$ with $\\operatorname{Pic}(R) \\not= 0$ and an explicit description of a (non-free) rank $1$ projective over $R$?\n\nBelow are some thoughts and motivation: \n\nUntil recently I had assumed (and thought I had a proof in mind) that any Bézout ring would have trivial Picard group. But then I came across the paper Finitely Generated Modules over Bézout Rings of Wiegand and Wiegand, in which Theorem 2.1 implies that any Hermite ring $R$ which is not an elementary divisor ring contains an element $d$ such that $R/(d)$ has nontrivial Picard group. \n\nSince I've been carrying around this apparent misconception about Picard groups of Bézout rings for quite a while, I'd love to have an explicit example to sink my teeth into. \n\nPart of my problem seems to be that some common additional properties of Bézout rings do ensure trivial Picard group. For example, if the Bézout ring is an elementary divisor ring or if it has compact minimal prime spectrum (with respect to the Zariski topology). \n\nMost of the …",
+  "lean": "theorem main : ∃ (R : Type) (_ : CommRing R), IsBezout R ∧\n    ∃ (M : Type) (_ : AddCommGroup M) (_ : Module R M) (N : Type) (_ : AddCommGroup N)\n      (_ : Module R N), Nonempty (TensorProduct R M N ≃ₗ[R] R) ∧ ¬ Nonempty (M ≃ₗ[R] R)",
+  "solution": {
+    "problem_id": "mo-345798",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212157",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:40:15.975457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:04Z"
+}

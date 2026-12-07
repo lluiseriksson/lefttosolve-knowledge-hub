@@ -1,0 +1,36 @@
+{
+  "id": "mo-211735",
+  "title": "Which classes of functions are \"convolution ideals\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/211735",
+  "module": "OMAStatements.S_mo_211735",
+  "file": "statements/mo-211735.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• If $g$ is continuous then $f*g$ is continuous.\n\n• If $g$ is smooth then $f*g$ is smooth.\n\n• If $g$ is a polynomial then $f*g$ is a polynomial.\n\nIf just one of the two functions belongs to the class of well-behaved functions, then so does their convolution. And each of the classes of functions above is an algebra.\n\nThus continuous functions, smooth functions, and polynomial functions are three \"convolution ideals\". I have no idea whether that usage is consistent with standard conventions, although Google tells me the term \"convolution ideal\" is out there being used sometimes to refer to something.\n\nTo make the bulleted list of assertions into precise theorems, you'd probably have hypotheses about certain functions being integrable, etc.\n\nAre there any characterizations or classifications or the like of classes of functions that behave like those in the three examples above?",
+  "lean": "theorem main : ∀ V : Submodule ℂ Trig, stable V ↔\n    ∃ S : Set ℤ, (∀ a ∈ S, ∀ b ∈ S, a+b ∈ S) ∧\n                  ∀ f : Trig, f ∈ V ↔ supported S f",
+  "solution": {
+    "problem_id": "mo-211735",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13162#proofs/mo-211735.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:17.116945+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:00Z"
+}

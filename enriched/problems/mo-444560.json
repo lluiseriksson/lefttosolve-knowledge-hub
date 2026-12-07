@@ -1,0 +1,36 @@
+{
+  "id": "mo-444560",
+  "title": "Identify two continuous martingales in law as time-changed Brownian motions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444560",
+  "module": "OMAStatements.S_mo_444560",
+  "file": "statements/mo-444560.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W$ be a Brownian motion and $\\alpha$ be a progressively measurable process taking values in $\\mathbb R_+$. Set $\\beta_t:=\\max(\\alpha_t, 1)$ for all $t\\ge 0$. Define respectively $X$, $Y$ by\n\n$$X_t:=\\int_0^t \\alpha_s \\,dW_s,\\quad Y_t:=\\int_0^t \\beta_s\\, dW_s,\\quad \\forall t\\ge 0.$$\n\nIt is known, e.g. by Dubins–Schwarz's theorem, that there exist some Brownian motion $B$ (with respect to some suitable filtration) and a non-negative stochastic process $h$ s.t.\n\n$$\\DeclareMathOperator\\Law{Law}\\Law(X)=\\Law\\bigl((B_{H_t})_{t\\ge 0} \\bigr),\\quad\\mbox{with}\\quad H_t:=\\int_0^t h_s^2\\,ds.$$\n\nDefine further $g_t:=\\max(h_t, 1)$ for all $t\\ge 0$. Can we prove\n\n$$\\quad\\Law(Y)=\\Law\\bigl((B_{G_t})_{t\\ge 0}\\bigr), \\quad\\mbox{with}\\quad G_t:=\\int_0^t g_s^2 \\,ds?$$",
+  "lean": "theorem main : ∀ {Ω : Type*} [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (B : ℝ≥0 → Ω → ℝ), IsBrownianReal B P → (∀ t, Measurable (B t)) →\n    ∃ (W : ℝ≥0 → Ω → ℝ) (mw : ∀ t, StronglyMeasurable (W t))\n      (α h : ℝ≥0 → Ω → ℝ≥0) (X Y : ℝ≥0 → Ω → ℝ),\n      IsBrownianReal W P ∧ IsProgressive (Filtration.natural W mw) α ∧\n      (∀ w t, 0 < α t w ∧ 0 < h t w) ∧\n      (∀ w (T : ℝ≥0), MemLp (fun u : ℝ => (α u.toNNReal w : ℝ)) 2 (volume.restrict (Icc 0 T)) ∧\n        MemLp (fun u : ℝ => (h u.toNNReal w : ℝ)) 2 (volume.restrict (Icc 0 T))) ∧\n      Ito P (Filtration.natural W mw) W α X ∧ Ito P (Filtration.natural W mw) W (clip α) Y ∧\n      processLaw P X = processLaw P (fun t w => B (clock h t w) w) ∧\n      processLaw P Y ≠ processLaw P (fun t w => B (clock (clip h) t w) w)",
+  "solution": {
+    "problem_id": "mo-444560",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12911#proofs/mo-444560.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:46:56.438246+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-302344",
+  "title": "Gaussian curvature/Euler characteristic of Facebook clusters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302344",
+  "module": "OMAStatements.S_mo_302344",
+  "file": "statements/mo-302344.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I look at a connected subgraph on a small collection of actors (such as a small cluster) in the Facebook social network, and I find that\n\n1) The Euler characteristic of the clique complex built on this subgraph is strictly positive, no matter what subgraph I choose,\n\n..then via the Gauss-Bonnet theorem, since a finite simplicial complex is compact, the total Gaussian curvature of any complex in the facebook graph is strictly positive.\n\nDoes this imply something, e.g. about embedding this subgraph in a metric space? \n\nI notice, for example, that the random Vietoris-Rips complex also has connected subgraphs with expected positive Euler characteristic.\n\nIs it quite straightforward for highly clustered graphs to show this positive Euler characteristic property?",
+  "lean": "theorem main : ∀ m : ℕ,\n    ∃ (G : SimpleGraph (Vertex m)) (H : SimpleGraph Core)\n      (_ : DecidableRel H.Adj),\n      Linked G ∧ Linked H ∧ Induced m G H ∧ euler H = 0 ∧\n      ∀ v : Vertex m,\n        m + 2 ≤ Nat.card {u // G.Adj v u} ∧\n        Nat.card {p : Vertex m × Vertex m //\n          G.Adj v p.1 ∧ G.Adj v p.2 ∧ p.1 ≠ p.2 ∧ ¬ G.Adj p.1 p.2} ≤ 4",
+  "solution": {
+    "problem_id": "mo-302344",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217230",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:49Z"
+}

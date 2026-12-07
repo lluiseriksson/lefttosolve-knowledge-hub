@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a270668",
+  "title": "A270668: Triangle read by rows: The number of domino tilings of the (2n+1) X (2m+1) board with a central free square.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A270668",
+  "module": "OMAStatements.S_oeis_a270668",
+  "file": "statements/oeis-a270668.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a270668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured g.f. for column 3: ( -1 -4*x +543*x^2 -6238*x^3 +17032*x^4 -6238*x^5 +543*x^6 -4*x^7 -x^8 ) / ( (x-1) *(x^2-7*x+1) *(x^2-23*x+1) *(x^4 -161*x^3 +576*x^2 -161*x +1) ).",
+  "lean": "theorem main :\n    (PowerSeries.mk fun k => (T (2 * k) 2 : ℚ)) *\n        ((X - 1) * (X ^ 2 - 7 * X + 1) * (X ^ 2 - 23 * X + 1) *\n          (X ^ 4 - 161 * X ^ 3 + 576 * X ^ 2 - 161 * X + 1)) =\n      -1 - 4 * X + 543 * X ^ 2 - 6238 * X ^ 3 + 17032 * X ^ 4 - 6238 * X ^ 5 + 543 * X ^ 6 -\n        4 * X ^ 7 - X ^ 8",
+  "solution": {
+    "problem_id": "oeis-a270668",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100832",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-07T02:24:32.99453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-157791",
+  "title": "Families of continuous random variables closed under sum and pairwise maximum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/157791",
+  "module": "OMAStatements.S_mo_157791",
+  "file": "statements/mo-157791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a finitely parameterized family of non-atomic distributions $D(\\vec{\\lambda})$, $\\vec{\\lambda} \\in \\mathbb{R}^k$ for some finite $k$, such that if $X \\sim D(\\vec{\\lambda}_1)$ and $Y \\sim D(\\vec{\\lambda}_2)$, then we have $X + Y \\sim D(\\vec{\\lambda}_3)$ and $\\max\\{X,Y\\} \\sim D(\\vec{\\lambda}_4)$. Of special interest to me is when the distribution is supported on the $\\mathbb{R}_+$, so that it can model the execution time of some process. \n\nI have the following no-brainer way of constructing a family of distributions closed under taking maximum: Let $F:\\mathbb{R}_+ \\to [0,1)$ be an increasing surjective function. Define $F_\\lambda = F^\\lambda$, for $\\lambda > 0$. Then clearly this gives the cdf for a family of such distributions. For instance we can take $F(t) = 1 - e^{-t}$, the exponential distribution with parameter $1$. \n\nNow given the above family, to further require additive closure amounts to the following statement: let $f = F'$, and $\\lambda, \\mu > 0$, then we need $f_\\lambda \\ast f_\\mu = f_\\gamma$ for some $\\gamma > 0$. Can this infinite set (parametrized by $\\lambda,\\mu$) of functional equations be solved? Alternatively I would be happy with $\\lambda,\\mu …",
+  "lean": "theorem main :\n    ∃ (μ : ℝ → Measure ℝ),\n      (∀ lam : ℝ, 0 < lam → IsProbabilityMeasure (μ lam)) ∧\n      (∀ t : ℝ, t ≤ 0 → cdf (μ 1) t = 0) ∧\n      (cdf (μ 1) '' Set.Ici 0 = Set.Ico 0 1) ∧\n      (∀ lam : ℝ, 0 < lam → ∀ t : ℝ, cdf (μ lam) t = (cdf (μ 1) t) ^ lam) ∧\n      (∀ lam nu : ℝ, 0 < lam → 0 < nu →\n        ∃ gam : ℝ, 0 < gam ∧ Measure.conv (μ lam) (μ nu) = μ gam)",
+  "solution": {
+    "problem_id": "mo-157791",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137270",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:20.716417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:47:20Z"
+}

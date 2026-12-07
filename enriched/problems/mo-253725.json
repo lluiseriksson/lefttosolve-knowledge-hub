@@ -1,0 +1,37 @@
+{
+  "id": "mo-253725",
+  "title": "finite solvable groups whose commutator subgroup is nilpotent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253725",
+  "module": "OMAStatements.S_mo_253725",
+  "file": "statements/mo-253725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The finite solvable groups G whose commutator subgroup G' is nilpotent,\nlook interesting to me (in view of the easy structure of finite nilpotent groups and the resemblance with solvable Lie algebras in char. 0). Let me call such groups perfectly solvable. Note that the finite supersolvable groups (groups with cyclic normal series) are perfectly solvable.\n\nHave such groups been studied in Literature ?\nThank you.",
+  "lean": "theorem main : ∀ (G : Type) [Group G], Group.IsNilpotent (commutator G) ↔ nilpotentByAbelian G",
+  "solution": {
+    "problem_id": "mo-253725",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13164#proofs/mo-253725.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:22.116681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T08:46:58Z"
+}
