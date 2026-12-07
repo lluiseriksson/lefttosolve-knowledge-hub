@@ -1,0 +1,36 @@
+{
+  "id": "mo-471803",
+  "title": "Are speed, scale function and killing measures of Itô diffusion absolutely continuous respect to Lebesgue measure and do have smooth derivative?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471803",
+  "module": "OMAStatements.S_mo_471803",
+  "file": "statements/mo-471803.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471803.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Borodin and Salminen's Handbook of Brownian motion (MR1912205, Zbl 1012.60003), pages 16–17, they mention the fact that if the three basic characteristics (speed measure, scale function and killing measure) are absolutely continuous with respect to Lebesgue measure and have smooth derivative, then we have all the nice properties e.g. a explicit form of the infinitesimal generator etc.. One would expect that the Itô diffusion (with Lipschitz coefficient) is one of this cases since we can write the generator explicitly. Is there any proof of this?\n\nA way of proving this I can think of is to plug the coefficients of the generator into the equations given at page 17 of the said book, calculate the characteristics explicitly and see that they are absolutely continuous. However, as the equations are written by assuming that absolute continuity holds, this is circular reasoning.\n\nA related question as it provides example equations:\n\n• How to get speed measure $m(dx)$, scale function $s$, and killing measure $k(dx)$ of a diffusion from the infinitesimal generator?",
+  "lean": "theorem main : ∃ σ : ℝ → ℝ, LipschitzWith 1 σ ∧ (∀ x, 1 ≤ σ x) ∧\n    ¬ ∃ m p : ℝ → ℝ, ContDiff ℝ ⊤ m ∧ ContDiff ℝ ⊤ p ∧\n      ∀ x, m x * p x * σ x ^ 2 = 2",
+  "solution": {
+    "problem_id": "mo-471803",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205186",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:28.129936+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:56:07Z"
+}

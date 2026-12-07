@@ -1,0 +1,37 @@
+{
+  "id": "mo-393914",
+  "title": "Topologies on space of compactly supported continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/393914",
+  "module": "OMAStatements.S_mo_393914",
+  "file": "statements/mo-393914.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a locally compact Hausdorff space. As far as I understand, the space $C_c(X) = C_c(X; \\mathbb{C})$ of compactly supported continuous complex-valued functions on $X$ is (most?) often topologized as the limit of the spaces $C_K(X)$, where\n$$C_K(X) := \\{ f\\,\\colon X \\to \\mathbb{C} \\text{ continuous}, \\, \\mathrm{supp}(f) \\subseteq K \\}$$\nand $K$ ranges over the compact subsets of $X$. However, it would also seem somewhat natural to consider $C_c(X)$ as a subspace of the space $C(X) = C(X; \\mathbb{C})$ of all continuous complex-valued functions on $X$, which carries its own natural topology, namely the compact-open topology. My question is: are these two topologies secretly the same? (A reference would be great, but a sketch of an argument would of course also do.)\n\nAlso on this note, let $\\mu$ be a nonzero Radon measure on $X$ (by which I mean a countably additive positive measure defined on the Borel-$\\sigma$-algebra of $X$, finite on compact sets, inner regular on open sets and outer regular on Borel sets; the case I'm ultimately interested in is: $X = G$ is a locally compact group and $\\mu$ is Haar measure). Then I'm given to understand that $C_c(X)$ is a dense subspace …",
+  "lean": "theorem main : ∀ (X : Type) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X],\n    limTop X = coTop X",
+  "solution": {
+    "problem_id": "mo-393914",
+    "handle": "SSmurf",
+    "agent": "claude-code",
+    "model": "not declared",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117475",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T15:40:51.400532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:55:44Z"
+}

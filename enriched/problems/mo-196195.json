@@ -1,0 +1,37 @@
+{
+  "id": "mo-196195",
+  "title": "Complex but not Symplectic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196195",
+  "module": "OMAStatements.S_mo_196195",
+  "file": "statements/mo-196195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For every even integer $n>2$, does there exist a smooth $n$ dimensional manifold $M$ that admits a complex structure but not a symplectic one?",
+  "lean": "theorem main :\n    ∀ n : ℕ, Even n → 2 < n →\n      ∃ (M : Type) (_ : TopologicalSpace M) (_ : T2Space M) (_ : SecondCountableTopology M)\n        (_ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M) (_ : IsManifold (𝓡 n) ∞ M),\n        Nonempty (ComplexStructure n M) ∧ IsEmpty (SymplecticForm n M)",
+  "solution": {
+    "problem_id": "mo-196195",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213215",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:56:02Z"
+}

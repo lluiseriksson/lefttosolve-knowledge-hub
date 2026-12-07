@@ -1,0 +1,36 @@
+{
+  "id": "mo-218280",
+  "title": "Is there a distance function on Dyck/Tamari words of arbitrary length?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218280",
+  "module": "OMAStatements.S_mo_218280",
+  "file": "statements/mo-218280.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218280.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider sequences of well-formed parentheses (or up/down sequences) of the type counted by the Catalan numbers. See http://www-math.mit.edu/~rstan/ec/catalan.pdf\nThese are sometimes called Dyck words or Tamari sequences. The first several are (), (()), ()(), ((())), (()()), (())(), ()(()), and ()()(). \n\nFor fixed length, these words can be placed in binary trees or associohedra, and there are distance measurements based on polyhedral geometry and rotation in binary trees:\nSee https://dx.doi.org/10.1090%2FS0894-0347-1988-0928904-4 and \nhttp://arxiv.org/abs/1207.6296 and\nhttp://link.springer.com/book/10.1007/978-3-0348-0405-9\n\nQuestion: Is there a well-defined distance between words of different length?\n\nE.g., I'd like a distance measurement for which\n() is closer to (()()) than to ()()() because the missing pieces are deeper. In my context, deeper means smaller. The distance measurement should reproduce those cited above when the word-lengths match. I hope that this is possible with discretized hyperbolic geometry or just binary rotations combined with an appropriately weighted Hamming distance. \n\nI'm not terribly familiar with this field and my basic lit search has come up dry. …",
+  "lean": "theorem main : ∀ ρ : LevelDistance, ∃ d : DyckWord → DyckWord → ℝ,\n    (∀ x y, 0 ≤ d x y) ∧ (∀ x y, d x y = 0 ↔ x = y) ∧\n    (∀ x y, d x y = d y x) ∧ (∀ x y z, d x z ≤ d x y + d y z) ∧\n    (∀ x y, x.semilength = y.semilength → d x y = ρ.dist x y) ∧\n    (∀ x y z, x.semilength ≠ y.semilength → y.semilength = z.semilength →\n      depth z < depth y → d x y < d x z) ∧\n    d singlePair nestedTriple < d singlePair flatTriple",
+  "solution": {
+    "problem_id": "mo-218280",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221000",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T15:50:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:56:12Z"
+}

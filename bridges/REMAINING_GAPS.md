@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-07T15:45:17Z` (Cycle #411).
+Updated `2026-12-07T15:56:38Z` (Cycle #412).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,21 +67,21 @@ Updated `2026-12-07T15:45:17Z` (Cycle #411).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `644` steps solved in last 24h (`4251` total solved steps)
+- **`Erdos1052.erdos_1052`**: `638` steps solved in last 24h (`4251` total solved steps)
 - **`Erdos101.erdos_101`**: `218` steps solved in last 24h (`1366` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `86` steps solved in last 24h (`1064` total solved steps)
-- **`Erdos396.erdos_396`**: `70` steps solved in last 24h (`1038` total solved steps)
+- **`Erdos396.erdos_396`**: `71` steps solved in last 24h (`1038` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `53` steps solved in last 24h (`186` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `34` steps solved in last 24h (`69` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `28` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `15` steps solved in last 24h (`51` total solved steps)
 - **`Green14.W_3_19`**: `15` steps solved in last 24h (`26` total solved steps)
-- **`arxiv-2402.01471`**: `15` steps solved in last 24h (`73` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `14` steps solved in last 24h (`81` total solved steps)
 - **`Erdos107.erdos_107`**: `12` steps solved in last 24h (`34` total solved steps)
 - **`Erdos1135.erdos_1135`**: `12` steps solved in last 24h (`37` total solved steps)
 - **`erdos-634`**: `12` steps solved in last 24h (`69` total solved steps)
+- **`arxiv-2402.01471`**: `12` steps solved in last 24h (`73` total solved steps)
 - **`arxiv-2608.04760`**: `9` steps solved in last 24h (`63` total solved steps)
 - **`oeis-a350400`**: `9` steps solved in last 24h (`9` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `8` steps solved in last 24h (`133` total solved steps)

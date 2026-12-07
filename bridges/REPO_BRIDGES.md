@@ -1,9 +1,15 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T15:45:17Z` (Cycle #411). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T15:56:38Z` (Cycle #412). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5583 enriched items)
+## Domain: `algebra_complexity_coding_info` (5593 enriched items)
 
+- **`mo-218280`** (`pending` / `proof`, 2026-12-07) — Is there a distance function on Dyck/Tamari words of arbitrary length?
+  - Repos: `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry`, `quantum-cloning-estimation-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-218280.json`
+  - Lean: `theorem main : ∀ ρ : LevelDistance, ∃ d : DyckWord → DyckWord → ℝ,     (∀ x y, 0 ≤ d x y) ∧ (∀ x y, d x y = 0 ↔ x = y) ∧     (∀ x y, d x y = d y x) ∧ (∀ x y z, d x z ≤ d x y + d y `
+- **`mo-393914`** (`pending` / `disproof`, 2026-12-07) — Topologies on space of compactly supported continuous functions
+  - Repos: `affine-subspace-even-quadratic`, `affine-subspace-factor1-rigidity`, `jrs-antidistinguishability-all-n`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-393914.json`
+  - Lean: `theorem main : ∀ (X : Type) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X],     limTop X = coTop X`
 - **`OeisA117545.conjecture.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H1.json`
 - **`OeisA117545.conjecture.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
@@ -53,19 +59,16 @@ Updated `2026-12-07T15:45:17Z` (Cycle #411). Each entry includes the Lean 4 theo
 - **`mo-488320`** (`pending` / `disproof`, 2026-12-07) — Tensor operator extension on BMO spaces
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `choi-tensor-power-positivity-and-indecomposability`, `extension-complexity-nonadditivity-certificates` | Detail: `enriched/problems/mo-488320.json`
   - Lean: `theorem main :     ∀ p : ℝ, 1 ≤ p → ∀ T, LocalOperator p T →       ∃ K : ℝ, 0 ≤ K ∧ ∀ (F : ℝ → ℝ → ℝ) (C : ℝ),         PlaneP p F → 0 ≤ C → squareOsc F C →         PlaneP p (tensor`
-- **`mo-237188`** (`pending` / `proof`, 2026-12-07) — Computing the ordinal of a rational language well-partially-ordered by the subword relation
-  - Repos: `sharp-costs-semigroups-forgotten-order-v2`, `unitary-multiplicative-finite-free-info`, `envy-free-cake5-certificates`, `alphabet-lens` | Detail: `enriched/problems/mo-237188.json`
-  - Lean: `theorem main :     (¬ ∀ (α : Type) [Fintype α] (L M : Language α),       L.IsRegular → M.IsRegular → lengthProfile L = lengthProfile M →       maximalType L = maximalType M) ∧     `
-- **`mo-302090`** (`pending` / `proof`, 2026-12-07) — What is the relationship between the Fisher Information and the Fisher Information metric?
-  - Repos: `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-302090.json`
-  - Lean: `theorem main :     (∀ (n m : ℕ) (f : E n → ℝ), Differentiable ℝ f →       ∀ (L : E m →L[ℝ] E n) (θ u v : E m),         parameterForm f L θ u v = spatialForm f (L u) (L v)) ∧     (∀`
 
-## Domain: `analytic_number_theory_arithmetic` (3177 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3181 enriched items)
 
 - **`OeisA117545.conjecture.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H1.json`
 - **`OeisA117545.conjecture.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H2.json`
+- **`oeis-a166088`** (`pending` / `disproof`, 2026-12-07) — A166088: Odd integers (that is, of the form 2n+1) for which Sum_{i=1..u} J(i,2n+1) obtains value zero exactly 8 times, when u ranges from 1
+  - Repos: `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser`, `direct-sum-spectral-fanout-memory-v2`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/oeis-a166088.json`
+  - Lean: `theorem main :     {k : ℕ | Odd k ∧ zeroCount k = 8} = ({29, 37, 41, 65, 73, 97, 177, 193} : Set ℕ)`
 - **`oeis-a357741.R2.H4.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a357741.R2.H4
   - Repos: none | Detail: `enriched/problems/oeis-a357741.R2.H4.R1.H2.json`
 - **`CongruentNumber.Tunnell_odd.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of CongruentNumber.Tunnell_odd.R1.H2
@@ -108,10 +111,8 @@ Updated `2026-12-07T15:45:17Z` (Cycle #411). Each entry includes the Lean 4 theo
 - **`mo-382968`** (`pending` / `disproof`, 2026-12-07) — Existence of non-zero pseudo-null submodules
   - Repos: `cubical-hodge-snf-torsion-v2`, `respaldo-riemann-prime-resolvent`, `affine-subspace-finite-fields`, `npt-bound-entanglement-sharp-dimension-family` | Detail: `enriched/problems/mo-382968.json`
   - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 1 ≤ d →       ∀ (A : ModuleCat.{0} (Iwasawa p d)), Module.Finite (Iwasawa p d) A →         Module.IsTorsion (Iwasawa p d) A →  `
-- **`Green93.green_93.variants.bskk_small.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Green93.green_93.variants.bskk_small.R1.H1
-  - Repos: `extremal-polynomial-approximation-geometry`, `jsp-000419-random-poly-max`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates` | Detail: `enriched/problems/Green93.green_93.variants.bskk_small.R1.H1.R1.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (2120 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2122 enriched items)
 
 - **`mo-378330`** (`pending` / `proof`, 2026-12-07) — How to constrain the integral of the control function to a fixed value?
   - Repos: `hitting-time-index-certificates`, `nonlocal-bochner-davies-d4-minimal-healing`, `continuous-delay-quantized-passive-memory-v2`, `curved-gauge-trickling-down` | Detail: `enriched/problems/mo-378330.json`
@@ -164,17 +165,33 @@ Updated `2026-12-07T15:45:17Z` (Cycle #411). Each entry includes the Lean 4 theo
 - **`arxiv-2606.12271.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Average degrees of edge-$Δ$-critical multigraphs
   - Repos: `hypercube-edge-c6-q4`, `hypercube-edge-khitting-q3-hierarchy`, `hypercube-edge-punctured-q3`, `hypercube-w4-single-edge-q5` | Detail: `enriched/problems/arxiv-2606.12271.R1.H1.json`
 
-## Domain: `general` (1748 enriched items)
+## Domain: `general` (1756 enriched items)
 
+- **`oeis-a047873.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of A047873: a(n) = max_{r=1..n-1} ceiling(t(t(n)-t(r-1))/(n-r+1)), where t() = triangular numbers A000217.
+  - Repos: `gauge-twisted-quantum-max-cut`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/oeis-a047873.R1.H1.json`
+- **`oeis-a279056.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a279056.R1.H2
+  - Repos: none | Detail: `enriched/problems/oeis-a279056.R1.H2.R1.H1.json`
+- **`KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Kaplansky's problem on the values of the $u$-invariant — fifteen
+  - Repos: none | Detail: `enriched/problems/KaplanskyUInvariant.u_invariant_values.variants.fifteen.R1.H1.json`
+- **`oeis-a282863.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a282863.R1.H2
+  - Repos: none | Detail: `enriched/problems/oeis-a282863.R1.H2.R1.H1.json`
+- **`mo-511219.R1.H3`** (`step` / `proof`, 2026-12-07) — Step H3 of Is the distance sequence of an associahedron log-concave?
+  - Repos: none | Detail: `enriched/problems/mo-511219.R1.H3.json`
 - **`mo-89819`** (`pending` / `disproof`, 2026-12-07) — Finding purely transcendental parts of field extensions
   - Repos: `extension-complexity-nonadditivity-certificates`, `jsp-000853-set-mappings` | Detail: `enriched/problems/mo-89819.json`
   - Lean: `theorem main : ∀ (K : Type u) [Field K], Nonempty (K ≃+* RatFunc K) →     ∃ L : Subfield K, L ≠ ⊤ ∧ ¬ Nonempty (L ≃+* RatFunc L) ∧       (letI : Algebra L K := (Subfield.subtype L)`
+- **`oeis-a034175`** (`pending` / `proof`, 2026-12-07) — A034175: a(n) is minimal such that a(n)+a(n-1) is a square and a(n) is not in {a(0), ..., a(n-1)}.
+  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `nonlocal-bochner-davies-d4-minimal-healing` | Detail: `enriched/problems/oeis-a034175.json`
+  - Lean: `theorem main : Function.Bijective a`
 - **`mo-249832`** (`pending` / `proof`, 2026-12-07) — Regularity Conditions for L1 convergence of maximum likelihood estimators
   - Repos: `jsp-000853-set-mappings`, `quantum-k-subcritical-convergence`, `affine-subspace-exact-large-q`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-249832.json`
   - Lean: `theorem main :     ∀ (d : ℕ) {S : Type*} [MeasurableSpace S] (base : Measure S)       (f : Parameter d → S → ℝ) (θ : Parameter d),     (∀ η x, 0 < f η x) → (∀ η, Measurable (f η)) `
 - **`mo-427353`** (`pending` / `proof`, 2026-12-07) — Do you know any deep paradoxes or controversial hypothesis in category theory similar to those we have in set theory?
   - Repos: `higher-dim-sparse-rulers`, `noncommutative-trace-operator-mean-geometry`, `ym-continuum-architecture-v2`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-427353.json`
   - Lean: `theorem main : ∀ (C : Type u) [SmallCategory C] [HasProducts.{u} C]     (X Y : C), Subsingleton (X ⟶ Y)`
+- **`oeis-a215561`** (`pending` / `proof`, 2026-12-07) — A215561: Number A(n,k) of permutations of k indistinguishable copies of 1..n with every partial sum <= the same partial sum averaged over a
+  - Repos: `antidistinguishability-asymptotic-law`, `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2` | Detail: `enriched/problems/oeis-a215561.json`
+  - Lean: `theorem main :     ∀ r : ℕ, 1 < r → ∃ c : ℝ,       Asymptotics.IsEquivalent Filter.atTop (fun k : ℕ => (A r k : ℝ))         (fun k : ℕ => c * (r : ℝ) ^ (r * k) /           (Real.pi`
 - **`oeis-a320572.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of A320572: The smallest integer m such that each nonzero digit appears in the decimal representation of the sequence n^1, n^2, ..., n^x, wher
   - Repos: `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/oeis-a320572.R1.H2.json`
 - **`oeis-a308584.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a308584.R1.H2
@@ -197,26 +214,8 @@ Updated `2026-12-07T15:45:17Z` (Cycle #411). Each entry includes the Lean 4 theo
   - Repos: none | Detail: `enriched/problems/oeis-a273432.R1.H4.R1.H2.json`
 - **`oeis-a306227.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a306227.R1.H2
   - Repos: none | Detail: `enriched/problems/oeis-a306227.R1.H2.R1.H1.json`
-- **`oeis-a303401.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a303401.R1.H2
-  - Repos: none | Detail: `enriched/problems/oeis-a303401.R1.H2.R1.H1.json`
-- **`oeis-a374525`** (`known` / `proof`, 2026-12-07) — A374525: T(n,k) is the number of distinct n X n {0,1}-matrices that reach a fixed point after k alternately applied sorts by rows and colum
-  - Repos: `extremal-polynomial-approximation-geometry`, `coding-discrete-information-geometry`, `complex-polynomial-szego-mahler-geometry`, `convex-body-affine-volume-geometry` | Detail: `enriched/problems/oeis-a374525.json`
-  - Lean: `theorem main : ∀ n : ℕ, 3 ≤ n → 0 < T n (2 * n - 3) ∧ ∀ k : ℕ, 2 * n - 3 < k → T n k = 0`
-- **`oeis-a343397`** (`pending` / `disproof`, 2026-12-07) — A343397: Number of ways to write n as 2^x + [y^2/3] + [z^2/4] with x,y,z positive integers, where [.] is the floor function.
-  - Repos: `jrs-antidistinguishability-all-n`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a343397.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 1 < n →       ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧ 2 ^ x + y ^ 2 / 3 + z ^ 2 / 4 = n`
-  - **Open reduction steps remaining (2):** `oeis-a343397.R1.H2.R1.H2, oeis-a343397.R1.H2`
-- **`wp-in-meissner-body.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Bonnesen–Fenchel conjecture on Meissner bodies
-  - Repos: `convex-body-affine-volume-geometry`, `jsp-000853-set-mappings` | Detail: `enriched/problems/wp-in-meissner-body.R1.H1.json`
-- **`mo-41063`** (`pending` / `proof`, 2026-12-07) — Quantifying that near a point on a smooth hypersurface, it looks like a tangent hyperplane
-  - Repos: `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `coding-discrete-information-geometry`, `point-span-tangent-absorption` | Detail: `enriched/problems/mo-41063.json`
-  - Lean: `theorem main :     ∀ (d : ℕ) (C : Set (EuclideanSpace ℝ (Fin d))),       IsCompact C → Convex ℝ C → (interior C).Nonempty →       (∀ q ∈ frontier C, ∃! H, IsSupportingHyperplaneAt `
-- **`oeis-a384132.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of oeis-a384132.R1.H2
-  - Repos: none | Detail: `enriched/problems/oeis-a384132.R1.H2.R1.H2.json`
-- **`oeis-a237284.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of oeis-a237284.R1.H1
-  - Repos: none | Detail: `enriched/problems/oeis-a237284.R1.H1.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3340 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3343 enriched items)
 
 - **`mo-349233`** (`pending` / `proof`, 2026-12-07) — Initial value problem with heterogeneous initial values
   - Repos: `noncommutative-trace-operator-mean-geometry`, `srg-quantum-ricci-master-equation`, `ac0-not-in-bqac0-qpoly-certificates`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/mo-349233.json`
@@ -277,8 +276,11 @@ Updated `2026-12-07T15:45:17Z` (Cycle #411). Each entry includes the Lean 4 theo
   - Repos: `clifford-odd-spectral-localiser`, `openai-omega-nine-fourths-lower-bound-certificates`, `convex-body-affine-volume-geometry`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-301559.json`
   - Lean: `theorem main :     ∀ (d k : ℕ), 3 ≤ d → 2 ≤ k → k ≤ d - 1 → (Odd k ∨ Odd d) →     ∀ (p : ℝ≥0∞), (1 : ℝ≥0∞) ≤ p →     ∃ (Ω : Set (EuclideanSpace ℝ (Fin d)))       (f : EuclideanSpac`
 
-## Domain: `yang_mills_lattice_qft` (470 enriched items)
+## Domain: `yang_mills_lattice_qft` (472 enriched items)
 
+- **`mo-393914`** (`pending` / `disproof`, 2026-12-07) — Topologies on space of compactly supported continuous functions
+  - Repos: `affine-subspace-even-quadratic`, `affine-subspace-factor1-rigidity`, `jrs-antidistinguishability-all-n`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-393914.json`
+  - Lean: `theorem main : ∀ (X : Type) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X],     limTop X = coTop X`
 - **`mo-283340`** (`pending` / `proof`, 2026-12-07) — Restricted universal extensions and lifting of derivations
   - Repos: `lie-algebra-trainability-certificates`, `lie-lindblad-milnor-spin-parity`, `paper138-pinwheel-pspace-density-gate-lifting`, `classical-lie-gauge-matching-chasm` | Detail: `enriched/problems/mo-283340.json`
   - Lean: `theorem main :     ∀ (K : Type) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]       (L : Type) [LieRing L] [LieAlgebra K L] [RestrictedLieAlgebra K p L],       ⁅(⊤ : LieIdeal K L), `
@@ -336,7 +338,4 @@ Updated `2026-12-07T15:45:17Z` (Cycle #411). Each entry includes the Lean 4 theo
 - **`mo-409017`** (`pending` / `disproof`, 2026-12-07) — 3-manifolds with stacked links
   - Repos: `higher-dim-sparse-rulers`, `paper150-higher-dim-partitions`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | Detail: `enriched/problems/mo-409017.json`
   - Lean: `theorem main : ∀ K : Facets, K.Nonempty → (∀ face ∈ K, face.card = 4) →     (∀ v ∈ vertices K, StackedSphere 2 (linkFacets K v)) →     ConnectedSpace (Realization K) →     ∃ L : Fa`
-- **`mo-133189`** (`pending` / `proof`, 2026-12-07) — When relative Lie algebra cohomology of a parabolic subalgebra is trivial?
-  - Repos: `cartan-killing-deligne-quantum-ricci`, `lie-lindblad-milnor-spin-parity`, `lie-algebra-trainability-certificates`, `biased-graph-lorentzian-wall-chasm` | Detail: `enriched/problems/mo-133189.json`
-  - Lean: `theorem main : ∀ (m : ℤ), 3 ≤ m → ∀ w : List Bool,     w.IsChain (· ≠ ·) → w.getLast? = some false →     (act m w (1,1)).1 - 1 ≠ 0`
 

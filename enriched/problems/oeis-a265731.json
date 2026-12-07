@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a265731",
+  "title": "A265731: Powers C^z = A^x + B^y with all positive integers and x,y,z > 1, without multiplicity.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 21,
+  "points": 23,
+  "ref": "https://oeis.org/A265731",
+  "module": "OMAStatements.S_oeis_a265731",
+  "file": "statements/oeis-a265731.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a265731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This type of equation is used in the Fermat-Catalan conjecture, the ABC conjecture, etc., of course, with additional restrictions and conditions.",
+  "lean": "theorem main :\n    (∀ N, (termsThrough N).Pairwise (· ≤ ·) ∧ (termsThrough N).Nodup ∧\n      ∀ m, m ∈ termsThrough N ↔ Qualifies m ∧ m ≤ N) ∧\n    (∀ n : ℕ, 0 < n → n ≤ (termsThrough (25*n^2)).length)",
+  "solution": {
+    "problem_id": "oeis-a265731",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205723",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:38.675254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:55:49Z"
+}

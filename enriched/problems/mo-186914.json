@@ -1,0 +1,36 @@
+{
+  "id": "mo-186914",
+  "title": "Finding a general form of the density function when we have a four dimensional random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186914",
+  "module": "OMAStatements.S_mo_186914",
+  "file": "statements/mo-186914.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a subject having time of the specific event $T_i$, which is a single sample from a\ndistribution $F_i$ with density $f_i$ and support\n$[t_{\\min},t_{\\max}]$, for $i= 1,\\ldots,n$. Let these subjects be\ninterviewed at times $S_1,\\ldots,S_n \\in [t_{\\min},t_{\\max}]$,\nrespectively. Let $\\varepsilon_i$ be the indicator of recalling the age at that event and $\\delta_i=I_{(T_i\\leqslant S_i)}$.\nLet $ V_i=(S_i-T_i)\\varepsilon_i\\delta_i, $ and $ Y_i=(S_i,V_i,\\delta_i)$. Its clear that $Y_i$ is non negative random variable which had density with respect to proper measure. Let $t_1<\\ldots<t_{j}<\\ldots<t_{n_2}$ are observed points of random variable $T_i$ $(n_2<n)$ and\n\\begin{equation}\n\\bar{F}_i(t)=[\\bar{F}(t)]^{\\exp(\\beta^TZ_i)}, \n\\end{equation}\nwhere $\\bar F=1-F$.\n\nThe joint density of $X_i=(Y_i,Z_i)$ is \n$$ p_{\\beta,F}(x_i)=\\sum_{j=1}^{n_2} \\alpha_{ij}\\big[\\bar F(t_{j})^{e^{z_i\\beta}}-\\bar F(t_{j+1})^{e^{z_i\\beta}}\\big]g(z_i)$$\nwhere $g$ is the density of $Z$ and \n\\begin{equation}\n \\alpha_{ij} = \\left\\{\n \\begin{array}{ll}\n I\\big(t_j\\in (s_i,t_{max}]) & \\mbox{if}~~ \\delta_i=0,\\\\\n \\mbox{Constant}.I\\big(t_j\\in [T_i,T_i]) & \\mbox{if}~~ \\delta_i=1,\\ (s_i-T_i)>0,\\\\\n \\mbox{Constant} …",
+  "lean": "theorem main : ∀ {Z : Type*} [MeasurableSpace Z] (ν : Measure (Design Z)) [SigmaFinite ν]\n    (η : Z → ℝ) (surv : ℝ → ℝ) (g : Design Z → ℝ≥0∞)\n    (f r : Design Z → ℝ → ℝ≥0∞),\n    Measurable g → Measurable (Function.uncurry f) → Measurable (Function.uncurry r) →\n    (∀ a t, r a t ≤ 1) → (∫⁻ a, g a ∂ν) = 1 → (∀ a, (∫⁻ t, f a t) = 1) →\n    (∀ a u, (∫⁻ t in Ioi u, f a t) =\n      ENNReal.ofReal (surv u ^ Real.exp (η a.2))) →\n    (∀ b : Bool, Measurable (observe b : Design Z × ℝ → Recorded Z)) ∧\n    SigmaFinite (reference ν) ∧\n    Measurable (density g f r) ∧\n    observedLaw ν g f r Set.univ = 1 ∧\n    observedLaw ν g f r = (reference ν).withDensity (density g f r) ∧\n    (∀ a, density g f r (record a 0 false) =\n      g a * ENNReal.ofReal (surv a.1 ^ Real.exp (η a.2))) ∧\n    (∀ lo hi, Measurable (binMass f r lo hi) ∧\n      unrecalledBinLaw ν g f r lo hi =\n        Measure.map (fun a => record a 0 true)\n          (ν.withDensity (fun a => g a * binMass f r lo hi a))) ∧\n    (∀ a, observation a.1 (f a) (fun _ => 0) positiveRecall = 0 ∧\n      observation a.1 (f a) (fun _ => 1) positiveRecall =\n        ∫⁻ t in Iio a.1, f a t)",
+  "solution": {
+    "problem_id": "mo-186914",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213147",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:26.586407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:56:08Z"
+}

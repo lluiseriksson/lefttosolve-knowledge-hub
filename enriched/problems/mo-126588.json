@@ -1,0 +1,36 @@
+{
+  "id": "mo-126588",
+  "title": "The second homology of a group G and presentation complex of G",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/126588",
+  "module": "OMAStatements.S_mo_126588",
+  "file": "statements/mo-126588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely presentable group. If we assume $H_2(G,Z/pZ) =0$, $p$ is a prime, then can we always find a finite presentation $\\mathcal{P}$ of $G$ so that its presentation complex $K_{\\mathcal{P}}$ satisfies $H_2(K_{\\mathcal{P}},Z/pZ)=0$?",
+  "lean": "theorem main :\n    ∀ (G : Type u) [Group G] [Group.IsFinitelyPresented G] (p : ℕ),\n      (p.Prime ∧\n        Subsingleton ↥(groupHomology (Rep.trivial (ULift.{u} (ZMod p)) G (ULift.{u} (ZMod p))) 2) →\n        ∃ (m n : ℕ) (rels : Fin n → FreeGroup (Fin m)),\n          Nonempty (PresentedGroup (Set.range rels) ≃* G) ∧ Subsingleton ↥(presentationH2 p rels))",
+  "solution": {
+    "problem_id": "mo-126588",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213277",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:37.562101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:55:53Z"
+}

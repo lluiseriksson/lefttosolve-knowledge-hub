@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.04607",
+  "title": "Euler characteristics of Kollár-hyperbolic varieties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.04607",
+  "module": "OMAStatements.S_arxiv_2509_04607",
+  "file": "statements/arxiv-2509.04607.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.04607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that Kollár-hyperbolic varieties satisfy a vanishing theorem, which says roughly that if $P$ is perverse sheaf underlying a mixed Hodge module on such a variety then the limit of normalized dimensions of the cohomology groups of $P$ are zero in nonzero degrees, where the limit is taken over a suitable tower of étale covers.\n\nCall a normal complex projective variety $X$ Kollár-hyperbolic if any nonconstant map from a smooth projective curve to $X$ induces a nontrivial homomorphism of étale fundamental groups. Examples include (a) smooth varieties with finite Albanese map, (b) normalizations of subvarieties of hermitian locally symmetric varieties of noncompact type, and (c) higher dimensional Kodaira fibrations. We conjecture that Kollár-hyperbolic varieties satisfy a vanishing theorem, which says roughly that if $P$ is perverse sheaf underlying a mixed Hodge module on such a variety then the limit of normalized dimensions of the cohomology groups of $P$ are zero in nonzero degrees, where the limit is taken over a suitable tower of étale covers. We call such varieties V-hyperbolic. V-hyperbolic varieties satisfy a Gromov type vanishing theorem for $L^2$ cohomology, the inequalities $(-1)^dχ(X) \\ge 0$ and $(-1)^{d-p}χ(Ω_X^p)\\ge 0$ in the smooth case, and more generally, an inequality for mixed Hodge modules …",
+  "lean": "theorem main :\n    ∀ (Λ Ξ : Type) [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]\n      [AddCommGroup Ξ] [Module.Free ℤ Ξ] [Module.Finite ℤ Ξ]\n      (p : Λ →+ Ξ), Function.Surjective p →\n      Module.finrank ℤ Ξ < Module.finrank ℤ Λ →\n      ∀ Γ : ℕ → AddSubgroup Λ, Antitone Γ → (∀ n, (Γ n).FiniteIndex) → ⨅ n, Γ n = ⊥ →\n      Filter.Tendsto (fun n => ((Γ n).map p).index / ((Γ n).index : ℝ))\n        Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "arxiv-2509.04607",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206688",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:37.865385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:55:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-78906",
+  "title": "How many ways to partition $n=a.b$ into $a$ equal sized parts with equal sums?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/78906",
+  "module": "OMAStatements.S_mo_78906",
+  "file": "statements/mo-78906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In connection with determining the number of ways of arranging $n$ copies of each of the $n$ integers 1 upto $n$ in an $n$ by $n$ pandiagonal magic square, i.e. such that the sum of the integers\nin each row, column and 'broken' diagonal is the same, the following sub-problem arises. \n\nGiven two integers $a$ and $b$, whose product is $n$,how many ways are there to divide the $n$ integers 1 upto $n$ into $a$ groups of $b$ integers in such a way that the sum of the $b$ integers in each of the $a$ groups is the same? Obviously:\nif $n$ is prime, then $a=1$ or $b=1$;\nif $a=1$, then $b=n$ and there is only one way;\nif $b=1$, then $a=n$ and there are no ways.\n\nAlso if $a=2$, then the problem is equivalent to the number of ways of dividing a $b$ by $b$ chess board into two equal areas using a 'diagonal' line descending from the top left corner to the bottom right corner, following the edges of the chess squares, and proceeding either to the right or down (never to the left or up). The answer for this special case is known.\n\nI have not yet found any mathematician who knows whether or not there is a general solution.\nHaving an answer would enable me to extend a proof for a sub set of …",
+  "lean": "theorem main : ∀ a b : ℕ, 0 < a → 0 < b →\n    (generatingPolynomial b (a * b)).coeff (targetDegree a (a * b)) =\n      (partitions a b).card",
+  "solution": {
+    "problem_id": "mo-78906",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206756",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:36.47779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:56:01Z"
+}

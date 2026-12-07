@@ -1,0 +1,36 @@
+{
+  "id": "mo-109384",
+  "title": "Extending Wald's equation to two classes of i.d. random variables?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/109384",
+  "module": "OMAStatements.S_mo_109384",
+  "file": "statements/mo-109384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-109384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I try to adopt Wald's equation to a slightly more complex problem. In fact, after a full day, I found some solution now, but it has a confusing argument in the middle. Perhaps somebody can help me at that point? Perhaps I am even wrong with my conjecture? If the conjecture holds, it is a quite helpful tool.\n\nLet $(X_n)_{n\\in\\mathbb{N}}$ be a series of real-valued random variables from within $[-c, c]$ for some constant $c$. They are neither independent nor identically distributed. However, there are only two different types of distributions: $A$ and $B$. Whether $X_i$ belongs to $A$ or $B$ depends on the realization of $X_i$ and all other $X_j$'s, thus, there is no fixed assignment to these classes, i.e., each realization also defines some random labeling $\\ell: \\{X_1, X_2, \\ldots, ...\\} \\rightarrow \\{A, B\\}$, where I write $X_i \\in A$ for $\\ell(X_i) = A$. For example, it might be that $X_1, X_4, X_5, ... \\in A$ and $X_2, X_3, X_6, ... \\in B$, while for another realization the $X_i$'s might be mapped totally different. Further, let $T$ be a stopping time for $(X_n)_{n\\in\\mathbb{N}}$. Thus, the event $\\{T \\geq j\\}$ does only depend on $X_1, \\ldots, X_j$, but is independent of …",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Ω → ℝ) (label : ℕ → Ω → Bool) (T : Ω → ℕ)\n    (lawA lawB : Measure ℝ) [IsProbabilityMeasure lawA] [IsProbabilityMeasure lawB]\n    (c : ℝ) (hX : ∀ i, Measurable (X i)) (hLabel : ∀ i, Measurable (label i))\n    (hBounded : ∀ i ω, |X i ω| ≤ c)\n    (hDependent : ¬ iIndepFun X μ)\n    (hDifferentMarginals : ∃ i j, μ.map (X i) ≠ μ.map (X j))\n    (hT : IsStoppingTime (past X hX) (fun ω => (T ω : WithTop ℕ)))\n    (hIntegrableT : Integrable (fun ω => (T ω : ℝ)) μ)\n    (hFuture : survivalIndependentOfFuture μ X T)\n    (hDifferentClasses : lawA ≠ lawB)\n    (hLawA : classLaw μ X label true lawA) (hLawB : classLaw μ X label false lawB)\n    (hIntegrableA : Integrable (fun x : ℝ => x) lawA)\n    (hIntegrableB : Integrable (fun x : ℝ => x) lawB)\n    (hMeanA : (∫ x : ℝ, x ∂lawA) < -2) (hMeanB : (∫ x : ℝ, x ∂lawB) < 1)\n    (hBalance : ∀ᵐ ω ∂μ, labeledCount label T false ω ≤ labeledCount label T true ω),\n    (∫ ω, stoppedSum X T ω ∂μ) < -(∫ ω, (T ω : ℝ) ∂μ) / 2 ∧\n      (∫ ω, stoppedSum X T ω ∂μ) <\n        (∫ ω, (labeledCount label T true ω : ℝ) ∂μ) * (∫ x : ℝ, x ∂lawA) +\n          (∫ ω, (labeledCount label T false ω : ℝ) ∂μ) * (∫ x : ℝ, x ∂lawB)",
+  "solution": {
+    "problem_id": "mo-109384",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204326",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:36.522035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:55:59Z"
+}

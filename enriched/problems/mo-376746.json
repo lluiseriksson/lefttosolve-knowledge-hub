@@ -1,0 +1,37 @@
+{
+  "id": "mo-376746",
+  "title": "Adding elements in a list *in expectation*",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376746",
+  "module": "OMAStatements.S_mo_376746",
+  "file": "statements/mo-376746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $_1,…,_$ are lists with $n$ elements each. We use a fully independent hash function ℎ to compute a value for each element of each list. (We suppose the hash function returns a value uniformly at random from $[^c]$ for some large constant $c$. Note also that two elements $x$, and $y$ where $x = y$ has $ℎ()=ℎ()$). Let $_1,\\ldots,_$ be sublists with the smallest $$ elements by computed hash value in each list and let $_1 = L_1$. Define more $$s by:\n$$\n_{+1}=\n\\begin{cases}\n_\\cup_ & \\text{if }|_\\cap _|</,\\\\\n_ & \\text{otherwise}.\n\\end{cases}\n$$\n\nWhat size of $$ will ensure in expectation that\n$c_1\\left(\\frac{|C_i \\cap M_i|}{|M_i|}\\right) \\leq \\frac{|_\\cap_|}{|L_i|} \\leq c_2\\left(\\frac{|C_i \\cap M_i|}{|M_i|}\\right)$ for some constants $c_1$ and $c_2$; I am happy if this works for any constants (e.g. $c_1 = 0.5$ and $c_2 = 2$).\n\nI am looking to minimize the size of $X$.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (r : ℝ), comparison n n r 1 1) ∧\n    (∀ (n x : ℕ) (r : ℝ), 0 < x → x ≤ n → 0 < r → r < 1 →\n      comparison n x r 1 1) ∧\n    (∀ (n x : ℕ) (r : ℝ) (c₁ c₂ : ℚ), 2 ≤ n → 0 < x → x ≤ n → 1 ≤ r →\n      0 < c₁ → comparison n x r c₁ c₂ →\n      c₁ * (n : ℚ)^2 ≤ x * (2 * (n : ℚ) - 1)) ∧\n    (∀ (a q : ℕ) (raw : Fin a → Fin q) (p : Equiv.Perm (Fin a)) (u v : Fin a),\n      (p.trans (sortedRank raw)) u < (p.trans (sortedRank raw)) v →\n        relabel p raw u ≤ relabel p raw v) ∧\n    (∀ (a q : ℕ) (p : Equiv.Perm (Fin a)) (f : (Fin a → Fin q) → ℚ),\n      (∑ raw, f (relabel p raw)) = ∑ hashes, f hashes) ∧\n    (∀ (a q : ℕ) (raw : Fin a → Fin q) (f : Equiv.Perm (Fin a) → ℚ),\n      avg (fun p => f (p.trans (sortedRank raw))) = avg f)",
+  "solution": {
+    "problem_id": "mo-376746",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213244",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:34:39.700395+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:55:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-449875",
+  "title": "Can a diffusion process admit an invariant measure with a non-differentiable density?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449875",
+  "module": "OMAStatements.S_mo_449875",
+  "file": "statements/mo-449875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The precise domain of the generator $A$ of an Itō diffusion on a Hilbert space $H$ (assume $H=\\mathbb R^d$, if that's easier for you to work with) can usually not be determined explicitly$^1$. Usually, we can only show that $C_c^2(H)$ is contained in $\\mathcal D(A)$.\n\nNow, we know that if $\\mu$ is a measure on $H$ with a density $p$ with respect to a reference measure $\\lambda$ on $H$, then $\\mu$ is invariant with respect to the diffusion process iff $$A^\\ast p=0\\tag2,$$ where $A^\\ast$ denotes the adjoint of $A$ with respect to the bracket $$\\langle\\;\\cdot\\;,\\;\\cdot\\;\\rangle:\\mathcal B_b(H)\\times\\mathcal L^1(\\lambda)\\;,\\;\\;\\;(f,g)\\mapsto\\int fg\\:{\\rm d}\\lambda\\tag3,$$ where $\\mathcal B_b(H)$ denotes the space of bounded Borel measurable real-valued functions on $H$.\n\n(If you want to think of an example: Take standard Brownian motion; then $A=\\frac12\\Delta$ and $\\mathcal D(A)$ is the closure of $C_c^\\infty(\\mathbb R^d)$ with respect to the graph norm of the Laplacian. This operator is self-adjoint; so $A=A^\\ast$.)\n\nQuestion: From this result, it seems like there is no chance to construct a diffusion process for a given $\\mu$ with a non-differentiable or even non-continuous density …",
+  "lean": "theorem main :\n    (∀ x, 0 ≤ p x) ∧\n    (∫ x, p x ∂volume = 1) ∧\n    (¬ DifferentiableAt ℝ p 0) ∧\n    (∀ φ : ℝ → ℝ, ContDiff ℝ 2 φ → HasCompactSupport φ →\n      ∫ x, ((1 / 2 : ℝ) * deriv (deriv φ) x + b x * deriv φ x) * p x ∂volume = 0)",
+  "solution": {
+    "problem_id": "mo-449875",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207234",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:28.347104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T15:56:05Z"
+}
