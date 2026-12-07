@@ -1,0 +1,37 @@
+{
+  "id": "mo-287195",
+  "title": "Limits of regularized solutions of a singular ODE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287195",
+  "module": "OMAStatements.S_mo_287195",
+  "file": "statements/mo-287195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have a singular BVP of the form\n$$\\dot{x}=\\frac{f(x,t)}{t^n}, \\qquad x(0)=x_0$$\nwhere $x\\in \\mathbb{R}^n$, $n\\in \\mathbb{N}$.\n\nThere is of course no more uniqueness and the existence is not obvious as well. But what I would like to do is to consider instead a regularized version of the problem:\n$$\\dot{x}=\\frac{f(x,t+\\varepsilon)}{(t+\\varepsilon)^n}, \\qquad x(0)=x_0$$\nand to give enough information to describe the pointwise limit $\\lim_{\\varepsilon \\to 0+}x(\\varepsilon,t)$.\n\nFor example, I have found that for a one dimensional BVP problem of the form\n$$\n\\dot{x} = c - \\frac{x^2}{(t+\\varepsilon)^2}, \\qquad x(0)=x_0,\n$$ \n$x(\\varepsilon,t)$ will converge pointwise for $t>0$ to a unique solution of the above equation with $\\varepsilon =0$ and boundary conditions $x(0) = 0$, $\\dot{x}(0) = -(1+\\sqrt{1+4c})/2$. The problem is that I was able to do this one as a very-very special case. For example, I am completely stuck if we add two extra equations like\n$$\n\\dot{x} = c - \\frac{x^2}{(t+\\varepsilon)^2},\n$$ \n$$\n\\dot{y} = \\frac{xy}{(t+\\varepsilon)^2},\n$$ \n$$\n\\dot{z} = d - \\frac{y^2}{(t+\\varepsilon)^2}.\n$$ \n\nSo my question is: has anyone seen some similar problems and techniques …",
+  "lean": "theorem main :\n    ∃ x y z : ℝ → ℝ → ℝ,\n      (∀ ε > 0, x ε 0 = 1 ∧ y ε 0 = 1 ∧ z ε 0 = 0 ∧ Solves 0 0 ε (x ε) (y ε) (z ε)) ∧\n      ∀ t > 0, Tendsto (fun ε => y ε t) (𝓝[>] (0 : ℝ)) atTop",
+  "solution": {
+    "problem_id": "mo-287195",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217636",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:19:39.529042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:31Z"
+}

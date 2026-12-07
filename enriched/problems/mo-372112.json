@@ -1,0 +1,37 @@
+{
+  "id": "mo-372112",
+  "title": "Determining what happens to the spectrum of Schrödinger operator as boundary condition changes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372112",
+  "module": "OMAStatements.S_mo_372112",
+  "file": "statements/mo-372112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently came across a problem in research, and I'm asking about it here after trying in math stack exchange with no luck.\n\nSuppose I have a metric graph $G$ (or even a closed interval, to make things simpler if needed) and a Schrödinger operator $L=-\\frac{\\partial ^2}{\\partial x^2}+V$ (you can even ignore $V$ if that helps). Suppose also that I have a finite set of points $N\\subset G$ (you can even think of $N$ as a single point if that helps). On each $x_0\\in N$, I impose the following boundary condition -\n$$f'(x_0^+)=f'(x_0^-)=:f'(x_0)$$\n$$f(x_0^+)-f(x_0^-)=\\alpha f'(x_0)$$\nThis means that $f'$ is 'continuous' at $x_0$ (not really continuous in the usual sense, just that the two sided limits exist and are equal, the function itself doesn't have to be differentiable), and the jump of $f$ at $x_0$ is proportional by a factor $\\alpha$ to the value of the one sided limits of $f'(x_0)$ (although $f'$ need not exist).\n\nThe eigenvalue problem $Lf=\\lambda f$ with the imposed boundary condition has a unique spectrum - $\\{\\lambda_n\\}_{n=1}^{\\infty}$.\n\nNow, I choose to change the boundary conditions to something similar, but …",
+  "lean": "theorem main :\n  ∀ (a c b : ℝ), a < c → c < b → ∀ (α k : ℂ) (plus : Bool),\n    FreeMode a b c α (k ^ 2) plus ↔\n      cosineMode k a c * sineMode k b c +\n        cosineMode k b c * ((if plus then sineMode k a c else -sineMode k a c) -\n          α * cosineMode k a c) = 0",
+  "solution": {
+    "problem_id": "mo-372112",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217650",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:40.145464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-309687",
+  "title": "Extremal polynomial majorants of $\\log{|f|}$: a multivariate extension of a theorem of Carneiro and Vaaler",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309687",
+  "module": "OMAStatements.S_mo_309687",
+  "file": "statements/mo-309687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Carneiro and Vaaler have proved, as an application of their work on Beurling-Selberg extremal majorants, that for any non-zero complex polynomial $f(z) \\in \\mathbb{C}[z]$, the infimum value of the integral $c_0$ of a degree-$N$ symmetric Laurent polynomial majorant $P_{N,f}(z) = \\sum_{k = -N}^N c_k z^k$ of the logarithmic function\n$$\n\\log{|f|}\\leq P_{N,f} \\quad \\textrm{ on the unit circle } \\mathbb{T}\n$$\nsatisfies\n$$\n\\inf_{P_{N,f}} \\, \\int_{\\mathbb{T}} P_{N,f}(z) \\, d\\mu_{\\mathrm{Haar}}(z) \\leq \\int_{\\mathbb{T}} \\log{|f|} \\, d\\mu_{\\mathrm{Haar}} + \\frac{\\log{2}}{N+1} \\cdot \\deg{f},\n$$\nwhich in the fundamental case $f(z) = 1 - z$ is an equality and attained for a unique degree-$N$ symmetric Laurent polynomial $P_N$. (The first two of those extremal polynomials are $P_0(z) = \\log{2}$ and $P_1(z) = \\frac{1}{2}( \\log{2} - (z + z^{-1})/2 )$.) The case of an arbitrary $f$ gets straightforwardly reduced to the $f(z) = 1 - z$ case, but this way of phrasing the result suggests an immediate generalization: \n\nI would like to raise the following for multivariate polynomials.\n\nProblem. Let $f \\in \\mathbb{C}[z_1^{\\pm 1}, \\ldots, z_d^{\\pm d}] \\setminus \\{0\\}$, a non-zero Laurent polynomial in …",
+  "lean": "theorem main :\n    ∃ δ : ℝ, 0 < δ ∧\n      ∀ N₁ N₂ : ℕ, ∀ P : C(Torus, ℝ), HasLaurentDegrees N₁ N₂ P →\n        (∀ z : Torus, P z⁻¹ = P z) →\n        (∀ z : Torus, logarithm z ≤ P z) →\n        (∫ z, logarithm z ∂torusHaar) + δ ≤ ∫ z, P z ∂torusHaar",
+  "solution": {
+    "problem_id": "mo-309687",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217709",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:28:43.720802+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:29Z"
+}

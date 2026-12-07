@@ -1,0 +1,37 @@
+{
+  "id": "mo-272454",
+  "title": "About the saturation of the Littlewood Richardson coefficients for rational representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272454",
+  "module": "OMAStatements.S_mo_272454",
+  "file": "statements/mo-272454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Saturation Theorem as proved by A. Knutson and T. Tao states that for $N \\in \\mathbb{Z}_{> 0}$ and polynomial representations of $GL(n, \\mathbb{C})$: $V_\\alpha, V_\\beta$ and $V_\\gamma$ we have that $V_\\gamma$ is isomorphic to a submodule of $V_\\alpha \\otimes V_\\beta$ if and only if $V_{N\\gamma}$ is isomorphic to a submodule of $V_{N\\alpha} \\otimes V_{N\\beta}$. I was wondering why is the case that this only holds for polynomial representations and not rational ones? Can't one just multiply for rational representations with a tensor power of the determinant representations apply the result for polynomial representations and then multiply back with the appropriate tensor power of the dual of the determinant representation? \n\nThere are several combinatorial models one can use to compute LR coefficients. Knutson and Tau use the honeycomb model. What would be the obstruction in this model to count LR coefficients for rational representations?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (α β γ : Weight n) (a b : ℤ),\n      Nonempty (Hive α β γ ≃ Hive (addWeight α a) (addWeight β b) (addWeight γ (a + b)))) ∧\n    (∀ (n k : ℕ), 0 < k →\n      (∀ α β γ : Weight n, dominant α → dominant β → dominant γ →\n        (∀ i, 0 ≤ α i) → (∀ i, 0 ≤ β i) → (∀ i, 0 ≤ γ i) → Saturates α β γ k) →\n      ∀ α β γ : Weight n, dominant α → dominant β → dominant γ → Saturates α β γ k)",
+  "solution": {
+    "problem_id": "mo-272454",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217637",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:19:39.043722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:50Z"
+}

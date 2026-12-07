@@ -1,0 +1,36 @@
+{
+  "id": "mo-342345",
+  "title": "Finite index subgroup of HNN extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/342345",
+  "module": "OMAStatements.S_mo_342345",
+  "file": "statements/mo-342345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $GX$ be a tree group (a right-angled Artin group such that the graph is a tree), such that not all the subgroups of $GX$ are necessarily RAAGs, so the length of the tree is greater or equal than $4$.\n\nThen, $GX= A\\ast_{C} B$, where $C=\\langle c \\rangle$ is a cyclic group. Let $t$ be an hyperbolic element in $GX$. It is known that there is a finite index subgroup $M$ such that $M= B \\ast_{C\\cap M} \\langle t \\rangle$ ($M$ is an HNN extension). Hence, the generators of $M$ are the generators of $$G, (M\\cap A), (M\\cap B), (M\\cap A^g), (M \\cap B^g), \\cdots, \\{ t \\}$$ and the relations tell me (apart from the relations in the groups $G,\\dots, M\\cap B^g$) that $t^{-1}s_{1}t=s_{2}$ where $s_{1}$ is an element in a cyclic edge group. So up to conjugacy, I may assume that $s_{1}$ is $c^n$ for some $n\\in \\mathbb{N}$.\n\nNow, I would like to find a finite index subgroup in $M$ such that $s_{1}^m$ is a generator and $s_{1}$ is not in the subgroup. Since $s_{1}$ lies in the edge group, is it enough to find a finite index subgroup in $A$ with that property?",
+  "lean": "theorem main : ∀ {V : Type} (L : SimpleGraph V) (c : V) (n m : ℕ),\n    0 < n → 1 < m → ∀ (g : GraphGroup L) (M : Subgroup (GraphGroup L)) (s : M),\n    (s : GraphGroup L) = g * vertex L c ^ n * g⁻¹ →\n    ∃ N : Subgroup M, N.FiniteIndex ∧ N.Normal ∧\n      ∀ j : ℤ, s ^ j ∈ N ↔ (m : ℤ) ∣ j",
+  "solution": {
+    "problem_id": "mo-342345",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217648",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:40.051278+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:44Z"
+}

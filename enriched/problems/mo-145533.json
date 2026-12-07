@@ -1,0 +1,36 @@
+{
+  "id": "mo-145533",
+  "title": "Level sets of linear combinations of Gaussians",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/145533",
+  "module": "OMAStatements.S_mo_145533",
+  "file": "statements/mo-145533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to work out whether level sets of linear combinations of Gaussian functions are unique. \n\nFor a given integer $n\\ge 1$, fix $n$ points $x_i\\in\\mathbb{R}^d$ and $\\sigma>0$. Let $\\mathcal{H}$ be the space of functions $f:\\mathbb{R}^d\\rightarrow\\mathbb{R}$ that can be written\n$$f(x) = \\sum^n_1 a_i .\\text{exp}\\left({-\\frac{||x-x_i||^2}{\\sigma^2}}\\right),$$ where $a_i\\in\\mathbb{R}$. If we define the set $S_f$ by \n$$S_f:=\\left\\{ x\\in\\mathbb{R}^d: f(x)\\ge 1 \\right\\},$$\nthen is it true that for $S_f$ with non-empty interior, that $S_f\\ne S_{f'}$ whenever $f\\ne f'$? \n\nI know this is not true for $d=1$, but I think it should be true for $d>1$. I would be grateful if anyone had insight into this question.\n\nNote: Of course, the constant 1 in the definition of $S_f$ above is arbitrary, and any non-zero constant would do.",
+  "lean": "theorem main :\n    ∀ (d n : ℕ), 1 < d → 1 ≤ n →\n      ∀ (σ : ℝ), 0 < σ →\n        ∀ (c : Fin n → EuclideanSpace ℝ (Fin d)) (a b : Fin n → ℝ),\n          let f := gaussianComb c σ a\n          let g := gaussianComb c σ b\n          (interior {x | 1 ≤ f x}).Nonempty →\n          {x | 1 ≤ f x} = {x | 1 ≤ g x} →\n          f = g",
+  "solution": {
+    "problem_id": "mo-145533",
+    "handle": "queelius",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217679",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:41.328029+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:01Z"
+}

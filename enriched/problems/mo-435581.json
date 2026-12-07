@@ -1,0 +1,36 @@
+{
+  "id": "mo-435581",
+  "title": "Spectrum of large Hilbert matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/435581",
+  "module": "OMAStatements.S_mo_435581",
+  "file": "statements/mo-435581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_k>0$ be a increasing sequence of real numbers, such that\n$$\\sum_0^\\infty\\frac1{x_k}<+\\infty.$$\nLet us form the (infinite) Hilbert matrix $A\\in{\\bf Sym}({\\mathbb N};{\\mathbb R})$ with\n$$a_{ij}:=\\frac1{x_i+x_j}\\,.$$\nMind that $A$ is trace class, thus the eigenvalues $\\lambda_0>\\lambda_1\\ge\\cdots>0$ are summable.\n\nWhat is known about the asymptotics of the eigenvalues $\\lambda_j$, in terms of that of $x_k$ ? For instance, what do we know about the spectrum of $A$ when $x_k=(k+1)^2$ ?\n\nAnother form of the question is the behaviour, as $N\\to+\\infty$, of the spectrum of the truncated matrix $A_N$ in which $0\\le i,j,\\le N$.",
+  "lean": "theorem main :\n    (∀ x : ℕ → ℝ, (∀ i, 0 < x i) → StrictMono x → Summable (fun i => 1 / x i) →\n      (∀ j, Tendsto (fun N => sectionEigen x N j) atTop (𝓝 (limitingEigen x j))) ∧\n      Summable (limitingEigen x)) ∧\n    (∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ j : ℕ in atTop,\n      Real.exp (-b * Real.sqrt (j:ℝ)) ≤ limitingEigen squareNodes j ∧\n      limitingEigen squareNodes j ≤ Real.exp (-a * Real.sqrt (j:ℝ)))",
+  "solution": {
+    "problem_id": "mo-435581",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/33174#proofs/mo-435581.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:10.884784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:47Z"
+}

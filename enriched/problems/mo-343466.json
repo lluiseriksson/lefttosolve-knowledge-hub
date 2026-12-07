@@ -1,0 +1,37 @@
+{
+  "id": "mo-343466",
+  "title": "Properties of a generalization (regularization) of the Euler characteristic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/343466",
+  "module": "OMAStatements.S_mo_343466",
+  "file": "statements/mo-343466.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Intro: This question is about a version of the Euler characteristic for infinite dimensional chain complexes. I have no idea if this is a pre-existing concept, that's essentially what my query is about.\n\nFiltered Complexes: Let me start by reviewing/introducting some terminology on filtered complexes. Let $C$ be a $\\mathbb{Z}/2$-graded chain complex over a field $k$.\n\nDefinition 1: An $\\mathbb{R}_+$-filtration* $F$ on $C$ is a decomposition of $C$ into sub-complexes $F_{\\le L}C \\subset C$ for each $L \\ge 0$ with $L \\le K$ implying $F_{\\le L}C \\subseteq F_{\\le K}C$.\n\nGiven a filtration $F$ and a $\\lambda > 0$, we let $\\lambda F$ denote the filtration with $\\lambda F_{\\le L}C := F_{\\le \\lambda L}C$ for all $L$. We call this scaling the filtration.\n\nA $\\mathbb{R}_+$-filtration is proper if $F_{\\le L}C$ is finite rank for all $L$ and exhaustive if $\\text{colim}_L F_{\\le L}C = C$. Both properties are preserved by scaling.\n\nNow let $(C,F)$ and $(C',F')$ be two complexes equipped with exhaustive, proper filtrations.\n\nDefinition 2: We say that $(C,F)$ and $(C',F')$ are commensurate if there exists filtered quasi-isomorphisms $f:(C,F) \\to (C',\\lambda F')$ and $g:(C',F') \\to (C,\\lambda F)$ …",
+  "lean": "theorem main :\n    (∀ offset L : ℝ, (Module.finrank ℚ (WeightSlice offset L) : ℤ) =\n      sliceDimension offset L) ∧\n    (∀ L : ℝ, 0 ≤ L → ∀ x : Chains, sublevel 1 L x → sublevel 2 (2 * L) x) ∧\n    (∀ L : ℝ, 0 ≤ L → ∀ x : Chains, sublevel 2 L x → sublevel 1 (2 * L) x) ∧\n    (∀ L : ℝ, 0 ≤ L → ∀ j : ℝ,\n      Set.Finite {n : ℕ | (n : ℝ) + j ≤ L}) ∧\n    (∀ x : Chains, ∃ L : ℝ, 0 ≤ L ∧ sublevel 1 L x ∧ sublevel 2 L x) ∧\n    ∃ f g : ℂ → ℂ, Differentiable ℂ f ∧ Differentiable ℂ g ∧\n      (∀ s : ℂ, series 1 s = f s ∧ series 2 s = g s) ∧\n      f 0 ≠ g 0",
+  "solution": {
+    "problem_id": "mo-343466",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217651",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:39.621821+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:09Z"
+}

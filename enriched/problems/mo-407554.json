@@ -1,0 +1,37 @@
+{
+  "id": "mo-407554",
+  "title": "Limiting PDF of the eigenvalue of random Gaussian matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407554",
+  "module": "OMAStatements.S_mo_407554",
+  "file": "statements/mo-407554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It has been proven that the CDF of the eigenvalue distribution of random Gaussian matrix converges to a uniform disk circular law. Is it true for the PDF of the limiting eigenvalue distribution? In general, convergence in distribution doesn't say anything about the PDF, and I wonder whether it's also the case here. Thanks.",
+  "lean": "theorem main : ∀ (n : ℕ) (v : ℝ≥0), v ≠ 0 →\n    (∫⁻ p : Rest n, ∫⁻ t : ℝ,\n      ENNReal.ofReal (normalizedTrace (gaussianMatrix p t) *\n        density v (gaussianMatrix p t))) = ⊤",
+  "solution": {
+    "problem_id": "mo-407554",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217705",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:28:43.51448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:34Z"
+}

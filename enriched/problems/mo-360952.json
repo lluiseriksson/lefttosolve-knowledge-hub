@@ -1,0 +1,36 @@
+{
+  "id": "mo-360952",
+  "title": "When is the quotient of a manifold by a discrete group of diffeomorphisms a diffeological covering space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/360952",
+  "module": "OMAStatements.S_mo_360952",
+  "file": "statements/mo-360952.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360952.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading An Introduction to Diffeology by Patrick Iglesias-Zemmour and he defines a diffeological covering space as a diffeological fiber bundle with discrete fiber.\n\n My question: Consider a manifold $M$ and a discrete subgroup $G$ of $\\mathrm{Diff}(M)$ acting on $M$ freely. When is the quotient morphism $M \\to M/G$ a diffeological covering space?\n\nI have the impression the answer is \"For every $x\\in M$, the orbit of $x$ must be discrete in $M$\", but I'm not sure.\n\nIn order to prove the result I believe the strategy is to prove the map\n$$G \\times M \\to M \\times M\n$$\ngiven by \n$$(g,x) \\mapsto (gx,x)$$\nis a diffeomorphism to its image. \n\nThis map is injective because the action is free. Furthermore, it's smooth because the map $\\mathrm{Diff}(M)\\times M \\to M$, given by $(g,x) \\mapsto gx$, is smooth.\n\nObservation: Every time I used the word discrete, I meant it in the diffeological sense.",
+  "lean": "theorem main : ∀ (G X : Type) [Group G] [MulAction G X] [DiffeologicalSpace X],\n    (∀ x : X, Function.Injective (fun g : G => g • x)) →\n    (∀ g : G, DSmooth (fun x : X => g • x)) →\n    (OrbitCovering G X ↔\n      ∀ (n : ℕ) (p q : Dom n → X), IsPlot p → IsPlot q → ∀ z : Dom n,\n        (∀ᶠ w in 𝓝 z, q w ∈ orbit (G := G) (p w)) →\n        ∃ g : G, ∀ᶠ w in 𝓝 z, g • p w = q w)",
+  "solution": {
+    "problem_id": "mo-360952",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217646",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:41.199971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:38Z"
+}

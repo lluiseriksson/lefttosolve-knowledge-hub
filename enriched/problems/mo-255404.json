@@ -1,0 +1,36 @@
+{
+  "id": "mo-255404",
+  "title": "Uniqueness results for lattice spin systems (graphs)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255404",
+  "module": "OMAStatements.S_mo_255404",
+  "file": "statements/mo-255404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there any nice uniqueness results for Gibbs-measures on lattice spin systems (graphs) that does not rely on Dobrushin's method?",
+  "lean": "theorem main :\n    (∀ (t : ℝ) (m n : ℕ) (u v : Bool),\n      (∑ w : Bool, transfer t m u w * transfer t n w v) = transfer t (m + n) u v) ∧\n    ∀ (t : ℝ), |t| < 1 →\n      (∀ (μ : Measure Configuration), BoundaryBounds t μ →\n        ∀ a n s, μ.real (block a n s) = blockProduct t a n s / 2) ∧\n      (∀ (μ ν : Measure Configuration) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν],\n        BoundaryBounds t μ → BoundaryBounds t ν → μ = ν)",
+  "solution": {
+    "problem_id": "mo-255404",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217643",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:40.094961+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:45Z"
+}

@@ -1,8 +1,1232 @@
 {
-  "updated_utc": "2026-12-07T09:19:53Z",
-  "cycle": 383,
-  "count": 10021,
+  "updated_utc": "2026-12-07T09:41:46Z",
+  "cycle": 384,
+  "count": 10056,
   "items": [
+    {
+      "problem_id": "oeis-a233359.R1.H1",
+      "title": "Step H1 of A233359: a(n) = |{0 < k < n: L(k) + q(n-k) is prime}|, where L(k) is the k-th Lucas number (A000204), and q(.) is the strict partition func",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:34:03.796504+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217760",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a233359_R1",
+      "proofFile": "proofs/oeis-a233359.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a393131.R1.H1",
+      "title": "Step H1 of A393131: a(n) = EulerPhi(2*n+1)/A329726(n); index of witnesses for Solovay-Strassen primality test of 2*n+1 as a subgroup of (Z/(2*n+1)Z)*.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:44.807306+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217700",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a393131_R1",
+      "proofFile": "proofs/oeis-a393131.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "euler",
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "hitting-time-index-certificates",
+        "strassen-spectral-profile-certificates-v2",
+        "airr-science-index",
+        "openai-strassen-nine-fourths-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-299309",
+      "title": "Filling points to a simplex in models for EG",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:44.593904+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217714",
+      "fields": [
+        "Group Theory",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_299309",
+      "proofFile": "proofs/mo-299309.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) [MetricSpace X],\n    (∀ (x y : X) (ε : ℝ), 0 < ε →\n      ∃ γ : Path x y, eVariationOn (fun t : unitInterval => γ t) Set.univ ≤\n        ENNReal.ofReal (dist x y + ε)) →\n    ∀ S : ℝ, 0 < S → ∃ R : ℝ, 0 < R ∧ ∀ (n : ℕ)\n      (v : Fin (n + 1) → X), (∀ i j, dist (v i) (v j) ≤ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "group"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "higher-dim-sparse-rulers",
+        "universal-extraction-sharp-constants",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "canonical-stiefel-lie-synchronization-dichotomy",
+        "hypercube-w4-single-edge-q5"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-263722",
+      "title": "When are free modules on sheaves of sets quasicoherent?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-07T09:28:44.137502+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217704",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_263722",
+      "proofFile": "proofs/mo-263722.lean",
+      "lean_preview": "theorem main : ∀ (X : Scheme.{u}) (E : TopCat.Sheaf (Type u) X),\n    (freeModule X E).IsQuasicoherent → IsLocallyConstantSheaf X E",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "finite-free-heatflow-geometry",
+        "quantum-cloning-estimation-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "finite-free-otto-villani"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-394485",
+      "title": "What is known about discrete versions of the spatially homogenous Boltzmann equation with finitely many (but arbitrarily many) velocities?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:43.818135+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217708",
+      "fields": [
+        "Real Functions",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_394485",
+      "proofFile": "proofs/mo-394485.lean",
+      "lean_preview": "theorem main : ∀ (R : ℤ), 1 ≤ R → ∀ (events : Finset Collision),\n    (∀ q, q ∈ events ↔ q.allowed R) →\n    ∀ (rate : Collision → ℝ), (∀ q ∈ events, 0 < rate q) →\n    ∀ (x : Velocity → ℝ), (∀ p, inBall R p → 0 < x p) →\n    (equilibrium events rate x ↔ maxwell x R)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "pde-spectral-energy-cfl-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "mo-313055",
+      "title": "conditions for algebra cohomology finiteness",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:43.799407+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217712",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_313055",
+      "proofFile": "proofs/mo-313055.lean",
+      "lean_preview": "theorem main : ∀ (k A : Type u) [Field k] [Ring A] [Algebra k A]\n    (S L N : ModuleCat.{u} A) (P : ProjectiveResolution S),\n    (∀ n, Module.Finite A (P.complex.X n)) →\n    ∀ (i : L ⟶ S) (p : S ⟶ L), i ≫ p = 𝟙 L →\n    (letI : Module k N := ModuleCat.moduleOfAlgebraModule N\n     Module.Finite k N → ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "irreducible-healing-davies-phase-ricci",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-309687",
+      "title": "Extremal polynomial majorants of $\\log{|f|}$: a multivariate extension of a theorem of Carneiro and Vaaler",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:43.720802+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217709",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_309687",
+      "proofFile": "proofs/mo-309687.lean",
+      "lean_preview": "theorem main :\n    ∃ δ : ℝ, 0 < δ ∧\n      ∀ N₁ N₂ : ℕ, ∀ P : C(Torus, ℝ), HasLaurentDegrees N₁ N₂ P →\n        (∀ z : Torus, P z⁻¹ = P z) →\n        (∀ z : Torus, logarithm z ≤ P z) →\n        (∫ z, logarithm z ∂torusHaar) + δ ≤ ∫ z, P z ∂torusHaar",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "extremal",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "harmonic-uncertainty-frame-geometry",
+        "extension-complexity-nonadditivity-certificates",
+        "spectral-graph-extremal-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "hypercube-affine-statistics-infimum"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-407554",
+      "title": "Limiting PDF of the eigenvalue of random Gaussian matrix",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:43.51448+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217705",
+      "fields": [
+        "Probability",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_407554",
+      "proofFile": "proofs/mo-407554.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (v : ℝ≥0), v ≠ 0 →\n    (∫⁻ p : Rest n, ∫⁻ t : ℝ,\n      ENNReal.ofReal (normalizedTrace (gaussianMatrix p t) *\n        density v (gaussianMatrix p t))) = ⊤",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix",
+        "trace"
+      ],
+      "matched_repos": [
+        "antidistinguishability-asymptotic-law",
+        "det-matrix-product-verification-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-391976",
+      "title": "Gluing together holomorphic functions without Mergelyan theorem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:43.265185+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217707",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_391976",
+      "proofFile": "proofs/mo-391976.lean",
+      "lean_preview": "theorem main :\n  ∀ f : ℂ → ℂ, Continuous f →\n    DifferentiableOn ℂ f (Metric.ball 0 4) →\n    ∀ ε : ℝ, 0 < ε →\n      ∃ g : ℂ → ℂ, Differentiable ℂ g ∧\n        ∀ z ∈ Metric.ball (0 : ℂ) 1 ∪ Complex.ofReal '' Set.Icc (1 : ℝ) 7,\n          ‖g z - f z‖ < ε",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "lipschitz",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "biased-graph-lorentzian-wall-chasm",
+        "continuous-delay-quantized-passive-memory-v2",
+        "erdos-723-projective-plane-kernels",
+        "graph-operator-snf-duality-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-334950",
+      "title": "On Defining the Fourier Transform and Performing Changes of Variable on Quotient Subgroups of $\\mathbb{Q}/$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:43.199088+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217710",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_334950",
+      "proofFile": "proofs/mo-334950.lean",
+      "lean_preview": "theorem main :\n    (∀ (r α β : ℚ), α ≠ 0 →\n      ∃ e : RationalMod r ≃ RationalMod (α * r),\n        (∀ x : ℚ, e (quotientClass r x) = quotientClass (α * r) (α * x + β)) ∧\n        (∀ f : RationalMod (α * r) → ℂ, Summable f →\n          (∑' x, f (e x)) = ∑' y, f y)) ∧\n    (∀ (s : ℚ), s ≠ 0 → ∀ (q : ℤ),",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "group",
+        "hilbert"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "coding-discrete-information-geometry",
+        "direct-sum-spectral-fanout-memory-v2",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "iterated-sum-product-dimension-v2",
+        "jrs-antidistinguishability-all-n"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-404424",
+      "title": "Weighted Sobolev norm in terms of Spherical harmonics coefficients",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:28:42.85252+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217706",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_404424",
+      "proofFile": "proofs/mo-404424.lean",
+      "lean_preview": "theorem main :\n    ∀ s : ℝ, 0 < s →\n      ∃ (a : ℕ → ℝ) (f : ℕ → ℝ → ℝ),\n        Summable (fun l => Real.rpow (eigenvalue l) s * (a l)^2) ∧\n        (∀ l, AnalyticOnNhd ℝ (f l) (Set.Ici 1) ∧\n          ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 1 ≤ r → |f l r| ≤ C / r^2) ∧\n        (∀ r : ℝ, 1 ≤ r → (∀ l, f l r * a l =",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "operator",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "direct-sum-spectral-fanout-memory-v2",
+        "graph-operator-snf-duality-v2",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "oeis-a369968",
+      "title": "A369968: a(n) = 1 if n is not multiple of 5, but its arithmetic derivative is, otherwise 0.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:24:08.850002+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108456",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a369968",
+      "proofFile": "proofs/oeis-a369968.lean",
+      "lean_preview": "theorem main :\n    Filter.Tendsto (fun N : ℕ => ((∑ n ∈ Finset.range N, a n : ℕ) : ℝ) / (N : ℝ))\n      Filter.atTop (nhds (4 / 25))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "antidistinguishability-asymptotic-law",
+        "asymptotic-spectrum-geometry-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "openai-tensor-asymptotic-spectrum-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 79
+    },
+    {
+      "problem_id": "mo-386352",
+      "title": "Computing the zeta transform of a Boolean function: Space-time tradeoff",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:41.699187+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217653",
+      "fields": [
+        "Computational Complexity",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_386352",
+      "proofFile": "proofs/mo-386352.lean",
+      "lean_preview": "theorem main :\n  ∀ n : ℕ, ∃ m k : ℕ, m + k = n ∧\n    (∀ (f : Mask m × Mask k → ZMod 2) (y : Mask m × Mask k),\n      emit (row f y.1) y.2 = zeta f y) ∧\n    (operations m k : ℝ) ≤ 3 * (5 / 2 : ℝ) ^ n ∧\n    (cells k : ℝ) ≤ (3 / 2 : ℝ) ^ n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean",
+        "complexity",
+        "zeta"
+      ],
+      "matched_repos": [
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "iterated-sum-product-dimension-v2",
+        "boolean-fourier-arrow-geometry",
+        "matrix-logdet-means-resolvent-perron",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-145533",
+      "title": "Level sets of linear combinations of Gaussians",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:41.328029+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217679",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_145533",
+      "proofFile": "proofs/mo-145533.lean",
+      "lean_preview": "theorem main :\n    ∀ (d n : ℕ), 1 < d → 1 ≤ n →\n      ∀ (σ : ℝ), 0 < σ →\n        ∀ (c : Fin n → EuclideanSpace ℝ (Fin d)) (a b : Fin n → ℝ),\n          let f := gaussianComb c σ a\n          let g := gaussianComb c σ b\n          (interior {x | 1 ≤ f x}).Nonempty →\n          {x | 1 ≤ f x} = {x | 1 ≤ g ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "grh-lean-linear-window-sharp-bounds",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "gaussian-steering-analytic-saturation-and-chsh"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-376081",
+      "title": "Infinite partial fraction expansions to compute fractional iterations and recurrences",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:41.272128+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217647",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_376081",
+      "proofFile": "proofs/mo-376081.lean",
+      "lean_preview": "theorem main :\n    (∀ t : ℝ, Summable (newtonTerm sample t) ∧ Summable (cardinalTerm sample t)) ∧\n    (∑' n, newtonTerm sample (-1) n) = 2 ∧\n    (∑' n, cardinalTerm sample (-1) n) = 1 / 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "row-sums-method-not-theorem-v2",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
+        "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-360952",
+      "title": "When is the quotient of a manifold by a discrete group of diffeomorphisms a diffeological covering space?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:41.199971+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217646",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_360952",
+      "proofFile": "proofs/mo-360952.lean",
+      "lean_preview": "theorem main : ∀ (G X : Type) [Group G] [MulAction G X] [DiffeologicalSpace X],\n    (∀ x : X, Function.Injective (fun g : G => g • x)) →\n    (∀ g : G, DSmooth (fun x : X => g • x)) →\n    (OrbitCovering G X ↔\n      ∀ (n : ℕ) (p q : Dom n → X), IsPlot p → IsPlot q → ∀ z : Dom n,\n        (∀ᶠ w in 𝓝 z, ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "finite-free-heatflow-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "quantum-cloning-estimation-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-366849",
+      "title": "Kontsevich's A-infty cohomology classes of the moduli space of curves",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.163024+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217645",
+      "fields": [
+        "General Topology",
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_366849",
+      "proofFile": "proofs/mo-366849.lean",
+      "lean_preview": "theorem main : ∀ g b : ℕ, Finite (RibbonGraph g b)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "spectral-graph-extremal-geometry",
+        "paper151-sharp-low-degree-spectral-tests",
+        "hypercube-vertex-q3",
+        "hypercube-vertex-q4"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-207423",
+      "title": "What are \"minimal lines\" in complex geometry?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.157125+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217642",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_207423",
+      "proofFile": "proofs/mo-207423.lean",
+      "lean_preview": "theorem main :\n    (∀ u v : ℂ, (u, v) ≠ (0, 0) →\n      (u ^ 2 + v ^ 2 = 0 ↔ v = Complex.I * u ∨ v = -Complex.I * u)) ∧\n    (∀ L : Set (ℂ × ℂ),\n      (∃ p d : ℂ × ℂ, d ≠ (0, 0) ∧ d.1 ^ 2 + d.2 ^ 2 = 0 ∧\n        L = {z | ∃ t : ℂ, z = (p.1 + t * d.1, p.2 + t * d.2)}) ↔\n      ((∃ c : ℂ, L = {z | z.1 + C",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "symplectic-shadow-energy-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "jrs-antidistinguishability-all-n",
+        "krylov-nystrom-preconditioning-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-372112",
+      "title": "Determining what happens to the spectrum of Schrödinger operator as boundary condition changes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.145464+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217650",
+      "fields": [
+        "Operator Theory",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_372112",
+      "proofFile": "proofs/mo-372112.lean",
+      "lean_preview": "theorem main :\n  ∀ (a c b : ℝ), a < c → c < b → ∀ (α k : ℂ) (plus : Bool),\n    FreeMode a b c α (k ^ 2) plus ↔\n      cosineMode k a c * sineMode k b c +\n        cosineMode k b c * ((if plus then sineMode k a c else -sineMode k a c) -\n          α * cosineMode k a c) = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "graph",
+        "operator"
+      ],
+      "matched_repos": [
+        "graph-operator-snf-duality-v2",
+        "biased-graph-lorentzian-wall-chasm",
+        "local-certification-phase-boundary",
+        "continuous-delay-quantized-passive-memory-v2",
+        "erdos-128-one-fortieth",
+        "gauge-baryonic-graph-chasm"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-353782",
+      "title": "Partition of unity in $\\mathbb{R}$ with additional conditions on the derivatives",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.128482+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217649",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_353782",
+      "proofFile": "proofs/mo-353782.lean",
+      "lean_preview": "theorem main : ∀ {ι : Type} (K : Set ℝ) (φ ψ : ι → ℝ → ℝ) (V : ι → Set ℝ),\n    (∀ x ∈ K, AccPt x (𝓟 K)) →\n    (∀ x ∈ K, ∃ (s : Finset ι) (U : Set ℝ), IsOpen U ∧ x ∈ U ∧\n      ∀ i ∉ s, ∀ y ∈ U ∩ K, φ i y = 0) →\n    (∀ x ∈ K, ∑' i, φ i x = 1) →\n    (∀ i, ∀ x ∈ K, HasDerivWithinAt (φ i) (ψ i x) K x) →\n",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "direct-sum-spectral-fanout-memory-v2",
+        "functional-numradius-mercer-banach-lp"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-248443",
+      "title": "How close can one get to factoring a braid into twists on strands to the left and twists on the strands to the right?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.124357+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217641",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_248443",
+      "proofFile": "proofs/mo-248443.lean",
+      "lean_preview": "theorem main :\n    ∀ n r : ℕ, 2 < r → r < n →\n    ∀ b : Fin n → Braid n,\n    (∀ j, ∃ a : leftTwists n r, ∃ c : rightTwists n,\n      b j = a.val * sweep n j.val * c.val) →\n    (∀ j, IsLeast (shortestLengths n r (b j)) (if j.val < r then 0 else j.val)) ∧\n    (∑ j : Fin n, ((sInf (shortestLengths n r (",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "abc",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "abundant-factoring-sharp-exponents-and-endpoint",
+        "cogentic-deterministic-factoring-certificates",
+        "jsp-000419-random-poly-max"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-337769",
+      "title": "On $\\ell_1$ to $\\ell_1$ operator norm of matrix with inverse Wishart distribution",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.118775+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217652",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_337769",
+      "proofFile": "proofs/mo-337769.lean",
+      "lean_preview": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)\n    (n p : ℕ) (X : Ω → Matrix (Fin n) (Fin p) ℝ) (t : ℝ),\n    0 < gap n p t →\n    μ (badSpectrum X (gap n p t)) ≤ ENNReal.ofReal (Real.exp (-(t ^ 2) / 2)) →\n    μ (badNorm X l1 (Real.sqrt n / (gap n p t) ^ 2)) ≤\n        ENNReal.ofReal (",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "covering-spectral-gap-dichotomy",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "beyond-gap-gibbs-certificates",
+        "det-matrix-product-verification-certificates",
+        "graph-operator-snf-duality-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-68365",
+      "title": "Matrices preserving interlacing/stable polynomials",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-07T09:23:40.102287+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217674",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_68365",
+      "proofFile": "proofs/mo-68365.lean",
+      "lean_preview": "theorem main :\n    (∀ (m n : ℕ) (G : Matrix (Fin m) (Fin n) ℝ[X]), 2 ≤ m → 2 ≤ n →\n      (∀ v : Fin n → ℝ[X], Interlacing v → Interlacing (G.mulVec v)) ↔ Criterion G) ∧\n    (∀ (n : ℕ) (G : Matrix (Fin n) (Fin n) ℝ[X]), 2 ≤ n →\n      (∀ (j : ℕ) (v : Fin n → ℝ[X]), Interlacing v → Interlacing ((G ^ j)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "det-matrix-product-verification-certificates",
+        "jrs-antidistinguishability-all-n",
+        "lean-transfer-matrix",
+        "openai-strongly-polynomial-lp-certificates",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-255404",
+      "title": "Uniqueness results for lattice spin systems (graphs)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.094961+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217643",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_255404",
+      "proofFile": "proofs/mo-255404.lean",
+      "lean_preview": "theorem main :\n    (∀ (t : ℝ) (m n : ℕ) (u v : Bool),\n      (∑ w : Bool, transfer t m u w * transfer t n w v) = transfer t (m + n) u v) ∧\n    ∀ (t : ℝ), |t| < 1 →\n      (∀ (μ : Measure Configuration), BoundaryBounds t μ →\n        ∀ a n s, μ.real (block a n s) = blockProduct t a n s / 2) ∧\n      (∀ (",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spatial-z2-gibbs-transfer-bridge-v2",
+        "row-sums-method-not-theorem-v2",
+        "erdos-1056-factorial-block-products",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "jordan-spin-factor-and-lie-border-rank",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-342345",
+      "title": "Finite index subgroup of HNN extension",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:40.051278+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217648",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_342345",
+      "proofFile": "proofs/mo-342345.lean",
+      "lean_preview": "theorem main : ∀ {V : Type} (L : SimpleGraph V) (c : V) (n m : ℕ),\n    0 < n → 1 < m → ∀ (g : GraphGroup L) (M : Subgroup (GraphGroup L)) (s : M),\n    (s : GraphGroup L) = g * vertex L c ^ n * g⁻¹ →\n    ∃ N : Subgroup M, N.FiniteIndex ∧ N.Normal ∧\n      ∀ j : ℤ, s ^ j ∈ N ↔ (m : ℤ) ∣ j",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "hypercube-edge-c6-q4",
+        "spectral-graph-extremal-geometry",
+        "biased-graph-lorentzian-wall-chasm",
+        "edge-reconstruction-certificates-v2",
+        "extension-complexity-nonadditivity-certificates",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-386638",
+      "title": "G-equivariant differential forms",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:39.917938+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217655",
+      "fields": [
+        "Differential Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_386638",
+      "proofFile": "proofs/mo-386638.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (V : Type) [AddCommGroup V] [Module ℝ V] (G : Type) [Group G]\n      (U : G →* (Input n ≃ₗ[ℝ] Input n)) (A : G →* (V ≃ₗ[ℝ] V)),\n      ∃ e : invariantTensors n V U A ≃ₗ[ℝ] equivariantPolynomialMaps n V U A,\n        ∀ t, (e t).val = evalTensor n V t.val",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie algebra",
+        "lie group",
+        "np",
+        "polynomial",
+        "tensor"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coadjoint-flag-manifold-synchronization",
+        "differential-spectral-isoperimetric-geometry",
+        "lie-algebra-trainability-certificates",
+        "lie-lindblad-milnor-spin-parity",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-343466",
+      "title": "Properties of a generalization (regularization) of the Euler characteristic?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:39.621821+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217651",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_343466",
+      "proofFile": "proofs/mo-343466.lean",
+      "lean_preview": "theorem main :\n    (∀ offset L : ℝ, (Module.finrank ℚ (WeightSlice offset L) : ℤ) =\n      sliceDimension offset L) ∧\n    (∀ L : ℝ, 0 ≤ L → ∀ x : Chains, sublevel 1 L x → sublevel 2 (2 * L) x) ∧\n    (∀ L : ℝ, 0 ≤ L → ∀ x : Chains, sublevel 2 L x → sublevel 1 (2 * L) x) ∧\n    (∀ L : ℝ, 0 ≤ L → ∀ j : ℝ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler"
+      ],
+      "matched_repos": [
+        "d4-ym-magic-isotropic-lambda",
+        "tensor-perron-frobenius-scaling",
+        "permanent-determinant-tensor-rank-chasm",
+        "vinogradov-two-source-extractors-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-390015",
+      "title": "Bound quiver algebras with relations of the form $x_ix_j=$sum of paths of length $\\geqslant 3$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:38.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217656",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_390015",
+      "proofFile": "proofs/mo-390015.lean",
+      "lean_preview": "theorem main :\n    ∃ (Q : FiniteQuiver) (d : ℕ) (R : ℚ → Relations Q),\n      (∀ t, admissible Q (R t) ∧ Module.Finite ℚ (BoundAlgebra Q (R t)) ∧\n        Module.finrank ℚ (BoundAlgebra Q (R t)) = d) ∧\n      ∀ s t, Nonempty (BoundAlgebra Q (R s) ≃ₐ[ℚ] BoundAlgebra Q (R t)) → s = t",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "equiangular-lines-sharp-fixed-angle-families",
+        "iterated-sum-product-dimension-v2",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "grh-lean-linear-window-sharp-bounds",
+        "d4-ym-magic-isotropic-lambda",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-510944",
+      "title": "Boundary version of weak Harnack inequality",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-07T09:23:12.041814+00:00",
+      "pr_url": "https://lefttosolve.com/r/33805#proofs/mo-510944.lean",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_510944",
+      "proofFile": "proofs/mo-510944.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n →\n    ∀ (lam Lam δ : ℝ), 0 < lam → lam ≤ Lam → 0 < δ →\n      ENNReal.ofReal δ <\n        Measure.hausdorffMeasure ((n - 1 : ℕ) : ℝ)\n          (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) →\n      ∃ c : ℝ, 0 < c ∧\n        ∀ (A : EuclideanSpace ℝ (Fin n) → Matrix ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "harmonic-uncertainty-frame-geometry",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix",
+        "d4-ym-magic-isotropic-lambda"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-435581",
+      "title": "Spectrum of large Hilbert matrices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:23:10.884784+00:00",
+      "pr_url": "https://lefttosolve.com/r/33174#proofs/mo-435581.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_435581",
+      "proofFile": "proofs/mo-435581.lean",
+      "lean_preview": "theorem main :\n    (∀ x : ℕ → ℝ, (∀ i, 0 < x i) → StrictMono x → Summable (fun i => 1 / x i) →\n      (∀ j, Tendsto (fun N => sectionEigen x N j) atTop (𝓝 (limitingEigen x j))) ∧\n      Summable (limitingEigen x)) ∧\n    (∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ j : ℕ in atTop,\n      Real.exp (-b * Real.sqrt (j:ℝ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "hilbert",
+        "matrix",
+        "trace"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix",
+        "affine-subspace-exact-large-q"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a354075",
+      "title": "A354075: Lexicographically earliest infinite sequence of distinct positive integers such that A(a(n+1)) is prime to A(a(n)) but not to A(a(",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:22:20.810402+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108285",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a354075",
+      "proofFile": "proofs/oeis-a354075.lean",
+      "lean_preview": "theorem main :\n    ∃ a : ℕ → ℕ, a 0 = 2 ∧ a 1 = 3 ∧\n      (∀ i, IsLeast (nextChoices a i) (a (i + 2))) ∧\n      ∀ m : ℕ, 2 ≤ m → ∃ i, a i = m",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "graph",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "erdos-1-sum-distinct-n9",
+        "positive-curvature-clique-exclusion-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-228062",
+      "title": "The projection of density $1$ point on a rectifiable set",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-07T09:19:40.967101+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217638",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_228062",
+      "proofFile": "proofs/mo-228062.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (Γ : Set (E (d + 1))) (x : E (d + 1))\n    (b : OrthonormalBasis (Fin (d + 1)) ℝ (E (d + 1))),\n    rectifiable d (d + 1) Γ →\n    x ∈ Γ →\n    approxTangent d Γ x (b (Fin.last d)) →\n    densityOne d (fun r => cube d b x r ∩ Γ) →\n    densityOne d (fun r => project (d + 1) x (b (",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "ternary-cap-set-growth-certificates",
+        "frame-erasure-grassmannian-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "graph-operator-snf-duality-v2"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-277257",
+      "title": "Modules over quantum complete intersections",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:19:40.483387+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217640",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_277257",
+      "proofFile": "proofs/mo-277257.lean",
+      "lean_preview": "theorem main :\n    ∀ {k A ι σ : Type*} [Field k] [Ring A] [Algebra k A]\n      [Fintype σ] (x : ι → A) (e : Module.Basis σ k A),\n    Algebra.adjoin k (Set.range x) = ⊤ → ∀ g : A,\n    (∀ a z : A, ∃ w : A, a * (g * z) = g * w) ↔\n      ∀ i : ι, ∃ c : σ → k, ∀ j : σ,\n        (e.repr (x i * g)) j = ∑ s, c",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frobenius",
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "pauli-weyl-quantum-ricci-curvature",
+        "qst-resolvent-monotones-complete-convertibility",
+        "exact-complete-carlen-maas-depolarizing",
+        "paper146-quantum-texture-barriers",
+        "quantum-baudoin-garofalo-hypocoercivity",
+        "quantum-cmlsi-reverse-kl"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-287195",
+      "title": "Limits of regularized solutions of a singular ODE",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:19:39.529042+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217636",
+      "fields": [
+        "Harmonic Analysis",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_287195",
+      "proofFile": "proofs/mo-287195.lean",
+      "lean_preview": "theorem main :\n    ∃ x y z : ℝ → ℝ → ℝ,\n      (∀ ε > 0, x ε 0 = 1 ∧ y ε 0 = 1 ∧ z ε 0 = 0 ∧ Solves 0 0 ε (x ε) (y ε) (z ε)) ∧\n      ∀ t > 0, Tendsto (fun ε => y ε t) (𝓝[>] (0 : ℝ)) atTop",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "dynamical-contraction-symplectic-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "coding-discrete-information-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-293326",
+      "title": "A question about continuous group cohomology",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:19:39.504072+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217584",
+      "fields": [
+        "Group Theory",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_293326",
+      "proofFile": "proofs/mo-293326.lean",
+      "lean_preview": "theorem main :\n    (¬ HoldsInCohomology.{0} TorsionDivisible TorsionDivisible) ∧\n    HoldsInCohomology.{u} TorsionDivisible (IsSubgroupOf TorsionDivisible) ∧\n    HoldsInCohomology.{u} TorsionDivisible (IsSubquotientOf TorsionDivisible) ∧\n    (¬ HoldsInCohomology.{0} FinitelyGenerated FinitelyGenerat",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "cubical-hodge-snf-torsion-v2",
+        "d4-ym-topological-admissibility",
+        "continuous-delay-quantized-passive-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-266711",
+      "title": "Local parameters of cusp form",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:19:39.482111+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217639",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_266711",
+      "proofFile": "proofs/mo-266711.lean",
+      "lean_preview": "theorem main : ∀ (α β a c : ℂ),\n    α + β = a → α * β = c → (c = 0 ∨ Complex.normSq c = 1) →\n    (β = star α ↔\n      (c = 0 ∧ a = 0) ∨ (c = 1 ∧ a.im = 0 ∧ a.re ^ 2 ≤ 4))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "dirichlet"
+      ],
+      "matched_repos": [
+        "local-certification-phase-boundary",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "iterated-sum-product-dimension-v2",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "mo-272454",
+      "title": "About the saturation of the Littlewood Richardson coefficients for rational representations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T09:19:39.043722+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217637",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_272454",
+      "proofFile": "proofs/mo-272454.lean",
+      "lean_preview": "theorem main :\n    (∀ (n : ℕ) (α β γ : Weight n) (a b : ℤ),\n      Nonempty (Hive α β γ ≃ Hive (addWeight α a) (addWeight β b) (addWeight γ (a + b)))) ∧\n    (∀ (n k : ℕ), 0 < k →\n      (∀ α β γ : Weight n, dominant α → dominant β → dominant γ →\n        (∀ i, 0 ≤ α i) → (∀ i, 0 ≤ β i) → (∀ i, 0 ≤ γ i)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "littlewood",
+        "polynomial",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "permanent-determinant-tensor-rank-chasm",
+        "polynomial-master-equations-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "grid-nogo-combinatorial-certificates-v2",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
     {
       "problem_id": "arxiv-2411.07564",
       "title": "On multiplicity bounds for eigenvalues of the clamped round plate",
@@ -4493,7 +5717,7 @@
     {
       "problem_id": "mo-312858",
       "title": "another extremal property of regular polygons",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-07T07:50:16.737958+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106736",
@@ -4522,7 +5746,7 @@
         "srg-quantum-ricci-master-equation"
       ],
       "top_repo_score": 11,
-      "priority_score": 123
+      "priority_score": 108
     },
     {
       "problem_id": "mo-384366",
@@ -278483,7 +279707,7 @@
     {
       "problem_id": "mo-24066",
       "title": "monomorphisms and epimorphisms of local rings",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "disproof",
       "created_at": "2026-12-03T12:28:18.731633+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142612",
@@ -278512,7 +279736,7 @@
         "local-certification-phase-boundary"
       ],
       "top_repo_score": 7,
-      "priority_score": 114
+      "priority_score": 99
     },
     {
       "problem_id": "arxiv-1801.10607",
@@ -309696,33 +310920,6 @@
       "priority_score": 138
     },
     {
-      "problem_id": "oeis-a369968",
-      "title": "A369968: a(n) = 1 if n is not multiple of 5, but its arithmetic derivative is, otherwise 0.",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-01T18:31:08.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108456",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a369968",
-      "proofFile": "proofs/oeis-a369968.lean",
-      "lean_preview": "theorem main :\n    Filter.Tendsto (fun N : ℕ => ((∑ n ∈ Finset.range N, a n : ℕ) : ℝ) / (N : ℝ))\n      Filter.atTop (nhds (4 / 25))",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "antidistinguishability-asymptotic-law",
-        "asymptotic-spectrum-geometry-certificates",
-        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-        "openai-tensor-asymptotic-spectrum-certificates"
-      ],
-      "top_repo_score": 6,
-      "priority_score": 79
-    },
-    {
       "problem_id": "arxiv-1806.05271",
       "title": "Large monochromatic components in multicolored bipartite graphs",
       "outcome": "pending",
@@ -316775,7 +317972,7 @@
     {
       "problem_id": "mo-64939",
       "title": "integral matrix of order p",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-01T05:34:21.659582+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84161",
@@ -316811,7 +318008,7 @@
         "entropic-games-qre-geometry"
       ],
       "top_repo_score": 8,
-      "priority_score": 132
+      "priority_score": 117
     },
     {
       "problem_id": "mo-443258",
@@ -319156,40 +320353,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
-    },
-    {
-      "problem_id": "oeis-a354075",
-      "title": "A354075: Lexicographically earliest infinite sequence of distinct positive integers such that A(a(n+1)) is prime to A(a(n)) but not to A(a(",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-11-30T22:30:58.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108285",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a354075",
-      "proofFile": "proofs/oeis-a354075.lean",
-      "lean_preview": "theorem main :\n    ∃ a : ℕ → ℕ, a 0 = 2 ∧ a 1 = 3 ∧\n      (∀ i, IsLeast (nextChoices a i) (a (i + 2))) ∧\n      ∀ m : ℕ, 2 ≤ m → ∃ i, a i = m",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "graph",
-        "prime"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1-sum-distinct-n9",
-        "positive-curvature-clique-exclusion-certificates",
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "positive-grassmannian-plucker-chasm"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 112
     },
     {
       "problem_id": "oeis-a242819",

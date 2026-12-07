@@ -1,0 +1,37 @@
+{
+  "id": "mo-394485",
+  "title": "What is known about discrete versions of the spatially homogenous Boltzmann equation with finitely many (but arbitrarily many) velocities?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394485",
+  "module": "OMAStatements.S_mo_394485",
+  "file": "statements/mo-394485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a discrete version of spatially homogenous Boltzmann equation with finitely many (but arbitrarily many) velocities $v_i \\in \\mathbb R^n$ with $i \\in I$. Equivalently, consider a system of coupled ordinary differential equations of the form\n\n$$\n\\frac{dx_i}{dt} = \\displaystyle \\sum_{j,k,l \\in I} K^{kl}_{ij} (x_k x_l - x_i x_j)\n$$\n\nwhere each variable $x_i$ represents the total amount of particles with velocity $v_i$ for all $i \\in I$, and $K^{kl}_{ij}$ are nonnegative constants that are nonzero only if the conservation relations\n\n$$\nv_i+v_j = v_k+v_l, \\ \\ \\ \\ \\ \\ |v_i|^2+|v_j|^2 = |v_k|^2+|v_l|^2\n$$\n\nare satisfied.\n\n(In other words, make the standard assumption that collisions between particles obey conservation of momentum and conservation of energy.)\n\nMy question is: was it proved already that\n\n(i) such a system of ODEs has a specific set of positive equilibrium points (i.e., has the set of equilibrium points been fully characterized), and that\n\n(ii) all positive trajectories converge to these equilibria?\n\nBy the way, I am not interested in \"weird\" cases, where there are too few collisions (or no collisions) because the set $\\{v_i |\\ i \\in I\\}$ is too small etc. Instead, …",
+  "lean": "theorem main : ∀ (R : ℤ), 1 ≤ R → ∀ (events : Finset Collision),\n    (∀ q, q ∈ events ↔ q.allowed R) →\n    ∀ (rate : Collision → ℝ), (∀ q ∈ events, 0 < rate q) →\n    ∀ (x : Velocity → ℝ), (∀ p, inBall R p → 0 < x p) →\n    (equilibrium events rate x ↔ maxwell x R)",
+  "solution": {
+    "problem_id": "mo-394485",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217708",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:28:43.818135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:57Z"
+}

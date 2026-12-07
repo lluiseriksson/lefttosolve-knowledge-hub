@@ -1,0 +1,36 @@
+{
+  "id": "mo-510944",
+  "title": "Boundary version of weak Harnack inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510944",
+  "module": "OMAStatements.S_mo_510944",
+  "file": "statements/mo-510944.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510944.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u\\in H^1(B_1)$ satisfies $\\text{div}(A(x)\\nabla u)\\ge 0$, where $0<\\lambda I\\le A(x)\\le\\Lambda I$.\n\nIs the following statement true?\n\nIf $u\\le 1$ in $B_1$ and $\\mathcal H^{n-1}(\\{u\\le 0\\}\\cap\\partial B_1)\\ge\\delta$, then $u\\le1-c(\\delta,n,\\lambda,\\Lambda)$ in $B_{1/2}$.\n\nFor example, this statement is true for $A(x)\\equiv I$, as we have the mean value formula (on spheres) for harmonic functions.\n\nBy a compactness argument, it is also possible to show that, under the assumptions in the statement, that $u\\le1-c(\\delta,n,A,\\|u\\|_{H^1(B_1)})$. However, the (implicit) dependence on $A$ and $\\|u\\|_{H^1(B_1)}$ makes it unsatisfactory.\n\nOn the other hand, if we assume instead $\\mathcal H^{n-1}(\\{u\\le 0\\}\\cap\\partial B_{\\color{red}{1-\\epsilon}})\\ge\\delta$ for some $\\epsilon$, then one can prove the following for such $u$:\n\nLemma If $\\mathcal H^n(\\{u>\\frac12\\}\\cap B_{1-\\epsilon})\\ge \\eta$, then $\\mathcal H^n(\\{0<u<\\frac12\\}\\cap B_1)\\ge c(\\eta,\\delta,\\epsilon,n,\\lambda,\\Lambda)$.\n\nProof: Let $v=\\min(\\frac12, u^+)$.\n\nOn one hand, by the Caccippolli inequality\n$$\\begin{align}\n\\int_{B_{1-\\epsilon}}|\\nabla v|\n&\\le \\left(\\int_{B_{1-\\epsilon}}|\\nabla …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n →\n    ∀ (lam Lam δ : ℝ), 0 < lam → lam ≤ Lam → 0 < δ →\n      ENNReal.ofReal δ <\n        Measure.hausdorffMeasure ((n - 1 : ℕ) : ℝ)\n          (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) →\n      ∃ c : ℝ, 0 < c ∧\n        ∀ (A : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ)\n          (u : EuclideanSpace ℝ (Fin n) → ℝ),\n          IsUniformlyElliptic lam Lam A →\n          IsH1Subsolution A u →\n          (∀ x ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1, u x ≤ 1) →\n          ENNReal.ofReal δ ≤\n            Measure.hausdorffMeasure ((n - 1 : ℕ) : ℝ)\n              {x ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 | u x ≤ 0} →\n          ∀ x ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin n)) (1 / 2), u x ≤ 1 - c",
+  "solution": {
+    "problem_id": "mo-510944",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/33805#proofs/mo-510944.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:12.041814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:13Z"
+}

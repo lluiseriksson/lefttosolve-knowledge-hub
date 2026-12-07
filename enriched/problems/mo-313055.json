@@ -1,0 +1,37 @@
+{
+  "id": "mo-313055",
+  "title": "conditions for algebra cohomology finiteness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/313055",
+  "module": "OMAStatements.S_mo_313055",
+  "file": "statements/mo-313055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=\\bigoplus\\limits_{n\\geq 0}A_n$ be a graded (unital associative) ring, say an algebra over a field with finite dimensional graded components and $A_0$ semisimple. Are there reasonable conditions on $A$ guaranteeing that $Ext^i(L,L')$ is finite dimensional for irreducible graded modules $L$, $L'$? Of course, $A$ being left Noetherian is sufficient, but it is not necessary and I wonder if there is a standard property of $A$ weaker than being Noetherian that would imply that.",
+  "lean": "theorem main : ∀ (k A : Type u) [Field k] [Ring A] [Algebra k A]\n    (S L N : ModuleCat.{u} A) (P : ProjectiveResolution S),\n    (∀ n, Module.Finite A (P.complex.X n)) →\n    ∀ (i : L ⟶ S) (p : S ⟶ L), i ≫ p = 𝟙 L →\n    (letI : Module k N := ModuleCat.moduleOfAlgebraModule N\n     Module.Finite k N → ∀ n : ℕ, Module.Finite k (Abelian.Ext L N n))",
+  "solution": {
+    "problem_id": "mo-313055",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217712",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:28:43.799407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:21Z"
+}

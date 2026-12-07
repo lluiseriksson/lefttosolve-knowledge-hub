@@ -1,0 +1,36 @@
+{
+  "id": "mo-228062",
+  "title": "The projection of density $1$ point on a rectifiable set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/228062",
+  "module": "OMAStatements.S_mo_228062",
+  "file": "statements/mo-228062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this question on MSE but I received no reply. So I repost this here for better luck. Thank you!\n\nLet $\\Gamma\\subset \\mathbb R^N$ be $\\mathcal H^{N-1}$-rectifiable. Then we know that $\\mathcal H^{N-1}$ a.e. $x\\in \\Gamma$ has density $1$. In particular, let $\\nu(x)\\in \\mathcal S^{N-1}$ be the vector at $x\\in \\Gamma$ normal to $\\Gamma$, and $Q(x,r)$ be a cube centered at $x$ with side length $r$ and two faces normal to $\\nu(x)$, we have\n$$\n\\lim_{r\\to 0}\\frac{\\mathcal H^{N-1}(Q(x,r)\\cap \\Gamma)}{r^{N-1}}=1\n$$\nfor $\\mathcal H^{N-1}$ a.e. $x\\in\\Gamma$.\n\n My question: Fix $x\\in \\Gamma$ satisfies above. Let $T_x$ denote the hyperplane normal to $\\nu(x)$ and passing through $x$. Then, do we have\n $$\n\\lim_{r\\to 0}\\frac{\\mathcal H^{N-1}(\\mathbb P_x[Q(x,r)\\cap \\Gamma])}{r^{N-1}}=1?\n$$\n\nWhere $\\mathbb P_x$ is the projection operator which projects $x\\in \\Gamma$ onto the hyperplane $T_x$. For example, if $T_x = \\{x_N=0\\}$, then $\\mathbb P_x(x)=(x_1,x_2,\\ldots, x_{N-1},0)$ where $x=(x_1,\\ldots, x_N)$. \n\nPS: I know for instance that \n$$\n\\mathcal H^{N-1}\\lfloor\\left(\\frac{\\Gamma-x}{r}\\right)\\to \\mathcal H^{N-1}\\lfloor \\mathbb P_x\n$$\nweakly as $r\\to 0$. I think I may conclude from this …",
+  "lean": "theorem main : ∀ (d : ℕ) (Γ : Set (E (d + 1))) (x : E (d + 1))\n    (b : OrthonormalBasis (Fin (d + 1)) ℝ (E (d + 1))),\n    rectifiable d (d + 1) Γ →\n    x ∈ Γ →\n    approxTangent d Γ x (b (Fin.last d)) →\n    densityOne d (fun r => cube d b x r ∩ Γ) →\n    densityOne d (fun r => project (d + 1) x (b (Fin.last d)) '' (cube d b x r ∩ Γ))",
+  "solution": {
+    "problem_id": "mo-228062",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217638",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:19:40.967101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:15Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-277257",
+  "title": "Modules over quantum complete intersections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277257",
+  "module": "OMAStatements.S_mo_277257",
+  "file": "statements/mo-277257.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a_i \\geq 2$ be natural numbers and $q_{ij}$ field elements of the field $k$ for $i>j$.\nA quantum complete intersection is the algebra $A:=k<x_1,...,x_n>/(x_i^{a_i},x_i x_j - q_{ij} x_j x_i)$.\nThis is a local finite dimensional Frobenius algebra of dimension $a_1 a_2 ... a_n$.\n\nLet $b_i$ be natural numbers with $0 \\leq b_i \\leq a_i -1$ and $c_i$ field elments. Define the vectors $b=(b_1,...,b_n)$ and $c=(c_1,...,c_n)$.\n\nDefine the modules (right ideals) by $M_c^b:=(c_1 x_1^{b_1}+...+c_n x_n^{b_n}) A$. So for example $M_c^b$ is equal to the algebra when choosing $b_i=0$ and $c_i=1$.\n\nSpecialising some parameters(I only looked at the at most three variables case), I could do some interesting contstructions but looking at the general case the computations seem to become a mess.\n\nBut maybe there are nice methods to answer the following questions:\n\n• What are those right ideals with dimension equal to half the dimension of the algebra? I think those build an especially nice subcategory, which is closed under syzygies. Reason:\nThere is then a short exact sequence $0 \\rightarrow U \\rightarrow A \\rightarrow $M_c^b$ \\rightarrow 0$ with $U$ also having dimension equal to half the …",
+  "lean": "theorem main :\n    ∀ {k A ι σ : Type*} [Field k] [Ring A] [Algebra k A]\n      [Fintype σ] (x : ι → A) (e : Module.Basis σ k A),\n    Algebra.adjoin k (Set.range x) = ⊤ → ∀ g : A,\n    (∀ a z : A, ∃ w : A, a * (g * z) = g * w) ↔\n      ∀ i : ι, ∃ c : σ → k, ∀ j : σ,\n        (e.repr (x i * g)) j = ∑ s, c s * (e.repr (g * e s)) j",
+  "solution": {
+    "problem_id": "mo-277257",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217640",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:19:40.483387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:52Z"
+}

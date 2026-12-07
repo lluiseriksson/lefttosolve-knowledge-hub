@@ -1,0 +1,36 @@
+{
+  "id": "mo-390015",
+  "title": "Bound quiver algebras with relations of the form $x_ix_j=$sum of paths of length $\\geqslant 3$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390015",
+  "module": "OMAStatements.S_mo_390015",
+  "file": "statements/mo-390015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While working with homotopes and isotopes of finite dimensional algebras I often encounter algebras isomorphic to a path algebra of a bound quiver, i.e. $k[\\Gamma]/I$, where the relations $I$ have the form $x_ix_j=P_{i,j}$, where $x_i,x_j$ are arrows in the quiver and $P_{i,j}$ is a linear combination of paths of length $\\geqslant 3$.\n\nIs there a name for such algebras? Is anything known about them? I am particularly interested in whether there are finitely many isomorphism classes of such algebras of given dimension (or with a fixed quiver $\\Gamma$).\n\nThe easiest example of an infinite family of pair-wise non-isomorphic algebras is the family $A_\\lambda=k\\langle x,y\\rangle/(x^2,y^2,xy-\\lambda yx),$ where $k\\langle x,y\\rangle$ denotes a free algebra on two generators. These 4-dimensional algebras are pairwise non-isomorphic, except for the pairs $A_\\lambda$ and $A_{1/\\lambda}.$ There are 5 such one-parameter families in dimension 5, but none of them are of the above sort.",
+  "lean": "theorem main :\n    ∃ (Q : FiniteQuiver) (d : ℕ) (R : ℚ → Relations Q),\n      (∀ t, admissible Q (R t) ∧ Module.Finite ℚ (BoundAlgebra Q (R t)) ∧\n        Module.finrank ℚ (BoundAlgebra Q (R t)) = d) ∧\n      ∀ s t, Nonempty (BoundAlgebra Q (R s) ≃ₐ[ℚ] BoundAlgebra Q (R t)) → s = t",
+  "solution": {
+    "problem_id": "mo-390015",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217656",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:11Z"
+}

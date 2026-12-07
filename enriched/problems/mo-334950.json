@@ -1,0 +1,36 @@
+{
+  "id": "mo-334950",
+  "title": "On Defining the Fourier Transform and Performing Changes of Variable on Quotient Subgroups of $\\mathbb{Q}/$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334950",
+  "module": "OMAStatements.S_mo_334950",
+  "file": "statements/mo-334950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Much to my dismay, in my work the more number-theoretic side of harmonic analysis (ex: the fourier transform on the adeles, on the profinite integers, etc.), I have found myself struggling with technicalities that emerge from frustratingly simple issues—so simple (and yet, so technical) that I haven't been able to find anything that might shine any light on the matter.\n\nLet $L_{\\textrm{loc}}^{2}\\left(\\mathbb{Q}\\right)$ be the space of functions $f:\\mathbb{Q}\\rightarrow\\mathbb{C}$ which satisfy $\\sum_{t\\in T}\\left|f\\left(t\\right)\\right|^{2}<\\infty$ for all bounded subsets $T\\subseteq\\mathbb{Q}$. Letting $\\mu$ be any positive integer, it is easy to show that any functions which is both $\\mu$-periodic (an $f:\\mathbb{Q}\\rightarrow\\mathbb{C}$ such that $f\\left(t+\\mu\\right)=f\\left(t\\right)$ for all $t\\in\\mathbb{Q})$ and in $L_{\\textrm{loc}}^{2}\\left(\\mathbb{Q}\\right)$ is necessarily an element of $L^{2}\\left(\\mathbb{Q}/\\mu\\mathbb{Z}\\right)$, the complex hilbert space of functions $f:\\mathbb{Q}/\\mu\\mathbb{Z}\\rightarrow\\mathbb{C}$ so that: $$\\sum_{t\\in\\mathbb{Q}/\\mu\\mathbb{Z}}\\left|f\\left(t\\right)\\right|^{2}<\\infty$$Equipping $\\mathbb{Q}/\\mu\\mathbb{Z}$ with the discrete topology, we can …",
+  "lean": "theorem main :\n    (∀ (r α β : ℚ), α ≠ 0 →\n      ∃ e : RationalMod r ≃ RationalMod (α * r),\n        (∀ x : ℚ, e (quotientClass r x) = quotientClass (α * r) (α * x + β)) ∧\n        (∀ f : RationalMod (α * r) → ℂ, Summable f →\n          (∑' x, f (e x)) = ∑' y, f y)) ∧\n    (∀ (s : ℚ), s ≠ 0 → ∀ (q : ℤ), 0 < q → ∀ x y : ℚ,\n      modPeriod s x y ↔ ∃! k : ℤ, 0 ≤ k ∧ k < q ∧\n        modPeriod ((q : ℚ) * s) x (y + k * s))",
+  "solution": {
+    "problem_id": "mo-334950",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217710",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:28:43.199088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:36Z"
+}

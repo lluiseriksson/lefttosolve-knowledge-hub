@@ -1,0 +1,37 @@
+{
+  "id": "mo-386352",
+  "title": "Computing the zeta transform of a Boolean function: Space-time tradeoff",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386352",
+  "module": "OMAStatements.S_mo_386352",
+  "file": "statements/mo-386352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : \\mathbb{F}_2^n \\to \\mathbb{F}_2$ be a Boolean function in $n$ variables. The zeta transform of $f$ is the Boolean function $\\zeta_f : \\mathbb{F}_2^n \\to \\mathbb{F}_2$ defined by\n$$\\zeta_f(y) := \\sum_{x \\leq y} f(x) \\label{1}\\tag{⋆} $$\nfor every $y \\in \\mathbb{F}_2^n$. Here, for $x=(x_1, \\dots, x_n)$ and $y=(y_1, \\dots, y_n)$ in $\\mathbb{F}_2^n$, the notation $x \\leq y$ means that $x_i \\leq y_i$ for $i=1,\\dots,n$.\n\nI am interested in the space and time complexities of algorithms to compute the values $(\\zeta_f(y))_{y \\in \\mathbb{F}_2^n}$ given $f$ as a black box.\n\nThe trivial algorithm that simply compute $\\zeta_f(y)$ using \\eqref{1} has time complexity $O(3^n)$$^{\\text{[note 1]}}$ and space complexity $O(1)$.$^{\\text{[note 2]}}$\n\nThe so-called Yate's algorithm has time complexity $O(n 2^n)$$^{\\text{[note 3]}}$ and space complexity $O(2^n)$.\n\nIs there an algorithm having smaller time complexity than the trivial algorithm and also smaller space complexity than the Yate's algorithm? Say $O(2.5^n)$ and $O(1.5^n)$, for example.\n\nThanks for any help.\n\nNote 1: For each $y \\in \\mathbb{F}_2$ of Hamming weight $w$, to compute $\\zeta_f(y)$ using \\eqref{1} we have to sum $2^w$ …",
+  "lean": "theorem main :\n  ∀ n : ℕ, ∃ m k : ℕ, m + k = n ∧\n    (∀ (f : Mask m × Mask k → ZMod 2) (y : Mask m × Mask k),\n      emit (row f y.1) y.2 = zeta f y) ∧\n    (operations m k : ℝ) ≤ 3 * (5 / 2 : ℝ) ^ n ∧\n    (cells k : ℝ) ≤ (3 / 2 : ℝ) ^ n",
+  "solution": {
+    "problem_id": "mo-386352",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217653",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:41.699187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-293326",
+  "title": "A question about continuous group cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293326",
+  "module": "OMAStatements.S_mo_293326",
+  "file": "statements/mo-293326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a profinite topological group, $M$ a discrete $G$-module.\n\nIf $M$ is \"P\", is every $H^i_{\\rm cont}(G,M)$ also \"P\"? or at least is it a subgroup/subquotient of an abelian group that is \"P\"? for \"P\" one of the following properties:\n\n• torsion divisible.\n\n• finitely generated as an abelian group.\n\nI would benefit from a reference.",
+  "lean": "theorem main :\n    (¬ HoldsInCohomology.{0} TorsionDivisible TorsionDivisible) ∧\n    HoldsInCohomology.{u} TorsionDivisible (IsSubgroupOf TorsionDivisible) ∧\n    HoldsInCohomology.{u} TorsionDivisible (IsSubquotientOf TorsionDivisible) ∧\n    (¬ HoldsInCohomology.{0} FinitelyGenerated FinitelyGenerated) ∧\n    (¬ HoldsInCohomology.{0} FinitelyGenerated (IsSubgroupOf FinitelyGenerated)) ∧\n    (¬ HoldsInCohomology.{0} FinitelyGenerated (IsSubquotientOf FinitelyGenerated))",
+  "solution": {
+    "problem_id": "mo-293326",
+    "handle": "nithinlw",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217584",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:19:39.504072+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:49Z"
+}

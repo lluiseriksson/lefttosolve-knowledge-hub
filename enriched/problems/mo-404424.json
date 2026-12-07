@@ -1,0 +1,37 @@
+{
+  "id": "mo-404424",
+  "title": "Weighted Sobolev norm in terms of Spherical harmonics coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/404424",
+  "module": "OMAStatements.S_mo_404424",
+  "file": "statements/mo-404424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M = [1,\\infty) \\times S^2$.\n\nConsider the weighted Sobolev space $H^k_{\\delta}(M)$ with the Sobolev norm:\n$$\\lVert u \\rVert_{k,\\delta}^2 := \\sum_{n=0}^k \\int_M |D^nu \\,r^{n-\\delta}|^2 r^{-3} dV $$\nfor $u \\in H^k_{\\delta}(M)$.\n\nGiven $u \\in H^k_{\\delta}(M)$, we can expand it in terms of the spherical harmonics:\n$$u (r,x) = \\sum_{l=0}^{\\infty} \\sum_{m=0}^{2l+1} c_{lm}(r) Y_{lm}(x)$$\nwhere $r \\in [1,\\infty)$, $x\\in S^2$, and $Y_{lm}$ are the spherical harmonics.\n\nQuestion #1: How can I write the Sobolev norm $\\lVert \\cdot \\rVert_{k,\\delta}$ in terms of the coefficients $c_{lm}$? Is there a Sobolev norm equivalent to $\\lVert \\cdot \\rVert_{k,\\delta}$ in terms of the spherical harmonics coefficients?\n\nLet $f_l\\in C^{\\infty}([1,\\infty))$ such that $f_l = O(r^{-2})$.\nLet $h \\in H^s(S^2)$ where $H^s$ is the usual Sobolev space on $S^2$ with the Sobolev norm:\n$$\\lVert h\\rVert_{H^s}^2 := \\sum_{l=0}^{\\infty} \\sum_{m=0}^{2l+1} (1+l(l+1))^s |a_{lm}|^2$$\nwhere $s>0$ and $h = \\sum_{l=0}^{\\infty} \\sum_{m=0}^{2l+1} a_{lm} Y_{lm}$.\n\nDefine the function $u (r,x) = \\sum_{l=0}^{\\infty}\\sum_{m=0}^{2l+1} f_l(r)a_{lm}Y_{lm}(x)$ for $r \\in [1,\\infty)$ and $x\\in S^2$.\n\nQuestion #2: In what Sobolev …",
+  "lean": "theorem main :\n    ∀ s : ℝ, 0 < s →\n      ∃ (a : ℕ → ℝ) (f : ℕ → ℝ → ℝ),\n        Summable (fun l => Real.rpow (eigenvalue l) s * (a l)^2) ∧\n        (∀ l, AnalyticOnNhd ℝ (f l) (Set.Ici 1) ∧\n          ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 1 ≤ r → |f l r| ≤ C / r^2) ∧\n        (∀ r : ℝ, 1 ≤ r → (∀ l, f l r * a l = (r^2)⁻¹) ∧\n          ¬ Summable (fun l => (f l r * a l)^2))",
+  "solution": {
+    "problem_id": "mo-404424",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217706",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:28:42.85252+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:59Z"
+}

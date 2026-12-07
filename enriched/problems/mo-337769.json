@@ -1,0 +1,37 @@
+{
+  "id": "mo-337769",
+  "title": "On $\\ell_1$ to $\\ell_1$ operator norm of matrix with inverse Wishart distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/337769",
+  "module": "OMAStatements.S_mo_337769",
+  "file": "statements/mo-337769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a random $n\\times p$ matrix $X$ with $n\\ll p$ and all entries of $X$ i.i.d. standard normal. For this $X$, the system of linear equations $y=Xw$ has infinitely many solutions, and the one with smallest $\\ell^2$ norm is $\\hat{w}=X^T(XX^T)^{-1}y.$ Based on this, I am interested in understanding $$\\|X^T(XX^T)^{-1}\\|_{\\ell_1^n\\to \\ell_1^p}\\leq \\|X^T\\|_{\\ell_1^p\\to \\ell_1^n}\\cdot \\|(XX^T)^{-1}\\|_{\\ell_1^n\\to \\ell_1^n}.$$ \n\nThe first term can be bounded using Chevet's inequality, but the closest thing I can find for the second term is this question, which deals with $\\|\\cdot \\|_{\\ell_2^n\\to \\ell_2^n}$. \n\nSo is anything known about arbitrary operator norms of the inverse Wishart distribution? Any help would be much appreciated!",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)\n    (n p : ℕ) (X : Ω → Matrix (Fin n) (Fin p) ℝ) (t : ℝ),\n    0 < gap n p t →\n    μ (badSpectrum X (gap n p t)) ≤ ENNReal.ofReal (Real.exp (-(t ^ 2) / 2)) →\n    μ (badNorm X l1 (Real.sqrt n / (gap n p t) ^ 2)) ≤\n        ENNReal.ofReal (Real.exp (-(t ^ 2) / 2)) ∧\n    ∀ (N : (Fin n → ℝ) → ℝ) (a b : ℝ), 0 < a → 0 ≤ b →\n      (∀ x, a * length x ≤ N x ∧ N x ≤ b * length x) →\n      μ (badNorm X N ((b / a) / (gap n p t) ^ 2)) ≤\n        ENNReal.ofReal (Real.exp (-(t ^ 2) / 2))",
+  "solution": {
+    "problem_id": "mo-337769",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217652",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:40.118775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:40:32Z"
+}

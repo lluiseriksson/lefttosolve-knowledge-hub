@@ -1,0 +1,36 @@
+{
+  "id": "mo-376081",
+  "title": "Infinite partial fraction expansions to compute fractional iterations and recurrences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376081",
+  "module": "OMAStatements.S_mo_376081",
+  "file": "statements/mo-376081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let say a function $f$ is defined iteratively over the set of positive integers, for instance $f(t+1)=f(f(t))$ or $f(t+1)=f(t)+f(t-1)$. Based on the recurrence relationship and initial conditions, how would you define $f(t)$ if $t$ is a fraction or an irrational number? In short, you have a function $f$ defined over the set of natural numbers, and you try to expand the domain to cover all real numbers, while at the same time making $f$ well behaved.\n\nThe classic solution is to use Newtonian series, which have been known for centuries, and described briefly in my last section. Here I propose a new approach based on Fourier methods.\n\nMy questions are:\n\n• For which functions $f$ is my method applicable? Can it be generalized to handle a bigger class of functions?\n\n• Does it produce the same resulting function as the method based on Newtonian series, when\nboth methods are applicable?\n\n• Are there undesirable features attached to my method?\n\nMy method\n\nIt starts with the following result, which is a direct application of the infinite product formula for the sine function, combined with using L'Hospital rule when $t=k$ in the formula below. Many (but not all) functions satisfy\n\n$$f(t) = …",
+  "lean": "theorem main :\n    (∀ t : ℝ, Summable (newtonTerm sample t) ∧ Summable (cardinalTerm sample t)) ∧\n    (∑' n, newtonTerm sample (-1) n) = 2 ∧\n    (∑' n, cardinalTerm sample (-1) n) = 1 / 2",
+  "solution": {
+    "problem_id": "mo-376081",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217647",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:41.272128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:26Z"
+}

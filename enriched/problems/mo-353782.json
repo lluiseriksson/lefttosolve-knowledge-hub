@@ -1,0 +1,37 @@
+{
+  "id": "mo-353782",
+  "title": "Partition of unity in $\\mathbb{R}$ with additional conditions on the derivatives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353782",
+  "module": "OMAStatements.S_mo_353782",
+  "file": "statements/mo-353782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K\\subseteq \\mathbb{R}$ be locally compact without isolated points and $X$ an infinite dimentional Banach space. Then \n$$C_{0}^{(1)}(K,X)=\\{ f\\in C_{0}(K,X): \\text{$f$ is continuously differentiable and} \\;f' \\in C_{0}(K,X) \\}$$\n\nis a banach space considering the norm $\\left \\Vert f\\right \\Vert_M=\\max \\{\\left \\Vert f\\right \\Vert_{\\infty}, \\left \\Vert f'\\right \\Vert_{\\infty}\\}.$ \nHere $C_{0}(K,X)$ stands for the banach space consisting of all functions that vanish at infinity.\n\nSuppose $\\phi\\in C_{0}^{(1)}(K,X)$, $k \\in K$ and consider the set \n\n$$\n(*) \\quad \\quad V_{k}=\\left\\{ s\\in K:\\left\\Vert \\phi(k)-\\phi(s)\\right\\Vert <\\varepsilon \\; \\text{and} \\; \\left\\Vert \\phi'(k)-\\phi'(s)\\right\\Vert \\; <\\varepsilon \\right\\},\n$$\n\nthen \n$\\{V_k:k\\in K\\} $ is an open covering of \n$K$. It is a well known fact that partitions of unity subbordinate to \nthe cover exists, i.e. there exists smooth \nfunctions $ \\varphi_{k} : V_k \\rightarrow [0,1] $ with compact \nsupport such that \n$$ \\sum_{k=1}^{\\infty} \\varphi_k(x) = 1 \\; \\text{for all $x\\in V_k$} \\quad \\text{and} \\quad supp \\; \\varphi_{k} \\subseteq V_k \\; \\text{for all $k \\in K$}.$$ \n\nMy question is the following: By assuming the conditions on …",
+  "lean": "theorem main : ∀ {ι : Type} (K : Set ℝ) (φ ψ : ι → ℝ → ℝ) (V : ι → Set ℝ),\n    (∀ x ∈ K, AccPt x (𝓟 K)) →\n    (∀ x ∈ K, ∃ (s : Finset ι) (U : Set ℝ), IsOpen U ∧ x ∈ U ∧\n      ∀ i ∉ s, ∀ y ∈ U ∩ K, φ i y = 0) →\n    (∀ x ∈ K, ∑' i, φ i x = 1) →\n    (∀ i, ∀ x ∈ K, HasDerivWithinAt (φ i) (ψ i x) K x) →\n    (∀ i, closure (K ∩ Function.support (φ i)) ∩ K ⊆ V i) →\n    (∀ x ∈ K, ∑' i, ψ i x = 0) ∧\n    (∀ i, closure (K ∩ Function.support (ψ i)) ∩ K ⊆ V i)",
+  "solution": {
+    "problem_id": "mo-353782",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217649",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:23:40.128482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T09:41:05Z"
+}
