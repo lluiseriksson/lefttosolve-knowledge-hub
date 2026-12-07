@@ -1,0 +1,37 @@
+{
+  "id": "mo-295150",
+  "title": "\"Signature Changing\" Generalization of Lie Algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295150",
+  "module": "OMAStatements.S_mo_295150",
+  "file": "statements/mo-295150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have in mind a mathematical structure I've never heard of before. Does anyone know what might be?\n\nIt is a manifold with vector fields whose Lie brackets have structure coefficients that are invariant.\n\nExample: zY - yZ, xZ - zX, yX - xY, wtX + x(vT - U), wtY + y(vT - U), wtZ + z(vT - U) over ℝ⁷ with coordinates (t,u,v,w,x,y,z) and differential operators (T,U,V,W,X,Y,Z). The invariants are v, w, s ≡ t + uv and r² ≡ x² + y² + z² + 2wtu + vwu² (r² < 0 is possible if w ≠ 0, so r may be imaginary). The first two are homogeneous, but not the last two, though the derived invariant wr² - vs² = w(x² + y² + z²) - vt² is. All the invariants are homogeneous in (t,u,x,y,z), and also in (t,v,w,x,y,z), so one can extend the geometry to an \"inhomogeneous\" form, by adding in the corresponding translation generators (T,U,X,Y,Z) or (T,V,W,X,Y,Z). The invariants remain so, if the coordinates are replaced by differences or differentials (e.g. s = t + uv becomes ds = dt + u dv or ds = dt + v du); and the original action of the fields on the coordinates becomes part of the adjoint action on the inhomogeneous algebra.\n\nThe algebra is not a Lie algebra, but its restriction to each orbit is. …",
+  "lean": "theorem main : ∀ i : Fin 6, ∀ j : Fin 4, act (fields i) (invariants j) = 0",
+  "solution": {
+    "problem_id": "mo-295150",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:40:12.643707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:53Z"
+}

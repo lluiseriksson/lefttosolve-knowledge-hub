@@ -1,0 +1,37 @@
+{
+  "id": "mo-92517",
+  "title": "Graphs, non-Hausdorfness and Wallman compactifications of non-regular spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/92517",
+  "module": "OMAStatements.S_mo_92517",
+  "file": "statements/mo-92517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a non-Hausdorff space $X$, one can form a graph $G_X$: vertices the points of $X$, edges indicating point pairs not separated by open sets. Up to graph-theoretically (but not topologically) isolated points, I believe one can achieve any graph as a $G_X$ just by realizing edges with copies of the so-called bug-eyed line.\n\nHausdorffness can fail for the Wallman compactification $\\gamma X$ of a Hausdorff, but not normal, space $X$. As such, do there exist graph-theoretic constrains on the non-isolated points of$ G_{\\gamma X}$?",
+  "lean": "theorem main :\n    ∀ (V : Type) (H : SimpleGraph V), ∃ (X : Type) (_ : TopologicalSpace X) (ι : V → X),\n      Function.Injective ι ∧ (∀ u v, (nonSepGraph X).Adj (ι u) (ι v) ↔ H.Adj u v) ∧\n      ∀ x, x ∉ Set.range ι → ∀ y, ¬ (nonSepGraph X).Adj x y",
+  "solution": {
+    "problem_id": "mo-92517",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207411",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.200396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-66384",
+  "title": "Minimal-edge graph with diameter 2 and bounded max degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/66384",
+  "module": "OMAStatements.S_mo_66384",
+  "file": "statements/mo-66384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider all connected simple graphs with diameter $d = 2$ and maximal vertex degree $\\Delta$. In my particular practical case $\\Delta = 4$, but general problem is much more interesting — probably there exists a research on general case.\n\nI know that, given $d = 2$ and $\\Delta = 4$, the maximal number of vertexes in the proper graph is $V = 15$ (the corresponding graph is K3 * C5). The question is: given $V$, how can one find the proper $V$-vertex graph with minimal number of edges?\n\nI wrote the simple brute-force program and found the answer for all $V \\le 8$. But calculating it further using this approach is going to take a tremendous amount of time, so I decided to ask a community for any advices or links to researches. Thank you for any assistance.\n\nP.S. Sorry, if my English wasn't understandable enough.",
+  "lean": "theorem main : ∃ findGraph : ℕ → ℕ → ℕ, Computable₂ findGraph ∧\n    (∀ n D, (findGraph n D = 0 ↔ ¬∃ G : SimpleGraph (Fin n), qualifies D G) ∧\n      ∀ code, findGraph n D = code+1 → qualifies D (graphOfCode n code) ∧\n        ∀ G : SimpleGraph (Fin n), qualifies D G →\n          (graphOfCode n code).edgeSet.ncard ≤ G.edgeSet.ncard) ∧\n    ∀ i : Fin 13, ∃ code, findGraph (i.val+3) 4 = code+1 ∧\n      (graphOfCode (i.val+3) code).edgeSet.ncard = degreeFourTable[i.val]!",
+  "solution": {
+    "problem_id": "mo-66384",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212636",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:59:58.536327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:43Z"
+}

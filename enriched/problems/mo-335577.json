@@ -1,0 +1,36 @@
+{
+  "id": "mo-335577",
+  "title": "Do there exist two finite groups $H$ and $K$, satisfying specific conditions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335577",
+  "module": "OMAStatements.S_mo_335577",
+  "file": "statements/mo-335577.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let’s define $\\sigma(G)$ as the sum of orders of all normal subgroups of a finite group $G$. Do there exist two finite groups $H$ and $K$ such, that $\\sigma(H) = |H| + |K| = \\sigma(K)$, $|H|$ is even and $|K|$ is odd?\n\nIt is quite obvious, that pair of cyclic groups $H$ and $K$ satisfies that condition iff $|H|$ and $|K|$ form an amicable pair. Thus, an even-odd amicable pair would have solved the question. But whether they do exist is an open problem!\n\nStill, the pairs of non-cyclic non-isomorphic finite groups $H$ and $K$, that satisfy the condition $\\sigma(H) = |H| + |K| = \\sigma(K)$ actually do exist. For example, $D_{10}$ and $D_{19}$. However, the orders of both groups in the example are even, so it does not help us much now. And it would be interesting to know, if there is such an \"even-odd pair\"...\n\nThis question was inspired by: Is there an odd-order group whose order is the sum of the orders of the proper normal subgroups?",
+  "lean": "theorem main : ∃ (H K : Type) (_ : Group H) (_ : Group K), Finite H ∧ Finite K ∧\n    Even (Nat.card H) ∧ Odd (Nat.card K) ∧ σ H = Nat.card H + Nat.card K ∧\n    σ K = Nat.card H + Nat.card K",
+  "solution": {
+    "problem_id": "mo-335577",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101295",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T02:55:24.467157+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:57Z"
+}

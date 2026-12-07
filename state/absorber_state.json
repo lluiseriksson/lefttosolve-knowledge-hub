@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 357,
-  "last_cycle_utc": "2026-12-07T02:53:18Z",
-  "last_total_solved": 46930,
+  "cycles_run": 358,
+  "last_cycle_utc": "2026-12-07T03:04:39Z",
+  "last_total_solved": 46944,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 15274,
+    "pending": 15281,
     "misstated": 1927,
-    "known": 8262,
+    "known": 8263,
     "warmup": 82,
-    "step": 18292
+    "step": 18298
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -963,10 +963,12 @@
     "Constant14.c14_le_432.R1.H1.R1.H1.R1.H2",
     "Constant14.c14_le_432.R1.H1.R1.H2",
     "Constant14.c14_le_432.R1.H2",
+    "Constant14.c14_le_432.R1.H3.R1.H2",
     "Constant14.c14_le_748.R1.H1.R1.H1.R1.H1.R1.H2",
     "Constant14.c14_le_748.R1.H1.R1.H1.R1.H2",
     "Constant14.c14_le_748.R1.H1.R1.H2",
     "Constant14.c14_le_748.R1.H2",
+    "Constant14.c14_le_748.R1.H3.R1.H2",
     "Constant14.c14_le_7910.R1.H1",
     "Constant14.c14_lower_bound.R1.H2",
     "Constant14.c14_lower_bound.R1.H4",
@@ -27045,6 +27047,7 @@
     "mo-380588",
     "mo-38063",
     "mo-380669",
+    "mo-380680.R1.H2",
     "mo-380698",
     "mo-380707",
     "mo-380717",
@@ -36479,6 +36482,7 @@
     "oeis-a174013",
     "oeis-a174015",
     "oeis-a174016",
+    "oeis-a174056.R1.H1.R1.H1",
     "oeis-a174065",
     "oeis-a174107",
     "oeis-a174114",
@@ -37339,6 +37343,7 @@
     "oeis-a195000",
     "oeis-a195060",
     "oeis-a195068",
+    "oeis-a195100.R1.H2",
     "oeis-a195204",
     "oeis-a195205",
     "oeis-a195233",
@@ -39275,6 +39280,7 @@
     "oeis-a243816",
     "oeis-a243826",
     "oeis-a243888.R1.H1",
+    "oeis-a243901",
     "oeis-a243903",
     "oeis-a243924",
     "oeis-a243925",
@@ -39299,6 +39305,7 @@
     "oeis-a244254.R1.H2",
     "oeis-a244272.R1.H1",
     "oeis-a244290.R1.H1",
+    "oeis-a244331",
     "oeis-a244349.R1.H2",
     "oeis-a244364",
     "oeis-a244432",
@@ -39951,6 +39958,7 @@
     "oeis-a259914",
     "oeis-a259915.R1.H1",
     "oeis-a259916.R1.H1",
+    "oeis-a259922",
     "oeis-a260039",
     "oeis-a260040",
     "oeis-a260056",
@@ -39961,6 +39969,7 @@
     "oeis-a260119",
     "oeis-a260147",
     "oeis-a260160",
+    "oeis-a260256",
     "oeis-a260310",
     "oeis-a260371",
     "oeis-a260406.R1.H1",
@@ -40362,6 +40371,7 @@
     "oeis-a266998",
     "oeis-a267002",
     "oeis-a267003",
+    "oeis-a267013",
     "oeis-a267035",
     "oeis-a267036",
     "oeis-a267041",
@@ -40914,6 +40924,7 @@
     "oeis-a272685",
     "oeis-a272688",
     "oeis-a272706",
+    "oeis-a272719",
     "oeis-a272729",
     "oeis-a272743",
     "oeis-a272762",
@@ -41180,6 +41191,7 @@
     "oeis-a277798",
     "oeis-a277799",
     "oeis-a277800",
+    "oeis-a277848",
     "oeis-a277864",
     "oeis-a277865",
     "oeis-a277866",
@@ -42638,6 +42650,7 @@
     "oeis-a298211",
     "oeis-a298267",
     "oeis-a298468",
+    "oeis-a298483",
     "oeis-a298689",
     "oeis-a298736.R1.H1",
     "oeis-a298788",
@@ -45737,6 +45750,7 @@
     "oeis-a379630",
     "oeis-a379633",
     "oeis-a379703",
+    "oeis-a379724.R1.H1.R1.H1",
     "oeis-a379726",
     "oeis-a379748",
     "oeis-a379748.R1.H2",
@@ -47125,21 +47139,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R1.H1"
   ],
   "cycle_history": [
-    {
-      "cycle": 258,
-      "utc": "2026-12-05T21:33:55Z",
-      "total_solved": 39444,
-      "new_absorbed": 4,
-      "enriched_now": 19,
-      "by_outcome": {
-        "open": 3034,
-        "pending": 10246,
-        "misstated": 1925,
-        "known": 8054,
-        "warmup": 82,
-        "step": 16103
-      }
-    },
     {
       "cycle": 259,
       "utc": "2026-12-05T21:44:47Z",
@@ -48623,6 +48622,21 @@
         "known": 8262,
         "warmup": 82,
         "step": 18292
+      }
+    },
+    {
+      "cycle": 358,
+      "utc": "2026-12-07T03:04:39Z",
+      "total_solved": 46944,
+      "new_absorbed": 14,
+      "enriched_now": 29,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 15281,
+        "misstated": 1927,
+        "known": 8263,
+        "warmup": 82,
+        "step": 18298
       }
     }
   ]

@@ -1,0 +1,37 @@
+{
+  "id": "mo-387230",
+  "title": "Is the projective symmetry group of a polytope more general than its linear symmetry group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387230",
+  "module": "OMAStatements.S_mo_387230",
+  "file": "statements/mo-387230.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Give a (convex) polytope $P\\subset\\Bbb R^d$ (the convex hull of finitely many points). Consider its linear and projective symmetry groups:\n\n\\begin{align}\n\\DeclareMathOperator{\\Aut}{Aut}\n\\DeclareMathOperator{\\GL}{GL}\n\\DeclareMathOperator{\\PGL}{PGL}\n\\DeclareMathOperator{\\OO}{O}\n\\Aut_{\\GL}(P)&:=\\{T\\in\\GL(\\Bbb R^d)\\mid TP=P\\}\\subseteq\\GL(\\Bbb R^d),\\\\\n\\Aut_{\\PGL}(P)&:=\\{T\\in\\PGL(\\Bbb R^d)\\mid TP=P\\}\\subseteq\\PGL(\\Bbb R^d).\n\\end{align}\n\nClearly, $\\Aut_{\\GL}(P)\\subseteq \\Aut_{\\PGL}(P)$, but we do not necessarily have equality.\n\nQuestion: Is there always a transformation $T\\in\\PGL(\\Bbb R^d)$ so that $\\Aut_{\\GL}(TP)=\\Aut_{\\PGL}(TP)$?\n\n$\\qquad\\qquad$\n\nAs pointed out by Guillaume, I should exclude the case when $P$ is a simplex, since then $\\smash{\\Aut_{\\PGL}(P)}$ is infinite. Alterantively, my intention is to consider two symmetries the same if they induce the same permutation on the vertices of the polyope.\n\nNote that the answer is No if we consider finite sets of points rather than polytopes, because the projective symmetry group of any $d+2$ points in $\\smash{\\Bbb R^d}$ is isomorphic to the symmetric group $\\mathrm{Sym}(d+2)$, which is not possible with just linear symmetries.\n\nThe …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (P : Set (Space d)),\n      (∃ s : Finset (Space d), P = convexHull ℝ (s : Set (Space d))) →\n      ∃ T : Homogeneous d ≃ₗ[ℝ] Homogeneous d,\n        (∀ x ∈ P, 0 < (T (lift x)).1) ∧\n        ∀ σ : Equiv.Perm (P.extremePoints ℝ),\n          ProjectiveAction (fun x : P.extremePoints ℝ => project (T (lift x.val))) σ ↔\n          LinearAction (fun x : P.extremePoints ℝ => project (T (lift x.val))) σ",
+  "solution": {
+    "problem_id": "mo-387230",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208246",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:49:10.570907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:45Z"
+}

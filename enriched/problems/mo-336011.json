@@ -1,0 +1,37 @@
+{
+  "id": "mo-336011",
+  "title": "Weyl Group Action on Littelmann Paths",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/336011",
+  "module": "OMAStatements.S_mo_336011",
+  "file": "statements/mo-336011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In his paper \"Paths and Root Operators in Representation Theory,\" Littelmann gives an action of the Weyl group on the set of integral paths via \n$$\n\\tilde{s}_\\alpha(\\pi):= \\begin{cases} f^n_\\alpha(\\pi), \\ n:=\\langle \\pi(1) \\alpha^\\vee \\rangle \\geq 0 \\\\ \ne^{-n}_\\alpha(\\pi), \\ n:= \\langle \\pi(1), \\alpha^\\vee \\rangle < 0 \n\\end{cases}\n$$\n\nFor a straight line path $\\pi_\\lambda(t)=t\\lambda$, it is clear that for any $w \\in W$ we have $w(\\pi_\\lambda)=\\pi_{w\\lambda}$. \n\n Is there a clear picture of how $W$ acts on more general paths? For example, what if we take a \"dog leg\" path \n $$\n\\pi=\\pi_\\lambda \\ast \\pi_\\mu,\n$$\n the concatenation of two straight line paths?",
+  "lean": "theorem main :\n    (∀ (c : V →ₗ[ℝ] ℝ) (α : V) (p : ℝ → V) (z : ℤ),\n      c α = 2 → p 0 = 0 → Continuous (c ∘ p) → c (p 1) = (z : ℝ) →\n      (∀ j : ℕ, j < z.natAbs →\n        if 0 ≤ z then\n          1 ≤ c (((lower c α)^[j] p) 1) -\n            heightMin (c ∘ ((lower c α)^[j] p)) 0 1\n        else heightMin (c ∘ ((raise c α)^[j] p)) 0 1 ≤ -1) ∧\n      ∀ t ∈ Icc (0 : ℝ) 1,\n        reflect c α z p t =\n          p t + correction z (heightMin (c ∘ p) 0 1)\n            (heightMin (c ∘ p) t 1) (heightMin (c ∘ p) 0 t) • α) ∧\n    (∀ (c : V →ₗ[ℝ] ℝ) (α lam μ : V) (z : ℤ),\n      c α = 2 → c lam + c μ = (z : ℝ) →\n      ∀ t ∈ Icc (0 : ℝ) 1,\n        reflect c α z (dogleg lam μ) t =\n          dogleg lam μ t + correction z (dogMin (c lam) (c μ) 0 1)\n            (dogMin (c lam) (c μ) t 1) (dogMin (c lam) (c μ) 0 t) • α)",
+  "solution": {
+    "problem_id": "mo-336011",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213360",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:04:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a277848",
+  "title": "A277848: Index at which n occurs in A217727, or 0 if there is no such index.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A277848",
+  "module": "OMAStatements.S_oeis_a277848",
+  "file": "statements/oeis-a277848.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a277848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that all integers >= 2 appear in A217727.",
+  "lean": "theorem main : ∀ m : ℕ, 2 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m",
+  "solution": {
+    "problem_id": "oeis-a277848",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26081#proofs/oeis-a277848.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T02:50:00.413146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:04:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a298483",
+  "title": "A298483: Numbers n, the smallest of three consecutive numbers that share the property mu(n) <> chi(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A298483",
+  "module": "OMAStatements.S_oeis_a298483",
+  "file": "statements/oeis-a298483.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a298483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Every prime a(n) has a multiple a(j), with j > n, the result of a multiplication by a number of the form 4k + 1, a multiple a(m) + 1, with m > n, the result of multiplication by a squarefree even number, and lastly a multiple a(k) + 2, with k > n, the result of multiplication by a prime. Example; a(1) = 13, a(8) = 117, a(2) + 1 = 26, and a(3) + 2 = 39.",
+  "lean": "theorem main :\n    ∀ p : ℕ, p.Prime → IsStart p →\n      (∃ m r : ℕ, p < m ∧ IsStart m ∧ r % 4 = 1 ∧ m = p * r) ∧\n      (∃ m r : ℕ, p < m ∧ IsStart m ∧ Even r ∧ Squarefree r ∧ m + 1 = p * r) ∧\n      ∃ m r : ℕ, p < m ∧ IsStart m ∧ r.Prime ∧ m + 2 = p * r",
+  "solution": {
+    "problem_id": "oeis-a298483",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26082#proofs/oeis-a298483.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-07T02:50:01.654427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:04:10Z"
+}

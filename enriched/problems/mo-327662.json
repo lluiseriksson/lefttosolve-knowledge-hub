@@ -1,0 +1,36 @@
+{
+  "id": "mo-327662",
+  "title": "On Riemann integration of stochastic processes of order $p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/327662",
+  "module": "OMAStatements.S_mo_327662",
+  "file": "statements/mo-327662.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327662.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x:[a,b]\\times\\Omega\\rightarrow\\mathbb{R}$ be a stochastic process, where $\\Omega$ is the sample space from an underlying probability space. Let $L^p$ be the Lebesgue space of random variables on $\\Omega$ with finite absolute moment of order $p$, with norm $\\|\\cdot\\|_p$. \n\nConsider the following definition of Riemann integrability in the sense of $L^p$: we say that $x$ is $L^p$-Riemann integrable on $[a,b]$ if there is a random variable $I$ and a sequence of partitions $\\{P_n\\}_{n=1}^\\infty$ with mesh tending to $0$, $P_n=\\{a=t_0^n<t_1^n<\\ldots<t_{r_n}^n=b\\}$, such that, for any choice of interior points $s_i^n\\in [t_{i-1}^n,t_i^n]$, we have $\\lim_{n\\rightarrow\\infty} \\sum_{i=1}^{r_n} x(s_i^n)(t_i^n-t_{i-1}^n)=I$ in $L^p$. In this case, $I$ is denoted as $\\int_a^b x(t)\\,dt$. This approach is defined in (T.T. Soong, Random Differential Equations in Science and Engineering, Academic Press, New York, 1973) and (T.L. Saaty, Modern Nonlinear Equations, Dover Publications Inc., New York, 1981), for instance.\n\nI have not been able to read a full exposition on $L^p$-Riemann integration anywhere. I have several questions regarding this definition:\n\n• Once we know that $x$ is …",
+  "lean": "theorem main : ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (p : ℝ≥0∞) [Fact (1 ≤ p)], p < ∞ → ∀ (a b : ℝ) (X : ℝ → Lp ℝ p μ)\n      (P : ℕ → Partition a b),\n      (∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ i, (P n).length i < ε) →\n      (∀ tags : (n : ℕ) → (P n).Tags, ∃ I : Lp ℝ p μ,\n        Tendsto (fun n => riemannSum X (P n) (tags n)) atTop (𝓝 I)) →\n      ∃ I : Lp ℝ p μ, ∀ tags : (n : ℕ) → (P n).Tags,\n        Tendsto (fun n => riemannSum X (P n) (tags n)) atTop (𝓝 I)",
+  "solution": {
+    "problem_id": "mo-327662",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209205",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:54:50.872888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:48Z"
+}

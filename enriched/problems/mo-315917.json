@@ -1,0 +1,36 @@
+{
+  "id": "mo-315917",
+  "title": "Generate all connected non-isomorphic graphs of n vertices modulo local complementation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315917",
+  "module": "OMAStatements.S_mo_315917",
+  "file": "statements/mo-315917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'd like to generate a list of all simple, connected, undirected graphs of $n$ vertices, modulo standard graph isomorphism, and modulo local complementation, which is the following operation: for a graph $G=(V,E)$, mark a vertex $v\\in V$, and let $S_v$ be its neighbourhood (such that $v\\not\\in S_v$). Let $C_v$ be a complete graph on the vertices $S_v$. Then define $G'=G\\ \\mathrm{xor}\\ C_v$, i.e. for any pair of vertices in the neighbourhood of $v$, we negate the existence of an edge.\n\nAn example of this operation can be seen in fig. 1 in arXiv:0710.2243.\n\nFor edge local complementation, there seems to be a way to enumerate all such graphs efficiently, see the number sequence on https://oeis.org/A156800.\n\nI know of the program geng, which gives me all non-isomorphic graphs of $n$ vertices. Currently I use it with Mathematica together with a custom comparator that, given a graph $G_1$, checks whether it is isomorph to any of all possible local complements of $G_2$; unfortunately that is slow due to the extensive use of IsomorphicGraphQ, and because there is a lot of local complements to any given graph.\n\nDoes anyone know of a more efficient way of generating said graphs? Maybe …",
+  "lean": "theorem main : ∀ {U V : Type} [DecidableEq U] [DecidableEq V] (e : U ↪ V) (g : Adj V) (vs : List U),\n  restrictAdj e (applyLC g (vs.map e)) = applyLC (restrictAdj e g) vs",
+  "solution": {
+    "problem_id": "mo-315917",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13168#proofs/mo-315917.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:47:37.059074+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:49Z"
+}

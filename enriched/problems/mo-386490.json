@@ -1,0 +1,36 @@
+{
+  "id": "mo-386490",
+  "title": "Wasserstein distance and Monge-Kantorovich-Rubinstein duality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386490",
+  "module": "OMAStatements.S_mo_386490",
+  "file": "statements/mo-386490.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386490.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The definition of Wasserstein $p$-distance between two measures $\\mu$ and $\\nu$ on a Polish space $X$ is given by\n$$\nW_p(\\mu, \\nu)^p = \\inf_{\\gamma \\in \\Pi(\\mu, \\nu)} \\int_{X \\times X} d(x, y)^p\\; d\\gamma,\n$$\nwhere $\\gamma$ is a measure on $X \\times X$ with marginals $\\mu$ and $\\nu$. It is also well-known that for the special case $p = 1$, the Monge-Kantorovich-Rubinstein duality gives the following alternative definition:\n$$\nW_1(\\mu, \\nu) = \\sup_{\\|f\\|_{Lip} \\leq 1} \\int_X f \\; d(\\mu - \\nu).\n$$\nThese notes seem to suggest (as do many other resources online) that an extension of the latter characterization to larger values of $p$ is not possible.\n\nWith that in the background, here is my question: via Theorem 1.3 in Villani's book (also see here), there is a Monge-Kantorovich-Rubinstein duality which works for general cost functions $c(x, y)$. Using this theorem with the special cost function $c(x, y) = d(x, y)^p$, and $g(x) = -f(y)$, it seems that we can at least have the one-sided estimate\n$$\nW_p(\\mu, \\nu)^p \\geq \\sup_{\\|f\\|_{H_p} \\leq 1} \\int_X f \\; d(\\mu - \\nu),\n$$\nwhere $\\|.\\|_{H_p}$ denotes the Hölder norm $\\|f\\|_{H_p} = \\sup_{x, y \\in X} \\frac{|f(x) - f(y)|}{d(x, …",
+  "lean": "theorem main : ∀ p : ℝ, 1 < p →\n    ∃ (μ ν : Measure ℝ) (f : ℝ → ℝ),\n      IsProbabilityMeasure μ ∧ IsProbabilityMeasure ν ∧\n      (∀ x y : ℝ, |f x - f y| ≤ dist x y ^ (1 / p)) ∧\n      Integrable f μ ∧ Integrable f ν ∧\n      WpPow p μ ν < ENNReal.ofReal ((∫ x, f x ∂μ) - (∫ x, f x ∂ν))",
+  "solution": {
+    "problem_id": "mo-386490",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209599",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:25:38.171376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T03:03:55Z"
+}
