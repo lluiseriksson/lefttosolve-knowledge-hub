@@ -1,0 +1,36 @@
+{
+  "id": "mo-240195",
+  "title": "non unitary representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/240195",
+  "module": "OMAStatements.S_mo_240195",
+  "file": "statements/mo-240195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A paper by M.L. Whippman in Rep. Math. Phys. 5 (1974), 81, mentions at the bottom of the second page ''the possible occurrence of non-unitary representations that arise when reducing a direct product of representations of a non-compact group''. I'd like to see a simple example of this situation. The context is unitary representations, but it seems to me that the direct product of unitary representations cannot lead to this.",
+  "lean": "theorem main : ∀ {G H K : Type*} [Group G]\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]\n    (ρ : G →* (H ≃ₗᵢ[ℂ] H)) (π : G →* (K ≃ₗᵢ[ℂ] K)),\n    let L := Completion (H ⊗[ℂ] K)\n    ∃ τ : G →* (L ≃ₗᵢ[ℂ] L),\n      (∀ g x y, τ g (↑(x ⊗ₜ[ℂ] y) : L) = ↑(ρ g x ⊗ₜ[ℂ] π g y)) ∧\n      ∀ U : Submodule ℂ L, IsClosed (U : Set L) →\n        (∀ g, Set.MapsTo (τ g) U U) →\n        ∀ g, Set.BijOn (τ g) U U ∧\n          ∀ x ∈ U, ∀ y ∈ U, ⟪τ g x, τ g y⟫_ℂ = ⟪x, y⟫_ℂ",
+  "solution": {
+    "problem_id": "mo-240195",
+    "handle": "thijsmissiaen",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192801",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:19.63136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:17Z"
+}

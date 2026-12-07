@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-07T17:59:43Z` (Cycle #421). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-07T18:13:15Z` (Cycle #422). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (5676 enriched items)
+## Domain: `algebra_complexity_coding_info` (5686 enriched items)
 
+- **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
+  - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`
+  - Lean: `theorem main : ∀ (K : Type) [Field K] [CharZero K] (a : State K) (s t : K),     flow 0 a = a ∧ flow s (flow t a) = flow (s + t) a ∧     (a.a₃ ≠ 0 → invariant (flow t a) = invariant`
 - **`ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of ERH.extended_riemann_hypothesis.R2.H2.R2.H2
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1.json`
 - **`mo-420866`** (`pending` / `proof`, 2026-12-07) — Property of an integer sequence related to series reversion
@@ -55,12 +58,12 @@ Updated `2026-12-07T17:59:43Z` (Cycle #421). Each entry includes the Lean 4 theo
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H1.json`
 - **`OeisA117545.conjecture.R3.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
   - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H2.json`
-- **`mo-319024`** (`pending` / `disproof`, 2026-12-07) — Field K and integer n such that the etale fundamental group of (GL_n)_K is the profinite completion of GL_n(K)?
-  - Repos: `d4-ym-topological-admissibility`, `jsp-000853-set-mappings`, `nearly-optimal-integer-roots-certificates`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/mo-319024.json`
-  - Lean: `theorem main :     ∃ (K : Type u) (_ : Field K) (n : ℕ) (_ : 0 < n) (Ω : Type u)       (_ : Field Ω) (_ : IsAlgClosed Ω) (pt : Coordinate K n →+* Ω),       comparison K n Ω pt`
 
-## Domain: `analytic_number_theory_arithmetic` (3221 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3229 enriched items)
 
+- **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
+  - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`
+  - Lean: `theorem main : ∀ (K : Type) [Field K] [CharZero K] (a : State K) (s t : K),     flow 0 a = a ∧ flow s (flow t a) = flow (s + t) a ∧     (a.a₃ ≠ 0 → invariant (flow t a) = invariant`
 - **`arxiv-2611.16960`** (`known` / `proof`, 2026-12-07) — Non-existence of closed embedded magnetic geodesics
   - Repos: `bound-entanglement-quantum-ricci-curvature`, `condexp-curvature-jump-popa`, `curve-isoperimetric-csf-geometry`, `delegation-downward-closed-certificates` | Detail: `enriched/problems/arxiv-2611.16960.json`
   - Lean: `theorem main : ∃ g : MetricField, IsSphereMetric g ∧ ¬HasEmbeddedCurve g (1 / 2)`
@@ -105,10 +108,8 @@ Updated `2026-12-07T17:59:43Z` (Cycle #421). Each entry includes the Lean 4 theo
 - **`oeis-a377307`** (`pending` / `proof`, 2026-12-07) — A377307: Minimum number of consecutive pieces that must be added to the pattern given by the binary representation of n to produce a winnin
   - Repos: `erdos-36-minimum-overlap`, `jrs-antidistinguishability-all-n`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a377307.json`
   - Lean: `theorem main :     ∀ n : ℕ, ∃ k : ℕ, 0 < k ∧ Winning (startingPosition n k)`
-- **`OeisA117545.conjecture.R3.H1`** (`step` / `proof`, 2026-12-07) — Step H1 of Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
-  - Repos: `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/OeisA117545.conjecture.R3.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2131 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2132 enriched items)
 
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H1.R2.H1.R1.H2.R1.H2.json`
@@ -160,7 +161,7 @@ Updated `2026-12-07T17:59:43Z` (Cycle #421). Each entry includes the Lean 4 theo
   - Repos: `extremal-polynomial-approximation-geometry`, `dynamical-contraction-symplectic-geometry`, `spectral-graph-extremal-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/arxiv-2506.15427.json`
   - Lean: `theorem main : ∀ (n : ℕ) (f : AddMonoidAlgebra ℂ (Fin n → ℤ)) (a : ℂ),     period (f + algebraMap ℂ (AddMonoidAlgebra ℂ (Fin n → ℤ)) a) =       PowerSeries.mk (fun i => a ^ i / (i.`
 
-## Domain: `general` (1804 enriched items)
+## Domain: `general` (1807 enriched items)
 
 - **`mo-511095`** (`pending` / `disproof`, 2026-12-07) — A model theory conjecture
   - Repos: `finite-free-anticommutator-chasm`, `finite-free-otto-villani`, `jrs-antidistinguishability-all-n`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-511095.json`
@@ -211,8 +212,11 @@ Updated `2026-12-07T17:59:43Z` (Cycle #421). Each entry includes the Lean 4 theo
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `nonlocal-bochner-davies-d4-minimal-healing` | Detail: `enriched/problems/oeis-a034175.json`
   - Lean: `theorem main : Function.Bijective a`
 
-## Domain: `spectral_matrix_operator_pde` (3384 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3385 enriched items)
 
+- **`arxiv-2610.02604`** (`known` / `proof`, 2026-12-07) — Invariant Rings of Adjacent-Quadratic Triangular Derivations
+  - Repos: `vinogradov-two-source-extractors-certificates`, `paper135-geodesic-flow-loglip`, `affine-subspace-even-quadratic`, `border-vp-vnp-residue-certificates` | Detail: `enriched/problems/arxiv-2610.02604.json`
+  - Lean: `theorem main : ∀ (K : Type) [Field K] [CharZero K] (a : State K) (s t : K),     flow 0 a = a ∧ flow s (flow t a) = flow (s + t) a ∧     (a.a₃ ≠ 0 → invariant (flow t a) = invariant`
 - **`arxiv-2107.09776`** (`pending` / `disproof`, 2026-12-07) — Anti-Integrability for 3-Dimensional Quadratic Maps
   - Repos: `dynamical-contraction-symplectic-geometry`, `equiangular-lines-dim18-20-certificates`, `graph-operator-snf-duality-v2`, `real-equiangular-lines-18-20-certificates` | Detail: `enriched/problems/arxiv-2107.09776.json`
   - Lean: `theorem main :     ∀ P : Parameters, P.a ≠ 0 → P.a + P.b + P.c = 1 →     ∀ (n : ℕ) (e : ℝ) (p : Continuation P n e),       (∀ q : Continuation P n e, SaddleNode p q →         ∃ shi`
@@ -271,10 +275,8 @@ Updated `2026-12-07T17:59:43Z` (Cycle #421). Each entry includes the Lean 4 theo
 - **`mo-304388`** (`pending` / `proof`, 2026-12-07) — Higher degree of Hilbert's irreducibility theorem
   - Repos: `openai-strongly-polynomial-lp-certificates`, `quantum-k-polynomial-confinement`, `extensive-form-nfce-sharp-gap-and-hardness`, `extremal-polynomial-approximation-geometry` | Detail: `enriched/problems/mo-304388.json`
   - Lean: `theorem main : ∀ f : Polynomial (Polynomial ℚ), Irreducible f → 0 < f.natDegree →     ∀ n : ℕ, ∃ p : Polynomial ℚ, n < p.natDegree ∧       (Ideal.span {Polynomial.C p, f}).IsMaxima`
-- **`arxiv-2609.27836.R1.H2`** (`step` / `proof`, 2026-12-07) — Step H2 of Poincaré's Inequality on Sliding-Window Occupation Count Kernels and the Optimal Normalized Spectral-Gap Constant
-  - Repos: `covering-spectral-gap-dichotomy`, `beyond-gap-gibbs-certificates`, `clifford-odd-spectral-localiser`, `hypercube-birkhoff-gap-v3` | Detail: `enriched/problems/arxiv-2609.27836.R1.H2.json`
 
-## Domain: `yang_mills_lattice_qft` (483 enriched items)
+## Domain: `yang_mills_lattice_qft` (484 enriched items)
 
 - **`mo-420270`** (`pending` / `disproof`, 2026-12-07) — Homogeneous metrics on compact Lie groups
   - Repos: `quantum-entropic-metric-geometry`, `stabilizer-extent-exact-geometry`, `lie-lindblad-milnor-spin-parity`, `classical-lie-gauge-matching-chasm` | Detail: `enriched/problems/mo-420270.json`

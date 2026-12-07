@@ -1,0 +1,36 @@
+{
+  "id": "mo-496236",
+  "title": "Change of the set of rectifiable curves under a change of intrinsic metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496236",
+  "module": "OMAStatements.S_mo_496236",
+  "file": "statements/mo-496236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a manifold, not necessarily compact, let $d_0$ be a complete intrinsic metric on it. Let $L$ be a length structure defined on the set of rectifiable curves for $d_0$. Denote by $d$ the intrinsic metric of $L$. Assume that $d$ is complete and induces the same topology. Can it happen that there are $d$-rectifiable curves that are not $d_0$-rectifiable?\n\nMy attempt to think. Let $c: [0,1] \\rightarrow M$ be a $d$-rectifiable curve. Take a partition $0=t_0<t_1<\\ldots<t_n=1$ and take a $d_0$-rectifiable curve between $c(t_i)$ and $c(t_{i+1})$ that approximates the $d$-distance between $c(t_i)$ and $c(t_{i+1})$. Consider\nthe concatenation of them. By taking finer partitions, we obtain a sequence of $d_0$-rectifiable curves converging to $c$ $d$-uniformly. If they have uniformly bounded $d_0$-lengths, we can reparametrize them by the $d_0$-lengths and by the Arzela-Ascole theorem, up to subsequence, they will converge $d_0$-uniformly to a $d_0$-rectifiable curve. But in both cases they converge in the Hausdorff sense and the Hausdorff limit is topological, hence this curve is a reparametrization of $c$. So if this does not happen, the $d_0$-lengths of an approximating sequence …",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (M : Type) (t : TopologicalSpace M) (_ : T2Space M)\n      (_ : SecondCountableTopology M) (_ : ChartedSpace (EuclideanSpace ℝ (Fin n)) M)\n      (_ : IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) ⊤ M)\n      (m₀ m : MetricSpace M) (L : (ℝ → M) → ℝ → ℝ → ℝ≥0∞),\n      CompatComplete t m₀ ∧ Intrinsic t m₀ ∧ IsLengthStructure t m₀ L ∧\n      (∀ x y : M, ENNReal.ofReal (@dist M m.toPseudoMetricSpace.toDist x y)\n        = pathDist t m₀ L x y) ∧\n      CompatComplete t m ∧\n      ∃ c : ℝ → M, Rect t m c 0 1 ∧ ¬ Rect t m₀ c 0 1",
+  "solution": {
+    "problem_id": "mo-496236",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208552",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:20:46.067454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:30Z"
+}

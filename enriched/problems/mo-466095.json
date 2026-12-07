@@ -1,0 +1,37 @@
+{
+  "id": "mo-466095",
+  "title": "Generating functions in countable commutative monoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466095",
+  "module": "OMAStatements.S_mo_466095",
+  "file": "statements/mo-466095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: \\mathbb{N}_0 \\rightarrow \\mathbb{C}$ be a function. The power series of $f$ can be viewed as the function $\\mathscr{P}_f : q \\mapsto \\sum_{n \\in \\mathbb{N}_0}^{} f(n)q^n$ where $q \\in \\mathbb{C}$ such that the aforementioned (non-formal) series is convergent. Note that for all $q \\in \\mathbb{C}$, $n \\mapsto q^n$ is a monoid homomorphism from $(\\mathbb{N}_0, +)$ to $(\\mathbb{C}, \\cdot)$. Also, if the series $\\sum_{n \\in \\mathbb{N}_0}^{} f(n)q^n$ converges to zero on some non-empty open subset of $\\mathbb{C}$, then $f$ must be the zero function.\n\nOn the other hand, let $f: \\mathbb{N} \\rightarrow \\mathbb{C}$ be a function. The Dirichlet series of $f$ can be viewed as the function $\\mathscr{D}_f : s \\mapsto \\sum_{n \\in \\mathbb{N}}^{} f(n)n^{-s}$ where $s \\in \\mathbb{C}$ such that the aforementioned (non-formal) series is convergent. Note that for all $s \\in \\mathbb{C}$, $n \\mapsto n^{-s}$ is a monoid homomorphism from $(\\mathbb{N}, \\cdot)$ to $(\\mathbb{C}, \\cdot)$. Also, if the series $\\sum_{n \\in \\mathbb{N}}^{} f(n)n^{-s}$ converges to zero on some open subset of $\\mathbb{C}$, then $f$ must be the zero function.\n\nLet $(M, \\oplus)$ be a countably infinite commutative monoid …",
+  "lean": "theorem main : ∀ (M : Type) [CommMonoid M] [LinearOrder M] [Infinite M] (Φ : Set (M →* ℂ)),\n    IsGFS Φ → ∀ f : M → ℂ, @interior _ (ptTop Φ) (convSet Φ f) = ∅ →\n      convSet Φ f = ∅ ∨\n        ∃ φ₀ : ↥Φ, (∀ m : M, m ≠ 1 → (φ₀ : M →* ℂ) m = 0) ∧ convSet Φ f = {φ₀}",
+  "solution": {
+    "problem_id": "mo-466095",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208408",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:20.29297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:15Z"
+}

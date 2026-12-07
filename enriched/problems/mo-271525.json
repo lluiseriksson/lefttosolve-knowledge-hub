@@ -1,0 +1,37 @@
+{
+  "id": "mo-271525",
+  "title": "Computing distribution of non-identical coin flips",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271525",
+  "module": "OMAStatements.S_mo_271525",
+  "file": "statements/mo-271525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have $N$ coins, where coin $i$ has probability $p_i$ of coming up heads. I flip all $N$ coins and let $S_N$ be the number of heads. How can I compute the distribution of $S_N$ efficiently?\n\nTo be a bit more precise, we are considering the sum of $N$ independent, not-necessarily-identically distributed Bernoulli random variables; this distribution is called a Poisson binomial distribution. Let $X_i=(x_{i,0},x_{i,1}...,x_{i,i})$ be the distribution of the sum of the first $i$ coins, where $x_{i,j}$ is the probability that the sum is $j$. We are trying to compute $X_N$ efficiently.\n\nIt's pretty easy to compute this distribution in $O(N^2)$ time as follows. Note that $X_1=(p_1,1-p_1)$. Note also that $X_{i+1}$ can be computed by convolving $X_{i}$ with $(p_{i+1},1-p_{i+1})$, which takes $O(N)$ steps. So, $X_N$ can be computed recursively in $O(N^2)$ steps.\n\nHowever, we can do better. Suppose $N=2^n$ is a power of two. (If we not, we can pad and reduce to this case.) We begin with $N$ distributions over $\\{0,1\\}$, one for each $X_i$. We convolve these distributions in pairs to get $N/2=2^{n-1}$ distributions over $\\{0,1,2\\}$. After repeating this process for $n$ steps, we …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : ℕ → ℝ) (_ : ∀ i, 0 ≤ p i ∧ p i ≤ 1) (A : ℕ),\n (∀ k, (tree p 0 n).coeff k = ∑ t ∈ (Finset.range (2^n)).powerset, if k = t.card then (∏ i ∈ t, p i) * ∏ i ∈ Finset.range (2^n) \\ t, (1-p i) else 0) ∧ work A n ≤ A * 2^n * (n+1)^2",
+  "solution": {
+    "problem_id": "mo-271525",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/29043#proofs/mo-271525.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:33:56.189412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:13Z"
+}

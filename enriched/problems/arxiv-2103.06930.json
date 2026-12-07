@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.06930",
+  "title": "Virtual algebraic fibrations of surface-by-surface groups and orbits of the mapping class group",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.06930",
+  "module": "OMAStatements.S_arxiv_2103_06930",
+  "file": "statements/arxiv-2103.06930.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.06930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While the question about the existence of such groups remains open, we will show that there exist free-by-free and free-by-surface groups which do not algebraically fiber (hence fail to be virtually RFRS).\n\nWe show that a conjecture of Putman--Wieland, which posits the nonexistence of finite orbits for higher Prym representations of the mapping class group, is equivalent to the existence of surface-by-surface and surface-by-free groups which do not virtually algebraically fiber. While the question about the existence of such groups remains open, we will show that there exist free-by-free and free-by-surface groups which do not algebraically fiber (hence fail to be virtually RFRS).",
+  "lean": "theorem main : ∀ {G : Type*} [Group G] (K U : Subgroup G) [K.Normal] [U.FiniteIndex],\n    Submodule.span ℚ (classOf '' (↑(K ⊓ U) : Set G)) =\n      Submodule.span ℚ (classOf '' (↑K : Set G))",
+  "solution": {
+    "problem_id": "arxiv-2103.06930",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212479",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T22:45:48.139086+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:08Z"
+}

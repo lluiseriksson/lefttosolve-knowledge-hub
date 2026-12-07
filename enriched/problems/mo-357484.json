@@ -1,0 +1,36 @@
+{
+  "id": "mo-357484",
+  "title": "Asymptotically tight concentration of norms of subgaussian random vectors with independent coordinates, as the dimension $n \\to \\infty?$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/357484",
+  "module": "OMAStatements.S_mo_357484",
+  "file": "statements/mo-357484.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357484.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=(X_1 \\dots X_n)\\in \\mathbb{R}^n,$ be a subgaussian random vector so that $X_i$'s are independent, $\\mathbb{E}X_i = 0, \\mathbb{E}X_i^2=1.$ Before we pose our question, let's state the following:\n\nDefinition notation and background: A random variable $V \\in \\mathbb{R}$ is called subgaussian, if $P[|V|\\ge t]\\le 2 e^{-c(V)t^2}, c(V)>0$ depends on $V$ only. One can show that: $\\mathbb{E}\\left[exp({\\frac{V^2}{t^2}})\\right ]\\le 2$ for some $t>0,$ which makes us define the Orlicz norm: $||V||_{\\psi_2}:= inf_{t > 0}\\mathbb{E}\\left[exp({\\frac{V^2}{t^2}})\\right ]\\le 2.$ Note that: then we have: $P[|V|\\ge t]\\le 2 e^{-ct^2/||V||_{\\psi_2}^2}, c>0$ is an absolute constant.\nA random vector $X\\in \\mathbb{R}^n$ is called subgaussian if $<X,x>_{\\mathbb{R}^n}$ is subgaussian random variable for every constant $x \\in \\mathbb{R}^n.$\n\nWith the above, let's state the question, $c, C$ below are absolute:\n\nWe know the following about the concentration of $ ||X||_2,(\\mathbb{E}X_i=0, \\mathbb{E}X_i^2=1$)\n\n$$P[ |\\hspace{1mm}{||X||_2 - \\sqrt{n}} \\hspace{1mm}| \\ge t] \\le 2e^{-ct^2/K^4}, K=max_{1 \\le i \\le n}||X_i||_{\\psi_2}.$$\n\nOr equivalently:\n\n$$||\\hspace{1mm}{||X||_2 - \\sqrt{n}} …",
+  "lean": "theorem main : Claim1a ∨ Claim1b ∨ Claim2a ∨ Claim2b",
+  "solution": {
+    "problem_id": "mo-357484",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208553",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:20:46.99548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:25Z"
+}

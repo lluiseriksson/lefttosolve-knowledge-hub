@@ -1,0 +1,36 @@
+{
+  "id": "mo-111827",
+  "title": "Singular Value Decomposition of Noisy Matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/111827",
+  "module": "OMAStatements.S_mo_111827",
+  "file": "statements/mo-111827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am an engineer who makes measurements of a variable over a grid\nof, say, $m\\times n$. Since these are actual measurements, the true\nvalues are always corrupted by noise, and what I measure is a noisy\nversion of the true set of values. Let $\\mathbf{U}$ be the true (unknown)\nmatrix of values and $\\widetilde{\\mathbf{U}}=\\mathbf{U}+\\mathbf{E}$\nbe the (measured) noisy version, where $\\mathbf{E}$ is a matrix of\nerror values. It is commonly assumed that elements of $\\mathbf{E}$\nare obtained from a zero-mean Gaussian distribution with some variance\n$\\sigma^{2}$. \n\nLet $\\lambda_{i}$ be the singular values of $\\mathbf{U}$ arranged\nin descending order and $\\mathbf{l}_{i}$ and $\\mathbf{r}_{i}$ the\ncorresponding left and right eigenvectors respectively, i.e. $\\mathbf{U}_{(m\\times n)}=\\mathbf{L}_{(m\\times m)}\\mathbf{S}_{(m\\times n)}\\mathbf{R}_{(n\\times n)}^{T}$,\nwhere $\\mathbf{l}_{i}$ and $\\mathbf{r}_{i}$ are the columns respectively\nof $\\mathbf{L}$ and $\\mathbf{R}$. Let $\\widetilde{\\lambda_{i}}$,\n$\\widetilde{\\mathbf{l}_{i}}$ and $\\widetilde{\\mathbf{r}_{i}}$ be\nthe correpsonding quantities for $\\widetilde{\\mathbf{U}}$. \n\nI would like to estimate the singular values and eigenvectors of …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      {m n : ℕ} (U : Matrix (Fin m) (Fin n) ℝ) (v : NNReal)\n      (E : Ω → Matrix (Fin m) (Fin n) ℝ),\n      (∀ i j, Measurable fun ω => E ω i j) →\n      (∀ i j, P.map (fun ω => E ω i j) = gaussianReal 0 v) →\n      iIndepFun (fun (p : Fin m × Fin n) (ω : Ω) => E ω p.1 p.2) P →\n      ∀ i : ℕ,\n      ∫ ω, |sv (U + E ω) i - sv U i| ∂P ≤ Real.sqrt v * (Real.sqrt m + Real.sqrt n)",
+  "solution": {
+    "problem_id": "mo-111827",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212535",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T22:45:48.206215+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:06Z"
+}

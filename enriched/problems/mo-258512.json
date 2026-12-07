@@ -1,0 +1,37 @@
+{
+  "id": "mo-258512",
+  "title": "Generalisation of the quantum exterior algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258512",
+  "module": "OMAStatements.S_mo_258512",
+  "file": "statements/mo-258512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One might generalise the classical exterior algebra as follows to the quantum exterior algebra:\n$K<x_1,...x_n>/(x_i^2,x_i x_j + q_{i,j}x_j x_i)$ with nonzero field elements $q_{i,j}$ for $i<j$.\nNow this algebra still has charateristic properties of the exterior algebra:\nIt is a local (quiver) algebra and it is selfinjective, meaning in this case it has a simple socle spanned by $x_1 ... x_n$.\nSuch algebras also generalise some algebras appearing as counterexample of some conjectures, such as the Liu-Schulz algebra.\nThus it might be a good idea to find an ultimative generalisation of such algebras.\nThis generalisation should still have some of the old properties like:\n\n-being a local quiver algebra and finite dimensional (this means the ideal $I$ should satisfy $J^r \\subseteq I \\subseteq J^2$ for some $r$ when $J=<x_1,...x_n>$) (1)\n\n-being selfinjective (meaning it has a simple socle). (2)\n\nNow algebras like $K<x_1,x_2>/(x_1x_2-x_2x_1 , x_1^2, x_2^3)$ still have those properties. So a general try would be as follows:\nA=$K <x_1,...x_n> / (x_i^{n_i},x_i x_j + q_{i,j}x_j x_i $ for $(i,j) \\in S_2, x_i x_j x_k + q_{i,j,k} x_{o(i)} x_{o(j)} x_{o(k)}$ for $(i,j,k,o) \\in S_3, ...)$\nHere …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (n : ℕ) (m : Exp n)\n      (s : Fin n → Fin n → Kˣ) (R : List (Bin K n)) (pairs : Finset (Finset (Fin n))),\n      (∀ i, 1 ≤ m i) → (∀ r∈R, 3≤r.src.length) →\n      (nilpotentWords m s R pairs ∧ Module.finrank K (sparseSocle m s R pairs)=1 ↔\n        covered pairs ∧ ∀r∈R, fits s r)",
+  "solution": {
+    "problem_id": "mo-258512",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212473",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:45:48.255045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:04Z"
+}

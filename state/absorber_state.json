@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 421,
-  "last_cycle_utc": "2026-12-07T17:59:43Z",
-  "last_total_solved": 49337,
+  "cycles_run": 422,
+  "last_cycle_utc": "2026-12-07T18:13:15Z",
+  "last_total_solved": 49341,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16431,
+    "pending": 16427,
     "misstated": 1927,
-    "known": 8414,
+    "known": 8418,
     "warmup": 82,
-    "step": 19390
+    "step": 19394
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -35642,6 +35642,7 @@
     "oeis-a065255",
     "oeis-a065306",
     "oeis-a065382.R1.H1",
+    "oeis-a065382.R1.H2.R1.H1",
     "oeis-a065421",
     "oeis-a065450",
     "oeis-a065486",
@@ -39112,6 +39113,7 @@
     "oeis-a188486",
     "oeis-a188516",
     "oeis-a188542.R1.H1",
+    "oeis-a188542.R1.H2.R1.H1",
     "oeis-a188550",
     "oeis-a188553",
     "oeis-a188555",
@@ -45987,6 +45989,7 @@
     "oeis-a325116.R1.H1",
     "oeis-a325116.R1.H2",
     "oeis-a325142.R1.H1",
+    "oeis-a325142.R1.H2.R1.H1",
     "oeis-a325260",
     "oeis-a325269",
     "oeis-a325286",
@@ -48749,6 +48752,7 @@
     "oeis-a397519.R1.H2",
     "oeis-a397520",
     "oeis-a397526.R1.H1",
+    "oeis-a397526.R1.H2.R1.H1",
     "oeis-a397551",
     "oeis-a397578",
     "oeis-a397588",
@@ -49567,21 +49571,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H1"
   ],
   "cycle_history": [
-    {
-      "cycle": 322,
-      "utc": "2026-12-06T14:21:58Z",
-      "total_solved": 43730,
-      "new_absorbed": 114,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 13444,
-        "misstated": 1926,
-        "known": 8171,
-        "warmup": 82,
-        "step": 17014
-      }
-    },
     {
       "cycle": 323,
       "utc": "2026-12-06T14:33:13Z",
@@ -51065,6 +51054,21 @@
         "known": 8414,
         "warmup": 82,
         "step": 19390
+      }
+    },
+    {
+      "cycle": 422,
+      "utc": "2026-12-07T18:13:15Z",
+      "total_solved": 49341,
+      "new_absorbed": 4,
+      "enriched_now": 19,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16427,
+        "misstated": 1927,
+        "known": 8418,
+        "warmup": 82,
+        "step": 19394
       }
     }
   ]

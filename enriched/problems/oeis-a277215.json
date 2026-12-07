@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a277215",
+  "title": "A277215: a(n) is the smallest even number not congruent to 1 modulo 3 that starts a (2n+1)-element alternating sequence of x/2 and (3x+1) i",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A277215",
+  "module": "OMAStatements.S_oeis_a277215",
+  "file": "statements/oeis-a277215.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a277215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For every n there is an odd number q such that the alternating sequence ends in v(2n), the maximum of the Collatz trajectory of a(n)=v0.",
+  "lean": "theorem main : ∀ n : ℕ, ∃ q : ℕ, Admissible n q",
+  "solution": {
+    "problem_id": "oeis-a277215",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157977",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:18.611007+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:19Z"
+}

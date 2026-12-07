@@ -1,0 +1,37 @@
+{
+  "id": "mo-303066",
+  "title": "Branching of anti-symmetric part of product of irreducible representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303066",
+  "module": "OMAStatements.S_mo_303066",
+  "file": "statements/mo-303066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a corrected version of a previous question (https://mathoverflow.net/questions/303060/branching-of-products?noredirect, suggested for deletion), which contained a wrong conjecture.\n\n Let $V_\\sigma, V_\\rho$ be irreducible representations of the finite group $G$ and $ V_{\\sigma^{'}}, V_{\\rho_1^{'}}, V_{\\rho_2^{'}}$ be irreducible representations of $G'\\le G$ and $[]^-$ denote the antisymmetric part of a tensor, such that \n $$(V_\\sigma)_{|G'} = V_{\\sigma^{'}},$$\n $$ (V_\\rho)_{|G'} = V_{\\rho_1^{'}} \\oplus V_{\\rho_2^{'}}, $$\n and\n $$ V_\\sigma\\subseteq [V_\\rho \\otimes\\ V_\\rho]^-.$$\n Does then this containment\n $$ V_{\\sigma^{'}}\\subseteq V_{\\rho_1^{'}} \\otimes V_{\\rho_2^{'}}$$\n hold as well?\n\nA simple example would be from group $D_3$ where we have $E\\otimes E=A_1+[A_2]^-+E$. In $C_2$ $E$ branches to $A+B$ while $A_2$ becomes $B$. And in deed we have $ A\\otimes B = B$ \n\nThe question arises from a chemical problem, but since this field is completely new to me, I might be entirely wrong. My background is linear algebra some abstract algebra including group theory and a bit of \"chemistry style\" representation theory.\nFrom physical intuition at least it seems obvious, but I am not …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G] (G' : Subgroup G)\n      (Vσ Vρ Vσ' Vρ1' Vρ2' : Type)\n      [AddCommGroup Vσ] [Module ℂ Vσ] [FiniteDimensional ℂ Vσ]\n      [AddCommGroup Vρ] [Module ℂ Vρ] [FiniteDimensional ℂ Vρ]\n      [AddCommGroup Vσ'] [Module ℂ Vσ'] [FiniteDimensional ℂ Vσ']\n      [AddCommGroup Vρ1'] [Module ℂ Vρ1'] [FiniteDimensional ℂ Vρ1']\n      [AddCommGroup Vρ2'] [Module ℂ Vρ2'] [FiniteDimensional ℂ Vρ2']\n      (σ : Representation ℂ G Vσ) (ρ : Representation ℂ G Vρ)\n      (σ' : Representation ℂ G' Vσ') (ρ1' : Representation ℂ G' Vρ1')\n      (ρ2' : Representation ℂ G' Vρ2'),\n      Representation.IsIrreducible σ →\n      Representation.IsIrreducible ρ →\n      Representation.IsIrreducible σ' →\n      Representation.IsIrreducible ρ1' →\n      Representation.IsIrreducible ρ2' →\n      Nonempty (Representation.Equiv (σ.comp G'.subtype) σ') →\n      Nonempty (Representation.Equiv (ρ.comp G'.subtype) (ρ1'.prod ρ2')) →\n      (∃ f : σ.IntertwiningMap (antisymmSubrep ρ).toRepresentation, Function.Injective f) →\n      (∃ f : σ'.IntertwiningMap (ρ1'.tprod ρ2'), Function.Injective f)",
+  "solution": {
+    "problem_id": "mo-303066",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208436",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:24:27.311937+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T18:10:23Z"
+}
