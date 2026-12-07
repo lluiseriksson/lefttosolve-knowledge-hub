@@ -1,0 +1,36 @@
+{
+  "id": "mo-265816",
+  "title": "Symmetric pairs of holomorphic type",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265816",
+  "module": "OMAStatements.S_mo_265816",
+  "file": "statements/mo-265816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a real simple Lie group of Hermitian type; that is, $G/K$ carries a structure of a Hermitian symmetric space where $K$ is a maximal compact subgroup of $G$. Equivalently, the center $Z(\\mathfrak{k}_0)$ of Lie algebra $\\mathfrak{k}_0$ of $K$ has dimension 1. Take $\\theta$ to be the Cartan involution of $G$, which defines the maximal compact subgroup $K$.\n\nLet $\\tau$ be an involutive automorphism of $G$, which commutes with $\\theta$. Use the same letter $\\tau$ to denote its differential, and then $\\tau$ stabilizes $\\mathfrak{k}_0$ and also the center $Z(\\mathfrak{k}_0)=\\mathbb{R}Z$. Because $\\tau^2=1$, there are two possibilities: $\\tau Z=Z$ or $\\tau Z=-Z$. Recall that the symmetric pair $(G,G^\\tau)$ or its Lie algebra $(\\mathfrak{g}_0,\\mathfrak{g}_0^\\tau)$ is said to be of holomorphic type (respectively, anti-holomorphic type) if $\\tau Z=Z$ (respectively, $\\tau Z=-Z$).\n\nQUESTION Does the definition of holomorphic type depend on the choice of maximal compact subgroup $K$ or Cartan involution $\\theta$?\n\nConcretely, if there is another Cartan involution $\\theta'$ of $G$, which commutes with $\\tau$, then $\\theta'=g^{-1}\\theta g$ for some $g\\in G$ and …",
+  "lean": "theorem main :\n    ∀ (θ θ' τ : Aut L) (z z' : L),\n      Cartan θ → Cartan θ' → Function.Involutive τ →\n      (∀ x, τ (θ x) = θ (τ x)) → (∀ x, τ (θ' x) = θ' (τ x)) →\n      CenterGenerator θ z → CenterGenerator θ' z' →\n      (∀ r : ℝ, τ z = r • z ↔ τ z' = r • z') ∧\n      (∀ C D : Aut L, (∀ x, θ' (C x) = C (θ x)) →\n        (∀ x, τ (C x) = D (τ x)) →\n        C.symm (D z) = z ∧ τ (C z) = C (τ z))",
+  "solution": {
+    "problem_id": "mo-265816",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213007",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:36.017159+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:15:51Z"
+}

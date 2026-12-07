@@ -1,0 +1,37 @@
+{
+  "id": "mo-500004",
+  "title": "Are these two definitions of an NTA (nontangentially accessible) domain equivalent? If so, is the constant unchanged?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500004",
+  "module": "OMAStatements.S_mo_500004",
+  "file": "statements/mo-500004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Jerison and Kenig give the following two conditions (alongside an exterior corkscrew condition, which is not relevant to this discussion) in the definition of an $(M,r_0)$ nontangentially accessible domain $\\Omega$:\n\n• Inner corkscrew condition (IC): if $q\\in\\partial\\Omega$, and $r<r_0$, then there is a point $a\\in\\Omega$ such that $d(a,\\partial\\Omega)>r/M$ and $d(a,q)<r$\n\n• Harnack chain condition (HC): if $a_1,a_2\\in\\Omega$ satisfy $d(a_i,\\partial\\Omega)>\\varepsilon$ and $d(a_1,a_2)<C\\varepsilon$ then there is a chain of balls $B_1,\\ldots,B_n\\subset\\Omega$, $a_1\\in B_1$, $a_2\\in B_n$, such that $B_i$ intersects $B_{i+1}$, and $n$ depends only on $C$ and $\\Omega$ (i.e. not on $\\varepsilon$ or $a_i$). Moreover, the balls each satisfy the nontangentiality condition $r_j/M<d(B_j,\\partial\\Omega)<r_jM$ (where $r_j$ is the radius of $B_j$).\n\nThey also define the following condition:\n\n• Condition $(*)$: if $a_1,a_1\\in\\Omega$ satisfy $d(a_i,\\partial\\Omega)>\\varepsilon$ and $d(a_1,a_2)<2^k\\varepsilon$, then there is a chain of $M$-nontangential balls as in (HC) from $a_1$ to $a_2$ of length $Mk$. Moreover, each ball in this chain has radius $r(B_j)>\\min_i(d(a_i,B_j))/M$.\n\nJerison and …",
+  "lean": "theorem main :\n    (∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (U : Set E) (M r₀ D : ℝ) (N : ℕ),\n      IsOpen U → 1 < M → 0 < r₀ → 2 ≤ D → Uᶜ.Nonempty →\n      (∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D * (r₀ / 2)) →\n      Corkscrew U M r₀ → HarnackAt U M ((D + 10) * M) N →\n      Star U (max (3 * (N : ℝ)) (((M + 4)^2)^(N + 2)))) ∧\n    (∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (U : Set E) (M r₀ : ℝ) (p : E),\n      IsOpen U → Uᶜ.Nonempty → p ∈ U → 1 < M → 0 < r₀ →\n      Star U M →\n      Corkscrew U (max (16 * M * (M + 2)) (r₀ / depth U p)) r₀ ∧\n      ((∃ x ∈ U, ∃ y ∈ U, r₀ / 2 < dist x y) →\n        Corkscrew U (16 * M * (M + 2)) r₀) ∧\n      (∀ C : ℝ, ∃ N, HarnackAt U M C N)) ∧\n    (∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (U : Set E),\n      IsOpen U → Uᶜ.Nonempty →\n      (∀ t : ℝ, ∃ x ∈ U, ∃ y ∈ U, t < dist x y) →\n      ((∃ M : ℝ, 1 < M ∧ (∀ R > 0, Corkscrew U M R) ∧\n        (∀ C : ℝ, ∃ N, HarnackAt U M C N)) ↔\n        ∃ K : ℝ, 1 < K ∧ Star U K)) ∧\n    (IsOpen (strip 1) ∧ IsConnected (strip 1) ∧\n      (∃ K : ℝ, 1 < K ∧ Star (strip 1) K) ∧\n      ∀ K r₀ : ℝ, 0 < K → K < r₀ → ¬ Corkscrew (strip 1) K r₀) ∧\n    (∀ K : ℝ, 1 ≤ K → ∃ L : ℝ, 1 ≤ L ∧\n      IsOpen (strip L) ∧ IsConnected (strip L) ∧ Corkscrew (strip L) 4 1 ∧\n      (∀ C : ℝ, HarnackAt (strip L) 4 C (chainBudget C)) ∧ ¬ Star (strip L) K) ∧\n    (IsOpen (strip 0) ∧ IsConnected (strip 0) ∧ Corkscrew (strip 0) 4 1 ∧\n      (∀ C : ℝ, HarnackAt (strip 0) 4 C (chainBudget C)) ∧\n      ∀ K : ℝ, 1 ≤ K → ¬ Star (strip 0) K)",
+  "solution": {
+    "problem_id": "mo-500004",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212949",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:36.379383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:15:45Z"
+}

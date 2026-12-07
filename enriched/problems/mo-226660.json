@@ -1,0 +1,37 @@
+{
+  "id": "mo-226660",
+  "title": "Is $k(\\!(x,y)\\!)$ a topological field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/226660",
+  "module": "OMAStatements.S_mo_226660",
+  "file": "statements/mo-226660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More generally, let $(R,m)$ be a Noetherian local domain with fraction field $K$. The $m$-adic topology turns $R$ into a topological ring. When $R$ is a discrete valuation ring, this topology extends to a field topology on $K$, in such a way that $R$ is open in $K$. I wonder how much of this can be done for more general $R$. The first natural question is: \n\n Is there a field topology on $K$ inducing the $m$-adic topology on $R$?\n\nOn the negative side, if $\\dim(R)≥2$, there is not even a ring topology on $K$ such that $R$ is an open subring. Indeed, for any nonzero $f\\in R$, multiplication by $f$ in $K$ must be a homeomorphism, so $fR$ would have to be open in $R$, which it is not unless $f\\in R^\\times$. \n\nOn the other hand, there is a ring topology on $K$ making $R$ closed: view $K$ as the union of all principal fractional ideals $f^{-1}R$ ($f\\in R\\smallsetminus\\{0\\}$), each endowed with its $m$-adic topology (as a free $R$-module). The transition maps are closed embeddings, and it is easy to see that the colimit topology on $K$ works. If we choose this topology on $K$, the question becomes: \n\n Is this a field topology? In other words, is the inversion map on $K^\\times$ …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R],\n    ∃ t : TopologicalSpace (FractionRing R),\n      @IsTopologicalDivisionRing (FractionRing R) _ t ∧\n        TopologicalSpace.induced (algebraMap R (FractionRing R)) t =\n          (IsLocalRing.maximalIdeal R).adicTopology",
+  "solution": {
+    "problem_id": "mo-226660",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25967#proofs/mo-226660.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T00:20:31.709097+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:16:01Z"
+}

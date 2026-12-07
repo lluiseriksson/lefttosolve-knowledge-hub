@@ -1,0 +1,36 @@
+{
+  "id": "mo-455401",
+  "title": "Representation rings of disconnected reductive groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/455401",
+  "module": "OMAStatements.S_mo_455401",
+  "file": "statements/mo-455401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a disconnected complex reductive group, or equivalently a disconnected compact real Lie group, the kind treated by Segal in his (first ever, possibly) paper \"The representation-ring of a compact Lie group\" (Pub. IHES, 1968), where a decomposition of $\\operatorname{Spec}R(G)$ into connected components is obtained. Here I mean complexified representation ring. If\n$\\pi_0(G)=\\mathbb{Z}/2\\mathbb{Z}$, one of the connected components is always of the form $\\operatorname{Spec}(R(S)^{W})$, where $S$ is a maximal torus of $G^0$, $W_S=N_G(S)/S$ is the Weyl group. (Note the normalizer is taken in the entire group.)\n\nFrequently, it turns out that $R(S)^{W}$ is the representation ring of some other, connected, group. For example, if $G=\\operatorname{O}_{2n}$ and $S$ is a maximal torus of $\\operatorname{SO}(2n)$, then $R(S)^{W}$ is a type $B_n/C_n$ representation ring; conjugation by $C_\\epsilon$, where $\\epsilon$ is the permutation matrix for $(1, 2n)$, affords an element of the Weyl group changing a single sign. For example, when $n=1$, we get $R(S)^W=R(S)^{C_\\epsilon}=\\mathbb{C}[z+z^{-1}]$.\n\nWhat is a reference, or at least a name, for this phenomenon in general? This is not …",
+  "lean": "theorem main :\n    {f : ℂ[T;T⁻¹] | invert f = f} =\n      (Algebra.adjoin ℂ {(T 1 + T (-1) : ℂ[T;T⁻¹])} : Set ℂ[T;T⁻¹])",
+  "solution": {
+    "problem_id": "mo-455401",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:03:20.951134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:16:15Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.22694",
+  "title": "Cartier integration of infinitesimal 2-braidings via 2-holonomy of the CMKZ 2-connection, II: The pentagonator",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.22694",
+  "module": "OMAStatements.S_arxiv_2603_22694",
+  "file": "statements/arxiv-2603.22694.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.22694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We recontextualise Cirio and Martins' work to motivate our fundamental conjecture that the Drinfeld-Kohno (Lie) 2-algebra has trivial cohomology.\n\nThis is a continuation of the previous paper (arXiv:2508.01944) in this series. We recontextualise Cirio and Martins' work to motivate our fundamental conjecture that the Drinfeld-Kohno (Lie) 2-algebra has trivial cohomology. It is then shown that this conjecture implies the following: given a coherent totally symmetric infinitesimal 2-braiding $t$, every modification endomorphic on the zero transformation vanishes if it is made up of the four-term relationators and whiskerings by $t$. The power of such an implication is that, in our context, one need only construct the data of a braided monoidal 2-category and it will automatically satisfy the axioms. We thus conclude by constructing the pentagonator via Cirio and Martins' Knizhnik-Zamolodchikov 2-connection over the configuration space of 4 distinguishable particles on the complex line, $Y_4$. In particular, we make use of Bordemann, Rivezzi and Weigel's pentagon in $Y_4$.",
+  "lean": "theorem main : ∀ n : ℕ, ∀ x ∈ M1 n, bdry n x ∈ J n → x ∈ N n",
+  "solution": {
+    "problem_id": "arxiv-2603.22694",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26349#proofs/arxiv-2603.22694.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-07T00:21:26.741885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:15:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-176409",
+  "title": "Are there any useful Grothendieck topologies for which the H1 of $GL_n$ is not the set of rank $n$ vector bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/176409",
+  "module": "OMAStatements.S_mo_176409",
+  "file": "statements/mo-176409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let n be a positive integer and X a scheme. Then for all the Grothendieck topologies I know (Zariski, etale, fppf) the set $H^1(X,GL_n)$ is the set of (isomorphism classes of) rank $n$ vector bundles.\n\nIs there a Grothendieck topology (something not too trivial...) so that the corresponding H^1 is different? (Of course, you will need GL_n to still be a sheaf.)\n\nI'm thinking about Nisnevich/Voevodksy type topologies for example.",
+  "lean": "theorem main :\n    ∃ (Y : Scheme.{0}) (J : GrothendieckTopology Y.Opens)\n      (hJ : J ≤ Opens.grothendieckTopology Y) (W V : Y.Opens),\n      W < ⊤ ∧ V < ⊤ ∧ W ⊔ V = ⊤ ∧\n      chartSieve (![W, V] : Fin 2 → Y.Opens) ∈ J ⊤ ∧\n      (∀ U, ¬ W ≤ U → J U = Opens.grothendieckTopology Y U) ∧\n      ∀ n : ℕ, 0 < n →\n        Presheaf.IsSheaf J (gl Y n) ∧\n        (∀ a : CoveringCocycle Y J n, IsFrameTorsor J a.val) ∧\n        (∀ b : VectorBundle Y n, IsFrameTorsor (Opens.grothendieckTopology Y) b.val) ∧\n        Function.Bijective (@comparison Y (Opens.grothendieckTopology Y) n le_rfl) ∧\n        Nontrivial (H1 Y J n) ∧\n        Function.Injective (@comparison Y J n hJ) ∧\n        ¬ Function.Surjective (@comparison Y J n hJ)",
+  "solution": {
+    "problem_id": "mo-176409",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212940",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:36.193231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:15:47Z"
+}

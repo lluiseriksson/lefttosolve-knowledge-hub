@@ -1,0 +1,36 @@
+{
+  "id": "mo-89054",
+  "title": "When is the set of numbers represented by certain quaternary quadratic forms completely multiplicative?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/89054",
+  "module": "OMAStatements.S_mo_89054",
+  "file": "statements/mo-89054.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Expired by this question\nA quadratic form represents all primes except for the primes 2 and 11. \nI would like to know some simple sufficient conditions for when the set of numbers integrally represented by a positive four-variable quadratic form is completely multiplicative, with\n$$ h(x,y,z,w) = f(x,y) + B g(z,w), $$\nwhile $f,g$ are positive primitive binary quadratic forms of the same discriminant, and integer $B \\geq 1.$\nThe only example I am completely sure about is\n$$ h(x,y,z,w) = x^2 + A y^2 + B z^2 + A B w^2. $$\nThe reason this one is easy is that we can construct quaternions \n$$ x + y i \\sqrt A + z j \\sqrt B + w k \\sqrt {A B}, $$\nso the quadratic form is the norm and multiplication is built in. In particular, taking $B=1,$ we have the principal form repeated.\n\nNoam Elkies pointed out that the condition of complete multiplicativity does not hold for repeated binary $3 x^2 + 7 y^2,$ as\n$$ h(x,y,z,w) = 3 x^2 + 7 y^2 + 3 z^2 + 7 w^2$$ represents $3$ and $7$ but not $21.$ \n\nI had this feeling that the fact the $3 x^2 + 2 x y + 4 y^2$ was in a discriminant of one genus and class number three would suffice for the form in question 88905. By itself, the binary form represents a …",
+  "lean": "theorem main :\n    (∀ A B m n : ℤ, RepQ A B m → RepQ A B n → RepQ A B (m * n)) ∧\n    (Rep37 3 ∧ Rep37 7 ∧ ¬ Rep37 21) ∧\n    (Rep313 3 ∧ Rep313 7 ∧ ¬ Rep313 21)",
+  "solution": {
+    "problem_id": "mo-89054",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207940",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:03:23.189829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:16:12Z"
+}

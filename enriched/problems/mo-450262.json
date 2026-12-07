@@ -1,0 +1,37 @@
+{
+  "id": "mo-450262",
+  "title": "Is the range of a probability-valued random variable with the variation topology (almost) separable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/450262",
+  "module": "OMAStatements.S_mo_450262",
+  "file": "statements/mo-450262.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450262.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be uncountable Polish spaces, $\\Delta(Y)$ be the space of Borel probability measures on $Y$ endowed with the Borel $\\sigma$-algebra induced by the variation distance, and let $g:X\\to \\Delta(Y)$ be Borel measurable. Is $g(X)$ separable? I'm also interested in the weaker question of whether we can find for every Borel probability measure on $X$ a null set $N$ such that $g(X\\setminus N)$ is separable.\n\nSeparable subspaces of $\\Delta(Y)$ have a nice structure; they correspond exactly to subspaces of $L_1(\\mu)$ for some Borel probability measure $\\mu$ on $Y$. But the topology on all of $\\Delta(Y)$ is extremely fine. For example, every set of Dirac measures is closed. My vague intuition is that it is so fine that functions with a nonseparable range cannot be Borel measurable.",
+  "lean": "theorem main :\n    ∀ (X : Type u) (Y : Type v)\n      [TopologicalSpace X] [PolishSpace X] [TopologicalSpace Y] [PolishSpace Y]\n      (_ : Uncountable X) (_ : Uncountable Y),\n      letI : MeasurableSpace Y := borel Y\n      ∀ (g : X → ProbabilityMeasure Y),\n        (@Measurable X (ProbabilityMeasure Y) (borel X)\n            (@borel (ProbabilityMeasure Y) (variationTopology Y)) g →\n          @TopologicalSpace.SeparableSpace (Set.range g)\n            (TopologicalSpace.induced Subtype.val (variationTopology Y)))",
+  "solution": {
+    "problem_id": "mo-450262",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212946",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:35.192795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:15:52Z"
+}

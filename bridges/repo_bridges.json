@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-07T17:04:58Z",
-  "cycle": 417,
-  "count": 11059,
+  "updated_utc": "2026-12-07T17:16:32Z",
+  "cycle": 418,
+  "count": 11074,
   "items": [
     {
       "problem_id": "arxiv-2611.16960",
@@ -59403,6 +59403,139 @@
       "priority_score": 88
     },
     {
+      "problem_id": "mo-500004",
+      "title": "Are these two definitions of an NTA (nontangentially accessible) domain equivalent? If so, is the constant unchanged?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:24:36.379383+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212949",
+      "fields": [
+        "Convex & Discrete Geometry",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_500004",
+      "proofFile": "proofs/mo-500004.lean",
+      "lean_preview": "theorem main :\n    (∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (U : Set E) (M r₀ D : ℝ) (N : ℕ),\n      IsOpen U → 1 < M → 0 < r₀ → 2 ≤ D → Uᶜ.Nonempty →\n      (∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D * (r₀ / 2)) →\n      Corkscrew U M r₀ → HarnackAt U M ((D + 10) * M) N →\n      Star U (max (",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "quantum-cloning-estimation-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-176409",
+      "title": "Are there any useful Grothendieck topologies for which the H1 of $GL_n$ is not the set of rank $n$ vector bundles",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:24:36.193231+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212940",
+      "fields": [
+        "Algebraic Geometry",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_176409",
+      "proofFile": "proofs/mo-176409.lean",
+      "lean_preview": "theorem main :\n    ∃ (Y : Scheme.{0}) (J : GrothendieckTopology Y.Opens)\n      (hJ : J ≤ Opens.grothendieckTopology Y) (W V : Y.Opens),\n      W < ⊤ ∧ V < ⊤ ∧ W ⊔ V = ⊤ ∧\n      chartSieve (![W, V] : Fin 2 → Y.Opens) ∈ J ⊤ ∧\n      (∀ U, ¬ W ≤ U → J U = Opens.grothendieckTopology Y U) ∧\n      ∀ n : ℕ, ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "ring",
+        "sieve"
+      ],
+      "matched_repos": [
+        "extremal-polynomial-approximation-geometry",
+        "quantum-cloning-estimation-geometry",
+        "quantum-thermomajorization-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "convex-body-affine-volume-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "oeis-a324252",
+      "title": "A324252: Triangle T(n, k) read by rows from upwards antidiagonals of array A, where A(n, k) is the number of families (also called classes)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:24:36.022045+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207769",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a324252",
+      "proofFile": "proofs/oeis-a324252.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 0 < k →\n    ((∃ x y : ℤ, Int.gcd x y = 1 ∧ x ^ 2 - 2 * y ^ 2 = (k : ℤ)) ↔ IsSquare (2 : ZMod k))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "covariant-qec-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "equiangular-lines-sharp-fixed-angle-families"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-265816",
+      "title": "Symmetric pairs of holomorphic type",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:24:36.017159+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213007",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_265816",
+      "proofFile": "proofs/mo-265816.lean",
+      "lean_preview": "theorem main :\n    ∀ (θ θ' τ : Aut L) (z z' : L),\n      Cartan θ → Cartan θ' → Function.Involutive τ →\n      (∀ x, τ (θ x) = θ (τ x)) → (∀ x, τ (θ' x) = θ' (τ x)) →\n      CenterGenerator θ z → CenterGenerator θ' z' →\n      (∀ r : ℝ, τ z = r • z ↔ τ z' = r • z') ∧\n      (∀ C D : Aut L, (∀ x, θ' (C x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie algebra",
+        "lie group"
+      ],
+      "matched_repos": [
+        "cartan-symmetric-space-synchronization",
+        "lie-lindblad-milnor-spin-parity",
+        "classical-lie-gauge-matching-chasm",
+        "lie-algebra-trainability-certificates",
+        "cartan-killing-deligne-quantum-ricci",
+        "d4-ym-sun-involution-flow"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-306747",
       "title": "From Sudakov minoration principle to lowerbounds on Rademacher complexity",
       "outcome": "pending",
@@ -59575,6 +59708,139 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-450262",
+      "title": "Is the range of a probability-valued random variable with the variation topology (almost) separable?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:24:35.192795+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212946",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_450262",
+      "proofFile": "proofs/mo-450262.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type u) (Y : Type v)\n      [TopologicalSpace X] [PolishSpace X] [TopologicalSpace Y] [PolishSpace Y]\n      (_ : Uncountable X) (_ : Uncountable Y),\n      letI : MeasurableSpace Y := borel Y\n      ∀ (g : X → ProbabilityMeasure Y),\n        (@Measurable X (ProbabilityMeasure Y",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "graph-operator-snf-duality-v2",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "green52-cubelike-subspaces",
+        "noncommutative-trace-operator-mean-geometry",
+        "null-cone-gravity-sharp-resummation-tauberian"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-40544",
+      "title": "Classification of finitely generated bimodules over \"skew PID\"s?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:24:33.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213005",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_40544",
+      "proofFile": "proofs/mo-40544.lean",
+      "lean_preview": "theorem main :\n    NoZeroDivisors R ∧ (∃ a b : R, a * b ≠ b * a) ∧\n    (∀ I : TwoSidedIdeal R, ∃ g : R, (∀ p : R, Commute g p) ∧\n      ∀ p : R, p ∈ I ↔ ∃ q : R, p = g * q) ∧\n    ∀ n : ℕ, FiniteDimensional ℝ (W n) ∧ ∃ M : Module.End ℝ (V n) → Module.End ℝ (V n) → Bimodule n,\n      ∀ A B A' B', Isomor",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2603.22694",
+      "title": "Cartier integration of infinitesimal 2-braidings via 2-holonomy of the CMKZ 2-connection, II: The pentagonator",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:21:26.741885+00:00",
+      "pr_url": "https://lefttosolve.com/r/26349#proofs/arxiv-2603.22694.lean",
+      "fields": [
+        "Quantum Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2603_22694",
+      "proofFile": "proofs/arxiv-2603.22694.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, ∀ x ∈ M1 n, bdry n x ∈ J n → x ∈ N n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "monoid",
+        "ring"
+      ],
+      "matched_repos": [
+        "classical-lie-gauge-matching-chasm",
+        "lie-algebra-trainability-certificates",
+        "quantum-cmlsi-reverse-kl",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "cartier-laurent-residue-certificates-v2",
+        "lie-lindblad-milnor-spin-parity"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "mo-378052",
+      "title": "Polynomiality of the inverse of equally weighted Varchenko matrices attached to hyperplane arrangements",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:21:24.228814+00:00",
+      "pr_url": "https://lefttosolve.com/r/26335#proofs/mo-378052.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_378052",
+      "proofFile": "proofs/mo-378052.lean",
+      "lean_preview": "theorem main : ∀ (d m : ℕ), 0 < d → ∀ (v : Fin m → Point d) (c : Fin m → ℝ),\n    (∀ i, v i ≠ 0) →\n    ((∃ W : Matrix (Chamber v c) (Chamber v c) (Polynomial ℤ),\n      W * varchenko v c = ((1-X^2 : Polynomial ℤ)^d) • (1 : Matrix _ _ _)) ↔\n      semigeneral v c)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "hyperplane-arrangement-traversal-certificates",
+        "extremal-polynomial-approximation-geometry",
+        "ternary-cap-set-growth-certificates",
+        "cartan-symmetric-space-synchronization",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-512372",
       "title": "The space of static feedback controllers stabilizing a linear time invariant system",
       "outcome": "pending",
@@ -59683,6 +59949,40 @@
       "priority_score": 136
     },
     {
+      "problem_id": "mo-226660",
+      "title": "Is $k(\\!(x,y)\\!)$ a topological field?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:20:31.709097+00:00",
+      "pr_url": "https://lefttosolve.com/r/25967#proofs/mo-226660.lean",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_226660",
+      "proofFile": "proofs/mo-226660.lean",
+      "lean_preview": "theorem main : ∀ (R : Type) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R],\n    ∃ t : TopologicalSpace (FractionRing R),\n      @IsTopologicalDivisionRing (FractionRing R) _ t ∧\n        TopologicalSpace.induced (algebraMap R (FractionRing R)) t =\n          (IsLocalRing.maximalIdeal R)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "affine-subspace-even-quadratic",
+        "coding-discrete-information-geometry",
+        "jrs-antidistinguishability-all-n",
+        "quantum-k-antidistinguishability-phase-transition",
+        "tape-multiplication-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
       "problem_id": "mo-70427",
       "title": "Descending chain of translation invariant linear spaces of polynomials",
       "outcome": "known",
@@ -59744,6 +60044,41 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2105.08580",
+      "title": "Defect in cyclotomic Hecke algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:10:57.510125+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207892",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2105_08580",
+      "proofFile": "proofs/arxiv-2105.08580.lean",
+      "lean_preview": "theorem main :\n    H 3 ![[2], [1], [1, 1]] ![0, 1, 2] = {-2, -1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3} ∧\n    (0 : ℤ) ∉ H 3 ![[2], [1], [1, 1]] ![0, 1, 2] ∧\n    ((H 3 ![[2], [1], [1, 1]] ![0, 1, 2]).filter (fun h => (2 : ℤ) ∣ h)).card = 6 ∧\n    ((H 3 ![[2], [1], [1, 1]] ![0, 1, 2]).filter (fun h => ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "cyclotomic",
+        "group"
+      ],
+      "matched_repos": [
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "schur-weyl-qudit-maxcut-plateaus",
+        "unary-tracker-t-count-lower-bounds",
+        "jrs-antidistinguishability-all-n",
+        "nonabelian-fourier-coxeter-ricci"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
     },
     {
       "problem_id": "mo-437968",
@@ -59849,6 +60184,106 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-460068",
+      "title": "A variant of Hardy's inequality for \"convolutions\"?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:06:44.142787+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207854",
+      "fields": [
+        "Operator Theory",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_460068",
+      "proofFile": "proofs/mo-460068.lean",
+      "lean_preview": "theorem main : ∀ K : ℝ,\n    (∀ ψ : EuclideanSpace ℝ (Fin 3) → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ →\n      HasCompactSupport ψ →\n      ∫ x, ψ x ^ 2 / ‖x‖ ^ 2 ≤ K * ∫ x, ‖fderiv ℝ ψ x‖ ^ 2) →\n    ∀ ψ φ : EuclideanSpace ℝ (Fin 3) → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ →\n      HasCompactSupport ψ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hardy",
+        "operator"
+      ],
+      "matched_repos": [
+        "graph-operator-snf-duality-v2",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "functional-operator-fredholm-geometry",
+        "noncommutative-trace-operator-mean-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-480978",
+      "title": "Higher or lower? (#2)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:06:43.172418+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204891",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_480978",
+      "proofFile": "proofs/mo-480978.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (h : Hist n) (i : P n) (x : ℝ), i ∈ live h → 2 ≤ (live h).card → x ∈ Icc 0 1 → ∀ b : Bool, survival h i x b ≤ survival h i x (strategy h i x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "higher-dim-sparse-rulers",
+        "jrs-antidistinguishability-all-n",
+        "optimal-cnot-hardness-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-89054",
+      "title": "When is the set of numbers represented by certain quaternary quadratic forms completely multiplicative?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:03:23.189829+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207940",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_89054",
+      "proofFile": "proofs/mo-89054.lean",
+      "lean_preview": "theorem main :\n    (∀ A B m n : ℤ, RepQ A B m → RepQ A B n → RepQ A B (m * n)) ∧\n    (Rep37 3 ∧ Rep37 7 ∧ ¬ Rep37 21) ∧\n    (Rep313 3 ∧ Rep313 7 ∧ ¬ Rep313 21)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "class number",
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "jrs-antidistinguishability-all-n",
+        "tape-multiplication-certificates",
+        "jsp-000853-set-mappings",
+        "pascal-repeated-entries-sharp-density",
+        "qst-resolvent-monotones-complete-convertibility"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-77434",
       "title": "Convergence speed of Jacobi eigenvalue algorithm for parallel ordering(Brent-Luk) ?",
       "outcome": "pending",
@@ -59877,6 +60312,44 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-455401",
+      "title": "Representation rings of disconnected reductive groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-07T00:03:20.951134+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207891",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_455401",
+      "proofFile": "proofs/mo-455401.lean",
+      "lean_preview": "theorem main :\n    {f : ℂ[T;T⁻¹] | invert f = f} =\n      (Algebra.adjoin ℂ {(T 1 + T (-1) : ℂ[T;T⁻¹])} : Set ℂ[T;T⁻¹])",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group",
+        "matrix",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "lie-lindblad-milnor-spin-parity",
+        "classical-lie-gauge-matching-chasm",
+        "det-matrix-product-verification-certificates",
+        "lie-algebra-trainability-certificates",
+        "noncommutative-trace-operator-mean-geometry",
+        "schur-weyl-qudit-maxcut-plateaus"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
     },
     {
       "problem_id": "mo-508621",
@@ -87717,6 +88190,38 @@
       ],
       "top_repo_score": 10,
       "priority_score": 138
+    },
+    {
+      "problem_id": "mo-211099",
+      "title": "Any minimal WAP dynamical system is distal",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T15:52:38.002137+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210309",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_211099",
+      "proofFile": "proofs/mo-211099.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type v) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Group G]\n      [MulAction G X] [ContinuousConstSMul G X],\n      (∀ x : X, Dense (MulAction.orbit G x)) →\n      (∀ p ∈ envelopingSemigroup G X, Continuous p) →\n      ∀ x y : X, x ≠ y → ∀ p ∈ envelopingSe",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "pde-semigroup-robin-blowup-timestepping",
+        "dense-clustering-dyadic-gap-v3",
+        "nonlocal-bochner-davies-d4-minimal-healing",
+        "continuous-delay-quantized-passive-memory-v2",
+        "hypergraph-sre-orbit-phase-transition"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-416702",

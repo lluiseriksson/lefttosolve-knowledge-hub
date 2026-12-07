@@ -1,0 +1,36 @@
+{
+  "id": "mo-480978",
+  "title": "Higher or lower? (#2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/480978",
+  "module": "OMAStatements.S_mo_480978",
+  "file": "statements/mo-480978.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$N \\geq 2$ players play a game - at the start of the game, they are each given independently and uniformly a number from $[0, 1]$. On each round, they are to guess whether their number is higher or lower than the average of the remaining players. All who guess wrongly are eliminated before the next round starts.\n\nAssumptions:\n\n• Players only know their own number, and not anyone else’s.\n\n• Players are myopic and play only to optimise their survival probability in the present round.\n\n• Players all follow an optimal strategy.\n\n• The players are given full information on the actions of other players in previous rounds and subsequent eliminations.\n\nWithout any analysis, we know that the optimal strategy is to guess \"higher\" if one's number exceeds a certain value depending on the information available to the player so far.\n\nQuestion: What is the optimal strategy?",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (h : Hist n) (i : P n) (x : ℝ), i ∈ live h → 2 ≤ (live h).card → x ∈ Icc 0 1 → ∀ b : Bool, survival h i x b ≤ survival h i x (strategy h i x)",
+  "solution": {
+    "problem_id": "mo-480978",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204891",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T00:06:43.172418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:16:09Z"
+}

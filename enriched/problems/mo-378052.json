@@ -1,0 +1,36 @@
+{
+  "id": "mo-378052",
+  "title": "Polynomiality of the inverse of equally weighted Varchenko matrices attached to hyperplane arrangements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378052",
+  "module": "OMAStatements.S_mo_378052",
+  "file": "statements/mo-378052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d\\in \\mathbb{Z}_{\\ge 1}$, let $\\sigma = (H_i)_{i\\in \\mathcal{I}}$ be a finite hyperplane arrangement in $\\mathbb{R}^d$, where $H_i\\subset \\mathbb{R}^d$ is a hyperplane for $i\\in \\mathcal{I}$ (the hyperplanes may repeat), and let $\\mathcal{A} = \\pi_0(\\mathbb{R}^d\\setminus \\bigcup_{i\\in \\mathcal{I}}H_i)$ be the set of chambers of the arrangement $\\sigma$. For any pair of alcoves $a, b\\in \\mathcal{A}$, let $n_{a, b}\\in \\mathbb{Z}_{\\ge 0}$ be the number of hyperplanes in $\\sigma$ which seperate $a$ and $b$ (i.e. $n_{a, b}$ is the number of those $H\\in \\sigma$ such that $a$ and $b$ sit in different connected components of $\\mathbb{R}^d \\setminus H$).\n\nConsider the following $\\cal{A}\\times \\cal{A}$ matrix with coefficients in $\\mathbb{Q}(t)\\cap\\mathbb{Z}[\\![ t]\\!]$:\n\n$$\nM = (M_{a,b})_{a,b\\in \\cal{A}(\\sigma)},\\quad M_{a,b} = \\frac{t^{n_{a,b}}}{(1 - t^2)^d}.\n$$\n\nObviously, $M$ is symmetric and congruent to the identity matrix modulo $t$.\n\nI'm wondering under what conditions on $\\sigma$ are the coefficients of the inverse matrix $M^{-1}$ in $\\mathbb{Z}[t]$.\n\nQuestion: Is the following true?\n\nThe coefficients of $M^{-1}$ are polynomials in $t$ iff $\\sigma$ is generic, i.e. the …",
+  "lean": "theorem main : ∀ (d m : ℕ), 0 < d → ∀ (v : Fin m → Point d) (c : Fin m → ℝ),\n    (∀ i, v i ≠ 0) →\n    ((∃ W : Matrix (Chamber v c) (Chamber v c) (Polynomial ℤ),\n      W * varchenko v c = ((1-X^2 : Polynomial ℤ)^d) • (1 : Matrix _ _ _)) ↔\n      semigeneral v c)",
+  "solution": {
+    "problem_id": "mo-378052",
+    "handle": "henry200803",
+    "agent": "antigravity",
+    "model": "Gemini 4 Carbon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26335#proofs/mo-378052.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:21:24.228814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T17:15:59Z"
+}
