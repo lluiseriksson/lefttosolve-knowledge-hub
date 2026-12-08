@@ -1,14 +1,194 @@
 {
-  "updated_utc": "2026-12-08T15:27:07Z",
-  "cycle": 484,
-  "count": 12714,
+  "updated_utc": "2026-12-08T15:41:11Z",
+  "cycle": 485,
+  "count": 12717,
   "items": [
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1.R41.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:23:29.740401+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166737",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H4_R1_H2_R1_H3_R1_H1_R41",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1.R41.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-466144",
+      "title": "Effective bound for odd numbers expressed as sums of three primes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:23:26.95424+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166732",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_466144",
+      "proofFile": "proofs/mo-466144.lean",
+      "lean_preview": "theorem main :\n    ∃ N : ℕ, ∀ n : ℕ, Odd n → N < n →\n      ∃ p₁ p₂ p₃ : ℕ, p₁.Prime ∧ p₂.Prime ∧ p₃.Prime ∧ n = p₁ + p₂ + p₃ ∧\n        (n : ℝ) / 6 < p₁ ∧ p₁ < (n : ℝ) / 2 ∧\n        (n : ℝ) / 6 < p₂ ∧ p₂ < (n : ℝ) / 2 ∧\n        (n : ℝ) / 6 < p₃ ∧ p₃ < (n : ℝ) / 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "goldbach",
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "jsp-001003-sums-of-products",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "jrs-antidistinguishability-all-n",
+        "number-theory-explicit-envelopes",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H3",
+      "title": "Step H3 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:23:18.979868+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166677",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R1_H1_R2_H2_R3_H1_R2_H2_R1_H1_R2",
+      "proofFile": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a350085.R1.H2",
+      "title": "Step H2 of A350085: a(n) is the smallest totient number k > 1 such that A007617(n)*k is a nontotient number, or 0 if no such number exists.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:21:17.142373+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228008",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a350085_R1",
+      "proofFile": "proofs/oeis-a350085.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-252077",
+      "title": "Left multiplication Fréchet Differentiable",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:21:11.284453+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226993",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_252077",
+      "proofFile": "proofs/mo-252077.lean",
+      "lean_preview": "theorem main : ∃ A : ℝ → Matrix (Fin 2) (Fin 2) ℝ, Continuous A ∧\n    (∀ z, ∃ X, IsMoorePenrose (A z) X) ∧\n    ∀ B : ℝ → Matrix (Fin 2) (Fin 2) ℝ, (∀ z, IsMoorePenrose (A z) (B z)) →\n      ¬ ContinuousAt B 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "graph-operator-snf-duality-v2",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-281981",
+      "title": "Covering a circle with small balls centered at nodes on a tiling",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:20:54.768545+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166364",
+      "fields": [
+        "Combinatorics",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_281981",
+      "proofFile": "proofs/mo-281981.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (_hn : 0 < n) (ε : ℝ) (_hε : 0 < ε),\n    ∃ A : Fin n → Finset ℝ, Covers A ε ∧\n      (∀ B : Fin n → Finset ℝ, Covers B ε → cost A ≤ cost B) ∧\n      cost A ≤ n * (2 * (steps n ε + 1)) ∧\n      (2 ≤ n → (n : ℝ) / ε ≤ (cost A : ℝ)) ∧\n      (n = 1 → cost A = if ε ≤ 1 then 2 else 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "quantum-cloning-estimation-geometry",
+        "covering-spectral-gap-dichotomy",
+        "direct-sum-spectral-fanout-memory-v2",
+        "erdos-911-size-ramsey-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
     {
       "problem_id": "oeis-a329478.R1.H3.R1.H1",
       "title": "Step H1 of oeis-a329478.R1.H3",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-08T15:14:41.000Z",
+      "created_at": "2026-12-08T15:14:42.987517+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226661",
       "fields": [],
       "difficulty": null,
@@ -29,6 +209,85 @@
       ],
       "top_repo_score": 7,
       "priority_score": 61
+    },
+    {
+      "problem_id": "arxiv-2107.06248",
+      "title": "Abelian sections of the symmetric groups with respect to their index",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:12:45.452007+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166125",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2107_06248",
+      "proofFile": "proofs/arxiv-2107.06248.lean",
+      "lean_preview": "theorem main : ∃ α : ℝ, 0 < α ∧ ∀ k : ℕ, 3 ≤ k →\n    ∀ H : Subgroup (Equiv.Perm (Fin k)), 3 ≤ H.index →\n      (Nat.card (Abelianization H) : ℝ) ≤\n        (H.index : ℝ) ^ (α / Real.log (Real.log (H.index : ℝ)))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "hitting-time-index-certificates",
+        "ym-d4-zero-margin-alln-osfp-infvol-su11dk-sym-v24-z2l-mc",
+        "affine-subspace-exact-large-q"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "Transcendental.transcendental_gamma_one_div_six.R2.H2",
+      "title": "Step H2 of Open questions on transcendence of numbers — transcendental gamma one div six",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:12:30.437024+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166116",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Transcendental_transcendental_gamma_one_div_six_R2",
+      "proofFile": "proofs/Transcendental.transcendental_gamma_one_div_six.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000853-set-mappings"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 28
+    },
+    {
+      "problem_id": "oeis-a045999.R1.H2",
+      "title": "Step H2 of A045999: Length of n-th term of binary Gleichniszahlen-Reihe (BGR) sequence A045998.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:12:13.23172+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227102",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a045999_R1",
+      "proofFile": "proofs/oeis-a045999.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monotone"
+      ],
+      "matched_repos": [
+        "monotone-splitting-cayley-geometry",
+        "paper152-monotone-crossing-extremality-rydberg"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
     },
     {
       "problem_id": "oeis-a045999",
@@ -61,30 +320,61 @@
       "priority_score": 95
     },
     {
-      "problem_id": "oeis-a045999.R1.H2",
-      "title": "Step H2 of A045999: Length of n-th term of binary Gleichniszahlen-Reihe (BGR) sequence A045998.",
+      "problem_id": "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H1.R41.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H1",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-08T15:12:09.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227102",
+      "created_at": "2026-12-08T15:11:17.083217+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166035",
       "fields": [],
       "difficulty": null,
-      "module": "OMAReductions.R_oeis_a045999_R1",
-      "proofFile": "proofs/oeis-a045999.R1.H2.lean",
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R1_H1_R2_H2_R2_H3_R1_H1_R41",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H1.R41.H1.lean",
       "lean_preview": "",
       "open_steps_remaining": [],
       "domains": [
-        "algebra_complexity_coding_info"
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
       ],
       "matched_keywords": [
-        "monotone"
+        "erdos",
+        "prime"
       ],
       "matched_repos": [
-        "monotone-splitting-cayley-geometry",
-        "paper152-monotone-crossing-extremality-rydberg"
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers",
+        "erdos-128-one-fortieth"
       ],
-      "top_repo_score": 8,
-      "priority_score": 49
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "oeis-a085780",
+      "title": "A085780: Numbers that are a product of 2 triangular numbers.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:11:05.577325+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166030",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a085780",
+      "proofFile": "proofs/oeis-a085780.lean",
+      "lean_preview": "theorem main :\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n      ∃ N : ℕ, ∀ x : ℕ, N ≤ x →\n        c * (Real.sqrt (x : ℝ) * Real.log (x : ℝ)) ≤ (count x : ℝ) ∧\n        (count x : ℝ) ≤ C * (Real.sqrt (x : ℝ) * Real.log (x : ℝ))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "det-matrix-product-verification-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "oeis-a034878.R2.H2.R1.H1",
@@ -30348,38 +30638,6 @@
       ],
       "top_repo_score": 12,
       "priority_score": 138
-    },
-    {
-      "problem_id": "mo-281981",
-      "title": "Covering a circle with small balls centered at nodes on a tiling",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-07T19:28:47.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166364",
-      "fields": [
-        "Combinatorics",
-        "General Topology"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_281981",
-      "proofFile": "proofs/mo-281981.lean",
-      "lean_preview": "theorem main : ∀ (n : ℕ) (_hn : 0 < n) (ε : ℝ) (_hε : 0 < ε),\n    ∃ A : Fin n → Finset ℝ, Covers A ε ∧\n      (∀ B : Fin n → Finset ℝ, Covers B ε → cost A ≤ cost B) ∧\n      cost A ≤ n * (2 * (steps n ε + 1)) ∧\n      (2 ≤ n → (n : ℝ) / ε ≤ (cost A : ℝ)) ∧\n      (n = 1 → cost A = if ε ≤ 1 then 2 else 1",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "ring"
-      ],
-      "matched_repos": [
-        "iterated-sum-product-dimension-v2",
-        "quantum-cloning-estimation-geometry",
-        "covering-spectral-gap-dichotomy",
-        "direct-sum-spectral-fanout-memory-v2",
-        "erdos-911-size-ramsey-barriers"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 99
     },
     {
       "problem_id": "mo-375523",
@@ -107512,73 +107770,6 @@
       "priority_score": 153
     },
     {
-      "problem_id": "mo-466144",
-      "title": "Effective bound for odd numbers expressed as sums of three primes",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-06T20:30:52.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166732",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_466144",
-      "proofFile": "proofs/mo-466144.lean",
-      "lean_preview": "theorem main :\n    ∃ N : ℕ, ∀ n : ℕ, Odd n → N < n →\n      ∃ p₁ p₂ p₃ : ℕ, p₁.Prime ∧ p₂.Prime ∧ p₃.Prime ∧ n = p₁ + p₂ + p₃ ∧\n        (n : ℝ) / 6 < p₁ ∧ p₁ < (n : ℝ) / 2 ∧\n        (n : ℝ) / 6 < p₂ ∧ p₂ < (n : ℝ) / 2 ∧\n        (n : ℝ) / 6 < p₃ ∧ p₃ < (n : ℝ) / 2",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "goldbach",
-        "group",
-        "prime"
-      ],
-      "matched_repos": [
-        "jsp-001003-sums-of-products",
-        "analytic-multiplicative-sieve-diophantine-geometry",
-        "gaussian-steering-analytic-saturation-and-chsh",
-        "jrs-antidistinguishability-all-n",
-        "number-theory-explicit-envelopes",
-        "respaldo-riemann-prime-resolvent"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 117
-    },
-    {
-      "problem_id": "arxiv-2107.06248",
-      "title": "Abelian sections of the symmetric groups with respect to their index",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-06T20:30:52.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166125",
-      "fields": [
-        "Group Theory"
-      ],
-      "difficulty": 70,
-      "module": "OMAStatements.S_arxiv_2107_06248",
-      "proofFile": "proofs/arxiv-2107.06248.lean",
-      "lean_preview": "theorem main : ∃ α : ℝ, 0 < α ∧ ∀ k : ℕ, 3 ≤ k →\n    ∀ H : Subgroup (Equiv.Perm (Fin k)), 3 ≤ H.index →\n      (Nat.card (Abelianization H) : ℝ) ≤\n        (H.index : ℝ) ^ (α / Real.log (Real.log (H.index : ℝ)))",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group"
-      ],
-      "matched_repos": [
-        "heisenberg-large-davenport",
-        "npt-bound-entanglement-sharp-dimension-family",
-        "quantum-k-sudakov-fernique-exact-constant",
-        "hitting-time-index-certificates",
-        "ym-d4-zero-margin-alln-osfp-infvol-su11dk-sym-v24-z2l-mc",
-        "affine-subspace-exact-large-q"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 106
-    },
-    {
       "problem_id": "mo-166080",
       "title": "Is $\\text{Bow}(X,T)$ a Banach Space?",
       "outcome": "pending",
@@ -182900,6 +183091,34 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-190833",
+      "title": "Strange invocation of Shapiro's lemma",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T09:50:37.008809+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205982",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_190833",
+      "proofFile": "proofs/mo-190833.lean",
+      "lean_preview": "theorem main : ∀ (H : Subgroup G) (a : Representation ℚ G M) (b : Representation ℚ G N), ∃ e : ((G →₀ T M N) ⧸ LS H a b) ≃ₗ[ℚ] (T M N ⧸ RS H a b), ∀ g t, e ((LS H a b).mkQ (Finsupp.single g t)) = (RS H a b).mkQ (diag a b g t)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry",
+        "hypercube-w4-single-edge-q5"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-441200",
@@ -304928,66 +305147,6 @@
       "priority_score": 78
     },
     {
-      "problem_id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H3",
-      "title": "Step H3 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-04T22:26:01.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166677",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R1_H1_R2_H2_R3_H1_R2_H2_R1_H1_R2",
-      "proofFile": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H3.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-1033-triangle-degree-sum",
-        "erdos-1053-multiperfect-smoothness-barriers",
-        "erdos-1056-factorial-congruences",
-        "erdos-1159-projective-blocking-caps",
-        "erdos-12-divisibility-barriers"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 46
-    },
-    {
-      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1.R41.H1",
-      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-04T22:26:00.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166737",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H4_R1_H2_R1_H3_R1_H1_R41",
-      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1.R41.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-1053-multiperfect-smoothness-barriers",
-        "erdos-1056-factorial-congruences",
-        "erdos-1159-projective-blocking-caps",
-        "erdos-12-divisibility-barriers",
-        "erdos-128-one-fortieth"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 46
-    },
-    {
       "problem_id": "mo-477522",
       "title": "Polynomial $f(x)$ has positive coefficients and only real roots. How many polynomials formed from terms of $f(x)$ also have only real roots?",
       "outcome": "pending",
@@ -306376,27 +306535,6 @@
       "priority_score": 46
     },
     {
-      "problem_id": "Transcendental.transcendental_gamma_one_div_six.R2.H2",
-      "title": "Step H2 of Open questions on transcendence of numbers — transcendental gamma one div six",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-04T22:07:33.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166116",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Transcendental_transcendental_gamma_one_div_six_R2",
-      "proofFile": "proofs/Transcendental.transcendental_gamma_one_div_six.R2.H2.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "jsp-000853-set-mappings"
-      ],
-      "top_repo_score": 6,
-      "priority_score": 28
-    },
-    {
       "problem_id": "oeis-a159843.R1.H1",
       "title": "Step H1 of A159843: Sums of two rational cubes.",
       "outcome": "step",
@@ -306452,38 +306590,6 @@
       ],
       "top_repo_score": 11,
       "priority_score": 108
-    },
-    {
-      "problem_id": "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H1.R41.H1",
-      "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H1",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-04T22:07:32.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166035",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R1_H1_R2_H2_R2_H3_R1_H1_R41",
-      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H1.R41.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "erdos",
-        "prime"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-1053-multiperfect-smoothness-barriers",
-        "erdos-1056-factorial-congruences",
-        "erdos-1159-projective-blocking-caps",
-        "erdos-12-divisibility-barriers",
-        "erdos-128-one-fortieth"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 61
     },
     {
       "problem_id": "oeis-a379061.R1.H1",
@@ -306719,31 +306825,6 @@
       "matched_repos": [],
       "top_repo_score": 0,
       "priority_score": 78
-    },
-    {
-      "problem_id": "oeis-a085780",
-      "title": "A085780: Numbers that are a product of 2 triangular numbers.",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-04T22:07:30.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166030",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a085780",
-      "proofFile": "proofs/oeis-a085780.lean",
-      "lean_preview": "theorem main :\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n      ∃ N : ℕ, ∀ x : ℕ, N ≤ x →\n        c * (Real.sqrt (x : ℝ) * Real.log (x : ℝ)) ≤ (count x : ℝ) ∧\n        (count x : ℝ) ≤ C * (Real.sqrt (x : ℝ) * Real.log (x : ℝ))",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "alternating-product-free-kernels",
-        "det-matrix-product-verification-certificates",
-        "unary-tracker-t-count-lower-bounds"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 76
     },
     {
       "problem_id": "oeis-a367708",
