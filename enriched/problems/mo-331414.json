@@ -1,0 +1,37 @@
+{
+  "id": "mo-331414",
+  "title": "Is every algebraic curve the critical set of an algebraic function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/331414",
+  "module": "OMAStatements.S_mo_331414",
+  "file": "statements/mo-331414.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331414.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is every algebraic curve in $\\mathbb{R}^2$($\\mathbb{C}^2$), the set of critical points of a polynomial in $\\mathbb{R}[x,y]$($\\mathbb{C}[x,y]$)?\n\nIn particular what is a real (complex) polynomial whose critical set is the circle (cylinder) $x^2+y^2=1$?\n\nAdded: For the real case we have the perfect answer by Matt F. What about the complex case? Is there an algebraic complex function or even a holomorphic entire function whose critical set is the cylinder $x^2+y^2=1$?",
+  "lean": "theorem main : ∀ p : MvPolynomial (Fin 2) ℝ, ∃ f : MvPolynomial (Fin 2) ℝ,\n    {v : Fin 2 → ℝ | ∀ i, MvPolynomial.eval v (MvPolynomial.pderiv i f) = 0} =\n      {v : Fin 2 → ℝ | MvPolynomial.eval v p = 0}",
+  "solution": {
+    "problem_id": "mo-331414",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98944",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T00:02:42.006625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:16:33Z"
+}

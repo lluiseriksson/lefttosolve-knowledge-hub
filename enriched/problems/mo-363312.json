@@ -1,0 +1,36 @@
+{
+  "id": "mo-363312",
+  "title": "The homotopy type of the simplicial space obtained by free adding degeneracies to a semi-simplicial space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363312",
+  "module": "OMAStatements.S_mo_363312",
+  "file": "statements/mo-363312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\text{sTop},\\text{ssTop}$ denote the categories of simplicial, semi-simplicial spaces respectively. There is a functor $E:\\text{ssTop}\\rightarrow \\text{sTop}$ that is left adjoint to the forgetful functor $E:\\text{sTop}\\rightarrow \\text{ssTop}$.\n\nGiven a semi-simplicial space $X_{\\bullet}$, $EX_{\\bullet}$ is the simplicial space with $p$-simplices $$EX_{p}:=\\coprod_{\\beta :[p]\\twoheadrightarrow [q]}(X_{q},\\beta ),$$ where $[n]$ denotes the linearly-ordered set $\\{0<1<\\cdots < n\\}$.\nThe simplicial data of $EX_{\\bullet}$ is as follows. Let $\\gamma :[r]\\rightarrow [p]$ be a map of finite linearly ordered sets. For a surjection $\\beta: [p]\\twoheadrightarrow [q]$, factor $\\beta\\circ \\gamma : [r]\\rightarrow [q]$ as the composition $\\gamma_{1}\\circ \\beta_{1}: [r]\\rightarrow [q]$, where $\\beta_{1}:[r]\\twoheadrightarrow [s]$ is a surjection and $\\gamma_{1}:[s]\\hookrightarrow [q]$ is an injection, and define $\\gamma : EX_{p}\\rightarrow EX_{r}$ on $(X_{q},\\beta )$ to be the map $\\gamma_{1}^{*}:(X_{q},\\beta )\\rightarrow (X_{s}, \\beta_{1})\\subset EX_{r}$ (more details are given on page 3 of Ebert and Randal-Williams' Semi-simplicial spaces, arXiv:1705.03774).\n\nIs it known if (or under …",
+  "lean": "theorem main : ∀ X : Space, ∃ e : FreeReal X ≃ₜ Fat X,\n    ∀ (p q : ℕ) (b : OrdinalMap p q) (hb : Function.Surjective b) (x : X.X q) (t : Delta p),\n      e (Quot.mk (FreeRel X) ⟨p, q, ⟨b, hb⟩, x, t⟩) = Quot.mk (FatRel X) ⟨q, x, push b t⟩",
+  "solution": {
+    "problem_id": "mo-363312",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206210",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.426921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:16:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-268475",
+  "title": "About the representation theory of $SL_2$ in positive characteristic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/268475",
+  "module": "OMAStatements.S_mo_268475",
+  "file": "statements/mo-268475.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field of positive characteristic, let $G=SL_2(k)$ acting naturally on $V=k^2$, and let $S^r V$ be the $r$-th symmetric power of the standard representation $V$. \n\nIs it true that $Hom^G(S^p V, S^q V) \\neq \\{0\\}$ if and only if $p=q$ (in which case it is $\\{ \\lambda Id; \\lambda \\in k\\}$)? The problem is that $S^p V$ and $S^q V$ can be reducible in positive characteristic and so strange things might happen.\n\nIf yes, could someone please indicate a reference for this fact? This is easily checked in characteristic zero, but I don't see a straighfoward argument in positive characteristic.\n\nThank you in advance!",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [IsAlgClosed k] [CharP k 2],\n      ∃ φ : (Fin 3 → k) →ₗ[k] k, φ ≠ 0 ∧\n        ∀ (g : Matrix.SpecialLinearGroup (Fin 2) k) (f f' : Fin 3 → k),\n          (∀ x : Fin 2 → k,\n            quad f' x = quad f ((g : Matrix (Fin 2) (Fin 2) k).transpose.mulVec x)) →\n            φ f' = φ f",
+  "solution": {
+    "problem_id": "mo-268475",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204643",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.206578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:16:10Z"
+}

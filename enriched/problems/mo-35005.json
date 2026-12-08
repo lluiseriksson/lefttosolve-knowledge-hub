@@ -1,0 +1,36 @@
+{
+  "id": "mo-35005",
+  "title": "On Clenshaw's summation formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/35005",
+  "module": "OMAStatements.S_mo_35005",
+  "file": "statements/mo-35005.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35005.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When one has a finite sum of the form\n\n$S=\\sum_{k=0}^{n}{c_k F_k(x)}$\n\nwhere $F_k(x)$ satisfies a two-term recurrence relation\n\n$F_{k+1}(x)=\\alpha_k F_k(x)+\\beta_k F_{k-1}(x)$\n\nthe standard algorithm used for computing $S$ is Clenshaw summation:\n\n$y_{n+2}=y_{n+1}=0$\n\n$y_k=\\alpha_k y_{k+1}+\\beta_{k+1}y_{k+2}+c_k\\; ; \\;k=n\\;\\mathrm{to}\\;1\\;\\mathrm{step}\\;-1$\n\n$S=y_1F_1(x)+(\\beta_1 y_2+c_0)F_0(x)$\n\nI am also very familiar with the concept of \"minimal\" and \"dominant\" solutions of a two-term recurrence; to review, the dominant solution is the solution most stably propagated when the two-term recurrence is run in the forward direction, while the minimal solution is the solution that is stably computed when the recurrence is run backwards. As an example, for the recurrence relation of the Bessel functions, $J_n(x)$, the function of the first kind, is the minimal solution while $Y_n(x)$, the other solution to the Bessel ODE, is the dominant solution to the two-term recurrence.\n\nMystifying to me, however, is this remark given in the book \"Numerical Recipes\" without justification of any sort:\n\n\"...Clenshaw's recurrence is always stable, independent of whether the recurrence for the …",
+  "lean": "theorem main : ∀ (n : ℕ) (x : ℝ) (α β c : ℕ → ℝ) (F : ℕ → ℝ → ℝ) (y : ℕ → ℝ),\n    (∀ k : ℕ, 1 ≤ k → F (k + 1) x = α k * F k x + β k * F (k - 1) x) →\n    y (n + 2) = 0 → y (n + 1) = 0 →\n    (∀ k : ℕ, 1 ≤ k → k ≤ n → y k = α k * y (k + 1) + β (k + 1) * y (k + 2) + c k) →\n    ∑ k ∈ Finset.range (n + 1), c k * F k x = y 1 * F 1 x + (β 1 * y 2 + c 0) * F 0 x",
+  "solution": {
+    "problem_id": "mo-35005",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226183",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T11:05:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:16:12Z"
+}

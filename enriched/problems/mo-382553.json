@@ -1,0 +1,37 @@
+{
+  "id": "mo-382553",
+  "title": "When is the cut locus a finite tree?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/382553",
+  "module": "OMAStatements.S_mo_382553",
+  "file": "statements/mo-382553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega \\subset \\mathbf{R}^2$ be a bounded, simply connected domain, with a regular boundary, say of class $C^2$ at least. Let the cut locus $C$ of $\\Omega$ be the set of points $x \\in \\Omega$ for which there exist two or more points $z_1,z_2 \\in \\partial \\Omega$ for which\n\\begin{equation}\n\\lvert x - z_i \\rvert = \\operatorname{dist}(x,\\partial \\Omega).\n\\end{equation}\n\nIt is claimed in a paper of Panov and Petrunin that an arbitrarily small perturbation of the boundary guarantees that the cut locus $C$ is a finite graph, embedded inside $\\Omega$. (In fact, once the graph structure of $C$ is established one can show that $C$ is a tree.) They attribute this fact to Ionin and Pestov, but unfortunately this is available only in Russian.\n\nQuestion. How does this perturbation argument go? (And for which 'pathological' domains is it necessary in the first place?)",
+  "lean": "theorem main : ∀ r : ℝ, 0 < r →\n    (0 : ℂ) ∈ Metric.ball 0 r ∧\n    ∃ z w : ℂ, z ≠ w ∧ z ∈ Metric.sphere 0 r ∧ w ∈ Metric.sphere 0 r ∧\n      (∀ u ∈ Metric.sphere (0 : ℂ) r, dist (0 : ℂ) z ≤ dist 0 u) ∧\n      (∀ u ∈ Metric.sphere (0 : ℂ) r, dist (0 : ℂ) w ≤ dist 0 u)",
+  "solution": {
+    "problem_id": "mo-382553",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206173",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.315371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:16:05Z"
+}

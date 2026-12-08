@@ -1,0 +1,36 @@
+{
+  "id": "mo-111235",
+  "title": "How to construct Weil numbers in a given CM quartic field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/111235",
+  "module": "OMAStatements.S_mo_111235",
+  "file": "statements/mo-111235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a CM field of degree $4$ over the rationals, and let $p$ be a prime number. If $q$ is a power of $p$, I would like to know if it is possible to characterize (in some way) all Weil ${\\bf F}_q$-numbers inside $L$.\n\nI was inspired by the corresponding question when $L$ has absolute degree $2$ (i.e., it is an imaginary quadratic field), which has a simple answer: Weil $q$-numbers $\\pi$, up to roots of unity in $L$, correspond to principal ideals of norm $q$. The answer in this case is especially simple to get because $L$ has only one archimedean place.\n\nHow harder is the problem when $L$ is quartic? Thanks.",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [NumberField K] [NumberField.IsCMField K],\n    Module.finrank ℚ K = 4 → ∀ (p n q : ℕ), Nat.Prime p → 0 < n → q = p ^ n →\n    WeilNumbers K q = RelativeNormSolutions K q",
+  "solution": {
+    "problem_id": "mo-111235",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205739",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:37.407231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:15:53Z"
+}

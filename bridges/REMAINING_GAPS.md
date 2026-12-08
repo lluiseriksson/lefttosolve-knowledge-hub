@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T11:04:56Z` (Cycle #472).
+Updated `2026-12-08T11:19:53Z` (Cycle #473).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-08T11:04:56Z` (Cycle #472).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `238` steps solved in last 24h (`4275` total solved steps)
-- **`Erdos107.erdos_107`**: `82` steps solved in last 24h (`112` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `33` steps solved in last 24h (`195` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `31` steps solved in last 24h (`93` total solved steps)
+- **`Erdos1052.erdos_1052`**: `235` steps solved in last 24h (`4275` total solved steps)
+- **`Erdos107.erdos_107`**: `82` steps solved in last 24h (`113` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `31` steps solved in last 24h (`195` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `30` steps solved in last 24h (`93` total solved steps)
 - **`Erdos101.erdos_101`**: `24` steps solved in last 24h (`1371` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `23` steps solved in last 24h (`61` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
@@ -81,10 +81,10 @@ Updated `2026-12-08T11:04:56Z` (Cycle #472).
 - **`arxiv-2608.04760`**: `12` steps solved in last 24h (`74` total solved steps)
 - **`Green14.W_3_19`**: `12` steps solved in last 24h (`29` total solved steps)
 - **`arxiv-2509.07792`**: `9` steps solved in last 24h (`10` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `9` steps solved in last 24h (`84` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`337` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)
-- **`Erdos19.erdos_19`**: `7` steps solved in last 24h (`46` total solved steps)
+- **`Erdos19.erdos_19`**: `7` steps solved in last 24h (`48` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `7` steps solved in last 24h (`84` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `7` steps solved in last 24h (`13` total solved steps)
 - **`oeis-a350400`**: `7` steps solved in last 24h (`9` total solved steps)
 - **`erdos-132`**: `6` steps solved in last 24h (`17` total solved steps)

@@ -1,0 +1,37 @@
+{
+  "id": "mo-356587",
+  "title": "Age of the most recent common ancestor for the neutral Wright-Fisher model",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356587",
+  "module": "OMAStatements.S_mo_356587",
+  "file": "statements/mo-356587.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356587.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The neutral Wright-Fisher model with $n$ individuals is a genealogical model often used in population genetics that can be described as follows: at all generations, there are exactly $n$ individuals, and each child chooses its parent uniformly at random. One can then follow genealogies backward in time.\n\nIn this simple model, one can take interest in the age of the most recent common ancestor $T_n$, defined as the first time when, looking for the ancestors of the ancestors of the ancestors... of all individuals of the first generation, only one ancestor remains.\n\nMy question is the following : is there a good estimate existing on the mean of $T_n$? I'm after not only an equivalent, but also a development up to $O(1)$ as $n \\to \\infty$.\n\nFor context, I'm aware of the Kingman coalescent, obtained when considering a finite subset of $k$ individuals in the current generation, and that writing $T_{n,k}$ for the age of the most recent common ancestor one has\n$$ \\lim_{n \\to \\infty }T_{n,k}/n = \\sum_{j=2}^k \\frac{e_j}{j(j-1)} \\quad \\text{ in law.}$$\nIt hints that $\\mathbb E(T_n)$ should grow at least as fast as $2n$.\n\nI also tried to apply the result of Kimura and Osha (1969) on the …",
+  "lean": "theorem main :\n    ∃ C : ℝ, ∀ N : ℕ, 2 ≤ N →\n      |mrcaTime N N - (2 * (N : ℝ) - Real.log N / 3)| ≤ C",
+  "solution": {
+    "problem_id": "mo-356587",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226420",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:05:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:16:14Z"
+}

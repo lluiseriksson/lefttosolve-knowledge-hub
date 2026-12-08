@@ -1,0 +1,36 @@
+{
+  "id": "mo-241917",
+  "title": "Method of characteristic for a system of first order PDEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/241917",
+  "module": "OMAStatements.S_mo_241917",
+  "file": "statements/mo-241917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working with this system of first order PDEs:\n\n\\begin{equation}\n\\left\\{\n\\begin{aligned}\n%Suscettibili \n&\\frac{\\partial{S}(a,t)}{\\partial{t}} + \\frac{\\partial{S}(a,t)}{\\partial{a}}= -\\lambda(a,t)S(a,t)\\\\\n%Infection detention: CIN0 - DNA POSITIVE\n&\\frac{\\partial{I}(a,t)}{\\partial{t}} + \\frac{\\partial{I}(a,t)}{\\partial{a}}= \\lambda(a,t)S(a,t)-{\\eta}I(a,t)+rL(a,t)\\\\\n%CIN1: persistence- clearance\n%&\\frac{\\partial{P}(a,t)}{\\partial{t}} + \\frac{\\partial{P}(a,t)}{\\partial{a}}={\\eta}I_{f}(a,t)-o(a)P(a,t)\\\\\n&\\frac{\\partial{L}(a,t)}{\\partial{t}} + \\frac{\\partial{L}(a,t)}{\\partial{a}}= {\\eta}I(a,t)-rL(a,t)\\\\\n\\end{aligned}\n\\right.\n\\end{equation}\n\nwhere $\\eta$, $r$ are constant parameters and with conditions: \n$$S(0,t)=1,\\quad S(a,0)=S^{0},\\quad I(0,t)=0, \\quad I(a,0)=I^{0}$$\n$$\\quad L(0,t)=0, \\quad L(a,0)=L^{0}$$. \n\nI want to solve it with the method of characteristic but actually I have no clue because it it a system. From the first equation, integrating along the characteristic line t-a = constant I get \n$$\nS(a,t)=e^{-\\int_{0}^{a}\\lambda(t-a+\\sigma,\\sigma)d\\sigma}\n$$\nBut, then how can I procede for solving the other two equations? Any suggestions?",
+  "lean": "theorem main :\n    ∀ (lam : ℝ → ℝ → ℝ) (η r : ℝ) (S0 I0 L0 : ℝ → ℝ),\n      ContDiff ℝ 1 (Function.uncurry lam) →\n      ContDiff ℝ 1 S0 →\n      ContDiff ℝ 1 I0 →\n      ContDiff ℝ 1 L0 →\n      (∀ t : ℝ, 0 ≤ t →\n        solS lam S0 0 t = 1 ∧\n        solI lam η r S0 I0 L0 0 t = 0 ∧\n        solL lam η r S0 I0 L0 0 t = 0) ∧\n      (∀ a : ℝ, 0 < a →\n        solS lam S0 a 0 = S0 a ∧\n        solI lam η r S0 I0 L0 a 0 = I0 a ∧\n        solL lam η r S0 I0 L0 a 0 = L0 a) ∧\n      (∀ a t : ℝ, 0 < a → 0 < t → a ≠ t →\n        SatisfiesPDE lam η r (solS lam S0) (solI lam η r S0 I0 L0) (solL lam η r S0 I0 L0) a t) ∧\n      (∀ (S I L : ℝ → ℝ → ℝ),\n        ContinuousOn (Function.uncurry S) {p : ℝ × ℝ | 0 ≤ p.1 ∧ p.1 ≤ p.2} →\n        ContinuousOn (Function.uncurry I) {p : ℝ × ℝ | 0 ≤ p.1 ∧ p.1 ≤ p.2} →\n        ContinuousOn (Function.uncurry L) {p : ℝ × ℝ | 0 ≤ p.1 ∧ p.1 ≤ p.2} →\n        (∀ t : ℝ, 0 ≤ t → S 0 t = 1 ∧ I 0 t = 0 ∧ L 0 t = 0) →\n        (∀ a t : ℝ, 0 < a → a < t →\n          DifferentiableAt ℝ (Function.uncurry S) (a, t) ∧\n          DifferentiableAt ℝ (Function.uncurry I) (a, t) ∧\n          DifferentiableAt ℝ (Function.uncurry L) (a, t) ∧\n          SatisfiesPDE lam η r S I L a t) →\n        ∀ a t : ℝ, 0 ≤ a → a < t →\n          S a t = solS lam S0 a t ∧\n          I a t = solI lam η r S0 I0 L0 a t ∧\n          L a t = solL lam η r S0 I0 L0 a t) ∧\n      (∀ (S I L : ℝ → ℝ → ℝ),\n        ContinuousOn (Function.uncurry S) {p : ℝ × ℝ | 0 ≤ p.2 ∧ p.2 ≤ p.1} →\n        ContinuousOn (Function.uncurry I) {p : ℝ × ℝ | 0 ≤ p.2 ∧ p.2 ≤ p.1} →\n        ContinuousOn (Function.uncurry L) {p : ℝ × ℝ | 0 ≤ p.2 ∧ p.2 ≤ p.1} →\n        (∀ a : ℝ, 0 < a → S a 0 = S0 a ∧ I a 0 = I0 a ∧ L a 0 = L0 a) →\n        (∀ a t : ℝ, 0 < t → t < a →\n          DifferentiableAt ℝ (Function.uncurry S) (a, t) ∧\n          DifferentiableAt ℝ (Function.uncurry I) (a, t) ∧\n          DifferentiableAt ℝ (Function.uncurry L) (a, t) ∧\n          SatisfiesPDE lam η r S I L a t) →\n        ∀ a t : ℝ, 0 ≤ t → t < a →\n          S a t = solS lam S0 a t ∧\n          I a t = solI lam η r S0 I0 L0 a t ∧\n          L a t = solL lam η r S0 I0 L0 a t)",
+  "solution": {
+    "problem_id": "mo-241917",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226411",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:05:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:15:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-363557",
+  "title": "Composing equal characteristic and mixed characteristic deformations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363557",
+  "module": "OMAStatements.S_mo_363557",
+  "file": "statements/mo-363557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $k$ is an algebraically closed field of characteristic $p>0$ and $A$ is a $k$-point on a moduli space of certain objects over $k$. Suppose, moreover, that $A$ deforms to a $k[[t]]$-point $B$ and a $W(k)$-point $C$ (in characteristic $0$). I wonder if there is any literature discuss whether one can \"compose\" $B$ and $C$ to form a $W(k)[[t]]$-point $D$ that is a $p$-deformation of $B$ and a $t$-deformation of $C$?\n\nI am interested in this question because I am trying to show a $W(k)$-point $C$ as above always has a property $P$ relative to $A$. We know that holds when $A$ verifies a condition $E$. Furthermore, a lift of $B$ to characteristic zero always satisfies $E$, hence having property $P$. Therefore, if we can find a composition of $B$ and $C$, then, as reduction preserves $P$, we are done.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] [CharP k p] [IsAlgClosed k],\n    ¬ ∀ (M : Scheme.{u}) (B : point (PowerSeries k) M) (C : point (WittVector p k) M),\n      specialize PowerSeries.constantCoeff B = specialize WittVector.constantCoeff C →\n      ∃ D : point (PowerSeries (WittVector p k)) M,\n        specialize (PowerSeries.map WittVector.constantCoeff) D = B ∧\n        specialize PowerSeries.constantCoeff D = C",
+  "solution": {
+    "problem_id": "mo-363557",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205917",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:04.303286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:16:07Z"
+}
