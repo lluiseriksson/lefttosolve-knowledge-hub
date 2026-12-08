@@ -1,0 +1,36 @@
+{
+  "id": "mo-309390",
+  "title": "Boundary at infinity for projective manifolds?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309390",
+  "module": "OMAStatements.S_mo_309390",
+  "file": "statements/mo-309390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a compact real projective manifold, is there something \"like\" a boundary at infinity for its universal cover? \n\nIn the case of compact projective manifolds obtained from divisible convex sets (open convex sets admitting a co-compact action by a discrete group of projective transformations), the boundary of the convex set would be this \"boundary at infinity\". I would like to know whether such a thing exists (and how to define it) for universal covers of compact projective manifolds.",
+  "lean": "theorem main : ∀ {X P : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [TopologicalSpace P] [CompactSpace P] [T2Space P] (d : X → P), Continuous d → IsCompact (closure (graphImage d)) ∧ (∀ p, p ∈ ideal d ↔ ∀ K : Set X, IsCompact K → p ∈ closure (d '' Kᶜ)) ∧ (Topology.IsOpenEmbedding d → ideal d = frontier (range d))",
+  "solution": {
+    "problem_id": "mo-309390",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-309390.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:02.723253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:56Z"
+}

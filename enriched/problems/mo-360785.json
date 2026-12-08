@@ -1,0 +1,37 @@
+{
+  "id": "mo-360785",
+  "title": "Sizes of connected components from a random choice in a grid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/360785",
+  "module": "OMAStatements.S_mo_360785",
+  "file": "statements/mo-360785.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is inspired by the illustration in this recently updated question. So we take a (fairly big) $n$ and an $n \\times n$ grid where we draw at random one diagonal in each of the $1 \\times 1$ squares. \n\nThe result is a kind of maze in the 45° rotated grid of $\\sqrt2 \\times \\sqrt2$ squares (which I'll now consider as new unit cells $-$ more precisely, the grid cells would be in fact $\\frac{\\sqrt2}2 \\times \\frac{\\sqrt2}2 $, as the width of the labyrinth paths is $\\frac{\\sqrt2}2 $). I was wondering about the sizes of the connected components of such a labyrinth, and so I took Joseph O'Rourke's sample illustration and colored everything bigger than $1 \\times 1$ and $1 \\times 2$, which yields the following outcome:\n\nFor the two light blue regions and the big pink one between them, I have cheated a bit in coloring, as all three have tiny \"leaks\" into the infinite (yellow) part outside. In a strict sense, those three big regions would have to be yellow, but I think it makes sense to consider the infinite part as essentially linked to boundary effects only.\n\nAsking about the average area of a connected region for big $n$ may thus be an ill-defined question, and even if we only consider …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (Ω : Type) [Fintype Ω] (w : Ω → ℚ) (g : Ω → Fin (n+2) × Fin (n+2) → Bool), (∀ s, 0 ≤ w s) → (∑ s, w s) = 1 → (∀ (a : Fin n × Fin n) (p : Patch), (∑ s, if window (g s) a = p then w s else 0) = 1/512) →\n (∑ s, w s * (∑ a, (if single (window (g s) a) then 1 else 0))) / (n:ℚ)^2 = 1/16 ∧\n (∑ s, w s * (∑ a, ((if rising (window (g s) a) then 1 else 0) + (if falling (window (g s) a) then 1 else 0)))) / (n:ℚ)^2 = 1/64",
+  "solution": {
+    "problem_id": "mo-360785",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-360785.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:29.125348+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:50Z"
+}

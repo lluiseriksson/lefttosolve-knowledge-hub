@@ -1,0 +1,36 @@
+{
+  "id": "mo-343614",
+  "title": "For which locally ringed spaces is the structure sheaf given by LRS morphisms to the real line?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/343614",
+  "module": "OMAStatements.S_mo_343614",
+  "file": "statements/mo-343614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathsf{LRS}_{\\mathbb R}$ denote the category of locally $\\mathbb R$-ringed spaces.\n\nGiven a locally ringed space $(X,\\mathcal O_X)$, write $C_{(X,\\mathcal O_X)}^p$ for the hom-sheaf on $X$ of LRS morphisms $(X,\\mathcal O_X)\\to (\\mathbb R,C_\\mathbb{R}^p)$. This assignment defines an endofunctor $$\\mathsf{LRS}_{\\mathbb R}\\overset{C^p}{\\longrightarrow}\\mathsf{LRS}_{\\mathbb R}.$$\n\nTaking a local section $(U,\\mathcal O_X|_U)\\overset{(t,\\psi)}{\\longrightarrow}(\\mathbb R,C^\\infty_\\mathbb R)$ of $C^p_{(X,\\mathcal O_X)}(U)$ to $\\psi_{\\mathbb R}(1_\\mathbb R)$ defines (by Yoneda) a natural transformation $$c^p:C^p\\Rightarrow 1_{\\mathsf{LRS}_\\mathbb R}.$$\n\nThe component of $c^p$ at a $C^p$ premanifold with corners is an isomorphism. This follows from naturality coupled with the fact this holds for sectors in Euclidean space (usually almost by definition).\n\nQuestion. What other kinds of locally ringed spaces have this property?",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X] (U : Opens X),\n    Function.Bijective (coordinate (Y := U))",
+  "solution": {
+    "problem_id": "mo-343614",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-343614.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:20.279126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:54Z"
+}

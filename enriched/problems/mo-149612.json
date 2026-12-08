@@ -1,0 +1,36 @@
+{
+  "id": "mo-149612",
+  "title": "Is Eisenstein's map from binary cubic forms really injective when $\\Delta > 0$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/149612",
+  "module": "OMAStatements.S_mo_149612",
+  "file": "statements/mo-149612.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The four binary cubic forms, homogeneous cubics of the form $C_j(x,y) = a x^3 + b x^2 y + c x y^2+d y^3 = (a,b,c,d)$,\n\n$C_1 = (1,3,-15,-23)$, $C_2 = (1,3,-51,-203)$, $C_3 = (1,3,-33,-113)$, $C_4 = (2,18,36,-15)$\n\nhave Hessian $(b^2-3ac, b c-9 a d, c^2-3 b d)$ quadratic covariant forms respectively \n\n$Q_1 = 54(1,3,8)$, $Q_2 = 54(3,31,82)$, $Q_3 = 54(2,17,39)$, $Q_4 = Q_3$. \n\nThe substitution $\\begin{pmatrix}{x}\\\\{y}\\end{pmatrix} \\mapsto \\begin{pmatrix}{-5}&{-19}\\\\{1}&{4}\\end{pmatrix} \\begin{pmatrix}{x}\\\\{y}\\end{pmatrix}$ transforms $Q_2$ into $Q_3$ and $C_2$ into $C_4$ so $C_2$ and $C_4$ belong to the same $GL_2(\\mathbb{Z})$ class of binary cubic forms of discriminant 22356. The polynomials $C_j(x,1)$ generate three non-isomorphic cubic fields of the same discriminant, see Question 3448. $C_3$ and $C_4$ should belong to different $GL_2(\\mathbb{Z})$ classes of forms but have the same Hessian. \n\nQuestion: Why does this not agree with Eisenstein's result that sending $SL_2(\\mathbb{Z})$ classes of binary cubic forms of positive discriminant to $SL_2(\\mathbb{Z})$ classes of corresponding Hessian binary quadratic forms is injective? Have I overlooked something?",
+  "lean": "theorem main :\n    0 < disc 1 3 (-33) (-113) ∧ 0 < disc 2 18 36 (-15) ∧\n    hessian 1 3 (-33) (-113) = hessian 2 18 36 (-15) ∧\n    ∀ p q r s : ℤ, (p * s - q * r = 1 ∨ p * s - q * r = -1) →\n      ∀ ε : ℤ, (ε = 1 ∨ ε = -1) →\n        ¬ ∀ x y : ℤ, cubic 1 3 (-33) (-113) (p * x + q * y) (r * x + s * y)\n            = ε * cubic 2 18 36 (-15) x y",
+  "solution": {
+    "problem_id": "mo-149612",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T19:49:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-348478",
+  "title": "Links between differing notions of \"pseudo-measure\"'; or, why that name?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348478",
+  "module": "OMAStatements.S_mo_348478",
+  "file": "statements/mo-348478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(A pet peeve of mine is Mathematicians from field X noticing that field Y uses terminology which is very close to that from field X, and assuming there are Mathematical links. This question might be along these lines).\n\nIn the literature around Fourier transforms and multipliers on Abelian groups, the term \"pseudomeasure\" occurs. For example, Section 4.2 of Larsen's book defines a \"pseudomeasure\" to be bounded linear functional on $A(G)$ the Fourier algebra of $G$. Here $G$ is a locally compact abelian group and so $A(G)$ is identified with $L^1(\\widehat G)$ by the Fourier transform, and so pseudomeasures are simply the \"Fourier transforms\" of elements of $L^\\infty(\\widehat G)$. I guess the terminology arises because genuine measures on $G$ give rise to functionals on $A(G)$ by integration. (I have to say that my personal intuition is that this view is not wildly helpful.) The terminology has then been copied for non-abelian groups, and generalisations to $L^p$ spaces; see for example Chapter 4 of Derighetti's book.\n\nBy contrast, in Section 6.3 of Folland's book a psuedomeasure is a continuous linear functional on $C_{00}(G)$ the space of compactly supported continuous functions …",
+  "lean": "theorem main : (∀ (L : Folland) (n : ℤ), ‖transform L n‖ ≤ ‖L‖) ∧\n  Function.Injective transform",
+  "solution": {
+    "problem_id": "mo-348478",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-348478.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:26.299104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:52Z"
+}

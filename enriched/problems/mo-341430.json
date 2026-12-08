@@ -1,0 +1,36 @@
+{
+  "id": "mo-341430",
+  "title": "Can one embed a group scheme into a locally constant one such that the quotient exists",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/341430",
+  "module": "OMAStatements.S_mo_341430",
+  "file": "statements/mo-341430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a good enough base scheme (say of finite type over an algebraic closed field) and $G\\to S$ be a flat group scheme. I want to ask: can we always find a closed embedding $G\\to H$ into another flat group scheme $H$, such that $H$ is constant over S locally in the Zariski topology, and that $H/G$ exists as a scheme?",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [IsAlgClosed k] (D : Type) [Group D],\n    ¬ ∃ f : Spec (CommRingCat.of (Polynomial k)) ⟶ ∐ (fun _ : D => Spec (CommRingCat.of k)), IsClosedImmersion f",
+  "solution": {
+    "problem_id": "mo-341430",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-341430.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:18.605786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:33Z"
+}

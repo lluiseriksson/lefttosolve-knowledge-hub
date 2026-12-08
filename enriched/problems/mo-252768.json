@@ -1,0 +1,36 @@
+{
+  "id": "mo-252768",
+  "title": "What makes a geometric construction more or less stable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/252768",
+  "module": "OMAStatements.S_mo_252768",
+  "file": "statements/mo-252768.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm not entirely sure if this is \"research level\" math or not, but I asked on Math.SE and it was suggested I try asking here, so hopefully it's of interest to this community. (Original question on M.SE; I've done some rewording but this is essentially the same question.)\n\nMy question relates to the physical construction of geometric figures on a plane (so just normal, everyday Euclidean constructions). Some constructions are very \"stable,\" here meaning that even if you're not being terribly careful you usually end up with something quite close to the ideal result (eg. constructing an equilateral triangle). Others are quite \"unstable,\" such that you need to be very careful or your result could end up quite dramatically wrong (eg. constructing a 17-gon). Importantly, different constructions of the same figure seem to have differing stabilities.\n\nWhat makes one of these constructions more or less stable? Number of steps is obviously important, but I think there's more to it. For example, I can construct even quite large (power of 2)-gons accurately because all I have to do is bisection, whereas constructing a pentagon takes relatively few steps but is liable to come out visibly …",
+  "lean": "theorem main :\n    (∀ d : ℝ, 0 < d → d ≤ 2 → ∀ x y : ℝ,\n      (x^2 + y^2 = 1 ∧ (x-d)^2 + y^2 = 1 ∧ 0 ≤ y) ↔\n        (x = d/2 ∧ y = height d)) ∧\n    (∀ d : ℝ, 0 < d → d < 2 → ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧\n      ∀ a b : ℝ, 0 < a → a ≤ 2 → 0 < b → b ≤ 2 →\n        |a-d| < r → |b-d| < r → |height a - height b| ≤ C * |a-b|) ∧\n    (∀ r C : ℝ, 0 < r → 0 ≤ C → ∃ a : ℝ, 0 < a ∧ a < 2 ∧\n      |a-2| < r ∧ C * |a-2| < |height a - height 2|) ∧\n    (∀ (f g : ℝ → ℝ) (A B : ℝ),\n      (0 ≤ A ∧ 0 ≤ B) →\n      (∀ x y, |f x - f y| ≤ A * |x-y|) →\n      (∀ x y, |g x - g y| ≤ B * |x-y|) →\n      ∀ x y, |g (f x) - g (f y)| ≤ (B*A) * |x-y|)",
+  "solution": {
+    "problem_id": "mo-252768",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227799",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T19:49:06.911862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:43Z"
+}

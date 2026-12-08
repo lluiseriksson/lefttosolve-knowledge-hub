@@ -1,0 +1,36 @@
+{
+  "id": "mo-28925",
+  "title": "An analogue of an old proposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/28925",
+  "module": "OMAStatements.S_mo_28925",
+  "file": "statements/mo-28925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-28925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the absolute value $|C|=(C^*C)^\\frac{1}{2}$ and the\nHilbert-Schmidt norm\n $\\parallel C\\parallel_{HS}=(trC^*C)^\\frac{1}{2}$ of the operator $C$. The\nfollowing inequality is shown by Araki et al in 'An Inequality for\nHilbert-Schmidt Norm, Commun. Math. Phys. 81, 89-96 (1981)'\n\n For any two bounded linear operators $A$ and $B$ on a Hilbert space\n $\\mathbb{H}$,\n $$\\parallel |A|-|B| \\parallel_{HS}\\le\n\\sqrt{2}\\parallel A-B \\parallel_{HS},$$\n and the factor $\\sqrt{2}$ is\n best possible.\n\nWhat is the best constant factor $c$ such that\n$$\\parallel |A|+|B| \\parallel_{HS}\\ge c\\parallel A+B\n\\parallel_{HS}?$$",
+  "lean": "theorem main : ∀ c : ℝ,\n    (∀ (n : ℕ) (A B P Q : Matrix (Fin n) (Fin n) ℂ),\n      P.PosSemidef → P * P = Aᴴ * A → Q.PosSemidef → Q * Q = Bᴴ * B →\n        c * hs (A + B) ≤ hs (P + Q)) ↔\n      c ≤ Real.sqrt (2 * Real.sqrt 2 - 2)",
+  "solution": {
+    "problem_id": "mo-28925",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229028",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:49:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:58Z"
+}

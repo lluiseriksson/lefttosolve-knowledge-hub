@@ -1,0 +1,37 @@
+{
+  "id": "mo-458416",
+  "title": "Rings where all indecomposable modules are projective or injective",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/458416",
+  "module": "OMAStatements.S_mo_458416",
+  "file": "statements/mo-458416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a semi-perfect noetherian ring.\n\nIs there a nice classification of such $A$ such that every indecomposable finitely generated $A$-module is projective or injective?\n\nIm also interested in possibly larger classes of rings or even categories, like:\n\nIs there a classification of abelian categories with nice properties (like Krull-Schmidt) such that every object is a direct sum of projective and/or injective objects?\n\nIf $A$ is finite dimensional algebra over an algebraically closed field $K$, the classification is not so hard:\n\nA (we can assume A is connected) is Morita equivalent to one of the following algebras:\n\n-$K$\n\n-$KQ$, where $Q$ is of Dynkin type $A_2$ or of Dynkin type $A_3$ with opposite\norientations.\n\nSuch rings $A$ should be of global dimension at most 1:\nLet $S$ be a simple $A$-module that is not projective.\nThen $\\Omega^1(S)$ must be projective (as it does not contain injective direct summands). Thus $pd(S) \\leq 1$ for all simples $S$ and thus the global dimension of $A$ is at most $1$. So for Artin algebras one can use the classification of hereditary representation-finite algebras now. The condition furthermore implies that every simple module is …",
+  "lean": "theorem main : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A],\n    (∀ (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M],\n        IsIndecomposableModule A M → Module.Projective A M ∨ Module.Injective A M) ↔\n      IsSemisimpleRing A",
+  "solution": {
+    "problem_id": "mo-458416",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227630",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:52:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-301866",
+  "title": "Do subvarieties naturally map to the hilbert scheme of points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301866",
+  "module": "OMAStatements.S_mo_301866",
+  "file": "statements/mo-301866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth (complex) variety, and $V\\subset X$ a reduced, normal subvariety. Fix $k\\geq 0$. Then there exists an $n$ such that: for a generic point $v\\in V$, we can intersect $V$ with the order $k$ nilpotent neighborhood $\\rm{Spec} \\mathcal{O}_X/m_{X,v}^k$ of $v$ in $X$ to get a point in the punctual Hilbert scheme $X^{[n]}$ of $X$. We thus get a map from an open subset of $V$ to $X^{[n]}$.\n\nQuestion: Is there a way to extend this map to all of $V$? If not, is there a larger/different space of \"local germs on $X$\" to which $V$ maps?\n\nI am willing to make the target space as singular as neccessary, and $k$ as large as neccessary but I want $V$ to map there, not just a blowup of $V$.\n\nWhy I think V has to be normal An example I have in mind is a nodal curve sitting in the plane. Then it seems like I really need to go to the normalization to get a reasonable map. Intuitively, it seems like it might be enough to take $V$ such that its \"everywhere locally analytically irreducible', or in other words the completion of $\\mathcal{O}_{V,v}$ is a domain for all $v\\in V$.\n\nThanks!",
+  "lean": "theorem main : ∃ (U : Set E), IsOpen U ∧ 0 ∈ U ∧\n    ∃ F : E → R →ₗ[ℂ] E,\n      (∀ f, ContinuousWithinAt (fun p => F p f) (U ∩ {p | cone p}) 0) ∧\n      Function.Surjective (F 0) ∧ (∀ f g, F 0 f = 0 → F 0 (f*g) = 0) ∧\n      (∀ p ∈ U, cone p → p ≠ 0 → ∀ f, F p f = 0 ↔ f ∈ fat p)",
+  "solution": {
+    "problem_id": "mo-301866",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-301866.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:00.300618+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:36Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-369479",
+  "title": "Eilenberg–Zilber-type theorem for Map([n],A), where the degeneracy maps for [n] are forgotten",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369479",
+  "module": "OMAStatements.S_mo_369479",
+  "file": "statements/mo-369479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following statement should be immediately implied by Eilenberg–Zilber theorem if the sequences $(i_0,\\ldots,i_k)$ below are only monotone. But I need the strict monotone version which I believe to be true, as I have checked it for degree 0 and 1.\n\nLet $A=(A_k)_{k\\geqslant 0}$ be a cosimplicial object in an abelian category. Denote by $\\partial_k^r:A_{k-1}\\rightarrow A_k$ and $\\sigma_k^r:A_{k+1}\\rightarrow A_k$ its coface and codengeneracy maps respectively. We have the associated unnormalized cochain complex\n$$C^{*}(A):~ 0\\xrightarrow{} A_0\\xrightarrow{\\delta_1} A_1\\xrightarrow{\\delta_2} A_2\\xrightarrow{\\delta_3} \\cdots $$\nwhere $\\displaystyle \\delta_k=\\sum_{r=0}^k (-1)^r\\partial_k^r$.\n\nNow let $n$ be a positive integer. Denote by $\\Delta_k^n$ the set of sequences $(i_0,\\ldots,i_k)$ of integers satisfying $0\\leqslant i_0<\\cdots <i_k\\leqslant n$. Consider the following cochain complex\n$$C^{*}_{\\Delta^n}(A):~ 0\\xrightarrow{} A_0^{\\oplus\\Delta^n_0}\\xrightarrow{\\delta'_1} A_1^{\\oplus\\Delta^n_1}\\xrightarrow{\\delta'_2} \\cdots \\xrightarrow{\\delta'_n} A_n^{\\oplus\\Delta^n_n}\\xrightarrow{} 0 $$\nwhere for each element $\\mathbf{a}=(a_{i_0,\\ldots,i_k})\\in A_k^{\\oplus\\Delta^n_k} …",
+  "lean": "theorem main : ∀ (A : CosimplicialObject AddCommGrpCat.{0}) (n : ℕ), 0 < n → ∀ k ≤ n,\n (∀ x : V A k, (k = n ∨ d A k x = 0) → Bs A n k (fun _ => x) → B A k x) ∧\n (∀ y : Idx n k → V A k, (k = n ∨ ds A n k y = 0) → ∃ x : V A k, (k = n ∨ d A k x = 0) ∧ Bs A n k (fun i => y i - x))",
+  "solution": {
+    "problem_id": "mo-369479",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-369479.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:30.855642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:48Z"
+}

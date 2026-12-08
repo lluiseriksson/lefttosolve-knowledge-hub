@@ -1,0 +1,36 @@
+{
+  "id": "mo-404051",
+  "title": "Estimate word-metric length in free nilpotent groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/404051",
+  "module": "OMAStatements.S_mo_404051",
+  "file": "statements/mo-404051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to estimate the length of a word in a free nilpotent group. As the first example, I would like to estimate the word metric in the Heisenberg group $H_3$. This is the group of upper triangulate matrices with integer entries and ones on the diagonal. In this particular case, we generate the Heisenberg group by the matrices $\\mathrm{Id}_3 + e_{1,2}$ and $\\mathrm{Id}_3+ e_{2,1}$. The word length of an element is the number of generators employed to write the element in the shortest possible form.\nI found the following in a beamer presentation of Pansu (https://www.imo.universite-paris-saclay.fr/~pansu/oxford13nov10_beamer.pdf, page 4):\n\nHeisenberg group in its Carnot-Carathéodory metric gives a sharp approximation of the word metric on the integral Heisenberg group\n\n(the integral Heisenberg group is what I defined as Heisenberg group above). However, I could not find a reference for the sharp approximation (and I don't know about Carnot-Carathéodory metrics, so any reference of this topic is welcome). Also, I am new to the length metric and related topics, so I don't know if there is a closed formula for the length which is unknown to me.\n\nFor example:\nAs a general …",
+  "lean": "theorem main : ∃ C : ℝ, 0 < C ∧ ∀ a b c : ℤ,\n    (|(a : ℝ)| + |(b : ℝ)| + Real.sqrt |(c : ℝ)|) / C ≤ (wordLength (heis a b c) : ℝ) ∧\n    (wordLength (heis a b c) : ℝ) ≤ C * (|(a : ℝ)| + |(b : ℝ)| + Real.sqrt |(c : ℝ)|)",
+  "solution": {
+    "problem_id": "mo-404051",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228995",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T19:46:27.563189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:59:31Z"
+}
