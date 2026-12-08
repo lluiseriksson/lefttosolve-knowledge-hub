@@ -1,0 +1,36 @@
+{
+  "id": "mo-143399",
+  "title": "Hermitian forms over quaternion algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143399",
+  "module": "OMAStatements.S_mo_143399",
+  "file": "statements/mo-143399.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143399.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Notations: Let $Q=(a,b)$ be a quaternion algebra over a field of characteristic $\\neq 2$, i.e. $i^2=a, j^2=b, k=ij, ij=-ji$. Consider $K=k(t)(\\alpha)$, where $\\alpha=\\sqrt{at^2+b}$. Let $\\sigma=Int(i)\\circ\\tau$, here we define $Int(i)(x)=ixi^{-1}$ and $\\tau$ is canonical involution given by $\\tau(x_1+x_2i+x_3j+x_4k)=x_1-x_2i-x_3j-x_4k$. Thus $\\sigma$ will be an orthogonal involution on $Q$.\n\nNow $Q$ splits over $K$ and canonical involution on $M_2(K)$ is defined by $*:\\begin{pmatrix}x & y \\\\z & w\\end{pmatrix}\\to \\begin{pmatrix} w & -y \\\\-z & x \\end{pmatrix} $. Splitting of $(Q,\\tau)$ can be given by $f:(Q,\\tau)\\to M_2(K)$ by mapping $i\\to \\begin{pmatrix} \\alpha & 0 \\\\0 & -\\alpha \\end{pmatrix}, j\\to \\begin{pmatrix} 0 & b \\\\1 & 0 \\end{pmatrix}$. In this case $f$ is isomorphism of algebra with involution i.e. $*\\circ f=f\\circ\\tau$.\n\nI have following questions: \n\n1.$(Q,\\sigma)$ also splits on $(M_2(K))$ what will be an isomorphism preserving involutions?\n\n2.Given a skew-hermitian form say $<i,j,k>$ with respect to $\\tau$ how we can explicitly calculate corresponding hermitian form wrt $\\sigma$. \n\nI first thought that multiplication by image of $i$ to the canonical involution on …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K], (2 : K) ≠ 0 → ∀ a b t α : K, a ≠ 0 → b ≠ 0 →\n      α ^ 2 = a * t ^ 2 + b →\n        Nonempty (QuaternionAlgebra K a 0 b ≃ₐ[K] Matrix (Fin 2) (Fin 2) K)",
+  "solution": {
+    "problem_id": "mo-143399",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209839",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.37283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-327396",
+  "title": "Scaling Yetter--Drinfeld Modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/327396",
+  "module": "OMAStatements.S_mo_327396",
+  "file": "statements/mo-327396.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A braided vector space is a pair $(V,\\sigma)$ consisting of a vector space $V$, and a linear map $\\sigma:V \\otimes V \\to V \\otimes V$, satisfying the Yang--Baxter equation. Ee can scale the braiding by $\\lambda \\in \\mathbb{C}$ to produce a new braiding $\\lambda \\sigma$. \n\nGiven a Yetter--Drinfeld module $(V,\\bullet,\\delta)$, a braiding is given by \n$$\n\\sigma: V \\otimes V \\to V \\otimes V, ~~~~~~~ v \\otimes w \\mapsto v_{(-1)}\\bullet w \\otimes v_{(0)}.\n$$\nAs above, scaling this braiding again gives a braiding - however it does not come from any obvious rescaling of the Yetter--Drinfeld module. Is their some clever way to scale $(V,\\bullet,\\delta)$ so that its asociated braiding is $\\lambda \\sigma$?",
+  "lean": "theorem main : ∀ c : ℂ, c ≠ 1 → ¬ ∃ (act : ℂ →ₗ[ℂ] ℂ →ₗ[ℂ] ℂ) (δ : ℂ →ₗ[ℂ] TensorProduct ℂ ℂ ℂ),\n    (∀ w, act 1 w = w) ∧ (∀ v, TensorProduct.lid ℂ ℂ (δ v) = v) ∧\n    ∀ v w, TensorProduct.map (act.flip w) (LinearMap.id : ℂ →ₗ[ℂ] ℂ) (δ v) = c • (w ⊗ₜ[ℂ] v)",
+  "solution": {
+    "problem_id": "mo-327396",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195484",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.39178+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:25:18Z"
+}

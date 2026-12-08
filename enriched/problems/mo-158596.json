@@ -1,0 +1,37 @@
+{
+  "id": "mo-158596",
+  "title": "Joint representation of the semi-direct product of the metaplectic group and Heisenberg group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/158596",
+  "module": "OMAStatements.S_mo_158596",
+  "file": "statements/mo-158596.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158596.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a symplectic space $W$ over a local field $F$ and a additive character $\\psi$ of $F$, we can construct the Weil representation $\\omega_\\psi$, which can be viewed as a representation of the semi-direct product $Mp(W)\\ltimes H(W)$, where $Mp(W)$ is the metaplectic group and $H(W)$ is the Heisenberg group. \n\n My question is: are these all of the irreducible representations of the semi-direct product $Mp(W)\\ltimes H(W)$? If it is true, can anybody point out a reference? If it is false, why? Is there any easy counter-example?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (J : Jacobi G), ∃ ρ : Representation ℂ G ℂ,\n  (∀ S : Submodule ℂ ℂ, (∀ g, ∀ v ∈ S, ρ g v ∈ S) → S = ⊥ ∨ S = ⊤) ∧\n  ∀ (ψ : AddChar ℝ ℂ) (ω : Representation ℂ G Sch), Continuous ψ → ψ ≠ 1 → WeilRestriction J ψ ω → ¬ ∃ e : ℂ ≃ₗ[ℂ] Sch, ∀ g v, e (ρ g v) = ω g (e v)",
+  "solution": {
+    "problem_id": "mo-158596",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-158596.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:15:56.600562+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:23Z"
+}

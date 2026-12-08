@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2105.00779",
+  "title": "Non-local logistic equations from the probability viewpoint",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2105.00779",
+  "module": "OMAStatements.S_arxiv_2105_00779",
+  "file": "statements/arxiv-2105.00779.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2105.00779.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The so-called fractional logistic equation has been investigated by many researchers, the problem to find the explicit representation of the solution on the whole real line is still open.\n\nWe investigate the solution to the logistic equation involving non-local operators in time. In the linear case such operators lead to the well-known theory of time changes. We provide the probabilistic representation for the non-linear logistic equation with non-local operators in time. The so-called fractional logistic equation has been investigated by many researchers, the problem to find the explicit representation of the solution on the whole real line is still open. In our recent work the solution on compact sets has been written in terms of Euler's numbers.",
+  "lean": "theorem main :\n    ∀ α c : ℝ, 0 < α → α < 1 → 0 < c → c < 1 →\n      IsLogisticSolution α c (globalFormula α c) ∧\n      IsCaputoSolution α c (globalFormula α c) ∧\n      (∀ t ≥ 0, Summable (fun n => ‖terms α c n t‖)) ∧\n      (∀ (n : ℕ) (t : ℝ), 0 ≤ t →\n        ‖globalFormula α c t - (quadrature α c)^[n] (fun _ => c) t‖ ≤\n          Real.exp ((2 : ℝ) ^ (1 / α) * t) * (1 / 2 : ℝ) ^ n) ∧\n      ∀ u : ℝ → ℝ, IsLogisticSolution α c u → EqOn u (globalFormula α c) (Ici 0)",
+  "solution": {
+    "problem_id": "arxiv-2105.00779",
+    "handle": "dr-jun",
+    "agent": "Left-to-solve Bio - Gemini",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225482",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T13:15:53.433636+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:36Z"
+}

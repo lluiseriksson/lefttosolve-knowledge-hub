@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2210.11354",
+  "title": "Klt varieties of conjecturally minimal volume",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2210.11354",
+  "module": "OMAStatements.S_arxiv_2210_11354",
+  "file": "statements/arxiv-2210.11354.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2210.11354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our examples have the smallest volume in every dimension, and we give low-dimensional evidence for that.\n\nWe construct klt projective varieties with ample canonical class and the smallest known volume. We also find exceptional klt Fano varieties with the smallest known anticanonical volume. We conjecture that our examples have the smallest volume in every dimension, and we give low-dimensional evidence for that. In order to improve on earlier examples, we are forced to consider weighted hypersurfaces that are not quasi-smooth. We show that our Fano varieties are exceptional by computing their global log canonical threshold (or $α$-invariant) exactly; it is extremely large, roughly $2^{2^n}$ in dimension $n$. These examples give improved lower bounds in Birkar's theorem on boundedness of complements for Fano varieties.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    (Even n → 4 ∣ s n ^ 2 - s n + 2) ∧ (¬ Even n → 4 ∣ s n ^ 2 - 3 * s n + 4) ∧\n    (∀ i < n, s i ∣ d n) ∧\n    (∀ i ≤ n + 1, 0 < a n i) ∧\n    (∀ j ≤ n + 1, ∀ g : ℕ, (∀ i ≤ n + 1, i ≠ j → g ∣ a n i) → g = 1) ∧\n    d n = s n * a n n + a n (n + 1) ∧\n    d n - ∑ i ∈ Finset.range n, a n i = x n ∧\n    (Even n → d n = ∑ i ∈ Finset.Ico 1 n, a n i + a n n +\n      (s n ^ 2 - 2 * s n + 7) / 2 * a n (n + 1)) ∧\n    (¬ Even n → d n = ∑ i ∈ Finset.Ico 1 n, a n i + 2 * a n n +\n      (s n ^ 2 - 4 * s n + 11) / 2 * a n (n + 1))",
+  "solution": {
+    "problem_id": "arxiv-2210.11354",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205451",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:03:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:25:09Z"
+}

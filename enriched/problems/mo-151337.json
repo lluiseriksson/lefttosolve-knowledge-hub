@@ -1,0 +1,36 @@
+{
+  "id": "mo-151337",
+  "title": "Using Crump-Mode-Jagers processes to get logarithmic bound on a random tree height",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/151337",
+  "module": "OMAStatements.S_mo_151337",
+  "file": "statements/mo-151337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently pursuing my PhD degree and in my research I came across a family of random trees. I need to prove a logarithmic asymptotic bound for the heights of such trees as their size grows. I found a paper \"A note on the growth of random trees\" by J. D. Biggins, D. R. Grey describing an approach using Crump-Mode-Jagers branching processes. The basis for this approach is Theorem 5 from \"The First Birth Problem for an Age-dependent Branching Process\" by J.F.C. Kingman (http://www.jstor.org/stable/2959121) and Theorem 2 from \"The growth and spread of the general branching random walk\" by J.D.Biggins (http://biggins.staff.shef.ac.uk/growth.html).\n\nThe trees I am interested in are generated as follows. Let $\\Gamma$ be a fixed discrete probability distribution on a finite set of natural numbers.\n\n1) Each node $v \\in V(T_i)$ of a tree $T_i$ has an assosiated weight $w^{(i)}(v)$.\n\n2) $V(T_0) = \\{ v_0 \\}$ with $w^{(0)}(v_0) = 1$.\n\n3) For $i = 0, \\dots, n-1$ the tree $T_{i+1}$ is constructed from $T_i$ by adding $\\eta_i$ new children to a random node $\\xi_i$, where $\\eta_i \\in \\Gamma$ and the probability to pick a specific $v \\in V_i$ is proportional to its weight, that is:\n $$\n …",
+  "lean": "theorem main : ∀ (b : ℕ) (p : Fin (b+1) → ℝ), (∀ j, 0 ≤ p j) → (∑ j, p j) = 1 →\n  ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, avg p (fun s => if C * Real.log (n+1) < height s then 1 else 0) n [(0,1)] ≤ 1 / (n+1 : ℝ)^2",
+  "solution": {
+    "problem_id": "mo-151337",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-151337.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:15:40.78631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:41Z"
+}

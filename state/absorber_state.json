@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 477,
-  "last_cycle_utc": "2026-12-08T13:14:03Z",
-  "last_total_solved": 50512,
+  "cycles_run": 478,
+  "last_cycle_utc": "2026-12-08T13:28:30Z",
+  "last_total_solved": 50528,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16844,
+    "pending": 16857,
     "misstated": 1927,
     "known": 8502,
     "warmup": 82,
-    "step": 20064
+    "step": 20067
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -13611,6 +13611,7 @@
     "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H3",
     "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4.R1.H1",
     "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4.R1.H2",
+    "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H1",
     "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4.R1.H1",
     "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4.R1.H2",
     "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4.R1.H3",
@@ -18067,6 +18068,7 @@
     "arxiv-1906.06174",
     "arxiv-1906.06192",
     "arxiv-1906.06657",
+    "arxiv-1906.07856",
     "arxiv-1906.08518",
     "arxiv-1906.08518.R1.H1",
     "arxiv-1906.08518.R1.H2",
@@ -18457,6 +18459,7 @@
     "arxiv-2104.13804",
     "arxiv-2104.15128",
     "arxiv-2105.00737",
+    "arxiv-2105.00779",
     "arxiv-2105.02686",
     "arxiv-2105.04137",
     "arxiv-2105.04147",
@@ -19682,6 +19685,7 @@
     "arxiv-2603.04876",
     "arxiv-2603.05100.R1.H1",
     "arxiv-2603.05100.R1.H2",
+    "arxiv-2603.06335",
     "arxiv-2603.07808",
     "arxiv-2603.08311",
     "arxiv-2603.08510.R1.H1",
@@ -21004,6 +21008,7 @@
     "mo-129865",
     "mo-129909",
     "mo-129917",
+    "mo-129961",
     "mo-130120",
     "mo-130121",
     "mo-130123",
@@ -21518,6 +21523,7 @@
     "mo-151171",
     "mo-151192",
     "mo-151329",
+    "mo-151337",
     "mo-151344",
     "mo-151489",
     "mo-151567",
@@ -21690,6 +21696,7 @@
     "mo-158509",
     "mo-158540",
     "mo-158546",
+    "mo-158596",
     "mo-158635",
     "mo-158649",
     "mo-158654",
@@ -23128,6 +23135,7 @@
     "mo-217656",
     "mo-217688",
     "mo-217725",
+    "mo-217744",
     "mo-217754",
     "mo-217798",
     "mo-217813",
@@ -23278,6 +23286,7 @@
     "mo-222059",
     "mo-222116",
     "mo-222135",
+    "mo-222175",
     "mo-222182",
     "mo-222184",
     "mo-222198",
@@ -24797,6 +24806,7 @@
     "mo-266737",
     "mo-266771",
     "mo-266781",
+    "mo-266783",
     "mo-266811",
     "mo-266863",
     "mo-266957",
@@ -26694,6 +26704,7 @@
     "mo-321799",
     "mo-321849",
     "mo-321864",
+    "mo-321868",
     "mo-321884",
     "mo-321885",
     "mo-321898",
@@ -29061,6 +29072,7 @@
     "mo-382731",
     "mo-382834",
     "mo-382896",
+    "mo-382923",
     "mo-382934",
     "mo-382968",
     "mo-382980",
@@ -33824,6 +33836,7 @@
     "mo-512056",
     "mo-512090",
     "mo-512095",
+    "mo-512137",
     "mo-512148",
     "mo-512153",
     "mo-512200",
@@ -33946,6 +33959,7 @@
     "mo-52143",
     "mo-52328",
     "mo-52355",
+    "mo-52539",
     "mo-52552.R1.H1",
     "mo-52635",
     "mo-52732",
@@ -50160,7 +50174,9 @@
     "opg-caccetta-haggkvist-conjecture.R3.H1",
     "opg-caccetta-haggkvist-conjecture.R3.H2.R1.H1",
     "opg-chords-of-longest-cycles.R2.H1",
+    "opg-chords-of-longest-cycles.R2.H2.R1.H1",
     "opg-chords-of-longest-cycles.R2.H2.R1.H1.R1.H1",
+    "opg-chords-of-longest-cycles.R2.H2.R1.H1.R1.H2",
     "opg-chromatic-number-of-associahedron",
     "opg-chromatic-number-of-common-graphs",
     "opg-circular-colouring-the-orthogonality-graph",
@@ -50767,21 +50783,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 378,
-      "utc": "2026-12-07T07:40:04Z",
-      "total_solved": 48083,
-      "new_absorbed": 134,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15815,
-        "misstated": 1927,
-        "known": 8298,
-        "warmup": 82,
-        "step": 18868
-      }
-    },
     {
       "cycle": 379,
       "utc": "2026-12-07T08:02:02Z",
@@ -52265,6 +52266,21 @@
         "known": 8502,
         "warmup": 82,
         "step": 20064
+      }
+    },
+    {
+      "cycle": 478,
+      "utc": "2026-12-08T13:28:30Z",
+      "total_solved": 50528,
+      "new_absorbed": 16,
+      "enriched_now": 31,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16857,
+        "misstated": 1927,
+        "known": 8502,
+        "warmup": 82,
+        "step": 20067
       }
     }
   ]

@@ -1,0 +1,36 @@
+{
+  "id": "mo-382923",
+  "title": "When is the dual infinitesimal generator of a S.D.E self-adjoint and negative definite?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/382923",
+  "module": "OMAStatements.S_mo_382923",
+  "file": "statements/mo-382923.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382923.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a S.D.E and the dual of its infinitesimal generator $\\cal L^*$ (as given below), are there general conditions known (\"iff\"?) when this $\\cal L^*$ would be,\n\n• self-adjoint i.e $\\int f ({\\cal L}^* h) = \\int h ({\\cal L}^* f)$\n\n• and negative-definite i.e $\\int f ({\\cal L}^* f) \\leq 0$\n?\n\nGiven ``nice\" functions $b : \\mathbb{R}^n \\rightarrow \\mathbb{R}^{n \\times n}$ and $\\sigma : \\mathbb{R}^n \\rightarrow \\mathbb{R}^{n \\times n}$, we consider a homogeneous S.D.E $d{X_t} = b(X_t)d{t} + \\sigma(X_t)d{B_t}$ and its corresponding infinitesimal generator ${\\cal L}$ is s.t it acts on test functions $f$ as,\n${\\cal L}f(x) = \\sum_{i=1}^n b_i(x) \\cdot \\partial_i f + \\frac{1}{2} \\sum_{i,j=1}^n (\\sigma \\sigma^\\top)_{ij} \\cdot \\partial_i \\partial_j f$\n\nGiven ${\\cal L}$ as above, we define the operator ${\\cal L}^*$ s.t for any two bounded measurable $f$ and $h$ we have, $\\int ({\\cal L}f)h = \\int f ({\\cal L}^* h)$.\n\nThen it follows that,\n$\\mathcal{L}^{*} f (x) = - \\sum_{i=1}^{n}\\partial_{i}\\left(f \\cdot b_{i}(x)\\right) + \\frac{1}{2}\\sum_{i,j=1}^{n}\\partial_{i}\\partial_{j}\\left((\\sigma(x)(\\sigma(x))^{\\top})_{i,j} \\cdot f\\right)$",
+  "lean": "theorem main : ∀ (n : ℕ) (b : EuclideanSpace ℝ (Fin n) → Fin n → ℝ)\n    (σ : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ)\n    (_hb : ∀ i, ContDiff ℝ ∞ (fun x => b x i))\n    (_hσ : ∀ i j, ContDiff ℝ ∞ (fun x => σ x i j)),\n    ((∀ f h : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n        ContDiff ℝ ∞ h → HasCompactSupport h →\n        ∫ x, f x * dualGen b σ h x = ∫ x, h x * dualGen b σ f x) ↔\n      (∀ x i, b x i = (1 / 2) * (∑ j, pd j (fun y => diffusion σ y i j) x))) ∧\n    ((∀ x i, b x i = (1 / 2) * (∑ j, pd j (fun y => diffusion σ y i j) x)) →\n      ∀ f : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n        ∫ x, f x * dualGen b σ f x ≤ 0)",
+  "solution": {
+    "problem_id": "mo-382923",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227449",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:15:51.528272+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:25:20Z"
+}

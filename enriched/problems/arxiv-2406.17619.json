@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2406.17619",
+  "title": "The Topological Behavior of Preferential Attachment Graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2406.17619",
+  "module": "OMAStatements.S_arxiv_2406_17619",
+  "file": "statements/arxiv-2406.17619.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2406.17619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the mean-normalized Betti numbers converge to power-law distributions, and we present numerical evidence.\n\nWe investigate the higher-order connectivity of scale-free networks using algebraic topology. We model scale-free networks as preferential attachment graphs, and we study the algebraic-topological properties of their clique complexes. We focus on the Betti numbers and the homotopy-connectedness of these complexes. We determine the asymptotic almost sure orders of magnitude of the Betti numbers. We also establish the occurence of homotopical phase transitions for the infinite complexes, and we determine the critical thresholds at which the homotopy-connectivity changes. This partially verifies Weinberger's conjecture on the homotopy type of the infinite complexes. We conjecture that the mean-normalized Betti numbers converge to power-law distributions, and we present numerical evidence. Our results also highlight the subtlety of the scaling limit of topology, which arises from the tension between topological operations and analytical limiting process. We discuss such tension at the end of the Introduction.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (T m : ℕ) (_ : 2 ≤ T) (_ : 0 < m)\n    (ψ : ℕ → ℝ) (_ : ψ 1 = 1) (_ : ∀ i, 1 < i → i ≤ T → 0 < ψ i ∧ ψ i < 1)\n    (U : Edge T m → Ω → ℝ)\n    (_ : ∀ e, Measurable (U e))\n    (_ : iIndepFun (β := fun _ : Edge T m => ℝ) U P)\n    (_ : ∀ e, P.map (U e) = cond volume (Ico 0 (tailMass ψ T (e.1.val - 1)))),\n    iIndepFun (β := fun _ : Edge T m => ℕ) (fun e => endpoint (tailMass ψ T) ∘ U e) P ∧\n      ∀ (e : Edge T m) (v : ℕ), 0 < v → v < e.1.val →\n        P ((endpoint (tailMass ψ T) ∘ U e) ⁻¹' {v}) =\n          ENNReal.ofReal (ψ v * tailMass ψ T v / tailMass ψ T (e.1.val - 1))",
+  "solution": {
+    "problem_id": "arxiv-2406.17619",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205397",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:46.957751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:35Z"
+}

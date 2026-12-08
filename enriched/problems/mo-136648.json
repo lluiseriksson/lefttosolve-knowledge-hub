@@ -1,0 +1,36 @@
+{
+  "id": "mo-136648",
+  "title": "Counting the number of rooted trees given the distance distribution at each level",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/136648",
+  "module": "OMAStatements.S_mo_136648",
+  "file": "statements/mo-136648.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a tree with a given root, let $d_i$ be the number of vertices at distance $i$ from the root. Given the distance distribution $d =[d_1, d_2, \\cdots, d_k]$ ($k$ is the diameter), how many (non-isomorphic) trees can we construct with the same root?\n\nFurther, if we restrict the maximum degree of each vertex to be some constant $c$, how does the count change?\nEven more, how many connected simple graphs can we construct such that at least one vertex has the distance distribution $d$.\n\nMOTIVATION:\n\nThis is a problem in mathematical chemistry or precisely Inverse QSAR. I would chose $c$ to be 4 (maximum valency of atoms). Some function of distance distribution $d$ are used as \"descriptor\" of molecules (topological indices) and correlation are established between these descriptors and bioactivity. Now the problem is to design molecules (graph representations) that would correspond to the descriptors.",
+  "lean": "theorem main : ∀ (k : ℕ) (d : Fin k → ℕ) (c : ℕ),\n    (classCount d true true none : ℚ) = labeledSum d true true none ∧\n    (classCount d true true (some c) : ℚ) = labeledSum d true true (some c) ∧\n    (classCount d false false none : ℚ) = labeledSum d false false none",
+  "solution": {
+    "problem_id": "mo-136648",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206868",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:59.793873+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:57Z"
+}

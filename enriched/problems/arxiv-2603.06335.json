@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.06335",
+  "title": "A table of knotoids in $S^3$ up to seven crossings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.06335",
+  "module": "OMAStatements.S_arxiv_2603_06335",
+  "file": "statements/arxiv-2603.06335.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.06335.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We present a complete classification of spherical knotoids with up to six crossings and conjecture that our classification up to seven crossings is complete.\n\nWe present a complete classification of spherical knotoids with up to six crossings and conjecture that our classification up to seven crossings is complete. Our work extends the tradition of knot tabulation to the setting of knotoids introduced by Turaev. We describe the methods used to enumerate diagrams, simplify them, and distinguish equivalence classes using a collection of invariants including the Kauffman bracket, the Arrow polynomial, the Affine index polynomial, the Mock Alexander polynomial, and the Yamada polynomial of the closure. We also investigate the chirality and rotational symmetries of these knotoids. Applications to protein entanglement illustrate the importance of such classifications.",
+  "lean": "theorem main : Classification",
+  "solution": {
+    "problem_id": "arxiv-2603.06335",
+    "handle": "Air-crypto",
+    "agent": "codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183631#proofs/arxiv-2603.06335.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-08T13:14:28.131446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:25:27Z"
+}

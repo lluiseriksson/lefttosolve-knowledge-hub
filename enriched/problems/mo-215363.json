@@ -1,0 +1,37 @@
+{
+  "id": "mo-215363",
+  "title": "Cardinality based results in Topological Vector Spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215363",
+  "module": "OMAStatements.S_mo_215363",
+  "file": "statements/mo-215363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a topological vector space $V$, let its density be the smallest cardinal $A$ such that a set of cardinality $A$ is dense in $V$. Naively, it seems one of two things happen:\n\n• TVS's $V$ of larger and larger cardinality become more and more pathological / difficult / intractable or,\n\n• There is a cardinal $A_{max}$ so that almost all pathological behavior exhibited in any TVS is exhibited in a TVS of density $A$ less than or equal to $A_{max}$.\n\nMore concretely, are there other cardinality related restrictions one can put on a TVS to obtain decent results, or are such pursuits apparently fruitless? Is any cardinality restriction looser than separability useful?\n\n[Note: Model Theory would have a lot to say about this, but I'm looking for additional perspectives as well. In addition, we could ask the same question about other structures, but I'd like to start with something concrete.]",
+  "lean": "theorem main : ∀ (V : Type*) [AddCommGroup V] [Module ℝ V]\n    [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V]\n    [T2Space V] [FirstCountableTopology V] (κ : Cardinal),\n    (∃ D : Set V, Dense D ∧ Cardinal.mk D ≤ κ) →\n    Cardinal.mk V ≤ κ ^ Cardinal.aleph0",
+  "solution": {
+    "problem_id": "mo-215363",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205267",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.468911+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:25:16Z"
+}

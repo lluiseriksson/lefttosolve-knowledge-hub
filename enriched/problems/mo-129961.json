@@ -1,0 +1,37 @@
+{
+  "id": "mo-129961",
+  "title": "Checking whether an element is in all inclusion-wise maximal common independent sets of two matroids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/129961",
+  "module": "OMAStatements.S_mo_129961",
+  "file": "statements/mo-129961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two matroids $M$ and $M'$ over the same universe $E$, and some element $x \\in E$, I am interested in the importance of $x$ for the intersection (the common independent sets) of $M$ and $M'$.\n\nIt is easy to test whether $x$ is contained in all maximum-cardinality common independent sets: for this we can simply compute the size $n$ of a maximum set in $M \\cap M'$ by a matroid intersection algorithm, compute the size $n'$ of a maximum set in $(M - x) \\cap (M' - x)$, and test whether these have the same size. Element $x$ is in all maximum-cardinality common independent sets of $M$ and $M'$ iff $n = n'+1$.\n\nBut now consider the inclusion-wise maximal sets in $M \\cap M'$, which may be smaller than a maximum common independent set. I want to determine algorithmically whether $x$ is contained in all such inclusion-wise maximal common independent sets. Clearly, a necessary condition is that $x$ is in all maximum common independent sets; but this is not sufficient. Is there a polynomial-time algorithm to determine whether $x$ is in all maximal common independent sets of two represented matroids?\n\nI am even interested in the case that both $M$ and $M'$ are transversal matroids. Has …",
+  "lean": "theorem main : ∀ (n m : ℕ) (t : Fin m → Triple n),\n  (Fintype.card (OutputPos n m) ≤ 4 * (n + m + 1)^2) ∧\n  (∀ p : OutputPos n m, projected t p = p.2.elim (A t p.1) (B t p.1)) ∧\n  ((∃ f : Fin n → Fin m, (∀ i, (t (f i)).1 = i) ∧ Function.Bijective (fun i => (t (f i)).2.1) ∧ Function.Bijective (fun i => (t (f i)).2.2)) ↔\n  ∃ s, Maximal (Good t) s ∧ none ∉ s)",
+  "solution": {
+    "problem_id": "mo-129961",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-129961.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:14:58.245011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:28Z"
+}

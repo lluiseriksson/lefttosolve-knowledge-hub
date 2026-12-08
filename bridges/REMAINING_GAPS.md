@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T13:14:03Z` (Cycle #477).
+Updated `2026-12-08T13:28:30Z` (Cycle #478).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,18 +67,17 @@ Updated `2026-12-08T13:14:03Z` (Cycle #477).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `211` steps solved in last 24h (`4276` total solved steps)
+- **`Erdos1052.erdos_1052`**: `212` steps solved in last 24h (`4276` total solved steps)
 - **`Erdos107.erdos_107`**: `83` steps solved in last 24h (`115` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `36` steps solved in last 24h (`196` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `29` steps solved in last 24h (`93` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `24` steps solved in last 24h (`61` total solved steps)
 - **`Erdos101.erdos_101`**: `23` steps solved in last 24h (`1373` total solved steps)
 - **`Green14.W_3_15`**: `22` steps solved in last 24h (`72` total solved steps)
-- **`Erdos396.erdos_396`**: `20` steps solved in last 24h (`1040` total solved steps)
-- **`Erdos1057.erdos_1057.variants.agp_infinite`**: `17` steps solved in last 24h (`25` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `16` steps solved in last 24h (`139` total solved steps)
-- **`arxiv-2608.04760`**: `12` steps solved in last 24h (`74` total solved steps)
+- **`Erdos396.erdos_396`**: `21` steps solved in last 24h (`1040` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `14` steps solved in last 24h (`139` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `11` steps solved in last 24h (`1065` total solved steps)
+- **`arxiv-2608.04760`**: `11` steps solved in last 24h (`74` total solved steps)
 - **`arxiv-2509.07792`**: `9` steps solved in last 24h (`10` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`337` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)
@@ -89,11 +88,12 @@ Updated `2026-12-08T13:14:03Z` (Cycle #477).
 - **`Hadamard.HadamardConjecture`**: `6` steps solved in last 24h (`11` total solved steps)
 - **`opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `5` steps solved in last 24h (`28` total solved steps)
+- **`opg-chords-of-longest-cycles`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`wpc-smale-6-central-configurations`**: `4` steps solved in last 24h (`7` total solved steps)
 - **`oeis-a088647`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`oeis-a071636`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`SerreMultiplicityConjectures.intersectionMultiplicity_nonneg`**: `4` steps solved in last 24h (`7` total solved steps)
+- **`Erdos827.erdos_827.variants.n_five_le`**: `3` steps solved in last 24h (`19` total solved steps)
 - **`oeis-a045999`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`ERH.extended_riemann_hypothesis`**: `3` steps solved in last 24h (`41` total solved steps)
-- **`RiemannHypothesis.robin_criterion`**: `3` steps solved in last 24h (`11` total solved steps)

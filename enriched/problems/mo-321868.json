@@ -1,0 +1,36 @@
+{
+  "id": "mo-321868",
+  "title": "Tensor square of duals over a domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321868",
+  "module": "OMAStatements.S_mo_321868",
+  "file": "statements/mo-321868.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The title is motivated by my needs ($M=N$ in the sequel). \n\nLinked to the question here and there (in the case of products) is the following.\n\nLet $M,N$ $k$-modules ($k$ a commutative ring), then we consider the canonical map\n$$\n\\Phi:M^*\\otimes_k N^*\\longrightarrow (M\\otimes_k N)^* \n$$\ndefined by \n$$\n\\Phi(\\phi^{(1)}\\otimes \\phi^{(2)})[u\\otimes v]=\\phi^{(1)}(u)\\phi^{(2)}(v)\n$$\n\nI came across the following statement\n\n Proposition Let $M,N$ be modules over $k$, an integral domain, then if $M^*\\otimes_k N^*$ is \n torsion-free, the canonical map $\\Phi$ is into.\n\nQuestion 1 Is it known ? (I have a proof - essentially the same as in there - but no reference).\n\nQuestion 2 The example of Jeremy Rickard in the question above showed us that we cannot get rid of the hypothesis [$M^*\\otimes_k N^*$ is torsion-free] in the case of domains, under what additional requirements on $k$ (UFD,PID ...) can we get rid of it, then ?",
+  "lean": "theorem main :\n    (∀ (k : Type u) [CommRing k] [IsDomain k] (M N : Type u) [AddCommGroup M] [Module k M]\n      [AddCommGroup N] [Module k N],\n      Module.IsTorsionFree k (Dual k M ⊗[k] Dual k N) →\n        Function.Injective (TensorProduct.dualDistrib k M N)) ∧\n    (∀ (k : Type u) [CommRing k] [IsDomain k] [IsDedekindDomain k] (M N : Type u)\n      [AddCommGroup M] [Module k M] [AddCommGroup N] [Module k N],\n        Function.Injective (TensorProduct.dualDistrib k M N))",
+  "solution": {
+    "problem_id": "mo-321868",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227462",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:15:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:24:25Z"
+}

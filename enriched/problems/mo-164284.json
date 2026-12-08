@@ -1,0 +1,36 @@
+{
+  "id": "mo-164284",
+  "title": "Convergence of Schwartz Kernels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/164284",
+  "module": "OMAStatements.S_mo_164284",
+  "file": "statements/mo-164284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I read this question, and I would like to ask the opposite: Assume that I have a sequence of smoothing operators $(P_n)$ with (hence smooth) kernels $(p_n)$ converging strongly to some smoothing operator $P$ with kernel $p$. Does this imply convergence of $(p_n)$ to $p$, and if yes, in what sense?\n\nAssume that I have $P_n \\longrightarrow P$ strongly in $H^s$ for all $s \\in \\mathbb{R}$. Or conversely, which kind of convergence do I need for the operators to conclude that $p_n \\longrightarrow p$ in $C^\\infty$?\n\n/Edit: As Liviu asked me to, I will be a bit more specific. It is ok for me to start with a compact manifold (everything is Riemannian), but I would like to have the results as well on a complete manifolds, with bounded curvature (or even with bounded geometry, if necessary, i.e. that all derivatives of the curvature tensor are uniformly bounded). It is enough to have the results on the kernel to be local though.\n\nRegarding the convergence of my operator family, let us say that $\\|P_n\\|, \\|P\\| \\leq C$ in $H^s_0(M)$ and that $P_nu \\longrightarrow Pu$ for each $u \\in C^\\infty_c(M)$ (then we have the same statement for all $u \\in H^s_0(M)$ be the Banach-Steinhaus Theorem).\n\nNow …",
+  "lean": "theorem main :\n    ∃ (K : ℕ → Torus → Torus → ℂ) (P : ℕ → (ℤ → ℂ) → (ℤ → ℂ)),\n      (∀ n, ContDiff ℝ ⊤ (fun z : ℝ × ℝ => K n (z.1 : Torus) (z.2 : Torus))) ∧\n      (∀ n u, fourierCoeff (kernelOp (K n) u) = P n (fourierCoeff u)) ∧\n      (∀ n s a, Sobolev s a → Sobolev s (P n a) ∧ normSq s (P n a) ≤ normSq s a) ∧\n      (∀ s a, Sobolev s a → Tendsto (fun n => normSq s (P n a)) atTop (𝓝 0)) ∧\n      ¬ Tendsto (fun n => K n 0 0) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-164284",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.487954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:25:14Z"
+}
