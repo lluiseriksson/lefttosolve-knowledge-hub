@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #18
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #19
 
-- **Updated (UTC):** `2026-12-08T14:48:32Z`
+- **Updated (UTC):** `2026-12-08T15:27:42Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,204,921` thms / `293,030` defs / `24,061,760` edges | `2026-12-08T13:45:51.621015+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,343` results across `1,769` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,344` results across `1,770` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000054` | `high` | `three-gap-renyi-spectrum-v2`, `covering-spectral-gap-dichotomy`, `erdos-36-minimum-overlap` | The gap-vertex number of generalized Petersen graphs |
 | `2026-12-08` | `PALOMAR-2026-12-08-000053` | `high` | `hypercube-affine-statistics-infimum`, `hypercube-w4-single-edge-q5`, `affine-subspace-even-quadratic` | Universal Lower Bound for Tolerant Tverberg Numbers |
 | `2026-12-08` | `PALOMAR-2026-12-08-000052` | `high` | `lonely-runner-rational-witnesses`, `grid-nogo-combinatorial-certificates-v2`, `row-sums-method-not-theorem-v2` | Lonely runner conjecture (K = 18 companion): tight-orbit lifting, prime two-layer equ |
 | `2026-12-08` | `PALOMAR-2026-12-08-000051` | `high` | `paper138-pinwheel-pspace-density-gate-lifting`, `three-gap-renyi-spectrum-v2`, `hypercube-w4-single-edge-q5` | Transferring Turán densities and extremal structures to single forbidden hypergraphs |
@@ -31,7 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000042` | `high` | `conway-golay-srg-complement-quantum-antidistinguishability`, `positive-grassmannian-plucker-chasm`, `affine-subspace-cubic-universal-quarter-c55` | Weak Tiling Problem 4.2: a counterexample with sixty unit intervals |
 | `2026-12-08` | `PALOMAR-2026-12-08-000041` | `high` | `classical-lie-gauge-matching-chasm`, `immanant-matching-staircase-chasm`, `ac0-not-in-bqac0-qpoly-certificates` | Equation 677 Does Not Imply Equation 255 in General Magmas |
 | `2026-12-08` | `PALOMAR-2026-12-08-000040` | `high` | `covering-spectral-gap-dichotomy`, `alternating-product-free-kernels`, `higher-dim-sparse-rulers` | The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer |
-| `2026-12-08` | `PALOMAR-2026-12-08-000039` | `high` | `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `nearly-optimal-integer-roots-certificates`, `quantum-k-sudakov-fernique-exact-constant` | Deterministic negative-weight shortest paths in nearly linear time via path covers |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

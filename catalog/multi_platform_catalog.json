@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T14:48:32Z",
-  "cycle": 18,
+  "updated_utc": "2026-12-08T15:27:42Z",
+  "cycle": 19,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,41 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2343,
-        "projects": 1769
+        "results": 2344,
+        "projects": 1770
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000054",
+          "title": "The gap-vertex number of generalized Petersen graphs",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "troytsv/project-lemma",
+          "trust": "high",
+          "published_at": "2026-12-08T15:01:50Z",
+          "abstract": "For every pair of positive integers k and n with 2k < n, this formalization determines the least palette size q permitting labels from 1 through q on the generalized Petersen graph P(n,k) so that the differences between the largest and smallest neighbor labels properly color its ",
+          "theorem_names": [
+            "Petersen016.gap_number"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "three-gap-renyi-spectrum-v2",
+            "covering-spectral-gap-dichotomy",
+            "erdos-36-minimum-overlap",
+            "hypercube-generalized-turan-q4",
+            "hypercube-vertex-turan-q5",
+            "jsp-000753-measurable-differences"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000053",
@@ -1463,41 +1494,6 @@
             "matrix-verification-sharp-constant-and-nonscalar",
             "three-gap-renyi-spectrum-v2",
             "covering-spectral-gap-dichotomy"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000015",
-          "title": "Binary prime sums modulo powers of the variable over finite fields",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ryzfsu/binary-prime-sums-modulo-variable-powers",
-          "trust": "high",
-          "published_at": "2026-12-08T02:53:12Z",
-          "abstract": "Let $K$ be a finite field of cardinality $q \\ge 3$. Let $n$ and $k$ be natural numbers with $7 \\le n$, $k \\le n$, and $(4q+10)n^2 \\le q^{n-k}$. For every polynomial $A$ over $K$, there exist monic irreducible polynomials $P$ and $Q$ over $K$ of degrees $n-1$ and $n$, respectively",
-          "theorem_names": [
-            "BinaryPrimeSums.prime_sums_mod_X_pow"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "dirichlet",
-            "goldbach",
-            "polynomial",
-            "prime"
-          ],
-          "matched_repos": [
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "vinogradov-two-source-extractors-certificates",
-            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-            "number-theory-explicit-envelopes",
-            "cartier-laurent-residue-certificates-v2",
-            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -3782,44 +3778,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "206ccec408",
-          "date": "2026-12-08T11:59:34",
-          "message": "feat(Wikipedia/GyarfasSumnerConjecture): link Lean proof of `gyarfas_sumner_conjecture.variants.path` (#8814)"
+          "sha": "165245a7bb",
+          "date": "2026-12-08T11:59:53",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture18): link Lean proof of `conjecture18` (#8832)"
         },
         {
-          "sha": "c9649b02d9",
-          "date": "2026-12-08T11:59:31",
-          "message": "feat(Paper/BurningNumberConjecture): link Lean proof of `burning_number_conjecture.variants.path` (#8813)"
+          "sha": "2cffb82f7e",
+          "date": "2026-12-08T11:59:50",
+          "message": "feat(ErdosProblems/1010): link Lean proof of `rademacher` (#8830)"
         },
         {
-          "sha": "5b15f63ed5",
-          "date": "2026-12-08T11:59:29",
-          "message": "feat(Wikipedia/TotalColoringConjecture): link Lean proof of `complete_graph` (#8812)"
+          "sha": "23fd6d6257",
+          "date": "2026-12-08T11:59:47",
+          "message": "feat(ErdosProblems/1098): link Lean proof of `center_finiteIndex` (#8829)"
         },
         {
-          "sha": "a4c95640c9",
-          "date": "2026-12-08T11:59:27",
-          "message": "feat(Wikipedia/ButsonHadamardMatrix): link Lean proof of `butson_prime_divisibility` (#8811)"
+          "sha": "d9bd2a9570",
+          "date": "2026-12-08T11:59:46",
+          "message": "feat(Wikipedia/PierceBirkhoff): link Lean proof of `pierce_birkhoff_conjecture_dim_one` (#8827)"
         },
         {
-          "sha": "6974968f12",
-          "date": "2026-12-08T11:59:26",
-          "message": "feat(Wikipedia/AlonSaksSeymourConjecture): link Lean proof of `graham_pollak` (#8810)"
+          "sha": "c21cc968d1",
+          "date": "2026-12-08T11:59:44",
+          "message": "feat(Wikipedia/BergeFulkersonConjecture): link Lean proof of `petersen` (#8826)"
         },
         {
-          "sha": "fa8e8d4ccb",
-          "date": "2026-12-08T11:59:23",
-          "message": "feat(Wikipedia/LeinsterGroup): link Lean proofs of abelian, nonabelian, and dihedral theorems (#8809)"
+          "sha": "b1984db85b",
+          "date": "2026-12-08T11:59:42",
+          "message": "feat(ErdosProblems/1186): link Lean proofs of `van_der_waerden` and `probabilistic` (#8820)"
         },
         {
-          "sha": "d7c20431ee",
-          "date": "2026-12-08T11:59:21",
-          "message": "feat(GreensOpenProblems/24): link Lean proofs of `upper_HL` and `lower_HL` (#8803)"
+          "sha": "c8ecdabe21",
+          "date": "2026-12-08T11:59:40",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture17): link Lean proof of `conjecture17` (#8819)"
         },
         {
-          "sha": "78336ffedb",
-          "date": "2026-12-08T11:59:19",
-          "message": "feat(Paper/CasasAlvero): link Lean proofs of `prime_power` and `double_prime_power` (#8802)"
+          "sha": "a769979e1a",
+          "date": "2026-12-08T11:59:38",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture5): link Lean proof of `conjecture5` (#8818)"
         }
       ]
     }
