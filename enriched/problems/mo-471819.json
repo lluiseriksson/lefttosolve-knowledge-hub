@@ -1,0 +1,37 @@
+{
+  "id": "mo-471819",
+  "title": "On convex polygons that can be cut into convex and mutually congruent pieces in exactly one way",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/471819",
+  "module": "OMAStatements.S_mo_471819",
+  "file": "statements/mo-471819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Observations: any thin isosceles triangle has exactly 1 partition into 2 congruent pieces - only 1 line, bisector of its apex, does it.\n\nBy attaching a right triangle with base 1 and altitude 2 to an isosceles triangle of base 2 and altitude 2 as below,\n\nwe can form a quadrilateral that can be cut into 3 convex congruent pieces as shown. The quad seems to have no other set of such cutting segments that is either disjoint totally to this set of cut segments or has a partial intersection with that set.\n\n• For which values of n, the number of pieces, greater than 2, can one form convex polygonal regions which can be cut into n convex and mutually congruent pieces by exactly one set of cut lines? There should be no other set of cut lines that is disjoint to or has even a partial intersection with the one set.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 2 < n → ∃ P : Set Plane, IsPolygon P ∧\n      ∃! pieces : Set (Set Plane), IsDissection n P pieces",
+  "solution": {
+    "problem_id": "mo-471819",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "codex-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/46711#proofs/mo-471819.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T17:26:35.69177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T17:47:47Z"
+}

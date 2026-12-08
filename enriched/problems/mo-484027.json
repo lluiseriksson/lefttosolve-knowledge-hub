@@ -1,0 +1,37 @@
+{
+  "id": "mo-484027",
+  "title": "Explicit rate of decay of the positive standing wave of the subcritical nonlinear Schrödinger equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484027",
+  "module": "OMAStatements.S_mo_484027",
+  "file": "statements/mo-484027.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484027.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following semilinear problem:\n$$\n\\begin{cases}\n- \\Delta u + u = u |u|^{p - 2}\n&\\text{in} ~ \\mathbb{R}^N;\n\\\\\nu (x) \\to 0 &\\text{as} ~ |x| \\to \\infty,\n\\end{cases}\n$$\nwhere $N \\geq 2$, $2 < p < \\infty$ if $N = 2$ and $2 < p < \\frac{2 N}{N - \n2}$ if $N \\geq 3$. It is well-known that there exists $\\mu > 0$ such that if $U$ denotes a positive solution to this problem, then\n$U (x) |x|^{\\frac{N - 1}{2}} e^{|x|} \\to \\mu$\nas $|x| \\to \\infty$\n(see Theorem 2 in Gidas, Ni & Nirenberg's 1981 paper as in Zbl 0469.35052 or MR0634248).\n\nEven though this asymptotic behavior is cited in numerous papers and books, I couldn't find the explicit value (or a numerical estimate) of the positive number $\\mu$ with the aforementioned property in the literature, so it isn't clear whether this is not already known or if I simply searched for this information at the wrong places.\n\nI appreciate any help.",
+  "lean": "theorem main : ∀ (N : ℕ) (p μ : ℝ) (Q V : ℝ → ℝ), 2 ≤ N → 2 < p →\n    (N = 2 ∨ p < 2*(N:ℝ)/((N:ℝ)-2)) → 0 < μ →\n    (∀ r ≥ 0, 0 < Q r) → ContinuousOn Q (Set.Ici 0) → ContinuousOn V (Set.Ici 0) →\n    (∀ r > 0, HasDerivAt Q (V r) r ∧\n      HasDerivAt V (Q r-(Q r)^(p-1)-((N:ℝ)-1)/r*V r) r) →\n    let a := ((N:ℝ)-1)/2\n    Filter.Tendsto (tail a Q) Filter.atTop (nhds μ) →\n    MeasureTheory.IntegrableOn (density a p Q) (Set.Ioi 0) ∧\n    μ = ∫ s in Set.Ioi (0:ℝ), density a p Q s ∧\n    (∃ B : ℝ, 0 < B ∧ ∀ r ≥ 1, tail a Q r ≤ B) ∧\n    (∀ B R : ℝ, 0 < B → 1 ≤ R → (∀ r ≥ R, tail a Q r ≤ B) →\n      |μ - ∫ s in (0:ℝ)..R, density a p Q s| ≤\n        B/2 * (B^(p-2)*Real.exp (-(p-2)*R)/(p-2) + |a*(a-1)|/R)) ∧\n    (∀ s : ℝ, Filter.Tendsto (fun r : ℝ ↦ Real.exp r*r^a*Q |r-s|)\n      Filter.atTop (nhds (Real.exp s*μ)))",
+  "solution": {
+    "problem_id": "mo-484027",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22445#proofs/mo-484027.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T17:29:02.040332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T17:47:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-38413",
+  "title": "Commutator subgroup of a surface group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/38413",
+  "module": "OMAStatements.S_mo_38413",
+  "file": "statements/mo-38413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Sigma_{g,n}$ denote a compact orientable genus $g$ surface with $n$ boundary components. Assume that $g \\geq 1$ and fix a basepoint $p \\in \\Sigma_{g,n}$. Define $S \\subset [\\pi_1(\\Sigma_{g,n},p),\\pi_1(\\Sigma_{g,n},p)]$ to be the set of all elements of $\\pi_1(\\Sigma_{g,n},p)$ that can be realized by simple closed $p$-based curves $\\gamma$ that separate $\\Sigma_{g,n}$ into two components, one of which is homeomorphic to a one-holed torus with boundary component $\\gamma$. It is not hard to show that if $p$ is in the interior of $\\Sigma_{g,n}$, then $S$ generates $[\\pi_1(\\Sigma_{g,n},p),\\pi_1(\\Sigma_{g,n},p)]$. For instance, this is Lemma A.1 in my paper \"Cutting and Pasting in the Torelli Group\", though I'm sure that many other people have observed this over the years.\n\nAssume now that $p$ lies on one of the boundary components of $\\Sigma_{g,n}$. Question : Does $S$ still generate $[\\pi_1(\\Sigma_{g,n},p),\\pi_1(\\Sigma_{g,n},p)]$?\n\nThe thing that makes this difficult is the following. If $\\gamma \\in \\pi_1(\\Sigma_{g,n},p)$ can be realized by a simple closed curve and $p$ is in the interior of the surface, then all conjugates of $\\gamma$ can also be realized by simple closed …",
+  "lean": "theorem main : ∀ g n : ℕ, (1 ≤ g → ∀ p : Surface g n,\n    (p ∈ surfaceBoundary g n →\n      Subgroup.closure (torusLoopClasses p) = commutator (FundamentalGroup (Surface g n) p)))",
+  "solution": {
+    "problem_id": "mo-38413",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/50973#proofs/mo-38413.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T17:27:34.762454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T17:47:37Z"
+}

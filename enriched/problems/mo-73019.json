@@ -1,0 +1,37 @@
+{
+  "id": "mo-73019",
+  "title": "Numerically finding a Mercer expansion for a given covariance kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/73019",
+  "module": "OMAStatements.S_mo_73019",
+  "file": "statements/mo-73019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $c(r)$ be a nice, continuous function with compact support. For example, $c(r) = \\tfrac 1 5 (1-r)^{11} \\big( 5 + 55r + 239 r^2 + 429 r^3 \\big)$ for $r \\in [0,1]$, and $c(r) = 0$ otherwise. \n\nOn a rectangular domain $D$ in $\\mathbb R^2$, we define $c(x,y) = c(|x-y|)$, which we interpret as the kernel of an integral operator. Consider the integral equation $$\\iint_D c(x,y) f(y) \\ \\mathrm{d}y = \\lambda f(x).$$ By Mercer's theorem, we can find a sequence of non-negative eigenvalues $\\lambda_k$ and eigenfunctions $f_k(x)$ such that:\n\n• The sequence $f_k$ is an orthonormal basis for $L^2(D)$,\n\n• The eigenfunctions $f_k$ corresponding to non-negative eigenvalues are continuous on $D$, and\n\n• We have the representation $c(x,y) = \\sum \\lambda_k f_k(x) f_k(y)$.\n\nQuestion: How can we numerically approximate the first $K$ eigenfunctions $f_1, \\cdots, f_K$ and keep the total error within a desired error? (Polynomial or Fourier approximations would suffice)\n\nEdit:A number of commentators have described the natural technique: discretize space, turn the covariance into a matrix, easily solve for the eigenvectors, then reconstruct the functions $f_k(t)$ by interpolation. \n\nOur motivation is to …",
+  "lean": "theorem main : ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    [IsProbabilityMeasure μ] (A B : Op (State μ)) (k kh : X → State μ)\n    (rows approx : Fin 10 → X → State μ) (q f : State μ)\n    (theta lam eta sep : ℝ) (M e : Fin 10 → ℝ)\n    (nonneg : 0≤eta) (bound : ∀ x, ∀ᵐ y ∂μ, |k x y-kh x y|≤eta)\n    (hA : ∀ v, ∀ᵐ x ∂μ, A v x=observe (k x) v)\n    (hB : ∀ v, ∀ᵐ x ∂μ, B v x=observe (kh x) v)\n    (unitq : ‖q‖=1) (unitf : ‖f‖=1) (sign : 0≤⟪q,f⟫_ℝ)\n    (mode : B q=theta • q) (truth : A f=lam • f)\n    (sa : ∀ u v, ⟪A u,v⟫_ℝ=⟪u,A v⟫_ℝ)\n    (hs : 0<sep) (gap : ∀ w, ⟪w,f⟫_ℝ=0 → sep*‖w‖ ≤ ‖A w-theta • w‖)\n    (evalErr : |lam-theta|≤eta) (ht : eta<theta)\n    (hM : ∀ a, 0≤M a) (he : ∀ a, 0≤e a)\n    (size : ∀ a x, ∀ᵐ y ∂μ, |rows a x y|≤M a)\n    (modulus : ∀ a x, ∀ᵐ y ∂μ, |approx a x y-rows a x y|≤e a),\n    ‖q-f‖ ≤ 2*eta/sep ∧ ∀ a x,\n      |observe (approx a x) q/theta-observe (rows a x) f/lam| ≤\n        (e a+M a*(2*eta/sep))/theta + M a*eta/(theta*(theta-eta))",
+  "solution": {
+    "problem_id": "mo-73019",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228549",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T17:44:54.30228+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T17:47:40Z"
+}
