@@ -1,0 +1,36 @@
+{
+  "id": "mo-486049",
+  "title": "How do we calculate the number of cases to reverse an order with single crossing?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486049",
+  "module": "OMAStatements.S_mo_486049",
+  "file": "statements/mo-486049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to solve the following question.\n\nLet there be $J$ number of things. They have an ordering.\nI would like to know how many cases are there to reverse the ordering by reversing the nearby pair of things without allowing reoverlap to happen.\n\nLet me give you an example. Let's say there are three things 1, 2, 3.\nThey are ordered as $1\\succ 2\\succ3$. I'd like to know what is the number of cases we can reverse the ordering to $3\\succ 2\\succ 1$.\nThe possible case are two: $1\\succ2\\succ3\\rightarrow 1\\succ3\\succ2\\rightarrow3\\succ1\\succ2\\rightarrow3\\succ2\\succ1$ or $1\\succ2\\succ3\\rightarrow2\\succ1\\succ3\\rightarrow2\\succ3\\succ1\\rightarrow3\\succ2\\succ1$. Once $2\\succ3$ has changed to $3\\succ2$, I won't allow this reversal to happen, again.\n\nI think there should be a systematic way to get the formula to calculate the number of cases in the reversal of the above way that happens for general $J$ objects. But I can't easily think of finding it.\n\nCan someone help?",
+  "lean": "theorem main : ∀ J : ℕ, 1 ≤ J → J ≤ 5 →\n    ways (J * J) (List.range J) * ∏ i ∈ Finset.range (J - 1), (2 * i + 1) ^ (J - 1 - i) =\n      Nat.factorial (J * (J - 1) / 2)",
+  "solution": {
+    "problem_id": "mo-486049",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203213",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:11:53.342744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:26:09Z"
+}

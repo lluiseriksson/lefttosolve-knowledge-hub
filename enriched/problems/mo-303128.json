@@ -1,0 +1,37 @@
+{
+  "id": "mo-303128",
+  "title": "Computing (formally or numerically) Green's function for the wave equation on a sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303128",
+  "module": "OMAStatements.S_mo_303128",
+  "file": "statements/mo-303128.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider Green's function for the wave equation on a sphere, namely, for $t>0$ and fixed $0<\\theta<\\pi$,\n$$G(\\theta,t) = \\sum_{\\ell=0}^{+\\infty} (2\\ell+1)\\,P_\\ell(\\cos\\theta)\\,\\cos\\big(\\sqrt{\\ell(\\ell+1)}\\cdot t\\big)$$\nwhere $P_\\ell$ are the Legendre polynomials. Actually, the above series does not converge, but it is easily given meaning outside of a singular set, e.g., by formally integrating w.r.t. $t$, summing and then differentiating, or as\n$$G(\\theta,t) = \\lim_{h\\to 0} \\sum_{\\ell=0}^{+\\infty} (2\\ell+1)\\,P_\\ell(\\cos\\theta)\\,\\cos\\big(\\sqrt{\\ell(\\ell+1)}\\cdot t\\big)\\;e^{-\\ell(\\ell+1)h}$$\n(I think the singular set consists of the $t$ congruent to $\\theta$ or $2\\pi-\\theta$ mod $2\\pi$; I don't know how to prove this but it is not my question; for definiteness, we can assume $\\theta<t<2\\pi-\\theta$).\n\nQuestion: Is there a closed form expression for $G$? Failing that, is there an alternate expression more amenable to numerical computation, or some other technique to evaluate $G$ numerically with decent precision?\n\n(The emphasis is on the case of fixed $\\theta$ and $t$ variable. If this is useful, towards a closed form expression I am willing to assume $\\cos\\theta$ rational.)\n\nTo give …",
+  "lean": "theorem main : (∀ θ : ℝ, legendre θ 0 = 1 ∧ legendre θ 1 = Real.cos θ ∧\n    ∀ n : ℕ, (n+2:ℝ)*legendre θ (n+2) =\n      (2*n+3:ℝ)*Real.cos θ*legendre θ (n+1)-(n+1:ℝ)*legendre θ n) ∧\n    ∀ θ t : ℝ, 0 < θ → θ < Real.pi → Real.cos t ≠ Real.cos θ →\n      ∀ k : ℕ, let m := k+3\n      Tendsto (heat θ t) (𝓝[>] 0) (𝓝 (kernel θ t m)) ∧\n      (∀ u : ℝ, Summable (fun n ↦ ‖diff (amplitude t 0) m n*(phase θ t u)^n‖)) ∧\n      ∀ N : ℕ, 0 < N →\n        |kernel θ t m-cut θ t m N| ≤\n          2*(m.factorial:ℝ)*4^(m+1)*Real.exp |t| /\n            (|Real.cos t-Real.cos θ|^m*(N:ℝ)^(k+1))",
+  "solution": {
+    "problem_id": "mo-303128",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22949#proofs/mo-303128.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:41:40.59555+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:26:30Z"
+}

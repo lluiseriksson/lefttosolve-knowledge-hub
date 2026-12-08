@@ -1,0 +1,37 @@
+{
+  "id": "mo-289423",
+  "title": "Limit of Green's function as metric changes (S^2 -> R^2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289423",
+  "module": "OMAStatements.S_mo_289423",
+  "file": "statements/mo-289423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Laplace-Beltrami operator is invertible on the space of 1-forms on $S^2$ (since $S^2$ has zero first betti number). Therefore it has an inverse, the Green's function. Now let the radius $r$ of $S^2$ go to infinity, or more precisely, we can identify $S^2\\setminus\\{\\textrm{north pole}\\}$ with $\\mathbb{R}^2$ and send the radius $r$ round metric on the former to the flat metric on the latter. Do the sequence of Green's operators $G_r$ (restricted to $S^2\\setminus\\{\\textrm{north pole}\\}$) converge to the usual Green's operator $G$ on $\\mathbb{R}^2$ (which would be $G(x,y) = -\\frac{1}{2\\pi}\\log(|x-y|)$ times the identity operator on $1$-forms)?",
+  "lean": "theorem main : ∀ x y : Plane, x ≠ y → ∀ i j : Fin 2,\n    Tendsto (fun r : ℝ => sphereGreen r x y i j) atTop (𝓝 (flatGreen x y i j))",
+  "solution": {
+    "problem_id": "mo-289423",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/22945#proofs/mo-289423.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:41:36.492392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:26:32Z"
+}

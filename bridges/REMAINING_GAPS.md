@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T22:15:45Z` (Cycle #513).
+Updated `2026-12-08T22:28:28Z` (Cycle #514).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,7 +67,7 @@ Updated `2026-12-08T22:15:45Z` (Cycle #513).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `220` steps solved in last 24h (`4287` total solved steps)
+- **`Erdos1052.erdos_1052`**: `219` steps solved in last 24h (`4287` total solved steps)
 - **`Erdos107.erdos_107`**: `90` steps solved in last 24h (`125` total solved steps)
 - **`Green14.W_3_15`**: `40` steps solved in last 24h (`91` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `32` steps solved in last 24h (`196` total solved steps)
@@ -84,7 +84,6 @@ Updated `2026-12-08T22:15:45Z` (Cycle #513).
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `6` steps solved in last 24h (`22` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `6` steps solved in last 24h (`87` total solved steps)
-- **`Erdos19.erdos_19`**: `6` steps solved in last 24h (`48` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `6` steps solved in last 24h (`13` total solved steps)
 - **`Erdos64.erdos_64`**: `5` steps solved in last 24h (`18` total solved steps)
 - **`opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form`**: `5` steps solved in last 24h (`10` total solved steps)
@@ -95,5 +94,6 @@ Updated `2026-12-08T22:15:45Z` (Cycle #513).
 - **`Erdos114.erdos_114`**: `4` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a045999`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`arxiv-1908.11300`**: `4` steps solved in last 24h (`8` total solved steps)
+- **`Erdos19.erdos_19`**: `4` steps solved in last 24h (`43` total solved steps)
 - **`opg-monochromatic-reachability-vs-rainbow-triangles`**: `3` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a376118`**: `3` steps solved in last 24h (`5` total solved steps)

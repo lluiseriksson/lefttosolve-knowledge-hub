@@ -1,0 +1,78 @@
+{
+  "id": "mo-481323",
+  "title": "A non-self-intersecting unit side length polygon in a unit square has odd number of sides unless it is the square itself",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 39,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/481323",
+  "module": "OMAStatements.S_mo_481323",
+  "file": "statements/mo-481323.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is the same question as here in SE.\n\nI have a conjecture, it is like this:\n\nSuppose there is a non-self-intersecting polygon lies inside a closed square of length $1$. The polygon has every side length of $1$. Suppose the polygon is not the boundary of the unit square (i.e. a square frame.) Prove or disprove that the number of sides of the polygon is an odd number.\n\nI have pondered this problem for quite a while. What I have tried is this: Suppose the unit square is dissected into four $1/2\\times 1/2$ quadrants, like $\\begin{array}{|c|c|}\\hline1 & 2\\\\\\hline3&4\\\\\\hline\\end{array}$. Therefore, we want to prove that the line segments that go through the quadrants diagonally ($1$ to $4$, or $2$ to $3$) is odd number. To prove this, I want to prove the intermediate steps:\n\n(1) We don't have both kinds of diagonals. That is, no edges from $1$ to $4$ and $2$ to $3$.\n\nUpdate (from comments:) we may need to use the fact that it is a polygon. Generally If we place the segments in a good way, there can be two segments such that one segment has end points in regions $1$, $4$, And the other can have the segment has endpoint in regions $2$, $3$. For example, the segment connects $(0,0)$ …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n → ∀ vertex : Fin n → Plane,\n      Function.Injective vertex →\n      (∀ i, vertex i ∈ unitSquare) →\n      (∀ i, dist (vertex i) (vertex (finRotate n i)) = 1) →\n      (∀ i j, i ≠ j →\n        side vertex i ∩ side vertex j ⊆ endpoints vertex i ∩ endpoints vertex j) →\n      (⋃ i, side vertex i) ≠ frontier unitSquare →\n      Odd n",
+  "solution": {
+    "problem_id": "mo-481323",
+    "handle": "JuliBD",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon (High)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229618",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-08T22:09:15.801945+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-481323.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → Plane,\n  Function.Injective v → (∀ i, v i ∈ unitSquare) →\n  (∀ i, dist (v i) (v (finRotate n i)) = 1) →\n  (∀ i j, i ≠ j → side v i ∩ side v j ⊆ endpoints v i ∩ endpoints v j) →\n  (⋃ i, side v i) ≠ frontier uni"
+    },
+    {
+      "id": "mo-481323.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → Plane,\n  Function.Injective v → (∀ i, v i ∈ unitSquare) →\n  (∀ i, dist (v i) (v (finRotate n i)) = 1) →\n  (∀ i j, i ≠ j → side v i ∩ side v j ⊆ endpoints v i ∩ endpoints v j) →\n  (⋃ i, side v i) ≠ frontier uni"
+    },
+    {
+      "id": "mo-481323.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → Plane,\n  Function.Injective v → (∀ i, v i ∈ unitSquare) →\n  (∀ i, dist (v i) (v (finRotate n i)) = 1) →\n  (∀ i j, i ≠ j → side v i ∩ side v j ⊆ endpoints v i ∩ endpoints v j) →\n  (⋃ i, side v i) ≠ frontier uni"
+    },
+    {
+      "id": "mo-481323.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → Plane,\n  Function.Injective v → (∀ i, v i ∈ unitSquare) →\n  (∀ i, dist (v i) (v (finRotate n i)) = 1) →\n  (∀ i j, i ≠ j → side v i ∩ side v j ⊆ endpoints v i ∩ endpoints v j) →\n  (⋃ i, side v i) ≠ frontier uni"
+    },
+    {
+      "id": "mo-481323.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → Plane,\n  Function.Injective v → (∀ i, v i ∈ unitSquare) →\n  (∀ i, dist (v i) (v (finRotate n i)) = 1) →\n  (∀ i j, i ≠ j → side v i ∩ side v j ⊆ endpoints v i ∩ endpoints v j) →\n  (⋃ i, side v i) ≠ frontier uni"
+    }
+  ],
+  "enriched_utc": "2026-12-08T22:26:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-227120",
+  "title": "Algorithm for finding the fewest cartesian products to partition a set of points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/227120",
+  "module": "OMAStatements.S_mo_227120",
+  "file": "statements/mo-227120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question Algorithm for finding the fewest rectangles to cover a set of rectangles was already answered here and a similar question was answered here. Those questions were about regular geometric rectangles, where the coordinates are continuous and form an order.\n\nIs it possible to generalize the problem, such that instead of rectangles we use cartesian products of two sets, where each set is a subset of one axis. This axes themselves should not be continuous but finite sets. These products would look more like a \"grid\" than a rectangle.\n\nMy actual problem is finding a minimal representation for a function a->b->Bool, but I believe this is equivalent to finding a minimal representation for a set of points (correct me if I'm wrong)\n\nShould it not be possible to find a minimal set of cartesian products, is it possible to find a \"good enough\" solution?",
+  "lean": "theorem main : ∀ {A B : Type*} [DecidableEq A] [DecidableEq B]\n    (points : Finset (A × B)) (partition : Bool),\n    (∃ family ⊆ rectangles points, feasible points partition family ∧\n      family.card = minimum points partition) ∧\n    ∀ family : Finset (Finset (A × B)),\n      (∀ r ∈ family, r.Nonempty ∧ ∃ a : Finset A, ∃ b : Finset B, r = a ×ˢ b) →\n      feasible points partition family → minimum points partition ≤ family.card",
+  "solution": {
+    "problem_id": "mo-227120",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203014",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:09:31.021882+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:26:23Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-190710",
+  "title": "what are the possible approximations for ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/190710",
+  "module": "OMAStatements.S_mo_190710",
+  "file": "statements/mo-190710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Fix some local ring $(R,\\mathfrak{m})$ over a field of zero characteristic.)\n\nSuppose an ideal $J$ is defined by some complicated formula/procedure. And there is no hope of computing it/or writing down explicitly (I mean \"analytically\", not by computer).\nBut on the other hand the ideal has a geometric/algebraic meaning. So that some naturally related ideals are simpler. Then, instead of computing $J$ we could at least bound/approximate it.\n\nFor example: $\\sqrt{J}\\supseteq\\overline{J}\\supseteq J$. (the integral closure in the middle) The radical $\\sqrt{J}$ can sometimes be computed \"set-theoretically\", by going over the points of $Spec(R)$. While for $\\overline{J}$ one can use the criterion of projections onto DVR's (initially by Teissier). And over DVR things are usually simpler.\nOne can also try the saturation $J:\\mathfrak{m}^\\infty$\n\nWhat are the other ideals naturally related to $J$ that are often \"computable\"?\n(I'm interested primarily in various determinantal ideals, Fitting ideals, annihilator-of-cokernels etc.)\n\nps. Of course, the same question holds for modules, but then it's more difficult",
+  "lean": "theorem main :\n    (∀ {R : Type*} [CommRing R] (A J K B : Ideal R),\n      A ≤ J → J * K ≤ B →\n      A ⊔ J * K ≤ J ∧ J ≤ B.colon (K : Set R)) ∧\n    (∀ {R : Type*} [CommRing R] {n : ℕ} (M : Matrix (Fin n) (Fin n) R),\n      let D := Ideal.span ({M.det} : Set R)\n      ∀ r : R, (r ∈ D → ∃ C : Matrix (Fin n) (Fin n) R, M * C = r • 1) ∧\n        ((∃ C : Matrix (Fin n) (Fin n) R, M * C = r • 1) → r ^ n ∈ D))",
+  "solution": {
+    "problem_id": "mo-190710",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200658",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:40:19.191855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:26:34Z"
+}

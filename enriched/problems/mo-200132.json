@@ -1,0 +1,37 @@
+{
+  "id": "mo-200132",
+  "title": "project limit on $n$- simplical complex which is principal homogeneous with respect to an action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/200132",
+  "module": "OMAStatements.S_mo_200132",
+  "file": "statements/mo-200132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The setting:\n\nLet G be compact locally $\\Bbb{Q}_p$ analytic group. We fix a countable basis of open normal subgroups $G\\supset G_1\\supset ...G_r\\supset...$\nWe suppose that we are given a system of continuous maps of topological spaces\n....$->X_r->...X_1->X_0$. we assume that theses spaces are equipped with a right action of $G$ such that\n\n• The maps in the sequence are $G$ equivariant. \n\n• The action of $G_r$ on $X_r$ is trivial\n\n• The map $X_p->X_q$ is Galois covering map with deck transformations provided by the natural action of $G_q/G_p$ on $X_r$.\n\nAlso assume that $X_0$ is a finite simplical complex. Let $T(X_0)$ be the choice of finite triangulation of $X_0$. let $T(X_r)$ denote the pullback of $T(X_0)$ under the finite covering map $X_r->X_0$. Let $\\delta \\in T_n(X_0) $(which is by definition the collection of n dimensional simplices occuring in the triangulation)\n then we let $T_n(X_r)_{/\\delta}$ denote the set of simplices in $T_n(X_r) $ lying over $\\delta$. \n\nHow to show the following:\n\n• that $T_n(X_r)_{/\\delta}$ is then a principla homogeneous $G/G_r$ set.\n\n• The projective limit of $T_n(X_r)_{/\\delta}$ along $r$ is a profinite set which is principal homogeneous with …",
+  "lean": "theorem main :\n    ∀ (hreg : ∀ r, ∀ x y : S r, ∃! h : H r, h • x = y)\n      (π : ∀ r, S (r+1) → S r) (hπ : ∀ r, Function.Surjective (π r))\n      (φ : ∀ r, H (r+1) →* H r)\n      (heq : ∀ r (h : H (r+1)) (s : S (r+1)),\n        π r (h • s) = (φ r h) • (π r s))\n      (hS0 : Nonempty (S 0)),\n    Nonempty (Sinf π) ∧\n    (∀ s t : Sinf π, ∃! h : Hinf φ, smulInf π φ heq h s = t) ∧\n    CompactSpace (Sinf π) ∧\n    TotallyDisconnectedSpace (Sinf π) ∧\n    T2Space (Sinf π) ∧\n    Continuous (fun p : Hinf φ × Sinf π => smulInf π φ heq p.1 p.2)",
+  "solution": {
+    "problem_id": "mo-200132",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18482#proofs/mo-200132.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:05.838489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:26:26Z"
+}
