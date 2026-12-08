@@ -1,0 +1,55 @@
+{
+  "id": "oeis-a036496",
+  "title": "A036496: Number of lines that intersect the first n points on a spiral on a triangular lattice. The spiral starts at (0,0), goes to (1,0) a",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 41,
+  "points": 23,
+  "ref": "https://oeis.org/A036496",
+  "module": "OMAStatements.S_oeis_a036496",
+  "file": "statements/oeis-a036496.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a036496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) is half the minimal perimeter of a polyhex of n hexagons. - Winston C. Yang (winston(AT)cs.wisc.edu), Apr 06 2002. This conjecture follows from the Brunvoll et al. reference.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      IsLeast {p : ℕ | ∃ S : Finset (ℤ × ℤ), S.card = n ∧\n        (hexGraph.induce (S : Set (ℤ × ℤ))).Connected ∧ perimeter S = p} (2 * a n)",
+  "solution": {
+    "problem_id": "oeis-a036496",
+    "handle": "Ciphore",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100780#closed",
+    "points": 2,
+    "contributors": [
+      "faddat"
+    ],
+    "created_at": "2026-12-06T08:35:27.97866+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a036496.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → (2 * a n) ∈ {p : ℕ | ∃ S : Finset (ℤ × ℤ), S.card = n ∧\n    (hexGraph.induce (S : Set (ℤ × ℤ))).Connected ∧ perimeter S = p}"
+    },
+    {
+      "id": "oeis-a036496.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → ∀ p ∈ {p : ℕ | ∃ S : Finset (ℤ × ℤ), S.card = n ∧\n    (hexGraph.induce (S : Set (ℤ × ℤ))).Connected ∧ perimeter S = p}, 2 * a n ≤ p"
+    }
+  ],
+  "enriched_utc": "2026-12-08T19:31:59Z"
+}

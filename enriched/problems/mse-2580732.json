@@ -1,0 +1,37 @@
+{
+  "id": "mse-2580732",
+  "title": "Is there a concept of a 'measurable manifold'?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Measure & Integration",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 50,
+  "fame": 23,
+  "points": 35,
+  "ref": "https://math.stackexchange.com/questions/2580732/is-there-a-concept-of-a-measurable-manifold",
+  "module": "OMAStatements.S_mse_2580732",
+  "file": "statements/mse-2580732.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-2580732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I just began learning about manifolds reading Lee's smooth manifolds.\nThe notion of (Borel)-measurable functions generalizes continuity and at least integration in Lebesgue-Sense could still be done even if the domain is not a topological manifold. \n\nI am thinking of a definition like: Let $(M,T)$ be a topological space. Let $\\mathcal{A}=\\sigma(T)$ be the $\\sigma$-algebra induced by the topology $T$, i.e. the smallest $\\sigma$-algebra that contains $T$. Then $(M,\\mathcal{A})$ is called a measurable manifold, iff $T$ is hausdorff and second-countable (is this necessary?) and $\\forall p \\in M$ there is a open (wrt $T$) nbhd $U$, and a measurable bijection $\\varphi:U \\to \\mathbb{R}^n$, where $\\mathbb{R}^n$ is to be understood with Lebesgue-$\\sigma$-algebra.\n\nI'm just wondering, why I never came across the concept of a measurable manifold as generalization of a topological manifold.\n\nOne possible explanation in my mind is, that such a manifold would not have a well-defined dimension anymore, as I believe that there are measurable bijections between $\\mathbb{R}$ and $\\mathbb{R}^2$.\n\nWould such a theory simply be to wild or boring or after all not too different from topological …",
+  "lean": "theorem main : ∀ (M : Type) [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M] [Nonempty M]\n    (n : ℕ), 1 ≤ n → ¬ IsMeasurableManifold M n",
+  "solution": {
+    "problem_id": "mse-2580732",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180977",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:54.649026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-421032",
+  "title": "Transforming a Poisson distribution into a power law",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/421032",
+  "module": "OMAStatements.S_mo_421032",
+  "file": "statements/mo-421032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the probability mass function of the Poisson distribution given a mean $\\lambda$:\n\n\\begin{equation}\n\\mathbb{P}\\left(Y=k|\\lambda\\right)=\\frac{e^{-\\lambda} \\lambda^{k}}{k !}\n\\end{equation}\n\nBy assuming that $\\lambda$ itself is a random variable, is it possible to transform the distribution of the random variable $Y$ into a power law? In other words, is there a pdf $f(\\lambda)$ that turns $\\mathbb{P}\\left(Y=k\\right)$ into the pmf of a power law:\n\n\\begin{align}\n\\mathbb{P}\\left(Y=k\\right)=\\int_0^\\infty \\mathbb{P}\\left(Y=k|\\lambda\\right)f(\\lambda)\\mathrm{d}\\lambda\n\\end{align}\n\nAlso, does this type of manipulation have a name? I am sure this must be a common question, but I could not find typical examples that englobe this case.\n\nEdit: After further readings, it seems that a Poisson process with random intensity is called a Cox process or a double stochastic Poisson process.",
+  "lean": "theorem main : ∃ (s : ℝ) (f : ℝ → ℝ≥0∞), 1 < s ∧\n    AEMeasurable f (volume.restrict (Set.Ici 0)) ∧\n    (∫⁻ l in Set.Ici 0, f l) = 1 ∧\n    ∀ k : ℕ, (∫⁻ l in Set.Ici 0,\n      ENNReal.ofReal (Real.exp (-l) * l ^ k / k.factorial) * f l) = zipfMass s k",
+  "solution": {
+    "problem_id": "mo-421032",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89216",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:32:57.412415+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:28Z"
+}

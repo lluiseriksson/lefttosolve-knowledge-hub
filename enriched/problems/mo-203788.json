@@ -1,0 +1,37 @@
+{
+  "id": "mo-203788",
+  "title": "behaviour of first eigenfunction near the boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/203788",
+  "module": "OMAStatements.S_mo_203788",
+  "file": "statements/mo-203788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $\\Omega$ a smooth bounded domain in $R^N$ and suppose $ \\phi_1(x)>0$ is the first eigenfunction of $ -\\Delta$ in $H_0^1(\\Omega)$ normalized however one chooses. \n\nMy interest is in how $ \\nabla \\phi_1(x)$ behaves for $x $ near $ \\partial \\Omega$. \nSo lets set $ \\delta(x)=dist(x, \\partial \\Omega)$ denote the Euclidean distance from $x$ to $\\partial \\Omega$ and note that near $ \\partial \\Omega$ that $\\delta(x)$ is smooth. So lets define $ \\delta_0(x)$ to be a smooth version of $ \\delta(x)$ which is equal to $ \\delta(x)$ near $ \\partial \\Omega$. So we can define the vector field $b(x)$ as \n$$ \\nabla \\phi_1(x)= | \\nabla \\phi_1(x)| \\nabla \\delta_0(x) + b(x). $$ So note that $b(x)$ is smooth away from critical points of $ \\phi_1(x)$ (in particular near $\\partial \\Omega$) and $ b=0$ on $ \\partial \\Omega$. \n\nI am interested in the behaviour of $b$ near $ \\partial \\Omega$. In particular I am interested in finding some upper bounds on how quickly $b(x) \\cdot \\nabla \\delta_0(x) \\rightarrow 0$ as $x \\rightarrow x_0 \\in \\partial \\Omega$. \n\nthanks",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ Ω U : Set (Space n), ∀ φ d : Space n → ℝ,\n    BoundaryData Ω U φ d → ∃ p : ℕ, 0 < p ∧ DecaysAtOrder Ω φ d p",
+  "solution": {
+    "problem_id": "mo-203788",
+    "handle": "Interne52105110",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228862",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:19:20.124489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:13Z"
+}

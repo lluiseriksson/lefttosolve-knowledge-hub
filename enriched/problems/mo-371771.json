@@ -1,0 +1,36 @@
+{
+  "id": "mo-371771",
+  "title": "Algebraic content of Gauss's Theorema Egregium",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/371771",
+  "module": "OMAStatements.S_mo_371771",
+  "file": "statements/mo-371771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me first recall what Gauss's Theorema Egregium says. Consider a surface isometrically embedded in $\\mathbb{R}^3$. In some local coordinates, let the first and second fundamental forms be\n$$E \\text{dx}^2 + 2F \\text{dx} \\text{dy} + G \\text{dy}^2$$\nand\n$$L \\text{dx}^2 + 2M \\text{dx} \\text{dy} + N \\text{dy}^2.$$\nThe Gaussian curvature is\n$$K=\\frac{LN-M^2}{EG-F^2}.$$\nGauss's theorem says that despite this formula, $K$ only depends on the first fundamental form.\n\nThe proof of this basically algebraic, and comes down to some remarkable formulas (the Gauss Equations) arising from the equality of iterated mixed partial derivatives.\n\nQuestion: What is the right algebraic setting for this? The only relationships between the first and second fundamental forms are the Codazzi–Mainardi equations, so it must be that somehow these equations force $K$ to be independent of the second fundamental form. These equations involve some partial derivatives, but given that no real analysis goes into Gauss's theorem I assume there must be a more general algebraic setting for this sort of result (but I have no idea what buzzwords to search for).",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [Algebra ℚ k]\n (X Y : Derivation ℚ k k) (E F G L M N : k),\n (∀ q, X (Y q) = Y (X q)) → E * G - F ^ 2 ≠ 0 →\n let Δ := E * G - F ^ 2\n let a := (G * X E - F * (2 * X F - Y E)) / (2 * Δ)\n let b := (E * (2 * X F - Y E) - F * X E) / (2 * Δ)\n let c := (G * Y E - F * X G) / (2 * Δ)\n let d := (E * X G - F * Y E) / (2 * Δ)\n let e := (G * (2 * Y F - X G) - F * Y G) / (2 * Δ)\n let f := (E * Y G - F * (2 * Y F - X G)) / (2 * Δ)\n let u := (G * L - F * M) / Δ\n let v := (E * M - F * L) / Δ\n let w := (G * M - F * N) / Δ\n let z := (E * N - F * M) / Δ\n let A : Matrix (Fin 3) (Fin 3) k := !![a,c,-u;b,d,-v;L,M,0]\n let B : Matrix (Fin 3) (Fin 3) k := !![c,e,-w;d,f,-z;M,N,0]\n (∀ i j, X (B i j) - Y (A i j) + (A * B) i j - (B * A) i j = 0) →\n (E * (X e - Y c + a * e + c * f - c * c - e * d) +\n F * (X f - Y d + b * e + d * f - d * c - f * d)) / Δ = (L * N - M ^ 2) / Δ",
+  "solution": {
+    "problem_id": "mo-371771",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205559",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:26.797861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:26Z"
+}

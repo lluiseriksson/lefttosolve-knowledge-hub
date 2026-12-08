@@ -1,0 +1,37 @@
+{
+  "id": "mo-222768",
+  "title": "Closed field lines in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/222768",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-222768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A dipole in the plane consists of a positive charge P and an equal and opposite negative charge N separated by a fixed distance . Almost all of the resulting electric field lines (which fill the plane) are closed, beginning on P and ending on N . \nThere are, however, exactly two exceptions. Namely, the one beginning at$\\,$ P , directed away from N , which trails off to infinity - as well as a similar one connected to N .\n\nIt seems likely that something similar must happen in the general case and that the existence of exceptional (non-closed) field lines is inevitable. Perhaps there is a simple topological reason for this?\n\nQuestions: 1) Given any finite configuration of point charges in the plane, is it impossible to contrive a situation whereby all the field lines without exception are closed?\n\n2) Assuming that exceptional lines always do exist, can one predict how many there will be for a given configuration?\n\nRemarks: $\\,$ a) We may assume without loss of generality that the overall net charge is zero, otherwise the problem is trivial. $\\;$b) One could, of course, pose the same question in three or any number of dimensions.\n\nThank you.",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-222768",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228713",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T19:17:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-504530",
+  "title": "An explicit \"easily\" computable-and-invertible mapping between permutations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504530",
+  "module": "OMAStatements.S_mo_504530",
+  "file": "statements/mo-504530.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "TL;DR version: With the magician's back turned, a spectator shuffles a standard deck of $n=52$ playing cards and selects and arranges $m=27$ of them face-up in a row left to right. The magician's assistant turns one of these cards face-down, leaving the ordered arrangement otherwise undisturbed. The magician turns around, observes this arrangement with $k=m-1=26$ face-up cards, and announces the single face-down card. How do the magician and assistant perform this trick?\n\nDetails: I'm trying to generalize the ideas behind Fitch Cheney's \"5-card trick,\" where a spectator selects $m=5$ cards, the assistant arranges $k=4$ of them in a row left to right to present to the magician, who announces the remaining card. This trick is feasible if and only if ${n \\choose m} \\leq (n)_k$ (where the RHS is the falling factorial); that is, considering the set $U$ of possible $m$-card selections by the spectator and the set $V$ of possible $k$-card arrangements that may be presented to the magician, the obvious necessary condition that $|U|\\leq|V|$ is also sufficient (this follows from the bi-regularity of the corresponding bipartite graph with vertex sets $U$ and $V$).\n\nThere is a very simple …",
+  "lean": "theorem main :\n    ∃ (assistant : (Fin 27 ↪ Fin 52) → Fin 27) (magician : Fin 27 → (Fin 26 → Fin 52) → Fin 52),\n      ∀ a : Fin 27 ↪ Fin 52,\n        magician (assistant a) (fun j => a ((assistant a).succAbove j)) = a (assistant a)",
+  "solution": {
+    "problem_id": "mo-504530",
+    "handle": "Interne52105110",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228770",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:17:15.527166+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:41Z"
+}

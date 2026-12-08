@@ -1,0 +1,36 @@
+{
+  "id": "mo-479492",
+  "title": "What are the conditions for the dual of the exterior algebra to be isomorphic to the exterior algebra of the dual?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/479492",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-479492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The exterior algebra $\\Lambda^*_kM$ can be defined for a $k$-module $M$, where $k$ is a commutative ring. A number of sources mention, without condition or proof, a (canonical) isomorphism $$(\\Lambda^*_kM)^\\vee\\cong\\Lambda^*_k(M^\\vee),$$ where $M^\\vee:=\\operatorname{Hom}_k(M,k)$ is the dual of $M$. Any proofs I can find, however, are for $M$ a finitely-generated vector space and $k$ a field, with no discussion of other cases. Which, if any, of these conditions are needed for the isomorphism? Several proofs construct a homomorphism without these conditions, but argue in terms of a finite basis to show isomorphy.\n\nExamples of the result stated without conditions or proof: in their 1961 paper Differential forms on regular affine algebras, Hochschild–Konstant–Rosenberg state that \"dual of exterior algebra $\\simeq$ exterior algebra over dual\". Similarly stated in Fulton–Harris' Representation Theory. They work over a field, but make no mention of finite-generation.\n\nExamples of proofs/proof sketches over a finitely-generated vector space over a a field: Stack Exchange questions 1, 2, 3, this Math Overflow question, Conrad's review.",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-479492",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228753",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:17:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:45Z"
+}

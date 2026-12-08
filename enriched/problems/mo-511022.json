@@ -1,0 +1,36 @@
+{
+  "id": "mo-511022",
+  "title": "Induced functor on categories of modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511022",
+  "module": "OMAStatements.S_mo_511022",
+  "file": "statements/mo-511022.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511022.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First of all, I have to say that I am not an expert on $\\infty$-categories so what I am writing could be a bit formal so feel free to correct what I write below.\n\nI am working in a problem requiring the following that I am unsure if it is true or not: given two unital symmetric monoidal $\\infty$-categories $(\\mathcal{M}_1,\\otimes,\\mathbb{1}),(\\mathcal{M}_2,\\otimes,\\mathbb{1})$ and a lax functor $F \\colon \\mathcal{M}_1 \\longrightarrow \\mathcal{M}_2$. Suppose I have two algebras objects $A_1 \\in \\mathcal{M}_1,A_2 \\in \\mathcal{M}_2$ such that there exists a \"natural\" equivalence\n$$A_2 \\otimes F(M) \\overset{\\sim}{\\longrightarrow} F(A_1 \\otimes M).$$\nI wonder whether there is an induced functor on the categories of modules\n$$F \\colon \\operatorname{Mod}_{A_1}(\\mathcal{M}_1) \\longrightarrow \\operatorname{Mod}_{A_2}(\\mathcal{M}_2).$$ My naive intuition is that this is doable: given a $A_1$-module $M_1$, then $F(M_1)$ is equipped with the $A_2$-module structure via the isomorphism above $A_2 \\otimes F(M_1) \\simeq F(A_1 \\otimes M) \\to F(M)$.\n\nHowever, I am not sure how to make this precise. Any comment or reference could be helpful. Thank you in advance.",
+  "lean": "theorem main : ∀ (A B : Type) [CommRing A] [CommRing B],\n    (∃ e : ∀ (X : Type) [AddCommGroup X], (B ⊗[ℤ] X) ≃ₗ[ℤ] (A ⊗[ℤ] X),\n      ∀ (X Y : Type) [AddCommGroup X] [AddCommGroup Y] (f : X →ₗ[ℤ] Y) (t : B ⊗[ℤ] X),\n        e Y (TensorProduct.map LinearMap.id f t) = TensorProduct.map LinearMap.id f (e X t)) →\n    ∃ G : ModuleCat.{0} A ⥤ ModuleCat.{0} B,\n      Nonempty ((G ⋙ forget₂ (ModuleCat B) AddCommGrpCat) ≅ forget₂ (ModuleCat A) AddCommGrpCat)",
+  "solution": {
+    "problem_id": "mo-511022",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-511022.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:42.50104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-356220",
+  "title": "Monotone subsets of uncountable plane sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/356220",
+  "module": "OMAStatements.S_mo_356220",
+  "file": "statements/mo-356220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be an uncountable set of points in the Euclidean plane. Define a subset of $S$ to be upward-monotone if every two points determine a line with non-negative slope, and downward-monotone if every two points determine a line with negative or infinite slope. It follows from the Erdős–Dushnik–Miller theorem that one or more of the following three things happens:\n\n• $S$ contains an uncountable upward-monotone subset\n\n• $S$ contains an uncountable downward-monotone subset\n\n• $S$ contains both a countably-infinite upward-monotone subset and a countably-infinite downward-monotone subset\n\n(This can be viewed as an infinite version of the Erdős–Szekeres theorem on the existence of square-root-sized monotone subsets of finite sets of points in the plane.)\n\nMy question concerns sets $S$ that satisfy only the third possibility: $S$ does not have an uncountable monotone subset but does have countable monotone subsets in both directions. Is it known that there exist or that there do not exist sets $S$ for which this is true? If they are known to exist, how can they be constructed? Alternatively, are both the existence and the non-existence of such a set $S$ known to be consistent?",
+  "lean": "theorem main : (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →\n    ∃ S : Set (ℝ × ℝ), ¬ S.Countable ∧\n      (∀ T ⊆ S, UpMonotone T → T.Countable) ∧\n      (∀ T ⊆ S, DownMonotone T → T.Countable) ∧\n      (∃ T ⊆ S, T.Infinite ∧ T.Countable ∧ UpMonotone T) ∧\n      (∃ T ⊆ S, T.Infinite ∧ T.Countable ∧ DownMonotone T)",
+  "solution": {
+    "problem_id": "mo-356220",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228344",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:17:09.274793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:06Z"
+}

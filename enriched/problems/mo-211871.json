@@ -1,0 +1,37 @@
+{
+  "id": "mo-211871",
+  "title": "Ergodic Markov operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/211871",
+  "module": "OMAStatements.S_mo_211871",
+  "file": "statements/mo-211871.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211871.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a $\\sigma$-additive measure space $(E,\\Sigma,\\mu)$.\nA Markov operator $P : L^1(\\mu) \\to L^1(\\mu)$ is a linear operator with\n\n• $ f \\geq 0 \\Rightarrow Pf \\geq 0 $\n\n• $ f \\geq 0 \\Rightarrow \\|Pf\\| = \\|f\\| $.\n\nThe operator posses an adjoint operator $P^* : L^\\infty(\\mu) \\to L^\\infty(\\mu)$\nwith $$\\langle Pf,g\\rangle_\\mu = \\langle f,P^* g\\rangle_\\mu$$\nfor $f \\in L^1(\\mu), g \\in L^\\infty(\\mu)$ where $\\langle f,g\\rangle_\\mu := \\int_E f(x) \\, g(x) \\, \\mu(dx)$. $P$ is called an ergodic Markov operator if $P^*f = f $ implies that $f$ is constant. Further we assume that $P$ has a invariant measure $\\mu_g(A):=\\int_A g(x) \\, \\mu(dx)$, i.e. $P g = g$.\n\nNow the operator is associated to a Markov kernel $p$ which is loosely spoken $p(x,A)=$\"Probability to move from point x to set A\". If the associated Markov kernel is related to a deterministic process determined by a map $S: E \\to E$\n$$ p(x,A) = \\begin{cases} 1 &\\text{if } x \\in S^{-1}(A) ,\\\\0 &\\text{else,}\\end{cases} $$ then the conditions that $P$ is ergodic and $\\mu_g$ invariant imply that Birkhoffs theorem holds and we have\n$$ \\lim_{n \\to \\infty} \\frac{1}{n} \\sum_{k=0}^{n-1} f(S^k(x)) = \\int_E f(x) \\, \\mu_g(dx).$$\n\nQuestion 1: Is there …",
+  "lean": "theorem main : ∀ (E : Type) [MeasurableSpace E] (μ : Measure E) [SigmaFinite μ]\n    (P : Lp ℝ 1 μ →ₗ[ℝ] Lp ℝ 1 μ),\n    (∀ f : Lp ℝ 1 μ, 0 ≤ f → 0 ≤ P f) →\n    (∀ f : Lp ℝ 1 μ, 0 ≤ f → ‖P f‖ = ‖f‖) →\n    (∀ h : Lp ℝ ⊤ μ, (∀ f : Lp ℝ 1 μ, ∫ x, P f x * h x ∂μ = ∫ x, f x * h x ∂μ) →\n        ∃ c : ℝ, h =ᵐ[μ] fun _ => c) →\n    ∀ g : Lp ℝ 1 μ, 0 ≤ g → ‖g‖ = 1 → P g = g →\n    ∀ f : Lp ℝ 1 μ, 0 ≤ f → ‖f‖ = 1 →\n      Tendsto (fun n : ℕ => ‖(P ^ n) f - g‖) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-211871",
+    "handle": "StefanSpengler",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128317#proofs/mo-211871.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T19:15:04.972375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:08Z"
+}

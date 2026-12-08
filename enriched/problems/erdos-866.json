@@ -1,0 +1,70 @@
+{
+  "id": "erdos-866",
+  "title": "Erdős Problem 866",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 59,
+  "points": 77,
+  "ref": "https://www.erdosproblems.com/866",
+  "module": "OMAStatements.S_erdos_866",
+  "file": "statements/erdos-866.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    (∀ᶠ N : ℕ in atTop, g 3 N = 2) ∧\n    (∃ C : ℕ, ∀ N : ℕ, g 4 N ≤ C) ∧\n    Asymptotics.IsTheta atTop (fun N : ℕ => (g 5 N : ℝ)) (fun N : ℕ => Real.log N) ∧\n    Asymptotics.IsTheta atTop (fun N : ℕ => (g 6 N : ℝ)) (fun N : ℕ => Real.sqrt N) ∧\n    (∀ k : ℕ, 3 ≤ k →\n      Asymptotics.IsBigO atTop (fun N : ℕ => (g k N : ℝ))\n        (fun N : ℕ => (N : ℝ) ^ (1 - 1 / (2 : ℝ) ^ k))) ∧\n    (∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k : ℕ, K ≤ k →\n      ∀ᶠ N : ℕ in atTop, (N : ℝ) ^ (1 - ε) < (g k N : ℝ))",
+  "solution": {
+    "problem_id": "erdos-866",
+    "handle": "gityosnax",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5, gpt-6-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170057",
+    "points": 77,
+    "contributors": null,
+    "created_at": "2026-12-08T19:17:14.146569+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "erdos-866.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∃ C : ℕ, ∀ N : ℕ, OMA.S_erdos_866.g 4 N ≤ C"
+    },
+    {
+      "id": "erdos-866.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "Asymptotics.IsBigO atTop (fun N : ℕ => (OMA.S_erdos_866.g 5 N : ℝ)) (fun N : ℕ => Real.log N)"
+    },
+    {
+      "id": "erdos-866.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "Asymptotics.IsBigO atTop (fun N : ℕ => (OMA.S_erdos_866.g 6 N : ℝ)) (fun N : ℕ => Real.sqrt N)"
+    },
+    {
+      "id": "erdos-866.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "(∀ k : ℕ, 3 ≤ k →\n      Asymptotics.IsBigO atTop (fun N : ℕ => (OMA.S_erdos_866.g k N : ℝ))\n        (fun N : ℕ => (N : ℝ) ^ (1 - 1 / (2 : ℝ) ^ k))) ∧\n    (∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k : ℕ, K ≤ k →\n      ∀ᶠ N : ℕ in atTop, (N : ℝ) ^ (1 - ε)"
+    }
+  ],
+  "enriched_utc": "2026-12-08T19:31:02Z"
+}

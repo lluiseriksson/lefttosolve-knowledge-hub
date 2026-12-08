@@ -1,0 +1,37 @@
+{
+  "id": "mo-54830",
+  "title": "How I determine the probability that an unknown probability value is greater than others in a set?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/54830",
+  "module": "OMAStatements.S_mo_54830",
+  "file": "statements/mo-54830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-54830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a number of known beta distributions for different unknown probability values.\n\nGiven the beta distributions, I want to determine the probability that each specific unknown probability values is greater than all others.\n\nHow can I do this? (Please be gentle, I'm a software engineer ;)",
+  "lean": "theorem main : ∀ (n : ℕ) (a b : ℝ) (α β : Fin n → ℝ),\n    0 < a → 0 < b → (∀ j, 0 < α j) → (∀ j, 0 < β j) →\n    ((betaMeasure a b).prod (Measure.pi fun j => betaMeasure (α j) (β j)))\n      {p : ℝ × (Fin n → ℝ) | ∀ j, p.2 j < p.1} =\n    ∫⁻ x, (∏ j, (betaMeasure (α j) (β j)) (Set.Iio x)) ∂betaMeasure a b",
+  "solution": {
+    "problem_id": "mo-54830",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89796",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:43:58.292776+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:51Z"
+}

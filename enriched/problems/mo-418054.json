@@ -1,0 +1,36 @@
+{
+  "id": "mo-418054",
+  "title": "Lusztig's root datum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/418054",
+  "module": "OMAStatements.S_mo_418054",
+  "file": "statements/mo-418054.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In his \"Introduction to quantum groups\", Lusztig first defines a Cartan datum $(I,\\cdot)$ and then a root datum of $(I,\\cdot)$-type, which suggests (to me) that a root datum is not determined by $(I,\\cdot)$. Doesn't the Cartan datum determine the root datum, at least in the Lie algebra, or more generally, in the Kac-Moody case? Is Lusztig's setup more general that that?\n\nPS: On a broader point, are there any reasonably readable surveys of Lusztig's work in this book?",
+  "lean": "theorem main : ∀ (I : Type*) [Finite I] (C : Cartan I) (D E : Datum C),\n    Isomorphic D E",
+  "solution": {
+    "problem_id": "mo-418054",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89447",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T09:03:27.438718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:55Z"
+}

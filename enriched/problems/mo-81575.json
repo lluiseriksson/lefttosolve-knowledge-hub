@@ -1,0 +1,36 @@
+{
+  "id": "mo-81575",
+  "title": "Cauchy integral theorem and natural boundaries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/81575",
+  "module": "OMAStatements.S_mo_81575",
+  "file": "statements/mo-81575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose one has function $f(z)$ analytic in the unit disk. Suppose closed loop $L$ lies in the disk except for one point $P$ on the boundary. Then the Cauchy integral theorem generally does not apply and one can't always conclude that $\\int_L f(z)dz=0$.\n\nDo there exist theorems which do recover the conclusion subject to suitable restrictions on the boundary behavior of $L$ and $f$? How about, for example, for modular forms $f$ and loops $L$ with $P$ sitting on a sufficiently sharp cusp (sharp enough, say so that the two branches of $L$ extending from $P$ lie close together in the Poincare metric)? \n\nPerhaps the right statement might not apply to all $L$, but, say, only to almost all $L$ equivalent up to rotation (again with $P$ on a sufficiently sharp cusp or whatever)? \n\nPlease don't hesitate to answer because I haven't get the question exactly right.",
+  "lean": "theorem main : ∀ (f F : ℂ → ℂ) (γ v : ℝ → ℂ) (P : ℂ),\n    DifferentiableOn ℂ f (Metric.ball 0 1) →\n    (∀ z ∈ Metric.ball (0 : ℂ) 1, HasDerivAt F (f z) z) →\n    ContinuousOn F (Metric.ball (0 : ℂ) 1 ∪ {P}) →\n    ‖P‖ = 1 →\n    ContinuousOn γ (Set.Icc 0 1) →\n    γ 0 = P → γ 1 = P →\n    (∀ t ∈ Set.Ioo (0 : ℝ) 1, γ t ∈ Metric.ball (0 : ℂ) 1) →\n    (∀ t ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt γ (v t) t) →\n    IntervalIntegrable (fun t => f (γ t) * v t) MeasureTheory.volume 0 1 →\n    (∫ t in (0 : ℝ)..1, f (γ t) * v t) = 0",
+  "solution": {
+    "problem_id": "mo-81575",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195957",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T08:30:54.625804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:32Z"
+}

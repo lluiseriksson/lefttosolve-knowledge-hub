@@ -1,0 +1,36 @@
+{
+  "id": "mo-163875",
+  "title": "Intersections of open sets and $\\alpha$-favorable spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/163875",
+  "module": "OMAStatements.S_mo_163875",
+  "file": "statements/mo-163875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to ask about some classes of topological spaces whether they have been studied, what are they called (if they have a name) and whether they have some interesting properties. For the purpose of this post I have made up some names for these classes of spaces. Below I will write down what I was able to find out by myself and I will also try to give some motivation for the question.\n\nI should mention that this is modification of very similar question as I have asked at MSE. (Although I hope that I have managed to make it a little more concise.)\n\nQuestion 1. What is name/characterization of spaces such that $\\bigcap \\mathcal F\\ne\\emptyset$ for every open ultrafilter $\\mathcal F$. Let us call such spaces u.i.-spaces. (Where \"u.i.\" stands for ultrafilter intersection).1\n\nBefore asking about other similar classes of spaces, let me digress a little and mention my motivation for asking this. I will also mention some equivalent conditions to the above property.\n\nThese classes of spaces caught my attention after I have seen the following result2, which says that every u.i.-space is Baire:\n\nProposition. If there are no free open ultrafilters on a space $X$, then $X$ is a Baire …",
+  "lean": "theorem main : ∀ (X : Type) [TopologicalSpace X], List.TFAE\n    [ ∀ 𝒞 : Set (Set X), (∀ C ∈ 𝒞, IsClosed C) → ⋃₀ 𝒞 = Set.univ →\n        ∃ 𝒟 ⊆ 𝒞, 𝒟.Finite ∧ ⋃₀ 𝒟 = Set.univ,\n      ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) →\n        (∀ 𝒱 ⊆ 𝒰, 𝒱.Finite → (⋂₀ 𝒱).Nonempty) → (⋂₀ 𝒰).Nonempty,\n      ∀ F : Set (Set X), IsOpenFilter F → (⋂₀ F).Nonempty,\n      ∀ F : Set (Set X), IsOpenUltrafilter F → (⋂₀ F).Nonempty,\n      ∃ S : Set X, S.Finite ∧ Dense S ]",
+  "solution": {
+    "problem_id": "mo-163875",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205300",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:50.266165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:38Z"
+}

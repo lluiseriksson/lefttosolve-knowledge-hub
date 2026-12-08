@@ -1,0 +1,36 @@
+{
+  "id": "mo-94521",
+  "title": "Totally complex submanfiolds in quaternionic Kaehlerian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/94521",
+  "module": "OMAStatements.S_mo_94521",
+  "file": "statements/mo-94521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI would like to know some examples of totally complex submanifolds in quaternionic Kaehlerian manifolds, is there any references in which I could find them? So far I could not find. \nAlso, the interesting example would be a holomorphic submanifold that is not totally complex in quaternionic Kaehlerian manifolds.\n\nThank you in advance!",
+  "lean": "theorem main : ∃ P L : Submodule ℝ V,\n    (∀ x : V, x ∈ P ↔ x.2 = 0 ∧ x.1.imJ = 0 ∧ x.1.imK = 0) ∧\n    (∀ x : V, x ∈ L ↔ x.2 = 0) ∧ stable I P ∧ total P ∧ stable I L ∧ ¬ total L",
+  "solution": {
+    "problem_id": "mo-94521",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205544",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T08:35:31.707629+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:24Z"
+}

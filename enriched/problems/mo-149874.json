@@ -1,0 +1,37 @@
+{
+  "id": "mo-149874",
+  "title": "\"Definitive\" Noncommutative Space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/149874",
+  "module": "OMAStatements.S_mo_149874",
+  "file": "statements/mo-149874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y$ be a (locally compact) non-Hausdorff topological space. I want to know if there is a necessary and/or sufficient condition for $Y=X/G$, that is, $Y$ is the orbit space of a locally compact Hausdorff $G$-space $X$. I'd then indeed be able to call $Y$ an NC Space, with associated C*-algebra $C_0(X)\\rtimes G$.\n\nI couldn't find this \"inverse\" question in Connes' NCG or in Williams' Crossed Products of C*-algebras, where I might expect to find it (nor in Bourbaki, although there were similar things), though on pg. 112 Connes does state that when we have this situation (X/G being non-Hausdorff when X is LCH), the appropriate C*-algebra to assign is $C_0(X)\\rtimes G$.\n\nIt seems like a natural question since many examples of nc spaces arise as orbit spaces.",
+  "lean": "theorem main : ∀ {G X Y : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [MulAction G X]\n    [ContinuousSMul G X] [TopologicalSpace Y],\n    (Quotient (MulAction.orbitRel G X) ≃ₜ Y) → ∀ (F : Set Y), IsClosed F →\n    BaireSpace F",
+  "solution": {
+    "problem_id": "mo-149874",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205514",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T08:26:44.792398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:34Z"
+}

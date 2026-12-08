@@ -1,0 +1,36 @@
+{
+  "id": "mo-441514",
+  "title": "Can a non-free monad have non-trivial \"quine\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441514",
+  "module": "OMAStatements.S_mo_441514",
+  "file": "statements/mo-441514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{Poly}$ denote the category of polynomial functors on $\\mathbf{Set}$, and let $\\mathfrak{m}\\colon\\mathbf{Poly}\\to\\mathbf{Poly}$ be the free monad monad, i.e. the functor that sends every polynomial $p$ to the free monad $(\\mathfrak{m}_p,\\eta,\\mu)$,\n$$\n\\mathfrak{m}_p\\colon\\mathbf{Set}\\to\\mathbf{Set}\n\\qquad\n\\eta_p\\colon\\text{id}_\\mathbf{Set}\\to \\mathfrak{m}_p\n\\qquad\n\\mu_p\\colon \\mathfrak{m}_p\\circ \\mathfrak{m}_p\\to \\mathfrak{m}_p\n$$\non $p$. One can think of the underlying functor $\\mathfrak{m}_p$ as the coproduct over all $p$-syntax trees of the functor represented by the leaves.\n\nLet $(t,\\eta,\\mu)$ denote an arbitrary polynomial monad on $\\mathbf{Set}$. This means $t$ comes equipped with an algebra structure $\\alpha\\colon\\mathfrak{m}_t\\to t$ satisfying a unit law $\\alpha\\circ\\eta_t=\\text{id}_t$ and a similar composition law. We define a quine transformation of $t$ to be a section\n$$\n\\beta\\colon t\\to\\mathfrak{m}_t$$\nof the algebra map, i.e.\\ a natural transformation with $\\alpha\\circ\\beta=\\mathrm{id}_t$. We say that the quine transformation $\\beta$ is trivial if $\\beta=\\eta_t$, and we say it is nontrivial if $\\beta\\neq\\eta_t$.\n\nNote that a free monad $\\mathfrak{m}_p$ …",
+  "lean": "theorem main : ∀ (P : Signature) (M : PolyMonad P), HasQuine M → IsFree M",
+  "solution": {
+    "problem_id": "mo-441514",
+    "handle": "Interne52105110",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:19:20.429694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:31:11Z"
+}
