@@ -1,0 +1,37 @@
+{
+  "id": "mo-268012",
+  "title": "Bound of higher rank spherical Whittaker function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/268012",
+  "module": "OMAStatements.S_mo_268012",
+  "file": "statements/mo-268012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not much familiar with the literature about upper bound of the spherical Whittaker function on higher rank real groups. Any reference or answer to the following question would be appreciated.\n\nLet us denote\n$$y:=\\begin{pmatrix} y_1&&\\\\&\\ddots&\\\\&&y_n\\end{pmatrix},\\quad y_i>0,$$\nand $$\\mu:=\\{\\mu_1,\\dots,\\mu_n\\}\\in\\mathbb{C}^n,\\quad \\Re(\\mu_i)\\ge 0.$$\nLet $W_\\mu(y)$ be the spherical Whittaker function on $\\mathrm{GL}_n(\\mathbb{R})$ with spectral parameter $\\mu$, with usual (Stade's) normalization. Let $y$ be not in the positive Weyl chamber, i.e. there exists at least one $1\\le i\\le n-1$ such that $y_i\\ge y_{i+1}$. Let $\\delta$ be the modular character. For above kind of $y$ I am looking for an upper bound of $\\delta^{-1/2}(y)W_\\mu(y)$ which is strong when $y_1$ is small, preferably of the form\n$$\\delta^{-1/2}(y)W_\\mu(y)\\ll_\\mu y_1^{A},$$\nwhere $A=A(\\Re(\\mu))$ is positive and depends on $\\Re(\\mu)$.\nWhen $n=2$ and $y_1\\ge y_2$ this sort of bound is obvious, for e.g.\n$$W_\\mu(y)=(y_1y_2)^{\\frac{\\mu_1+\\mu_2}{2}}\\delta^{1/2}(y)K_{\\frac{\\mu_1-\\mu_2}{2}}(2\\pi y_1/y_2)\\ll_\\mu y_1^{\\Re(\\frac{\\mu_1+\\mu_2}{2})}\\delta^{1/2}(y).$$\n\nThanks in advance!",
+  "lean": "theorem main : ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ a b c : ℝ,\n  0 < a → 0 < b → 0 < c → (b ≤ a ∨ c ≤ b) →\n  stade a b c ≤ ENNReal.ofReal (C * a ^ A)",
+  "solution": {
+    "problem_id": "mo-268012",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-268012.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:17.411076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:16Z"
+}

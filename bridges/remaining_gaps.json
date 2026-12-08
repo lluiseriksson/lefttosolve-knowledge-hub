@@ -1,18 +1,18 @@
 {
-  "updated_utc": "2026-12-08T20:12:41Z",
-  "cycle": 504,
+  "updated_utc": "2026-12-08T20:23:48Z",
+  "cycle": 505,
   "active_frontiers": [
     {
       "root_problem": "Erdos1052.erdos_1052",
       "solved_steps_count": 4280,
       "solved_last_24h": 227,
-      "latest_step_utc": "2026-12-08T19:51:03.779302+00:00",
+      "latest_step_utc": "2026-12-08T20:10:08.918173+00:00",
       "sample_latest_steps": [
+        "Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H2.R1.H3.R3.H1",
         "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R2.H1.R1.H2.R3.H2.R1.H2",
         "Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R3.H2.R3.H2.R3.H2",
         "Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R3.H1.R3.H2.R3.H2",
-        "Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R1.H1.R2.H2",
-        "Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R3.H3.R2.H3"
+        "Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R1.H1.R2.H2"
       ]
     },
     {
@@ -35,10 +35,10 @@
       "latest_step_utc": "2026-12-08T17:44:54.05884+00:00",
       "sample_latest_steps": [
         "Green14.W_3_15.R2.H2.R2.H2.R9.H1.R9.H3.R9.H1.R9.H4",
-        "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3",
         "Green14.W_3_15.R1.H2.R1.H4.R1.H4",
-        "Green14.W_3_15.R2.H2.R2.H4.R1.H3",
-        "Green14.W_3_15.R2.H2.R2.H4"
+        "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3",
+        "Green14.W_3_15.R2.H2.R2.H4",
+        "Green14.W_3_15.R2.H2.R2.H4.R1.H3"
       ]
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "root_problem": "Erdos396.erdos_396",
-      "solved_steps_count": 1039,
+      "solved_steps_count": 1041,
       "solved_last_24h": 22,
       "latest_step_utc": "2026-12-08T19:41:32.520628+00:00",
       "sample_latest_steps": [
@@ -101,8 +101,8 @@
       "sample_latest_steps": [
         "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H1.R3.H1",
         "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2.R1.H1",
-        "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H1.R2.H4",
         "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H1",
+        "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H1.R2.H4",
         "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H1.R2.H1"
       ]
     },
@@ -142,7 +142,7 @@
         "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H3.R1.H1",
         "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H4.R1.H4",
         "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3",
-        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H3"
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H3.R1.H3"
       ]
     },
     {
@@ -190,11 +190,24 @@
       "solved_last_24h": 7,
       "latest_step_utc": "2026-12-08T01:44:47.806508+00:00",
       "sample_latest_steps": [
-        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1",
-        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1",
-        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
         "RiemannHypothesis.lagarias_criterion.R1.H2",
-        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1"
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1",
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1",
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1"
+      ]
+    },
+    {
+      "root_problem": "Erdos470.erdos_470.variants.odd_weird_10_pow_21",
+      "solved_steps_count": 54,
+      "solved_last_24h": 6,
+      "latest_step_utc": "2026-12-08T20:08:21.157866+00:00",
+      "sample_latest_steps": [
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H3.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H3.R1.H4",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H4",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H3.R1.H4"
       ]
     },
     {
@@ -216,11 +229,11 @@
       "solved_last_24h": 6,
       "latest_step_utc": "2026-12-08T14:26:57.058291+00:00",
       "sample_latest_steps": [
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2",
         "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3"
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3"
       ]
     },
     {
@@ -289,19 +302,6 @@
       ]
     },
     {
-      "root_problem": "Hadamard.HadamardConjecture",
-      "solved_steps_count": 11,
-      "solved_last_24h": 5,
-      "latest_step_utc": "2026-12-07T21:53:31.349075+00:00",
-      "sample_latest_steps": [
-        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1.R1.H2",
-        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1",
-        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1.R1.H1",
-        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1.R1.H3",
-        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R1.H1"
-      ]
-    },
-    {
       "root_problem": "oeis-a075788",
       "solved_steps_count": 4,
       "solved_last_24h": 4,
@@ -311,19 +311,6 @@
         "oeis-a075788.R1.H3",
         "oeis-a075788.R1.H3.R1.H2",
         "oeis-a075788.R1.H1"
-      ]
-    },
-    {
-      "root_problem": "Erdos470.erdos_470.variants.odd_weird_10_pow_21",
-      "solved_steps_count": 54,
-      "solved_last_24h": 4,
-      "latest_step_utc": "2026-12-08T19:49:04.491755+00:00",
-      "sample_latest_steps": [
-        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H1",
-        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H4",
-        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H3.R1.H4",
-        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4",
-        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H4"
       ]
     },
     {
@@ -378,6 +365,19 @@
       ]
     },
     {
+      "root_problem": "Hadamard.HadamardConjecture",
+      "solved_steps_count": 11,
+      "solved_last_24h": 4,
+      "latest_step_utc": "2026-12-07T21:53:31.349075+00:00",
+      "sample_latest_steps": [
+        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1.R1.H2",
+        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1",
+        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1.R1.H1",
+        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R2.H1.R1.H3",
+        "Hadamard.HadamardConjecture.R1.H3.R1.H3.R1.H1"
+      ]
+    },
+    {
       "root_problem": "oeis-a391791",
       "solved_steps_count": 4,
       "solved_last_24h": 3,
@@ -395,8 +395,8 @@
       "solved_last_24h": 3,
       "latest_step_utc": "2026-12-08T19:20:02.931661+00:00",
       "sample_latest_steps": [
-        "wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations.R1.H1.R1.H2",
         "wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations.R1.H1",
+        "wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations.R1.H1.R1.H2",
         "wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations.R1.H1.R1.H1"
       ]
     },
@@ -406,8 +406,8 @@
       "solved_last_24h": 3,
       "latest_step_utc": "2026-12-08T18:58:33.458061+00:00",
       "sample_latest_steps": [
-        "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H1.R1.H1.R1.H2",
         "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H1.R1.H1",
+        "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H1.R1.H1.R1.H2",
         "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H1.R1.H1.R1.H1",
         "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R3.H1",
         "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R2.H1"
@@ -549,8 +549,8 @@
         "WrittenOnTheWallII.GraphConjecture189.conjecture189.R2.H2.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2",
         "WrittenOnTheWallII.GraphConjecture189.conjecture189.R2.H2.R1.H2.R1.H4.R1.H3.R1.H4",
         "WrittenOnTheWallII.GraphConjecture189.conjecture189.R2.H2.R1.H2.R1.H4.R1.H3.R1.H1",
-        "WrittenOnTheWallII.GraphConjecture189.conjecture189.R2.H2.R1.H2.R1.H4.R1.H1.R1.H2",
-        "WrittenOnTheWallII.GraphConjecture189.conjecture189.R2.H2.R1.H2.R1.H4.R1.H1"
+        "WrittenOnTheWallII.GraphConjecture189.conjecture189.R2.H2.R1.H2.R1.H4.R1.H1",
+        "WrittenOnTheWallII.GraphConjecture189.conjecture189.R2.H2.R1.H2.R1.H4.R1.H1.R1.H2"
       ]
     },
     {
@@ -563,20 +563,72 @@
         "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R2.H1",
         "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R2.H2",
         "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R1.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R2.H1"
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R2.H1.R1.H1"
+      ]
+    },
+    {
+      "root_problem": "Mathoverflow339137.mathoverflow_339137",
+      "solved_steps_count": 6,
+      "solved_last_24h": 2,
+      "latest_step_utc": "2026-12-08T20:10:33.932434+00:00",
+      "sample_latest_steps": [
+        "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H1",
+        "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H3.R1.H1",
+        "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H2",
+        "Mathoverflow339137.mathoverflow_339137.R2.H1",
+        "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H1"
+      ]
+    },
+    {
+      "root_problem": "Erdos470.erdos_470.parts.i",
+      "solved_steps_count": 6,
+      "solved_last_24h": 2,
+      "latest_step_utc": "2026-12-08T20:08:33.634017+00:00",
+      "sample_latest_steps": [
+        "Erdos470.erdos_470.parts.i.R2.H2.R1.H1",
+        "Erdos470.erdos_470.parts.i.R1.H2.R1.H1",
+        "Erdos470.erdos_470.parts.i.R2.H2.R3.H1",
+        "Erdos470.erdos_470.parts.i.R2.H2.R2.H1",
+        "Erdos470.erdos_470.parts.i.R3.H1"
+      ]
+    },
+    {
+      "root_problem": "ERH.extended_riemann_hypothesis",
+      "solved_steps_count": 42,
+      "solved_last_24h": 2,
+      "latest_step_utc": "2026-12-08T20:08:25.875897+00:00",
+      "sample_latest_steps": [
+        "ERH.extended_riemann_hypothesis.R3.H2.R1.H3.R1.H2.R1.H1",
+        "ERH.extended_riemann_hypothesis.R3.H2.R1.H3.R1.H1.R1.H1",
+        "ERH.extended_riemann_hypothesis.R2.H2.R2.H2.R1.H1",
+        "ERH.extended_riemann_hypothesis.R2.H2.R2.H1.R1.H1",
+        "ERH.extended_riemann_hypothesis.R1.H2.R2.H2.R1.H2.R1.H1"
       ]
     },
     {
       "root_problem": "oeis-a059998",
       "solved_steps_count": 5,
       "solved_last_24h": 2,
-      "latest_step_utc": "2026-12-08T20:03:18.000Z",
+      "latest_step_utc": "2026-12-08T20:03:20.859066+00:00",
       "sample_latest_steps": [
         "oeis-a059998.R2.H2.R1.H1",
         "oeis-a059998.R1.H2.R1.H2.R1.H1",
         "oeis-a059998.R2.H1",
         "oeis-a059998.R1.H2.R1.H1",
         "oeis-a059998.R1.H1"
+      ]
+    },
+    {
+      "root_problem": "Erdos159.erdos_159",
+      "solved_steps_count": 5,
+      "solved_last_24h": 2,
+      "latest_step_utc": "2026-12-08T20:01:59.794911+00:00",
+      "sample_latest_steps": [
+        "Erdos159.erdos_159.R1.H2.R1.H1",
+        "Erdos159.erdos_159.R4.H2",
+        "Erdos159.erdos_159.R2.H2.R1.H1",
+        "Erdos159.erdos_159.R1.H1.R2.H1",
+        "Erdos159.erdos_159.R1.H1.R1.H1"
       ]
     },
     {
@@ -648,8 +700,8 @@
         "Erdos704.erdos_704.variants.davies_lower.R1.H3.R1.H2.R2.H2",
         "Erdos704.erdos_704.variants.davies_lower.R1.H2.R1.H1",
         "Erdos704.erdos_704.variants.davies_lower.R1.H2",
-        "Erdos704.erdos_704.variants.davies_lower.R1.H3.R1.H1",
-        "Erdos704.erdos_704.variants.davies_lower.R1.H3"
+        "Erdos704.erdos_704.variants.davies_lower.R1.H3",
+        "Erdos704.erdos_704.variants.davies_lower.R1.H3.R1.H1"
       ]
     },
     {
@@ -928,47 +980,6 @@
       "sample_latest_steps": [
         "oeis-a214788.R1.H1",
         "oeis-a214788.R2.H2"
-      ]
-    },
-    {
-      "root_problem": "opg-ptas-for-feedback-arc-set-in-tournaments",
-      "solved_steps_count": 2,
-      "solved_last_24h": 2,
-      "latest_step_utc": "2026-12-08T09:52:17.87441+00:00",
-      "sample_latest_steps": [
-        "opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2",
-        "opg-ptas-for-feedback-arc-set-in-tournaments.R1.H1"
-      ]
-    },
-    {
-      "root_problem": "oeis-a243977",
-      "solved_steps_count": 2,
-      "solved_last_24h": 2,
-      "latest_step_utc": "2026-12-08T09:29:35.669657+00:00",
-      "sample_latest_steps": [
-        "oeis-a243977.R1.H3",
-        "oeis-a243977.R1.H1"
-      ]
-    },
-    {
-      "root_problem": "Green64.green_64.variants.p_sub_one",
-      "solved_steps_count": 2,
-      "solved_last_24h": 2,
-      "latest_step_utc": "2026-12-08T09:07:11.382513+00:00",
-      "sample_latest_steps": [
-        "Green64.green_64.variants.p_sub_one.R1.H1.R1.H1",
-        "Green64.green_64.variants.p_sub_one.R2.H2"
-      ]
-    },
-    {
-      "root_problem": "oeis-a088249",
-      "solved_steps_count": 3,
-      "solved_last_24h": 2,
-      "latest_step_utc": "2026-12-08T09:00:58.655876+00:00",
-      "sample_latest_steps": [
-        "oeis-a088249.R2.H2",
-        "oeis-a088249.R2.H1",
-        "oeis-a088249.R1.H1"
       ]
     }
   ]

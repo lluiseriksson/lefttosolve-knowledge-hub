@@ -1,0 +1,36 @@
+{
+  "id": "mo-257820",
+  "title": "Stochastic approximation in two dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/257820",
+  "module": "OMAStatements.S_mo_257820",
+  "file": "statements/mo-257820.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-257820.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about a stochastic approximation method presented in J. R. Blum, Ann. Math. Stat. 25(4): 737 (1954). \n\nGiven a $k$-dimensional vector $\\bf x$ and $k$ random variables $Y^1_{\\bf x}, \\ldots, Y^k_{\\bf x}$ with respective cumulative distribution functions $F^1_{\\bf x}(y), \\ldots, F^k_{\\bf x}(y)$ and given\n$\nM^i({\\bf x}) = \\int_{-\\infty}^{\\infty} dF^i_{\\bf x}(y) \\, y, \n$\nit is desired to find an approximating random vector $\\bf x$ which solves\n\\begin{equation}\nM^i({\\bf x}) = 0, \\, i=1, \\ldots, k.\n\\end{equation}\n\nWithout losing generality, the author assumes ${\\bf M}({\\bf 0}) = \\bf 0$ and proves the following. Consider a sequence $a_n$ of positive numbers such that \n\\begin{equation}\n\\sum_{n=1}^{\\infty} a_n = \\infty, \\,\\;\\; \\sum_{n=1}^{\\infty} a_n^2 < \\infty \\tag{1}\n\\end{equation}\nand a real-valued function $f({\\bf x})$ such that\n\\begin{eqnarray}\nf({\\bf x}) &\\geq& 0\\tag{2}\\\\\n\\sup_{|{\\bf x}|\\geq \\epsilon} \\left( \\sum_{i=1}^k \\frac{\\partial f}{\\partial x_i} M^i({\\bf x}) \\right)&<&0 \\;\\;\\; \\forall \\epsilon >0,\\tag{3}\\\\\n\\inf_{|{\\bf x}| \\geq \\epsilon}\\left|f({\\bf x}) - f(\\bf 0)\\right| & > & 0 \\; \\; \\; \\forall \\epsilon > 0, \\tag{4}\\\\\n{\\mathbb E}\\left[ \\sum_{i,j=1}^k \\left. …",
+  "lean": "theorem main : ∃ (a : ℕ → ℝ) (f : E → ℝ) (V : ℝ), (∀ n, 0 < a n) ∧ ¬ Summable a ∧ Summable (fun n => a n ^ 2) ∧ ContDiff ℝ 2 f ∧ (∀ x, 0 ≤ f x) ∧ (∀ ε : ℝ, 0 < ε → ∃ c > (0:ℝ), ∀ x : E, ε ≤ ‖x‖ → fderiv ℝ f x (-x) ≤ -c) ∧ (∀ ε : ℝ, 0 < ε → ∃ c > (0:ℝ), ∀ x : E, ε ≤ ‖x‖ → c ≤ |f x - f 0|) ∧ ∀ (μ : Measure E) [IsProbabilityMeasure μ] (x : E), Integrable (fun y : E => ‖y‖^2) μ → (∫ y : E, ‖y‖^2 ∂μ) = ‖x‖^2 + 2 → ∀ t : ℝ, Integrable (fun y => f (x+t • y) - f x - t * fderiv ℝ f x y) μ ∧ ∫ y, (f (x + t • y) - f x - t * fderiv ℝ f x y) ∂μ ≤ t^2 / 2 * V",
+  "solution": {
+    "problem_id": "mo-257820",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-257820.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:10.601211+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:22Z"
+}

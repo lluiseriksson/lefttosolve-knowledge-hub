@@ -1,0 +1,36 @@
+{
+  "id": "mo-258954",
+  "title": "$\\mathbb{Z}$-linear independence of arguments of units in non-CM number fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258954",
+  "module": "OMAStatements.S_mo_258954",
+  "file": "statements/mo-258954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Playing a little bit with Groessencharacters a stumbled on the following question:\n\nLet $K$ be a non CM number field with $r_1$ real embeddings and $2r_2>0$ complex embeddings. Set $r=r_1+r_2-1$ and assume that $r\\geq 1$. Let $\\epsilon_1,\\ldots,\\epsilon_{r}$ be a system of $\\mathbf{Z}$-linearly independent (in the multiplicative notation) units of $\\mathcal{O}_K$. For $x\\in K$ and $j\\in\\{1,2,\\ldots,r_2\\}$ let $x^{(j)}$ be the image of $x$ under the $j$-th complex embedding (where the $r_2$ choices of complex embeddings are made so that no complex embedding are related by complex conjugation). \n\nQ: Is it possible to choose $K$ and $\\{\\epsilon_1,\\ldots,\\epsilon_{r}\\}$ so that the above assumptions are satisfied and such that there exists an $(r+r_2)$-tuple $((m_1,\\ldots,m_r);(n_1,\\ldots,n_{r_2}))\\in\\mathbf{Z}^{r+r_2}\\backslash\\{0\\}$ such that\n$$\n2\\pi m_j-\\sum_{k=1}^{r_2} n_k\\cdot\\arg\\left(\\frac{\\epsilon_j^{(k)}}{|\\epsilon_j^{(k)}|}\\right)=0,\n$$\nfor all $j\\in\\{1,\\ldots,r\\}$ ?\n\nThis looks like a delicate question about the $\\mathbf{Q}$-linear independence of the real numbers $\\arg\\left(\\frac{\\epsilon_j^{(k)}}{|\\epsilon_j^{(k)}|}\\right)$.\n\nadded The non-CM assumption is essential since …",
+  "lean": "theorem main : ∃ (K : Type) (_ : Field K) (_ : NumberField K),\n    ¬ IsCMField K ∧ 0 < InfinitePlace.nrComplexPlaces K ∧ 1 ≤ Units.rank K ∧\n    ∃ ε : Fin (Units.rank K) → (𝓞 K)ˣ,\n      (∀ a : Fin (Units.rank K) → ℤ, ∏ j, ε j ^ a j = 1 → a = 0) ∧\n      ∀ σ : {w : InfinitePlace K // w.IsComplex} → (K →+* ℂ),\n        (∀ w, InfinitePlace.mk (σ w) = w.1) →\n        ∃ (m : Fin (Units.rank K) → ℤ) (nn : {w : InfinitePlace K // w.IsComplex} → ℤ),\n          (m ≠ 0 ∨ nn ≠ 0) ∧\n          ∀ j, 2 * Real.pi * m j -\n            ∑ w, nn w * Complex.arg (σ w ((ε j : 𝓞 K) : K) / ((‖σ w ((ε j : 𝓞 K) : K)‖ : ℝ) : ℂ)) = 0",
+  "solution": {
+    "problem_id": "mo-258954",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229130",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:15:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:13Z"
+}

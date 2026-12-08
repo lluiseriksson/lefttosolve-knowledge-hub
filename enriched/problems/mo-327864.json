@@ -1,0 +1,37 @@
+{
+  "id": "mo-327864",
+  "title": "Unitary matrices $p$-root of identity such that the Fourier transform matrices are $p$-root of identity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327864",
+  "module": "OMAStatements.S_mo_327864",
+  "file": "statements/mo-327864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take a prime number $p$ and $\\omega=e^{2i\\pi/p}$. Assume we have p complex matrices (in finite dimension $n$) $A_0, \\dotsc, A_{p-1}$ such that $\\forall i, A_i^p=I$.\n\nDefine the $p$ fourrier transform of those matrices $B_0, \\dotsc, B_{p-1}$ where $$B_j=1/\\sqrt{p}\\sum_{i=0}^{p-1}\\omega^{ij}A_i.$$\n\nIf the $B_j$ are such that $\\forall j, B_j^p=I$, what can we say? Can we characterize the $A_i$ in some way?\n\nFor $p=2$, it is easy to prove that $A_0$, $A_1$ anticommute, which implies that the two are codiagonal with blocks of size 2, which are $\\left(\\begin{matrix}\n1 & 0 \\\\\n0 & -1\n\\end{matrix}\\right)$ for $A_0$ and $\\left(\\begin{matrix}\n0 & 1 \\\\\n1 & 0\n\\end{matrix}\\right)$ for $A_1$.\n\nFor a general $p$, I expect that it will be something like:\nthe $A_i$ will be codiagonal with blocks of size $p$, which are $\\left(\\begin{matrix}\n1 & 0 & \\cdots & 0 \\\\\n0 & \\omega & \\cdots & 0 \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\n0 & 0 & \\cdots & \\omega^{p-1} \\\\\n\\end{matrix}\\right)$ for $A_0$, \n$\\left(\\begin{matrix}\n0 & 0 & \\cdots & 0 & 1 \\\\\n1 & 0 & \\cdots & 0 & 0 \\\\\n0 & 1 & \\cdots & 0 & 0 \\\\\n\\vdots & \\vdots & \\ddots & \\vdots & \\vdots \\\\\n0 & 0 & \\cdots & 1 & 0 \\\\\n\\end{matrix}\\right)$ for $A_1$, …, plus a …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → p % 4 = 1 → ∀ n : ℕ, 0 < n →\n    ∃ A : Fin p → Matrix (Fin n) (Fin n) ℂ,\n      (∀ i, Matrix.conjTranspose (A i) * A i = 1) ∧\n      (∀ i, A i ^ p = 1) ∧\n      ∀ j : Fin p,\n        (((Real.sqrt p)⁻¹ : ℝ) • ∑ i : Fin p,\n            (Complex.exp (2 * Real.pi * Complex.I / p)) ^ ((i : ℕ) * (j : ℕ)) • A i) ^ p = 1",
+  "solution": {
+    "problem_id": "mo-327864",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229125",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:15:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:09Z"
+}

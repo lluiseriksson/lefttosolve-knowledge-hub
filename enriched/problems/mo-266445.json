@@ -1,0 +1,36 @@
+{
+  "id": "mo-266445",
+  "title": "Global section of line bundle on anti-canonical rational surface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266445",
+  "module": "OMAStatements.S_mo_266445",
+  "file": "statements/mo-266445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an anti-canonical rational surface(i.e. $-K_X$ is effective) such that $K_X^2\\geq 1$. Let $D$ be a $r$-class divisor ($D^2=r, D^2+D.K_X=-2$, the latter condition can be re-interpreted as $\\chi(-D)=0$) such that $r\\geq 0$ and the dual graph of divisor $D$ is a tree of projective lines(with possible multiplicities of each irreducible component). Thus $D.(-K_X)=D^2+2=r+2\\geq 2$\n\nSince $-K_X$ is effective, I denoted by $-K_X=C$ regarded as irreducible or reducible curves(not necessarily reduced). Does there exist any example of $X$ besides weak del pezzo surface of $K_X^2\\geq 2$ to make $H^0(O_C(D))\\neq 0$?",
+  "lean": "theorem main : ∃ (n : ℕ) (c h : P),\n    1 ≤ meet n (K n) (K n) ∧ meet n (K n) (1,0) > 0 ∧\n    0 ≤ meet n (0,1) (0,1) ∧ meet n (0,1) (0,1) + meet n (0,1) (K n) = -2 ∧\n    c ≠ 0 ∧ weight n (n+2) 2 c ∧ weight n 1 0 h ∧\n    ∃ v : V, locus v ∧ MvPolynomial.eval v c = 0 ∧ MvPolynomial.eval v h ≠ 0",
+  "solution": {
+    "problem_id": "mo-266445",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-266445.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:14.202447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:20Z"
+}

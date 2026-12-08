@@ -1,0 +1,37 @@
+{
+  "id": "mo-249584",
+  "title": "Behaviour of geodesics on surfaces as one of the two endpoints moves slightly",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249584",
+  "module": "OMAStatements.S_mo_249584",
+  "file": "statements/mo-249584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u$ and $v$ be two points on a surface (I guess, a Riemann surface) $\\Sigma$ such that there is a unique geodesic between $u$ and $v$ on $\\Sigma$. Now let $l$ be an arbitrary line that passes through $v$. \n\n• Is there always a point $v'$ on $l$ such that the geodesic between $u$ and $v'$ is unique?\n\n• Can we choose $v'$ on $l$ such that if we move $v$ towards $v'$ then the geodesic $u,v$ always remains unique?\n\n• Can we choose $v'$ on $l$ such that if we move $v$ towards $v'$ then the geodesic $u,v$ deforms continuously until it is the same as the geodesic $u,v'$?\n\nI believe the answer to all the above questions is: yes, choose $v'$ to be a point that is located close enough to $v$. However, I do not know the reason behind it. I would appreciate if you can point out any relevant references.",
+  "lean": "theorem main : ∀ a b x y d e : ℝ, (d ≠ 0 ∨ e ≠ 0) → (∃! k, shortest a b x y k) →\n  ∃ h : ℝ, h ≠ 0 ∧ (h*d ∉ Set.range ((↑) : ℤ → ℝ) ∨ h*e ≠ 0) ∧\n  (∃! k, shortest a b (x+h*d) (y+h*e) k) ∧\n  (∀ s ∈ Set.Icc (0:ℝ) 1, ∃! k, shortest a b (x+s*h*d) (y+s*h*e) k) ∧\n  ∃ w : ℝ → ℤ, ContinuousOn w (Set.Icc 0 1) ∧ ∀ s ∈ Set.Icc (0:ℝ) 1,\n    shortest a b (x+s*h*d) (y+s*h*e) (w s)",
+  "solution": {
+    "problem_id": "mo-249584",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-249584.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:04.968221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:24Z"
+}

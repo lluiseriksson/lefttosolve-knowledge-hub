@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 504,
-  "last_cycle_utc": "2026-12-08T20:12:41Z",
-  "last_total_solved": 50882,
+  "cycles_run": 505,
+  "last_cycle_utc": "2026-12-08T20:23:48Z",
+  "last_total_solved": 50892,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 17023,
+    "pending": 17020,
     "misstated": 1927,
-    "known": 8522,
+    "known": 8530,
     "warmup": 82,
-    "step": 20235
+    "step": 20240
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -988,6 +988,7 @@
     "Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3.R1.H1",
     "Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3.R1.H3.R1.H1",
     "Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3.R2.H1",
+    "Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3.R2.H2.R1.H1",
     "ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H1",
     "ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1",
     "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
@@ -1195,6 +1196,7 @@
     "ERH.extended_riemann_hypothesis.R3.H2.R1.H1",
     "ERH.extended_riemann_hypothesis.R3.H2.R1.H2.R1.H1",
     "ERH.extended_riemann_hypothesis.R3.H2.R1.H3.R1.H1.R1.H1",
+    "ERH.extended_riemann_hypothesis.R3.H2.R1.H3.R1.H2.R1.H1",
     "ERH.extended_riemann_hypothesis.R3.H2.R2.H1",
     "ERH.extended_riemann_hypothesis.R3.H2.R2.H2.R1.H2",
     "EisenbudGreenHarris.eisenbud_green_harris.variants.caviglia_deStefani",
@@ -15801,6 +15803,7 @@
     "Mathoverflow31809.mathoverflow_31809",
     "Mathoverflow339137.mathoverflow_339137.R1.H1",
     "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H1",
+    "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H1",
     "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H2",
     "Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H3.R1.H1",
     "Mathoverflow339137.mathoverflow_339137.R2.H1",
@@ -18845,6 +18848,7 @@
     "arxiv-2209.08507",
     "arxiv-2209.09277",
     "arxiv-2209.11319",
+    "arxiv-2209.11874",
     "arxiv-2209.12103",
     "arxiv-2209.12851",
     "arxiv-2209.13571",
@@ -24641,6 +24645,7 @@
     "mo-258887",
     "mo-258906",
     "mo-258917",
+    "mo-258954",
     "mo-258975",
     "mo-259006",
     "mo-259096",
@@ -27141,6 +27146,7 @@
     "mo-327837",
     "mo-327841",
     "mo-327844",
+    "mo-327864",
     "mo-327887",
     "mo-327943",
     "mo-327958",
@@ -28457,6 +28463,7 @@
     "mo-361590",
     "mo-361598",
     "mo-361610",
+    "mo-361618",
     "mo-361643",
     "mo-361651",
     "mo-361699",
@@ -29581,6 +29588,7 @@
     "mo-391509",
     "mo-391557",
     "mo-391582",
+    "mo-391609",
     "mo-391623",
     "mo-391652",
     "mo-391668",
@@ -51143,21 +51151,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 405,
-      "utc": "2026-12-07T14:34:18Z",
-      "total_solved": 49187,
-      "new_absorbed": 21,
-      "enriched_now": 33,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16396,
-        "misstated": 1927,
-        "known": 8386,
-        "warmup": 82,
-        "step": 19303
-      }
-    },
-    {
       "cycle": 406,
       "utc": "2026-12-07T14:46:35Z",
       "total_solved": 49215,
@@ -52640,6 +52633,21 @@
         "known": 8522,
         "warmup": 82,
         "step": 20235
+      }
+    },
+    {
+      "cycle": 505,
+      "utc": "2026-12-08T20:23:48Z",
+      "total_solved": 50892,
+      "new_absorbed": 8,
+      "enriched_now": 13,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 17020,
+        "misstated": 1927,
+        "known": 8530,
+        "warmup": 82,
+        "step": 20240
       }
     }
   ]

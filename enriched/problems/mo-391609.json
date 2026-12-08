@@ -1,0 +1,37 @@
+{
+  "id": "mo-391609",
+  "title": "Regularity of harmonic functions for a degenerate elliptic operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/391609",
+  "module": "OMAStatements.S_mo_391609",
+  "file": "statements/mo-391609.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391609.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question on a degenerate elliptic operator.\n\nLet $E$ be a closed unit ball in $\\mathbb{R}^d$ centered at the origin. For a positive number $c>0$ and $f \\in C^2(E)(:=C^2(\\mathbb{R}^d)|_E)$, we\ndefine\n\\begin{align*}\n\\mathcal{L}f(x)=(1-|x|^2)\\Delta f(x)-c\\times(x,\\nabla f(x)),\\quad x \\in E.\n\\end{align*}\nHere, $|x|$ denotes the Euclidean norm on $\\mathbb{R}^d$. For an open subset $U \\subset E$, a harmonic function $h$ on $U$ (with respect to $(\\mathcal{L},C^2(E))$) should be properly introduced. That is, $h$ belongs to $C^2(U)$ and satisfies $\\mathcal{L}h=0$ on $U$ (perhaps it should be formulated in a slightly weaker sense).\n\nLet $z \\in \\partial E$ and $r \\in (0,1)$, and set $U=E \\cap B(z,r)$. Here, $B(z,r)$ denotes the open ball in $\\mathbb{R}^d$ centered at $z$ with radius $r>0$. We consider a harmonic function $h$ on $U$ (with respect to $(\\mathcal{L},C^2(E))$) which satisfies the Dirichlet boundary condition: $h=0$ on $B(z,r)\\cap \\partial E$.\n\nMy question.\n\n• Does such a harmonic function exist in the first place?\n(Although I can define such a function in a probabilistic sense, I do not know it is $C^2$ on $U$.)\n\n• If it exists, can we study the regularity of $\\nabla h$ …",
+  "lean": "theorem main : ∀ (d : ℕ) (c : ℝ), 0 < d → 0 < c → c < 2 →\n    ∀ (z : EuclideanSpace ℝ (Fin d)), ‖z‖ = 1 → ∀ r : ℝ, 0 < r → r < 1 →\n    ∃ h : EuclideanSpace ℝ (Fin d) → ℝ,\n      ContinuousOn h (closedBall 0 1 ∩ ball z r) ∧\n      (∀ x, ‖x‖ = 1 → x ∈ ball z r → h x = 0) ∧\n      ContDiffOn ℝ 2 h (ball 0 1 ∩ ball z r) ∧\n      (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) 1 ∩ ball z r,\n        (1 - ‖x‖ ^ 2) * lap h x - c * ∑ i, x i * pd h i x = 0) ∧\n      (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) 1 ∩ ball z r, 0 < h x)",
+  "solution": {
+    "problem_id": "mo-391609",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227373",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:15:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:08Z"
+}

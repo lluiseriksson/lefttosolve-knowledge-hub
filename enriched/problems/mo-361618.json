@@ -1,0 +1,36 @@
+{
+  "id": "mo-361618",
+  "title": "Correlation of stopping times for integral of Brownian motion increment",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361618",
+  "module": "OMAStatements.S_mo_361618",
+  "file": "statements/mo-361618.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu(x):=\\int_{\\epsilon}^{x}\\exp\\{B_{s+\\epsilon}-B_{s-\\epsilon}\\}ds$, where $(B_{s})_{s\\geq 0}$ is a Brownian motion (starting at $B_{0}=0$) and epsilon is small $0<\\epsilon\\ll 1 $. Consider the stopping time\n\n$$T_{a}:=\\inf\\{t\\geq \\epsilon: \\mu(t)\\geq a \\},\\text{ for $a\\geq 0$.}$$\n\nFor \"good\" deterministic choices $a<b<c<d<$ and $t_{1},t_{2}\\geq 0$ we are studying the correlation of \n\n$$\\{T_{b}-T_{a}\\geq t_{1}\\}\\text{ and }\\{T_{d}-T_{c}\\geq t_{2}\\}.$$\n\n Q: One approach is by studying a mixing condition: trying to estimate the difference\n\n$$| P[\\{T_{d}-T_{c}\\geq t_{2}, T_{b}-T_{a}\\geq t_{1}\\}]-P[\\{T_{d}-T_{c}\\geq t_{2}\\} ]\\cdot P[ \\{T_{b}-T_{a}\\geq t_{1}\\}]|$$\nwhen $[a,b]$ and $[c,d]$ are distant enough. In other words, we are trying to find whether there are any constraints on $a<b<c<d$ so that the above difference goes to zero as the distance $c-b$ between the two intervals increases.\n\nIf you think this question is ill-posed or too obvious for Mathoverflow, please put your hint in the comments and I will modify/delete the question.\n\nApproach\n\nThe process $\\mu(x)$ is not Markov because of the $B_{s-\\epsilon}$ term and so strong Markov property (SMP) doesn't apply. But in the …",
+  "lean": "theorem main :\n    (∀ (before bridge after : ℝ → ℝ), bridge 0 = 0 →\n      ∀ z, blockMass before bridge after z = roof (blockBase before bridge after) z) ∧\n    (∀ (V : ℝ≥0), 0 < V → ∀ K : ℝ, 0 ≤ K →\n      ∃ η : ℝ, 0 < η ∧ ∀ (before bridge after : ℝ → ℝ),\n        Continuous before → Continuous bridge → Continuous after → bridge 0 = 0 → after 0 = 0 →\n        (∀ s ∈ Icc (0 : ℝ) 1, |before s| ≤ K) →\n        (∀ s ∈ Icc (0 : ℝ) 1, |bridge s| ≤ K) →\n        (∀ s ∈ Icc (0 : ℝ) 1, |after s| ≤ K) →\n        ∀ S : Set ℝ, MeasurableSet S →\n          η * volume.real (S ∩ Ioc (1 : ℝ) 2) ≤ (gaussianReal 0 V).real (blockMass before bridge after ⁻¹' S)) ∧\n    (∀ (Y Z : Type*) [MeasurableSpace Y] [MeasurableSpace Z]\n        (νY : Measure Y) [IsFiniteMeasure νY] (νZ : Measure Z) [IsFiniteMeasure νZ]\n        (SY : Set Y), MeasurableSet SY → ∀ SZ : Set Z, MeasurableSet SZ →\n      ∀ V : ℝ≥0, 0 < V → ∀ K : ℝ, 0 ≤ K →\n      ∀ (before : ℝ → ℝ) (bridge : Z → ℝ → ℝ) (after : Y → ℝ → ℝ),\n      Continuous before → (∀ s ∈ Icc (0 : ℝ) 1, |before s| ≤ K) →\n      (∀ z ∈ SZ, Continuous (bridge z) ∧ bridge z 0 = 0 ∧ ∀ s ∈ Icc (0 : ℝ) 1, |bridge z s| ≤ K) →\n      (∀ y ∈ SY, Continuous (after y) ∧ after y 0 = 0 ∧ ∀ s ∈ Icc (0 : ℝ) 1, |after y s| ≤ K) →\n      Measurable (massAndNext before bridge after) →\n      ∃ η : ℝ≥0∞, 0 < η ∧ η ≠ ∞ ∧ ∀ S : Set (Y × ℝ), MeasurableSet S →\n        η * νZ SZ * ((νY.restrict SY).prod (volume.restrict (Ioc (1 : ℝ) 2))) S ≤\n          (νY.prod (νZ.prod (gaussianReal 0 V))) ((massAndNext before bridge after) ⁻¹' S)) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]\n        (clock inverse : Ω → ℝ → ℝ) (b L : ℝ),\n      (∀ ω, StrictMono (clock ω)) → (∀ ω c, clock ω (inverse ω c) = c) →\n      Measurable (fun ω => clock ω (inverse ω b + L) - b) →\n      Tendsto (fun c => μ.real {ω | inverse ω c ≤ inverse ω b + L}) atTop (𝓝 0)) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (R : Ω → ℝ), Measurable R → ∀ f : ℝ → ℝ, Measurable f →\n      (∀ x, 0 ≤ f x ∧ f x ≤ 1) → ∀ p : ℝ, Tendsto f atTop (𝓝 p) →\n      ∀ (A : Set Ω) (B : ℝ → Set Ω),\n      (∀ c, μ.real (B c ∩ regenerated R c) = ∫ ω, restartedProfile f R c ω ∂μ) →\n      (∀ c, μ.real ((A ∩ B c) ∩ regenerated R c) = ∫ ω in A, restartedProfile f R c ω ∂μ) →\n      Tendsto (fun c => |μ.real (A ∩ B c) - μ.real A * μ.real (B c)|) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-361618",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177010#proofs/mo-361618.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:10:29.961334+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:23:15Z"
+}
