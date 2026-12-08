@@ -1,0 +1,36 @@
+{
+  "id": "mo-312203",
+  "title": "Cohen-Macaulay local ring and its quotient by minimal prime ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312203",
+  "module": "OMAStatements.S_mo_312203",
+  "file": "statements/mo-312203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $R$ is a Noetherian local ring which is Cohen-Macaulay, must there exist an ideal $I$ of $R$ such its radical is a minimal prime and the quotient ring $R/I$ is still Cohen-Macaulay? If the dimension of $R$ is less than 2, it is easy to see it is true.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R],\n      IsCohenMacaulayLocalRing R →\n      ∃ I : Ideal R, I.radical ∈ minimalPrimes R ∧ IsCohenMacaulayLocalRing (R ⧸ I)",
+  "solution": {
+    "problem_id": "mo-312203",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223529",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:14:46.49067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:28Z"
+}

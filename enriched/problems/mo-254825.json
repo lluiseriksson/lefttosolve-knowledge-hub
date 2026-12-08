@@ -1,0 +1,36 @@
+{
+  "id": "mo-254825",
+  "title": "Semisimple Lie algebras and the commutator algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254825",
+  "module": "OMAStatements.S_mo_254825",
+  "file": "statements/mo-254825.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254825.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is a associative unital $k$-algebra, where $\\operatorname{char}k=0$. As is well-known, $A$ becomes a Lie algebra with respect to the commutator bracket $[x, y] = xy-yx$ for $x,y \\in A$. Let $P$ denote a finite dimensional Lie subalgebra of $A$ with respect to this bracket. Suppose there exists a finite dimensional subspace $Q\\subset A$ such that:\n$P\\subset Q$, $\\operatorname{dim}(Q/P)\\geq 2$ and $Q$ is a $P$-module (i.e. a representation of the Lie algebra $P$) via the action\n$$\np\\cdot q : = [p, q]\n$$\nfor $p\\in P, q\\in Q$. Suppose further there exists a $P$-module homomorphism\n$$\\delta:Q\\rightarrow P\\otimes P$$\nsuch that $\\operatorname{ker}(\\delta)=P$ (where the $P$-module action on $P\\otimes P$ is given by $p\\cdot(x\\otimes y) =[p,x]\\otimes y+x\\otimes [p,y]$ for $p, x, y\\in P$. If we assume that $P$ is a simple Lie algebra, can we always choose linearly independent elements $z,w \\in Q\\setminus{P}$ such that the expression \n\\begin{equation}\\label{ep}\n(\\delta\\otimes\\operatorname{id})([\\delta(z), 1\\otimes w+w\\otimes 1] + [1\\otimes z+z\\otimes 1, \\delta(w)])\n\\end{equation}\nis non-zero in $A\\otimes A\\otimes A$?\n\nMy attempts:\n\nFor any $z, w\\in Q$, write (in shorthand notation …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [CharZero k] (A : Type) [Ring A] [Algebra k A],\n      letI : LieRing A := LieRing.ofAssociativeRing\n      ∀ (P : LieSubalgebra k A) [FiniteDimensional k P] [LieAlgebra.IsSimple k P]\n        (Q : LieSubmodule k P A) [FiniteDimensional k Q],\n        P.toSubmodule ≤ Q.toSubmodule →\n        2 ≤ Module.finrank k (Q.toSubmodule ⧸ P.toSubmodule.comap Q.toSubmodule.subtype) →\n        ∀ (δ : Q →ₗ⁅k, P⁆ (P ⊗[k] P)),\n          (∀ q : Q, δ q = 0 ↔ (q : A) ∈ P) →\n          let ιPP : (P ⊗[k] P) →ₗ[k] (A ⊗[k] A) :=\n            TensorProduct.map P.toSubmodule.subtype P.toSubmodule.subtype\n          let ιQA : (Q ⊗[k] A) →ₗ[k] (A ⊗[k] A) :=\n            TensorProduct.map Q.toSubmodule.subtype LinearMap.id\n          let δId : (Q ⊗[k] A) →ₗ[k] ((A ⊗[k] A) ⊗[k] A) :=\n            TensorProduct.map (ιPP.comp δ.toLinearMap) LinearMap.id\n          ∃ z w : Q, (z : A) ∉ P ∧ (w : A) ∉ P ∧ LinearIndependent k ![z, w] ∧\n            ∃ u : Q ⊗[k] A,\n              ιQA u =\n                (ιPP (δ z) * ((1 : A) ⊗ₜ[k] (w : A) + (w : A) ⊗ₜ[k] (1 : A)) -\n                  ((1 : A) ⊗ₜ[k] (w : A) + (w : A) ⊗ₜ[k] (1 : A)) * ιPP (δ z)) +\n                (((1 : A) ⊗ₜ[k] (z : A) + (z : A) ⊗ₜ[k] (1 : A)) * ιPP (δ w) -\n                  ιPP (δ w) * ((1 : A) ⊗ₜ[k] (z : A) + (z : A) ⊗ₜ[k] (1 : A))) ∧\n              δId u ≠ 0",
+  "solution": {
+    "problem_id": "mo-254825",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224020",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:36:04.360456+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:48Z"
+}

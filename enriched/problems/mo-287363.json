@@ -1,0 +1,36 @@
+{
+  "id": "mo-287363",
+  "title": "Vector martingale concentration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287363",
+  "module": "OMAStatements.S_mo_287363",
+  "file": "statements/mo-287363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\varepsilon_1, \\dots, \\varepsilon_N$ be a martingale difference sequence in $R^d$ with $\\|\\varepsilon_n\\| \\le B_n, a.s.$ for each $n=1,\\dots,N$. Do we have some Azuma-type concentration inequality for the high-dimensional martingale like\n$$\nP \\left(\n\\left\\|\n\\sum_{n=1}^N \\varepsilon_n\n\\right\\|\n\\ge \\lambda \\right)\n\\le\nC \\exp \\left( -\\frac{\\lambda^2}{4 \\sum_{n=1}^N B_n^2} \\right)\n$$\nwhere $\\lambda$ is an arbitrary real positive number.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (Ω : Type*) [m : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (d N : ℕ) (ℱ : Filtration ℕ m)\n        (ε : ℕ → Ω → EuclideanSpace ℝ (Fin d)) (B : ℕ → ℝ),\n        (∀ i < N, StronglyMeasurable[ℱ (i+1)] (ε i) ∧ Integrable (ε i) μ ∧\n          μ[ε i | ℱ i] =ᵐ[μ] 0 ∧ ∀ᵐ ω ∂μ, ‖ε i ω‖ ≤ B i) →\n        ∀ r : ℝ, 0 < r →\n          μ.real {ω | r ≤ ‖∑ i ∈ Finset.range N, ε i ω‖} ≤\n            C * Real.exp (-(r ^ 2) / (4 * ∑ i ∈ Finset.range N, B i ^ 2))",
+  "solution": {
+    "problem_id": "mo-287363",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223568",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:11:17.068412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:51Z"
+}

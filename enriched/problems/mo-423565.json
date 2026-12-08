@@ -1,0 +1,36 @@
+{
+  "id": "mo-423565",
+  "title": "Can the Lie group $\\text{Aff}(1)$ be extended?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423565",
+  "module": "OMAStatements.S_mo_423565",
+  "file": "statements/mo-423565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Translations over $\\mathbb{R}^1$ (ie. $(x\\rightarrow x+b)$) form the Lie group $\\mathbb{R}^{+}$.\n\nIf we add the scaling operations over $\\mathbb{R}^1$ , we can form the Lie group $\\text{Aff}(1)$, which contains transformations of the kind $(x\\rightarrow ax+b)$. This extends our previous Lie group, as it contains new transformations.\n\nI was wondering if there can exist an even larger (but still finite-dimensional) Lie group of transformations over $\\mathbb{R}^1$, which contains $\\text{Aff}(1)$ as a subgroup. I know that the group of difeomorphism over $\\mathbb{R}^1$ contains affine transformations as a subgroup, but this is an infinite-dimensional Lie group.",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (G : Type) (_ : Group G) (_ : TopologicalSpace G)\n      (_ : ChartedSpace (Fin n → ℝ) G) (_ : MulAction G ℝ),\n      T2Space G ∧ SecondCountableTopology G ∧\n        IsManifold 𝓘(ℝ, Fin n → ℝ) ∞ G ∧\n        LieGroup 𝓘(ℝ, Fin n → ℝ) ∞ G ∧\n        ContMDiffSMul 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, ℝ) ∞ G ℝ ∧\n        FaithfulSMul G ℝ ∧\n        Set.range (fun f : ℝ ≃ᵃ[ℝ] ℝ => f.toEquiv) ⊂\n          Set.range (MulAction.toPermHom G ℝ)",
+  "solution": {
+    "problem_id": "mo-423565",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225310",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T04:53:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:29Z"
+}

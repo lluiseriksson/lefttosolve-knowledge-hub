@@ -1,0 +1,36 @@
+{
+  "id": "mo-446408",
+  "title": "Proof of the Hirzebruch-Riemann-Roch theorem using the Atiyah-Singer index theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/446408",
+  "module": "OMAStatements.S_mo_446408",
+  "file": "statements/mo-446408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to read the proof of the Riemann-Roch-Hirzebruch theorem using the index theorem (Heat Kernel and Dirac operators, [BGV]), but I do not understand the few last steps (theorem 4.11, page 148).\n\nLet $M$ be a compact Kähler manifold of even dimension, $W$ a Hermitian and holomorphic vector bundle over $M$ and $E := \\Lambda (T^{0,1}M)^{*}\\otimes W $ ; $E$ is a Clifford module and we have a Clifford connection $ \\nabla ^{E}$ on it.\n\nProposition 3.43 (page 117) says that the curvature $R^E$ of this Clifford connection decomposes under the isomorphism $End(E) = C(M)\\otimes End_{C(M)}(E)$ ($C(M)$ being the Clifford bundle) as follows :\n\n$$ R^E = R^S + R^{E/S},$$\n\nwhere $R^S \\in \\Omega ^2(M,C(M))$ and $R^{E/S} \\in \\Omega (M, End_{C(M)}(E)).$\n\nIn our case, for $E := \\Lambda (T^{0,1}M)^{*}\\otimes W $, they obtain\n\n$$ R^{E/S} = \\frac {1} {2} Tr_{T^{1,0}M}( R^+ ) + R^W,$$\n\nwhere $R^+$ is the curvature of the bundle $T^{1,0}M$ and $R^W $ the one of the canonical connection of $W$, but I do not see how that works.\n\nIf you have any idea or any other references that would be nice. Also if you want more details about the set up just tell me. Thanks.",
+  "lean": "theorem main : ∀ (n : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V]\n    (e d : Fin n → Module.End ℂ V)\n    (_ : ∀ i j, e i * d j + d j * e i = if i = j then 1 else 0)\n    (A : Matrix (Fin n) (Fin n) ℂ) (B : Module.End ℂ V),\n    ((∑ i, ∑ j, A i j • (e i * d j)) + B) -\n      (∑ i, ∑ j, (A i j / 2) • (e i * d j - d j * e i)) =\n      (A.trace / 2) • (1 : Module.End ℂ V) + B",
+  "solution": {
+    "problem_id": "mo-446408",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225089",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T04:32:29.839077+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:08Z"
+}

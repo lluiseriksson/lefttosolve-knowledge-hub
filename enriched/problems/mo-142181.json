@@ -1,0 +1,37 @@
+{
+  "id": "mo-142181",
+  "title": "Can two random graphs be metrically embedded into one another?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/142181",
+  "module": "OMAStatements.S_mo_142181",
+  "file": "statements/mo-142181.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142181.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X, Y$ be two random graphs on $n$ vertices (say, in $G(n, p)$ model for some $p$). Can anything (expectation, value with high probabiity, ...) be said about $D(X, Y)$, where $D$ is the minimal distortion of a metric embedding $X \\rightarrow Y$?\n\nRecall that for two metric spaces $(X, d), (Y, d')$ a Lipschitz map $f: X\\rightarrow Y$ has distortion $C$ if $d(x,x')\\leq C d'(f(x),f(x'))$.\n\nIn some sense this asks if the finite coarse geometry of a random graph is unique. Since the maximal distortion is always $O(\\log n)$ (Bourgain's theorem), the essential question is whether $D(X, Y)=\\Omega(\\log n)$ or $D(X,Y)=o(\\log n)$ with high probability. One can e.g. ask whether two sequences of random graphs $\\{X_n\\}_{n=1}^{\\infty}, \\{Y_n\\}_{n=1}^{\\infty}$ coarsely embed into each other.",
+  "lean": "theorem main :\n    ∀ p : ℝ, 0 < p → p < 1 →\n      Filter.Tendsto (fun n : ℕ => probability n p) Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-142181",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224680",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:45:36.392681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:19Z"
+}

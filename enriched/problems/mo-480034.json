@@ -1,0 +1,37 @@
+{
+  "id": "mo-480034",
+  "title": "Limiting spectral distribution of a random matrix with specific structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480034",
+  "module": "OMAStatements.S_mo_480034",
+  "file": "statements/mo-480034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First, consider an $N \\times N$ Hermitian random matrix $V$ from the Gaussian Unitary Ensemble (GUE). It is well known that the empirical spectral distribution of the GUE satisfies the semicircle law in the large-$N$ limit. Let $U$ be the eigenvector matrix that diagonalizes $V$. The eigenvalue distribution of $T^\\dagger T$, where $T^\\dagger$ is the complex conjugate of $T$, and $T$ is the $k \\times m$ upper-left block of $U$, converges in distribution to the Wachter distribution:\n\n$$\nf^{\\text{Wachter}}(x) = \\frac{1}{2 \\pi \\lambda} \\cdot \\frac{\\sqrt{(\\lambda_+ - x)(x - \\lambda_-)}}{x(1 - x)} \\cdot \\mathbf{I}_{[\\lambda_-, \\lambda_+]}(x) + \\left( 1 - \\frac{\\kappa}{\\lambda} \\right) \\Theta(\\lambda - \\kappa) \\delta(x),\n$$\n\nwhere $ \\lambda_- = \\left( \\sqrt{\\kappa(1 - \\lambda)} - \\sqrt{\\lambda(1 - \\kappa)} \\right)^2 , \\lambda_+ = \\left( \\sqrt{\\kappa(1 - \\lambda)} + \\sqrt{\\lambda(1 - \\kappa)} \\right)^2$ , with $ \\lambda = \\frac{m}{N}$ and $\\kappa = \\frac{k}{N} .$\n\nNow, consider the empirical eigenvalue distribution of a matrix $M := WW^\\dagger $, where $W$ is the $k \\times m$ upper-left block of $X$, and $X$ is the eigenvector matrix that diagonalizes an $N \\times N$ adjacency matrix of a …",
+  "lean": "theorem main :\n    ∀ κ lam : ℝ, 0 < κ → κ < 1 → 0 < lam → lam < 1 →\n      ∃ μcol μrow : Measure ℝ, SupportedProbability μcol ∧ SupportedProbability μrow ∧\n      (∀ j : ℕ, 0 < j →\n        Tendsto (fun L : ℕ => bernoulliTrace κ lam L j / lam) atTop\n          (𝓝 (∫ x, x ^ j ∂μcol)) ∧\n        Tendsto (fun L : ℕ => bernoulliTrace κ lam L j / κ) atTop\n          (𝓝 (∫ x, x ^ j ∂μrow))) ∧\n      (∀ (k m : ℕ → ℕ) (hk : ∀ n, k n ≤ n) (hm : ∀ n, m n ≤ n),\n        Tendsto (fun n : ℕ => (k n : ℝ) / n) atTop (𝓝 κ) →\n        Tendsto (fun n : ℕ => (m n : ℝ) / n) atTop (𝓝 lam) →\n        ∀ X : (n : ℕ) → SimpleGraph (Fin n) → Matrix (Fin n) (Fin n) ℝ,\n          (∀ n G, TwoRegular G → IsOrderedEigenbasis G (X n G)) →\n          ∀ j : ℕ, 0 < j →\n            Tendsto (fun n : ℕ => meanTrace (hk n) (hm n) (X n) j / (m n : ℝ))\n              atTop (𝓝 (∫ x, x ^ j ∂μcol)) ∧\n            Tendsto (fun n : ℕ => meanTrace (hk n) (hm n) (X n) j / (k n : ℝ))\n              atTop (𝓝 (∫ x, x ^ j ∂μrow)))",
+  "solution": {
+    "problem_id": "mo-480034",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224882",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T04:04:07.723958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:15Z"
+}

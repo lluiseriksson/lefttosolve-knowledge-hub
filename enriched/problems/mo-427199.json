@@ -1,0 +1,37 @@
+{
+  "id": "mo-427199",
+  "title": "Dimension properties of some concrete hereditarily disconnected subspaces of the Hilbert cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427199",
+  "module": "OMAStatements.S_mo_427199",
+  "file": "statements/mo-427199.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was motivated by this MO-question asking about the example of a hereditarily disconnected metrizable separable space, which is not the union of countably many totally disconnected subspaces.\n\nLet us recall that a topological space $X$ is\n\n$\\bullet$ hereditarily disconnected if every connnected subspace of $X$ has cardinality $\\le 1$;\n\n$\\bullet$ totally disconnected if for any distinct points $x,y\\in X$ there exists a clopen set $U\\subseteq X$ such that $x\\in U$ and $y\\notin U$.\n\nNow let us describe a family of \"canonical\" hereditarily disconnected subspaces of the Hilbert cube.\n\nLet $\\mathbb I=[0,1]$ and $\\mathbb I^{<\\omega}=\\bigcup_{n\\in\\omega}\\mathbb I^n$.\n\nGiven a family $D=(D_x)_{x\\in\\mathbb I^{<\\omega}}$ of dense subsets of $\\mathbb I$, consider the subspace\n$$H_D=\\mathbb I^\\omega\\setminus\\bigcup_{n\\in\\omega}\\{x\\in\\mathbb I^\\omega:x(n)\\in D_{x{\\restriction}_n}\\}=\\bigcap_{n\\in\\omega}\\{x\\in\\mathbb I^\\omega:x(n)\\notin D_{x{\\restriction}_n}\\}.$$\nIt is easy to see that the space $H_D$ is hereditarily disconnected.\n\nIf $D_x=\\mathbb I\\cap\\mathbb Q$ for all $x\\in\\mathbb I^{<\\omega}$, then $H_D=(\\mathbb I\\setminus\\mathbb Q)^\\omega$ is zero-dimensional.\n\nProblem. Is there …",
+  "lean": "theorem main : ∃ D : List unitInterval → Set unitInterval, (∀ s, Dense (D s)) ∧\n    ¬ ∃ T : ℕ → Set (ℕ → unitInterval),\n      (⋃ n, T n) = HD D ∧ ∀ n, TotallySeparatedSpace (T n)",
+  "solution": {
+    "problem_id": "mo-427199",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224583",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:35:52.376822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:25Z"
+}

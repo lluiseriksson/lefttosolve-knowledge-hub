@@ -1,0 +1,37 @@
+{
+  "id": "mo-130881",
+  "title": "Constructing a Sobolev space containing the differential k-forms of a Riemannian manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/130881",
+  "module": "OMAStatements.S_mo_130881",
+  "file": "statements/mo-130881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently writing a paper about the Hodge theorem for an algebraic topology course. The specific formulation I am proving can be stated thus. Let $M$ be a compact, orientable n-dimensional Riemannian manifold. We use $\\Delta^kM$ to denote the vector space of elliptic differential $k$-forms, i.e the differential $k$-forms $\\alpha \\in \\Omega^kM$ such that $\\Delta \\alpha = 0$ where $\\Delta = dd^* + d^*d$ is the Laplace Beltrami operator. We use $H^kM$ to denote the $k$-th de Rham cohomology of $M$. The Hodge thoerem states that:\n$$\n\\Delta^kM \\simeq H^kM\n$$\n\nA big part of the proof of this theorem is showing that the following equality holds:\n$$\n\\Omega^kM = \\Delta^kM \\oplus \\Delta(\\Omega^kM)\n$$\n\nThis equality in follows from the following facts; \n\na) $\\Omega^kM$ sits inside some Sobolev space $H$ where $\\Delta$ is well defined. \n\nb) Since $\\Delta$ is a linear self-adjoint operator on $H$, we have that:\n $$H = Ker(\\Delta) \\oplus Im(\\Delta^*) = Ker(\\Delta) \\oplus Im(\\Delta)$$\nThis means that any $\\alpha \\in \\Omega^kM$ can be expressed as $\\alpha = \\beta + \\Delta\\gamma$ where $\\beta, \\gamma \\in H$. \n\nc) Now, $\\beta$ is a harmonic form and it is not difficult to show that this …",
+  "lean": "theorem main :\n    ∀ (n k : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M] [CompactSpace M]\n      [ChartedSpace (Model n) M] [IsManifold (𝓘(ℝ, Model n)) ∞ M],\n      (∃ form : smoothForms (M := M) (n := n) n, ∀ p, form.val p ≠ 0) →\n      ∀ g : Metric n M, ∃ C : CompactChartCover n M,\n        ∃ (ι₂ : smoothForms (M := M) (n := n) k →ₗ[ℝ] Sobolev C k 2)\n          (ι₀ : smoothForms (M := M) (n := n) k →ₗ[ℝ] Sobolev C k 0)\n          (Δ : Sobolev C k 2 →L[ℝ] Sobolev C k 0),\n          Function.Injective ι₂ ∧ Function.Injective ι₀ ∧\n          ∀ form : smoothForms (M := M) (n := n) k,\n            RepresentsJets C (fun i ↦ formCoefficients form.val (C.center i)) (ι₂ form).val ∧\n            RepresentsJets C (fun i ↦ formCoefficients form.val (C.center i)) (ι₀ form).val ∧\n            RepresentsJets C (fun i ↦ laplaceCoefficients (metricCoefficients g (C.center i))\n              (formCoefficients form.val (C.center i))) (Δ (ι₂ form)).val",
+  "solution": {
+    "problem_id": "mo-130881",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225596",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T05:25:13.079967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:38Z"
+}

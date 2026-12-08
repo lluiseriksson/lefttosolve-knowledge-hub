@@ -1,0 +1,36 @@
+{
+  "id": "mo-334453",
+  "title": "Graphs determined by monohedral, edge-to-edge tilings of the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334453",
+  "module": "OMAStatements.S_mo_334453",
+  "file": "statements/mo-334453.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\cal T$ be a monohedral, edge-to-edge tiling of the plane, with prototile $T$ a simple polygon, and with one edge $e^*$ of $T$ distinguished. Associate a graph $G=G_{\\cal T}$ with $\\cal T$ as follows. Each copy $T_i$ of $T$ in $\\cal T$ is a node of $G$, and $T_1$ and $T_2$ are connected by an arc in $G$ if they share a distinguished edge of either tile.\n\n$G$ is a planar graph without isolated nodes, often disconnected, and without loops as @DimaPasechnik observed. Note that $G$ depends on both $T$ and $e^*$:\n\nDistinguished edges marked red.\n\nTop: $G =$ collection of $4$-cycles. Bottom: $G =$ collection of segments.\n\nMy question is: Which graphs $G_{\\cal T}$ can be realized by some tiling $\\cal T$. Because there seems to be considerable freedom to \"design\" $G$ when $T$ is a regular $\\{3,4,6\\}$-gon, or tiles with several equal-length edges (such as polyominoes1), perhaps this is an easier question:\n\n Q. What are some graphs $G$ that cannot be realized by some tiling $\\cal T$?\n\nAdded. An example where choosing the \"base\" of the horn-shape as the distinguished edge, seems to produce an infinite chain.\n\nImage: An introduction to tilings. J.O'Rourke mods.\n\nOriginal MO: Radial …",
+  "lean": "theorem main : ∀ {Tile : Type*} (across : Tile → Tile),\n    ¬ ∃ v : Fin 4 → Tile, Function.Injective v ∧\n      ∀ i j, i ≠ j → (across (v i) = v j ∨ across (v j) = v i)",
+  "solution": {
+    "problem_id": "mo-334453",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224352",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T04:21:38.23384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:10Z"
+}

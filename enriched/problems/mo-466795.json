@@ -1,0 +1,37 @@
+{
+  "id": "mo-466795",
+  "title": "Semidirect product in inverse Galois problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466795",
+  "module": "OMAStatements.S_mo_466795",
+  "file": "statements/mo-466795.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466795.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L/\\mathbb{Q}$ (resp. $K/\\mathbb{Q}$) be a Galois extension of rational number field $\\mathbb{Q}$ with Galois group $P$ (resp. $H$) where $P$ is a second countable pro-$p$ group and $H$ is a finite $p'$-group (i.e. the order of $H$ is prime to $p$). My question is the following:\n\nLet $P\\rtimes H$ be a semidirect product. Is there a Galois extension $N/\\mathbb{Q}$ such that\n$\\text{Gal}(N/\\mathbb{Q})\\cong P\\rtimes H $?\n\nIn the direct product case, $N$ is just the composite field $KL$. I'm interested in the following example: Let $\\rho:G_{\\mathbb{Q}}\\to \\text{GL}_n(\\mathbb{Z}_p)$ be a $p$-adic representation of the absolute Galois group $G_{\\mathbb{Q}}$ of $\\mathbb{Q}$ such that its mod $p$ reduction $\\bar \\rho$ is trivial, and hence the image $P:=\\text{Im}(\\rho)$ is contained in $\\ker(\\text{GL}_n(\\mathbb{Z}_p)\\to \\text{GL}_n(\\mathbb{F}_p)$) which is a pro-$p$ group.\n\nMy understanding is the following: First of all, the answer to the question is Yes when $P$ is finite by Shafarevich's Theorem, and thus we can assume that $P$ is infinite. Then we may write $P$ as a denumerable projective limit $P=\\varprojlim P_{i}$, where the $P_{i}$'s are finite, such that\n$$P\\rtimes H= …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) (_ : p.Prime)\n      (L K : IntermediateField ℚ (AlgebraicClosure ℚ))\n      (_ : IsGalois ℚ L) (_ : IsGalois ℚ K)\n      (_ : SecondCountableTopology Gal(L/ℚ)) (_ : IsProP p L)\n      (_ : Finite Gal(K/ℚ)) (_ : (Nat.card Gal(K/ℚ)).Coprime p)\n      (φ : Gal(K/ℚ) →* MulAut Gal(L/ℚ))\n      (_ : Continuous (fun x : Gal(K/ℚ) × Gal(L/ℚ) => φ x.1 x.2)),\n      letI : TopologicalSpace (Gal(L/ℚ) ⋊[φ] Gal(K/ℚ)) :=\n        TopologicalSpace.induced SemidirectProduct.equivProd inferInstance\n      ∃ N : IntermediateField ℚ (AlgebraicClosure ℚ),\n        IsGalois ℚ N ∧ Nonempty (Gal(N/ℚ) ≃ₜ* (Gal(L/ℚ) ⋊[φ] Gal(K/ℚ)))",
+  "solution": {
+    "problem_id": "mo-466795",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225369",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T05:04:41.425397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-265841",
+  "title": "Closedness of a set of measures, where conditional marginals are in closed $\\varepsilon$-ball w.r.t. Wasserstein distance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265841",
+  "module": "OMAStatements.S_mo_265841",
+  "file": "statements/mo-265841.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(E,d)$ be a bounded polish space (separable, complete metric space satisfying $\\sup_{x,y\\in E} d(x,y) < \\infty$). By $\\mathcal{P}(E)$ we denote the space of Borel probability measures on $E$ endowed with the topology of weak convergence.\n\nWe fix $\\varepsilon > 0$, $\\theta \\in \\mathcal{P}(E)$ and a stochastic kernel $\\pi$ on $E$ (I.e. $\\pi: E\\times Bor(E) \\rightarrow [0,1]$ such that $\\pi(x,\\cdot)$ is a Borel measure for all $x\\in E$ and $\\pi(\\cdot,A)$ is measurable for all Borel sets $A\\subseteq E$).\n\nWe assume that $\\pi$ satisfies the strong Feller property, i.e. $x_n \\rightarrow x\\in E \\Rightarrow \\pi(x_n,\\cdot) \\stackrel{w}{\\rightarrow} \\pi(x,\\cdot)$, where $\\stackrel{w}{\\rightarrow}$ denotes weak convergence.\n\nWe define\n\\begin{align*}\nM := \\{ \\mu \\in \\mathcal{P}(E^2) &: \\text{If } \\mu = \\mu_1 \\otimes K, \\text{ where } \\mu_1 \\in \\mathcal{P}(E) \\text{ and } K \\\\ &\\text{ is a stochastic kernel on } E, \\text{ then } \\\\ &W_1(\\mu_1,\\theta) \\leq \\varepsilon \\text{ and } \\\\&W_1(K(x,\\cdot), \\pi(x,\\cdot)) \\leq \\varepsilon \\text{ for } \\mu_1\\text{-almost all } x\\in E.\\},\n\\end{align*}\nwhere $W_1$ is the first Wasserstein distance on $\\mathcal{P}(E)$ given by\n\\begin{align*} …",
+  "lean": "theorem main :\n    ∀ [CompleteSpace E] [TopologicalSpace.SeparableSpace E] [BorelSpace E],\n    (∃ C : ℝ, ∀ x y : E, dist x y ≤ C) →\n    ∀ (ε : ℝ), 0 < ε → ∀ (θ : ProbabilityMeasure E)\n    (π : Kernel E E) [IsMarkovKernel π],\n    Continuous (kernelProbability π) → IsClosed (Admissible θ π ε)",
+  "solution": {
+    "problem_id": "mo-265841",
+    "handle": "indexasuna",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223388",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:06:32.941827+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:54Z"
+}

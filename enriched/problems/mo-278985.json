@@ -1,0 +1,36 @@
+{
+  "id": "mo-278985",
+  "title": "Disconnecting the Lagrangian Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/278985",
+  "module": "OMAStatements.S_mo_278985",
+  "file": "statements/mo-278985.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278985.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(V, \\omega)$ be a symplectic vector space of dimension 2n. This has a Lagrangian Grassmannian $\\Lambda(V)$ of Lagrangian subspaces of $V$. Now consider the following subvariety: Fix a half-dimensional vector space $K \\subseteq V$ and define $S_{K} = \\{ U \\in \\Lambda(V) \\ | \\ U \\cap K \\neq 0 \\}$, the space of all Lagrangians which intersect $K$ non-trivially. Presumably this has codimension 1.\n\nQuestion: Is the space $\\Lambda(V) \\setminus S_{K}$ connected? In other words, given two Lagrangians $L_{1}, L_{2}$ which are transverse to $K$, is it possible to deform one into the other while preserving the property of being transverse to $K$?\n\nUpdate: There are two extreme cases that work:\n\ni) K is Lagrangian: Choose a reference Lagrangian L transverse to K. This allows us to put the symplectic vector space into standard form $L \\oplus L^{\\ast}$. Then the Lagrangians which are transverse to $K$ are given by graphs of symmetric matrices, which form a vector space. Hence $\\Lambda(V) \\setminus S_{K}$ is connected. \n\nii) K is symplectic. Then since $K \\cap K^{\\omega} = 0$, the symplectic vector space can be written as the direct sum $(V, \\omega) = (K, \\omega|_{K}) \\oplus (K^{\\omega}, …",
+  "lean": "theorem main :\n    ∀ [TopologicalSpace V] [T2Space V] [IsTopologicalAddGroup V]\n      [ContinuousSMul 𝕜 V] [FiniteDimensional 𝕜 V]\n      (n : ℕ) (ω : LinearMap.BilinForm 𝕜 V) (_ : Module.finrank 𝕜 V = 2 * n)\n      (_ : ω.IsAlt) (_ : ω.Nondegenerate)\n      (K : Submodule 𝕜 V) (_ : Module.finrank 𝕜 K = n),\n      IsConnected ({L : LagrangianGrassmannian n ω | L.val.val ⊓ K ≠ ⊥}ᶜ)",
+  "solution": {
+    "problem_id": "mo-278985",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224919",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:08:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:13Z"
+}

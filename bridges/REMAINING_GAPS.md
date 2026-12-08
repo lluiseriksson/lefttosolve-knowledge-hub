@@ -1,22 +1,22 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T00:53:04Z` (Cycle #452).
+Updated `2026-12-08T05:46:45Z` (Cycle #453).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
 - **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, erdos-723-projective-plane-kernels, exact-eigenvalue-localization-spread-polynomial-root-geometry, hbar-perfect-edmonds-clifford, jrs-antidistinguishability-all-n, jsp-000853-set-mappings)
   - Open step: `arxiv-2107.05744.R3.H1`
-- **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, curve-isoperimetric-csf-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, noncommutative-trace-operator-mean-geometry, polynomial-master-equations-certificates, complex-polynomial-szego-mahler-geometry)
+- **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, curve-isoperimetric-csf-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, noncommutative-trace-operator-mean-geometry, complex-polynomial-szego-mahler-geometry, exact-classical-algebraic-curves-evolutes-pedals-envelopes)
   - Open step: `mo-512692.R1.H3`
 - **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, det-matrix-product-verification-certificates, graph-operator-snf-duality-v2)
   - Open step: `mo-512924.R1.H2`
-- **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
+- **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-1056-factorial-congruences, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1159-projective-blocking-caps, erdos-12-divisibility-barriers)
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
-- **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: erdos-723-projective-plane-kernels, ternary-cap-set-growth-certificates, extremal-polynomial-approximation-geometry, jsp-000493-determined-lines, jsp-000853-set-mappings, quantum-cloning-estimation-geometry)
+- **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: erdos-723-projective-plane-kernels, erdos-1159-projective-blocking-caps, ternary-cap-set-growth-certificates, exact-projective-incidence-triangle-centers-conic-geometry, extremal-polynomial-approximation-geometry, jsp-000493-determined-lines)
   - Open step: `Erdos1159.erdos_1159.R2.H1`
 - **`Erdos911.erdos_911`** (1 open steps remaining; repos: erdos-128-one-fortieth, jsp-000455-induced-ramsey, spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, c89c-ramsey-k6-bilinear-refinement, erdos-101-four-collinear-barriers)
   - Open step: `Erdos911.erdos_911.R1.H2`
-- **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-1-sum-distinct-n9, erdos-1052-unitary-perfect-obstructions, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-128-one-fortieth)
+- **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-1-sum-distinct-n9, erdos-1052-unitary-perfect-obstructions, erdos-1053-multiperfect-smoothness-barriers, jsp-000853-set-mappings, erdos-101-four-collinear-barriers)
   - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`mo-294407`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-body-affine-volume-geometry, affine-subspace-conic-nonsquare, affine-subspace-exact-q8, affine-subspace-factor1-rigidity, affine-subspace-exact-q7)
   - Open step: `mo-294407.R1.H2`
@@ -24,9 +24,9 @@ Updated `2026-12-08T00:53:04Z` (Cycle #452).
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
 - **`wpc-illumination-conjecture`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, discrete-integral-hardy-carleman-hilbert-opial-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling)
   - Open step: `wpc-illumination-conjecture.R1.H2`
-- **`oeis-a399659`** (1 open steps remaining; repos: vinogradov-two-source-extractors-certificates, exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, openai-strongly-polynomial-lp-certificates, polynomial-master-equations-certificates, quantum-k-polynomial-confinement)
+- **`oeis-a399659`** (1 open steps remaining; repos: vinogradov-two-source-extractors-certificates, exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, openai-strongly-polynomial-lp-certificates, quantum-k-polynomial-confinement, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
   - Open step: `oeis-a399659.R1.H1`
-- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, aqft-split-inclusion-series, pascal-repeated-entries-sharp-density, split-graph-2pebbling, submodular-base-polytope-geometry)
+- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, pascal-repeated-entries-sharp-density, split-graph-2pebbling, submodular-base-polytope-geometry)
   - Open step: `oeis-a113917.R1.H2`
 - **`mse-1855226`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, jsp-000656-list-chromatic-random, jsp-000853-set-mappings)
   - Open step: `mse-1855226.R1.H2`
@@ -36,9 +36,9 @@ Updated `2026-12-08T00:53:04Z` (Cycle #452).
   - Open step: `oeis-a232463.R1.H2`
 - **`oeis-a375215`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-exact-q8, affine-subspace-exact-q7, choi-tensor-power-positivity-and-indecomposability, extensive-form-nfce-sharp-gap-and-hardness, jrs-antidistinguishability-all-n)
   - Open step: `oeis-a375215.R1.H2`
-- **`Erdos12.erdos_12.parts.iii`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves)
+- **`Erdos12.erdos_12.parts.iii`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, erdos-12-divisibility-barriers, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers)
   - Open step: `Erdos12.erdos_12.parts.iii.R1.H2`
-- **`mse-511808`** (1 open steps remaining; repos: analytic-multiplicative-sieve-diophantine-geometry, det-matrix-product-verification-certificates, extremal-polynomial-approximation-geometry, gaussian-steering-analytic-saturation-and-chsh, respaldo-riemann-prime-resolvent, vinogradov-two-source-extractors-certificates)
+- **`mse-511808`** (1 open steps remaining; repos: analytic-multiplicative-sieve-diophantine-geometry, alternating-product-free-kernels, det-matrix-product-verification-certificates, extremal-polynomial-approximation-geometry, gaussian-steering-analytic-saturation-and-chsh, respaldo-riemann-prime-resolvent)
   - Open step: `mse-511808.R1.H2`
 - **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, orth-matrix-rep-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max)
   - Open step: `mo-244828.R1.H3`
@@ -46,18 +46,18 @@ Updated `2026-12-08T00:53:04Z` (Cycle #452).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
-- **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-723-projective-plane-kernels, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves)
+- **`Green4.large_green_4`** (1 open steps remaining; repos: alternating-product-free-kernels, det-matrix-product-verification-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, jsp-000853-set-mappings, unitary-multiplicative-finite-free-info)
+  - Open step: `Green4.large_green_4.R2.H2`
+- **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-723-projective-plane-kernels, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences)
   - Open step: `Erdos881.erdos_881.R1.H2`
 - **`opg-nearly-spanning-regular-subgraphs`** (1 open steps remaining; repos: jsp-000471-bipartite-subgraphs, asymptotic-spectrum-sharp-spanning-and-poly-mult, nearly-optimal-integer-roots-certificates)
   - Open step: `opg-nearly-spanning-regular-subgraphs.R1.H2`
-- **`erdos-222`** (1 open steps remaining; repos: covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation)
+- **`erdos-222`** (1 open steps remaining; repos: covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences, erdos-1159-projective-blocking-caps)
   - Open step: `erdos-222.R1.H1`
-- **`oeis-a002070`** (1 open steps remaining; repos: iterated-sum-product-dimension-v2, respaldo-riemann-prime-resolvent, det-matrix-product-verification-certificates, direct-sum-spectral-fanout-memory-v2)
+- **`oeis-a002070`** (1 open steps remaining; repos: iterated-sum-product-dimension-v2, respaldo-riemann-prime-resolvent, alternating-product-free-kernels, det-matrix-product-verification-certificates, direct-sum-spectral-fanout-memory-v2)
   - Open step: `oeis-a002070.R1.H2`
 - **`oeis-a398550`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a398550.R1.H1`
-- **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, jsp-000853-set-mappings, unitary-multiplicative-finite-free-info)
-  - Open step: `Green4.large_green_4.R2.H2`
 - **`oeis-a205493`** (1 open steps remaining; repos: affine-subspace-f4-spectral-c54, clifford-odd-spectral-localiser, covering-spectral-gap-dichotomy, det-matrix-product-verification-certificates, differential-spectral-isoperimetric-geometry, direct-sum-spectral-fanout-memory-v2)
   - Open step: `oeis-a205493.R1.H2`
 - **`oeis-a366032`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, nearly-optimal-integer-roots-certificates, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
@@ -67,33 +67,33 @@ Updated `2026-12-08T00:53:04Z` (Cycle #452).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `421` steps solved in last 24h (`4260` total solved steps)
-- **`Erdos101.erdos_101`**: `150` steps solved in last 24h (`1366` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `42` steps solved in last 24h (`92` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `41` steps solved in last 24h (`1065` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `37` steps solved in last 24h (`192` total solved steps)
-- **`Erdos107.erdos_107`**: `27` steps solved in last 24h (`50` total solved steps)
-- **`Erdos396.erdos_396`**: `27` steps solved in last 24h (`1039` total solved steps)
+- **`Erdos1052.erdos_1052`**: `311` steps solved in last 24h (`4269` total solved steps)
+- **`Erdos101.erdos_101`**: `64` steps solved in last 24h (`1370` total solved steps)
+- **`Erdos107.erdos_107`**: `61` steps solved in last 24h (`89` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `44` steps solved in last 24h (`194` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `34` steps solved in last 24h (`93` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `28` steps solved in last 24h (`1065` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `23` steps solved in last 24h (`64` total solved steps)
+- **`Erdos396.erdos_396`**: `23` steps solved in last 24h (`1040` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `21` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `19` steps solved in last 24h (`60` total solved steps)
-- **`Green14.W_3_19`**: `17` steps solved in last 24h (`28` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `13` steps solved in last 24h (`82` total solved steps)
-- **`arxiv-2608.04760`**: `13` steps solved in last 24h (`72` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `10` steps solved in last 24h (`332` total solved steps)
-- **`oeis-a263979`**: `9` steps solved in last 24h (`37` total solved steps)
+- **`Green14.W_3_19`**: `18` steps solved in last 24h (`29` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `15` steps solved in last 24h (`138` total solved steps)
+- **`arxiv-2608.04760`**: `12` steps solved in last 24h (`74` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `11` steps solved in last 24h (`82` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `9` steps solved in last 24h (`335` total solved steps)
 - **`oeis-a350400`**: `9` steps solved in last 24h (`9` total solved steps)
-- **`Erdos1135.erdos_1135`**: `9` steps solved in last 24h (`37` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `8` steps solved in last 24h (`131` total solved steps)
-- **`Erdos1160.erdos_1160.variants.sum`**: `7` steps solved in last 24h (`211` total solved steps)
+- **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)
+- **`arxiv-2509.07792`**: `7` steps solved in last 24h (`8` total solved steps)
+- **`RiemannHypothesis.lagarias_criterion`**: `7` steps solved in last 24h (`13` total solved steps)
+- **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `7` steps solved in last 24h (`28` total solved steps)
+- **`oeis-a263979`**: `7` steps solved in last 24h (`39` total solved steps)
+- **`Erdos19.erdos_19`**: `6` steps solved in last 24h (`44` total solved steps)
 - **`Hadamard.HadamardConjecture`**: `6` steps solved in last 24h (`11` total solved steps)
+- **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`211` total solved steps)
 - **`mo-264127`**: `6` steps solved in last 24h (`8` total solved steps)
-- **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `6` steps solved in last 24h (`26` total solved steps)
-- **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`108` total solved steps)
-- **`Erdos287.erdos_287.variants.prime_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
+- **`Erdos1135.erdos_1135`**: `6` steps solved in last 24h (`37` total solved steps)
+- **`oeis-a093811`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a208242`**: `5` steps solved in last 24h (`5` total solved steps)
-- **`oeis-a088647`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `5` steps solved in last 24h (`16` total solved steps)
-- **`oeis-a357741`**: `4` steps solved in last 24h (`4` total solved steps)
-- **`CollatzConjecture.collatz_conjecture`**: `4` steps solved in last 24h (`54` total solved steps)
-- **`Erdos6.erdos_6.variants.increasing`**: `4` steps solved in last 24h (`11` total solved steps)
+- **`oeis-a088647`**: `4` steps solved in last 24h (`6` total solved steps)

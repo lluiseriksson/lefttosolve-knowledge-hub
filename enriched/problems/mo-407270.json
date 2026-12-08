@@ -1,0 +1,36 @@
+{
+  "id": "mo-407270",
+  "title": "What is the fundamental group in noncommutative geometry à la Efimov, Kaledin, Vologodsky?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407270",
+  "module": "OMAStatements.S_mo_407270",
+  "file": "statements/mo-407270.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407270.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the study of DG categories one encounters many different homologies. Is there an interesting notion of the fundamental group?",
+  "lean": "theorem main : (∀ A : LocalData.{u}, ∃ e : loops A ≃* (H0 A)ˣ, ∀ a : A.Z,\n  (∃ p : loops A, (e p : H0 A) = cls A a) ↔\n  ∃ b : A.Z, ∃ h k : A.M, A.d h = a*b-1 ∧ A.d k = b*a-1) ∧\n  (∀ (A B : LocalData.{u}) (f : A.Z →+* B.Z),\n    (∀ x, (∃ h, A.d h = x) ↔ ∃ k, B.d k = f x) →\n    (∀ y, ∃ x h, B.d h = y - f x) →\n    ∃ E : loops A ≃* loops B, ∀ p a,\n      underlying A p = cls A a → underlying B (E p) = cls B (f a))",
+  "solution": {
+    "problem_id": "mo-407270",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225061",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:32:31.361009+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:45Z"
+}

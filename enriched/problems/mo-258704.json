@@ -1,0 +1,36 @@
+{
+  "id": "mo-258704",
+  "title": "Extension of function that minimizes function of Fourier transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/258704",
+  "module": "OMAStatements.S_mo_258704",
+  "file": "statements/mo-258704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $f$ is a given (smooth) function defined on $B\\subset \\mathbb R^n$. (For simplicity, take $B$ to be the unit ball but more generally we can take $B$ to be some other measurable set). How can we lower bound the following quantity?\n$$\nC_f:=\\inf_{g:\\mathbb R^n\\to \\mathbb R, g|_B = f} \\int |\\omega||\\hat g(\\omega)|\\,d\\omega\n$$\nwhere $g$ is restricted to be in some nice class of functions, e.g. Schwartz functions. I'm having trouble even coming up with a nonzero bound.\n\nFunctions with small $C_f$ can be approximated well on $B$ by neural networks with 1 hidden layer; see A. Barron, 1993, Universal approximation bounds for superpositions of a sigmoidal function (http://pages.cs.wisc.edu/~brecht/cs838docs/93.Barron.Universal.pdf). All he writes on the topic of finding this minimum is that it is an interesting open question (p. 932).\n\nMore generally, I would appreciate any references that deal with problems of this sort: minimize some function $L(\\hat g)$ of the Fourier transform, over all possible extensions $g$ of $f:B\\to \\mathbb R$.",
+  "lean": "theorem main : ∀ {n : ℕ} (B : Set (E n)) (f : E n → ℝ), (∃ g, Ext B f g) → ∀ x ∈ B, ∀ y ∈ B, x ≠ y → |f x - f y| / (2 * Real.pi * ‖x-y‖) ≤ sInf {r | ∃ g, Ext B f g ∧ moment g = r}",
+  "solution": {
+    "problem_id": "mo-258704",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225829",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T05:35:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:55Z"
+}

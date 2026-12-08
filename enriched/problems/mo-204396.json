@@ -1,0 +1,36 @@
+{
+  "id": "mo-204396",
+  "title": "Decomposing a weakly chordal graph into disjoint union of co-chordal graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204396",
+  "module": "OMAStatements.S_mo_204396",
+  "file": "statements/mo-204396.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A graph G is said to be co-chordal if it is $\\bar C_n$-free for any $n \\ge 4$. It is weakly chordal if it is $C_n$ and $\\bar C_n$ free for all $n\\ge 5$. Assume that the induced matching number of $G$ is $2$. By a theorem of Busch, Dragan and Sritharan we know that there exist two co-chordal graphs $H_1$ and $H_2$ such that $G = H_1 \\cup H_2$. Also, there exist co-pairs $e$ and $f$ that form a $2K_2$. We may assume that $e\\in H_1$ and $f\\in H_2$. Note that $G-e$ is weakly chordal and has induced matching number at most $2$. I'm wondering if there exists a such a decomposition where:\n\n• $H_1$ and $H_2$ are edge disjoint.\n\n• $H_1-e$ is also co-chordal.\n\nIn other words, $H_1 -e \\cup H_2$ is a decomposition for $G-e$.",
+  "lean": "theorem main :\n    ∀ (V : Type) [Finite V] (G : SimpleGraph V) (a b c d : V),\n      ¬ HasLongHole G → ¬ HasLongHole Gᶜ → MatchingAtMostTwo G →\n      InducedPair G a b c d → CoPair G a b → CoPair G c d →\n      ∃ H K : SimpleGraph V, H ⊔ K = G ∧ CoChordal H ∧ CoChordal K ∧\n        H.Adj a b ∧ K.Adj c d ∧ Disjoint H K ∧\n        CoChordal (H.deleteEdges {s(a, b)})",
+  "solution": {
+    "problem_id": "mo-204396",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224211",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:11:44.791534+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:36Z"
+}

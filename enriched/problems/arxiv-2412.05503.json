@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.05503",
+  "title": "Critical scaling profile for trees and connected subgraphs on the complete graph",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.05503",
+  "module": "OMAStatements.S_arxiv_2412_05503",
+  "file": "statements/arxiv-2412.05503.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.05503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our motivation comes from the analysis of the finite-size scaling of lattice trees and lattice animals on a high-dimensional discrete torus, for which we conjecture that the identical profile applies in dimensions $d \\ge 8$.\n\nWe analyse generating functions for trees and for connected subgraphs on the complete graph, and identify a single scaling profile which applies for both generating functions in a critical window. Our motivation comes from the analysis of the finite-size scaling of lattice trees and lattice animals on a high-dimensional discrete torus, for which we conjecture that the identical profile applies in dimensions $d \\ge 8$.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 8 < d → ∀ steps : Finset (Site d),\n      steps.Nonempty → 0 ∉ steps → IsSymmetric steps → ∀ model : Model,\n      ∃ a b : ℝ, a < 0 ∧ 0 < b ∧ ∀ s : ℝ,\n        let zc := criticalPoint steps model\n        let z := fun r => zc + s * volume d r ^ (-(1 / 2 : ℝ))\n        (∀ x : (r : ℕ) → Torus d r,\n          Tendsto (fun r =>\n            (torusTwoPoint steps model r (z r) (x r) -\n              infiniteTwoPoint steps model zc (representative (x r))) /\n                (b * volume d r ^ (-(3 / 4 : ℝ)) * profile (a * s)))\n            atTop (𝓝 1)) ∧\n        Tendsto (fun r =>\n          susceptibility steps model r (z r) /\n            (b * volume d r ^ (1 / 4 : ℝ) * profile (a * s))) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "arxiv-2412.05503",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224309",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T03:21:06.816724+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:32Z"
+}

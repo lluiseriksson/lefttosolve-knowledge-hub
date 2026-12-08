@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.22614",
+  "title": "Height functions on the $m \\times n$ Miura-ori flip graph: degree sequence and diameter",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.22614",
+  "module": "OMAStatements.S_arxiv_2606_22614",
+  "file": "statements/arxiv-2606.22614.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.22614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A sharper uniform correction-degree bound remains open.\n\nMiura-ori is an origami grid of parallelogram faces whose creases carry mountain or valley folds. Its flip graph joins locally flat-foldable assignments differing by a legal face flip. Local flat-foldability does not require the whole sheet to fold flat. Earlier two-row formulas and small-flip counts left a uniform rectangular counting law unresolved, while the known maximum shortest-path distance left its attaining pairs unclassified. Integer face functions with adjacent values differing by one identify legal flips with local extrema and determine shortest-path distances through their differences. For a fixed number $d\\ge3$ of legal flips, the assignment count on an $m\\times n$ face grid with $m,n\\ge2$ is a symmetric polynomial once $m,n\\ge d-1$. Its degree is $d-2$ in each variable and in total, with leading part proportional to $m^{d-2}+n^{d-2}$ except at $d=4$. Exact computation identifies formulas through ten flips. For fixed $2\\le m\\le d-2$ and $n\\ge d-1$, a finite construction gives correction polynomials of degree at most $d-3$ in $n$. At $m=d-2$, an exact linear correction involving Baxter permutations proves the threshold sharp for $d\\ge4$. Computer assistance enters the four-flip total-degree proof and a cubic correction-degree bound. A sharper uniform …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 4 ≤ d →\n      ∃ p : Polynomial (Polynomial ℚ), IsHighPolynomial d p ∧\n        ∀ s : ℕ, 2 ≤ s → s ≤ d - 2 →\n          ∃ correction : Polynomial ℚ, correction.natDegree ≤ d - s - 1 ∧\n            ∀ n : ℕ, d - 1 ≤ n →\n              correction.eval (n : ℚ) =\n                (degreeCount d s n : ℚ) - (p.eval (Polynomial.C (s : ℚ))).eval (n : ℚ)",
+  "solution": {
+    "problem_id": "arxiv-2606.22614",
+    "handle": "jakebruce",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224822",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-08T03:58:30.157596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:17Z"
+}

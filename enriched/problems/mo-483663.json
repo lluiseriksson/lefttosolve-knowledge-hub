@@ -1,0 +1,36 @@
+{
+  "id": "mo-483663",
+  "title": "Equation of a projective conic over a division ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483663",
+  "module": "OMAStatements.S_mo_483663",
+  "file": "statements/mo-483663.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483663.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The equation of a conic section in homogeneous coordinates in the projective plane $\\mathbb{RP}^2$ can be written as\n$$\n\\left[\\matrix{x&y&z\\cr}\\right]\n\\left[\\matrix{a&b/2&d/2\\cr b/2&c&e/2\\cr d/2&e/2&f\\cr}\\right]\n\\left[\\matrix{x\\cr y\\cr z\\cr}\\right] = 0$$\nwhich multiplies out to\n$$ax^2 + bxy + cy^2 + dxz + eyz + fz^2 = 0.$$\nThis is well-known enough to be covered in Wikipedia.\n\nConsider now a non-Pappian (but still Desarguesian) plane. It is also well-known that you can coordinatize such a plane so that lines are defined by linear equations; the only catch is that all of the scalar quantities are elements of an arbitrary division ring instead of being real numbers. The fact that the plane is non-Pappian means that multiplication is not commutative in this division ring. So while you can still do analytic geometry in this system (division rings are structured enough to let you do a lot of stuff with equations) some stuff gets trickier.\n\nI saw a claim on some random article that \"For Steiner conics in desarguesian planes there always is a standard algebraic equation.\" That sounds great but the article does not provide a reference for that claim. I grabbed Veblen and Young's …",
+  "lean": "theorem main :\n    ∀ (D : Type) [DivisionRing D],\n      ∃ (n : ℕ) (i j : Fin n → Fin 3) (a b c : Fin n → D),\n        ∀ x : Fin 3 → D, x 1 ≠ 0 →\n          (quadraticValue i j a b c x = 0 ↔ x 1 = x 0 * (x 1)⁻¹ * x 2)",
+  "solution": {
+    "problem_id": "mo-483663",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224604",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:41:42.575489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:44Z"
+}

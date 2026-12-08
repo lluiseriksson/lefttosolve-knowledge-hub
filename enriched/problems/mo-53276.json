@@ -1,0 +1,36 @@
+{
+  "id": "mo-53276",
+  "title": "entropy preserving finitary factor maps of Bernoulli schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/53276",
+  "module": "OMAStatements.S_mo_53276",
+  "file": "statements/mo-53276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=\\{0,1\\}^\\mathbb{Z}$ with measure $\\mu=(p,1-p)^{\\mathbb{Z}}$.\n\nLet $(\\phi(x))_i=(x_i+x_{i+1})$mod$2$.\n\nIf $p=1/2$, then $\\phi(X)=X$. If $p \\not = 1/2$, then $\\phi(X)$ is not a Bernoulli scheme (i.i.d.).\n\nFor $x \\in X$, define $x^*$ so that $x^*_i=(x_i+1)$mod$2$. Then $\\phi(x)=\\phi(x^*)$.\n\nA factor map $\\psi$ is finitary if for almost every $x \\in X$ there exists integers $m \\leq n$ such that the zero coordinates of $\\psi(x)$ and $\\psi(x')$ agree for almost all $x' \\in X$ with $x[m,n]=x'[m,n]$.\n\nIn the case that $p \\not = 1/2$, is it possible to construct a finitary map $\\psi:(X, \\mu) \\to (X, \\mu)$, such that for almost all $x \\in X$, $\\psi(x)=\\psi(x^*)$?\n\nThank you.",
+  "lean": "theorem main : ∀ p : ℝ, 0 ≤ p → p ≤ 1 → p ≠ 1/2 →\n    ∃ ψ : (ℤ → Bool) → (ℤ → Bool), Measurable ψ ∧ (∀ x, ψ (shift x) = shift (ψ x)) ∧\n      Measure.map ψ (bern p) = bern p ∧\n      (∀ᵐ x ∂bern p, ∃ m n : ℤ, m ≤ n ∧\n        ∀ᵐ x' ∂bern p, (∀ i, m ≤ i → i ≤ n → x' i = x i) → ψ x' 0 = ψ x 0) ∧\n      ∀ᵐ x ∂bern p, ψ x = ψ (flip x)",
+  "solution": {
+    "problem_id": "mo-53276",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223144",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:54:26.821324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:42Z"
+}

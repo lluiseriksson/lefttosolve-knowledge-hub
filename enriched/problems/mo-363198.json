@@ -1,0 +1,37 @@
+{
+  "id": "mo-363198",
+  "title": "Clique cover number of a generalized Kneser graph $K(n,4,2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363198",
+  "module": "OMAStatements.S_mo_363198",
+  "file": "statements/mo-363198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I attacked this combinatorial question. The value of $m(n)$ introduced in it equals to a clique cover number\nof a generalized Kneser graph $KG_{n,4,1}=K(n,4,2)$ (or the chromatic number of its complement). I tried to find references with bounds for this number, but failed. On the other hand, the chromatic number of generalized Kneser graphs was investigated, see the references. For instance, if $n = (k-1)s+r$, $0\\le r<k–1$ then Proposition 2.6 from [AJ] implies that $\\chi(K(n,k,2))\\le (k-1){s\\choose 2}+rs$ and Frankl [F] showed that if $n >10k^3e^k$ then this bound is exact.\n\nRobPratt calculated the values of $m(n)$ for $m\\le 9$. Max Alekseyev showed that $m(n)\\ge \\frac{(n-2)(n-3)}2$. If $n$ is a power of an odd prime using a finite field of order $n$ we can show that $m(n)\\le n^2$. This observation implies an upper bound $m(n)\\le (n+n^{0.525})^2$ for sufficiently large $n$, becase for sufficiently large $x$ there is a prime belonging to $[x-x^{0.525}, x]$, see [BHP].\n\nThanks.\n\nReferences\n\n[AJ] Sharareh Alipour, Amir Jafari, On the chromatic number of generalized Kneser graphs, Contributions to discrete mathematics 12:2 69–76.\n\n[BCK] József Balogh, Danila Cherkashin, …",
+  "lean": "theorem main :\n    (Minimum 10 42 ∧ Minimum 11 55 ∧ Minimum 12 55 ∧ Minimum 13 55) ∧\n    (∀ {n m : ℕ} (c : Block n → Fin m), Good c → n.choose 4 ≤ m*(n*((n-1)/3)/4)) ∧\n    (∀ {n m : ℕ}, 4≤n → ∀ (c : Block n → Fin m), Good c →\n      (n % 3 = 0 → (n-1)*(n-2) ≤ 2*m) ∧ (n % 3 = 2 → (n-1)*(n-3) ≤ 2*m)) ∧\n    (∀ {n : ℕ}, 4≤n → ∀ c : Block n → Fin ((n-2).choose 2),\n      (Good c ↔ Large c) ∧ (Good c → n%12=1 ∨ n%12=4)) ∧\n    (∀ {N₀ : ℕ}, (∀ N, N₀ ≤ N → (N%12=1 ∨ N%12=4) → LargeAt N) →\n      ∀ n, 4≤n → N₀≤n →\n      (∃ m, Minimum n m ∧ (n-2).choose 2 ≤ m ∧ m ≤ (n+6).choose 2) ∧\n      ((n%12=1 ∨ n%12=4) → Minimum n ((n-2).choose 2)) ∧\n      ((n%12=0 ∨ n%12=3) → Minimum n ((n-1).choose 2))) ∧\n    (LargeAt 16 → Minimum 15 91 ∧ Minimum 16 91)",
+  "solution": {
+    "problem_id": "mo-363198",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224374",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:27:02.769225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:30Z"
+}

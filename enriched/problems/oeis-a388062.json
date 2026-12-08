@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a388062",
+  "title": "A388062: Least prime p such that p+A135311(k) is prime for 2 <= k <= n, but not for k = n+1, or 0 if no such prime exists.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A388062",
+  "module": "OMAStatements.S_oeis_a388062",
+  "file": "statements/oeis-a388062.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a388062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If the first Hardy-Littlewood conjecture (or the k-tuple conjecture) holds, a(n) != 0 for all n.",
+  "lean": "theorem main : hardyLittlewood → ∃ a : ℕ → ℕ, greedyOffsets a ∧\n    ∀ n : ℕ, 0 < n →\n      ∃ p : ℕ, p.Prime ∧ (∀ k < n, (p + a k).Prime) ∧ ¬ (p + a n).Prime",
+  "solution": {
+    "problem_id": "oeis-a388062",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160395",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T05:35:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:42:57Z"
+}

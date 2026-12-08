@@ -1,0 +1,36 @@
+{
+  "id": "mo-467322",
+  "title": "On the conjugation action on the first congruence subgroup of special linear group over $p$-adic fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467322",
+  "module": "OMAStatements.S_mo_467322",
+  "file": "statements/mo-467322.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{O}_{L}$ be the ring of integers of a finite extension $L$ of $p$-adic number fields $\\mathbb{Q}_{p}$ where $p$ is an odd prime. Let $\\mathfrak{m}_{L}$ be the maximal ideal of $\\mathcal{O}_{L}$, and let $G\\subset {\\rm SL}_{2}^{1}(\\mathcal{O}):=\\ker({\\rm SL}_{2}(\\mathcal{O}_{L})\\twoheadrightarrow {\\rm SL}_{2}(\\mathcal{O}_{L}/\\mathfrak{m}_{L}))$ be a non-solvable closed subgroup. Recall that a $p'$-group is a finite group of order prime to $p$. My question is the following:\n\nIs there a non-abelian $p'$-group $H$ of ${\\rm GL}_{2}(\\mathcal{O})$\nsuch that $\\bigcap_{h\\in H} hGh^{-1}$ is an open subgroup of $G$?\n\nIf $G$ is an open in ${\\rm SL}_{2}^{1}(\\mathcal{O})$, then $G$ always contains a characteristic open subgroup (in ${\\rm SL}_{2}^{1}(\\mathcal{O})$), and thus the answer is Yes where $H$ can be chosen arbitrarily. When $L=\\mathbb{Q}_p$, $G$ must be an open subgroup of ${\\rm SL}_{2}^{1}(\\mathcal{O})$ by our assumption, and hence the answer is Yes in this case. Note that $G$ is necessarily a pro-$p$ group, and the following fact may be useful：\n\nLet $P$ be a pro-$p$ group with an $H$-action where $H$ is a finite $p'$-group. If $V$ is an $\\mathbb{F}_p[H]$ submodule of …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], (Odd p →\n      ∀ (L : Type*) [Field L] [Algebra (Padic p) L] [Module.Finite (Padic p) L],\n        let R := ↥(ringOfIntegers p L)\n        let m : Ideal R := Ring.jacobson R\n        letI : TopologicalSpace R := m.adicTopology\n        let K := firstCongruence m\n        ∀ G : Subgroup K,\n          (IsClosed (G : Set K) → (¬ Group.IsSolvable G) →\n            let embed : K →* Matrix.GeneralLinearGroup (Fin 2) R :=\n              Matrix.SpecialLinearGroup.toGL.comp K.subtype\n            ∃ H : Subgroup (Matrix.GeneralLinearGroup (Fin 2) R),\n              Finite H ∧ Nat.Coprime (Nat.card H) p ∧ (¬ IsMulCommutative H) ∧\n                IsOpen (↑((conjugateIntersection (G.map embed) H).comap\n                  (embed.comp G.subtype)) : Set G)))",
+  "solution": {
+    "problem_id": "mo-467322",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224588",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:41:39.233002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:43:22Z"
+}

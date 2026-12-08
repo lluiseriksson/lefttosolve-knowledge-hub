@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a192821",
+  "title": "A192821: 3-Ramanujan primes; the interval (x/2,x] has at least n 2-Ramanujan primes for x >= a(n) but not for x = a(n)-1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A192821",
+  "module": "OMAStatements.S_oeis_a192821",
+  "file": "statements/oeis-a192821.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a192821.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that primepi(a(n)) < 10*n for large n.",
+  "lean": "theorem main : ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ m : ℕ, IsLeast (Thresholds (IsValue R2) n) m ∧ Nat.primeCounting m < 10 * n",
+  "solution": {
+    "problem_id": "oeis-a192821",
+    "handle": "diptobiswas",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157785",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T04:17:07.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a192821.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∃ X : ℕ, ∀ x ≥ X, (0.499 : ℝ) * Nat.primeCounting x ≤ Nat.primeCounting (x/2)"
+    },
+    {
+      "id": "oeis-a192821.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∃ X : ℕ, ∀ x ≥ X, (Nat.primeCounting (x/2) : ℝ) ≤ (0.501 : ℝ) * Nat.primeCounting x"
+    }
+  ],
+  "enriched_utc": "2026-12-08T05:42:40Z"
+}
