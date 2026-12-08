@@ -1,0 +1,37 @@
+{
+  "id": "mo-402209",
+  "title": "Algebra properties regarding Gevrey spaces: closed under multiplication",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402209",
+  "module": "OMAStatements.S_mo_402209",
+  "file": "statements/mo-402209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In page 24 of the paper Landau Damping: Paraproducts and Gevrey Regularity, the authors claimed an algebra property of Gevrey spaces, the formula (3.14), without giving a proof. So I'm asking for a hint here.\n\nLet $\\mathbb{T}=[0,2\\pi]$. For a function $f=f(z,v): \\mathbb{T}^d\\times\\mathbb R^d\\to\\mathbb C$, we define its Fourier transform by\n$$\\hat f_k(\\eta):=\\frac1{(2\\pi)^d}\\int_{\\mathbb{T}^d\\times\\mathbb R^d}e^{-ik\\cdot z-iv\\cdot\\eta}f(z,v)\\,dz\\,dv,\\qquad k\\in\\mathbb Z^d,\\eta\\in\\mathbb R^d.$$\nAnd then we define the Gevery space $\\mathcal{G}^{\\lambda,\\sigma;\\nu}(\\mathbb{T}^d\\times\\mathbb R^d)$ for $\\lambda>0, \\sigma\\in\\mathbb R, \\nu\\in(0,1]$:\n$$\\|f\\|_{\\mathcal{G}^{\\lambda,\\sigma;\\nu}}^2\\ :=\\sum_{k\\in\\mathbb Z^d}\\int_{\\mathbb R^d}|\\hat f_k(\\eta)|^2\\langle k,\\eta\\rangle^{2\\sigma}e^{2\\lambda\\langle k,\\eta\\rangle^\\nu}\\,d\\eta,$$\nwhere $\\langle k,\\eta\\rangle=(1+|k,\\eta|^2)^\\frac12$ and $|k,\\eta|=|k_1|+|k_2|+\\cdots+|k_d|+|\\eta_1|+|\\eta_2|+\\cdots+|\\eta_d|$.\n\nFor a function $\\rho=\\rho(t,x): \\mathbb R\\times\\mathbb T^d\\to\\mathbb R$, denote $\\hat\\rho_k(t)$ for the Fourier coefficients of $\\rho(t)$, i.e.\n$$\\hat\\rho_k(t)=\\int_{\\mathbb T^d}\\rho(t,x)e^{-ik\\cdot x}\\,dx.$$\nWe …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d →\n    ∀ (s σ lam : ℝ), 0 < s → s < 1 → 0 ≤ σ → 0 < lam →\n    ∃ C : ℝ, 0 < C ∧\n      (∀ (t : ℝ) (rhat : (Fin d → ℤ) → ℂ) (ghat : (Fin d → ℤ) → (Fin d → ℝ) → ℂ),\n        MemGevreyF lam σ s t rhat →\n        MemGevreyG lam σ s ghat →\n        let term : (Fin d → ℤ) → (Fin d → ℝ) → (Fin d → ℤ) → ℂ := fun k η ℓ =>\n          ((Real.exp (lam * (japaneseBracket k η) ^ s) * (japaneseBracket k η) ^ σ : ℝ) : ℂ) *\n            rhat ℓ * ghat (k - ℓ) (fun j => η j - (ℓ j : ℝ) * t)\n        (∀ k, ∀ᵐ η ∂volume, Summable (term k η)) ∧\n        (∀ k, Integrable (fun η => ‖∑' ℓ, term k η ℓ‖ ^ 2) volume) ∧\n        Summable (fun k => ∫ η, ‖∑' ℓ, term k η ℓ‖ ^ 2) ∧\n        (∑' k : Fin d → ℤ, ∫ η : Fin d → ℝ, ‖∑' ℓ : Fin d → ℤ, term k η ℓ‖ ^ 2) ≤\n          C * gevreyFNormSq lam σ s t rhat * gevreyGNormSq lam σ s ghat) ∧\n      (∀ (t : ℝ) (r : (Fin d → ℝ) → ℝ) (g : (Fin d → ℝ) × (Fin d → ℝ) → ℂ),\n        Continuous r →\n        IsTorusPeriodic r →\n        MemGevreyF lam σ s t (torusFourier r) →\n        IntegrableOn g (torusCube d ×ˢ (Set.univ : Set (Fin d → ℝ))) volume →\n        MemGevreyG lam σ s (phaseSpaceFourier g) →\n        let h : (Fin d → ℝ) × (Fin d → ℝ) → ℂ := fun p =>\n          (r (fun j => p.1 j + t * p.2 j) : ℂ) * g p\n        IntegrableOn h (torusCube d ×ˢ (Set.univ : Set (Fin d → ℝ))) volume ∧\n        (∀ k η, phaseSpaceFourier h k η = ((2 * Real.pi) ^ d : ℂ)⁻¹ *\n          ∑' ℓ : Fin d → ℤ, torusFourier r ℓ *\n            phaseSpaceFourier g (k - ℓ) (fun j => η j - (ℓ j : ℝ) * t)) ∧\n        MemGevreyG lam σ s (phaseSpaceFourier h) ∧\n        gevreyGNormSq lam σ s (phaseSpaceFourier h) ≤\n          ((2 * Real.pi) ^ (2 * d))⁻¹ * C *\n            gevreyFNormSq lam σ s t (torusFourier r) *\n            gevreyGNormSq lam σ s (phaseSpaceFourier g))",
+  "solution": {
+    "problem_id": "mo-402209",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194555",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:22:34.315458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-381201",
+  "title": "Sequences of sequences of sequences and elementary embeddings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/381201",
+  "module": "OMAStatements.S_mo_381201",
+  "file": "statements/mo-381201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\kappa$ is the critical point of $j\\colon V\\to M$, and suppose that $\\mathcal F=(F_\\alpha\\mid\\alpha\\leq\\kappa)$ is a sequence such that for every limit ordinal $\\alpha$, $F_\\alpha$ is a sequence of length $\\omega_{\\alpha+1}$, and $F_\\alpha(\\beta)$ is a function from $\\omega_\\alpha\\to\\omega_\\alpha$.\n\nBy elementarity, $j(\\mathcal F)$ is a sequence of length $j(\\kappa)+1$ so we can write it as $(G_\\alpha\\mid\\alpha\\leq j(\\kappa))$, and clearly $G_\\alpha=F_\\alpha$ for all $\\alpha<\\kappa$.\n\nWhat can we say about $G_\\kappa$ and $F_\\kappa$? Both are of the same length, since $V$ and $M$ agree on $\\kappa^+$, but is it the case that $G_\\kappa(\\beta)=F_\\kappa(\\beta)$?\n\nWould anything change if:\n\n• $\\cal F$ is definable canonically? E.g. $V$ is some canonical core model and $\\cal F$ is the least sequence satisfying some property.\n\n• $j$ is an ultrapower embedding? or it isn't an ultrapower embedding?\n\n• we added so vague coherence property between the different $F_\\alpha$s?",
+  "lean": "theorem main : ∀ (M : Set ZFSet.{u}) (trans : ∀ x ∈ M, ∀ y ∈ x, y ∈ M)\n    [L.Structure M] (hp : ∀ x y : M, ((FirstOrder.Language.Structure.funMap (L := L) Op.pair ![x,y] : M) : ZFSet) = ZFSet.pair x y)\n    (hi : ∀ x y : M, ((FirstOrder.Language.Structure.funMap (L := L) Op.ins ![x,y] : M) : ZFSet) = insert (x : ZFSet) (y : ZFSet))\n    (hm : ∀ v : Fin 2 → M, FirstOrder.Language.Structure.RelMap (L := L) (⟨rfl⟩ : PLift (2 = 2)) v ↔ (v 0 : ZFSet) ∈ (v 1 : ZFSet))\n    (j : L.ElementaryEmbedding ZFSet.{u} M) (k : Ordinal.{u}),\n    (∀ a < k, (j a.toZFSet : ZFSet) = a.toZFSet) → k.toZFSet ∈ (j k.toZFSet : ZFSet) →\n    ∃ F : ZFSet.{u}, Admissible F k ∧\n      ∃ v, entry F k 0 v ∧ ¬ entry (j F) k 0 v",
+  "solution": {
+    "problem_id": "mo-381201",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-381201.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:23:23.349044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:28Z"
+}

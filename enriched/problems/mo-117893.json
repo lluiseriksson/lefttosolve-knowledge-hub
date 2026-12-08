@@ -1,0 +1,36 @@
+{
+  "id": "mo-117893",
+  "title": "A question about a hierarchy of metric spaces arising from an operation defined by Hausdorff.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/117893",
+  "module": "OMAStatements.S_mo_117893",
+  "file": "statements/mo-117893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-117893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given any metric space M, Hausdorff defined a new metric space h(M) whose \"points\" are the non-empty\nclosed and bounded subsets of M. The hierarchy emerges from the following iteration process. Let\nH(0,M)=M and for each non-negative integer n, let H(n+1,M)=h(H(n,M)). If M is (for example) a finite\ndimensional Euclidean space or Hilbert space, does this process ever reach a fixed point-in the sense\nthat there exists a non-negative integer k for which the spaces H(k,M) and H(k+1,M) are homeomorphic\n(or even isometric)? If there is no fixed point in the case of some particular metric space M, is it\npossible to continue this iteration process into the transfinite?",
+  "lean": "theorem main :\n    ∃ k : ℕ, Nonempty (H k HilbertSpace ≃ₜ H (k + 1) HilbertSpace)",
+  "solution": {
+    "problem_id": "mo-117893",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180731#proofs/mo-117893.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:06:10.165844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:25Z"
+}

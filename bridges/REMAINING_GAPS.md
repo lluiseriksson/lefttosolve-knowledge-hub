@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T21:15:43Z` (Cycle #509).
+Updated `2026-12-08T21:30:12Z` (Cycle #510).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,15 +67,15 @@ Updated `2026-12-08T21:15:43Z` (Cycle #509).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `224` steps solved in last 24h (`4280` total solved steps)
+- **`Erdos1052.erdos_1052`**: `230` steps solved in last 24h (`4286` total solved steps)
 - **`Erdos107.erdos_107`**: `89` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `40` steps solved in last 24h (`91` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `33` steps solved in last 24h (`196` total solved steps)
 - **`Erdos101.erdos_101`**: `26` steps solved in last 24h (`1373` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `23` steps solved in last 24h (`1065` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `24` steps solved in last 24h (`1065` total solved steps)
 - **`Erdos396.erdos_396`**: `22` steps solved in last 24h (`1041` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `12` steps solved in last 24h (`61` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `11` steps solved in last 24h (`342` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`61` total solved steps)
 - **`arxiv-2608.04760`**: `11` steps solved in last 24h (`74` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `10` steps solved in last 24h (`139` total solved steps)
 - **`arxiv-2509.07792`**: `9` steps solved in last 24h (`10` total solved steps)
@@ -86,10 +86,10 @@ Updated `2026-12-08T21:15:43Z` (Cycle #509).
 - **`Erdos827.erdos_827.variants.n_five_le`**: `6` steps solved in last 24h (`22` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `6` steps solved in last 24h (`87` total solved steps)
 - **`Erdos19.erdos_19`**: `6` steps solved in last 24h (`48` total solved steps)
-- **`erdos-132`**: `6` steps solved in last 24h (`17` total solved steps)
 - **`Erdos64.erdos_64`**: `5` steps solved in last 24h (`18` total solved steps)
 - **`mo-264127`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form`**: `5` steps solved in last 24h (`10` total solved steps)
+- **`erdos-132`**: `5` steps solved in last 24h (`17` total solved steps)
 - **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `4` steps solved in last 24h (`28` total solved steps)
 - **`oeis-a075788`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a014197`**: `4` steps solved in last 24h (`6` total solved steps)

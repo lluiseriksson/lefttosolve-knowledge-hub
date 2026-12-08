@@ -1,0 +1,36 @@
+{
+  "id": "mo-282440",
+  "title": "Obstructions for a foliation to be transformed to a Frenet foliation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282440",
+  "module": "OMAStatements.S_mo_282440",
+  "file": "statements/mo-282440.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that we have a $1$ dimensional foliation of $\\mathbb{R}^2$. Is there a global diffeomorphism of the plane which maps all leaves of the foliation to curves with non zero curvature?\nOne can consider the same question for a $1$ dimensional foliation of $\\mathbb{R}^n$ requiring that all leaves to be transform ed to Frenet curves.\n\nA motivation for this question:\n\nWhen I was thinking to the following question, I was thinking to the orthonormal frame $\\{\\gamma',\\gamma'' \\}$ as a possible resolution to find a metric compatible to our vector field:\n\nLimit cycles as closed geodesics(in negatively or positively curved space)",
+  "lean": "theorem main :\n    ∀ F : PlaneFoliation,\n      ∃ e : Diffeomorph (modelWithCornersSelf ℝ Plane) (modelWithCornersSelf ℝ Plane) Plane Plane ∞,\n        ∀ L ∈ F.leaves, ∀ c ∈ F.charts, ∀ z ∈ c.coords.target,\n          (c.coords.symm z ∈ L →\n            nonzeroCurvatureAt (fun t => e (c.coords.symm (t, z.2))) z.1)",
+  "solution": {
+    "problem_id": "mo-282440",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229278",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:12:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:30Z"
+}

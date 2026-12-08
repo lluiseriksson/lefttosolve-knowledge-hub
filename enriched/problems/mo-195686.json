@@ -1,0 +1,36 @@
+{
+  "id": "mo-195686",
+  "title": "Proof that the second Borel cohomology group of $(\\mathbb R, +)$ is trivial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/195686",
+  "module": "OMAStatements.S_mo_195686",
+  "file": "statements/mo-195686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anyone have a reference for a fairly direct proof that the second Borel cohomology group for $(\\mathbb R, +)$ (with the trivial action on the circle group) is trivial? The motivation is to show that every Borel representation of $(\\mathbb R, +)$ by Hilbert space projective automorphisms is induced by a Borel representation of $(\\mathbb R, +)$ by Hilbert space automorphisms per se, i.e., unitary operators. Barry Simon, in the paper \"Quantum dynamics: From automorphism to hamiltonian\" sketches a proof using what appear to be standard tools, but I can't make it work.",
+  "lean": "theorem main :\n    ∀ c : ℝ × ℝ → Circle, IsBorel2Cocycle c →\n      ∃ f : ℝ → Circle, Measurable (fun x => (f x : ℂ)) ∧\n        ∀ x y : ℝ, c (x, y) = f x * f y * (f (x + y))⁻¹",
+  "solution": {
+    "problem_id": "mo-195686",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180731#proofs/mo-195686.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:06:53.371387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:23Z"
+}

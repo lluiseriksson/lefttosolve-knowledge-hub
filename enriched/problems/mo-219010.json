@@ -1,0 +1,36 @@
+{
+  "id": "mo-219010",
+  "title": "Characterization for special linear group over finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219010",
+  "module": "OMAStatements.S_mo_219010",
+  "file": "statements/mo-219010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thanks for any help or comments. \n\nIn my research I need a characterization for special linear groups over finite fields by some information of its subgroups, especially centralizers. I saw the following on page 56 of the book The Classification of the Finite Simple Groups by Gorenstein, Lyons and Solomon.\n\nLet $G$ be a finite group such that for $x,y\\in G$ and $K,J$ are components of $C_G(x), C_G(y)$ respectively. If we have the following properties, then $G$ is isomorphic to $SL_n(F)$. \n\n1) $K,J\\cong SL_{n-1}(F)$. \n\n2) $I:=E(K\\cap J)\\cong SL_{n-2}(F)$.\n\n3) $C_G(K), C_G(J)$ have cyclic Sylow $p$-subgroups. \n\n4) $I$ is contained in a single component of $C_G(u)$ for every $u\\in \\langle x,y\\rangle$\n\nDo you think the above argument is true or needs some new properties or there exists a better characterization?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G]\n      (F : Type) [Field F] [Fintype F]\n      (p : ℕ) [Fact p.Prime] [CharP F p]\n      (n : ℕ) (_ : 4 ≤ n)\n      (x y : G) (_ : x ≠ 1) (_ : y ≠ 1) (_ : x ≠ y)\n      (K J : Subgroup G)\n      (_ : K ≤ Subgroup.centralizer ({x} : Set G))\n      (_ : J ≤ Subgroup.centralizer ({y} : Set G))\n      (_ : IsComponent (K.subgroupOf (Subgroup.centralizer ({x} : Set G))))\n      (_ : IsComponent (J.subgroupOf (Subgroup.centralizer ({y} : Set G))))\n      (_ : Nonempty (K ≃* Matrix.SpecialLinearGroup (Fin (n - 1)) F))\n      (_ : Nonempty (J ≃* Matrix.SpecialLinearGroup (Fin (n - 1)) F))\n      (_ : Nonempty (↥(layer ↥(K ⊓ J)) ≃* Matrix.SpecialLinearGroup (Fin (n - 2)) F))\n      (_ : ∀ P : Sylow p ↥(Subgroup.centralizer (K : Set G)), IsCyclic P)\n      (_ : ∀ P : Sylow p ↥(Subgroup.centralizer (J : Set G)), IsCyclic P)\n      (_ : ∀ u ∈ Subgroup.closure ({x, y} : Set G),\n        ∃ L : Subgroup ↥(Subgroup.centralizer ({u} : Set G)),\n          IsComponent L ∧\n          (layer ↥(K ⊓ J)).map (K ⊓ J).subtype ≤\n            L.map (Subgroup.centralizer ({u} : Set G)).subtype),\n      Nonempty (G ≃* Matrix.SpecialLinearGroup (Fin n) F)",
+  "solution": {
+    "problem_id": "mo-219010",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180731#proofs/mo-219010.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:07:36.845036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:13Z"
+}

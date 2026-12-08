@@ -1,0 +1,37 @@
+{
+  "id": "mo-243176",
+  "title": "Homology of inverse limits over inverse systems more complicated than towers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/243176",
+  "module": "OMAStatements.S_mo_243176",
+  "file": "statements/mo-243176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Most textbooks discussions of homology of inverse limits of chain complexes consider only “towers,” i.e. inverse systems indexed by the natural numbers. I’d like to find a reference that explains what happens more generally, for example for more arbitrary inverse systems. \n\nIn the particular application I have in mind, the inverse system is indexed by all triangulations of a PL space that are compatible with the PL structure, and the maps of the inverse systems are essentially the Hom duals of the chain maps induced by subdivisions of the triangulations. Further, there are some other nice things in my setting: all of the chain complexes are bounded-below (with cohomological indexing) chain complexes of projective modules over a Dedekind domain, and each map in the inverse system is a surjective chain homotopy equivalence. So it seems somewhat reasonable to me that if the chain complexes are labeled $C_\\alpha$ then the maps $H^*(\\varprojlim C_\\alpha)\\to H^*(C_\\alpha)$ is an isomorphism for any $\\alpha$, but I haven’t been able to find anything in the literature to support this. \n\nThanks!",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsDedekindDomain R]\n      (I : Type) [PartialOrder I] [Nonempty I] [IsDirected I (· ≤ ·)]\n      (S : InverseSystem R I),\n      (∀ α n, Module.Projective R ((S.obj α).obj n)) →\n      (∀ {α β : I} (h : α ≤ β) (n : ℕ), Function.Surjective ((S.map h).f n)) →\n      (∀ {α β : I} (h : α ≤ β), IsChainHomotopyEquiv (S.map h)) →\n      ∀ (α : I) (n : ℕ), Function.Bijective (inducedCohomology (limProj S α) n)",
+  "solution": {
+    "problem_id": "mo-243176",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180731#proofs/mo-243176.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:07:48.532899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:36Z"
+}

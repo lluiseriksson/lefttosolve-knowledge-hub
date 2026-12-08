@@ -1,0 +1,37 @@
+{
+  "id": "mo-379467",
+  "title": "Weaker version of the Borel lemma for vector-valued functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379467",
+  "module": "OMAStatements.S_mo_379467",
+  "file": "statements/mo-379467.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Borel's lemma for Frechét-spaces $V$ says:\n\n(i) For every $(v_j)_{j \\in \\mathbb{N}} \\in V^\\mathbb{N}$ there exists a smooth $f: \\mathbb{R} \\to V$ such that\n$$f^{(j)}(0) = v_j.$$\n\nFor general locally convex spaces this theorem is false, see e.g. Borel Lemma for vector-valued functions.\nOne then could try to restate the \"lemma\" in the following weaker way:\n\n(ii) For every $(v_j)_{j \\in \\mathbb{N}} \\in V^\\mathbb{N}$ there exists an $f: \\mathbb{R} \\to V$ such that for every $N \\in \\mathbb{N}$\n$$f(t) = \\sum_{j=0}^N \\frac{t^j}{j!} v_j + o(|t^N|).$$\n\nThis weaker notion of the derivative is called the Peano derivative here: Taylor $k$-differentiability of a real function at a point. I couldn't find anything regarding spaces having property (ii) in the literature.\n\nSo my question: Is there a space $V$ such that (ii) holds but (i) doesn't?",
+  "lean": "theorem main :\n    ∀ (V : Type u) [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]\n      [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [LocallyConvexSpace ℝ V],\n      PeanoBorel V → SmoothBorel V",
+  "solution": {
+    "problem_id": "mo-379467",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180731#proofs/mo-379467.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:07:53.918056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:34Z"
+}

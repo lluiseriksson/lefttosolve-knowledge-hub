@@ -1,0 +1,37 @@
+{
+  "id": "mo-467112",
+  "title": "Under what conditions principal directions define an integrable distribution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467112",
+  "module": "OMAStatements.S_mo_467112",
+  "file": "statements/mo-467112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a hypersurface $M^n \\subset \\mathbb{R}^{n+1}$ which is compact without boundary. Assume that its second fundamental form $A$ has distinct eigenvalues $\\lambda_1<\\ldots<\\lambda_k$ (with $k$ constant on $M$), and that the eigenspace $E_i$ associated to each $\\lambda_i$ has constant dimension $\\dim(E_i) = m_i$ on $M$.\n\nIs it true that each $E_i$ defines an involutive distribution on $M$ ? Involutive in the sense that for any vector field $x,y\\in E_i$, it holds $[x,y]\\in E_i$ ?\n\nIf it is not true, is there some assumption to guarantee this ? If it is true, then we should be able to decompose $M$ as a product of $k$ manifolds, each of them having dimension $m_i$, no ?",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n →\n    ∀ (U : Set (EuclideanSpace ℝ (Fin (n + 1)))), IsOpen U →\n    ∀ (φ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ), ContDiffOn ℝ ∞ φ U →\n    let M : Set (EuclideanSpace ℝ (Fin (n + 1))) := {x ∈ U | φ x = 0}\n    M.Nonempty → IsCompact M →\n    (∀ x ∈ M, fderiv ℝ φ x ≠ 0) →\n    ∀ (k : ℕ) (lam : Fin k → EuclideanSpace ℝ (Fin (n + 1)) → ℝ) (m : Fin k → ℕ),\n      (∀ x ∈ M, StrictMono (fun i => lam i x)) →\n      (∀ i, 0 < m i) →\n      (∀ i, ∀ x ∈ M, Module.finrank ℝ (eigenspace φ (lam i x) x) = m i) →\n      (∑ i, m i = n) →\n      ∀ (i : Fin k)\n        (X Y : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))),\n        ContDiffOn ℝ ∞ X U → ContDiffOn ℝ ∞ Y U →\n        (∀ x ∈ M, X x ∈ eigenspace φ (lam i x) x) →\n        (∀ x ∈ M, Y x ∈ eigenspace φ (lam i x) x) →\n        ∀ x ∈ M, lieBracket X Y x ∈ eigenspace φ (lam i x) x",
+  "solution": {
+    "problem_id": "mo-467112",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180731#proofs/mo-467112.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:08:10.897458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:32Z"
+}

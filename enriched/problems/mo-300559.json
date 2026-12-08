@@ -1,0 +1,37 @@
+{
+  "id": "mo-300559",
+  "title": "Is this \"stretched eigenvector\" studied? (If so, what are its properties?)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300559",
+  "module": "OMAStatements.S_mo_300559",
+  "file": "statements/mo-300559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An eigenvector is defined by\n$$\n\\lambda \\mathbf{v} = A\\mathbf{v}.\\tag{1}\n$$\nBut suppose I change this to\n$$\n\\lambda \\mathbf{v} = A\\mathbf{v}^\\alpha,\\tag{2}\n$$\nfor real $\\alpha\\ne 1$, where $\\mathbf{v}^\\alpha$ means a vector with elements $v_i^\\alpha$, along with the normalisation condition\n$$\n\\sum_i v_i = 1.\\tag{3}\n$$\n(Specifying the normalisation condition is necessary, because equation 2 is nonlinear.)\n\nLet us call vectors that satisfy equations 2 and 3 \"stretched eigenvectors\", unless they have another name. I am wondering if they are studied, and if so, what their properties are. They seem somehow related to the q-exponential and q-logarithm in Tsallis statistics (with $q=\\alpha$), and if that's the case it would be particularly nice to know if that connection has been worked out.\n\nI am mostly interested in the Perron-Frobenius case, where $A$ has real, non-negative entries. Then when $\\alpha=1$ there exists an eigenvector $\\mathbf{v}$ with non-negative entries and the corresponding eigenvalue $\\lambda$ is also real and non-negative. If the entries of $A$ are positive then this is unique.\n\nI am interested in whether any aspects of Perron-Frobenius and its related theorems can …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (A : Matrix (Fin n) (Fin n) ℝ), (∀ i j, 0 < A i j) →\n    ∀ α : ℝ, 0 < α → α < 1 →\n    ∃! p : ℝ × (Fin n → ℝ), (∀ i, 0 ≤ p.2 i) ∧ ∑ i, p.2 i = 1 ∧\n      ∀ i, p.1 * p.2 i = ∑ j, A i j * (p.2 j) ^ α",
+  "solution": {
+    "problem_id": "mo-300559",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228679",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:19:35.470694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:22Z"
+}

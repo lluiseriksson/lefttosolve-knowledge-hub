@@ -1,0 +1,37 @@
+{
+  "id": "mo-334791",
+  "title": "Norms of the Dirichlet kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334791",
+  "module": "OMAStatements.S_mo_334791",
+  "file": "statements/mo-334791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I guess that the following estimates are classical. Let $D_N$ be the $1D$ Dirichlet kernel,\n$$\nD_N(t)=\\frac{\\sin((N+\\frac12)t)}{\\sin (t/2)}.\n$$\nWe have for $1<p<\\infty$,\n\\begin{align}\n\\Vert D_N\\Vert_{L^p(0,2π)}&\\sim_{N\\rightarrow +\\infty} N^{1-\\frac 1p} \\frac{2}{π^{1/p}}\n\\left( \\int_{0}^{+\\infty} {\\frac{\\vert\\sin t\\vert^p}{t^p} }dt\\right)^{1/p},\n\\end{align}\nand\n$\n\\Vert D_N\\Vert_{L^1(0,2π)}\\sim_{N\\rightarrow +\\infty}\\frac{4\n}{π^2}\\ln N.\n$\nOf course, here $a_N\\sim b_N$ means $$\na_N=b_N(1+\\epsilon _N), \\quad \\lim \\epsilon_N=0.\n$$\nAlthough I found in the literature some sort of equivalence, say the $L^1$ norm is between $c_1\\ln N$ and $c_2\\ln N$, the above form is not so easy to locate. \n\nMy question: I would be interested in a full expansion, using some type of Euler-Maclaurin formula, say for the $L^p$ norm of the Dirichlet kernel, with $$\n\\Vert D_N\\Vert_{L^p(0,2π)}= c_0 N^{1-\\frac1p}+c_1 N^{-\\frac1p}+O(N^{-1-\\frac1p}).\n$$\nIs it written anywhere?",
+  "lean": "theorem main :\n    ∀ p : ℝ, 1 < p →\n      ∃ (c0 c1 C : ℝ), ∀ᶠ N : ℕ in Filter.atTop,\n        |dirichletLpNorm p N - (c0 * (N : ℝ) ^ (1 - 1 / p) + c1 * (N : ℝ) ^ (-1 / p))| ≤\n          C * (N : ℝ) ^ (-1 - 1 / p)",
+  "solution": {
+    "problem_id": "mo-334791",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180731#proofs/mo-334791.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:07:51.109058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:16Z"
+}

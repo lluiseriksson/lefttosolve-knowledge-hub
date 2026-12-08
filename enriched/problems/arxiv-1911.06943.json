@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1911.06943",
+  "title": "The Overlap Gap Property and Approximate Message Passing Algorithms for $p$-spin models",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1911.06943",
+  "module": "OMAStatements.S_arxiv_1911_06943",
+  "file": "statements/arxiv-1911.06943.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1911.06943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that when $p\\ge 4$ the model does indeed exhibits OGP (and prove it for the space of binary solutions). We show that such iterations fail to find pure states approximately, subject to the conjecture that the space of pure states exhibits the OGP, appropriately stated, when $p\\ge 4$.\n\nWe consider the algorithmic problem of finding a near ground state (near optimal solution) of a $p$-spin model. We show that for a class of algorithms broadly defined as Approximate Message Passing (AMP), the presence of the Overlap Gap Property (OGP), appropriately defined, is a barrier. We conjecture that when $p\\ge 4$ the model does indeed exhibits OGP (and prove it for the space of binary solutions). Assuming the validity of this conjecture, as an implication, the AMP fails to find near ground states in these models, per our result. We extend our result to the problem of finding pure states by means of Thouless, Anderson and Palmer (TAP) based iterations, which is yet another example of AMP type algorithms. We show that such iterations fail to find pure states approximately, subject to the conjecture that the space of pure states exhibits the OGP, appropriately stated, when $p\\ge 4$.",
+  "lean": "theorem main : ∀ p : ℕ, Even p → 4 ≤ p →\n    (∃ μ ν₁ ν₂ : ℝ, 0 < μ ∧ 0 < ν₁ ∧ ν₁ < ν₂ ∧ ν₂ < 1 ∧\n      exponentiallyLikely p (fun N => gapEvent N p μ ν₁ ν₂)) ∧\n    (∀ δ : ℝ, 0 < δ → exponentiallyLikely p (fun N => decorrelationEvent N p δ))",
+  "solution": {
+    "problem_id": "arxiv-1911.06943",
+    "handle": "remuonageru",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181385#proofs/arxiv-1911.06943.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-08T21:14:04.694818+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:26:18Z"
+}
