@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.09917",
+  "title": "Unramified Motivic Alternating Multiple Mixed Values",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.09917",
+  "module": "OMAStatements.S_arxiv_2609_09917",
+  "file": "statements/arxiv-2609.09917.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.09917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that all unramified truly alternating multiple mixed values are given in this paper.\n\nMany variants of the multiple zeta values have been studied in recent years. There are a few among them that remain to be real numbers, such as the multiple mixed values defined by the authors as level-two generalizations, which include both Hoffman's multiple $t$-values and Kaneko--Tsumura's multiple $T$-values. A central question is when such a value descends to level one, that is, when it can be expressed as a $\\Q$-linear combination of multiple zeta values. We call these values unramified. In this paper, we further consider the alternating version of the above variants and identify five families of unramified alternating multiple mixed values using the descent theory of Brown and Glanois. We conjecture that all unramified truly alternating multiple mixed values are given in this paper.",
+  "lean": "theorem main : ∀ (a b : ℕ), 0 < a → 0 < b →\n    (∑ k ∈ range 3,\n      ((2 * b + k - 1).choose k : ℤ) * ((2 * a + (2 - k)).choose (2 - k) : ℤ) *\n        (-1) ^ k * ((2 * a + 2 * b + 2).choose (2 * b + k - 1) : ℤ)) =\n    (∑ k ∈ range (2 * a + 1),\n      ((2 * b + k - 1).choose k : ℤ) * ((2 + (2 * a - k)).choose (2 * a - k) : ℤ) *\n        (-1) ^ k * ((2 * a + 2 * b + 2).choose (2 * b + k - 1) : ℤ))",
+  "solution": {
+    "problem_id": "arxiv-2609.09917",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19054#proofs/arxiv-2609.09917.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:26:35.568408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:35:13Z"
+}

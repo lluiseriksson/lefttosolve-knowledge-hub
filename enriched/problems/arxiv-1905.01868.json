@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.01868",
+  "title": "Topological manifold bundles and the $A$-theory assembly map",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.01868",
+  "module": "OMAStatements.S_arxiv_1905_01868",
+  "file": "statements/arxiv-1905.01868.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.01868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this lift of the extended $A$-theory characteristic becomes highly connected as the manifold dimension increases.\n\nWe give a new proof of an index theorem for fiber bundles of compact topological manifolds due to Dwyer, Weiss, and Williams, which asserts that the parametrized $A$-theory characteristic of such a fiber bundle factors canonically through the assembly map of $A$-theory. Furthermore our main result shows a refinement of this statement by providing such a factorization for an extended $A$-theory characteristic, defined on the parametrized topological cobordism category. The proof uses a convenient framework for bivariant theories and recent results of Gomez-Lopez and Kupers on the homotopy type of the topological cobordism category. We conjecture that this lift of the extended $A$-theory characteristic becomes highly connected as the manifold dimension increases.",
+  "lean": "theorem main :\n    ∀ {B : Type u₁} {C : Type u₂} {E : Type u₃}\n      [Category.{v₁} B] [Category.{v₂} C] [Category.{v₃} E]\n      {rest : B ⥤ C} {extend : C ⥤ B} {incl : E ⥤ C} {approx : C ⥤ E}\n      (coassembly : rest ⊣ extend) (assembly : incl ⊣ approx),\n    IsIso coassembly.counit → IsIso assembly.unit →\n    ∀ {X Y : B} {W : E}, (incl.obj W ≅ rest.obj X) →\n    ∀ τ : X ⟶ Y,\n      ∃! lift : extend.obj (rest.obj X) ⟶ extend.obj (incl.obj (approx.obj (rest.obj Y))),\n        coassembly.unit.app X ≫ lift ≫ extend.map (assembly.counit.app (rest.obj Y)) =\n          τ ≫ coassembly.unit.app Y",
+  "solution": {
+    "problem_id": "arxiv-1905.01868",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19643#proofs/arxiv-1905.01868.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:53.536779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:34:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-417081",
+  "title": "What is the analogue of the Jacobi theta function in the Weyl representation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/417081",
+  "module": "OMAStatements.S_mo_417081",
+  "file": "statements/mo-417081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known (see for example the associated Wikipedia entry) that the Jacobi theta function\n$$\\vartheta(z; \\tau) = \\sum_{n\\in\\mathbb{Z}} \\exp(\\pi in^2\\tau + 2\\pi inz)$$\narises from a certain representation of the Heisenberg group $H_3(\\mathbb{R})$. Namely, we take the theta representation of $H_3(\\mathbb{R})$, and look at the action of the discrete subgroup $H_3(\\mathbb{Z})$. Then $\\vartheta$ is invariant under this action.\n\nBy Stone–von Neumann, the theta representation is isomorphic to the Weyl representation of the Heisenberg group on $L^2(\\mathbb{R})$. This seems to imply that there should be a function in $L^2(\\mathbb{R})$ analogous to the Jacobi theta function. Using the Segal–Bargmann transform, one can try calculating the corresponding function explicitly, but the integrals involved seem to get very messy.\n\nQuestion. Is there any short, explicit description of the function $f\\in L^2(\\mathbb{R})$ corresponding to $z\\mapsto \\vartheta(z;\\tau)$?",
+  "lean": "theorem main : ∀ τ : ℂ, 0 < τ.im →\n    (∀ z : ℂ, HasSum (fun n : ℤ => kernel τ z n) (jacobiTheta₂ z τ)) ∧\n    ¬ ∃ f : ℝ → ℂ, MemLp f 2 volume ∧\n      ∀ z : ℂ, (∫ t : ℝ, kernel τ z t * f t) = jacobiTheta₂ z τ",
+  "solution": {
+    "problem_id": "mo-417081",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91610",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T14:10:07.872797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:35:16Z"
+}

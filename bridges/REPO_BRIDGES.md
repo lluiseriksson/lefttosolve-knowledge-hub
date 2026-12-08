@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T10:23:39Z` (Cycle #469). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T10:38:09Z` (Cycle #470). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6198 enriched items)
+## Domain: `algebra_complexity_coding_info` (6206 enriched items)
 
 - **`opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of PTAS for feedback arc set in tournaments
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2.json`
@@ -59,8 +59,10 @@ Updated `2026-12-08T10:23:39Z` (Cycle #469). Each entry includes the Lean 4 theo
   - Repos: `affine-subspace-even-quadratic`, `dynamical-contraction-symplectic-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `affine-subspace-f4-spectral-c54` | Detail: `enriched/problems/mo-260494.json`
   - Lean: `theorem main : ∀ (n m : ℕ) (G : Subgroup (GLn n ℂ)),     DefinedOverQ G → Semisimple G → ∀ ρ : G →* GLn m ℂ,     RationalRepresentation ρ → IrreducibleRepresentation ρ →     ∀ J : `
 
-## Domain: `analytic_number_theory_arithmetic` (3538 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3542 enriched items)
 
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3.json`
 - **`SymbolLengthMilnorKTheory.symbol_length_problem.variants.bounded.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of SymbolLengthMilnorKTheory.symbol_length_problem.variants.bounded.R1.H1
   - Repos: `respaldo-riemann-prime-resolvent`, `legendre-symbol-determinants-certificates` | Detail: `enriched/problems/SymbolLengthMilnorKTheory.symbol_length_problem.variants.bounded.R1.H1.R1.H1.json`
 - **`oeis-a261306.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of A261306: a(n+1) = abs((n) - gcd(a(n), 6*n+5)), a(1) = 1.
@@ -104,15 +106,23 @@ Updated `2026-12-08T10:23:39Z` (Cycle #469). Each entry includes the Lean 4 theo
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Grimm.grimm_conjecture.R1.H2.R1.H2.R2.H1.json`
 - **`mo-115253.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Which integer polynomials represent fewer primes, in terms of order of magnitude, when shifted by a constant integer?
   - Repos: `quantum-k-sudakov-fernique-exact-constant`, `respaldo-riemann-prime-resolvent`, `sharp-costs-semigroups-forgotten-order-v2`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-115253.R1.H1.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.json`
 
 ## Domain: `erdos_combinatorics_graphs` (2336 enriched items)
 
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4.R3.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4.R3.H3.json`
+- **`Erdos396.erdos_396.R2.H2.R1.H2.R2.H3.R3.H3.R3.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos396.erdos_396.R2.H2.R1.H2.R2.H3.R3.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos396.erdos_396.R2.H2.R1.H2.R2.H3.R3.H3.R3.H1.json`
 - **`Erdos114.erdos_114.R1.H2.R1.H3.R1.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of Erdos114.erdos_114.R1.H2.R1.H3
   - Repos: `erdos-1056-factorial-congruences`, `erdos-1056-factorial-block-products`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers` | Detail: `enriched/problems/Erdos114.erdos_114.R1.H2.R1.H3.R1.H4.json`
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4.R3.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4.R3.H1.json`
+- **`Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H2.R2.H1.R3.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H2.R2.H1
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H2.R2.H1.R3.H2.json`
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.json`
 - **`Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4
@@ -140,23 +150,13 @@ Updated `2026-12-08T10:23:39Z` (Cycle #469). Each entry includes the Lean 4 theo
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2.R1.H2.json`
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.json`
-- **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.json`
-- **`erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.R1.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of erdos-132.R1.H1.R2.H3.R1.H1.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.R1.H4.json`
-- **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H1.json`
-- **`Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Arxiv.2606.03696.bondy_conjecture.R1.H1
-  - Repos: `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.json`
-- **`Erdos935.erdos_935.parts.i.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos935.erdos_935.parts.i.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos935.erdos_935.parts.i.R1.H2.R1.H1.json`
 
-## Domain: `general` (2124 enriched items)
+## Domain: `general` (2126 enriched items)
 
-- **`Green93.green_93.variants.bskk_small.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Green93.green_93.variants.bskk_small.R1.H2
-  - Repos: `green-problem-37-certified-v2`, `green-problem-22-certified-ramsey-v2` | Detail: `enriched/problems/Green93.green_93.variants.bskk_small.R1.H2.R1.H1.json`
 - **`oeis-a073117.R2.H2.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of oeis-a073117.R2.H2
   - Repos: none | Detail: `enriched/problems/oeis-a073117.R2.H2.R1.H2.json`
+- **`Green93.green_93.variants.bskk_small.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Green93.green_93.variants.bskk_small.R1.H2
+  - Repos: `green-problem-37-certified-v2`, `green-problem-22-certified-ramsey-v2` | Detail: `enriched/problems/Green93.green_93.variants.bskk_small.R1.H2.R1.H1.json`
 - **`Green66.green_66.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Green66.green_66.R1.H2
   - Repos: `green-problem-22-certified-ramsey-v2`, `green-problem-37-certified-v2`, `jsp-000853-set-mappings` | Detail: `enriched/problems/Green66.green_66.R1.H2.R1.H1.json`
 - **`oeis-a243977.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of A243977: a(n) is the largest run of identical digits that n^k can end with for some k, or 0 if there is no limit to such runs.
@@ -199,7 +199,7 @@ Updated `2026-12-08T10:23:39Z` (Cycle #469). Each entry includes the Lean 4 theo
 - **`wpc-illumination-conjecture.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wpc-illumination-conjecture.R1.H2
   - Repos: `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `jsp-000853-set-mappings`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/wpc-illumination-conjecture.R1.H2.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3705 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3711 enriched items)
 
 - **`mo-248017`** (`pending` / `proof`, 2026-12-08) — Degree of the discriminant curve of conic bundle associated to a cubic threefold
   - Repos: `curve-isoperimetric-csf-geometry`, `det-matrix-product-verification-certificates`, `exact-projective-incidence-triangle-centers-conic-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-248017.json`

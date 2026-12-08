@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2511.16208",
+  "title": "Existence and uniqueness of the conformally covariant geodesic metric on simple conformal loop ensemble carpets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.16208",
+  "module": "OMAStatements.S_arxiv_2511_16208",
+  "file": "statements/arxiv-2511.16208.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2511.16208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our metric describes the scaling limit of the chemical distance metric for discrete loop models that converge to CLE$_κ$ for $κ\\in (8/3, 4)$ in the scaling limit, e.g., the critical Ising model for $κ=3$.\n\nWe prove that for each $κ\\in (8/3, 4)$ there exists a geodesic metric on the carpet of a CLE$_κ$ which is canonical in the sense that it is characterized by a certain list of axioms. Our metric can be constructed explicitly as the scaling limit of Minkowski first passage percolation (MFPP), i.e., the metric obtained by taking the infimum of the Lebesgue measure of the $\\varepsilon$-neighborhood of all paths connecting each pair of points. Earlier work by the first co-author showed that MFPP admits nontrivial subsequential limits. The present paper shows that this subsequential limit is unique and is characterized by our list of axioms. We conjecture that our metric describes the scaling limit of the chemical distance metric for discrete loop models that converge to CLE$_κ$ for $κ\\in (8/3, 4)$ in the scaling limit, e.g., the critical Ising model for $κ=3$. Our argument is inspired by recent works of Gwynne and Miller and Ding and Gwynne on the uniqueness of Liouville quantum gravity metrics.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (Y : Ω → ℝ≥0∞) (hY : Measurable Y) (a : ℝ≥0∞)\n    (ha : 0 < a) (haFinite : a ≠ ⊤) (p : ℝ) (hp : 1 ≤ p),\n    (∫⁻ ω, Set.indicator {ω | a ≤ Y ω} Y ω ∂μ) ≤\n      a ^ (1 - p) * ∫⁻ ω, Y ω ^ p ∂μ",
+  "solution": {
+    "problem_id": "arxiv-2511.16208",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19143#proofs/arxiv-2511.16208.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:17.356411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:35:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-512028",
+  "title": "Describing the weighted projective space $\\mathbb{P_k}(1,2,3)$ in characteristic 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512028",
+  "module": "OMAStatements.S_mo_512028",
+  "file": "statements/mo-512028.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512028.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This came up while trying to calculate the variety associated with a certain cohomology ring.\n\nLet $k$ be an algebraically closed field of characteristic 2. Consider the following ring which we endow with a non-standard grading. $$R = \\frac{k[x,y,z]}{(y^2+xz)} \\qquad\\text{where} \\qquad |x| = 1,\\; |y| = 2,\\; |z| = 3$$\nSet $X = \\operatorname{Proj}(R)$, so $X$ corresponds to a subvariety of the weighted projective space $\\mathbb{P}_k(1,2,3)$.\n\nHere are my questions:\n\n• Is there a good way to see if $X$ is non-singular?\n\n• Is $X$ homeomorphic to $\\mathbb{P}_k^1$?\n\nMy work so far:\n\nI first tried to straighten out $\\mathbb{P}_k(1,2,3)$ by looking at the degree 6 subring: $$R^{(6)} = \\frac{k[x^6,x^4y, x^2 y^2,y^3,z^2,x^3z,xyz]}{(y^2+xz)},$$which we can write as\n$$\\frac{k[x^6,x^4y,x^2y^2,y^3,z^2]}{(y^2+xy)}.$$\nWe can then pass the the following graded ring\n$$\\frac{k[a,b,c,d,e]}{(d^2+ce,cd+be,bd+ae,c^2+ae,bc+ad,b^2+ac)},$$\nwhere $|a|=|b|=|c|=|d|=|e|=1$.\n\nI don't really know where to go from here. I'm a novice when it comes to AG, and I cannot think of a slick way to show that $X$ is non-singular. I've been told that $X$ should probably be homeomorphic to $\\mathbb{P}^1_k$, but I cannot see …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [IsAlgClosed k] [CharP k 2],\n    (∀ p : curve k, IsRegularLocalRing ((curve k).presheaf.stalk p)) ∧\n    Nonempty (curve k ≃ₜ line k)",
+  "solution": {
+    "problem_id": "mo-512028",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11948#proofs/mo-512028.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:27:01.667154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:35:10Z"
+}
