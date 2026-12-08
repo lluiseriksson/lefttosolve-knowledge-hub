@@ -1,0 +1,36 @@
+{
+  "id": "mo-336752",
+  "title": "Linearity of a 1-relator group obtained by adjunction of a square root to an element in a free group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/336752",
+  "module": "OMAStatements.S_mo_336752",
+  "file": "statements/mo-336752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F=\\langle x_1,\\ldots,x_d\\rangle$ be a free group on $d$ variables. Let $w\\in F$ be a word which is not a proper power in $F$. \n\n Is it known that the group $\\langle x_1,\\ldots,x_d,z| w=z^2\\rangle$ is linear over a field?",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (w : FreeGroup (Fin d)), ¬ IsProperPower w → IsLinear (G w)",
+  "solution": {
+    "problem_id": "mo-336752",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229159",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T20:25:16.545696+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:35:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-247840",
+  "title": "Difficult integral - speed up numerical integration using a trick?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247840",
+  "module": "OMAStatements.S_mo_247840",
+  "file": "statements/mo-247840.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247840.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following integral that I need to solve (with high precision) millions of times in my simulations. This is time consuming and is prohibiting me from proceeding from proceeding forward.\n\nI see little possibility to solve it in closed form, but I mostly wonder if it is possible to manipulate it so that I can numerically integrate it quicker.\nPerhaps a confusing question, but simply put: How should this be evaluated quickly?\n\n$$\\int_{-B}^B\\int_{-\\infty}^{\\infty} \\frac{1}{(d_1+x^2+y^2)^{3/4}}\\frac{1}{(d_2+(x-x_0)^2+(y-y_0)^2)^{3/4}}\\quad \\times\\exp\\left(2\\pi i\\left(\\sqrt{d_1+x^2+y^2}-\\sqrt{d_2+(x-x_0)^2+(y-y_0)^2}\\right)/\\lambda\\right)\\mathrm{d}x\\mathrm{d}y.$$\n\nwhere $d_1$, $d_2$, $x_0$, $y_0$, and $\\lambda$ are positive constants.\nI noted one thing that may be of some help:\n$$\\int_{-\\infty}^{\\infty} \\frac{1}{(d+x^2)^{3/4}}\\frac{1}{(d+(x-x_0)^2)^{3/4}}\\quad \\times\\exp\\left(2\\pi i\\left(\\sqrt{d+x^2}-\\sqrt{d+(x-x_0)^2}\\right)/\\lambda\\right)\\mathrm{d}x = K\\mathrm{sinc}(2x_0/\\lambda),$$\nwhere $K$ is a constant that depends on $d$ (forgot exactly what it was)...",
+  "lean": "theorem main : ∀ d e p q l B : ℝ, 0 < d → 0 < e → 0 < p → 0 < q → 0 < l → 0 < B →\n  (∫ y in -B..B, ∫ x, kernel d e p q l x y) = ∫ y in -B..B, ∫ t in -(Real.pi/2)..Real.pi/2, compactKernel d e p q l t y",
+  "solution": {
+    "problem_id": "mo-247840",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-247840.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:02.426957+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:35:06Z"
+}

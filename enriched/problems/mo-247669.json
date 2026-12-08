@@ -1,0 +1,37 @@
+{
+  "id": "mo-247669",
+  "title": "Harish-Chandra's submersive principle on closed subsets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247669",
+  "module": "OMAStatements.S_mo_247669",
+  "file": "statements/mo-247669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Harish-Chandra's submersion principle says the following. Let $X,Y$ be two manifolds of dimensions $m$ and $n$ respectively. Let $\\pi: X\\rightarrow Y$ be a surjective smooth map which is submersive everywhere. Let $\\omega_X,\\omega_Y$ be two differential forms on $X$ and $Y$ respectively of degree $m$ and $n$. Then for every $\\alpha\\in C_c^\\infty(X)$, there exists a unique function $F_\\alpha\\in C_c^\\infty(Y)$ such that \n$$\\int_X \\alpha(x) \\phi(\\pi(x))d\\omega_X =\\int_Y F_\\alpha(y)\\phi(y)d\\omega_Y$$\nfor all $\\phi\\in C_c^\\infty(Y)$.\n\n[Reference: Harish-Chandra, $\\textit{Invariant distributions on Lie Algebras}$, American Journal of Math, $\\textbf{86}$(1964),271-309,\n\nThe p-adic version can be found in\n\nHarish-Chandra, Notes by G.van Dijk, $\\textit{Harmonic Analysis on reductive p-adic groups}$, Lecture Notes in Math, $\\textbf{162}$, p.48-49.]\n\nSince the defining property of $F_\\alpha$ is given by an integral, it seems very hard to detect values of $F_\\alpha$ on closed subsets of $Y$. For example, we consider the following situation. Suppose that $X=X_1\\times X_2$, and we identify $X_1$ with $X_1\\times 0$, where $0\\in X_2$ is a fixed point. Let $\\pi, Y$ be as in the first paragraph. If …",
+  "lean": "theorem main : ∀ (a : (ℝ × ℝ) × ℝ → ℝ) (F : ℝ × ℝ → ℝ), Test a → Test F →\n    (∀ p : ℝ × ℝ → ℝ, Test p →\n      (∫ z, a z * p z.1) = ∫ y, F y * p y) →\n    (∀ q : ℝ → ℝ, Test q → (∫ x, a ((x,0),0) * q x) = 0) →\n    ∀ x : ℝ, F (x,0) = 0",
+  "solution": {
+    "problem_id": "mo-247669",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-247669.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:00.934387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:35:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-383125",
+  "title": "Probability measure on $\\mathbb{R}^n$ with given marginals and given correlation matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383125",
+  "module": "OMAStatements.S_mo_383125",
+  "file": "statements/mo-383125.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383125.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In all what follows, let $\\mathcal{P}(\\mathbb{R}^n)$ denote the set of probability measures on $(\\mathbb{R}^n, \\mathcal{B}(\\mathbb{R}^n))$ and $\\mathcal{C}_n$ the set of $n \\times n$ correlation matrices.\n\nFirst Question\n\nFor $n$ a positive integer and $\\lambda \\in \\mathcal{P}(\\mathbb{R}^1)$, consider the set\n$$\n\\mathcal{P}_{n, \\lambda} := \\{\\mu \\in \\mathcal{P}(\\mathbb{R}^n): \\mu \\circ \\pi_i^{-1} = \\lambda, \\forall i\\}\n$$\nwhere $\\pi_i : \\mathbb{R}^n \\rightarrow \\mathbb{R}$ is the canonical projection,\ni.e. $\\pi_i(x_1, \\dots, x_n) = x_i$.\n\nNow, for $\\lambda$ such that $\\int_{\\mathbb{R}}\\lambda(dx)|x|^2 < \\infty$, consider the map\n$c_n: \\mathcal{P}_{n, \\lambda} \\rightarrow \\mathcal{C}_n $ that assigns to each probability measure in $\\mathcal{P}_{n, \\lambda}$ its correlation matrix.\n\nI would be interested in knowing when $c$ is surjective, i.e.\n\n• For a given $n$, what are the probability measures $\\lambda$ such that $c_n$ is surjective?\n\n• For a given $\\lambda$, what are the integers $n$ such that $c_n$ is surjective?\n\n• (Most importanlty), what are the probability measures $\\lambda$ such that $c_n$ is surjective for all $n$'s?\n\nSecond Question\n\nNow let's assume that there is a …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    ((∀ R : Matrix (Fin n) (Fin n) ℝ, IsCorrMatrix R → ∃ μ ∈ Pn n rad, corr μ = R) ↔ n ≤ 2)",
+  "solution": {
+    "problem_id": "mo-383125",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229154",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:25:21.482307+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:35:00Z"
+}
