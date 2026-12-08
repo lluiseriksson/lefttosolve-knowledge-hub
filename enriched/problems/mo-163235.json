@@ -1,0 +1,36 @@
+{
+  "id": "mo-163235",
+  "title": "Conjecture relating differential equation and sum of a function over partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/163235",
+  "module": "OMAStatements.S_mo_163235",
+  "file": "statements/mo-163235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is an addition to A function from partitions to natural numbers - is it familiar?; the function $f(\\lambda)$ as defined there, when summed over all partitions of n, gives an unexpected hit in http://oeis.org/A232434. Checked up to n=36. \n\nIn short:\n\nDefine $g(x, q)$ by $$\\frac{\\partial g(x,q)}{\\partial x}=g(x,q)^2 * g(q x,q),$$ \nwith series $$g(x,q)=\\sum _{k=0}^{\\infty } \\frac{ c_k(q) x^k}{k!},$$ \ndefine $t_{n}=n(n+1)/2$; then the coefficient of $q^{t_{n-1}}$ in $c_{n+1}(q)$ is \n $\\sum{_{\\lambda \\in n}}{f(\\lambda)}.$ \n\nexamples:\n\nf(n=2)=6 and $c_{3}(q) =q^3+2 q^2+6 q+6$ ; $q^{t_{1}} = q^1$ with coeff. =6.\n\nLikewise f(n=3)=14 and $c_{4}(q) =q^6+2 q^5+6 q^4+14 q^3+22 q^2+36 q+24$ ;\n\n$q^{t_{2}} = q^3$ with coeff. =14; \n\nRemark that the differential equation has no closed form solution, but its series can be generated upto $x^n$ for any given n. \n\nQuestion: are there any arguments to trust\\distrust this conjecture? Can it be proved ?\n\ncorrection 28/05/2014 22:02 CET: the differntial equation has a product in the RHS, not a sum. Thanks to Pietro for spotting it.",
+  "lean": "theorem main : ∀ g : PowerSeries (Polynomial ℚ),\n    PowerSeries.constantCoeff g = 1 →\n    PowerSeries.derivative (Polynomial ℚ) g = g ^ 2 * PowerSeries.rescale Polynomial.X g →\n    ∀ n : ℕ, 0 < n →\n    (PowerSeries.coeff (n + 1) g).coeff ((n - 1) * n / 2) * (Nat.factorial (n + 1) : ℚ) =\n      ∑ p : Nat.Partition n, (partitionStatistic n (p.parts.sort (· ≥ ·)) : ℚ)",
+  "solution": {
+    "problem_id": "mo-163235",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224265",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:13:22.93878+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:56Z"
+}

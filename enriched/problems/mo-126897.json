@@ -1,0 +1,36 @@
+{
+  "id": "mo-126897",
+  "title": "A question about connected subsets of metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/126897",
+  "module": "OMAStatements.S_mo_126897",
+  "file": "statements/mo-126897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let M be a metric space. Let T(M) be the topology of M (i.e. the collection of all open subsets of M)\nand let C(M) be the collection of all connected subsets of M. In my opinion one often has a much\nclearer intuitive picture of the topology of a metric space M if one knows C(M), than if one knows T(M).\nI would be interested in characterizing the largest collection S of metric spaces M for which T(M) is\nuniquely determined when C(M) is specified. To show that all Banach spaces belong to S, let the term\n\"*continuum\" denote any non-empty closed and connected (but not necessarily compact) subset of a metric\nspace. We can define *continua in terms of connected sets by saying that a *continuum is either identical\nwith the metric space M (if M is connected) or else it is a non-empty proper subset Q of M such that the\nunion of Q and the singleton of p is not connected, whenever p is a point of M that does not belong to Q.\nNow if B is a Banach space whose dimension is not less than 2, then the complement of each bounded open\nball of B is a *continuum. Hence the complements of the *continua of B are a base for the topology of B.\nIf B has dimension 1 and if H is any unbounded proper subset …",
+  "lean": "theorem main : ∀ (X : Type) (d d' : MetricSpace X),\n    @CompleteSpace X d.toPseudoMetricSpace.toUniformSpace →\n    @ConnectedSpace X d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace →\n    @LocallyConnectedSpace X d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace →\n    @CompleteSpace X d'.toPseudoMetricSpace.toUniformSpace →\n    @ConnectedSpace X d'.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace →\n    @LocallyConnectedSpace X d'.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace →\n    (∀ s : Set X,\n      @IsConnected X d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace s ↔\n      @IsConnected X d'.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace s) →\n    d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =\n      d'.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace",
+  "solution": {
+    "problem_id": "mo-126897",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223990",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:09:13.10205+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:57Z"
+}

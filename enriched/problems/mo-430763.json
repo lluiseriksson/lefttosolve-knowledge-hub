@@ -1,0 +1,37 @@
+{
+  "id": "mo-430763",
+  "title": "Embedding a monoid into a group via its monoid ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430763",
+  "module": "OMAStatements.S_mo_430763",
+  "file": "statements/mo-430763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a monoid $(M,\\, \\cdot,\\, e)$ equipped with a monoid homomorphism $\\textrm{length} : M \\rightarrow \\mathbb{N}_+$ into the monoid of natural numbers under addition where $e$ is the only element of length $0$.\n\nConsider the monoid ring $R := \\mathbb{Z}[M]$ and the two-sided ideal $I := \\{ p \\in R \\mid \\sum_{x \\in M} p(x) = 0 \\}$, which is well-defined as elements of the monoid ring have finite support.\n\nNote that the support of any element of $I$ is either empty or contains an element of length at least $1$.\nTherefore, the support of any element of $I^2$ is either empty or contains an element of length at least $2$.\nAnd it follows by induction that $\\bigcap_{n > 0} I^n = \\{ 0 \\}\\ (\\star)$ as no element with finite support can contain an element of length longer than every $n \\in \\mathbb{N}$.\n\nNow let $\\hat{R}$ be the $I$-adic completion of $R$ defined in the usual way as the ring of Cauchy sequences quotiented by those that converge to $0$.\nAs a result of $(\\star)$, we can embed any element of $R$ into $\\hat{R}$ as a constant sequence and, therefore, any element of $M$ into the multiplicative monoid of $\\hat{R}$.\n\nFurthermore, each element of the form $1 - i \\in R$ …",
+  "lean": "theorem main :\n    ∀ (M : Type) [Monoid M] [IsCancelMul M] (length : M → ℕ),\n      length 1 = 0 →\n      (∀ x y : M, length (x * y) = length x + length y) →\n      (∀ x : M, length x = 0 → x = 1) →\n      ∀ p : MonoidAlgebra ℤ M,\n        (∀ n : ℕ, 0 < n → p ∈ idealPow (augIdeal M) n) → p = 0",
+  "solution": {
+    "problem_id": "mo-430763",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223977",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:09:11.712103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:59Z"
+}

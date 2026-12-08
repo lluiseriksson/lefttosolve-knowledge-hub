@@ -1,0 +1,36 @@
+{
+  "id": "mo-368848",
+  "title": "Universal ZFC set theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368848",
+  "module": "OMAStatements.S_mo_368848",
+  "file": "statements/mo-368848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What would consequences be of a model $M$ of Zermelo-Fraenkel-Choice set theory that is universal in the sense that any other model is isomorphic to a transitive subclass of $M$? Any impact on large cardinals or forcing?\n\nAdded (2020,8,16): It is known that a model with a measurable cardinal has an elementary extension. The universal model has no extensions, so presumably no measurable cardinal.",
+  "lean": "theorem main : ∀ (L : FirstOrder.Language.{u,u}) (T : L.Theory),\n    (∃ M : FirstOrder.Language.Theory.ModelType.{u,u,u} T, Infinite M) →\n    ¬ ∃ M : FirstOrder.Language.Theory.ModelType.{u,u,u} T,\n      ∀ N : FirstOrder.Language.Theory.ModelType.{u,u,u} T, Nonempty (N ↪ M)",
+  "solution": {
+    "problem_id": "mo-368848",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224177",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T02:57:23.061335+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:21:03Z"
+}

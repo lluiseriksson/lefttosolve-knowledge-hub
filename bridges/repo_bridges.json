@@ -1,8 +1,160 @@
 {
-  "updated_utc": "2026-12-08T07:09:30Z",
-  "cycle": 458,
-  "count": 12087,
+  "updated_utc": "2026-12-08T07:23:55Z",
+  "cycle": 459,
+  "count": 12106,
   "items": [
+    {
+      "problem_id": "arxiv-2212.10116",
+      "title": "On the representability of sequences as constant terms",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T07:01:29.668416+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148493",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2212_10116",
+      "proofFile": "proofs/arxiv-2212.10116.lean",
+      "lean_preview": "theorem main :\n    ∀ (p d : ℕ) [Fact (Nat.Prime p)] (P Q : Laurent p d) (n k r s : ℕ),\n      1 ≤ r → r ≤ s →\n      (∀ a ∈ (P ^ k * Q).coeff.support, ∀ i : Fin d, Int.natAbs (a i) < p) →\n      PadicInt.toZModPow r ((P ^ (p ^ s * n + k) * Q).coeff 0) =\n        PadicInt.toZModPow r ((P ^ (p ^ r * n + k",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "cartier-laurent-residue-certificates-v2",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "condorcet-padic-laurent-xu-v2",
+        "openai-simple-polytope-diameter-certificates",
+        "paper134-walled-brauer-classification-npt-bound-entanglement"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "mo-514921",
+      "title": "Blind man’s binge",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T06:57:45.375234+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176548#proofs/mo-514921.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_514921",
+      "proofFile": "proofs/mo-514921.lean",
+      "lean_preview": "theorem main :\n    (∀ (ι : Type*) [Fintype ι] (pass draws : ι → Bool),\n      (∑ i, drinkSign (draws i)) = 0 →\n      (∑ i, (if pass i then 0 else drinkSign (draws i))) =\n        ∑ i, passValue (pass i) (draws i)) ∧\n    (∃ a : AlicePlan, ∃ b : BobPlan,\n      meanPayoff a b = -(1/6:ℝ) ∧\n      (∀ b', -(",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "np",
+        "ring"
+      ],
+      "matched_repos": [
+        "unary-tracker-t-count-lower-bounds",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "higher-dim-sparse-rulers",
+        "iterated-sum-product-dimension-v2",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000419-random-poly-max"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-508248",
+      "title": "Computation of Connes–Størmer relative entropy for the simplest noncommutative example",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T06:57:43.571489+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176548#proofs/mo-508248.lean",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_508248",
+      "proofFile": "proofs/mo-508248.lean",
+      "lean_preview": "theorem main :\n    (∀ c s : ℝ, 0 ≤ c → 0 ≤ s → c ^ 2 + s ^ 2 = 1 →\n      (axisProjector c s true + axisProjector c s false = 1 ∧\n        ∀ p : Bool, (axisProjector c s p).PosSemidef ∧\n          axisProjector c s p * axisProjector c s p = axisProjector c s p ∧\n          (axisProjector c s p).trace = ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "entropy",
+        "matrix",
+        "operator",
+        "von neumann"
+      ],
+      "matched_repos": [
+        "noncommutative-trace-operator-mean-geometry",
+        "quantum-unitary-channel-entanglement-antidistinguishability",
+        "quantum-hedetniemi-operator-calculus",
+        "det-matrix-product-verification-certificates",
+        "graph-operator-snf-duality-v2",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 15,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-422483",
+      "title": "Random assignment problem under multinomial or Poisson distribution",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T06:57:40.584959+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176548#proofs/mo-422483.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_422483",
+      "proofFile": "proofs/mo-422483.lean",
+      "lean_preview": "theorem main :\n    (∀ (m n : ℕ), 0 < n →\n      (m.choose 2 : ℝ) * conflictProb n -\n          (m : ℝ) * ((m - 1).choose 2 : ℝ) * conflictProb n ^ 2\n        ≤ mean (fun z : Placement m n => (m : ℝ) - optimalScore z) ∧\n        mean (fun z : Placement m n => (m : ℝ) - optimalScore z)\n          ≤ (m.choo",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "row-sums-method-not-theorem-v2",
+        "antidistinguishability-asymptotic-law",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "alphabet-lens"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
+    },
+    {
+      "problem_id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1.R1.H1",
+      "title": "Step H1 of ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T06:56:54.811064+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176408#proofs/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_ChowlaLiouvilleConjecture_chowla_liouville_conjecture_R1_H3_R4_H1_R1",
+      "proofFile": "proofs/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
     {
       "problem_id": "InscribedSquare.inscribed_square_problem.R2.H2",
       "title": "Step H2 of Inscribed square problem",
@@ -4640,6 +4792,41 @@
       "priority_score": 90
     },
     {
+      "problem_id": "mo-96350",
+      "title": "gluing along a real analytic manifold",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:31:17.134246+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224479",
+      "fields": [
+        "Differential Geometry",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_96350",
+      "proofFile": "proofs/mo-96350.lean",
+      "lean_preview": "theorem main :\n    let M := Metric.sphere (0 : ℂ) 1\n    IsCompact M ∧ ∃ (U V : Set ℂ) (f g : ℂ → ℝ),\n      IsOpen U ∧ IsOpen V ∧ M ⊆ U ∪ V ∧\n      AnalyticOnNhd ℝ f U ∧ AnalyticOnNhd ℝ g V ∧\n      EqOn f (fun _ => 0) (U ∩ M) ∧ EqOn g (fun _ => 0) (V ∩ M) ∧\n      ¬ ∃ (W : Set ℂ) (a : ℂ → ℝ), IsOpen W",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "functional-operator-fredholm-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
       "problem_id": "arxiv-2207.01448",
       "title": "The Binary Enots Wolley Sequence",
       "outcome": "pending",
@@ -4693,6 +4880,38 @@
       "priority_score": 25
     },
     {
+      "problem_id": "mo-511000",
+      "title": "Forming a convex solid whose max area and max perimeter sections have their normals at a specified angle",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:27:03.415518+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224421",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_511000",
+      "proofFile": "proofs/mo-511000.lean",
+      "lean_preview": "theorem main : ∀ θ : ℝ, θ ∈ Icc 0 (Real.pi / 2) →\n    ∃ (K : Set Space) (P Q : Plane), IsCompact K ∧ Convex ℝ K ∧\n      (interior K).Nonempty ∧ UniqueMax (sectionArea K) P ∧\n      UniqueMax (sectionPerimeter K) Q ∧ AtAngle P Q θ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np"
+      ],
+      "matched_repos": [
+        "convex-body-affine-volume-geometry",
+        "coding-discrete-information-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness"
+      ],
+      "top_repo_score": 15,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-363198",
       "title": "Clique cover number of a generalized Kneser graph $K(n,4,2)$",
       "outcome": "pending",
@@ -4731,6 +4950,38 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-224388",
+      "title": "General approaches to extension theorems as Caratheodory",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:27:01.720242+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224442",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_224388",
+      "proofFile": "proofs/mo-224388.lean",
+      "lean_preview": "theorem main :\n    ∀ {I : Type u} (P F S G : I → Type u) (inc : ∀ i, F i ↪ S i)\n      (T : ∀ i, S i → G i) {A B : Type u} (a : Ops P S A) (b : Ops P G B)\n      (X : Set A) (μ : X → B)\n      (hX : Closed (fun i f => a i (inc i f)) X),\n      IsHom (restrict hX) (fun i f => b i (T i (inc i f))) μ →\n   ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "jsp-000853-set-mappings",
+        "universal-extraction-sharp-constants",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-1-sum-distinct-n9",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-423121",
       "title": "Algebras which admit tensor calculus and (pseudo-)Riemannian geometry",
       "outcome": "pending",
@@ -4765,6 +5016,96 @@
       ],
       "top_repo_score": 10,
       "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a205532",
+      "title": "A205532: Primes at which occur records of A205531 and A205535.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:27:00.872548+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224390",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a205532",
+      "proofFile": "proofs/oeis-a205532.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 4 ≤ k → Nat.nth IsRecord k = Nat.nth IsA102295 (k + 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-302055",
+      "title": "Non-existence of projections in crossed product",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:26:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224434",
+      "fields": [
+        "Differential Geometry",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_302055",
+      "proofFile": "proofs/mo-302055.lean",
+      "lean_preview": "theorem main :\n    ¬ IsCompact (Set.univ : Set (ℕ × Circle)) ∧\n    ∃ p : C(ℕ × Circle, ℂ),\n      HasCompactSupport p ∧ p ≠ 0 ∧ p * p = p ∧ star p = p",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "lie-lindblad-milnor-spin-parity",
+        "canonical-stiefel-lie-synchronization-dichotomy",
+        "classical-lie-gauge-matching-chasm"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "mo-467765",
+      "title": "Is there a Hausdorff space with a $\\sigma$-locally finite basis but no $\\sigma$-discrete basis?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:26:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224399",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_467765",
+      "proofFile": "proofs/mo-467765.lean",
+      "lean_preview": "theorem main :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      T2Space X ∧ HasSigmaLocallyFiniteBasis X ∧ ¬ HasSigmaDiscreteBasis X",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "coding-discrete-information-geometry",
+        "d4-ym-topological-admissibility",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "arxiv-2609.33420",
@@ -5011,6 +5352,67 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-417543",
+      "title": "Malliavin calculus and geometric interpretation of $\\nabla \\cdot ({\\nabla F(x)}{\\|\\nabla F(x)\\|^{-2}})$, with regards to the surface $S = \\{F = 0\\}$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:21:00.438062+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224297",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_417543",
+      "proofFile": "proofs/mo-417543.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (F : EuclideanSpace ℝ (Fin n) → ℝ) (x : EuclideanSpace ℝ (Fin n)),\n    DifferentiableAt ℝ (gradient F) x → gradient F x ≠ 0 →\n    let g := fun y => ‖gradient F y‖\n    let ν := fun y => (g y)⁻¹ • gradient F y\n    divField (fun y => (g y ^ 2)⁻¹ • gradient F y) x =\n      divFie",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "trace"
+      ],
+      "matched_repos": [
+        "noncommutative-trace-operator-mean-geometry",
+        "heisenberg-su3-ricci-curvature-chasms",
+        "quantum-hedetniemi-operator-calculus",
+        "d4-ym-gradient-flow",
+        "direct-sum-spectral-fanout-memory-v2",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-490776",
+      "title": "Expected width of a random $k$-section of the $\\ell_\\infty^n$ ball above the Dvoretzky dimension?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:20:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224321",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_490776",
+      "proofFile": "proofs/mo-490776.lean",
+      "lean_preview": "theorem main :\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ n k : ℕ, 0 < k → k ≤ n →\n      let scale := Real.sqrt ((k : ℝ) / Real.log (Real.exp 1 * n / k))\n      c * scale ≤ expectedWidth n k ∧ expectedWidth n k ≤ C * scale",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "ternary-cap-set-growth-certificates",
+        "cogentic-discrete-log-certificates"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 93
+    },
+    {
       "problem_id": "arxiv-1802.05904",
       "title": "Error and Stability Estimates of a Least-Squares Variational Kernel-Based Method for Second Order Elliptic PDEs",
       "outcome": "pending",
@@ -5045,6 +5447,65 @@
       ],
       "top_repo_score": 10,
       "priority_score": 127
+    },
+    {
+      "problem_id": "mo-508003",
+      "title": "Are two continuum-sized structures that are \"the same at all sub-continuum levels\" necessarily isomorphic? (Counterexample in ZFC)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:13:38.768953+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224241",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_508003",
+      "proofFile": "proofs/mo-508003.lean",
+      "lean_preview": "theorem main :\n    ∃ (L : FirstOrder.Language.{0, 0}) (M N : Type)\n      (sM : L.Structure M) (sN : L.Structure N),\n      letI : L.Structure M := sM\n      letI : L.Structure N := sN\n      Countable (Σ n : ℕ, L.Functions n) ∧\n      Countable (Σ n : ℕ, L.Relations n) ∧\n      Cardinal.mk M = Cardinal.m",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000853-set-mappings",
+        "vinogradov-two-source-extractors-certificates",
+        "ym-continuum-architecture-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-163235",
+      "title": "Conjecture relating differential equation and sum of a function over partitions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:13:22.93878+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224265",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_163235",
+      "proofFile": "proofs/mo-163235.lean",
+      "lean_preview": "theorem main : ∀ g : PowerSeries (Polynomial ℚ),\n    PowerSeries.constantCoeff g = 1 →\n    PowerSeries.derivative (Polynomial ℚ) g = g ^ 2 * PowerSeries.rescale Polynomial.X g →\n    ∀ n : ℕ, 0 < n →\n    (PowerSeries.coeff (n + 1) g).coeff ((n - 1) * n / 2) * (Nat.factorial (n + 1) : ℚ) =\n      ∑ p :",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-k-polynomial-confinement",
+        "alternating-product-free-kernels",
+        "det-matrix-product-verification-certificates",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
     },
     {
       "problem_id": "oeis-a271778.R1.H1",
@@ -5169,6 +5630,76 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-126897",
+      "title": "A question about connected subsets of metric spaces",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T03:09:13.10205+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223990",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_126897",
+      "proofFile": "proofs/mo-126897.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) (d d' : MetricSpace X),\n    @CompleteSpace X d.toPseudoMetricSpace.toUniformSpace →\n    @ConnectedSpace X d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace →\n    @LocallyConnectedSpace X d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace →\n    @CompleteSpace X ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "csp"
+      ],
+      "matched_repos": [
+        "conway-golay-srg-complement-quantum-antidistinguishability",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "functional-numradius-mercer-banach-lp",
+        "iterated-sum-product-dimension-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-430763",
+      "title": "Embedding a monoid into a group via its monoid ring",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T03:09:11.712103+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223977",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_430763",
+      "proofFile": "proofs/mo-430763.lean",
+      "lean_preview": "theorem main :\n    ∀ (M : Type) [Monoid M] [IsCancelMul M] (length : M → ℕ),\n      length 1 = 0 →\n      (∀ x y : M, length (x * y) = length x + length y) →\n      (∀ x : M, length x = 0 → x = 1) →\n      ∀ p : MonoidAlgebra ℤ M,\n        (∀ n : ℕ, 0 < n → p ∈ idealPow (augIdeal M) n) → p = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "monoid",
+        "ring"
+      ],
+      "matched_repos": [
+        "nfce-extensive-form-sharp-gap-and-support",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "iterated-sum-product-dimension-v2",
+        "unitary-multiplicative-finite-free-info",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
       "problem_id": "oeis-a271714.R1.H1",
       "title": "Step H1 of A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that (10*w+5*x)^2 + (12*y+36*z)^2 is a square, where w is a positi",
       "outcome": "step",
@@ -5281,6 +5812,100 @@
       ],
       "top_repo_score": 10,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-322898",
+      "title": "Computing Gröbner basis elements of some constant degree",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T02:57:23.220671+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224181",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_322898",
+      "proofFile": "proofs/mo-322898.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (K : Type*) [Field K] (m : MonomialOrder (Fin n))\n    (s : List (Exp n)),\n    let I := Ideal.span (term K '' {a | a ∈ s})\n    ∃ B : Set (Exp n), B.Finite ∧\n      (∀ a ∈ B, term K a ∈ I) ∧\n      (∀ f ∈ I, f ≠ 0 → ∃ a ∈ B, term K a ∣ m.leadingTerm f) ∧\n      (∀ a ∈ B, ∀ b ∈ B,",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "paper151-sharp-low-degree-spectral-tests",
+        "coding-theory-delsarte-ml-geometry",
+        "special-function-complete-monotonicity-geometry",
+        "coding-discrete-information-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-368848",
+      "title": "Universal ZFC set theory?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T02:57:23.061335+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224177",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_368848",
+      "proofFile": "proofs/mo-368848.lean",
+      "lean_preview": "theorem main : ∀ (L : FirstOrder.Language.{u,u}) (T : L.Theory),\n    (∃ M : FirstOrder.Language.Theory.ModelType.{u,u,u} T, Infinite M) →\n    ¬ ∃ M : FirstOrder.Language.Theory.ModelType.{u,u,u} T,\n      ∀ N : FirstOrder.Language.Theory.ModelType.{u,u,u} T, Nonempty (N ↪ M)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-cubic-universal-quarter-c55",
+        "affine-subspace-exact-large-q",
+        "extension-complexity-nonadditivity-certificates",
+        "heisenberg-large-davenport",
+        "jsp-000753-measurable-differences",
+        "jsp-000853-set-mappings"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-267836",
+      "title": "RSK on matrices with non-integer values",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T02:57:22.728245+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224174",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_267836",
+      "proofFile": "proofs/mo-267836.lean",
+      "lean_preview": "theorem main :\n    ∀ (m n : ℕ) (w : Weights), (∀ i j, InGrid m n i j → 0 ≤ w i j) →\n      ∃ L : Shapes, IsTropicalDiagram m n w L ∧\n        ∀ i j, InGrid m n i j →\n          (∃ p : Path i j, UpRight p ∧ weight w p = L i j 1) ∧\n          (∀ p : Path i j, UpRight p → weight w p ≤ L i j 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
+        "matrix-isoperimetry-block-zeno-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-109906",
@@ -315241,40 +315866,6 @@
       ],
       "top_repo_score": 12,
       "priority_score": 138
-    },
-    {
-      "problem_id": "arxiv-2212.10116",
-      "title": "On the representability of sequences as constant terms",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-04T08:25:49.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148493",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 70,
-      "module": "OMAStatements.S_arxiv_2212_10116",
-      "proofFile": "proofs/arxiv-2212.10116.lean",
-      "lean_preview": "theorem main :\n    ∀ (p d : ℕ) [Fact (Nat.Prime p)] (P Q : Laurent p d) (n k r s : ℕ),\n      1 ≤ r → r ≤ s →\n      (∀ a ∈ (P ^ k * Q).coeff.support, ∀ i : Fin d, Int.natAbs (a i) < p) →\n      PadicInt.toZModPow r ((P ^ (p ^ s * n + k) * Q).coeff 0) =\n        PadicInt.toZModPow r ((P ^ (p ^ r * n + k",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "polynomial",
-        "prime"
-      ],
-      "matched_repos": [
-        "cartier-laurent-residue-certificates-v2",
-        "npt-bound-entanglement-sharp-dimension-family",
-        "quantum-k-sudakov-fernique-exact-constant",
-        "condorcet-padic-laurent-xu-v2",
-        "openai-simple-polytope-diameter-certificates",
-        "paper134-walled-brauer-classification-npt-bound-entanglement"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 121
     },
     {
       "problem_id": "Green93.green_93.variants.bskk_small.R1.H1.R1.H1",

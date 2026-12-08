@@ -1,0 +1,36 @@
+{
+  "id": "mo-467765",
+  "title": "Is there a Hausdorff space with a $\\sigma$-locally finite basis but no $\\sigma$-discrete basis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467765",
+  "module": "OMAStatements.S_mo_467765",
+  "file": "statements/mo-467765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In short, the question is in the title: is there a Hausdorff space with a $\\sigma$-locally finite basis but no $\\sigma$-discrete basis?\n\nA bit of context:\n\nGiven a topological space $X$, a family $\\mathcal{U}\\subseteq \\mathcal{P}(X)$ is locally finite (resp., discrete) if for every $x\\in X$ there is an open neighborhood $U$ of $x$ that intersects only finitely many (resp., at most one) elements of $\\mathcal{U}$.\n\nWe say $\\mathcal{U}$ is $\\sigma$-locally finite (resp., $\\sigma$-discrete) if it can be partitioned into countably many locally finite (resp., discrete) families.\n\nNagata-Smirnov-Bing metrization theorem states that the following are equivalent:\n\n• $X$ is metrizable,\n\n• $X$ is $T_3$ and has a $\\sigma$-locally finite basis,\n\n• $X$ is $T_3$ and has a $\\sigma$-discrete basis.\n\nIn particular, the two properties (having a $\\sigma$-locally finite basis, and having a $\\sigma$-discrete basis) are equivalent for $T_3$ spaces.\n\nOn the other hand, there are examples of ($T_0$) spaces having a $\\sigma$-locally finite basis but no $\\sigma$-discrete basis, e.g. the poset $([\\omega_1]^{<\\omega}, \\supseteq)$ with the Alexandrov topology.\n\nSo the two properties are not equivalent in …",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      T2Space X ∧ HasSigmaLocallyFiniteBasis X ∧ ¬ HasSigmaDiscreteBasis X",
+  "solution": {
+    "problem_id": "mo-467765",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224399",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:26:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:48Z"
+}

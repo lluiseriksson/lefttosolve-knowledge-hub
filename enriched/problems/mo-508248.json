@@ -1,0 +1,37 @@
+{
+  "id": "mo-508248",
+  "title": "Computation of Connes–Størmer relative entropy for the simplest noncommutative example",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508248",
+  "module": "OMAStatements.S_mo_508248",
+  "file": "statements/mo-508248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u \\in M_n(\\mathbb{C})$ be a unitary matrix, and let\n$\\Delta_n \\subset M_n(\\mathbb{C})$ denote the diagonal subalgebra (a MASA).\nConsider its conjugate subalgebra $u \\Delta_n u^*$.\n\nIs there an explicit formula for the relative entropy\n$$\nH(\\Delta_n,\\, u \\Delta_n u^*)\n$$\nin the sense of Connes–Størmer (i.e., the noncommutative analogue of classical conditional entropy)?\n\nMore specifically:\n\nCan $H(\\Delta_n, u \\Delta_n u^*)$ be expressed explicitly in terms of the matrix coefficients of $u$?\nIs such a formula known in the case $n=2$?\n\nAny references or computations in this finite-dimensional setting would be very helpful.\n\nRef: Entropy for automorphisms of $\\mathrm{II}_1$ von Neumann algebras, Alain Connes and Erling Størmer, Acta Math, 1975.",
+  "lean": "theorem main :\n    (∀ c s : ℝ, 0 ≤ c → 0 ≤ s → c ^ 2 + s ^ 2 = 1 →\n      (axisProjector c s true + axisProjector c s false = 1 ∧\n        ∀ p : Bool, (axisProjector c s p).PosSemidef ∧\n          axisProjector c s p * axisProjector c s p = axisProjector c s p ∧\n          (axisProjector c s p).trace = 1) ∧\n      ∃ z ∈ Set.Icc s 1,\n        IsMaxOn (candidate c s) (Set.Icc s 1) z ∧\n        (∀ (ι : Type) [Fintype ι] (a : ι → QubitMatrix), IsMatrixPartition a →\n          (∑ i, matrixScore c s (a i)) ≤ candidate c s z) ∧\n        IsMatrixPartition (fun i ↦ blochMatrix (antipodal z i)) ∧\n        (∀ i, blochMatrix (antipodal z i) * blochMatrix (antipodal z i) = blochMatrix (antipodal z i) ∧\n          (blochMatrix (antipodal z i)).trace = 1) ∧\n        (∑ i, matrixScore c s (blochMatrix (antipodal z i))) = candidate c s z) ∧\n    Real.binEntropy (4 / 5) <\n      ∑ i, matrixScore (3 / 5) (4 / 5) (blochMatrix (antipodal (24 / 25) i))",
+  "solution": {
+    "problem_id": "mo-508248",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176548#proofs/mo-508248.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T06:57:43.571489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:36Z"
+}

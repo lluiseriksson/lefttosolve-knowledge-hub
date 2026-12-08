@@ -1,0 +1,36 @@
+{
+  "id": "mo-422483",
+  "title": "Random assignment problem under multinomial or Poisson distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422483",
+  "module": "OMAStatements.S_mo_422483",
+  "file": "statements/mo-422483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We place $m$ balls at random (uniformly) inside $n^2$ urns arranged as a $n \\times n$ square. Then we must choose $n$ urns, such that no two urns belong to the same row or column, with the objective of maximizing the count of selected balls.\n\nThis is a special case of the \"random assignment problem\".\n\nThere are many papers that study this problem, (asymptotics of the expected value, in general), especially for iid exponential variables - also for uniform, gaussian and some discrete distributions (eg: http://u.arizona.edu/~krokhmal/pdf/random-assignment-problems.pdf)\n\nBut in our case, the underlying distribution is a uniform multinomial, for which\nI've not found any result.\n\nAlternatively, we might embrace the asymptotic equivalence of a multinomial to iid Poisson variables (Poissonization). But I've not found any results for iid Poisson variables either.\n\nI'd like to know if some asymptotics for the expected value has been investigated.\n\nMotivation and some preliminary results:\n\nThe problem is essentially equivalent to finding the minimum expected Hamming distance among random words of length $n$ over an alphabet of size $m$, if permutations are allowed. This was asked in MSE. I …",
+  "lean": "theorem main :\n    (∀ (m n : ℕ), 0 < n →\n      (m.choose 2 : ℝ) * conflictProb n -\n          (m : ℝ) * ((m - 1).choose 2 : ℝ) * conflictProb n ^ 2\n        ≤ mean (fun z : Placement m n => (m : ℝ) - optimalScore z) ∧\n        mean (fun z : Placement m n => (m : ℝ) - optimalScore z)\n          ≤ (m.choose 2 : ℝ) * conflictProb n) ∧\n    (∀ m : ℕ → ℕ,\n      Tendsto (fun n : ℕ => (m n : ℝ) / (n : ℝ)) atTop (𝓝 0) →\n      (∀ᶠ n in atTop, 2 ≤ m n) →\n      Tendsto (fun n => normalizedLoss (m n) n) atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "mo-422483",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176548#proofs/mo-422483.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T06:57:40.584959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:37Z"
+}

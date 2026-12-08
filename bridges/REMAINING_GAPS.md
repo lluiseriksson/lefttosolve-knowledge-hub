@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T07:09:31Z` (Cycle #458).
+Updated `2026-12-08T07:23:55Z` (Cycle #459).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,11 +67,11 @@ Updated `2026-12-08T07:09:31Z` (Cycle #458).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `246` steps solved in last 24h (`4273` total solved steps)
+- **`Erdos1052.erdos_1052`**: `244` steps solved in last 24h (`4273` total solved steps)
 - **`Erdos107.erdos_107`**: `70` steps solved in last 24h (`98` total solved steps)
 - **`Erdos101.erdos_101`**: `55` steps solved in last 24h (`1371` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `36` steps solved in last 24h (`196` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `34` steps solved in last 24h (`93` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `32` steps solved in last 24h (`93` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `21` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
 - **`Erdos396.erdos_396`**: `20` steps solved in last 24h (`1040` total solved steps)
@@ -81,8 +81,8 @@ Updated `2026-12-08T07:09:31Z` (Cycle #458).
 - **`AlspachConjecture.alspach_conjecture`**: `13` steps solved in last 24h (`84` total solved steps)
 - **`Green14.W_3_19`**: `13` steps solved in last 24h (`29` total solved steps)
 - **`arxiv-2608.04760`**: `12` steps solved in last 24h (`74` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`335` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`335` total solved steps)
 - **`arxiv-2509.07792`**: `7` steps solved in last 24h (`8` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `7` steps solved in last 24h (`13` total solved steps)
 - **`oeis-a350400`**: `7` steps solved in last 24h (`9` total solved steps)
@@ -90,9 +90,9 @@ Updated `2026-12-08T07:09:31Z` (Cycle #458).
 - **`oeis-a263979`**: `7` steps solved in last 24h (`39` total solved steps)
 - **`Erdos19.erdos_19`**: `6` steps solved in last 24h (`44` total solved steps)
 - **`Hadamard.HadamardConjecture`**: `6` steps solved in last 24h (`11` total solved steps)
-- **`Erdos1135.erdos_1135`**: `6` steps solved in last 24h (`37` total solved steps)
 - **`mo-264127`**: `5` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a208242`**: `5` steps solved in last 24h (`5` total solved steps)
+- **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`37` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `5` steps solved in last 24h (`16` total solved steps)
 - **`oeis-a088647`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `4` steps solved in last 24h (`5` total solved steps)

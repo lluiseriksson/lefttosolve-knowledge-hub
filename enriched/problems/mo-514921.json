@@ -1,0 +1,36 @@
+{
+  "id": "mo-514921",
+  "title": "Blind man’s binge",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/514921",
+  "module": "OMAStatements.S_mo_514921",
+  "file": "statements/mo-514921.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Alice, Bob and Kevin are playing a drinking game! Only Alice and Bob are competing, but luckily for Kevin, he gets to drink too.\n\nAlice and Bob pick their favourite drinks (vodka and tequila respectively), and the “bartender” Kevin pours them $N \\geq 2$ shots of each, for a total of $2N$ drinks. Both Alice and Bob put on blindfolds.\n\nOn each players’ turn, with Alice starting first, Kevin draws a shot uniformly at random from the remaining drinks and offers it to them. Alice can choose to either drink it, or pass. If she drinks it, she gets $+1$ to her score if it is vodka, and $-1$ if it is tequila. Importantly, Bob does not know what it was, while Alice does. If she passes, the bartender gets to chug it, and tells them both what it was. Bob’s scoring rule is reversed between vodka and tequila, but is otherwise identical.\n\nOnce all shots are finished, the one with the higher score wins, and they draw if their scores are the same. Count a win as a payoff of $+1$, a loss as $-1$, and a draw as $0$, so the game is zero-sum.\n\nQuestion: What is the value of the game for Alice?\n\nNote: We consider behavioural strategies, which allow the player to choose each possible action with some …",
+  "lean": "theorem main :\n    (∀ (ι : Type*) [Fintype ι] (pass draws : ι → Bool),\n      (∑ i, drinkSign (draws i)) = 0 →\n      (∑ i, (if pass i then 0 else drinkSign (draws i))) =\n        ∑ i, passValue (pass i) (draws i)) ∧\n    (∃ a : AlicePlan, ∃ b : BobPlan,\n      meanPayoff a b = -(1/6:ℝ) ∧\n      (∀ b', -(1/6:ℝ) ≤ meanPayoff a b') ∧\n      (∀ a', meanPayoff a' b ≤ -(1/6:ℝ)) ∧\n      (∀ (ι : Type*) [Fintype ι] (weight : ι → ℝ) (plan : ι → BobPlan),\n        (∀ i, 0 ≤ weight i) → (∑ i, weight i) = 1 →\n        -(1/6:ℝ) ≤ ∑ i, weight i * meanPayoff a (plan i)) ∧\n      (∀ (ι : Type*) [Fintype ι] (weight : ι → ℝ) (plan : ι → AlicePlan),\n        (∀ i, 0 ≤ weight i) → (∑ i, weight i) = 1 →\n        (∑ i, weight i * meanPayoff (plan i) b) ≤ -(1/6:ℝ)))",
+  "solution": {
+    "problem_id": "mo-514921",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176548#proofs/mo-514921.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T06:57:45.375234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:21:07Z"
+}

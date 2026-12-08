@@ -1,0 +1,36 @@
+{
+  "id": "mo-490776",
+  "title": "Expected width of a random $k$-section of the $\\ell_\\infty^n$ ball above the Dvoretzky dimension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490776",
+  "module": "OMAStatements.S_mo_490776",
+  "file": "statements/mo-490776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B^n_\\infty = [-1, 1]^n$. Let $E \\sim \\nu_{n,k}$ be a uniformly random $k$-dimensional subspace of $\\mathbb{R}^n$.\n\nSet the spherical width of $E \\cap B^n_\\infty$ to be\n$$\nw(E \\cap B^n_\\infty) = \\int \\sup_{t \\in E \\cap B^n_\\infty} \\langle t, x\\rangle \\, d \\sigma_n(x), \n$$\nwhere $\\sigma_n$ is the uniform probability measure on $\\mathbb{S}^{n-1}$.\n\nQuestion: What is the behavior, as a function of $n, k$ of the function:\n$$\nW_{n, k} = \\int w(E \\cap B^n_\\infty) \\, d \\nu_{n, k}(E).\n$$\nI am particularly interested in the situation when $\\log n \\ll k \\ll n$.\n\nAlthough I am far from an expert in convex geometry, it is of course natural to try to use Dvoretzky theorem. However, my understanding is one should not expect a sharp estimate in this regime, since we are above the critical dimension for $\\ell^n_\\infty$: we do not expect that $d_{\\rm BM}(E \\cap B^n_\\infty, B^k_2) \\lesssim 1$ in this regime.\n\nA natural conjecture is that $W_{n, k} \\asymp \\sqrt{k/\\log(e n/k)}$, simply because this at least seems to recover the correct behavior when $k \\to n$.",
+  "lean": "theorem main :\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ n k : ℕ, 0 < k → k ≤ n →\n      let scale := Real.sqrt ((k : ℝ) / Real.log (Real.exp 1 * n / k))\n      c * scale ≤ expectedWidth n k ∧ expectedWidth n k ≤ C * scale",
+  "solution": {
+    "problem_id": "mo-490776",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224321",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:20:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:53Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 458,
-  "last_cycle_utc": "2026-12-08T07:09:31Z",
-  "last_total_solved": 50263,
+  "cycles_run": 459,
+  "last_cycle_utc": "2026-12-08T07:23:55Z",
+  "last_total_solved": 50265,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16732,
+    "pending": 16735,
     "misstated": 1927,
     "known": 8495,
     "warmup": 82,
-    "step": 19934
+    "step": 19933
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -748,6 +748,7 @@
     "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H2.R1.H1",
     "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H1.R1.H1",
     "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H2.R1.H1",
+    "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1.R1.H1",
     "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H2.R1.H1",
     "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H3",
     "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.variants.averaged_two_point.R1.H2",
@@ -30337,6 +30338,7 @@
     "mo-422334",
     "mo-422347",
     "mo-422457",
+    "mo-422483",
     "mo-422484",
     "mo-422489",
     "mo-422505",
@@ -33481,6 +33483,7 @@
     "mo-508103",
     "mo-508213",
     "mo-508235",
+    "mo-508248",
     "mo-508253",
     "mo-508309",
     "mo-50831",
@@ -33719,6 +33722,7 @@
     "mo-514879",
     "mo-514883",
     "mo-514920",
+    "mo-514921",
     "mo-514984",
     "mo-515072",
     "mo-515081",
@@ -50511,21 +50515,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 359,
-      "utc": "2026-12-07T03:15:51Z",
-      "total_solved": 46944,
-      "new_absorbed": 0,
-      "enriched_now": 15,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15281,
-        "misstated": 1927,
-        "known": 8263,
-        "warmup": 82,
-        "step": 18298
-      }
-    },
-    {
       "cycle": 360,
       "utc": "2026-12-07T03:27:24Z",
       "total_solved": 47022,
@@ -52008,6 +51997,21 @@
         "known": 8495,
         "warmup": 82,
         "step": 19934
+      }
+    },
+    {
+      "cycle": 459,
+      "utc": "2026-12-08T07:23:55Z",
+      "total_solved": 50265,
+      "new_absorbed": 4,
+      "enriched_now": 19,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16735,
+        "misstated": 1927,
+        "known": 8495,
+        "warmup": 82,
+        "step": 19933
       }
     }
   ]

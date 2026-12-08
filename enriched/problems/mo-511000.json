@@ -1,0 +1,36 @@
+{
+  "id": "mo-511000",
+  "title": "Forming a convex solid whose max area and max perimeter sections have their normals at a specified angle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511000",
+  "module": "OMAStatements.S_mo_511000",
+  "file": "statements/mo-511000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Given an angle $\\theta$, is it always possible to construct a 3D convex solid such that its planar section with max area and its planar section with max perimeter have their normal vectors at angle $\\theta$ to each other? The two maximal sections should be unique.\n\nSpecifically, how does one form a solid with $\\theta$ = $\\pi/2$?\n\nNote: one can replace {area, perimeter} with pairs of other quantities to generate variant questions.\n\nGuess: consider 2 ellipse regions E1 and E2 with E1 having a little more area and E2, a bit more perimeter. Arrange them in space with centres coincident, their planes at angle theta. Then can we adjust the two such that their convex hull together is the required solid? That would need the solid to have no section with more area or perimeter than E1 and E2 respectively.\n\nIf such a construction works, one can go a little farther and ask whether E1 and E2 could be any affine equivalent pair of planar convex figures, one with more area, one with more perimeter.",
+  "lean": "theorem main : ∀ θ : ℝ, θ ∈ Icc 0 (Real.pi / 2) →\n    ∃ (K : Set Space) (P Q : Plane), IsCompact K ∧ Convex ℝ K ∧\n      (interior K).Nonempty ∧ UniqueMax (sectionArea K) P ∧\n      UniqueMax (sectionPerimeter K) Q ∧ AtAngle P Q θ",
+  "solution": {
+    "problem_id": "mo-511000",
+    "handle": "catyeo18",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224421",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:27:03.415518+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:42Z"
+}

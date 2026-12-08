@@ -1,0 +1,36 @@
+{
+  "id": "mo-417543",
+  "title": "Malliavin calculus and geometric interpretation of $\\nabla \\cdot ({\\nabla F(x)}{\\|\\nabla F(x)\\|^{-2}})$, with regards to the surface $S = \\{F = 0\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/417543",
+  "module": "OMAStatements.S_mo_417543",
+  "file": "statements/mo-417543.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417543.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F:\\mathbb R^n \\to \\mathbb R$ be a \"sufficiently regular\" function. For any $k \\ge 1$ and $x \\in \\mathbb R^n$, define\n$$\n\\alpha_k(x) := \\nabla \\cdot \\left(\\dfrac{\\nabla F(x)}{\\|\\nabla F(x)\\|^k}\\right).\n$$\nIt is well-known that\n$$\n\\alpha_1(x)= \\dfrac{\\nabla F(x)^\\top \\nabla^2 F(x) \\nabla F(x)-\\|\\nabla F\\|^2 \\mathop{\\rm trace}(\\nabla^2 F(x))}{\\|\\nabla F(x)\\|^2}\n$$\nis the mean curvature to the surface $S := \\{x \\in \\mathbb R^n \\mid F(x) = 0\\}$, at the point $x$.\n\nQuestion. Is there a geometric intepration of $\\alpha_2(x)$ ?\n\nMotivation: density of random variables via Malliavin calculus\n\nLet $\\{W(h) \\mid h \\in H\\}$ be an isonormal Gaussian process and let $F=f(W(h_1),\\ldots,W(h_n))$ be a \"sufficiently regular\" random variable. Here, $H$ is a separable Hilbert space and $h_1,\\ldots,h_n \\in H$. Let $DF \\in H$ be the Malliavin derivative of $F$ defined by\n$$\nDF = \\sum_{i=1}^n \\partial_i f(W(h_1),\\ldots,W(h_n)) h_i.\n$$\nIt is well-known (see Proposition 6.3 of David Nualart's \"Malliavin Calculus\" course https://bgsmath.cat/wp-content/uploads/2019/02/Course.pdf) that the density of $F$ is given by\n$$\np_F(t) = \\mathbb E\\left[1_{\\{F \\ge …",
+  "lean": "theorem main : ∀ (n : ℕ) (F : EuclideanSpace ℝ (Fin n) → ℝ) (x : EuclideanSpace ℝ (Fin n)),\n    DifferentiableAt ℝ (gradient F) x → gradient F x ≠ 0 →\n    let g := fun y => ‖gradient F y‖\n    let ν := fun y => (g y)⁻¹ • gradient F y\n    divField (fun y => (g y ^ 2)⁻¹ • gradient F y) x =\n      divField ν x / g x - fderiv ℝ g x (ν x) / g x ^ 2",
+  "solution": {
+    "problem_id": "mo-417543",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224297",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:21:00.438062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:20:51Z"
+}
