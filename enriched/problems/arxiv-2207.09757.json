@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2207.09757",
+  "title": "Output Feedback Control of Radially-Dependent Reaction-Diffusion PDEs on Balls of Arbitrary Dimensions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2207.09757",
+  "module": "OMAStatements.S_arxiv_2207_09757",
+  "file": "statements/arxiv-2207.09757.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2207.09757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These particular cases notwithstanding, the problem remains open.\n\nRecently, the problem of boundary stabilization and estimation for unstable linear constant-coefficient reaction-diffusion equation on n-balls (in particular, disks and spheres) has been solved by means of the backstepping method. However, the extension of this result to spatially-varying coefficients is far from trivial. Some early success has been achieved under simplifying conditions, such as radially-varying reaction coefficients under revolution symmetry, on a disk or a sphere. These particular cases notwithstanding, the problem remains open. The main issue is that the equations become singular in the radius; when applying the backstepping method, the same type of singularity appears in the kernel equations. Traditionally, well-posedness of these equations has been proved by transforming them into integral equations and then applying the method of successive approximations. In this case, with the resulting integral equation becoming singular, successive approximations do not easily apply. This paper takes a different route and directly addresses the kernel equations via a power series approach, finding in the process the required conditions for the radially-varying reaction (namely, analyticity and evenness) and showing the existence and convergence of the …",
+  "lean": "theorem main : ∀ N i : ℕ, 2 * N + 1 < i → ∀ j ≤ i,\n    |L (N + 1 / 2) i j| ≤ |L (N + 1 / 2) i ((i - 1 + N) / 2)|",
+  "solution": {
+    "problem_id": "arxiv-2207.09757",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207018",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:05.887414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:31:11Z"
+}

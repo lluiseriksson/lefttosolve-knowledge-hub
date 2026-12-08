@@ -1,0 +1,36 @@
+{
+  "id": "mo-310979",
+  "title": "A parametrization of stable matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/310979",
+  "module": "OMAStatements.S_mo_310979",
+  "file": "statements/mo-310979.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\in\\mathbb{R}^{n\\times n}$ be a diagonalizable matrix with real and strictly negative eigenvalues. Furthermore, suppose that $\\mathrm{tr}(A)=-1$.\n\n My question. I'm wondering whether it is possible to write any $A$ as above in the following particular form:\n $$\\tag{#}\\label{eq:decomp}\nA=T\\left(\\left[\\begin{array}{c|c}D_1 & 0 \\\\\\hline 0 & 0\\end{array}\\right] + S\\left[\\begin{array}{c|c}-I_r & 0 \\\\\\hline 0 & D_2\\end{array}\\right] \\right)T^\\top\n$$\n where $T\\in\\mathbb{R}^{n\\times n}$ is an orthogonal matrix ($T^\\top T=I_n$), $S\\in\\mathbb{R}^{n\\times n}$ is a skew-symmetric matrix ($S^\\top=-S$), $D_1\\in\\mathbb{R}^{r\\times r}$ $D_2\\in\\mathbb{R}^{(n-r)\\times (n-r)}$, $1\\le r\\le n$, are diagonal matrices with strictly negative entries. Note that $r$ is a further integer parameter that can vary between $1$ and $n$.\n\nNotice that each $A$ as above is orthogonally similar to an (upper) triangular matrix (Schur form). The latter has $n(n+1)/2$ \"degrees of freedom\" (one for each non-zero entry). The decomposition in \\eqref{eq:decomp} has the same degrees of freedom ($n$ for the non-zero diagonal entries in $D_1$ and $D_2$ and $n(n-1)/2$ for the entries in the skew-symmetric matrix $S$). …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    (∃ (P : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ), IsUnit P ∧ (∀ i, d i < 0) ∧\n      A = P * Matrix.diagonal d * P⁻¹) →\n    Matrix.trace A = -1 →\n    ∃ (r : ℕ) (T S : Matrix (Fin n) (Fin n) ℝ) (e : Fin n → ℝ),\n      1 ≤ r ∧ r ≤ n ∧ T.transpose * T = 1 ∧ S.transpose = -S ∧ (∀ i, e i < 0) ∧\n      A = T * (blk1 n r e + S * blk2 n r e) * T.transpose",
+  "solution": {
+    "problem_id": "mo-310979",
+    "handle": "LDJAI",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/46408#proofs/mo-310979.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:09:01.600143+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:31:15Z"
+}

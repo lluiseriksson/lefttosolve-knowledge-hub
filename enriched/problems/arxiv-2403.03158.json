@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.03158",
+  "title": "The Amplitude Equation for the Space-Fractional Swift-Hohenberg Equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.03158",
+  "module": "OMAStatements.S_arxiv_2403_03158",
+  "file": "statements/arxiv-2403.03158.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.03158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Interestingly, this Ginzburg-Landau equation is a local PDE, which provides a rigorous justification of the physical conjecture that suitably localized unstable modes can out-compete superdiffusion and re-localize a PDE near instability.\n\nNon-local reaction-diffusion partial differential equations (PDEs) involving the fractional Laplacian have arisen in a wide variety of applications. One common tool to analyse the dynamics of classical local PDEs near instability is to derive local amplitude/modulation approximations, which provide local normal forms classifying a wide variety of pattern-formation phenomena. In this work, we study amplitude equations for the space-fractional Swift-Hohenberg equation. The Swift-Hohenberg equation is a basic model problem motivated by pattern formation in fluid dynamics and has served as one of the main PDEs to develop general techniques to derive amplitude equations. We prove that there exists near the first bifurcation point an approximation by a (real) Ginzburg-Landau equation. Interestingly, this Ginzburg-Landau equation is a local PDE, which provides a rigorous justification of the physical conjecture that suitably localized unstable modes can out-compete superdiffusion and re-localize a PDE near instability. Our main technical contributions are to provide a suitable function space setting …",
+  "lean": "theorem main : ∀ α : ℝ, 0 < α → α < 2 →\n    0 < α ^ 2 + ∫ r in (1 : ℝ)..2,\n      (3 * (α * r ^ (α - 1)) * (α * (α - 1) * r ^ (α - 2)) -\n        (1 - r ^ α) * (α * (α - 1) * (α - 2) * r ^ (α - 3))) * (2 - r) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2403.03158",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205574",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:11.731415+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:31:02Z"
+}

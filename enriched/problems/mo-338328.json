@@ -1,0 +1,36 @@
+{
+  "id": "mo-338328",
+  "title": "Numerically Evaluate the limit of the solution of a functional equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338328",
+  "module": "OMAStatements.S_mo_338328",
+  "file": "statements/mo-338328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to evaluate the limit of $f(x)$ as $x\\to0$, where the function $f$ \nsolves the following equation:\n$$\nf(x)=\\left\\{ \n\\begin{array}{ll}\ng(x) & \\text{if } x\\geq \\frac{1}{2};\\\\\n\\frac{1}{2} f(\\alpha x) + \n\\frac{1}{4} (1-x) f\\left(\\frac{\\alpha x}{1-x}\\right) + \n\\frac{1}{4} (1+x) f\\left(\\frac{\\alpha x}{1+x}\\right)\n& \\text{otherwise } (0<x<\\frac{1}{2}),\n\\end{array}\n\\right.\n$$\n\nwhere $\\alpha\\in (1,\\frac{3}{2})$ is a given constant, and the function $g$ is known over the interval $[\\frac{1}{2},\\alpha]$.\n\nI wonder if there is a nice numerical trick to compute $\\lim_{x\\to 0} f(x)$ ?\nOr maybe even a formula ?\n\nI tried to solve the recurrence equation by discretizing $f$ over $[0,\\frac{1}{2}]$ (which reduces to solving a linear system of size $1/2\\epsilon$ for a discretization size of $\\epsilon$ ), but the solution looks \"fractal-like\", so I don't know if my computation can be trusted, and if there are not numerical issues around $x=0$...",
+  "lean": "theorem main : ∃ (a : ℝ) (g f : ℝ → ℝ), 1 < a ∧ a < 3/2 ∧ Solves a g f ∧\n    ¬ ∃ L : ℝ, Tendsto f (𝓝[>] (0 : ℝ)) (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-338328",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207161",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.168039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:30:59Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-209129",
+  "title": "Algebraic integers with conjugates of fixed norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209129",
+  "module": "OMAStatements.S_mo_209129",
+  "file": "statements/mo-209129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a positive integer and let $Q_n^d$ be the set of algebraic integers $\\zeta$ which live in a degree $d$ extension of the rationals and such that any Galois-conjugate $\\zeta^\\sigma$ of $\\zeta$ has complex norm $n$. The set $Q_n^d$ is finite since the coefficients of the minimal polynomial of any such $\\zeta$ are bounded. Moreover it is not difficult to show that if $n = 1$ the set $S$ contains only roots of unity.\n\nWhat is known about $Q_n^d$ ? \nFor example, is it possible to list all its elements for small values of $n$ ?",
+  "lean": "theorem main :\n    (∀ n d : ℕ, 0 < n → 0 < d → Q n d = (enumerate n d : Set ℂ)) ∧\n    (∀ d : ℕ, 0 < d → ∀ z : ℂ, z ∈ Q 1 d ↔\n      ∃ m : ℕ, 0 < m ∧ m.totient ∣ d ∧ IsPrimitiveRoot z m) ∧\n    (∀ n : ℕ, 0 < n → ∀ z : ℂ, z ∈ Q n 2 ↔\n      ∃ t : ℤ, |t| ≤ 2 * (n : ℤ) ∧ z ^ 2 - (t : ℂ) * z + (n : ℂ) ^ 2 = 0)",
+  "solution": {
+    "problem_id": "mo-209129",
+    "handle": "arod19",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176962#proofs/mo-209129.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:57:26.602477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:30:45Z"
+}

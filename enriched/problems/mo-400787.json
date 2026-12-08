@@ -1,0 +1,37 @@
+{
+  "id": "mo-400787",
+  "title": "Density of invariant measure of stochastic differential equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/400787",
+  "module": "OMAStatements.S_mo_400787",
+  "file": "statements/mo-400787.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400787.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question: is it possible that an SDE has a \"nice\" density, but its invariant measure does not have a \"nice\" density? I asked this question at math.stackexchange but without much success, so I'm asking it here.\n\nMore precisely, consider a stochastic differential equation\n$$\ndX_t=b(X_t) dt + \\sigma(X_t) dW_t,\n$$\nwhere $W$ is a standard Brownian motion and $b,\\sigma$ are continuous smooth functions. We can further assume, if needed, that $b$ is locally (but not globally!) Lipschitz and that the Hörmander condition holds (but $\\sigma$ is not uniformly elliptic). Suppose that we know that this equation has a unique strong solution and that the transition kernel has a smooth density $p_t(x,y)$ for all $t>0$, $x,y\\in\\mathbb{R}^d$.\n\nAssume that we know that this equation has a unique invariant measure $\\pi$. Question: Is it true that $\\pi$ has a smooth density $p$?\n\nIndeed, it is immediate to see that for any measurable set $A$ one has\n$$\n\\pi(A)=\\int_A\\Bigl(\\int_{\\mathbb{R}^d} p_t(x,y) \\pi(dx)\\Bigr)dy,\n$$\nwhich implies that $\\pi$ has a density $p$ such that\n$$\np(y)=\\int_{\\mathbb{R}^d} p_t(x,y) p(x)dx.\n$$\nHowever it is not clear to me why $p$ is finite everywhere or why it is …",
+  "lean": "theorem main :\n    (∀ (X : Type*) [MeasurableSpace X] (μ ν : Measure X) [IsFiniteMeasure μ] [SFinite ν]\n      (K : Kernel X X) (p : X × X → ℝ≥0∞), Measurable p →\n      (∀ x, K x = ν.withDensity (fun y => p (x, y))) →\n      (K ∘ₘ μ) = μ →\n      μ = ν.withDensity (mixtureDensity μ p) ∧\n        ∀ᵐ y ∂ν, mixtureDensity μ p y < (⊤ : ℝ≥0∞)) ∧\n    (∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [MeasurableSpace E] [BorelSpace E]\n      (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω) (μ : Measure E) [IsFiniteMeasure μ]\n      (X : ℝ × Ω → E), Measurable X →\n      (∀ t : ℝ, 0 ≤ t → P.map (fun w => X (t, w)) = μ) →\n      ∀ L : SmoothTest E →L[ℝ] SmoothTest E,\n      (∀ f : SmoothTest E,\n        (∫ w, f (X (1, w)) ∂P) - (∫ w, f (X (0, w)) ∂P) =\n          ∫ t in Ioc (0 : ℝ) 1, ∫ w, L f (X (t, w)) ∂P) →\n      (measurePairing μ).comp L = 0) ∧\n    (∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]\n      (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω) (μ ν : Measure E)\n      [IsFiniteMeasure μ] [SFinite ν] [IsLocallyFiniteMeasure ν] [Measure.IsOpenPosMeasure ν]\n      (X : ℝ × Ω → E), Measurable X →\n      (∀ t : ℝ, 0 ≤ t → P.map (fun w => X (t, w)) = μ) →\n      ∀ (K : Kernel E E) (p : E × E → ℝ≥0∞), Measurable p →\n      (∀ x, K x = ν.withDensity (fun y => p (x, y))) → (K ∘ₘ μ) = μ →\n      (∀ x, LowerSemicontinuous (fun y => p (x, y))) →\n      ∀ L : SmoothTest E →L[ℝ] SmoothTest E,\n      (∀ f : SmoothTest E,\n        (∫ w, f (X (1, w)) ∂P) - (∫ w, f (X (0, w)) ∂P) =\n          ∫ t in Ioc (0 : ℝ) 1, ∫ w, L f (X (t, w)) ∂P) →\n      (∀ T : SmoothTest E →L[ℝ] ℝ, T.comp L = 0 →\n        ∃ g : E → ℝ, ContDiff ℝ ∞ g ∧ ∀ φ : SmoothTest E, T φ = ∫ x, φ x * g x ∂ν) →\n      ∃ g : E → ℝ, ContDiff ℝ ∞ g ∧ (∀ x, 0 ≤ g x) ∧\n        μ = ν.withDensity (fun x => ENNReal.ofReal (g x)) ∧\n        ∀ y, mixtureDensity μ p y ≤ ENNReal.ofReal (g y)) ∧\n    (∀ n : ℕ, ContDiff ℝ ∞ (narrowGaussian n)) ∧\n    narrowMixture univ = 1 ∧ narrowMixDensity 0 = (⊤ : ℝ≥0∞) ∧\n    (¬ ∃ g : ℝ → ℝ, Continuous g ∧ narrowMixture = volume.withDensity (fun y => ENNReal.ofReal (g y)))",
+  "solution": {
+    "problem_id": "mo-400787",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179033#proofs/mo-400787.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:15:09.368334+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:30:31Z"
+}

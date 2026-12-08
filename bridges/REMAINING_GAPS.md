@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T08:19:54Z` (Cycle #463).
+Updated `2026-12-08T08:33:13Z` (Cycle #464).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,14 +67,14 @@ Updated `2026-12-08T08:19:54Z` (Cycle #463).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `241` steps solved in last 24h (`4273` total solved steps)
-- **`Erdos107.erdos_107`**: `71` steps solved in last 24h (`99` total solved steps)
-- **`Erdos101.erdos_101`**: `50` steps solved in last 24h (`1371` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `35` steps solved in last 24h (`196` total solved steps)
+- **`Erdos1052.erdos_1052`**: `240` steps solved in last 24h (`4274` total solved steps)
+- **`Erdos107.erdos_107`**: `79` steps solved in last 24h (`107` total solved steps)
+- **`Erdos101.erdos_101`**: `44` steps solved in last 24h (`1371` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `40` steps solved in last 24h (`199` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `32` steps solved in last 24h (`93` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `23` steps solved in last 24h (`61` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `19` steps solved in last 24h (`61` total solved steps)
-- **`Erdos396.erdos_396`**: `18` steps solved in last 24h (`1040` total solved steps)
+- **`Erdos396.erdos_396`**: `19` steps solved in last 24h (`1040` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `16` steps solved in last 24h (`139` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `15` steps solved in last 24h (`1065` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `14` steps solved in last 24h (`69` total solved steps)

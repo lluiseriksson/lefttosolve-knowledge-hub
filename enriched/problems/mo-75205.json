@@ -1,0 +1,36 @@
+{
+  "id": "mo-75205",
+  "title": "Functions approximated by rolling epicycle curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/75205",
+  "module": "OMAStatements.S_mo_75205",
+  "file": "statements/mo-75205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-75205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine a decreasing sequence of (positive) radii $r_1 > r_2 > r_3 > \\cdots$\nand a series of nested circles $C_1 \\supset C_2 \\supset C_3 \\supset \\cdots$\nwith these radii,\ninitially each resting on\nthe $x$-axis tangent at $(0,0)$.\nEach is assigned a rolling speed $s_1, s_2, s_3, \\ldots$,\nthe amount of arc length that $C_i$ rolls on the inside of $C_{i-1}$\nper unit time.\n(Positive $s_i$ represents clockwise spinning of $C_i$; negative, counterclockwise.) \n$C_1$ rolls on the $x$-axis, which can be considered $C_0$.\n\nHere is an example, with $(r_1, r_2, r_3)=(1, \\frac{1}{2}, \\frac{1}{4})$\nand $(s_1, s_2, s_3)=(1,2,3)$, with the track of a point on\nthe third circle highlighted:\n\nCall the curve that is the track of the $n$-th circle\na rolling epicycle curve, or just a rolling curve.\nMy question is:\n\n Q1.\n What is the class of functions on some interval $[0,X]$\n that can be approximated by some rolling curve?\n\nSay that a function $f(x)$ is approximated by a rolling curve\nif, for any $\\epsilon > 0$, a curve may be found\nthat remains within an $\\epsilon$-tube around $f$.\n(One can easily substitute other reasonable definitions of\napproximation.)\nTo be specific, we could insist that $f(0)=0$ …",
+  "lean": "theorem main : ∀ m X : ℝ, 0 < X → (ApproximableOn (fun x => m * x) X ↔ 0 ≤ m)",
+  "solution": {
+    "problem_id": "mo-75205",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21404#proofs/mo-75205.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T14:45:14.160501+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:30:36Z"
+}

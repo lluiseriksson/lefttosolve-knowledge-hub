@@ -1,0 +1,36 @@
+{
+  "id": "mo-375881",
+  "title": "Sparse signal recovery (nonlinear case)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375881",
+  "module": "OMAStatements.S_mo_375881",
+  "file": "statements/mo-375881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K \\subset \\mathbb{R}^n$, it may be that $K$ is \"very thin\" (e.g. $K$ is a $k$-dimensional affine subset of $\\mathbb{R}^n$, with $k \\ll n$). I'm interested in the case where $K$ is nonconvex, but for theoretical elegance, one can begin with the case where $K$ is indeed convex. Let $s \\ll n$ (the \"sparsity\"). Consider the sparse signal recovery problem:\n$$\\tag{1} \\label{e:genprob} \\text{Find } x^* \\in K \\text{ such that }\\|x^*\\|_0 \\leq s,$$\nwhere $\\|\\cdot\\|_0$ counts the number of nonzero entries.\n\nMy question: Although \\eqref{e:genprob} is NP-hard in general, in some cases (almost any affine $K$, using LASSO/compressed sensing/convex optimization/$\\ell^1$ regularization) one can solve \\eqref{e:genprob} in polynomial time. As far as I can tell, these efficient algorithms do not work when $K$ is a general convex set (or worse, a fully general set!) Can anyone point me to some literature/algorithms for solving \\eqref{e:genprob}, e.g. when $K$ is convex, with the same or similar astonishing efficiency of the LASSO/compressed sensing? Are there any books or papers on this? Is there a theory for it? Is it an open problem? Aside from the convex optimization/compressed sensing/LASSO …",
+  "lean": "theorem main :\n    (∀ (I : Type) [Fintype I] [DecidableEq I] (S : Finset I) (y : I → ℝ) (r₂ : ℝ),\n      (∃ x : I → ℝ, (∀ i ∉ S, x i=0) ∧ sqDist x y ≤ r₂) ↔ discardedSq S y ≤ r₂) ∧\n    (∀ (I : Type) [Fintype I] (y : I → ℝ) (t : ℝ), 0 ≤ t →\n      let z : I → ℝ := fun i => soft t (y i)\n      sqDist z y = thresholdSq y t ∧ (∀ i, z i=0 ↔ |y i|≤t) ∧\n      (∀ x : I → ℝ, sqDist z y+2*t*l1 z+sqDist x z ≤ sqDist x y+2*t*l1 x)) ∧\n    (∀ (I : Type) [Fintype I] (y : I → ℝ) (r₂ : ℝ), 0 < r₂ → r₂ < sqDist 0 y →\n      ∃! t : ℝ, 0 ≤ t ∧ thresholdSq y t = r₂) ∧\n    (∀ (I : Type) [Fintype I] (y : I → ℝ) (t r₂ : ℝ), 0 ≤ t → thresholdSq y t = r₂ →\n      let z : I → ℝ := fun i => soft t (y i)\n      sqDist z y ≤ r₂ ∧ ∀ x : I → ℝ, sqDist x y ≤ r₂ → x ≠ z → l1 z < l1 x) ∧\n    (∀ (I : Type) [Fintype I] [DecidableEq I] (S : Finset I) (y : I → ℝ) (t k : ℝ),\n      0 ≤ t → (∀ i ∈ S, k ≤ |y i|) → (∀ i ∉ S, |y i| ≤ k) →\n      (∃ j ∉ S, |y j|=k) →\n      ((∀ i ∉ S, soft t (y i)=0) ↔ (S.card:ℝ)*k^2+discardedSq S y ≤ thresholdSq y t)) ∧\n    (∀ n : ℕ,\n      let y := exampleCenter n\n      let r₂ := (n:ℝ)+1\n      let t := Real.sqrt (((n:ℝ)+1)/((n:ℝ)+2))\n      let z : Fin (n+2) → ℝ := fun i => soft t (y i)\n      sqDist (exampleSpike n) y ≤ r₂ ∧\n      (∀ x : Fin (n+2) → ℝ, sqDist x y ≤ r₂ →\n        (∃ i : Fin (n+2), ∀ j, j ≠ i → x j=0) → x=exampleSpike n) ∧\n      sqDist z y ≤ r₂ ∧ (∀ i, 0 < z i) ∧\n      (∀ x : Fin (n+2) → ℝ, sqDist x y ≤ r₂ → x ≠ z → l1 z < l1 x))",
+  "solution": {
+    "problem_id": "mo-375881",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179033#proofs/mo-375881.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:15:06.020158+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:30:32Z"
+}

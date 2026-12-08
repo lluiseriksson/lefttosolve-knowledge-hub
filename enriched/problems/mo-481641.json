@@ -1,0 +1,36 @@
+{
+  "id": "mo-481641",
+  "title": "What is the best way to subdivide a simplex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481641",
+  "module": "OMAStatements.S_mo_481641",
+  "file": "statements/mo-481641.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta^k$ be the $k$-simplex, embedded in $\\mathbb{R}^{k+1}$ in the usual way so that all edges have length $\\sqrt{2}$. For $k\\leq 2$, there are obvious ways to subdivide $\\Delta^k$ into $2^k$ congruent copies of the simplex $\\frac{1}{2}\\Delta^k$, with edges of length $1/\\sqrt{2}$. For $k=3$ the theory of scissors congruence shows that this is not possible, essentially because the Dehn invariant has scaling behaviour different from that of the volume. We can instead cut off $4$ copies of $\\frac{1}{2}\\Delta^3$ adjacent to the vertices, which leaves a regular octahedron, then join each face of the octahedron to the barycentre, giving $8$ more tetrahedra with some edges of length $1/\\sqrt{2}$ and others of length $1/2$.\n\nFor general $k$, if we just use barycentric subdivision, the longest edges (from the barycentre to one of the original vertices) have length $\\sqrt{\\frac{k}{k+1}}$, whereas the shortest edges (from the barycentre to the barycentre of a face) have length $\\frac{1}{\\sqrt{k(k+1)}}$, so the ratio is $k$.\n\nWe could instead do edgewise subdivision, so the subdivided complex has vertices $e_{ij}=(e_i+e_j)/2$, and there is an edge from $e_{ij}$ to $e_{kl}$ whenever …",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k →\n    (∀ F G : Finset (Fin (k + 1)), F.Nonempty → F ⊂ G →\n      1 / Real.sqrt ((k : ℝ) * (k + 1)) ≤ edgeLen F G ∧\n        edgeLen F G ≤ Real.sqrt ((k : ℝ) / (k + 1))) ∧\n    (∃ F G : Finset (Fin (k + 1)), F.Nonempty ∧ F ⊂ G ∧\n      edgeLen F G = Real.sqrt ((k : ℝ) / (k + 1))) ∧\n    (∃ F G : Finset (Fin (k + 1)), F.Nonempty ∧ F ⊂ G ∧\n      edgeLen F G = 1 / Real.sqrt ((k : ℝ) * (k + 1)))",
+  "solution": {
+    "problem_id": "mo-481641",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209616",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:30:00.251408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:30:38Z"
+}

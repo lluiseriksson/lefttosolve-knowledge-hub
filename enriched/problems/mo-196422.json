@@ -1,0 +1,36 @@
+{
+  "id": "mo-196422",
+  "title": "Killing a Feller Process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/196422",
+  "module": "OMAStatements.S_mo_196422",
+  "file": "statements/mo-196422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a canonical Feller process $(X_t,P_x)$ with Feller semigroup $P$. Let $T$ a (good) stopping time, for example $T=\\inf\\{u\\ge 0 : X_u=0\\}$. I'm looking for a proof of the following claim\n$$\\hat{P}_t f(x)= E_x[f(X_t) 1_{\\{t<T\\}}]$$\nis a Feller semigroup. I looked in the classical books Blumenthal, Walsh, Sharpe but without finding an answer. \n\nI would appreciate any help from you.",
+  "lean": "theorem main :\n    (∀ g, P 0 g = g) ∧ (∀ s t g, P s (P t g) = P (s + t) g) ∧\n    (∀ t (g : ZeroAtInftyContinuousMap ℝ ℝ), Continuous (P t g) ∧\n      Tendsto (P t g) (cocompact ℝ) (𝓝 0)) ∧\n    (∀ (g : ZeroAtInftyContinuousMap ℝ ℝ) (ε : ℝ), 0 < ε → ∃ δ > (0 : ℝ),\n      ∀ t ∈ Set.Ico 0 δ, ∀ x, dist (P t g x) (g x) < ε) ∧\n    ∃ f : ℝ → ℝ, Continuous f ∧ HasCompactSupport f ∧ ¬ Continuous (killed 1 f)",
+  "solution": {
+    "problem_id": "mo-196422",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205735",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.201214+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:30:56Z"
+}
